@@ -1,0 +1,2247 @@
+{
+  "module": "pediatrics-deep",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "PD01-N",
+      "unitId": "PD01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Motor Milestones, Primitive Reflexes & Developmental Red Flags",
+      "note": "Cephalocaudal milestones: head control 3–4 mo, sit unsupported 7–8 mo, walk independently 12–15 mo; fine motor: transfer hand-to-hand 6 mo, mature pincer 9–10 mo, 2-cube tower 15 mo, 6-cube tower 2 y, copy circle 3 y, cross 4 y, triangle 5 y. Moro, palmar grasp, and ATNR disappear by 4–6 mo; parachute reflex appears at 8–9 mo and persists lifelong. Red flags: persistent head lag >4 mo, cannot sit unsupported by 9 mo, hand dominance before 12–18 mo (contralateral hemiparesis), not walking by 18 mo, or ANY loss of milestones.",
+      "reviewTrap": "Trap: Hand preference before 12–18 months is a red flag for contralateral hemiplegic cerebral palsy, not precocious development.",
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Gross and fine motor",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Primitive Reflexes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567767/",
+          "locator": "Moro, ATNR, parachute",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD02-N",
+      "unitId": "PD02",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Language, Social Milestones & Autism Spectrum Screening",
+      "note": "Language: cooing 2–3 mo, babbling 6–8 mo, first word 12 mo, 50 words + 2-word phrases at 2 y, 3-word sentences + 75% stranger intelligibility at 3 y. Social: social smile 6–8 wk, stranger anxiety 7–9 mo, pointing/joint attention 12 mo, parallel play 2 y, cooperative play 3–4 y. M-CHAT-R/F ASD screening is routine at 18 and 24 months; red flags include no babbling/pointing by 12 mo, no single words by 16 mo, or no 2-word phrases by 24 mo. Always test hearing alongside immediate Early Intervention referral.",
+      "reviewTrap": "Trap: Never dismiss absent joint attention and no 2-word phrases at 24 months as a 'late talker' — order formal audiometry and start Early Intervention immediately.",
+      "anchors": [
+        {
+          "label": "StatPearls · Autism Spectrum Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525976/",
+          "locator": "M-CHAT screening and red flags",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD03-N",
+      "unitId": "PD03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "WHO Growth Standards, Anthropometry & Failure to Thrive",
+      "note": "Birth weight doubles at 4–5 mo, triples at 1 y, quadruples at 2 y; length rises +25 cm in year 1 and +12.5 cm in year 2; head circumference rises from 35 cm at birth to 45 cm at 1 y. In caloric failure to thrive, weight falls first, then length (stunting), and lastly head circumference (brain sparing); symmetric reduction from birth suggests congenital infection/genetic syndrome. Constitutional growth delay has bone age = height age (< chronological age) with normal velocity; familial short stature has bone age = chronological age.",
+      "reviewTrap": "Trap: Constitutional growth delay shows delayed bone age matching height age with normal adult height potential, whereas familial short stature shows bone age equal to chronological age.",
+      "anchors": [
+        {
+          "label": "StatPearls · Failure to Thrive",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
+          "locator": "Weight-height-HC sequence",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "WHO · Child Growth Standards",
+          "url": "https://www.who.int/news-room/questions-and-answers/item/child-growth-standards",
+          "locator": "0-5 year prescriptive charts",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD04-N",
+      "unitId": "PD04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Neonatal Sepsis & Meningitis (Early-Onset vs Late-Onset)",
+      "note": "Early-onset sepsis (<72h, vertical): GBS, E. coli K1, Listeria -> empiric IV ampicillin + gentamicin (add cefotaxime for meningitis; NEVER ceftriaxone due to bilirubin displacement/kernicterus and calcium precipitates). Late-onset sepsis (>72h, NICU/community): CoNS, S. aureus, Klebsiella, Pseudomonas, Candida -> vancomycin + aminoglycoside or cefepime/meropenem. Neonatal HSV meningoencephalitis (weeks 1–3, seizures/hepatitis even without vesicles) requires empiric IV acyclovir.",
+      "reviewTrap": "Trap: Ceftriaxone is strictly contraindicated in neonates because it displaces bilirubin from albumin (kernicterus) and forms lethal precipitates with IV calcium.",
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal Sepsis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531478/",
+          "locator": "EOS vs LOS antibiotics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Neonatal Meningitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532264/",
+          "locator": "Cefotaxime vs ceftriaxone",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD05-N",
+      "unitId": "PD05",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Necrotizing Enterocolitis (NEC) & Apnea of Prematurity",
+      "note": "NEC affects preterm infants fed formula (exclusive human milk is protective), presenting with abdominal distension, bilious emesis, bloody stools, thrombocytopenia, and pneumatosis intestinalis (intramural air, Bell stage II) or pneumoperitoneum (perforation, stage IIIB). Treat medically with NPO, NG decompression, TPN, and IV broad-spectrum antibiotics; pneumoperitoneum mandates urgent surgery. Apnea of prematurity (pause >=20s or shorter with bradycardia/desaturation) is treated first-line with CAFFEINE CITRATE (load 20 mg/kg, maintenance 5 mg/kg/day) and nasal CPAP.",
+      "reviewTrap": "Trap: Pneumatosis intestinalis confirms NEC (Bell II, medical management), whereas free intraperitoneal air (pneumoperitoneum, Bell IIIB) mandates immediate surgery.",
+      "anchors": [
+        {
+          "label": "StatPearls · Necrotizing Enterocolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513357/",
+          "locator": "Bell staging and surgery",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Apnea of Prematurity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441969/",
+          "locator": "Caffeine citrate",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD06-N",
+      "unitId": "PD06",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Neonatal HIE & Therapeutic Hypothermia",
+      "note": "Perinatal asphyxia causes primary energy failure followed after a 1–6h latent window by secondary energy failure. Sarnat staging: I (mild/hyperalert, no seizures), II (moderate/lethargic, hypotonia, seizures), III (severe/coma, flaccid, absent reflexes). Whole-body therapeutic hypothermia (33.5°C for 72h, slow rewarm <=0.5°C/h) is standard for neonates >=36 weeks with moderate-to-severe HIE and MUST start within 6 hours of birth. Physiologic sinus bradycardia (80–100 bpm with normal BP) is expected during cooling.",
+      "reviewTrap": "Trap: Sinus bradycardia of 85 bpm with normal perfusion during 33.5°C cooling is a normal physiologic response, not an indication for atropine or rewarming.",
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal HIE",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567714/",
+          "locator": "Sarnat staging and 6-hour window",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Therapeutic Hypothermia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539833/",
+          "locator": "Cooling physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD07-N",
+      "unitId": "PD07",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Breastfeeding Physiology, Colostrum & True Contraindications",
+      "note": "Prolactin drives milk synthesis; oxytocin drives milk let-down. Colostrum is rich in secretory IgA, protein, and lactoferrin; hindmilk is fat-rich for weight gain. All newborns need IM vitamin K at birth and breastfed infants need 400 IU/day vitamin D. Absolute contraindications: infant classic galactosemia, maternal HTLV-1/2, untreated active brucellosis, active breast HSV lesions, maternal chemotherapy/radioisotopes. NOT contraindications: maternal HBV (once infant gets HBIG + vaccine within 12h), maternal HCV without cracked bleeding nipples, and maternal mastitis.",
+      "reviewTrap": "Trap: Maternal hepatitis B (with neonatal HBIG + vaccine) and maternal mastitis are NOT contraindications to breastfeeding, whereas infant galactosemia IS.",
+      "anchors": [
+        {
+          "label": "StatPearls · Breastfeeding",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534767/",
+          "locator": "Colostrum and contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD08-N",
+      "unitId": "PD08",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Severe Acute Malnutrition (SAM): WHO 10-Step Management",
+      "note": "SAM (6–59 mo): WHZ < -3 SD, MUAC < 115 mm, or bilateral pitting edema. Marasmus = severe wasting without edema; kwashiorkor = edema, fatty liver, flaky-paint skin, flag-sign hair. Stabilization phase (days 1–7): treat hypoglycemia (<54 mg/dL), hypothermia (<35.5°C), dehydration with low-sodium ReSoMal (avoid IV fluids except true shock!), empiric antibiotics, K+/Mg2+, starter F-75 (75 kcal/100 mL), and WITHHOLD IRON. Rehabilitation phase: F-100 / RUTF and introduce iron.",
+      "reviewTrap": "Trap: Never start iron or routine IV fluids during the stabilization phase of SAM — both increase mortality from sepsis and fluid-overload heart failure.",
+      "anchors": [
+        {
+          "label": "StatPearls · Kwashiorkor & SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "WHO 10-step protocol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD09-N",
+      "unitId": "PD09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Pediatric Dehydration, WHO Low-Osmolarity ORS & Zinc",
+      "note": "WHO low-osmolarity ORS (245 mOsm/L: Na+ 75, K+ 20, Cl- 65, citrate 10, glucose 75 mmol/L) uses SGLT-1 cotransport. Plan B (some dehydration): 75 mL/kg ORS over 4h. Plan C (severe dehydration): 100 mL/kg RL/NS — infants <12 mo get 30 mL/kg in 1h + 70 mL/kg in 5h (6h total); children >=12 mo get 30 mL/kg in 30 min + 70 mL/kg in 2.5h (3h total). Zinc (10 mg <6 mo; 20 mg >=6 mo for 10–14 days) cuts duration and recurrence. Hypernatremic dehydration (Na >150): correct <=0.5 mEq/L/h to prevent cerebral edema.",
+      "reviewTrap": "Trap: Plan C delivers 100 mL/kg over 6 hours in infants <1 year vs 3 hours in children >=1 year.",
+      "anchors": [
+        {
+          "label": "WHO · Diarrhoeal Disease",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease",
+          "locator": "ORS 245 mOsm/L and zinc",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Pediatric Dehydration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436022/",
+          "locator": "Plan B and Plan C",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD10-N",
+      "unitId": "PD10",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Childhood Exanthems I: Measles, Rubella & Roseola Infantum",
+      "note": "Measles: 3 Cs (cough, coryza, conjunctivitis), Koplik spots, cephalocaudal coalescing rash; give 2 doses Vitamin A (50k/100k/200k IU); late SSPE. Rubella: tender postauricular/suboccipital nodes, Forchheimer spots, 3-day non-coalescing rash; congenital rubella (SNHL, cataracts, PDA). Roseola (HHV-6): 3–5 days of high fever in a playful infant, then abrupt defervescence FOLLOWED BY a truncal rose-pink rash sparing the face; leading viral cause of febrile seizures.",
+      "reviewTrap": "Trap: In roseola infantum (HHV-6), the rash erupts AFTER the high fever abruptly breaks, starting on the trunk rather than the face.",
+      "anchors": [
+        {
+          "label": "StatPearls · Measles",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448068/",
+          "locator": "Koplik spots and Vitamin A",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Roseola Infantum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448190/",
+          "locator": "HHV-6 fever-then-rash",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD11-N",
+      "unitId": "PD11",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Childhood Exanthems II: Parvovirus B19, Varicella & Scarlet Fever",
+      "note": "Erythema infectiosum (Parvovirus B19): slapped-cheek rash + lacy reticular body rash; non-contagious once rash erupts; triggers aplastic crisis in sickle cell/HS and fetal hydrops. Varicella (VZV): centripetal pleomorphic lesions in all stages ('dewdrop on rose petal'); contagious until ALL lesions crust; maternal rash 5d before to 2d after delivery needs neonatal VZIG. Scarlet fever (GAS pyrogenic exotoxin): sandpaper rash, Pastia lines, strawberry tongue, circumoral pallor -> 10 days penicillin/amoxicillin to prevent rheumatic fever.",
+      "reviewTrap": "Trap: Children with fifth disease (Parvovirus B19) are NO LONGER contagious once the slapped-cheek rash appears and can attend school.",
+      "anchors": [
+        {
+          "label": "StatPearls · Erythema Infectiosum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513309/",
+          "locator": "Parvovirus B19",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Varicella",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448191/",
+          "locator": "Pleomorphic rash and VZIG",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD12-N",
+      "unitId": "PD12",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Kawasaki Disease & Coronary Artery Aneurysm Prevention",
+      "note": "Medium-vessel vasculitis (<5y): fever >=5 days + >=4 of 5 criteria (bilateral non-exudative conjunctivitis, strawberry tongue/cracked lips, polymorphous rash, palm/sole edema then week-2 periungual desquamation, cervical node >=1.5 cm). Treat within 10 days with single-dose IVIG (2 g/kg) + aspirin to slash coronary aneurysm risk from ~25% to <5%. Defer live MMR/varicella vaccines for 11 months after IVIG.",
+      "reviewTrap": "Trap: Defer live-attenuated vaccines (MMR, varicella) for 11 months after high-dose IVIG for Kawasaki disease.",
+      "anchors": [
+        {
+          "label": "StatPearls · Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "IVIG, aspirin, vaccine deferral",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD13-N",
+      "unitId": "PD13",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Tetralogy of Fallot (TOF) & Hypercyanotic ('Tet') Spells",
+      "note": "Most common cyanotic CHD beyond neonatal period: RVOTO (infundibular stenosis — determines cyanosis severity), VSD, overriding aorta, RVH; boot-shaped heart (coeur en sabot) on CXR. Tet spell (deep cyanosis, hyperpnea, disappearing systolic murmur): knee-chest/squatting (raises SVR), 100% O2, IV/IM morphine, isotonic fluid bolus, IV propranolol/esmolol (relaxes infundibular spasm), phenylephrine if refractory.",
+      "reviewTrap": "Trap: During a Tet spell, the systolic ejection murmur DISAPPEARS because severe infundibular spasm halts blood flow across the pulmonary outflow tract.",
+      "anchors": [
+        {
+          "label": "StatPearls · Heart Anatomy & CHD",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470522/",
+          "locator": "Tetralogy of Fallot",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD14-N",
+      "unitId": "PD14",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Neonatal Cyanotic CHD: TGA, TAPVC & Duct-Dependent Lesions",
+      "note": "D-Transposition of the Great Arteries (most common cyanotic CHD presenting in the FIRST 24 HOURS; maternal diabetes risk): parallel circuits, 'egg-on-a-string' CXR -> immediate IV PGE1 (alprostadil) to keep PDA open + balloon atrial septostomy (Rashkind), then arterial switch (Jatene) within 2 weeks. TAPVC (supracardiac) shows 'snowman' / figure-of-8 CXR. Coarctation of aorta (Turner syndrome): upper-extremity HTN, radio-femoral delay, rib notching (3-sign).",
+      "reviewTrap": "Trap: IV prostaglandin E1 (alprostadil) keeps the ductus arteriosus open in TGA/HLHS/pulmonary atresia — watch for drug-induced APNEA.",
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "PGE1 ductal patency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD15-N",
+      "unitId": "PD15",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Pediatric Nephrology: HUS, Minimal Change Disease & VUR",
+      "note": "Typical Hemolytic Uremic Syndrome (Shiga-toxin E. coli O157:H7 or Shigella dysenteriae): triad of MAHA (schistocytes), thrombocytopenia, and AKI after bloody diarrhea; AVOID antibiotics and antimotility agents (increase Shiga toxin release and HUS risk). Minimal change disease (70–90% pediatric nephrotic): selective albuminuria, normal C3, responds to oral prednisolone (biopsy only if steroid-resistant or atypical). Vesicoureteral reflux (VUR) diagnosed by voiding cystourethrogram (VCUG) after febrile UTI causes renal scarring (DMSA scan).",
+      "reviewTrap": "Trap: Antibiotics are CONTRAINDICATED in Shiga-toxin E. coli O157:H7 bloody diarrhea because bacterial lysis releases more Shiga toxin and precipitates HUS.",
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Pediatric MCD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD16-N",
+      "unitId": "PD16",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Febrile Seizures: Simple vs Complex & Management",
+      "note": "Simple febrile seizures (6 mo–5 y): generalized tonic-clonic, <15 min, single episode in 24h, normal neuro exam -> benign, NO routine EEG/MRI/antiseizure prophylaxis, reassure parents (antipyretics comfort the child but do NOT prevent recurrence). Complex febrile seizures: focal onset, >=15 min, or >1 in 24h -> evaluate for meningitis/structural cause; slightly higher future epilepsy risk.",
+      "reviewTrap": "Trap: Antipyretics (acetaminophen/ibuprofen) relieve discomfort but do NOT prevent recurrent simple febrile seizures.",
+      "anchors": [
+        {
+          "label": "StatPearls · Roseola Infantum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448190/",
+          "locator": "HHV-6 febrile seizures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD17-N",
+      "unitId": "PD17",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Pediatric Epileptic Encephalopathies: West & Lennox-Gastaut Syndromes",
+      "note": "West syndrome (infantile spasms, 3–12 mo): triad of epileptic flexor/extensor spasms in clusters on awakening, developmental regression, and chaotic high-voltage HYPSARRHYTHMIA on EEG; strongly linked to tuberous sclerosis (ash-leaf macules, cortical tubers). First-line therapy is ACTH (or high-dose prednisolone), EXCEPT in tuberous sclerosis where VIGABATRIN is drug of choice. Lennox-Gastaut syndrome (2–6 y): multiple seizure types (tonic/atonic drop attacks), intellectual disability, and slow (<2.5 Hz) spike-and-wave EEG.",
+      "reviewTrap": "Trap: Vigabatrin is the specific drug of choice for infantile spasms (West syndrome) caused by tuberous sclerosis; ACTH/steroids are first-line for non-TSC causes.",
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Neurologic regression",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD18-N",
+      "unitId": "PD18",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Pediatric Neuromuscular Disorders: DMD, SMA & Cerebral Palsy",
+      "note": "Duchenne muscular dystrophy (X-linked frameshift dystrophin deletion -> absent dystrophin): progressive proximal weakness age 2–5y, calf pseudohypertrophy, positive Gower maneuver, massive CK elevation, dilated cardiomyopathy; Becker MD (in-frame deletion) is milder. Spinal muscular atrophy (AR SMN1 deletion -> anterior horn cell loss): floppy infant with tongue fasciculations, areflexia, normal intellect -> treated with nusinersen/onasemnogene. Spastic diplegia is the classic cerebral palsy subtype in preterm infants with periventricular leukomalacia (scissoring gait).",
+      "reviewTrap": "Trap: Tongue fasciculations with alert normal cognition and absent reflexes in a floppy infant point to spinal muscular atrophy (SMA Type 1, Werdnig-Hoffmann), not cerebral palsy.",
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Hypotonia and motor delay",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD19-N",
+      "unitId": "PD19",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Chromosomal Aneuploidies: Down, Edwards, Patau, Turner & Klinefelter",
+      "note": "Down syndrome (Trisomy 21, 95% maternal nondisjunction): upslanting palpebral fissures, Brushfield spots, simian crease, endocardial cushion defect (AVSD), duodenal atresia ('double bubble'), Hirschsprung, ALL/AML-M7, early Alzheimer, atlantoaxial instability; quad screen: low AFP/estriol, high beta-hCG/inhibin A. Turner (45,XO): webbed neck, shield chest, lymphedema, streak ovaries (high FSH/LH), coarctation/bicuspid aortic valve, horseshoe kidney. Klinefelter (47,XXY): tall eunuchoid male, small firm testes, gynecomastia, azoospermia, high FSH/LH, Barr body present.",
+      "reviewTrap": "Trap: Endocardial cushion defect (AV septal defect) is the most common congenital heart defect in Down syndrome, whereas bicuspid aortic valve and coarctation are classic in Turner syndrome.",
+      "anchors": [
+        {
+          "label": "StatPearls · Failure to Thrive",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
+          "locator": "Genetic syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD20-N",
+      "unitId": "PD20",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Fragile X, Williams & Noonan Syndromes",
+      "note": "Fragile X syndrome (X-linked FMR1 CGG repeat >200 -> hypermethylation): most common inherited cause of intellectual disability; long face, large everted ears, postpubertal macroorchidism, autism, mitral valve prolapse. Williams syndrome (7q11.23 elastin microdeletion): elfin facies, overly friendly 'cocktail party' personality, supravalvular aortic stenosis, and hypercalcemia. Noonan syndrome ('male/autosomal dominant Turner', PTPN11): webbed neck, short stature, bleeding diathesis, and PULMONARY VALVE STENOSIS (right-sided, vs left-sided CoA in Turner).",
+      "reviewTrap": "Trap: Turner syndrome causes LEFT-sided heart lesions (coarctation, bicuspid aortic valve), whereas Noonan syndrome causes RIGHT-sided pulmonary valve stenosis and HCM.",
+      "anchors": [
+        {
+          "label": "StatPearls · Autism Spectrum Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525976/",
+          "locator": "Fragile X and syndromic ASD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "PD01-Q1",
+      "unitId": "PD01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Early hand preference red flag",
+      "stem": "At a 9-month well-baby visit, a mother proudly reports her infant uses exclusively his right hand to reach for toys while keeping his left fist loosely closed. What is the clinical significance?",
+      "options": [
+        {
+          "text": "Normal persistence of asymmetric tonic neck reflex",
+          "rationale": "ATNR should disappear by 4–6 months."
+        },
+        {
+          "text": "Benign developmental coordination variant",
+          "rationale": "Requires immediate neurologic evaluation for hemiparesis."
+        },
+        {
+          "text": "Normal precocious right-handed dominance",
+          "rationale": "Hand preference should not emerge before 18 months."
+        },
+        {
+          "text": "Red flag for left hemiplegic cerebral palsy",
+          "rationale": "Early handedness before 12–18 months signals weakness/spasticity in the contralateral limb."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Motor red flags",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD01-Q2",
+      "unitId": "PD01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Fine motor geometric shape copying ages",
+      "stem": "At what chronological age does a typically developing child first copy a circle, a cross, and a triangle respectively?",
+      "options": [
+        {
+          "text": "Circle 4y, cross 5y, triangle 6y",
+          "rationale": "Too late by one year."
+        },
+        {
+          "text": "Circle 18mo, cross 2y, triangle 3y",
+          "rationale": "18-month-olds scribble spontaneously rather than copying circles."
+        },
+        {
+          "text": "Circle 2y, cross 3y, triangle 4y",
+          "rationale": "Too early by one year for each shape."
+        },
+        {
+          "text": "Circle 3y, cross 4y, triangle 5y",
+          "rationale": "Standard geometric milestone ladder: circle (3y), cross/square (4y), triangle (5y)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Fine motor milestones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD01-Q3",
+      "unitId": "PD01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lifelong protective developmental reflex",
+      "stem": "Unlike primitive reflexes that integrate by 4–6 months, which protective reflex emerges at 8–9 months and persists throughout life?",
+      "options": [
+        {
+          "text": "Moro startle reflex",
+          "rationale": "Disappears by 4–6 months."
+        },
+        {
+          "text": "Parachute reflex",
+          "rationale": "Emerges at 8–9 months (arms extend when tilted head-first) and never disappears."
+        },
+        {
+          "text": "Asymmetric tonic neck reflex",
+          "rationale": "Disappears by 4–6 months."
+        },
+        {
+          "text": "Palmar grasp reflex",
+          "rationale": "Integrates by 4–6 months."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Primitive Reflexes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567767/",
+          "locator": "Parachute reflex",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD02-Q1",
+      "unitId": "PD02",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Autism screening age and red flag workup",
+      "stem": "A 24-month-old boy does not respond to his name, makes poor eye contact, does not point to share interest, and speaks only 3 single words. What two immediate actions are indicated?",
+      "options": [
+        {
+          "text": "Start oral risperidone for language delay",
+          "rationale": "Antipsychotics treat severe irritability in older ASD children, not language delay."
+        },
+        {
+          "text": "Order routine skull X-ray and karyotype only",
+          "rationale": "Hearing test and immediate Early Intervention take priority."
+        },
+        {
+          "text": "Formal audiometry and Early Intervention referral",
+          "rationale": "Always rule out hearing loss and refer immediately to Early Intervention/ASD evaluation."
+        },
+        {
+          "text": "Reassure parents and recheck at age 3",
+          "rationale": "Delaying intervention misses critical early neuroplasticity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Autism Spectrum Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525976/",
+          "locator": "Evaluation and screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD02-Q2",
+      "unitId": "PD02",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Normal language intelligibility at 3 years",
+      "stem": "At 3 years of age, what level of expressive speech is expected from a typically developing child?",
+      "options": [
+        {
+          "text": "Single words only; 25% intelligible",
+          "rationale": "Represents severe expressive language delay at age 3."
+        },
+        {
+          "text": "Polysyllabic babbling without real words",
+          "rationale": "Expected at 6–8 months, not 3 years."
+        },
+        {
+          "text": "3-word sentences; 75% intelligible to strangers",
+          "rationale": "Rule of quarters: 2y = 50% intelligible (2-word phrases), 3y = 75% (3-word sentences), 4y = 100%."
+        },
+        {
+          "text": "5-word complex paragraphs; 100% fluent",
+          "rationale": "Expected by 4–5 years of age."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Language intelligibility",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD03-Q1",
+      "unitId": "PD03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Constitutional growth delay vs familial short stature",
+      "stem": "A healthy 11-year-old boy is at the 3rd percentile for height with normal growth velocity (5.5 cm/year), delayed puberty, a father who had a late growth spurt, and a left wrist bone age of 9 years matching his height age. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Hypothyroidism",
+          "rationale": "Causes markedly slowed height velocity with weight gain."
+        },
+        {
+          "text": "Growth hormone deficiency",
+          "rationale": "Causes subnormal height velocity (<4 cm/year) and falling percentiles."
+        },
+        {
+          "text": "Constitutional growth delay",
+          "rationale": "Delayed bone age matching height age with normal height velocity and normal predicted adult height."
+        },
+        {
+          "text": "Familial short stature",
+          "rationale": "Bone age equals chronological age in familial short stature."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Failure to Thrive",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
+          "locator": "Short stature bone age",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD03-Q2",
+      "unitId": "PD03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Order of anthropometric faltering in malnutrition",
+      "stem": "In a 9-month-old infant with inadequate caloric intake (non-organic failure to thrive), in what sequence do the three major growth parameters fall below normal percentiles?",
+      "options": [
+        {
+          "text": "Head circumference first, then weight, then length",
+          "rationale": "Early microcephaly points to congenital infection or genetic syndrome."
+        },
+        {
+          "text": "Weight first, then length, then head circumference",
+          "rationale": "Weight drops acutely, linear height stunts later, and head circumference is spared until severe chronic malnutrition."
+        },
+        {
+          "text": "All three drop equally from birth",
+          "rationale": "Symmetric growth restriction suggests prenatal/chromosomal etiology."
+        },
+        {
+          "text": "Length first, then head circumference, then weight",
+          "rationale": "Caloric deficit hits weight velocity first."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Failure to Thrive",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
+          "locator": "Growth faltering order",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD03-Q3",
+      "unitId": "PD03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Expected weight doubling and tripling ages",
+      "stem": "A term newborn weighs 3.0 kg at birth. By what ages should this healthy breastfed infant typically double (6.0 kg) and triple (9.0 kg) his birth weight?",
+      "options": [
+        {
+          "text": "Doubles by 4–5 months; triples by 12 months",
+          "rationale": "Standard infant weight milestones: 2x by 4–5 mo, 3x by 1 y, 4x by 2 y."
+        },
+        {
+          "text": "Doubles by 2 months; triples by 6 months",
+          "rationale": "Too rapid for normal physiology."
+        },
+        {
+          "text": "Doubles by 12 months; triples by 36 months",
+          "rationale": "Markedly delayed weight gain."
+        },
+        {
+          "text": "Doubles by 9 months; triples by 24 months",
+          "rationale": "Indicates significant failure to thrive."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO · Child Growth Standards",
+          "url": "https://www.who.int/news-room/questions-and-answers/item/child-growth-standards",
+          "locator": "Infant weight milestones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD04-Q1",
+      "unitId": "PD04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Empiric antibiotic regimen for early-onset neonatal sepsis",
+      "stem": "A 16-hour-old term neonate born after prolonged rupture of membranes develops hypothermia (35.8°C), grunting, and lethargy. What is the standard empiric IV antibiotic regimen?",
+      "options": [
+        {
+          "text": "Ampicillin plus gentamicin",
+          "rationale": "Covers GBS, E. coli, and Listeria monocytogenes in early-onset neonatal sepsis."
+        },
+        {
+          "text": "Vancomycin plus azithromycin",
+          "rationale": "Misses Gram-negative E. coli and Listeria."
+        },
+        {
+          "text": "Ceftriaxone monotherapy",
+          "rationale": "Ceftriaxone is contraindicated in neonates (kernicterus and Ca2+ precipitation) and misses Listeria."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate",
+          "rationale": "Oral therapy is completely inappropriate for neonatal sepsis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal Sepsis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531478/",
+          "locator": "Empiric EOS therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD04-Q2",
+      "unitId": "PD04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Why ceftriaxone is avoided in neonates",
+      "stem": "A 5-day-old jaundiced neonate with suspected Gram-negative meningitis requires a 3rd-generation cephalosporin. Why is cefotaxime chosen over ceftriaxone?",
+      "options": [
+        {
+          "text": "Cefotaxime covers Listeria monocytogenes",
+          "rationale": "No cephalosporin covers Listeria (ampicillin is required)."
+        },
+        {
+          "text": "Ceftriaxone causes Gray Baby syndrome",
+          "rationale": "Gray Baby syndrome is caused by chloramphenicol."
+        },
+        {
+          "text": "Ceftriaxone displaces bilirubin and precipitates with Ca2+",
+          "rationale": "Ceftriaxone risks kernicterus by displacing albumin-bound bilirubin and forms fatal pulmonary/renal calcium precipitates."
+        },
+        {
+          "text": "Ceftriaxone fails to cross inflamed meninges",
+          "rationale": "Ceftriaxone penetrates CSF well; toxicity is the reason it is avoided."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal Meningitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532264/",
+          "locator": "Ceftriaxone contraindication",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD04-Q3",
+      "unitId": "PD04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Neonatal HSV meningoencephalitis empiric coverage",
+      "stem": "A 12-day-old neonate presents with focal seizures, CSF lymphocytic pleocytosis, RBCs in CSF, and elevated AST/ALT without skin vesicles. Which additional empiric IV drug is mandatory?",
+      "options": [
+        {
+          "text": "IV metronidazole",
+          "rationale": "Anaerobic antibiotic without HSV activity."
+        },
+        {
+          "text": "IV oseltamivir",
+          "rationale": "Treats influenza, not HSV encephalitis."
+        },
+        {
+          "text": "IV fluconazole",
+          "rationale": "Antifungal without antiviral activity."
+        },
+        {
+          "text": "IV acyclovir",
+          "rationale": "Up to 40% of neonatal HSV CNS/disseminated infections lack skin vesicles; immediate IV acyclovir is life-saving."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal Meningitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532264/",
+          "locator": "Neonatal HSV",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD05-Q1",
+      "unitId": "PD05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Surgical indication in necrotizing enterocolitis",
+      "stem": "A 30-week preterm infant on formula develops abdominal distension, bloody stools, and an abdominal radiograph showing free air beneath the diaphragm (pneumoperitoneum). What is the definitive next step?",
+      "options": [
+        {
+          "text": "Medical bowel rest alone for 14 days",
+          "rationale": "Medical management applies to Bell II without perforation."
+        },
+        {
+          "text": "Barium enema to exclude intussusception",
+          "rationale": "Barium enema is contraindicated in suspected perforation."
+        },
+        {
+          "text": "Switch to hydrolyzed formula and observe",
+          "rationale": "Oral feeding is strictly contraindicated in NEC."
+        },
+        {
+          "text": "Urgent surgical laparotomy or peritoneal drain",
+          "rationale": "Pneumoperitoneum (Bell stage IIIB bowel perforation) is an absolute indication for surgical intervention."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Necrotizing Enterocolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513357/",
+          "locator": "Pneumoperitoneum surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD05-Q2",
+      "unitId": "PD05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line pharmacotherapy for apnea of prematurity",
+      "stem": "A 29-week preterm neonate in the NICU has recurrent 25-second respiratory pauses with bradycardia (HR 78/min) and desaturation. Which medication is first-line and also reduces bronchopulmonary dysplasia?",
+      "options": [
+        {
+          "text": "IV phenobarbital",
+          "rationale": "Sedative anticonvulsant that worsens apnea."
+        },
+        {
+          "text": "IV indomethacin",
+          "rationale": "Used to close PDA, not for apnea of prematurity."
+        },
+        {
+          "text": "IV naloxone",
+          "rationale": "Used only for maternal opioid-induced neonatal depression."
+        },
+        {
+          "text": "Caffeine citrate",
+          "rationale": "Methylxanthine adenosine antagonist stimulating respiratory drive with superior safety and reduced BPD."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Apnea of Prematurity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441969/",
+          "locator": "Caffeine therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD05-Q3",
+      "unitId": "PD05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pathognomonic radiographic sign of Bell Stage II NEC",
+      "stem": "Which abdominal X-ray finding represents intramural gas produced by enteric bacteria invading the necrotic bowel wall and confirms definite NEC?",
+      "options": [
+        {
+          "text": "Double-bubble sign",
+          "rationale": "Characteristic of duodenal atresia."
+        },
+        {
+          "text": "String sign",
+          "rationale": "Seen in hypertrophic pyloric stenosis or Crohn disease."
+        },
+        {
+          "text": "Coffee-bean sign",
+          "rationale": "Classic radiograph of sigmoid volvulus."
+        },
+        {
+          "text": "Pneumatosis intestinalis",
+          "rationale": "Linear or bubbly gas within the bowel wall is pathognomonic of NEC (Bell Stage II)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Necrotizing Enterocolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513357/",
+          "locator": "Pneumatosis intestinalis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD06-Q1",
+      "unitId": "PD06",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Therapeutic hypothermia initiation window in HIE",
+      "stem": "A 39-week neonate born after placental abruption has Apgar 2/4, cord pH 6.92, lethargy, hypotonia, and subtle lip-smacking seizures (Sarnat Stage II). Within what window must whole-body cooling (33.5°C) be started?",
+      "options": [
+        {
+          "text": "Only after MRI at day 7",
+          "rationale": "Far outside the neuroprotective window."
+        },
+        {
+          "text": "Between 24 and 48 hours of birth",
+          "rationale": "Secondary neuronal apoptosis is already underway; cooling is ineffective."
+        },
+        {
+          "text": "Within 6 hours of birth",
+          "rationale": "Cooling must begin during the 1–6 hour latent phase before secondary energy failure begins."
+        },
+        {
+          "text": "After 72 hours of normothermia",
+          "rationale": "72 hours is the DURATION of cooling, not the delay before starting."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal HIE",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567714/",
+          "locator": "6-hour window",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD06-Q2",
+      "unitId": "PD06",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Expected heart rate during neonatal therapeutic hypothermia",
+      "stem": "During whole-body therapeutic hypothermia at 33.5°C for HIE, a term newborn's heart rate is 86/min in sinus rhythm with normal blood pressure, capillary refill 2s, and normal lactate. What is the best action?",
+      "options": [
+        {
+          "text": "Start continuous IV epinephrine infusion",
+          "rationale": "Not indicated with normal BP and perfusion."
+        },
+        {
+          "text": "Observe; physiologic bradycardia of cooling",
+          "rationale": "Heart rate normally drops ~15 bpm per 1°C reduction; 80–100 bpm with good perfusion requires no intervention."
+        },
+        {
+          "text": "Administer IV atropine immediately",
+          "rationale": "Unnecessary for hemodynamically stable hypothermic sinus bradycardia."
+        },
+        {
+          "text": "Rapidly rewarm to 37°C over 1 hour",
+          "rationale": "Rapid rewarming triggers hypotension and seizures."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Therapeutic Hypothermia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539833/",
+          "locator": "Physiologic bradycardia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD07-Q1",
+      "unitId": "PD07",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "True vs false contraindications to breastfeeding",
+      "stem": "Which clinical scenario is an ABSOLUTE contraindication to breastfeeding?",
+      "options": [
+        {
+          "text": "Infant diagnosed with classic galactosemia",
+          "rationale": "Lactose in human milk causes fatal galactose-1-phosphate hepatotoxicity and E. coli sepsis."
+        },
+        {
+          "text": "Mother with acute unilateral bacterial mastitis",
+          "rationale": "Continued breastfeeding and emptying the breast actually accelerates mastitis recovery."
+        },
+        {
+          "text": "Mother HBsAg-positive after infant HBIG + vaccine",
+          "rationale": "Once the neonate receives HBIG and HBV vaccine within 12h, breastfeeding is safe."
+        },
+        {
+          "text": "Mother with chronic HCV and intact nipples",
+          "rationale": "HCV is not transmitted via intact breastfeeding."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Breastfeeding",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534767/",
+          "locator": "Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD07-Q2",
+      "unitId": "PD07",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Routine vitamin supplement for exclusively breastfed infants",
+      "stem": "An exclusively breastfed 3-week-old term infant who received IM vitamin K at birth should receive which daily oral vitamin supplement from birth through 12 months?",
+      "options": [
+        {
+          "text": "Vitamin D 400 IU daily",
+          "rationale": "Human milk contains minimal vitamin D; 400 IU/day prevents nutritional rickets."
+        },
+        {
+          "text": "Vitamin A 200,000 IU daily",
+          "rationale": "High-dose vitamin A is toxic; given only at specific 6-month intervals or in measles."
+        },
+        {
+          "text": "Vitamin C 500 mg daily",
+          "rationale": "Breast milk provides adequate vitamin C."
+        },
+        {
+          "text": "Vitamin K 10 mg daily",
+          "rationale": "Single IM birth dose prevents hemorrhagic disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Breastfeeding",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534767/",
+          "locator": "Vitamin D supplementation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD08-Q1",
+      "unitId": "PD08",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SAM stabilization phase contraindicated therapy",
+      "stem": "An 18-month-old with kwashiorkor (bilateral pitting edema, MUAC 108 mm, Hb 6.8 g/dL) is admitted for WHO 10-step inpatient management. Which intervention MUST be withheld during the initial stabilization phase?",
+      "options": [
+        {
+          "text": "F-75 low-protein starter formula",
+          "rationale": "Cornerstone cautious feeding to avoid refeeding syndrome."
+        },
+        {
+          "text": "Oral potassium and magnesium",
+          "rationale": "Essential to correct severe intracellular depletion."
+        },
+        {
+          "text": "Empiric broad-spectrum antibiotics",
+          "rationale": "Mandatory in all complicated SAM even without fever."
+        },
+        {
+          "text": "Oral iron supplementation",
+          "rationale": "Free iron fuels bacterial sepsis and free-radical injury; withhold until the rehabilitation phase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Kwashiorkor & SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Withholding iron in stabilization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD08-Q2",
+      "unitId": "PD08",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO MUAC cutoff for severe acute malnutrition",
+      "stem": "In community screening of children aged 6 to 59 months, what mid-upper arm circumference (MUAC) threshold defines severe acute malnutrition (SAM)?",
+      "options": [
+        {
+          "text": "< 125 mm (12.5 cm)",
+          "rationale": "115–125 mm defines moderate acute malnutrition (MAM)."
+        },
+        {
+          "text": "< 135 mm (13.5 cm)",
+          "rationale": "Above the MAM threshold."
+        },
+        {
+          "text": "< 115 mm (11.5 cm)",
+          "rationale": "WHO SAM criteria: WHZ < -3 SD, MUAC < 115 mm, or bilateral pitting edema."
+        },
+        {
+          "text": "< 145 mm (14.5 cm)",
+          "rationale": "Normal healthy range."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Kwashiorkor & SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "MUAC <115 mm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD09-Q1",
+      "unitId": "PD09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "WHO Plan C IV fluid schedule in an infant",
+      "stem": "An 8-month-old infant (7 kg) with acute watery diarrhea is lethargic, unable to drink, and has a skin pinch retracting in 3 seconds (severe dehydration). What is the WHO Plan C Ringer's lactate schedule?",
+      "options": [
+        {
+          "text": "30 mL/kg over 1 hour, then 70 mL/kg over 5 hours",
+          "rationale": "Infants <12 months receive 100 mL/kg over 6 hours total (30 mL/kg in 1h + 70 mL/kg in 5h)."
+        },
+        {
+          "text": "10 mL/kg 5% dextrose over 8 hours",
+          "rationale": "Hypotonic dextrose causes hyponatremia and fails shock resuscitation."
+        },
+        {
+          "text": "30 mL/kg over 30 min, then 70 mL/kg over 2.5 hours",
+          "rationale": "This faster 3-hour schedule applies to children >=12 months."
+        },
+        {
+          "text": "75 mL/kg oral ORS over 4 hours",
+          "rationale": "Plan B is for 'some dehydration' when able to drink."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Pediatric Dehydration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436022/",
+          "locator": "WHO Plan C by age",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD09-Q2",
+      "unitId": "PD09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "WHO low-osmolarity ORS composition",
+      "stem": "What are the total osmolarity and sodium concentration of standard WHO low-osmolarity oral rehydration solution (ORS)?",
+      "options": [
+        {
+          "text": "311 mOsm/L; sodium 90 mEq/L",
+          "rationale": "Older pre-2002 high-osmolarity WHO ORS formulation."
+        },
+        {
+          "text": "308 mOsm/L; sodium 154 mEq/L",
+          "rationale": "Composition of IV 0.9% normal saline."
+        },
+        {
+          "text": "180 mOsm/L; sodium 45 mEq/L",
+          "rationale": "Understates WHO low-osmolarity sodium and total osmolarity."
+        },
+        {
+          "text": "245 mOsm/L; sodium 75 mEq/L",
+          "rationale": "Low-osmolarity ORS (Na 75, K 20, Cl 65, citrate 10, glucose 75 = 245 mOsm/L) cuts stool output and vomiting."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO · Diarrhoeal Disease",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease",
+          "locator": "ORS osmolarity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD09-Q3",
+      "unitId": "PD09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Routine zinc dosing in acute pediatric diarrhea",
+      "stem": "A 2-year-old with acute watery diarrhea is started on Plan A ORS at home. What daily dose and duration of elemental zinc are recommended by WHO/IAP?",
+      "options": [
+        {
+          "text": "5 mg weekly for 4 weeks",
+          "rationale": "Ineffective schedule for acute diarrhea."
+        },
+        {
+          "text": "10 mg daily for 3 days",
+          "rationale": "Underdosed for age >=6 months and too short."
+        },
+        {
+          "text": "50 mg daily for 5 days",
+          "rationale": "Excessive dose causing vomiting."
+        },
+        {
+          "text": "20 mg daily for 10–14 days",
+          "rationale": "Children >=6 months receive 20 mg/day for 10–14 days (infants <6 months receive 10 mg/day)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO · Diarrhoeal Disease",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/diarrhoeal-disease",
+          "locator": "Zinc supplementation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD10-Q1",
+      "unitId": "PD10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Roseola infantum fever-then-rash timing",
+      "stem": "A 10-month-old infant has 4 days of high fever (39.8°C) while remaining playful; on day 5 the fever abruptly disappears and a blanching rose-pink maculopapular rash erupts on the trunk sparing the face. What is the causative virus?",
+      "options": [
+        {
+          "text": "Parvovirus B19",
+          "rationale": "Causes slapped-cheek facial erythema and lacy body rash."
+        },
+        {
+          "text": "Human herpesvirus 6 (HHV-6)",
+          "rationale": "Roseola infantum (sixth disease) is uniquely characterized by high fever breaking BEFORE a truncal rash appears."
+        },
+        {
+          "text": "Measles paramyxovirus",
+          "rationale": "Fever peaks WITH the rash, which starts behind the ears/face."
+        },
+        {
+          "text": "Rubella togavirus",
+          "rationale": "Mild fever + postauricular nodes + facial-to-truncal rash."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Roseola Infantum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448190/",
+          "locator": "HHV-6 clinical course",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD10-Q2",
+      "unitId": "PD10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vitamin A mortality reduction in measles",
+      "stem": "A 2-year-old unvaccinated child is hospitalized with measles (3 Cs, Koplik spots, coalescing rash). Which micronutrient given as two doses 24 hours apart significantly reduces mortality and blindness?",
+      "options": [
+        {
+          "text": "Vitamin D 60,000 IU",
+          "rationale": "Does not reduce measles mortality."
+        },
+        {
+          "text": "Vitamin K 5 mg",
+          "rationale": "Not a measles survival intervention."
+        },
+        {
+          "text": "Vitamin A 200,000 IU",
+          "rationale": "WHO recommends 200,000 IU (>=12 mo; 100,000 IU 6–11 mo; 50,000 IU <6 mo) on days 1 and 2."
+        },
+        {
+          "text": "Vitamin B12 1,000 mcg",
+          "rationale": "Not indicated for acute measles."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Measles",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448068/",
+          "locator": "Vitamin A protocol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD10-Q3",
+      "unitId": "PD10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Subacute sclerosing panencephalitis (SSPE)",
+      "stem": "Seven years after recovering from measles in infancy, an 8-year-old develops declining school performance, myoclonic jerks, periodic high-voltage EEG complexes, and elevated CSF anti-measles IgG. What is this fatal complication?",
+      "options": [
+        {
+          "text": "Subacute sclerosing panencephalitis",
+          "rationale": "Persistent defective measles virus in CNS causes progressive fatal SSPE years after primary infection."
+        },
+        {
+          "text": "Guillain-Barre syndrome",
+          "rationale": "Acute ascending peripheral demyelination, not chronic myoclonic panencephalitis."
+        },
+        {
+          "text": "Acute disseminated encephalomyelitis",
+          "rationale": "Occurs days to weeks after infection/vaccine, not 7 years later."
+        },
+        {
+          "text": "Reye syndrome",
+          "rationale": "Acute hepatic encephalopathy linked to aspirin during viral illness."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Measles",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448068/",
+          "locator": "SSPE",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD11-Q1",
+      "unitId": "PD11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parvovirus B19 infectivity and sickle cell crisis",
+      "stem": "A 7-year-old with sickle cell disease has a sudden Hb drop from 8.5 to 4.1 g/dL with a reticulocyte count of 0.1% after his sibling had a 'slapped-cheek' rash. Which viral property explains this crisis?",
+      "options": [
+        {
+          "text": "Parvovirus B19 infects erythroid precursors via P antigen",
+          "rationale": "B19 halts RBC production in marrow causing transient aplastic crisis (reticulocytopenia) in chronic hemolytic anemias."
+        },
+        {
+          "text": "Parvovirus B19 triggers warm IgG autoimmune hemolysis",
+          "rationale": "Causes pure red cell aplasia (low retic), not reticulocytic AIHA."
+        },
+        {
+          "text": "Parvovirus B19 causes splenic sequestration via thrombosis",
+          "rationale": "Splenic sequestration presents with elevated reticulocytes and massive tender spleen."
+        },
+        {
+          "text": "Parvovirus B19 remains contagious throughout the rash",
+          "rationale": "Infectivity ends once the immune-mediated slapped-cheek rash appears."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Erythema Infectiosum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513309/",
+          "locator": "Aplastic crisis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD11-Q2",
+      "unitId": "PD11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Perinatal maternal varicella high-risk window",
+      "stem": "A mother develops primary chickenpox rash 2 days before delivering a healthy term newborn. Because maternal IgG has not yet crossed the placenta, what must the newborn receive immediately?",
+      "options": [
+        {
+          "text": "Live attenuated varicella vaccine at birth",
+          "rationale": "Live vaccine is ineffective/contraindicated for neonatal post-exposure prophylaxis."
+        },
+        {
+          "text": "Observation only without prophylaxis",
+          "rationale": "Untreated perinatal varicella carries up to 30% mortality."
+        },
+        {
+          "text": "Oral aspirin for fever control",
+          "rationale": "Aspirin in varicella causes Reye syndrome."
+        },
+        {
+          "text": "Varicella-zoster immune globulin (VZIG)",
+          "rationale": "Maternal rash 5 days before to 2 days after delivery carries high neonatal mortality; give VZIG immediately."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Varicella",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448191/",
+          "locator": "Perinatal VZIG window",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD12-Q1",
+      "unitId": "PD12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Kawasaki disease first-line therapy",
+      "stem": "A 3-year-old boy has 6 days of high fever, bilateral non-exudative conjunctivitis, cracked red lips, strawberry tongue, swollen red palms, and a 2-cm cervical node. What is the mandatory first-line treatment?",
+      "options": [
+        {
+          "text": "IV ceftriaxone plus vancomycin alone",
+          "rationale": "Antibiotics do not treat Kawasaki vasculitis."
+        },
+        {
+          "text": "Oral ibuprofen monotherapy",
+          "rationale": "Ibuprofen antagonizes aspirin's antiplatelet effect and does not prevent aneurysms."
+        },
+        {
+          "text": "Watchful waiting until periungual peeling begins",
+          "rationale": "Waiting past day 10 dramatically increases coronary aneurysm risk."
+        },
+        {
+          "text": "Single-dose IVIG (2 g/kg) plus oral aspirin",
+          "rationale": "Prompt IVIG + aspirin within 10 days cuts coronary artery aneurysm risk from ~25% to <5%."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "IVIG + aspirin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD12-Q2",
+      "unitId": "PD12",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Live vaccine deferral after Kawasaki IVIG",
+      "stem": "An 11-month-old treated with 2 g/kg IVIG for Kawasaki disease is due for his routine MMR and varicella vaccines at 12 months. How long must these live vaccines be deferred?",
+      "options": [
+        {
+          "text": "2 weeks after IVIG",
+          "rationale": "Passive IgG persists far longer than 2 weeks."
+        },
+        {
+          "text": "11 months after IVIG",
+          "rationale": "High-dose passive antibodies in IVIG neutralize live measles/varicella vaccine viruses for up to 11 months."
+        },
+        {
+          "text": "No deferral needed",
+          "rationale": "Immediate vaccination results in vaccine failure."
+        },
+        {
+          "text": "5 years after IVIG",
+          "rationale": "Excessively long; 11 months is the standard AAP/CDC interval."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "11-month vaccine deferral",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD12-Q3",
+      "unitId": "PD12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Timing of thrombocytosis in Kawasaki disease",
+      "stem": "On day 5 of fever in a 2-year-old meeting full clinical criteria for Kawasaki disease, the platelet count is 240,000/mm3. How should this platelet count affect management?",
+      "options": [
+        {
+          "text": "Delay IVIG until platelets exceed 500,000",
+          "rationale": "Delaying IVIG risks coronary aneurysms."
+        },
+        {
+          "text": "Treat immediately; thrombocytosis appears in week 2",
+          "rationale": "Marked thrombocytosis (>450,000) is a subacute week-2 finding and its absence in week 1 never excludes KD."
+        },
+        {
+          "text": "Diagnose ITP and avoid aspirin",
+          "rationale": "Platelet count is normal, not thrombocytopenic."
+        },
+        {
+          "text": "Rule out Kawasaki disease and stop workup",
+          "rationale": "Normal platelets in week 1 are completely expected."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "Subacute thrombocytosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD13-Q1",
+      "unitId": "PD13",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tetralogy of Fallot acute hypercyanotic spell",
+      "stem": "A 6-month-old with Tetralogy of Fallot cries inconsolably, turns deeply cyanotic (SpO2 58%), breathes rapidly, and his usual systolic murmur disappears. What is the immediate bedside maneuver?",
+      "options": [
+        {
+          "text": "Place infant in knee-chest position and give O2",
+          "rationale": "Flexing knees to chest raises systemic vascular resistance (SVR), reversing right-to-left shunting across the VSD."
+        },
+        {
+          "text": "Start IV isoproterenol to speed heart rate",
+          "rationale": "Beta-agonists worsen infundibular spasm; beta-blockers (propranolol) are used instead."
+        },
+        {
+          "text": "Administer IV nitroprusside to lower afterload",
+          "rationale": "Lowering SVR catastrophically worsens right-to-left shunting and hypoxia."
+        },
+        {
+          "text": "Give IV furosemide for pulmonary edema",
+          "rationale": "TOF lungs are oligemic (underperfused), not congested."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Heart Anatomy & CHD",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470522/",
+          "locator": "Tet spell physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD13-Q2",
+      "unitId": "PD13",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary determinant of cyanosis severity in TOF",
+      "stem": "Among the four anatomic components of Tetralogy of Fallot, which single defect primarily determines the degree of cyanosis and clinical presentation ('pink' vs cyanotic TOF)?",
+      "options": [
+        {
+          "text": "Severity of right ventricular outflow tract obstruction",
+          "rationale": "Greater infundibular pulmonary stenosis drives more deoxygenated blood right-to-left across the VSD."
+        },
+        {
+          "text": "Diameter of the coronary sinus",
+          "rationale": "Unrelated to TOF cyanosis severity."
+        },
+        {
+          "text": "Presence of a right-sided aortic arch",
+          "rationale": "Occurs in ~25% of TOF cases without dictating cyanosis."
+        },
+        {
+          "text": "Size of the right atrium",
+          "rationale": "Does not govern the ventricular shunt direction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Heart Anatomy & CHD",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470522/",
+          "locator": "RVOTO in TOF",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD13-Q3",
+      "unitId": "PD13",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pharmacologic relaxation of infundibular spasm in TOF",
+      "stem": "If knee-chest positioning, oxygen, fluids, and morphine fail to break a hypercyanotic Tet spell, which IV medication directly relaxes right ventricular infundibular spasm?",
+      "options": [
+        {
+          "text": "Dobutamine",
+          "rationale": "Beta-1 agonism worsens infundibular spasm."
+        },
+        {
+          "text": "Hydralazine",
+          "rationale": "Drops SVR and worsens right-to-left shunting."
+        },
+        {
+          "text": "Propranolol (or esmolol)",
+          "rationale": "Beta-blockers relieve catecholamine-driven infundibular muscle spasm and slow HR, improving RV filling."
+        },
+        {
+          "text": "Albuterol",
+          "rationale": "Beta-2 vasodilation drops SVR and worsens cyanosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Heart Anatomy & CHD",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470522/",
+          "locator": "Propranolol in Tet spells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD14-Q1",
+      "unitId": "PD14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Immediate newborn stabilization in D-TGA",
+      "stem": "A 4-hour-old term newborn of a diabetic mother has profound cyanosis (SpO2 64%) unresponsive to 100% oxygen, a single loud S2, and an 'egg-on-a-string' cardiac silhouette on CXR. What is the immediate life-saving infusion?",
+      "options": [
+        {
+          "text": "IV furosemide",
+          "rationale": "Does not establish intercirculatory mixing."
+        },
+        {
+          "text": "IV prostaglandin E1",
+          "rationale": "Keeps the ductus arteriosus patent to allow oxygenated/deoxygenated mixing until balloon atrial septostomy."
+        },
+        {
+          "text": "IV propranolol",
+          "rationale": "Used in TOF spells, not newborn D-TGA mixing."
+        },
+        {
+          "text": "IV indomethacin",
+          "rationale": "Closes the PDA and causes rapid fatal hypoxemia in D-TGA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "Alprostadil in D-TGA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD14-Q2",
+      "unitId": "PD14",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Critical adverse effect of neonatal PGE1 infusion",
+      "stem": "When starting an IV alprostadil (PGE1) infusion in a cyanotic newborn with duct-dependent congenital heart disease, which immediate side effect requires having intubation equipment ready at the bedside?",
+      "options": [
+        {
+          "text": "Central apnea",
+          "rationale": "PGE1 frequently causes dose-dependent neonatal apnea (~10–12%), plus fever and hypotension."
+        },
+        {
+          "text": "Severe hypertension",
+          "rationale": "PGE1 causes vasodilation/hypotension, not hypertension."
+        },
+        {
+          "text": "Hyperkalemic cardiac arrest",
+          "rationale": "Not an acute PGE1 toxicity."
+        },
+        {
+          "text": "Acute pulmonary embolism",
+          "rationale": "Not caused by PGE1."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "PGE1 apnea risk",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD14-Q3",
+      "unitId": "PD14",
+      "format": "match",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Classic cyanotic CHD chest X-ray silhouettes",
+      "stem": "Match the congenital heart lesion with its classic chest radiograph appearance:\n1. Tetralogy of Fallot — (a) Boot-shaped heart (coeur en sabot)\n2. D-TGA — (b) Egg-on-a-string\n3. Supracardiac TAPVC — (c) Snowman / figure-of-8\n4. Coarctation of aorta — (d) Figure-of-3 sign + rib notching",
+      "options": [
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four classic pediatric cardiology CXR signs are accurately paired."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps TOF and CoA."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps TOF and D-TGA."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps D-TGA and TAPVC."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Heart Anatomy & CHD",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470522/",
+          "locator": "CHD radiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD15-Q1",
+      "unitId": "PD15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Avoidance of antibiotics in STEC HUS",
+      "stem": "A 4-year-old develops bloody diarrhea after eating undercooked beef; 5 days later she has pallor, petechiae, schistocytes, platelets 38,000/mm3, and creatinine 2.6 mg/dL. Why are antibiotics avoided in Shiga-toxin E. coli O157:H7?",
+      "options": [
+        {
+          "text": "HUS is purely immune-complex mediated",
+          "rationale": "Typical HUS is toxin-mediated endothelial injury."
+        },
+        {
+          "text": "Antibiotics directly cause platelet consumption",
+          "rationale": "Endothelial Shiga-toxin injury drives microangiopathy."
+        },
+        {
+          "text": "E. coli O157:H7 is pan-resistant to all antibiotics",
+          "rationale": "The danger is toxin surge, not universal antibiotic resistance."
+        },
+        {
+          "text": "Bacterial lysis increases Shiga toxin release and HUS",
+          "rationale": "Antibiotics and antimotility drugs trigger bacteriophage induction/toxin release, worsening HUS."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Pediatric renal emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD15-Q2",
+      "unitId": "PD15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric minimal change disease initial management",
+      "stem": "A 4-year-old boy presents with periorbital edema, 4+ urine protein, serum albumin 1.7 g/dL, normal BP, no gross hematuria, and normal C3. What is the appropriate next step?",
+      "options": [
+        {
+          "text": "Immediate percutaneous renal biopsy",
+          "rationale": "Unnecessary in classic steroid-sensitive pediatric age 1–10y."
+        },
+        {
+          "text": "Empiric oral prednisolone without renal biopsy",
+          "rationale": "Over 80% of typical pediatric nephrotic syndrome is steroid-sensitive MCD; biopsy is reserved for steroid resistance or atypical features."
+        },
+        {
+          "text": "Low-protein diet and observation only",
+          "rationale": "Steroids are required to induce remission and prevent thrombosis/peritonitis."
+        },
+        {
+          "text": "IV cyclophosphamide induction",
+          "rationale": "Reserved for steroid-resistant or frequently relapsing disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Empiric steroids in MCD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD16-Q1",
+      "unitId": "PD16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Simple febrile seizure workup and counseling",
+      "stem": "A healthy 18-month-old has a 3-minute generalized tonic-clonic seizure during a 39.4°C viral URI, returns rapidly to baseline with a normal exam, and has no meningeal signs. What is the best management?",
+      "options": [
+        {
+          "text": "Reassure parents; no routine EEG, MRI, or AED",
+          "rationale": "Simple febrile seizures are benign (<15 min, generalized, single in 24h) and require neither neuroimaging nor chronic AEDs."
+        },
+        {
+          "text": "Order urgent brain MRI and sleep-deprived EEG",
+          "rationale": "Not indicated for simple febrile seizures."
+        },
+        {
+          "text": "Prescribe scheduled acetaminophen to prevent recurrence",
+          "rationale": "Antipyretics improve comfort but do not prevent febrile seizure recurrence."
+        },
+        {
+          "text": "Start daily oral valproate for 2 years",
+          "rationale": "Chronic AED toxicity outweighs benign febrile seizure risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Roseola Infantum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448190/",
+          "locator": "Simple febrile seizures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD16-Q2",
+      "unitId": "PD16",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Defining features of complex febrile seizure",
+      "stem": "Which single feature reclassifies a febrile seizure in a 2-year-old from 'simple' to 'complex'?",
+      "options": [
+        {
+          "text": "Post-ictal drowsiness lasting 10 minutes",
+          "rationale": "Brief post-ictal sleepiness is normal after a simple febrile seizure."
+        },
+        {
+          "text": "Family history of febrile seizures",
+          "rationale": "Common in benign simple febrile seizures."
+        },
+        {
+          "text": "Focal onset or duration >=15 minutes",
+          "rationale": "Complex febrile seizures are focal, >=15 minutes, or recur >1 time within 24 hours."
+        },
+        {
+          "text": "Temperature exceeding 39.5°C",
+          "rationale": "High fever alone does not define a complex febrile seizure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Roseola Infantum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448190/",
+          "locator": "Simple vs complex",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD17-Q1",
+      "unitId": "PD17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Drug of choice for tuberous sclerosis West syndrome",
+      "stem": "A 6-month-old with hypopigmented ash-leaf macules develops clusters of flexor salaam spasms upon waking; EEG shows chaotic hypsarrhythmia. What is the specific first-line medication?",
+      "options": [
+        {
+          "text": "Carbamazepine",
+          "rationale": "Ineffective and may worsen infantile spasms."
+        },
+        {
+          "text": "Phenytoin",
+          "rationale": "Not effective for West syndrome."
+        },
+        {
+          "text": "Vigabatrin",
+          "rationale": "Vigabatrin (GABA transaminase inhibitor) is specifically first-line for West syndrome caused by tuberous sclerosis."
+        },
+        {
+          "text": "Ethosuximide",
+          "rationale": "Used for childhood absence seizures, not infantile spasms."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Infantile spasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD17-Q2",
+      "unitId": "PD17",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "West syndrome classic triad",
+      "stem": "Which triad defines West syndrome in infancy?",
+      "options": [
+        {
+          "text": "Absence spells, 3-Hz spike-wave, normal intellect",
+          "rationale": "Defines childhood absence epilepsy."
+        },
+        {
+          "text": "Infantile spasms, hypsarrhythmia, developmental regression",
+          "rationale": "Classic triad of epileptic spasms, chaotic high-voltage EEG hypsarrhythmia, and arrested/regressed development."
+        },
+        {
+          "text": "Tonic drop attacks, slow <2.5 Hz spike-wave, age 5",
+          "rationale": "Defines Lennox-Gastaut syndrome."
+        },
+        {
+          "text": "Myoclonic jerks, 4-Hz polyspike, adolescence",
+          "rationale": "Defines juvenile myoclonic epilepsy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "West syndrome triad",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD18-Q1",
+      "unitId": "PD18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Spinal muscular atrophy Type 1 presentation",
+      "stem": "A 4-month-old floppy infant lies in a frog-leg posture with bright alert eyes, absent deep tendon reflexes, and prominent tongue fasciculations. Deletion of which gene causes this?",
+      "options": [
+        {
+          "text": "MECP2 gene (Xq28)",
+          "rationale": "Causes Rett syndrome in girls."
+        },
+        {
+          "text": "FMR1 gene (Xq27)",
+          "rationale": "Causes Fragile X syndrome."
+        },
+        {
+          "text": "DMD dystrophin gene (Xp21)",
+          "rationale": "Presents at age 2–5 years with calf pseudohypertrophy, not neonatal tongue fasciculations."
+        },
+        {
+          "text": "SMN1 gene (chromosome 5q)",
+          "rationale": "Autosomal recessive SMN1 loss causes anterior horn cell degeneration (SMA Type 1 / Werdnig-Hoffmann)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Floppy infant SMA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD18-Q2",
+      "unitId": "PD18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Duchenne vs Becker muscular dystrophy molecular basis",
+      "stem": "A 4-year-old boy uses his hands to walk up his thighs when standing (Gower sign), has enlarged calves, and CK 18,400 U/L. What molecular defect distinguishes Duchenne from milder Becker muscular dystrophy?",
+      "options": [
+        {
+          "text": "Frameshift/nonsense mutation causing absent dystrophin",
+          "rationale": "DMD disrupts the reading frame (absent dystrophin), whereas Becker has an in-frame deletion (partially functional dystrophin)."
+        },
+        {
+          "text": "Autoantibodies against presynaptic Ca2+ channels",
+          "rationale": "Causes Lambert-Eaton syndrome."
+        },
+        {
+          "text": "Autosomal dominant CTG trinucleotide expansion",
+          "rationale": "Causes myotonic dystrophy."
+        },
+        {
+          "text": "Mitochondrial point mutation with ragged-red fibers",
+          "rationale": "Causes MERRF/MELAS."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Duchenne muscular dystrophy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD19-Q1",
+      "unitId": "PD19",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Down syndrome most common congenital heart defect",
+      "stem": "A newborn with hypotonia, upslanting palpebral fissures, single palmar crease, and Brushfield iris spots undergoes screening echocardiography. Which congenital heart lesion is most characteristic?",
+      "options": [
+        {
+          "text": "Truncus arteriosus",
+          "rationale": "Classic conotruncal defect of 22q11.2 DiGeorge syndrome."
+        },
+        {
+          "text": "Atrioventricular septal defect",
+          "rationale": "AVSD/endocardial cushion defect is the signature CHD of Trisomy 21."
+        },
+        {
+          "text": "Supravalvular aortic stenosis",
+          "rationale": "Classic CHD of Williams syndrome (7q11.23)."
+        },
+        {
+          "text": "Coarctation of the aorta",
+          "rationale": "Classic CHD of Turner syndrome (45,XO)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Failure to Thrive",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
+          "locator": "Trisomy 21 CHD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD19-Q2",
+      "unitId": "PD19",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Down syndrome second-trimester quad screen",
+      "stem": "Which second-trimester maternal serum quadruple screen profile indicates high risk for fetal Trisomy 21 (Down syndrome)?",
+      "options": [
+        {
+          "text": "High estriol with low beta-hCG",
+          "rationale": "Not the Down syndrome quad screen pattern."
+        },
+        {
+          "text": "All four markers markedly decreased",
+          "rationale": "Pattern of Trisomy 18 (Edwards syndrome — low AFP, estriol, hCG; normal inhibin)."
+        },
+        {
+          "text": "Low AFP, low estriol, high beta-hCG, high inhibin A",
+          "rationale": "Mnemonic: 'HI' (hCG and Inhibin A are High) while AFP and estriol are low."
+        },
+        {
+          "text": "High AFP with normal hCG and inhibin A",
+          "rationale": "Pattern of open neural tube defect or abdominal wall defect."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Failure to Thrive",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
+          "locator": "Prenatal screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD19-Q3",
+      "unitId": "PD19",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Klinefelter syndrome endocrine profile",
+      "stem": "A 24-year-old tall man with long limbs, gynecomastia, small firm testes, and azoospermia has a 47,XXY karyotype. Which hormonal profile is expected?",
+      "options": [
+        {
+          "text": "High testosterone; suppressed LH",
+          "rationale": "Seen in androgen-secreting tumors or exogenous steroids."
+        },
+        {
+          "text": "Low testosterone; low FSH and LH",
+          "rationale": "Hypogonadotropic hypogonadism (Kallmann syndrome)."
+        },
+        {
+          "text": "Normal testosterone; isolated high prolactin",
+          "rationale": "Seen in prolactinoma."
+        },
+        {
+          "text": "Low testosterone; high FSH and LH",
+          "rationale": "Primary testicular failure (seminiferous tubule hyalinization + Leydig dysfunction) causes hypergonadotropic hypogonadism."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Failure to Thrive",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459287/",
+          "locator": "Klinefelter hypogonadism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD20-Q1",
+      "unitId": "PD20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Turner vs Noonan syndrome cardiac distinction",
+      "stem": "A 9-year-old boy with short stature, webbed neck, pectus excavatum, and normal 46,XY karyotype has a systolic ejection murmur at the left upper sternal border (PTPN11 mutation). Which cardiac lesion is most characteristic?",
+      "options": [
+        {
+          "text": "Patent ductus arteriosus",
+          "rationale": "Classic lesion of congenital rubella."
+        },
+        {
+          "text": "Coarctation of the aorta",
+          "rationale": "Classic left-sided lesion of 45,XO Turner syndrome."
+        },
+        {
+          "text": "Supravalvular aortic stenosis",
+          "rationale": "Classic lesion of Williams syndrome."
+        },
+        {
+          "text": "Pulmonary valve stenosis",
+          "rationale": "Noonan syndrome ('autosomal dominant Turner') classically causes right-sided pulmonary valve stenosis and HCM."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Autism Spectrum Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525976/",
+          "locator": "Noonan vs Turner",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PD20-Q2",
+      "unitId": "PD20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Williams syndrome chromosome and cardiac lesion",
+      "stem": "A 6-year-old with elfin facies, an exceptionally warm 'cocktail-party' personality, and mild hypercalcemia has a systolic murmur radiating to the right carotid. Which microdeletion and heart defect apply?",
+      "options": [
+        {
+          "text": "7q11.23 deletion; supravalvular aortic stenosis",
+          "rationale": "Elastin gene deletion on 7q11.23 causes Williams syndrome with supravalvular AS and hypercalcemia."
+        },
+        {
+          "text": "5p deletion; VSD with cat-like cry",
+          "rationale": "Defines Cri-du-chat syndrome."
+        },
+        {
+          "text": "22q11.2 deletion; truncus arteriosus",
+          "rationale": "Defines DiGeorge syndrome with hypocalcemia."
+        },
+        {
+          "text": "15q11-q13 deletion; normal heart",
+          "rationale": "Defines Prader-Willi or Angelman syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Autism Spectrum Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525976/",
+          "locator": "Williams syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

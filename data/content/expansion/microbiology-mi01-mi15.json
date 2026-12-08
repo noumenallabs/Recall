@@ -1,0 +1,1428 @@
+{
+  "module": "microbiology-id",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "MI01-N",
+      "unitId": "MI01",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Sterilization, Disinfection & India BMW Rules 2016",
+      "note": "Spaulding classification: Critical items (sterile tissue/vascular -> steam autoclave 121°C 15 min 15 psi; Geobacillus stearothermophilus spore indicator), Semi-critical (mucous membranes/endoscopes -> high-level disinfection with 2% glutaraldehyde or OPA), Non-critical (intact skin -> alcohol/hypochlorite). Dry heat hot-air oven (160°C 2h) uses Bacillus atrophaeus (subtilis) spores; ethylene oxide sterilizes heat-sensitive plastics. India Biomedical Waste (BMW) Rules 2016: Yellow = human anatomical waste, soiled dressings, expired/cytotoxic drugs, lab cultures (incineration/deep burial); Red = contaminated recyclable plastics (IV tubes, catheters, syringes without needles -> autoclave/shred); White (translucent puncture-proof) = metal sharps (needles, scalpels); Blue (cardboard box) = broken/unbroken glassware and metallic body implants.",
+      "reviewTrap": "Trap: Under India BMW Rules 2016, plastic IV tubing and syringes WITHOUT needles go in RED, metal needles/scalpels go in WHITE, and glass vials/metallic implants go in BLUE.",
+      "anchors": [
+        {
+          "label": "CDC · Disinfection & Sterilization Guideline",
+          "url": "https://www.cdc.gov/infection-control/hcp/disinfection-and-sterilization/index.html",
+          "locator": "Spaulding classification and biological indicators",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "AIIMS · BMW Management Rules 2016",
+          "url": "https://www.aiims.edu/images/pdf/Departments_Centers/BiomedicalWaste/salient%20features.pdf",
+          "locator": "Four-color waste segregation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI02-N",
+      "unitId": "MI02",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Gram-Positive Cocci: Staph (MRSA/VRSA) & Streptococci",
+      "note": "Catalase+ Staphylococci: S. aureus (coagulase+, golden beta-hemolytic, Protein A binds Fc of IgG, TSST-1 superantigen, MRSA carries mecA encoding altered PBP2a — treat with vancomycin, daptomycin [inactivated by lung surfactant, NEVER use for pneumonia!], or linezolid); S. epidermidis (novobiocin-sensitive, prosthetic biofilm); S. saprophyticus (novobiocin-resistant, young women UTI). Catalase- Streptococci: S. pyogenes (Group A, bacitracin-sensitive, PYR+, M-protein -> rheumatic fever/PSGN); S. agalactiae (Group B, CAMP+, hippurate+, neonatal meningitis); S. pneumoniae (alpha-hemolytic, optochin-sensitive, bile-soluble, Quellung+); Viridans strep (optochin-resistant, subacute IE); Enterococcus (PYR+, grows in 6.5% NaCl, VRE uses VanA D-Ala-D-Lac).",
+      "reviewTrap": "Trap: Daptomycin is inactivated by pulmonary surfactant and MUST NOT be used for MRSA pneumonia (use vancomycin or linezolid).",
+      "anchors": [
+        {
+          "label": "StatPearls · Staphylococcus aureus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441868/",
+          "locator": "mecA PBP2a and MRSA therapy",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Streptococcus pneumoniae",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470537/",
+          "locator": "Optochin and bile solubility",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI03-N",
+      "unitId": "MI03",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Gram-Positive Rods: Bacillus, Clostridium, Corynebacterium & Listeria",
+      "note": "Bacillus anthracis (sole polypeptide poly-D-glutamate capsule, painless black eschar, mediastinal widening, Medusa-head colonies); B. cereus (preformed emetic toxin in reheated fried rice <6h). Clostridium tetani (tetanospasmin cleaves synaptobrevin in Renshaw cells -> spastic lockjaw/risus sardonicus); C. perfringens (alpha-toxin lecithinase -> double zone of hemolysis, Nagler reaction, gas gangrene); Clostridioides difficile (Toxins A/B -> pseudomembranous colitis -> oral fidaxomicin or oral vancomycin). Corynebacterium diphtheriae (ADP-ribosylates EF-2, grey pseudomembrane, Elek test, Albert stain metachromatic granules). Listeria monocytogenes (tumbling motility, cold enrichment, actin rockets, neonatal/elderly meningitis -> ampicillin).",
+      "reviewTrap": "Trap: Oral vancomycin (not IV vancomycin) or fidaxomicin treats C. difficile colitis, because IV vancomycin does not achieve therapeutic colonic luminal levels.",
+      "anchors": [
+        {
+          "label": "StatPearls · Clostridioides difficile",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "Fidaxomicin and oral vancomycin",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Diphtheria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560911/",
+          "locator": "EF-2 inhibition and Elek test",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI04-N",
+      "unitId": "MI04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Enterobacteriaceae, Salmonella, Shigella & Vibrio cholerae",
+      "note": "Lactose-fermenting (pink on MacConkey): E. coli (ETEC heat-labile/stable toxins; EHEC O157:H7 sorbitol-MacConkey colorless, Shiga-like toxin -> HUS, avoid antibiotics), Klebsiella (currant-jelly sputum, mucoid capsule). Non-lactose fermenters: Salmonella Typhi (motile, H2S+, Vi capsule, Widal/blood culture week 1 -> ceftriaxone/azithromycin, gallbladder carrier); Shigella (non-motile, H2S-, very low infectious dose ~10-100 organisms, bloody dysentery). Vibrio cholerae (comma-shaped, darting motility, oxidase+, TCBS yellow colonies, cholera toxin permanently activates Gs -> cAMP -> rice-water stools -> aggressive ORS/IV Ringer's lactate + doxycycline).",
+      "reviewTrap": "Trap: Blood culture is the diagnostic gold standard in Week 1 of enteric fever (Salmonella Typhi); Widal antibodies rise only in Week 2 and have limited specificity.",
+      "anchors": [
+        {
+          "label": "StatPearls · Typhoid Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+          "locator": "Week-wise diagnosis and therapy",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Cholera",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526099/",
+          "locator": "Gs-cAMP toxin and TCBS",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI05-N",
+      "unitId": "MI05",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Non-Fermenters & Fastidious Gram-Negatives: Pseudomonas, Brucella & Burkholderia",
+      "note": "Pseudomonas aeruginosa (strict aerobe, oxidase+, grape-like odor, blue-green pyocyanin, ecthyma gangrenosum, malignant otitis externa in diabetics, hot-tub folliculitis, cystic fibrosis biofilms; exotoxin A inhibits EF-2; anti-pseudomonal beta-lactams: piperacillin-tazobactam, cefepime, ceftazidime, meropenem). Burkholderia pseudomallei (melioidosis — safety-pin bipolar staining on Ashdown agar, endemic in South India/coastal rice farmers, abscesses -> IV ceftazidime or meropenem). Brucella (unpasteurized milk, undulating fever, sacroiliitis -> doxycycline + rifampin/streptomycin). Legionella pneumophila (BCYE agar with iron/cysteine, urine antigen, hyponatremia, diarrhea -> azithromycin or levofloxacin).",
+      "reviewTrap": "Trap: Ertapenem is the ONLY carbapenem that does NOT cover Pseudomonas aeruginosa (use meropenem or imipenem).",
+      "anchors": [
+        {
+          "label": "StatPearls · Pseudomonas aeruginosa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Exotoxin A and antipseudomonals",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Legionnaires Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430807/",
+          "locator": "BCYE agar and hyponatremia",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI06-N",
+      "unitId": "MI06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Mycobacterium tuberculosis (WHO/NTEP) & Leprosy (WHO 3-Drug MDT)",
+      "note": "M. tuberculosis (acid-fast Ziehl-Neelsen/auramine, mycolic acid cell wall, cord factor, LJ medium): rapid molecular diagnosis via CBNAAT (GeneXpert Ultra) detects MTB + rpoB rifampicin resistance. Drug-sensitive TB: 2HRZE + 4HRE (NTEP India; add pyridoxine for INH neuropathy; monitor LFTs for H/R/Z, optic neuritis for ethambutol, hyperuricemia for pyrazinamide). MDR/RR-TB: 6-month all-oral BPaLM regimen (bedaquiline, pretomanid, linezolid, moxifloxacin). M. leprae (acid-fast globi, uncultivable in vitro, armadillo/mouse footpad): WHO recommends uniform 3-drug MDT (rifampicin + dapsone + clofazimine) for BOTH paucibacillary (6 months) and multibacillary (12 months) leprosy; Type 1 reversal reaction -> steroids; Type 2 ENL -> steroids/thalidomide.",
+      "reviewTrap": "Trap: Current WHO leprosy guidelines use the SAME 3-drug MDT (rifampicin + dapsone + clofazimine) for both paucibacillary (6 mo) and multibacillary (12 mo) disease.",
+      "anchors": [
+        {
+          "label": "WHO · TB Consolidated Guidelines Module 3",
+          "url": "https://www.who.int/publications/i/item/9789240125421",
+          "locator": "Rapid molecular diagnostics and MDR",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "WHO · Leprosy Treatment Guidelines",
+          "url": "https://www.who.int/teams/control-of-neglected-tropical-diseases/leprosy/treatment",
+          "locator": "Uniform 3-drug MDT",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI07-N",
+      "unitId": "MI07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Spirochetes (Syphilis, Leptospirosis) & Rickettsiae (Scrub Typhus)",
+      "note": "Treponema pallidum (darkfield microscopy, non-treponemal RPR/VDRL for screening and titer monitoring; treponemal FTA-ABS/TPHA for confirmation): primary painless chancre, secondary palmar/plantar rash + condylomata lata, tertiary gummas/aortitis/tabes dorsalis/Argyll Robertson pupil. Treat early syphilis with single-dose IM benzathine penicillin G (desensitize penicillin-allergic pregnant women!). Leptospira interrogans (floodwater/rodent urine -> Weil disease: conjunctival suffusion, jaundice, AKI, pulmonary hemorrhage -> IV ceftriaxone/penicillin or doxycycline). Scrub typhus (Orientia tsutsugamushi, trombiculid chigger mite, very common in India): fever, painless black eschar, Weil-Felix OX-K positive, IgM ELISA -> doxycycline (azithromycin in pregnancy).",
+      "reviewTrap": "Trap: Penicillin-allergic pregnant women with syphilis MUST undergo penicillin desensitization — doxycycline and macrolides are inadequate/contraindicated for preventing congenital syphilis.",
+      "anchors": [
+        {
+          "label": "CDC · Syphilis Treatment Guidelines",
+          "url": "https://www.cdc.gov/std/treatment-guidelines/syphilis.htm",
+          "locator": "Benzathine penicillin and pregnancy",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Scrub Typhus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558901/",
+          "locator": "Eschar, OX-K, and doxycycline",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI08-N",
+      "unitId": "MI08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "HIV Immunology, NACO TLD Regimen & Opportunistic Infections",
+      "note": "HIV (lentivirus, diploid ssRNA, gp120 binds CD4 + CCR5/CXCR4): diagnose with 4th-generation Ag/Ab combo ELISA (p24 + HIV-1/2 Ab). First-line NACO/WHO ART regimen for all adults regardless of CD4 count: TLD (Tenofovir disoproxil fumarate + Lamivudine + Dolutegravir). Opportunistic prophylaxis by CD4 count: <200 -> TMP-SMX for Pneumocystis jirovecii (PCP; treat severe PaO2 <70 with TMP-SMX + prednisone); <100 -> TMP-SMX for Toxoplasma gondii (multiple ring-enhancing brain lesions); <50 -> MAC (no routine prophylaxis if starting ART promptly) and CMV retinitis (ganciclovir/valganciclovir). Cryptococcal meningitis (India ink halo, CrAg+): liposomal amphotericin B + flucytosine + fluconazole.",
+      "reviewTrap": "Trap: In severe Pneumocystis pneumonia (PaO2 <70 mmHg or A-a gradient >=35), add corticosteroids to TMP-SMX to blunt inflammatory lung injury.",
+      "anchors": [
+        {
+          "label": "StatPearls · HIV and AIDS",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534860/",
+          "locator": "4th-gen testing, TLD, and CD4 cutoffs",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI09-N",
+      "unitId": "MI09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Dengue, Chikungunya, Japanese Encephalitis & Rabies PEP",
+      "note": "Dengue (Aedes aegypti day-biter, Flavivirus): NS1 antigen positive days 1-5; IgM ELISA after day 5; warning signs include abdominal pain, persistent vomiting, rising hematocrit with falling platelets (plasma leakage -> careful isotonic crystalloid titration, avoid NSAIDs/aspirin). Chikungunya (Aedes, Alphavirus): high fever + severe symmetric polyarthralgia. Japanese encephalitis (Culex tritaeniorhynchus, pig/water-bird amplifier): thalamic hyperintensities on MRI. Rabies (Lyssavirus, bullet-shaped, Negri bodies in hippocampus/Purkinje cells): Category III bite (transdermal/mucous/lick on broken skin) requires immediate soap-water wash (15 min) + Rabies Immunoglobulin (RIG infiltrated into wound) + 4-dose Essen IM or Thai Red Cross ID vaccine.",
+      "reviewTrap": "Trap: Category III rabies exposure requires BOTH wound-infiltrated Rabies Immunoglobulin (RIG) AND rabies vaccine; vaccine alone leaves an unprotected 7–14 day window.",
+      "anchors": [
+        {
+          "label": "StatPearls · Dengue Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430732/",
+          "locator": "NS1 vs IgM and plasma leakage",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Rabies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448076/",
+          "locator": "Negri bodies and Category III PEP",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI10-N",
+      "unitId": "MI10",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Medical Mycology: Mucor, Aspergillus, Candida & Dimorphic Fungi",
+      "note": "Mucormycosis (Rhizopus/Mucor, DKA/steroids/iron overload): BROAD, NON-SEPTATE (pauciseptate) hyphae branching at 90° right angles causing angioinvasive rhino-orbital-cerebral necrosis -> urgent surgical debridement + IV liposomal amphotericin B (voriconazole has ZERO activity against Mucor!). Aspergillus: NARROW, SEPTATE hyphae branching at 45° acute angles (allergic ABPA, aspergilloma, invasive halo sign in neutropenia -> voriconazole first-line). Candida albicans: germ-tube+, pseudohyphae/budding yeast; invasive candidemia -> echinocandins (caspofungin/micafungin). Dimorphic ('mold in cold, yeast in heat'): Histoplasma (macrophage intracellular, cave/bird droppings), Sporothrix (rose thorn lymphocutaneous cigar-shaped yeast -> itraconazole).",
+      "reviewTrap": "Trap: Voriconazole is first-line for invasive Aspergillus (45° septate) but is COMPLETELY INEFFECTIVE against Mucorales (90° broad non-septate -> use liposomal amphotericin B).",
+      "anchors": [
+        {
+          "label": "StatPearls · Mucormycosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544364/",
+          "locator": "90-degree broad hyphae and liposomal AmB",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Aspergillosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482241/",
+          "locator": "45-degree septate hyphae and voriconazole",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI11-N",
+      "unitId": "MI11",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Malaria Life Cycle, Diagnostics & India NVBDCP/WHO Treatment",
+      "note": "Plasmodium falciparum (banana/crescent gametocytes, multiple delicate ring forms/applique forms, Maurer clefts, cerebral malaria/blackwater fever): treat uncomplicated P. falciparum in India with ACT (artesunate + sulfadoxine-pyrimethamine nationwide; artemether-lumefantrine in North-East India due to SP resistance) + single-dose primaquine (0.75 mg/kg) for gametocytes. Severe malaria (any species, or 1st-trimester pregnancy severe malaria): IV artesunate first-line. P. vivax (enlarged RBCs, Schuffner dots, liver hypnozoites): chloroquine 3 days + 14-day primaquine (0.25 mg/kg/day) for radical cure AFTER G6PD screening (primaquine contraindicated in pregnancy and severe G6PD deficiency).",
+      "reviewTrap": "Trap: IV artesunate is the undisputed first-line drug for severe falciparum malaria in ALL patients, including all trimesters of pregnancy.",
+      "anchors": [
+        {
+          "label": "StatPearls · Malaria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+          "locator": "IV artesunate, ACT, and vivax radical cure",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI12-N",
+      "unitId": "MI12",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Protozoa: Kala-Azar (Leishmania), Entamoeba & Giardia",
+      "note": "Visceral leishmaniasis / Kala-azar (Leishmania donovani, sandfly Phlebotomus argentipes, endemic in Bihar/Jharkhand/WB): prolonged fever, massive splenomegaly, pancytopenia, hypergammaglobulinemia, skin darkening; diagnose via rK39 rapid dipstick and LD bodies (amastigotes with kinetoplast inside macrophages) on splenic/marrow aspirate; India NVBDCP first-line treatment is SINGLE-DOSE IV liposomal amphotericin B (10 mg/kg) or oral miltefosine. Entamoeba histolytica: flask-shaped colonic ulcers, trophozoites with ingested RBCs, anchovy-paste right-lobe liver abscess -> metronidazole + luminal agent (paromomycin/diloxanide). Giardia lamblia: falling-leaf pear-shaped binucleated trophozoites -> fatty foul-smelling diarrhea -> tinidazole/metronidazole.",
+      "reviewTrap": "Trap: Single-dose IV liposomal amphotericin B (10 mg/kg) is the first-line regimen for Indian Kala-azar (Leishmania donovani).",
+      "anchors": [
+        {
+          "label": "StatPearls · Leishmaniasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531456/",
+          "locator": "LD bodies, rK39, liposomal AmB",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI13-N",
+      "unitId": "MI13",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Helminths: Neurocysticercosis, Echinococcus, Filariasis & Hookworm",
+      "note": "Taenia solium: ingesting EGGS (fecal-oral) causes neurocysticercosis (scolex-containing brain cysts causing adult-onset seizures -> albendazole + corticosteroids; check ocular fundus first); ingesting pork CYSTICERCI causes intestinal taeniasis. Echinococcus granulosus (dog definitive host, sheep/human intermediate host): hydatid liver cyst with daughter cysts/brood capsules -> albendazole + PAIR/surgery (avoid cyst rupture -> anaphylaxis). Wuchereria bancrofti (Culex mosquito): nocturnal periodicity microfilariae (sheathed, nuclei do NOT reach tail tip), lymphedema/hydrocele -> diethylcarbamazine (DEC). Ancylostoma/Necator (hookworm): larval skin penetration -> iron-deficiency anemia -> albendazole. Strongyloides: autoinfection hyperinfection syndrome in steroid users -> ivermectin.",
+      "reviewTrap": "Trap: Neurocysticercosis is acquired by ingesting Taenia solium EGGS (including in vegetarians via contaminated vegetables), NOT by eating undercooked pork cysticerci.",
+      "anchors": [
+        {
+          "label": "StatPearls · Neurocysticercosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482369/",
+          "locator": "Egg ingestion and albendazole + steroids",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI14-N",
+      "unitId": "MI14",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Antimicrobial Resistance: ESBL, AmpC & Carbapenemases (CRE)",
+      "note": "ESBL (Extended-Spectrum Beta-Lactamase in E. coli/Klebsiella): hydrolyzes penicillins, 3rd/4th-gen cephalosporins, and aztreonam, inhibited by clavulanate/avibactam; drug of choice for severe ESBL bacteremia is a carbapenem (meropenem/ertapenem). AmpC beta-lactamase (SPACE/HECK-Yes organisms — Enterobacter, Citrobacter, Serratia): inducible resistance to 3rd-gen cephalosporins even if initially susceptible -> use cefepime or carbapenems. Carbapenem-resistant Enterobacterales (CRE): KPC (serine carbapenemase -> ceftazidime-avibactam), OXA-48 (ceftazidime-avibactam), and NDM-1 (metallo-beta-lactamase, Zn2+-dependent, prevalent in India -> hydrolyzes all beta-lactams EXCEPT aztreonam -> treat with ceftazidime-avibactam PLUS aztreonam, or cefiderocol).",
+      "reviewTrap": "Trap: NDM-1 metallo-beta-lactamase (common in Indian ICUs) is NOT inhibited by avibactam alone — combine ceftazidime-avibactam WITH aztreonam (aztreonam resists NDM-1 while avibactam shields it from co-produced ESBLs).",
+      "anchors": [
+        {
+          "label": "StatPearls · Extended-Spectrum Beta-Lactamases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562259/",
+          "locator": "ESBL, AmpC, and carbapenemase therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI15-N",
+      "unitId": "MI15",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Immunology: Hypersensitivity Types I–IV & Primary Immunodeficiencies",
+      "note": "Hypersensitivity: Type I (IgE-mast cell anaphylaxis/atopy -> IM epinephrine); Type II (IgG/IgM cytotoxic — AIHA, Goodpasture, Graves, MG); Type III (immune complex deposition — serum sickness, Arthus, SLE, PSGN); Type IV (T-cell delayed — PPD tuberculin, contact dermatitis, SJS/TEN, graft rejection). Primary immunodeficiencies: Bruton X-linked agammaglobulinemia (BTK mutation -> absent B cells/tonsils, recurrent sinopulmonary infections after 6 mo); SCID (IL2RG/ADA -> absent T/B cells, absent thymic shadow); DiGeorge (22q11.2 -> 3rd/4th pharyngeal pouch -> thymic aplasia, hypocalcemic tetany, conotruncal heart defects); Chronic Granulomatous Disease (NADPH oxidase -> negative DHR/NBT test, catalase+ Staph/Aspergillus/Burkholderia infections); Hyper-IgE Job syndrome (STAT3 -> cold Staph abscesses, retained primary teeth).",
+      "reviewTrap": "Trap: Chronic Granulomatous Disease (NADPH oxidase defect) causes recurrent infections specifically with CATALASE-POSITIVE organisms (Staph, Aspergillus, Serratia, Nocardia, Burkholderia).",
+      "anchors": [
+        {
+          "label": "StatPearls · Chronic Granulomatous Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493171/",
+          "locator": "NADPH oxidase, DHR test, catalase+",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "MI01-Q1",
+      "unitId": "MI01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "India BMW Rules 2016 segregation bins",
+      "stem": "After removing an infected peripheral IV cannula and blood-soaked cotton gauze from a ward patient, how must the plastic IV tubing (without needle), the metal cannula needle, and the blood-soaked gauze be segregated under India BMW Rules 2016?",
+      "options": [
+        {
+          "text": "Tubing Red, needle White, gauze Yellow",
+          "rationale": "Contaminated recyclable plastics go in Red, metal sharps in translucent puncture-proof White, and blood-soiled dressings in Yellow."
+        },
+        {
+          "text": "Tubing Blue, needle Red, gauze Yellow",
+          "rationale": "Misplaces recyclable plastic tubing and metal sharps."
+        },
+        {
+          "text": "Tubing White, needle Yellow, gauze Blue",
+          "rationale": "White is strictly for metal sharps, not plastic tubing."
+        },
+        {
+          "text": "Tubing Yellow, needle Blue, gauze Red",
+          "rationale": "Blue is for glassware/metallic implants, and soiled gauze belongs in Yellow."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AIIMS · BMW Management Rules 2016",
+          "url": "https://www.aiims.edu/images/pdf/Departments_Centers/BiomedicalWaste/salient%20features.pdf",
+          "locator": "Color coding",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI01-Q2",
+      "unitId": "MI01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Biological indicator for steam autoclave",
+      "stem": "Which bacterial spore strip is the standard biological control used to verify sterilization efficacy in a steam autoclave (121°C for 15 minutes at 15 psi)?",
+      "options": [
+        {
+          "text": "Bacillus atrophaeus (subtilis)",
+          "rationale": "Used to test dry-heat hot-air ovens and ethylene oxide sterilizers."
+        },
+        {
+          "text": "Clostridium tetani",
+          "rationale": "Pathogenic anaerobe not used as a standard autoclave biological indicator."
+        },
+        {
+          "text": "Bacillus pumilus",
+          "rationale": "Used to test ionizing gamma radiation sterilization."
+        },
+        {
+          "text": "Geobacillus stearothermophilus",
+          "rationale": "Thermophilic Geobacillus stearothermophilus spores verify moist-heat steam autoclaves and hydrogen peroxide plasma sterilizers."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC · Disinfection & Sterilization Guideline",
+          "url": "https://www.cdc.gov/infection-control/hcp/disinfection-and-sterilization/index.html",
+          "locator": "Biological indicators",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI02-Q1",
+      "unitId": "MI02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Contraindicated anti-MRSA drug in pneumonia",
+      "stem": "A 58-year-old man is admitted to the ICU with severe necrotizing MRSA pneumonia following influenza. Which anti-MRSA agent MUST BE AVOIDED because pulmonary surfactant inactivates it?",
+      "options": [
+        {
+          "text": "Daptomycin",
+          "rationale": "Pulmonary surfactant binds and inactivates daptomycin; treat MRSA pneumonia with IV vancomycin or linezolid."
+        },
+        {
+          "text": "Vancomycin",
+          "rationale": "IV vancomycin is a standard first-line therapy for MRSA pneumonia."
+        },
+        {
+          "text": "Linezolid",
+          "rationale": "Linezolid achieves excellent lung penetration and inhibits MRSA toxin production."
+        },
+        {
+          "text": "Ceftaroline",
+          "rationale": "5th-generation cephalosporin active against MRSA pneumonia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Staphylococcus aureus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441868/",
+          "locator": "Daptomycin surfactant inactivation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI02-Q2",
+      "unitId": "MI02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Molecular basis of MRSA resistance",
+      "stem": "How does methicillin-resistant Staphylococcus aureus (MRSA) resist nearly all beta-lactam antibiotics?",
+      "options": [
+        {
+          "text": "Loss of outer membrane OprD porin",
+          "rationale": "Carbapenem resistance mechanism in Pseudomonas, not Gram-positive Staph."
+        },
+        {
+          "text": "mecA gene encodes altered PBP2a",
+          "rationale": "PBP2a has very low affinity for beta-lactams, allowing peptidoglycan cross-linking to continue."
+        },
+        {
+          "text": "VanA gene alters D-Ala-D-Ala to D-Ala-D-Lac",
+          "rationale": "Mechanism of vancomycin resistance in VRE and VRSA, not MRSA."
+        },
+        {
+          "text": "Hyperproduction of TEM-1 beta-lactamase",
+          "rationale": "Beta-lactamase degrades penicillin but not anti-staphylococcal penicillins like oxacillin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Staphylococcus aureus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441868/",
+          "locator": "mecA PBP2a",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI03-Q1",
+      "unitId": "MI03",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Route and drug choice for C. difficile colitis",
+      "stem": "A 68-year-old hospitalized woman develops watery diarrhea and WBC 22,000/uL after 7 days of IV clindamycin; stool PCR is positive for toxigenic Clostridioides difficile. Which initial regimen is recommended?",
+      "options": [
+        {
+          "text": "IV ceftriaxone for 7 days",
+          "rationale": "Cephalosporins worsen C. difficile overgrowth."
+        },
+        {
+          "text": "Oral loperamide monotherapy",
+          "rationale": "Antimotility agents risk toxic megacolon without eradicating C. difficile."
+        },
+        {
+          "text": "IV vancomycin monotherapy",
+          "rationale": "IV vancomycin is not secreted into the colon and is ineffective for C. difficile."
+        },
+        {
+          "text": "Oral fidaxomicin or oral vancomycin",
+          "rationale": "Oral fidaxomicin (preferred) or oral vancomycin achieves high colonic luminal levels; oral metronidazole is no longer first-line."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Clostridioides difficile",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "First-line oral therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI03-Q2",
+      "unitId": "MI03",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Diphtheria exotoxin molecular mechanism",
+      "stem": "A 6-year-old unvaccinated boy has a tough grey pharyngeal pseudomembrane that bleeds on scraping and bull-neck lymphadenopathy. How does the causative bacterial exotoxin kill host cells?",
+      "options": [
+        {
+          "text": "Permanently activates Gs alpha to raise cAMP",
+          "rationale": "Mechanism of cholera toxin and ETEC heat-labile toxin."
+        },
+        {
+          "text": "Cleaves 60S ribosomal RNA subunit",
+          "rationale": "Mechanism of Shiga toxin and ricin."
+        },
+        {
+          "text": "ADP-ribosylates elongation factor-2 (EF-2)",
+          "rationale": "Diphtheria toxin (phage-encoded) inactivates EF-2, halting eukaryotic protein synthesis (shared mechanism with Pseudomonas exotoxin A)."
+        },
+        {
+          "text": "Cleaves presynaptic synaptobrevin SNARE",
+          "rationale": "Mechanism of tetanus and botulinum neurotoxins."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Diphtheria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560911/",
+          "locator": "EF-2 ADP-ribosylation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI04-Q1",
+      "unitId": "MI04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-week gold standard diagnosis of typhoid fever",
+      "stem": "A 22-year-old student presents on day 4 of stepwise high fever, relative bradycardia, and coated tongue. Which single microbiological test has the highest yield during the FIRST week of enteric fever?",
+      "options": [
+        {
+          "text": "Urine culture",
+          "rationale": "Urine culture turns positive mainly in Week 3."
+        },
+        {
+          "text": "Blood culture",
+          "rationale": "Bacteremia peaks in Week 1 (~80-90% sensitivity on blood culture); Widal rises in Week 2 and stool/urine cultures rise in Weeks 2-3."
+        },
+        {
+          "text": "Stool microscopy for trophozoites",
+          "rationale": "Used for Entamoeba/Giardia, not Salmonella Typhi."
+        },
+        {
+          "text": "Single Widal agglutination titer",
+          "rationale": "Widal antibodies are typically negative in Week 1 and lack specificity in endemic regions."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Typhoid Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+          "locator": "BASU week-wise yield",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI04-Q2",
+      "unitId": "MI04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Vibrio cholerae selective medium and toxin mechanism",
+      "stem": "A 30-year-old man arrives with profuse painless 'rice-water' diarrhea and severe dehydration. Stool culture grows yellow sucrose-fermenting colonies on TCBS agar. How does the exotoxin produce secretory diarrhea?",
+      "options": [
+        {
+          "text": "Activates Gs alpha -> raises cAMP -> CFTR Cl- efflux",
+          "rationale": "Cholera toxin ADP-ribosylates Gs alpha, locking adenylyl cyclase active and driving massive CFTR-mediated Cl-/Na+/water secretion."
+        },
+        {
+          "text": "Invades colonic mucosa causing bloody ulcers",
+          "rationale": "Vibrio cholerae is strictly non-invasive."
+        },
+        {
+          "text": "Inhibits Gi alpha -> decreases cAMP",
+          "rationale": "Pertussis toxin inhibits Gi alpha, raising cAMP in respiratory epithelium."
+        },
+        {
+          "text": "Blocks Na+/K+-ATPase in enterocytes",
+          "rationale": "Cholera drives active Cl- secretion via cAMP/CFTR."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cholera",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526099/",
+          "locator": "Cholera toxin and TCBS",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI05-Q1",
+      "unitId": "MI05",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pseudomonas ecthyma gangrenosum and carbapenem gap",
+      "stem": "A neutropenic AML patient develops fever and a painless black necrotic ulcer with surrounding erythema (ecthyma gangrenosum) on the thigh; blood cultures grow oxidase-positive non-lactose-fermenting Gram-negative rods. Which carbapenem MUST NOT be chosen?",
+      "options": [
+        {
+          "text": "Imipenem-cilastatin",
+          "rationale": "Imipenem is active against Pseudomonas aeruginosa."
+        },
+        {
+          "text": "Ertapenem",
+          "rationale": "Ertapenem lacks anti-pseudomonal activity; treat Pseudomonas with meropenem, imipenem, cefepime, or piperacillin-tazobactam."
+        },
+        {
+          "text": "Meropenem",
+          "rationale": "Meropenem has potent anti-pseudomonal coverage."
+        },
+        {
+          "text": "Doripenem",
+          "rationale": "Doripenem covers Pseudomonas aeruginosa."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pseudomonas aeruginosa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Antipseudomonal coverage",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI05-Q2",
+      "unitId": "MI05",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Legionella pneumophila classic triad and culture medium",
+      "stem": "A 61-year-old smoker returning from a hotel conference develops lobar pneumonia, watery diarrhea, confusion, and serum Na+ 126 mEq/L. Which selective culture medium is required to isolate this pathogen?",
+      "options": [
+        {
+          "text": "Lowenstein-Jensen egg-based medium",
+          "rationale": "LJ medium is used for Mycobacterium tuberculosis."
+        },
+        {
+          "text": "Buffered charcoal yeast extract (BCYE) agar",
+          "rationale": "Legionella pneumophila requires cysteine and iron provided by BCYE agar (clinically diagnosed rapidly via urine antigen)."
+        },
+        {
+          "text": "Sabouraud dextrose agar",
+          "rationale": "Used to culture fungi, not Legionella."
+        },
+        {
+          "text": "Thiosulfate-citrate-bile salts-sucrose agar",
+          "rationale": "TCBS is selective for Vibrio species."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Legionnaires Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430807/",
+          "locator": "BCYE agar",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI06-Q1",
+      "unitId": "MI06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "WHO uniform 3-drug leprosy MDT regimen",
+      "stem": "A 32-year-old man from Odisha presents with 3 well-demarcated hypopigmented anesthetic skin patches and a thickened ulnar nerve; slit-skin smear is negative (paucibacillary leprosy). Per current WHO guidelines, what is the recommended MDT regimen?",
+      "options": [
+        {
+          "text": "Rifampicin and dapsone only for 6 months",
+          "rationale": "Clofazimine was added to PB leprosy under the WHO 3-drug MDT update."
+        },
+        {
+          "text": "Rifampicin, dapsone, and clofazimine for 6 months",
+          "rationale": "WHO updated leprosy treatment to uniform 3-drug MDT (rifampicin + dapsone + clofazimine) for BOTH paucibacillary (6 mo) and multibacillary (12 mo)."
+        },
+        {
+          "text": "Dapsone monotherapy for 24 months",
+          "rationale": "Monotherapy is obsolete due to dapsone resistance."
+        },
+        {
+          "text": "Isoniazid and ethambutol for 6 months",
+          "rationale": "First-line TB drugs are ineffective against M. leprae."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO · Leprosy Treatment Guidelines",
+          "url": "https://www.who.int/teams/control-of-neglected-tropical-diseases/leprosy/treatment",
+          "locator": "3-drug PB and MB MDT",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI06-Q2",
+      "unitId": "MI06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "CBNAAT GeneXpert resistance gene target",
+      "stem": "A sputum CBNAAT (GeneXpert Ultra) test detects Mycobacterium tuberculosis and flags rifampicin resistance. Mutation in which bacterial gene is detected by this assay?",
+      "options": [
+        {
+          "text": "katG (catalase-peroxidase)",
+          "rationale": "katG and inhA mutations confer isoniazid resistance."
+        },
+        {
+          "text": "pncA (pyrazinamidase)",
+          "rationale": "pncA mutations confer pyrazinamide resistance."
+        },
+        {
+          "text": "embB (arabinosyltransferase)",
+          "rationale": "embB mutations confer ethambutol resistance."
+        },
+        {
+          "text": "rpoB (RNA polymerase beta-subunit)",
+          "rationale": "Over 95% of rifampicin resistance in MTB stems from mutations in the 81-bp rifampicin resistance-determining region of rpoB."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO · TB Consolidated Guidelines Module 3",
+          "url": "https://www.who.int/publications/i/item/9789240125421",
+          "locator": "rpoB molecular detection",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI07-Q1",
+      "unitId": "MI07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Scrub typhus eschar and drug of choice",
+      "stem": "A 38-year-old farmer from Tamil Nadu has 8 days of high fever, maculopapular rash, thrombocytopenia, and a painless dark necrotic eschar in the axilla. Weil-Felix OX-K is positive. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Oral albendazole",
+          "rationale": "Antihelminthic drug with no activity against Orientia."
+        },
+        {
+          "text": "Oral ciprofloxacin",
+          "rationale": "Doxycycline is far superior for scrub typhus."
+        },
+        {
+          "text": "Doxycycline",
+          "rationale": "Orientia tsutsugamushi (scrub typhus, chigger bite) responds rapidly to oral or IV doxycycline (azithromycin in pregnancy)."
+        },
+        {
+          "text": "IV ceftriaxone monotherapy",
+          "rationale": "Beta-lactams lack activity against obligate intracellular rickettsiae."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Scrub Typhus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558901/",
+          "locator": "Doxycycline therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI07-Q2",
+      "unitId": "MI07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Syphilis management in penicillin-allergic pregnancy",
+      "stem": "A 24-year-old woman at 22 weeks gestation tests positive for secondary syphilis (RPR 1:64, TPHA positive) and has a history of IgE-mediated anaphylaxis to penicillin. What is the recommended management?",
+      "options": [
+        {
+          "text": "Oral doxycycline for 14 days",
+          "rationale": "Doxycycline is contraindicated in pregnancy (fetal teeth/bone toxicity)."
+        },
+        {
+          "text": "Defer treatment until postpartum",
+          "rationale": "Untreated maternal syphilis causes fetal demise or severe congenital syphilis."
+        },
+        {
+          "text": "Penicillin desensitization followed by benzathine penicillin G",
+          "rationale": "Benzathine penicillin G is the ONLY proven effective regimen to prevent congenital syphilis; allergic pregnant patients must be desensitized."
+        },
+        {
+          "text": "Single-dose oral azithromycin 2 g",
+          "rationale": "Macrolides fail to cross the placenta reliably and face widespread resistance."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC · Syphilis Treatment Guidelines",
+          "url": "https://www.cdc.gov/std/treatment-guidelines/syphilis.htm",
+          "locator": "Penicillin allergy in pregnancy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI08-Q1",
+      "unitId": "MI08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Adjunctive corticosteroids in severe Pneumocystis pneumonia",
+      "stem": "A 36-year-old man with untreated HIV (CD4 48/uL) has progressive dyspnea, dry cough, diffuse bilateral ground-glass opacities, elevated LDH, and room-air PaO2 58 mmHg. Along with high-dose TMP-SMX, what reduces mortality?",
+      "options": [
+        {
+          "text": "IV fluconazole",
+          "rationale": "Pneumocystis lacks ergosterol and is resistant to azoles."
+        },
+        {
+          "text": "Oral isoniazid",
+          "rationale": "Not indicated for Pneumocystis jirovecii pneumonia."
+        },
+        {
+          "text": "Immediate bronchoalveolar surfactant",
+          "rationale": "Not standard therapy for adult PCP."
+        },
+        {
+          "text": "Oral or IV corticosteroids (prednisone)",
+          "rationale": "When PaO2 <70 mmHg or A-a gradient >=35 mmHg in PCP, adjunctive steroids blunt organism-lysis lung inflammation and cut mortality."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · HIV and AIDS",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534860/",
+          "locator": "Severe PCP steroids",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI08-Q2",
+      "unitId": "MI08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "NACO/WHO first-line adult HIV ART regimen",
+      "stem": "Under current NACO (India) and WHO guidelines, what is the preferred first-line antiretroviral fixed-dose combination (TLD) for newly diagnosed adult HIV-1?",
+      "options": [
+        {
+          "text": "Stavudine + Didanosine + Indinavir",
+          "rationale": "Obsolete high-toxicity agents no longer used."
+        },
+        {
+          "text": "Tenofovir (TDF) + Lamivudine + Dolutegravir",
+          "rationale": "TLD combines two NRTIs (TDF + 3TC) with the high-barrier integrase strand transfer inhibitor dolutegravir."
+        },
+        {
+          "text": "Abacavir + Emtricitabine + Ritonavir alone",
+          "rationale": "Not the standard NACO/WHO first-line adult FDC."
+        },
+        {
+          "text": "Zidovudine + Lamivudine + Nevirapine",
+          "rationale": "Legacy regimen phased out due to bone marrow/hepatic toxicity and lower resistance barrier."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · HIV and AIDS",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534860/",
+          "locator": "First-line integrase ART",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI09-Q1",
+      "unitId": "MI09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "WHO Category III rabies post-exposure prophylaxis",
+      "stem": "A 14-year-old unvaccinated boy sustains a deep bleeding stray-dog bite on his calf. After 15 minutes of thorough soap-and-water washing, what is the complete WHO Category III PEP protocol?",
+      "options": [
+        {
+          "text": "Rabies vaccine alone on days 0, 3, 7, 14",
+          "rationale": "Omitting RIG in Category III leaves the patient vulnerable before vaccine antibodies develop."
+        },
+        {
+          "text": "Primary tight suturing of the wound immediately",
+          "rationale": "Immediate tight suturing increases viral inoculation into nerves; avoid or suture loosely only after RIG."
+        },
+        {
+          "text": "Observe the stray dog for 10 days before starting",
+          "rationale": "Never delay PEP in an unprovoked stray dog bite in rabies-endemic India."
+        },
+        {
+          "text": "Wound-infiltrated Rabies Ig (RIG) plus rabies vaccine",
+          "rationale": "Category III (transdermal bleeding bite) requires immediate passive immunity (RIG infiltrated into/around wound) plus active rabies vaccination."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Rabies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448076/",
+          "locator": "Category III PEP",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI09-Q2",
+      "unitId": "MI09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Dengue diagnostic test by day of illness",
+      "stem": "A 26-year-old woman in Bengaluru presents on Day 2 of high fever, retro-orbital pain, and myalgia. Which single diagnostic test has the highest sensitivity on Day 2 of dengue fever?",
+      "options": [
+        {
+          "text": "Peripheral blood smear for ring forms",
+          "rationale": "Diagnoses malaria, not dengue virus."
+        },
+        {
+          "text": "Serum Dengue IgG ELISA alone",
+          "rationale": "IgG indicates past exposure or secondary infection, not early primary diagnosis."
+        },
+        {
+          "text": "Serum Dengue IgM ELISA",
+          "rationale": "IgM antibodies typically become reliably detectable after Day 5 of illness."
+        },
+        {
+          "text": "Serum Dengue NS1 antigen (or RT-PCR)",
+          "rationale": "Dengue NS1 antigen and viral RNA peak during the febrile viremic phase (Days 1–5); IgM rises only after Day 5."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Dengue Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430732/",
+          "locator": "NS1 days 1-5",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI10-Q1",
+      "unitId": "MI10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Rhino-orbital mucormycosis morphology and therapy",
+      "stem": "A 55-year-old man in DKA develops facial pain, black necrotic palatal eschar, and proptosis. KOH mount shows broad, ribbon-like, non-septate hyphae branching at 90-degree angles. What is the first-line antifungal drug alongside surgical debridement?",
+      "options": [
+        {
+          "text": "IV caspofungin",
+          "rationale": "Echinocandins lack reliable monotherapy activity against Mucorales."
+        },
+        {
+          "text": "Oral fluconazole",
+          "rationale": "Fluconazole has no activity against Mucor or Aspergillus."
+        },
+        {
+          "text": "IV liposomal amphotericin B",
+          "rationale": "Mucorales (broad pauciseptate 90° hyphae) require urgent surgical debridement plus IV liposomal amphotericin B (step down to posaconazole/isavuconazole)."
+        },
+        {
+          "text": "IV voriconazole",
+          "rationale": "Voriconazole treats invasive Aspergillus (45° septate) and has NO activity against Mucor."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Mucormycosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544364/",
+          "locator": "90-degree hyphae and liposomal AmB",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI10-Q2",
+      "unitId": "MI10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Invasive pulmonary aspergillosis morphology and therapy",
+      "stem": "A neutropenic leukemia patient has fever, hemoptysis, and a pulmonary nodule with a surrounding 'halo sign' on chest CT. Biopsy shows narrow septate hyphae branching at 45-degree acute angles. What is the first-line drug?",
+      "options": [
+        {
+          "text": "Voriconazole",
+          "rationale": "Voriconazole (or isavuconazole) is first-line therapy for invasive aspergillosis (45° dichotomous septate hyphae)."
+        },
+        {
+          "text": "Fluconazole",
+          "rationale": "Aspergillus is intrinsically resistant to fluconazole."
+        },
+        {
+          "text": "Terbinafine",
+          "rationale": "Used for onychomycosis/dermatophytes, not invasive aspergillosis."
+        },
+        {
+          "text": "Griseofulvin",
+          "rationale": "Griseofulvin treats superficial dermatophytes only."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Aspergillosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482241/",
+          "locator": "Voriconazole first-line",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI11-Q1",
+      "unitId": "MI11",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line treatment of severe falciparum malaria in pregnancy",
+      "stem": "A 25-year-old woman at 10 weeks gestation presents with cerebral malaria (GCS 9, parasitemia 8% P. falciparum rings, hypoglycemia). What is the immediate first-line antimalarial drug?",
+      "options": [
+        {
+          "text": "Oral chloroquine",
+          "rationale": "P. falciparum is widely chloroquine-resistant and severe malaria requires IV therapy."
+        },
+        {
+          "text": "Oral primaquine for 14 days",
+          "rationale": "Primaquine is contraindicated in pregnancy and does not clear asexual P. falciparum blood stages."
+        },
+        {
+          "text": "IV artesunate",
+          "rationale": "WHO and NVBDCP recommend IV artesunate as first-line therapy for severe malaria across ALL trimesters of pregnancy."
+        },
+        {
+          "text": "Oral doxycycline monotherapy",
+          "rationale": "Doxycycline is contraindicated in pregnancy and too slow for severe malaria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Malaria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+          "locator": "IV artesunate in severe malaria",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI11-Q2",
+      "unitId": "MI11",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Preventing P. vivax relapse",
+      "stem": "A 30-year-old non-pregnant man with normal G6PD activity is treated with chloroquine for uncomplicated Plasmodium vivax malaria. Why must 14-day primaquine be added?",
+      "options": [
+        {
+          "text": "Eradicates dormant hepatic hypnozoites",
+          "rationale": "Chloroquine clears blood schizonts, while 14-day primaquine destroys dormant liver hypnozoites of P. vivax and P. ovale to prevent relapse."
+        },
+        {
+          "text": "Prevents cerebral sequestration of P. vivax",
+          "rationale": "Cytoadherence/cerebral sequestration is primarily a P. falciparum feature."
+        },
+        {
+          "text": "Treats concurrent Salmonella co-infection",
+          "rationale": "Primaquine has no antibacterial activity."
+        },
+        {
+          "text": "Reverses chloroquine resistance in blood stages",
+          "rationale": "Primaquine is a tissue schizonticide/hypnozoiticide, not a chloroquine sensitizer."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Malaria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551711/",
+          "locator": "Hypnozoite radical cure",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI12-Q1",
+      "unitId": "MI12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Indian Kala-azar diagnosis and single-dose therapy",
+      "stem": "A 28-year-old man from Bihar has 3 months of fever, massive splenomegaly, pancytopenia, and a positive rK39 rapid dipstick; bone marrow shows intracellular amastigotes with kinetoplasts (LD bodies). What is the first-line NVBDCP treatment?",
+      "options": [
+        {
+          "text": "Single-dose IV liposomal amphotericin B",
+          "rationale": "Single-dose IV liposomal amphotericin B (10 mg/kg) achieves >95% cure and is first-line for Kala-azar in India."
+        },
+        {
+          "text": "Oral albendazole for 28 days",
+          "rationale": "Used for hydatid cyst and neurocysticercosis, not Kala-azar."
+        },
+        {
+          "text": "Oral chloroquine for 3 days",
+          "rationale": "Treats vivax malaria, not visceral leishmaniasis."
+        },
+        {
+          "text": "Oral diethylcarbamazine for 12 days",
+          "rationale": "DEC treats lymphatic filariasis, not leishmaniasis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Leishmaniasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531456/",
+          "locator": "Single-dose liposomal AmB",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI12-Q2",
+      "unitId": "MI12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Amoebic liver abscess complete regimen",
+      "stem": "A 42-year-old man has right upper quadrant pain, fever, and a solitary 7 cm right-lobe liver abscess yielding odorless 'anchovy-paste' aspirate. After IV metronidazole, what additional agent is required to prevent relapse?",
+      "options": [
+        {
+          "text": "Luminal amoebicide",
+          "rationale": "Metronidazole kills tissue trophozoites but misses intestinal cysts; a luminal agent (paromomycin or diloxanide) prevents recurrence."
+        },
+        {
+          "text": "Oral ivermectin single dose",
+          "rationale": "Targets Strongyloides and filariae, not Entamoeba."
+        },
+        {
+          "text": "Oral praziquantel single dose",
+          "rationale": "Targets trematodes/cestodes, not protozoa."
+        },
+        {
+          "text": "Oral primaquine for 14 days",
+          "rationale": "Targets Plasmodium hypnozoites, not Entamoeba cysts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Leishmaniasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531456/",
+          "locator": "Protozoal differential",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI13-Q1",
+      "unitId": "MI13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mode of acquisition of neurocysticercosis",
+      "stem": "A 30-year-old strict vegetarian woman presents with new-onset focal seizures; brain MRI shows a ring-enhancing parenchymal cyst with an eccentric scolex ('starry-sky'). How did she acquire this infection?",
+      "options": [
+        {
+          "text": "Bite of an infected Culex mosquito",
+          "rationale": "Transmission route of Wuchereria bancrofti and Japanese encephalitis."
+        },
+        {
+          "text": "Ingestion of undercooked pork cysticerci",
+          "rationale": "Eating pork cysticerci causes adult intestinal tapeworm (taeniasis), not directly neurocysticercosis."
+        },
+        {
+          "text": "Skin penetration by filariform larvae",
+          "rationale": "Transmission route of hookworm and Strongyloides."
+        },
+        {
+          "text": "Fecal-oral ingestion of Taenia solium eggs",
+          "rationale": "Humans develop cysticercosis by ingesting T. solium eggs from contaminated food/water (even vegetarians), acting as dead-end intermediate hosts."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Neurocysticercosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482369/",
+          "locator": "Egg transmission",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI13-Q2",
+      "unitId": "MI13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Strongyloides hyperinfection in steroid therapy",
+      "stem": "A 50-year-old farmer started on high-dose prednisolone for nephrotic syndrome develops Gram-negative sepsis, wheezing, and rhabditiform larvae in sputum and stool. What is the drug of choice?",
+      "options": [
+        {
+          "text": "Praziquantel",
+          "rationale": "Praziquantel treats flukes and tapeworms, not nematodes."
+        },
+        {
+          "text": "Metronidazole",
+          "rationale": "Targets anaerobic bacteria and protozoa, not helminths."
+        },
+        {
+          "text": "Ivermectin",
+          "rationale": "Corticosteroids trigger Strongyloides stercoralis autoinfection/hyperinfection; ivermectin is the drug of choice."
+        },
+        {
+          "text": "Diethylcarbamazine",
+          "rationale": "DEC treats filariasis, not Strongyloides."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Neurocysticercosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482369/",
+          "locator": "Helminth therapy comparison",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI14-Q1",
+      "unitId": "MI14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Treating NDM-1 metallo-beta-lactamase CRE",
+      "stem": "An ICU patient develops ventilator-associated pneumonia caused by Klebsiella pneumoniae harboring NDM-1 (metallo-beta-lactamase) plus an ESBL. Which antibiotic combination exploits aztreonam's stability against NDM-1?",
+      "options": [
+        {
+          "text": "Ceftriaxone plus vancomycin",
+          "rationale": "Ceftriaxone is hydrolyzed and vancomycin lacks Gram-negative activity."
+        },
+        {
+          "text": "Piperacillin-tazobactam monotherapy",
+          "rationale": "Hydrolyzed by NDM-1 and unreliable for serious ESBL/CRE."
+        },
+        {
+          "text": "Ceftazidime-avibactam plus aztreonam",
+          "rationale": "Aztreonam is not hydrolyzed by NDM-1 metallo-beta-lactamase, while avibactam inhibits co-produced ESBL/AmpC enzymes."
+        },
+        {
+          "text": "Meropenem monotherapy",
+          "rationale": "NDM-1 hydrolyzes all carbapenems including meropenem."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Extended-Spectrum Beta-Lactamases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562259/",
+          "locator": "NDM-1 aztreonam synergy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI14-Q2",
+      "unitId": "MI14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Severe ESBL E. coli bacteremia drug of choice",
+      "stem": "A 63-year-old diabetic woman has urosepsis with blood cultures growing ESBL-producing Escherichia coli resistant to ceftriaxone and ciprofloxacin. What is the drug of choice?",
+      "options": [
+        {
+          "text": "Aztreonam monotherapy",
+          "rationale": "ESBLs hydrolyze aztreonam."
+        },
+        {
+          "text": "Meropenem or ertapenem",
+          "rationale": "Carbapenems are the gold-standard first-line therapy for severe ESBL-producing Enterobacterales bacteremia."
+        },
+        {
+          "text": "Oral nitrofurantoin",
+          "rationale": "Nitrofurantoin does not achieve therapeutic blood/renal parenchymal levels."
+        },
+        {
+          "text": "Cefotaxime",
+          "rationale": "ESBLs hydrolyze 3rd-generation cephalosporins."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Extended-Spectrum Beta-Lactamases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562259/",
+          "locator": "Carbapenem for ESBL",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI15-Q1",
+      "unitId": "MI15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Chronic granulomatous disease enzyme defect and test",
+      "stem": "A 4-year-old boy has recurrent liver abscesses caused by Staphylococcus aureus, Serratia marcescens, and Aspergillus fumigatus. Dihydrorhodamine (DHR) flow cytometry shows absent neutrophil fluorescence. Which enzyme complex is defective?",
+      "options": [
+        {
+          "text": "NADPH oxidase",
+          "rationale": "NADPH oxidase deficiency prevents the respiratory burst (superoxide generation), selectively impairing killing of catalase-positive organisms."
+        },
+        {
+          "text": "Bruton tyrosine kinase (BTK)",
+          "rationale": "Causes X-linked agammaglobulinemia with absent B cells."
+        },
+        {
+          "text": "Myeloperoxidase (MPO)",
+          "rationale": "MPO deficiency has normal DHR/NBT respiratory burst and is usually asymptomatic."
+        },
+        {
+          "text": "Adenosine deaminase (ADA)",
+          "rationale": "Causes severe combined immunodeficiency (SCID)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Chronic Granulomatous Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493171/",
+          "locator": "NADPH oxidase and DHR",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "MI15-Q2",
+      "unitId": "MI15",
+      "format": "match",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hypersensitivity types I-IV clinical match",
+      "stem": "Match the condition with its Gell-Coombs hypersensitivity type:\n1. Anaphylaxis to penicillin — (a) Type I (IgE-mediated)\n2. Goodpasture anti-GBM disease — (b) Type II (Antibody-mediated)\n3. Post-streptococcal GN — (c) Type III (Immune complex)\n4. Tuberculin PPD skin test — (d) Type IV (T-cell delayed)",
+      "options": [
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps Type II and Type III."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "Anaphylaxis = Type I, Goodpasture = Type II, PSGN = Type III, PPD = Type IV."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps Type I and Type II."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps Type I and Type IV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Chronic Granulomatous Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493171/",
+          "locator": "Immunology overview",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}

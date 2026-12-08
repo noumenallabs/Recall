@@ -1,0 +1,12 @@
+node_modules/
+.next/
+next-env.d.ts
+tsconfig.tsbuildinfo
+test-results/
+playwright-report/
+.env*
+staging-test-results/
+.artifacts/
+lab-test-results/
+cardiovascular-test-results/
+.recall-data/

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-microbiology-part09",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5E401",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Malassezia furfur Pityriasis Versicolor",
+      "stem": "A 22-year-old athlete presents in summer with well-demarcated hypopigmented scaly macules on his chest and back that fluoresce golden-yellow under Wood's lamp. KOH mount of skin scrapings shows short curved hyphae and clusters of round yeasts ('spaghetti and meatballs'). What is the pathogen?",
+      "options": [
+        {
+          "text": "Trichophyton rubrum (anthropophilic dermatophyte)",
+          "rationale": "T. rubrum causes annular tinea corporis with central clearing and long branching septate hyphae, not spaghetti-and-meatballs."
+        },
+        {
+          "text": "Malassezia furfur (lipophilic yeast)",
+          "rationale": "Malassezia furfur (and M. globosa) causes pityriasis (tinea) versicolor; azelaic acid inhibits melanocytes causing hypopigmentation, KOH shows 'spaghetti and meatballs', and culture requires olive oil overlay on SDA (treat with topical selenium sulfide or ketoconazole)."
+        },
+        {
+          "text": "Hortaea werneckii (dematiaceous mold)",
+          "rationale": "Hortaea werneckii causes tinea nigra—a solitary brown-black macular patch on the palm or sole."
+        },
+        {
+          "text": "Microsporum canis (zoophilic dermatophyte)",
+          "rationale": "M. canis causes tinea capitis with bright green (not golden-yellow) Wood's lamp fluorescence."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E402",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dermatophyte Genus Conidia Morphology",
+      "stem": "A skin scraping from an erythematous scaly groin rash (tinea cruris) grows a dermatophyte on Sabouraud dextrose agar that produces ONLY abundant club-shaped, smooth-walled macroconidia arranged in beaver-tail clusters and ZERO microconidia, while sparing hair shafts. Which genus is this?",
+      "options": [
+        {
+          "text": "Microsporum (infects skin and hair only)",
+          "rationale": "Microsporum produces thick-walled rough spindle-shaped macroconidia and spares nails, not hair."
+        },
+        {
+          "text": "Trichophyton (infects skin, hair, and nails)",
+          "rationale": "Trichophyton produces abundant microconidia (tear-drop/grape clusters) and infects all three keratinized tissues."
+        },
+        {
+          "text": "Epidermophyton (infects skin and nails only)",
+          "rationale": "Dermatophyte triad: Trichophyton (skin, hair, nails — abundant microconidia, rare pencil macroconidia), Microsporum (skin and hair, spares nails — abundant spindle rough macroconidia), Epidermophyton (skin and nails, spares hair — club/beaver-tail macroconidia, NO microconidia)."
+        },
+        {
+          "text": "Candida (infects skin, mucosa, and nails)",
+          "rationale": "Candida is a budding yeast forming pseudohyphae, not a macroconidia-forming dermatophyte mold."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E403",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tinea Capitis Kerion & Oral Therapy",
+      "stem": "A 7-year-old boy presents with a boggy, indurated, tender scalp plaque studded with pustules, broken hairs, and posterior cervical lymphadenopathy (Kerion). Why are topical antifungals alone insufficient for tinea capitis?",
+      "options": [
+        {
+          "text": "Dermatophytes are intrinsically resistant to all topical azoles",
+          "rationale": "Topical azoles work well for superficial tinea corporis/cruris/pedis, just not deep follicular tinea capitis."
+        },
+        {
+          "text": "Kerion is a pure bacterial abscess needing incision only",
+          "rationale": "Kerion is a vigorous Type IV cell-mediated inflammatory reaction to dermatophytes; incision/drainage is avoided."
+        },
+        {
+          "text": "Intravenous amphotericin B is mandatory for scalp tinea",
+          "rationale": "Systemic IV amphotericin B is never needed for cutaneous dermatophyte infections."
+        },
+        {
+          "text": "Topicals cannot penetrate deep hair follicles; use oral griseofulvin/terbinafine",
+          "rationale": "Tinea capitis invades inside/around hair shafts deep within follicles; systemic oral therapy (oral terbinafine for Trichophyton or oral griseofulvin for Microsporum) is mandatory, as topical creams fail to reach follicular roots."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E404",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Sporothrix schenckii Lymphocutaneous Sporotrichosis",
+      "stem": "Two weeks after being pricked by a rose thorn while gardening, a 44-year-old florist develops a painless ulcerating nodule on his finger followed by a linear chain of firm subcutaneous nodules ascending up his forearm lymphatics. What dimorphic tissue morphology and treatment are classic?",
+      "options": [
+        {
+          "text": "Cigar-shaped budding yeasts (asteroid bodies); oral itraconazole",
+          "rationale": "Sporothrix schenckii is a thermally dimorphic fungus (mold with rosette/flower-like conidia at 25 °C; cigar-shaped yeasts with eosinophilic Splendore-Hoeppli asteroid bodies at 37 °C); oral itraconazole (or SSKI) is first-line."
+        },
+        {
+          "text": "Sclerotic copper-penny bodies; surgical excision alone",
+          "rationale": "Copper-penny sclerotic (Medlar/muriform) bodies are pathognomonic for chromoblastomycosis."
+        },
+        {
+          "text": "Broad-based figure-8 budding yeasts; oral fluconazole",
+          "rationale": "Broad-based budding yeasts characterize Blastomyces dermatitidis."
+        },
+        {
+          "text": "Intracellular yeasts inside macrophages; IV caspofungin",
+          "rationale": "Tiny intracellular yeasts inside macrophages characterize Histoplasma capsulatum, and echinocandins are inactive against dimorphic fungi."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E405",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chromoblastomycosis Medlar Bodies",
+      "stem": "A barefoot farmer from rural southern India presents with chronic, slowly growing, warty, cauliflower-like verrucous plaques on his lower leg following minor thorn trauma. Biopsy shows thick-walled, brown, septate, muriform cells resembling 'copper pennies'. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Eumycetoma (Madura foot black grains)",
+          "rationale": "Mycetoma presents with the triad of tumefaction, multiple draining sinus tracts, and visible colored granules/grains, not verrucous copper-penny plaques."
+        },
+        {
+          "text": "Chromoblastomycosis (Medlar / sclerotic bodies)",
+          "rationale": "Chromoblastomycosis is a chronic subcutaneous dematiaceous (melanin-pigmented) fungal infection caused by Fonsecaea pedrosoi, Phialophora verrucosa, or Cladophialophora carrionii; brown thick-walled 'copper penny' sclerotic (Medlar) bodies are pathognomonic."
+        },
+        {
+          "text": "Rhinosporidiosis (giant sporangia)",
+          "rationale": "Rhinosporidiosis causes friable strawberry-like nasal polyps containing huge sporangia filled with endospores."
+        },
+        {
+          "text": "Phaeohyphomycosis (pigmented septate hyphae)",
+          "rationale": "Phaeohyphomycosis shows pigmented hyphae/yeasts in tissue (often brain abscess), NOT muriform copper-penny sclerotic bodies."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E406",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycetoma (Madura Foot): Eumycetoma vs Actinomycetoma",
+      "stem": "A 38-year-old agricultural laborer presents with a painless, chronically swollen foot riddled with multiple draining sinus tracts discharging hard, BLACK macroscopic grains. What distinguishes fungal eumycetoma from bacterial actinomycetoma?",
+      "options": [
+        {
+          "text": "Black grains = Actinomycetoma (Nocardia); treat with penicillin",
+          "rationale": "Black grains are exclusively eumycetoma (fungal), never bacterial actinomycetoma."
+        },
+        {
+          "text": "Red grains = Eumycetoma (Aspergillus); treat with amphotericin",
+          "rationale": "Red grains are caused by bacterial Actinomadura pelletieri (actinomycetoma)."
+        },
+        {
+          "text": "Black grains = Eumycetoma (Madurella mycetomatis); thick fungal hyphae",
+          "rationale": "Mycetoma triad = painless swelling + multiple sinuses + grains. Black grains are ALWAYS fungal eumycetoma (e.g., Madurella mycetomatis, broad septate hyphae >2 micrometers, responds poorly to drugs/needs itraconazole + surgery), whereas red/pink/yellow-white grains with thin <1 micrometer filaments are bacterial actinomycetoma (Nocardia, Actinomadura, Streptomyces — responds well to antibiotics)."
+        },
+        {
+          "text": "Both are caused by anaerobic Gram-positive Actinomyces israelii",
+          "rationale": "A. israelii causes cervicofacial lumpy jaw, not tropical barefoot Madura foot."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E407",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Rhinosporidiosis (Rhinosporidium seeberi)",
+      "stem": "A 28-year-old man from Kerala who frequently bathes in stagnant village ponds presents with nasal obstruction and epistaxis from a friable, bleeding, strawberry-like polypoid nasal mass. Histopathology shows huge thick-walled sporangia (up to 350 micrometers) packed with thousands of endospores. What is the causative organism?",
+      "options": [
+        {
+          "text": "Coccidioides immitis (desert spherules)",
+          "rationale": "Coccidioides spherules are smaller (20–80 micrometers), acquired by inhaling desert dust in the Americas, and cause pulmonary Valley fever."
+        },
+        {
+          "text": "Mucorales Rhizopus (angioinvasive hyphae)",
+          "rationale": "Rhizopus forms broad aseptate 90-degree hyphae causing black necrotic palatal eschars in DKA, not chronic strawberry polyps."
+        },
+        {
+          "text": "Aspergillus flavus (allergic fungal sinusitis)",
+          "rationale": "Aspergillus forms narrow 45-degree septate hyphae with allergic mucin, not 350-micrometer endospore sporangia."
+        },
+        {
+          "text": "Rhinosporidium seeberi (aquatic mesomycetozoean protist)",
+          "rationale": "Rhinosporidium seeberi (historically grouped in mycology, now classified as an aquatic protist of Mesomycetozoea) cannot be cultured in vitro; huge sporangia (much larger than Coccidioides spherules) filled with endospores are diagnostic, treated by surgical excision with electrocautery of the base."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E408",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Histoplasma capsulatum Intracellular Yeasts",
+      "stem": "A spelunker who explored bat-guano-filled caves in the Ohio-Mississippi River valley (or Gangetic plain) develops fever, mediastinal lymphadenopathy, oral mucosal ulcers, and pancytopenia. Bone marrow smear shows macrophages packed with tiny 2–4 micrometer oval budding yeasts (smaller than an RBC). What is the fungus?",
+      "options": [
+        {
+          "text": "Histoplasma capsulatum (lacks true capsule)",
+          "rationale": "Histoplasma capsulatum ('Histo hides inside macrophages') is a thermally dimorphic fungus (tuberculate macroconidia at 25 °C; tiny intracellular yeasts with a shrinkage halo—NOT a true capsule—at 37 °C); urine/serum Histoplasma antigen is the most sensitive test in disseminated disease."
+        },
+        {
+          "text": "Cryptococcus neoformans (true mucicarmine capsule)",
+          "rationale": "Cryptococcus has a thick true polysaccharide capsule (5–10 micrometers), is NOT dimorphic, and is typically extracellular."
+        },
+        {
+          "text": "Leishmania donovani (amastigotes with kinetoplast)",
+          "rationale": "LD bodies are protozoa inside macrophages that possess a distinct rod-shaped kinetoplast and stain negative on GMS/PAS fungal stains."
+        },
+        {
+          "text": "Blastomyces dermatitidis (broad-based budding)",
+          "rationale": "Blastomyces yeasts are large (8–15 micrometers, size of an RBC) with thick refractile walls and broad-based budding."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Fungal Infections & Dimorphic Mycoses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585050/",
+          "locator": "Endemic and Opportunistic Mycoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E409",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Blastomyces dermatitidis Broad-Based Budding",
+      "stem": "A 45-year-old forestry worker from the Great Lakes region presents with chronic pneumonia, verrucous crusted skin plaques mimicking squamous cell carcinoma, and lytic bone lesions. Sputum KOH mount shows large (8–15 micrometer), thick-walled, doubly refractile yeasts with a single BROAD-BASED bud. What is the pathogen?",
+      "options": [
+        {
+          "text": "Histoplasma capsulatum",
+          "rationale": "Histoplasma forms tiny (2–4 micrometer) narrow-based intracellular yeasts inside macrophages."
+        },
+        {
+          "text": "Blastomyces dermatitidis",
+          "rationale": "Blastomyces dermatitidis is a thermally dimorphic fungus endemic to the Mississippi/Ohio River valleys and Great Lakes; 'Blastomyces Buds Broadly' (figure-of-8 broad-based budding yeast at 37 °C; lollipop microconidia at 25 °C); treat mild disease with itraconazole, severe/CNS with liposomal amphotericin B."
+        },
+        {
+          "text": "Paracoccidioides brasiliensis",
+          "rationale": "Paracoccidioides forms multiple narrow-based buds around a central mother yeast ('mariner's wheel' / pilot's wheel)."
+        },
+        {
+          "text": "Coccidioides immitis",
+          "rationale": "Coccidioides forms large thick-walled spherules filled with endospores in tissue, NOT budding yeasts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Fungal Infections & Dimorphic Mycoses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585050/",
+          "locator": "Endemic and Opportunistic Mycoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E410",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Coccidioides immitis Tissue Spherules",
+      "stem": "After a dust storm in Arizona, a construction worker develops fever, cough, erythema nodosum, arthralgias ('desert rheumatism'), and peripheral eosinophilia. Lung biopsy shows thick-walled 60-micrometer spherules packed with endospores. What is the infectious form inhaled from soil?",
+      "options": [
+        {
+          "text": "Tuberculate macroconidia with finger-like projections",
+          "rationale": "Tuberculate macroconidia are the mold-phase hallmark of Histoplasma capsulatum."
+        },
+        {
+          "text": "Encapsulated basidiospores from pigeon guano",
+          "rationale": "Encapsulated yeasts/basidiospores from pigeon droppings belong to Cryptococcus neoformans."
+        },
+        {
+          "text": "Barrel-shaped arthroconidia (arthrospores) from mold phase",
+          "rationale": "Coccidioides immitis/posadasii is a dimorphic fungus endemic to the US Southwest/Mexico; in soil (25 °C) it forms alternating barrel-shaped arthroconidia (extremely infectious lab hazard!), which convert into endospore-filled spherules at 37 °C in human lungs."
+        },
+        {
+          "text": "Cigar-shaped microconidia on rose thorns",
+          "rationale": "Cigar-shaped yeasts are the tissue phase of Sporothrix schenckii."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Fungal Infections & Dimorphic Mycoses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585050/",
+          "locator": "Endemic and Opportunistic Mycoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E411",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Paracoccidioides brasiliensis Mariner's Wheel",
+      "stem": "A 50-year-old male coffee farmer from rural Brazil presents with painful mulberry-like stomatitis ulcers of the palate, cervical lymphadenopathy, and bilateral pulmonary infiltrates. Biopsy shows large yeasts surrounded by multiple narrow-necked daughter buds ('captain's wheel'). Why is this disease ~15 times more common in men?",
+      "options": [
+        {
+          "text": "Fungus exclusively infects X-linked immune receptors",
+          "rationale": "No X-linked receptor accounts for the sex bias; it is hormonal estrogen inhibition of dimorphic conversion."
+        },
+        {
+          "text": "Women produce innate neutralizing antibodies to chitin",
+          "rationale": "The female protection is driven by beta-estradiol blocking yeast transformation, not innate anti-chitin IgG."
+        },
+        {
+          "text": "Vector mosquitoes preferentially bite adult males",
+          "rationale": "Paracoccidioides is acquired by inhaling soil conidia, not via mosquito vectors."
+        },
+        {
+          "text": "Estrogen inhibits transformation of conidia into pathogenic yeast",
+          "rationale": "Paracoccidioides brasiliensis (South American blastomycosis, 'mariner's wheel' / Mickey Mouse ears) is strongly male-predominant because 17-beta-estradiol inhibits the mycelial-to-yeast thermal transition."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Fungal Infections & Dimorphic Mycoses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585050/",
+          "locator": "Endemic and Opportunistic Mycoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E412",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Talaromyces (Penicillium) marneffei in Northeast India",
+      "stem": "An HIV-positive man (CD4 35/mm³) from Manipur, Northeast India, presents with fever, hepatosplenomegaly, and central umbilicated molluscum-like papules on his face. Skin scraping shows oval intracellular yeasts dividing by BINARY FISSION with a central transverse septum, and culture at 25 °C produces a diffusible red pigment. What is the pathogen?",
+      "options": [
+        {
+          "text": "Talaromyces marneffei",
+          "rationale": "Talaromyces marneffei is the ONLY dimorphic fungus that divides by binary fission (transverse central septum—NOT budding) in tissue; endemic to Southeast Asia and Northeast India (bamboo rats), producing broom-like conidiophores and red diffusible pigment at 25 °C."
+        },
+        {
+          "text": "Histoplasma capsulatum var. capsulatum",
+          "rationale": "Histoplasma divides by narrow-based budding (never transverse binary fission) and produces no diffusible red pigment."
+        },
+        {
+          "text": "Cryptococcus neoformans var. grubii",
+          "rationale": "Cryptococcus is an encapsulated budding yeast without thermal dimorphism or red agar pigment."
+        },
+        {
+          "text": "Molluscum contagiosum poxvirus",
+          "rationale": "While lesions mimic molluscum contagiosum clinically, skin scraping shows fungal yeasts with transverse septa."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Fungal Infections & Dimorphic Mycoses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585050/",
+          "locator": "Endemic and Opportunistic Mycoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E413",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Candida albicans Germ Tube (Reynolds-Braude)",
+      "stem": "A yeast isolated from a patient with esophageal thrush is incubated in human serum at 37 °C for 2–3 hours, producing thin filamentous outgrowths without constriction at the base of the mother yeast cell. What diagnostic test is this, and which two Candida species are positive?",
+      "options": [
+        {
+          "text": "Germ tube test; Candida glabrata and Candida krusei",
+          "rationale": "C. glabrata and C. krusei are strictly germ-tube NEGATIVE (C. glabrata does not even form pseudohyphae)."
+        },
+        {
+          "text": "Germ tube test; Candida albicans and Candida dubliniensis",
+          "rationale": "The Reynolds-Braude germ tube test (filamentous extension without basal constriction in serum at 37 °C for 2 hours) rapidly identifies Candida albicans (and closely related C. dubliniensis); both also form thick-walled terminal chlamydospores on cornmeal agar."
+        },
+        {
+          "text": "Urease hydrolysis test; Candida tropicalis",
+          "rationale": "Candida species are urease-negative; urease positivity is a key feature of Cryptococcus neoformans."
+        },
+        {
+          "text": "India ink halo test; Candida auris",
+          "rationale": "India ink demonstrates the mucopolysaccharide capsule of Cryptococcus, not Candida."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Candidiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560624/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E414",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Candida krusei Intrinsic Fluconazole Resistance",
+      "stem": "An ICU patient with leukemia receiving prophylactic fluconazole develops breakthrough candidemia. Blood culture grows germ-tube-negative Candida krusei (Pichia kudriavzevii). Why did fluconazole fail, and what is the first-line treatment for candidemia?",
+      "options": [
+        {
+          "text": "Fluconazole cannot penetrate blood; switch to oral nystatin",
+          "rationale": "Oral nystatin is non-absorbable and treats only superficial mucosal thrush, never bloodstream candidemia."
+        },
+        {
+          "text": "C. krusei lacks ergosterol; switch to oral griseofulvin",
+          "rationale": "Griseofulvin is active only against keratinophilic dermatophytes, not Candida."
+        },
+        {
+          "text": "Intrinsically fluconazole-resistant; treat with IV echinocandin (caspofungin/micafungin)",
+          "rationale": "Candida krusei is INTRINSICALLY resistant to fluconazole (and C. glabrata shows dose-dependent/high azole resistance); IDSA guidelines recommend an IV echinocandin (micafungin, caspofungin, or anidulafungin) as first-line empiric therapy for all candidemia."
+        },
+        {
+          "text": "C. krusei is resistant to echinocandins; double fluconazole dose",
+          "rationale": "C. krusei is intrinsically resistant to fluconazole regardless of dose, and remains susceptible to echinocandins."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E415",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Candida auris Hospital Outbreak Threat",
+      "stem": "A tertiary ICU experiences a persistent multidrug-resistant fungal outbreak colonizing patients' skin, bed rails, and reusable axillary thermometers, frequently misidentified by older biochemical systems as Candida haemulonii. Which emerging yeast is this?",
+      "options": [
+        {
+          "text": "Candida albicans",
+          "rationale": "C. albicans is rarely pan-drug-resistant and is easily identified by germ tube or CHROMagar without misidentification as C. haemulonii."
+        },
+        {
+          "text": "Cryptococcus gattii",
+          "rationale": "C. gattii is an environmental eucalyptus-associated yeast causing pulmonary/CNS cryptococcosis in immunocompetent hosts."
+        },
+        {
+          "text": "Saccharomyces cerevisiae",
+          "rationale": "S. cerevisiae is baker's/brewer's yeast, only rarely causing probiotic-associated fungemia."
+        },
+        {
+          "text": "Candida auris",
+          "rationale": "Candida auris is a global urgent-threat nosocomial yeast resistant to routine hospital quaternary ammonium disinfectants (requires sporicidal/bleach cleaning), frequently multidrug-resistant (fluconazole, amphotericin B, and occasionally echinocandins), requiring MALDI-TOF MS or sequencing for accurate ID."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Candidiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560624/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E416",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Candida glabrata Morphology",
+      "stem": "A diabetic woman with recurrent vulvovaginal candidiasis fails standard oral fluconazole. Vaginal culture grows a yeast that forms ONLY tiny budding blastoconidia without ANY pseudohyphae or true hyphae on cornmeal agar. Which Candida species is this?",
+      "options": [
+        {
+          "text": "Candida glabrata",
+          "rationale": "Unlike C. albicans (yeasts + pseudohyphae + true hyphae + chlamydospores), Candida glabrata forms ONLY small budding yeast cells (no pseudohyphae) and exhibits reduced azole susceptibility."
+        },
+        {
+          "text": "Candida albicans",
+          "rationale": "C. albicans readily forms germ tubes, pseudohyphae, true hyphae, and chlamydospores."
+        },
+        {
+          "text": "Candida tropicalis",
+          "rationale": "C. tropicalis forms abundant pseudohyphae and blastoconidia on cornmeal agar."
+        },
+        {
+          "text": "Candida dubliniensis",
+          "rationale": "C. dubliniensis closely resembles C. albicans, forming germ tubes, pseudohyphae, and abundant chlamydospores."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Candidiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560624/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E417",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Cryptococcus neoformans Meningitis Diagnosis",
+      "stem": "An HIV-positive man (CD4 42/mm³) presents with 2 weeks of progressive headache, diplopia, and CSF opening pressure of 34 cm H2O. India ink shows encapsulated budding yeasts. Which test has the HIGHEST sensitivity (>95%) and specificity for rapid diagnosis?",
+      "options": [
+        {
+          "text": "CSF Gram stain alone",
+          "rationale": "Cryptococcus stains poorly/stippled on Gram stain with very low sensitivity."
+        },
+        {
+          "text": "CSF cryptococcal antigen (CrAg) assay",
+          "rationale": "Cryptococcal capsular polysaccharide antigen (CrAg) detection by lateral flow assay (or latex agglutination) in CSF or serum has >95–99% sensitivity and specificity—far superior to India ink microscopy (~60–80%)."
+        },
+        {
+          "text": "Serum 1,3-beta-D-glucan (BDG) assay",
+          "rationale": "Cryptococcus (and Mucorales) produces virtually NO 1,3-beta-D-glucan, so serum BDG is characteristically NEGATIVE."
+        },
+        {
+          "text": "Serum galactomannan ELISA assay",
+          "rationale": "Galactomannan is a cell-wall polysaccharide antigen specific for Aspergillus species, not Cryptococcus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cryptococcosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448148/",
+          "locator": "Microbiology and Clinical Features",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E418",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cryptococcus Melanin & Urease Markers",
+      "stem": "Which biochemical enzyme and selective brown-colony agar differentiate Cryptococcus neoformans from Candida species in the microbiology laboratory?",
+      "options": [
+        {
+          "text": "Urease-negative; green colonies on CHROMagar",
+          "rationale": "Green colonies on CHROMagar Candida identify Candida albicans, which is urease-negative."
+        },
+        {
+          "text": "Germ-tube positive; yellow colonies on TCBS agar",
+          "rationale": "Germ-tube positivity identifies C. albicans, and TCBS agar is for bacterial Vibrio."
+        },
+        {
+          "text": "Urease-positive; brown colonies on Niger (birdseed) agar",
+          "rationale": "Cryptococcus neoformans is strongly urease-positive (unlike Candida) and expresses phenoloxidase (laccase), which converts caffeic acid in Niger seed (Guizotia abyssinica / birdseed) agar into melanin, producing diagnostic brown-black colonies (also stains red with Mayer mucicarmine)."
+        },
+        {
+          "text": "Catalase-negative; black colonies on tellurite agar",
+          "rationale": "Tellurite agar is for bacterial Corynebacterium diphtheriae."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cryptococcosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448148/",
+          "locator": "Microbiology and Clinical Features",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E419",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Cryptococcal Meningitis Induction Therapy",
+      "stem": "What is the WHO/IDSA gold-standard induction antifungal regimen for HIV-associated cryptococcal meningitis, combined with serial therapeutic lumbar punctures for elevated intracranial pressure?",
+      "options": [
+        {
+          "text": "Intravenous caspofungin monotherapy for 14 days",
+          "rationale": "Cryptococcus is intrinsically resistant to all echinocandins (caspofungin, micafungin, anidulafungin)."
+        },
+        {
+          "text": "Oral terbinafine plus griseofulvin for 6 weeks",
+          "rationale": "Terbinafine and griseofulvin treat superficial dermatophytes, not CNS cryptococcosis."
+        },
+        {
+          "text": "Oral ketoconazole monotherapy for 10 days",
+          "rationale": "Ketoconazole has poor CSF penetration and high hepatotoxicity, never used for cryptococcal meningitis."
+        },
+        {
+          "text": "Liposomal amphotericin B plus flucytosine",
+          "rationale": "Induction therapy combines amphotericin B (liposomal or deoxycholate) PLUS flucytosine (5-FC) for rapid fungicidal CSF sterilization, followed by consolidation and maintenance with oral fluconazole; echinocandins have ZERO activity against Cryptococcus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E420",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Aspergillus Hyphal Morphology",
+      "stem": "A lung biopsy from a neutropenic leukemia patient with invasive pulmonary aspergillosis shows angioinvasive fungal hyphae with surrounding hemorrhagic infarction. What is the characteristic microscopic morphology of Aspergillus in tissue?",
+      "options": [
+        {
+          "text": "Narrow, uniform, SEPTATE hyphae branching at 45° acute angles",
+          "rationale": "Aspergillus displays uniform, narrow (3–6 micrometer), SEPTATE hyphae with dichotomous acute-angle (45°) branching—in sharp contrast to Mucorales (broad, ribbon-like, pauciseptate hyphae branching at 90° right angles)."
+        },
+        {
+          "text": "Broad, ribbon-like, aseptate hyphae branching at 90°",
+          "rationale": "Broad, ribbon-like, pauciseptate 90°-branching hyphae are diagnostic of Mucorales (Rhizopus, Mucor, Lichtheimia)."
+        },
+        {
+          "text": "Pseudohyphae with budding blastoconidia and constrictions",
+          "rationale": "Pseudohyphae with oval budding yeasts characterize Candida species."
+        },
+        {
+          "text": "Thick-walled spherules packed with endospores",
+          "rationale": "Endospore-filled spherules characterize Coccidioides immitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Aspergillosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482241/",
+          "locator": "Clinical Syndromes and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E421",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Invasive Aspergillosis Diagnosis & Drug of Choice",
+      "stem": "A 54-year-old man undergoing AML induction chemotherapy with prolonged neutropenia develops pleuritic chest pain and hemoptysis. Chest CT shows a pulmonary nodule surrounded by a ground-glass 'halo sign'. Which serum biomarker and first-line antifungal drug are indicated?",
+      "options": [
+        {
+          "text": "Serum CrAg; oral fluconazole monotherapy",
+          "rationale": "CrAg detects Cryptococcus, and fluconazole has ZERO activity against Aspergillus molds."
+        },
+        {
+          "text": "Serum/BAL galactomannan; IV voriconazole",
+          "rationale": "Galactomannan (Aspergillus cell-wall antigen) in serum or BAL plus CT halo sign confirms invasive aspergillosis; voriconazole (or isavuconazole) is the IDSA drug of choice, superior in survival to amphotericin B."
+        },
+        {
+          "text": "Urine Histoplasma antigen; oral terbinafine",
+          "rationale": "Histoplasma antigen detects histoplasmosis, and terbinafine is for dermatophytes."
+        },
+        {
+          "text": "Stool wet mount; intravenous vancomycin",
+          "rationale": "Vancomycin is an antibacterial glycopeptide with zero antifungal activity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Aspergillosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482241/",
+          "locator": "Clinical Syndromes and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E422",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Allergic Bronchopulmonary Aspergillosis (ABPA)",
+      "stem": "A 32-year-old woman with poorly controlled asthma expectorates brownish mucus plugs. Chest CT reveals central (proximal) bronchiectasis, peripheral eosinophilia is 18%, and total serum IgE is 2,400 IU/mL with positive Aspergillus skin prick test. What is the pathogenesis and mainstay treatment?",
+      "options": [
+        {
+          "text": "Angioinvasive lung infarction; emergency lobectomy",
+          "rationale": "ABPA is non-invasive hypersensitivity, not angioinvasive aspergillosis."
+        },
+        {
+          "text": "Cavitary fungus ball; oral flucytosine monotherapy",
+          "rationale": "A fungus ball inside a preexisting TB cavity is an aspergilloma (Monod air-crescent sign), not ABPA."
+        },
+        {
+          "text": "Type I/III hypersensitivity to Aspergillus; systemic corticosteroids",
+          "rationale": "ABPA is an exaggerated IgE (Type I) and IgG (Type III) hypersensitivity reaction to Aspergillus fumigatus colonizing airways in asthma or cystic fibrosis (without tissue invasion); systemic corticosteroids are the cornerstone of therapy (itraconazole/voriconazole added as steroid-sparing)."
+        },
+        {
+          "text": "Type IV granulomatous vasculitis; IV amphotericin B",
+          "rationale": "IV amphotericin B is not indicated for allergic ABPA."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Aspergillosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482241/",
+          "locator": "Clinical Syndromes and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E423",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Aspergilloma (Mycetoma / Fungus Ball)",
+      "stem": "A 55-year-old man who was cured of cavitary pulmonary tuberculosis 5 years ago presents with recurrent hemoptysis. Chest CT demonstrates a gravity-dependent mobile soft-tissue mass inside an old upper-lobe cavity outlined by a crescent of air ('Monod sign'). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Invasive angioinvasive aspergillosis",
+          "rationale": "Invasive aspergillosis occurs in severely neutropenic/immunocompromised hosts with CT halo sign, not a mobile ball in an old TB cavity."
+        },
+        {
+          "text": "Hydatid cyst water-lily sign",
+          "rationale": "Echinococcus hydatid cyst rupture shows a floating collapsed endocyst ('water-lily sign'), not a gravity-mobile fungal ball in an old TB cavity."
+        },
+        {
+          "text": "Allergic bronchopulmonary aspergillosis",
+          "rationale": "ABPA presents with asthma, eosinophilia, high IgE, and central bronchiectasis, not a cavitary fungus ball."
+        },
+        {
+          "text": "Pulmonary aspergilloma",
+          "rationale": "An aspergilloma is a saprophytic colonization of a preexisting lung cavity (typically healed TB) by tangled Aspergillus hyphae, fibrin, and mucus, producing the classic positional air-crescent (Monod) sign; treat symptomatic/massive hemoptysis with bronchial artery embolization or surgical resection."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Aspergillosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482241/",
+          "locator": "Clinical Syndromes and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E424",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Aspergillus flavus Aflatoxin B1",
+      "stem": "Chronic ingestion of peanuts, maize, and grains stored in warm, humid conditions contaminated with Aspergillus flavus strongly increases the risk of hepatocellular carcinoma (especially synergizing with Hepatitis B). Which specific tumor suppressor mutation is induced by Aflatoxin B1?",
+      "options": [
+        {
+          "text": "TP53 codon 249 G-to-T transversion mutation",
+          "rationale": "Aflatoxin B1 (produced by Aspergillus flavus and A. parasiticus) is metabolized to an epoxide that forms DNA adducts causing a signature G:C to T:A transversion at codon 249 of the TP53 tumor suppressor gene."
+        },
+        {
+          "text": "BRAF V600E point mutation",
+          "rationale": "BRAF V600E is associated with melanoma, papillary thyroid cancer, and hairy cell leukemia."
+        },
+        {
+          "text": "Philadelphia chromosome t(9;22) BCR-ABL",
+          "rationale": "BCR-ABL translocation defines chronic myeloid leukemia (CML)."
+        },
+        {
+          "text": "APC tumor suppressor deletion on chromosome 5q",
+          "rationale": "APC loss drives familial adenomatous polyposis and colorectal cancer."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Aspergillosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482241/",
+          "locator": "Clinical Syndromes and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E425",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Rhino-Orbital-Cerebral Mucormycosis Risk Factors",
+      "stem": "A 56-year-old man with uncontrolled diabetic ketoacidosis (and recent high-dose dexamethasone for COVID-19) presents with severe facial pain, periorbital edema, proptosis, ophthalmoplegia, and a black necrotic eschar on the hard palate. Why does DKA uniquely predispose to Rhizopus/Mucorales?",
+      "options": [
+        {
+          "text": "Hyperglycemia enhances fungal chitin synthesis via insulin",
+          "rationale": "DKA is an insulin-deficient state; the mechanism is acidotic free iron release, ketone reductase, and neutrophil impairment."
+        },
+        {
+          "text": "Acidosis releases free iron and Rhizopus uses ketone reductase",
+          "rationale": "Acidemia dissociates iron from transferrin (providing free iron essential for Mucorales growth), hyperglycemia impairs neutrophil chemotaxis, and Rhizopus uniquely expresses ketone reductase to thrive in ketone-rich environments (deferoxamine iron chelation is also a classic risk factor)."
+        },
+        {
+          "text": "Ketoacidosis destroys IgE antibodies needed to clear molds",
+          "rationale": "Neutrophils and macrophages (not IgE) are the primary defense against angioinvasive Mucorales."
+        },
+        {
+          "text": "Dexamethasone directly converts Candida into Rhizopus",
+          "rationale": "Candida and Rhizopus are completely unrelated fungal taxa."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Mucormycosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544364/",
+          "locator": "Pathogenesis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E426",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Mucormycosis Treatment & Voriconazole Failure",
+      "stem": "A tissue biopsy from a necrotic maxillary sinus eschar confirms broad, ribbon-like, aseptate hyphae branching at 90° (Mucormycosis). What is the mandatory emergency management, and why must voriconazole NEVER be used?",
+      "options": [
+        {
+          "text": "Intravenous voriconazole monotherapy without surgery",
+          "rationale": "Mucorales are intrinsically resistant to voriconazole (in fact, voriconazole prophylaxis selects for breakthrough mucormycosis)."
+        },
+        {
+          "text": "Intravenous caspofungin monotherapy for 21 days",
+          "rationale": "All echinocandins have zero intrinsic activity against Mucorales."
+        },
+        {
+          "text": "Urgent surgical debridement + liposomal amphotericin B; Mucorales resist voriconazole",
+          "rationale": "Mucormycosis requires immediate aggressive surgical debridement, correction of DKA/immunosuppression, and high-dose IV liposomal amphotericin B (step-down to posaconazole or isavuconazole); Mucorales are INTRINSICALLY RESISTANT to voriconazole, fluconazole, and all echinocandins."
+        },
+        {
+          "text": "Oral fluconazole plus topical nystatin rinse",
+          "rationale": "Fluconazole and nystatin have zero activity against angioinvasive Mucorales."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Mucormycosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544364/",
+          "locator": "Pathogenesis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E427",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pneumocystis jirovecii Pneumonia (PJP) Diagnostics",
+      "stem": "An HIV-positive man (CD4 80/mm³) presents with subacute dry cough, progressive exertional dyspnea, hypoxia, elevated serum LDH, and bilateral perihilar ground-glass infiltrates on CT. Which BAL stain and unique cell-membrane feature define Pneumocystis jirovecii?",
+      "options": [
+        {
+          "text": "India ink halo stain; thick ergosterol capsule",
+          "rationale": "India ink stains Cryptococcus, and P. jirovecii lacks ergosterol."
+        },
+        {
+          "text": "KOH mount; narrow 45° branching septate hyphae",
+          "rationale": "Narrow 45° septate hyphae identify Aspergillus, not Pneumocystis."
+        },
+        {
+          "text": "Acid-fast ZN stain; mycolic acid cell wall",
+          "rationale": "Mycolic acids belong to Mycobacterium, not fungal Pneumocystis."
+        },
+        {
+          "text": "GMS stain showing cup/crushed ping-pong cysts; cholesterol membrane",
+          "rationale": "Pneumocystis jirovecii (formerly P. carinii) is an atypical fungus that cannot be cultured on routine media and contains CHOLESTEROL (not ergosterol) in its membrane—rendering azoles and amphotericin B ineffective; GMS/methenamine silver stains cup-shaped/crushed ping-pong ball cysts, and serum 1,3-beta-D-glucan is strongly positive."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E428",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pneumocystis jirovecii Treatment & Steroid Threshold",
+      "stem": "A patient with AIDS and severe PJP has room-air PaO2 of 58 mmHg and an A-a oxygen gradient of 42 mmHg. What is the first-line antimicrobial drug AND the mandatory adjunctive therapy?",
+      "options": [
+        {
+          "text": "High-dose TMP-SMX plus adjunctive systemic corticosteroids",
+          "rationale": "High-dose Trimethoprim-Sulfamethoxazole (TMP-SMX) is first-line for PJP; adjunctive prednisone MUST be added whenever room-air PaO2 <70 mmHg or A-a gradient >=35 mmHg to blunt inflammatory alveolar injury from dying organisms and reduce mortality."
+        },
+        {
+          "text": "Intravenous liposomal amphotericin B alone",
+          "rationale": "P. jirovecii lacks ergosterol in its membrane, so amphotericin B and azoles are completely ineffective."
+        },
+        {
+          "text": "Oral voriconazole plus caspofungin",
+          "rationale": "Voriconazole has zero activity against P. jirovecii; TMP-SMX is first-line (alternatives: primaquine + clindamycin, atovaquone, pentamidine)."
+        },
+        {
+          "text": "TMP-SMX alone; steroids are strictly contraindicated",
+          "rationale": "Corticosteroids are proven life-saving when PaO2 <70 mmHg or A-a gradient >=35 mmHg in severe PJP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E429",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "1,3-Beta-D-Glucan (BDG) Fungal Biomarker Exceptions",
+      "stem": "Serum 1,3-beta-D-glucan (Fungitell) is a pan-fungal cell-wall biomarker positive in invasive candidiasis, invasive aspergillosis, and Pneumocystis jirovecii pneumonia. Which TWO major invasive fungal pathogens yield a characteristically NEGATIVE beta-D-glucan test?",
+      "options": [
+        {
+          "text": "Candida albicans and Aspergillus fumigatus",
+          "rationale": "Both Candida and Aspergillus produce abundant 1,3-beta-D-glucan and are classic BDG-positive fungi."
+        },
+        {
+          "text": "Cryptococcus species and Mucorales",
+          "rationale": "Cryptococcus, Mucorales, and Blastomyces (yeast phase) contain little to no 1,3-beta-D-glucan in their cell walls, making BDG reliably negative—a high-yield distinction on NEET PG/INI-CET."
+        },
+        {
+          "text": "Pneumocystis jirovecii and Fusarium species",
+          "rationale": "Both P. jirovecii and Fusarium yield strongly positive serum 1,3-beta-D-glucan results."
+        },
+        {
+          "text": "Aspergillus flavus and Candida glabrata",
+          "rationale": "Both Aspergillus and Candida species are strongly BDG-positive."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Mucormycosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544364/",
+          "locator": "Pathogenesis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E430",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Amphotericin B Mechanism & Major Toxicities",
+      "stem": "Liposomal amphotericin B is started for disseminated histoplasmosis. What is its molecular mechanism of action, and which electrolyte abnormalities require daily monitoring during therapy?",
+      "options": [
+        {
+          "text": "Inhibits 1,3-beta-D-glucan synthase; hyperkalemia",
+          "rationale": "Beta-glucan synthase inhibition is the mechanism of echinocandins, and amphotericin causes hypokalemia (not hyperkalemia)."
+        },
+        {
+          "text": "Inhibits squalene epoxidase; severe agranulocytosis",
+          "rationale": "Squalene epoxidase inhibition is the mechanism of allylamines (terbinafine)."
+        },
+        {
+          "text": "Binds ergosterol forming membrane pores; hypokalemia and hypomagnesemia",
+          "rationale": "Polyenes (amphotericin B, nystatin) bind directly to fungal membrane ergosterol creating transmembrane ion pores that cause osmotic cell death; renal distal tubular injury causes nephrotoxicity, renal tubular acidosis, hypokalemia, and hypomagnesemia (liposomal formulation reduces nephrotoxicity)."
+        },
+        {
+          "text": "Inhibits 14-alpha-demethylase; irreversible ototoxicity",
+          "rationale": "14-alpha-demethylase (CYP450) inhibition is the mechanism of azoles."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E431",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Echinocandin Mechanism of Action",
+      "stem": "Caspofungin, micafungin, and anidulafungin are first-line intravenous agents for candidemia and salvage therapy for invasive aspergillosis. Which fungal structure and specific enzyme do echinocandins inhibit?",
+      "options": [
+        {
+          "text": "Cell membrane synthesis via lanosterol 14-alpha-demethylase",
+          "rationale": "Lanosterol 14-alpha-demethylase is inhibited by azole antifungals (fluconazole, voriconazole, itraconazole)."
+        },
+        {
+          "text": "Mitotic spindle assembly via fungal beta-tubulin",
+          "rationale": "Microtubule/mitotic spindle disruption is the mechanism of griseofulvin."
+        },
+        {
+          "text": "Nucleic acid synthesis via thymidylate synthase",
+          "rationale": "Thymidylate synthase inhibition (after conversion to 5-FU) is the mechanism of flucytosine (5-FC)."
+        },
+        {
+          "text": "Cell wall synthesis via 1,3-beta-D-glucan synthase",
+          "rationale": "Echinocandins non-competitively inhibit 1,3-beta-D-glucan synthase, disrupting fungal cell wall integrity and causing osmotic lysis; they are fungicidal against Candida and fungistatic against Aspergillus, with minimal mammalian toxicity because human cells lack cell walls."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E432",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Azole Antifungal Mechanism & Voriconazole Side Effect",
+      "stem": "A patient started on intravenous voriconazole for invasive pulmonary aspergillosis reports transient altered color perception (yellow-green tint), photophobia, and visual hallucinations 30 minutes after infusion. What enzyme do azoles inhibit?",
+      "options": [
+        {
+          "text": "Lanosterol 14-alpha-demethylase blocking ergosterol synthesis",
+          "rationale": "Azoles inhibit fungal CYP450-dependent 14-alpha-demethylase, blocking conversion of lanosterol to ergosterol; voriconazole uniquely causes reversible visual disturbances (photopsia/color changes), photosensitivity/SCC with prolonged use, and periostitis (fluoride excess)."
+        },
+        {
+          "text": "Squalene epoxidase accumulating toxic squalene",
+          "rationale": "Squalene epoxidase is inhibited by terbinafine (allylamines), not azoles."
+        },
+        {
+          "text": "1,3-beta-D-glucan synthase weakening cell walls",
+          "rationale": "Beta-glucan synthase is inhibited by echinocandins."
+        },
+        {
+          "text": "Cytosine deaminase forming 5-fluorouracil",
+          "rationale": "Cytosine deaminase converts flucytosine (5-FC) into 5-FU inside fungal cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E433",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Terbinafine Mechanism & Onychomycosis",
+      "stem": "A 48-year-old man with thickened, dystrophic, yellowed toenails (tinea unguium) caused by Trichophyton rubrum is prescribed 12 weeks of oral terbinafine. Which enzyme in the ergosterol biosynthesis pathway does terbinafine inhibit?",
+      "options": [
+        {
+          "text": "Lanosterol 14-alpha-demethylase enzyme",
+          "rationale": "14-alpha-demethylase is inhibited by azoles (itraconazole, fluconazole)."
+        },
+        {
+          "text": "Squalene epoxidase",
+          "rationale": "Terbinafine (an allylamine) inhibits squalene epoxidase, blocking conversion of squalene to lanosterol; accumulated intracellular squalene is fungicidal, making oral terbinafine the most effective first-line therapy for dermatophyte onychomycosis."
+        },
+        {
+          "text": "1,3-beta-D-glucan synthase enzyme",
+          "rationale": "Beta-glucan synthase is inhibited by intravenous echinocandins."
+        },
+        {
+          "text": "Dihydrofolate reductase enzyme",
+          "rationale": "Dihydrofolate reductase is inhibited by trimethoprim and pyrimethamine."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E434",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Flucytosine (5-FC) Mechanism & Monotherapy Rule",
+      "stem": "Flucytosine is combined with liposomal amphotericin B during induction for cryptococcal meningitis. How does flucytosine achieve selective fungal toxicity, and why is it never used as monotherapy?",
+      "options": [
+        {
+          "text": "Directly binds ergosterol pores; causes renal stones",
+          "rationale": "Ergosterol pore binding is the mechanism of amphotericin B, not flucytosine."
+        },
+        {
+          "text": "Inhibits fungal microtubules; causes gray baby syndrome",
+          "rationale": "Microtubule inhibition is the mechanism of griseofulvin."
+        },
+        {
+          "text": "Fungal cytosine deaminase converts it to 5-FU; rapid resistance",
+          "rationale": "Flucytosine enters fungal cells via cytosine permease and is converted by fungal-specific cytosine deaminase (absent in human cells) to 5-fluorouracil, inhibiting DNA/RNA synthesis; rapid single-step resistance mandates combination therapy (monitor for myelosuppression)."
+        },
+        {
+          "text": "Blocks chitin synthase; causes irreversible deafness",
+          "rationale": "Flucytosine acts as a pyrimidine antimetabolite via 5-FU conversion, not chitin synthase inhibition."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E435",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Griseofulvin Pharmacokinetics & Target",
+      "stem": "A 6-year-old girl with Microsporum canis tinea capitis is prescribed oral griseofulvin. Why must griseofulvin be taken with a fatty meal, and what is its mechanism of action?",
+      "options": [
+        {
+          "text": "Fat prevents gastric acid destruction; binds ergosterol",
+          "rationale": "Binding ergosterol is the mechanism of polyenes (amphotericin B/nystatin)."
+        },
+        {
+          "text": "Fat activates prodrug in liver; inhibits squalene epoxidase",
+          "rationale": "Squalene epoxidase inhibition is the mechanism of terbinafine."
+        },
+        {
+          "text": "Fat chelates calcium; inhibits 1,3-beta-D-glucan synthase",
+          "rationale": "Beta-glucan synthase inhibition is the mechanism of echinocandins."
+        },
+        {
+          "text": "Fat enhances GI absorption; disrupts fungal mitotic spindle microtubules",
+          "rationale": "Griseofulvin is poorly water-soluble so fatty food markedly improves oral absorption; it deposits in newly synthesized keratin precursor cells and binds fungal tubulin to arrest mitosis (also a CYP450 inducer and teratogenic)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E436",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Sabouraud Dextrose Agar (SDA) Selectivity",
+      "stem": "Sabouraud Dextrose Agar (SDA) is the universal routine isolation medium for fungi. What two physicochemical properties of SDA inhibit contaminating bacteria while promoting fungal growth?",
+      "options": [
+        {
+          "text": "Acidic pH (5.6) and high dextrose concentration (4%)",
+          "rationale": "Most bacteria prefer neutral pH (7.2–7.4) and are inhibited by SDA's acidic pH of 5.6 and high sugar (4% dextrose) osmotic pressure; chloramphenicol/gentamicin and cycloheximide can be added for further selectivity (note: cycloheximide inhibits Cryptococcus, Aspergillus, and Mucorales!)."
+        },
+        {
+          "text": "Alkaline pH (8.6) and 6.5% sodium chloride",
+          "rationale": "Alkaline pH 8.6 is used for Vibrio cholerae (APW/TCBS); 6.5% NaCl selects for Enterococcus."
+        },
+        {
+          "text": "Bile salts and crystal violet dye at pH 7.4",
+          "rationale": "Bile salts and crystal violet at neutral pH are the selective components of MacConkey agar."
+        },
+        {
+          "text": "Potassium tellurite and lysed sheep erythrocytes",
+          "rationale": "Potassium tellurite blood agar is selective for Corynebacterium diphtheriae."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Candidiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560624/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E437",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fusarium Disseminated Infection in Neutropenia",
+      "stem": "A neutropenic AML patient develops high fever, painful erythematous necrotic skin nodules across the trunk and limbs, and POSITIVE routine aerobic blood cultures growing banana/canoe-shaped (sickle-shaped) multicellular macroconidia with 45° septate hyphae. Which mold uniquely gives positive blood cultures?",
+      "options": [
+        {
+          "text": "Aspergillus fumigatus",
+          "rationale": "Aspergillus almost never grows from routine peripheral blood cultures and forms vesicle-phialide conidial heads, not canoe macroconidia."
+        },
+        {
+          "text": "Fusarium species",
+          "rationale": "Unlike Aspergillus and Mucorales (which almost NEVER grow in routine blood cultures), Fusarium undergoes adventitious sporulation in vivo, yielding positive blood cultures in >50% of disseminated neutropenic cases, alongside painful necrotic skin lesions and classic canoe/banana-shaped macroconidia."
+        },
+        {
+          "text": "Rhizopus arrhizus",
+          "rationale": "Rhizopus has aseptate 90° hyphae and rarely grows from routine blood cultures."
+        },
+        {
+          "text": "Cryptococcus neoformans",
+          "rationale": "Cryptococcus is an encapsulated yeast (no hyphae or banana-shaped macroconidia)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E438",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Calcofluor White Fungal Stain",
+      "stem": "A corneal scraping from a farmer with trauma-induced fungal keratitis is stained with Calcofluor white and examined under a UV fluorescence microscope, showing bright apple-green/blue-white fluorescent fungal hyphae. Which fungal cell-wall polymer does Calcofluor white bind?",
+      "options": [
+        {
+          "text": "Ergosterol lipids in fungal plasma membranes",
+          "rationale": "Ergosterol is bound by polyenes (amphotericin B), not Calcofluor white."
+        },
+        {
+          "text": "Acid-fast mycolic acids in outer envelopes",
+          "rationale": "Mycolic acids are stained by auramine-rhodamine and Ziehl-Neelsen in mycobacteria."
+        },
+        {
+          "text": "Chitin and cellulose beta-1,4-linked polysaccharides",
+          "rationale": "Calcofluor white is a rapid fluorochrome that binds specifically to chitin and cellulose in fungal cell walls (and Acanthamoeba cyst walls), fluorescing brightly under UV light for rapid screening."
+        },
+        {
+          "text": "Mucopolysaccharide capsule sialic acid residues",
+          "rationale": "Cryptococcal polysaccharide capsules are stained by Mayer mucicarmine and outlined by India ink."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Candidiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560624/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E439",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fungal Keratitis (Mycotic Corneal Ulcer)",
+      "stem": "Five days after being struck in the eye by a sugarcane leaf in rural India, a farmer develops a dry-looking, grayish-white corneal ulcer with feathery/hyphate margins, satellite lesions, and a thick immobile hypopyon. What is the most common causative fungus and first-line topical eye drop?",
+      "options": [
+        {
+          "text": "Candida albicans; topical dexamethasone drops",
+          "rationale": "Topical steroids worsen fungal keratitis dramatically and risk corneal perforation."
+        },
+        {
+          "text": "Herpes simplex virus; topical acyclovir ointment",
+          "rationale": "HSV causes a branching dendritic ulcer with terminal bulbs, not dry feathery margins with satellite lesions after leaf trauma."
+        },
+        {
+          "text": "Pseudomonas aeruginosa; topical erythromycin alone",
+          "rationale": "Pseudomonas causes rapid wet/liquefactive corneal melting in contact lens wearers."
+        },
+        {
+          "text": "Fusarium or Aspergillus; topical 5% natamycin suspension",
+          "rationale": "Vegetative ocular trauma in India classically causes filamentous fungal keratitis (Fusarium or Aspergillus) with dry feathery margins and satellite lesions; topical 5% natamycin (a polyene) is the first-line ophthalmic antifungal."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E440",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tinea Nigra (Hortaea werneckii)",
+      "stem": "A 19-year-old coastal surfer notices a single, asymptomatic, sharply demarcated dark brown-to-black flat macule on the palm of his right hand that clinically mimics acral lentiginous melanoma. KOH mount shows dark brown septate hyphae and budding cells. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Tinea nigra caused by Hortaea werneckii",
+          "rationale": "Tinea nigra is a superficial dematiaceous (melanin-producing) fungal infection of the stratum corneum of the palms/soles caused by halophilic Hortaea werneckii (formerly Exophiala/Phaeoannellomyces werneckii); simple KOH scraping prevents unnecessary melanoma excision and responds to topical azoles/Whitfield ointment."
+        },
+        {
+          "text": "Black piedra caused by Piedraia hortae",
+          "rationale": "Piedraia hortae forms hard, gritty black nodules tightly attached to scalp hair shafts, not palmar macules."
+        },
+        {
+          "text": "White piedra caused by Trichosporon asahii",
+          "rationale": "Trichosporon forms soft white/beige nodules along axillary, pubic, or beard hair shafts."
+        },
+        {
+          "text": "Chromoblastomycosis caused by Fonsecaea pedrosoi",
+          "rationale": "Chromoblastomycosis causes chronic verrucous subcutaneous plaques with copper-penny Medlar bodies, not flat palmar macules."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E441",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "White Piedra vs Black Piedra",
+      "stem": "A 26-year-old man presents with soft, easily detachable, creamy-white to tan nodules encircling his beard and pubic hair shafts. Microscopy shows arthroconidia and blastoconidia that are urease-positive. Which fungus causes white piedra (and can also cause breakthrough fungemia in neutropenic patients)?",
+      "options": [
+        {
+          "text": "Piedraia hortae (hard scalp nodules)",
+          "rationale": "Piedraia hortae causes hard, stony black nodules on scalp hair shafts (black piedra)."
+        },
+        {
+          "text": "Trichosporon species (e.g., T. asahii, T. ovoides)",
+          "rationale": "Trichosporon species cause soft white piedra on facial/pubic/axillary hair and opportunistic disseminated trichosporonosis in neutropenic patients (intrinsically resistant to echinocandins; treat with voriconazole), whereas Piedraia hortae causes hard black piedra on scalp hair."
+        },
+        {
+          "text": "Malassezia globosa (pityriasis versicolor)",
+          "rationale": "Malassezia causes scaly hypopigmented/hyperpigmented skin macules, not hair-shaft piedra nodules."
+        },
+        {
+          "text": "Microsporum audouinii (ectothrix tinea capitis)",
+          "rationale": "M. audouinii causes gray-patch ectothrix tinea capitis with green Wood's lamp fluorescence."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E442",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Histoplasmosis Chronic Cavitary & Adrenal Disease",
+      "stem": "A 62-year-old man from eastern India with diabetes presents with weight loss, orthostatic hypotension, hyperpigmentation of palmar creases, hyponatremia, hyperkalemia, and bilateral adrenal gland enlargement on abdominal CT. Biopsy confirms small intracellular budding yeasts. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Waterhouse-Friderichsen meningococcal hemorrhage",
+          "rationale": "Waterhouse-Friderichsen is acute fulminant hemorrhagic shock over hours, not chronic bilateral adrenal yeast infection with hyperpigmentation."
+        },
+        {
+          "text": "Invasive pulmonary aspergillosis",
+          "rationale": "Aspergillus shows 45° septate hyphae and does not classically cause chronic bilateral adrenal Addison disease."
+        },
+        {
+          "text": "Disseminated histoplasmosis causing primary adrenal insufficiency",
+          "rationale": "Disseminated histoplasmosis has a strong tropism for the adrenal glands (alongside M. tuberculosis), causing bilateral adrenal enlargement, caseating necrosis, and Addisonian primary adrenal insufficiency."
+        },
+        {
+          "text": "Sporotrichosis lymphocutaneous spread",
+          "rationale": "Sporothrix spreads along limb lymphatics with cigar-shaped yeasts, not bilateral adrenal destruction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Fungal Infections & Dimorphic Mycoses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585050/",
+          "locator": "Endemic and Opportunistic Mycoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E443",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Candida Endophthalmitis & Hepatosplenic Candidiasis",
+      "stem": "Why do IDSA guidelines recommend a dilated ophthalmologic examination for all patients with Candida bloodstream infection (candidemia) even if they have no visual complaints?",
+      "options": [
+        {
+          "text": "To screen for voriconazole-induced cataracts",
+          "rationale": "Voriconazole causes transient reversible photopsia, not immediate cataracts in newly diagnosed candidemia."
+        },
+        {
+          "text": "To measure intracranial pressure via optic sheath",
+          "rationale": "Elevated ICP requiring serial LPs is the hallmark of cryptococcal meningitis, not routine candidemia."
+        },
+        {
+          "text": "To rule out CMV pizza-pie hemorrhagic retinitis",
+          "rationale": "CMV retinitis occurs in advanced AIDS (CD4 <50), whereas candidemia screening specifically looks for fungal endophthalmitis."
+        },
+        {
+          "text": "To detect hematogenous chorioretinitis/endophthalmitis requiring prolonged azole therapy",
+          "rationale": "Hematogenous Candida seeding of the retina causes chorioretinitis or vitreous endophthalmitis (fluffy white 'cotton-ball' retinal exudates); because echinocandins penetrate the vitreous poorly, ocular involvement requires switching to systemic fluconazole/voriconazole (plus intravitreal therapy if vitritis is present)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Candidiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560624/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E444",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cryptococcus gattii vs Cryptococcus neoformans",
+      "stem": "A healthy, HIV-negative 40-year-old man from British Columbia / tropical Pacific Northwest develops large pulmonary and cerebral cryptococcomas after hiking near eucalyptus and Douglas fir trees. Culture grows an encapsulated yeast that turns Canavanine-Glycine-Bromothymol Blue (CGB) agar cobalt blue. Which species is this?",
+      "options": [
+        {
+          "text": "Cryptococcus gattii",
+          "rationale": "While C. neoformans (pigeon droppings, CGB-negative) primarily causes meningitis in immunocompromised/HIV hosts, C. gattii (eucalyptus/fir trees, CGB-positive turning agar cobalt blue) classically infects immunocompetent hosts and forms focal mass-like cryptococcomas."
+        },
+        {
+          "text": "Cryptococcus neoformans var. grubii",
+          "rationale": "C. neoformans is CGB-agar negative (stays yellow-green) and predominantly causes diffuse meningitis in HIV/immunocompromised hosts."
+        },
+        {
+          "text": "Candida tropicalis",
+          "rationale": "C. tropicalis is unencapsulated, urease-negative, and does not form eucalyptus-associated cerebral cryptococcomas."
+        },
+        {
+          "text": "Histoplasma duboisii",
+          "rationale": "H. duboisii (African histoplasmosis) forms large intracellular yeasts causing skin/bone lesions in West Africa."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Fungal Infections & Dimorphic Mycoses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585050/",
+          "locator": "Endemic and Opportunistic Mycoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E445",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Mucorales Genus Identification (Rhizopus vs Mucor)",
+      "stem": "On lactophenol cotton blue mount of a Mucorales mold isolated from a DKA patient's sinus biopsy, the microbiologist observes unbranched sporangiophores arising directly above root-like structures called rhizoids (nodal rhizoids). Which specific genus is this?",
+      "options": [
+        {
+          "text": "Mucor species (absent rhizoids)",
+          "rationale": "Mucor species completely lack rhizoids and stolons."
+        },
+        {
+          "text": "Rhizopus species (nodal rhizoids)",
+          "rationale": "Among Mucorales: Rhizopus (the most common cause of mucormycosis) has NODAL rhizoids directly beneath the sporangiophores; Lichtheimia (Absidia) has INTERNODAL rhizoids between sporangiophores; Mucor has NO rhizoids at all."
+        },
+        {
+          "text": "Lichtheimia/Absidia species (internodal rhizoids)",
+          "rationale": "Lichtheimia (Absidia) forms internodal rhizoids situated on the stolon between sporangiophores."
+        },
+        {
+          "text": "Aspergillus species (vesicle with phialides)",
+          "rationale": "Aspergillus produces septate hyphae and conidiophores ending in a swollen vesicle bearing phialides and conidia, not sporangia or rhizoids."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Mucormycosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544364/",
+          "locator": "Pathogenesis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E446",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pneumocystis Prophylaxis Initiation & Discontinuation",
+      "stem": "An HIV-positive patient with a CD4 count of 160/mm³ is started on TLD antiretroviral therapy and primary PJP prophylaxis (daily TMP-SMX). When can primary PJP prophylaxis safely be discontinued?",
+      "options": [
+        {
+          "text": "Immediately after 14 days of starting ART",
+          "rationale": "Immune reconstitution takes months; stopping prophylaxis at 14 days leaves the patient at high risk for PJP."
+        },
+        {
+          "text": "Only after CD4 count exceeds 800/mm³ for 2 years",
+          "rationale": "Waiting for CD4 >800 is unnecessary; sustained CD4 >200/mm³ for >=3 months restores protective PJP immunity."
+        },
+        {
+          "text": "When CD4 remains >200/mm³ for at least 3 months",
+          "rationale": "Primary (and secondary) PJP prophylaxis with TMP-SMX is started when CD4 <200/mm³ (or CD4% <14% or history of oropharyngeal candidiasis) and can be safely stopped once CD4 stays >200/mm³ for >=3 consecutive months on ART (or 100–200 with sustained viral suppression)."
+        },
+        {
+          "text": "Never; PJP prophylaxis must always be lifelong",
+          "rationale": "Effective ART restores CD4 immunity, allowing safe discontinuation of PJP prophylaxis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Classification and Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E447",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Aspergillus Conidiophore Morphology (LPCB)",
+      "stem": "A mold isolated from sputum produces velvety smoky-green colonies on SDA. Lactophenol cotton blue mount shows septate hyphae and a flask-shaped vesicle with a SINGLE row of phialides (uniseriate) covering only the upper half of the vesicle. Which Aspergillus species is this?",
+      "options": [
+        {
+          "text": "Aspergillus niger (black colonies, entire vesicle)",
+          "rationale": "A. niger forms jet-black colonies with biseriate phialides covering the entire circumference of the vesicle."
+        },
+        {
+          "text": "Aspergillus flavus (yellow-green, entire vesicle)",
+          "rationale": "A. flavus forms yellow-green colonies with phialides radiating around the entire vesicle."
+        },
+        {
+          "text": "Aspergillus terreus (cinnamon-brown, amphotericin-resistant)",
+          "rationale": "A. terreus forms cinnamon-brown colonies with biseriate phialides and is notoriously resistant to amphotericin B."
+        },
+        {
+          "text": "Aspergillus fumigatus (uniseriate, upper half)",
+          "rationale": "Aspergillus species on LPCB: A. fumigatus = smoky-green colonies, uniseriate phialides on upper 1/2–2/3 of flask-shaped vesicle (grows at 45 °C); A. niger = black colonies, biseriate covering entire globose vesicle; A. flavus = yellow-green colonies, biseriate/uniseriate radiating from entire vesicle."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Aspergillosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482241/",
+          "locator": "Clinical Syndromes and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E448",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Aspergillus terreus Intrinsic Amphotericin Resistance",
+      "stem": "A bone marrow transplant recipient develops invasive pulmonary aspergillosis that progresses rapidly despite liposomal amphotericin B. Culture grows cinnamon-brown colonies producing aleurioconidia. Which Aspergillus species is intrinsically resistant to amphotericin B?",
+      "options": [
+        {
+          "text": "Aspergillus terreus",
+          "rationale": "Aspergillus terreus (cinnamon-brown colonies, lateral aleurioconidia) is uniquely and intrinsically resistant to amphotericin B, making voriconazole or isavuconazole strictly necessary."
+        },
+        {
+          "text": "Aspergillus fumigatus",
+          "rationale": "A. fumigatus is generally susceptible to both voriconazole and amphotericin B (though voriconazole is clinically preferred)."
+        },
+        {
+          "text": "Aspergillus niger",
+          "rationale": "A. niger causes otomycosis (black debris) and is not characterized by cinnamon-brown intrinsic amphotericin resistance."
+        },
+        {
+          "text": "Aspergillus nidulans",
+          "rationale": "A. nidulans is associated with chronic granulomatous disease, whereas A. terreus is the classic intrinsically amphotericin-B-resistant species."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Aspergillosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482241/",
+          "locator": "Clinical Syndromes and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E449",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dimorphic Fungi Temperature Rule",
+      "stem": "All true thermally dimorphic endemic fungi (Histoplasma, Blastomyces, Coccidioides, Paracoccidioides, Sporothrix, Talaromyces marneffei) switch morphology in response to temperature. Which phase grows at ambient 25 °C versus human body temperature 37 °C?",
+      "options": [
+        {
+          "text": "Yeast at 25 °C; Mold (hyphae) at 37 °C",
+          "rationale": "This is the opposite of true thermally dimorphic fungi ('Mold in the Cold, Yeast in the Heat')."
+        },
+        {
+          "text": "Mold (hyphae/conidia) at 25 °C; Yeast (or spherule) at 37 °C",
+          "rationale": "Classic mnemonic: 'Mold in the Cold (25 °C), Yeast in the Heat (37 °C)' (with Coccidioides forming endospore-filled spherules at 37 °C). Note that Candida albicans is the reverse—yeast at 20 °C and pseudohyphae/germ tubes at 37 °C!"
+        },
+        {
+          "text": "Strictly mold at both 25 °C and 37 °C",
+          "rationale": "Strict molds at both temperatures include Aspergillus, Mucorales, and Dermatophytes, not dimorphic fungi."
+        },
+        {
+          "text": "Strictly encapsulated yeast at both 25 °C and 37 °C",
+          "rationale": "Cryptococcus neoformans is a monomorphic encapsulated yeast at both 25 °C and 37 °C."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Fungal Infections & Dimorphic Mycoses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585050/",
+          "locator": "Endemic and Opportunistic Mycoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E450",
+      "unitId": "W5E-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic Mucocutaneous Candidiasis",
+      "stem": "A 6-year-old boy has persistent, hyperkeratotic Candida albicans infections of the oral mucosa, scalp, and fingernails since infancy, without ever developing invasive candidemia or visceral fungal abscesses. Which specific T-cell effector defect underlies chronic mucocutaneous candidiasis?",
+      "options": [
+        {
+          "text": "Defective Th17 / IL-17 mucosal T-cell immunity",
+          "rationale": "Mucosal defense against Candida depends on Th17 cells and IL-17/IL-22 (impaired in STAT1 gain-of-function, STAT3 Job syndrome, AIRE/APECED, and IL-17R defects), whereas systemic defense against invasive candidemia depends primarily on neutrophils."
+        },
+        {
+          "text": "Isolated selective IgA humoral deficiency",
+          "rationale": "Selective IgA deficiency predisposes to Giardia and sinopulmonary infections, not hyperkeratotic chronic mucocutaneous candidiasis."
+        },
+        {
+          "text": "Terminal complement C5-C9 MAC deficiency",
+          "rationale": "Terminal complement defects predispose specifically to recurrent Neisseria infections."
+        },
+        {
+          "text": "Pure IgE mast cell receptor deficiency",
+          "rationale": "IgE defects do not cause chronic mucocutaneous candidiasis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Candidiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560624/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

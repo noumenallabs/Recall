@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-microbiology-part01",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5E001",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Autoclave Biological Indicator",
+      "stem": "A hospital CSSD technician is validating a newly installed prevacuum steam autoclave operating at 121 °C and 15 psi for 15 minutes. Which biological indicator is the gold standard to confirm sterilization efficacy?",
+      "options": [
+        {
+          "text": "Bacillus atrophaeus dried spores",
+          "rationale": "Bacillus atrophaeus (formerly B. subtilis var. niger) is the biological indicator for dry heat ovens and ethylene oxide sterilizers."
+        },
+        {
+          "text": "Geobacillus stearothermophilus spores",
+          "rationale": "Geobacillus stearothermophilus spores are heat-resistant thermophilic spores incubated at 56 °C and are the standard biological indicator for steam autoclaves and hydrogen peroxide plasma sterilizers."
+        },
+        {
+          "text": "Bacillus pumilus radiation spores",
+          "rationale": "Bacillus pumilus spores are used to monitor ionizing (gamma) radiation sterilization, not pressurized steam."
+        },
+        {
+          "text": "Clostridium tetani nontoxigenic spores",
+          "rationale": "Clostridium tetani nontoxigenic strains are historical indicators and not the modern standard for autoclave validation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Infection Control & Sterilization",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470356/",
+          "locator": "Steam and Dry Heat Sterilization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E002",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hot Air Oven Biological Indicator",
+      "stem": "A microbiology laboratory uses a static-air hot air oven at 160 °C for 2 hours to sterilize glass pipettes, petri dishes, and liquid paraffin. Which organism's spores are placed inside the load to verify sterilization?",
+      "options": [
+        {
+          "text": "Geobacillus stearothermophilus spores",
+          "rationale": "Geobacillus stearothermophilus is used for moist heat (autoclave) and plasma sterilization rather than dry heat."
+        },
+        {
+          "text": "Bacillus pumilus vegetative cells",
+          "rationale": "Bacillus pumilus spores (not vegetative cells) monitor ionizing radiation sterilization."
+        },
+        {
+          "text": "Bacillus atrophaeus spores",
+          "rationale": "Dry heat kills via oxidative denaturation; Bacillus atrophaeus (B. subtilis subsp. niger) spores are the standard biological indicator for dry heat and ethylene oxide sterilization."
+        },
+        {
+          "text": "Brevundimonas diminuta suspension",
+          "rationale": "Brevundimonas diminuta is used to test the integrity of 0.22-micrometer membrane filters, not dry heat ovens."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Infection Control & Sterilization",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470356/",
+          "locator": "Steam and Dry Heat Sterilization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E003",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bowie-Dick Test Purpose",
+      "stem": "Before the first daily sterilization cycle in a prevacuum steam autoclave, the CSSD staff runs a Bowie-Dick test pack at 134 °C for 3.5 minutes. What specific failure does an uneven color change on this sheet detect?",
+      "options": [
+        {
+          "text": "Bacterial spore survival in porous loads",
+          "rationale": "Spore survival is assessed by biological indicators such as Geobacillus stearothermophilus, not the Bowie-Dick sheet."
+        },
+        {
+          "text": "Excessive aldehyde residue on instruments",
+          "rationale": "Aldehyde residues occur with chemical immersion sterilants like glutaraldehyde, not steam autoclaves."
+        },
+        {
+          "text": "Insufficient ionizing radiation penetration",
+          "rationale": "Radiation dose is verified with chemical dosimeters and Bacillus pumilus spores, not a Bowie-Dick test."
+        },
+        {
+          "text": "Inadequate air removal and steam leaks",
+          "rationale": "The Bowie-Dick test is a Class 2 chemical indicator that specifically detects residual air pockets, vacuum pump failure, or air leaks in prevacuum steam sterilizers."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E004",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Endoscope High-Level Disinfection",
+      "stem": "A gastroenterology suite must reprocess a heat-sensitive flexible fiberoptic colonoscope between patients within 30 minutes. Which chemical agent provides rapid high-level disinfection without damaging the optics?",
+      "options": [
+        {
+          "text": "2% alkaline glutaraldehyde immersion",
+          "rationale": "2% glutaraldehyde achieves high-level disinfection in 20 minutes (and sterilization in 6–10 hours) and is non-corrosive to lenses, rubber, and plastics in endoscopes."
+        },
+        {
+          "text": "70% isopropyl alcohol wipe",
+          "rationale": "Alcohols are intermediate-level disinfectants that lack sporicidal activity and can damage endoscope lens cement."
+        },
+        {
+          "text": "1% sodium hypochlorite soak",
+          "rationale": "Hypochlorite is strongly corrosive to metal components and optical seals of flexible endoscopes."
+        },
+        {
+          "text": "5% phenol aqueous solution",
+          "rationale": "Phenolics are intermediate-level disinfectants that leave toxic residues on mucous membrane-contacting scopes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Disinfectants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574540/",
+          "locator": "Chemical Disinfectants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E005",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Blood Spill Decontamination",
+      "stem": "A phlebotomist accidentally drops a glass tube containing blood from an HBsAg-positive patient onto a tiled ward floor. After donning PPE and absorbing the liquid, which disinfectant concentration is recommended for the spill?",
+      "options": [
+        {
+          "text": "70% ethanol surface spray",
+          "rationale": "Alcohol evaporates too rapidly, is inactivated by organic protein matter, and is unreliable against HBV in blood spills."
+        },
+        {
+          "text": "1% sodium hypochlorite solution",
+          "rationale": "Large blood spills (>10 mL) contaminated with HBV or HIV are decontaminated using freshly prepared 1% sodium hypochlorite (10,000 ppm available chlorine) for 10–20 minutes."
+        },
+        {
+          "text": "0.5% chlorhexidine gluconate wash",
+          "rationale": "Chlorhexidine is a skin antiseptic with poor activity against non-enveloped viruses and organic-rich blood spills."
+        },
+        {
+          "text": "2% aqueous eosin dye",
+          "rationale": "Eosin is a histological stain with no role in hospital blood spill decontamination."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Disinfectants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574540/",
+          "locator": "Chemical Disinfectants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E006",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Spaulding Classification: Semicritical Items",
+      "stem": "According to Spaulding's classification of medical devices, a reusable laryngoscope blade that contacts intact oral mucosa without penetrating sterile tissue falls into which category and requires what minimum processing?",
+      "options": [
+        {
+          "text": "Critical item requiring steam sterilization",
+          "rationale": "Critical items enter sterile tissue or the vascular system (e.g., surgical forceps, cardiac catheters)."
+        },
+        {
+          "text": "Noncritical item requiring low-level disinfection",
+          "rationale": "Noncritical items contact only intact skin (e.g., blood pressure cuffs, stethoscopes)."
+        },
+        {
+          "text": "Semicritical item requiring high-level disinfection",
+          "rationale": "Semicritical items contact intact mucous membranes or non-intact skin and require at least high-level disinfection (destroying all microbes except high numbers of bacterial spores)."
+        },
+        {
+          "text": "Noncritical item requiring soap cleansing",
+          "rationale": "Soap cleansing alone is insufficient for mucous membrane-contacting instruments like laryngoscope blades."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Disinfectants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574540/",
+          "locator": "Chemical Disinfectants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E007",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Prion Decontamination Protocol",
+      "stem": "Neurosurgical instruments were inadvertently used on a patient later confirmed to have sporadic Creutzfeldt-Jakob disease. Standard 121 °C autoclaving is insufficient. Which decontamination protocol is recommended if instruments are not incinerated?",
+      "options": [
+        {
+          "text": "2% glutaraldehyde for 10 hours",
+          "rationale": "Aldehydes actually cross-link and stabilize prion proteins, making them even harder to inactivate."
+        },
+        {
+          "text": "70% ethanol soak plus UV exposure",
+          "rationale": "Alcohols and UV radiation have virtually no effect on misfolded PrPSc prion aggregates."
+        },
+        {
+          "text": "Dry heat oven at 160 °C for 1 hour",
+          "rationale": "Standard dry heat cycles fail to inactivate infectious prion conformations."
+        },
+        {
+          "text": "1 N NaOH soak plus 134 °C autoclaving",
+          "rationale": "Prions resist routine heat, formalin, and alcohol; WHO recommends immersion in 1 N sodium hydroxide (or 2% sodium hypochlorite) for 1 hour followed by gravity-displacement autoclaving at 121–134 °C."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E008",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Membrane Filtration Sterilization",
+      "stem": "A pharmaceutical unit needs to sterilize a heat-labile monoclonal antibody solution and serum-containing culture media without denaturing proteins. Which filter pore size and validation organism are standard?",
+      "options": [
+        {
+          "text": "0.22-micrometer filter tested with Brevundimonas diminuta",
+          "rationale": "Membrane filters of 0.22-micrometer pore size retain virtually all bacteria (except Mycoplasma and viruses) and are integrity-tested using the tiny bacterium Brevundimonas diminuta."
+        },
+        {
+          "text": "0.45-micrometer filter tested with Escherichia coli",
+          "rationale": "0.45-micrometer filters are used for water microbiology colony counts and allow smaller bacteria to pass."
+        },
+        {
+          "text": "0.80-micrometer filter tested with Bacillus subtilis",
+          "rationale": "0.80-micrometer filters are pre-filters that fail to retain standard vegetative bacteria."
+        },
+        {
+          "text": "1.20-micrometer filter tested with Candida albicans",
+          "rationale": "1.20-micrometer filters only remove yeasts and large particulates, not bacterial contaminants."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E009",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Gram Stain Decolorization Mechanism",
+      "stem": "A laboratory trainee over-decolorizes a heat-fixed smear of Staphylococcus aureus using acetone-alcohol for 60 seconds during Gram staining. How will the bacteria appear and why?",
+      "options": [
+        {
+          "text": "Purple cocci due to irreversible iodine fixation",
+          "rationale": "Iodine forms a mordant complex, not an irreversible covalent bond; over-decolorization still extracts it."
+        },
+        {
+          "text": "Pink cocci due to crystal violet-iodine leakage",
+          "rationale": "Prolonged decolorization disrupts the dehydrated peptidoglycan matrix of Gram-positive cells, allowing the crystal violet-iodine complex to wash out so cells take up the safranin counterstain and appear pink."
+        },
+        {
+          "text": "Colorless cocci due to safranin inactivation",
+          "rationale": "Safranin counterstaining occurs after decolorization and readily stains decolorized cells pink."
+        },
+        {
+          "text": "Green cocci due to acetone-safranin interaction",
+          "rationale": "Acetone-alcohol does not react with safranin to produce a green chromophore."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Mechanism and Procedure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E010",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Alcohol Concentration for Antisepsis",
+      "stem": "Why is 70% aqueous ethanol significantly more effective as a skin antiseptic than 100% absolute ethanol prior to venipuncture?",
+      "options": [
+        {
+          "text": "Water converts ethanol into sporicidal formaldehyde",
+          "rationale": "Water does not oxidize ethanol into formaldehyde, and 70% ethanol remains non-sporicidal."
+        },
+        {
+          "text": "70% ethanol dissolves bacterial endospores completely",
+          "rationale": "No concentration of ethyl or isopropyl alcohol is reliably sporicidal."
+        },
+        {
+          "text": "Water enables protein denaturation and slows evaporation",
+          "rationale": "Protein coagulation by alcohol requires water; 100% ethanol rapidly dehydrates the outer cell surface creating a protective shell and evaporates too quickly for adequate contact time."
+        },
+        {
+          "text": "100% ethanol is inactivated by epidermal sebum",
+          "rationale": "Absolute alcohol actually dissolves lipids readily; its lower efficacy stems from lack of water for protein denaturation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Disinfectants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574540/",
+          "locator": "Chemical Disinfectants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E011",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Biomedical Waste: Yellow Category",
+      "stem": "Under Indian Biomedical Waste Management Rules, an amputated diabetic foot, blood-soaked cotton swabs, and expired cytotoxic chemotherapy vials should be segregated into which color-coded bag?",
+      "options": [
+        {
+          "text": "Red non-chlorinated plastic bag",
+          "rationale": "Red bags are reserved for recyclable contaminated plastic waste such as IV tubing, catheters, and syringes without needles."
+        },
+        {
+          "text": "White puncture-proof translucent container",
+          "rationale": "White translucent containers are strictly for metallic waste sharps like needles, scalpels, and blades."
+        },
+        {
+          "text": "Blue puncture-proof cardboard box",
+          "rationale": "Blue containers are designated for glassware (vials, ampoules, slides) and metallic body implants."
+        },
+        {
+          "text": "Yellow non-chlorinated plastic bag",
+          "rationale": "Yellow bags receive human anatomical waste, soiled blood-contaminated dressings, expired/discarded medicines, and cytotoxic drugs, disposed of via incineration or plasma pyrolysis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Infection Prevention and Control",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E012",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Biomedical Waste: Red Category",
+      "stem": "A nurse removes a used Foley urinary catheter, an IV infusion set (without needle), and contaminated nitrile gloves in an ICU. Into which biomedical waste bin should these items be discarded?",
+      "options": [
+        {
+          "text": "Red bag for autoclaving and recycling",
+          "rationale": "Contaminated recyclable plastic waste—including tubing, catheters, IV sets, vacutainers, and gloves—goes into the red bag for autoclaving/microwaving followed by shredding and recycling."
+        },
+        {
+          "text": "Yellow bag for direct incineration",
+          "rationale": "Incinerating chlorinated/plastic tubing releases toxic dioxins and furans; plastics belong in the red bag."
+        },
+        {
+          "text": "White container for dry heat sterilization",
+          "rationale": "White puncture-proof containers are exclusively for metal sharps such as needles and scalpel blades."
+        },
+        {
+          "text": "Blue box for chemical disinfection",
+          "rationale": "Blue containers hold broken or intact glassware and metallic implants, not plastic tubing."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Infection Prevention and Control",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E013",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Biomedical Waste: White Container",
+      "stem": "After administering an intramuscular vaccine, a healthcare worker disposes of the detached hypodermic needle and a used scalpel blade from a minor procedure. Which container is mandated?",
+      "options": [
+        {
+          "text": "Blue cardboard box with blue marking",
+          "rationale": "Blue boxes are used for glass ampoules, vials, and metallic implants, not metal sharps."
+        },
+        {
+          "text": "White puncture-proof translucent container",
+          "rationale": "Waste sharps including metals (needles, scalpels, lancets, syringes with fixed needles) must be placed in a white, puncture-proof, leak-proof, tamper-proof translucent container."
+        },
+        {
+          "text": "Red autoclavable plastic bag",
+          "rationale": "Placing sharps in a red plastic bag creates severe needlestick injury hazards for handlers."
+        },
+        {
+          "text": "Yellow incinerable plastic bag",
+          "rationale": "Metal sharps cannot be incinerated and must never be placed in yellow bags."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Infection Prevention and Control",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E014",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bacterial Growth Curve: Log Phase",
+      "stem": "During a batch culture experiment of Escherichia coli in nutrient broth, beta-lactam antibiotics such as ampicillin are added at different time points. At which phase of the bacterial growth curve are beta-lactams maximally bactericidal?",
+      "options": [
+        {
+          "text": "Initial lag phase of enzyme synthesis",
+          "rationale": "During the lag phase, cells increase in size and synthesize enzymes but do not actively divide."
+        },
+        {
+          "text": "Stationary phase of nutrient depletion",
+          "rationale": "In the stationary phase, cell division equals cell death and cell wall synthesis slows markedly."
+        },
+        {
+          "text": "Exponential log phase of rapid division",
+          "rationale": "Beta-lactams inhibit penicillin-binding proteins during active peptidoglycan cross-linking; bacteria are metabolically most active and dividing uniformly during the log (exponential) phase."
+        },
+        {
+          "text": "Decline phase of autolytic death",
+          "rationale": "In the decline phase, viable cell counts fall due to toxic waste accumulation and minimal active wall synthesis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E015",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bacterial Sporulation Phase",
+      "stem": "A culture of Bacillus anthracis is grown in broth until nutrients become depleted and toxic metabolites accumulate. During which phase of the bacterial growth curve does endospore formation predominantly begin?",
+      "options": [
+        {
+          "text": "Early lag phase after fresh inoculation",
+          "rationale": "During the lag phase, existing spores germinate into vegetative cells rather than forming new spores."
+        },
+        {
+          "text": "Mid-log phase of maximal division",
+          "rationale": "Cells divide rapidly by binary fission in the log phase and suppress sporulation sigma factors."
+        },
+        {
+          "text": "Late decline phase after cell lysis",
+          "rationale": "Sporulation requires intact metabolic machinery and ATP prior to autolysis in the decline phase."
+        },
+        {
+          "text": "Stationary phase under nutrient exhaustion",
+          "rationale": "Sporulation is triggered by nutrient starvation (especially carbon/nitrogen depletion) and high cell density, occurring predominantly during the stationary phase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E016",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Endospore Heat Resistance Mechanism",
+      "stem": "Bacterial endospores of Clostridium and Bacillus survive boiling at 100 °C for hours. Which unique compound in the spore core complexes with calcium ions to dehydrate and stabilize spore DNA against heat?",
+      "options": [
+        {
+          "text": "Calcium dipicolinate in the spore core",
+          "rationale": "Dipicolinic acid complexed with calcium ions (calcium dipicolinate) makes up ~10% of spore dry weight, reducing core water content and stabilizing DNA along with small acid-soluble proteins."
+        },
+        {
+          "text": "Mycolic acid in the outer membrane",
+          "rationale": "Mycolic acids confer acid-fastness to Mycobacterium cell walls, not thermal resistance to endospores."
+        },
+        {
+          "text": "Teichoic acid in the peptidoglycan layer",
+          "rationale": "Teichoic acids are structural polymers in Gram-positive vegetative cell walls, not spore heat stabilizers."
+        },
+        {
+          "text": "Lipopolysaccharide in the outer leaflet",
+          "rationale": "Lipopolysaccharide (endotoxin) is restricted to the outer membrane of Gram-negative bacteria."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E017",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Generalized vs Specialized Transduction",
+      "stem": "A temperate bacteriophage integrated into the chromosome of Corynebacterium diphtheriae excises imprecisely, picking up the adjacent tox gene and transferring it to a nontoxigenic recipient strain. What is this mechanism?",
+      "options": [
+        {
+          "text": "Generalized transduction via lytic phage",
+          "rationale": "Generalized transduction packages random fragments of host chromosomal DNA during a lytic cycle."
+        },
+        {
+          "text": "Specialized transduction via temperate phage",
+          "rationale": "Specialized transduction occurs when a lysogenic (temperate) phage excises imperfectly from a specific chromosomal attachment site, carrying adjacent bacterial genes like diphtheria tox."
+        },
+        {
+          "text": "Conjugation via F-plasmid sex pilus",
+          "rationale": "Conjugation requires direct cell-to-cell contact mediated by a conjugative plasmid and sex pilus."
+        },
+        {
+          "text": "Transformation via naked DNA uptake",
+          "rationale": "Transformation involves uptake of free extracellular DNA from the environment by competent bacteria."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E018",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bacterial Transformation (Griffith Experiment)",
+      "stem": "When heat-killed encapsulated Streptococcus pneumoniae (smooth strain) is mixed with live unencapsulated (rough) pneumococci and injected into mice, live encapsulated bacteria are recovered. Adding which enzyme to the mixture prevents this transfer?",
+      "options": [
+        {
+          "text": "Ribonuclease (RNase) enzyme",
+          "rationale": "RNA does not mediate genetic transformation of the capsular polysaccharide operon."
+        },
+        {
+          "text": "Protease (trypsin) enzyme",
+          "rationale": "Proteases degrade proteins, which Avery-MacLeod-McCarty proved are not the transforming principle."
+        },
+        {
+          "text": "Deoxyribonuclease (DNase) enzyme",
+          "rationale": "Transformation is the uptake of naked extracellular DNA by competent bacteria; because the DNA is exposed in the medium, DNase degrades it and blocks transformation."
+        },
+        {
+          "text": "Lysozyme cell wall hydrolase",
+          "rationale": "Lysozyme cleaves peptidoglycan but does not selectively test naked DNA transfer in transformation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E019",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hfr Conjugation Transfer",
+      "stem": "An Escherichia coli donor strain has its F plasmid integrated into the bacterial chromosome (Hfr cell) and mates with an F- recipient cell. What is the typical genetic outcome for the recipient cell?",
+      "options": [
+        {
+          "text": "Becomes an Hfr donor cell immediately",
+          "rationale": "Conversion to Hfr requires transfer of the complete bacterial chromosome plus the entire integrated F factor, which rarely finishes."
+        },
+        {
+          "text": "Receives only an extrachromosomal F plasmid",
+          "rationale": "Extrachromosomal F plasmid transfer without chromosomal genes occurs in F+ x F- matings, not Hfr matings."
+        },
+        {
+          "text": "Undergoes immediate phage-mediated cell lysis",
+          "rationale": "Conjugation is mediated by a sex pilus and does not involve lytic bacteriophages."
+        },
+        {
+          "text": "Receives chromosomal genes but remains F-negative",
+          "rationale": "In Hfr x F- conjugation, transfer begins within the integrated F factor and proceeds into chromosomal genes; the mating bridge usually breaks before the entire chromosome and distal F factor transfer, leaving the recipient F-."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E020",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Endotoxin (LPS) Lipid A Activity",
+      "stem": "A patient with Gram-negative urosepsis develops fever, hypotension, and disseminated intravascular coagulation. Which structural component of the bacterial outer membrane directly binds TLR4/MD-2 to trigger this cytokine storm?",
+      "options": [
+        {
+          "text": "Lipid A moiety of lipopolysaccharide",
+          "rationale": "Lipid A is the toxic, heat-stable glycolipid anchor of LPS that binds CD14/TLR4/MD-2 on macrophages, triggering TNF-alpha, IL-1, IL-6 release, nitric oxide vasodilation, and tissue factor activation."
+        },
+        {
+          "text": "O-specific polysaccharide side chain",
+          "rationale": "The O antigen is the outermost repetitive sugar polymer responsible for serotyping, not endotoxic shock."
+        },
+        {
+          "text": "Peptidoglycan N-acetylmuramic acid",
+          "rationale": "Peptidoglycan activates NOD1/NOD2 and TLR2, whereas classic Gram-negative endotoxic shock is driven by Lipid A."
+        },
+        {
+          "text": "Flagellin H-antigen protein subunit",
+          "rationale": "Flagellin is a motility protein recognized by TLR5, not the LPS endotoxin moiety."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Mechanism and Procedure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E021",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Limulus Amebocyte Lysate Assay",
+      "stem": "A pharmaceutical quality-control lab must test a batch of intravenous normal saline for trace Gram-negative bacterial endotoxin contamination before clinical release. Which assay is standard?",
+      "options": [
+        {
+          "text": "Weil-Felix heterophile agglutination test",
+          "rationale": "The Weil-Felix test detects cross-reacting antibodies in rickettsial infections using Proteus OX strains."
+        },
+        {
+          "text": "Limulus amebocyte lysate (LAL) assay",
+          "rationale": "The LAL assay uses aqueous extract of blood cells (amebocytes) from the horseshoe crab Limulus polyphemus, which clots/activates in the presence of picogram quantities of bacterial endotoxin (LPS)."
+        },
+        {
+          "text": "Elek gel precipitation toxin test",
+          "rationale": "Elek's test is an in vitro immunodiffusion assay used to detect diphtheria exotoxin production."
+        },
+        {
+          "text": "Nagler lecithinase agar plate test",
+          "rationale": "The Nagler reaction detects alpha-toxin (lecithinase) produced by Clostridium perfringens on egg-yolk agar."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E022",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Dark-Field Microscopy Indication",
+      "stem": "A patient presents with a painless, indurated genital ulcer of 10 days' duration. The organism is too thin (<0.2 micrometers) to be resolved by standard bright-field Gram staining. Which microscopy method best visualizes live motile organisms?",
+      "options": [
+        {
+          "text": "Bright-field microscopy with oil immersion",
+          "rationale": "Bright-field microscopy has a resolution limit of ~0.2 micrometers and cannot visualize unstained Treponema pallidum."
+        },
+        {
+          "text": "Scanning electron microscopy of fixed biopsy",
+          "rationale": "Electron microscopy requires fixed dead specimens and cannot demonstrate characteristic corkscrew motility."
+        },
+        {
+          "text": "Dark-field microscopy with oblique illumination",
+          "rationale": "Dark-field microscopy uses a special condenser that blocks direct light so only light scattered by the thin Treponema pallidum spirochete enters the objective, showing bright motile spirals against a dark field."
+        },
+        {
+          "text": "Confocal microscopy with safranin stain",
+          "rationale": "Treponema pallidum stains poorly with routine aniline dyes like safranin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E023",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Differential Media: MacConkey Agar",
+      "stem": "A urine specimen plated on MacConkey agar yields bright pink, opaque colonies after 24 hours at 37 °C. Which ingredients in MacConkey agar selectively inhibit Gram-positive flora and indicate lactose fermentation?",
+      "options": [
+        {
+          "text": "Potassium tellurite and phenol red",
+          "rationale": "Potassium tellurite is the selective agent in tellurite blood agar for Corynebacterium diphtheriae."
+        },
+        {
+          "text": "Sodium thiosulfate and bromothymol blue",
+          "rationale": "Thiosulfate and bromothymol blue are components of TCBS agar used for Vibrio species."
+        },
+        {
+          "text": "Malachite green and egg yolk",
+          "rationale": "Malachite green is the selective agent in Lowenstein-Jensen medium for Mycobacterium tuberculosis."
+        },
+        {
+          "text": "Bile salts, crystal violet, and neutral red",
+          "rationale": "Bile salts and crystal violet inhibit Gram-positive bacteria; lactose fermentation produces acid that lowers the pH and turns the neutral red indicator bright pink."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E024",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Transport Medium for Stool Pathogens",
+      "stem": "During a rural gastroenteritis outbreak, rectal swabs suspected of containing Shigella or Salmonella must be transported 8 hours to a reference lab without bacterial overgrowth. Which medium is most appropriate?",
+      "options": [
+        {
+          "text": "Cary-Blair semi-solid transport medium",
+          "rationale": "Cary-Blair medium is a buffered, low-nutrient, semi-solid transport medium with low oxidation-reduction potential that preserves enteric pathogens (Salmonella, Shigella, Vibrio, Campylobacter) without allowing overgrowth."
+        },
+        {
+          "text": "Robertson cooked meat broth",
+          "rationale": "Robertson cooked meat medium is an anaerobic enrichment broth that promotes active growth of anaerobes."
+        },
+        {
+          "text": "Stuart charcoal medium with antibiotics",
+          "rationale": "Stuart medium is primarily used for fastidious organisms like Neisseria gonorrhoeae; Cary-Blair is preferred for enteric stool pathogens."
+        },
+        {
+          "text": "Brain-heart infusion nutrient broth",
+          "rationale": "Nutrient-rich BHI broth allows commensal coliforms to rapidly overgrow enteric pathogens during transit."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E025",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Anaerobic Culture: GasPak System",
+      "stem": "A microbiology lab uses a sealed GasPak anaerobic jar with a palladium catalyst and sodium borohydride/sodium bicarbonate sachet to culture Bacteroides fragilis. Which chemical indicator strip confirms strict anaerobiosis inside the jar?",
+      "options": [
+        {
+          "text": "Phenol red strip turning bright yellow",
+          "rationale": "Phenol red is a pH indicator for acid production, not an oxidation-reduction indicator for anaerobiosis."
+        },
+        {
+          "text": "Methylene blue strip turning colorless",
+          "rationale": "Methylene blue is blue in the oxidized (aerobic) state and becomes colorless when reduced in an anaerobic environment; resazurin similarly turns from pink to colorless."
+        },
+        {
+          "text": "Kovac reagent strip turning cherry red",
+          "rationale": "Kovac's reagent detects indole production from tryptophan, not anaerobic jar integrity."
+        },
+        {
+          "text": "Tetramethyl-p-phenylenediamine turning purple",
+          "rationale": "TMPD is the oxidase reagent used to detect bacterial cytochrome c oxidase."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E026",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Enrichment Broth for Salmonella",
+      "stem": "A stool specimen from a suspected chronic typhoid carrier has low numbers of Salmonella Typhi mixed with abundant normal coliform flora. Which liquid enrichment medium suppresses coliforms while allowing Salmonella to multiply?",
+      "options": [
+        {
+          "text": "Alkaline peptone water at pH 8.6",
+          "rationale": "Alkaline peptone water is the specific enrichment broth for Vibrio cholerae."
+        },
+        {
+          "text": "Lowenstein-Jensen inspissated egg medium",
+          "rationale": "Lowenstein-Jensen is a solid selective medium for slow-growing mycobacteria, not an enteric enrichment broth."
+        },
+        {
+          "text": "Selenite F or tetrathionate broth",
+          "rationale": "Selenite F broth and tetrathionate broth are liquid enrichment media that inhibit commensal E. coli while permitting selective multiplication of Salmonella (and Shigella in Selenite F)."
+        },
+        {
+          "text": "Sabouraud dextrose broth with chloramphenicol",
+          "rationale": "Sabouraud medium with chloramphenicol selectively cultivates fungi while inhibiting bacteria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E027",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Pasteurization: Holder vs Flash Method",
+      "stem": "A dairy plant uses the High-Temperature Short-Time (flash) pasteurization method to eliminate Brucella, Mycobacterium bovis, and Coxiella burnetii from raw milk. What exact temperature and duration define this method?",
+      "options": [
+        {
+          "text": "63 °C for 30 minutes continuously",
+          "rationale": "63 °C for 30 minutes is the Holder (low-temperature holding) method, not the flash method."
+        },
+        {
+          "text": "100 °C for 20 minutes on 3 days",
+          "rationale": "Steaming at 100 °C for 20 minutes on 3 successive days is Tyndallization (intermittent sterilization)."
+        },
+        {
+          "text": "121 °C for 15 minutes at 15 psi",
+          "rationale": "121 °C for 15 minutes at 15 psi is standard steam autoclaving, which alters milk proteins and flavor."
+        },
+        {
+          "text": "72 °C for 15 to 20 seconds",
+          "rationale": "Flash (HTST) pasteurization heats milk to 72 °C for 15–20 seconds followed by rapid cooling to <=13 °C, destroying non-sporing milk-borne pathogens including Coxiella burnetii."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E028",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pasteurization Efficacy Test",
+      "stem": "After milk undergoes flash pasteurization at 72 °C for 15 seconds, a food safety inspector performs a biochemical assay to verify that the heat treatment was adequate. Which enzyme should be completely inactivated?",
+      "options": [
+        {
+          "text": "Alkaline phosphatase enzyme in milk",
+          "rationale": "Milk alkaline phosphatase has a thermal destruction curve slightly higher than that of Mycobacterium tuberculosis and Coxiella burnetii; its absence (negative phosphatase test) confirms adequate pasteurization."
+        },
+        {
+          "text": "Catalase enzyme of lactic bacteria",
+          "rationale": "Catalase testing is not the standard regulatory marker for pasteurization adequacy."
+        },
+        {
+          "text": "Urease enzyme of coliform flora",
+          "rationale": "Urease is not an endogenous milk enzyme used to validate pasteurization."
+        },
+        {
+          "text": "Lactase enzyme in whey fraction",
+          "rationale": "Lactase is not the thermal indicator enzyme assayed in pasteurized dairy quality control."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E029",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tyndallization (Intermittent Sterilization)",
+      "stem": "A lab technician needs to sterilize gelatin and sugar-containing culture media that would caramelize or melt in an autoclave at 121 °C. Steaming at 100 °C for 20 minutes on three consecutive days is chosen. How does this eliminate spores?",
+      "options": [
+        {
+          "text": "Repeated boiling hydrolyzes calcium dipicolinate",
+          "rationale": "100 °C steam does not directly destroy dormant endospores; germination into vegetative forms is required."
+        },
+        {
+          "text": "Spores germinate between cycles and die next day",
+          "rationale": "Day 1 steam kills vegetative bacteria; overnight incubation at 37 °C allows surviving spores to germinate into heat-sensitive vegetative cells, which are killed on Days 2 and 3."
+        },
+        {
+          "text": "High pressure builds up on the third cycle",
+          "rationale": "Tyndallization uses free-flowing steam at atmospheric pressure, not pressurized steam."
+        },
+        {
+          "text": "Sugar caramelization coats and suffocates spores",
+          "rationale": "Tyndallization is specifically used to avoid caramelization of sugars."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E030",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ethylene Oxide Sterilization",
+      "stem": "A cardiac surgery unit needs to sterilize single-use plastic heart-lung bypass tubing and heat-sensitive electronic probes. Which gaseous chemical sterilant alkylates microbial DNA and proteins at low temperature?",
+      "options": [
+        {
+          "text": "Nitrogen dioxide cold plasma",
+          "rationale": "Standard hospital plasma sterilizers use vaporized hydrogen peroxide (H2O2) plasma, not nitrogen dioxide."
+        },
+        {
+          "text": "Chlorine dioxide aqueous spray",
+          "rationale": "Chlorine dioxide is a liquid/gas surface disinfectant, not the standard alkylating gas for packaged bypass tubing."
+        },
+        {
+          "text": "Ethylene oxide gas sterilization",
+          "rationale": "Ethylene oxide (EtO) is a penetrating alkylating gas used for heat- and moisture-sensitive medical devices; items require prolonged aeration afterward due to toxicity and flammability."
+        },
+        {
+          "text": "Benzalkonium chloride misting",
+          "rationale": "Quaternary ammonium compounds are low-level disinfectants with no sporicidal sterilization activity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Disinfectants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574540/",
+          "locator": "Chemical Disinfectants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E031",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Hydrogen Peroxide Gas Plasma",
+      "stem": "An operating room adopts a low-temperature hydrogen peroxide gas plasma (STERRAD) sterilizer for rigid endoscopes and robotic instruments. Which material is strictly incompatible with this method because it absorbs H2O2?",
+      "options": [
+        {
+          "text": "Stainless steel surgical forceps",
+          "rationale": "Stainless steel instruments are fully compatible with hydrogen peroxide gas plasma."
+        },
+        {
+          "text": "Polypropylene nonwoven wraps",
+          "rationale": "Polypropylene and Tyvek pouches are the recommended packaging materials for plasma sterilizers."
+        },
+        {
+          "text": "Silicone rubber drainage tubing",
+          "rationale": "Silicone and most medical plastics are compatible with low-temperature H2O2 plasma."
+        },
+        {
+          "text": "Cellulose-based paper and linen wraps",
+          "rationale": "Cellulose (paper, cotton, linen, wood) absorbs hydrogen peroxide vapor and aborts the plasma cycle; polypropylene wraps (Tyvek) must be used instead."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Disinfectants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574540/",
+          "locator": "Chemical Disinfectants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E032",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Quaternary Ammonium Compounds Limitation",
+      "stem": "A hospital ward switches to benzalkonium chloride (a quaternary ammonium compound) for soaking cotton gauze and disinfecting sinks, leading to an outbreak of bloodstream infections. Which organism notoriously survives and grows in dilute QAC solutions?",
+      "options": [
+        {
+          "text": "Pseudomonas aeruginosa and Burkholderia cepacia",
+          "rationale": "Quaternary ammonium compounds are low-level disinfectants inactivated by cotton/organic matter and are notoriously susceptible to contamination and growth by Gram-negative non-fermenters like Pseudomonas and Burkholderia."
+        },
+        {
+          "text": "Staphylococcus aureus and Enterococcus faecalis",
+          "rationale": "QACs are generally more active against Gram-positive cocci than against Gram-negative non-fermenters."
+        },
+        {
+          "text": "Streptococcus pyogenes and Listeria",
+          "rationale": "Gram-positive organisms are relatively susceptible to cationic detergent disruption by QACs."
+        },
+        {
+          "text": "Neisseria gonorrhoeae and Haemophilus",
+          "rationale": "Fastidious Gram-negative pathogens die rapidly in the environment and do not grow in disinfectant bottles."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Disinfectants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574540/",
+          "locator": "Chemical Disinfectants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E033",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Disinfectant Testing: Chick-Martin vs Rideal-Walker",
+      "stem": "A hospital infection control officer compares two phenolic disinfectants using the Chick-Martin test instead of the Rideal-Walker test. What key modification makes the Chick-Martin test more realistic for clinical use?",
+      "options": [
+        {
+          "text": "Substitution of Salmonella with spores",
+          "rationale": "Both tests use Salmonella Typhi as the test organism rather than bacterial spores."
+        },
+        {
+          "text": "Addition of organic matter",
+          "rationale": "While the Rideal-Walker test evaluates disinfectants in distilled water, the Chick-Martin test adds organic matter (dried yeast suspension or feces) and uses a 30-minute contact time to mimic real-world soil."
+        },
+        {
+          "text": "Heating the disinfectant to 56 °C",
+          "rationale": "Neither test relies on elevated temperatures to simulate clinical disinfection."
+        },
+        {
+          "text": "Testing against enveloped respiratory viruses",
+          "rationale": "Phenolic coefficient tests evaluate bactericidal activity against Salmonella Typhi, not virucidal activity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Disinfectants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574540/",
+          "locator": "Chemical Disinfectants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E034",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Kelsey-Sykes Capacity Test",
+      "stem": "To determine whether a disinfectant retains bactericidal activity after repeated additions of bacterial suspensions under clean and dirty hospital conditions, which in-use capacity test is performed?",
+      "options": [
+        {
+          "text": "Dick erythrogenic toxin skin test",
+          "rationale": "The Dick test was a historical skin test for susceptibility to scarlet fever toxin."
+        },
+        {
+          "text": "Schick diphtheria immunity skin test",
+          "rationale": "The Schick test assesses circulating antitoxin immunity against Corynebacterium diphtheriae."
+        },
+        {
+          "text": "Kelsey-Sykes capacity test",
+          "rationale": "The Kelsey-Sykes capacity test challenges a disinfectant with three successive increments of bacteria (P. aeruginosa, P. vulgaris, E. coli, S. aureus) under clean and dirty (yeast) conditions."
+        },
+        {
+          "text": "Elek immunodiffusion agar test",
+          "rationale": "Elek's test detects diphtheria toxin production in vitro."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Disinfectants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574540/",
+          "locator": "Chemical Disinfectants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E035",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bacterial L-Forms (Cell Wall-Deficient)",
+      "stem": "A patient with chronic pyelonephritis treated with high-dose penicillin has sterile routine urine cultures, yet relapses after stopping therapy. Hypertonic sucrose media recovers pleomorphic, cell wall-deficient bacteria that revert to Proteus mirabilis. What are these forms?",
+      "options": [
+        {
+          "text": "Dormant bacterial endospores",
+          "rationale": "Proteus mirabilis is a Gram-negative rod and cannot form endospores."
+        },
+        {
+          "text": "Obligate intracellular elementary bodies",
+          "rationale": "Elementary bodies are the infectious extracellular stage of Chlamydia species."
+        },
+        {
+          "text": "Metachromatic volutin storage granules",
+          "rationale": "Volutin granules are intracellular polyphosphate inclusions seen in Corynebacterium diphtheriae."
+        },
+        {
+          "text": "Bacterial L-forms",
+          "rationale": "L-forms are cell wall-deficient bacterial variants induced by beta-lactams or lysozyme; they survive in osmotically protective environments (like the renal medulla) and resist cell wall-active antibiotics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E036",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bacterial Biofilm Quorum Sensing",
+      "stem": "A prosthetic knee joint infection with Staphylococcus epidermidis fails to clear despite high-dose vancomycin. Bacteria embedded in an extracellular polymeric matrix coordinate gene expression based on cell density. What is this signaling mechanism?",
+      "options": [
+        {
+          "text": "Quorum sensing via autoinducer peptides",
+          "rationale": "Quorum sensing uses secreted autoinducers (oligopeptides in Gram-positives; acyl-homoserine lactones in Gram-negatives) to regulate biofilm maturation, virulence factors, and antibiotic tolerance."
+        },
+        {
+          "text": "Phase variation via slipped-strand mispairing",
+          "rationale": "Phase variation randomly switches surface antigen expression on/off rather than sensing population density."
+        },
+        {
+          "text": "Catabolite repression via cyclic AMP",
+          "rationale": "Catabolite repression regulates carbohydrate operon transcription in response to glucose availability."
+        },
+        {
+          "text": "Stringent response via guanosine tetraphosphate",
+          "rationale": "The stringent response halts rRNA synthesis during amino acid starvation, not density-dependent biofilm coordination."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Infection Prevention and Control",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E037",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Transposons and Antibiotic Resistance",
+      "stem": "A clinical isolate of Enterococcus faecalis transfers high-level vancomycin resistance (vanA gene cluster) from a plasmid directly into the chromosome of a co-infecting Staphylococcus aureus strain without needing homologous DNA sequences. Which genetic element mediates this?",
+      "options": [
+        {
+          "text": "Bacteriophage cos-site packaging signal",
+          "rationale": "Cos sites mediate bacteriophage genome packaging during transduction, not plasmid-to-chromosome jumping."
+        },
+        {
+          "text": "Transposon (jumping gene) with transposase",
+          "rationale": "Transposons are mobile DNA segments encoding transposase that insert into non-homologous sites on plasmids or chromosomes, enabling transfer of resistance clusters such as vanA (Tn1546)."
+        },
+        {
+          "text": "Bacterial origin of replication (oriC)",
+          "rationale": "oriC initiates chromosomal DNA replication during binary fission."
+        },
+        {
+          "text": "Shine-Dalgarno ribosomal binding sequence",
+          "rationale": "The Shine-Dalgarno sequence aligns mRNA with the 16S rRNA of the 30S ribosomal subunit for translation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E038",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Acid-Fast Stain Mechanism",
+      "stem": "A sputum smear from a patient with cavitary pneumonia is stained with hot carbol fuchsin, decolorized with 20% sulfuric acid, and counterstained with methylene blue. Why do Mycobacterium tuberculosis bacilli resist acid decolorization?",
+      "options": [
+        {
+          "text": "Thick polysaccharide antiphagocytic capsule",
+          "rationale": "Capsules stain negatively with India ink or Quellung reaction, not by acid-fast retention."
+        },
+        {
+          "text": "Cross-linked teichoic acid polymer mesh",
+          "rationale": "Teichoic acids are found in Gram-positive cell walls and do not confer acid-fastness."
+        },
+        {
+          "text": "High mycolic acid lipid content in cell wall",
+          "rationale": "Long-chain beta-hydroxy fatty acids (mycolic acids) covalently linked to arabinogalactan create a waxy hydrophobic barrier that retains carbol fuchsin despite strong acid-alcohol decolorization."
+        },
+        {
+          "text": "Outer membrane lipopolysaccharide bilayer",
+          "rationale": "LPS is characteristic of Gram-negative bacteria, which are readily decolorized by acid-alcohol."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Mechanism and Procedure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E039",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Albert Stain for Metachromatic Granules",
+      "stem": "A throat swab from an unvaccinated child with a gray pharyngeal pseudomembrane is stained with Albert's stain (toluidine blue, malachite green, and iodine). What characteristic microscopic morphology confirms the presumptive pathogen?",
+      "options": [
+        {
+          "text": "Pink cocci with clear unstained halos",
+          "rationale": "Clear halos around diplococci suggest encapsulated Streptococcus pneumoniae on capsule staining."
+        },
+        {
+          "text": "Purple bacilli with central unstained spores",
+          "rationale": "Central unstained spores within Gram-positive rods are characteristic of Bacillus anthracis."
+        },
+        {
+          "text": "Red curved rods with polar flagella",
+          "rationale": "Red curved Gram-negative rods represent Vibrio or Campylobacter species, not Corynebacterium."
+        },
+        {
+          "text": "Green bacilli with bluish-black polar granules",
+          "rationale": "Corynebacterium diphtheriae displays green rod-shaped bacilli arranged in Chinese-letter (cuneiform) patterns with bluish-black polar metachromatic (Babes-Ernst volutin) granules on Albert's stain."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Mechanism and Procedure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E040",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "India Ink Negative Staining",
+      "stem": "Cerebrospinal fluid from an HIV-positive man with severe headache and neck stiffness is mixed with a drop of India ink on a glass slide. What is the optical principle of this test?",
+      "options": [
+        {
+          "text": "Carbon particles excluded by polysaccharide capsule",
+          "rationale": "India ink is a negative stain: carbon black particles cannot penetrate the thick mucopolysaccharide capsule of Cryptococcus neoformans, creating a bright refractile halo around budding yeasts."
+        },
+        {
+          "text": "Carbon binds selectively to chitin cell walls",
+          "rationale": "Chitin is stained by calcofluor white or Gomori methenamine silver, not carbon particles in India ink."
+        },
+        {
+          "text": "Ink precipitates intracellular fungal melanin",
+          "rationale": "Melanin is demonstrated by Masson-Fontana stain or brown colonies on birdseed agar."
+        },
+        {
+          "text": "Dye reacts with fungal ergosterol membranes",
+          "rationale": "India ink is an inert particulate suspension that does not chemically bind ergosterol."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E041",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "PCR Thermal Cycling: Annealing Step",
+      "stem": "A molecular microbiology lab runs a conventional PCR assay to amplify a conserved bacterial 16S rRNA target. After DNA denaturation at 95 °C, the temperature is lowered to 55 °C. What occurs during this step?",
+      "options": [
+        {
+          "text": "Taq polymerase synthesizes new DNA strands",
+          "rationale": "DNA strand extension by thermostable Taq polymerase occurs optimally at 72 °C."
+        },
+        {
+          "text": "Sequence-specific primers bind complementary DNA strands",
+          "rationale": "During annealing (typically 50–65 °C), forward and reverse oligonucleotide primers hybridize specifically to their complementary flanking sequences on the single-stranded target DNA."
+        },
+        {
+          "text": "Hydrogen bonds between template strands break",
+          "rationale": "Strand separation (denaturation) occurs at 94–95 °C prior to annealing."
+        },
+        {
+          "text": "Reverse transcriptase converts RNA into cDNA",
+          "rationale": "Reverse transcription occurs in an initial step (42–50 °C) before thermal cycling in RT-PCR."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E042",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Real-Time PCR Cycle Threshold (Ct)",
+      "stem": "Two nasopharyngeal swabs tested by quantitative RT-PCR for a respiratory virus yield Cycle Threshold (Ct) values of 18 (Patient X) and 35 (Patient Y). How should these Ct values be interpreted?",
+      "options": [
+        {
+          "text": "Patient Y has a much higher viral load",
+          "rationale": "A higher Ct value requires more amplification cycles and reflects a much lower starting viral load."
+        },
+        {
+          "text": "Patient X has a false-negative amplification curve",
+          "rationale": "Ct 18 represents strong early positive amplification, not a negative result."
+        },
+        {
+          "text": "Patient X has a much higher viral load",
+          "rationale": "Ct is inversely proportional to the logarithm of the starting nucleic acid concentration; a lower Ct (18) crosses the fluorescence threshold earlier, indicating exponentially more viral RNA than Ct 35."
+        },
+        {
+          "text": "Both patients have identical infectious viral titers",
+          "rationale": "A 17-cycle difference corresponds to roughly a 100,000-fold difference in target nucleic acid copies."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E043",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "MALDI-TOF MS Bacterial Identification",
+      "stem": "A tertiary hospital lab replaces traditional 24-hour biochemical panels with MALDI-TOF mass spectrometry, identifying bacterial colonies within minutes. Which bacterial macromolecules generate the species-specific spectral fingerprint?",
+      "options": [
+        {
+          "text": "Outer membrane lipopolysaccharide chains",
+          "rationale": "Routine clinical MALDI-TOF MS analyzes ribosomal protein spectra rather than LPS glycolipids."
+        },
+        {
+          "text": "Whole-genome restriction DNA fragments",
+          "rationale": "DNA restriction fragments are analyzed by pulsed-field gel electrophoresis (PFGE), not MALDI-TOF MS."
+        },
+        {
+          "text": "Extracellular capsular polysaccharide polymers",
+          "rationale": "Capsular polysaccharides are typed by antisera (Quellung/latex agglutination), not routine MALDI-TOF MS."
+        },
+        {
+          "text": "Abundant conserved ribosomal proteins",
+          "rationale": "MALDI-TOF MS ionizes intact bacterial colonies and separates abundant, conserved ribosomal proteins (2–20 kDa) by time-of-flight mass-to-charge ratio, matching the spectrum to a reference library."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E044",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Disk Diffusion (Kirby-Bauer) Agar",
+      "stem": "A clinical microbiologist performs Kirby-Bauer disk diffusion antimicrobial susceptibility testing on a Pseudomonas aeruginosa isolate. Which standardized agar medium and inoculum turbidity are required by CLSI guidelines?",
+      "options": [
+        {
+          "text": "Mueller-Hinton agar with 0.5 McFarland standard",
+          "rationale": "Mueller-Hinton agar (4 mm depth, controlled divalent cation content) inoculated with a 0.5 McFarland suspension (~1.5 x 10^8 CFU/mL) is the CLSI standard for disk diffusion testing."
+        },
+        {
+          "text": "MacConkey agar with 2.0 McFarland standard",
+          "rationale": "Selective dyes and bile salts in MacConkey agar interfere with antibiotic diffusion and growth."
+        },
+        {
+          "text": "Nutrient agar with 4.0 McFarland standard",
+          "rationale": "Nutrient agar lacks standardized cation/thymidine levels, and 4.0 McFarland causes falsely small zones."
+        },
+        {
+          "text": "Sabouraud agar with 0.1 McFarland standard",
+          "rationale": "Sabouraud agar has an acidic pH designed for fungi, not bacterial susceptibility testing."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E045",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "E-Test (Epsilometer) Purpose",
+      "stem": "A patient with infective endocarditis caused by viridans streptococci requires an exact quantitative minimum inhibitory concentration (MIC) for penicillin to guide therapy. Which agar-based gradient strip method provides a direct MIC reading?",
+      "options": [
+        {
+          "text": "Standard Kirby-Bauer paper disk diffusion",
+          "rationale": "Kirby-Bauer yields qualitative categories (Susceptible/Intermediate/Resistant) from zone diameters, not a direct MIC."
+        },
+        {
+          "text": "E-test gradient antibiotic diffusion strip",
+          "rationale": "The E-test uses a plastic strip impregnated with a continuous exponential gradient of antibiotic; the MIC is read directly where the elliptical zone of inhibition intersects the calibrated scale on the strip."
+        },
+        {
+          "text": "Double-disk synergy approximation test",
+          "rationale": "Double-disk synergy detects extended-spectrum beta-lactamase (ESBL) production phenotypically."
+        },
+        {
+          "text": "Modified Hodge carbapenemase assay",
+          "rationale": "The Modified Hodge test is a phenotypic screening assay for carbapenemase production, not MIC determination."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E046",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bacterial Capsule Function & Quellung",
+      "stem": "When encapsulated Streptococcus pneumoniae is mixed with type-specific rabbit antiserum and methylene blue on a slide, the capsule appears sharply demarcated and swollen under microscopy. What is this reaction called?",
+      "options": [
+        {
+          "text": "Weil-Felix somatic agglutination reaction",
+          "rationale": "Weil-Felix uses Proteus OX antigens to detect cross-reacting rickettsial antibodies."
+        },
+        {
+          "text": "Widal tube agglutination reaction",
+          "rationale": "Widal detects anti-O and anti-H antibodies in enteric fever caused by Salmonella Typhi."
+        },
+        {
+          "text": "Quellung (Neufeld capsular swelling) reaction",
+          "rationale": "Anticapsular antibodies bind the polysaccharide capsule, altering its refractive index so it appears swollen and sharply outlined—a classic diagnostic and serotyping test for S. pneumoniae, H. influenzae, and N. meningitidis."
+        },
+        {
+          "text": "Paul-Bunnell heterophile antibody reaction",
+          "rationale": "Paul-Bunnell detects heterophile IgM antibodies in Epstein-Barr virus infectious mononucleosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E047",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bacterial Flagella Arrangement",
+      "stem": "A motile Gram-negative curved bacillus isolated from a patient with rice-water diarrhea exhibits rapid darting motility under dark-field microscopy. Electron microscopy reveals a single flagellum at one pole. How is this arrangement classified?",
+      "options": [
+        {
+          "text": "Peritrichous flagella over entire surface",
+          "rationale": "Peritrichous flagella surround the entire cell body, as seen in Salmonella Typhi, E. coli, and Proteus."
+        },
+        {
+          "text": "Lophotrichous tuft at one pole",
+          "rationale": "Lophotrichous organisms carry a cluster/tuft of flagella at one pole, as seen in Helicobacter pylori."
+        },
+        {
+          "text": "Amphitrichous single flagellum at both poles",
+          "rationale": "Amphitrichous organisms have flagella at both opposite poles, such as Alcaligenes faecalis or Spirillum."
+        },
+        {
+          "text": "Monotrichous single polar flagellum",
+          "rationale": "Vibrio cholerae has a single polar flagellum (monotrichous), producing characteristic rapid darting motility that is immobilized by specific antisera."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E048",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Catalase vs Oxidase Screening",
+      "stem": "A microbiologist touches a bacterial colony with a plastic loop and rubs it onto filter paper soaked with 1% tetramethyl-p-phenylenediamine dihydrochloride, observing an immediate deep purple color within 10 seconds. What enzyme is present?",
+      "options": [
+        {
+          "text": "Cytochrome c oxidase enzyme",
+          "rationale": "The Kovac's oxidase test detects cytochrome c oxidase, which oxidizes tetramethyl-p-phenylenediamine to deep purple indophenol; it is positive in Pseudomonas, Vibrio, Neisseria, and Campylobacter, and negative in Enterobacterales."
+        },
+        {
+          "text": "Hydrogen peroxide catalase enzyme",
+          "rationale": "Catalase breaks down 3% H2O2 into oxygen bubbles and water, used to separate Staphylococcus from Streptococcus."
+        },
+        {
+          "text": "Free and bound coagulase enzyme",
+          "rationale": "Coagulase converts fibrinogen to fibrin clots and differentiates Staphylococcus aureus from CoNS."
+        },
+        {
+          "text": "Beta-galactosidase (ONPG) enzyme",
+          "rationale": "Beta-galactosidase cleaves ONPG to yellow o-nitrophenol in late lactose fermenters."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Sterilization and Disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E049",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hand Hygiene: Alcohol vs Soap",
+      "stem": "A resident finishes examining a patient with confirmed Clostridioides difficile watery diarrhea. Which hand hygiene protocol is mandatory to prevent spore transmission to the next patient?",
+      "options": [
+        {
+          "text": "70% isopropyl alcohol gel rub alone",
+          "rationale": "Alcohol gels are non-sporicidal and fail to eradicate C. difficile spores from contaminated hands."
+        },
+        {
+          "text": "Handwashing with soap and running water",
+          "rationale": "Alcohol-based hand rubs do not kill Clostridioides difficile endospores; mechanical friction with plain or antimicrobial soap and running water is required to physically remove spores."
+        },
+        {
+          "text": "2% chlorhexidine foam without rinsing",
+          "rationale": "Chlorhexidine lacks sporicidal activity and does not mechanically flush spores off the skin."
+        },
+        {
+          "text": "0.1% benzalkonium chloride hand wipe",
+          "rationale": "Quaternary ammonium wipes are ineffective against bacterial endospores."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Infection Prevention and Control",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E050",
+      "unitId": "W5E-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Biosafety Level 4 Pathogens",
+      "stem": "A national reference laboratory receives blood specimens from a suspected Ebola hemorrhagic fever outbreak. Which biosafety level (BSL) containment is required for viral isolation and propagation?",
+      "options": [
+        {
+          "text": "BSL-4 with positive-pressure personnel suits",
+          "rationale": "Ebola, Marburg, Lassa, and Crimean-Congo hemorrhagic fever viruses are high-consequence Risk Group 4 agents with high fatality and no widely available cure, requiring maximum BSL-4 containment."
+        },
+        {
+          "text": "BSL-2 with standard open benchtop",
+          "rationale": "BSL-2 is used for moderate-risk agents like S. aureus, Salmonella, and Hepatitis B, not filoviruses."
+        },
+        {
+          "text": "BSL-1 with basic microbiological practice",
+          "rationale": "BSL-1 is restricted to well-characterized non-pathogenic strains such as E. coli K-12."
+        },
+        {
+          "text": "BSL-3 with standard surgical masks",
+          "rationale": "BSL-3 covers aerosol-transmitted treatable/vaccine-preventable agents like M. tuberculosis and Brucella, not Ebola."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Infection Prevention and Control",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

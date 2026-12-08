@@ -1,0 +1,1925 @@
+{
+  "module": "swarm-medicine-crr-part02",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5F051",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Inferior STEMI Culprit Artery Localization",
+      "stem": "A 58-year-old man presents with 2 hours of crushing chest pain. ECG shows ST-segment elevation in leads II, III, and aVF with ST elevation in lead III greater than lead II, plus ST depression in leads I and aVL. Which coronary artery is most likely occluded?",
+      "options": [
+        {
+          "text": "Proximal right coronary artery",
+          "rationale": "ST elevation in III > II with reciprocal ST depression in I and aVL strongly localizes inferior STEMI to the right coronary artery."
+        },
+        {
+          "text": "First diagonal branch of LAD",
+          "rationale": "Diagonal branch occlusion produces high lateral ST elevation in I, aVL, and V2."
+        },
+        {
+          "text": "Left circumflex coronary artery",
+          "rationale": "LCx inferior STEMI classically produces ST elevation in II >= III and isoelectric or elevated ST in I/aVL."
+        },
+        {
+          "text": "Proximal left anterior descending artery",
+          "rationale": "Proximal LAD occlusion causes anterior STEMI (V1–V4) with reciprocal inferior ST depression."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F052",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Right Ventricular MI Fluid Management",
+      "stem": "A 64-year-old man with acute inferior STEMI has BP 78/50 mmHg, HR 62/min, jugular venous distention to the jaw, and clear lung fields. Right-sided ECG shows 2 mm ST elevation in V4R. What is the immediate hemodynamic intervention?",
+      "options": [
+        {
+          "text": "Intravenous furosemide 40 mg bolus",
+          "rationale": "Loop diuretics acutely drop RV preload and worsen cardiogenic shock in RV MI."
+        },
+        {
+          "text": "Intravenous isotonic crystalloid fluid bolus",
+          "rationale": "RV infarction is preload-dependent; clear lungs with hypotension and elevated JVP require cautious isotonic saline boluses to maintain LV filling."
+        },
+        {
+          "text": "Intravenous morphine 4 mg slow push",
+          "rationale": "Morphine causes venodilation and preload reduction, worsening RV infarct hypotension."
+        },
+        {
+          "text": "Sublingual nitroglycerin 0.4 mg tablet",
+          "rationale": "Nitrates reduce preload and can precipitate catastrophic hypotension in right ventricular myocardial infarction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F053",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Wellens Syndrome Type A Recognition",
+      "stem": "A 55-year-old man whose substernal chest pain resolved 1 hour ago has a pain-free ECG showing biphasic T waves (initially positive, then deeply negative) in leads V2 and V3, with normal troponin. What is the most urgent next step?",
+      "options": [
+        {
+          "text": "Exercise treadmill stress echocardiography",
+          "rationale": "Stress testing in Wellens syndrome can provoke fatal anterior STEMI or ventricular fibrillation."
+        },
+        {
+          "text": "Intravenous tenecteplase fibrinolysis",
+          "rationale": "Fibrinolysis is not indicated in pain-free NSTE-ACS without ST-segment elevation."
+        },
+        {
+          "text": "Early invasive coronary angiography",
+          "rationale": "Wellens syndrome signals critical proximal LAD stenosis with imminent extensive anterior MI; stress testing is contraindicated and early angiography is required."
+        },
+        {
+          "text": "Discharge home with outpatient Holter",
+          "rationale": "Discharging a patient with Wellens pattern carries high risk of massive anterior MI within days."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F054",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "De Winter T-Wave STEMI Equivalent",
+      "stem": "A 51-year-old smoker presents with ongoing severe chest pain for 45 minutes. ECG shows 2 mm upsloping ST-segment depression at the J point in leads V1–V6 transitioning into tall, prominent, symmetric T waves, plus 1 mm ST elevation in aVR. What is the management?",
+      "options": [
+        {
+          "text": "Intravenous diltiazem for vasospasm",
+          "rationale": "Calcium channel blockers do not open an acute thrombotic proximal LAD occlusion."
+        },
+        {
+          "text": "High-dose ibuprofen and colchicine",
+          "rationale": "De Winter ECG represents acute transmural ischemia, not acute fibrinous pericarditis."
+        },
+        {
+          "text": "Serial troponins with conservative observation",
+          "rationale": "Treating De Winter syndrome as low-risk NSTEMI delays critical reperfusion of an occluded LAD."
+        },
+        {
+          "text": "Emergent primary percutaneous coronary intervention",
+          "rationale": "The De Winter pattern is an anterior STEMI equivalent signifying acute proximal LAD occlusion and requires emergent cath lab activation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F055",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sgarbossa Criteria in LBBB",
+      "stem": "A 72-year-old woman with known baseline LBBB presents with severe chest pain and diaphoresis. ECG shows 2 mm concordant ST-segment elevation in leads V5 and V6 (same direction as the positive QRS complex). What does this finding signify?",
+      "options": [
+        {
+          "text": "Acute pulmonary embolism right strain",
+          "rationale": "PE does not produce concordant lateral ST-segment elevation in baseline LBBB."
+        },
+        {
+          "text": "Expected secondary repolarization in LBBB",
+          "rationale": "Normal LBBB exhibits discordant ST-T changes (opposite to the terminal QRS deflection), never concordant ST elevation."
+        },
+        {
+          "text": "Benign left ventricular strain pattern",
+          "rationale": "LV strain produces discordant ST depression and T-wave inversion in lateral leads."
+        },
+        {
+          "text": "Acute myocardial infarction requiring reperfusion",
+          "rationale": "Concordant ST elevation >= 1 mm in any lead scores 5 points on Sgarbossa criteria and has > 90% specificity for acute MI in LBBB."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F056",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Posterior Wall STEMI Mirror Image",
+      "stem": "A 61-year-old man presents with acute chest pain. Standard 12-lead ECG shows horizontal ST-segment depression >= 2 mm, tall broad R waves (R/S > 1), and upright T waves in leads V1–V3. Which additional leads confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Posterior leads V7, V8, and V9",
+          "rationale": "ST depression with tall R waves in V1–V3 represents a mirror image of acute posterior STEMI, confirmed by >= 0.5 mm ST elevation in V7–V9."
+        },
+        {
+          "text": "High precordial leads V1 and V2",
+          "rationale": "High intercostal V1–V2 placement is used to unmask Brugada syndrome, not posterior MI."
+        },
+        {
+          "text": "Right-sided leads V3R and V4R",
+          "rationale": "Right-sided leads detect right ventricular infarction, not isolated posterior wall STEMI."
+        },
+        {
+          "text": "Lewis lead modified atrial placement",
+          "rationale": "Lewis leads amplify P waves to clarify atrial rhythms rather than posterior ischemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F057",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary PCI vs Fibrinolysis Time Cutoff",
+      "stem": "A 60-year-old man presents to a rural non-PCI hospital 90 minutes after anterior STEMI onset. Transfer to the nearest PCI center will take 160 minutes from first medical contact. He has no bleeding contraindications. What is the preferred reperfusion strategy?",
+      "options": [
+        {
+          "text": "Elective angiography after 48 hours",
+          "rationale": "Deferring reperfusion for 48 hours violates acute STEMI salvage principles."
+        },
+        {
+          "text": "Transfer for primary PCI without lysis",
+          "rationale": "Delaying reperfusion beyond 120 minutes for PCI transfer worsens infarct size and mortality."
+        },
+        {
+          "text": "Immediate fibrinolysis within 30 minutes",
+          "rationale": "When anticipated first-medical-contact-to-device time exceeds 120 minutes, immediate fibrinolysis (door-to-needle <= 30 min) followed by pharmaco-invasive transfer is indicated."
+        },
+        {
+          "text": "Conservative anticoagulation without reperfusion",
+          "rationale": "Acute STEMI presenting within 12 hours mandates immediate reperfusion therapy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F058",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Absolute Contraindication to Fibrinolysis",
+      "stem": "A 66-year-old man presents with acute inferior STEMI at a remote clinic where PCI transfer takes 3 hours. Which history is an absolute contraindication to fibrinolytic therapy?",
+      "options": [
+        {
+          "text": "Ischemic stroke 6 weeks ago",
+          "rationale": "Ischemic stroke within the past 3 months (except acute stroke within 4.5 hours) is an absolute contraindication to systemic fibrinolysis."
+        },
+        {
+          "text": "Current therapeutic oral warfarin use",
+          "rationale": "Anticoagulant therapy is a relative rather than absolute contraindication to fibrinolysis."
+        },
+        {
+          "text": "Prior peptic ulcer healed 5 years ago",
+          "rationale": "Remote healed peptic ulcer disease is not an absolute contraindication to thrombolysis."
+        },
+        {
+          "text": "Controlled hypertension at 148/86 mmHg",
+          "rationale": "Severe uncontrolled hypertension (> 180/110 mmHg) is a relative contraindication, not mild elevation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F059",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Papillary Muscle Rupture Post-MI",
+      "stem": "Five days after an inferior STEMI, a 67-year-old man develops sudden flash pulmonary edema and BP 76/44 mmHg. Auscultation reveals a new soft holosystolic murmur at the apex. Which structure most commonly ruptures in this setting?",
+      "options": [
+        {
+          "text": "Right ventricular septal papillary muscle",
+          "rationale": "Tricuspid papillary muscle rupture causes right-sided congestion rather than flash pulmonary edema."
+        },
+        {
+          "text": "Non-coronary cusp of aortic valve",
+          "rationale": "Aortic valve cusps do not rupture as a mechanical complication of myocardial infarction."
+        },
+        {
+          "text": "Anterolateral papillary muscle of LV",
+          "rationale": "The anterolateral papillary muscle receives dual blood supply from both LAD and LCx, protecting it from rupture."
+        },
+        {
+          "text": "Posteromedial papillary muscle of LV",
+          "rationale": "The posteromedial papillary muscle has a single blood supply (usually PDA from RCA), making it far more vulnerable to ischemic rupture than the dually supplied anterolateral muscle."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F060",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ventricular Septal Rupture Step-Up",
+      "stem": "Four days after an anterior STEMI, a 70-year-old woman develops cardiogenic shock and a new harsh holosystolic murmur with a palpable thrill at the left lower sternal border. Pulmonary artery catheterization shows a > 10% oxygen saturation step-up from right atrium to right ventricle. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Left ventricular free wall rupture",
+          "rationale": "Free wall rupture produces rapid hemopericardium, cardiac tamponade, and pulseless electrical activity."
+        },
+        {
+          "text": "Acute posteromedial papillary muscle rupture",
+          "rationale": "Acute MR shows giant V waves on PCWP tracing without an oxygen saturation step-up in the RV."
+        },
+        {
+          "text": "Post-infarction ventricular septal rupture",
+          "rationale": "A harsh LLSB holosystolic murmur with thrill and an O2 saturation step-up between RA and RV confirms an acquired left-to-right shunt from VSR."
+        },
+        {
+          "text": "Acute Dressler autoimmune pericarditis",
+          "rationale": "Dressler syndrome occurs weeks later with pericardial friction rub, not an LLSB thrill or O2 step-up."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F061",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Left Ventricular Free Wall Rupture",
+      "stem": "Three days after an untreated lateral STEMI, a 74-year-old woman suddenly collapses with pulseless electrical activity (PEA). Bedside ultrasound shows a large echogenic pericardial effusion with right ventricular collapse. What is the underlying mechanical complication?",
+      "options": [
+        {
+          "text": "Acute ventricular septal defect",
+          "rationale": "VSR causes cardiogenic shock and a loud holosystolic murmur rather than acute hemopericardium."
+        },
+        {
+          "text": "Left ventricular free wall rupture",
+          "rationale": "Sudden PEA arrest 3–7 days post-MI with hemopericardium and tamponade is the classic presentation of LV free wall rupture."
+        },
+        {
+          "text": "Left ventricular apical true aneurysm",
+          "rationale": "True LV aneurysm develops weeks later with persistent ST elevation and mural thrombus, rarely rupturing acutely."
+        },
+        {
+          "text": "Acute papillary muscle dysfunction",
+          "rationale": "Papillary muscle rupture causes pulmonary edema and acute MR, not hemopericardium."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F062",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "True vs Pseudoaneurysm of LV",
+      "stem": "Six weeks after an inferior MI, a 65-year-old man has a cardiac MRI showing an outpouching of the posterior LV wall with a narrow neck (neck-to-cavity ratio < 0.5) bounded only by pericardium and thrombus without myocardial fibers. What is the urgent management?",
+      "options": [
+        {
+          "text": "Conservative medical therapy with aspirin",
+          "rationale": "Unlike true aneurysms, pseudoaneurysms cannot be managed conservatively because of extreme rupture risk."
+        },
+        {
+          "text": "Systemic fibrinolysis to dissolve thrombus",
+          "rationale": "Thrombolysis would dissolve the protective mural thrombus and precipitate fatal rupture."
+        },
+        {
+          "text": "Urgent surgical repair of pseudoaneurysm",
+          "rationale": "An LV pseudoaneurysm (contained rupture with narrow neck and no myocardial wall) carries a 30–45% risk of fatal free rupture and requires urgent surgery."
+        },
+        {
+          "text": "Routine follow-up echo in 6 months",
+          "rationale": "Delaying repair risks catastrophic fatal hemopericardium."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F063",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Supplemental Oxygen Threshold in ACS",
+      "stem": "A 57-year-old man presents with uncomplicated NSTEMI. His vitals are BP 134/82 mmHg, HR 78/min, RR 16/min, and SpO2 95% on room air. According to current ACS guidelines, should supplemental oxygen be given?",
+      "options": [
+        {
+          "text": "Start 15 L/min non-rebreather mask",
+          "rationale": "High-flow oxygen is reserved for severe hypoxemia, not normoxemic ACS."
+        },
+        {
+          "text": "Withhold oxygen unless SpO2 falls < 90%",
+          "rationale": "Routine oxygen in normoxemic ACS patients (SpO2 >= 90%) offers no mortality benefit (DETO2X-AMI) and may cause hyperoxic coronary vasoconstriction."
+        },
+        {
+          "text": "Administer oxygen only if SpO2 < 98%",
+          "rationale": "Guidelines set the supplemental oxygen threshold at SpO2 < 90% or respiratory distress."
+        },
+        {
+          "text": "Start 4 L/min oxygen via nasal cannula",
+          "rationale": "Unnecessary hyperoxia increases reactive oxygen species and coronary vascular resistance."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F064",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Prasugrel Absolute Contraindication",
+      "stem": "A 68-year-old man undergoes PCI for NSTEMI and requires dual antiplatelet therapy. Which comorbidity is an absolute contraindication to prasugrel?",
+      "options": [
+        {
+          "text": "History of type 2 diabetes mellitus",
+          "rationale": "Diabetic patients actually derive substantial ischemic benefit from prasugrel."
+        },
+        {
+          "text": "History of mild chronic obstructive disease",
+          "rationale": "Unlike ticagrelor (which causes dyspnea), COPD is not a contraindication to prasugrel."
+        },
+        {
+          "text": "History of prior stroke or TIA",
+          "rationale": "In the TRITON-TIMI 38 trial, prasugrel caused net clinical harm and high intracranial hemorrhage rates in patients with prior stroke or TIA."
+        },
+        {
+          "text": "History of controlled stage 1 hypertension",
+          "rationale": "Controlled hypertension is not a contraindication to prasugrel."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F065",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ticagrelor Unique Adverse Effect",
+      "stem": "A 62-year-old man started on aspirin and ticagrelor after PCI develops intermittent shortness of breath and asymptomatic 3-second ventricular pauses on telemetry, with clear lungs and normal LVEF. What explains these findings?",
+      "options": [
+        {
+          "text": "Ticagrelor inhibition of adenosine reuptake",
+          "rationale": "Ticagrelor blocks ENT-1 mediated adenosine uptake, elevating extracellular adenosine and causing benign dyspnea and bradyarrhythmic pauses."
+        },
+        {
+          "text": "Aspirin-exacerbated respiratory disease",
+          "rationale": "AERD presents with bronchospasm and nasal polyps rather than ventricular pauses."
+        },
+        {
+          "text": "Acute stent thrombosis with LV failure",
+          "rationale": "Clear lungs, normal LVEF, and absence of ischemic ECG changes argue against stent thrombosis."
+        },
+        {
+          "text": "Ticagrelor-induced interstitial pneumonitis",
+          "rationale": "Ticagrelor dyspnea is adenosine-mediated and non-inflammatory, not interstitial lung disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F066",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prinzmetal Vasospastic Angina Therapy",
+      "stem": "A 44-year-old female smoker has recurrent episodes of resting chest pain at 3 AM accompanied by transient 3 mm ST-segment elevation in leads II, III, and aVF that completely resolves within 5 minutes of sublingual nitroglycerin. Coronary angiography is normal. Which drug should be avoided?",
+      "options": [
+        {
+          "text": "Nonselective beta-blocker like propranolol",
+          "rationale": "Beta-2 blockade leaves alpha-1 adrenergic vasoconstriction unopposed, worsening coronary vasospasm in Prinzmetal angina; CCBs and nitrates are first-line."
+        },
+        {
+          "text": "Oral diltiazem extended release",
+          "rationale": "Non-dihydropyridine CCBs effectively prevent coronary artery vasospasm."
+        },
+        {
+          "text": "Long-acting isosorbide mononitrate",
+          "rationale": "Long-acting nitrates reduce the frequency of vasospastic angina attacks."
+        },
+        {
+          "text": "Oral amlodipine once daily therapy",
+          "rationale": "Dihydropyridine calcium channel blockers are first-line preventive therapy for vasospastic angina."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F067",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cocaine-Induced Chest Pain Management",
+      "stem": "A 31-year-old man presents with crushing chest pain, agitation, BP 184/108 mmHg, and HR 122/min 1 hour after intranasal cocaine use. ECG shows 1 mm ST depression in V4–V6. What is the initial pharmacologic therapy?",
+      "options": [
+        {
+          "text": "Intravenous benzodiazepines and nitroglycerin",
+          "rationale": "Benzodiazepines blunt central sympathetic outflow to lower HR and BP, while nitroglycerin reverses cocaine-induced coronary vasospasm."
+        },
+        {
+          "text": "Intravenous phenylephrine infusion",
+          "rationale": "Alpha-agonists severely exacerbate hypertension and coronary vasospasm."
+        },
+        {
+          "text": "Immediate systemic tenecteplase bolus",
+          "rationale": "Fibrinolysis is avoided in cocaine chest pain unless confirmed STEMI refractory to vasodilators and PCI is unavailable."
+        },
+        {
+          "text": "Intravenous propranolol rapid bolus",
+          "rationale": "Beta-blockers risk unopposed alpha-adrenergic coronary vasoconstriction and severe hypertension in acute cocaine toxicity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F068",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Dressler Syndrome Presentation & Therapy",
+      "stem": "Four weeks after an extensive anterior STEMI, a 63-year-old man develops pleuritic chest pain relieved by leaning forward, low-grade fever, elevated CRP, and a pericardial friction rub. What is the first-line anti-inflammatory treatment?",
+      "options": [
+        {
+          "text": "High-dose aspirin plus oral colchicine",
+          "rationale": "In post-MI pericarditis (Dressler syndrome), high-dose aspirin plus colchicine is preferred over non-aspirin NSAIDs or steroids, which impair myocardial scar healing."
+        },
+        {
+          "text": "Oral indomethacin three times daily",
+          "rationale": "Non-aspirin NSAIDs increase risk of myocardial thinning and wall rupture post-MI."
+        },
+        {
+          "text": "Intravenous unfractionated heparin drip",
+          "rationale": "Anticoagulation is avoided in Dressler syndrome due to risk of hemorrhagic pericardial effusion/tamponade."
+        },
+        {
+          "text": "Oral prednisone monotherapy for 4 weeks",
+          "rationale": "Systemic corticosteroids impair post-MI scar healing and increase recurrence rates."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F069",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Early vs Late Post-MI Ventricular Fibrillation",
+      "stem": "A 56-year-old man develops ventricular fibrillation 6 hours after onset of an anterior STEMI and is successfully defibrillated before primary PCI. His predischarge LVEF is 48%. Does this episode mandate an ICD?",
+      "options": [
+        {
+          "text": "Implantable loop recorder for 3 years",
+          "rationale": "Routine ILR is unnecessary for resolved early ischemic VF with LVEF 48%."
+        },
+        {
+          "text": "Immediate dual-chamber ICD implantation",
+          "rationale": "Secondary prevention ICD is indicated for sustained VT/VF occurring > 48 hours post-MI without reversible ischemia."
+        },
+        {
+          "text": "Lifelong oral amiodarone without PCI",
+          "rationale": "Prophylactic long-term amiodarone does not improve survival after early ischemic VF."
+        },
+        {
+          "text": "No ICD needed for early ischemic VF",
+          "rationale": "Sustained VT/VF occurring within the first 48 hours of acute MI reflects acute reversible ischemia and does not independently mandate ICD implantation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F070",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Type 2 Myocardial Infarction Definition",
+      "stem": "A 76-year-old woman with severe GI bleeding (hemoglobin 6.2 g/dL) and HR 132/min develops chest tightness, diffuse ST depressions, and a rise-and-fall high-sensitivity troponin I pattern. Under the Fourth Universal Definition of MI, how is this classified?",
+      "options": [
+        {
+          "text": "Type 1 myocardial infarction",
+          "rationale": "Type 1 MI is caused by acute coronary atherosclerotic plaque rupture, ulceration, or erosion with intraluminal thrombus."
+        },
+        {
+          "text": "Type 3 myocardial infarction",
+          "rationale": "Type 3 MI denotes cardiac death with ischemic symptoms/ECG changes before biomarkers can be obtained."
+        },
+        {
+          "text": "Type 2 myocardial infarction",
+          "rationale": "Type 2 MI is caused by an acute myocardial oxygen supply-demand mismatch (e.g., severe anemia, tachyarrhythmia, hypotension) without acute atherothrombotic plaque rupture."
+        },
+        {
+          "text": "Type 4b myocardial infarction",
+          "rationale": "Type 4b MI specifically denotes myocardial infarction due to confirmed coronary stent thrombosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F071",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "High-Intensity Statin Post-ACS",
+      "stem": "A 54-year-old man with no prior statin use is admitted with NSTEMI. His baseline LDL-C is 118 mg/dL. Which lipid-lowering regimen should be initiated during hospitalization?",
+      "options": [
+        {
+          "text": "Fenofibrate 145 mg daily monotherapy",
+          "rationale": "Fibrates target triglycerides and do not substitute for high-intensity statins in ACS."
+        },
+        {
+          "text": "Atorvastatin 80 mg daily immediately",
+          "rationale": "High-intensity statin therapy (atorvastatin 40–80 mg or rosuvastatin 20–40 mg) is initiated in all ACS patients regardless of baseline LDL-C."
+        },
+        {
+          "text": "Simvastatin 20 mg daily at discharge",
+          "rationale": "Moderate-intensity statins are inferior to high-intensity statins for secondary prevention after ACS."
+        },
+        {
+          "text": "Lifestyle changes only for 3 months",
+          "rationale": "Delaying statin initiation after ACS increases early recurrent ischemic events."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F072",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Secondary Prevention LDL Goal & Ezetimibe",
+      "stem": "A 62-year-old man 3 months post-STEMI is taking atorvastatin 80 mg daily with good adherence. Fasting lipid panel shows LDL-C of 88 mg/dL. What is the next best lipid-lowering step?",
+      "options": [
+        {
+          "text": "Switch atorvastatin to pravastatin 40 mg",
+          "rationale": "Switching to a moderate-intensity statin will worsen LDL-C control."
+        },
+        {
+          "text": "Continue atorvastatin 80 mg alone",
+          "rationale": "LDL-C remains above the < 70 mg/dL (AHA/ACC) and < 55 mg/dL (ESC) very-high-risk threshold."
+        },
+        {
+          "text": "Add oral ezetimibe 10 mg daily",
+          "rationale": "In very high-risk ASCVD patients with LDL-C >= 70 mg/dL (or >= 55 mg/dL per ESC) on maximally tolerated statin, adding ezetimibe is the next step before PCSK9 inhibitors."
+        },
+        {
+          "text": "Add oral niacin extended release",
+          "rationale": "Niacin failed to reduce cardiovascular events when added to statins in AIM-HIGH and HPS2-THRIVE."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F073",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CABG vs PCI in Left Main / Diabetic 3VD",
+      "stem": "A 63-year-old man with type 2 diabetes mellitus has stable angina. Angiography reveals 80% stenosis in proximal LAD, 85% in LCx, and 80% in RCA (SYNTAX score 36), with LVEF 42%. Which revascularization strategy provides superior survival?",
+      "options": [
+        {
+          "text": "Balloon angioplasty without stent placement",
+          "rationale": "Plain old balloon angioplasty has unacceptably high restenosis rates and is obsolete for 3-vessel CAD."
+        },
+        {
+          "text": "Coronary artery bypass grafting with LIMA",
+          "rationale": "FREEDOM and SYNTAX trials established that CABG (utilizing LIMA-to-LAD) significantly improves survival over PCI in diabetic patients with complex 3-vessel disease."
+        },
+        {
+          "text": "Multivessel drug-eluting stent PCI",
+          "rationale": "PCI carries higher rates of repeat revascularization, MI, and mortality in diabetic complex 3-vessel disease."
+        },
+        {
+          "text": "Optimal medical therapy without intervention",
+          "rationale": "Complex 3-vessel disease with reduced LVEF benefits from surgical revascularization over medical therapy alone."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F074",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "LIMA Graft Long-Term Patency Advantage",
+      "stem": "During CABG for triple-vessel coronary disease, why is the left internal mammary artery (LIMA) universally anastomosed to the left anterior descending (LAD) artery?",
+      "options": [
+        {
+          "text": "Superior 10-year patency exceeding 90%",
+          "rationale": "The LIMA is an elastic artery resistant to atherosclerosis with > 90% 10-year patency, conferring a proven long-term survival advantage over saphenous vein grafts."
+        },
+        {
+          "text": "Larger luminal diameter than saphenous vein",
+          "rationale": "Saphenous vein grafts are typically larger in caliber than the internal mammary artery."
+        },
+        {
+          "text": "Eliminates need for postoperative aspirin",
+          "rationale": "Lifelong aspirin remains mandatory after CABG regardless of conduit type."
+        },
+        {
+          "text": "Lower intraoperative bleeding risk only",
+          "rationale": "Harvesting the LIMA actually requires careful chest wall dissection and does not reduce bleeding."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F075",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Subclavian Steal Syndrome Post-LIMA CABG",
+      "stem": "A 68-year-old man who underwent LIMA-to-LAD CABG 5 years ago develops exertional chest pain specifically when painting overhead with his left arm. Blood pressure is 142/84 mmHg in the right arm and 104/68 mmHg in the left arm. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Thoracic outlet brachial plexus compression",
+          "rationale": "Thoracic outlet syndrome causes neuropathic arm symptoms, not angina pectoris."
+        },
+        {
+          "text": "Acute LIMA-to-LAD anastomotic thrombosis",
+          "rationale": "Complete LIMA thrombosis would cause persistent rest ischemia rather than left-arm exercise-triggered angina."
+        },
+        {
+          "text": "Aortic coarctation distal to subclavian",
+          "rationale": "Coarctation causes upper-extremity hypertension with lower-extremity hypotension, not inter-arm angina."
+        },
+        {
+          "text": "Coronary-subclavian steal syndrome",
+          "rationale": "Proximal left subclavian artery stenosis reverses blood flow from the LAD retrograde through the LIMA into the left arm during arm exertion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F076",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cardiogenic Shock Culprit-Only PCI",
+      "stem": "A 69-year-old man presents with anterior STEMI and cardiogenic shock (BP 76/48 mmHg on norepinephrine). Angiography shows 100% proximal LAD occlusion and 80% mid-RCA stenosis. Based on the CULPRIT-SHOCK trial, what is the optimal immediate PCI strategy?",
+      "options": [
+        {
+          "text": "Immediate multivessel PCI of both arteries",
+          "rationale": "Immediate multivessel PCI in cardiogenic shock increased 30-day death or severe renal failure."
+        },
+        {
+          "text": "Perform systemic fibrinolysis in cath lab",
+          "rationale": "Primary PCI is vastly superior to fibrinolysis in cardiogenic shock."
+        },
+        {
+          "text": "Defer PCI until shock resolves medically",
+          "rationale": "Early culprit revascularization is the cornerstone of survival in MI-related cardiogenic shock."
+        },
+        {
+          "text": "Culprit-lesion-only PCI of the LAD",
+          "rationale": "The CULPRIT-SHOCK trial demonstrated lower 30-day mortality and renal replacement therapy with culprit-only PCI during the index procedure in cardiogenic shock."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F077",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "IABP in MI-Related Cardiogenic Shock",
+      "stem": "A 66-year-old man with anterior STEMI and cardiogenic shock undergoes successful primary PCI of the LAD. What did the IABP-SHOCK II trial establish regarding routine intra-aortic balloon pump placement?",
+      "options": [
+        {
+          "text": "Superiority over early culprit revascularization",
+          "rationale": "Early revascularization (SHOCK trial) is the proven mortality-reducing intervention."
+        },
+        {
+          "text": "No reduction in 30-day mortality",
+          "rationale": "IABP-SHOCK II found that routine IABP use did not reduce 30-day or long-term mortality in MI-related cardiogenic shock without mechanical complications."
+        },
+        {
+          "text": "Fifty percent reduction in 30-day mortality",
+          "rationale": "Routine IABP failed to demonstrate a survival benefit over optimal medical therapy."
+        },
+        {
+          "text": "Absolute contraindication in all shock states",
+          "rationale": "IABP remains useful as a bridge in mechanical complications such as acute VSR or papillary muscle rupture."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F078",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MINOCA Diagnostic Workup",
+      "stem": "A 48-year-old woman presents with typical ischemic chest pain, transient ST elevation, and elevated troponin I (4.2 ng/mL). Coronary angiography shows smooth, non-obstructive arteries (< 50% stenosis). What is the key next test to distinguish myocarditis, Takotsubo, and true ischemic MINOCA?",
+      "options": [
+        {
+          "text": "Repeat coronary angiography in 48 hours",
+          "rationale": "Repeating angiography will not identify non-obstructive myocardial inflammation or scar patterns."
+        },
+        {
+          "text": "Serum D-dimer and bilateral leg Doppler",
+          "rationale": "While PE can elevate troponin, cardiac MRI directly characterizes the myocardial injury pattern in MINOCA."
+        },
+        {
+          "text": "Cardiac magnetic resonance with late gadolinium",
+          "rationale": "Cardiac MRI differentiates subendocardial/transmural LGE (ischemic MI), mid-wall/epicardial LGE (myocarditis), and apical ballooning without LGE (Takotsubo)."
+        },
+        {
+          "text": "Exercise nuclear myocardial perfusion scan",
+          "rationale": "Stress perfusion imaging is unsafe acutely and does not distinguish myocarditis from Takotsubo."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F079",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Spontaneous Coronary Artery Dissection (SCAD)",
+      "stem": "A 34-year-old woman 3 weeks postpartum presents with acute anterior STEMI. Angiography reveals a long, smooth tubular narrowing in the mid-to-distal LAD without atherosclerosis. She is hemodynamically stable with TIMI 3 flow and resolving pain. What is the preferred management?",
+      "options": [
+        {
+          "text": "Immediate systemic fibrinolytic therapy",
+          "rationale": "Fibrinolysis can worsen intramural hematoma and cause fatal coronary rupture in SCAD."
+        },
+        {
+          "text": "Routine stenting of entire dissected segment",
+          "rationale": "Stenting stable SCAD risks propagating the intramural hematoma proximally and distally."
+        },
+        {
+          "text": "Conservative medical therapy and observation",
+          "rationale": "Most stable SCAD lesions heal spontaneously; PCI carries high risk of iatrogenic dissection propagation and is reserved for ongoing ischemia, left main involvement, or instability."
+        },
+        {
+          "text": "Emergent coronary artery bypass grafting",
+          "rationale": "CABG is reserved for left main or refractory unstable SCAD, not stable single-vessel TIMI 3 flow."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F080",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Antianginal Mechanism of Ranolazine",
+      "stem": "A 67-year-old man with chronic refractory angina despite maximally tolerated metoprolol, amlodipine, and isosorbide mononitrate has HR 56/min and BP 108/66 mmHg. Adding ranolazine is considered. How does ranolazine relieve angina without lowering heart rate or blood pressure?",
+      "options": [
+        {
+          "text": "Competitive blockade of beta-1 receptors",
+          "rationale": "Beta-1 blockade lowers heart rate and blood pressure, unlike ranolazine."
+        },
+        {
+          "text": "Selective blockade of SA nodal If current",
+          "rationale": "Blocking the sinoatrial If funny current is the mechanism of ivabradine, which lowers heart rate."
+        },
+        {
+          "text": "Direct nitric oxide release in smooth muscle",
+          "rationale": "Nitric oxide donation causes vasodilation and hypotension, characteristic of nitrates."
+        },
+        {
+          "text": "Inhibition of late inward sodium current",
+          "rationale": "Ranolazine blocks the late inward sodium current (INa), reducing intracellular sodium-dependent calcium overload and improving diastolic relaxation without hemodynamic depression."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F081",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nitrate Tolerance Prevention Strategy",
+      "stem": "A 64-year-old man with chronic stable angina uses a transdermal nitroglycerin patch continuously 24 hours a day and reports loss of antianginal efficacy after 1 week. What is the best way to prevent nitrate tolerance?",
+      "options": [
+        {
+          "text": "Double the transdermal nitroglycerin dose",
+          "rationale": "Escalating continuous doses fails to overcome tolerance and increases headache and hypotension."
+        },
+        {
+          "text": "Switch to continuous IV nitroglycerin drip",
+          "rationale": "Continuous IV infusion induces tachyphylaxis within 24–48 hours."
+        },
+        {
+          "text": "Maintain an 8 to 12 hour nitrate-free interval",
+          "rationale": "Providing a daily nitrate-free period (typically overnight) restores vascular sulfhydryl groups and prevents endothelial superoxide-mediated tolerance."
+        },
+        {
+          "text": "Add oral sildenafil at bedtime daily",
+          "rationale": "PDE-5 inhibitors with nitrates cause life-threatening refractory hypotension."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F082",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dobutamine Stress Echo vs Adenosine Nuclear",
+      "stem": "A 69-year-old man with baseline complete left bundle branch block and knee osteoarthritis needs noninvasive evaluation for exertional chest pain. Which stress test is most appropriate to avoid false-positive septal perfusion defects?",
+      "options": [
+        {
+          "text": "High-dose dobutamine nuclear perfusion scan",
+          "rationale": "Dobutamine increases heart rate and reproduces LBBB-related septal perfusion artifacts."
+        },
+        {
+          "text": "Vasodilator stress myocardial perfusion imaging",
+          "rationale": "In complete LBBB, exercise or dobutamine tachycardia causes false-positive reversible septal defects; pharmacologic vasodilator (adenosine/regadenoson) stress avoids tachycardia artifacts."
+        },
+        {
+          "text": "Exercise myocardial perfusion SPECT scan",
+          "rationale": "Exercise-induced tachycardia in LBBB produces high rates of false-positive septal ischemia."
+        },
+        {
+          "text": "Standard Bruce protocol exercise ECG",
+          "rationale": "Baseline LBBB makes ST-segment interpretation uninterpretable on exercise ECG."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F083",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "NSTEMI Early Invasive Strategy Indication",
+      "stem": "A 65-year-old man with NSTEMI has dynamic ST-segment depression in V3–V6, rising high-sensitivity troponin, and a GRACE risk score of 152. He is currently pain-free with BP 126/74 mmHg. When should coronary angiography be performed?",
+      "options": [
+        {
+          "text": "Outpatient stress test in 2 weeks",
+          "rationale": "High-risk NSTEMI should not be deferred to outpatient noninvasive testing."
+        },
+        {
+          "text": "Early invasive angiography within 24 hours",
+          "rationale": "High-risk NSTEMI (GRACE > 140, dynamic ST-T changes, or rising troponin) is indicated for early invasive coronary angiography within 24 hours."
+        },
+        {
+          "text": "Delayed angiography after 7 days",
+          "rationale": "Waiting 7 days increases recurrent MI and refractory ischemia in GRACE > 140 patients."
+        },
+        {
+          "text": "Immediate angiography within 20 minutes",
+          "rationale": "Immediate (< 2 hours) angiography is reserved for refractory angina, hemodynamic instability, or malignant arrhythmias."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F084",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Fondaparinux Catheter Thrombosis Risk",
+      "stem": "A 62-year-old man with NSTEMI is started on subcutaneous fondaparinux 2.5 mg daily. He is now taken to the catheterization laboratory for PCI. What additional anticoagulation adjustment is mandatory during PCI?",
+      "options": [
+        {
+          "text": "Switch to oral warfarin immediately",
+          "rationale": "Warfarin has slow onset and provides no acute protection against guide-catheter thrombosis."
+        },
+        {
+          "text": "No additional anticoagulant is required",
+          "rationale": "Proceeding with PCI on fondaparinux monotherapy carries an unacceptably high catheter thrombus risk."
+        },
+        {
+          "text": "Double the subcutaneous fondaparinux dose",
+          "rationale": "Higher fondaparinux doses do not eliminate contact-pathway catheter thrombosis."
+        },
+        {
+          "text": "Add unfractionated heparin during PCI",
+          "rationale": "Because fondaparinux alone increases guide-catheter thrombosis (OASIS-5), a bolus of unfractionated heparin (or bivalirudin) must be given during PCI."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F085",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Killip Class III Acute MI Prognosis",
+      "stem": "A 71-year-old man admitted with anterior STEMI has BP 118/72 mmHg, HR 110/min, an S3 gallop, and bilateral inspiratory crackles heard over more than 50% of both lung fields (frank pulmonary edema). What is his Killip class?",
+      "options": [
+        {
+          "text": "Killip class IV cardiogenic shock",
+          "rationale": "Killip class IV requires hypotension (SBP < 90 mmHg) and signs of peripheral hypoperfusion."
+        },
+        {
+          "text": "Killip class I without heart failure",
+          "rationale": "Killip class I denotes absence of rales or S3 gallop."
+        },
+        {
+          "text": "Killip class II mild basilar rales",
+          "rationale": "Killip class II is restricted to rales over < 50% of lung fields or isolated S3/JVD."
+        },
+        {
+          "text": "Killip class III acute pulmonary edema",
+          "rationale": "Killip classification: I = no HF, II = mild HF (rales < 50% lung fields/S3), III = frank pulmonary edema (rales > 50%), IV = cardiogenic shock."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F086",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Biomarker Kinetics for Reinfarction",
+      "stem": "A 63-year-old man 5 days post-anterior STEMI develops recurrent severe chest pain with new ST elevation. Why can high-sensitivity troponin alone be challenging here, and what diagnostic criterion confirms reinfarction?",
+      "options": [
+        {
+          "text": "Any detectable troponin above upper limit",
+          "rationale": "Baseline troponin is already elevated on day 5, so a single elevated value cannot prove reinfarction."
+        },
+        {
+          "text": "At least 20 percent rise from stable value",
+          "rationale": "Because troponin remains elevated for 7–14 days post-MI, reinfarction requires a >= 20% rise in troponin from a stable/falling baseline (or re-elevation of CK-MB)."
+        },
+        {
+          "text": "Serum myoglobin elevation at 48 hours",
+          "rationale": "Myoglobin rises and clears within 24 hours and lacks cardiac specificity."
+        },
+        {
+          "text": "Lactate dehydrogenase isoenzyme ratio",
+          "rationale": "LDH is obsolete for acute reinfarction diagnosis due to slow kinetics and low specificity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F087",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Dual Antiplatelet Duration After ACS DES",
+      "stem": "A 59-year-old man with low bleeding risk receives a drug-eluting stent for NSTEMI. What is the standard guideline-recommended duration of dual antiplatelet therapy (aspirin plus P2Y12 inhibitor)?",
+      "options": [
+        {
+          "text": "Exactly 3 months of DAPT",
+          "rationale": "Standard ACS duration is 12 months unless bleeding risk mandates early P2Y12 monotherapy."
+        },
+        {
+          "text": "Exactly 1 month of DAPT",
+          "rationale": "One-month DAPT is reserved only for selected very-high-bleeding-risk patients."
+        },
+        {
+          "text": "Indefinite lifelong DAPT for all patients",
+          "rationale": "Routine lifelong DAPT increases major bleeding and is only considered in select very-high-ischemic-risk patients."
+        },
+        {
+          "text": "At least 12 months of DAPT",
+          "rationale": "Following ACS with drug-eluting stent placement in patients without high bleeding risk, 12 months of DAPT (preferably with ticagrelor or prasugrel) is standard."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F088",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Triple Therapy in AF After PCI",
+      "stem": "A 70-year-old man with chronic atrial fibrillation (CHA2DS2-VASc 4) undergoes DES placement for NSTEMI. Based on AUGUSTUS and current guidelines, what antithrombotic strategy minimizes bleeding without increasing stent thrombosis?",
+      "options": [
+        {
+          "text": "DOAC plus clopidogrel with brief aspirin",
+          "rationale": "Short-course aspirin (up to 1–4 weeks peri-PCI) followed by dual therapy with a DOAC plus clopidogrel significantly lowers bleeding versus prolonged triple therapy."
+        },
+        {
+          "text": "DOAC monotherapy immediately post-PCI",
+          "rationale": "Omitting P2Y12 inhibition immediately after stent placement risks catastrophic acute stent thrombosis."
+        },
+        {
+          "text": "Warfarin plus aspirin and prasugrel 1 year",
+          "rationale": "Prolonged triple therapy with warfarin and prasugrel carries prohibitive major bleeding risk."
+        },
+        {
+          "text": "Aspirin and ticagrelor without anticoagulant",
+          "rationale": "Omitting oral anticoagulation leaves an AF patient with CHA2DS2-VASc 4 unprotected from stroke."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F089",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Beta-Blocker Contraindication in Acute MI",
+      "stem": "A 66-year-old man presents with acute anterior STEMI. BP is 86/54 mmHg, HR is 112/min, SpO2 is 90% with bibasilar rales, and extremities are cool. Should intravenous metoprolol be given immediately?",
+      "options": [
+        {
+          "text": "Give IV esmolol to lower HR to 60",
+          "rationale": "Blunting compensatory tachycardia in low-output shock worsens organ perfusion."
+        },
+        {
+          "text": "Avoid beta-blockers due to shock risk",
+          "rationale": "In the COMMIT trial, early IV beta-blockers in patients with acute HF, hypotension, or shock risk significantly increased cardiogenic shock."
+        },
+        {
+          "text": "Give oral atenolol 100 mg immediately",
+          "rationale": "High-dose oral beta-blockers are equally contraindicated in acute decompensated heart failure."
+        },
+        {
+          "text": "Give IV metoprolol 15 mg immediately",
+          "rationale": "Early beta-blockade in impending cardiogenic shock precipitates hemodynamic collapse."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F090",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Aldosterone Antagonist Post-MI Indication",
+      "stem": "A 62-year-old man 5 days post-STEMI has LVEF 36%, diabetes mellitus, serum potassium 4.3 mEq/L, and eGFR 68 mL/min. He is on aspirin, ticagrelor, atorvastatin, ramipril, and metoprolol. Based on the EPHESUS trial, which drug further reduces mortality?",
+      "options": [
+        {
+          "text": "Oral eplerenone 25 mg once daily",
+          "rationale": "EPHESUS showed that eplerenone reduces mortality and sudden death in post-MI patients with LVEF <= 40% plus either symptomatic heart failure or diabetes."
+        },
+        {
+          "text": "Oral amiodarone 200 mg once daily",
+          "rationale": "Prophylactic amiodarone post-MI does not reduce all-cause mortality."
+        },
+        {
+          "text": "Oral amlodipine 10 mg once daily",
+          "rationale": "Dihydropyridine calcium channel blockers have no post-MI mortality benefit."
+        },
+        {
+          "text": "Oral digoxin 0.125 mg once daily",
+          "rationale": "Digoxin does not reduce mortality after acute myocardial infarction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F091",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Left Main Stem Equivalent ECG Pattern",
+      "stem": "A 68-year-old man presents with crushing angina and hypotension. ECG shows >= 1 mm ST-segment elevation in lead aVR (greater than V1) accompanied by widespread horizontal ST-segment depression in 8 leads (I, II, aVL, V2–V6). Which anatomy is most likely?",
+      "options": [
+        {
+          "text": "Isolated distal right coronary occlusion",
+          "rationale": "Distal RCA occlusion causes focal inferior ST elevation in II, III, and aVF."
+        },
+        {
+          "text": "Benign early repolarization variant",
+          "rationale": "Early repolarization causes concave J-point elevation without diffuse ST depression or shock."
+        },
+        {
+          "text": "Left main or severe three-vessel disease",
+          "rationale": "ST elevation in aVR with diffuse multi-lead ST depression indicates severe global subendocardial ischemia from left main, proximal LAD, or severe 3-vessel CAD."
+        },
+        {
+          "text": "Acute viral myopericarditis",
+          "rationale": "Pericarditis causes diffuse ST elevation with ST depression in aVR, the exact opposite of this pattern."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F092",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kounis Syndrome (Allergic Angina)",
+      "stem": "A 45-year-old man receives intravenous ceftriaxone and within 10 minutes develops urticaria, wheezing, crushing chest pain, and 3 mm ST-segment elevation in V2–V4. Coronary angiography shows no plaque, only intense vasospasm. What is this entity?",
+      "options": [
+        {
+          "text": "Kounis syndrome allergic coronary vasospasm",
+          "rationale": "Kounis syndrome is acute coronary syndrome triggered by mast cell degranulation (histamine, leukotrienes) causing coronary vasospasm or plaque destabilization."
+        },
+        {
+          "text": "Takotsubo stress-induced cardiomyopathy",
+          "rationale": "Takotsubo follows severe emotional/physical stress with apical ballooning rather than anaphylaxis-triggered spasm."
+        },
+        {
+          "text": "Dressler post-myocardial injury syndrome",
+          "rationale": "Dressler syndrome is a delayed autoimmune pericarditis occurring weeks after MI."
+        },
+        {
+          "text": "Buerger thromboangiitis obliterans",
+          "rationale": "Buerger disease affects distal extremity vessels in heavy smokers."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F093",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Coronary Slow Flow & Microvascular Angina",
+      "stem": "A 54-year-old postmenopausal woman has classic exertional angina relieved by nitroglycerin and a positive exercise stress test (2 mm ST depression). Coronary angiography shows completely normal epicardial vessels, but coronary flow reserve (CFR) is 1.5 with elevated index of microcirculatory resistance (IMR). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Prinzmetal epicardial vasospastic angina",
+          "rationale": "Epicardial vasospasm causes resting nocturnal ST elevation rather than reduced microvascular CFR."
+        },
+        {
+          "text": "Coronary microvascular dysfunction (INOCA)",
+          "rationale": "Ischemia with non-obstructive coronary arteries (INOCA) and low CFR / high IMR defines coronary microvascular dysfunction, treated with beta-blockers, statins, and ACE inhibitors."
+        },
+        {
+          "text": "Myocardial bridging of mid-LAD",
+          "rationale": "Myocardial bridging causes systolic angiographic compression of an epicardial vessel."
+        },
+        {
+          "text": "Aortic stenosis demand ischemia",
+          "rationale": "Aortic stenosis would present with a systolic ejection murmur and calcified valve, not isolated low CFR."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F094",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Silent Myocardial Ischemia High-Risk Group",
+      "stem": "A 66-year-old man with 20 years of poorly controlled type 2 diabetes mellitus presents with sudden dyspnea and diaphoresis without chest pain. ECG shows acute anterior STEMI. What is the primary mechanism for painless myocardial infarction in this patient?",
+      "options": [
+        {
+          "text": "Increased endogenous endorphin clearance",
+          "rationale": "Enhanced endorphin clearance would heighten rather than blunt pain perception."
+        },
+        {
+          "text": "Hypoglycemia-induced central analgesia",
+          "rationale": "Painless MI in diabetes is driven by chronic autonomic afferent neuropathy, not transient hypoglycemia."
+        },
+        {
+          "text": "Diabetic cardiac autonomic neuropathy",
+          "rationale": "Damage to afferent sympathetic cardiac pain fibers in longstanding diabetes mellitus blunts ischemic chest pain perception, producing 'silent MI'."
+        },
+        {
+          "text": "Complete absence of coronary collaterals",
+          "rationale": "Absence of collaterals worsens infarct size but does not abolish visceral pain sensation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F095",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Perioperative MI Beta-Blocker Rule",
+      "stem": "A 68-year-old man with stable CAD taking metoprolol succinate 50 mg daily is scheduled for elective hip arthroplasty. What is the guideline-recommended perioperative beta-blocker management?",
+      "options": [
+        {
+          "text": "Replace metoprolol with oral diltiazem",
+          "rationale": "Substituting a calcium channel blocker does not prevent beta-blocker withdrawal syndrome."
+        },
+        {
+          "text": "Continue chronic metoprolol perioperatively",
+          "rationale": "Chronic beta-blockers must be continued perioperatively to prevent rebound ischemia, whereas starting high-dose beta-blockers on the day of surgery increases stroke and mortality (POISE trial)."
+        },
+        {
+          "text": "Stop metoprolol 48 hours before surgery",
+          "rationale": "Abruptly stopping beta-blockers triggers rebound tachycardia, hypertension, and perioperative MI."
+        },
+        {
+          "text": "Double metoprolol dose on morning of surgery",
+          "rationale": "Acute high-dose perioperative loading increases hypotension and stroke risk."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F096",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "In-Stent Restenosis vs Stent Thrombosis",
+      "stem": "A 61-year-old man who had a drug-eluting stent placed in the LAD 7 months ago develops gradually worsening exertional angina over 4 weeks. Angiography shows smooth concentric narrowing within the stent. What is the underlying pathophysiology?",
+      "options": [
+        {
+          "text": "Acute fibrin-platelet luminal thrombosis",
+          "rationale": "Stent thrombosis presents abruptly as acute STEMI or sudden death, often after premature DAPT cessation."
+        },
+        {
+          "text": "Spontaneous adventitial hematoma",
+          "rationale": "Intramural hematoma characterizes SCAD rather than concentric in-stent narrowing."
+        },
+        {
+          "text": "Coronary artery mycotic aneurysm",
+          "rationale": "Mycotic coronary aneurysm is a rare infectious complication presenting with fever and bacteremia."
+        },
+        {
+          "text": "Neointimal smooth muscle hyperplasia",
+          "rationale": "In-stent restenosis typically presents 3–12 months post-PCI with progressive stable angina driven by vascular smooth muscle proliferation and neointimal hyperplasia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F097",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Subacute Stent Thrombosis Trigger",
+      "stem": "Ten days after drug-eluting stent implantation for NSTEMI, a 58-year-old man stops clopidogrel because of minor bruising and presents 3 days later with sudden anterior STEMI. What is the single strongest predictor of this complication?",
+      "options": [
+        {
+          "text": "Premature discontinuation of DAPT",
+          "rationale": "Premature cessation of dual antiplatelet therapy before stent endothelialization is the strongest risk factor for catastrophic acute/subacute stent thrombosis."
+        },
+        {
+          "text": "Lack of oral proton pump inhibitor",
+          "rationale": "PPIs prevent GI bleeding; their absence does not cause stent thrombosis."
+        },
+        {
+          "text": "Low dietary omega-3 fatty acid intake",
+          "rationale": "Dietary fat intake is not an acute trigger for subacute stent thrombosis."
+        },
+        {
+          "text": "Inadequate loop diuretic dosing",
+          "rationale": "Diuretics do not influence platelet aggregation on exposed stent struts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F098",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cardiac Rehabilitation Mortality Benefit",
+      "stem": "A 57-year-old man is discharged after uncomplicated NSTEMI and PCI. Which non-pharmacologic intervention has a Class I recommendation for reducing cardiovascular mortality and hospital readmissions?",
+      "options": [
+        {
+          "text": "Supervised exercise-based cardiac rehabilitation",
+          "rationale": "Comprehensive exercise-based cardiac rehabilitation reduces cardiovascular mortality by ~20–25% and lowers recurrent hospitalizations post-MI."
+        },
+        {
+          "text": "High-dose vitamin E supplementation",
+          "rationale": "Antioxidant vitamins (E, C, beta-carotene) failed to reduce cardiovascular events in RCTs."
+        },
+        {
+          "text": "Chelation therapy with EDTA infusions",
+          "rationale": "EDTA chelation is not a Class I standard therapy for post-MI secondary prevention."
+        },
+        {
+          "text": "Strict bed rest for 6 weeks post-MI",
+          "rationale": "Prolonged bed rest causes deconditioning, DVT/PE, and worse functional outcomes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F099",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "S4 Gallop in Acute Myocardial Ischemia",
+      "stem": "During an episode of acute angina, a 64-year-old man with sinus rhythm develops a transient low-pitched presystolic heart sound heard best at the apex with the bell of the stethoscope. What causes this sound?",
+      "options": [
+        {
+          "text": "Sudden tension of elongated mitral chordae",
+          "rationale": "Chordal tensing produces a midsystolic click in mitral valve prolapse."
+        },
+        {
+          "text": "Atrial contraction against stiff ischemic LV",
+          "rationale": "An S4 gallop reflects forceful atrial contraction into a noncompliant, diastolically stiff left ventricle during acute ischemia or LVH."
+        },
+        {
+          "text": "Opening snap of a calcified mitral valve",
+          "rationale": "An opening snap occurs in early diastole after S2 in mitral stenosis."
+        },
+        {
+          "text": "Rapid early diastolic ventricular filling",
+          "rationale": "Rapid early diastolic filling into a dilated volume-overloaded ventricle produces an S3 gallop."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F100",
+      "unitId": "W5F-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Painless Aortic Dissection Mimicking STEMI",
+      "stem": "A 62-year-old hypertensive man presents with acute inferior STEMI (ST elevation in II, III, aVF), tearing interscapular pain, BP 186/94 mmHg in the right arm, and 138/76 mmHg in the left arm. Chest X-ray shows a widened mediastinum. What is the immediate next step?",
+      "options": [
+        {
+          "text": "Immediate tenecteplase and heparin drip",
+          "rationale": "Thrombolysis and anticoagulation in acute aortic dissection cause fatal aortic rupture and tamponade."
+        },
+        {
+          "text": "Load aspirin, ticagrelor, and enoxaparin",
+          "rationale": "Full ACS antithrombotic loading is contraindicated when acute Type A aortic dissection is suspected."
+        },
+        {
+          "text": "Observe with serial troponins for 6 hours",
+          "rationale": "Type A aortic dissection is a surgical emergency with 1–2% mortality per hour if untreated."
+        },
+        {
+          "text": "Emergent CT angiography of chest/aorta",
+          "rationale": "Stanford Type A aortic dissection can extend into the right coronary ostium causing inferior STEMI; giving anticoagulants or thrombolytics would be fatal, so CTA must confirm dissection first."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

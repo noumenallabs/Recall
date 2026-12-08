@@ -1,0 +1,2307 @@
+{
+  "module": "clinical-specialties-deep",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "CS01-N",
+      "unitId": "CS01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Ophthalmology: Glaucoma (POAG vs Acute Angle Closure) & Pharmacology",
+      "note": "Primary Open-Angle Glaucoma (POAG): painless progressive peripheral visual field loss (arcuate/Bjerrum scotoma -> tunnel vision), high cup-to-disc ratio (>0.6), open trabecular angle. First-line drug = PROSTAGLANDIN ANALOGS (latanoprost/bimatoprost — increases uveoscleral outflow; side effects: iris darkening, eyelash hypertrichosis, periorbital fat atrophy); Beta-blockers (timolol — decreases aqueous production; AVOID in asthma/bradycardia!); Brimonidine (alpha-2 agonist — contraindicated in infants <2y -> CNS apnea!). Acute Angle-Closure Glaucoma (AACG): sudden painful red eye, halos around lights, hazy cornea, FIXED MID-DILATED pupil, rock-hard globe, headache/vomiting -> IV ACETAZOLAMIDE + topical timolol/brimonidine/pilocarpine (NEVER atropine/mydriatics!) -> definitive LASER PERIPHERAL IRIDOTOMY (bilateral!).",
+      "reviewTrap": "Trap: In Acute Angle-Closure Glaucoma, laser peripheral iridotomy (LPI) is definitive therapy AFTER medically lowering IOP with IV acetazolamide + timolol/pilocarpine — NEVER give mydriatic/anticholinergic drops.",
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Open-Angle Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441887/",
+          "locator": "Prostaglandin analogs and optic cupping",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Acute Angle-Closure Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430857/",
+          "locator": "Mid-dilated pupil, acetazolamide, LPI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS02-N",
+      "unitId": "CS02",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Ophthalmology: Cataract Subtypes, Anterior Uveitis & Optic Neuritis",
+      "note": "Cataracts: Nuclear sclerosis (age, 'second sight' myopic shift); Posterior subcapsular (STEROIDS, diabetes, radiation — worst glare in bright light); Snowflake (Type 1 DM); Sunflower (Wilson disease); Oil-droplet (galactosemia); Rosette (blunt trauma). Acute Anterior Uveitis (iridocyclitis — HLA-B27/ankylosing spondylitis, sarcoidosis, Behcet): painful red eye, photophobia, ciliary flush, CONSTRICTED MIOTIC pupil (unlike AACG's mid-dilated pupil!), aqueous cells/flare, keratic precipitates -> topical STEROIDS + CYCLOPLEGICS (homatropine/cyclopentolate to prevent posterior synechiae). Optic neuritis (MS, young women): subacute monocular vision loss, pain on eye movement, red desaturation, RAPD (Marcus Gunn pupil) -> IV METHYLPREDNISOLONE (NEVER oral prednisone monotherapy — increases MS recurrence per ONTT!).",
+      "reviewTrap": "Trap: Acute anterior uveitis causes a SMALL CONSTRICTED (miotic) pupil (treat with topical steroids + cycloplegics), whereas acute angle-closure glaucoma causes a FIXED MID-DILATED pupil.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cataract Types",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539699/",
+          "locator": "Posterior subcapsular steroids and systemic types",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Anterior Uveitis & Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Miotic pupil, synechiae, ONTT IV steroids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS03-N",
+      "unitId": "CS03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Ophthalmology: Corneal Ulcers (HSV, Fungal, Acanthamoeba) & Conjunctivitis",
+      "note": "HSV keratitis: branching DENDRITIC ulcer with terminal bulbs on fluorescein stain + reduced corneal sensation -> topical/oral acyclovir/ganciclovir (NEVER topical steroids in epithelial HSV -> geographic ulcer!). Fungal keratitis (Aspergillus/Fusarium after vegetative/leaf injury in farmers): dry grayish ulcer with FEATHERY margins, satellite lesions, thick immobile hypopyon -> topical NATAMYCIN 5%. Acanthamoeba keratitis (contact lens + tap water/swimming): severe pain out of proportion to exam + ring infiltrate -> polyhexamethylene biguanide (PHMB). Bacterial keratitis in contact lens wearers: Pseudomonas aeruginosa (#1) -> topical fluoroquinolone. Ophthalmia neonatorum: Day 1 = chemical; Days 2–5 = Neisseria gonorrhoeae (hyperacute purulent -> IV ceftriaxone); Days 5–14 = Chlamydia trachomatis (oral erythromycin/azithromycin).",
+      "reviewTrap": "Trap: Topical corticosteroids are STRICTLY CONTRAINDICATED in HSV dendritic epithelial keratitis because they cause rapid conversion into a sight-threatening geographic ulcer.",
+      "anchors": [
+        {
+          "label": "StatPearls · Keratitis (HSV, Fungal, Acanthamoeba)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574509/",
+          "locator": "Dendritic ulcer, natamycin, Pseudomonas",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Ophthalmia Neonatorum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545278/",
+          "locator": "Gonococcal 2-5d vs Chlamydial 5-14d",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS04-N",
+      "unitId": "CS04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "ENT: Meniere Disease, BPPV, Otosclerosis & Cholesteatoma",
+      "note": "BPPV (posterior semicircular canal otoconia): brief (<1 min) positional vertigo on rolling in bed, diagnosed by Dix-Hallpike maneuver (latency + rotary geotropic fatigable nystagmus) -> EPLEY canalith repositioning maneuver. Meniere disease (endolymphatic hydrops): triad of episodic vertigo (20 min–hours) + fluctuating LOW-FREQUENCY sensorineural hearing loss + tinnitus/aural fullness -> low-salt diet + thiazide/betahistine. Otosclerosis (AD, young women, worsens in pregnancy): stapes footplate fixation -> conductive hearing loss, paracusis Willisii (hears better in noisy places), Schwartz flamingo-pink promontory sign, CARHART NOTCH at 2,000 Hz on audiogram -> stapedotomy/hearing aid. Atticoantral CSOM / Cholesteatoma: foul-smelling scant otorrhea, marginal/attic perforation, bone erosion -> canal-wall-down/up mastoidectomy.",
+      "reviewTrap": "Trap: Otosclerosis produces a characteristic bone-conduction dip at 2,000 Hz called the CARHART NOTCH (whereas noise-induced hearing loss produces a dip at 4,000 Hz).",
+      "anchors": [
+        {
+          "label": "StatPearls · Meniere Disease & BPPV",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536955/",
+          "locator": "Endolymphatic hydrops vs Epley maneuver",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470308/",
+          "locator": "Carhart notch 2000 Hz and stapes fixation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS05-N",
+      "unitId": "CS05",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "ENT Oncology: Nasopharyngeal Carcinoma, JNA & Laryngeal Carcinoma",
+      "note": "Nasopharyngeal carcinoma (NPC): Fossa of Rosenmuller, strongly linked to EBV + salted fish, presents with unilateral serous otitis media (Eustachian obstruction) + painless cervical node + Trotter triad (conductive deafness + palatal immobility + trigeminal neuralgia) -> RADIATION / CHEMORADIATION (surgery NOT primary). Juvenile Nasopharyngeal Angiofibroma (JNA): ADOLESCENT MALES ONLY, recurrent profuse unilateral epistaxis + nasal mass, Holman-Miller (antral) sign on CT -> NEVER BIOPSY (catastrophic bleeding!) -> preoperative embolization + endoscopic excision. Laryngeal carcinoma: Glottic (#1, early hoarseness, sparse lymphatics -> BEST prognosis); Supraglottic (late dysphagia/otalgia, rich lymphatics -> early nodal mets); Subglottic (stridor, poorest prognosis). Vocal cord palsy: unilateral RLN -> paramedian hoarseness; bilateral RLN -> stridor/airway emergency!",
+      "reviewTrap": "Trap: NEVER biopsy a suspected Juvenile Nasopharyngeal Angiofibroma (adolescent male with profuse unilateral epistaxis and Holman-Miller sign) — diagnose by contrast CT/MRI and treat with embolization + excision.",
+      "anchors": [
+        {
+          "label": "StatPearls · Nasopharyngeal Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459256/",
+          "locator": "Fossa of Rosenmuller, EBV, chemoradiation",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Juvenile Nasopharyngeal Angiofibroma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545240/",
+          "locator": "Adolescent male, Holman-Miller, avoid biopsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS06-N",
+      "unitId": "CS06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "ENT Emergencies: Quinsy, Ludwig Angina, Retropharyngeal Abscess & Tracheostomy",
+      "note": "Peritonsillar abscess (Quinsy): severe sore throat, trismus, 'hot-potato' voice, uvula deviated AWAY from affected side -> needle aspiration / I&D + IV ampicillin-sulbactam/clindamycin. Ludwig angina: rapidly progressive bilateral submandibular/sublingual cellulitis (usually lower 2nd/3rd molar infection) pushing tongue UP and BACK -> airway emergency (awake fiberoptic intubation / tracheostomy + IV broad-spectrum antibiotics). Retropharyngeal abscess (children <5y): fever, drooling, neck stiffness, lateral X-ray prevertebral thickening (>7 mm at C2, >22 mm at C6) -> IV antibiotics + transoral drainage (risk of mediastinitis via danger space!). Tracheostomy: performed at 2nd–3rd tracheal rings (NEVER 1st ring -> subglottic stenosis!); emergent surgical airway in adults = CRICOTHYROIDOTOMY (cricothyroid membrane).",
+      "reviewTrap": "Trap: In peritonsillar abscess (Quinsy), the uvula deviates AWAY from the abscess, and routine tracheostomy is placed through the 2nd–3rd tracheal rings (never the 1st ring, which causes subglottic stenosis).",
+      "anchors": [
+        {
+          "label": "StatPearls · Peritonsillar Abscess",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519520/",
+          "locator": "Trismus, hot-potato voice, uvula deviation",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Ludwig Angina",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482354/",
+          "locator": "Bilateral submandibular airway emergency",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Tracheostomy & Cricothyroidotomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441873/",
+          "locator": "2nd-3rd tracheal rings vs cricothyroidotomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS07-N",
+      "unitId": "CS07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Dermatology: Psoriasis, Lichen Planus, Pityriasis Rosea & Scabies",
+      "note": "Psoriasis: well-demarcated erythematous plaques with silvery-white micaceous scales on extensors/scalp, Auspitz sign (pinpoint bleeding on scale removal), Koebner phenomenon (trauma-induced plaques), nail pitting/oil-drop -> topical steroids + calcipotriol, NB-UVB, methotrexate/anti-IL-17/IL-23 (AVOID systemic steroids -> rebound pustular psoriasis!). Lichen planus (6 Ps: Purple, Polygonal, Planar, Pruritic Papules/Plaques on flexor wrists/ankles + lacy white Wickham striae in mouth; HCV link; saw-tooth rete ridges + Civatte bodies). Pityriasis rosea (HHV-6/7): solitary oval 'herald patch' with collarette of scale followed by 'Christmas tree' distribution on back (always rule out secondary syphilis if palms/soles involved!). Scabies (Sarcoptes scabiei): nocturnal itch, fingerweb burrows -> 5% permethrin cream (neck down, treat household contacts) or oral ivermectin.",
+      "reviewTrap": "Trap: Avoid systemic oral corticosteroids in plaque psoriasis because tapering them frequently triggers life-threatening generalized pustular psoriasis (von Zumbusch flare).",
+      "anchors": [
+        {
+          "label": "StatPearls · Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Auspitz, Koebner, avoid systemic steroids",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Pityriasis Rosea & Papulosquamous",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535374/",
+          "locator": "Herald patch and Christmas tree pattern",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Bullous Dermatoses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Pemphigus vs pemphigoid clinical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS08-N",
+      "unitId": "CS08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Dermatology: Leprosy Reactions (Type 1 vs Type 2 ENL) & Genital Ulcers",
+      "note": "Leprosy reactions (NEVER stop MDT during reactions!): Type 1 Reversal reaction (borderline leprosy, Type IV cell-mediated hypersensitivity) -> sudden erythema/edema of EXISTING skin patches + acute painful NEURITIS (foot drop/claw hand risk) -> oral PREDNISOLONE immediately. Type 2 Erythema Nodosum Leprosum — ENL (LL/BL multibacillary, Type III immune-complex vasculitis) -> crops of tender erythematous evanescent subcutaneous nodules + high fever + iridocyclitis/orchitis/arthritis -> prednisolone, clofazimine, or THALIDOMIDE (drug of choice in severe recurrent ENL in men; strictly teratogenic!). Genital ulcers: Syphilis (single painless indurated clean chancre, non-tender nodes -> benzathine penicillin); Chancroid (H. ducreyi: painful soft undermined bleeding ulcer + painful suppurative bubo -> azithromycin/ceftriaxone); HSV-2 (grouped painful vesicles/ulcers -> acyclovir); Donovanosis (Klebsiella granulomatis: painless beefy-red friable ulcer, Donovan bodies -> azithromycin).",
+      "reviewTrap": "Trap: NEVER discontinue anti-leprosy MDT during Type 1 or Type 2 leprosy reactions; Type 1 (Type IV hypersensitivity, neuritis) gets prednisolone, and severe Type 2 ENL (Type III vasculitis) responds dramatically to thalidomide (men) or steroids.",
+      "anchors": [
+        {
+          "label": "StatPearls · Leprosy & Lepra Reactions",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Type 1 reversal vs Type 2 ENL thalidomide",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Genital Ulcer Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544283/",
+          "locator": "Chancre vs chancroid vs donovanosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS09-N",
+      "unitId": "CS09",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Orthopedics: Upper Limb Fractures & Classic Nerve Injuries",
+      "note": "Humeral fracture nerve map: Surgical neck / anterior shoulder dislocation -> AXILLARY nerve (deltoid paralysis, regimental badge sensory loss); Midshaft spiral fracture (Holstein-Lewis) -> RADIAL nerve (wrist drop, sensory loss 1st dorsal webspace); Supracondylar humerus (children — extension type #1) -> ANTERIOR INTEROSSEOUS NERVE (branch of median: cannot make 'OK' sign!) + brachial artery (Volkmann ischemic contracture!); Medial epicondyle -> ULNAR nerve (claw hand, Froment sign). Forearm: Monteggia = proximal ULNA fracture + RADIAL head dislocation (PIN injury); Galeazzi = distal RADIUS fracture + DRUJ dislocation. Wrist: Colles = extra-articular distal radius with DORSAL ('dinner-fork') angulation; Scaphoid waist fracture = anatomical snuffbox tenderness -> AVN of PROXIMAL pole (retrograde blood supply!).",
+      "reviewTrap": "Trap: In pediatric extension-type supracondylar humerus fractures, the ANTERIOR INTEROSSEOUS NERVE (median branch — tested by the 'OK' sign) is the single most commonly injured nerve.",
+      "anchors": [
+        {
+          "label": "StatPearls · Supracondylar Humerus Fracture",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560933/",
+          "locator": "AIN palsy and Volkmann ischemia",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Monteggia & Galeazzi Fractures",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553071/",
+          "locator": "Ulna-radial head vs radius-DRUJ",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Scaphoid Fracture AVN",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536907/",
+          "locator": "Retrograde supply and proximal pole AVN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS10-N",
+      "unitId": "CS10",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Orthopedics: Hip Dislocations, Femoral Neck AVN & Compartment Syndrome",
+      "note": "Posterior hip dislocation (90%, dashboard injury): limb is SHORTENED, ADDUCTED, and INTERNALLY ROTATED (risk: sciatic nerve palsy + femoral head AVN -> urgent closed reduction <6h!). Anterior hip dislocation (10%): limb is ABDUCTED and EXTERNALLY ROTATED. Intracapsular femoral neck fracture: disrupts medial femoral circumflex artery -> high risk of femoral head AVN & non-union (Garden III/IV in elderly -> hemiarthroplasty/THR; young -> urgent cannulated screw fixation); limb shortened & externally rotated. Acute compartment syndrome (tibia shaft #1): earliest reliable symptom = SEVERE PAIN OUT OF PROPORTION worsened by PASSIVE STRETCH (do NOT wait for pulselessness — pulses are often present!); delta-P (diastolic BP - compartment pressure) <30 mmHg -> immediate FASCIOTOMY. Fat embolism syndrome (24–72h post-femur fracture): hypoxia + confusion + petechial rash.",
+      "reviewTrap": "Trap: Pulselessness is a LATE catastrophic sign of compartment syndrome — diagnose early on severe pain out of proportion exacerbated by passive stretch (delta-P <30 mmHg) and perform emergent fasciotomy.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hip Dislocation & Femoral Neck",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Posterior FADIR and medial circumflex AVN",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Acute Compartment Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519496/",
+          "locator": "Passive stretch pain and delta-P <30",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS11-N",
+      "unitId": "CS11",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Pediatric Orthopedics: CTEV (Ponseti), DDH, SCFE, Perthes & Rickets",
+      "note": "CTEV (Clubfoot): 4 deformities corrected by Ponseti serial casting in strict 'CAVE' order — Cavus -> Adductus -> Varus -> Equinus (last, often needing percutaneous Achilles tenotomy). DDH (breech girls): Barlow (dislocates hip) & Ortolani (reduces with clunk); USG <4–6 mo, X-ray >6 mo -> Pavlik harness. Perthes disease (4–8y boys, idiopathic femoral head AVN) vs SCFE (obese adolescent boys 10–15y, limp + external rotation, Klein line fails to intersect epiphysis on frog-leg X-ray -> urgent in-situ screw pinning!). Nutritional Rickets (Vit D deficiency): craniotabes, rachitic rosary, Harrison sulcus, wrist widening, X-ray cupping/fraying/splaying of metaphysis, LOW Ca/PO4, HIGH ALP & PTH. Osteogenesis imperfecta (Type I collagen COL1A1/2): multiple fractures, BLUE SCLERAE, dentinogenesis imperfecta, conductive hearing loss.",
+      "reviewTrap": "Trap: Ponseti serial casting for clubfoot (CTEV) corrects deformities in strict CAVE order (Cavus -> Adductus -> Varus -> Equinus LAST) — attempting to correct equinus first creates a rocker-bottom foot.",
+      "anchors": [
+        {
+          "label": "StatPearls · Clubfoot (CTEV) Ponseti Method",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551574/",
+          "locator": "CAVE sequence and Achilles tenotomy",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Rickets",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562285/",
+          "locator": "Metaphyseal cupping/fraying and high ALP",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Osteogenesis Imperfecta",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536957/",
+          "locator": "COL1A1 blue sclerae",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS12-N",
+      "unitId": "CS12",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Psychiatry: Delirium vs Dementia, Factitious vs Malingering & Child Psych",
+      "note": "Delirium: ACUTE onset, FLUCTUATING course (sundowning), impaired ATTENTION/consciousness, reversible (infections, anticholinergics, withdrawal), generalized SLOWING on EEG (except alcohol withdrawal -> fast beta). Dementia: insidious chronic progressive, INTACT alertness/attention early (Alzheimer = ACh loss; Lewy body = visual hallucinations + parkinsonism + severe antipsychotic sensitivity!; Frontotemporal = behavioral disinhibition; Normal Pressure Hydrocephalus = 'wet, wobbly, wacky'). Factitious disorder (Munchausen): intentional symptom production for INTERNAL sick-role motivation (no external reward) vs Malingering: intentional faking for EXTERNAL gain (money, avoiding work/jail) vs Somatic symptom/Conversion: UNCONSCIOUS. Child psych: ADHD (symptoms >=6 mo in >=2 settings before age 12 -> methylphenidate); Tourette (motor + vocal tics >1 year); Autism (impaired social communication + restricted/repetitive behaviors).",
+      "reviewTrap": "Trap: Impaired ATTENTION with an acute fluctuating level of consciousness (and diffuse EEG slowing) is the hallmark distinguishing Delirium from Dementia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Delirium vs Dementia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470399/",
+          "locator": "Fluctuating attention and EEG slowing",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Factitious Disorder vs Malingering",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499958/",
+          "locator": "Internal sick role vs external gain",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS13-N",
+      "unitId": "CS13",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Psychopharmacology Emergencies: NMS vs Serotonin Syndrome, EPS & TCA Overdose",
+      "note": "Neuroleptic Malignant Syndrome (NMS — D2 blockers like haloperidol): 'FEVER' (Fever, Encephalopathy, Vitals unstable, Elevated CK, LEAD-PIPE RIGIDITY + hyporeflexia) -> stop drug + DANTROLENE (blocks RyR1) or BROMOCRIPTINE (D2 agonist). Serotonin Syndrome (SSRIs + MAOI/linezolid/tramadol): rapid onset (<24h), HYPERREFLEXIA + ANKLE CLONUS + agitation/diaphoresis -> stop drug + benzodiazepines + CYPROHEPTADINE (5-HT2A antagonist). Antipsychotic EPS timeline: Acute dystonia (hours-days: oculogyric crisis/torticollis -> benztropine/diphenhydramine); Akathisia (days-weeks: motor restlessness -> PROPRANOLOL); Parkinsonism (weeks -> benztropine); Tardive dyskinesia (months-years: lip smacking -> VMAT2 inhibitor valbenazine). TCA overdose (amitriptyline): anticholinergic toxidrome + WIDE QRS (>100 ms -> ventricular arrhythmia) -> IV SODIUM BICARBONATE!",
+      "reviewTrap": "Trap: NMS causes LEAD-PIPE RIGIDITY and hyporeflexia (treat with dantrolene/bromocriptine), whereas Serotonin Syndrome causes HYPERREFLEXIA and CLONUS (treat with cyproheptadine + benzodiazepines).",
+      "anchors": [
+        {
+          "label": "StatPearls · Neuroleptic Malignant Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482282/",
+          "locator": "Lead-pipe rigidity, CK, dantrolene",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Serotonin Syndrome & TCA Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Clonus, cyproheptadine, NaHCO3 for QRS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS14-N",
+      "unitId": "CS14",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Anesthesia: Local Anesthetics (LAST), Neuromuscular Blockers & Malignant Hyperthermia",
+      "note": "Local anesthetics block intracellular voltage-gated Na+ channels (order of block: pain/temp/autonomic [small C/A-delta] -> touch -> motor [large A-alpha]; infected acidic tissue ionizes LA -> poor efficacy!). Esters (procaine, tetracaine — PABA allergy, plasma pseudocholinesterase) vs Amides (lidocaine, bupivacaine — two 'i's, hepatic metabolism). Bupivacaine is MOST CARDIOTOXIC -> Local Anesthetic Systemic Toxicity (LAST: tinnitus/metallic taste -> seizures -> refractory cardiac arrest) -> 20% IV LIPID EMULSION (Intralipid)! Succinylcholine (depolarizing NMB, Phase I block NOT reversed by neostigmine; hyperkalemia in burns/crush/spinal cord injury >24h!). Rocuronium (non-depolarizing -> reversed rapidly by SUGAMMADEX). Malignant hyperthermia (RyR1 mutation triggered by succinylcholine/volatiles): earliest sign = rising ETCO2 + masseter spasm -> IV DANTROLENE.",
+      "reviewTrap": "Trap: 20% IV Lipid Emulsion (Intralipid) is the specific rescue antidote for Local Anesthetic Systemic Toxicity (LAST), especially bupivacaine-induced cardiac arrest.",
+      "anchors": [
+        {
+          "label": "StatPearls · Local Anesthetic Systemic Toxicity (LAST)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499964/",
+          "locator": "Bupivacaine cardiotoxicity and 20% lipid emulsion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS15-N",
+      "unitId": "CS15",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Anesthesia & Critical Care: ACLS Algorithms, Capnography & Mechanical Ventilation",
+      "note": "ACLS Cardiac Arrest: Shockable rhythms (VF / pulseless VT) -> immediate DEFIBRILLATION + high-quality CPR (100–120/min, depth 5–6 cm) + epinephrine 1 mg q3–5min + amiodarone (or lidocaine) for refractory VF/pVT. Non-shockable (PEA / Asystole) -> NEVER shock! CPR + epinephrine immediately + treat H's & T's (hypovolemia, hypoxia, H+, hypo/hyperkalemia, hypothermia; tension pneumothorax, tamponade, toxins, thrombosis). Capnography (waveform ETCO2): GOLD STANDARD to confirm endotracheal tube placement (also tracks CPR quality >10–20 mmHg and abrupt surge signals ROSC!). ARDS lung-protective ventilation: low tidal volume 4–6 mL/kg predicted body weight, plateau pressure <=30 cmH2O, adequate PEEP, prone positioning for severe PaO2/FiO2 <150.",
+      "reviewTrap": "Trap: Continuous quantitative waveform capnography (ETCO2) is the single most reliable method to confirm endotracheal intubation, and PEA/Asystole are NEVER defibrillated.",
+      "anchors": [
+        {
+          "label": "StatPearls · ACLS & Endotracheal Capnography",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441904/",
+          "locator": "Shockable vs non-shockable and ETCO2",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS16-N",
+      "unitId": "CS16",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Radiology Physics: MRI T1/T2/DWI, Hounsfield Units & Radiation Protection",
+      "note": "MRI signals: T1-weighted = FAT is bright, water/CSF is DARK (great for anatomy; 'T1 = Fat'); T2-weighted = WATER/CSF/edema/pathology is BRIGHT ('WW2 = Water White on T2'); FLAIR suppresses free CSF while keeping periventricular MS plaques/edema bright; DWI (Diffusion-Weighted Imaging) is the MOST SENSITIVE earliest sequence for ACUTE ISCHEMIC STROKE (bright within minutes — restricted diffusion, dark on ADC!). CT Hounsfield Units (HU): Air = -1000, Fat = -50 to -100, Water = 0, Acute blood = +50 to +80, Bone/metal = +1000. Contrast: Gadolinium in severe CKD (eGFR <30) risks Nephrogenic Systemic Fibrosis (NSF). Radiation protection: ALARA (Time, Distance [inverse-square law], Shielding); deterministic effects (cataract, erythema — threshold) vs stochastic effects (cancer, genetic — no threshold).",
+      "reviewTrap": "Trap: Diffusion-Weighted Imaging (DWI) with corresponding dark ADC map is the single earliest and most sensitive MRI sequence for acute ischemic stroke (positive within minutes).",
+      "anchors": [
+        {
+          "label": "StatPearls · MRI Physics & Stroke Imaging",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "T1, T2, FLAIR, DWI, and Hounsfield units",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS17-N",
+      "unitId": "CS17",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "High-Yield Clinical Radiology Signs (Chest, GI, Neuro & OBG)",
+      "note": "Chest X-ray signs: Boot-shaped heart (coeur en sabot) = Tetralogy of Fallot; Egg-on-a-string = TGA; Snowman / Figure-of-8 = Supracardiac TAPVC; Water-bottle heart = massive pericardial effusion; Westermark sign (focal oligemia) & Hampton hump = pulmonary embolism; Steeple sign = croup; Thumbprint sign (lateral neck) = acute epiglottitis. GI/Abdomen: Double-bubble sign = duodenal atresia (Down syndrome); Coffee-bean sign = sigmoid volvulus; Rigler double-wall sign = pneumoperitoneum; Target/donut sign on USG = intussusception; String-of-beads = SBO. Neuro CT: Biconvex lens = epidural hematoma (MMA, does NOT cross sutures); Crescentic = subdural hematoma (bridging veins, crosses sutures). OBG USG: Snowstorm = complete mole; Ring-of-fire Doppler = ectopic pregnancy.",
+      "reviewTrap": "Trap: An epidural hematoma is BICONVEX (lentiform) and CANNOT cross cranial suture lines, whereas a subdural hematoma is CRESCENT-SHAPED and crosses sutures (stopped only by dural reflections like falx).",
+      "anchors": [
+        {
+          "label": "StatPearls · Classic Clinical Radiology Signs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Epidural vs subdural, double-bubble, coffee-bean",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS18-N",
+      "unitId": "CS18",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Forensic Toxicology: Organophosphates, Cyanide, Heavy Metals & Plant Poisons",
+      "note": "Organophosphates (malathion/parathion — irreversible AChE inhibition): SLUDGE/DUMBELS cholinergic crisis + pinpoint pupils -> IV ATROPINE (muscarinic — dries bronchorrhea; endpoint = clear lungs, NOT pupil size!) + PRALIDOXIME (2-PAM — regenerates AChE before 'aging' to reverse nicotinic muscle paralysis; NOT effective in carbamates!). Aluminium phosphide (Celphos — common Indian suicidal fumigant): releases PHOSPHINE gas inhibiting cytochrome c oxidase -> refractory shock, severe acidosis, garlic odor, positive silver nitrate breath test. Cyanide: bitter almond odor, bright red venous blood, severe lactic acidosis -> HYDROXOCOBALAMIN (first-line). Arsenic: 'rice-water' diarrhea, Aldrich-Mees white nail lines, raindrop pigmentation. Lead: basophilic stippling, Burtonian gum line, wrist drop. Datura stramonium: anticholinergic ('blind as a bat, mad as a hatter') -> PHYSOSTIGMINE.",
+      "reviewTrap": "Trap: In organophosphate poisoning, titrate IV atropine to DRY BRONCHIAL SECRETIONS (clear lung auscultation) — NOT to dilated pupils — and give pralidoxime early before enzyme 'aging'.",
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate & Carbamate Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Atropine bronchorrhea endpoint and 2-PAM",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Heavy Metal & Lead Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541097/",
+          "locator": "Lead, arsenic, and chelators",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS19-N",
+      "unitId": "CS19",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Forensic Medicine: Postmortem Changes, Asphyxia & Mechanical Injuries",
+      "note": "Postmortem timeline: Algor mortis (body cooling); Livor mortis/hypostasis (begins 30–60 min, fixed by 6–8h; cherry-red = CO/cyanide, chocolate-brown = methemoglobin); Rigor mortis (ATP depletion; begins 1–2h in eyelids/jaw [Nysten rule], complete 12h, persists 12h, passes off 12–36h); Putrefaction (earliest external sign = GREENISH DISCOLORATION OF RIGHT ILIAC FOSSA at 18–24h from cecal H2S + Hb -> sulfhemoglobin, followed by marbling 36–48h). Hanging vs Strangulation: Hanging = oblique non-continuous ligature mark HIGH above thyroid cartilage with dribbling saliva (antemortem sign!); Strangulation = horizontal continuous mark AT/BELOW thyroid with fractured hyoid/thyroid cartilage. Firearm entry vs exit: Entry is smaller, inverted margins, abrasion collar + tattooing/blackening at close range; Exit is larger, everted margins, NO collar.",
+      "reviewTrap": "Trap: The earliest external sign of putrefaction is greenish discoloration over the RIGHT ILIAC FOSSA (18–24h postmortem) due to sulfhemoglobin formed by cecal bacteria.",
+      "anchors": [
+        {
+          "label": "StatPearls · Forensic Postmortem Changes & Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Rigor mortis, livor, hanging vs strangulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS20-N",
+      "unitId": "CS20",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Forensic Jurisprudence & Medical Ethics (India): Consent, Negligence & Dying Declaration",
+      "note": "Informed consent in India: >=12 years for routine physical examination (BNS/IPC); >=18 years for surgical/invasive procedures; emergency life-saving treatment without consent is protected if patient is unconscious/incapacitated. Medical negligence (4 Ds: Duty, Dereliction, Direct causation, Damage): Res Ipsa Loquitur ('the thing speaks for itself' — e.g., leaving a surgical sponge/artery forceps inside abdomen, operating on wrong limb); Bolam test (standard of reasonable skilled peers). Dying declaration (BSA Section 26 / old IEA 32): recorded ideally by Magistrate (or doctor if death imminent); NO oath required, NO cross-examination, doctor must certify 'compos mentis' (sound mind); valid ONLY if the declarant DIES. Privileged communication: doctor may breach confidentiality to protect public/third-party safety (e.g., bus driver with uncontrolled epilepsy, notifiable diseases).",
+      "reviewTrap": "Trap: A dying declaration requires NO oath and is admissible as substantive evidence ONLY if the person actually DIES; the attending physician's role is to certify 'compos mentis' (fit mental state).",
+      "anchors": [
+        {
+          "label": "StatPearls · Medical Jurisprudence & Informed Consent",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Res ipsa loquitur and informed consent",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "CS01-Q1",
+      "unitId": "CS01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Emergency and definitive therapy for Acute Angle-Closure Glaucoma",
+      "stem": "A 63-year-old hyperopic woman enters a dim movie theater and develops severe right eye pain, rainbow halos around lights, vomiting, hazy cornea, fixed mid-dilated 6-mm pupil, and IOP 58 mmHg. After lowering IOP with IV acetazolamide + topical timolol/pilocarpine, what is the DEFINITIVE procedure?",
+      "options": [
+        {
+          "text": "Laser peripheral iridotomy (LPI) in both eyes",
+          "rationale": "Creating a laser opening in the peripheral iris relieves pupillary block definitively; the fellow eye also gets prophylactic LPI due to narrow-angle anatomy."
+        },
+        {
+          "text": "Topical 1% atropine drops twice daily",
+          "rationale": "Mydriatics worsen pupillary block and are strictly contraindicated."
+        },
+        {
+          "text": "Intravitreal anti-VEGF injection",
+          "rationale": "Used for wet AMD/diabetic macular edema, not primary angle closure."
+        },
+        {
+          "text": "Oral systemic prednisolone for 6 weeks",
+          "rationale": "Steroids can raise IOP and do not relieve mechanical angle closure."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Angle-Closure Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430857/",
+          "locator": "Acetazolamide and bilateral LPI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS01-Q2",
+      "unitId": "CS01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line drug mechanism and side effects in POAG",
+      "stem": "Which topical medication class is first-line for Primary Open-Angle Glaucoma by increasing UVEOSCLERAL aqueous outflow, and characteristically causes iris hyperpigmentation and eyelash lengthening?",
+      "options": [
+        {
+          "text": "Topical beta-blockers (timolol)",
+          "rationale": "Decrease aqueous production; contraindicated in asthma/heart block."
+        },
+        {
+          "text": "Carbonic anhydrase inhibitors (dorzolamide)",
+          "rationale": "Decrease aqueous production without eyelash/iris pigment effects."
+        },
+        {
+          "text": "Muscarinic agonists (pilocarpine)",
+          "rationale": "Increase trabecular outflow via ciliary muscle contraction (cause miosis/brow ache)."
+        },
+        {
+          "text": "Prostaglandin F2-alpha analogs (latanoprost, bimatoprost)",
+          "rationale": "Once-nightly prostaglandin analogs maximize uveoscleral outflow with minimal systemic toxicity, causing eyelash growth and brown iris darkening."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Open-Angle Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441887/",
+          "locator": "Latanoprost uveoscleral outflow",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS01-Q3",
+      "unitId": "CS01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Contraindication to topical brimonidine in infants",
+      "stem": "A 6-month-old infant with congenital glaucoma is evaluated for topical IOP-lowering drops while awaiting goniotomy. Why is topical BRIMONIDINE (alpha-2 agonist) strictly contraindicated in children under 2 years?",
+      "options": [
+        {
+          "text": "Triggers permanent sunflower cataract",
+          "rationale": "Sunflower cataract is Wilson disease."
+        },
+        {
+          "text": "Crosses the immature blood-brain barrier causing severe CNS depression and apnea",
+          "rationale": "Alpha-2 stimulation in the infant brainstem causes life-threatening somnolence, hypotension, bradycardia, and respiratory arrest."
+        },
+        {
+          "text": "Causes immediate bilateral corneal perforation",
+          "rationale": "CNS apnea, not corneal melting, is the fatal risk."
+        },
+        {
+          "text": "Causes irreversible optic nerve demyelination",
+          "rationale": "Not a brimonidine adverse effect."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Open-Angle Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441887/",
+          "locator": "Brimonidine pediatric apnea warning",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS02-Q1",
+      "unitId": "CS02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Differentiating acute anterior uveitis from acute angle closure",
+      "stem": "A 30-year-old man with ankylosing spondylitis presents with unilateral painful red eye, intense photophobia, circumcorneal ciliary flush, aqueous cells/flare, and a SMALL CONSTRICTED pupil. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Viral adenoviral conjunctivitis; cold compresses alone",
+          "rationale": "Conjunctivitis causes watery/gritty discomfort without severe photophobia, miotic pupil, or anterior chamber flare."
+        },
+        {
+          "text": "Acute angle-closure glaucoma; topical pilocarpine",
+          "rationale": "AACG has a FIXED MID-DILATED pupil; pilocarpine would worsen synechiae in uveitis!"
+        },
+        {
+          "text": "Episcleritis; oral doxycycline",
+          "rationale": "Episcleritis is mild/painless and blanches with phenylephrine."
+        },
+        {
+          "text": "Acute anterior uveitis; topical corticosteroids plus cycloplegic drops",
+          "rationale": "Miotic pupil + ciliary flush + cells/flare = anterior uveitis; cycloplegics relieve ciliary spasm pain and prevent posterior synechiae."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Anterior Uveitis & Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Miotic pupil and cycloplegic therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS02-Q2",
+      "unitId": "CS02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Optic neuritis treatment per Optic Neuritis Treatment Trial",
+      "stem": "A 27-year-old woman presents with 4 days of blurred right-eye vision, pain worsened by eye movement, loss of red color saturation, and a right RAPD (Marcus Gunn pupil). Which steroid regimen is recommended (and which is AVOIDED)?",
+      "options": [
+        {
+          "text": "Low-dose oral prednisone monotherapy for 14 days",
+          "rationale": "Contraindicated due to higher relapse rate in the ONTT."
+        },
+        {
+          "text": "Oral acetazolamide alone",
+          "rationale": "Used for idiopathic intracranial hypertension (papilledema), not demyelinating optic neuritis."
+        },
+        {
+          "text": "High-dose IV methylprednisolone (AVOID oral prednisone monotherapy)",
+          "rationale": "The ONTT showed IV methylprednisolone speeds visual recovery, whereas oral prednisone alone paradoxically DOUBLED the risk of recurrent optic neuritis."
+        },
+        {
+          "text": "Topical prednisolone acetate eye drops alone",
+          "rationale": "Topical drops do not penetrate to the retrobulbar optic nerve."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Anterior Uveitis & Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "ONTT IV methylprednisolone vs oral",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS02-Q3",
+      "unitId": "CS02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cataract morphology caused by chronic corticosteroids",
+      "stem": "A patient taking long-term oral prednisolone for SLE develops glare when driving at night and reduced near vision. Which specific cataract morphology is classically induced by corticosteroids?",
+      "options": [
+        {
+          "text": "Oil-droplet cataract",
+          "rationale": "Pathognomonic of classic galactosemia."
+        },
+        {
+          "text": "Sunflower cataract",
+          "rationale": "Copper deposition in Wilson disease."
+        },
+        {
+          "text": "Posterior subcapsular cataract",
+          "rationale": "Steroids, diabetes, and ionizing radiation classically produce central posterior subcapsular opacities causing early severe glare."
+        },
+        {
+          "text": "Christmas-tree polychromatic cataract",
+          "rationale": "Classic finding in myotonic dystrophy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Cataract Types",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539699/",
+          "locator": "Posterior subcapsular steroid cataract",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS03-Q1",
+      "unitId": "CS03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Contraindication to topical steroids in HSV dendritic keratitis",
+      "stem": "A 34-year-old man presents with a painful red eye, decreased corneal sensation, and a fluorescein-staining branching dendritic corneal ulcer with terminal bulbs. Which eye drop is STRICTLY CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Preservative-free artificial tears",
+          "rationale": "Safe supportive lubrication."
+        },
+        {
+          "text": "Topical ganciclovir ophthalmic gel",
+          "rationale": "First-line topical antiviral therapy."
+        },
+        {
+          "text": "Oral acyclovir or valacyclovir",
+          "rationale": "Effective systemic antiviral therapy for HSV keratitis."
+        },
+        {
+          "text": "Topical dexamethasone",
+          "rationale": "Steroids impair local antiviral immunity in HSV epithelial keratitis, causing rapid expansion into a large geographic ulcer and perforation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Keratitis (HSV, Fungal, Acanthamoeba)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574509/",
+          "locator": "HSV dendritic ulcer avoid steroids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS03-Q2",
+      "unitId": "CS03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Fungal keratitis after vegetative trauma in farmers",
+      "stem": "Five days after being scratched in the eye by a paddy leaf, an agricultural worker develops a dry grayish corneal ulcer with feathery irregular borders, satellite lesions, and a thick immobile hypopyon. What is the first-line topical therapy?",
+      "options": [
+        {
+          "text": "Oral doxycycline monotherapy",
+          "rationale": "No antifungal activity."
+        },
+        {
+          "text": "Topical 5% natamycin ophthalmic suspension",
+          "rationale": "Filamentous fungal keratitis (Fusarium/Aspergillus) after vegetative trauma is treated first-line with topical natamycin 5%."
+        },
+        {
+          "text": "Topical acyclovir ointment",
+          "rationale": "Treats HSV keratitis, zero antifungal activity."
+        },
+        {
+          "text": "Topical prednisolone hourly",
+          "rationale": "Drastically worsens fungal keratitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Keratitis (HSV, Fungal, Acanthamoeba)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574509/",
+          "locator": "Fungal keratitis natamycin 5%",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS03-Q3",
+      "unitId": "CS03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Timing and treatment of gonococcal ophthalmia neonatorum",
+      "stem": "A 3-day-old newborn develops bilateral copious hyperacute purulent conjunctival discharge and severe eyelid edema; Gram stain shows intracellular Gram-negative diplococci. What is the immediate treatment to prevent corneal perforation?",
+      "options": [
+        {
+          "text": "Topical natamycin ophthalmic drops",
+          "rationale": "Antifungal agent, inactive against Neisseria."
+        },
+        {
+          "text": "Single-dose IV/IM ceftriaxone plus saline irrigation",
+          "rationale": "Hyperacute ophthalmia neonatorum (Days 2–5) is Neisseria gonorrhoeae, which can perforate the cornea within 24–48h unless treated systemically with ceftriaxone."
+        },
+        {
+          "text": "Topical erythromycin ointment alone for 3 days",
+          "rationale": "Topical therapy alone is completely inadequate for gonococcal ophthalmia."
+        },
+        {
+          "text": "Reassure; self-limiting chemical conjunctivitis",
+          "rationale": "Chemical conjunctivitis occurs in the first 24 hours without Gram-negative diplococci."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Ophthalmia Neonatorum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545278/",
+          "locator": "Gonococcal Days 2-5 IV ceftriaxone",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS04-Q1",
+      "unitId": "CS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Carhart notch on pure-tone audiometry in Otosclerosis",
+      "stem": "A 29-year-old woman notices progressive bilateral conductive hearing loss that worsened during her second pregnancy; she hears speech BETTER in noisy environments (paracusis Willisii) and otoscopy is normal. At which frequency does bone conduction show the classic Carhart notch?",
+      "options": [
+        {
+          "text": "2,000 Hz",
+          "rationale": "Stapes footplate fixation in otosclerosis creates an artificial bone-conduction dip at 2,000 Hz (Carhart notch) that disappears after stapedotomy."
+        },
+        {
+          "text": "8,000 Hz",
+          "rationale": "High-frequency sloping loss characterizes presbycusis."
+        },
+        {
+          "text": "4,000 Hz",
+          "rationale": "4,000 Hz dip (boiler-maker's notch) is classic for noise-induced sensorineural hearing loss."
+        },
+        {
+          "text": "250 Hz",
+          "rationale": "Low-frequency sensorineural loss characterizes Meniere disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470308/",
+          "locator": "Carhart notch 2000 Hz",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS04-Q2",
+      "unitId": "CS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Diagnosis and bedside cure for BPPV",
+      "stem": "A 52-year-old woman experiences 30-second bursts of spinning vertigo whenever she rolls onto her right side in bed, with normal hearing and no tinnitus. Which diagnostic maneuver and therapeutic maneuver are first-line?",
+      "options": [
+        {
+          "text": "Pure-tone audiometry followed by low-salt diet",
+          "rationale": "Management for Meniere disease (hours-long vertigo + hearing loss + tinnitus)."
+        },
+        {
+          "text": "Long-term oral meclizine monotherapy",
+          "rationale": "Vestibular suppressants delay compensation and do not clear displaced otoconia."
+        },
+        {
+          "text": "Urgent cortical mastoidectomy",
+          "rationale": "Surgery for cholesteatoma, not BPPV."
+        },
+        {
+          "text": "Dix-Hallpike test and Epley repositioning maneuver",
+          "rationale": "Posterior canal BPPV is confirmed by latency + fatigable rotary nystagmus on Dix-Hallpike and cured in >80–90% by Epley repositioning."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Meniere Disease & BPPV",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536955/",
+          "locator": "Dix-Hallpike and Epley maneuver",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS04-Q3",
+      "unitId": "CS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Classic clinical triad of Meniere disease",
+      "stem": "A 44-year-old man experiences recurrent 2-hour episodes of severe vertigo accompanied by roaring unilateral tinnitus, aural fullness, and fluctuating LOW-FREQUENCY sensorineural hearing loss. What is the underlying pathophysiology?",
+      "options": [
+        {
+          "text": "Displaced calcium carbonate otoconia in the posterior canal",
+          "rationale": "Pathophysiology of BPPV (brief seconds-long positional vertigo, no hearing loss)."
+        },
+        {
+          "text": "Benign Schwannoma compressing CN VIII at CP angle",
+          "rationale": "Causes progressive high-frequency SNHL and imbalance, not episodic fluctuating attacks."
+        },
+        {
+          "text": "Endolymphatic hydrops (excess endolymph pressure in scala media)",
+          "rationale": "Impaired endolymph resorption distends the membranous labyrinth (hydrops), causing Meniere attacks."
+        },
+        {
+          "text": "Otosclerotic bony fixation of the stapes footplate",
+          "rationale": "Causes conductive hearing loss without vertigo attacks."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Meniere Disease & BPPV",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536955/",
+          "locator": "Endolymphatic hydrops triad",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS05-Q1",
+      "unitId": "CS05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Contraindication to biopsy in Juvenile Nasopharyngeal Angiofibroma",
+      "stem": "A 15-year-old boy presents with recurrent profuse painless unilateral epistaxis and nasal obstruction; endoscopy shows a smooth reddish vascular nasopharyngeal mass, and CT shows anterior bowing of the posterior maxillary sinus wall (Holman-Miller sign). Which step MUST BE AVOIDED?",
+      "options": [
+        {
+          "text": "Preoperative selective arterial embolization",
+          "rationale": "Reduces intraoperative blood loss before resection."
+        },
+        {
+          "text": "Endoscopic surgical excision in the OR",
+          "rationale": "Definitive curative treatment."
+        },
+        {
+          "text": "Office punch biopsy of the nasopharyngeal mass",
+          "rationale": "JNA is intensely vascular without a contractile muscular coat — biopsy can trigger uncontrollable life-threatening hemorrhage; proceed to embolization + surgical excision."
+        },
+        {
+          "text": "Contrast-enhanced CT and MRI staging",
+          "rationale": "Imaging is the safe diagnostic standard."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Juvenile Nasopharyngeal Angiofibroma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545240/",
+          "locator": "Holman-Miller sign and biopsy contraindication",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS05-Q2",
+      "unitId": "CS05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Site of origin and primary therapy for Nasopharyngeal Carcinoma",
+      "stem": "A 48-year-old man from Northeast India presents with a painless upper neck node and unilateral middle-ear effusion (serous otitis media); biopsy confirms EBV-positive undifferentiated nasopharyngeal carcinoma. Where does it most commonly originate, and what is the primary curative modality?",
+      "options": [
+        {
+          "text": "Kiesselbach plexus; radical rhinectomy",
+          "rationale": "Site of anterior epistaxis, not NPC."
+        },
+        {
+          "text": "Fossa of Rosenmuller; radiation therapy (or concurrent chemoradiation)",
+          "rationale": "NPC arises in the lateral pharyngeal recess (Fossa of Rosenmuller), obstructs the Eustachian tube, and is highly radiosensitive (surgery is reserved for salvage)."
+        },
+        {
+          "text": "Pyriform sinus; total laryngopharyngectomy",
+          "rationale": "Hypopharyngeal carcinoma, not nasopharyngeal."
+        },
+        {
+          "text": "True vocal fold; laser cordectomy",
+          "rationale": "Glottic laryngeal cancer."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Nasopharyngeal Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459256/",
+          "locator": "Fossa of Rosenmuller and chemoradiation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS05-Q3",
+      "unitId": "CS05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Best-prognosis subsite of laryngeal carcinoma",
+      "stem": "Among the three anatomical subsites of laryngeal squamous cell carcinoma (supraglottic, glottic, subglottic), which has the BEST overall prognosis and WHY?",
+      "options": [
+        {
+          "text": "All three subsites have identical nodal metastasis rates",
+          "rationale": "Lymphatic anatomy differs dramatically across laryngeal subsites."
+        },
+        {
+          "text": "Glottic — presents early with hoarseness and has sparse lymphatic drainage",
+          "rationale": "True vocal folds have virtually no lymphatics (Reinke space), so nodal metastases are rare and persistent hoarseness prompts early diagnosis."
+        },
+        {
+          "text": "Subglottic — completely isolated from paratracheal nodes",
+          "rationale": "Subglottic cancer presents late with airway obstruction and carries the worst prognosis."
+        },
+        {
+          "text": "Supraglottic — presents early with stridor and zero nodal spread",
+          "rationale": "Supraglottis has rich bilateral lymphatics and presents late with nodal metastases."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Nasopharyngeal Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459256/",
+          "locator": "Glottic sparse lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS06-Q1",
+      "unitId": "CS06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Uvula deviation and management of Peritonsillar Abscess (Quinsy)",
+      "stem": "A 24-year-old man has 4 days of worsening right sore throat, muffled 'hot-potato' voice, trismus, and right tonsillar pillar bulging pushing the uvula to the LEFT. What is the immediate definitive management?",
+      "options": [
+        {
+          "text": "Needle aspiration or incision & drainage plus IV antibiotics",
+          "rationale": "Quinsy (peritonsillar abscess) pushes the uvula AWAY from the lesion and requires drainage plus beta-lactamase-resistant anaerobic coverage."
+        },
+        {
+          "text": "Oral amoxicillin monotherapy and outpatient follow-up in 1 week",
+          "rationale": "Undrained abscess risks airway obstruction and parapharyngeal spread."
+        },
+        {
+          "text": "Topical throat lozenges and reassurance",
+          "rationale": "Dangerous delay."
+        },
+        {
+          "text": "Emergency bilateral radical neck dissection",
+          "rationale": "Completely inappropriate for benign peritonsillar abscess."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Peritonsillar Abscess",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519520/",
+          "locator": "Drainage and uvula deviation away",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS06-Q2",
+      "unitId": "CS06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Airway priority in Ludwig angina",
+      "stem": "Three days after a lower 3rd molar extraction, a 40-year-old diabetic man develops a tense, woody, brawny swelling of the entire bilateral submandibular floor of mouth pushing his tongue superiorly and posteriorly with drooling and stridor. What is the FIRST priority?",
+      "options": [
+        {
+          "text": "Secure the airway immediately",
+          "rationale": "Ludwig angina causes rapid asphyxiation from tongue elevation/laryngeal edema; airway protection precedes CT imaging or dental extraction."
+        },
+        {
+          "text": "Oral cephalexin and warm compresses",
+          "rationale": "Fatal underestimation of deep neck cellulitis."
+        },
+        {
+          "text": "Send the patient supine for a routine neck CT before airway control",
+          "rationale": "Lying supine can precipitate abrupt fatal airway collapse."
+        },
+        {
+          "text": "Blind nasotracheal intubation with heavy muscle relaxants",
+          "rationale": "Paralysis risks 'cannot intubate, cannot ventilate' catastrophe."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Ludwig Angina",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482354/",
+          "locator": "Immediate awake airway security",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS06-Q3",
+      "unitId": "CS06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Anatomical level for elective tracheostomy vs emergent cricothyroidotomy",
+      "stem": "During an elective surgical tracheostomy, through which tracheal rings is the stoma created to avoid subglottic stenosis and innominate artery erosion?",
+      "options": [
+        {
+          "text": "Thyrohyoid membrane above the vocal cords",
+          "rationale": "Above the glottis — ineffective for glottic obstruction."
+        },
+        {
+          "text": "2nd and 3rd tracheal rings",
+          "rationale": "Entering the 1st ring/cricoid causes subglottic stenosis, whereas going too low (>=5th ring) risks fatal tracheo-innominate artery fistula."
+        },
+        {
+          "text": "6th and 7th tracheal rings at the sternal notch",
+          "rationale": "Risks catastrophic innominate artery erosion."
+        },
+        {
+          "text": "Cricoid cartilage and 1st tracheal ring",
+          "rationale": "High risk of permanent subglottic stenosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Tracheostomy & Cricothyroidotomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441873/",
+          "locator": "2nd-3rd tracheal rings",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS07-Q1",
+      "unitId": "CS07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Rebound pustular psoriasis after systemic corticosteroids",
+      "stem": "A 38-year-old man with chronic plaque psoriasis is prescribed oral prednisolone by an outside clinic; 10 days after tapering it, he develops high fever, diffuse erythema, and lakes of sterile pustules. Why are systemic steroids avoided in plaque psoriasis?",
+      "options": [
+        {
+          "text": "Systemic steroids permanently block all vitamin D receptors",
+          "rationale": "Rebound inflammatory pustular flare is the mechanism."
+        },
+        {
+          "text": "Systemic steroids convert psoriasis into pemphigus vulgaris",
+          "rationale": "Does not cause pemphigus."
+        },
+        {
+          "text": "Tapering systemic steroids triggers severe rebound generalized pustular psoriasis",
+          "rationale": "Systemic corticosteroid withdrawal is a classic trigger for life-threatening von Zumbusch generalized pustular psoriasis."
+        },
+        {
+          "text": "Systemic steroids directly activate Sarcoptes scabiei",
+          "rationale": "Norwegian crusted scabies is distinct from pustular psoriasis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Steroid taper pustular rebound",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS07-Q2",
+      "unitId": "CS07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Herald patch and Christmas-tree pattern in Pityriasis Rosea",
+      "stem": "A 22-year-old woman develops a single 4-cm oval salmon-colored plaque with a trailing collarette of scale on her abdomen, followed 10 days later by dozens of smaller oval plaques aligned along skin cleavage lines ('Christmas-tree' pattern) on her back, sparing palms and soles. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Secondary syphilis",
+          "rationale": "Involves palms/soles with lymphadenopathy and positive RPR/VDRL (always test if atypical)."
+        },
+        {
+          "text": "Pityriasis rosea",
+          "rationale": "Classic herald patch + trailing scale collarette + Christmas-tree trunk eruption sparing palms/soles; reassure and give symptomatic antipruritics."
+        },
+        {
+          "text": "Lichen planus",
+          "rationale": "Violaceous polygonal papules on flexor wrists with oral Wickham striae."
+        },
+        {
+          "text": "Tinea corporis",
+          "rationale": "Expanding annular plaques with raised scaly active border and central clearing, KOH positive."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pityriasis Rosea & Papulosquamous",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535374/",
+          "locator": "Herald patch and Christmas-tree rash",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS07-Q3",
+      "unitId": "CS07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Auspitz sign and Koebner phenomenon in Psoriasis",
+      "stem": "Gently scraping the silvery micaceous scale off a well-demarcated elbow plaque produces pinpoint bleeding droplets (Auspitz sign). What histologic feature of psoriasis causes this sign?",
+      "options": [
+        {
+          "text": "Thinned suprapapillary epidermis over dilated, tortuous dermal capillaries",
+          "rationale": "Removing the scale tears the thin suprapapillary plate directly over engorged papillary loops."
+        },
+        {
+          "text": "Granular IgA microabscesses in dermal papillae",
+          "rationale": "Histology of dermatitis herpetiformis."
+        },
+        {
+          "text": "Subepidermal hemidesmosome detachment",
+          "rationale": "Causes tense bullae in bullous pemphigoid."
+        },
+        {
+          "text": "Suprabasal acantholysis from anti-desmoglein antibodies",
+          "rationale": "Causes Nikolsky sign in pemphigus vulgaris."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Auspitz sign histology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS08-Q1",
+      "unitId": "CS08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Type 2 Erythema Nodosum Leprosum management",
+      "stem": "A 36-year-old man on multidrug therapy (MDT) for lepromatous leprosy develops high fever, tender erythematous subcutaneous nodules on his shins and arms, arthralgia, and acute iridocyclitis (Type 2 ENL reaction). What is the correct management regarding MDT and reaction therapy?",
+      "options": [
+        {
+          "text": "Stop MDT permanently and start oral acyclovir",
+          "rationale": "Stopping MDT allows bacillary relapse; acyclovir has zero role."
+        },
+        {
+          "text": "Give thalidomide first-line to pregnant women with ENL",
+          "rationale": "Thalidomide is strictly contraindicated in pregnancy (phocomelia!)."
+        },
+        {
+          "text": "CONTINUE MDT uninterrupted; add oral prednisolone",
+          "rationale": "Never stop MDT during leprosy reactions; ENL (Type III immune-complex vasculitis) responds rapidly to steroids, high-dose clofazimine, or thalidomide."
+        },
+        {
+          "text": "Replace MDT with single-dose benzathine penicillin",
+          "rationale": "Penicillin has no activity against M. leprae."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Leprosy & Lepra Reactions",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Continue MDT and ENL steroids/thalidomide",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS08-Q2",
+      "unitId": "CS08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Differentiating chancroid from primary syphilitic chancre",
+      "stem": "A 26-year-old man presents with two VERY PAINFUL, soft, non-indurated genital ulcers with ragged undermined edges that bleed easily on touch, plus a tender fluctuant inguinal bubo. What is the causative organism?",
+      "options": [
+        {
+          "text": "Treponema pallidum (primary syphilis)",
+          "rationale": "Single painless, hard, indurated clean-based ulcer with rubbery non-tender nodes."
+        },
+        {
+          "text": "Haemophilus ducreyi (chancroid)",
+          "rationale": "Mnemonic: 'You DO CRY with Ducreyi' — painful soft bleeding ulcer + tender suppurative bubo (vs painless clean indurated chancre in syphilis)."
+        },
+        {
+          "text": "Chlamydia trachomatis L1–L3 (LGV)",
+          "rationale": "Transient painless ulcer followed by groove-sign matted buboes."
+        },
+        {
+          "text": "Klebsiella granulomatis (donovanosis)",
+          "rationale": "Painless beefy-red granulomatous ulcer without true lymphadenopathy (pseudobubo)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Genital Ulcer Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544283/",
+          "locator": "H. ducreyi painful chancroid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS08-Q3",
+      "unitId": "CS08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hypersensitivity type of Type 1 vs Type 2 leprosy reactions",
+      "stem": "Which Gell and Coombs hypersensitivity mechanisms underlie Type 1 (reversal) and Type 2 (ENL) leprosy reactions respectively?",
+      "options": [
+        {
+          "text": "Type 1 = Type III (immune-complex); Type 2 ENL = Type IV (cell-mediated)",
+          "rationale": "Type 1 (reversal) leprosy reaction is Type IV cell-mediated hypersensitivity, whereas Type 2 (erythema nodosum leprosum) is Type III immune-complex mediated."
+        },
+        {
+          "text": "Type 1 = Type I (IgE); Type 2 ENL = Type II (cytotoxic)",
+          "rationale": "Neither reaction is IgE-mediated."
+        },
+        {
+          "text": "Type 1 = Type IV (cell-mediated); Type 2 ENL = Type III (immune-complex)",
+          "rationale": "Type 1 reversal reflects surging Th1 cell-mediated immunity in borderline leprosy; Type 2 ENL reflects circulating antigen-antibody complex vasculitis."
+        },
+        {
+          "text": "Both reactions are purely Type II antibody-mediated",
+          "rationale": "Incorrect classification."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Leprosy & Lepra Reactions",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Type IV reversal vs Type III ENL",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS09-Q1",
+      "unitId": "CS09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Most common nerve injured in pediatric supracondylar fracture",
+      "stem": "A 6-year-old boy falls on an outstretched hand and sustains a displaced extension-type supracondylar humerus fracture; he cannot flex his thumb IP joint or index DIP joint to make an 'OK' sign, while sensation is intact. Which nerve is injured?",
+      "options": [
+        {
+          "text": "Anterior interosseous nerve (median branch)",
+          "rationale": "AIN is the #1 injured nerve in extension-type supracondylar fractures, innervating FPL, FDP to index/middle, and pronator quadratus."
+        },
+        {
+          "text": "Ulnar nerve at Guyon canal",
+          "rationale": "Causes clawing of 4th/5th digits and positive Froment sign."
+        },
+        {
+          "text": "Axillary nerve (quadrangular space)",
+          "rationale": "Injured in shoulder dislocation / surgical neck of humerus fracture."
+        },
+        {
+          "text": "Posterior interosseous nerve (radial branch)",
+          "rationale": "Causes finger-drop (MCP extension loss) in Monteggia fractures, not loss of the 'OK' sign."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Supracondylar Humerus Fracture",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560933/",
+          "locator": "AIN 'OK' sign palsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS09-Q2",
+      "unitId": "CS09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Why scaphoid waist fractures cause proximal pole AVN",
+      "stem": "A 22-year-old motorcyclist falls on an outstretched hand and has tenderness in the anatomical snuffbox; initial X-ray is normal, so his wrist is immobilized in a thumb spica splint. Which segment of the scaphoid is at highest risk of avascular necrosis?",
+      "options": [
+        {
+          "text": "Distal tubercle (due to antegrade supply)",
+          "rationale": "The distal pole retains rich blood supply and heals reliably."
+        },
+        {
+          "text": "Proximal pole (retrograde blood supply)",
+          "rationale": "The dorsal carpal branch of the radial artery enters the scaphoid distally and flows retrogradely, starving the proximal pole after waist fractures."
+        },
+        {
+          "text": "Hook of hamate exclusively",
+          "rationale": "Separate carpal bone."
+        },
+        {
+          "text": "Lunate fossa of the radius",
+          "rationale": "Not part of the scaphoid bone."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Scaphoid Fracture AVN",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536907/",
+          "locator": "Proximal pole retrograde blood supply",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS09-Q3",
+      "unitId": "CS09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Monteggia vs Galeazzi fracture-dislocations",
+      "stem": "A patient struck on the forearm with a stick sustains a fracture of the proximal ULNA shaft accompanied by dislocation of the RADIAL HEAD at the elbow. What is this injury called?",
+      "options": [
+        {
+          "text": "Smith fracture",
+          "rationale": "Extra-articular distal radius fracture with volar angulation ('garden spade')."
+        },
+        {
+          "text": "Monteggia fracture-dislocation",
+          "rationale": "Mnemonic 'MUGR': Monteggia = Ulna fracture (+ radial head dislocation); Galeazzi = Radius fracture (+ DRUJ dislocation)."
+        },
+        {
+          "text": "Galeazzi fracture-dislocation",
+          "rationale": "Distal radius shaft fracture with distal radioulnar joint (DRUJ) dislocation."
+        },
+        {
+          "text": "Colles fracture",
+          "rationale": "Extra-articular distal radius fracture with dorsal angulation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Monteggia & Galeazzi Fractures",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553071/",
+          "locator": "Monteggia ulna + radial head",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS10-Q1",
+      "unitId": "CS10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Early diagnosis and management of acute compartment syndrome",
+      "stem": "Six hours after tibial shaft fracture casting, a 27-year-old man has escalating excruciating calf pain unrelieved by IV morphine and markedly worsened by passive dorsiflexion of his toes; dorsalis pedis pulse is still palpable. What is the immediate management?",
+      "options": [
+        {
+          "text": "Remove cast immediately and perform urgent surgical fasciotomy",
+          "rationale": "Pain out of proportion worsened by passive stretch is the cardinal early sign of compartment syndrome; do NOT wait for pulselessness to release compartments."
+        },
+        {
+          "text": "Increase morphine infusion and re-evaluate in 12 hours",
+          "rationale": "Delay >6 hours causes permanent myonecrosis and limb loss."
+        },
+        {
+          "text": "Elevate the leg high above heart level and pack in ice",
+          "rationale": "High elevation lowers arterial perfusion pressure and worsens compartment ischemia."
+        },
+        {
+          "text": "Reassure because palpable dorsalis pedis pulse rules out compartment syndrome",
+          "rationale": "Pulses disappear only in late catastrophic necrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Compartment Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519496/",
+          "locator": "Passive stretch pain and urgent fasciotomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS10-Q2",
+      "unitId": "CS10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Limb attitude in posterior hip dislocation",
+      "stem": "A front-seat passenger whose flexed knee slams into the dashboard during a head-on collision arrives with a posterior hip dislocation. What is the classic posture of the affected lower limb?",
+      "options": [
+        {
+          "text": "Extended and neutral with zero shortening",
+          "rationale": "Does not match hip dislocation."
+        },
+        {
+          "text": "Shortened and markedly externally rotated",
+          "rationale": "Classic attitude of a femoral neck or intertrochanteric fracture."
+        },
+        {
+          "text": "Lengthened, abducted, and externally rotated",
+          "rationale": "Classic attitude of an ANTERIOR hip dislocation."
+        },
+        {
+          "text": "Shortened, flexed, adducted, and internally rotated",
+          "rationale": "Posterior hip dislocation (90% of hip dislocations) produces the classic FADIR attitude (flexion, adduction, internal rotation) and threatens the sciatic nerve."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Hip Dislocation & Femoral Neck",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Posterior hip FADIR attitude",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS10-Q3",
+      "unitId": "CS10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Primary artery disrupted in intracapsular femoral neck fracture",
+      "stem": "Displaced intracapsular femoral neck fractures carry a high risk of femoral head avascular necrosis due to disruption of which primary blood vessel?",
+      "options": [
+        {
+          "text": "Popliteal artery",
+          "rationale": "Supplies the knee and lower leg."
+        },
+        {
+          "text": "Superior gluteal artery",
+          "rationale": "Supplies gluteus medius/minimus, not the femoral head."
+        },
+        {
+          "text": "Artery of the ligamentum teres",
+          "rationale": "Supplies only a tiny foveal zone in adults."
+        },
+        {
+          "text": "Medial femoral circumflex artery",
+          "rationale": "Retinacular branches of the medial femoral circumflex artery supply >80% of the adult femoral head and shear off during displaced intracapsular neck fractures."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Hip Dislocation & Femoral Neck",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Medial femoral circumflex artery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS11-Q1",
+      "unitId": "CS11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ponseti casting sequence (CAVE) for congenital clubfoot",
+      "stem": "In the Ponseti serial manipulation and casting method for congenital talipes equinovarus (CTEV), in what exact sequence are the four foot deformities corrected?",
+      "options": [
+        {
+          "text": "Cavus -> Adductus -> Varus -> Equinus (last)",
+          "rationale": "Strict CAVE order prevents iatrogenic rocker-bottom foot; equinus is corrected last, usually via percutaneous Achilles tenotomy."
+        },
+        {
+          "text": "Adductus -> Equinus -> Varus -> Cavus",
+          "rationale": "Cavus must always be corrected first and equinus last."
+        },
+        {
+          "text": "Varus -> Equinus -> Cavus -> Adductus",
+          "rationale": "Incorrect sequence."
+        },
+        {
+          "text": "Equinus -> Varus -> Adductus -> Cavus",
+          "rationale": "Forcing equinus correction first creates a rocker-bottom deformity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Clubfoot (CTEV) Ponseti Method",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551574/",
+          "locator": "CAVE Ponseti order",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS11-Q2",
+      "unitId": "CS11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteogenesis imperfecta collagen defect and classic triad",
+      "stem": "A 2-year-old child presents with a third low-energy femur fracture, opalescent blue sclerae, brittle translucent teeth (dentinogenesis imperfecta), and a family history of early conductive hearing loss. Which gene/protein is mutated?",
+      "options": [
+        {
+          "text": "FGFR3 gain-of-function — Achondroplasia",
+          "rationale": "Causes rhizomelic dwarfism without blue sclerae or recurrent fractures."
+        },
+        {
+          "text": "Type I collagen (COL1A1 / COL1A2) — Osteogenesis imperfecta",
+          "rationale": "Defective Type I collagen causes brittle bones, thin sclerae showing underlying choroid (blue sclerae), dentinogenesis imperfecta, and ossicular hearing loss."
+        },
+        {
+          "text": "Fibrillin-1 (FBN1) — Marfan syndrome",
+          "rationale": "Causes tall habitus, lens subluxation, and aortic root dilation."
+        },
+        {
+          "text": "Type IV collagen (COL4A5) — Alport syndrome",
+          "rationale": "Causes hematuria, sensorineural deafness, and anterior lenticonus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Osteogenesis Imperfecta",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536957/",
+          "locator": "Type I collagen blue sclerae",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS12-Q1",
+      "unitId": "CS12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Key clinical feature distinguishing Delirium from Dementia",
+      "stem": "An 80-year-old hospitalized woman develops sudden evening agitation, visual hallucinations, inability to focus on questions, and waxing-waning drowsiness two days after starting diphenhydramine. Which feature most reliably distinguishes Delirium from Alzheimer dementia?",
+      "options": [
+        {
+          "text": "Irreversible progressive course unaffected by stopping medications",
+          "rationale": "Delirium is typically reversible once precipitants (anticholinergics, UTI) are fixed."
+        },
+        {
+          "text": "Normal EEG background in all cases",
+          "rationale": "Delirium characteristically shows diffuse background slowing on EEG."
+        },
+        {
+          "text": "Acute onset with fluctuating level of consciousness and impaired attention",
+          "rationale": "Delirium is an acute, fluctuating disturbance of attention and awareness (with diffuse EEG slowing), whereas Alzheimer dementia is insidious with preserved alertness early."
+        },
+        {
+          "text": "Insidious memory decline over 4 years with intact attention",
+          "rationale": "Describes Alzheimer dementia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Delirium vs Dementia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470399/",
+          "locator": "Acute fluctuating attention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS12-Q2",
+      "unitId": "CS12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Factitious disorder vs Malingering motivation",
+      "stem": "A 29-year-old nurse secretly injects herself with insulin to provoke recurrent hospitalizations for hypoglycemia; she seeks no financial payout, disability claim, or legal exemption. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Factitious disorder",
+          "rationale": "Intentional falsification of illness driven by an internal psychological need to assume the sick role (no external gain) defines factitious disorder."
+        },
+        {
+          "text": "Malingering for external gain",
+          "rationale": "Intentional feigning specifically for an EXTERNAL incentive (money, drugs, avoiding work/prosecution)."
+        },
+        {
+          "text": "Illness anxiety disorder",
+          "rationale": "Preoccupation with having a serious disease without intentional self-induction."
+        },
+        {
+          "text": "Functional neurological disorder",
+          "rationale": "Symptoms are UNCONSCIOUSLY produced, not intentionally falsified."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Factitious Disorder vs Malingering",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499958/",
+          "locator": "Sick-role vs external gain",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS13-Q1",
+      "unitId": "CS13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Differentiating Serotonin Syndrome from NMS at the bedside",
+      "stem": "A 38-year-old woman taking fluoxetine is started on linezolid for MRSA cellulitis; 12 hours later she develops fever 39.6°C, diaphoresis, agitation, hyperactive bowel sounds, diffuse HYPERREFLEXIA, and sustained bilateral ankle CLONUS. What is the diagnosis and specific antidote?",
+      "options": [
+        {
+          "text": "Serotonin syndrome; benzodiazepines plus cyproheptadine",
+          "rationale": "Linezolid is a weak MAOI; combining it with an SSRI triggers rapid serotonin toxicity characterized by hyperreflexia and clonus (unlike lead-pipe rigidity/hyporeflexia in NMS)."
+        },
+        {
+          "text": "Anticholinergic toxicity; IV physostigmine",
+          "rationale": "Presents with dry flushed skin, dilated pupils, and absent bowel sounds (not diaphoresis/clonus)."
+        },
+        {
+          "text": "Neuroleptic malignant syndrome; IV dantrolene",
+          "rationale": "NMS occurs with D2 antagonists and presents with lead-pipe rigidity and hyporeflexia, not clonus."
+        },
+        {
+          "text": "Malignant hyperthermia; oral bromocriptine",
+          "rationale": "Triggered by volatile anesthetics/succinylcholine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Serotonin Syndrome & TCA Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Hyperreflexia, clonus, cyproheptadine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS13-Q2",
+      "unitId": "CS13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "First-line antidote for wide-QRS TCA overdose",
+      "stem": "A 25-year-old man who overdosed on amitriptyline presents agitated with dilated pupils, flushed dry skin, BP 84/50 mmHg, and ECG showing a widened QRS duration of 136 ms with a terminal R wave in aVR. What is the immediate life-saving therapy?",
+      "options": [
+        {
+          "text": "IV procainamide infusion",
+          "rationale": "Further blocks cardiac Na+ channels and worsens QRS widening/VT."
+        },
+        {
+          "text": "IV physostigmine",
+          "rationale": "Contraindicated in TCA overdose — precipitates seizures and asystole!"
+        },
+        {
+          "text": "IV sodium bicarbonate bolus",
+          "rationale": "NaHCO3 both overcomes cardiac fast Na+ channel blockade (high Na+ load) and alkalinizes serum to increase protein binding of TCAs, narrowing the QRS."
+        },
+        {
+          "text": "IV flumazenil bolus",
+          "rationale": "Benzodiazepine antagonist that lowers seizure threshold in TCA overdose."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Serotonin Syndrome & TCA Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "IV sodium bicarbonate for QRS >100 ms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS14-Q1",
+      "unitId": "CS14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Rescue antidote for bupivacaine Local Anesthetic Systemic Toxicity",
+      "stem": "During an axillary brachial plexus nerve block with bupivacaine, a patient suddenly reports tinnitus and metallic taste, followed by generalized seizures and ventricular fibrillation arrest. Alongside ACLS, what is the specific rescue antidote?",
+      "options": [
+        {
+          "text": "IV dantrolene sodium",
+          "rationale": "Antidote for malignant hyperthermia, not LAST."
+        },
+        {
+          "text": "IV sugammadex",
+          "rationale": "Reversal agent for rocuronium/vecuronium neuromuscular blockers."
+        },
+        {
+          "text": "20% IV lipid emulsion (Intralipid)",
+          "rationale": "IV lipid emulsion creates a 'lipid sink' and restores myocardial mitochondrial metabolism, specifically reversing bupivacaine cardiotoxicity (LAST)."
+        },
+        {
+          "text": "IV lidocaine bolus",
+          "rationale": "Adding another local anesthetic worsens sodium channel cardiotoxicity!"
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Local Anesthetic Systemic Toxicity (LAST)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499964/",
+          "locator": "20% lipid emulsion rescue",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS14-Q2",
+      "unitId": "CS14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Succinylcholine hyperkalemia contraindication in burn patients",
+      "stem": "Ten days after suffering 40% total body surface area burns, a patient requires urgent endotracheal intubation. Why is SUCCINYLCHOLINE strictly contraindicated?",
+      "options": [
+        {
+          "text": "Succinylcholine causes severe acute hypokalemia",
+          "rationale": "Causes catastrophic HYPERkalemia, not hypokalemia."
+        },
+        {
+          "text": "Succinylcholine permanently destroys tracheal cartilage",
+          "rationale": "Unrelated to airway cartilage."
+        },
+        {
+          "text": "Upregulated extrajunctional ACh receptors cause massive K+ efflux and cardiac arrest",
+          "rationale": "Starting 24–48h after major burns, crush injuries, or denervation, widespread extrajunctional nicotinic receptors open during depolarization, causing lethal hyperkalemia."
+        },
+        {
+          "text": "Burn patients lack plasma pseudocholinesterase completely",
+          "rationale": "Massive K+ efflux from upregulated receptors is the lethal mechanism."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Local Anesthetic Systemic Toxicity (LAST)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499964/",
+          "locator": "Succinylcholine burn hyperkalemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS15-Q1",
+      "unitId": "CS15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gold standard confirmation of endotracheal tube placement",
+      "stem": "Immediately after emergent endotracheal intubation in the ICU, which single bedside modality is the MOST RELIABLE gold standard to confirm tracheal (vs esophageal) tube placement?",
+      "options": [
+        {
+          "text": "Continuous quantitative waveform capnography (ETCO2)",
+          "rationale": "A persistent rectangular capnography waveform confirms tracheal placement immediately, outperforming auscultation, misting, or chest X-ray."
+        },
+        {
+          "text": "Waiting 20 minutes for a portable chest X-ray",
+          "rationale": "CXR checks tube depth, not immediate tracheal vs esophageal verification."
+        },
+        {
+          "text": "Bilateral chest auscultation alone",
+          "rationale": "Transmitted epigastric sounds can mimic breath sounds."
+        },
+        {
+          "text": "Observation of water-vapor misting inside the tube",
+          "rationale": "Misting can occur even in esophageal intubation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · ACLS & Endotracheal Capnography",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441904/",
+          "locator": "Waveform capnography gold standard",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS15-Q2",
+      "unitId": "CS15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ACLS management of Pulseless Electrical Activity (PEA)",
+      "stem": "A hospitalized patient collapses unresponsive with no carotid pulse; the cardiac monitor shows a narrow-complex sinus rhythm at 88 bpm (PEA). What is the immediate ACLS action?",
+      "options": [
+        {
+          "text": "Synchronized cardioversion at 50 J",
+          "rationale": "Used for unstable tachyarrhythmias WITH a pulse."
+        },
+        {
+          "text": "Immediate IV amiodarone 300 mg bolus",
+          "rationale": "Used for shock-refractory VF/pVT, not PEA."
+        },
+        {
+          "text": "Immediate unsynchronized 200-J biphasic defibrillation",
+          "rationale": "Defibrillation is strictly for shockable VF and pulseless VT."
+        },
+        {
+          "text": "Immediate CPR, IV epinephrine 1 mg q3–5min, treat H's and T's",
+          "rationale": "PEA and asystole are NON-SHOCKABLE rhythms — never defibrillate; prioritize uninterrupted CPR, epinephrine, and correcting underlying causes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · ACLS & Endotracheal Capnography",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441904/",
+          "locator": "PEA non-shockable CPR + epi",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS16-Q1",
+      "unitId": "CS16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most sensitive MRI sequence for hyperacute ischemic stroke",
+      "stem": "A 66-year-old man arrives 75 minutes after sudden left hemiparesis; non-contrast CT rules out hemorrhage but shows no early infarct. Which MRI sequence detects cytotoxic edema of hyperacute ischemic stroke EARLIEST (within minutes)?",
+      "options": [
+        {
+          "text": "Standard T2-weighted sequence alone",
+          "rationale": "Typically takes 6–8 hours to turn bright after ischemic onset."
+        },
+        {
+          "text": "Magnetic resonance venography (MRV)",
+          "rationale": "Evaluates dural venous sinus thrombosis, not parenchymal cytotoxic edema."
+        },
+        {
+          "text": "T1-weighted spin-echo sequence",
+          "rationale": "Insensitive in the hyperacute window; primarily shows anatomy/fat."
+        },
+        {
+          "text": "Diffusion-Weighted Imaging (DWI) with ADC map",
+          "rationale": "Restricted water diffusion from acute Na+/K+-ATPase failure shines brightly on DWI (and dark on ADC) within minutes of arterial occlusion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · MRI Physics & Stroke Imaging",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "DWI/ADC earliest ischemic stroke",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS16-Q2",
+      "unitId": "CS16",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gadolinium MRI contrast complication in severe CKD",
+      "stem": "Administering older linear gadolinium-based MRI contrast agents to a dialysis patient with eGFR 12 mL/min risks which progressive, debilitating fibrosing condition?",
+      "options": [
+        {
+          "text": "Acute tumor lysis syndrome",
+          "rationale": "Unrelated to MRI contrast."
+        },
+        {
+          "text": "Nephrogenic systemic fibrosis (NSF)",
+          "rationale": "Impaired renal clearance of free gadolinium ions triggers woody skin thickening, joint contractures, and internal organ fibrosis (NSF)."
+        },
+        {
+          "text": "Contrast-induced lactic acidosis",
+          "rationale": "Concern with metformin + iodinated CT contrast AKI, not gadolinium."
+        },
+        {
+          "text": "Jod-Basedow hyperthyroidism",
+          "rationale": "Triggered by iodinated CT contrast, not gadolinium."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · MRI Physics & Stroke Imaging",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "Gadolinium NSF in CKD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS17-Q1",
+      "unitId": "CS17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CT differentiation of epidural vs subdural hematoma",
+      "stem": "After a temporal skull fracture, a 28-year-old man has a brief lucid interval followed by rapid coma and a blown ipsilateral pupil; head CT shows a hyperdense BICONVEX (lens-shaped) extra-axial bleed that stops sharply at the coronal suture. Which vessel ruptured?",
+      "options": [
+        {
+          "text": "Lenticulostriate perforating arteries",
+          "rationale": "Causes deep intraparenchymal basal ganglia hemorrhage."
+        },
+        {
+          "text": "Cortical bridging veins (subdural hematoma)",
+          "rationale": "Produces a CRESCENT-SHAPED hematoma that freely crosses suture lines."
+        },
+        {
+          "text": "Middle meningeal artery (epidural hematoma)",
+          "rationale": "Tightly adherent periosteal dura at sutures confines arterial epidural blood into a biconvex lens shape."
+        },
+        {
+          "text": "Anterior communicating artery aneurysm",
+          "rationale": "Produces star-shaped basal cistern subarachnoid hemorrhage."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Classic Clinical Radiology Signs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Biconvex epidural vs crescentic subdural",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS17-Q2",
+      "unitId": "CS17",
+      "format": "match",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "High-yield pediatric and abdominal X-ray signs",
+      "stem": "Match the classic radiograph sign to its diagnosis:\n1. Double-bubble sign (newborn) — (a) Duodenal atresia\n2. Coffee-bean sign (elderly) — (b) Sigmoid volvulus\n3. Steeple sign (AP neck) — (c) Croup (laryngotracheobronchitis)\n4. Thumbprint sign (lateral neck) — (d) Acute epiglottitis",
+      "options": [
+        {
+          "text": "1-a, 2-b, 3-d, 4-c",
+          "rationale": "Swaps croup and acute epiglottitis."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four classic radiology signs match accurately."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps duodenal atresia and sigmoid volvulus."
+        },
+        {
+          "text": "1-c, 2-b, 3-a, 4-d",
+          "rationale": "Swaps duodenal atresia and croup."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Classic Clinical Radiology Signs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Double-bubble, coffee-bean, steeple, thumbprint",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS18-Q1",
+      "unitId": "CS18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Clinical endpoint of atropinization in organophosphate poisoning",
+      "stem": "A farmer who ingested parathion arrives with pinpoint pupils, bradycardia (46/min), fasciculations, and profuse frothy bronchorrhea. When titrating escalating IV ATROPINE doses, what is the primary clinical endpoint?",
+      "options": [
+        {
+          "text": "Fixed maximally dilated 8-mm pupils regardless of lung crackles",
+          "rationale": "Pupil size is an unreliable endpoint; clear lungs define adequate atropinization."
+        },
+        {
+          "text": "Complete normalization of serum cholinesterase within 10 minutes",
+          "rationale": "Atropine does not regenerate AChE."
+        },
+        {
+          "text": "Immediate resolution of skeletal muscle fasciculations",
+          "rationale": "Atropine blocks muscarinic receptors only; pralidoxime (2-PAM) reverses nicotinic fasciculations/paralysis."
+        },
+        {
+          "text": "Drying of bronchial secretions (clear chest auscultation) and HR >80/min",
+          "rationale": "Patients die of bronchorrhea/bronchospasm asphyxia — titrate atropine to clear lungs and adequate HR/BP, NEVER to pupil dilation alone (plus give pralidoxime for muscle weakness)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate & Carbamate Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Atropine bronchorrhea endpoint",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS18-Q2",
+      "unitId": "CS18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Antidote for acute cyanide poisoning",
+      "stem": "A laboratory worker exposed to hydrogen cyanide gas collapses with severe high-anion-gap lactic acidosis, bright-red venous blood (high SvO2), and a faint bitter-almond odor. What is the safest FIRST-LINE antidote?",
+      "options": [
+        {
+          "text": "IV N-acetylcysteine",
+          "rationale": "Used for acetaminophen overdose."
+        },
+        {
+          "text": "IV pralidoxime (2-PAM)",
+          "rationale": "Used for organophosphate poisoning."
+        },
+        {
+          "text": "IV naloxone bolus",
+          "rationale": "Opioid antagonist."
+        },
+        {
+          "text": "IV hydroxocobalamin",
+          "rationale": "Hydroxocobalamin directly binds cyanide to form non-toxic renally excreted cyanocobalamin without inducing methemoglobinemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Heavy Metal & Lead Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541097/",
+          "locator": "Hydroxocobalamin cyanide antidote",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS19-Q1",
+      "unitId": "CS19",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Earliest external postmortem sign of putrefaction",
+      "stem": "In a warm climate, what is the EARLIEST external postmortem sign of putrefaction (typically appearing 18–24 hours after death)?",
+      "options": [
+        {
+          "text": "Complete disappearance of rigor mortis from the toes",
+          "rationale": "Occurs later (~24–36 hours) as secondary relaxation."
+        },
+        {
+          "text": "Mummification of the fingertips",
+          "rationale": "Requires weeks in hot, dry arid environments."
+        },
+        {
+          "text": "Adipocere saponification of subcutaneous fat",
+          "rationale": "Requires weeks to months in moist anaerobic environments."
+        },
+        {
+          "text": "Greenish discoloration of the skin over the right iliac fossa",
+          "rationale": "Bacteria in the thin-walled cecum produce H2S, which diffuses into tissues and converts hemoglobin to green sulfhemoglobin over the right iliac fossa."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Forensic Postmortem Changes & Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Right iliac fossa greenish discoloration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS19-Q2",
+      "unitId": "CS19",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Forensic distinction between hanging and ligature strangulation",
+      "stem": "At medicolegal autopsy, which combination of ligature-mark features strongly indicates suicidal HANGING rather than homicidal ligature strangulation?",
+      "options": [
+        {
+          "text": "Oblique, non-continuous mark high above the thyroid cartilage with salivary dribbling",
+          "rationale": "Suspension pulls the noose obliquely upward toward the knot (gap at knot) above the thyroid; dribbling saliva from the corner of the mouth is a classic antemortem hanging sign."
+        },
+        {
+          "text": "Horizontal, completely encircling mark below the thyroid cartilage",
+          "rationale": "Classic ligature strangulation pattern."
+        },
+        {
+          "text": "Multiple crescentic fingernail abrasions on the anterior neck",
+          "rationale": "Indicates manual throttling/strangulation."
+        },
+        {
+          "text": "Comminuted fracture of both thyroid and cricoid cartilages routinely",
+          "rationale": "Far more characteristic of homicidal strangulation/throttling than hanging."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Forensic Postmortem Changes & Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Oblique hanging mark vs horizontal strangulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS20-Q1",
+      "unitId": "CS20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Legal doctrine of Res Ipsa Loquitur in surgical negligence",
+      "stem": "Six months after an abdominal hysterectomy, an X-ray reveals a retained surgical gauze sponge (gossypiboma) inside the patient's peritoneal cavity. Which medicolegal doctrine shifts the burden of proof onto the surgeon?",
+      "options": [
+        {
+          "text": "Therapeutic privilege",
+          "rationale": "Withholding distressing information temporarily if disclosure would seriously harm the patient."
+        },
+        {
+          "text": "Novus actus interveniens",
+          "rationale": "An independent intervening event breaking the chain of causation."
+        },
+        {
+          "text": "Res ipsa loquitur",
+          "rationale": "When an obvious error (retained sponge, wrong-site surgery) could not occur without negligence under the doctor's exclusive control, res ipsa loquitur applies."
+        },
+        {
+          "text": "Contributory negligence",
+          "rationale": "When the patient's own non-compliance worsens the injury."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Medical Jurisprudence & Informed Consent",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Res ipsa loquitur retained sponge",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CS20-Q2",
+      "unitId": "CS20",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Legal validity and physician role in a Dying Declaration",
+      "stem": "Under Indian law, a severely burned patient gives a dying declaration naming her assailant before a Magistrate. Which statement accurately describes its legal requirements?",
+      "options": [
+        {
+          "text": "Remains legally valid as a dying declaration even if the patient fully recovers",
+          "rationale": "Admissible as a dying declaration only upon death."
+        },
+        {
+          "text": "Must be administered under formal oath with defense counsel cross-examining",
+          "rationale": "Neither oath nor cross-examination is required (that defines a dying deposition)."
+        },
+        {
+          "text": "Cannot be recorded by a doctor even when death is imminent and no magistrate is available",
+          "rationale": "A doctor (or even police/witness) may record it if death is imminent."
+        },
+        {
+          "text": "No oath is required; doctor certifies compos mentis; valid as dying declaration ONLY if she dies",
+          "rationale": "A dying declaration needs no oath or cross-examination, requires medical certification of sound mind (compos mentis), and converts to an ordinary statement if the patient survives."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Medical Jurisprudence & Informed Consent",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Dying declaration compos mentis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

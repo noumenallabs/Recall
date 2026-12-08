@@ -1,0 +1,1464 @@
+{
+  "module": "neurology",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "NE01-N",
+      "unitId": "NE01",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Circle of Willis & Cerebral Artery Stroke Syndromes",
+      "note": "Anterior cerebral artery (ACA) supplies the medial frontal/parietal cortex -> contralateral leg weakness/sensory loss, abulia, urinary incontinence. Middle cerebral artery (MCA) supplies the lateral hemisphere -> contralateral face/arm > leg weakness, gaze preference toward lesion; dominant hemisphere adds Broca (superior division, non-fluent) or Wernicke (inferior division, fluent/impaired comprehension) aphasia; non-dominant hemisphere adds hemineglect. Posterior cerebral artery (PCA) supplies occipital cortex -> contralateral homonymous hemianopia with macular sparing. Lenticulostriate arteries (MCA) supply internal capsule/basal ganglia (pure motor lacunar stroke); anterior choroidal artery supplies posterior limb of internal capsule.",
+      "reviewTrap": "Trap: ACA stroke affects contralateral leg > arm/face, whereas MCA stroke affects contralateral face/arm > leg.",
+      "anchors": [
+        {
+          "label": "StatPearls · Circle of Willis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534861/",
+          "locator": "Cerebral arterial territories",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Middle Cerebral Artery Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556132/",
+          "locator": "MCA divisions and deficits",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE02-N",
+      "unitId": "NE02",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Brainstem Stroke Syndromes (Rule of 4s)",
+      "note": "Brainstem strokes produce 'crossed' deficits (ipsilateral cranial nerve palsy + contralateral long-tract hemiparesis/sensory loss). Lateral medullary (Wallenberg) syndrome (PICA/vertebral artery): dysphagia/hoarseness (nucleus ambiguus — unique to lateral medulla), ipsilateral facial pain/temp loss (spinal trigeminal), contralateral body pain/temp loss (spinothalamic), ipsilateral Horner syndrome, vertigo/ataxia — NO limb weakness! Medial medullary (Dejerine) syndrome (ASA): ipsilateral tongue deviation (CN XII), contralateral hemiparesis, contralateral vibration/proprioception loss. Weber syndrome (midbrain cerebral peduncle, PCA): ipsilateral CN III palsy + contralateral hemiparesis. Millard-Gubler (ventral pons): ipsilateral CN VI/VII palsy + contralateral hemiparesis.",
+      "reviewTrap": "Trap: Dysphagia/hoarseness (nucleus ambiguus) distinguishes lateral medullary (PICA) from lateral pontine (AICA, which has CN VII/VIII palsy).",
+      "anchors": [
+        {
+          "label": "StatPearls · Lateral Medullary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551670/",
+          "locator": "Wallenberg PICA deficits",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Brainstem Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532907/",
+          "locator": "Weber, Millard-Gubler, Dejerine",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE03-N",
+      "unitId": "NE03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute Ischemic Stroke (2026 AHA/ASA) & Intracerebral Hemorrhage",
+      "note": "First step in acute stroke is non-contrast CT head to exclude hemorrhage. Per 2026 AHA/ASA AIS Guidelines, IV thrombolysis with either single-bolus tenecteplase (0.25 mg/kg) or alteplase is recommended within 4.5 hours of last known well (BP must be <185/110 mmHg before lysis; permissive hypertension <=220/120 if no lysis). Endovascular thrombectomy (EVT) treats large-vessel occlusion (ICA/M1) up to 24 hours when salvageable penumbra/imaging criteria are met. In spontaneous ICH (2022 AHA/ASA), lower SBP smoothly to ~140 mmHg (range 130-150) and reverse anticoagulants immediately (4F-PCC + vitamin K for warfarin; idarucizumab for dabigatran; andexanet alfa/4F-PCC for Xa inhibitors).",
+      "reviewTrap": "Trap: 2026 AHA/ASA guidelines endorse tenecteplase (single IV bolus) alongside alteplase within 4.5 hours of AIS onset.",
+      "anchors": [
+        {
+          "label": "AHA/ASA · 2026 Acute Ischemic Stroke Guideline",
+          "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke/top-things-to-know",
+          "locator": "Tenecteplase, BP, and EVT windows",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "AHA/ASA · 2022 Spontaneous ICH Guideline",
+          "url": "https://professional.heart.org/en/science-news/2022-guideline-for-the-management-of-patients-with-spontaneous-intracerebral-hemorrhage",
+          "locator": "BP target and reversal",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE04-N",
+      "unitId": "NE04",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Cranial Nerves III, IV, VI, VII & VIII Localization",
+      "note": "CN III palsy causes 'down-and-out' eye and ptosis; surgical compression (PComm aneurysm) affects superficial parasympathetic fibers -> blown fixed pupil, whereas ischemic microvascular palsy (diabetes) spares the pupil. CN IV palsy causes vertical diplopia worse looking down and in (reading/descending stairs) with head tilt away from affected side. CN VI palsy causes impaired abduction (false localizing sign in raised ICP). UMN CN VII lesion spares the forehead (bilateral corticobulbar input), whereas LMN Bell palsy paralyzes upper and lower ipsilateral face. Internuclear ophthalmoplegia (MLF lesion, classic in MS): impaired adduction of ipsilateral eye + horizontal nystagmus of abducting contralateral eye, with intact convergence.",
+      "reviewTrap": "Trap: A painful CN III palsy with a dilated unreactive pupil is a PComm aneurysm until proven otherwise — order emergent CTA/MRA.",
+      "anchors": [
+        {
+          "label": "StatPearls · Oculomotor Nerve Palsy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526112/",
+          "locator": "Pupil-involving vs pupil-sparing",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Bell Palsy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482177/",
+          "locator": "UMN vs LMN facial weakness",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Internuclear Ophthalmoplegia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549815/",
+          "locator": "MLF lesion and convergence sparing",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE05-N",
+      "unitId": "NE05",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Spinal Cord Syndromes: Brown-Sequard, Syringomyelia & SCD",
+      "note": "Brown-Sequard (hemisection): ipsilateral UMN weakness (corticospinal) and ipsilateral vibration/proprioception loss (dorsal columns) below lesion + contralateral pain/temperature loss starting 1-2 levels below lesion (spinothalamic). Central cord / syringomyelia (Chiari I): cape-like bilateral loss of pain/temp in upper limbs (anterior white commissure) with preserved dorsal columns. Subacute combined degeneration (vitamin B12 deficiency): symmetric dorsal column + lateral corticospinal tract loss (ataxia, paresthesias, Babinski+, absent ankle jerks from concurrent peripheral neuropathy). Anterior spinal artery occlusion spares dorsal columns while paralyzing motor and pain/temp.",
+      "reviewTrap": "Trap: Spinothalamic fibers ascend 1-2 levels before decussating in the anterior white commissure, so contralateral pain/temp loss begins 1-2 levels below a hemisection.",
+      "anchors": [
+        {
+          "label": "StatPearls · Brown-Sequard Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538135/",
+          "locator": "Hemisection tract pattern",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Subacute Combined Degeneration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559316/",
+          "locator": "B12 dorsal column and CST",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE06-N",
+      "unitId": "NE06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "2025 ILAE Seizure Classification & Status Epilepticus",
+      "note": "The 2025 ILAE updated seizure classification organizes seizures into Focal, Generalized, Unknown, and Unclassified, using 'preserved' vs 'impaired' consciousness (replacing 'awareness') and removing the 'motor vs non-motor' primary split in favor of observable vs non-observable manifestations. Absence seizures (3 Hz spike-and-wave) respond to ethosuximide (T-type Ca2+ channel blocker) or valproate; carbamazepine/phenytoin worsen absence and JME. Status epilepticus (>=5 min continuous seizure): Step 1 (0-5 min) IV lorazepam or IM midazolam; Step 2 (5-20 min) IV fosphenytoin, valproate, or levetiracetam (ESETT showed equal ~47% efficacy); Step 3 refractory SE -> anesthetic infusion (midazolam/propofol/ketamine).",
+      "reviewTrap": "Trap: Carbamazepine and phenytoin can aggravate generalized absence and juvenile myoclonic epilepsy (JME) — choose ethosuximide (absence) or levetiracetam/valproate.",
+      "anchors": [
+        {
+          "label": "ILAE · 2025 Updated Seizure Classification",
+          "url": "https://www.ilae.org/updated-classification-epileptic-seizures-2025",
+          "locator": "Consciousness classifier update",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Status Epilepticus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430686/",
+          "locator": "Stepwise benzodiazepine and ASM protocol",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE07-N",
+      "unitId": "NE07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Meningitis: Bacterial, Viral & Tuberculous CSF Profiles",
+      "note": "Bacterial meningitis CSF: high opening pressure, neutrophilic pleocytosis (>1000/uL), markedly high protein, low glucose (<40 mg/dL). Empiric adult therapy: IV vancomycin + ceftriaxone (+ ampicillin if age >50, pregnant, or immunocompromised for Listeria) + IV dexamethasone given BEFORE or WITH the first antibiotic dose (especially S. pneumoniae). Viral meningitis: lymphocytic predominance, normal glucose, mild protein elevation. Tuberculous meningitis (common in India): subacute basilar meningitis (CN VI/III palsies), lymphocytic CSF, very high protein (cobweb coagulum), low glucose, high ADA, and CBNAAT/GeneXpert Ultra; treat with ATT + adjunctive corticosteroids.",
+      "reviewTrap": "Trap: Never delay empiric antibiotics + dexamethasone waiting for head CT or lumbar puncture in suspected bacterial meningitis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Bacterial Meningitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+          "locator": "Empiric antibiotics and dexamethasone",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Tuberculous Meningitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541015/",
+          "locator": "CSF cobweb and basilar exudates",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE08-N",
+      "unitId": "NE08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute Flaccid Paralysis: GBS vs Botulism vs Poliomyelitis",
+      "note": "Guillain-Barre syndrome (AIDP) follows Campylobacter jejuni (~30%) via molecular mimicry against gangliosides: symmetric ascending flaccid paralysis, areflexia, autonomic instability, and CSF albuminocytologic dissociation (high protein, normal WBC <10). Treat with IVIG or plasmapheresis (corticosteroids are INEFFECTIVE); monitor FVC/NIF for intubation. Miller Fisher variant (anti-GQ1b): ophthalmoplegia, ataxia, areflexia. Botulism causes descending flaccid paralysis with bulbar palsies and dilated unreactive pupils (blocked presynaptic ACh release). Polio causes asymmetric flaccid paralysis with fever, intact sensation, and CSF pleocytosis.",
+      "reviewTrap": "Trap: Corticosteroids have NO benefit in Guillain-Barre syndrome; use IVIG or plasmapheresis (never combine both sequentially as routine).",
+      "anchors": [
+        {
+          "label": "StatPearls · Guillain-Barre Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
+          "locator": "Albuminocytologic dissociation and IVIG",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Botulism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459273/",
+          "locator": "Descending paralysis vs GBS",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE09-N",
+      "unitId": "NE09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Neuromuscular Junction: Myasthenia Gravis vs LEMS",
+      "note": "Myasthenia gravis (MG) is caused by postsynaptic anti-AChR (~85%, thymoma/thymic hyperplasia) or anti-MuSK antibodies: fatigable ptosis/diplopia and bulbar weakness WORSE at the end of the day, intact DTRs, and decremental response on repetitive nerve stimulation (RNS). Treat chronically with pyridostigmine + immunosuppression + thymectomy; treat myasthenic crisis with IVIG or plasmapheresis (avoid aminoglycosides, fluoroquinolones, MgSO4). Lambert-Eaton myasthenic syndrome (LEMS) is caused by presynaptic anti-P/Q-type VGCC antibodies (~50% SCLC): proximal leg weakness that IMPROVES with repeated use, hyporeflexia, autonomic dryness, and incremental response on high-frequency RNS; treat with amifampridine (3,4-DAP).",
+      "reviewTrap": "Trap: MG weakens with repetition (decremental RNS, normal DTRs), whereas LEMS strengthens transiently with repetition (incremental RNS, diminished DTRs).",
+      "anchors": [
+        {
+          "label": "StatPearls · Myasthenia Gravis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559331/",
+          "locator": "Anti-AChR/MuSK and crisis therapy",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Lambert-Eaton Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507891/",
+          "locator": "Presynaptic VGCC and incremental RNS",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE10-N",
+      "unitId": "NE10",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Multiple Sclerosis (2024 McDonald Criteria) & NMOSD",
+      "note": "Multiple sclerosis features CNS demyelination disseminated in space (DIS) and time (DIT), Dawson fingers (periventricular), optic neuritis, INO, and Uhthoff heat worsening. The 2024 McDonald Criteria revisions add the optic nerve as a 5th DIS topography (joining periventricular, cortical/juxtacortical, infratentorial, spinal cord) and incorporate central vein sign (CVS), paramagnetic rim lesions (PRL), and CSF kappa free light chains (kFLC) alongside oligoclonal bands. Acute relapses receive high-dose IV methylprednisolone. NMOSD (anti-AQP4 IgG) causes longitudinally extensive transverse myelitis (>=3 vertebral segments) and area postrema intractable hiccups/vomiting; MS drugs like interferon-beta or fingolimod WORSEN NMOSD.",
+      "reviewTrap": "Trap: The 2024 McDonald MS criteria add the optic nerve as the 5th dissemination-in-space region alongside periventricular, cortical/juxtacortical, infratentorial, and spinal cord.",
+      "anchors": [
+        {
+          "label": "PMC · 2024 McDonald MS Criteria Update",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13519206/",
+          "locator": "Optic nerve 5th DIS region and biomarkers",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Neuromyelitis Optica",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572108/",
+          "locator": "AQP4-IgG and LETM",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE11-N",
+      "unitId": "NE11",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Parkinson Disease & Parkinson-Plus Syndromes",
+      "note": "Parkinson disease results from substantia nigra pars compacta dopaminergic neuron loss with alpha-synuclein Lewy bodies: asymmetric pill-rolling resting tremor, cogwheel rigidity, bradykinesia, and postural instability. Levodopa + carbidopa (peripheral DOPA decarboxylase inhibitor) is the most effective therapy; pramipexole/ropinirole (D2/D3 agonists), rasagiline/selegiline (MAO-B inhibitors), entacapone (COMT inhibitor), and amantadine (dyskinesia) are key adjuncts. Parkinson-plus red flags: Progressive Supranuclear Palsy (vertical gaze palsy, early backward falls, midbrain hummingbird sign), Multiple System Atrophy (early severe autonomic failure, cerebellar ataxia, hot-cross bun sign), and Lewy Body Dementia (early visual hallucinations + fluctuating cognition + neuroleptic sensitivity).",
+      "reviewTrap": "Trap: Carbidopa does NOT cross the blood-brain barrier — it inhibits peripheral DOPA decarboxylase to reduce nausea and boost CNS levodopa delivery.",
+      "anchors": [
+        {
+          "label": "StatPearls · Parkinson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+          "locator": "Clinical tetrad and pharmacotherapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE12-N",
+      "unitId": "NE12",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Dementias: Alzheimer, Vascular, FTD, LBD & NPH",
+      "note": "Alzheimer disease (most common): progressive episodic memory loss, extracellular beta-amyloid plaques + intracellular hyperphosphorylated tau neurofibrillary tangles, treated with AChE inhibitors (donepezil, rivastigmine) and memantine (NMDA antagonist). Vascular dementia: stepwise decline with focal deficits. Frontotemporal dementia (Pick disease): early behavioral disinhibition/aphasia with frontal-temporal atrophy. Normal pressure hydrocephalus (NPH, reversible): classic triad 'wet, wobbly, wacky' (urinary incontinence, magnetic gait, dementia) with ventriculomegaly out of proportion to sulcal atrophy; diagnose via high-volume lumbar tap test and treat with VP shunt. Creutzfeldt-Jakob disease: rapidly progressive dementia + startle myoclonus + 1-Hz periodic sharp waves on EEG + cortical ribboning on DWI.",
+      "reviewTrap": "Trap: Always rule out reversible dementias (NPH, B12 deficiency, hypothyroidism, neurosyphilis, depression) before diagnosing neurodegenerative dementia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Normal Pressure Hydrocephalus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542247/",
+          "locator": "Triad and lumbar tap test",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Alzheimer Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499922/",
+          "locator": "Amyloid/tau pathology and therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE13-N",
+      "unitId": "NE13",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Primary Headaches & Trigeminal Neuralgia",
+      "note": "Migraine: unilateral throbbing headache (4-72h) with photophobia/phonophobia/nausea; abort with NSAIDs, triptans (5-HT1B/1D agonists — contraindicated in CAD/uncontrolled HTN), or CGRP antagonists (gepants); prevent with propranolol, topiramate, amitriptyline, or anti-CGRP mAbs. Cluster headache: excruciating unilateral periorbital pain (15-180 min) with ipsilateral lacrimation/rhinorrhea/Horner syndrome; abort with 100% high-flow O2 + subcutaneous sumatriptan; prevent with verapamil. Trigeminal neuralgia: brief electric-shock V2/V3 pain triggered by chewing/light touch; first-line treatment is carbamazepine. Thunderclap headache: rule out aneurysmal SAH (non-contrast CT -> LP for xanthochromia if CT negative).",
+      "reviewTrap": "Trap: High-flow 100% oxygen via non-rebreather mask and subcutaneous sumatriptan are the first-line acute abortives for cluster headache, while verapamil is first-line prophylaxis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cluster Headache",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544241/",
+          "locator": "100% O2 and verapamil",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Trigeminal Neuralgia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554486/",
+          "locator": "Carbamazepine first-line",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE14-N",
+      "unitId": "NE14",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Adult & Pediatric CNS Tumors",
+      "note": "Adult primary CNS tumors are mostly supratentorial: Glioblastoma (IDH-wildtype, WHO grade 4) shows butterfly crossing of corpus callosum, pseudopalisading necrosis, microvascular proliferation, GFAP+; Oligodendroglioma (1p/19q codeletion, IDH-mutant) shows frontal calcifications and 'fried-egg' cells; Meningioma (extra-axial dural tail, psammoma bodies, spindle whorls); Vestibular schwannoma (CN VIII CP-angle, S100+, Antoni A/B, Verocay bodies; bilateral in NF2). Pediatric primary tumors are mostly infratentorial: Pilocytic astrocytoma (cerebellar cyst + mural nodule, Rosenthal fibers, BRAF); Medulloblastoma (vermis, Homer-Wright rosettes, drop metastases); Ependymoma (4th ventricle, perivascular pseudorosettes); Craniopharyngioma (suprasellar calcified Rathke pouch cyst, motor-oil fluid).",
+      "reviewTrap": "Trap: 1p/19q codeletion with IDH mutation defines oligodendroglioma and predicts markedly better chemosensitivity than IDH-wildtype glioblastoma.",
+      "anchors": [
+        {
+          "label": "StatPearls · Glioblastoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470003/",
+          "locator": "Pseudopalisading necrosis and GFAP",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Medulloblastoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431069/",
+          "locator": "Homer-Wright rosettes and CSF spread",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE15-N",
+      "unitId": "NE15",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Neurocutaneous Syndromes: NF1, NF2, Tuberous Sclerosis & Sturge-Weber",
+      "note": "Neurofibromatosis type 1 (NF1, chr 17, neurofibromin — Ras GAP): cafe-au-lait macules, axillary freckling, Lisch nodules (iris hamartomas), neurofibromas, optic pathway gliomas. NF2 (chr 22, merlin): bilateral vestibular schwannomas, meningiomas, ependymomas. Tuberous sclerosis (TSC1 hamartin / TSC2 tuberin -> mTOR overactivation): ash-leaf hypopigmented macules, facial angiofibromas, shagreen patches, cortical tubers (infantile spasms — vigabatrin), subependymal giant cell astrocytoma (SEGA — everolimus), cardiac rhabdomyoma, renal angiomyolipoma. Sturge-Weber (somatic GNAQ, non-inherited): V1/V2 port-wine stain, ipsilateral leptomeningeal angioma (tram-track calcifications), seizures, and glaucoma.",
+      "reviewTrap": "Trap: Sturge-Weber syndrome is caused by a sporadic somatic GNAQ mutation (NOT autosomal dominant like NF1, NF2, TSC, and VHL).",
+      "anchors": [
+        {
+          "label": "StatPearls · Tuberous Sclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538492/",
+          "locator": "TSC1/2, vigabatrin, and mTOR",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Sturge-Weber Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459163/",
+          "locator": "Somatic GNAQ and tram-track calcification",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "NE01-Q1",
+      "unitId": "NE01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "ACA vs MCA cortical stroke localization",
+      "stem": "A 69-year-old man develops sudden right lower-extremity weakness and sensory loss with urinary incontinence and abulia, while his face and right arm retain full strength. Occlusion of which vessel best explains this stroke?",
+      "options": [
+        {
+          "text": "Left middle cerebral artery",
+          "rationale": "MCA stroke affects contralateral face and arm more than the leg."
+        },
+        {
+          "text": "Right anterior choroidal artery",
+          "rationale": "Affects posterior limb of internal capsule causing contralateral hemiparesis/hemianesthesia."
+        },
+        {
+          "text": "Left anterior cerebral artery",
+          "rationale": "The ACA perfuses the medial motor/sensory homunculus (contralateral leg) and medial frontal lobe (abulia, bladder control)."
+        },
+        {
+          "text": "Left posterior cerebral artery",
+          "rationale": "PCA stroke causes contralateral homonymous hemianopia with macular sparing."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Circle of Willis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534861/",
+          "locator": "ACA territory",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE01-Q2",
+      "unitId": "NE01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Wernicke aphasia arterial territory",
+      "stem": "A right-handed 64-year-old woman speaks fluently with nonsensical paraphasias and cannot follow simple verbal commands, with no limb weakness. Which arterial branch is occluded?",
+      "options": [
+        {
+          "text": "Superior division of left MCA",
+          "rationale": "Superior division occlusion causes non-fluent Broca aphasia with right face/arm weakness."
+        },
+        {
+          "text": "Inferior division of left MCA",
+          "rationale": "The inferior division of the dominant MCA supplies Wernicke area (posterior superior temporal gyrus), producing fluent aphasia without hemiparesis."
+        },
+        {
+          "text": "Right anterior cerebral artery",
+          "rationale": "Causes left leg weakness and abulia, not Wernicke aphasia."
+        },
+        {
+          "text": "Basilar artery penetrating branches",
+          "rationale": "Cause brainstem crossed signs or locked-in syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Middle Cerebral Artery Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556132/",
+          "locator": "Inferior division aphasia",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE02-Q1",
+      "unitId": "NE02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Wallenberg lateral medullary syndrome",
+      "stem": "A 58-year-old man develops acute vertigo, hoarseness, dysphagia, left facial pain/temperature loss, right trunk/limb pain/temperature loss, and left ptosis with miosis. Limb motor strength is 5/5 throughout. Which artery is occluded?",
+      "options": [
+        {
+          "text": "Left posterior cerebral artery",
+          "rationale": "Midbrain Weber syndrome causes ipsilateral CN III palsy and contralateral hemiparesis."
+        },
+        {
+          "text": "Left anterior spinal artery",
+          "rationale": "Causes medial medullary syndrome with contralateral hemiparesis and ipsilateral CN XII palsy."
+        },
+        {
+          "text": "Left posterior inferior cerebellar artery",
+          "rationale": "PICA occlusion causes Wallenberg lateral medullary syndrome (nucleus ambiguus dysphagia, crossed pain/temp, ipsilateral Horner, spared corticospinal tract)."
+        },
+        {
+          "text": "Left anterior inferior cerebellar artery",
+          "rationale": "Causes lateral pontine syndrome with ipsilateral facial paralysis and hearing loss, sparing nucleus ambiguus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Lateral Medullary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551670/",
+          "locator": "PICA clinical syndrome",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE02-Q2",
+      "unitId": "NE02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Weber midbrain stroke localization",
+      "stem": "A 62-year-old diabetic man develops sudden right ptosis with a down-and-out right eye and left-sided hemiparesis. Where is the lesion located?",
+      "options": [
+        {
+          "text": "Right medial medulla",
+          "rationale": "Medial medullary stroke affects CN XII, not CN III."
+        },
+        {
+          "text": "Right ventral midbrain",
+          "rationale": "Weber syndrome damages ipsilateral CN III fascicles and the cerebral peduncle (contralateral hemiparesis)."
+        },
+        {
+          "text": "Right ventral pons",
+          "rationale": "Millard-Gubler affects CN VI/VII rather than CN III."
+        },
+        {
+          "text": "Left internal capsule",
+          "rationale": "Internal capsule lacune does not cause ipsilateral CN III palsy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Brainstem Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532907/",
+          "locator": "Weber syndrome",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE03-Q1",
+      "unitId": "NE03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "2026 AHA/ASA AIS thrombolysis and BP threshold",
+      "stem": "A 61-year-old woman arrives 2 hours after onset of right hemiparesis and aphasia (NIHSS 14). Non-contrast CT head shows no hemorrhage, and BP is 196/114 mmHg. Per 2026 AHA/ASA guidelines, what is the immediate next step before IV tenecteplase?",
+      "options": [
+        {
+          "text": "Lower BP below 185/110 mmHg with IV labetalol",
+          "rationale": "BP must be lowered safely below 185/110 mmHg before initiating IV tenecteplase or alteplase within 4.5 hours."
+        },
+        {
+          "text": "Allow permissive hypertension up to 220/120 mmHg",
+          "rationale": "Permissive hypertension <=220/120 applies only when thrombolysis is NOT given."
+        },
+        {
+          "text": "Give oral aspirin 325 mg and delay thrombolysis",
+          "rationale": "Aspirin is held for 24 hours after thrombolysis and never replaces timely IV lysis."
+        },
+        {
+          "text": "Obtain brain MRI before treating",
+          "rationale": "Non-contrast CT alone suffices within 4.5 hours; MRI causes harmful delay."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AHA/ASA · 2026 Acute Ischemic Stroke Guideline",
+          "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke/top-things-to-know",
+          "locator": "BP threshold and tenecteplase",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE03-Q2",
+      "unitId": "NE03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Warfarin-associated intracerebral hemorrhage reversal",
+      "stem": "A 74-year-old man taking warfarin for atrial fibrillation (INR 3.6) presents with acute basal ganglia intracerebral hemorrhage. What is the fastest definitive reversal regimen?",
+      "options": [
+        {
+          "text": "IV idarucizumab",
+          "rationale": "Idarucizumab reverses dabigatran, not warfarin."
+        },
+        {
+          "text": "IV 4-factor PCC plus IV vitamin K",
+          "rationale": "4-factor prothrombin complex concentrate reverses INR within minutes, paired with IV vitamin K for sustained factor synthesis."
+        },
+        {
+          "text": "IV protamine sulfate",
+          "rationale": "Protamine reverses unfractionated heparin, not warfarin."
+        },
+        {
+          "text": "IV vitamin K monotherapy",
+          "rationale": "Vitamin K alone takes 12-24 hours to normalize INR."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AHA/ASA · 2022 Spontaneous ICH Guideline",
+          "url": "https://professional.heart.org/en/science-news/2022-guideline-for-the-management-of-patients-with-spontaneous-intracerebral-hemorrhage",
+          "locator": "Anticoagulation reversal",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE04-Q1",
+      "unitId": "NE04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pupil-involving CN III palsy emergency",
+      "stem": "A 49-year-old woman develops sudden severe retro-orbital headache, right ptosis, a down-and-out right eye, and a 7 mm fixed right pupil. Which vascular lesion must be excluded emergently?",
+      "options": [
+        {
+          "text": "Posterior inferior cerebellar artery aneurysm",
+          "rationale": "Affects lateral medulla/lower cranial nerves, not CN III."
+        },
+        {
+          "text": "Anterior communicating artery aneurysm",
+          "rationale": "AComm aneurysms compress the optic chiasm (bitemporal hemianopia), not CN III."
+        },
+        {
+          "text": "Microvascular diabetic vasa nervorum ischemia",
+          "rationale": "Ischemic CN III palsy affects the central motor core and typically spares the pupil."
+        },
+        {
+          "text": "Posterior communicating artery aneurysm",
+          "rationale": "External compression by a PComm aneurysm compresses superficial parasympathetic fibers of CN III, causing a blown pupil."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Oculomotor Nerve Palsy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526112/",
+          "locator": "PComm aneurysm compression",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE04-Q2",
+      "unitId": "NE04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Internuclear ophthalmoplegia localization",
+      "stem": "A 28-year-old woman with blurred vision cannot adduct her right eye on attempted leftward gaze, while her left eye abducts with horizontal nystagmus. Convergence is preserved. Which tract is damaged?",
+      "options": [
+        {
+          "text": "Right abducens nucleus",
+          "rationale": "CN VI nucleus lesion causes ipsilateral horizontal conjugate gaze palsy."
+        },
+        {
+          "text": "Right oculomotor nerve",
+          "rationale": "CN III palsy also impairs convergence and causes ptosis/vertical deficits."
+        },
+        {
+          "text": "Left medial longitudinal fasciculus",
+          "rationale": "Left MLF lesion impairs left eye adduction on rightward gaze."
+        },
+        {
+          "text": "Right medial longitudinal fasciculus",
+          "rationale": "INO is named for the side of impaired adduction (right MLF lesion), with intact convergence distinguishing it from CN III palsy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Internuclear Ophthalmoplegia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549815/",
+          "locator": "MLF lateralization",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE05-Q1",
+      "unitId": "NE05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Brown-Sequard spinal hemisection deficit pattern",
+      "stem": "A 30-year-old man sustains a stab wound hemisecting the right side of his spinal cord at T8. Which sensory and motor deficits are expected below T8?",
+      "options": [
+        {
+          "text": "Left weakness & vibration loss; right pain/temp loss",
+          "rationale": "Reverses ipsilateral and contralateral cord tracts."
+        },
+        {
+          "text": "Right weakness & vibration loss; left pain/temp loss",
+          "rationale": "CST and dorsal columns travel ipsilaterally in the cord; spinothalamic fibers already crossed, causing contralateral pain/temp loss."
+        },
+        {
+          "text": "Right weakness & pain loss; left vibration loss",
+          "rationale": "Dorsal columns (vibration) stay ipsilateral with CST, not opposite."
+        },
+        {
+          "text": "Bilateral cape-like upper-limb pain/temp loss",
+          "rationale": "Describes cervical syringomyelia (central cord), not T8 hemisection."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Brown-Sequard Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538135/",
+          "locator": "Crossed sensory-motor pattern",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE05-Q2",
+      "unitId": "NE05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Subacute combined degeneration tract involvement",
+      "stem": "A 55-year-old strict vegan presents with progressive gait ataxia, loss of vibration/proprioception in both feet, positive Romberg sign, and bilateral extensor plantar responses. Which spinal tracts are degenerating?",
+      "options": [
+        {
+          "text": "Anterior horn cells and spinothalamic tracts",
+          "rationale": "Does not explain profound proprioceptive ataxia with intact pain/temp."
+        },
+        {
+          "text": "Anterior white commissure alone",
+          "rationale": "Describes syringomyelia with dissociated pain/temp loss."
+        },
+        {
+          "text": "Spinocerebellar tracts alone",
+          "rationale": "Does not account for Babinski signs and dorsal column vibration loss."
+        },
+        {
+          "text": "Dorsal columns and lateral corticospinal tracts",
+          "rationale": "Vitamin B12 deficiency causes demyelination of posterior columns and lateral CST (subacute combined degeneration)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Subacute Combined Degeneration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559316/",
+          "locator": "Dorsal columns and CST",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE06-Q1",
+      "unitId": "NE06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line treatment of childhood absence epilepsy",
+      "stem": "A 7-year-old girl has 25 brief 10-second staring spells daily provoked by hyperventilation; EEG shows generalized 3 Hz spike-and-wave discharges. Which drug is first-line?",
+      "options": [
+        {
+          "text": "Vigabatrin",
+          "rationale": "Vigabatrin is used for infantile spasms (especially TSC) and exacerbates absence."
+        },
+        {
+          "text": "Phenytoin",
+          "rationale": "Phenytoin is ineffective and may exacerbate generalized absence epilepsy."
+        },
+        {
+          "text": "Ethosuximide",
+          "rationale": "Ethosuximide blocks thalamic T-type Ca2+ channels and is the drug of choice for isolated childhood absence seizures."
+        },
+        {
+          "text": "Carbamazepine",
+          "rationale": "Sodium channel blockers like carbamazepine can worsen absence seizures."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ILAE · 2025 Updated Seizure Classification",
+          "url": "https://www.ilae.org/updated-classification-epileptic-seizures-2025",
+          "locator": "Generalized absence seizures",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE06-Q2",
+      "unitId": "NE06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Stepwise status epilepticus management",
+      "stem": "A 36-year-old man has been having continuous generalized tonic-clonic seizures for 8 minutes despite two doses of IV lorazepam. Which second-line IV medication class is recommended next?",
+      "options": [
+        {
+          "text": "IV pyridoxine monotherapy",
+          "rationale": "Pyridoxine is specific to isoniazid-induced or neonatal B6-dependent seizures."
+        },
+        {
+          "text": "IV levetiracetam, fosphenytoin, or valproate",
+          "rationale": "ESETT demonstrated equivalent efficacy (~47%) for IV levetiracetam, fosphenytoin, and valproate in benzodiazepine-refractory status epilepticus."
+        },
+        {
+          "text": "Oral ethosuximide via nasogastric tube",
+          "rationale": "Ethosuximide treats absence seizures, not convulsive status epilepticus."
+        },
+        {
+          "text": "Subcutaneous sumatriptan",
+          "rationale": "Triptans treat migraine/cluster headache, not seizures."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Status Epilepticus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430686/",
+          "locator": "Second-line IV ASMs",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE07-Q1",
+      "unitId": "NE07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Empiric therapy for bacterial meningitis in older adults",
+      "stem": "A 66-year-old man presents with fever, nuchal rigidity, and confusion. In addition to IV vancomycin, ceftriaxone, and dexamethasone, which antibiotic MUST be added because of his age?",
+      "options": [
+        {
+          "text": "IV doxycycline",
+          "rationale": "Doxycycline does not cover Listeria meningitis."
+        },
+        {
+          "text": "IV fluconazole",
+          "rationale": "Antifungal coverage is reserved for cryptococcal meningitis in advanced HIV."
+        },
+        {
+          "text": "IV ampicillin",
+          "rationale": "Adults >50 years, pregnant women, and immunocompromised hosts require ampicillin to cover Listeria monocytogenes."
+        },
+        {
+          "text": "IV metronidazole",
+          "rationale": "Metronidazole covers anaerobes in brain abscess, not Listeria meningitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Bacterial Meningitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470351/",
+          "locator": "Listeria coverage >50y",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE07-Q2",
+      "unitId": "NE07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tuberculous meningitis CSF signature",
+      "stem": "A 32-year-old man from Bengaluru has 3 weeks of low-grade fever, headache, and right CN VI palsy. CSF shows 220 WBC/uL (90% lymphocytes), protein 340 mg/dL, glucose 28 mg/dL, and a cobweb coagulum on standing. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Tuberculous meningitis",
+          "rationale": "Subacute basilar meningitis (CN VI palsy) with lymphocytic CSF, very high protein (cobweb clot), and low glucose is classic for TBM."
+        },
+        {
+          "text": "Guillain-Barre syndrome",
+          "rationale": "GBS has normal CSF WBC (<10) and normal glucose."
+        },
+        {
+          "text": "Enteroviral meningitis",
+          "rationale": "Viral meningitis has normal CSF glucose and mildly elevated protein."
+        },
+        {
+          "text": "Acute pneumococcal meningitis",
+          "rationale": "Acute bacterial meningitis presents rapidly with neutrophilic pleocytosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Tuberculous Meningitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541015/",
+          "locator": "CSF findings and CN palsies",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE08-Q1",
+      "unitId": "NE08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Guillain-Barre syndrome CSF and therapy",
+      "stem": "Two weeks after Campylobacter enteritis, a 35-year-old man develops symmetric ascending leg weakness and absent deep tendon reflexes. CSF shows protein 145 mg/dL and 2 WBC/uL. Which treatment is indicated?",
+      "options": [
+        {
+          "text": "High-dose IV methylprednisolone pulse",
+          "rationale": "Corticosteroids provide no benefit in acute GBS."
+        },
+        {
+          "text": "Oral pyridostigmine monotherapy",
+          "rationale": "Pyridostigmine treats myasthenia gravis, not GBS."
+        },
+        {
+          "text": "IV immunoglobulin or plasmapheresis",
+          "rationale": "IVIG and plasma exchange are equally effective first-line therapies for GBS; steroids are ineffective."
+        },
+        {
+          "text": "Oral azithromycin for 14 days",
+          "rationale": "GBS is post-infectious immune-mediated demyelination, not active bacterial neuropathy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Guillain-Barre Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
+          "locator": "IVIG and plasmapheresis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE08-Q2",
+      "unitId": "NE08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Botulism vs GBS clinical distinction",
+      "stem": "A 40-year-old man who ate home-canned vegetables develops acute diplopia, dysphagia, fixed dilated pupils, and symmetric descending flaccid weakness with intact sensation and no fever. What is the mechanism?",
+      "options": [
+        {
+          "text": "Cleavage of presynaptic SNARE proteins blocking ACh",
+          "rationale": "Botulinum toxin cleaves presynaptic SNARE proteins, preventing acetylcholine vesicle fusion at NMJ and autonomic terminals."
+        },
+        {
+          "text": "Autoantibodies against postsynaptic ACh receptors",
+          "rationale": "Mechanism of myasthenia gravis, which spares pupils."
+        },
+        {
+          "text": "Anterior horn cell viral cytolysis",
+          "rationale": "Mechanism of asymmetric febrile poliomyelitis."
+        },
+        {
+          "text": "Macrophage-mediated peripheral myelin stripping",
+          "rationale": "Mechanism of ascending GBS."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Botulism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459273/",
+          "locator": "SNARE cleavage and descending palsy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE09-Q1",
+      "unitId": "NE09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lambert-Eaton vs Myasthenia Gravis RNS",
+      "stem": "A 63-year-old heavy smoker has proximal thigh weakness, dry mouth, and absent knee jerks that transiently improve after 10 seconds of maximal quadriceps contraction. Which antibody and electrophysiologic finding confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Anti-GQ1b; absent F-waves",
+          "rationale": "Defines Miller Fisher variant of GBS."
+        },
+        {
+          "text": "Anti-AQP4; prolonged visual evoked potentials",
+          "rationale": "Defines neuromyelitis optica spectrum disorder."
+        },
+        {
+          "text": "Anti-P/Q-type VGCC; incremental RNS response",
+          "rationale": "LEMS (often paraneoplastic SCLC) targets presynaptic calcium channels, showing facilitation/increment on high-frequency RNS."
+        },
+        {
+          "text": "Anti-AChR; decremental RNS response",
+          "rationale": "Defines postsynaptic myasthenia gravis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Lambert-Eaton Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507891/",
+          "locator": "VGCC antibodies and RNS",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE09-Q2",
+      "unitId": "NE09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Drugs that precipitate myasthenic crisis",
+      "stem": "A 45-year-old woman with anti-AChR+ myasthenia gravis develops a urinary tract infection. Which antibiotic should be AVOIDED because it can trigger severe myasthenic crisis?",
+      "options": [
+        {
+          "text": "Gentamicin or ciprofloxacin",
+          "rationale": "Aminoglycosides, fluoroquinolones, macrolides, and IV magnesium impair neuromuscular transmission and precipitate myasthenic crisis."
+        },
+        {
+          "text": "Nitrofurantoin",
+          "rationale": "Nitrofurantoin is generally safe in myasthenia gravis."
+        },
+        {
+          "text": "Cephalexin",
+          "rationale": "Beta-lactams do not impair NMJ transmission."
+        },
+        {
+          "text": "Fosfomycin",
+          "rationale": "Fosfomycin is safe in myasthenia gravis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Myasthenia Gravis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559331/",
+          "locator": "Precipitating medications",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE10-Q1",
+      "unitId": "NE10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "2024 McDonald MS Criteria fifth DIS topography",
+      "stem": "Under the 2024 revisions to the McDonald Criteria for Multiple Sclerosis, which anatomical structure was newly added as the fifth dissemination-in-space (DIS) topography?",
+      "options": [
+        {
+          "text": "Pituitary infundibulum",
+          "rationale": "Not part of McDonald DIS criteria."
+        },
+        {
+          "text": "Optic nerve",
+          "rationale": "The 2024 McDonald update adds the optic nerve as a 5th DIS region alongside periventricular, cortical/juxtacortical, infratentorial, and spinal cord."
+        },
+        {
+          "text": "Basal ganglia striatum",
+          "rationale": "Deep gray matter is not one of the 5 DIS regions."
+        },
+        {
+          "text": "Peripheral sciatic nerve",
+          "rationale": "MS is strictly a CNS demyelinating disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "PMC · 2024 McDonald MS Criteria Update",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13519206/",
+          "locator": "Fifth DIS topography",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE10-Q2",
+      "unitId": "NE10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "NMOSD area postrema syndrome and LETM",
+      "stem": "A 37-year-old woman presents with 10 days of intractable hiccups and vomiting followed by paraplegia. Spine MRI shows a T2-hyperintense lesion spanning C4 to T2 (5 vertebral segments). Which serum antibody is most specific?",
+      "options": [
+        {
+          "text": "Anti-NMDA receptor IgG",
+          "rationale": "Causes autoimmune encephalitis with psychosis and dyskinesias."
+        },
+        {
+          "text": "Anti-aquaporin-4 (AQP4) IgG",
+          "rationale": "Area postrema syndrome (intractable hiccups/vomiting) plus longitudinally extensive transverse myelitis (>=3 segments) is classic for AQP4+ NMOSD."
+        },
+        {
+          "text": "Anti-acetylcholine receptor IgG",
+          "rationale": "Causes myasthenia gravis, not myelitis."
+        },
+        {
+          "text": "Anti-Hu (ANNA-1) antibody",
+          "rationale": "Paraneoplastic sensory neuronopathy/encephalomyelitis in SCLC."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Neuromyelitis Optica",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572108/",
+          "locator": "Area postrema and AQP4",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE11-Q1",
+      "unitId": "NE11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mechanism of carbidopa combined with levodopa",
+      "stem": "Why is carbidopa co-formulated with levodopa in the treatment of Parkinson disease?",
+      "options": [
+        {
+          "text": "Directly stimulates striatal D2 receptors",
+          "rationale": "Describes dopamine agonists like pramipexole and ropinirole."
+        },
+        {
+          "text": "Inhibits central MAO-B enzyme",
+          "rationale": "Describes selegiline and rasagiline."
+        },
+        {
+          "text": "Blocks striatal muscarinic M1 receptors",
+          "rationale": "Describes benztropine and trihexyphenidyl."
+        },
+        {
+          "text": "Inhibits peripheral DOPA decarboxylase",
+          "rationale": "Carbidopa cannot cross the BBB, so it prevents peripheral conversion of levodopa to dopamine, lowering nausea and raising CNS availability."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Parkinson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+          "locator": "Carbidopa-levodopa mechanism",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE11-Q2",
+      "unitId": "NE11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Progressive supranuclear palsy hallmark signs",
+      "stem": "A 68-year-old man has early unexplained backward falls, axial rigidity, impaired downward vertical saccades, poor response to levodopa, and midbrain atrophy ('hummingbird sign') on sagittal MRI. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Progressive supranuclear palsy",
+          "rationale": "Early backward falls, vertical gaze palsy, and the midbrain hummingbird sign are classic for PSP (4R-tauopathy)."
+        },
+        {
+          "text": "Normal pressure hydrocephalus",
+          "rationale": "Presents with magnetic gait, urinary incontinence, and ventriculomegaly."
+        },
+        {
+          "text": "Idiopathic Parkinson disease",
+          "rationale": "Shows asymmetric resting tremor, good levodopa response, and late falls."
+        },
+        {
+          "text": "Multiple system atrophy",
+          "rationale": "Characterized by early severe autonomic failure and pontine hot-cross bun sign."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Parkinson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+          "locator": "Parkinson-plus differential",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE12-Q1",
+      "unitId": "NE12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Normal pressure hydrocephalus diagnosis and treatment",
+      "stem": "A 71-year-old man has 8 months of a broad-based magnetic shuffling gait, urinary urgency/incontinence, and mild cognitive slowing. Brain MRI shows enlarged ventricles out of proportion to cortical sulci. What test predicts response to VP shunting?",
+      "options": [
+        {
+          "text": "Bilateral carotid duplex ultrasound",
+          "rationale": "Evaluates cerebrovascular stenosis, not NPH."
+        },
+        {
+          "text": "Serum ceruloplasmin level",
+          "rationale": "Screens for Wilson disease."
+        },
+        {
+          "text": "CSF 14-3-3 protein assay",
+          "rationale": "Used to support sporadic Creutzfeldt-Jakob disease."
+        },
+        {
+          "text": "High-volume lumbar puncture tap test",
+          "rationale": "Objective gait improvement after removing 30-50 mL of CSF via lumbar puncture predicts a favorable VP shunt response in NPH."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Normal Pressure Hydrocephalus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542247/",
+          "locator": "Tap test and VP shunt",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE12-Q2",
+      "unitId": "NE12",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "NMDA receptor antagonist in moderate-to-severe Alzheimer",
+      "stem": "Which medication is approved for moderate-to-severe Alzheimer disease and works by blocking excitotoxic calcium influx through NMDA glutamate receptors?",
+      "options": [
+        {
+          "text": "Rivastigmine",
+          "rationale": "Rivastigmine inhibits acetylcholinesterase and butyrylcholinesterase."
+        },
+        {
+          "text": "Memantine",
+          "rationale": "Memantine is an uncompetitive NMDA receptor antagonist that reduces glutamate-mediated excitotoxicity."
+        },
+        {
+          "text": "Pramipexole",
+          "rationale": "Pramipexole is a dopamine agonist used in Parkinson disease and RLS."
+        },
+        {
+          "text": "Donepezil",
+          "rationale": "Donepezil is a centrally acting acetylcholinesterase inhibitor."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Alzheimer Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499922/",
+          "locator": "Memantine mechanism",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE13-Q1",
+      "unitId": "NE13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cluster headache acute and preventive treatment",
+      "stem": "A 36-year-old man wakes nightly at 2 AM with excruciating 45-minute right periorbital pain, ipsilateral tearing, nasal congestion, and ptosis. What are the first-line acute abortive and preventive treatments?",
+      "options": [
+        {
+          "text": "100% oxygen + SC sumatriptan; verapamil",
+          "rationale": "High-flow 100% O2 and subcutaneous sumatriptan abort cluster attacks rapidly; verapamil is first-line prophylaxis."
+        },
+        {
+          "text": "Oral ibuprofen; propranolol",
+          "rationale": "Oral NSAIDs act too slowly and beta-blockers are for migraine, not cluster."
+        },
+        {
+          "text": "Oral carbamazepine; topiramate",
+          "rationale": "Carbamazepine is first-line for trigeminal neuralgia."
+        },
+        {
+          "text": "IV dexamethasone; amitriptyline",
+          "rationale": "Steroids are short-term bridge therapy, not primary abortive/long-term prophylaxis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cluster Headache",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544241/",
+          "locator": "Acute O2 and verapamil",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE13-Q2",
+      "unitId": "NE13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "First-line treatment for trigeminal neuralgia",
+      "stem": "A 57-year-old woman experiences paroxysmal 5-second electric-shock pains along her right cheek and jaw triggered by brushing her teeth or cold wind. Neurologic exam is normal. What is the first-line therapy?",
+      "options": [
+        {
+          "text": "Carbamazepine",
+          "rationale": "Carbamazepine (or oxcarbazepine) stabilizes inactivated voltage-gated Na+ channels and is first-line for trigeminal neuralgia."
+        },
+        {
+          "text": "Subcutaneous sumatriptan",
+          "rationale": "Triptans treat migraine and cluster headache, not trigeminal neuralgia."
+        },
+        {
+          "text": "Oral prednisolone",
+          "rationale": "Steroids treat temporal arteritis, not classic trigeminal neuralgia."
+        },
+        {
+          "text": "High-flow 100% oxygen",
+          "rationale": "Specific abortive for cluster headache."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Trigeminal Neuralgia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554486/",
+          "locator": "Carbamazepine",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE14-Q1",
+      "unitId": "NE14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pediatric posterior fossa tumor histology",
+      "stem": "A 6-year-old boy presents with truncal ataxia, morning vomiting, and hydrocephalus. MRI shows a midline cerebellar vermis mass with leptomeningeal 'drop metastases' along the spinal cord. Biopsy shows small round blue cells forming Homer-Wright rosettes. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Pilocytic astrocytoma",
+          "rationale": "Pilocytic astrocytoma is benign, cystic with a mural nodule, and shows Rosenthal fibers."
+        },
+        {
+          "text": "Craniopharyngioma",
+          "rationale": "Suprasellar calcified cyst causing bitemporal hemianopia, not vermis mass."
+        },
+        {
+          "text": "Ependymoma",
+          "rationale": "Ependymoma arises from the 4th ventricle floor and shows perivascular pseudorosettes."
+        },
+        {
+          "text": "Medulloblastoma",
+          "rationale": "Medulloblastoma arises in the cerebellar vermis, shows Homer-Wright rosettes, and spreads via CSF drop metastases."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Medulloblastoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431069/",
+          "locator": "Vermis and Homer-Wright rosettes",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE14-Q2",
+      "unitId": "NE14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Glioblastoma hallmark pathology",
+      "stem": "A 62-year-old man has progressive headaches and left hemiparesis. Contrast MRI reveals a ring-enhancing frontal lesion crossing the corpus callosum ('butterfly glioma'). Which histologic triad defines this tumor?",
+      "options": [
+        {
+          "text": "Spindle whorls, dural tail, psammoma bodies",
+          "rationale": "Defines meningioma."
+        },
+        {
+          "text": "S100+, Antoni A/B areas, Verocay bodies",
+          "rationale": "Defines vestibular schwannoma."
+        },
+        {
+          "text": "Fried-egg cells, chicken-wire vessels, 1p/19q loss",
+          "rationale": "Defines oligodendroglioma."
+        },
+        {
+          "text": "GFAP+, pseudopalisading necrosis, vascular proliferation",
+          "rationale": "IDH-wildtype glioblastoma (WHO grade 4) is GFAP-positive with pseudopalisading tumor cells around necrosis and microvascular proliferation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Glioblastoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470003/",
+          "locator": "Histologic hallmark",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE15-Q1",
+      "unitId": "NE15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tuberous sclerosis infantile spasms drug of choice",
+      "stem": "An 8-month-old infant with hypopigmented ash-leaf macules and a cardiac rhabdomyoma develops clusters of infantile spasms with hypsarrhythmia on EEG. What is the drug of choice for infantile spasms in this syndrome?",
+      "options": [
+        {
+          "text": "Vigabatrin",
+          "rationale": "Vigabatrin (irreversible GABA transaminase inhibitor) is the drug of choice for infantile spasms associated with tuberous sclerosis."
+        },
+        {
+          "text": "Ethosuximide",
+          "rationale": "Used for absence seizures, not infantile spasms."
+        },
+        {
+          "text": "Phenytoin",
+          "rationale": "Not effective for West syndrome / infantile spasms."
+        },
+        {
+          "text": "Carbamazepine",
+          "rationale": "Ineffective and can worsen infantile spasms."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Tuberous Sclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538492/",
+          "locator": "Vigabatrin in TSC",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "NE15-Q2",
+      "unitId": "NE15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Sturge-Weber genetics and imaging",
+      "stem": "A 5-year-old boy has a congenital port-wine stain across his right V1/V2 dermatome, focal seizures, right glaucoma, and tram-track gyriform calcifications on head CT. What is the inheritance pattern?",
+      "options": [
+        {
+          "text": "Autosomal dominant NF1 mutation",
+          "rationale": "NF1 causes cafe-au-lait spots and Lisch nodules, not port-wine stains."
+        },
+        {
+          "text": "Autosomal dominant TSC2 mutation",
+          "rationale": "TSC causes ash-leaf macules and cortical tubers."
+        },
+        {
+          "text": "Sporadic somatic GNAQ mutation",
+          "rationale": "Sturge-Weber syndrome is non-inherited, arising from a post-zygotic somatic activating mutation in GNAQ."
+        },
+        {
+          "text": "X-linked recessive inheritance",
+          "rationale": "Sturge-Weber is sporadic somatic, not X-linked."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Sturge-Weber Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459163/",
+          "locator": "Somatic GNAQ mutation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}

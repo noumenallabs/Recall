@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-medicine-negr-part04",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5G151",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pheochromocytoma Preoperative Alpha-Before-Beta Blockade",
+      "stem": "A 43-year-old woman with paroxysmal headaches, diaphoresis, palpitations, and elevated plasma free metanephrines has a 4 cm right adrenal pheochromocytoma scheduled for laparoscopic resection. What is the mandatory preoperative medication sequence?",
+      "options": [
+        {
+          "text": "Initiate alpha-adrenergic blockade 7 to 14 days before beta-blockade",
+          "rationale": "Correct. Alpha-blockade (phenoxybenzamine or doxazosin) plus salt/fluid loading must precede beta-blockade to prevent unopposed alpha-mediated hypertensive crisis."
+        },
+        {
+          "text": "Initiate intravenous propranolol first to control reflex tachycardia",
+          "rationale": "Incorrect. Giving a beta-blocker before alpha-blockade blocks beta-2 vasodilation and causes severe unopposed alpha-mediated vasoconstriction and pulmonary edema."
+        },
+        {
+          "text": "Proceed directly to resection without adrenergic blockade",
+          "rationale": "Incorrect. Unprepared pheochromocytoma surgery carries high risk of fatal intraoperative hypertensive crisis and arrhythmias."
+        },
+        {
+          "text": "Administer oral spironolactone monotherapy for 2 weeks",
+          "rationale": "Incorrect. Spironolactone treats primary aldosteronism, not catecholamine-secreting pheochromocytoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G152",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cushing Syndrome First-Line Screening Tests",
+      "stem": "A 38-year-old woman presents with central obesity, proximal muscle weakness, wide violaceous abdominal striae, and new-onset hypertension. She takes no exogenous steroids. Which trio represents the recommended first-line screening tests for endogenous hypercortisolism?",
+      "options": [
+        {
+          "text": "Random afternoon serum cortisol, plasma ACTH, and pituitary MRI",
+          "rationale": "Incorrect. Random cortisol fluctuates widely, ACTH does not diagnose Cushing syndrome, and pituitary MRI should not precede biochemical confirmation."
+        },
+        {
+          "text": "24-hour urine free cortisol, late-night salivary cortisol, or 1 mg DST",
+          "rationale": "Correct. Endocrine Society guidelines recommend at least two abnormal first-line tests: 24-hour UFC, late-night salivary cortisol, or overnight 1 mg dexamethasone suppression test."
+        },
+        {
+          "text": "High-dose 8 mg dexamethasone test and CRH stimulation test",
+          "rationale": "Incorrect. High-dose DST and CRH stimulation are used AFTER confirming ACTH-dependent Cushing syndrome to differentiate pituitary from ectopic sources."
+        },
+        {
+          "text": "Cosyntropin 250 µg stimulation test and plasma renin",
+          "rationale": "Incorrect. Cosyntropin stimulation diagnoses adrenal insufficiency, not hypercortisolism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Biochemical Investigation of Cushing's Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G153",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ectopic ACTH Syndrome vs Cushing Disease Differentiation",
+      "stem": "A 61-year-old heavy smoker presents with rapid-onset proximal weakness, severe hypokalemia (2.4 mEq/L), metabolic alkalosis, hyperpigmentation, and markedly elevated plasma ACTH (280 pg/mL). Cortisol fails to suppress after high-dose 8 mg dexamethasone. What is the most likely etiology?",
+      "options": [
+        {
+          "text": "Pituitary corticotroph microadenoma (Cushing disease)",
+          "rationale": "Incorrect. Pituitary adenomas usually suppress >50% on high-dose dexamethasone and rarely cause abrupt severe hypokalemic alkalosis."
+        },
+        {
+          "text": "Autonomous cortisol-secreting adrenal cortical adenoma",
+          "rationale": "Incorrect. Adrenal adenomas suppress plasma ACTH (<5 pg/mL) via negative feedback."
+        },
+        {
+          "text": "Ectopic ACTH secretion from small cell lung carcinoma",
+          "rationale": "Correct. Rapid severe hypercortisolism with profound hypokalemia, very high ACTH, and non-suppression on high-dose dexamethasone is classic for ectopic ACTH (most commonly SCLC or bronchial carcinoid)."
+        },
+        {
+          "text": "Primary bilateral macronodular adrenal hyperplasia",
+          "rationale": "Incorrect. PBMAH is ACTH-independent with suppressed plasma ACTH."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Dynamic Tests of Endocrine Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G154",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary vs Secondary Adrenal Insufficiency Clinical Distinction",
+      "stem": "A 36-year-old woman presents with fatigue, weight loss, orthostatic hypotension, hyponatremia (128 mEq/L), hyperkalemia (5.8 mEq/L), and darkening of palmar creases and buccal mucosa. Which hormone abnormality explains the hyperpigmentation and hyperkalemia?",
+      "options": [
+        {
+          "text": "Low ACTH with normal aldosterone secretion",
+          "rationale": "Incorrect. Secondary (pituitary) adrenal insufficiency has low ACTH (no hyperpigmentation) and preserved RAAS-driven aldosterone (no hyperkalemia)."
+        },
+        {
+          "text": "High cortisol with suppressed plasma renin activity",
+          "rationale": "Incorrect. High cortisol causes Cushing syndrome, not Addisonian crisis."
+        },
+        {
+          "text": "Low TSH with elevated prolactin levels",
+          "rationale": "Incorrect. Hypothyroidism does not cause buccal hyperpigmentation or hyperkalemia."
+        },
+        {
+          "text": "Elevated ACTH (POMC-derived MSH) with aldosterone deficiency",
+          "rationale": "Correct. Primary adrenal failure (Addison disease) elevates POMC/ACTH (causing MSH-mediated hyperpigmentation) and destroys zona glomerulosa (causing hypoaldosteronism and hyperkalemia)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Deficiency of Adrenocortical Secretions - Addison's Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G155",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Aldosteronism Screening and Subtype Localization",
+      "stem": "A 47-year-old man with resistant hypertension on three drugs and serum potassium of 3.0 mEq/L has a plasma aldosterone-to-renin ratio (ARR) of 55 with suppressed renin, confirmed by failure of aldosterone suppression on saline infusion. CT shows a 1.1 cm left adrenal nodule. What is the gold-standard test before surgery in patients >35 years?",
+      "options": [
+        {
+          "text": "Bilateral adrenal venous sampling to confirm lateralization",
+          "rationale": "Correct. Because incidental non-functioning adrenal adenomas are common after age 35, adrenal venous sampling (AVS) is the gold standard to distinguish unilateral Conn adenoma (surgery) from bilateral hyperplasia (MRA)."
+        },
+        {
+          "text": "Immediate laparoscopic left adrenalectomy without further testing",
+          "rationale": "Incorrect. Relying on CT alone in patients >35 misclassifies lateralization in up to 30–40% of cases."
+        },
+        {
+          "text": "24-hour urinary 5-HIAA and chromogranin A collection",
+          "rationale": "Incorrect. 5-HIAA screens for carcinoid syndrome, not primary aldosteronism."
+        },
+        {
+          "text": "Fine-needle biopsy of the left adrenal nodule",
+          "rationale": "Incorrect. Adrenal biopsy cannot distinguish functional adenoma from hyperplasia and risks hemorrhage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Aldosterone and the Control of Salt Balance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G156",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Congenital Adrenal Hyperplasia Enzyme Differentiation",
+      "stem": "A 16-year-old girl presents with primary amenorrhea, hypertension (166/100 mmHg), hypokalemia (3.1 mEq/L), and absence of axillary/pubic hair. Karyotype is 46,XX. Deficiency of which adrenal enzyme explains hypertension with sexual infantilism?",
+      "options": [
+        {
+          "text": "21-hydroxylase deficiency causing salt-wasting hypotension",
+          "rationale": "Incorrect. 21-hydroxylase deficiency causes virilization and salt-wasting hypotension, not hypertension and sexual infantilism."
+        },
+        {
+          "text": "17-alpha-hydroxylase deficiency blocking cortisol and sex steroids",
+          "rationale": "Correct. 17α-hydroxylase deficiency blocks cortisol and sex steroid synthesis (causing sexual infantilism) while shunting precursors to 11-deoxycorticosterone (causing hypertension and hypokalemia)."
+        },
+        {
+          "text": "11-beta-hydroxylase deficiency causing hypertension with virilization",
+          "rationale": "Incorrect. 11β-hydroxylase deficiency causes hypertension with EXCESS androgens (virilization), not lack of pubic hair."
+        },
+        {
+          "text": "3-beta-hydroxysteroid dehydrogenase deficiency",
+          "rationale": "Incorrect. 3β-HSD deficiency causes salt-wasting hypotension rather than mineralocorticoid hypertension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Congenital Adrenal Hyperplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G157",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prolactinoma First-Line Treatment Even for Macroadenomas",
+      "stem": "A 30-year-old woman presents with secondary amenorrhea, galactorrhea, bitemporal hemianopia, and serum prolactin of 480 ng/mL. Pituitary MRI reveals a 1.6 cm macroadenoma compressing the optic chiasm. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Urgent transsphenoidal surgical resection",
+          "rationale": "Incorrect. Unlike other pituitary macroadenomas causing visual loss, prolactinomas shrink rapidly and reliably with dopamine agonists."
+        },
+        {
+          "text": "Stereotactic gamma-knife radiosurgery",
+          "rationale": "Incorrect. Radiation is reserved only for rare aggressive, drug- and surgery-refractory tumors."
+        },
+        {
+          "text": "Oral cabergoline dopamine D2 receptor agonist",
+          "rationale": "Correct. Cabergoline (preferred over bromocriptine due to higher efficacy and tolerability) normalizes prolactin and shrinks even macroprolactinomas with visual field compromise."
+        },
+        {
+          "text": "Monthly intramuscular octreotide LAR injections",
+          "rationale": "Incorrect. Somatostatin analogs treat acromegaly and TSHomas, not prolactinomas."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Pituitary Adenomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G158",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acromegaly Best Initial Screening and Confirmatory Tests",
+      "stem": "A 49-year-old man reports increasing ring and shoe size, coarsening facial features, prognathism, carpal tunnel syndrome, and obstructive sleep apnea. What is the best initial screening test, followed by the definitive confirmatory test?",
+      "options": [
+        {
+          "text": "Random serum growth hormone followed by pituitary MRI",
+          "rationale": "Incorrect. Random GH is unreliable due to pulsatile secretion; MRI should not precede biochemical confirmation."
+        },
+        {
+          "text": "24-hour urinary free cortisol followed by insulin tolerance test",
+          "rationale": "Incorrect. UFC screens for Cushing syndrome, and ITT evaluates GH deficiency rather than excess."
+        },
+        {
+          "text": "Serum prolactin followed by TRH stimulation test",
+          "rationale": "Incorrect. Prolactin may be mildly co-secreted, but it neither screens for nor confirms acromegaly."
+        },
+        {
+          "text": "Serum IGF-1 level followed by oral glucose tolerance GH suppression",
+          "rationale": "Correct. Serum IGF-1 is the best initial screening test (stable, integrated GH reflection); failure of GH to suppress (<0.4–1 ng/mL) during a 75 g OGTT confirms acromegaly."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Acromegaly",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G159",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Central vs Nephrogenic Diabetes Insipidus Water Deprivation Test",
+      "stem": "A 34-year-old man with polyuria (7 L/day) and polydipsia undergoes a water deprivation test. After dehydration, serum osmolality rises to 305 mOsm/kg while urine osmolality stays at 140 mOsm/kg. One hour after IV desmopressin (DDAVP), urine osmolality rises to 480 mOsm/kg (>100% increase). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Complete central (arginine vasopressin deficiency) diabetes insipidus",
+          "rationale": "Correct. Failure to concentrate urine during water deprivation followed by a >50% increase in urine osmolality after desmopressin confirms central DI."
+        },
+        {
+          "text": "Complete nephrogenic (arginine vasopressin resistance) diabetes insipidus",
+          "rationale": "Incorrect. In complete nephrogenic DI, urine osmolality fails to rise (<10%) after desmopressin."
+        },
+        {
+          "text": "Primary psychogenic polydipsia with intact ADH",
+          "rationale": "Incorrect. Primary polydipsia concentrates urine normally (>600 mOsm/kg) during water deprivation without needing DDAVP."
+        },
+        {
+          "text": "Syndrome of inappropriate antidiuretic hormone secretion",
+          "rationale": "Incorrect. SIADH causes hyponatremia and inappropriately concentrated urine, not polyuria with dilute urine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Posterior Pituitary and Vasopressin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G160",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lithium-Induced Nephrogenic Diabetes Insipidus Therapy",
+      "stem": "A 45-year-old man on long-term lithium for bipolar disorder develops polyuria (6 L/day) and dilute urine unresponsive to desmopressin. Which diuretic specifically blocks lithium entry into principal cells of the collecting duct via ENaC?",
+      "options": [
+        {
+          "text": "Oral furosemide loop diuretic daily",
+          "rationale": "Incorrect. Loop diuretics abolish the medullary concentration gradient and worsen polyuria."
+        },
+        {
+          "text": "Oral amiloride potassium-sparing diuretic",
+          "rationale": "Correct. Amiloride blocks epithelial sodium channels (ENaC) on collecting duct principal cells, preventing lithium uptake and ameliorating lithium-induced nephrogenic DI."
+        },
+        {
+          "text": "Oral tolvaptan V2-receptor antagonist",
+          "rationale": "Incorrect. Tolvaptan blocks V2 receptors and treats SIADH, which would severely worsen nephrogenic DI."
+        },
+        {
+          "text": "Oral demeclocycline tetracycline antibiotic",
+          "rationale": "Incorrect. Demeclocycline itself causes nephrogenic DI and is used for refractory SIADH."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Posterior Pituitary and Vasopressin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G161",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pituitary Apoplexy Emergency Presentation and Immediate Step",
+      "stem": "A 55-year-old man with a known non-functioning pituitary macroadenoma develops sudden thunderclap headache, vomiting, bilateral visual loss, ophthalmoplegia, and hypotension (84/52 mmHg). MRI shows hemorrhage inside the sella turcica. What is the most urgent immediate medical therapy?",
+      "options": [
+        {
+          "text": "Oral bromocriptine 5 mg via nasogastric tube",
+          "rationale": "Incorrect. Dopamine agonists do not treat life-threatening acute adrenal crisis in pituitary apoplexy."
+        },
+        {
+          "text": "Intravenous mannitol 1 g/kg bolus alone",
+          "rationale": "Incorrect. Mannitol does not address acute ACTH deficiency and circulatory shock."
+        },
+        {
+          "text": "Immediate IV stress-dose hydrocortisone 100 mg and fluids",
+          "rationale": "Correct. Acute secondary adrenal insufficiency is the primary cause of mortality in pituitary apoplexy; immediate IV hydrocortisone and hemodynamic resuscitation precede urgent neurosurgical decompression."
+        },
+        {
+          "text": "Intravenous desmopressin 4 µg immediately",
+          "rationale": "Incorrect. Desmopressin is only given if central diabetes insipidus develops, not as initial shock resuscitation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Pituitary Apoplexy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G162",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sheehan Syndrome Classic Early Presentation",
+      "stem": "A 29-year-old woman who suffered massive postpartum hemorrhage requiring 6 units of packed red blood cells 4 months ago reports complete inability to breastfeed since delivery, persistent amenorrhea, fatigue, and cold intolerance. What is the underlying mechanism?",
+      "options": [
+        {
+          "text": "Autoimmune lymphocytic hypophysitis of anterior pituitary",
+          "rationale": "Incorrect. Lymphocytic hypophysitis typically presents during late pregnancy or postpartum with mass effect/headache without severe PPH."
+        },
+        {
+          "text": "Bilateral adrenal hemorrhage (Waterhouse-Friderichsen syndrome)",
+          "rationale": "Incorrect. Waterhouse-Friderichsen syndrome is acute adrenal hemorrhage during meningococcemia, not postpartum agalactia."
+        },
+        {
+          "text": "Asherman syndrome from intrauterine synechiae",
+          "rationale": "Incorrect. Asherman syndrome causes amenorrhea after curettage but does not cause agalactia or central hypothyroidism."
+        },
+        {
+          "text": "Ischemic necrosis of hypertrophied anterior pituitary gland",
+          "rationale": "Correct. Pregnancy-induced lactotroph hyperplasia makes the anterior pituitary vulnerable to ischemic infarction during severe postpartum hemorrhage (Sheehan syndrome), presenting earliest with agalactia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypopituitarism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G163",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Hyperparathyroidism Surgical Indications in Asymptomatic Patients",
+      "stem": "An asymptomatic 58-year-old woman has primary hyperparathyroidism with serum calcium 11.4 mg/dL (normal 8.5–10.2), elevated PTH 118 pg/mL, eGFR 78 mL/min/1.73 m², and lumbar spine T-score -1.8. Which finding meets established consensus criteria for parathyroidectomy?",
+      "options": [
+        {
+          "text": "Serum calcium more than 1.0 mg/dL above upper limit of normal",
+          "rationale": "Correct. Parathyroidectomy criteria include serum calcium >1 mg/dL above ULN, age <50, T-score ≤-2.5 or vertebral fracture, eGFR <60, or nephrolithiasis/hypercalciuria (>250–300 mg/day)."
+        },
+        {
+          "text": "Age over 50 years with mild osteopenia",
+          "rationale": "Incorrect. Age <50 (not >50) and osteoporosis (T-score ≤-2.5, not osteopenia) are surgical indications."
+        },
+        {
+          "text": "Preserved eGFR of 78 mL/min/1.73 m²",
+          "rationale": "Incorrect. Renal indication for surgery is eGFR <60 mL/min/1.73 m²."
+        },
+        {
+          "text": "Serum PTH level above 100 pg/mL alone",
+          "rationale": "Incorrect. Absolute PTH level alone is not a surgical threshold in asymptomatic primary hyperparathyroidism."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypercalcemia and Primary Hyperparathyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G164",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Familial Hypocalciuric Hypercalcemia (FHH) vs Primary Hyperparathyroidism",
+      "stem": "An asymptomatic 32-year-old man has mild hypercalcemia (10.7 mg/dL), mildly elevated PTH (72 pg/mL), elevated serum magnesium, and a 24-hour urine calcium-to-creatinine clearance ratio of 0.004. His father has identical lifelong labs. What is the appropriate management?",
+      "options": [
+        {
+          "text": "Urgent four-gland subtotal parathyroidectomy",
+          "rationale": "Incorrect. Parathyroidectomy fails to cure FHH and is contraindicated."
+        },
+        {
+          "text": "Reassurance and observation without surgical intervention",
+          "rationale": "Correct. Inactivating CaSR mutation causes FHH (urinary Ca/Cr clearance ratio <0.01); it is benign and requires no surgery or pharmacotherapy."
+        },
+        {
+          "text": "Intravenous zoledronic acid every 6 months",
+          "rationale": "Incorrect. Bisphosphonates are unnecessary for benign asymptomatic FHH."
+        },
+        {
+          "text": "High-dose oral prednisone for 8 weeks",
+          "rationale": "Incorrect. Corticosteroids treat granulomatous calcitriol-mediated hypercalcemia, not FHH."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Mutations of the Ca or PTH Receptors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G165",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypercalcemia of Malignancy Acute Management",
+      "stem": "A 64-year-old man with squamous cell lung carcinoma presents lethargic and dehydrated with corrected serum calcium 15.2 mg/dL, suppressed PTH (<5 pg/mL), and elevated PTHrP. What is the optimal initial acute management?",
+      "options": [
+        {
+          "text": "Immediate IV furosemide 80 mg before fluid resuscitation",
+          "rationale": "Incorrect. Loop diuretics should NOT be given prior to volume repletion because patients are severely volume-depleted; they worsen AKI and hypercalcemia."
+        },
+        {
+          "text": "Oral cinacalcet 30 mg twice daily alone",
+          "rationale": "Incorrect. Cinacalcet lowers PTH in parathyroid carcinoma or secondary hyperparathyroidism, not PTHrP-mediated malignancy."
+        },
+        {
+          "text": "Aggressive IV 0.9% saline, subcutaneous calcitonin, and IV zoledronic acid",
+          "rationale": "Correct. IV isotonic saline restores GFR/calciuresis, calcitonin lowers calcium rapidly (within 4–6 hours) before tachyphylaxis, and IV zoledronic acid provides durable osteoclast inhibition."
+        },
+        {
+          "text": "Oral hydrochlorothiazide 25 mg daily with fluids",
+          "rationale": "Incorrect. Thiazide diuretics increase renal calcium reabsorption and worsen hypercalcemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Treatment of Hypercalcemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G166",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Pseudohypoparathyroidism Type 1A (Albright Hereditary Osteodystrophy)",
+      "stem": "A 15-year-old boy has short stature, round facies, shortened fourth and fifth metacarpals (knuckle-knuckle-dimple-dimple sign), subcutaneous ossifications, serum calcium 7.4 mg/dL, phosphate 6.1 mg/dL, and markedly elevated PTH (240 pg/mL). What is the molecular defect?",
+      "options": [
+        {
+          "text": "Autoimmune destruction of parathyroid chief cells",
+          "rationale": "Incorrect. Autoimmune hypoparathyroidism causes LOW PTH, not elevated PTH."
+        },
+        {
+          "text": "22q11.2 deletion causing parathyroid aplasia",
+          "rationale": "Incorrect. DiGeorge syndrome causes primary hypoparathyroidism with low PTH."
+        },
+        {
+          "text": "Activating mutation of calcium-sensing receptor",
+          "rationale": "Incorrect. Activating CaSR mutations cause autosomal dominant hypocalcemia with inappropriately low PTH."
+        },
+        {
+          "text": "Maternally inherited GNAS mutation causing renal PTH resistance",
+          "rationale": "Correct. Maternal Gs-alpha (GNAS) imprinting mutation causes end-organ PTH resistance (low Ca, high PO4, high PTH) plus Albright hereditary osteodystrophy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Pseudohypoparathyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G167",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hypomagnesemia-Induced Refractory Hypocalcemia",
+      "stem": "A 54-year-old man with chronic alcohol use disorder and severe diarrhea has serum calcium 6.8 mg/dL, albumin 4.0 g/dL, positive Trousseau sign, and low-normal PTH. Hypocalcemia fails to improve despite multiple IV calcium gluconate infusions. Which electrolyte must be checked and repleted?",
+      "options": [
+        {
+          "text": "Serum magnesium because severe deficiency impairs PTH secretion and action",
+          "rationale": "Correct. Severe hypomagnesemia (<1.0 mg/dL) inhibits both parathyroid hormone secretion and peripheral tissue responsiveness to PTH; hypocalcemia will not resolve until Mg2+ is repleted."
+        },
+        {
+          "text": "Serum sodium because hyponatremia blocks calcium channels",
+          "rationale": "Incorrect. Hyponatremia does not cause PTH-resistant hypocalcemia."
+        },
+        {
+          "text": "Serum chloride because hypochloremia prevents bone resorption",
+          "rationale": "Incorrect. Chloride does not regulate PTH release or action."
+        },
+        {
+          "text": "Serum uric acid because hyperuricemia chelates calcium",
+          "rationale": "Incorrect. Uric acid does not chelate serum calcium or cause refractory hypocalcemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypocalcemia and its Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G168",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Paget Disease of Bone Biochemical Signature and Therapy",
+      "stem": "A 71-year-old man has progressive bilateral hearing loss, increasing hat size, bowing of the right tibia, and localized bone pain. Labs show markedly elevated isolated alkaline phosphatase (680 U/L) with completely normal serum calcium, phosphate, and GGT. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Daily subcutaneous teriparatide recombinant PTH",
+          "rationale": "Incorrect. Teriparatide is strictly contraindicated in Paget disease due to elevated osteosarcoma risk."
+        },
+        {
+          "text": "Single intravenous infusion of zoledronic acid",
+          "rationale": "Correct. A single 5 mg IV infusion of zoledronic acid is the most potent first-line therapy for active Paget disease, inducing long-term biochemical remission by inhibiting osteoclasts."
+        },
+        {
+          "text": "High-dose oral ergocalciferol monotherapy",
+          "rationale": "Incorrect. Vitamin D alone treats osteomalacia, not localized osteoclast overactivity in Paget disease."
+        },
+        {
+          "text": "Total parathyroidectomy with autotransplantation",
+          "rationale": "Incorrect. Parathyroid function is normal in Paget disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hormones and the Skeleton",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G169",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteomalacia Classic Radiologic and Biochemical Findings",
+      "stem": "A 46-year-old housebound woman with celiac disease presents with diffuse bone pain, waddling proximal gait, low serum calcium, low serum phosphate, elevated alkaline phosphatase, elevated PTH, and 25(OH) vitamin D of 6 ng/mL. Pelvic X-ray shows bilateral symmetric radiolucent bands perpendicular to the femoral neck cortex. What are these lines called?",
+      "options": [
+        {
+          "text": "Codman triangles of periosteal elevation",
+          "rationale": "Incorrect. Codman triangles are classic for osteosarcoma, not osteomalacia."
+        },
+        {
+          "text": "Bamboo spine syndesmophytes of axial skeleton",
+          "rationale": "Incorrect. Bamboo spine occurs in ankylosing spondylitis."
+        },
+        {
+          "text": "Looser zones (Milkman pseudofractures) of unmineralized osteoid",
+          "rationale": "Correct. Looser zones (insufficiency pseudofractures) are pathognomonic radiographic features of adult osteomalacia."
+        },
+        {
+          "text": "Rugger-jersey horizontal sclerotic endplate bands",
+          "rationale": "Incorrect. Rugger-jersey spine characterizes secondary hyperparathyroidism in renal osteodystrophy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Vitamin D Deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G170",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteoporosis Very-High-Risk Anabolic Therapy Selection",
+      "stem": "A 72-year-old postmenopausal woman with lumbar spine T-score -3.4 sustains two low-trauma vertebral compression fractures while on oral alendronate. Which anabolic agent increases bone formation and reduces vertebral fractures most effectively before transitioning back to an antiresorptive?",
+      "options": [
+        {
+          "text": "Oral raloxifene selective estrogen receptor modulator",
+          "rationale": "Incorrect. Raloxifene is a weak antiresorptive without hip fracture efficacy and is inadequate for severe fracturing osteoporosis."
+        },
+        {
+          "text": "Intranasal salmon calcitonin daily spray",
+          "rationale": "Incorrect. Calcitonin has weak antifracture efficacy and is no longer a preferred osteoporosis agent."
+        },
+        {
+          "text": "Oral calcium carbonate and vitamin D alone",
+          "rationale": "Incorrect. Supplements alone are supportive and grossly insufficient for severe osteoporosis."
+        },
+        {
+          "text": "Romosozumab (anti-sclerostin) or teriparatide/abaloparatide",
+          "rationale": "Correct. Very-high-risk patients (T-score ≤-3.0 or multiple/recent fractures) benefit most from initial osteoanabolic therapy (romosozumab, teriparatide, or abaloparatide) followed by an antiresorptive."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hormones and the Skeleton",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G171",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "MEN Type 1 Classic Tumor Triad and Gene",
+      "stem": "A 37-year-old man presents with recurrent nephrolithiasis from multigland primary hyperparathyroidism, refractory peptic ulcers from a pancreatic gastrinoma, and a pituitary prolactinoma. Mutation in which gene causes this syndrome?",
+      "options": [
+        {
+          "text": "MEN1 tumor suppressor gene encoding menin on chromosome 11q13",
+          "rationale": "Correct. MEN 1 (3 Ps: Parathyroid, Pituitary, Pancreatic neuroendocrine tumors) is caused by an autosomal dominant inactivating mutation in the MEN1 (menin) gene."
+        },
+        {
+          "text": "RET proto-oncogene receptor tyrosine kinase on chromosome 10q11",
+          "rationale": "Incorrect. Activating RET mutations cause MEN 2A and MEN 2B (MTC, pheochromocytoma, parathyroid or marfanoid habitus/neuromas)."
+        },
+        {
+          "text": "VHL tumor suppressor gene on chromosome 3p25",
+          "rationale": "Incorrect. VHL mutations cause hemangioblastomas, clear cell RCC, and pheochromocytoma."
+        },
+        {
+          "text": "SDHB mitochondrial complex II gene on chromosome 1p36",
+          "rationale": "Incorrect. SDHB mutations cause hereditary paraganglioma-pheochromocytoma syndrome with high metastatic risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hyperparathyroidism and Multiple Endocrine Neoplasia (MEN)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G172",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MEN 2B Distinctive Clinical Phenotype",
+      "stem": "A 17-year-old boy with a tall marfanoid habitus, mucosal neuromas on the anterior tongue and lips, and intestinal ganglioneuromatosis is found to have an elevated serum calcitonin and bilateral adrenal masses. Which disorder does he have?",
+      "options": [
+        {
+          "text": "MEN 2A with parathyroid hyperplasia",
+          "rationale": "Incorrect. MEN 2A includes MTC, pheochromocytoma, and primary hyperparathyroidism, without mucosal neuromas or marfanoid habitus."
+        },
+        {
+          "text": "MEN 2B caused by RET M918T mutation",
+          "rationale": "Correct. MEN 2B features aggressive early medullary thyroid carcinoma, pheochromocytoma, mucosal neuromas, and marfanoid habitus, classically from the RET M918T mutation."
+        },
+        {
+          "text": "Marfan syndrome caused by FBN1 mutation",
+          "rationale": "Incorrect. Marfan syndrome causes lens dislocation and aortic root dilation, not mucosal neuromas or medullary thyroid carcinoma."
+        },
+        {
+          "text": "Carney complex caused by PRKAR1A mutation",
+          "rationale": "Incorrect. Carney complex features spotty skin pigmentation, cardiac myxomas, and pigmented nodular adrenocortical disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Etiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G173",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SIADH Diagnostic Criteria and First-Line Management",
+      "stem": "A 65-year-old man with small cell lung cancer has asymptomatic euvolemic hyponatremia (serum Na+ 122 mEq/L), serum osmolality 255 mOsm/kg, urine osmolality 480 mOsm/kg, urine sodium 64 mEq/L, and normal thyroid and adrenal function. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Rapid 0.9% normal saline infusion at 150 mL/hour",
+          "rationale": "Incorrect. Normal saline (308 mOsm/L) can paradoxically worsen hyponatremia in SIADH when urine osmolality exceeds 308 mOsm/kg (desalination phenomenon)."
+        },
+        {
+          "text": "Immediate 3% hypertonic saline 300 mL rapid bolus",
+          "rationale": "Incorrect. 3% hypertonic saline is reserved for severe neurological symptoms (seizures, coma), not asymptomatic chronic SIADH."
+        },
+        {
+          "text": "Fluid restriction (<800 to 1000 mL/day) and treating malignancy",
+          "rationale": "Correct. Fluid restriction (plus oral salt tablets or urea if needed) alongside treating the underlying SCLC is first-line for asymptomatic/mild SIADH."
+        },
+        {
+          "text": "Oral fludrocortisone 0.2 mg twice daily",
+          "rationale": "Incorrect. Fludrocortisone treats mineralocorticoid deficiency or cerebral salt wasting, not SIADH."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Posterior Pituitary and Vasopressin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G174",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Adrenal Incidentaloma Mandatory Hormonal Evaluation",
+      "stem": "An asymptomatic 59-year-old normotensive woman has a 2.8 cm homogeneous right adrenal mass (unenhanced CT attenuation 4 Hounsfield units) found incidentally on abdominal CT. Which hormonal workup is mandatory for all adrenal incidentalomas?",
+      "options": [
+        {
+          "text": "Plasma aldosterone-to-renin ratio alone",
+          "rationale": "Incorrect. ARR is indicated primarily if hypertension or hypokalemia is present; autonomous cortisol and pheochromocytoma screening are broader priorities."
+        },
+        {
+          "text": "24-hour urine 5-HIAA and serum gastrin",
+          "rationale": "Incorrect. These evaluate neuroendocrine GI tumors, not adrenal cortical or medullary incidentalomas."
+        },
+        {
+          "text": "Serum DHEA-S and 17-hydroxyprogesterone only",
+          "rationale": "Incorrect. Androgen screening is reserved for suspected adrenocortical carcinoma or virilization."
+        },
+        {
+          "text": "Overnight 1 mg dexamethasone suppression test",
+          "rationale": "Correct. Every adrenal incidentaloma requires an overnight 1 mg DST to rule out mild autonomous cortisol secretion; plasma/urine metanephrines are required unless unenhanced attenuation is definitively <10 HU (lipid-rich benign adenoma), and ARR if hypertensive/hypokalemic."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G175",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nelson Syndrome After Bilateral Adrenalectomy",
+      "stem": "A 41-year-old woman who underwent bilateral adrenalectomy 2 years ago for refractory Cushing disease develops intense diffuse skin hyperpigmentation, bitemporal visual field loss, and plasma ACTH of 1,400 pg/mL. What is this complication called?",
+      "options": [
+        {
+          "text": "Nelson syndrome from unrestrained pituitary corticotroph expansion",
+          "rationale": "Correct. Loss of cortisol negative feedback after bilateral adrenalectomy allows the residual pituitary corticotroph adenoma to enlarge rapidly and secrete massive ACTH (Nelson syndrome)."
+        },
+        {
+          "text": "Sheehan syndrome from pituitary infarction",
+          "rationale": "Incorrect. Sheehan syndrome is postpartum ischemic pituitary necrosis causing panhypopituitarism."
+        },
+        {
+          "text": "McCune-Albright syndrome from GNAS mosaicism",
+          "rationale": "Incorrect. McCune-Albright causes café-au-lait macules, polyostotic fibrous dysplasia, and precocious puberty."
+        },
+        {
+          "text": "Schmidt syndrome of autoimmune polyglandular failure",
+          "rationale": "Incorrect. Schmidt syndrome (APS-2) combines Addison disease with autoimmune thyroid disease and/or T1DM."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Nelson's Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G176",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Autoimmune Polyglandular Syndrome Type 1 (APS-1) Triad",
+      "stem": "A 10-year-old child presents with chronic mucocutaneous candidiasis, hypoparathyroidism with tetany, and primary adrenal insufficiency. Mutation in which gene causes this autosomal recessive syndrome?",
+      "options": [
+        {
+          "text": "FOXP3 transcription factor on X chromosome",
+          "rationale": "Incorrect. FOXP3 mutations cause IPEX syndrome (immune dysregulation, polyendocrinopathy, enteropathy, X-linked)."
+        },
+        {
+          "text": "AIRE autoimmune regulator gene on chromosome 21",
+          "rationale": "Correct. APS-1 (APECED) is caused by AIRE mutations impairing thymic negative selection, classically causing the triad of chronic mucocutaneous candidiasis, hypoparathyroidism, and Addison disease."
+        },
+        {
+          "text": "HLA-DR3/DR4 polygenic susceptibility locus",
+          "rationale": "Incorrect. HLA-DR3/DR4 is associated with APS-2 (Addison, autoimmune thyroiditis, T1DM), not APS-1."
+        },
+        {
+          "text": "CYP21A2 steroidogenesis gene on chromosome 6",
+          "rationale": "Incorrect. CYP21A2 mutations cause 21-hydroxylase congenital adrenal hyperplasia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Deficiency of Adrenocortical Secretions - Addison's Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G177",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kallmann Syndrome Pathophysiology",
+      "stem": "A 20-year-old man presents with absent puberty, small testes, eunuchoid body proportions, low testosterone, low LH/FSH, and complete anosmia. MRI brain shows absent olfactory bulbs. What is the embryologic defect?",
+      "options": [
+        {
+          "text": "Failure of Rathke pouch migration into sella turcica",
+          "rationale": "Incorrect. Rathke pouch anomalies cause craniopharyngioma or empty sella, not isolated anosmia with GnRH deficiency."
+        },
+        {
+          "text": "47,XXY sex chromosome nondisjunction in meiosis",
+          "rationale": "Incorrect. Klinefelter syndrome causes hypergonadotropic (HIGH LH/FSH) hypogonadism with normal olfaction."
+        },
+        {
+          "text": "Failure of GnRH neurons to migrate from olfactory placode",
+          "rationale": "Correct. Kallmann syndrome (e.g., KAL1/ANOS1 mutation) prevents embryonic migration of GnRH and olfactory neurons from the olfactory placode to the hypothalamus."
+        },
+        {
+          "text": "Complete androgen insensitivity of target receptors",
+          "rationale": "Incorrect. Complete androgen insensitivity occurs in 46,XY phenotypic females with elevated testosterone and LH."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypogonadotropic Hypogonadism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G178",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Denosumab Discontinuation Rebound Vertebral Fractures",
+      "stem": "A 69-year-old woman who has received subcutaneous denosumab every 6 months for 4 years wishes to discontinue therapy. Why must she transition immediately to a bisphosphonate rather than simply stopping denosumab?",
+      "options": [
+        {
+          "text": "Denosumab causes permanent osteoblast necrosis upon withdrawal",
+          "rationale": "Incorrect. Denosumab is reversible; it does not destroy osteoblasts."
+        },
+        {
+          "text": "Stopping denosumab precipitates acute severe hypercalcemia in all adults",
+          "rationale": "Incorrect. Rebound hypercalcemia is rare in adults (seen mainly in children); the primary danger is rapid bone loss and multiple vertebral fractures."
+        },
+        {
+          "text": "Stopping denosumab triggers acute hypoparathyroidism",
+          "rationale": "Incorrect. Denosumab can cause hypocalcemia on initiation, not hypoparathyroidism on withdrawal."
+        },
+        {
+          "text": "Stopping denosumab triggers rebound osteoclastogenesis and multiple vertebral fractures",
+          "rationale": "Correct. Because denosumab does not bind bone matrix, stopping it causes a surge in RANKL-driven bone resorption and rapid loss of BMD with multiple rebound vertebral fractures; transition to zoledronic acid or alendronate is mandatory."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hormones and the Skeleton",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G179",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Granulomatous Hypercalcemia Mechanism and Treatment",
+      "stem": "A 44-year-old man with pulmonary sarcoidosis develops serum calcium 12.6 mg/dL, suppressed PTH, low PTHrP, normal 25(OH) vitamin D, and markedly elevated 1,25(OH)2 vitamin D (calcitriol). What is the mechanism and first-line drug therapy?",
+      "options": [
+        {
+          "text": "Macrophage 1-alpha-hydroxylase activity treated with oral prednisone",
+          "rationale": "Correct. Activated macrophages in sarcoid/TB granulomas and some lymphomas express unregulated 1α-hydroxylase, converting 25(OH)D to calcitriol; corticosteroids inhibit this enzyme and rapidly normalize calcium."
+        },
+        {
+          "text": "Parathyroid chief cell hyperplasia treated with cinacalcet",
+          "rationale": "Incorrect. PTH is appropriately suppressed in granulomatous hypercalcemia."
+        },
+        {
+          "text": "Osteolytic bone metastases treated with denosumab alone",
+          "rationale": "Incorrect. Sarcoid hypercalcemia is driven by calcitriol-mediated gut calcium absorption, not lytic metastases."
+        },
+        {
+          "text": "Excessive dietary calcium intake treated with thiazides",
+          "rationale": "Incorrect. Thiazides worsen hypercalcemia by decreasing renal calcium excretion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypercalcemia and Vitamin D Excess",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G180",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hungry Bone Syndrome After Parathyroidectomy",
+      "stem": "A 55-year-old woman with severe primary hyperparathyroidism and osteitis fibrosa cystica undergoes successful parathyroidectomy. On postoperative day 2, she develops perioral numbness, carpopedal spasm, calcium 6.6 mg/dL, phosphate 1.8 mg/dL, and magnesium 1.2 mg/dL. How is this distinguished from surgical hypoparathyroidism?",
+      "options": [
+        {
+          "text": "Hyperphosphatemia distinguishes hungry bone syndrome from hypoparathyroidism",
+          "rationale": "Incorrect. Surgical hypoparathyroidism causes HYPERphosphatemia, whereas hungry bone syndrome causes HYPOphosphatemia."
+        },
+        {
+          "text": "Hypophosphatemia and hypomagnesemia indicate avid bone mineral uptake",
+          "rationale": "Correct. Abrupt withdrawal of high PTH halts bone resorption while osteoblastic bone formation continues avidly, driving calcium, phosphate, and magnesium into bone (hungry bone syndrome)."
+        },
+        {
+          "text": "Elevated serum creatinine distinguishes hungry bone syndrome",
+          "rationale": "Incorrect. Serum creatinine does not differentiate hungry bone syndrome from surgical hypoparathyroidism."
+        },
+        {
+          "text": "Normal serum alkaline phosphatase confirms hungry bone syndrome",
+          "rationale": "Incorrect. High preoperative alkaline phosphatase is actually a major risk factor for hungry bone syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypocalcemia and its Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G181",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acromegaly Medical Therapy When Surgery Fails",
+      "stem": "A 52-year-old man with acromegaly has persistent elevated IGF-1 after transsphenoidal resection of a cavernous-sinus-invading somatotroph macroadenoma. Which class of medication is first-line medical therapy for persistent acromegaly?",
+      "options": [
+        {
+          "text": "Oral methimazole antithyroid therapy",
+          "rationale": "Incorrect. Methimazole treats hyperthyroidism, not GH excess."
+        },
+        {
+          "text": "Oral ketoconazole steroidogenesis inhibitor",
+          "rationale": "Incorrect. Ketoconazole lowers cortisol in Cushing syndrome, not GH in acromegaly."
+        },
+        {
+          "text": "First-generation somatostatin receptor ligands",
+          "rationale": "Correct. Long-acting somatostatin analogs (octreotide LAR or lanreotide) suppress GH secretion and shrink tumor residual; pegvisomant (GH receptor antagonist) is used if refractory."
+        },
+        {
+          "text": "Oral spironolactone mineralocorticoid antagonist",
+          "rationale": "Incorrect. Spironolactone has no effect on GH or IGF-1 secretion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Acromegaly",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G182",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Stalk Effect (Pseudoprolactinoma) Hyperprolactinemia",
+      "stem": "A 48-year-old man has a 2.5 cm pituitary macroadenoma causing bitemporal hemianopia and serum prolactin of 68 ng/mL (normal <20 ng/mL). Even after 1:100 dilution to exclude the hook effect, prolactin remains 68 ng/mL. What explains this modest prolactin elevation?",
+      "options": [
+        {
+          "text": "Large prolactin-secreting macroadenoma responsive to cabergoline",
+          "rationale": "Incorrect. A true 2.5 cm macroprolactinoma typically produces prolactin levels >250–500 ng/mL."
+        },
+        {
+          "text": "Autonomous ectopic prolactin production from lung cancer",
+          "rationale": "Incorrect. Ectopic prolactin is exceedingly rare and would not explain a 2.5 cm sellar mass."
+        },
+        {
+          "text": "Macroprolactinemia from IgG-bound monomeric prolactin",
+          "rationale": "Incorrect. Macroprolactinemia is an assay artifact in asymptomatic individuals without a compressing pituitary macroadenoma."
+        },
+        {
+          "text": "Pituitary stalk compression blocking hypothalamic dopamine inhibition",
+          "rationale": "Correct. A non-functioning macroadenoma compressing the pituitary stalk prevents tonic hypothalamic dopamine delivery to lactotrophs, causing mild hyperprolactinemia (usually <150 ng/mL)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Pituitary Adenomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G183",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Cushing Disease Inferior Petrosal Sinus Sampling (IPSS)",
+      "stem": "A 35-year-old woman has confirmed ACTH-dependent Cushing syndrome, but pituitary MRI with contrast is completely normal. What is the gold-standard test to distinguish a small pituitary microadenoma from an occult ectopic ACTH source?",
+      "options": [
+        {
+          "text": "Bilateral inferior petrosal sinus sampling with CRH/DDAVP stimulation",
+          "rationale": "Correct. A central-to-peripheral ACTH gradient ≥2 at baseline or ≥3 after CRH/desmopressin on BIPSS confirms pituitary Cushing disease with >95% accuracy."
+        },
+        {
+          "text": "Adrenal venous sampling for cortisol-to-aldosterone ratio",
+          "rationale": "Incorrect. Adrenal venous sampling lateralizes primary aldosteronism, not ACTH-dependent Cushing syndrome."
+        },
+        {
+          "text": "Repeat overnight 1 mg dexamethasone suppression test",
+          "rationale": "Incorrect. Low-dose DST only confirms hypercortisolism; it does not localize pituitary vs ectopic ACTH."
+        },
+        {
+          "text": "Serum chromogranin A and 24-hour urine metanephrines",
+          "rationale": "Incorrect. These evaluate carcinoid and pheochromocytoma rather than localizing pituitary vs ectopic ACTH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Dynamic Tests of Endocrine Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G184",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Adrenal Crisis Immediate Empiric Resuscitation",
+      "stem": "A 42-year-old woman with known Addison disease presents with vomiting, fever, confusion, blood pressure 72/44 mmHg, glucose 52 mg/dL, sodium 125 mEq/L, and potassium 6.1 mEq/L. What is the immediate life-saving regimen?",
+      "options": [
+        {
+          "text": "Await morning ACTH stimulation test before giving steroids",
+          "rationale": "Incorrect. Never delay hydrocortisone for diagnostic testing in suspected adrenal crisis; draw baseline bloods and treat immediately."
+        },
+        {
+          "text": "Immediate IV hydrocortisone 100 mg bolus, IV 0.9% saline, and dextrose",
+          "rationale": "Correct. Acute adrenal crisis requires immediate IV hydrocortisone (100 mg IV bolus, then 50 mg q6h), aggressive isotonic saline, and dextrose for hypoglycemia."
+        },
+        {
+          "text": "Oral fludrocortisone 0.1 mg once daily alone",
+          "rationale": "Incorrect. High-dose IV hydrocortisone already provides sufficient mineralocorticoid activity during crisis; oral fludrocortisone alone cannot reverse shock."
+        },
+        {
+          "text": "Intravenous norepinephrine alone without corticosteroids",
+          "rationale": "Incorrect. Vasopressors are poorly effective in adrenal crisis because cortisol is required for vascular catecholamine responsiveness."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrine Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613062/",
+          "locator": "Adrenal Insufficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G185",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Glucocorticoid-Induced Osteoporosis Prevention Threshold",
+      "stem": "A 62-year-old man with giant cell arteritis is started on oral prednisone 40 mg daily expected to continue for >6 months. His baseline lumbar T-score is -1.6. Alongside calcium and vitamin D, what bone-protective therapy is recommended?",
+      "options": [
+        {
+          "text": "Observation with repeat DEXA scan in 3 years",
+          "rationale": "Incorrect. Bone loss is most rapid in the first 3–6 months of high-dose glucocorticoid therapy; waiting 3 years risks vertebral fractures."
+        },
+        {
+          "text": "Oral estrogen-progestin replacement therapy",
+          "rationale": "Incorrect. Estrogen therapy is not used in men for glucocorticoid-induced osteoporosis."
+        },
+        {
+          "text": "Oral bisphosphonate (e.g., alendronate or risedronate) started immediately",
+          "rationale": "Correct. ACR guidelines recommend starting an oral bisphosphonate immediately in adults ≥40 years receiving high-dose steroids (≥30 mg/day or moderate/high fracture risk)."
+        },
+        {
+          "text": "Oral thiazide diuretic monotherapy",
+          "rationale": "Incorrect. Thiazides reduce calciuria but are not first-line antifracture therapy for GIOP."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hormones and the Skeleton",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G186",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tertiary Hyperparathyroidism in Post-Transplant CKD",
+      "stem": "A 56-year-old man who spent 7 years on hemodialysis undergoes successful renal transplantation (creatinine now 1.1 mg/dL). Six months post-transplant, his serum calcium is 11.4 mg/dL, phosphate is 2.2 mg/dL, and PTH remains 380 pg/mL. What is this condition called?",
+      "options": [
+        {
+          "text": "Secondary hyperparathyroidism with hypocalcemia",
+          "rationale": "Incorrect. Secondary hyperparathyroidism features low/normal calcium and high phosphate from active CKD."
+        },
+        {
+          "text": "Primary hyperparathyroidism from a solitary sporadic adenoma",
+          "rationale": "Incorrect. Persistent hypercalcemic hyperparathyroidism following prolonged dialysis/secondary HPT represents autonomous hyperplasia (tertiary HPT)."
+        },
+        {
+          "text": "Humoral hypercalcemia of malignancy",
+          "rationale": "Incorrect. Humoral hypercalcemia of malignancy suppresses native PTH."
+        },
+        {
+          "text": "Tertiary hyperparathyroidism from autonomous parathyroid hyperplasia",
+          "rationale": "Correct. Prolonged secondary hyperparathyroidism in CKD leads to autonomous PTH secretion that persists after kidney transplantation, causing hypercalcemia and hypophosphatemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypercalcemia and Primary Hyperparathyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G187",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Milk-Alkali (Calcium-Alkali) Syndrome Triad",
+      "stem": "A 68-year-old woman taking large amounts of over-the-counter calcium carbonate for chronic dyspepsia presents with nausea, confusion, serum calcium 13.8 mg/dL, suppressed PTH, serum creatinine 2.9 mg/dL, and serum bicarbonate 34 mEq/L. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Calcium-alkali syndrome",
+          "rationale": "Correct. Excessive calcium carbonate intake produces the classic triad of hypercalcemia, metabolic alkalosis, and acute kidney injury with appropriately suppressed PTH."
+        },
+        {
+          "text": "Primary hyperparathyroidism with renal tubular acidosis",
+          "rationale": "Incorrect. Primary hyperparathyroidism presents with elevated PTH and mild hyperchloremic metabolic acidosis, not suppressed PTH and metabolic alkalosis."
+        },
+        {
+          "text": "Multiple myeloma with distal renal tubular acidosis",
+          "rationale": "Incorrect. Myeloma causes hypercalcemia and AKI but typically non-anion-gap metabolic acidosis rather than metabolic alkalosis."
+        },
+        {
+          "text": "Vitamin D intoxication with hyperphosphatemia",
+          "rationale": "Incorrect. Vitamin D toxicity does not characteristically cause metabolic alkalosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypercalcemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G188",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Liddle Syndrome vs Primary Aldosteronism Lab Profile",
+      "stem": "A 21-year-old man with early-onset severe hypertension, hypokalemia (2.9 mEq/L), and metabolic alkalosis has BOTH suppressed plasma renin activity AND suppressed plasma aldosterone. His father and sister have identical findings. What is the genetic defect and drug of choice?",
+      "options": [
+        {
+          "text": "Aldosterone synthase gene fusion treated with dexamethasone",
+          "rationale": "Incorrect. Glucocorticoid-remediable aldosteronism has ELEVATED aldosterone with suppressed renin."
+        },
+        {
+          "text": "Gain-of-function ENaC mutation (Liddle syndrome) treated with amiloride",
+          "rationale": "Correct. Liddle syndrome causes constitutive collecting duct ENaC activation, mimicking hyperaldosteronism with LOW renin and LOW aldosterone; spironolactone fails, whereas amiloride/triamterene directly blocks ENaC."
+        },
+        {
+          "text": "Loss-of-function NKCC2 mutation (Bartter syndrome) treated with NSAIDs",
+          "rationale": "Incorrect. Bartter syndrome causes normotension/hypotension with HIGH renin and HIGH aldosterone."
+        },
+        {
+          "text": "Loss-of-function NCC mutation (Gitelman syndrome) treated with magnesium",
+          "rationale": "Incorrect. Gitelman syndrome causes normotension, hypomagnesemia, hypocalciuria, and high renin/aldosterone."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Aldosterone and the Control of Salt Balance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G189",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tumor-Induced Osteomalacia Mediated by FGF23",
+      "stem": "A 50-year-old man presents with progressive bone pain, proximal myopathy, multiple stress fractures, severe hypophosphatemia (1.4 mg/dL), renal phosphate wasting, low 1,25(OH)2 vitamin D, and normal PTH. Ga-68 DOTATATE PET reveals a 1.5 cm phosphaturic mesenchymal tumor in the thigh. Which hormone secreted by the tumor causes this syndrome?",
+      "options": [
+        {
+          "text": "Parathyroid hormone-related peptide (PTHrP)",
+          "rationale": "Incorrect. PTHrP causes hypercalcemia of malignancy, not normocalcemic severe osteomalacia."
+        },
+        {
+          "text": "Calcitonin from parafollicular C-cells",
+          "rationale": "Incorrect. Calcitonin does not cause severe renal phosphate wasting or osteomalacia."
+        },
+        {
+          "text": "Fibroblast growth factor 23 (FGF23)",
+          "rationale": "Correct. FGF23 inhibits renal proximal tubular NaPi-2a/2c cotransporters (causing phosphaturia) and suppresses 1α-hydroxylase (lowering calcitriol); surgical resection cures tumor-induced osteomalacia."
+        },
+        {
+          "text": "Insulin-like growth factor 2 (IGF-2)",
+          "rationale": "Incorrect. Big IGF-2 from mesenchymal tumors causes non-islet cell tumor hypoglycemia, not hypophosphatemic osteomalacia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Vitamin D Resistance and Rickets",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G190",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Klinefelter Syndrome Hormonal and Clinical Profile",
+      "stem": "A 26-year-old man evaluated for primary infertility has tall stature, eunuchoid proportions, bilateral gynecomastia, very small firm testes (<4 mL), azoospermia, low serum testosterone, and markedly elevated LH and FSH. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Kallmann syndrome (hypogonadotropic hypogonadism)",
+          "rationale": "Incorrect. Kallmann syndrome has LOW LH and FSH along with anosmia."
+        },
+        {
+          "text": "5-alpha-reductase type 2 deficiency",
+          "rationale": "Incorrect. 5α-reductase deficiency presents with ambiguous genitalia at birth and normal testes/virilization at puberty."
+        },
+        {
+          "text": "Noonan syndrome (PTPN11 mutation)",
+          "rationale": "Incorrect. Noonan syndrome presents with short stature, webbed neck, and pulmonary valve stenosis."
+        },
+        {
+          "text": "Klinefelter syndrome (47,XXY hypergonadotropic hypogonadism)",
+          "rationale": "Correct. Seminiferous tubule dysgenesis in 47,XXY causes small firm testes, azoospermia, low testosterone, and elevated FSH/LH, with increased risk of breast cancer and mediastinal germ cell tumors."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Male Hypogonadism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G191",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Non-Classic 21-Hydroxylase Deficiency vs PCOS Screening",
+      "stem": "A 21-year-old woman presents with hirsutism, severe acne, and oligomenorrhea mimicking polycystic ovary syndrome. Which morning follicular-phase blood test is the best screen to exclude non-classic 21-hydroxylase congenital adrenal hyperplasia?",
+      "options": [
+        {
+          "text": "Early-morning serum 17-hydroxyprogesterone level",
+          "rationale": "Correct. Follicular-phase morning 17-hydroxyprogesterone >200 ng/dL (confirmed by cosyntropin-stimulated 17-OHP >1,000 ng/dL) distinguishes non-classic 21-hydroxylase CAH from PCOS."
+        },
+        {
+          "text": "Serum anti-Müllerian hormone (AMH) level",
+          "rationale": "Incorrect. AMH reflects ovarian reserve and is elevated in PCOS, not diagnostic of CAH."
+        },
+        {
+          "text": "24-hour urinary free metanephrines",
+          "rationale": "Incorrect. Metanephrines screen for pheochromocytoma, not hirsutism/CAH."
+        },
+        {
+          "text": "Serum prolactin and IGF-1 levels",
+          "rationale": "Incorrect. Prolactin and IGF-1 evaluate pituitary adenomas rather than adrenal 21-hydroxylase deficiency."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Congenital Adrenal Hyperplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G192",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Apparent Mineralocorticoid Excess From Black Licorice",
+      "stem": "A 55-year-old man who eats large bags of imported black licorice daily develops hypertension (172/102 mmHg), hypokalemia (2.8 mEq/L), metabolic alkalosis, and suppressed plasma renin and aldosterone. Which enzyme is inhibited by glycyrrhizic acid?",
+      "options": [
+        {
+          "text": "11-beta-hydroxysteroid dehydrogenase type 1 in liver",
+          "rationale": "Incorrect. 11β-HSD1 converts inactive cortisone to active cortisol in liver and adipose tissue."
+        },
+        {
+          "text": "11-beta-hydroxysteroid dehydrogenase type 2 in renal tubules",
+          "rationale": "Correct. Glycyrrhizic acid inhibits renal 11β-HSD2, preventing inactivation of cortisol to cortisone so cortisol activates renal mineralocorticoid receptors."
+        },
+        {
+          "text": "Aldosterone synthase (CYP11B2) in zona glomerulosa",
+          "rationale": "Incorrect. Inhibiting aldosterone synthase would cause hypotension and hyperkalemia."
+        },
+        {
+          "text": "Aromatase (CYP19A1) in peripheral adipose tissue",
+          "rationale": "Incorrect. Aromatase converts androgens to estrogens and has no role in mineralocorticoid excess."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Aldosterone and the Control of Salt Balance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G193",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Craniopharyngioma Imaging and Hormonal Presentation",
+      "stem": "A 12-year-old boy presents with growth deceleration, polyuria, polydipsia, and bitemporal hemianopia. Brain MRI shows a calcified suprasellar cystic mass containing cholesterol-rich 'motor-oil' fluid. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Pituitary lactotroph microadenoma",
+          "rationale": "Incorrect. Prolactinomas are intrasellar solid lesions without suprasellar calcifications or motor-oil cyst fluid."
+        },
+        {
+          "text": "Pineal germinoma in posterior third ventricle",
+          "rationale": "Incorrect. Pineal germinomas cause Parinaud dorsal midbrain syndrome rather than calcified suprasellar cysts."
+        },
+        {
+          "text": "Craniopharyngioma arising from Rathke pouch remnants",
+          "rationale": "Correct. Craniopharyngiomas are benign but locally aggressive Rathke pouch remnants presenting with bimodal peaks (children and older adults), suprasellar calcifications, visual field loss, and hypopituitarism/DI."
+        },
+        {
+          "text": "Meningioma of the tuberculum sellae",
+          "rationale": "Incorrect. Meningiomas are dural-based homogeneous enhancing masses with a dural tail, not cholesterol-filled cysts."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypopituitarism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G194",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Osteonecrosis of the Jaw and Atypical Femur Fracture Risk",
+      "stem": "A 74-year-old woman taking oral alendronate continuously for 9 years develops dull aching pain in her right mid-thigh for 4 weeks. Plain X-ray shows localized lateral cortical thickening ('beaking') in the subtrochanteric femur. What is the immediate management?",
+      "options": [
+        {
+          "text": "Switch immediately from alendronate to IV zoledronic acid",
+          "rationale": "Incorrect. Continuing potent antiresorptive therapy worsens suppression of bone remodeling and precipitates a complete transverse shaft fracture."
+        },
+        {
+          "text": "Increase alendronate frequency to twice weekly",
+          "rationale": "Incorrect. Increasing bisphosphonate exposure accelerates progression to complete atypical femur fracture."
+        },
+        {
+          "text": "Begin high-dose subcutaneous denosumab every 6 months",
+          "rationale": "Incorrect. Denosumab is also a potent antiresorptive associated with atypical femoral fractures."
+        },
+        {
+          "text": "Stop alendronate, limit weight-bearing, and obtain orthopedic evaluation",
+          "rationale": "Correct. Prodromal thigh pain with lateral cortical beaking indicates an impending atypical subtrochanteric femur fracture; stop bisphosphonate immediately, image the contralateral femur, and refer to orthopedics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hormones and the Skeleton",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G195",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Addison Disease Fludrocortisone Monitoring Parameter",
+      "stem": "A 38-year-old man with primary adrenal insufficiency is stable on hydrocortisone 15 mg morning / 5 mg evening and fludrocortisone 0.1 mg daily. Which clinical and laboratory parameters best guide titration of his fludrocortisone dose?",
+      "options": [
+        {
+          "text": "Orthostatic blood pressure, serum potassium, and plasma renin activity",
+          "rationale": "Correct. Fludrocortisone adequacy in primary adrenal insufficiency is guided by postural BP, absence of salt craving/edema, normal serum K+/Na+, and plasma renin in the upper-normal range."
+        },
+        {
+          "text": "Morning serum cortisol and 24-hour urine free cortisol",
+          "rationale": "Incorrect. Cortisol levels reflect glucocorticoid replacement, not mineralocorticoid adequacy."
+        },
+        {
+          "text": "Plasma ACTH suppression to undetectable levels",
+          "rationale": "Incorrect. Attempting to suppress ACTH to normal/undetectable levels causes iatrogenic glucocorticoid over-replacement (Cushingoid toxicity)."
+        },
+        {
+          "text": "Serum DHEA-S and morning testosterone levels",
+          "rationale": "Incorrect. Adrenal androgens do not reflect mineralocorticoid status."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Deficiency of Adrenocortical Secretions - Addison's Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G196",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Exogenous Steroid Taper and HPA Axis Recovery",
+      "stem": "A 55-year-old man treated with oral prednisone 30 mg daily for 4 months for polymyalgia rheumatica abruptly stops taking it and develops hypotension, nausea, and hyponatremia. Which laboratory pattern is expected?",
+      "options": [
+        {
+          "text": "Low morning cortisol, elevated ACTH, and hyperkalemia",
+          "rationale": "Incorrect. Elevated ACTH and hyperkalemia indicate primary adrenal insufficiency, not steroid-induced secondary adrenal suppression."
+        },
+        {
+          "text": "Low morning cortisol, low ACTH, and normal potassium",
+          "rationale": "Correct. Chronic exogenous steroids suppress hypothalamic CRH and pituitary ACTH (secondary adrenal insufficiency), causing low cortisol and low ACTH while preserving RAAS-regulated aldosterone and potassium."
+        },
+        {
+          "text": "High morning cortisol, low ACTH, and hypokalemia",
+          "rationale": "Incorrect. High cortisol with low ACTH occurs in active autonomous adrenal Cushing syndrome, not after abrupt steroid withdrawal."
+        },
+        {
+          "text": "Normal morning cortisol, high ACTH, and hypernatremia",
+          "rationale": "Incorrect. Abrupt withdrawal causes cortisol deficiency and hyponatremia (from elevated ADH), not hypernatremia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrine Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613062/",
+          "locator": "Adrenal Insufficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G197",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Pheochromocytoma Biochemical Screening Test of Choice",
+      "stem": "A 36-year-old man with episodic pounding headaches, sweating, and blood pressure surges to 210/115 mmHg is being evaluated for pheochromocytoma. Which test has the highest diagnostic sensitivity (~96–99%)?",
+      "options": [
+        {
+          "text": "24-hour urinary vanillylmandelic acid (VMA)",
+          "rationale": "Incorrect. Urinary VMA has poor sensitivity (~64%) and has been superseded by metanephrines."
+        },
+        {
+          "text": "Random plasma epinephrine and norepinephrine levels",
+          "rationale": "Incorrect. Episodic catecholamine secretion causes frequent false negatives between paroxysms."
+        },
+        {
+          "text": "Plasma free metanephrines or 24-hour urinary fractionated metanephrines",
+          "rationale": "Correct. Intratumoral COMT continuously converts catecholamines to metanephrines independent of paroxysmal release, giving plasma free or 24-hour urinary fractionated metanephrines >96% sensitivity."
+        },
+        {
+          "text": "Serum chromogranin A and abdominal ultrasound",
+          "rationale": "Incorrect. Chromogranin A is nonspecific (elevated by PPIs) and ultrasound misses small adrenal or extra-adrenal paragangliomas."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G198",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Hyperparathyroidism Classic Radiographic Finding",
+      "stem": "A 52-year-old man with long-standing untreated primary hyperparathyroidism undergoes hand radiographs. Which skeletal finding is virtually pathognomonic for hyperparathyroidism?",
+      "options": [
+        {
+          "text": "Bilateral symmetric Looser pseudofractures",
+          "rationale": "Incorrect. Looser zones are pathognomonic for osteomalacia."
+        },
+        {
+          "text": "Pencil-in-cup distal interphalangeal erosions",
+          "rationale": "Incorrect. Pencil-in-cup deformities are classic for psoriatic arthritis."
+        },
+        {
+          "text": "Overhanging rat-bite marginal erosions at MTP joint",
+          "rationale": "Incorrect. Rat-bite erosions with overhanging edges characterize chronic tophaceous gout."
+        },
+        {
+          "text": "Subperiosteal bone resorption along radial aspects of middle phalanges",
+          "rationale": "Correct. Subperiosteal resorption on the radial aspect of the middle phalanges of the 2nd and 3rd digits (plus salt-and-pepper skull and brown tumors) is pathognomonic for hyperparathyroidism."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypercalcemia and Primary Hyperparathyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G199",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cerebral Salt Wasting vs SIADH Key Differentiator",
+      "stem": "A 54-year-old man 5 days after aneurysmal subarachnoid hemorrhage develops serum sodium 124 mEq/L, urine osmolality 460 mOsm/kg, and urine sodium 95 mEq/L. Which clinical feature best differentiates cerebral salt wasting (CSW) from SIADH?",
+      "options": [
+        {
+          "text": "Hypovolemia with polyuria and orthostatic hypotension",
+          "rationale": "Correct. Both SIADH and CSW cause high urine Na+ and high urine osmolality, but CSW causes true extracellular volume depletion (orthostasis, polyuria, hemoconcentration) treated with isotonic/hypertonic saline rather than fluid restriction."
+        },
+        {
+          "text": "Urine sodium concentration exceeding 40 mEq/L",
+          "rationale": "Incorrect. Both SIADH and CSW typically show urine sodium >40 mEq/L."
+        },
+        {
+          "text": "Markedly reduced serum uric acid concentration",
+          "rationale": "Incorrect. Hypouricemia occurs in both SIADH and cerebral salt wasting."
+        },
+        {
+          "text": "Urine osmolality exceeding 100 mOsm/kg",
+          "rationale": "Incorrect. Both conditions have inappropriately elevated urine osmolality (>100 mOsm/kg)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Posterior Pituitary and Vasopressin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G200",
+      "unitId": "W5G-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acromegaly Leading Cause of Mortality",
+      "stem": "A 56-year-old man with untreated acromegaly for 10 years is being counseled about systemic complications of chronic GH and IGF-1 excess. What is the most common cause of premature mortality in acromegaly?",
+      "options": [
+        {
+          "text": "Pituitary apoplexy with subarachnoid hemorrhage",
+          "rationale": "Incorrect. Apoplexy is a serious acute complication but not the leading cause of overall mortality."
+        },
+        {
+          "text": "Cardiovascular disease",
+          "rationale": "Correct. Biventricular concentric cardiomyopathy, hypertension, arrhythmias, and accelerated cardiovascular disease account for the majority of deaths in acromegaly (followed by respiratory and malignancy causes)."
+        },
+        {
+          "text": "Colorectal adenocarcinoma from colonic polyps",
+          "rationale": "Incorrect. Acromegaly increases colonic polyps and requires screening colonoscopy, but cardiovascular disease remains the leading cause of death."
+        },
+        {
+          "text": "Carpal tunnel median nerve ischemia",
+          "rationale": "Incorrect. Carpal tunnel syndrome causes morbidity, not mortality."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Acromegaly",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

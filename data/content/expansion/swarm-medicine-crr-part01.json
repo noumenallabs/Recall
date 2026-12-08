@@ -1,0 +1,1955 @@
+{
+  "module": "swarm-medicine-crr-part01",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5F001",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Unstable Atrial Fibrillation Management",
+      "stem": "A 68-year-old man presents with acute chest pain and diaphoresis. BP is 76/48 mmHg, HR 164/min irregularly irregular, and ECG shows narrow-complex atrial fibrillation without P waves. What is the immediate treatment of choice?",
+      "options": [
+        {
+          "text": "Synchronized direct-current cardioversion",
+          "rationale": "Hemodynamically unstable atrial fibrillation with hypotension and ischemic chest pain mandates immediate synchronized DC cardioversion."
+        },
+        {
+          "text": "Intravenous diltiazem bolus infusion",
+          "rationale": "Rate-control agents worsen hypotension and delay stabilization in unstable tachyarrhythmias."
+        },
+        {
+          "text": "Intravenous amiodarone loading infusion",
+          "rationale": "Pharmacologic cardioversion is slower and reserved for stable patients rather than shock."
+        },
+        {
+          "text": "Intravenous adenosine rapid push",
+          "rationale": "Adenosine transiently blocks the AV node and does not terminate atrial fibrillation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F002",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WPW Syndrome with Pre-Excited AF",
+      "stem": "A 29-year-old man presents with palpitations and dizziness. BP is 108/68 mmHg, HR 195/min. ECG shows an irregularly irregular, wide-complex tachycardia with varying QRS morphology and beat-to-beat delta waves. Which intravenous drug is most appropriate?",
+      "options": [
+        {
+          "text": "Intravenous adenosine rapid bolus",
+          "rationale": "Adenosine blocks the AV node and increases preferential conduction down the bypass tract."
+        },
+        {
+          "text": "Intravenous procainamide infusion",
+          "rationale": "Procainamide prolongs the refractory period of the accessory pathway and safely terminates pre-excited atrial fibrillation."
+        },
+        {
+          "text": "Intravenous digoxin loading dose",
+          "rationale": "Digoxin shortens the accessory pathway refractory period and can precipitate ventricular fibrillation."
+        },
+        {
+          "text": "Intravenous verapamil slow bolus",
+          "rationale": "AV nodal blockers like verapamil promote unopposed accessory pathway conduction and risk ventricular fibrillation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Paroxysmal Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535439/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F003",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anticoagulation in Mitral Stenosis with AF",
+      "stem": "A 46-year-old woman with rheumatic moderate-to-severe mitral stenosis develops persistent atrial fibrillation. Her CHA2DS2-VASc score is 2, and serum creatinine is 0.9 mg/dL. Which oral anticoagulant is indicated?",
+      "options": [
+        {
+          "text": "Warfarin titrated to INR 2.0 to 3.0",
+          "rationale": "Vitamin K antagonists are mandatory in moderate-to-severe mitral stenosis with atrial fibrillation because DOACs are contraindicated."
+        },
+        {
+          "text": "Apixaban 5 mg twice daily orally",
+          "rationale": "Direct oral anticoagulants are contraindicated in rheumatic moderate-to-severe mitral stenosis."
+        },
+        {
+          "text": "Dabigatran 150 mg twice daily orally",
+          "rationale": "Direct thrombin inhibitors are contraindicated in mechanical valves and moderate-to-severe mitral stenosis."
+        },
+        {
+          "text": "Rivaroxaban 20 mg once daily orally",
+          "rationale": "Factor Xa inhibitors lack efficacy and safety in moderate-to-severe rheumatic mitral stenosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F004",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Multifocal Atrial Tachycardia in COPD",
+      "stem": "A 71-year-old man with severe COPD exacerbation has HR 128/min, RR 28/min, SpO2 87% on room air, and serum potassium 3.1 mEq/L. ECG shows an irregular narrow-complex rhythm with four distinct P-wave morphologies and varying PR intervals. What is the first-line management?",
+      "options": [
+        {
+          "text": "Immediate synchronized DC cardioversion",
+          "rationale": "MAT is an automaticity-driven arrhythmia that does not respond to electrical cardioversion."
+        },
+        {
+          "text": "Correct hypoxia and electrolyte deficits",
+          "rationale": "Multifocal atrial tachycardia is driven by underlying pulmonary disease, hypoxia, and hypokalemia/hypomagnesemia; treating the trigger is primary."
+        },
+        {
+          "text": "Intravenous propranolol slow infusion",
+          "rationale": "Nonselective beta-blockers can precipitate severe bronchospasm in acute COPD exacerbation."
+        },
+        {
+          "text": "Intravenous adenosine rapid push",
+          "rationale": "Adenosine does not terminate multifocal atrial tachycardia and may worsen bronchospasm in COPD."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F005",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "AVNRT Acute Termination",
+      "stem": "A 32-year-old woman presents with sudden-onset regular palpitations at 182/min. BP is 118/74 mmHg. ECG shows a regular narrow-complex tachycardia with pseudo-R prime waves in V1 and no visible P waves. Modified Valsalva maneuver fails. What is the next best step?",
+      "options": [
+        {
+          "text": "Intravenous lidocaine 1 mg/kg bolus",
+          "rationale": "Lidocaine targets ischemic ventricular arrhythmias and has no role in supraventricular tachycardia."
+        },
+        {
+          "text": "Intravenous amiodarone 150 mg infusion",
+          "rationale": "Amiodarone is reserved for refractory arrhythmias or wide-complex ventricular tachycardias."
+        },
+        {
+          "text": "Intravenous adenosine 6 mg rapid push",
+          "rationale": "Adenosine transiently blocks AV nodal conduction and is first-line pharmacotherapy for stable regular narrow-complex AVNRT."
+        },
+        {
+          "text": "Synchronized cardioversion at 100 J",
+          "rationale": "Cardioversion is reserved for hemodynamically unstable patients or those refractory to pharmacotherapy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Paroxysmal Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535439/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F006",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Typical Atrial Flutter ECG Localization",
+      "stem": "A 64-year-old man with hypertension presents with regular palpitations at 150/min. ECG shows sawtooth negative flutter waves in leads II, III, and aVF and positive flutter waves in V1, with 2:1 AV conduction. Where is the macro-reentrant circuit located?",
+      "options": [
+        {
+          "text": "Right atrial cavotricuspid isthmus",
+          "rationale": "Typical counterclockwise atrial flutter depends on a right atrial macro-reentrant circuit traversing the cavotricuspid isthmus."
+        },
+        {
+          "text": "Left lateral mitral annular pathway",
+          "rationale": "Accessory pathways around the mitral annulus mediate orthodromic or antidromic AVRT."
+        },
+        {
+          "text": "Proximal His-Purkinje septal fascicle",
+          "rationale": "His-Purkinje fascicles generate fascicular ventricular tachycardia rather than typical atrial flutter."
+        },
+        {
+          "text": "Left superior pulmonary vein ostium",
+          "rationale": "Pulmonary vein ostia are the primary ectopic trigger sites for paroxysmal atrial fibrillation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F007",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Torsades de Pointes Acute Therapy",
+      "stem": "A 54-year-old woman taking clarithromycin and haloperidol develops recurrent syncope. Monitor shows polymorphic ventricular tachycardia with QRS complexes twisting around the isoelectric line; baseline QTc is 560 ms. BP is 102/64 mmHg. What is the immediate drug of choice?",
+      "options": [
+        {
+          "text": "Intravenous amiodarone 150 mg infusion",
+          "rationale": "Amiodarone further prolongs the QT interval and can worsen Torsades de Pointes."
+        },
+        {
+          "text": "Intravenous magnesium sulfate 2 g bolus",
+          "rationale": "IV magnesium sulfate stabilizes myocardial membranes and suppresses early afterdepolarizations in Torsades de Pointes even with normal serum Mg."
+        },
+        {
+          "text": "Intravenous procainamide slow infusion",
+          "rationale": "Class IA antiarrhythmics prolong repolarization and exacerbate QT prolongation."
+        },
+        {
+          "text": "Intravenous sotalol loading infusion",
+          "rationale": "Sotalol blocks potassium channels, prolongs QTc, and is itself a classic cause of Torsades."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F008",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Brugada Syndrome Type 1 Pattern",
+      "stem": "A 36-year-old Southeast Asian man is admitted after nocturnal agonal gasping and syncope during a febrile illness (39.4 C). ECG shows coved ST-segment elevation >= 2 mm followed by negative T waves in leads V1 and V2. Which channel mutation is most commonly responsible?",
+      "options": [
+        {
+          "text": "Gain-of-function RYR2 calcium channel",
+          "rationale": "RYR2 mutations cause catecholaminergic polymorphic ventricular tachycardia triggered by adrenergic stress."
+        },
+        {
+          "text": "Loss-of-function SCN5A sodium channel",
+          "rationale": "Brugada syndrome is most frequently caused by autosomal dominant loss-of-function mutations in SCN5A encoding cardiac Nav1.5 sodium channels."
+        },
+        {
+          "text": "Loss-of-function KCNH2 potassium channel",
+          "rationale": "KCNH2 (HERG) mutations cause Long QT Syndrome type 2, often triggered by sudden auditory stimuli."
+        },
+        {
+          "text": "Loss-of-function KCNQ1 potassium channel",
+          "rationale": "KCNQ1 loss-of-function causes Long QT Syndrome type 1, typically triggered by swimming or exercise."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F009",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Long QT Syndrome Type 1 Management",
+      "stem": "A 17-year-old boy experiences syncope while swimming. Resting ECG demonstrates a QTc of 510 ms with broad-based T waves. Genetic testing confirms a KCNQ1 mutation. Which maintenance medication is first-line to reduce arrhythmic events?",
+      "options": [
+        {
+          "text": "Nonselective beta-blocker such as nadolol",
+          "rationale": "Nadolol or propranolol markedly reduces adrenergic-triggered cardiac events in congenital LQT1."
+        },
+        {
+          "text": "Oral mexiletine three times daily",
+          "rationale": "Mexiletine is a sodium channel blocker specifically effective in LQT3 (gain-of-function SCN5A), not first-line in LQT1."
+        },
+        {
+          "text": "Oral verapamil extended release",
+          "rationale": "Calcium channel blockers are not first-line prophylaxis for congenital LQT1."
+        },
+        {
+          "text": "Oral amiodarone maintenance therapy",
+          "rationale": "Amiodarone further prolongs the QT interval and increases Torsades risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F010",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mobitz Type I vs Type II AV Block",
+      "stem": "A 74-year-old man presents with presyncope. ECG shows sinus rhythm at 78/min with constant PR intervals of 160 ms followed by intermittent non-conducted P waves, and a QRS duration of 140 ms. Where is the anatomic site of block most likely located?",
+      "options": [
+        {
+          "text": "Right atrial crista terminalis fibers",
+          "rationale": "Crista terminalis conduction delay does not produce Mobitz type II AV block."
+        },
+        {
+          "text": "Infranodal His-Purkinje conduction system",
+          "rationale": "Mobitz type II AV block with constant PR intervals and wide QRS localizes below the AV node in the His-Purkinje system and carries high risk of complete heart block."
+        },
+        {
+          "text": "Sinoatrial nodal exit pacemaker cells",
+          "rationale": "SA nodal exit block causes dropped P-QRS complexes rather than isolated non-conducted P waves."
+        },
+        {
+          "text": "Suprahisian compact AV nodal tissue",
+          "rationale": "AV nodal block typically produces Mobitz type I (Wenckebach) with progressive PR prolongation and narrow QRS."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F011",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Complete Heart Block Acute Management",
+      "stem": "A 78-year-old man presents with dizziness and BP 78/46 mmHg. ECG shows complete AV dissociation with atrial rate 84/min and wide-complex ventricular escape rhythm at 32/min. Intravenous atropine 1 mg produces no heart rate increase. What is the next best step?",
+      "options": [
+        {
+          "text": "Perform synchronized cardioversion now",
+          "rationale": "Electrical cardioversion treats tachyarrhythmias and has no role in complete heart block."
+        },
+        {
+          "text": "Administer intravenous adenosine bolus",
+          "rationale": "Adenosine worsens AV nodal block and is strictly contraindicated in bradyarrhythmias."
+        },
+        {
+          "text": "Administer intravenous esmolol infusion",
+          "rationale": "Beta-blockers further depress escape pacemakers and worsen cardiogenic shock."
+        },
+        {
+          "text": "Initiate transcutaneous cardiac pacing",
+          "rationale": "Atropine rarely works in infranodal complete heart block; unstable patients require immediate transcutaneous pacing as a bridge to transvenous pacing."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F012",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Digoxin Toxicity Classic Arrhythmia",
+      "stem": "A 75-year-old woman with HFrEF taking digoxin and furosemide presents with nausea, yellow-green visual halos, and serum potassium 6.1 mEq/L. Which arrhythmia is most specifically associated with digoxin toxicity?",
+      "options": [
+        {
+          "text": "Monomorphic outflow tract tachycardia",
+          "rationale": "Idiopathic RVOT tachycardia is adenosine-sensitive and unrelated to digitalis intoxication."
+        },
+        {
+          "text": "Typical counterclockwise atrial flutter",
+          "rationale": "Atrial flutter is not specifically characteristic of digoxin toxicity."
+        },
+        {
+          "text": "Bidirectional ventricular tachycardia",
+          "rationale": "Bidirectional VT (alternating QRS axis beat-to-beat) and atrial tachycardia with 2:1 AV block are classic hallmarks of digoxin toxicity."
+        },
+        {
+          "text": "Sinus tachycardia with shortened PR",
+          "rationale": "Digoxin increases vagal tone and prolongs the PR interval rather than causing sinus tachycardia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG Findings and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F013",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Digoxin Immune Fab Indication",
+      "stem": "A 72-year-old man presents after accidental digoxin overdose. Labs show serum digoxin 4.8 ng/mL, potassium 5.9 mEq/L, and ECG reveals high-grade AV block with ventricular rate 38/min. What is the definitive antidote?",
+      "options": [
+        {
+          "text": "Intravenous digoxin-specific antibody Fab",
+          "rationale": "Digoxin immune Fab is indicated for life-threatening arrhythmias, hyperkalemia > 5.0–5.5 mEq/L, or hemodynamic instability in digoxin toxicity."
+        },
+        {
+          "text": "Emergent high-flux hemodialysis session",
+          "rationale": "Digoxin has a very large volume of distribution and is not effectively cleared by hemodialysis."
+        },
+        {
+          "text": "Oral cholestyramine resin suspension",
+          "rationale": "Cholestyramine interrupts enterohepatic recirculation only minimally and is inadequate for severe toxicity."
+        },
+        {
+          "text": "Intravenous calcium gluconate infusion",
+          "rationale": "Routine IV calcium is traditionally avoided in digoxin-induced hyperkalemia due to concern for myocardial tetany ('stone heart') when Fab is available."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG Findings and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F014",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sick Sinus Syndrome (Tachy-Brady)",
+      "stem": "A 79-year-old woman with paroxysmal atrial fibrillation experiences 4.5-second sinus pauses upon spontaneous conversion to sinus rhythm, causing recurrent syncope. What is the definitive management?",
+      "options": [
+        {
+          "text": "Permanent dual-chamber pacemaker insertion",
+          "rationale": "Symptomatic tachy-brady syndrome requires permanent pacing so rate-control medications can be safely given without provoking pauses."
+        },
+        {
+          "text": "Initiate oral amiodarone monotherapy",
+          "rationale": "Antiarrhythmics alone worsen sinus node dysfunction and prolong post-conversion pauses."
+        },
+        {
+          "text": "Start oral digoxin with metoprolol",
+          "rationale": "AV nodal and SA nodal blockers exacerbate symptomatic bradycardia in sick sinus syndrome."
+        },
+        {
+          "text": "Insert implantable loop recorder only",
+          "rationale": "The rhythm-symptom correlation is already established; further monitoring delays definitive therapy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Paroxysmal Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535439/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F015",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Monomorphic VT vs SVT with Aberrancy",
+      "stem": "A 69-year-old man with prior anterior myocardial infarction presents with regular wide-complex tachycardia (QRS 170 ms) at 168/min. BP is 112/70 mmHg. ECG shows AV dissociation and occasional fusion beats. Which feature most strongly confirms ventricular tachycardia?",
+      "options": [
+        {
+          "text": "Heart rate exceeding 150 beats/min",
+          "rationale": "Heart rate alone does not reliably differentiate ventricular tachycardia from SVT with aberrancy."
+        },
+        {
+          "text": "Right bundle branch block QRS pattern",
+          "rationale": "RBBB morphology can occur in both SVT with aberrancy and left ventricular tachycardia."
+        },
+        {
+          "text": "Presence of AV dissociation and fusion",
+          "rationale": "AV dissociation, capture beats, and fusion beats are virtually pathognomonic for ventricular tachycardia over SVT with aberrancy."
+        },
+        {
+          "text": "Hemodynamic stability at presentation",
+          "rationale": "Many patients with monomorphic VT present hemodynamically stable; stability never rules out VT."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F016",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Stable Monomorphic VT Pharmacotherapy",
+      "stem": "A 66-year-old man with ischemic cardiomyopathy (LVEF 30%) presents with sustained monomorphic ventricular tachycardia at 160/min. He is alert with BP 114/72 mmHg and no chest pain. Which intravenous agent is preferred?",
+      "options": [
+        {
+          "text": "Intravenous verapamil 5 mg slow push",
+          "rationale": "Verapamil can cause severe hypotension and hemodynamic collapse in ventricular tachycardia."
+        },
+        {
+          "text": "Intravenous amiodarone or procainamide",
+          "rationale": "For hemodynamically stable monomorphic VT, IV procainamide or amiodarone (especially in reduced LVEF) is first-line antiarrhythmic therapy."
+        },
+        {
+          "text": "Intravenous atropine 1 mg rapid push",
+          "rationale": "Atropine is a vagolytic agent for bradycardia and worsens tachyarrhythmias."
+        },
+        {
+          "text": "Intravenous digoxin 0.5 mg loading",
+          "rationale": "Digoxin has no efficacy in terminating monomorphic VT and increases ventricular automaticity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F017",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "RVOT Ventricular Tachycardia Features",
+      "stem": "A 34-year-old healthy woman has exercise-induced palpitations. ECG shows regular wide-complex tachycardia with LBBB morphology in V1 and an inferior axis (tall positive R waves in II, III, aVF). Structural heart disease is excluded on MRI. Which agent characteristically terminates this rhythm?",
+      "options": [
+        {
+          "text": "Intravenous adenosine rapid push",
+          "rationale": "Idiopathic right ventricular outflow tract (RVOT) VT is cAMP-mediated triggered activity and characteristically terminates with adenosine."
+        },
+        {
+          "text": "Intravenous atropine rapid bolus",
+          "rationale": "Atropine does not terminate cAMP-mediated outflow tract VT."
+        },
+        {
+          "text": "Intravenous isoproterenol infusion",
+          "rationale": "Beta-agonists increase cAMP and provoke rather than terminate RVOT VT."
+        },
+        {
+          "text": "Intravenous digoxin loading bolus",
+          "rationale": "Digoxin increases intracellular calcium and can worsen triggered activity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F018",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fascicular (Belhassen) VT Therapy",
+      "stem": "A 28-year-old man with a structurally normal heart presents with regular wide-complex tachycardia showing RBBB morphology and left axis deviation (negative in II, III, aVF). What is the specific pharmacologic agent of choice?",
+      "options": [
+        {
+          "text": "Intravenous lidocaine rapid bolus",
+          "rationale": "Lidocaine is typically ineffective for idiopathic fascicular VT."
+        },
+        {
+          "text": "Intravenous adenosine rapid bolus",
+          "rationale": "Unlike RVOT VT, fascicular VT is generally adenosine-insensitive."
+        },
+        {
+          "text": "Intravenous verapamil slow infusion",
+          "rationale": "Idiopathic left posterior fascicular (Belhassen) VT is uniquely verapamil-sensitive due to slow calcium-dependent reentry in the Purkinje network."
+        },
+        {
+          "text": "Intravenous magnesium sulfate bolus",
+          "rationale": "Magnesium treats Torsades de Pointes rather than monomorphic fascicular VT."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F019",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "CHA2DS2-VASc Score Calculation",
+      "stem": "A 67-year-old woman with non-valvular paroxysmal atrial fibrillation has hypertension and diabetes mellitus, but no heart failure, prior stroke, or vascular disease. What is her CHA2DS2-VASc score?",
+      "options": [
+        {
+          "text": "Score of 2 points total",
+          "rationale": "This omits two valid risk factors among age 65–74, female sex, hypertension, and diabetes."
+        },
+        {
+          "text": "Score of 5 points total",
+          "rationale": "Age >= 75 or prior stroke/TIA is required to add 2 points; neither is present here."
+        },
+        {
+          "text": "Score of 4 points total",
+          "rationale": "Age 65–74 (+1), female sex (+1), hypertension (+1), and diabetes mellitus (+1) yield a total score of 4, indicating oral anticoagulation."
+        },
+        {
+          "text": "Score of 3 points total",
+          "rationale": "This omits one risk factor; all four listed factors each contribute 1 point."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Paroxysmal Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535439/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F020",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "AF Cardioversion Anticoagulation Window",
+      "stem": "A 58-year-old man presents with persistent atrial fibrillation of unknown duration. He is hemodynamically stable at HR 102/min. Before elective electrical cardioversion, what is the standard anticoagulation requirement if TEE is not performed?",
+      "options": [
+        {
+          "text": "Therapeutic anticoagulation for 3 weeks",
+          "rationale": "When AF duration is >= 48 hours or unknown, at least 3 weeks of uninterrupted therapeutic anticoagulation before and 4 weeks after cardioversion is required."
+        },
+        {
+          "text": "Single dose of aspirin 325 mg orally",
+          "rationale": "Aspirin provides inadequate thromboembolic protection for atrial fibrillation cardioversion."
+        },
+        {
+          "text": "Therapeutic anticoagulation for 7 days",
+          "rationale": "One week does not meet the validated 3-week pre-cardioversion safety threshold."
+        },
+        {
+          "text": "Therapeutic anticoagulation for 48 hours",
+          "rationale": "Forty-eight hours is insufficient to ensure left atrial appendage thrombus resolution without TEE."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F021",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vaughan-Williams Class IC Contraindication",
+      "stem": "A 62-year-old man with paroxysmal atrial fibrillation and a history of inferior myocardial infarction 2 years ago seeks rhythm control. Why is flecainide contraindicated in this patient?",
+      "options": [
+        {
+          "text": "Increased mortality in structural disease",
+          "rationale": "The CAST trial demonstrated that Class IC agents (flecainide, propafenone) increase proarrhythmic mortality in patients with prior MI or structural heart disease."
+        },
+        {
+          "text": "Severe dose-dependent QT prolongation",
+          "rationale": "Class IC drugs primarily widen the QRS complex rather than markedly prolonging QTc."
+        },
+        {
+          "text": "Irreversible lupus-like autoimmune syndrome",
+          "rationale": "Drug-induced lupus is classically associated with procainamide (Class IA), not flecainide."
+        },
+        {
+          "text": "High risk of pulmonary interstitial fibrosis",
+          "rationale": "Pulmonary fibrosis is a classic toxicity of amiodarone, not flecainide."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F022",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Amiodarone Thyroid Toxicity Differentiation",
+      "stem": "A 65-year-old man on amiodarone for 18 months develops weight loss, tremor, and TSH < 0.01 mIU/L. Color-flow Doppler thyroid ultrasound shows absent vascularity and radioiodine uptake is < 1%. What is the diagnosis and primary therapy?",
+      "options": [
+        {
+          "text": "Graves disease treated with radioiodine",
+          "rationale": "Graves disease shows high vascularity and elevated radioiodine uptake, opposite to this finding."
+        },
+        {
+          "text": "Type 1 AIT treated with methimazole",
+          "rationale": "Type 1 AIT results from iodine-induced hyperthyroidism with increased Doppler vascularity."
+        },
+        {
+          "text": "Subacute thyroiditis treated with aspirin",
+          "rationale": "While destructive, amiodarone-induced destructive thyroiditis is painless and requires systemic corticosteroids."
+        },
+        {
+          "text": "Type 2 AIT treated with glucocorticoids",
+          "rationale": "Amiodarone-induced thyrotoxicosis type 2 is destructive thyroiditis with absent Doppler flow, treated primarily with oral prednisone."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F023",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary Prevention ICD Threshold",
+      "stem": "A 61-year-old man is 3 months post-anterior STEMI. Despite optimal guideline-directed medical therapy, he has NYHA class II symptoms and LVEF of 30% on echocardiography. He has had no sustained arrhythmias. What device therapy is indicated?",
+      "options": [
+        {
+          "text": "Wearable cardioverter-defibrillator indefinitely",
+          "rationale": "A wearable defibrillator is only a temporary bridge during the first 40 days post-MI."
+        },
+        {
+          "text": "Cardiac resynchronization without defibrillator",
+          "rationale": "CRT is indicated when QRS >= 150 ms with LBBB; this patient requires ICD protection for LVEF 30%."
+        },
+        {
+          "text": "Permanent dual-chamber pacemaker only",
+          "rationale": "Pacemakers treat bradyarrhythmias and do not protect against sudden death from ventricular fibrillation."
+        },
+        {
+          "text": "Single-chamber implantable cardioverter-defibrillator",
+          "rationale": "Primary prevention ICD is indicated >= 40 days post-MI for patients with LVEF <= 35% and NYHA class II–III symptoms on optimal medical therapy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F024",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Early Post-MI ICD Timing",
+      "stem": "A 59-year-old man undergoes primary PCI for an anterior STEMI. Predischarge echocardiogram on day 5 shows LVEF of 28%. He has had no ventricular arrhythmias after the first 24 hours. When should primary prevention ICD implantation be reassessed?",
+      "options": [
+        {
+          "text": "Defer ICD evaluation for 12 months",
+          "rationale": "Waiting a full year leaves patients with persistent LVEF <= 35% unprotected from sudden death."
+        },
+        {
+          "text": "Implant ICD before hospital discharge",
+          "rationale": "Early primary prevention ICD within 40 days of MI does not improve overall survival."
+        },
+        {
+          "text": "Repeat echocardiography after 7 days",
+          "rationale": "Myocardial stunning often recovers over weeks, making 7 days too early to decide on ICD."
+        },
+        {
+          "text": "Repeat echocardiography after 40 days",
+          "rationale": "DINAMIT and IRIS trials showed no mortality benefit from ICD placement within 40 days of MI; LVEF must be reassessed after >= 40 days of GDMT."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F025",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Catheter Ablation First-Line in WPW",
+      "stem": "A 24-year-old woman has recurrent symptomatic orthodromic AVRT with baseline ECG showing short PR interval (100 ms) and delta waves. What is the definitive curative treatment?",
+      "options": [
+        {
+          "text": "Permanent dual-chamber pacemaker placement",
+          "rationale": "Pacemakers do not prevent reentrant tachycardia mediated by an accessory pathway."
+        },
+        {
+          "text": "Lifelong oral verapamil monotherapy",
+          "rationale": "Verapamil is contraindicated in overt WPW due to risk of ventricular fibrillation during AF."
+        },
+        {
+          "text": "Lifelong oral digoxin maintenance therapy",
+          "rationale": "Digoxin is contraindicated in WPW because it can accelerate anterograde conduction during AF."
+        },
+        {
+          "text": "Radiofrequency catheter ablation of pathway",
+          "rationale": "Catheter ablation of the accessory pathway has a > 95% cure rate and is first-line definitive therapy for symptomatic WPW syndrome."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Paroxysmal Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535439/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F026",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mobitz Type I Wenckebach Localization",
+      "stem": "A 62-year-old asymptomatic runner has a routine ECG showing progressive PR interval lengthening (180 ms, 230 ms, 280 ms) followed by a non-conducted P wave, with narrow QRS complexes (84 ms). What is the most appropriate management?",
+      "options": [
+        {
+          "text": "Urgent permanent pacemaker implantation",
+          "rationale": "Asymptomatic Mobitz type I block is not an indication for permanent pacing."
+        },
+        {
+          "text": "Start oral theophylline maintenance therapy",
+          "rationale": "Theophylline is not indicated for benign asymptomatic Wenckebach block."
+        },
+        {
+          "text": "Immediate intravenous atropine infusion",
+          "rationale": "Atropine is only used for acute symptomatic bradycardia."
+        },
+        {
+          "text": "Reassurance and periodic clinical observation",
+          "rationale": "Asymptomatic Mobitz type I (Wenckebach) block is typically AV nodal and benign, especially in athletes with high vagal tone, requiring no pacemaker."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F027",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Trifascicular Block Definition & Risk",
+      "stem": "A 76-year-old man with recurrent unexplained syncope has an ECG showing first-degree AV block (PR 240 ms), right bundle branch block, and left anterior fascicular block. Electrophysiology study reveals an HV interval of 82 ms. What is the indicated intervention?",
+      "options": [
+        {
+          "text": "Start oral metoprolol succinate daily",
+          "rationale": "Beta-blockers would further impair AV conduction and worsen syncope."
+        },
+        {
+          "text": "Permanent pacemaker implantation now",
+          "rationale": "Bifascicular block with syncope and prolonged HV interval (>= 70 ms) indicates high risk of impending complete heart block and mandates pacing."
+        },
+        {
+          "text": "Prescribe oral midodrine before standing",
+          "rationale": "Midodrine treats orthostatic hypotension, not infranodal conduction disease."
+        },
+        {
+          "text": "Perform tilt-table testing for vasovagal cause",
+          "rationale": "An HV interval of 82 ms already identifies a malignant infranodal conduction cause."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F028",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Catecholaminergic Polymorphic VT",
+      "stem": "A 14-year-old girl faints while running track. Resting ECG is completely normal with QTc 400 ms, and echocardiogram is normal. Exercise stress testing reproduces bidirectional ventricular tachycardia at heart rate 145/min. What is the first-line pharmacologic therapy?",
+      "options": [
+        {
+          "text": "Oral amiodarone loading and maintenance",
+          "rationale": "Amiodarone is ineffective and inappropriate as first-line therapy in pediatric CPVT."
+        },
+        {
+          "text": "Nadolol with flecainide if refractory",
+          "rationale": "CPVT (usually RYR2 mutation) is treated first-line with nonselective beta-blockers (nadolol), with flecainide added for breakthrough arrhythmias."
+        },
+        {
+          "text": "Oral digoxin once daily maintenance",
+          "rationale": "Digoxin increases intracellular calcium overload and exacerbates CPVT."
+        },
+        {
+          "text": "Oral sotalol twice daily maintenance",
+          "rationale": "Sotalol is inferior to nadolol and introduces unnecessary QT prolongation risk."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F029",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Left Bundle Branch Block ECG Criteria",
+      "stem": "A 68-year-old man has a baseline ECG showing QRS duration of 148 ms, broad monophasic notched R waves in leads I, aVL, V5, and V6, deep broad S waves in V1, and absent septal Q waves in lateral leads. Which conduction abnormality is present?",
+      "options": [
+        {
+          "text": "Wolff-Parkinson-White pre-excitation",
+          "rationale": "WPW shows a short PR interval (< 120 ms) with slurred delta waves rather than classic LBBB."
+        },
+        {
+          "text": "Complete right bundle branch block",
+          "rationale": "RBBB produces an rSR prime pattern in V1 and wide slurred S waves in I and V6."
+        },
+        {
+          "text": "Complete left bundle branch block",
+          "rationale": "QRS >= 120 ms with broad notched lateral R waves, absent lateral Q waves, and deep V1 S waves define complete LBBB."
+        },
+        {
+          "text": "Left anterior fascicular block alone",
+          "rationale": "LAFB causes marked left axis deviation with narrow QRS (< 120 ms)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F030",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Inappropriate Sinus Tachycardia",
+      "stem": "A 29-year-old nurse reports persistent palpitations and fatigue for 6 months. Resting daytime HR is 112/min with normal upright P waves in II, III, aVF; 24-hour Holter mean HR is 98/min. TSH, hemoglobin, echocardiogram, and orthostatic vitals are normal. Which medication selectively lowers sinus rate without causing hypotension?",
+      "options": [
+        {
+          "text": "Oral amiodarone once daily therapy",
+          "rationale": "Amiodarone carries excessive systemic toxicity for a benign sinus rhythm disorder."
+        },
+        {
+          "text": "Oral ivabradine twice daily therapy",
+          "rationale": "Ivabradine selectively inhibits the sinoatrial If funny current, reducing heart rate in inappropriate sinus tachycardia without lowering blood pressure."
+        },
+        {
+          "text": "Oral flecainide twice daily therapy",
+          "rationale": "Class IC agents are not indicated for inappropriate sinus tachycardia."
+        },
+        {
+          "text": "Oral digoxin once daily therapy",
+          "rationale": "Digoxin does not effectively control resting sinus tachycardia driven by automaticity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F031",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Atrial Fibrillation in Hyperthyroidism",
+      "stem": "A 49-year-old woman with newly diagnosed Graves disease presents with atrial fibrillation at 142/min, tremor, and BP 138/76 mmHg. Which agent is preferred for initial rate control because it also inhibits peripheral T4-to-T3 conversion?",
+      "options": [
+        {
+          "text": "Oral amiodarone loading regimen",
+          "rationale": "Amiodarone contains high iodine loads and can precipitate thyroid storm."
+        },
+        {
+          "text": "Oral diltiazem extended release",
+          "rationale": "Diltiazem controls rate if beta-blockers are contraindicated but does not inhibit T4-to-T3 conversion."
+        },
+        {
+          "text": "Intravenous digoxin loading infusion",
+          "rationale": "Hyperthyroid states display relative digoxin resistance with higher clearance and poor rate control."
+        },
+        {
+          "text": "Oral or intravenous propranolol therapy",
+          "rationale": "Propranolol controls ventricular rate, blunts adrenergic symptoms, and inhibits peripheral 5'-deiodinase conversion of T4 to active T3."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F032",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Accelerated Idioventricular Rhythm (AIVR)",
+      "stem": "A 60-year-old man undergoes successful primary PCI for an acute RCA STEMI. Immediately after reperfusion, telemetry shows a regular wide-complex rhythm at 78/min with AV dissociation. BP is 124/76 mmHg and he feels comfortable. What is the appropriate management?",
+      "options": [
+        {
+          "text": "Administer intravenous lidocaine bolus",
+          "rationale": "Suppressing AIVR with lidocaine can precipitate asystole if it is acting as an escape rhythm."
+        },
+        {
+          "text": "Perform immediate synchronized cardioversion",
+          "rationale": "Cardioversion is unnecessary and inappropriate for a benign, hemodynamically stable reperfusion rhythm."
+        },
+        {
+          "text": "Administer intravenous amiodarone infusion",
+          "rationale": "Antiarrhythmic suppression is contraindicated in asymptomatic reperfusion AIVR."
+        },
+        {
+          "text": "Observe without antiarrhythmic therapy",
+          "rationale": "AIVR (rate 50–110/min) is a benign reperfusion rhythm after thrombolysis or PCI that is self-limiting and requires only observation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F033",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sinus Node Dysfunction vs Hyperkalemia",
+      "stem": "A 64-year-old man with CKD stage 5 misses two hemodialysis sessions and presents with profound weakness. ECG shows absent P waves, wide bizarre QRS complexes (180 ms), and tall peaked T waves at rate 44/min. What is the immediate first-line drug?",
+      "options": [
+        {
+          "text": "Oral sodium zirconium cyclosilicate",
+          "rationale": "Gastrointestinal potassium binders act over hours and are never first-line for ECG-positive hyperkalemia."
+        },
+        {
+          "text": "Intravenous calcium gluconate 10 percent",
+          "rationale": "IV calcium immediately antagonizes potassium-induced cardiac membrane excitability within 1–3 minutes before potassium-shifting therapies take effect."
+        },
+        {
+          "text": "Intravenous atropine 1 mg bolus",
+          "rationale": "Atropine does not reverse hyperkalemic sinoventricular conduction block."
+        },
+        {
+          "text": "Intravenous sodium bicarbonate bolus",
+          "rationale": "Bicarbonate has modest, delayed potassium-lowering effects and does not immediately stabilize the myocardium."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG Findings and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F034",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Post-Operative Atrial Fibrillation Prophylaxis",
+      "stem": "A 67-year-old man is scheduled for elective coronary artery bypass grafting (CABG). He has normal sinus rhythm and LVEF 55%. Which perioperative medication is most strongly supported to prevent postoperative atrial fibrillation?",
+      "options": [
+        {
+          "text": "Prophylactic oral verapamil therapy",
+          "rationale": "Calcium channel blockers are less effective than beta-blockers for preventing post-CABG AF."
+        },
+        {
+          "text": "Prophylactic oral digoxin loading",
+          "rationale": "Digoxin does not prevent postoperative atrial fibrillation after cardiac surgery."
+        },
+        {
+          "text": "Perioperative oral beta-blocker therapy",
+          "rationale": "Continuing or initiating beta-blockers perioperatively is Class I recommended to reduce the incidence of postoperative AF after cardiac surgery."
+        },
+        {
+          "text": "Prophylactic oral quinidine therapy",
+          "rationale": "Class IA agents increase proarrhythmic mortality and are not used for prophylaxis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F035",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Holiday Heart Syndrome",
+      "stem": "A 41-year-old man with no medical history presents after binge drinking over the weekend with palpitations at 136/min and BP 126/78 mmHg. ECG shows atrial fibrillation. Electrolytes, TSH, and echocardiogram are normal. What is the most likely mechanism?",
+      "options": [
+        {
+          "text": "Alcohol-induced atrial conduction slowing",
+          "rationale": "Acute heavy alcohol intake shortens atrial refractory periods, slows conduction, and increases sympathetic tone, triggering paroxysmal AF ('holiday heart')."
+        },
+        {
+          "text": "Coronary vasospasm of SA nodal artery",
+          "rationale": "Holiday heart AF is not primarily mediated by SA nodal artery vasospasm."
+        },
+        {
+          "text": "Acute thiamine deficiency beriberi",
+          "rationale": "Wet beriberi causes high-output heart failure rather than isolated acute binge-triggered AF."
+        },
+        {
+          "text": "Acute alcoholic dilated cardiomyopathy",
+          "rationale": "Dilated cardiomyopathy requires years of heavy alcohol consumption and would show reduced LVEF."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Paroxysmal Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535439/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F036",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Electrical Storm Management",
+      "stem": "A 63-year-old man with ischemic cardiomyopathy and an ICD receives six appropriate shocks within 4 hours for recurrent monomorphic VT. Serum K is 4.2 mEq/L, Mg 2.1 mg/dL, and he is receiving IV amiodarone. Which additional bedside intervention best suppresses sympathetic-driven VT storm?",
+      "options": [
+        {
+          "text": "Oral digoxin rapid loading regimen",
+          "rationale": "Digoxin increases triggered activity and can worsen ventricular electrical storm."
+        },
+        {
+          "text": "Intravenous isoproterenol continuous infusion",
+          "rationale": "Isoproterenol is reserved for bradycardia-dependent Torsades or Brugada storm, not ischemic monomorphic VT."
+        },
+        {
+          "text": "Intravenous adenosine repeated boluses",
+          "rationale": "Adenosine does not suppress scar-related ischemic monomorphic VT."
+        },
+        {
+          "text": "Intravenous nonselective beta-blocker propranolol",
+          "rationale": "Propranolol (often superior to metoprolol) combined with amiodarone and sedation potently blunts sympathetic surges driving electrical storm."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F037",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Brugada Electrical Storm Specific Drug",
+      "stem": "A 34-year-old man with Brugada syndrome and an ICD experiences recurrent polymorphic VT/VF shocks during a febrile gastroenteritis despite antipyretics. Which intravenous agent specifically suppresses Brugada electrical storm?",
+      "options": [
+        {
+          "text": "Intravenous flecainide slow bolus",
+          "rationale": "Sodium channel blockers unmask and severely worsen Brugada syndrome."
+        },
+        {
+          "text": "Intravenous propranolol slow bolus",
+          "rationale": "Beta-blockers reduce ICaL and can worsen Brugada-related nocturnal arrhythmias."
+        },
+        {
+          "text": "Intravenous isoproterenol continuous infusion",
+          "rationale": "Isoproterenol augments L-type calcium current (ICaL), restoring the epicardial action potential dome and suppressing Brugada VF storm; quinidine is used orally."
+        },
+        {
+          "text": "Intravenous procainamide loading dose",
+          "rationale": "Class IA sodium channel blockade exacerbates ST elevation and arrhythmias in Brugada syndrome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F038",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Left Atrial Appendage Occlusion Indication",
+      "stem": "A 74-year-old man with non-valvular atrial fibrillation (CHA2DS2-VASc score 5) suffers recurrent life-threatening gastrointestinal bleeding from colonic angiodysplasia on both apixaban and warfarin. What is the best alternative for stroke prevention?",
+      "options": [
+        {
+          "text": "Perform AV node ablation with pacemaker",
+          "rationale": "AV node ablation controls ventricular rate but does not eliminate atrial thromboembolism risk."
+        },
+        {
+          "text": "Percutaneous left atrial appendage occlusion",
+          "rationale": "LAA occlusion (e.g., Watchman device) is indicated in high-stroke-risk non-valvular AF patients with contraindications to long-term oral anticoagulation."
+        },
+        {
+          "text": "Switch to oral clopidogrel monotherapy",
+          "rationale": "Antiplatelet monotherapy is markedly inferior to anticoagulation or LAA occlusion for AF stroke prevention."
+        },
+        {
+          "text": "Switch to oral aspirin monotherapy",
+          "rationale": "Aspirin provides minimal stroke reduction in AF while still carrying bleeding risk."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F039",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Carotid Sinus Hypersensitivity",
+      "stem": "A 77-year-old man faints repeatedly while shaving or wearing a tight shirt collar. Carotid sinus massage produces a 4.2-second ventricular asystole reproducing his presyncope. What is the most effective definitive treatment?",
+      "options": [
+        {
+          "text": "Oral metoprolol tartrate twice daily",
+          "rationale": "Beta-blockers worsen sinus pauses and bradycardia in carotid sinus hypersensitivity."
+        },
+        {
+          "text": "Bilateral carotid endarterectomy surgery",
+          "rationale": "Carotid endarterectomy treats atherosclerotic stenosis, not baroreceptor hypersensitivity."
+        },
+        {
+          "text": "Permanent dual-chamber pacemaker insertion",
+          "rationale": "Cardioinhibitory carotid sinus syndrome (asystole >= 3 seconds with symptoms) is definitively treated with permanent pacing."
+        },
+        {
+          "text": "Oral fludrocortisone once daily",
+          "rationale": "Fludrocortisone treats neurogenic orthostatic hypotension, not cardioinhibitory asystole."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F040",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Early Repolarization vs Acute Pericarditis",
+      "stem": "A 23-year-old asymptomatic male athlete has a screening ECG showing concave ST-segment elevation in V2–V5 with prominent J-point notching and tall symmetric T waves. ST/T height ratio in V6 is 0.18, and PR segments are isoelectric. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Acute anterolateral ST-elevation MI",
+          "rationale": "STEMI typically presents with ischemic symptoms, convex ST elevation, and reciprocal depressions."
+        },
+        {
+          "text": "Benign early repolarization pattern",
+          "rationale": "J-point notching, tall T waves, ST/T ratio < 0.25 in V6, and absent PR depression in an asymptomatic athlete indicate benign early repolarization."
+        },
+        {
+          "text": "Stage I acute fibrinous pericarditis",
+          "rationale": "Acute pericarditis presents with pleuritic chest pain, PR depression, and ST/T ratio > 0.25 in V6."
+        },
+        {
+          "text": "Type 1 Brugada ECG pattern",
+          "rationale": "Brugada type 1 exhibits coved ST elevation with negative T waves specifically in V1–V2."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F041",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ashman Phenomenon in Atrial Fibrillation",
+      "stem": "A 70-year-old man with chronic atrial fibrillation has a telemetry strip showing an isolated wide QRS complex with RBBB morphology occurring immediately after a short R-R interval preceded by a long R-R interval, without a compensatory pause. What is this finding?",
+      "options": [
+        {
+          "text": "Premature ventricular contraction couplet",
+          "rationale": "PVCs typically have a full compensatory pause and do not specifically depend on a long-short R-R sequence."
+        },
+        {
+          "text": "Intermittent ventricular pre-excitation",
+          "rationale": "Pre-excitation produces delta waves and is unrelated to rate-dependent right bundle refractoriness."
+        },
+        {
+          "text": "Concealed His-Purkinje exit block",
+          "rationale": "Exit block causes dropped beats rather than isolated aberrantly conducted wide QRS complexes."
+        },
+        {
+          "text": "Ashman phenomenon aberrant conduction",
+          "rationale": "A long-short R-R sequence prolongs the right bundle refractory period, causing the subsequent early beat to conduct aberrantly with RBBB morphology."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F042",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Rate Control Target in Permanent AF",
+      "stem": "A 73-year-old man with permanent atrial fibrillation and preserved LVEF (60%) has no dyspnea, fatigue, or palpitations on metoprolol. His resting heart rate is 96/min. Based on the RACE II trial, what is the appropriate resting heart rate target?",
+      "options": [
+        {
+          "text": "Lenient target below 110 beats/min",
+          "rationale": "The RACE II trial showed lenient rate control (< 110 bpm) is non-inferior to strict control (< 80 bpm) in asymptomatic patients with preserved LV function."
+        },
+        {
+          "text": "Strict target below 60 beats/min",
+          "rationale": "Targeting < 60 bpm increases symptomatic bradycardia and pacemaker need without mortality benefit."
+        },
+        {
+          "text": "Strict target below 70 beats/min",
+          "rationale": "Strict rate control is only pursued if patients remain symptomatic or develop tachycardia-induced cardiomyopathy."
+        },
+        {
+          "text": "Target between 115 and 130 beats/min",
+          "rationale": "Sustained resting rates > 110 bpm risk tachycardia-induced cardiomyopathy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F043",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tachycardia-Induced Cardiomyopathy",
+      "stem": "A 55-year-old man presents with dyspnea and ankle edema. ECG shows atrial flutter with 2:1 conduction at 148/min for 4 months. Echocardiogram shows global LV hypokinesis with LVEF 30% and normal coronaries on angiography. What is the key feature of this cardiomyopathy?",
+      "options": [
+        {
+          "text": "Reversibility after restoring rate/rhythm",
+          "rationale": "Tachycardia-induced cardiomyopathy is a reversible form of systolic dysfunction that typically recovers LVEF within weeks to months of rate or rhythm control."
+        },
+        {
+          "text": "Contraindication to catheter ablation",
+          "rationale": "Cavotricuspid isthmus ablation is curative and first-line for atrial flutter causing cardiomyopathy."
+        },
+        {
+          "text": "Irreversible transmural myocardial scarring",
+          "rationale": "Myocardial fibrosis and scar are minimal compared with ischemic cardiomyopathy, permitting LVEF recovery."
+        },
+        {
+          "text": "Requirement for immediate heart transplant",
+          "rationale": "Most patients recover substantially after ablation or rate control without needing transplantation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F044",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Pacemaker-Mediated Tachycardia",
+      "stem": "A 74-year-old man with a dual-chamber (DDD) pacemaker presents with regular palpitations at 130/min (the upper tracking rate) with paced wide QRS complexes. Applying a magnet over the generator immediately terminates the tachycardia. What is the mechanism?",
+      "options": [
+        {
+          "text": "Endless-loop retrograde VA conduction",
+          "rationale": "Pacemaker-mediated tachycardia occurs when a PVC conducts retrogradely to the atrium, is sensed by the atrial lead, and triggers repetitive ventricular pacing; magnet application switches to asynchronous mode and breaks the loop."
+        },
+        {
+          "text": "Atrial lead dislodgement into ventricle",
+          "rationale": "Lead dislodgement causes loss of capture or undersensing rather than magnet-terminable upper-rate tracking."
+        },
+        {
+          "text": "Oversensing of pectoral myopotentials",
+          "rationale": "Myopotential oversensing in unipolar leads typically causes pacing inhibition (pauses), not regular tachycardia."
+        },
+        {
+          "text": "Generator battery end-of-life runaway",
+          "rationale": "Modern pacemakers have runaway protection circuits; PMT is an endless-loop reentry, not battery failure."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F045",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osborn (J) Waves in Hypothermia",
+      "stem": "A 62-year-old unhoused man is brought in during winter with core temperature 29.8 C and HR 42/min. ECG shows sinus bradycardia, prolonged PR/QRS/QT intervals, and positive deflections at the J point in leads II, III, aVF, and V4–V6. What is the primary management of these ECG changes?",
+      "options": [
+        {
+          "text": "Intravenous lidocaine continuous infusion",
+          "rationale": "Hypothermic myocardium is refractory to antiarrhythmics until core temperature exceeds 30–32 C."
+        },
+        {
+          "text": "Immediate transvenous pacemaker insertion",
+          "rationale": "Hypothermic sinus bradycardia is physiologic and responds to rewarming; intracardiac catheters risk provoking VF."
+        },
+        {
+          "text": "Active core rewarming and monitoring",
+          "rationale": "Osborn (J) waves reflect hypothermia-induced transmural voltage gradients and resolve with rewarming; avoid unnecessary antiarrhythmics."
+        },
+        {
+          "text": "Immediate emergent coronary angiography",
+          "rationale": "Osborn waves mimic STEMI but are driven by severe hypothermia rather than acute coronary occlusion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F046",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atrial Myxoma vs Arrhythmia Syncope",
+      "stem": "A 52-year-old woman has recurrent syncope when leaning forward, low-grade fever, and a mid-diastolic plop at the apex that varies with position. ECG shows sinus rhythm with left atrial enlargement. What is the primary diagnostic test?",
+      "options": [
+        {
+          "text": "24-hour Holter rhythm monitoring",
+          "rationale": "Her positional syncope and tumor plop point to mechanical obstruction rather than a primary arrhythmia."
+        },
+        {
+          "text": "Electrophysiology stimulation study",
+          "rationale": "Invasive EP testing is unnecessary when structural obstruction is suspected."
+        },
+        {
+          "text": "Exercise treadmill stress testing",
+          "rationale": "Stress testing is unsafe and nondiagnostic for mobile intracardiac masses."
+        },
+        {
+          "text": "Transthoracic echocardiography",
+          "rationale": "Left atrial myxoma causes positional mitral valve obstruction ('tumor plop') and constitutional symptoms; TTE is the initial diagnostic modality of choice."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F047",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pacing Mode Code Interpretation (DDDR)",
+      "stem": "A 71-year-old man with chronotropic incompetence and complete heart block receives a pacemaker programmed to DDDR mode. What does the fourth letter 'R' signify?",
+      "options": [
+        {
+          "text": "Refractory period automatic shortening",
+          "rationale": "Programmable refractory intervals are not represented by the letter 'R'."
+        },
+        {
+          "text": "Retrograde ventriculoatrial conduction block",
+          "rationale": "Position 4 indicates rate responsiveness, not retrograde conduction properties."
+        },
+        {
+          "text": "Rate-responsive sensor-driven modulation",
+          "rationale": "In the NASPE/BPEG code, position 4 ('R') denotes rate modulation via activity/minute-ventilation sensors for chronotropic incompetence."
+        },
+        {
+          "text": "Right ventricular septal lead positioning",
+          "rationale": "Lead site is not encoded in position 4 of the pacing nomenclature."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F048",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Wenckebach vs 2:1 AV Block Differentiation",
+      "stem": "A 69-year-old man has an ECG showing 2:1 AV block with narrow QRS complexes (88 ms) and ventricular rate 45/min. Intravenous atropine 1 mg improves conduction to 1:1 with a PR interval of 210 ms. Where is the site of block?",
+      "options": [
+        {
+          "text": "Left anterior and posterior fascicles",
+          "rationale": "Bifascicular infranodal block produces wide QRS and does not improve to 1:1 with atropine."
+        },
+        {
+          "text": "Sinoatrial exit conduction fibers",
+          "rationale": "SA exit block would produce missing P waves rather than 2:1 non-conducted P waves."
+        },
+        {
+          "text": "Distal His-Purkinje bundle branches",
+          "rationale": "Infranodal block typically worsens with atropine because faster sinus rates increase block ratio."
+        },
+        {
+          "text": "Within the compact AV node",
+          "rationale": "Improvement with atropine (vagolysis) and narrow QRS strongly localize 2:1 AV block to the AV node rather than the His-Purkinje system."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F049",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "First-Degree AV Block Threshold",
+      "stem": "A 58-year-old asymptomatic man undergoing preoperative evaluation has sinus rhythm at 66/min, PR interval 230 ms, and QRS 90 ms, with every P wave followed by a QRS complex. What is the appropriate preoperative action?",
+      "options": [
+        {
+          "text": "Place temporary transvenous pacemaker",
+          "rationale": "Temporary pacing is unnecessary for isolated first-degree AV block."
+        },
+        {
+          "text": "Proceed with surgery without pacing",
+          "rationale": "Isolated asymptomatic first-degree AV block (PR > 200 ms) is benign and does not require temporary or permanent pacing before surgery."
+        },
+        {
+          "text": "Administer preoperative atropine bolus",
+          "rationale": "Prophylactic atropine is not indicated in asymptomatic patients with normal heart rate."
+        },
+        {
+          "text": "Cancel surgery for EP study",
+          "rationale": "Invasive electrophysiology testing is not indicated for asymptomatic mild PR prolongation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F050",
+      "unitId": "W5F-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Antidromic AVRT ECG Appearance",
+      "stem": "A 26-year-old man with known WPW syndrome presents with regular wide-complex tachycardia at 205/min. His baseline ECG has delta waves in the exact same polarity as the tachycardia QRS complexes. What is the direction of impulse conduction during this tachycardia?",
+      "options": [
+        {
+          "text": "Anterograde slow pathway, retrograde fast pathway",
+          "rationale": "Slow-fast reentry within the AV node defines typical AVNRT, not WPW antidromic AVRT."
+        },
+        {
+          "text": "Anterograde AV node, retrograde accessory pathway",
+          "rationale": "Conduction down the AV node and up the accessory pathway defines orthodromic AVRT, which has a narrow QRS."
+        },
+        {
+          "text": "Anterograde accessory pathway, retrograde AV node",
+          "rationale": "Antidromic AVRT conducts down the accessory pathway (producing maximally pre-excited wide QRS complexes) and back up the AV node."
+        },
+        {
+          "text": "Macro-reentry around the tricuspid annulus",
+          "rationale": "Cavotricuspid isthmus macro-reentry produces typical atrial flutter."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Paroxysmal Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535439/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

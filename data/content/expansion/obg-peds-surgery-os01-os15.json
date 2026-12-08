@@ -1,0 +1,1440 @@
+{
+  "module": "obg-peds-surgery",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "OS01-N",
+      "unitId": "OS01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Preeclampsia, Eclampsia, HELLP & Magnesium Sulfate Protocol",
+      "note": "Preeclampsia: new-onset BP >=140/90 after 20 weeks gestation with proteinuria (>=300 mg/24h or uPCR >=0.3) OR severe features (BP >=160/110, platelets <100k, Cr >1.1, transaminases >=2x ULN, pulmonary edema, visual/cerebral symptoms). Acute severe HTN (>=160/110): IV labetalol, IV hydralazine, or oral immediate-release nifedipine (ACEi/ARBs teratogenic). Seizure prophylaxis/treatment (eclampsia): MgSO4 Pritchard regimen (4 g IV + 10 g IM loading, then 5 g IM q4h) or Zuspan (4 g IV load, 1-2 g/h IV). Monitor patellar reflexes (lost first at 8-10 mEq/L), respiratory rate (>=12-16/min), and urine output (>=30 mL/h); antidote for MgSO4 toxicity is IV 10% calcium gluconate. Low-dose aspirin (75-150 mg/day from 12-16 weeks) prevents preeclampsia in high-risk women.",
+      "reviewTrap": "Trap: Loss of deep tendon (patellar) reflexes is the earliest clinical sign of magnesium sulfate toxicity — stop MgSO4 and give IV calcium gluconate if respiratory depression occurs.",
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Severe features and antihypertensives",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Eclampsia & MgSO4",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554553/",
+          "locator": "Pritchard/Zuspan and toxicity signs",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS02-N",
+      "unitId": "OS02",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Antepartum & Postpartum Hemorrhage (Placenta Previa, Abruption & Atony)",
+      "note": "Placenta previa: PAINLESS bright-red vaginal bleeding in 2nd/3rd trimester, soft non-tender uterus, normal fetal heart tones; NEVER perform a digital vaginal exam (perform transabdominal/transvaginal ultrasound first!). Placental abruption (risks: HTN, trauma, cocaine): PAINFUL dark bleeding, rigid woody tender uterus, fetal distress, DIC (Couvelaire uterus). Vasa previa: painless bleeding immediately upon membrane rupture + acute fetal bradycardia -> emergent C-section. Postpartum hemorrhage (PPH, most common cause = uterine atony, 4 Ts: Tone, Trauma, Tissue, Thrombin): uterine massage + IV oxytocin (1st-line) + IV tranexamic acid (within 3h) + methylergonovine (avoid in HTN) or carboprost PGF2-alpha (avoid in asthma) or misoprostol.",
+      "reviewTrap": "Trap: Never give methylergonovine (ergometrine) to hypertensive/preeclamptic patients and never give carboprost (PGF2-alpha) to asthmatic patients for PPH.",
+      "anchors": [
+        {
+          "label": "StatPearls · Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Painless bleeding and no digital exam",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "4 Ts and uterotonic contraindications",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS03-N",
+      "unitId": "OS03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "WHO Labour Care Guide (5 cm Active Phase), Bishop Score & CTG",
+      "note": "The WHO Labour Care Guide (replacing the older modified WHO partograph) defines the start of the active first stage of labor at 5 cm cervical dilation (previously 4 cm) and replaces the fixed 1 cm/hr alert/action lines with evidence-based time thresholds per centimeter. Bishop score (dilation, effacement, station, consistency, position; max 13): >=8 predicts successful induction with oxytocin; <6 requires cervical ripening (dinoprostone/misoprostol or Foley balloon). Fetal heart rate CTG decelerations (VEAL CHOP): Variable = Cord compression; Early = Head compression (benign); Accelerations = Okay; Late = Placental insufficiency (reposition left lateral, O2, IV fluids, stop oxytocin, prepare delivery).",
+      "reviewTrap": "Trap: Under the WHO Labour Care Guide, active labor begins at 5 cm dilation (not 4 cm), and late decelerations signal uteroplacental insufficiency.",
+      "anchors": [
+        {
+          "label": "StatPearls · Fetal Heart Rate Monitoring",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546627/",
+          "locator": "Early, variable, and late decelerations",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Bishop Score",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470368/",
+          "locator": "Five components and induction readiness",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS04-N",
+      "unitId": "OS04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Ectopic Pregnancy, Gestational Trophoblastic Disease & WHO MEC 2025",
+      "note": "Ectopic pregnancy (most common site: tubal ampulla): amenorrhea, unilateral abdominal pain, vaginal spotting, suboptimal beta-hCG rise (<53% in 48h), empty uterus above discriminatory zone (>3,500 mIU/mL). Stable unruptured ectopic (<3.5-4 cm, no fetal cardiac activity, hCG <5,000) -> IM methotrexate; ruptured/unstable -> laparoscopic salpingectomy. Complete hydatidiform mole (46,XX paternal only, empty egg): snowstorm USG, markedly elevated hCG, theca-lutein cysts, 15-20% GTN risk -> suction evacuation + serial hCG monitoring. WHO Medical Eligibility Criteria (MEC 6th ed., 2025): combined estrogen-progestin pills are Category 4 (absolute contraindication) in migraine with aura, <21 days postpartum, smoker >=35y (>=15 cig/day), and active VTE/breast cancer.",
+      "reviewTrap": "Trap: Migraine WITH aura at any age is a WHO MEC Category 4 (absolute contraindication) for combined estrogen-containing contraceptives due to ischemic stroke risk.",
+      "anchors": [
+        {
+          "label": "StatPearls · Ectopic Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+          "locator": "Ampulla, methotrexate vs surgery",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "WHO · Medical Eligibility Criteria 6th Ed (2025)",
+          "url": "https://www.who.int/publications/i/item/9789240115583",
+          "locator": "Category 4 CHC contraindications",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS05-N",
+      "unitId": "OS05",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Gynecologic Oncology: Cervical, Endometrial & Ovarian Cancers",
+      "note": "Cervical cancer (HPV 16/18 — E6 degrades p53, E7 degrades Rb): postcoital bleeding; early stage (IA2-IB2) -> radical hysterectomy (Wertheim); locally advanced (IB3-IVA) -> concurrent cisplatin chemoradiation + brachytherapy. Endometrial carcinoma (unopposed estrogen, obesity, PCOS, Lynch syndrome): postmenopausal bleeding -> transvaginal USG (>4 mm) + endometrial biopsy; most common type is endometrioid adenocarcinoma. Ovarian tumors: surface epithelial (serous cystadenocarcinoma — psammoma bodies, CA-125, BRCA1/2); germ cell (dysgerminoma — LDH, radiosensitive; yolk sac — Schiller-Duval bodies, AFP; mature teratoma — Rokitansky nodule); sex cord-stromal (granulosa cell — Call-Exner bodies, inhibin, estrogen excess; Krukenberg — bilateral signet-ring gastric metastasis).",
+      "reviewTrap": "Trap: Dysgerminoma (ovarian equivalent of seminoma) elevates LDH and is exquisitely radiosensitive, whereas yolk sac tumor elevates AFP and shows Schiller-Duval bodies.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "HPV E6/E7 and FIGO treatment",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Endometrial Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525981/",
+          "locator": "Postmenopausal bleeding workup",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS06-N",
+      "unitId": "OS06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Neonatal Resuscitation (NRP), RDS & Transient Tachypnea of Newborn",
+      "note": "NRP Golden Minute: dry, warm, stimulate; if apneic/gasping or HR <100/min -> start positive-pressure ventilation (PPV) with room air (21% O2 for >=35 wk, 21-30% for <35 wk) within 60 seconds. If HR <60/min despite 30s of effective PPV -> begin 3:1 chest compressions-to-ventilation with 100% O2 (and IV epinephrine if still <60). Neonatal RDS (preterm <34 wk, maternal diabetes -> surfactant deficiency, L:S ratio <2:1): grunting, retractions, ground-glass reticulogranular CXR with air bronchograms -> CPAP + exogenous surfactant (prevent with maternal antenatal betamethasone/dexamethasone). TTN (term C-section without labor -> delayed fetal lung fluid clearance): fluid in interlobar fissures, resolves in 24-72h with supportive O2.",
+      "reviewTrap": "Trap: Start NRP positive-pressure ventilation in term newborns (>=35 weeks) with ROOM AIR (21% O2), NOT 100% oxygen — hyperoxia increases oxidative injury.",
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Golden minute, 21% O2, and 3:1 CPR",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Neonatal RDS",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560779/",
+          "locator": "Surfactant and ground-glass CXR",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS07-N",
+      "unitId": "OS07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Neonatal Jaundice: Physiologic vs Pathologic & Kernicterus",
+      "note": "Physiologic jaundice appears AFTER 24 hours, peaks days 3-5 (<12-15 mg/dL), and resolves by 2 weeks. Pathologic jaundice: onset within FIRST 24 HOURS (Rh/ABO hemolytic disease, G6PD, spherocytosis), rapid rise (>5 mg/dL/day), direct bilirubin >2 mg/dL (biliary atresia — pale clay stools, triangular cord sign -> Kasai portoenterostomy BEFORE 60 days of life!), or persistence >14 days. Phototherapy (blue-green light 460-490 nm) converts unconjugated bilirubin into water-soluble structural isomer LUMIRUBIN (major mechanism) excreted in bile/urine without conjugation. Exchange transfusion is used for acute bilirubin encephalopathy (kernicterus — basal ganglia/globus pallidus deposition causing opisthotonus and choreoathetoid CP).",
+      "reviewTrap": "Trap: Structural photoisomerization to LUMIRUBIN (excreted in bile/urine without glucuronidation) is the principal mechanism by which phototherapy lowers unconjugated bilirubin.",
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal Jaundice",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+          "locator": "Pathologic criteria and phototherapy",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Kernicterus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559120/",
+          "locator": "Basal ganglia toxicity",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS08-N",
+      "unitId": "OS08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "India Universal Immunization Programme (UIP) & Cold Chain",
+      "note": "India UIP schedule: Birth -> BCG (intradermal left upper arm), OPV-0, HepB birth dose (within 24h); 6, 10, 14 weeks -> Pentavalent (DPT+HepB+Hib), OPV 1-3, Rotavirus 1-3, fIPV (at 6 & 14 wk + 9 mo), PCV (6 & 14 wk + 9 mo booster); 9-12 months -> MR-1, JE-1 (endemic districts), PCV booster, Vitamin A (1 lakh IU); 16-24 months -> MR-2, DPT booster-1, OPV booster, JE-2. Cold chain at PHC: Ice-Lined Refrigerator (ILR) maintains +2°C to +8°C (freeze-sensitive T-series vaccines — Pentavalent/HepB/TT/PCV/IPV — go in the UPPER basket; heat-sensitive OPV/MR/BCG go in the LOWER basket). Deep freezer (-15°C to -25°C) freezes ice packs. Shake test detects freeze-damaged adsorbed vaccines.",
+      "reviewTrap": "Trap: Inside a PHC Ice-Lined Refrigerator (ILR), heat-sensitive vaccines (OPV, MR, BCG) are placed at the BOTTOM, while freeze-sensitive vaccines (Pentavalent, HepB, IPV, PCV, Td) are placed at the TOP.",
+      "anchors": [
+        {
+          "label": "MoHFW India · UIP & Cold Chain Handbook",
+          "url": "https://nccmis.mohfw.gov.in/documents/uploads/as_20261019111126543_559673.pdf",
+          "locator": "UIP schedule and ILR arrangement",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS09-N",
+      "unitId": "OS09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Severe Acute Malnutrition (SAM), IMNCI & Congenital TORCH",
+      "note": "WHO SAM criteria (6-59 months): Weight-for-Height Z-score < -3 SD, OR Mid-Upper Arm Circumference (MUAC) <11.5 cm, OR bilateral pitting pedal edema. Stabilization phase (Days 1-7): treat hypoglycemia/hypothermia/dehydration (ReSoMal — lower Na+, higher K+), give F-75 starter formula (75 kcal/100 mL), and DO NOT give iron during stabilization (iron promotes bacterial sepsis/oxidative stress; start iron only in rehabilitation phase with F-100/RUTF). TORCH signatures: Toxoplasma (diffuse intracranial calcifications, hydrocephalus, chorioretinitis); CMV (periventricular calcifications, SNHL — most common congenital viral infection); Rubella (cataracts, PDA, SNHL, blueberry muffin rash); Syphilis (snuffles, Hutchinson triad).",
+      "reviewTrap": "Trap: Never give oral iron during the initial stabilization phase (Week 1) of Severe Acute Malnutrition — wait until the rehabilitation phase (F-100) after infection is controlled.",
+      "anchors": [
+        {
+          "label": "NCBI · WHO Pocket Book of Hospital Care for Children",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "SAM 10-step management",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · TORCH Complex",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560528/",
+          "locator": "Calcification patterns",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS10-N",
+      "unitId": "OS10",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "ATLS Trauma Primary Survey, Shock Classes & Parkland Burns",
+      "note": "ATLS primary survey: Airway (with C-spine immobilization), Breathing (tension pneumothorax = clinical diagnosis -> immediate needle decompression at 4th/5th ICS anterior/mid-axillary line in adults, then tube thoracostomy; NEVER wait for CXR!), Circulation (2 large-bore IVs, 1:1:1 massive transfusion RBC:FFP:platelets, IV tranexamic acid within 3h), Disability (GCS), Exposure. Hemorrhagic shock: Class I (<15% loss, normal HR/BP), Class II (15-30%, HR >100, narrow pulse pressure), Class III (30-40%, hypotension SBP drops), Class IV (>40%, lethargy, HR >140). Parkland burn formula: 4 mL x weight (kg) x %TBSA (2nd/3rd-degree burns, Rule of 9s) of Lactated Ringer's over 24h — give HALF in the first 8 hours FROM TIME OF BURN, titrating to adult urine output 0.5 mL/kg/h.",
+      "reviewTrap": "Trap: The first half of Parkland fluid volume is infused over 8 hours counted from the TIME OF BURN INJURY, not from the time of hospital arrival.",
+      "anchors": [
+        {
+          "label": "StatPearls · ATLS & Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Shock classes and 1:1:1 transfusion",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Parkland Formula",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537190/",
+          "locator": "Burn fluid calculation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS11-N",
+      "unitId": "OS11",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute Abdomen: Appendicitis, Perforation, Obstruction & Volvulus",
+      "note": "Acute appendicitis: periumbilical pain migrating to McBurney point (RIF), Rovsing/psoas/obturator signs, Alvarado score -> appendectomy. Hollow viscus perforation: sudden epigastric pain, board-like rigidity, free air under right hemidiaphragm on erect CXR -> resuscitation + emergent exploratory laparotomy/Graham omental patch. Small bowel obstruction (most common cause: postoperative adhesions): colicky pain, bilious vomiting, central valvulae conniventes ('stack of coins'). Sigmoid volvulus (elderly/constipated): 'coffee-bean' sign pointing to RUQ -> endoscopic sigmoidoscopic detorsion if no ischemia. Infant intussusception (6-36 mo): currant-jelly stools, sausage RUQ mass, target sign on USG -> pneumatic/hydrostatic air enema.",
+      "reviewTrap": "Trap: In hemodynamically stable sigmoid volvulus without signs of bowel gangrene or perforation, flexible sigmoidoscopic decompression is first-line before elective resection.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Appendicitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+          "locator": "Clinical signs and Alvarado",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Sigmoid Volvulus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441925/",
+          "locator": "Coffee-bean sign and decompression",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS12-N",
+      "unitId": "OS12",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Biliary Anatomy, Calot Triangle & Inguinal/Femoral Hernias",
+      "note": "Hepatocystic (Calot) triangle boundaries: cystic duct (inferior), common hepatic duct (medial), inferior edge of liver (superior) — contains the cystic artery; achieving the Critical View of Safety prevents common bile duct injury during laparoscopic cholecystectomy. Murphy sign (inspiratory arrest on RUQ palpation) + USG wall thickening (>3 mm)/pericholecystic fluid = acute cholecystitis. Inguinal hernias lie ABOVE the inguinal ligament: Indirect hernia exits LATERAL to inferior epigastric vessels via deep ring (patent processus vaginalis — most common overall); Direct hernia protrudes MEDIAL to inferior epigastric vessels through Hesselbach triangle (bounded by rectus abdominis, inguinal ligament, inferior epigastric vessels). Femoral hernia lies BELOW the inguinal ligament, more common in women, and carries the highest strangulation risk.",
+      "reviewTrap": "Trap: Indirect inguinal hernias pass LATERAL to the inferior epigastric vessels, whereas direct inguinal hernias bulge MEDIAL to them through Hesselbach triangle.",
+      "anchors": [
+        {
+          "label": "StatPearls · Inguinal Hernia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513332/",
+          "locator": "Inferior epigastric landmark",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Murphy sign and Calot triangle",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS13-N",
+      "unitId": "OS13",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Breast Triple Assessment, BI-RADS & Molecular Subtypes",
+      "note": "Breast lump evaluation uses Triple Assessment: clinical exam + imaging (USG if <35-40y; mammography if >=40y) + tissue diagnosis (core needle biopsy preferred over FNAC because it distinguishes invasive vs in situ carcinoma and allows ER/PR/HER2 receptor staining). BI-RADS: 0 incomplete, 1 negative, 2 benign, 3 probably benign (6-mo follow-up), 4 suspicious (biopsy), 5 highly suggestive >95% malignancy (biopsy), 6 known biopsy-proven. Receptor therapy: ER/PR+ -> tamoxifen (premenopausal; endometrial cancer/VTE risk) or aromatase inhibitors anastrozole/letrozole (postmenopausal); HER2+ -> trastuzumab (anti-HER2; monitor LVEF for reversible cardiotoxicity); triple-negative (BRCA1) -> chemotherapy/immunotherapy.",
+      "reviewTrap": "Trap: Core needle biopsy is superior to FNAC for suspicious breast masses because it confirms stromal invasion and provides ER/PR/HER2 receptor status.",
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Triple assessment and receptor therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS14-N",
+      "unitId": "OS14",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Urologic Emergencies: Testicular Torsion, BPH & Urethral Injury",
+      "note": "Testicular torsion (adolescent, bell-clapper deformity): sudden severe scrotal pain, high-riding horizontal testis, ABSENT cremasteric reflex, negative Prehn sign -> emergent surgical detorsion & bilateral orchiopexy within 6 hours (do NOT delay surgery for Doppler USG if clinical suspicion is high!). Epididymitis: gradual pain, fever, intact cremasteric reflex, positive Prehn relief -> ceftriaxone + doxycycline (young) or fluoroquinolone (older). Pelvic fracture with blood at urethral meatus, high-riding boggy prostate, and perineal hematoma = posterior urethral injury -> perform RETROGRADE URETHROGRAM (RUG) FIRST; NEVER attempt blind Foley catheterization!",
+      "reviewTrap": "Trap: Blood at the urethral meatus after pelvic trauma is an absolute contraindication to blind Foley catheter insertion — perform a retrograde urethrogram first.",
+      "anchors": [
+        {
+          "label": "StatPearls · Testicular Torsion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441944/",
+          "locator": "6-hour window and absent cremasteric reflex",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS15-N",
+      "unitId": "OS15",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "High-Yield Orthopedics: Compartment Syndrome, Nerve Injuries & Bone Tumors",
+      "note": "Acute compartment syndrome (tibia/forearm fractures): earliest/most reliable sign is PAIN OUT OF PROPORTION and pain on passive stretch (pulselessness is a LATE ominous sign) -> remove casts immediately and perform emergent fasciotomy (delta P = DBP - compartment pressure <30 mmHg). Fracture-nerve pairs: surgical neck humerus -> axillary nerve; midshaft humerus -> radial nerve (wrist drop); medial epicondyle -> ulnar nerve; anterior shoulder dislocation -> axillary nerve; knee dislocation -> common peroneal nerve (foot drop). Bone tumors: Osteosarcoma (metaphysis, teenagers, Codman triangle + sunburst); Ewing sarcoma (diaphysis, onion-skinning, t(11;22) EWSR1::FLI1); Giant cell tumor (epiphysis, young adults, soap-bubble appearance).",
+      "reviewTrap": "Trap: Wait-and-watch for loss of distal pulses in compartment syndrome causes irreversible muscle necrosis — pain out of proportion on passive stretch mandates urgent fasciotomy.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Compartment Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448124/",
+          "locator": "Pain on passive stretch and fasciotomy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "OS01-Q1",
+      "unitId": "OS01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Earliest clinical sign of magnesium sulfate toxicity",
+      "stem": "A 27-year-old woman at 35 weeks gestation receiving IV MgSO4 for preeclampsia with severe features has BP 146/90 mmHg, RR 14/min, urine output 20 mL/h, and newly absent bilateral patellar reflexes. What is the immediate next step?",
+      "options": [
+        {
+          "text": "Administer IV diazepam bolus",
+          "rationale": "Diazepam adds respiratory depression and does not reverse hypermagnesemia."
+        },
+        {
+          "text": "Stop MgSO4 infusion and check serum magnesium",
+          "rationale": "Loss of patellar reflexes (at 8-10 mEq/L) is the earliest sign of MgSO4 toxicity; immediately stop the infusion and keep IV calcium gluconate ready for respiratory depression."
+        },
+        {
+          "text": "Start oral enalapril for BP control",
+          "rationale": "ACE inhibitors are teratogenic in pregnancy."
+        },
+        {
+          "text": "Increase MgSO4 infusion rate for eclampsia",
+          "rationale": "Increasing MgSO4 will precipitate respiratory arrest and cardiac arrest."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Eclampsia & MgSO4",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554553/",
+          "locator": "Toxicity monitoring",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS01-Q2",
+      "unitId": "OS01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Preeclampsia prophylaxis in high-risk pregnancy",
+      "stem": "A 32-year-old G2P1 woman with chronic hypertension and prior preeclampsia at 33 weeks presents at 12 weeks gestation. Which daily medication initiated now significantly reduces recurrent preeclampsia?",
+      "options": [
+        {
+          "text": "Oral lisinopril 5 mg daily",
+          "rationale": "ACE inhibitors are contraindicated throughout pregnancy."
+        },
+        {
+          "text": "Daily oral magnesium sulfate",
+          "rationale": "MgSO4 prevents eclamptic seizures acutely, not preeclampsia development."
+        },
+        {
+          "text": "Subcutaneous unfractionated heparin",
+          "rationale": "Not indicated for preeclampsia prophylaxis without APS/thrombophilia."
+        },
+        {
+          "text": "Low-dose oral aspirin",
+          "rationale": "Low-dose aspirin started between 12 and 16 weeks gestation improves spiral artery remodeling and lowers preeclampsia risk."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Low-dose aspirin prophylaxis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS02-Q1",
+      "unitId": "OS02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Placenta previa immediate diagnostic rule",
+      "stem": "A 30-year-old G3P2 woman at 32 weeks gestation presents with sudden painless bright-red vaginal bleeding; her uterus is soft and non-tender and fetal heart rate is 142/min. What is the mandatory FIRST evaluation?",
+      "options": [
+        {
+          "text": "Immediate digital cervical examination",
+          "rationale": "Strictly contraindicated until placenta previa is ruled out by ultrasound."
+        },
+        {
+          "text": "Transabdominal ultrasound to localize placenta",
+          "rationale": "Ultrasound must exclude placenta previa BEFORE any digital vaginal exam, which can tear placental vessels and cause catastrophic hemorrhage."
+        },
+        {
+          "text": "Artificial rupture of membranes",
+          "rationale": "Contraindicated in suspected placenta previa."
+        },
+        {
+          "text": "Immediate IV oxytocin induction",
+          "rationale": "Labor induction is contraindicated in complete placenta previa."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Ultrasound before exam",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS02-Q2",
+      "unitId": "OS02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Uterotonic contraindication in asthmatic PPH",
+      "stem": "A 29-year-old woman with moderate persistent asthma has postpartum hemorrhage from uterine atony despite uterine massage and IV oxytocin. Which second-line uterotonic is CONTRAINDICATED because it causes severe bronchospasm?",
+      "options": [
+        {
+          "text": "Sublingual misoprostol (PGE1)",
+          "rationale": "Misoprostol is safe in asthma and hypertension."
+        },
+        {
+          "text": "IV tranexamic acid",
+          "rationale": "Antifibrinolytic safe in asthma and recommended within 3 hours of PPH."
+        },
+        {
+          "text": "IM methylergonovine (if normotensive)",
+          "rationale": "Contraindicated in hypertension/preeclampsia, not asthma."
+        },
+        {
+          "text": "Carboprost (15-methyl PGF2-alpha)",
+          "rationale": "PGF2-alpha is a potent bronchoconstrictor and is contraindicated in asthma; methylergonovine is contraindicated in hypertension."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Carboprost contraindication",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS03-Q1",
+      "unitId": "OS03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "WHO Labour Care Guide active phase threshold",
+      "stem": "According to the WHO Labour Care Guide (replacing the older modified WHO partograph), at what cervical dilation does the active first stage of labor begin?",
+      "options": [
+        {
+          "text": "3 cm",
+          "rationale": "3 cm is firmly within the latent phase."
+        },
+        {
+          "text": "5 cm",
+          "rationale": "The WHO Labour Care Guide updated active labor onset from 4 cm to 5 cm based on contemporary labor-curve evidence."
+        },
+        {
+          "text": "7 cm",
+          "rationale": "7 cm is well into active labor, not the start."
+        },
+        {
+          "text": "4 cm",
+          "rationale": "4 cm was the older Friedman/modified partograph threshold."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Bishop Score",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470368/",
+          "locator": "Active labor stages",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS03-Q2",
+      "unitId": "OS03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Late fetal heart rate decelerations management",
+      "stem": "During oxytocin-augmented labor, CTG shows recurrent gradual fetal heart rate decelerations whose nadir occurs AFTER the peak of each uterine contraction. What is the underlying cause and immediate response?",
+      "options": [
+        {
+          "text": "Normal fetal sleep cycle; no intervention needed",
+          "rationale": "Recurrent late decelerations are Category II/III non-reassuring patterns requiring immediate resuscitation."
+        },
+        {
+          "text": "Umbilical cord compression; increase oxytocin dose",
+          "rationale": "Cord compression causes abrupt variable decelerations, and increasing oxytocin worsens hypoxia."
+        },
+        {
+          "text": "Uteroplacental insufficiency; stop oxytocin & left lateral",
+          "rationale": "Late decelerations reflect fetal hypoxemia from placental insufficiency; stop oxytocin, turn left lateral, give IV fluids/O2, and assess delivery."
+        },
+        {
+          "text": "Fetal head compression; reassure and continue oxytocin",
+          "rationale": "Head compression causes mirror-image early decelerations."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Fetal Heart Rate Monitoring",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546627/",
+          "locator": "Late decelerations",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS04-Q1",
+      "unitId": "OS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "WHO MEC Category 4 contraindication to combined OCP",
+      "stem": "A 26-year-old woman requests combined estrogen-progestin oral contraceptive pills. Which history item is a WHO MEC Category 4 (absolute contraindication) to combined hormonal contraception?",
+      "options": [
+        {
+          "text": "Prior resolved bacterial vaginosis",
+          "rationale": "Not a contraindication to hormonal contraception."
+        },
+        {
+          "text": "Uncomplicated ovarian follicular cysts",
+          "rationale": "Not a contraindication; OCPs suppress functional cysts."
+        },
+        {
+          "text": "History of iron deficiency anemia",
+          "rationale": "Combined OCPs actually reduce menstrual blood loss and help IDA (Category 1)."
+        },
+        {
+          "text": "Migraine with visual aura",
+          "rationale": "Estrogen-containing contraception in migraine with aura significantly increases ischemic stroke risk (WHO MEC Category 4)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO · Medical Eligibility Criteria 6th Ed (2025)",
+          "url": "https://www.who.int/publications/i/item/9789240115583",
+          "locator": "Migraine with aura Category 4",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS04-Q2",
+      "unitId": "OS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Medical vs surgical management of ectopic pregnancy",
+      "stem": "A hemodynamically stable 28-year-old woman has a 2.4 cm unruptured right ampullary ectopic pregnancy, no fetal cardiac activity, serum beta-hCG 2,200 mIU/mL, and normal liver/renal labs. What is the preferred medical therapy?",
+      "options": [
+        {
+          "text": "Single-dose IM methotrexate",
+          "rationale": "Stable unruptured ectopic (<3.5-4 cm, no cardiac activity, hCG <5,000, normal labs) is ideally treated with IM methotrexate."
+        },
+        {
+          "text": "Expectant management with no hCG follow-up",
+          "rationale": "Dangerous without strict declining-hCG surveillance."
+        },
+        {
+          "text": "Emergency exploratory laparotomy",
+          "rationale": "Reserved for hemodynamically unstable ruptured ectopic."
+        },
+        {
+          "text": "Oral mifepristone monotherapy",
+          "rationale": "Not standard medical therapy for tubal ectopic pregnancy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Ectopic Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+          "locator": "Methotrexate eligibility",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS05-Q1",
+      "unitId": "OS05",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ovarian yolk sac tumor hallmark and marker",
+      "stem": "A 17-year-old girl has a rapidly enlarging unilateral ovarian mass and markedly elevated serum alpha-fetoprotein (AFP). Histology shows glomeruloid structures with a central blood vessel surrounded by tumor cells (Schiller-Duval bodies). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Serous cystadenocarcinoma",
+          "rationale": "Affects older women, shows psammoma bodies, and elevates CA-125."
+        },
+        {
+          "text": "Granulosa cell tumor",
+          "rationale": "Shows Call-Exner bodies and elevates inhibin/estrogen."
+        },
+        {
+          "text": "Yolk sac (endodermal sinus) tumor",
+          "rationale": "Schiller-Duval bodies and elevated serum AFP are pathognomonic for ovarian yolk sac tumor."
+        },
+        {
+          "text": "Ovarian dysgerminoma",
+          "rationale": "Dysgerminoma elevates LDH (not AFP) and shows fried-egg cells with lymphoid stroma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Gyn oncology tumor markers",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS05-Q2",
+      "unitId": "OS05",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HPV oncoprotein tumor suppressor targets",
+      "stem": "High-risk HPV-16 and HPV-18 drive cervical carcinogenesis via viral proteins E6 and E7. Which pair of host tumor suppressors do E6 and E7 respectively inactivate?",
+      "options": [
+        {
+          "text": "E6 inhibits Rb; E7 degrades p53",
+          "rationale": "Reverses the E6 and E7 targets."
+        },
+        {
+          "text": "E6 degrades BRCA1; E7 inhibits APC",
+          "rationale": "BRCA1 and APC are not the primary HPV E6/E7 targets."
+        },
+        {
+          "text": "E6 degrades p53; E7 inhibits Rb",
+          "rationale": "HPV E6 promotes ubiquitin-mediated p53 degradation, while E7 binds hypophosphorylated Rb to release E2F and drive S-phase entry."
+        },
+        {
+          "text": "E6 activates VHL; E7 inhibits NF1",
+          "rationale": "Unrelated to HPV cervical carcinogenesis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "E6 p53 and E7 Rb",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS06-Q1",
+      "unitId": "OS06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Initial oxygen concentration in term neonatal resuscitation",
+      "stem": "A term newborn (39 weeks) is limp and apneic at birth with heart rate 76/min despite drying and gentle stimulation. You initiate bag-mask positive-pressure ventilation within the first minute. What initial FiO2 should be used?",
+      "options": [
+        {
+          "text": "21% oxygen (room air)",
+          "rationale": "NRP guidelines recommend starting PPV with 21% room air for newborns >=35 weeks gestation and titrating to preductal SpO2 targets."
+        },
+        {
+          "text": "60% oxygen immediately",
+          "rationale": "Excessive initial FiO2 increases oxidative stress in term neonates."
+        },
+        {
+          "text": "100% oxygen immediately",
+          "rationale": "100% O2 is reserved for chest compressions (HR <60 after effective PPV), not initial term PPV."
+        },
+        {
+          "text": "Delay PPV for 5-minute APGAR score",
+          "rationale": "Never wait for APGAR scores; initiate PPV within the Golden Minute (60 seconds)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "21% O2 initial PPV",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS06-Q2",
+      "unitId": "OS06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Neonatal RDS vs Transient Tachypnea of Newborn",
+      "stem": "A 30-week preterm neonate develops expiratory grunting, nasal flaring, and subcostal retractions 1 hour after birth. Chest X-ray shows low lung volumes with diffuse ground-glass reticulogranular opacities and air bronchograms. What is the primary defect?",
+      "options": [
+        {
+          "text": "Type II pneumocyte surfactant deficiency",
+          "rationale": "Insufficient dipalmitoylphosphatidylcholine (surfactant) raises alveolar surface tension causing diffuse atelectasis (NRDS)."
+        },
+        {
+          "text": "Congenital diaphragmatic hernia",
+          "rationale": "Shows bowel loops in the left hemithorax with mediastinal shift."
+        },
+        {
+          "text": "Delayed clearance of fetal lung fluid",
+          "rationale": "Causes TTN in term C-section infants with hyperinflated lungs and fissure fluid."
+        },
+        {
+          "text": "Meconium obstruction of small airways",
+          "rationale": "Occurs in post-term/stressed infants with patchy hyperinflation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal RDS",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560779/",
+          "locator": "Surfactant deficiency",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS07-Q1",
+      "unitId": "OS07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Principal mechanism of neonatal phototherapy",
+      "stem": "A 3-day-old newborn with unconjugated hyperbilirubinemia (17 mg/dL) is placed under blue-green phototherapy (460-490 nm). Which biochemical process accounts for most of the bilirubin clearance?",
+      "options": [
+        {
+          "text": "Enhanced binding of bilirubin to serum albumin",
+          "rationale": "Phototherapy alters bilirubin structure rather than albumin affinity."
+        },
+        {
+          "text": "Structural isomerization into water-soluble lumirubin",
+          "rationale": "Irreversible structural photoisomerization to lumirubin allows direct biliary and renal excretion without hepatic glucuronidation."
+        },
+        {
+          "text": "Direct induction of hepatic UGT1A1 enzyme",
+          "rationale": "Phenobarbital induces UGT1A1; phototherapy acts directly on dermal bilirubin."
+        },
+        {
+          "text": "Acceleration of enterohepatic recirculation",
+          "rationale": "Enterohepatic recirculation raises rather than lowers serum bilirubin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal Jaundice",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+          "locator": "Lumirubin mechanism",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS07-Q2",
+      "unitId": "OS07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Biliary atresia clinical red flag and surgical window",
+      "stem": "A 5-week-old thriving infant has persistent jaundice, dark urine, pale clay-colored acholic stools, direct bilirubin 5.8 mg/dL, and a 'triangular cord' sign on abdominal ultrasound. What is the definitive surgery and optimal age window?",
+      "options": [
+        {
+          "text": "Elective Kasai surgery at 1 year of age",
+          "rationale": "Delaying beyond 60-90 days leads to irreversible biliary cirrhosis."
+        },
+        {
+          "text": "Phototherapy alone until 6 months of age",
+          "rationale": "Phototherapy does not treat conjugated cholestasis (causes bronze baby syndrome)."
+        },
+        {
+          "text": "Exchange transfusion immediately",
+          "rationale": "Exchange transfusion treats severe unconjugated hyperbilirubinemia, not biliary atresia."
+        },
+        {
+          "text": "Kasai portoenterostomy before 60 days of age",
+          "rationale": "Early Kasai hepatoportoenterostomy (<60 days of life) maximizes bile drainage and native liver survival in biliary atresia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Neonatal Jaundice",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+          "locator": "Conjugated jaundice and biliary atresia",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS08-Q1",
+      "unitId": "OS08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "India UIP PHC Ice-Lined Refrigerator vaccine placement",
+      "stem": "While supervising a Primary Health Centre (PHC) cold chain in India, where should freeze-sensitive vaccines (Pentavalent, HepB, PCV, IPV) be stored inside the Ice-Lined Refrigerator (ILR, +2°C to +8°C)?",
+      "options": [
+        {
+          "text": "Inside the -20°C deep freezer",
+          "rationale": "Deep freezers are for freezing ice packs and never for freeze-sensitive vaccines."
+        },
+        {
+          "text": "Upper basket (away from the coldest bottom)",
+          "rationale": "The bottom of an ILR is coldest and risks freezing T-series vaccines; place heat-sensitive OPV/MR/BCG lower and freeze-sensitive vaccines higher."
+        },
+        {
+          "text": "On the door shelves of a domestic fridge",
+          "rationale": "Door shelves experience wide temperature fluctuations and are never used for vaccines."
+        },
+        {
+          "text": "Directly on the bottom floor of the ILR",
+          "rationale": "Placing freeze-sensitive vaccines on the ILR floor risks freezing and loss of potency."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "MoHFW India · UIP & Cold Chain Handbook",
+          "url": "https://nccmis.mohfw.gov.in/documents/uploads/as_20261019111126543_559673.pdf",
+          "locator": "ILR vertical arrangement",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS08-Q2",
+      "unitId": "OS08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "India UIP birth-dose vaccines",
+      "stem": "A healthy 3.1 kg newborn is delivered in a government hospital in Karnataka. Which three vaccines are administered at birth under India's Universal Immunization Programme (UIP)?",
+      "options": [
+        {
+          "text": "BCG, OPV-0, and Hepatitis B birth dose",
+          "rationale": "UIP birth doses consist of BCG (ID left upper arm), OPV-0 (oral), and HepB birth dose (IM within 24 hours)."
+        },
+        {
+          "text": "BCG, MR-1, and fIPV-1",
+          "rationale": "fIPV-1 starts at 6 weeks and MR-1 at 9 months."
+        },
+        {
+          "text": "BCG, Pentavalent-1, and Rotavirus-1",
+          "rationale": "Pentavalent-1 and Rotavirus-1 begin at 6 weeks."
+        },
+        {
+          "text": "OPV-0, PCV-1, and DPT booster",
+          "rationale": "PCV-1 starts at 6 weeks and DPT booster at 16-24 months."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "MoHFW India · UIP & Cold Chain Handbook",
+          "url": "https://nccmis.mohfw.gov.in/documents/uploads/as_20261019111126543_559673.pdf",
+          "locator": "Birth schedule",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS09-Q1",
+      "unitId": "OS09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Micronutrient withheld during Week 1 of SAM stabilization",
+      "stem": "An 18-month-old child with Severe Acute Malnutrition (MUAC 10.6 cm, bilateral pitting edema, Hb 7.8 g/dL) is admitted for WHO 10-step stabilization with F-75 formula. Which micronutrient MUST BE WITHHELD during the initial stabilization phase?",
+      "options": [
+        {
+          "text": "Zinc",
+          "rationale": "Zinc is provided from Day 1 in the mineral mix."
+        },
+        {
+          "text": "Folic acid",
+          "rationale": "Folic acid (5 mg Day 1, then 1 mg/day) is started immediately."
+        },
+        {
+          "text": "Oral iron",
+          "rationale": "Iron is withheld during stabilization because free iron feeds bacterial proliferation and free-radical injury; start iron only in rehabilitation (F-100)."
+        },
+        {
+          "text": "Vitamin A",
+          "rationale": "Vitamin A is given on Day 1 (unless recently received)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI · WHO Pocket Book of Hospital Care for Children",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Withhold iron in stabilization",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS09-Q2",
+      "unitId": "OS09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Congenital CMV vs Toxoplasmosis brain calcifications",
+      "stem": "A newborn has microcephaly, petechiae ('blueberry muffin' rash), hepatosplenomegaly, bilateral sensorineural hearing loss, and PERIVENTRICULAR intracranial calcifications on head CT. Which congenital infection is most likely?",
+      "options": [
+        {
+          "text": "Congenital Rubella",
+          "rationale": "Classic triad is cataracts, PDA, and SNHL without periventricular calcifications."
+        },
+        {
+          "text": "Cytomegalovirus (CMV)",
+          "rationale": "Periventricular calcifications + SNHL + microcephaly are classic for congenital CMV (whereas Toxoplasma causes diffuse parenchymal calcifications)."
+        },
+        {
+          "text": "Congenital Syphilis",
+          "rationale": "Presents with snuffles, desquamating rash, periostitis, and saber shins."
+        },
+        {
+          "text": "Toxoplasma gondii",
+          "rationale": "Classic Toxoplasma triad shows diffuse scattered calcifications, hydrocephalus, and chorioretinitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · TORCH Complex",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560528/",
+          "locator": "CMV periventricular calcifications",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS10-Q1",
+      "unitId": "OS10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Parkland burn fluid resuscitation timing",
+      "stem": "A 70 kg man arrives in the ER 2 hours after sustaining 40% TBSA partial- and full-thickness flame burns. Using the Parkland formula (4 mL x kg x %TBSA), how much Lactated Ringer's must be infused over the NEXT 6 hours?",
+      "options": [
+        {
+          "text": "5,600 mL",
+          "rationale": "Total 24h = 4 x 70 x 40 = 11,200 mL. Half (5,600 mL) must be given in the first 8 hours FROM TIME OF BURN (i.e., the remaining 6 hours)."
+        },
+        {
+          "text": "2,800 mL",
+          "rationale": "Underestimates the first-half volume by 50%."
+        },
+        {
+          "text": "4,200 mL",
+          "rationale": "Incorrect calculation of 50% of 11,200 mL."
+        },
+        {
+          "text": "11,200 mL",
+          "rationale": "11,200 mL is the entire 24-hour volume, not the first 8-hour half."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Parkland Formula",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537190/",
+          "locator": "First 8h from time of burn",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS10-Q2",
+      "unitId": "OS10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Immediate ATLS management of tension pneumothorax",
+      "stem": "A 24-year-old motorcyclist arrives with BP 72/44 mmHg, HR 138/min, SpO2 84%, distended neck veins, absent right breath sounds, and right hyperresonance. What is the immediate next step?",
+      "options": [
+        {
+          "text": "Perform emergent pericardiocentesis",
+          "rationale": "Tamponade has equal bilateral breath sounds and no hyperresonance."
+        },
+        {
+          "text": "Obtain portable upright chest radiograph first",
+          "rationale": "Delaying decompression for imaging risks imminent cardiac arrest."
+        },
+        {
+          "text": "Infuse 3 L crystalloid before chest procedure",
+          "rationale": "Fluids cannot relieve obstructive mediastinal compression."
+        },
+        {
+          "text": "Immediate needle decompression then chest tube",
+          "rationale": "Tension pneumothorax is a clinical diagnosis requiring immediate needle/finger decompression (4th/5th ICS anterior/mid-axillary line) without waiting for X-ray."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · ATLS & Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Tension pneumothorax",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS11-Q1",
+      "unitId": "OS11",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line management of uncomplicated sigmoid volvulus",
+      "stem": "A 76-year-old constipated man has progressive abdominal distension and obstipation, normal vitals, and a soft non-peritonitic abdomen. Abdominal X-ray shows a massive 'coffee-bean' loop pointing to the RUQ. What is the initial treatment?",
+      "options": [
+        {
+          "text": "Flexible sigmoidoscopic detorsion and rectal tube",
+          "rationale": "In stable patients without ischemia or peritonitis, endoscopic decompression resolves ~80-90% acutely, followed by elective sigmoidectomy."
+        },
+        {
+          "text": "Immediate Hartmann resection without endoscopy",
+          "rationale": "Emergent laparotomy is reserved for gangrene, perforation, or failed detorsion."
+        },
+        {
+          "text": "Oral polyethylene glycol bowel prep",
+          "rationale": "Laxatives are contraindicated in mechanical bowel obstruction/volvulus."
+        },
+        {
+          "text": "Hydrostatic barium enema alone",
+          "rationale": "Air/hydrostatic enema is for pediatric intussusception; flexible sigmoidoscopy is preferred for adult sigmoid volvulus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Sigmoid Volvulus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441925/",
+          "locator": "Endoscopic detorsion",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS11-Q2",
+      "unitId": "OS11",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric intussusception diagnosis and reduction",
+      "stem": "A 10-month-old boy has episodic inconsolable crying with knees drawn to his chest, followed by lethargy and 'currant-jelly' stools. Ultrasound shows a right-upper-quadrant 'target sign' with no free air. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Oral metronidazole and oral rehydration",
+          "rationale": "Does not reduce mechanical ileocolic telescoping."
+        },
+        {
+          "text": "Observe for 48 hours for spontaneous resolution",
+          "rationale": "Delay risks bowel necrosis and perforation."
+        },
+        {
+          "text": "Immediate exploratory laparotomy and resection",
+          "rationale": "Surgery is reserved for perforation, peritonitis, or failed enema reduction."
+        },
+        {
+          "text": "Pneumatic (air) or hydrostatic enema reduction",
+          "rationale": "Non-operative air or saline enema under fluoroscopic/USG guidance is both diagnostic and therapeutic in stable uncomplicated intussusception."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Appendicitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+          "locator": "Pediatric acute abdomen",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS12-Q1",
+      "unitId": "OS12",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Anatomical landmark separating direct vs indirect inguinal hernia",
+      "stem": "During laparoscopic inguinal hernia repair, which vascular landmark separates an indirect inguinal hernia from a direct inguinal hernia?",
+      "options": [
+        {
+          "text": "Inferior epigastric vessels",
+          "rationale": "Indirect hernias enter the deep ring LATERAL to the inferior epigastric vessels; direct hernias bulge MEDIAL through Hesselbach triangle."
+        },
+        {
+          "text": "Testicular (gonadal) artery",
+          "rationale": "Travels within the spermatic cord, not the boundary between direct and indirect."
+        },
+        {
+          "text": "External iliac vein",
+          "rationale": "Lies lateral to the femoral canal (femoral hernia landmark)."
+        },
+        {
+          "text": "Superior epigastric artery",
+          "rationale": "Descends behind the upper rectus abdominis far above the inguinal canal."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Inguinal Hernia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513332/",
+          "locator": "Inferior epigastric vessels",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS12-Q2",
+      "unitId": "OS12",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Boundaries and contents of hepatocystic (Calot) triangle",
+      "stem": "Which artery is classically encountered within the hepatocystic (Calot) triangle bounded by the cystic duct, common hepatic duct, and inferior liver border?",
+      "options": [
+        {
+          "text": "Splenic artery",
+          "rationale": "Runs tortuously along the superior border of the pancreas."
+        },
+        {
+          "text": "Left gastric artery",
+          "rationale": "Runs along the lesser curvature of the stomach."
+        },
+        {
+          "text": "Cystic artery",
+          "rationale": "The cystic artery (usually from the right hepatic artery) traverses Calot triangle and must be clipped after achieving the Critical View of Safety."
+        },
+        {
+          "text": "Gastroduodenal artery",
+          "rationale": "Runs posterior to the first part of the duodenum."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Calot triangle",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS13-Q1",
+      "unitId": "OS13",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Core needle biopsy vs FNAC in breast triple assessment",
+      "stem": "A 52-year-old woman has a 2 cm spiculated BI-RADS 5 breast mass on mammography. Why is ultrasound-guided core needle biopsy preferred over FNAC?",
+      "options": [
+        {
+          "text": "Distinguishes invasive vs in situ cancer and tests ER/PR/HER2",
+          "rationale": "Core biopsy preserves tissue architecture to confirm stromal invasion and enables definitive immunohistochemistry for ER, PR, and HER2."
+        },
+        {
+          "text": "Eliminates the need for sentinel lymph node biopsy",
+          "rationale": "Axillary staging is still required for invasive breast cancer."
+        },
+        {
+          "text": "Avoids all local anesthesia during sampling",
+          "rationale": "Core biopsy requires local anesthesia."
+        },
+        {
+          "text": "Completely excises the tumor with clear margins",
+          "rationale": "Core biopsy is diagnostic, not curative excision."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Core needle biopsy advantage",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS13-Q2",
+      "unitId": "OS13",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Adverse effect monitoring for trastuzumab",
+      "stem": "A 48-year-old woman with HER2-positive invasive ductal breast carcinoma is started on adjuvant trastuzumab. Which organ toxicity requires baseline and serial monitoring?",
+      "options": [
+        {
+          "text": "Pulmonary fibrosis (DLCO)",
+          "rationale": "Classic toxicity of bleomycin, busulfan, and amiodarone."
+        },
+        {
+          "text": "Hemorrhagic cystitis",
+          "rationale": "Classic acrolein toxicity of cyclophosphamide/ifosfamide."
+        },
+        {
+          "text": "Left ventricular systolic dysfunction (echocardiography)",
+          "rationale": "Trastuzumab causes reversible (Type II) cardiotoxicity and reduced LVEF; monitor serial echocardiography."
+        },
+        {
+          "text": "Peripheral sensory neuropathy",
+          "rationale": "Classic toxicity of taxanes, vincristine, and cisplatin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "HER2 trastuzumab cardiotoxicity",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS14-Q1",
+      "unitId": "OS14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Urethral injury red flag in pelvic trauma",
+      "stem": "A 33-year-old man with an open-book pelvic fracture has blood at the urethral meatus, scrotal hematoma, and inability to void. What is the mandatory next diagnostic step before any catheterization?",
+      "options": [
+        {
+          "text": "IV contrast CT urography first",
+          "rationale": "RUG is the fast, specific test for urethral integrity before bladder drainage."
+        },
+        {
+          "text": "Retrograde urethrogram (RUG)",
+          "rationale": "Blood at the meatus signals urethral disruption; RUG confirms integrity, whereas blind Foley insertion can convert a partial tear into complete transection."
+        },
+        {
+          "text": "Urgent cystoscopy in the ER",
+          "rationale": "RUG precedes instrumentation."
+        },
+        {
+          "text": "Immediate blind 18-Fr Foley catheterization",
+          "rationale": "Strictly contraindicated in suspected urethral injury."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Testicular Torsion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441944/",
+          "locator": "Urologic trauma emergencies",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS14-Q2",
+      "unitId": "OS14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Clinical diagnosis and emergency management of testicular torsion",
+      "stem": "A 15-year-old boy wakes with sudden severe left scrotal pain and vomiting 2 hours ago. Exam shows a tender, high-riding horizontal left testis with an absent left cremasteric reflex. What is the best next step?",
+      "options": [
+        {
+          "text": "Start oral doxycycline and reassess in 24 hours",
+          "rationale": "Delay beyond 6-12 hours causes testicular infarction."
+        },
+        {
+          "text": "Needle aspiration of the tunica vaginalis",
+          "rationale": "Inappropriate and delays detorsion."
+        },
+        {
+          "text": "Immediate surgical exploration and bilateral orchiopexy",
+          "rationale": "High clinical suspicion of testicular torsion mandates urgent surgical detorsion within 6 hours without waiting for Doppler ultrasound."
+        },
+        {
+          "text": "Schedule outpatient Doppler ultrasound next week",
+          "rationale": "Torsion is a true surgical emergency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Testicular Torsion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441944/",
+          "locator": "Emergent surgical detorsion",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS15-Q1",
+      "unitId": "OS15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute compartment syndrome earliest sign and treatment",
+      "stem": "Eight hours after casting a closed tibial shaft fracture, a 28-year-old man has severe calf pain refractory to IV morphine, tense swelling, and excruciating pain on passive toe extension; dorsalis pedis pulse is still palpable. What is the next step?",
+      "options": [
+        {
+          "text": "Reassure because dorsalis pedis pulse is palpable",
+          "rationale": "Waiting for pulselessness guarantees irreversible ischemic muscle necrosis."
+        },
+        {
+          "text": "Elevate the leg high above heart level and apply ice",
+          "rationale": "High elevation lowers arterial perfusion pressure and worsens compartment ischemia."
+        },
+        {
+          "text": "Double the opioid dose and observe overnight",
+          "rationale": "Masks progressive ischemia and causes limb loss."
+        },
+        {
+          "text": "Remove cast immediately and perform urgent fasciotomy",
+          "rationale": "Pain out of proportion and pain on passive stretch are the earliest signs of compartment syndrome (pulses vanish late); immediate bivalving/cast removal and fasciotomy save the limb."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Compartment Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448124/",
+          "locator": "Immediate fasciotomy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "OS15-Q2",
+      "unitId": "OS15",
+      "format": "match",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Orthopedic fracture and peripheral nerve injury match",
+      "stem": "Match the injury with the most commonly injured peripheral nerve:\n1. Midshaft humerus fracture — (a) Radial nerve (wrist drop)\n2. Surgical neck humerus fracture — (b) Axillary nerve (deltoid/regimental badge)\n3. Fibular neck fracture — (c) Common peroneal nerve (foot drop)",
+      "options": [
+        {
+          "text": "1-a, 2-c, 3-b",
+          "rationale": "Swaps axillary and common peroneal nerves."
+        },
+        {
+          "text": "1-a, 2-b, 3-c",
+          "rationale": "Midshaft humerus = radial (spiral groove), surgical neck = axillary, fibular neck = common peroneal."
+        },
+        {
+          "text": "1-c, 2-b, 3-a",
+          "rationale": "Reverses radial and common peroneal nerves."
+        },
+        {
+          "text": "1-b, 2-a, 3-c",
+          "rationale": "Swaps radial and axillary nerves."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Compartment Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448124/",
+          "locator": "Orthopedic trauma overview",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}

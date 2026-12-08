@@ -1,0 +1,1919 @@
+{
+  "module": "swarm-medicine-crr-part09",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5F401",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "KDIGO Acute Kidney Injury Diagnostic Criteria",
+      "stem": "A 62-year-old hospitalized man has a baseline serum creatinine of 1.0 mg/dL. Under KDIGO criteria, which minimum laboratory or urine output threshold confirms Stage 1 Acute Kidney Injury?",
+      "options": [
+        {
+          "text": "Urine output < 1.5 mL/kg/hr for 2 hours",
+          "rationale": "Normal adult urine output is >= 0.5 mL/kg/hr; oliguria requires < 0.5 mL/kg/hr for >= 6 hours."
+        },
+        {
+          "text": "Single eGFR < 60 mL/min without baseline",
+          "rationale": "A single low eGFR without temporal change cannot distinguish AKI from chronic kidney disease."
+        },
+        {
+          "text": "Creatinine rise >= 0.3 mg/dL in 48h or 1.5x in 7d",
+          "rationale": "KDIGO defines AKI by ANY of: serum creatinine rise >= 0.3 mg/dL within 48 hours, rise >= 1.5x baseline within 7 days, or urine output < 0.5 mL/kg/hr for >= 6 hours."
+        },
+        {
+          "text": "Creatinine rise >= 1.0 mg/dL in 24h only",
+          "rationale": "Even a small rise of >= 0.3 mg/dL within 48 hours diagnoses Stage 1 AKI and independently predicts mortality."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F402",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prerenal Azotemia vs Acute Tubular Necrosis Labs",
+      "stem": "A 68-year-old man with severe gastroenteritis has BUN 64 mg/dL, creatinine 2.4 mg/dL, urine sodium 11 mEq/L, urine osmolality 620 mOsm/kg, and FeNa 0.4%. Urine microscopy shows only occasional hyaline casts. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Prerenal azotemia from volume depletion",
+          "rationale": "Intact tubules avidly reabsorb sodium and water: BUN/Cr > 20:1, urine Na < 20 mEq/L, FeNa < 1%, urine osmolality > 500 mOsm/kg, and bland sediment (hyaline casts); ATN shows FeNa > 2%, urine Na > 40, and muddy brown granular casts."
+        },
+        {
+          "text": "Acute allergic interstitial nephritis (AIN)",
+          "rationale": "AIN shows WBC casts, sterile pyuria, eosinophilia, and FeNa > 1%."
+        },
+        {
+          "text": "Ischemic acute tubular necrosis (ATN)",
+          "rationale": "ATN impairs tubular Na+ reabsorption (FeNa > 2%, urine osmolality ~300) and produces muddy brown granular casts."
+        },
+        {
+          "text": "Acute post-streptococcal glomerulonephritis",
+          "rationale": "GN shows dysmorphic RBCs and RBC casts on urine microscopy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F403",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "FeUrea Utility in Diuretic-Treated Patients",
+      "stem": "A 72-year-old man with heart failure taking IV furosemide develops AKI. His FeNa is 2.8%, yet clinically he appears intravascularly volume-depleted. Which fractional excretion index remains reliable despite active loop diuretic therapy?",
+      "options": [
+        {
+          "text": "Fractional excretion of potassium (FeK)",
+          "rationale": "Loop diuretics cause kaliuresis and alter FeK unpredictably."
+        },
+        {
+          "text": "Fractional excretion of chloride (FeCl)",
+          "rationale": "Loop diuretics directly block NKCC2 chloride reabsorption, falsely elevating FeCl."
+        },
+        {
+          "text": "Fractional excretion of urea (FeUrea <= 35%)",
+          "rationale": "Loop and thiazide diuretics inhibit distal Na+ reabsorption and falsely elevate FeNa > 2%; urea reabsorption occurs primarily in the proximal tubule (unaffected by loop diuretics), so FeUrea <= 35% reliably indicates prerenal physiology."
+        },
+        {
+          "text": "Spot urine sodium concentration alone",
+          "rationale": "Spot urine sodium is directly inflated by recent furosemide administration."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F404",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Muddy Brown Granular Casts & ATN",
+      "stem": "Three days after prolonged intraoperative hypotension (MAP 50 mmHg for 45 minutes), a 66-year-old man develops oliguric AKI (creatinine 3.6 mg/dL, FeNa 3.4%). Urine microscopy reveals coarse 'muddy brown' pigmented granular casts and renal tubular epithelial cells. Which nephron segments are most vulnerable to ischemic ATN?",
+      "options": [
+        {
+          "text": "S3 proximal straight tubule and thick ascending limb",
+          "rationale": "The outer medulla has marginal baseline oxygen tension, making the metabolically active S3 segment of the proximal tubule and the medullary thick ascending limb (mTAL) most susceptible to ischemic necrosis."
+        },
+        {
+          "text": "Cortical glomeruli and Bowman capsule only",
+          "rationale": "Glomeruli are relatively spared in ischemic acute tubular necrosis."
+        },
+        {
+          "text": "Juxtaglomerular afferent smooth muscle cells",
+          "rationale": "JGA cells are not the primary site of sloughed tubular epithelial casts in ischemic ATN."
+        },
+        {
+          "text": "Medullary collecting duct principal cells",
+          "rationale": "Collecting duct cells have lower metabolic O2 demand and resist ischemia better than S3 and mTAL."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F405",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Interstitial Nephritis (AIN) Classic Triggers",
+      "stem": "Ten days after starting omeprazole and ciprofloxacin, a 52-year-old woman develops low-grade fever, maculopapular rash, peripheral eosinophilia, creatinine 2.9 mg/dL, sterile pyuria, and white blood cell casts. What is the primary management?",
+      "options": [
+        {
+          "text": "Continue omeprazole and start IV furosemide",
+          "rationale": "Ongoing exposure to the offending drug causes irreversible interstitial fibrosis."
+        },
+        {
+          "text": "Perform immediate therapeutic plasma exchange",
+          "rationale": "Plasmapheresis has no role in drug-induced allergic interstitial nephritis."
+        },
+        {
+          "text": "Start empiric IV vancomycin for pyelonephritis",
+          "rationale": "Sterile pyuria with negative urine culture, rash, and eosinophilia points to allergic AIN, not bacterial pyelonephritis."
+        },
+        {
+          "text": "Immediately discontinue offending drug; consider steroids",
+          "rationale": "Drug-induced AIN (beta-lactams, PPIs, NSAIDs, fluoroquinolones, sulfonamides, checkpoint inhibitors) is treated first by stopping the culprit drug; systemic prednisone is added if renal function fails to improve within 3–7 days."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F406",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rhabdomyolysis-Induced AKI Classic Clue & Therapy",
+      "stem": "A 32-year-old man found down after an alcohol binge has dark brown urine, serum CK 48,000 U/L, K 5.8 mEq/L, phosphate 6.8 mg/dL, calcium 7.4 mg/dL, and creatinine 3.2 mg/dL. Urine dipstick is 4+ positive for blood, yet microscopy shows 0–2 RBCs/hpf. What is the cornerstone of renal protection?",
+      "options": [
+        {
+          "text": "Restrict fluids and give IV furosemide alone",
+          "rationale": "Volume depletion concentrates myoglobin in tubules and catastrophically worsens pigment nephropathy."
+        },
+        {
+          "text": "Aggressive IV isotonic saline targeting UOP 200–300 mL/h",
+          "rationale": "Myoglobinuria produces positive dipstick blood without RBCs; early vigorous isotonic crystalloid resuscitation (maintaining urine output 200–300 mL/hr) flushes heme-pigment casts and prevents ischemic/pigment ATN."
+        },
+        {
+          "text": "Immediate IV calcium gluconate for hypocalcemia",
+          "rationale": "Avoid routine IV calcium for asymptomatic hypocalcemia in rhabdomyolysis (unless hyperkalemic ECG changes/tetany) because calcium precipitates in damaged muscle and causes rebound hypercalcemia during recovery."
+        },
+        {
+          "text": "Immediate high-dose oral prednisolone",
+          "rationale": "Steroids have no role in crush/rhabdomyolysis-induced pigment nephropathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG Findings and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F407",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tumor Lysis Syndrome Prophylaxis & Rasburicase",
+      "stem": "A 48-year-old man with high-burden Burkitt lymphoma develops AKI 24 hours after starting chemotherapy: uric acid 15.8 mg/dL, potassium 6.1 mEq/L, phosphate 7.9 mg/dL, and calcium 7.1 mg/dL. Which enzyme directly converts uric acid to soluble allantoin, and what genetic screen is mandatory before giving it?",
+      "options": [
+        {
+          "text": "Oral allopurinol; screen for HLA-B*5701",
+          "rationale": "Allopurinol prevents NEW uric acid synthesis via xanthine oxidase inhibition but does not degrade existing uric acid."
+        },
+        {
+          "text": "Oral febuxostat; screen for TPMT deficiency",
+          "rationale": "Febuxostat blocks synthesis rather than cleaving existing uric acid crystals."
+        },
+        {
+          "text": "IV sodium bicarbonate; screen for Factor V Leiden",
+          "rationale": "Routine urine alkalinization is no longer recommended in TLS because it worsens calcium-phosphate precipitation."
+        },
+        {
+          "text": "IV rasburicase; screen for G6PD deficiency",
+          "rationale": "Rasburicase (recombinant urate oxidase) rapidly degrades preformed uric acid to water-soluble allantoin (generating H2O2), making it far superior to allopurinol in established TLS; it is strictly contraindicated in G6PD deficiency due to severe hemolysis and methemoglobinemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG Findings and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F408",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatorenal Syndrome (HRS-AKI) First-Line Therapy",
+      "stem": "A 56-year-old man with decompensated cirrhosis and ascites has creatinine rising from 1.0 to 2.6 mg/dL, urine Na < 10 mEq/L, bland urine sediment, normal renal ultrasound, and NO improvement after 48 hours of diuretic withdrawal and IV albumin (1 g/kg/day). What is the first-line pharmacologic regimen?",
+      "options": [
+        {
+          "text": "High-dose IV furosemide and spironolactone",
+          "rationale": "Diuretics worsen effective arterial volume depletion and are stopped in HRS-AKI."
+        },
+        {
+          "text": "Oral NSAIDs to increase renal perfusion",
+          "rationale": "NSAIDs abolish compensatory renal prostaglandins and precipitate fulminant HRS."
+        },
+        {
+          "text": "Intravenous terlipressin plus IV 25% albumin",
+          "rationale": "HRS-AKI is driven by extreme splanchnic vasodilation and secondary renal vasoconstriction; vasoconstrictor therapy (terlipressin first-line, or norepinephrine in ICU, or midodrine+octreotide) plus IV albumin restores renal perfusion as a bridge to liver transplantation."
+        },
+        {
+          "text": "Immediate transjugular kidney biopsy",
+          "rationale": "HRS is a functional hemodynamic diagnosis of exclusion; renal biopsy is unnecessary and high-risk in coagulopathic cirrhosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F409",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Contrast-Associated AKI Prevention Evidence",
+      "stem": "A 70-year-old diabetic man with CKD stage 4 (eGFR 24 mL/min) requires urgent coronary angiography. Based on the PRESERVE trial, what is the single most effective evidence-based intervention to prevent contrast-associated AKI?",
+      "options": [
+        {
+          "text": "Peri-procedural IV isotonic crystalloid (0.9% NaCl)",
+          "rationale": "The PRESERVE trial proved that oral N-acetylcysteine and IV sodium bicarbonate offered NO benefit over standard IV isotonic 0.9% saline hydration (along with minimizing iso-/low-osmolar contrast volume and holding nephrotoxins)."
+        },
+        {
+          "text": "High-dose IV furosemide before contrast",
+          "rationale": "Pre-contrast diuresis causes volume contraction and significantly worsens contrast nephropathy."
+        },
+        {
+          "text": "Oral N-acetylcysteine 1200 mg twice daily",
+          "rationale": "PRESERVE definitively showed no reduction in AKI, dialysis, or death with N-acetylcysteine."
+        },
+        {
+          "text": "Prophylactic hemodialysis immediately after PCI",
+          "rationale": "Prophylactic hemodialysis after contrast does not prevent contrast AKI and may worsen outcomes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F410",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Emergent Dialysis Indications (AEIOU)",
+      "stem": "A 65-year-old man with oliguric AKI has serum creatinine 5.4 mg/dL, BUN 92 mg/dL, potassium 5.1 mEq/L, pH 7.34, clear lungs, and intact mental status. Does he require emergent hemodialysis right now?",
+      "options": [
+        {
+          "text": "Yes: early dialysis reduces 90-day mortality",
+          "rationale": "Large RCTs proved routine early dialysis does not improve survival and increases dialysis dependence."
+        },
+        {
+          "text": "Yes: creatinine > 5.0 always mandates dialysis",
+          "rationale": "Absolute creatinine or BUN cutoffs alone are not indications for emergent dialysis."
+        },
+        {
+          "text": "Yes: BUN > 90 always mandates dialysis",
+          "rationale": "Without uremic symptoms (pericarditis, encephalopathy, bleeding), BUN 92 does not mandate urgent dialysis."
+        },
+        {
+          "text": "No: wait unless refractory AEIOU indication arises",
+          "rationale": "STARRT-AKI and AKIKI trials showed accelerated/early dialysis based on creatinine/BUN alone offers no survival benefit; emergent dialysis is reserved for refractory Acidosis (pH < 7.1), Electrolytes (K > 6.5/ECG changes), Intoxications, Overload (refractory pulmonary edema), or Uremia (encephalopathy/pericarditis/bleeding)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F411",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Post-Obstructive Diuresis Management",
+      "stem": "A 72-year-old man with benign prostatic hyperplasia presents with acute urinary retention (1,800 mL drained via Foley catheter) and creatinine 4.8 mg/dL. Over the next 6 hours he produces 350 mL/hr of dilute urine (post-obstructive diuresis). How should fluid replacement be managed?",
+      "options": [
+        {
+          "text": "Replace 150% of urine output with normal saline",
+          "rationale": "Over-replacing fluids drives endless iatrogenic diuresis and volume overload."
+        },
+        {
+          "text": "Clamp the Foley catheter every 200 mL",
+          "rationale": "Intermittent catheter clamping is obsolete and does not prevent hematuria or diuresis."
+        },
+        {
+          "text": "Replace 50% of hourly urine output with 0.45% NaCl",
+          "rationale": "Post-obstructive diuresis (> 200 mL/hr for >= 2 hours) is initially physiologic clearance of retained urea/fluid; replacing > 100% of urine output perpetuates iatrogenic diuresis, so replace ~50% of excess output with half-normal saline while monitoring Na, K, Mg, and volume status."
+        },
+        {
+          "text": "Administer IV desmopressin (DDAVP) immediately",
+          "rationale": "Post-obstructive diuresis is partly osmotic (urea) and transient tubular resistance, not central diabetes insipidus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F412",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "CKD Definition & KDIGO Staging (G3bA3)",
+      "stem": "A 64-year-old woman has persistent eGFR of 38 mL/min/1.73 m2 and urine albumin-to-creatinine ratio (UACR) of 420 mg/g for 6 months. How is her CKD staged under KDIGO CGA classification?",
+      "options": [
+        {
+          "text": "CKD Stage G3b A3 (very high risk)",
+          "rationale": "KDIGO GFR stages: G1 >= 90, G2 60–89, G3a 45–59, G3b 30–44, G4 15–29, G5 < 15. Albuminuria stages: A1 < 30, A2 30–300, A3 > 300 mg/g."
+        },
+        {
+          "text": "CKD Stage G3a A2 (moderate risk)",
+          "rationale": "G3a is 45–59 mL/min and A2 is 30–300 mg/g; her values fall in G3b and A3."
+        },
+        {
+          "text": "CKD Stage G4 A3 (very high risk)",
+          "rationale": "G4 requires eGFR 15–29 mL/min."
+        },
+        {
+          "text": "CKD Stage G2 A1 (low risk)",
+          "rationale": "G2 is 60–89 mL/min and A1 is < 30 mg/g."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F413",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CKD-Mineral and Bone Disorder (Secondary Hyperparathyroidism)",
+      "stem": "A 60-year-old man with CKD stage 4 (eGFR 20 mL/min) has elevated serum phosphate (5.9 mg/dL), low calcium (8.1 mg/dL), low 1,25(OH)2 vitamin D, elevated FGF-23, and markedly elevated intact PTH (310 pg/mL). What is the earliest biochemical abnormality initiating CKD-MBD?",
+      "options": [
+        {
+          "text": "Primary parathyroid adenoma autonomous secretion",
+          "rationale": "Primary hyperparathyroidism causes hypercalcemia and hypophosphatemia, the opposite of CKD-MBD."
+        },
+        {
+          "text": "Increased intestinal calcium hyperabsorption",
+          "rationale": "Low calcitriol decreases gut calcium absorption in CKD."
+        },
+        {
+          "text": "Phosphate retention and rising osteocyte FGF-23",
+          "rationale": "As GFR falls, phosphate retention stimulates osteocyte FGF-23 secretion (which suppresses renal 1-alpha-hydroxylase, lowering calcitriol and calcium), driving secondary hyperparathyroidism and osteitis fibrosa cystica."
+        },
+        {
+          "text": "Excessive renal calcitriol overproduction",
+          "rationale": "Loss of functional renal parenchyma decreases 1-alpha-hydroxylase and calcitriol levels."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F414",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "CKD Anemia Target Hemoglobin with ESAs",
+      "stem": "A 62-year-old woman on hemodialysis has hemoglobin 8.6 g/dL, ferritin 380 ng/mL, and TSAT 28% (iron-replete). Epoetin alfa is initiated. What is the KDIGO target hemoglobin range to avoid stroke and thrombosis?",
+      "options": [
+        {
+          "text": "Never use ESAs; transfuse monthly instead",
+          "rationale": "Repeated RBC transfusions cause HLA allosensitization (jeopardizing future kidney transplant) and iron overload."
+        },
+        {
+          "text": "Target hemoglobin 13.5 to 15.0 g/dL",
+          "rationale": "Normalizing hemoglobin with ESAs increases stroke and cardiovascular death."
+        },
+        {
+          "text": "Target hemoglobin 10.0 to 11.5 g/dL",
+          "rationale": "CHOIR, CREATE, and TREAT trials showed targeting normal hemoglobin (>= 13 g/dL) with ESAs significantly increased stroke, vascular access thrombosis, and CV mortality; maintain Hb between 10 and 11.5 g/dL (always replete iron first)."
+        },
+        {
+          "text": "Target hemoglobin 7.0 to 8.0 g/dL",
+          "rationale": "Hb < 9 g/dL leaves patients severely symptomatic and transfusion-dependent."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F415",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Calciphylaxis in End-Stage Kidney Disease",
+      "stem": "A 58-year-old woman on hemodialysis taking warfarin for AF develops exquisitely painful, violaceous reticulated plaques progressing to black necrotic eschars on her thighs and abdomen. Serum phosphate is 7.2 mg/dL and PTH is 680 pg/mL. What is the diagnosis and key medication change?",
+      "options": [
+        {
+          "text": "Calciphylaxis; stop warfarin and give IV sodium thiosulfate",
+          "rationale": "Calcific uremic arteriolopathy (calciphylaxis) causes painful necrotic skin ulcers from medial arteriolar calcification; stop warfarin (inhibits vitamin K-dependent matrix Gla protein), switch to non-calcium phosphate binders, intensify dialysis, and administer IV sodium thiosulfate."
+        },
+        {
+          "text": "Warfarin skin necrosis; switch to high-dose calcium",
+          "rationale": "Calcium-based binders and vitamin D worsen vascular calcification in calciphylaxis."
+        },
+        {
+          "text": "Pyoderma gangrenosum; high-dose calcium carbonate",
+          "rationale": "Painful necrotic eschars in hyperphosphatemic ESRD on warfarin are classic calciphylaxis."
+        },
+        {
+          "text": "Necrotizing fasciitis; continue warfarin",
+          "rationale": "Warfarin strongly promotes calciphylaxis and must be discontinued immediately."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F416",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Uremic Bleeding First-Line Acute Treatment",
+      "stem": "A 61-year-old man with ESRD (BUN 110 mg/dL) develops persistent epistaxis and oozing from his dialysis catheter site. Platelet count (210,000/uL), PT, and aPTT are completely normal, but bleeding time is markedly prolonged. What is the immediate pharmacologic treatment?",
+      "options": [
+        {
+          "text": "Transfuse 2 units of fresh frozen plasma",
+          "rationale": "Coagulation factors (PT/aPTT) are normal in uremic platelet dysfunction."
+        },
+        {
+          "text": "Administer intravenous vitamin K 10 mg",
+          "rationale": "Vitamin K reverses warfarin/malabsorption coagulopathy, not uremic platelet dysfunction."
+        },
+        {
+          "text": "Transfuse 2 units of pooled platelets",
+          "rationale": "Transfused platelets rapidly acquire the same uremic dysfunction in uremic plasma."
+        },
+        {
+          "text": "Intravenous desmopressin",
+          "rationale": "Uremic toxins impair platelet adhesion/aggregation despite normal platelet counts and PT/aPTT; DDAVP stimulates endothelial release of Factor VIII and vWF multimers within 1 hour (alongside dialysis and correcting anemia to Hct > 30%)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F417",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dialysis Disequilibrium Syndrome",
+      "stem": "A 59-year-old man with newly diagnosed ESRD (initial BUN 165 mg/dL) undergoes his first aggressive 4-hour hemodialysis session. Three hours in, he develops severe headache, nausea, confusion, and a generalized tonic-clonic seizure. What is the pathophysiology?",
+      "options": [
+        {
+          "text": "Air embolism from venous return line",
+          "rationale": "Air embolism causes immediate cardiovascular collapse and mill-wheel murmur."
+        },
+        {
+          "text": "Acute intracerebral hemorrhage from heparin",
+          "rationale": "While ICH must be excluded on CT, first-session high-BUN rapid clearance with seizures is classic dialysis disequilibrium syndrome."
+        },
+        {
+          "text": "Severe acute hypernatremia from dialysate",
+          "rationale": "Dialysis disequilibrium is driven by the urea osmotic gradient, not acute hypernatremia."
+        },
+        {
+          "text": "Osmotic cerebral edema from rapid urea clearance",
+          "rationale": "Rapid removal of plasma urea creates a blood-to-brain osmotic gradient because urea clears slower across the blood-brain barrier, pulling water into the brain; prevent by short (2-hour), low-blood-flow initial dialysis sessions."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F418",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pseudohyponatremia vs Hypertonic Hyponatremia",
+      "stem": "A 54-year-old man with diabetic ketoacidosis has serum glucose 600 mg/dL and measured serum sodium 126 mEq/L. What is his true glucose-corrected serum sodium concentration?",
+      "options": [
+        {
+          "text": "Corrected serum sodium is 126 mEq/L",
+          "rationale": "Failing to correct for 500 mg/dL excess glucose misclassifies the patient as truly hyponatremic."
+        },
+        {
+          "text": "Corrected serum sodium is 148 mEq/L",
+          "rationale": "Adding 22 mEq/L overestimates the osmotic water shift."
+        },
+        {
+          "text": "Corrected serum sodium is 134 mEq/L",
+          "rationale": "For every 100 mg/dL glucose above 100 mg/dL, serum Na+ drops by ~1.6 mEq/L (or ~2.4 mEq/L when glucose > 400 mg/dL): 126 + (5 x 1.6) = 134 mEq/L (translociational hypertonic hyponatremia)."
+        },
+        {
+          "text": "Corrected serum sodium is 118 mEq/L",
+          "rationale": "Hyperglycemia pulls water out of cells, diluting serum Na+, so the true corrected sodium is HIGHER, not lower."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Evaluation and Correction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F419",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SIADH Diagnostic Profile & First-Line Therapy",
+      "stem": "A 64-year-old smoker with small-cell lung cancer is clinically euvolemic with serum Na 122 mEq/L, serum osmolality 258 mOsm/kg, urine osmolality 540 mOsm/kg, urine Na 68 mEq/L, low serum uric acid (2.1 mg/dL), and normal TSH/cortisol. He is mildly fatigued without seizures. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Fluid restriction (< 800–1,000 mL/day) + oral salt/urea",
+          "rationale": "Euvolemic hypotonic hyponatremia with inappropriately concentrated urine (Uosm > 100), high UNa (> 40), and low uric acid defines SIADH; fluid restriction (plus oral salt tablets/loop diuretic or urea) is first-line for mild-to-moderate symptoms."
+        },
+        {
+          "text": "Rapid infusion of 2 liters of 0.9% normal saline",
+          "rationale": "In SIADH with Uosm > 500 mOsm/kg, isotonic saline (308 mOsm/kg) is excreted in concentrated urine, leaving free water behind and WORSENING hyponatremia (desalination phenomenon)."
+        },
+        {
+          "text": "Rapid correction by 18 mEq/L in 24 hours",
+          "rationale": "Overly rapid correction (> 8–10 mEq/L in 24h) causes catastrophic osmotic demyelination syndrome."
+        },
+        {
+          "text": "Intravenous D5W free-water infusion",
+          "rationale": "Free water acutely worsens hyponatremia and risks fatal cerebral edema."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Evaluation and Correction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F420",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Severe Symptomatic Hyponatremia Emergency Bolus",
+      "stem": "A 58-year-old woman taking hydrochlorothiazide presents with serum Na 112 mEq/L and active generalized tonic-clonic seizures. What is the immediate life-saving therapy?",
+      "options": [
+        {
+          "text": "IV 3% hypertonic saline 100–150 mL bolus",
+          "rationale": "Severe neurologic hyponatremia (seizures, coma, herniation signs) requires immediate 100–150 mL IV boluses of 3% hypertonic saline over 10–20 minutes to raise serum Na+ rapidly by 4–6 mEq/L, while capping total 24-hour rise at <= 8 mEq/L."
+        },
+        {
+          "text": "Oral tolvaptan 30 mg single tablet",
+          "rationale": "Vaptans are slow, unpredictable, and risk dangerous overcorrection in acute seizures."
+        },
+        {
+          "text": "Oral fluid restriction to 1,000 mL/day alone",
+          "rationale": "Fluid restriction is far too slow for life-threatening hyponatremic seizures."
+        },
+        {
+          "text": "IV 0.45% half-normal saline infusion",
+          "rationale": "Hypotonic saline worsens cerebral edema and herniation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Evaluation and Correction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F421",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Osmotic Demyelination Syndrome (ODS) Prevention & Rescue",
+      "stem": "A 49-year-old man with chronic alcohol use disorder and beer potomania (baseline Na 108 mEq/L) receives IV fluids; 10 hours later his serum Na jumps to 120 mEq/L (+12 mEq/L) with brisk dilute urine output (400 mL/hr). What is the immediate intervention to prevent osmotic demyelination syndrome?",
+      "options": [
+        {
+          "text": "Give oral furosemide to accelerate diuresis",
+          "rationale": "Increasing free-water diuresis accelerates the sodium spike."
+        },
+        {
+          "text": "Continue 3% saline until Na reaches 135",
+          "rationale": "Pushing Na+ higher guarantees catastrophic pontine/extrapontine osmotic demyelination (locked-in syndrome)."
+        },
+        {
+          "text": "Give IV DDAVP plus IV D5W to re-lower Na",
+          "rationale": "When chronic hyponatremia (> 48h, especially in alcoholism/malnutrition/hypokalemia) overcorrects beyond 8 mEq/L in 24 hours due to brisk water diuresis, immediately clamp free-water excretion with IV desmopressin (DDAVP) and re-lower Na+ with D5W back toward the safe target."
+        },
+        {
+          "text": "Observe without intervention since Na is < 130",
+          "rationale": "A 12 mEq/L jump in 10 hours in an alcoholic carries extreme ODS risk and requires active re-lowering."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Evaluation and Correction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F422",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hypernatremia Free Water Deficit & Correction Rate",
+      "stem": "An 82-year-old nursing home resident with dementia presents obtunded with serum Na 164 mEq/L (chronic hypernatremia). What is the maximum safe rate of serum sodium reduction to prevent cerebral edema?",
+      "options": [
+        {
+          "text": "Reduce serum Na by 25 mEq/L in 12 hours",
+          "rationale": "25 mEq/L in 12 hours is dangerously rapid for chronic hypernatremia."
+        },
+        {
+          "text": "Reduce serum Na to 140 mEq/L within 6 hours",
+          "rationale": "Rapid lowering of chronic hypernatremia causes acute cerebral edema and herniation."
+        },
+        {
+          "text": "Administer 3% hypertonic saline slowly",
+          "rationale": "Hypertonic saline further elevates serum sodium."
+        },
+        {
+          "text": "Reduce serum Na by <= 10 mEq/L per 24 hours",
+          "rationale": "In chronic hypernatremia (> 48 hours), brain cells accumulate organic osmolytes; lowering serum Na+ faster than 10 mEq/L per 24 hours (~0.5 mEq/L/hr) pulls water into brain cells, causing fatal cerebral edema and seizures."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Evaluation and Correction",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F423",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Central vs Nephrogenic Diabetes Insipidus Test",
+      "stem": "A 36-year-old man on lithium for bipolar disorder has polyuria (7 L/day), polydipsia, serum Na 147 mEq/L, and urine osmolality 120 mOsm/kg. After water deprivation, urine osmolality remains 130 mOsm/kg; after IV desmopressin (DDAVP), urine osmolality rises only to 140 mOsm/kg (< 10% change). What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Central DI; intranasal desmopressin daily",
+          "rationale": "Central DI shows a > 50% increase in urine osmolality after DDAVP administration."
+        },
+        {
+          "text": "Nephrogenic DI; amiloride, thiazide, low-salt diet",
+          "rationale": "Failure to concentrate urine after BOTH water deprivation and DDAVP confirms nephrogenic DI (lithium enters principal cells via ENaC and downregulates aquaporin-2); amiloride blocks lithium entry via ENaC, and thiazides/low-salt diet reduce polyuria."
+        },
+        {
+          "text": "SIADH; oral tolvaptan 15 mg daily",
+          "rationale": "SIADH causes hyponatremia with concentrated urine, the exact opposite of DI."
+        },
+        {
+          "text": "Primary polydipsia; fluid restriction alone",
+          "rationale": "Primary polydipsia concentrates urine appropriately (> 600 mOsm/kg) during water deprivation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F424",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hyperkalemia ECG Progression Sequence",
+      "stem": "A 66-year-old man with CKD has serum potassium rising progressively from 5.8 to 8.4 mEq/L. What is the classic sequential progression of ECG abnormalities as hyperkalemia worsens?",
+      "options": [
+        {
+          "text": "Peaked T waves -> flat P/long PR -> wide QRS -> sine wave",
+          "rationale": "Hyperkalemia sequentially causes tall narrow peaked T waves (5.5–6.5), PR prolongation and flattened/absent P waves (6.5–7.5), progressive QRS widening (7.0–8.0), and sine-wave pattern leading to VF/asystole (> 8.0)."
+        },
+        {
+          "text": "Shortened QT interval -> Osborn J waves -> AV block",
+          "rationale": "Shortened QT is classic for hypercalcemia, and Osborn waves occur in hypothermia."
+        },
+        {
+          "text": "Diffuse concave ST elevation -> PR depression",
+          "rationale": "Diffuse ST elevation and PR depression characterize acute pericarditis."
+        },
+        {
+          "text": "U waves -> ST depression -> prolonged QT -> Torsades",
+          "rationale": "Prominent U waves, flattened T waves, and ST depression are the classic ECG hallmarks of HYPOKALEMIA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG Findings and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F425",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pseudohyperkalemia Recognition",
+      "stem": "A 68-year-old man with chronic lymphocytic leukemia (WBC 280,000/uL) is asymptomatic with a completely normal ECG and normal creatinine, yet his routine venous serum potassium returns at 7.1 mEq/L. What is the next best step?",
+      "options": [
+        {
+          "text": "Give IV insulin/dextrose and start dialysis",
+          "rationale": "Aggressively lowering potassium in pseudohyperkalemia precipitates fatal iatrogenic hypokalemia."
+        },
+        {
+          "text": "Check heparinized plasma/whole-blood ABG potassium",
+          "rationale": "Extreme leukocytosis (> 100,000/uL) or thrombocytosis (> 500,000/uL) releases intracellular potassium during clotting in serum tubes (pseudohyperkalemia); an unspun heparinized whole-blood/plasma sample confirms true normokalemia and avoids dangerous iatrogenic hypokalemia."
+        },
+        {
+          "text": "Stop all oral intake and give furosemide",
+          "rationale": "Unnecessary diuresis and potassium depletion are harmful when true plasma K+ is normal."
+        },
+        {
+          "text": "Administer IV calcium and sodium zirconium",
+          "rationale": "Verify true plasma K+ first in an asymptomatic CLL patient with a normal ECG."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG Findings and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F426",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypokalemia Refractory to Replacement: Magnesium",
+      "stem": "A 55-year-old man with chronic alcohol use and diarrhea has serum potassium 2.6 mEq/L. Despite receiving 120 mEq of IV potassium chloride over 24 hours, his serum K+ remains 2.7 mEq/L. Which coexisting electrolyte deficiency must be corrected to allow potassium repletion?",
+      "options": [
+        {
+          "text": "Hypercalcemia (blocks proximal K+ uptake)",
+          "rationale": "Hypercalcemia does not cause refractory renal potassium wasting via ROMK."
+        },
+        {
+          "text": "Hypomagnesemia (inhibits ROMK potassium wasting)",
+          "rationale": "Intracellular magnesium normally inhibits distal ROMK channels; when Mg2+ is depleted, uninhibited ROMK channels waste potassium continuously in the urine, making hypokalemia refractory until IV/oral magnesium is repleted."
+        },
+        {
+          "text": "Mild hyponatremia (blocks aldosterone)",
+          "rationale": "Hyponatremia does not prevent potassium repletion."
+        },
+        {
+          "text": "Hyperphosphatemia (precipitates serum K+)",
+          "rationale": "Hyperphosphatemia binds calcium, not potassium."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F427",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Corrected Calcium & Albumin Formula",
+      "stem": "A 60-year-old man with cirrhosis has total serum calcium 7.4 mg/dL and serum albumin 2.0 g/dL. He has no Chvostek or Trousseau signs. What is his albumin-corrected serum calcium?",
+      "options": [
+        {
+          "text": "Corrected calcium is 7.4 mg/dL (unchanged)",
+          "rationale": "Each 1 g/dL drop in albumin below 4.0 lowers total calcium by ~0.8 mg/dL."
+        },
+        {
+          "text": "Corrected calcium is 5.8 mg/dL (severe)",
+          "rationale": "Hypoalbuminemia lowers total bound calcium, so corrected calcium is HIGHER than measured total calcium."
+        },
+        {
+          "text": "Corrected calcium is 11.2 mg/dL (hypercalcemic)",
+          "rationale": "Adding 3.8 mg/dL grossly overcorrects for a 2.0 g/dL albumin deficit."
+        },
+        {
+          "text": "Corrected calcium is 9.0 mg/dL (normocalcemic)",
+          "rationale": "Corrected Ca = measured Ca + 0.8 x (4.0 - albumin) = 7.4 + 0.8 x (4.0 - 2.0) = 7.4 + 1.6 = 9.0 mg/dL (normal; confirm with ionized calcium if acid-base shifts exist)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F428",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Severe Hypercalcemia Emergency Management",
+      "stem": "A 66-year-old woman with metastatic breast cancer presents obtunded with serum calcium 15.2 mg/dL, normal renal function, and shortened QT interval on ECG. What is the immediate first-line therapy?",
+      "options": [
+        {
+          "text": "IV furosemide bolus before any saline",
+          "rationale": "Loop diuretics worsen volume depletion and hypercalcemia unless the patient is already volume-overloaded."
+        },
+        {
+          "text": "Aggressive IV normal saline + calcitonin + zoledronate",
+          "rationale": "Volume resuscitation with IV 0.9% saline (200–300 mL/hr) restores GFR and calciuresis immediately; salmon calcitonin lowers Ca2+ within 4–6 hours (tachyphylaxis by 48h), bridging until IV bisphosphonate (zoledronic acid, onset 2–4 days) takes effect."
+        },
+        {
+          "text": "Oral vitamin D3 50,000 IU weekly",
+          "rationale": "Vitamin D increases intestinal calcium absorption and exacerbates hypercalcemia."
+        },
+        {
+          "text": "Oral hydrochlorothiazide 25 mg daily",
+          "rationale": "Thiazides increase proximal calcium reabsorption and WORSEN hypercalcemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F429",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Winter Formula & Mixed Acid-Base Diagnosis",
+      "stem": "A 50-year-old man with sepsis has ABG: pH 7.22, PaCO2 38 mmHg, HCO3 15 mEq/L, Na 140, Cl 102. Using Winter formula, what is the complete acid-base diagnosis?",
+      "options": [
+        {
+          "text": "High-anion-gap metabolic acidosis + respiratory acidosis",
+          "rationale": "Anion gap = 140 - (102 + 15) = 23 (HAGMA). Expected PaCO2 by Winter formula = 1.5(15) + 8 +/- 2 = 30.5 +/- 2 (28.5–32.5 mmHg). Measured PaCO2 (38 mmHg) is HIGHER than expected, proving a concurrent primary respiratory acidosis (inadequate ventilatory compensation)."
+        },
+        {
+          "text": "HAGMA plus concurrent respiratory alkalosis",
+          "rationale": "Concurrent respiratory alkalosis would produce a PaCO2 LOWER than 28.5 mmHg."
+        },
+        {
+          "text": "Pure normal-anion-gap metabolic acidosis",
+          "rationale": "The anion gap is 23 mEq/L (elevated > 12), not normal."
+        },
+        {
+          "text": "Simple compensated HAGMA alone",
+          "rationale": "Simple compensation would yield a PaCO2 of 28.5–32.5 mmHg, not 38 mmHg."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F430",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Delta-Delta (Delta Ratio) Interpretation",
+      "stem": "A 30-year-old man with DKA and severe protracted vomiting has Na 140, Cl 92, HCO3 18 mEq/L (pH 7.36). Calculate the anion gap and delta-delta to identify the hidden disorder.",
+      "options": [
+        {
+          "text": "HAGMA (AG 30) plus concurrent metabolic alkalosis",
+          "rationale": "Anion gap = 140 - (92 + 18) = 30 (Delta AG = 30 - 12 = 18). Delta HCO3 = 24 - 18 = 6. Delta AG / Delta HCO3 = 18 / 6 = 3.0 (> 2.0), meaning HCO3 is much higher than expected from HAGMA alone -> coexisting metabolic alkalosis from vomiting."
+        },
+        {
+          "text": "HAGMA plus concurrent NAGMA",
+          "rationale": "Concurrent NAGMA yields a Delta AG / Delta HCO3 ratio < 1.0 (HCO3 drops MORE than AG rises)."
+        },
+        {
+          "text": "Pure uncomplicated HAGMA alone",
+          "rationale": "Pure HAGMA yields a Delta AG / Delta HCO3 ratio between 1.0 and 2.0."
+        },
+        {
+          "text": "Pure uncomplicated metabolic alkalosis",
+          "rationale": "An anion gap of 30 mEq/L proves a severe underlying high-anion-gap metabolic acidosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F431",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Albumin-Corrected Anion Gap Calculation",
+      "stem": "A 62-year-old septic ICU patient has serum albumin 1.5 g/dL, Na 138, Cl 104, and HCO3 22 mEq/L (measured anion gap = 12 mEq/L). What is his albumin-corrected anion gap?",
+      "options": [
+        {
+          "text": "Corrected anion gap is 24.5 mEq/L",
+          "rationale": "2.5 x 2.5 = 6.25, giving 18.25 rather than 24.5 mEq/L."
+        },
+        {
+          "text": "Corrected anion gap is 18.25 mEq/L (occult HAGMA)",
+          "rationale": "Albumin is the major unmeasured serum anion; for every 1 g/dL drop in albumin below 4.0 g/dL, the expected normal AG drops by 2.5 mEq/L. Corrected AG = 12 + 2.5 x (4.0 - 1.5) = 18.25 mEq/L, unmasking hidden lactic acidosis."
+        },
+        {
+          "text": "Corrected anion gap is 5.75 mEq/L (low AG)",
+          "rationale": "Hypoalbuminemia artificially lowers measured AG, so correction ADDS 2.5 per 1 g/dL albumin deficit."
+        },
+        {
+          "text": "Corrected anion gap is 12.0 mEq/L (normal)",
+          "rationale": "Ignoring severe hypoalbuminemia misses occult high-anion-gap metabolic acidosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F432",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Osmolar Gap in Toxic Alcohol Ingestion",
+      "stem": "A 42-year-old man presents intoxicated with visual blurring ('snowstorm vision'), pH 7.14, HCO3 10 mEq/L, AG 28, Na 140, glucose 90 mg/dL, BUN 14 mg/dL, ethanol undetectable, and measured serum osmolality 332 mOsm/kg. What is the osmolar gap, likely toxin, and antidote?",
+      "options": [
+        {
+          "text": "Osmolar gap 5; isopropyl alcohol; observation",
+          "rationale": "Isopropyl alcohol causes high osmolar gap and ketosis WITHOUT metabolic acidosis."
+        },
+        {
+          "text": "Osmolar gap 0; diabetic ketoacidosis; insulin",
+          "rationale": "Normal glucose (90 mg/dL) and osmolar gap of 42 exclude uncomplicated DKA."
+        },
+        {
+          "text": "Osmolar gap 42; methanol toxicity; IV fomepizole",
+          "rationale": "Calculated Osm = 2(140) + 90/18 + 14/2.8 = 280 + 5 + 5 = 290 mOsm/kg; Osmolar gap = 332 - 290 = 42 (> 10). Visual symptoms + HAGMA + high osmolar gap = methanol (formic acid retinal toxicity); treat with fomepizole (ADH inhibitor), folinic acid, and dialysis if severe."
+        },
+        {
+          "text": "Osmolar gap 42; salicylate; oral charcoal only",
+          "rationale": "Salicylates do not produce a large osmolar gap of 42 or snowstorm visual loss."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F433",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ethylene Glycol Poisoning Urine Crystal Clue",
+      "stem": "A 38-year-old man who ingested automotive antifreeze presents with HAGMA (AG 26), osmolar gap 34, AKI, and hypocalcemia. Urine microscopy reveals abundant envelope-shaped (or dumbbell-shaped) crystals. What are these crystals?",
+      "options": [
+        {
+          "text": "Coffin-lid magnesium ammonium phosphate crystals",
+          "rationale": "Struvite coffin-lid crystals occur in alkaline UTIs caused by urease-producing Proteus/Klebsiella."
+        },
+        {
+          "text": "Rhomboid uric acid crystals alone",
+          "rationale": "Uric acid crystals occur in tumor lysis syndrome and gout without an elevated osmolar gap."
+        },
+        {
+          "text": "Calcium oxalate crystals",
+          "rationale": "Ethylene glycol is metabolized by ADH to glycolic and oxalic acid; oxalate precipitates with calcium in renal tubules causing AKI, hypocalcemia, and classic envelope (dihydrate) or needle/dumbbell (monohydrate) calcium oxalate crystals."
+        },
+        {
+          "text": "Hexagonal cystine crystals in acidic urine",
+          "rationale": "Hexagonal crystals are pathognomonic for hereditary cystinuria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F434",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Salicylate Overdose Classic Acid-Base Pattern",
+      "stem": "A 24-year-old woman presents 4 hours after an intentional overdose with tinnitus, tachypnea (RR 32/min), fever, pH 7.45, PaCO2 18 mmHg, HCO3 12 mEq/L, and anion gap 22. What acid-base disorder is present, and how is clearance enhanced?",
+      "options": [
+        {
+          "text": "Pure respiratory acidosis; immediate intubation",
+          "rationale": "Unnecessary intubation that drops minute ventilation worsens acidemia and brain salicylate entry."
+        },
+        {
+          "text": "Primary respiratory alkalosis + HAGMA; alkalinize urine",
+          "rationale": "Salicylates directly stimulate the medullary respiratory center (primary respiratory alkalosis) while uncoupling oxidative phosphorylation (primary HAGMA); IV sodium bicarbonate alkalinizes urine (pH 7.5–8.0) to trap ionized salicylate for renal excretion (hemodialysis if CNS toxicity/pulmonary edema/level > 100)."
+        },
+        {
+          "text": "Simple compensated HAGMA; give acetazolamide",
+          "rationale": "Acetazolamide causes acidemia, driving unionized salicylic acid into the brain and causing fatal neurotoxicity."
+        },
+        {
+          "text": "Primary metabolic alkalosis; give normal saline",
+          "rationale": "HCO3 12 and AG 22 prove severe metabolic acidosis alongside respiratory alkalosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F435",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Urine Anion Gap in NAGMA (Diarrhea vs RTA)",
+      "stem": "A 45-year-old woman has hyperchloremic normal-anion-gap metabolic acidosis (HCO3 15, AG 10). Spot urine shows Na 40, K 25, Cl 95 mEq/L. Calculate the urine anion gap (UAG) and determine the cause.",
+      "options": [
+        {
+          "text": "Positive UAG (+30): distal Type 1 RTA",
+          "rationale": "40 + 25 - 95 equals -30, not +30."
+        },
+        {
+          "text": "Negative UAG (-30): intact NH4+ excretion (diarrhea)",
+          "rationale": "UAG = (UNa + UK) - UCl = (40 + 25) - 95 = -30 (negative). A negative UAG ('neGUTive') proves abundant unmeasured urinary NH4+ excretion, confirming an extrarenal GI bicarbonate loss (diarrhea) rather than renal tubular acidosis (positive UAG)."
+        },
+        {
+          "text": "Positive UAG (+30): severe secretory diarrhea",
+          "rationale": "Secretory diarrhea with intact kidneys produces a NEGATIVE urine anion gap."
+        },
+        {
+          "text": "Negative UAG (-30): classic Type 1 distal RTA",
+          "rationale": "Distal RTA impairs NH4+ excretion and produces a POSITIVE urine anion gap."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Renal Tubular Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519044/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F436",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Distal (Type 1) Renal Tubular Acidosis Hallmarks",
+      "stem": "A 38-year-old woman with Sjogren syndrome presents with muscle weakness, bilateral calcium phosphate kidney stones (nephrocalcinosis), serum K 2.9 mEq/L, HCO3 14 mEq/L, AG 10, and urine pH 6.5 despite acidemia. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Type 1 distal RTA; oral potassium citrate",
+          "rationale": "Failure of alpha-intercalated cells to secrete H+ causes urine pH > 5.5 during acidemia, hypokalemia, hypercalciuria, and hypocitraturia (causing nephrocalcinosis); modest oral potassium citrate corrects acidosis, hypokalemia, and stone risk."
+        },
+        {
+          "text": "Gitelman syndrome; oral thiazide diuretic",
+          "rationale": "Gitelman syndrome causes metabolic ALKALOSIS, not hyperchloremic metabolic acidosis."
+        },
+        {
+          "text": "Type 4 hyperkalemic RTA; oral fludrocortisone",
+          "rationale": "Type 4 RTA causes HYPERKALEMIA and intact urine acidification (pH < 5.5)."
+        },
+        {
+          "text": "Type 2 proximal RTA; high-dose sodium chloride",
+          "rationale": "Proximal RTA can acidify urine to pH < 5.5 once serum HCO3 falls below threshold and rarely causes nephrocalcinosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Renal Tubular Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519044/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F437",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Proximal (Type 2) RTA & Fanconi Syndrome",
+      "stem": "A 48-year-old man with HIV on tenofovir disoproxil fumarate (TDF) develops osteomalacia, hypophosphatemia, normoglycemic glucosuria, aminoaciduria, uricosuria, hypokalemia, and NAGMA with urine pH 5.2. Which nephron segment is damaged?",
+      "options": [
+        {
+          "text": "Thick ascending limb NKCC2 cotransporter",
+          "rationale": "NKCC2 dysfunction causes Bartter syndrome (metabolic alkalosis)."
+        },
+        {
+          "text": "Proximal convoluted tubule",
+          "rationale": "Generalized proximal tubular dysfunction (Fanconi syndrome from TDF, multiple myeloma light chains, ifosfamide, Wilson disease) wastes HCO3, glucose, phosphate, amino acids, and uric acid, causing Type 2 RTA (urine pH < 5.5 once steady state is reached) and osteomalacia."
+        },
+        {
+          "text": "Distal convoluted tubule NCC cotransporter",
+          "rationale": "NCC dysfunction causes Gitelman syndrome (metabolic alkalosis and hypomagnesemia)."
+        },
+        {
+          "text": "Cortical collecting duct alpha-intercalated cells",
+          "rationale": "Alpha-intercalated cell injury causes Type 1 RTA without glucosuria or phosphaturia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Renal Tubular Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519044/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F438",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Type 4 (Hyperkalemic) RTA Classic Patient",
+      "stem": "A 64-year-old man with longstanding diabetic nephropathy (eGFR 42 mL/min) has persistent serum K 5.8 mEq/L, HCO3 19 mEq/L, AG 10, urine pH 5.1, and low plasma renin and aldosterone. What is the diagnosis and first-line therapy?",
+      "options": [
+        {
+          "text": "Type 1 distal RTA; high-dose potassium citrate",
+          "rationale": "Potassium citrate would dangerously worsen hyperkalemia in Type 4 RTA."
+        },
+        {
+          "text": "Primary hyperaldosteronism; spironolactone",
+          "rationale": "Spironolactone blocks aldosterone and would severely worsen hyperkalemia."
+        },
+        {
+          "text": "Type 2 proximal RTA; oral acetazolamide",
+          "rationale": "Acetazolamide worsens metabolic acidosis."
+        },
+        {
+          "text": "Type 4 RTA (hyporeninemic hypoaldosteronism); loop/diet",
+          "rationale": "Hyporeninemic hypoaldosteronism in diabetic nephropathy (or drugs: ACEi/ARB, NSAIDs, TMP-SMX, calcineurin inhibitors) impairs K+ secretion and suppresses ammoniagenesis; treat with low-K+ diet, loop/thiazide diuretics, or K+ binders (fludrocortisone only if not volume-overloaded/hypertensive)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Renal Tubular Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519044/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG Findings and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F439",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Saline-Responsive vs Saline-Resistant Metabolic Alkalosis",
+      "stem": "A 44-year-old woman with persistent vomiting has pH 7.52, PaCO2 48 mmHg, HCO3 38 mEq/L, K 3.0 mEq/L, and spot urine chloride 8 mEq/L. How is this metabolic alkalosis classified and treated?",
+      "options": [
+        {
+          "text": "Contraction alkalosis; IV sodium bicarbonate",
+          "rationale": "Sodium bicarbonate would catastrophically worsen metabolic alkalosis."
+        },
+        {
+          "text": "Chloride-resistant (UCl > 20); oral spironolactone",
+          "rationale": "Urine chloride < 20 mEq/L proves chloride-responsive alkalosis; primary aldosteronism/Cushing/Bartter have UCl > 20 mEq/L."
+        },
+        {
+          "text": "Primary respiratory acidosis; BiPAP ventilation",
+          "rationale": "pH 7.52 with HCO3 38 is primary metabolic alkalosis with appropriate respiratory compensation."
+        },
+        {
+          "text": "Chloride-responsive (UCl < 20); IV 0.9% NaCl + KCl",
+          "rationale": "Vomiting, NG suction, and remote diuretic use deplete Cl- and volume (urine Cl < 20 mEq/L), maintaining alkalosis via pendrin inhibition and RAAS activation; IV 0.9% NaCl with KCl restores Cl- and allows renal HCO3 excretion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F440",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bartter vs Gitelman Syndrome Distinction",
+      "stem": "A 26-year-old normotensive woman (BP 104/66 mmHg) has chronic hypokalemia (2.8 mEq/L), metabolic alkalosis, severe hypomagnesemia (1.1 mg/dL), elevated renin/aldosterone, and markedly LOW urinary calcium excretion (hypocalciuria). Which transporter is mutated?",
+      "options": [
+        {
+          "text": "Distal convoluted tubule NCC (Gitelman syndrome)",
+          "rationale": "Gitelman syndrome mimics chronic thiazide use (SLC12A3 NCC mutation): adult-onset normotensive hypokalemic metabolic alkalosis with HYPOMAGNESEMIA and HYPOCALCIURIA; Bartter mimics loop diuretics (NKCC2) with HYPERCALCIURIA and childhood onset."
+        },
+        {
+          "text": "Proximal tubule SGLT2 cotransporter",
+          "rationale": "SGLT2 mutations cause benign familial renal glucosuria without hypokalemic alkalosis."
+        },
+        {
+          "text": "Collecting duct ENaC gain-of-function (Liddle)",
+          "rationale": "Liddle syndrome causes severe HYPERTENSION with suppressed renin and aldosterone."
+        },
+        {
+          "text": "Thick ascending limb NKCC2 (Bartter syndrome)",
+          "rationale": "Bartter syndrome mimics loop diuretics and causes HYPERCALCIURIA/nephrocalcinosis, usually in infancy/childhood."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F441",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ADPKD Diagnostic Criteria & Tolvaptan",
+      "stem": "A 35-year-old man with a family history of autosomal dominant polycystic kidney disease (ADPKD) has hypertension, bilateral enlarged cystic kidneys (Mayo Class 1D), and eGFR 58 mL/min. Which targeted drug slows total kidney volume growth and eGFR decline in rapidly progressive ADPKD?",
+      "options": [
+        {
+          "text": "Oral high-dose prednisolone daily",
+          "rationale": "Corticosteroids have no role in slowing ADPKD cyst expansion."
+        },
+        {
+          "text": "Oral desmopressin (DDAVP) twice daily",
+          "rationale": "Desmopressin stimulates V2 receptors and would ACCELERATE cyst growth."
+        },
+        {
+          "text": "Prophylactic bilateral cyst fenestration",
+          "rationale": "Routine surgical cyst fenestration does not preserve long-term GFR in ADPKD."
+        },
+        {
+          "text": "Oral tolvaptan (vasopressin V2 receptor antagonist)",
+          "rationale": "By blocking V2 receptors on collecting duct cells, tolvaptan lowers intracellular cAMP-driven cyst proliferation and fluid secretion (TEMPO 3:4 / REPRISE trials); monitor liver enzymes monthly for hepatotoxicity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F442",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "ADPKD Extrarenal Vascular Screening",
+      "stem": "A 40-year-old man with ADPKD reports that his older brother died suddenly of a ruptured subarachnoid hemorrhage at age 42. What targeted screening test is specifically indicated in this patient?",
+      "options": [
+        {
+          "text": "Routine 24-hour Holter rhythm monitoring",
+          "rationale": "Holter monitoring does not screen for cerebrovascular aneurysms."
+        },
+        {
+          "text": "Brain MR angiography for intracranial aneurysm",
+          "rationale": "Intracranial berry aneurysms occur in ~8–12% of ADPKD patients (~20% if family history of aneurysm/SAH); screening MRA is indicated for those with a family history of aneurysm/SAH, prior rupture, high-risk occupation, or warning symptoms."
+        },
+        {
+          "text": "Routine lumbar puncture for xanthochromia",
+          "rationale": "LP diagnoses acute SAH, not asymptomatic unruptured aneurysms."
+        },
+        {
+          "text": "Routine carotid duplex ultrasound alone",
+          "rationale": "Carotid ultrasound evaluates extracranial atherosclerosis, not Circle of Willis berry aneurysms."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F443",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Refeeding Syndrome Electrolyte Triad",
+      "stem": "A severely malnourished 42-year-old man with alcohol use disorder receives high-calorie enteral nutrition. Two days later he develops acute heart failure, respiratory muscle weakness, and rhabdomyolysis. Which hallmark electrolyte abnormality drives refeeding syndrome?",
+      "options": [
+        {
+          "text": "Profound hypophosphatemia",
+          "rationale": "Carbohydrate-stimulated insulin surges drive phosphate, potassium, and magnesium rapidly intracellularly for ATP synthesis, causing severe hypophosphatemia (< 1.5 mg/dL), diaphragm failure, arrhythmias, and hemolytic anemia; prevent by slow caloric advancement and thiamine/electrolyte repletion."
+        },
+        {
+          "text": "Severe hyperkalemia and hypermagnesemia",
+          "rationale": "Insulin surges drive K+ and Mg2+ INTO cells, causing hypokalemia and hypomagnesemia."
+        },
+        {
+          "text": "Isolated hypernatremia without other shifts",
+          "rationale": "Phosphate depletion is the defining life-threatening hallmark of refeeding syndrome."
+        },
+        {
+          "text": "Severe hyperphosphatemia and hypercalcemia",
+          "rationale": "Refeeding causes abrupt extracellular DEPLETION, not elevation, of phosphate."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F444",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Magnesium Toxicity Progression in Preeclampsia",
+      "stem": "A 30-year-old woman receiving IV magnesium sulfate for severe preeclampsia develops serum Mg 8.5 mg/dL. What is the EARLIEST clinical physical exam sign of magnesium toxicity, and what is the immediate antidote?",
+      "options": [
+        {
+          "text": "Peaked T waves; IV insulin and dextrose",
+          "rationale": "Peaked T waves are classic for hyperkalemia, not hypermagnesemia."
+        },
+        {
+          "text": "Loss of deep tendon reflexes; IV calcium gluconate",
+          "rationale": "Hypermagnesemia sequentially causes loss of deep tendon reflexes (~7–10 mg/dL), respiratory depression (> 12 mg/dL), and cardiac arrest (> 15 mg/dL); immediately stop magnesium and administer IV calcium gluconate."
+        },
+        {
+          "text": "Trousseau carpopedal spasm; IV potassium",
+          "rationale": "Trousseau sign indicates hypocalcemia/hypomagnesemia."
+        },
+        {
+          "text": "Hyperreflexia and clonus; IV furosemide",
+          "rationale": "Hyperreflexia and clonus signify hypomagnesemia or worsening preeclampsia, not magnesium toxicity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F445",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cisplatin vs Aminoglycoside Nephrotoxicity Pattern",
+      "stem": "A 58-year-old man treated with high-dose cisplatin for head-and-neck cancer develops non-oliguric AKI along with refractory severe hypomagnesemia (0.9 mg/dL) and hypokalemia. What is the characteristic renal tubular effect of cisplatin?",
+      "options": [
+        {
+          "text": "Pure obstructive intratubular crystal nephropathy",
+          "rationale": "Crystal nephropathy is classic for acyclovir, indinavir, methotrexate, and sulfadiazine."
+        },
+        {
+          "text": "Pure immune-complex crescentic GN",
+          "rationale": "Cisplatin causes direct tubular epithelial toxicity rather than crescentic GN."
+        },
+        {
+          "text": "Pure hyperkalemic Type 4 RTA alone",
+          "rationale": "Cisplatin classically causes hypomagnesemia and hypokalemia, not isolated hyperkalemia."
+        },
+        {
+          "text": "Proximal/distal tubular injury with severe Mg wasting",
+          "rationale": "Cisplatin accumulates in proximal tubular cells via OCT2, causing dose-dependent ATN and profound renal magnesium wasting (often persisting months); prevent with vigorous IV saline hydration and magnesium supplementation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F446",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acyclovir & Methotrexate Crystal Nephropathy",
+      "stem": "A 52-year-old man receiving high-dose intravenous acyclovir for HSV encephalitis develops abrupt AKI on day 3. Urine microscopy under polarized light shows needle-shaped birefringent crystals. How is this prevented and treated?",
+      "options": [
+        {
+          "text": "Start high-dose oral prednisone immediately",
+          "rationale": "Crystal obstruction is mechanical/tubular, not allergic interstitial nephritis."
+        },
+        {
+          "text": "Administer IV fomepizole immediately",
+          "rationale": "Fomepizole inhibits alcohol dehydrogenase for ethylene glycol/methanol, not acyclovir."
+        },
+        {
+          "text": "Slow IV infusion + vigorous saline hydration",
+          "rationale": "High-dose IV acyclovir precipitates as needle-shaped crystals in distal tubules during volume depletion; slow infusion over >= 1 hour, aggressive IV saline hydration, and renal dose adjustment prevent and reverse crystal AKI."
+        },
+        {
+          "text": "Acidify urine to pH < 5.0 with NH4Cl",
+          "rationale": "Urine alkalinization (not acidification) is used for methotrexate/uric acid; acyclovir relies on high urine flow/hydration."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F447",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "High-Anion-Gap Acidosis: D-Lactic Acidosis",
+      "stem": "A 46-year-old woman with short bowel syndrome after extensive small-bowel resection presents after a high-carbohydrate meal with slurred speech, ataxia, confusion, and HAGMA (AG 24), yet standard hospital serum L-lactate is completely NORMAL (0.9 mmol/L). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Classic distal Type 1 renal tubular acidosis",
+          "rationale": "Distal RTA causes normal-anion-gap metabolic acidosis, not AG 24."
+        },
+        {
+          "text": "D-lactic acidosis from colonic bacterial fermentation",
+          "rationale": "In short bowel syndrome, undigested carbohydrates reach the colon where Lactobacillus/gut flora ferment them into D-lactate (which standard L-lactate assays do NOT detect), causing encephalopathy and HAGMA; treat with low-carb diet, hydration, and oral metronidazole/rifaximin."
+        },
+        {
+          "text": "Starvation ketoacidosis from fasting",
+          "rationale": "This occurred after a high-carbohydrate meal with prominent neurologic ataxia typical of D-lactate."
+        },
+        {
+          "text": "Type A L-lactic acidosis from bowel ischemia",
+          "rationale": "Standard lactate assays directly measure L-lactate and would be markedly elevated in ischemic bowel."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F448",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "5-Oxoproline (Pyroglutamic) Acidosis Clue",
+      "stem": "A 74-year-old malnourished woman with sepsis taking therapeutic acetaminophen and flucloxacillin for 2 weeks develops unexplained severe HAGMA (AG 25) with normal L-lactate, negative ketones, normal osmolar gap, and normal renal function. What unmeasured organic acid is responsible?",
+      "options": [
+        {
+          "text": "Beta-hydroxybutyrate from alcoholic ketosis",
+          "rationale": "Negative ketones exclude ketoacidosis."
+        },
+        {
+          "text": "Salicylic acid from chronic aspirin therapy",
+          "rationale": "Salicylate toxicity causes concurrent primary respiratory alkalosis and tinnitus."
+        },
+        {
+          "text": "Formic acid from occult methanol ingestion",
+          "rationale": "Methanol causes a markedly elevated osmolar gap and visual disturbance."
+        },
+        {
+          "text": "5-oxoproline (pyroglutamic acid) from GSH depletion",
+          "rationale": "Chronic therapeutic acetaminophen in malnourished/septic/elderly patients (especially with flucloxacillin) depletes glutathione, disrupting the gamma-glutamyl cycle and accumulating 5-oxoproline; stop acetaminophen and consider N-acetylcysteine."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F449",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CKD Stage 5 AV Fistula Timing & Preservation",
+      "stem": "A 58-year-old man with progressive diabetic CKD has eGFR 18 mL/min (Stage G4) and chooses in-center hemodialysis as his future modality. Which vascular access should be created now, and why?",
+      "options": [
+        {
+          "text": "Wait until emergency uremic coma to place line",
+          "rationale": "Crash-start catheter dialysis significantly increases first-year ESRD mortality."
+        },
+        {
+          "text": "Autogenous arteriovenous fistula (AVF) 6 months ahead",
+          "rationale": "An autogenous AV fistula has the highest long-term patency and lowest infection/mortality rates compared with grafts or tunneled catheters, but requires 2–6 months to mature—so refer at eGFR 15–20 mL/min and protect the non-dominant arm veins from venipuncture/PICCs."
+        },
+        {
+          "text": "Tunneled internal jugular catheter immediately",
+          "rationale": "Central venous catheters carry the highest bloodstream infection, central vein stenosis, and mortality rates."
+        },
+        {
+          "text": "Synthetic PTFE arteriovenous graft first-line",
+          "rationale": "AV grafts have higher thrombosis and infection rates than native AV fistulas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F450",
+      "unitId": "W5F-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sodium-Glucose Cotransporter-2 Inhibitor eGFR Dip",
+      "stem": "A 61-year-old man with CKD (eGFR 46 mL/min, UACR 550 mg/g) starts dapagliflozin 10 mg daily. Three weeks later, his repeat eGFR is 40 mL/min (a 13% dip) with stable potassium and BP 122/74 mmHg. What is the appropriate action?",
+      "options": [
+        {
+          "text": "Permanently discontinue dapagliflozin immediately",
+          "rationale": "Stopping SGLT2i for an expected < 30% hemodynamic dip deprives the patient of major renal and CV protection."
+        },
+        {
+          "text": "Initiate urgent inpatient hemodialysis",
+          "rationale": "A benign hemodynamic eGFR dip from 46 to 40 is never an indication for dialysis."
+        },
+        {
+          "text": "Continue dapagliflozin",
+          "rationale": "SGLT2 inhibitors increase distal NaCl delivery to the macula densa, restoring tubuloglomerular feedback and afferent arteriolar tone; an acute reversible eGFR dip up to 20–30% is expected and predicts long-term renoprotection (do NOT stop unless dip > 30% or true AKI/hypovolemia)."
+        },
+        {
+          "text": "Add high-dose NSAIDs to reverse the dip",
+          "rationale": "NSAIDs cause true ischemic AKI and are contraindicated in CKD."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

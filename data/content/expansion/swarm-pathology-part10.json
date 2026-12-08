@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pathology-part10",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5C451",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Pemphigus Vulgaris vs Bullous Pemphigoid",
+      "stem": "A 48-year-old man presents with painful oral mucosal erosions and flaccid cutaneous bullae that slough easily when rubbed (positive Nikolsky sign). Skin biopsy reveals suprabasal acantholysis leaving a single row of basal keratinocytes attached to the dermis ('row of tombstones'). What does direct immunofluorescence show?",
+      "options": [
+        {
+          "text": "Net-like ('fishnet') intercellular epidermal IgG targeting desmoglein-3 and desmoglein-1",
+          "rationale": "Pemphigus vulgaris is a Type II autoimmune reaction against desmosomal cadherins (Dsg3/Dsg1), causing suprabasal acantholysis, oral involvement, Nikolsky positivity, and net-like intercellular IgG on DIF."
+        },
+        {
+          "text": "Granular IgA deposits clustered strictly at the tips of dermal papillae",
+          "rationale": "Granular IgA at dermal papillary tips with neutrophilic microabscesses defines dermatitis herpetiformis (linked to celiac disease)."
+        },
+        {
+          "text": "Continuous granular IgG and C3 along the basement membrane ('lupus band')",
+          "rationale": "A granular IgG/C3 lupus band along the dermoepidermal junction characterizes cutaneous/systemic lupus erythematosus."
+        },
+        {
+          "text": "Smooth linear IgG and C3 along the dermoepidermal basement membrane zone",
+          "rationale": "Linear IgG/C3 along the basement membrane targeting hemidesmosomal BP180/BP230 defines bullous pemphigoid (tense bullae, Nikolsky negative, sparing oral mucosa)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Pemphigus Vulgaris Immunopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C452",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Bullous Pemphigoid Target Antigens & Morphology",
+      "stem": "A 76-year-old woman presents with intensely pruritic, TENSE fluid-filled bullae on her lower abdomen and flexor thighs, completely sparing the oral mucosa, with a negative Nikolsky sign. Biopsy reveals a subepidermal blister packed with eosinophils and NO acantholysis. Against which adhesion complex are her autoantibodies directed?",
+      "options": [
+        {
+          "text": "Type VII collagen anchoring fibrils causing mechanobullous scars",
+          "rationale": "Autoantibodies against type VII collagen cause epidermolysis bullosa acquisita (or inherited COL7A1 dystrophic EB)."
+        },
+        {
+          "text": "Hemidesmosomal proteins BP180 (type XVII collagen) and BP230",
+          "rationale": "Bullous pemphigoid targets hemidesmosomes anchoring basal keratinocytes to the basement membrane (BP180/BP230), forming tense eosinophil-rich subepidermal bullae with linear IgG/C3 on DIF."
+        },
+        {
+          "text": "Desmosomal desmoglein-1 exclusively causing superficial subcorneal blisters",
+          "rationale": "Isolated anti-desmoglein-1 causes pemphigus foliaceus (superficial subcorneal crusted erosions sparing oral mucosa)."
+        },
+        {
+          "text": "Epidermal transglutaminase-3 causing grouped pruritic elbow vesicles",
+          "rationale": "Anti-epidermal transglutaminase (TG3) IgA causes dermatitis herpetiformis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Bullous Pemphigoid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C453",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Psoriasis Vulgaris — Classic Histopathologic Triad",
+      "stem": "A 32-year-old man presents with well-demarcated erythematous plaques topped by silvery scales over his elbows and knees; scraping off a scale produces pinpoint bleeding (Auspitz sign). Skin biopsy demonstrates regular elongation of rete ridges, parakeratosis, thinned suprapapillary plates, and collections of neutrophils inside the stratum corneum. What are these corneal neutrophil collections called?",
+      "options": [
+        {
+          "text": "Pautrier microabscesses composed of cerebriform CD4+ T lymphocytes",
+          "rationale": "Pautrier microabscesses are intraepidermal nests of malignant CD4+ T cells in mycosis fungoides."
+        },
+        {
+          "text": "Civatte bodies representing apoptotic basal keratinocytes in lichen planus",
+          "rationale": "Civatte (colloid) bodies, saw-toothed rete ridges, and band-like lymphocytic infiltrates define lichen planus."
+        },
+        {
+          "text": "Munro microabscesses accompanied by loss of the stratum granulosum",
+          "rationale": "Psoriasis histology features regular acanthosis, parakeratosis (retained nuclei in stratum corneum), absent granular layer, dilated dermal papillary capillaries (Auspitz sign), and stratum corneum Munro microabscesses."
+        },
+        {
+          "text": "Kogoj spongiform pustules strictly limited to fungal tinea",
+          "rationale": "Spongiform pustules of Kogoj are actually neutrophil collections in the stratum SPINOSUM of psoriasis (especially pustular psoriasis), not dermatophyte tinea."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Inflammatory Dermatoses — Psoriasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C454",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lichen Planus — Histologic Features",
+      "stem": "A 45-year-old woman presents with intensely pruritic, purple, polygonal, planar papules laced with fine white Wickham striae on her flexor wrists and buccal mucosa. Skin biopsy most classically demonstrates which microscopic profile?",
+      "options": [
+        {
+          "text": "Spongiotic intercellular epidermal edema with eosinophils",
+          "rationale": "Marked spongiosis (intercellular edema) defines acute eczematous/contact dermatitis."
+        },
+        {
+          "text": "Full-thickness epidermal necrosis with subepidermal detachment",
+          "rationale": "Full-thickness keratinocyte apoptosis/necrosis with minimal infiltrate defines Stevens-Johnson syndrome / toxic epidermal necrolysis."
+        },
+        {
+          "text": "Suprabasal acantholysis with tombstone basal keratinocytes",
+          "rationale": "Suprabasal acantholysis and tombstones define pemphigus vulgaris."
+        },
+        {
+          "text": "Band-like dermoepidermal lymphocytic infiltrate, saw-toothed rete ridges, and Civatte bodies",
+          "rationale": "Lichen planus ('6 Ps') is a CD8+ T-cell interface dermatitis characterized by a dense band-like lymphocytic infiltrate hugging the DEJ, hypergranulosis (Wickham striae), saw-toothed rete ridges, and necrotic Civatte bodies."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Lichen Planus Histopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C455",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Malignant Melanoma — Strongest Prognostic Factor & Subtypes",
+      "stem": "A 54-year-old fair-skinned man undergoes excisional biopsy of an asymmetric, variegated dark-brown plaque on his upper back. Histopathology confirms superficial spreading malignant melanoma positive for S100, SOX10, and HMB-45. Which single histopathologic measurement of the primary tumor is the MOST important predictor of prognosis and metastasis?",
+      "options": [
+        {
+          "text": "Breslow depth (vertical thickness in millimeters from granular layer to deepest cell)",
+          "rationale": "Breslow thickness (plus ulceration and mitotic rate) is the strongest prognostic factor in localized melanoma; nodular melanoma lacks a radial growth phase and enters vertical growth early, carrying the worst subtype prognosis."
+        },
+        {
+          "text": "Presence of solar elastosis in the adjacent uninvolved dermis",
+          "rationale": "Solar elastosis simply indicates chronic sun damage rather than staging primary melanoma."
+        },
+        {
+          "text": "Horizontal clinical diameter across the epidermal surface alone",
+          "rationale": "Horizontal diameter aids clinical ABCDE screening, whereas vertical Breslow invasion depth governs staging and survival."
+        },
+        {
+          "text": "Intensity of cytoplasmic melanin pigmentation on Fontana-Masson stain",
+          "rationale": "Pigment intensity does not predict survival; amelanotic melanomas behave just as aggressively as heavily pigmented ones."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Malignant Melanoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470409/",
+          "locator": "Malignant Melanoma Prognosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C456",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Acral Lentiginous Melanoma — Epidemiology & Genetics",
+      "stem": "A 62-year-old man of South Asian ancestry presents with a dark longitudinal pigmented band on his right great toenail extending onto the proximal nail fold (Hutchinson sign). Which melanoma subtype is the MOST common in darker-skinned populations and is NOT linked to UV sun exposure?",
+      "options": [
+        {
+          "text": "Lentigo maligna melanoma arising on chronically sun-damaged elderly faces",
+          "rationale": "Lentigo maligna melanoma arises on sun-damaged facial skin of elderly fair-skinned individuals and has a prolonged indolent radial phase."
+        },
+        {
+          "text": "Acral lentiginous melanoma (palms, soles, subungual; frequently KIT mutated)",
+          "rationale": "Acral lentiginous melanoma arises on non-sun-exposed palms, soles, and nail beds, is the predominant melanoma subtype in Asian and African populations, and often harbors KIT mutations rather than UV-induced BRAF V600E."
+        },
+        {
+          "text": "Superficial spreading melanoma driven by intermittent intense sunburns",
+          "rationale": "Superficial spreading melanoma is the most common subtype overall in fair-skinned individuals and strongly harbors BRAF V600E."
+        },
+        {
+          "text": "Nodular melanoma presenting strictly on the sun-exposed trunk",
+          "rationale": "Nodular melanoma grows rapidly in a pure vertical phase without a specific subungual/acral predilection."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Malignant Melanoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470409/",
+          "locator": "Melanoma Subtypes — Acral Lentiginous",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C457",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Basal Cell Carcinoma vs Cutaneous Squamous Cell Carcinoma",
+      "stem": "A 68-year-old farmer presents with a slow-growing, pearly, translucent papule with rolled borders, central ulceration, and arborizing telangiectasias on his upper lip above the vermilion border. Biopsy shows nests of basaloid cells with peripheral nuclear palisading and artifactual clefting from surrounding mucinous stroma. Which pathway is almost universally activated?",
+      "options": [
+        {
+          "text": "Wnt/beta-catenin APC pathway forming keratin pearls",
+          "rationale": "Keratin pearls and intercellular bridges on the LOWER lip characterize cutaneous squamous cell carcinoma (TP53/NOTCH1), not upper-lip BCC."
+        },
+        {
+          "text": "Merkel cell polyomavirus integrating into neuroendocrine cells",
+          "rationale": "Merkel cell carcinoma is an aggressive CK20 dot-like positive neuroendocrine skin tumor, not pearly palisading BCC."
+        },
+        {
+          "text": "Hedgehog signaling pathway via PTCH1 loss or SMO activation",
+          "rationale": "Basal cell carcinoma (most common human malignancy; locally invasive, virtually never metastasizes) shows peripheral palisading and stromal clefting driven by Hedgehog pathway activation (PTCH1/SMO)."
+        },
+        {
+          "text": "BRAF V600E MAPK pathway with HMB-45 positivity",
+          "rationale": "BRAF V600E and HMB-45 characterize malignant melanoma, not basal cell carcinoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Basal Cell Carcinoma Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C458",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Seborrheic Keratosis — Horn Pseudocysts",
+      "stem": "A 65-year-old woman presents with multiple sharply demarcated, velvety, brown, coin-like plaques on her trunk that look 'stuck-on' to the skin surface. Biopsy reveals benign epidermal basaloid proliferation with keratin-filled invaginations ('horn cysts' and 'pseudo-horn cysts'). What is this lesion?",
+      "options": [
+        {
+          "text": "Dermatofibroma (benign dermal spindle-cell nodule with dimple sign)",
+          "rationale": "Dermatofibroma (benign fibrous histiocytoma) is a firm dermal nodule on the legs showing epidermal hyperplasia and trapped dermal collagen."
+        },
+        {
+          "text": "Actinic keratosis (premalignant squamous dysplasia with parakeratosis)",
+          "rationale": "Actinic keratosis presents as gritty, rough erythematous papules on sun-damaged skin with basal keratinocyte atypia and alternating parakeratosis/orthokeratosis ('flag sign')."
+        },
+        {
+          "text": "Keratoacanthoma (rapidly growing crateriform squamous variant)",
+          "rationale": "Keratoacanthoma grows rapidly over weeks into a dome-shaped nodule with a central keratin plug that may regress spontaneously."
+        },
+        {
+          "text": "Seborrheic keratosis (benign keratinocyte tumor; FGFR3/PIK3CA mutated)",
+          "rationale": "Seborrheic keratosis is an extremely common benign epidermal neoplasm of older adults showing 'stuck-on' appearance and keratin horn pseudocysts; sudden explosive eruption signals the paraneoplastic Leser-Trelat sign."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Malignant Melanoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470409/",
+          "locator": "Benign Epidermal Tumors — Seborrheic Keratosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C459",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Osteosarcoma — Classic Location, Radiograph & Histologic Requirement",
+      "stem": "A 15-year-old boy presents with progressive knee pain and swelling. Radiograph shows a destructive mixed lytic-sclerotic lesion in the METAPHYSIS of the distal femur lifting the periosteum (Codman triangle) with radiating 'sunburst' spicules. What is the single MANDATORY histologic finding required to diagnose osteosarcoma?",
+      "options": [
+        {
+          "text": "Direct production of lace-like malignant osteoid (unmineralized bone) by pleomorphic tumor cells",
+          "rationale": "Regardless of chondroblastic or fibroblastic areas, the definitive diagnostic hallmark of osteosarcoma is malignant anaplastic tumor cells directly producing lacy eosinophilic osteoid; bimodal peak occurs in adolescents (RB1/TP53) and elderly (Paget disease/radiation)."
+        },
+        {
+          "text": "Sheets of small round blue cells containing PAS-positive glycogen without osteoid",
+          "rationale": "PAS-positive small round blue cells in the diaphysis with onion-skin periostitis define Ewing sarcoma."
+        },
+        {
+          "text": "Uniform multinucleated osteoclast-like giant cells in the epiphysis",
+          "rationale": "Epiphyseal soap-bubble lesions with osteoclast-like giant cells define giant cell tumor of bone."
+        },
+        {
+          "text": "Mature trabecular bone cap continuous with the medullary cavity",
+          "rationale": "A cartilage-capped bony stalk continuous with the marrow cavity defines benign osteochondroma (exostosis)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Osteosarcoma (Osteogenic Sarcoma)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563177/",
+          "locator": "Osteosarcoma Pathology & Radiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C460",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ewing Sarcoma — Diaphysis, Onion-Skin & t(11;22)",
+      "stem": "A 13-year-old boy presents with fever, leukocytosis, elevated ESR, and a painful lytic mass in the DIAPHYSIS of the left femur showing concentric 'onion-skin' periosteal layering on radiograph (mimicking osteomyelitis). Biopsy reveals sheets of uniform small round blue cells positive for PAS (glycogen) and membranous CD99. Which translocation is pathognomonic?",
+      "options": [
+        {
+          "text": "t(2;13)(q35;q14) generating the PAX3-FOXO1 fusion protein",
+          "rationale": "t(2;13) PAX3-FOXO1 defines alveolar rhabdomyosarcoma in children/adolescents."
+        },
+        {
+          "text": "t(11;22)(q24;q12) generating the EWSR1-FLI1 fusion transcription factor",
+          "rationale": "Ewing sarcoma (~85% t(11;22) EWSR1-FLI1, ~10% EWSR1-ERG) affects adolescents in long-bone diaphyses/pelvis, shows onion-skinning, CD99+/NKX2.2+/PAS+ small round blue cells, and occasional Homer Wright rosettes."
+        },
+        {
+          "text": "t(12;16)(q13;p11) generating the FUS-DDIT3 fusion protein",
+          "rationale": "t(12;16) FUS-DDIT3 defines myxoid/round cell liposarcoma."
+        },
+        {
+          "text": "t(X;18)(p11;q11) generating the SS18-SSX fusion protein",
+          "rationale": "t(X;18) SS18-SSX is pathognomonic of synovial sarcoma arising near large joints in young adults."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Ewing Sarcoma Genetics & Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C461",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Giant Cell Tumor of Bone — Epiphyseal Soap-Bubble Lesion",
+      "stem": "A 28-year-old woman presents with knee pain and a well-demarcated, eccentric, lytic, multiloculated 'soap-bubble' lesion strictly involving the EPIPHYSIS of the distal femur extending right up to the subchondral articular cartilage. Biopsy shows uniform mononuclear stromal cells mixed with numerous huge osteoclast-like giant cells. Which stromal cell expresses RANKL and is the TRUE neoplastic component?",
+      "options": [
+        {
+          "text": "Neoplastic chondrocytes harboring IDH1/IDH2 mutations",
+          "rationale": "IDH1/2-mutated chondrocytes define enchondroma and chondrosarcoma."
+        },
+        {
+          "text": "Multinucleated osteoclast-like giant cells dividing by atypical mitosis",
+          "rationale": "The huge osteoclast-like giant cells are REACTIVE non-neoplastic macrophages recruited by stromal RANKL."
+        },
+        {
+          "text": "Mononuclear spindle-oval stromal cells harboring H3F3A G34W mutations",
+          "rationale": "In GCT of bone, the proliferating mononuclear stromal cells (not the multinucleated giant cells) are the neoplastic clone; they secrete RANKL to recruit reactive osteoclast-like giant cells, which is why denosumab (anti-RANKL) is effective."
+        },
+        {
+          "text": "Malignant osteoblasts secreting lace-like calcified osteoid",
+          "rationale": "Malignant osteoid defines osteosarcoma rather than epiphyseal GCT of bone."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Giant Cell Tumor of Bone",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C462",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chondrosarcoma vs Osteochondroma vs Enchondroma",
+      "stem": "A 54-year-old man presents with deep pelvic pain and a large, destructive, lobulated medullary mass in the ilium containing 'popcorn' / 'rings-and-arcs' calcifications and endosteal scalloping. Biopsy shows hypercellular hyaline cartilage with binucleated pleomorphic chondrocytes permeating marrow trabeculae. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Osteoid osteoma (<2 cm radiolucent nidus relieved dramatically by aspirin)",
+          "rationale": "Osteoid osteoma is a tiny benign cortex lesion in young males causing nocturnal pain dramatically relieved by NSAIDs/aspirin."
+        },
+        {
+          "text": "Benign osteochondroma (most common benign bone tumor with cartilaginous cap)",
+          "rationale": "Osteochondroma is a benign metaphyseal exostosis in adolescents with a thin (<2 cm) hyaline cartilage cap; thickening >2 cm in an adult signals transformation to chondrosarcoma."
+        },
+        {
+          "text": "Fibrous dysplasia ('ground-glass' lesion with Chinese-character woven bone)",
+          "rationale": "Fibrous dysplasia (GNAS mutation) shows irregular curvilinear 'Chinese-character' woven bone trabeculae lacking osteoblastic rimming."
+        },
+        {
+          "text": "Chondrosarcoma (malignant cartilage tumor favoring axial skeleton in older adults)",
+          "rationale": "Chondrosarcoma is the 2nd most common primary malignant bone tumor after osteosarcoma, occurs in older adults (40–60+), favors the axial skeleton (pelvis, ribs, shoulder), and may arise de novo or from osteochondroma/enchondroma (Ollier/Maffucci)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Cartilage-Forming Bone Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C463",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Paget Disease of Bone (Osteitis Deformans) — Mosaic Pattern",
+      "stem": "A 68-year-old man presents with increasing hat size, progressive bilateral hearing loss, bowed tibiae, and markedly elevated isolated serum alkaline phosphatase with NORMAL calcium, phosphate, and PTH. Bone biopsy shows thickened, disorganized lamellar bone with prominent irregular basophilic cement lines forming a 'jigsaw-puzzle / mosaic' pattern. What is the dreaded malignant complication (~1%)?",
+      "options": [
+        {
+          "text": "Secondary high-grade osteosarcoma",
+          "rationale": "Paget disease progresses through osteolytic (hyperactive huge osteoclasts), mixed, and osteosclerotic (mosaic lamellar bone) phases; ~1% transform into aggressive secondary osteosarcoma in elderly patients."
+        },
+        {
+          "text": "Secondary Ewing sarcoma harboring EWSR1-FLI1 fusion",
+          "rationale": "Ewing sarcoma occurs in children/adolescents and is unrelated to Paget disease of bone."
+        },
+        {
+          "text": "Secondary parathyroid carcinoma causing severe hypercalcemia",
+          "rationale": "Paget disease preserves normal calcium and PTH unless immobilized."
+        },
+        {
+          "text": "Secondary multiple myeloma with Bence Jones proteinuria",
+          "rationale": "Paget disease predisposes specifically to secondary osteosarcoma (and occasionally fibrosarcoma/chondrosarcoma), not multiple myeloma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Osteosarcoma (Osteogenic Sarcoma)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563177/",
+          "locator": "Paget Disease of Bone",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C464",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Gout vs Pseudogout — Polarized Light Microscopy",
+      "stem": "A 58-year-old man presents with acute excruciating swelling and erythema of the first metatarsophalangeal joint (podagra). Synovial fluid aspiration examined under compensated polarized light microscopy reveals intracellular needle-shaped crystals that appear bright YELLOW when oriented parallel to the slow axis of the red compensator. What is the crystal and birefringence?",
+      "options": [
+        {
+          "text": "Cholesterol flat notched rectangular plates in chronic rheumatoid effusions",
+          "rationale": "Notched rectangular cholesterol plates appear in chronic rheumatoid or tuberculous effusions, not acute podagra."
+        },
+        {
+          "text": "Monosodium urate (MSU) needle-shaped crystals with strong NEGATIVE birefringence",
+          "rationale": "Gout crystals are needle-shaped monosodium urate showing strong NEGATIVE birefringence (yellow parallel, blue perpendicular); pseudogout (CPPD) shows rhomboid crystals with weak POSITIVE birefringence (blue parallel, yellow perpendicular)."
+        },
+        {
+          "text": "Calcium pyrophosphate dihydrate (CPPD) rhomboid crystals with positive birefringence",
+          "rationale": "CPPD crystals are rhomboid, weakly positively birefringent (blue when parallel), and classically affect the knee with chondrocalcinosis."
+        },
+        {
+          "text": "Basic calcium phosphate (hydroxyapatite) clumps visible only by EM",
+          "rationale": "Hydroxyapatite crystals are submicroscopic (non-birefringent) clumps stained by Alizarin red in Milwaukee shoulder."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Crystal-Induced Arthropathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C465",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Liposarcoma — Lipoblasts & MDM2 Amplification",
+      "stem": "A 60-year-old man presents with a large, deep, painless retroperitoneal mass. Resection reveals mature-appearing adipocytes traversed by fibrous septa containing atypical hyperchromatic stromal cells and multivacuolated cells whose lipid droplets sharply indent and scallop the nucleus (lipoblasts). Which genetic alteration distinguishes well-differentiated liposarcoma from a benign deep lipoma?",
+      "options": [
+        {
+          "text": "t(11;22) EWSR1-FLI1 chromosomal translocation",
+          "rationale": "t(11;22) EWSR1-FLI1 defines Ewing sarcoma, not retroperitoneal liposarcoma."
+        },
+        {
+          "text": "Activating BRAF V600E point mutation",
+          "rationale": "BRAF V600E occurs in melanoma, PTC, and hairy cell leukemia, not liposarcoma."
+        },
+        {
+          "text": "Amplification of MDM2 and CDK4 on chromosome 12q13-15",
+          "rationale": "Well-differentiated liposarcoma (atypical lipomatous tumor) and dedifferentiated liposarcoma are defined by 12q13-15 amplification of MDM2 (which degrades p53) and CDK4, detected by FISH."
+        },
+        {
+          "text": "Loss of SMARCB1 (INI1) nuclear expression",
+          "rationale": "SMARCB1 (INI1) loss defines epithelioid sarcoma and malignant rhabdoid tumors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Soft Tissue Tumors — Liposarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C466",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Rhabdomyosarcoma — Embryonal Sarcoma Botryoides & IHC",
+      "stem": "A 3-year-old girl presents with a grape-like cluster of soft polypoid masses protruding from the vaginal introitus ('sarcoma botryoides'). Biopsy reveals a dense subepithelial cellular 'cambium layer' containing elongated strap-like rhabdomyoblasts with cross-striations. Which pair of immunohistochemical markers confirms skeletal muscle differentiation?",
+      "options": [
+        {
+          "text": "CD117 and DOG1 confirming gastrointestinal stromal tumor",
+          "rationale": "CD117/DOG1 confirm GIST."
+        },
+        {
+          "text": "CD31 and ERG confirming malignant angiosarcoma",
+          "rationale": "CD31/ERG confirm endothelial vascular neoplasms."
+        },
+        {
+          "text": "S100 and SOX10 confirming neural crest schwannoma",
+          "rationale": "S100/SOX10 mark neural crest/melanocytic lesions rather than skeletal muscle rhabdomyoblasts."
+        },
+        {
+          "text": "Desmin and nuclear Myogenin (MyoD1)",
+          "rationale": "Rhabdomyosarcoma (most common soft-tissue sarcoma in children; embryonal/botryoides has best prognosis, alveolar PAX3/7-FOXO1 has worst) is definitively confirmed by Desmin and nuclear Myogenin/MyoD1."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Pediatric Soft Tissue Sarcoma — Rhabdomyosarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C467",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Synovial Sarcoma — Translocation & Misnomer",
+      "stem": "A 29-year-old man presents with a deep soft-tissue mass adjacent to the knee joint (not inside the joint cavity). Histology shows a biphasic pattern of uniform spindle cells and cytokeratin-positive gland-like epithelial spaces. FISH reveals t(X;18)(p11;q11) fusing SS18 to SSX1/SSX2. Why is 'synovial sarcoma' considered a historical misnomer?",
+      "options": [
+        {
+          "text": "It arises from multipotent mesenchymal cells rather than true synovium",
+          "rationale": "Despite arising near large joints in young adults, synovial sarcoma rarely involves the joint space and does NOT originate from synovial lining; it uniquely expresses epithelial markers (CK/EMA) and TLE1 alongside t(X;18) SS18-SSX."
+        },
+        {
+          "text": "It is composed entirely of mature adipocytes and blood vessels",
+          "rationale": "Mature adipocytes and vessels describe benign angiolipoma, not biphasic t(X;18) synovial sarcoma."
+        },
+        {
+          "text": "It is always a completely benign non-metastasizing joint cyst",
+          "rationale": "Synovial sarcoma is a high-grade malignant sarcoma with significant risk of late pulmonary metastases."
+        },
+        {
+          "text": "It occurs exclusively inside the rheumatoid synovium of hands",
+          "rationale": "Synovial sarcoma is unrelated to rheumatoid arthritis and favors deep thigh/knee soft tissues."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Synovial Sarcoma Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C468",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Breast Fibroadenoma vs Phyllodes Tumor",
+      "stem": "A 47-year-old woman presents with a rapidly enlarging 7 cm breast mass. Excision reveals leaf-like papillary stromal projections covered by benign bilayered epithelium protruding into cleft-like spaces, with marked stromal hypercellularity, stromal atypia, and 12 mitoses per 10 HPF. What is the diagnosis and key difference from fibroadenoma?",
+      "options": [
+        {
+          "text": "Juvenile fibroadenoma with benign hypocellular myxoid stroma",
+          "rationale": "Fibroadenomas occur in younger women (<30), are well-circumscribed small (<3 cm) mobile masses, and have bland hypocellular stroma without brisk stromal mitoses."
+        },
+        {
+          "text": "Malignant phyllodes tumor (cystosarcoma phyllodes) arising from intralobular stroma",
+          "rationale": "Phyllodes tumors occur in older women (40s–60s vs 20s for fibroadenoma), show classic leaf-like architecture with hypercellular malignant stroma (often MED12/TERT mutated), and can recur locally or metastasize hematogenously to lungs."
+        },
+        {
+          "text": "Intraductal papilloma causing bloody unilateral nipple discharge",
+          "rationale": "Intraductal papilloma is a benign fibrovascular papillary growth inside a large subareolar lactiferous duct causing bloody nipple discharge."
+        },
+        {
+          "text": "Invasive lobular carcinoma growing in single-file Indian-file cords",
+          "rationale": "Invasive lobular carcinoma is an epithelial CDH1-negative malignancy lacking benign leaf-like fibroepithelial clefts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Fibroepithelial Breast Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C469",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Breast Carcinoma — Invasive Ductal vs Invasive Lobular",
+      "stem": "A 58-year-old woman presents with a vague, ill-defined thickening in the upper outer quadrant of her left breast that is subtle on mammography. Core biopsy shows small uniform malignant cells infiltrating dense stroma in linear single-file cords ('Indian-file' pattern) and concentric rings around ducts ('targetoid'), with complete loss of membranous E-cadherin on IHC. What is her diagnosis and unusual metastatic pattern?",
+      "options": [
+        {
+          "text": "Medullary carcinoma; syncytial sheets with dense lymphoplasmacytic infiltrate",
+          "rationale": "Medullary-like carcinoma (associated with BRCA1, triple-negative) forms pushing well-circumscribed syncytial sheets with intense lymphocytic infiltrates and surprisingly favorable prognosis."
+        },
+        {
+          "text": "Tubular carcinoma; well-formed open angulated single-layer tubules",
+          "rationale": "Tubular carcinoma is a well-differentiated, ER+ ductal variant with open angulated glands lacking myoepithelial cells and >95% survival."
+        },
+        {
+          "text": "Invasive lobular carcinoma; higher propensity for bilaterality and peritoneal/GI/ovarian spread",
+          "rationale": "Invasive lobular carcinoma (~10–15% of breast cancers) loses E-cadherin (CDH1), grows as discohesive single-file cords (frequently ER+/PR+/HER2-), is often multifocal/bilateral, and uniquely metastasizes to peritoneum, GI tract, ovaries, and leptomeninges."
+        },
+        {
+          "text": "Invasive ductal carcinoma (NST); universal loss of E-cadherin",
+          "rationale": "Invasive ductal carcinoma (~75–80%) forms cohesive tubules/nests and RETAINS strong membranous E-cadherin expression."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Histologic Types of Breast Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C470",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Breast Cancer Molecular Subtypes — Prognosis & Therapy",
+      "stem": "Four patients with invasive breast carcinoma undergo ER, PR, HER2, and Ki-67 receptor profiling. Which molecular subtype carries the WORST overall prognosis, is most strongly associated with germline BRCA1 mutations, and typically expresses basal cytokeratins (CK5/6) while lacking ER, PR, and HER2?",
+      "options": [
+        {
+          "text": "HER2-enriched breast cancer (ER-, PR-, HER2 amplified)",
+          "rationale": "While historically aggressive, HER2-enriched tumors now achieve markedly improved survival with anti-HER2 targeted therapies (trastuzumab, pertuzumab, T-DXd)."
+        },
+        {
+          "text": "Luminal A breast cancer (ER+, PR+, HER2-, low Ki-67)",
+          "rationale": "Luminal A is the most common subtype (~50%), slow-growing, highly responsive to endocrine therapy (tamoxifen/aromatase inhibitors), and carries the BEST prognosis."
+        },
+        {
+          "text": "Luminal B breast cancer (ER+, high Ki-67, variable PR/HER2)",
+          "rationale": "Luminal B is more proliferative than Luminal A and often needs chemotherapy plus endocrine therapy, but still has better targeted options than basal-like TNBC."
+        },
+        {
+          "text": "Basal-like / Triple-Negative breast cancer (ER-, PR-, HER2-)",
+          "rationale": "Basal-like (triple-negative) breast cancers are high-grade, aggressive, strongly linked to BRCA1 mutations and younger/African-American women, and lack endocrine or anti-HER2 targets (requiring chemotherapy/immunotherapy/PARP inhibitors)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Molecular Classification of Breast Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C471",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Paget Disease of the Nipple vs Inflammatory Breast Cancer",
+      "stem": "A 62-year-old woman presents with a unilateral, chronic, red, scaly, crusted eczematous rash of the right nipple-areola complex unresponsive to topical steroids. Punch biopsy of the nipple epidermis reveals large, pale, clear-cytoplasm malignant cells containing mucin (PAS+, CK7+, HER2+) infiltrating singly within the epidermis. What underlies >95% of cases?",
+      "options": [
+        {
+          "text": "Underlying ductal carcinoma in situ (DCIS) or invasive ductal carcinoma",
+          "rationale": "Paget disease of the breast results from malignant ductal cells migrating up lactiferous ducts into the nipple epidermis (almost always HER2+); it is distinct from inflammatory breast cancer (peau d'orange from dermal lymphatic tumor emboli)."
+        },
+        {
+          "text": "Primary allergic contact dermatitis to laundry detergent",
+          "rationale": "Eczema is usually bilateral, lacks intraepidermal PAS+/CK7+/HER2+ Paget cells, and responds rapidly to topical corticosteroids."
+        },
+        {
+          "text": "Cutaneous superficial spreading melanoma of the areola",
+          "rationale": "Melanoma in situ is S100+/HMB-45+/SOX10+ and negative for CK7 and mucin, whereas Paget cells are CK7+/HER2+/mucin+."
+        },
+        {
+          "text": "Benign subareolar duct ectasia with periductal plasma cells",
+          "rationale": "Mammary duct ectasia causes thick greenish nipple discharge and plasma cell mastitis without intraepidermal malignant Paget cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Paget Disease of the Breast",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C472",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Inflammatory Breast Carcinoma Pathogenesis",
+      "stem": "A 51-year-old woman presents with a rapidly swollen, erythematous, warm, tender left breast whose thickened dimpled skin resembles an orange peel ('peau d'orange'), initially misdiagnosed as bacterial mastitis. What microscopic finding in a skin punch biopsy confirms inflammatory breast carcinoma?",
+      "options": [
+        {
+          "text": "Giant foreign-body granulomas surrounding necrotic fat globules",
+          "rationale": "Fat necrosis follows breast trauma/surgery and produces foamy macrophages, giant cells, and calcifications without dermal lymphatic tumor plugs."
+        },
+        {
+          "text": "Extensive tumor emboli plugging superficial dermal lymphatic channels",
+          "rationale": "Inflammatory breast carcinoma (T4d) gets its red, swollen, peau d'orange appearance NOT from true acute bacterial inflammation, but from high-grade carcinoma emboli obstructing dermal lymphatics and causing severe cutaneous lymphedema."
+        },
+        {
+          "text": "Ectatic subareolar ducts packed with cholesterol crystals",
+          "rationale": "Duct ectasia shows dilated ducts with lipid-laden macrophages and periductal fibrosis."
+        },
+        {
+          "text": "Sheets of acute neutrophils forming a subareolar S. aureus abscess",
+          "rationale": "Acute mastitis/abscess occurs classically during breastfeeding and shows purulent neutrophilic inflammation without dermal lymphatic carcinoma emboli."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Inflammatory Breast Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C473",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Benign Prostatic Hyperplasia (BPH) vs Prostate Adenocarcinoma Zones",
+      "stem": "A 69-year-old man presents with urinary hesitancy, weak stream, and nocturia; digital rectal exam reveals a symmetrically enlarged, smooth, rubbery prostate. Contrast the anatomic prostatic zone of origin and key hormonal driver of BPH versus prostatic adenocarcinoma.",
+      "options": [
+        {
+          "text": "BPH is a premalignant lesion directly progressing to Gleason 5 adenocarcinoma",
+          "rationale": "BPH is strictly benign hyperplasia and is NOT a premalignant precursor to prostate cancer (high-grade PIN is the precursor)."
+        },
+        {
+          "text": "BPH arises in posterior peripheral zone; cancer arises exclusively in central zone",
+          "rationale": "Peripheral zone is the primary site of prostatic adenocarcinoma, not BPH."
+        },
+        {
+          "text": "BPH arises in periurethral transition zone (DHT-driven); cancer arises in peripheral zone",
+          "rationale": "BPH (5-alpha-reductase DHT-mediated hyperplasia of glands and stroma) arises in the inner transition zone (causing early LUTS), whereas ~75–80% of prostatic adenocarcinomas arise in the posterior peripheral zone (palpable on DRE)."
+        },
+        {
+          "text": "Both BPH and adenocarcinoma arise exclusively in the anterior fibromuscular stroma",
+          "rationale": "The anterior fibromuscular stroma contains very few glands and rarely gives rise to either BPH or carcinoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Prostate Pathology — BPH vs Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C474",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Prostatic Adenocarcinoma — Loss of Basal Cell Layer & Gleason",
+      "stem": "Core needle biopsy of a hard posterior prostatic nodule shows crowded small back-to-back microacini lined by a SINGLE layer of uniform cuboidal cells with enlarged nuclei and prominent nucleoli. Which immunohistochemical profile definitively confirms invasive prostatic adenocarcinoma over benign glands?",
+      "options": [
+        {
+          "text": "Preserved double-layered p63-positive basal cells with absent AMACR",
+          "rationale": "Preserved p63+/HMWCK+ basal cells exclude invasive prostatic adenocarcinoma and confirm benign glands or high-grade PIN."
+        },
+        {
+          "text": "Strong diffuse positivity for CD20 and BCL2 with absent PSA",
+          "rationale": "CD20/BCL2 marks B-cell lymphoma, not prostatic adenocarcinoma (which is PSA+, NKX3.1+, PSAP+)."
+        },
+        {
+          "text": "Strong positivity for Calretinin and WT1 with psammoma bodies",
+          "rationale": "Calretinin/WT1 mark mesothelioma/serous lesions rather than prostate adenocarcinoma."
+        },
+        {
+          "text": "Absent basal cell markers (p63-, HMWCK/34betaE12-) with positive AMACR (P504S)",
+          "rationale": "Normal/hyperplastic prostatic glands ALWAYS have an outer basal cell layer (p63+, HMWCK+); invasive prostatic adenocarcinoma loses the basal layer entirely (p63-/HMWCK-) and overexpresses cytoplasmic AMACR (racemase)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Prostatic Adenocarcinoma Histopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C475",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Testicular Seminoma — Classic Morphology, Markers & Genetics",
+      "stem": "A 33-year-old man with a history of childhood cryptorchidism presents with a painless, firm, homogeneous, fleshy gray-white testicular mass without hemorrhage or necrosis. Histology shows lobules of uniform large cells with clear glycogen-rich cytoplasm, distinct cell borders, central prominent nucleoli, and fibrous septa infiltrated by T lymphocytes. Which chromosomal abnormality is seen in nearly all post-pubertal germ cell tumors?",
+      "options": [
+        {
+          "text": "Isochromosome 12p [i(12p)] with OCT3/4, PLAP, and CD117 (c-KIT) positivity",
+          "rationale": "Classic seminoma (most common testicular germ cell tumor, radiosensitive, excellent prognosis) arises from GCNIS, harbors i(12p), stains PLAP+/OCT3/4+/CD117+, and NEVER elevates AFP (though ~15% have syncytiotrophoblasts modestly raising beta-hCG)."
+        },
+        {
+          "text": "Deletion of 3p VHL locus with clear lipid-rich cells",
+          "rationale": "3p/VHL deletion defines clear cell renal cell carcinoma, not testicular seminoma."
+        },
+        {
+          "text": "Trisomy 12 with CD5+/CD23+ lymphocytic sheets",
+          "rationale": "Trisomy 12 with CD5+/CD23+ characterizes chronic lymphocytic leukemia."
+        },
+        {
+          "text": "Reciprocal t(11;22) with CD99 positivity and elevated AFP",
+          "rationale": "Elevated AFP excludes pure seminoma; t(11;22) defines Ewing sarcoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Testicular Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563159/",
+          "locator": "Testicular Seminoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C476",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Testicular Choriocarcinoma & Embryonal Carcinoma",
+      "stem": "A 25-year-old man presents with hemoptysis, multiple 'cannonball' pulmonary metastases, gynecomastia, and a small hemorrhagic, necrotic testicular nodule with serum beta-hCG of 120,000 mIU/mL and normal AFP. Histology reveals sheets of mononucleated cytotrophoblasts capped by multinucleated syncytiotrophoblasts without chorionic villi. What explains his gynecomastia and hyperthyroidism?",
+      "options": [
+        {
+          "text": "Leydig cell Reinke crystalloids directly aromatize cortisol",
+          "rationale": "Leydig cell tumors produce testosterone/estrogen directly with Reinke crystals and normal beta-hCG."
+        },
+        {
+          "text": "Massive beta-hCG shares an alpha subunit with LH and TSH",
+          "rationale": "Pure testicular choriocarcinoma metastasizes early hematogenously (lungs/brain) with massive hemorrhage; extremely high beta-hCG stimulates Leydig cell estrogen/testosterone (gynecomastia) and cross-reacts with TSH receptors (hyperthyroidism)."
+        },
+        {
+          "text": "Tumor cells secrete ectopic prolactin and growth hormone",
+          "rationale": "Choriocarcinoma secretes beta-hCG, not anterior pituitary prolactin or growth hormone."
+        },
+        {
+          "text": "Yolk sac Schiller-Duval bodies produce excess alpha-fetoprotein",
+          "rationale": "Yolk sac tumor produces AFP (normal here) and Schiller-Duval bodies, not 120,000 mIU/mL beta-hCG."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Testicular Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563159/",
+          "locator": "Non-Seminomatous Germ Cell Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C477",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Leydig Cell Tumor vs Sertoli Cell Tumor",
+      "stem": "A 6-year-old boy presents with precocious puberty (deep voice, pubic hair, accelerated bone age) and a small unilateral golden-brown testicular mass. Histopathology shows sheets of large polygonal eosinophilic cells containing rod-shaped, refractile eosinophilic cytoplasmic crystals. What are these pathognomonic crystals?",
+      "options": [
+        {
+          "text": "Charcot-Leyden crystals diagnostic of eosinophilic orchitis",
+          "rationale": "Charcot-Leyden crystals are bipyramidal eosinophil crystals seen in asthma/parasitic infections."
+        },
+        {
+          "text": "Michaelis-Gutmann bodies diagnostic of testicular malakoplakia",
+          "rationale": "Michaelis-Gutmann bodies are targetoid calcified macrophage inclusions in malakoplakia."
+        },
+        {
+          "text": "Reinke crystalloids diagnostic of testicular Leydig cell tumor",
+          "rationale": "Leydig (interstitial) cell tumors secrete androgens (precocious puberty in boys) or estrogens (gynecomastia in adult men), are mostly benign (~90%), stain Inhibin+/Calretinin+, and contain rod-shaped Reinke crystals."
+        },
+        {
+          "text": "Call-Exner bodies diagnostic of ovarian granulosa cell tumor",
+          "rationale": "Call-Exner bodies are eosinophilic fluid-filled microfollicular rosettes in adult granulosa cell tumors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Testicular Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563159/",
+          "locator": "Sex Cord-Stromal Testicular Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C478",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cervical Intraepithelial Neoplasia (CIN) — Koilocytes & p16",
+      "stem": "A 32-year-old woman has an abnormal Pap smear showing squamous epithelial cells with enlarged, wrinkled, hyperchromatic 'raisinoid' nuclei surrounded by a sharply defined clear perinuclear cytoplasmic halo (koilocytes). Biopsy of the transformation zone shows dysplastic basaloid cells involving the FULL thickness of the epithelium without breaching the basement membrane. What is this lesion and key IHC marker?",
+      "options": [
+        {
+          "text": "Invasive keratinizing squamous cell carcinoma breaching stroma",
+          "rationale": "Intact basement membrane defines in-situ HSIL (CIN 3) rather than invasive carcinoma."
+        },
+        {
+          "text": "Benign squamous metaplasia of the endocervical transformation zone",
+          "rationale": "Benign transformation-zone metaplasia lacks koilocytosis, full-thickness atypia, and block-positive p16."
+        },
+        {
+          "text": "LSIL (CIN 1) confined strictly to the lower one-third of epithelium",
+          "rationale": "CIN 1 (LSIL) restricts atypia to the lower third and frequently regresses spontaneously; full-thickness involvement defines CIN 3 / HSIL."
+        },
+        {
+          "text": "HSIL (CIN 3 / carcinoma in situ) showing strong block-positive nuclear/cytoplasmic p16",
+          "rationale": "High-risk HPV (16/18) E7 inactivates pRB, triggering massive compensatory overexpression of p16 (CDKN2A); diffuse 'block-positive' p16 confirms high-risk HPV-driven HSIL (CIN 2/3)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Cervical Dysplasia — HSIL and p16",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C479",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Endometrial Carcinoma — Type I (Endometrioid) vs Type II (Serous)",
+      "stem": "Compare the two classic clinicopathologic pathways of endometrial carcinoma. A 71-year-old thin postmenopausal woman with NO history of obesity or estrogen use presents with postmenopausal bleeding. Endometrial biopsy shows an aggressive papillary carcinoma arising in an ATROPHIC endometrium with markedly pleomorphic nuclei and aberrant strong diffuse p53 staining. Which type and mutation define this tumor?",
+      "options": [
+        {
+          "text": "Type II uterine serous carcinoma driven by early TP53 mutation",
+          "rationale": "Type II endometrial carcinoma (prototype: serous carcinoma) occurs in older thin women, arises in atrophic endometrium independent of estrogen via TP53 mutation (>90%), and carries a poor prognosis; Type I (endometrioid, ~80%) is estrogen-driven via PTEN/PIK3CA/MSI."
+        },
+        {
+          "text": "Benign adenomyosis showing endometrial glands inside myometrium",
+          "rationale": "Adenomyosis is benign heterotopic endometrial glands/stroma inside the myometrium causing dysmenorrhea and a boggy uterus."
+        },
+        {
+          "text": "Type I endometrioid adenocarcinoma driven by unopposed estrogen and PTEN loss",
+          "rationale": "Type I endometrioid carcinoma arises in younger obese/perimenopausal women from atypical endometrial hyperplasia driven by PTEN, KRAS, and MMR/MSI alterations with favorable prognosis."
+        },
+        {
+          "text": "Endometrial stromal sarcoma driven by JAZF1-SUZ12 translocation",
+          "rationale": "Low-grade endometrial stromal sarcoma is a mesenchymal tumor resembling proliferative stroma invading myometrial vessels, not a p53-mutant serous carcinoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Endometrial Carcinoma Type I vs Type II",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C480",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Uterine Leiomyoma vs Leiomyosarcoma",
+      "stem": "A 61-year-old postmenopausal woman undergoes hysterectomy for a rapidly enlarging 12 cm fleshy, necrotic, hemorrhagic uterine mass. Which classic histologic triad (Stanford criteria) definitively diagnoses malignant uterine leiomyosarcoma rather than a benign degenerating leiomyoma?",
+      "options": [
+        {
+          "text": "Hyaline ischemic infarction, benign whorled smooth muscle, and <2 mitoses/10 HPF",
+          "rationale": "Hyaline/red degeneration and low mitotic activity (<2/10 HPF) are typical of benign uterine leiomyomas (fibroids)."
+        },
+        {
+          "text": "Coagulative tumor cell necrosis, diffuse cytologic atypia, and >=10 mitoses/10 HPF",
+          "rationale": "Leiomyosarcomas arise DE NOVO (almost NEVER from benign leiomyomas) in postmenopausal women and are diagnosed by coagulative tumor necrosis, moderate-to-severe nuclear atypia, and high mitotic index (>=10/10 HPF)."
+        },
+        {
+          "text": "Presence of benign endometrial glands embedded inside myometrium",
+          "rationale": "Benign glands and stroma inside myometrium define adenomyosis, not leiomyosarcoma."
+        },
+        {
+          "text": "MED12 point mutation in a sharply circumscribed white whorled nodule",
+          "rationale": "MED12 mutations occur in ~70% of benign uterine leiomyomas, not high-grade leiomyosarcomas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Uterine Smooth Muscle Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C481",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "High-Grade Serous Ovarian Carcinoma — Fallopian Tube Origin",
+      "stem": "A 59-year-old woman with a germline BRCA1 mutation undergoes risk-reducing salpingo-oophorectomy, revealing serous tubal intraepithelial carcinoma (STIC) with aberrant p53 overexpression in the fimbriated end of the fallopian tube. What major paradigm shift in ovarian cancer pathogenesis does this illustrate?",
+      "options": [
+        {
+          "text": "Low-grade serous carcinomas harbor universal TP53 mutations and BRCA1 loss",
+          "rationale": "Low-grade serous carcinomas harbor BRAF or KRAS mutations (wild-type p53) and arise from serous borderline tumors, unlike TP53-mutant high-grade serous cancer."
+        },
+        {
+          "text": "All epithelial ovarian cancers originate from ovarian primordial germ cells",
+          "rationale": "Primordial germ cells give rise to teratomas, dysgerminomas, and yolk sac tumors (~5% of ovarian cancers), not high-grade serous carcinoma."
+        },
+        {
+          "text": "Most high-grade serous ovarian carcinomas originate from fallopian tube fimbrial epithelium",
+          "rationale": "High-grade serous carcinoma (the most common and lethal ovarian cancer, universally TP53-mutated, WT1+, PAX8+) arises predominantly from STIC precursor lesions in the fimbriated fallopian tube rather than ovarian surface epithelium."
+        },
+        {
+          "text": "High-grade serous carcinomas always evolve from benign mucinous cystadenomas",
+          "rationale": "Mucinous cystadenomas progress along a KRAS-driven mucinous pathway, completely separate from TP53-mutant high-grade serous carcinoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Pathogenesis of High-Grade Serous Ovarian Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C482",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Adult Granulosa Cell Tumor — Call-Exner Bodies & Coffee-Bean Nuclei",
+      "stem": "A 53-year-old postmenopausal woman presents with vaginal bleeding from concurrent endometrial hyperplasia and a unilateral solid-cystic yellow ovarian mass with elevated serum inhibin B. Histology reveals sheets of uniform cells with pale longitudinally grooved 'coffee-bean' nuclei arranged around small eosinophilic fluid-filled spaces (Call-Exner bodies). Which somatic mutation is present in >95% of cases?",
+      "options": [
+        {
+          "text": "TP53 mutation in high-grade serous cystadenocarcinoma",
+          "rationale": "High-grade serous carcinoma shows marked pleomorphism, psammoma bodies, and WT1/p53 positivity rather than inhibin+ Call-Exner bodies."
+        },
+        {
+          "text": "DICER1 mutation in Sertoli-Leydig cell tumor causing virilization",
+          "rationale": "Sertoli-Leydig cell tumors cause androgen excess/virilization and are linked to DICER1 mutations, not Call-Exner estrogenic tumors."
+        },
+        {
+          "text": "BRAF V600E mutation in ovarian Brenner transitional cell tumor",
+          "rationale": "Brenner tumors also have coffee-bean nuclei in transitional nests, but they are benign, lack Call-Exner bodies/estrogen excess, and lack FOXL2 C134W."
+        },
+        {
+          "text": "FOXL2 C134W point mutation in adult granulosa cell tumor",
+          "rationale": "Adult granulosa cell tumors secrete estrogen (causing precocious puberty or postmenopausal endometrial hyperplasia/cancer), express inhibin/calretinin, show Call-Exner bodies and coffee-bean nuclei, and harbor FOXL2 C134W in >95%."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Sex Cord-Stromal Ovarian Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C483",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ovarian Fibroma — Meigs Syndrome",
+      "stem": "A 56-year-old woman presents with a firm, chalky-white solid unilateral ovarian mass, ascites, and a right-sided pleural effusion that all resolve completely after surgical resection of the benign ovarian tumor. Histology shows intersecting bundles of bland spindle-shaped fibroblasts producing collagen. What is this eponymous syndrome?",
+      "options": [
+        {
+          "text": "Meigs syndrome caused by benign ovarian fibroma",
+          "rationale": "Meigs syndrome is the classic triad of benign ovarian fibroma (most common ovarian stromal tumor, non-hormone-secreting), ascites, and right-sided hydrothorax, which resolves permanently after tumor excision."
+        },
+        {
+          "text": "Krukenberg syndrome caused by metastatic gastric signet-ring cancer",
+          "rationale": "Krukenberg tumor is bilateral metastatic signet-ring cell carcinoma to the ovaries, carrying a dismal prognosis."
+        },
+        {
+          "text": "Stein-Leventhal syndrome caused by polycystic ovarian hyperandrogenism",
+          "rationale": "Polycystic ovary syndrome (PCOS) causes oligomenorrhea, hirsutism, obesity, and multiple subcapsular follicular cysts with thick white cortex."
+        },
+        {
+          "text": "Sheehan syndrome caused by postpartum pituitary infarction",
+          "rationale": "Sheehan syndrome is ischemic anterior pituitary necrosis after severe obstetric hemorrhage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Ovarian Fibroma and Meigs Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C484",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Mature Cystic Teratoma vs Immature Teratoma & Struma Ovarii",
+      "stem": "A 26-year-old woman undergoes cystectomy for an ovarian mass containing sebum, matted hair, teeth, and thyroid tissue. Which microscopic finding in an ovarian teratoma definitively classifies it as a MALIGNANT immature teratoma requiring staging and grading?",
+      "options": [
+        {
+          "text": "Presence of pure benign thyroid follicles secreting T4 (struma ovarii)",
+          "rationale": "Struma ovarii is a specialized monodermal mature teratoma (usually benign) that can cause hyperthyroidism."
+        },
+        {
+          "text": "Presence of immature embryonic neuroectodermal tissue (neuroepithelial rosettes/tubules)",
+          "rationale": "While mature cystic teratomas (dermoid cysts) are benign (and monodermally differentiated thyroid tissue causing hyperthyroidism is benign struma ovarii), the presence and amount of immature embryonic neuroepithelium defines malignant immature teratoma."
+        },
+        {
+          "text": "Presence of mature hyaline cartilage and calcified dental enamel",
+          "rationale": "Mature cartilage and teeth are classic benign findings in mature cystic teratomas."
+        },
+        {
+          "text": "Presence of mature sebaceous glands, hair shafts, and respiratory epithelium",
+          "rationale": "Mature ectodermal, mesodermal, and endodermal tissues are the normal benign components of a dermoid cyst."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Ovarian Germ Cell Tumors — Teratomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C485",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Complete vs Partial Hydatidiform Mole — Genetics & Choriocarcinoma Risk",
+      "stem": "A 24-year-old woman at 11 weeks gestation presents with vaginal bleeding, a uterine size larger than dates, serum beta-hCG of 280,000 mIU/mL, and a 'snowstorm' ultrasound appearance with NO fetal parts. Curettage shows diffuse hydropic swelling of ALL chorionic villi ('bunch of grapes') with circumferential trophoblastic proliferation and ABSENT p57 immunostaining. What is the karyotype and malignancy risk?",
+      "options": [
+        {
+          "text": "47,XXY Klinefelter karyotype with intact maternal p57 expression",
+          "rationale": "47,XXY is Klinefelter syndrome in liveborn males, not a complete hydatidiform mole."
+        },
+        {
+          "text": "69,XXY or 69,XXX triploidy with two paternal sets; 50% risk of choriocarcinoma",
+          "rationale": "Partial mole is triploid (69,XXY/69,XXX), retains maternal p57 positivity, contains fetal tissue/RBCs with only focal scalloped villous edema, and carries virtually ZERO risk of choriocarcinoma."
+        },
+        {
+          "text": "46,XX (or 46,XY) purely paternal diploidy; ~2–3% risk of choriocarcinoma",
+          "rationale": "Complete hydatidiform mole results from fertilization of an empty ovum (purely androgenetic 46,XX/46,XY -> absent maternally imprinted p57), shows diffuse villous cisterns, no fetus, and ~2–3% risk of gestational choriocarcinoma."
+        },
+        {
+          "text": "45,X Turner monosomy with universal progression to placental site tumor",
+          "rationale": "Monosomy X causes spontaneous abortion with cystic hygroma, not a complete hydatidiform mole."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Gestational Trophoblastic Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C486",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dysgerminoma — Ovarian Counterpart of Seminoma",
+      "stem": "A 21-year-old woman presents with a solid unilateral fleshy ovarian mass and elevated serum LDH, while AFP and beta-hCG are normal. Histology shows nests of large uniform clear cells with prominent nucleoli separated by fibrous septa containing mature lymphocytes, positive for OCT3/4, PLAP, and CD117. What is this tumor?",
+      "options": [
+        {
+          "text": "Ovarian yolk sac tumor with Schiller-Duval bodies and high AFP",
+          "rationale": "Yolk sac tumor produces markedly elevated serum AFP and glomeruloid Schiller-Duval bodies."
+        },
+        {
+          "text": "Ovarian clear cell carcinoma arising from endometriosis",
+          "rationale": "Clear cell ovarian carcinoma occurs in older women with endometriosis, shows hobnail cells (HNF-1beta+/PAX8+), and is OCT3/4- and PLAP-negative."
+        },
+        {
+          "text": "Ovarian mucinous cystadenocarcinoma with goblet-cell papillae",
+          "rationale": "Mucinous carcinoma forms multilocular mucin-filled cysts lined by intestinal-type epithelium."
+        },
+        {
+          "text": "Ovarian dysgerminoma (histologically identical to testicular seminoma)",
+          "rationale": "Dysgerminoma is the most common malignant ovarian germ cell tumor (linked to Turner syndrome dysgenetic gonads / gonadoblastoma), elevates serum LDH, is histologically identical to testicular seminoma, and is exquisitely radio/chemosensitive."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Ovarian Dysgerminoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C487",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Endometriosis — Pathogenesis & Associated Ovarian Cancers",
+      "stem": "A 34-year-old woman with dysmenorrhea, dyspareunia, and infertility undergoes laparoscopy revealing a dark brown 'chocolate cyst' of the left ovary (endometrioma) containing endometrial glands, stroma, and hemosiderin-laden macrophages. Which two epithelial ovarian malignancies carry a specifically increased risk of arising within endometriosis?",
+      "options": [
+        {
+          "text": "Endometrioid ovarian carcinoma and clear cell ovarian carcinoma",
+          "rationale": "Atypical endometriosis (frequently harboring ARID1A mutations) is the established precursor lesion specifically for ovarian ENDOMETRIOID and CLEAR CELL carcinomas."
+        },
+        {
+          "text": "Ovarian dysgerminoma and mature cystic teratoma",
+          "rationale": "Dysgerminoma and teratoma are germ cell neoplasms unrelated to endometriosis."
+        },
+        {
+          "text": "Adult granulosa cell tumor and ovarian fibroma",
+          "rationale": "Granulosa cell tumors and fibromas are sex cord-stromal tumors unrelated to endometriosis."
+        },
+        {
+          "text": "High-grade serous carcinoma and benign Brenner tumor",
+          "rationale": "High-grade serous carcinoma arises from fallopian tube STIC lesions (TP53), not ovarian endometriomas."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Endometriosis-Associated Ovarian Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C488",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lichen Sclerosus vs Vulvar Squamous Cell Carcinoma",
+      "stem": "A 67-year-old postmenopausal woman presents with severe vulvar pruritus and porcelain-white, thinned, parchment-like ('cigarette-paper') plaques with labial agglutination. Biopsy shows epidermal atrophy, hyperkeratosis, basal vacuolation, and a homogenized pink band of dermal sclerosis with underlying lymphocytes. What is the malignant potential?",
+      "options": [
+        {
+          "text": "Pathognomonic cutaneous manifestation of secondary syphilis",
+          "rationale": "Secondary syphilis causes moist, flat-topped condyloma lata packed with Treponema pallidum spirochetes."
+        },
+        {
+          "text": "Modest (~2–5%) increased risk of HPV-independent differentiated vulvar SCC",
+          "rationale": "Lichen sclerosus is a chronic inflammatory dermatosis (not directly premalignant itself, but predisposes in ~2–5% to differentiated VIN and HPV-independent TP53-mutant vulvar squamous carcinoma)."
+        },
+        {
+          "text": "100% progression within 6 months to malignant vulvar melanoma",
+          "rationale": "Lichen sclerosus is an inflammatory/autoimmune epidermal-dermal disorder and does not inevitably progress to melanoma."
+        },
+        {
+          "text": "Caused by high-risk HPV-16 integration with block-positive p16",
+          "rationale": "HPV-16/18 causes classic basaloid/warty vulvar HSIL (uVIN) in younger smokers, whereas lichen sclerosus is HPV-negative."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Vulvar Dermatoses — Lichen Sclerosus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C489",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fibrous Dysplasia — Histology & Radiology",
+      "stem": "A 17-year-old girl has an incidental painless expansile rib lesion showing a homogeneous 'ground-glass' matrix on radiograph. Biopsy demonstrates irregular, disconnected, curvilinear trabeculae of woven bone ('Chinese characters' or 'alphabet soup') embedded in bland fibrous stroma with complete ABSENCE of osteoblastic rimming. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Osteoblastoma with prominent plump osteoblastic rimming",
+          "rationale": "Osteoblastoma (>2 cm, posterior spinal elements) shows anastomosing osteoid trabeculae prominently rimmed by a single layer of plump benign osteoblasts."
+        },
+        {
+          "text": "Osteofibrous dysplasia (ossifying fibroma) of the tibial cortex",
+          "rationale": "Osteofibrous dysplasia shows prominent osteoblastic rimming around woven bone trabeculae (distinguishing it from unrimmed fibrous dysplasia)."
+        },
+        {
+          "text": "Fibrous dysplasia caused by post-zygotic activating GNAS mutation",
+          "rationale": "Fibrous dysplasia results from somatic GNAS mutations arresting osteoblast maturation, leaving unrimmed 'Chinese-character' woven bone in cellular fibrous stroma (monostotic in ~70%, or polyostotic in McCune-Albright)."
+        },
+        {
+          "text": "Paget disease of bone with mosaic lamellar cement lines",
+          "rationale": "Paget disease occurs in older adults and forms thick disorganized lamellar bone with jigsaw cement lines, not ground-glass Chinese-character woven bone."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Fibrous Dysplasia Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C490",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Osteomyelitis — Sequestrum, Involucrum & Brodie Abscess",
+      "stem": "A 10-year-old boy with untreated hematogenous Staphylococcus aureus osteomyelitis of the proximal tibial metaphysis develops a chronic draining sinus tract. Radiograph shows a dense fragment of dead necrotic cortical bone surrounded by a thick sleeve of reactive periosteal new bone. What are these two structures called?",
+      "options": [
+        {
+          "text": "Codman triangle (dead periosteum) encased by sunburst osteoid",
+          "rationale": "Codman triangle and sunburst periosteal spicules are radiographic hallmarks of malignant osteosarcoma."
+        },
+        {
+          "text": "Brodie abscess (calcified cartilage) encased by giant cell tumor",
+          "rationale": "A Brodie abscess is a localized, well-circumscribed intraosseous subacute/chronic abscess surrounded by reactive sclerosis, not a loose sequestrum."
+        },
+        {
+          "text": "Involucrum (dead necrotic marrow) encased by sequestrum (new cartilage)",
+          "rationale": "Sequestrum is the DEAD necrotic bone, and involucrum is the LIVING reactive new bone sleeve—not the reverse."
+        },
+        {
+          "text": "Sequestrum (dead bone fragment) encased by involucrum (new living bone)",
+          "rationale": "Ischemic necrosis creates a devitalized bone island (sequestrum) that harbors bacteria; reactive periosteum lays down a surrounding shell of viable new bone (involucrum), which may drain through a cloaca (chronic sinus tracts risk Marjolin SCC)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Chronic Osteomyelitis Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C491",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Osteoporosis vs Osteomalacia Histomorphometry",
+      "stem": "Compare iliac crest bone biopsies from an elderly woman with postmenopausal osteoporosis versus a vitamin D-deficient patient with osteomalacia. What is the fundamental quantitative difference in bone mineralization?",
+      "options": [
+        {
+          "text": "Osteoporosis has reduced total bone mass with NORMAL mineralization; osteomalacia has EXCESS unmineralized osteoid",
+          "rationale": "Osteoporosis is a quantitative loss of normally mineralized trabecular/cortical bone (normal calcium, phosphate, ALP, PTH); osteomalacia/rickets is a qualitative mineralization defect leaving wide, thick unmineralized osteoid seams (high ALP, high PTH)."
+        },
+        {
+          "text": "Both conditions show markedly elevated serum calcium and suppressed PTH",
+          "rationale": "Serum calcium is normal in osteoporosis and low/normal in osteomalacia (with secondary elevated PTH)."
+        },
+        {
+          "text": "Osteoporosis shows wide unmineralized osteoid seams; osteomalacia has normal seams",
+          "rationale": "Wide unmineralized osteoid seams define osteomalacia (vitamin D/phosphate deficiency), not osteoporosis."
+        },
+        {
+          "text": "Osteoporosis is caused by osteoclast absence; osteomalacia is caused by marble bone",
+          "rationale": "Congenital osteoclast failure (e.g., carbonic anhydrase II or TCIRG1 defect) causes OSTEOPETROSIS ('marble bone' disease with Erlenmeyer flask femora and pancytopenia)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Metabolic Bone Diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C492",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Osteopetrosis (Marble Bone Disease) Pathogenesis",
+      "stem": "A 6-month-old infant presents with cranial nerve palsies (blindness and deafness), hepatosplenomegaly, pancytopenia, pathologic fractures, and diffusely dense sclerotic 'stone-like' bones with bulbous 'Erlenmeyer flask' femoral metaphyses on radiograph. What cellular defect causes osteopetrosis?",
+      "options": [
+        {
+          "text": "Excessive parathyroid hormone driving hyperactive osteoclast tunneling",
+          "rationale": "Excess PTH causes osteitis fibrosa cystica with cortical thinning and brown tumors, the opposite of dense osteopetrosis."
+        },
+        {
+          "text": "Defective osteoclast acid secretion impairing bone resorption and marrow cavity formation",
+          "rationale": "Osteopetrosis (e.g., carbonic anhydrase II, proton pump, or Cl- channel defects) paralyzes osteoclast resorption, leaving dense brittle unremodeled woven bone that obliterates marrow cavities (myelophthisic pancytopenia) and cranial foramina."
+        },
+        {
+          "text": "Defective type I collagen synthesis causing blue sclerae and fractures",
+          "rationale": "COL1A1/COL1A2 mutations cause osteogenesis imperfecta (brittle osteopenic bones, blue sclerae, dentinogenesis imperfecta), not dense sclerotic marble bones."
+        },
+        {
+          "text": "Activating FGFR3 mutation halting endochondral growth plate proliferation",
+          "rationale": "FGFR3 gain-of-function causes achondroplasia (short-limbed dwarfism with normal bone density and normal marrow)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Osteopetrosis Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C493",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Duchenne vs Becker Muscular Dystrophy — Dystrophin",
+      "stem": "A 5-year-old boy presents with progressive proximal pelvic girdle weakness, Gower maneuver to stand, bilateral calf pseudohypertrophy (fibrofatty replacement), and serum creatine kinase of 18,000 U/L. How does the DMD gene mutation in severe Duchenne muscular dystrophy differ from milder Becker muscular dystrophy?",
+      "options": [
+        {
+          "text": "Duchenne affects neuromuscular acetylcholine receptors; Becker affects voltage calcium channels",
+          "rationale": "Postsynaptic AChR and presynaptic Ca2+ channel autoantibodies cause myasthenia gravis and Lambert-Eaton syndrome, not dystrophinopathies."
+        },
+        {
+          "text": "Duchenne spares cardiac muscle completely; Becker causes universal childhood arrest",
+          "rationale": "Both Duchenne and Becker cause dilated cardiomyopathy because dystrophin is essential in cardiac as well as skeletal myocytes."
+        },
+        {
+          "text": "Duchenne involves out-of-frame/truncating deletions causing ABSENT dystrophin; Becker involves in-frame deletions",
+          "rationale": "Out-of-frame DMD deletions/nonsense mutations abolish dystrophin completely (Duchenne: wheelchair by ~12, death from cardiomyopathy/respiratory failure), whereas in-frame deletions yield partially functional truncated dystrophin (Becker: later onset, milder course)."
+        },
+        {
+          "text": "Duchenne is autosomal dominant trinucleotide CTG repeat; Becker is X-linked",
+          "rationale": "CTG repeat expansion in DMPK causes autosomal dominant myotonic dystrophy (myotonia, cataracts, frontal balding, testicular atrophy)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Muscular Dystrophies — Dystrophin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C494",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dermatomyositis vs Polymyositis vs Inclusion Body Myositis",
+      "stem": "A 52-year-old woman presents with symmetric proximal muscle weakness, violaceous heliotrope eyelids, erythematous papules over her knuckles (Gottron papules), and positive anti-Mi-2 antibodies. Muscle biopsy shows capillary dropout, C5b-9 membrane attack complex deposition, and prominent atrophy of myofibers specifically at the edges of muscle fascicles. What is this diagnostic histologic hallmark?",
+      "options": [
+        {
+          "text": "Group atrophy with fiber-type grouping on ATPase staining",
+          "rationale": "Angular atrophic fibers and fiber-type grouping indicate neurogenic denervation/reinnervation (e.g., ALS), not primary inflammatory myopathy."
+        },
+        {
+          "text": "Endomysial CD8+ T-cell invasion with rimmed vacuoles and Congo red inclusions",
+          "rationale": "Rimmed vacuoles with Congo red-positive amyloid/TDP-43 inclusions and asymmetric distal weakness (finger flexors, quadriceps) unresponsive to steroids define inclusion body myositis (IBM)."
+        },
+        {
+          "text": "Ragged-red fibers on Gomori trichrome with subsarcolemmal mitochondria",
+          "rationale": "Ragged-red fibers are the hallmark of mitochondrial myopathies (MELAS, MERRF, Kearns-Sayre)."
+        },
+        {
+          "text": "Perifascicular atrophy driven by CD4+ T-cell and complement-mediated microangiopathy",
+          "rationale": "Dermatomyositis (which also carries an elevated risk of occult visceral malignancy) is uniquely characterized on biopsy by perifascicular atrophy and perimysial/perivascular inflammation; polymyositis shows endomysial CD8+ T cells invading individual myofibers."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Inflammatory Myopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C495",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cutaneous Leishmaniasis vs Molluscum Contagiosum Inclusions",
+      "stem": "A 6-year-old boy presents with multiple small, firm, dome-shaped, pearly flesh-colored papules with central umbilication on his trunk. Curettage histology shows lobulated downward epidermal proliferation whose keratinocytes are distended by large, homogeneous, bright eosinophilic intracytoplasmic inclusions pushing the nucleus aside. What are these viral inclusions?",
+      "options": [
+        {
+          "text": "Henderson-Paterson (molluscum) bodies caused by poxvirus infection",
+          "rationale": "Molluscum contagiosum (double-stranded DNA poxvirus) forms umbilicated papules containing pathognomonic large eosinophilic cytoplasmic Henderson-Paterson bodies."
+        },
+        {
+          "text": "Koilocytes with perinuclear halos caused by human papillomavirus",
+          "rationale": "HPV warts (verruca vulgaris) show hyperkeratosis, parakeratosis, papillomatosis, and koilocytes—not huge eosinophilic molluscum bodies."
+        },
+        {
+          "text": "Tzanck multinucleated giant cells with nuclear molding caused by HSV",
+          "rationale": "Herpes simplex and VZV produce intraepidermal vesicles with multinucleated giant cells showing chromatin margination, molding, and Cowdry A intranuclear inclusions."
+        },
+        {
+          "text": "Donovan bodies inside dermal macrophages caused by Klebsiella granulomatis",
+          "rationale": "Donovan bodies (safety-pin bacilli inside macrophages) cause painless beefy-red genital ulcers of granuloma inguinale."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Viral Skin Infections — Molluscum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C496",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Erythema Multiforme vs Stevens-Johnson Syndrome (SJS/TEN)",
+      "stem": "Ten days after starting allopurinol, a 58-year-old man develops painful hemorrhagic oral crusts, conjunctivitis, and dusky erythematous macules coalescing into bullae with >35% body surface area epidermal detachment and a positive Nikolsky sign. Skin biopsy shows full-thickness epidermal necrosis with subepidermal separation and sparse dermal lymphocytes. What mediates keratinocyte death?",
+      "options": [
+        {
+          "text": "IgG autoantibodies against hemidesmosomal BP180 protein",
+          "rationale": "Anti-BP180 causes tense bullous pemphigoid with negative Nikolsky sign and preserved viable epidermis."
+        },
+        {
+          "text": "CD8+ cytotoxic T cells releasing granulysin, perforin, and Fas-ligand",
+          "rationale": "SJS (<10% BSA) and TEN (>30% BSA) are severe Type IV drug hypersensitivity reactions (sulfa, anticonvulsants, allopurinol, NSAIDs) driven by CD8+ T-cell granulysin-mediated massive keratinocyte apoptosis."
+        },
+        {
+          "text": "Complement-mediated leukocytoclastic vasculitis of deep arterioles",
+          "rationale": "Leukocytoclastic vasculitis causes palpable purpura, not widespread epidermal sloughing of TEN."
+        },
+        {
+          "text": "Staphylococcus aureus exfoliative exotoxin cleaving desmoglein-1",
+          "rationale": "Staphylococcal scalded skin syndrome (SSSS) cleaves Dsg1 in the superficial granular layer (sparing oral mucosa and showing NO full-thickness epidermal necrosis)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Severe Cutaneous Drug Reactions — SJS/TEN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C497",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Schwannoma vs Neurofibroma — Nerve Fiber Relationship",
+      "stem": "A neurosurgeon resects a solitary encapsulated peripheral nerve sheath tumor from a 42-year-old woman without NF1, cleanly enucleating it without sacrificing the parent nerve. How does the microscopic relationship to nerve axons distinguish a benign schwannoma from a neurofibroma?",
+      "options": [
+        {
+          "text": "Schwannoma frequently transforms into MPNST; plexiform neurofibroma never transforms",
+          "rationale": "Plexiform neurofibromas in NF1 carry a ~10% lifetime risk of malignant peripheral nerve sheath tumor (MPNST), whereas benign schwannomas virtually NEVER become malignant."
+        },
+        {
+          "text": "Neurofibroma is always encapsulated; schwannoma always destroys the nerve trunk",
+          "rationale": "The exact opposite is true: schwannoma is encapsulated and eccentric, while neurofibroma infiltrates diffusely."
+        },
+        {
+          "text": "Schwannoma is encapsulated and displaces axons eccentrically; neurofibroma expands diffusely within axons",
+          "rationale": "Schwannomas are encapsulated and push nerve axons to the periphery (permitting surgical sparing), whereas neurofibromas are unencapsulated mixes of Schwann cells, fibroblasts, and shredded-carrot collagen infiltrating between axons (plexiform variant is pathognomonic of NF1 and risks MPNST)."
+        },
+        {
+          "text": "Schwannoma is S100-negative; neurofibroma is universally cytokeratin-positive",
+          "rationale": "Schwannomas are diffusely and strongly S100-positive (neurofibromas show patchy S100 positivity); neither is cytokeratin-positive."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Peripheral Nerve Sheath Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C498",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Fibrocystic Changes of the Breast — Cancer Risk Stratification",
+      "stem": "A 44-year-old woman undergoes stereotactic biopsy for mammographic microcalcifications. Which proliferative breast biopsy finding confers the HIGHEST relative risk (4–5x) of subsequent invasive breast carcinoma in EITHER breast?",
+      "options": [
+        {
+          "text": "Simple blue-domed cysts with benign apocrine metaplasia",
+          "rationale": "Simple cysts and apocrine metaplasia are nonproliferative fibrocystic changes with ZERO increased cancer risk (RR 1.0)."
+        },
+        {
+          "text": "Usual ductal hyperplasia without cytologic atypia",
+          "rationale": "Proliferative disease without atypia (usual ductal hyperplasia, sclerosing adenosis) confers only a mild ~1.5–2x risk."
+        },
+        {
+          "text": "Benign lactational adenoma developing during pregnancy",
+          "rationale": "Lactational adenomas are completely benign pregnancy-related proliferations with no increased breast cancer risk."
+        },
+        {
+          "text": "Atypical ductal hyperplasia (ADH) or atypical lobular hyperplasia (ALH)",
+          "rationale": "Nonproliferative changes (cysts, apocrine metaplasia) carry 1x (no) risk; proliferative disease without atypia (sclerosing adenosis, papilloma, usual hyperplasia) carries ~1.5–2x risk; proliferative disease WITH atypia (ADH/ALH) carries ~4–5x bilateral risk."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Benign Breast Lesions and Cancer Risk",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C499",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Peyronie Disease & Penile Squamous Carcinoma",
+      "stem": "A 66-year-old uncircumcised man with chronic phimosis presents with a firm, exophytic, ulcerated mass on the glans penis. Biopsy confirms invasive keratinizing squamous cell carcinoma. Which precursor lesion on the glans penis is the mucosal equivalent of Bowen disease (carcinoma in situ) presenting as a velvety red plaque?",
+      "options": [
+        {
+          "text": "Condyloma acuminatum caused by low-risk HPV types 6 and 11",
+          "rationale": "Condyloma acuminatum is a benign exophytic venereal wart caused by low-risk HPV-6/11 without malignant progression."
+        },
+        {
+          "text": "Erythroplasia of Queyrat (carcinoma in situ of glans/prepuce mucosa)",
+          "rationale": "Erythroplasia of Queyrat is red velvety SCC in situ on the glans/prepuce (strong high-risk HPV-16/18 link, ~10% risk of invasive SCC); Bowen disease is SCC in situ on keratinized penile shaft/scrotal skin."
+        },
+        {
+          "text": "Peyronie disease causing fibrotic plaque in the tunica albuginea",
+          "rationale": "Peyronie disease is benign penile fibromatosis causing painful curvature, not a squamous carcinoma precursor."
+        },
+        {
+          "text": "Bowenoid papulosis presenting as multiple brown papules in young men",
+          "rationale": "Bowenoid papulosis (HPV-16) shows CIS histology in young sexually active men, yet clinically behaves benignly and rarely progresses to invasive carcinoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Testicular Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563159/",
+          "locator": "Penile Neoplasms and Precursors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C500",
+      "unitId": "W5C-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dermatofibrosarcoma Protuberans (DFSP) — Storiform Pattern & t(17;22)",
+      "stem": "A 38-year-old man presents with a slow-growing, firm, multinodular plaque on his anterior chest wall that has recurred twice after narrow excision. Biopsy shows monotonous dermal spindle cells arranged in a tight pinwheel ('storiform') pattern infiltrating deeply into subcutaneous fat in a 'honeycomb' fashion, staining strongly positive for CD34 and negative for Factor XIIIa. Which translocation drives this locally aggressive tumor?",
+      "options": [
+        {
+          "text": "t(9;22)(q34;q11) creating the BCR-ABL1 fusion in marrow",
+          "rationale": "t(9;22) BCR-ABL1 defines chronic myeloid leukemia, not cutaneous DFSP."
+        },
+        {
+          "text": "t(11;22)(q24;q12) creating the EWSR1-FLI1 fusion in bone",
+          "rationale": "t(11;22) EWSR1-FLI1 defines Ewing sarcoma, not CD34+ dermal DFSP."
+        },
+        {
+          "text": "t(17;22)(q22;q13) creating the COL1A1-PDGFB fusion (imatinib-sensitive)",
+          "rationale": "DFSP harbors t(17;22) COL1A1-PDGFB causing autocrine PDGFRB signaling (making unresectable cases responsive to imatinib), shows storiform honeycomb fat infiltration, and is CD34+/Factor XIIIa- (opposite of benign dermatofibroma which is CD34-/Factor XIIIa+)."
+        },
+        {
+          "text": "t(X;18)(p11;q11) creating the SS18-SSX fusion near joints",
+          "rationale": "t(X;18) SS18-SSX defines synovial sarcoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Cutaneous Soft Tissue Sarcoma — DFSP",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

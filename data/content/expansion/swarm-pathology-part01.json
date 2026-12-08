@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pathology-part01",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5C001",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hallmark of Reversible Cell Injury",
+      "stem": "A 58-year-old man experiences transient myocardial ischemia lasting 10 minutes before spontaneous reperfusion. Electron microscopy of affected cardiomyocytes shows cellular swelling, ER dilation, and plasma membrane blebbing. Which ultrastructural finding confirms that this injury remains reversible?",
+      "options": [
+        {
+          "text": "Dispersed ribosomes and intact nuclear chromatin",
+          "rationale": "Detachment of ribosomes from rough ER and chromatin clumping without dissolution are classic reversible changes before membrane rupture."
+        },
+        {
+          "text": "Complete karyolysis with dissolved basophilic chromatin",
+          "rationale": "Karyolysis reflects enzymatic DNA degradation by endonucleases and is a definitive hallmark of irreversible necrosis."
+        },
+        {
+          "text": "Extensive lysosomal rupture with cytoplasmic autolysis",
+          "rationale": "Rupture of lysosomal membranes releases hydrolytic enzymes into the cytosol, marking irreversible cell death."
+        },
+        {
+          "text": "Amorphous flocculent mitochondrial matrix densities",
+          "rationale": "Large amorphous densities in mitochondria indicate irreversible mitochondrial membrane damage and point of no return."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Reversible vs Irreversible Cell Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C002",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Coagulative Necrosis Morphology",
+      "stem": "A 64-year-old woman dies 48 hours after an acute embolic occlusion of the left renal artery. Histopathology of the wedge-shaped pale cortical infarct shows preserved cellular outlines with intensely eosinophilic, anucleate tubular epithelial cells. What mechanism best explains this histologic pattern?",
+      "options": [
+        {
+          "text": "Deposition of circulating immune complexes within vessel walls",
+          "rationale": "Immune complex and fibrin deposition within vascular media produces bright pink fibrinoid necrosis in vasculitides."
+        },
+        {
+          "text": "Denaturation of both structural proteins and hydrolytic enzymes",
+          "rationale": "Ischemic acidosis denatures structural proteins and enzymes alike, blocking proteolysis and preserving cell outlines for days."
+        },
+        {
+          "text": "Rapid enzymatic digestion of lipid membranes by phospholipases",
+          "rationale": "Rapid enzymatic liquefaction is characteristic of liquefactive necrosis in the brain or bacterial abscesses, not renal infarcts."
+        },
+        {
+          "text": "Saponification of perirenal adipocytes by activated lipases",
+          "rationale": "Enzymatic fat saponification produces chalky white basophilic deposits seen in acute pancreatitis, not renal cortical infarction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Morphology — Coagulative Necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C003",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Liquefactive Necrosis in Cerebral Infarction",
+      "stem": "A 71-year-old man with atrial fibrillation develops an acute middle cerebral artery occlusion. Autopsy 3 weeks later reveals a fluid-filled cystic cavity in the left frontoparietal cortex lined by reactive astrocytes. Why does cerebral ischemia produce liquefactive rather than coagulative necrosis?",
+      "options": [
+        {
+          "text": "Severe local lactic acidosis that precipitates structural proteins",
+          "rationale": "Protein precipitation by lactic acidosis causes coagulative necrosis in solid organs like heart and kidney, not brain."
+        },
+        {
+          "text": "Exclusive activation of extrinsic caspase-8 apoptotic pathways",
+          "rationale": "Ischemic stroke primarily causes necrotic cell death in the infarct core rather than pure caspase-8 mediated apoptosis."
+        },
+        {
+          "text": "High lipid content and abundant microglial hydrolytic enzymes",
+          "rationale": "Brain tissue has low structural protein stroma and abundant hydrolytic enzymes from microglia, leading to rapid enzymatic digestion."
+        },
+        {
+          "text": "Marked deposition of dystrophic calcium salts within axons",
+          "rationale": "Dystrophic calcification is not the driver of cystic liquefaction in cerebral infarctions."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Morphology — Liquefactive Necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C004",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Enzymatic Fat Necrosis in Acute Pancreatitis",
+      "stem": "A 46-year-old man with chronic alcohol use presents with severe epigastric pain radiating to the back and serum lipase of 1,400 U/L. Laparotomy reveals chalky-white plaques across the omentum and mesentery. Microscopy of these plaques most likely demonstrates which feature?",
+      "options": [
+        {
+          "text": "Granulomatous rims enclosing amorphous granular caseous debris",
+          "rationale": "Epithelioid granulomas with central caseation are characteristic of tuberculosis and dimorphic fungi."
+        },
+        {
+          "text": "Bright pink amorphous smudgy material inside arteriolar walls",
+          "rationale": "Bright pink smudgy vascular wall deposits define fibrinoid necrosis in malignant hypertension or polyarteritis nodosa."
+        },
+        {
+          "text": "Acellular eosinophilic ghosts with preserved lobular architecture",
+          "rationale": "Preserved anucleate cell ghosts typify coagulative necrosis rather than enzymatic fat necrosis."
+        },
+        {
+          "text": "Shadowy adipocyte outlines with basophilic calcium deposits",
+          "rationale": "Released pancreatic lipases generate free fatty acids that bind calcium (saponification), forming basophilic deposits around necrotic fat cells."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Morphology — Fat Necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C005",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fibrinoid Necrosis in Malignant Hypertension",
+      "stem": "A 52-year-old man presents with blood pressure of 230/135 mmHg, papilledema, and rapidly rising serum creatinine. Renal biopsy shows hyperplastic arteriolosclerosis and bright pink, amorphous smudgy deposits within the walls of afferent arterioles. Which necrosis pattern is present?",
+      "options": [
+        {
+          "text": "Fibrinoid necrosis caused by insudation of plasma fibrin",
+          "rationale": "Severe endothelial injury in malignant hypertension permits plasma proteins including fibrin to leak into arteriolar walls, staining bright pink."
+        },
+        {
+          "text": "Coagulative necrosis limited to proximal convoluted tubules",
+          "rationale": "Coagulative necrosis affects ischemic parenchyma rather than producing fibrin-rich smudging of arteriolar walls."
+        },
+        {
+          "text": "Caseous necrosis driven by activated epithelioid macrophages",
+          "rationale": "Caseous necrosis forms cheese-like debris in mycobacterial granulomas and does not cause bright pink arteriolar wall smudging."
+        },
+        {
+          "text": "Gangrenous necrosis resulting from superimposed bacterial sepsis",
+          "rationale": "Wet gangrene involves ischemic limb tissue with bacterial liquefactive necrosis, not renal arteriolar deposits."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Morphology — Fibrinoid Necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C006",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Caseous Necrosis in Pulmonary Tuberculosis",
+      "stem": "A 34-year-old man presents with chronic cough, night sweats, and an upper-lobe cavitary lung lesion. Transbronchial biopsy shows central amorphous, finely granular eosinophilic debris surrounded by epithelioid histiocytes and Langhans giant cells. Which feature distinguishes caseous from coagulative necrosis?",
+      "options": [
+        {
+          "text": "Abundant neutrophilic infiltrate with frank purulent liquefaction",
+          "rationale": "Dense sheets of neutrophils forming pus characterize liquefactive necrosis in pyogenic abscesses."
+        },
+        {
+          "text": "Complete obliteration of native tissue architecture without ghosts",
+          "rationale": "Unlike coagulative necrosis where cell outlines persist, caseous necrosis completely destroys cellular architecture into amorphous debris."
+        },
+        {
+          "text": "Basophilic soap deposits formed by calcium binding fatty acids",
+          "rationale": "Calcium soap formation defines enzymatic fat necrosis in acute pancreatitis or breast trauma."
+        },
+        {
+          "text": "Absence of surrounding chronic inflammatory cell reaction",
+          "rationale": "Caseous necrosis is classically enclosed by a rim of epithelioid macrophages, lymphocytes, and fibroblasts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Morphology — Caseous Necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C007",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Intrinsic Mitochondrial Pathway of Apoptosis",
+      "stem": "A researcher exposes cultured epithelial cells to ionizing radiation, inducing severe double-stranded DNA breaks. Activation of p53 upregulates BH3-only sensors that activate BAX and BAK. What is the immediate downstream event that commits the cell to apoptosis?",
+      "options": [
+        {
+          "text": "Phosphorylation of RIPK1 and RIPK3 to assemble the necrosome",
+          "rationale": "RIPK1/RIPK3 necrosome assembly drives necroptosis when caspase-8 is inhibited."
+        },
+        {
+          "text": "Activation of gasdermin D by inflammasome-associated caspase-1",
+          "rationale": "Caspase-1 cleavage of gasdermin D mediates pyroptosis with plasma membrane pore formation and IL-1 beta release."
+        },
+        {
+          "text": "Cytochrome c release into cytosol to form the apoptosome",
+          "rationale": "BAX/BAK oligomerization permeabilizes the outer mitochondrial membrane, releasing cytochrome c to bind APAF-1 and activate caspase-9."
+        },
+        {
+          "text": "Direct cleavage of procaspase-8 at the death-inducing complex",
+          "rationale": "Procaspase-8 activation occurs in the extrinsic death-receptor pathway via Fas/FADD, not the mitochondrial pathway."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Apoptosis and Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Intrinsic Pathway of Apoptosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C008",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Extrinsic Death-Receptor Apoptosis",
+      "stem": "A 6-year-old boy presents with persistent nonmalignant lymphadenopathy, splenomegaly, and autoimmune hemolytic anemia. Flow cytometry reveals expanded CD4-CD8- double-negative alpha-beta T cells. A germline loss-of-function mutation in which receptor explains this syndrome?",
+      "options": [
+        {
+          "text": "Complement decay-accelerating factor (CD55) on erythrocytes",
+          "rationale": "CD55/CD59 deficiency causes paroxysmal nocturnal hemoglobinuria due to complement-mediated hemolysis."
+        },
+        {
+          "text": "BCL2 anti-apoptotic protein on outer mitochondrial membranes",
+          "rationale": "BCL2 overexpression (as in follicular lymphoma) prevents intrinsic apoptosis rather than loss-of-function causing ALPS."
+        },
+        {
+          "text": "Toll-like receptor 4 signaling on circulating monocytes",
+          "rationale": "TLR4 recognizes bacterial lipopolysaccharide and activates NF-kB innate immunity rather than lymphocyte deletion."
+        },
+        {
+          "text": "Fas death receptor (CD95) impairing lymphocyte apoptosis",
+          "rationale": "Autoimmune lymphoproliferative syndrome (ALPS) is most commonly caused by FAS (CD95) mutations preventing elimination of autoreactive lymphocytes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Apoptosis and Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Extrinsic Pathway and Immune Regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C009",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Necroptosis Signaling Mechanism",
+      "stem": "Certain viral pathogens encode inhibitors of caspase-8 to evade host apoptotic defenses. Despite caspase-8 blockade, TNF receptor-1 engagement still triggers programmed lytic cell death with organelle swelling and inflammation. Which kinase complex executes this pathway?",
+      "options": [
+        {
+          "text": "RIPK1-RIPK3 necrosome phosphorylating MLKL pore-forming proteins",
+          "rationale": "When caspase-8 is inhibited, TNFR1 activates RIPK1/RIPK3, which phosphorylates MLKL to oligomerize and rupture the plasma membrane."
+        },
+        {
+          "text": "APAF-1 apoptosome activating initiator procaspase-9 dimers",
+          "rationale": "APAF-1 and caspase-9 execute non-inflammatory intrinsic apoptosis rather than lytic necroptosis."
+        },
+        {
+          "text": "NLRP3 inflammasome activating caspase-1 and gasdermin D",
+          "rationale": "NLRP3/caspase-1/gasdermin D executes pyroptosis in response to PAMPs and DAMPs, not TNFR1-RIPK1/3 necroptosis."
+        },
+        {
+          "text": "ATG5-ATG12 complex conjugating LC3 to autophagosome membranes",
+          "rationale": "ATG5-ATG12/LC3 mediates macroautophagy for organelle recycling during nutrient starvation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Necroptosis Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C010",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pyroptosis and Inflammasome Activation",
+      "stem": "Macrophages infected with intracellular Salmonella activate a cytosolic multiprotein inflammasome complex, resulting in rapid lytic cell death accompanied by fever and intense neutrophilic recruitment. Which effector protein forms plasma membrane pores during this process?",
+      "options": [
+        {
+          "text": "Oligomerized BAX and BAK mitochondrial channel proteins",
+          "rationale": "BAX and BAK permeabilize the outer mitochondrial membrane during non-lytic intrinsic apoptosis."
+        },
+        {
+          "text": "Cleaved N-terminal fragment of gasdermin D",
+          "rationale": "Caspase-1 (or caspase-4/5/11) cleaves gasdermin D, whose N-terminal domain forms membrane pores causing pyroptosis and IL-1 beta release."
+        },
+        {
+          "text": "Polymerized perforin secreted by cytotoxic T lymphocytes",
+          "rationale": "Perforin is secreted externally by CD8+ T cells and NK cells to deliver granzymes into target cells."
+        },
+        {
+          "text": "Phosphorylated mixed lineage kinase domain-like protein",
+          "rationale": "Phosphorylated MLKL forms plasma membrane pores during necroptosis, not inflammasome-mediated pyroptosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Apoptosis and Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Regulated Cell Death — Pyroptosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C011",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ferroptosis Mechanism",
+      "stem": "A novel anticancer agent selectively kills therapy-resistant tumor cells by inhibiting glutathione peroxidase 4 (GPX4), leading to lethal accumulation of lipid hydroperoxides without caspase activation. Which cellular element is strictly required for this iron-dependent form of cell death?",
+      "options": [
+        {
+          "text": "Cytoplasmic acidification triggering lysosomal cathepsin release",
+          "rationale": "Lysosomal cathepsin release characterizes autolytic necrosis rather than ferroptosis."
+        },
+        {
+          "text": "Extracellular calcium influx activating cytosolic calpains",
+          "rationale": "Calcium-activated calpains participate in excitotoxic and ischemic necrosis rather than GPX4-regulated ferroptosis."
+        },
+        {
+          "text": "Intracellular iron catalyzing Fenton-driven lipid peroxidation",
+          "rationale": "Ferroptosis is driven by iron-dependent peroxidation of polyunsaturated fatty acids when GPX4 antioxidant defense fails."
+        },
+        {
+          "text": "Nuclear translocation of apoptosis-inducing factor protein",
+          "rationale": "AIF nuclear translocation causes caspase-independent chromatin condensation (parthanatos), not lipid peroxidation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Ferroptosis and Lipid Peroxidation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C012",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Autophagy During Starvation",
+      "stem": "A patient with prolonged protein-calorie malnutrition undergoes skeletal muscle biopsy showing numerous double-membrane cytoplasmic vacuoles containing degenerating mitochondria and endoplasmic reticulum. Which molecular marker is specifically conjugated to these vacuole membranes?",
+      "options": [
+        {
+          "text": "Phosphatidylserine externalized on the outer plasma leaflet",
+          "rationale": "Externalized phosphatidylserine serves as an eat-me signal on apoptotic bodies for phagocyte recognition."
+        },
+        {
+          "text": "Ubiquitinated p53 accumulated inside the nucleoplasm",
+          "rationale": "p53 is a nuclear transcription factor regulating DNA damage repair and apoptosis, not autophagosome membranes."
+        },
+        {
+          "text": "Cleaved poly(ADP-ribose) polymerase within chromatin",
+          "rationale": "PARP cleavage is a classic downstream substrate of executioner caspase-3 during apoptosis."
+        },
+        {
+          "text": "Microtubule-associated protein light chain 3 (LC3-II)",
+          "rationale": "Lipidation of LC3-I to LC3-II is the canonical marker of autophagosome membrane elongation and maturation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Autophagy Morphology and Markers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C013",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Physiologic vs Pathologic Hypertrophy",
+      "stem": "A 62-year-old man with long-standing untreated systemic hypertension dies suddenly. Autopsy reveals a left ventricular free wall thickness of 2.1 cm with enlarged boxcar cardiomyocyte nuclei. Which signaling pathway primarily drives this pressure-overload hypertrophy?",
+      "options": [
+        {
+          "text": "Mechanical stretch and G-protein coupled receptor activation",
+          "rationale": "Pathologic pressure-overload hypertrophy is mediated by mechanical sensors and neurohumoral agonists (angiotensin II, endothelin) via GPCRs."
+        },
+        {
+          "text": "Direct transcriptional activation by estrogen nuclear receptors",
+          "rationale": "Estrogen receptor signaling mediates uterine myometrial hypertrophy during pregnancy, not hypertensive heart disease."
+        },
+        {
+          "text": "Clonal expansion of resident cardiac progenitor stem cells",
+          "rationale": "Cardiomyocytes are permanent cells that adapt by hypertrophy rather than stem-cell hyperplasia."
+        },
+        {
+          "text": "Exclusive PI3K/AKT signaling triggered by insulin-like growth factor",
+          "rationale": "Physiologic exercise-induced cardiac hypertrophy is predominantly driven by PI3K/AKT signaling without fetal gene reactivation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Cellular Adaptations — Hypertrophy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C014",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Barrett Esophagus Metaplasia",
+      "stem": "A 55-year-old man with chronic gastroesophageal reflux disease undergoes upper endoscopy showing salmon-colored tongues extending 4 cm above the gastroesophageal junction. Biopsy confirms intestinal metaplasia with goblet cells. Which cellular mechanism underlies this adaptive change?",
+      "options": [
+        {
+          "text": "Hyperplasia of submucosal esophageal mucous glands",
+          "rationale": "Submucosal gland hyperplasia does not replace the surface stratified squamous epithelium with goblet cells."
+        },
+        {
+          "text": "Reprogramming of local esophageal epithelial stem cells",
+          "rationale": "Metaplasia results from genetic reprogramming of undifferentiated resident stem cells under chronic acid-bile stress, not transdifferentiation of mature cells."
+        },
+        {
+          "text": "Direct phenotypic conversion of mature squamous keratinocytes",
+          "rationale": "Mature differentiated squamous cells do not convert directly into columnar goblet cells."
+        },
+        {
+          "text": "Clonal proliferation of displaced gastric chief cells",
+          "rationale": "Barrett metaplasia arises from stem-cell reprogramming to intestinal-type goblet epithelium, not chief cell migration."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Cellular Adaptations — Metaplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C015",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Squamous Metaplasia in Chronic Smokers",
+      "stem": "A 60-year-old man with a 40-pack-year smoking history undergoes bronchoscopy for chronic cough. Bronchial mucosal biopsy shows replacement of pseudostratified ciliated columnar epithelium by stratified squamous epithelium. What is the major functional downside of this adaptation?",
+      "options": [
+        {
+          "text": "Excessive surfactant production causing alveolar flooding",
+          "rationale": "Surfactant is produced by type II pneumocytes in alveoli, not conducting airway squamous epithelium."
+        },
+        {
+          "text": "Immediate irreversible progression to small cell carcinoma",
+          "rationale": "Metaplasia is reversible if smoking ceases and does not inevitably or immediately become small cell carcinoma."
+        },
+        {
+          "text": "Loss of mucociliary clearance predisposing to respiratory infections",
+          "rationale": "While tougher against smoke irritation, squamous epithelium lacks cilia and mucus secretion, impairing mucociliary defense."
+        },
+        {
+          "text": "Severe bronchospasm caused by subepithelial mast cell hyperplasia",
+          "rationale": "Bronchospasm from mast cells is a hallmark of allergic asthma rather than squamous metaplasia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Cellular Adaptations — Squamous Metaplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C016",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ubiquitin-Proteasome Pathway in Atrophy",
+      "stem": "A 28-year-old athlete has a plaster cast removed after 8 weeks of tibial fracture immobilization, revealing marked reduction in gastrocnemius circumference. Which intracellular mechanism accounts for the majority of myofibrillar protein degradation during disuse atrophy?",
+      "options": [
+        {
+          "text": "Complement-mediated membrane attack complex lysis",
+          "rationale": "Complement lysis causes necrotic cell death rather than controlled volume reduction of viable myocytes."
+        },
+        {
+          "text": "Peroxisomal beta-oxidation of very long-chain fatty acids",
+          "rationale": "Peroxisomal beta-oxidation metabolizes lipids rather than degrading sarcomeric proteins."
+        },
+        {
+          "text": "Extracellular matrix digestion by neutrophil elastase",
+          "rationale": "Neutrophil elastase destroys alveolar walls in emphysema, not intracellular myofibrils in disuse atrophy."
+        },
+        {
+          "text": "ATP-dependent ubiquitin-proteasome system activation",
+          "rationale": "Skeletal muscle disuse atrophy upregulates E3 ubiquitin ligases (atrogin-1, MuRF1), targeting contractile proteins for proteasome degradation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Cellular Adaptations — Atrophy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C017",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lipofuscin Accumulation and Brown Atrophy",
+      "stem": "Autopsy of an 88-year-old cachectic man shows a small, dark-brown heart weighing 220 g. Microscopy of cardiomyocytes reveals finely granular yellow-brown perinuclear pigment that is negative on Prussian blue stain. What does this pigment represent?",
+      "options": [
+        {
+          "text": "Indigestible cross-linked lipid peroxidation polymers in lysosomes",
+          "rationale": "Lipofuscin ('wear-and-tear' pigment) consists of polymerized, oxidized membrane lipids and proteins inside residual bodies."
+        },
+        {
+          "text": "Conjugated bilirubin precipitated within bile canaliculi",
+          "rationale": "Bilirubin accumulates in cholestatic hepatocytes and bile canaliculi, not cardiomyocyte perinuclear zones."
+        },
+        {
+          "text": "Excessive ferritin micelles aggregated from iron overload",
+          "rationale": "Hemosiderin represents aggregated ferritin micelles and stains bright blue with Prussian blue."
+        },
+        {
+          "text": "Polymerized tyrosine derivatives synthesized inside melanosomes",
+          "rationale": "Melanin is synthesized from tyrosine by tyrosinase in melanocytes and stains black with Fontana-Masson."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Intracellular Accumulations — Lipofuscin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C018",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hemosiderin and Prussian Blue Staining",
+      "stem": "A 54-year-old man with hereditary hemochromatosis undergoes liver biopsy showing abundant coarse golden-brown intracytoplasmic granules within hepatocytes and Kupffer cells. Which histochemical reaction confirms the identity of this pigment?",
+      "options": [
+        {
+          "text": "Silver nitrate reduction producing black melanin granules",
+          "rationale": "Fontana-Masson ammoniacal silver stains melanin black by argentaffin reduction."
+        },
+        {
+          "text": "Potassium ferrocyanide reacting with ferric iron to form blue",
+          "rationale": "Perls Prussian blue uses potassium ferrocyanide in acid to convert ferric iron (Fe3+) in hemosiderin into insoluble blue ferric ferrocyanide."
+        },
+        {
+          "text": "Congo red dye binding beta-pleated sheets with green birefringence",
+          "rationale": "Congo red detects extracellular amyloid fibrils, not intracellular iron pigment."
+        },
+        {
+          "text": "Oil Red O staining neutral triglycerides bright orange-red",
+          "rationale": "Oil Red O stains neutral lipids in frozen sections rather than hemosiderin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Intracellular Accumulations — Hemosiderin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C019",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatic Steatosis Pathogenesis",
+      "stem": "A 49-year-old man with obesity and type 2 diabetes undergoes liver biopsy showing large clear cytoplasmic vacuoles displacing hepatocyte nuclei to the periphery. Which staining protocol requires frozen unfixed tissue to directly demonstrate the accumulated substance?",
+      "options": [
+        {
+          "text": "Masson trichrome stain for dense interstitial collagen",
+          "rationale": "Masson trichrome stains collagen blue in formalin-fixed paraffin tissue to assess fibrosis."
+        },
+        {
+          "text": "Reticulin silver stain for type III collagen framework",
+          "rationale": "Reticulin stain evaluates hepatic plate architecture on paraffin sections, not neutral fat."
+        },
+        {
+          "text": "Oil Red O or Sudan IV stain for neutral triglycerides",
+          "rationale": "Standard paraffin processing uses organic solvents that dissolve triglycerides, so Oil Red O/Sudan IV requires frozen sections."
+        },
+        {
+          "text": "Periodic acid-Schiff stain with diastase predigestion",
+          "rationale": "PAS with diastase highlights diastase-resistant glycoproteins such as alpha-1 antitrypsin globules, not triglycerides."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Intracellular Accumulations — Steatosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C020",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mallory-Denk Bodies Composition",
+      "stem": "Liver biopsy from a 53-year-old man with alcoholic steatohepatitis demonstrates ballooned hepatocytes containing ropey, intensely eosinophilic cytoplasmic inclusions surrounded by neutrophils. What is the primary structural protein constituting these inclusions?",
+      "options": [
+        {
+          "text": "Polymerized actin microfilaments cross-linked by alpha-actinin",
+          "rationale": "Actin microfilaments are not the primary constituent of Mallory-Denk bodies."
+        },
+        {
+          "text": "Misfolded alpha-1 antitrypsin trapped in endoplasmic reticulum",
+          "rationale": "Alpha-1 antitrypsin deficiency forms round PAS-positive, diastase-resistant globules in periportal hepatocytes."
+        },
+        {
+          "text": "Precipitated immunoglobulin heavy chains inside plasma cells",
+          "rationale": "Accumulated immunoglobulins in plasma cell ER form Russell bodies, not hepatic Mallory-Denk bodies."
+        },
+        {
+          "text": "Ubiquitinated cytokeratin 8 and 18 intermediate filaments",
+          "rationale": "Mallory-Denk bodies are tangled aggregates of damaged, ubiquitinated cytokeratin 8/18 intermediate filaments with p62."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Alcoholic Steatohepatitis Histopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C021",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dystrophic vs Metastatic Calcification",
+      "stem": "A 74-year-old man with calcific aortic stenosis has normal serum calcium (9.4 mg/dL) and normal parathyroid hormone levels. Histologic examination of the excised stenotic aortic valve reveals purple amorphous basophilic deposits within degenerated fibrotic cusps. Which mechanism initiated this calcification?",
+      "options": [
+        {
+          "text": "Phosphate binding to phospholipids on dead cell membranes",
+          "rationale": "Dystrophic calcification occurs in damaged tissue despite normocalcemia; calcium binds membrane phospholipids of necrotic/apoptotic vesicles."
+        },
+        {
+          "text": "Persistent hypercalcemia supersaturating normal elastic fibers",
+          "rationale": "Hypercalcemia drives metastatic calcification in normal tissues (lungs, stomach, kidneys), not normocalcemic valve calcification."
+        },
+        {
+          "text": "Osteoclastic bone resorption releasing excess parathyroid hormone",
+          "rationale": "Secondary or primary hyperparathyroidism causes metastatic calcification through elevated serum calcium."
+        },
+        {
+          "text": "Vitamin D intoxication increasing intestinal calcium absorption",
+          "rationale": "Hypervitaminosis D causes systemic hypercalcemia and metastatic calcification rather than localized dystrophic calcification."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Pathologic Calcification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C022",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Metastatic Calcification Tissue Predilection",
+      "stem": "A 61-year-old woman with multiple myeloma and serum calcium of 14.2 mg/dL dies of renal failure. Autopsy reveals extensive basophilic calcium deposits in the gastric mucosa, renal tubules, and pulmonary alveolar septa. Why are these specific organs preferentially affected?",
+      "options": [
+        {
+          "text": "Abundant expression of osteoblast-specific Runx2 transcription factors",
+          "rationale": "Systemic hypercalcemia precipitates calcium chemically without requiring osteoblastic transdifferentiation."
+        },
+        {
+          "text": "Local acid secretion creates an alkaline intracellular compartment",
+          "rationale": "Organs that excrete acid (stomach, kidneys, lungs) leave behind a relatively alkaline internal microenvironment that promotes calcium salt precipitation."
+        },
+        {
+          "text": "Low local tissue perfusion slowing clearance of calcium ions",
+          "rationale": "Lungs and kidneys are among the most richly perfused organs in the body."
+        },
+        {
+          "text": "High baseline rates of ischemic coagulative necrosis",
+          "rationale": "Metastatic calcification occurs in viable normal tissues rather than pre-existing necrotic areas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Metastatic Calcification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C023",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Psammoma Bodies Histologic Significance",
+      "stem": "Microscopic examination of a thyroidectomy specimen reveals concentric laminated basophilic calcified spherules within papillary fibrovascular cores. Besides papillary thyroid carcinoma, which group of neoplasms classically displays these dystrophic calcifications?",
+      "options": [
+        {
+          "text": "Small cell lung carcinoma, Burkitt lymphoma, and Ewing sarcoma",
+          "rationale": "Small round blue cell tumors exhibit necrosis and nuclear molding rather than psammoma bodies."
+        },
+        {
+          "text": "Follicular thyroid carcinoma, glioblastoma, and renal oncocytoma",
+          "rationale": "These tumors rarely contain psammoma bodies; follicular thyroid cancer lacks both papillary architecture and psammoma bodies."
+        },
+        {
+          "text": "Serous ovarian carcinoma, meningioma, and malignant mesothelioma",
+          "rationale": "Psammoma bodies are classically associated with Papillary thyroid carcinoma, Serous ovarian carcinoma, Meningioma, and Mesothelioma (PSaMMoma)."
+        },
+        {
+          "text": "Hepatocellular carcinoma, seminoma, and basal cell carcinoma",
+          "rationale": "None of these three neoplasms is classically characterized by concentric psammoma bodies."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Papillary Thyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Histopathology — Psammoma Bodies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C024",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Reperfusion Injury Free Radical Burst",
+      "stem": "A 59-year-old man undergoes successful primary percutaneous coronary intervention 2 hours after ST-elevation myocardial infarction. Despite restored epicardial flow, biopsy reveals contraction band necrosis and additional myocyte loss. Which mechanism is the principal mediator of this ischemia-reperfusion injury?",
+      "options": [
+        {
+          "text": "Acute depletion of extracellular sodium halting action potentials",
+          "rationale": "Reperfusion injury is driven by oxidative stress and calcium overload, not extracellular hyponatremia."
+        },
+        {
+          "text": "Selective activation of adaptive CD8+ cytotoxic T lymphocytes",
+          "rationale": "Adaptive T-cell responses require days and do not mediate acute ischemia-reperfusion myocyte necrosis."
+        },
+        {
+          "text": "Immediate deposition of dense type I collagen scar tissue",
+          "rationale": "Collagen scar deposition begins weeks after infarction, not immediately during reperfusion."
+        },
+        {
+          "text": "Reactive oxygen species surge and mitochondrial permeability transition",
+          "rationale": "Reoxygenation generates ROS from damaged mitochondria and infiltrating neutrophils, triggering MPT pore opening and calcium overload."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Ischemia-Reperfusion Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C025",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fenton Reaction and Hydroxyl Radical",
+      "stem": "Among the reactive oxygen species generated during oxidative cell injury, one species is uniquely potent at initiating autocatalytic lipid peroxidation of plasma and organelle membranes. Which reaction generates this most reactive free radical?",
+      "options": [
+        {
+          "text": "Ferrous iron reducing hydrogen peroxide to hydroxyl radical",
+          "rationale": "The Fenton reaction (Fe2+ + H2O2 -> Fe3+ + OH• + OH-) produces the hydroxyl radical, the most reactive ROS."
+        },
+        {
+          "text": "Catalase degrading hydrogen peroxide into water and oxygen",
+          "rationale": "Peroxisomal catalase detoxifies H2O2 into harmless water and molecular oxygen."
+        },
+        {
+          "text": "Glutathione peroxidase reducing peroxides using reduced glutathione",
+          "rationale": "GPX4 and glutathione peroxidase are protective antioxidant enzymes that prevent lipid peroxidation."
+        },
+        {
+          "text": "Superoxide dismutase converting superoxide into hydrogen peroxide",
+          "rationale": "Superoxide dismutase is a protective antioxidant enzyme that neutralizes superoxide into less reactive H2O2."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Free Radical-Mediated Cell Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C026",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Carbon Tetrachloride Hepatotoxicity",
+      "stem": "A chemical plant worker accidentally inhales carbon tetrachloride (CCl4) and develops severe centrilobular hepatic necrosis and fatty change within 24 hours. Which enzymatic conversion initiates this toxic cell injury?",
+      "options": [
+        {
+          "text": "Myeloperoxidase halogenation of CCl4 into hypochlorous acid",
+          "rationale": "Myeloperoxidase functions inside neutrophil phagolysosomes, not hepatocyte smooth ER."
+        },
+        {
+          "text": "Cytochrome P450 conversion of CCl4 into trichloromethyl free radical",
+          "rationale": "Hepatic smooth ER CYP2E1 converts CCl4 into the CCl3• free radical, initiating rapid ER lipid peroxidation and halting apolipoprotein synthesis."
+        },
+        {
+          "text": "Alcohol dehydrogenase oxidation of CCl4 into toxic acetaldehyde",
+          "rationale": "Alcohol dehydrogenase metabolizes ethanol, not carbon tetrachloride."
+        },
+        {
+          "text": "Xanthine oxidase reduction of CCl4 into uric acid crystals",
+          "rationale": "Xanthine oxidase metabolizes purines and generates superoxide during reperfusion, not CCl3• radicals."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Chemical Injury — Carbon Tetrachloride",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C027",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Acetaminophen Centrilobular Necrosis",
+      "stem": "A 23-year-old woman ingests 20 g of acetaminophen and presents 36 hours later with markedly elevated transaminases. Liver biopsy shows zone 3 (centrilobular) coagulative necrosis. Why is zone 3 selectively vulnerable to acetaminophen toxicity?",
+      "options": [
+        {
+          "text": "Lowest concentration of hepatic sinusoidal endothelial cells",
+          "rationale": "Sinusoidal endothelial cells are present throughout all hepatic acinar zones."
+        },
+        {
+          "text": "Highest portal venous oxygenation accelerating lipid oxidation",
+          "rationale": "Zone 1 (periportal) receives the highest oxygenation, whereas zone 3 is farthest from oxygen-rich portal blood."
+        },
+        {
+          "text": "Highest cytochrome P450 concentration generating reactive NAPQI",
+          "rationale": "Pericentral (zone 3) hepatocytes have the highest CYP2E1 levels and lowest oxygen tension, maximizing NAPQI generation once glutathione is depleted."
+        },
+        {
+          "text": "Exclusive expression of Fas death receptors on zone 3 hepatocytes",
+          "rationale": "Fas receptors are expressed broadly across hepatocytes and do not explain zone 3 metabolic toxicity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Chemical Injury — Acetaminophen",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C028",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cellular Aging and Telomere Attrition",
+      "stem": "Primary human fibroblasts cultured in vitro undergo approximately 60–70 population doublings before entering irreversible replicative senescence (Hayflick limit). Which molecular mechanism triggers this permanent G1 cell-cycle arrest?",
+      "options": [
+        {
+          "text": "Hyperactivation of telomerase reverse transcriptase in G1 phase",
+          "rationale": "Telomerase hyperactivation prevents telomere shortening and immortalizes stem and cancer cells."
+        },
+        {
+          "text": "Complete deletion of the retinoblastoma tumor suppressor gene",
+          "rationale": "Loss of RB1 overrides G1 arrest and promotes uncontrolled proliferation rather than senescence."
+        },
+        {
+          "text": "Spontaneous methylation and silencing of all mitochondrial DNA",
+          "rationale": "Mitochondrial dysfunction contributes to aging, but replicative senescence at the Hayflick limit is directly triggered by telomere attrition."
+        },
+        {
+          "text": "Progressive telomere shortening activating p53 and p21 checkpoints",
+          "rationale": "Somatic cells lack telomerase; critically short telomeres are recognized as DNA double-strand breaks, activating p53/p21 senescence."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Cellular Aging and Senescence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C029",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Werner Syndrome Premature Aging",
+      "stem": "A 32-year-old man presents with bilateral cataracts, premature graying of hair, scleroderma-like skin atrophy, type 2 diabetes, and early atherosclerosis. Genetic testing reveals an autosomal recessive mutation in a RecQ-like DNA helicase. Which condition does he have?",
+      "options": [
+        {
+          "text": "Werner syndrome caused by defective DNA helicase repair",
+          "rationale": "Werner syndrome (adult progeria) results from autosomal recessive WRN DNA helicase mutations causing genomic instability and accelerated aging."
+        },
+        {
+          "text": "Ataxia-telangiectasia caused by ATM checkpoint kinase deficiency",
+          "rationale": "Ataxia-telangiectasia presents in childhood with cerebellar ataxia, oculocutaneous telangiectasias, and IgA deficiency."
+        },
+        {
+          "text": "Hutchinson-Gilford progeria caused by lamin A accumulation",
+          "rationale": "Hutchinson-Gilford progeria presents in early childhood (not adulthood) due to LMNA splice mutations producing progerin."
+        },
+        {
+          "text": "Xeroderma pigmentosum caused by nucleotide excision repair loss",
+          "rationale": "Xeroderma pigmentosum causes extreme UV photosensitivity and early skin cancers rather than systemic adult progeria."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Genetic Syndromes of Premature Aging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C030",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Unfolded Protein Response and ER Stress",
+      "stem": "Accumulation of misfolded proteins within the rough endoplasmic reticulum activates the unfolded protein response (UPR) via sensors IRE1, PERK, and ATF6. If ER stress remains severe and unresolvable, how does the cell respond?",
+      "options": [
+        {
+          "text": "Immediate conversion of rough ER into smooth lipid droplets",
+          "rationale": "Smooth ER expansion occurs with barbiturate induction, not unresolved misfolded protein stress."
+        },
+        {
+          "text": "Upregulation of CHOP and BH3-only proteins triggering apoptosis",
+          "rationale": "Unresolved ER stress shifts UPR signaling from adaptive chaperone synthesis to CHOP-mediated activation of intrinsic apoptosis."
+        },
+        {
+          "text": "Extrusion of misfolded proteins into extracellular amyloid fibrils",
+          "rationale": "Cells do not resolve acute intracellular UPR by secreting intact ER contents into amyloid."
+        },
+        {
+          "text": "Activation of telomerase to accelerate mitotic cell division",
+          "rationale": "ER stress halts protein translation and arrests growth rather than accelerating mitosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Apoptosis and Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Endoplasmic Reticulum Stress and Apoptosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C031",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Apoptosis Morphology vs Necrosis",
+      "stem": "Liver biopsy from a patient with acute viral hepatitis shows isolated rounded, shrunken hepatocytes with intensely eosinophilic cytoplasm and dense pyknotic nuclear fragments (Councilman bodies), with virtually no surrounding neutrophilic infiltrate. Why is inflammation absent?",
+      "options": [
+        {
+          "text": "Hepatocytes lack intracellular enzymes capable of inducing edema",
+          "rationale": "Necrotic hepatocytes readily trigger severe inflammation when their membranes rupture."
+        },
+        {
+          "text": "Caspase-3 cleaves and inactivates circulating serum neutrophils",
+          "rationale": "Caspase-3 acts strictly inside the dying cell and does not target circulating neutrophils."
+        },
+        {
+          "text": "Plasma membrane remains intact until rapid macrophage phagocytosis",
+          "rationale": "Apoptotic cells maintain membrane integrity and display phosphatidylserine for silent efferocytosis, preventing DAMP leakage."
+        },
+        {
+          "text": "Viral proteins completely neutralize complement C3a and C5a",
+          "rationale": "Absence of inflammation in apoptosis is a universal feature of intact membranes, not viral complement inhibition."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Apoptosis and Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Morphology of Apoptosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C032",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "DNA Laddering in Apoptosis",
+      "stem": "Agarose gel electrophoresis of DNA extracted from thymocytes treated with glucocorticoids demonstrates discrete bands at multiples of 180–200 base pairs. Which enzyme produces this classic 'step-ladder' pattern?",
+      "options": [
+        {
+          "text": "Telomerase reverse transcriptase extending chromosome ends",
+          "rationale": "Telomerase synthesizes TTAGGG repeats at chromosome ends rather than cleaving chromatin."
+        },
+        {
+          "text": "Lysosomal acid hydrolases producing random DNA smearing",
+          "rationale": "Random DNA degradation by lysosomal nucleases in necrosis produces a diffuse smear, not a discrete ladder."
+        },
+        {
+          "text": "DNA topoisomerase II unwinding supercoiled mitotic chromosomes",
+          "rationale": "Topoisomerase II resolves DNA tangles during replication and does not generate apoptotic ladders."
+        },
+        {
+          "text": "Caspase-activated DNase cleaving internucleosomal linker DNA",
+          "rationale": "Caspase-3 cleaves ICAD (inhibitor of CAD), freeing CAD to cut DNA selectively between nucleosomes into ~180–200 bp fragments."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Apoptosis and Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Biochemical Features of Apoptosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C033",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "TUNEL Assay Detection Principle",
+      "stem": "A pathologist uses the TUNEL assay to quantify apoptotic cells in a formalin-fixed tumor section. What specific molecular feature does terminal deoxynucleotidyl transferase label in this assay?",
+      "options": [
+        {
+          "text": "Free 3'-hydroxyl ends of fragmented internucleosomal DNA",
+          "rationale": "TUNEL uses TdT to attach labeled dUTP nucleotides to free 3'-OH DNA strand breaks generated during apoptosis."
+        },
+        {
+          "text": "Externalized phosphatidylserine on unfixed live cell membranes",
+          "rationale": "Externalized phosphatidylserine on live cells is detected by fluorescent Annexin V flow cytometry, not TUNEL."
+        },
+        {
+          "text": "Cytochrome c released into the perinuclear cytoplasm",
+          "rationale": "Cytochrome c redistribution is assessed by immunofluorescence or subcellular fractionation."
+        },
+        {
+          "text": "Cleaved gasdermin D pores embedded in the lipid bilayer",
+          "rationale": "Gasdermin D pores are markers of pyroptosis rather than the target of TdT DNA end-labeling."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Apoptosis and Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Detection of Apoptosis — TUNEL",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C034",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Annexin V Flow Cytometry for Early Apoptosis",
+      "stem": "During flow cytometric analysis of drug-treated leukemia cells stained with Annexin V-FITC and propidium iodide (PI), a large population is Annexin V-positive and PI-negative. What stage of cell death does this population represent?",
+      "options": [
+        {
+          "text": "Viable proliferating cells actively traversing S phase",
+          "rationale": "Viable intact cells exclude both Annexin V and PI (double-negative)."
+        },
+        {
+          "text": "Early apoptosis with phosphatidylserine flip and intact membrane",
+          "rationale": "Annexin V binds externalized phosphatidylserine, while exclusion of PI confirms the plasma membrane is still intact."
+        },
+        {
+          "text": "Pyroptotic cells with large gasdermin D membrane pores",
+          "rationale": "Gasdermin D pores permit rapid PI entry into the cell, making pyroptotic cells PI-positive."
+        },
+        {
+          "text": "Late necrosis with ruptured plasma membrane and DNA staining",
+          "rationale": "Necrotic or late apoptotic cells lose membrane integrity and stain double-positive (Annexin V+ / PI+)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Apoptosis and Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Flow Cytometry — Annexin V",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C035",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Russell Bodies in Chronic Inflammation",
+      "stem": "Biopsy of a chronically inflamed nasal polyp shows numerous plasma cells containing large, homogeneous, round eosinophilic cytoplasmic inclusions that distend the endoplasmic reticulum. What are these inclusions?",
+      "options": [
+        {
+          "text": "Psammoma bodies formed by concentric calcium lamination",
+          "rationale": "Psammoma bodies are laminated basophilic calcifications in papillary tumors and meningiomas."
+        },
+        {
+          "text": "Dutcher bodies representing extracellular amyloid deposits",
+          "rationale": "Dutcher bodies are intranuclear pseudoinclusions of immunoglobulin invaginating into the plasma cell nucleus, not extracellular amyloid."
+        },
+        {
+          "text": "Russell bodies composed of accumulated immunoglobulin proteins",
+          "rationale": "Russell bodies are eosinophilic ER inclusions of overproduced, condensed immunoglobulins in plasma cells (Mott cells)."
+        },
+        {
+          "text": "Aschoff bodies signifying rheumatic granulomatous myocarditis",
+          "rationale": "Aschoff bodies are perivascular myocardial granulomas with Anitschkow cells in rheumatic fever."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Intracellular Protein Accumulations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C036",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hyaline Change in Hypertensive Arteriolosclerosis",
+      "stem": "Renal biopsy from a 68-year-old man with benign essential hypertension and diabetes mellitus shows homogeneous, pink, glassy thickening of afferent arteriolar walls with luminal narrowing. What produces this 'hyaline' appearance?",
+      "options": [
+        {
+          "text": "Accumulation of intracellular glycogen within endothelial cells",
+          "rationale": "Glycogen accumulation produces clear vacuolated cytoplasm (e.g., Armanni-Ebstein renal tubules), not glassy pink arteriolar walls."
+        },
+        {
+          "text": "Deposition of insoluble beta-pleated amyloid fibrils",
+          "rationale": "Amyloid is Congo red positive with apple-green birefringence, whereas hyaline arteriolosclerosis is Congo red negative."
+        },
+        {
+          "text": "Calcification of the internal elastic lamina of muscular arteries",
+          "rationale": "Medial calcification of muscular arteries defines Monckeberg medial calcific sclerosis, not hyaline arteriolosclerosis."
+        },
+        {
+          "text": "Plasma protein leakage and smooth muscle basement membrane matrix",
+          "rationale": "Hyaline arteriolosclerosis results from hemodynamic endothelial injury causing plasma protein insudation and increased smooth muscle ECM."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Hyaline Change",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C037",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Alpha-1 Antitrypsin Hepatic Globules",
+      "stem": "A 42-year-old nonsmoker with panacinar emphysema and cirrhosis undergoes liver biopsy. Periportal hepatocytes contain round eosinophilic cytoplasmic globules that remain strongly magenta after PAS-diastase staining. Why do these globules accumulate?",
+      "options": [
+        {
+          "text": "PiZZ point mutation causes misfolding and ER retention",
+          "rationale": "The Glu342Lys (PiZZ) mutation impairs folding of alpha-1 antitrypsin, trapping polymerized protein in hepatocyte ER."
+        },
+        {
+          "text": "Impaired biliary excretion of conjugated bilirubin glucuronide",
+          "rationale": "Impaired bilirubin excretion causes cholestatic canalicular plugs rather than PAS-diastase-resistant globules."
+        },
+        {
+          "text": "Autoimmune destruction of hepatic sinusoidal Kupffer cells",
+          "rationale": "Kupffer cell injury does not produce PAS-positive periportal hepatocyte globules."
+        },
+        {
+          "text": "Excessive hepatic uptake of circulating neutrophil elastase",
+          "rationale": "Hepatic globules are misfolded endogenous AAT protein, not absorbed neutrophil elastase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Alpha-1 Antitrypsin Deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C038",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Nuclear Changes of Necrosis Sequence",
+      "stem": "Following irreversible ischemic injury to myocardial fibers, the nucleus undergoes a characteristic morphologic progression. Which sequence accurately describes the nuclear changes of necrotic cell death?",
+      "options": [
+        {
+          "text": "Chromatin margination, followed by mitotic spindle formation",
+          "rationale": "Mitotic spindle formation occurs in dividing cells and never during necrotic nuclear breakdown."
+        },
+        {
+          "text": "Pyknosis, followed by karyorrhexis, and finally karyolysis",
+          "rationale": "Nuclear shrinkage and hyperchromasia (pyknosis) progresses to fragmentation (karyorrhexis) and complete enzymatic dissolution (karyolysis)."
+        },
+        {
+          "text": "Karyolysis, followed by pyknosis, and finally karyorrhexis",
+          "rationale": "Karyolysis is complete nuclear fading and cannot precede nuclear shrinkage or fragmentation."
+        },
+        {
+          "text": "Karyorrhexis, followed by nucleolar hypertrophy, then pyknosis",
+          "rationale": "Nucleolar hypertrophy is a feature of active protein synthesis or neoplasia, not necrotic dissolution."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Nuclear Changes in Necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C039",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Myelin Figures in Cell Injury",
+      "stem": "Electron microscopy of an injured hepatocyte reveals concentric, whorled, laminated phospholipid masses within the cytoplasm and at the cell surface. What is the origin of these myelin figures?",
+      "options": [
+        {
+          "text": "Phagocytosed central nervous system oligodendrocyte myelin sheaths",
+          "rationale": "Despite the name, myelin figures in hepatocytes are endogenous membrane phospholipids, not neural myelin."
+        },
+        {
+          "text": "Aggregated intermediate filaments of cytokeratin and vimentin",
+          "rationale": "Cytokeratin aggregates form Mallory-Denk bodies rather than whorled phospholipid myelin figures."
+        },
+        {
+          "text": "Degraded phospholipids derived from damaged cellular membranes",
+          "rationale": "Myelin figures are phospholipid whorls formed from damaged plasma and organelle membranes; they may appear in reversible injury and worsen in necrosis."
+        },
+        {
+          "text": "Precipitated nuclear histones released during karyorrhexis",
+          "rationale": "Nuclear histones do not form concentric lamellar phospholipid whorls."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Ultrastructural Features of Cell Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C040",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hydropic Swelling Mechanism",
+      "stem": "An ischemic renal tubular cell shows marked cytoplasmic pallor, rounding, and clear small vacuoles representing distended endoplasmic reticulum within 15 minutes of arterial clamping. What primary biochemical failure triggers this earliest light-microscopic change?",
+      "options": [
+        {
+          "text": "Excessive synthesis of intracellular glycogen granules",
+          "rationale": "Ischemia accelerates anaerobic glycolysis, depleting—not increasing—intracellular glycogen stores."
+        },
+        {
+          "text": "Hyperactivation of mitochondrial cytochrome c oxidase",
+          "rationale": "Hypoxia inhibits mitochondrial cytochrome c oxidase rather than hyperactivating it."
+        },
+        {
+          "text": "Activation of extracellular matrix metalloproteinases",
+          "rationale": "MMPs degrade interstitial collagen during remodeling and invasion, not acute intracellular fluid regulation."
+        },
+        {
+          "text": "ATP depletion impairing plasma membrane Na+/K+-ATPase pumps",
+          "rationale": "Loss of oxidative phosphorylation depletes ATP, halting Na+/K+-ATPase so intracellular Na+ rises and draws water osmotically into the cell."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Cellular Swelling Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C041",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Calcium Overload in Irreversible Injury",
+      "stem": "Sustained ischemia causes a steep rise in cytosolic free calcium concentration from extracellular influx and ER release. Which combination of calcium-activated enzymes directly accelerates irreversible membrane and chromatin destruction?",
+      "options": [
+        {
+          "text": "Phospholipases, proteases, endonucleases, and ATPases",
+          "rationale": "Elevated cytosolic Ca2+ activates phospholipases (membrane damage), proteases (cytoskeleton), endonucleases (DNA), and ATPases (further ATP loss)."
+        },
+        {
+          "text": "Aromatase, 21-hydroxylase, and aldosterone synthase",
+          "rationale": "Steroidogenic enzymes are unrelated to generalized ischemic calcium-mediated cell death."
+        },
+        {
+          "text": "Telomerases, DNA polymerases, helicases, and ligases",
+          "rationale": "DNA replication and repair enzymes are not destructive mediators of ischemic calcium toxicity."
+        },
+        {
+          "text": "Superoxide dismutase, catalase, and glutathione peroxidase",
+          "rationale": "These antioxidant enzymes scavenge free radicals and protect against rather than cause cell death."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Role of Calcium in Cell Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C042",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pathologic Hyperplasia and Cancer Risk",
+      "stem": "A 54-year-old postmenopausal woman with obesity and anovulatory cycles develops unopposed estrogen stimulation of the endometrium. Endometrial curettage shows crowded, architecturally complex glands with cytologic atypia. How does this pathologic hyperplasia differ from physiologic hyperplasia?",
+      "options": [
+        {
+          "text": "Always progresses autonomously independent of all hormone levels",
+          "rationale": "Early non-atypical hyperplasia can regress with progestin therapy, unlike fully autonomous neoplasia."
+        },
+        {
+          "text": "Provides fertile soil for progression to invasive carcinoma",
+          "rationale": "While pathologic hyperplasia remains responsive to growth signals initially, atypical endometrial hyperplasia carries a high risk of progression to adenocarcinoma."
+        },
+        {
+          "text": "Results strictly from cellular enlargement without mitosis",
+          "rationale": "Hyperplasia by definition involves increased cell number via mitosis, not purely cell enlargement (hypertrophy)."
+        },
+        {
+          "text": "Occurs exclusively in permanent non-dividing cell populations",
+          "rationale": "Hyperplasia occurs only in labile or stable cell populations capable of DNA synthesis and mitosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Cellular Adaptations — Hyperplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C043",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Anthracosis and Coal Worker Pneumoconiosis",
+      "stem": "Autopsy of an elderly urban resident with no occupational mining history reveals black carbon pigment streaks along pulmonary pleural lymphatics and hilar lymph nodes without parenchymal fibrosis. What is the appropriate pathologic designation?",
+      "options": [
+        {
+          "text": "Siderosis caused by iron-laden heart failure macrophages",
+          "rationale": "Hemosiderin-laden alveolar macrophages ('heart failure cells') occur in chronic left heart failure, not urban carbon inhalation."
+        },
+        {
+          "text": "Argyria caused by systemic silver salt deposition",
+          "rationale": "Argyria causes blue-gray discoloration of sun-exposed skin from silver deposition, not pleural carbon streaks."
+        },
+        {
+          "text": "Anthracosis representing benign phagocytosed carbon dust",
+          "rationale": "Urban air pollution carbon inhaled and phagocytosed by alveolar macrophages accumulates in lymphatics as asymptomatic anthracosis."
+        },
+        {
+          "text": "Progressive massive fibrosis with dense collagenous scars",
+          "rationale": "Progressive massive fibrosis represents severe complicated coal worker pneumoconiosis with >2 cm black fibrous scars."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Exogenous Pigments — Anthracosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C044",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cholesterolosis of the Gallbladder",
+      "stem": "Cholecystectomy in a 47-year-old woman reveals a bright red gallbladder mucosa speckled with numerous tiny yellow flecks, producing a 'strawberry gallbladder' appearance. Histopathology shows lipid-laden foamy macrophages within the lamina propria. What is the accumulated material?",
+      "options": [
+        {
+          "text": "Amyloid A fibrils deposited beneath the biliary epithelium",
+          "rationale": "AA amyloidosis produces waxy eosinophilic Congo red-positive deposits, not foamy lipid-laden macrophages."
+        },
+        {
+          "text": "Neutral triglycerides stored inside mucosal goblet cells",
+          "rationale": "Gallbladder mucosa does not contain triglyceride-storing goblet cells in cholesterolosis."
+        },
+        {
+          "text": "Calcium bilirubinate crystals precipitated in Rokitansky sinuses",
+          "rationale": "Calcium bilirubinate forms black pigment gallstones in chronic hemolysis rather than strawberry mucosa."
+        },
+        {
+          "text": "Cholesterol esters phagocytosed by subepithelial macrophages",
+          "rationale": "Cholesterolosis results from excessive accumulation of cholesterol esters in lamina propria macrophages, creating yellow mucosal flecks."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Intracellular Accumulations — Cholesterol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C045",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Glycogen Storage in Diabetic Nephropathy",
+      "stem": "Autopsy of a patient who died in severe uncontrolled diabetic ketoacidosis reveals clear, optically empty cytoplasmic vacuoles within the epithelial cells of the proximal convoluted tubules (Armanni-Ebstein lesion). Which stain highlights this intracellular accumulation?",
+      "options": [
+        {
+          "text": "Periodic acid-Schiff positive and diastase sensitive",
+          "rationale": "Glycogen stains bright magenta with PAS and is digested away by diastase pretreatment, confirming glycogen rather than glycoprotein."
+        },
+        {
+          "text": "Periodic acid-Schiff positive and diastase resistant",
+          "rationale": "PAS-positive diastase-resistant staining indicates glycoproteins (such as alpha-1 antitrypsin or fungal walls), not glycogen."
+        },
+        {
+          "text": "Oil Red O positive on formalin-fixed paraffin sections",
+          "rationale": "Oil Red O stains lipids only on frozen sections, not glycogen in paraffin sections."
+        },
+        {
+          "text": "Perls Prussian blue positive for ferric iron stores",
+          "rationale": "Prussian blue stains hemosiderin iron rather than intracellular glycogen."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Intracellular Accumulations — Glycogen",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C046",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "BCL2 Family Anti-Apoptotic Proteins",
+      "stem": "A follicular lymphoma harbors the t(14;18)(q32;q21) chromosomal translocation, juxtaposing the IgH enhancer next to BCL2. How does constitutive overexpression of BCL2 promote neoplastic B-cell survival?",
+      "options": [
+        {
+          "text": "Stimulates rapid telomerase extension during every G2 phase",
+          "rationale": "BCL2 inhibits apoptosis rather than directly stimulating telomerase activity."
+        },
+        {
+          "text": "Prevents BAX and BAK oligomerization on outer mitochondrial membranes",
+          "rationale": "BCL2 and BCL-XL bind and inhibit pro-apoptotic BAX/BAK, blocking mitochondrial outer membrane permeabilization and cytochrome c release."
+        },
+        {
+          "text": "Activates cyclin D1 to force cells past the G1 restriction point",
+          "rationale": "Cyclin D1 overexpression via t(11;14) is the hallmark of mantle cell lymphoma, not t(14;18) follicular lymphoma."
+        },
+        {
+          "text": "Directly degrades initiator procaspase-8 in the cytosol",
+          "rationale": "BCL2 regulates the intrinsic mitochondrial pathway and does not directly degrade extrinsic procaspase-8."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Apoptosis and Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Regulation of Intrinsic Apoptosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C047",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dry vs Wet Gangrenous Necrosis",
+      "stem": "A 69-year-old man with severe peripheral arterial disease presents with a shriveled, mummified, black-brown right great toe with a sharp line of demarcation and no purulent discharge. Which underlying necrotic process predominates in this lesion?",
+      "options": [
+        {
+          "text": "Enzymatic fat necrosis from pancreatic lipase extravasation",
+          "rationale": "Enzymatic fat necrosis occurs in acute pancreatitis, not ischemic extremities."
+        },
+        {
+          "text": "Liquefactive necrosis driven by anaerobic bacterial superinfection",
+          "rationale": "Superimposed bacterial infection converting coagulative to liquefactive necrosis defines wet gangrene."
+        },
+        {
+          "text": "Coagulative necrosis secondary to chronic arterial ischemia",
+          "rationale": "Dry gangrene is predominantly ischemic coagulative necrosis of a limb without superimposed bacterial liquefaction."
+        },
+        {
+          "text": "Caseous necrosis triggered by Mycobacterium marinum infection",
+          "rationale": "Caseous necrosis occurs in granulomatous infections rather than ischemic dry gangrene."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Morphology — Gangrenous Necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C048",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Gomori Methenamine Silver vs Special Stains for Pigments",
+      "stem": "A 63-year-old woman presents with a dark brown pigmented lesion on the forearm. To differentiate melanin granules from hemosiderin pigment on a routine H&E biopsy showing golden-brown cytoplasmic pigment, which paired staining outcome confirms melanin?",
+      "options": [
+        {
+          "text": "Prussian blue positive blue and Fontana-Masson negative",
+          "rationale": "Prussian blue positivity confirms iron-containing hemosiderin rather than melanin."
+        },
+        {
+          "text": "Congo red positive red and apple-green under polarized light",
+          "rationale": "Congo red with apple-green birefringence identifies amyloid, not melanin."
+        },
+        {
+          "text": "Ziehl-Neelsen positive red and Oil Red O positive orange",
+          "rationale": "Acid-fast Ziehl-Neelsen stains mycobacteria (and ceroid/lipofuscin weakly), not melanin."
+        },
+        {
+          "text": "Fontana-Masson positive black and Prussian blue negative",
+          "rationale": "Melanin reduces silver in Fontana-Masson stain (black) and lacks ferric iron (Prussian blue negative)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Malignant Melanoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470409/",
+          "locator": "Histopathology and Special Stains",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C049",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mitochondrial Permeability Transition Pore",
+      "stem": "During severe ischemic cell injury, opening of the high-conductance mitochondrial permeability transition (MPT) pore across the inner mitochondrial membrane directly causes which catastrophic bioenergetic consequence?",
+      "options": [
+        {
+          "text": "Loss of proton motive force halting oxidative phosphorylation",
+          "rationale": "MPT pore opening dissipates the inner mitochondrial membrane potential (H+ gradient), completely arresting ATP synthesis and causing necrotic death."
+        },
+        {
+          "text": "Selective export of nuclear histones into the cytoplasm",
+          "rationale": "MPT pores reside in the inner mitochondrial membrane and do not transport nuclear histones."
+        },
+        {
+          "text": "Enhanced anaerobic glycolysis restoring normal ATP stores",
+          "rationale": "While glycolysis attempts to compensate during hypoxia, it cannot restore normal ATP levels after mitochondrial collapse."
+        },
+        {
+          "text": "Increased cytochrome c synthesis within the mitochondrial matrix",
+          "rationale": "MPT pore opening causes mitochondrial swelling and bioenergetic collapse, not cytochrome c synthesis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Mitochondrial Damage in Cell Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C050",
+      "unitId": "W5C-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Sirtuins and Caloric Restriction in Aging",
+      "stem": "Experimental caloric restriction extends lifespan across multiple mammalian models by modulating nutrient-sensing pathways and enhancing DNA repair. Activation of which family of NAD+-dependent protein deacetylases is linked to these anti-aging metabolic adaptations?",
+      "options": [
+        {
+          "text": "NADPH oxidases boosting mitochondrial superoxide generation",
+          "rationale": "NADPH oxidases generate ROS, which accelerate oxidative cellular damage and aging."
+        },
+        {
+          "text": "Sirtuins (SIRT1) promoting DNA stability and metabolic efficiency",
+          "rationale": "Sirtuins are NAD+-dependent deacetylases activated by caloric restriction that suppress inflammation, enhance DNA repair, and improve insulin sensitivity."
+        },
+        {
+          "text": "Caspases accelerating apoptosis of senescent cardiomyocytes",
+          "rationale": "Caspases execute apoptosis rather than serving as NAD+-dependent longevity deacetylases."
+        },
+        {
+          "text": "Matrix metalloproteinases degrading dermal elastic fibers",
+          "rationale": "MMPs contribute to tissue breakdown and photoaging rather than lifespan extension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Histology, Cell Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Mechanisms of Cellular Aging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

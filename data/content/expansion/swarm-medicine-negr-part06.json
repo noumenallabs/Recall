@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-medicine-negr-part06",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5G251",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatitis B Window Period Serologic Marker",
+      "stem": "A 29-year-old man recovering from acute hepatitis B has negative HBsAg and negative anti-HBs on repeat testing. Which single serologic marker confirms recent acute hepatitis B infection during this 'window period'?",
+      "options": [
+        {
+          "text": "IgM anti-hepatitis B core antibody (IgM anti-HBc)",
+          "rationale": "Correct. During the window period after HBsAg clears and before anti-HBs becomes detectable, IgM anti-HBc is the sole diagnostic marker of acute HBV infection."
+        },
+        {
+          "text": "IgG anti-hepatitis B surface antibody (anti-HBs)",
+          "rationale": "Incorrect. Anti-HBs has not yet risen to detectable levels during the window period."
+        },
+        {
+          "text": "Hepatitis B e antigen (HBeAg) alone",
+          "rationale": "Incorrect. HBeAg typically disappears before or alongside HBsAg during acute recovery."
+        },
+        {
+          "text": "Total anti-hepatitis A IgG antibody",
+          "rationale": "Incorrect. Anti-HAV IgG reflects prior hepatitis A exposure or vaccination, unrelated to HBV."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Viral Hepatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G252",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Hepatitis B First-Line High-Barrier Antivirals",
+      "stem": "A 44-year-old man with HBeAg-positive chronic hepatitis B, ALT 148 U/L, HBV DNA 2 × 10⁷ IU/mL, and F3 fibrosis on elastography needs lifelong oral antiviral therapy. Which agents are AASLD-recommended first-line oral antivirals due to their high genetic barrier to resistance?",
+      "options": [
+        {
+          "text": "Lamivudine or adefovir dipivoxil monotherapy",
+          "rationale": "Incorrect. Lamivudine and adefovir have very high rates of viral resistance and are obsolete as first-line HBV therapy."
+        },
+        {
+          "text": "Entecavir, tenofovir disoproxil fumarate (TDF), or tenofovir alafenamide (TAF)",
+          "rationale": "Correct. Entecavir, TDF, and TAF are the three AASLD first-line oral nucleos(t)ide analogs for chronic HBV due to potent viral suppression and minimal resistance (TAF/entecavir preferred in renal/bone disease)."
+        },
+        {
+          "text": "Sofosbuvir plus velpatasvir for 12 weeks",
+          "rationale": "Incorrect. Sofosbuvir/velpatasvir is a pan-genotypic direct-acting antiviral for hepatitis C, not hepatitis B."
+        },
+        {
+          "text": "Ribavirin plus oral acyclovir for 24 weeks",
+          "rationale": "Incorrect. Neither ribavirin nor acyclovir is effective against hepatitis B virus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Viral Hepatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G253",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatitis B Reactivation Prophylaxis Before Rituximab",
+      "stem": "A 58-year-old woman with newly diagnosed diffuse large B-cell lymphoma is scheduled for R-CHOP (including rituximab). Pre-chemotherapy screening shows HBsAg negative, anti-HBc positive, and anti-HBs positive. What is the mandatory preventive action?",
+      "options": [
+        {
+          "text": "No prophylaxis needed because HBsAg is negative",
+          "rationale": "Incorrect. Anti-CD20 therapy (rituximab) carries a high (>10%) risk of fatal HBV reactivation even in HBsAg-negative, anti-HBc-positive resolved infection."
+        },
+        {
+          "text": "Administer three doses of recombinant HBV vaccine only",
+          "rationale": "Incorrect. Vaccination does not prevent viral reactivation during profound B-cell depletion."
+        },
+        {
+          "text": "Initiate antiviral prophylaxis (entecavir/TDF/TAF) through 12 months post-rituximab",
+          "rationale": "Correct. HBsAg-negative/anti-HBc-positive patients receiving anti-CD20 antibodies (rituximab/obinutuzumab) require prophylactic entecavir, TDF, or TAF continuing for at least 12 months after the last rituximab dose."
+        },
+        {
+          "text": "Replace rituximab with oral prednisone monotherapy",
+          "rationale": "Incorrect. Omitting rituximab compromises DLBCL cure; antiviral prophylaxis safely enables standard R-CHOP."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Viral Hepatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G254",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hepatitis E Fulminant Risk in Pregnancy",
+      "stem": "A 26-year-old woman at 32 weeks gestation in northern India presents after a monsoon water-contamination outbreak with acute jaundice, AST 2,400 U/L, INR 2.6, and grade 3 hepatic encephalopathy. Which hepatotropic virus carries a 20–25% case-fatality rate specifically in the third trimester of pregnancy?",
+      "options": [
+        {
+          "text": "Hepatitis A virus (picornavirus)",
+          "rationale": "Incorrect. HAV is enterically transmitted but rarely causes third-trimester fulminant hepatic failure compared to HEV."
+        },
+        {
+          "text": "Hepatitis C virus (flavivirus)",
+          "rationale": "Incorrect. HCV is parenterally transmitted and rarely causes acute fulminant liver failure."
+        },
+        {
+          "text": "Hepatitis B virus (hepadnavirus)",
+          "rationale": "Incorrect. HBV is bloodborne/sexually transmitted and not linked to monsoon waterborne third-trimester fulminant hepatitis."
+        },
+        {
+          "text": "Hepatitis E virus genotype 1 (hepevirus)",
+          "rationale": "Correct. Waterborne HEV genotype 1 infection in the third trimester of pregnancy carries a uniquely high (~20–25%) risk of fulminant acute liver failure and maternal/fetal mortality."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Viral Hepatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G255",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SAAG and Ascitic Protein Interpretation",
+      "stem": "A 56-year-old man with new ascites undergoes diagnostic paracentesis: serum albumin 3.2 g/dL, ascitic albumin 1.6 g/dL (SAAG 1.6 g/dL), and ascitic total protein 3.1 g/dL. Which etiology best fits a high SAAG (≥1.1) with high ascitic total protein (≥2.5 g/dL)?",
+      "options": [
+        {
+          "text": "Right-sided heart failure or constrictive pericarditis",
+          "rationale": "Correct. High SAAG (≥1.1 g/dL) indicates portal hypertension; high ascitic protein (≥2.5 g/dL) occurs in cardiac ascites and early Budd-Chiari because hepatic sinusoids remain intact and permeable to protein."
+        },
+        {
+          "text": "Uncomplicated decompensated alcoholic cirrhosis",
+          "rationale": "Incorrect. Cirrhosis yields high SAAG (≥1.1 g/dL) with LOW ascitic total protein (<2.5 g/dL) due to sinusoidal capillarization."
+        },
+        {
+          "text": "Peritoneal carcinomatosis from ovarian cancer",
+          "rationale": "Incorrect. Peritoneal carcinomatosis yields LOW SAAG (<1.1 g/dL) with high ascitic total protein."
+        },
+        {
+          "text": "Tuberculous peritonitis with lymphocytic exudate",
+          "rationale": "Incorrect. Tuberculous peritonitis produces LOW SAAG (<1.1 g/dL) with high ascitic total protein and elevated ADA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Portal Hypertension Bleeding in Cirrhosis",
+          "url": "https://www.aasld.org/practice-guidelines/portal-hypertension-bleeding-cirrhosis",
+          "locator": "Ascites and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G256",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Spontaneous Bacterial Peritonitis Diagnostic Threshold and Albumin Protocol",
+      "stem": "A 59-year-old man with decompensated cirrhosis and ascites presents with mild abdominal discomfort and creatinine 1.6 mg/dL. Paracentesis shows ascitic PMN count of 340 cells/µL. Alongside IV cefotaxime or ceftriaxone, what additional therapy significantly reduces hepatorenal syndrome and mortality?",
+      "options": [
+        {
+          "text": "Oral furosemide 80 mg twice daily immediately",
+          "rationale": "Incorrect. Aggressive diuresis during SBP worsens effective arterial hypovolemia and precipitates hepatorenal syndrome."
+        },
+        {
+          "text": "Intravenous albumin 1.5 g/kg on day 1 and 1.0 g/kg on day 3",
+          "rationale": "Correct. IV albumin (1.5 g/kg on day 1, 1 g/kg on day 3) in SBP (especially with Cr >1.0, BUN >30, or bilirubin >4) dramatically reduces HRS and in-hospital mortality."
+        },
+        {
+          "text": "Large-volume paracentesis of 8 liters without volume replacement",
+          "rationale": "Incorrect. Large-volume paracentesis without albumin triggers paracentesis-induced circulatory dysfunction."
+        },
+        {
+          "text": "Oral propranolol escalated to 160 mg daily",
+          "rationale": "Incorrect. Nonselective beta-blockers should be held or reduced in SBP with hypotension/AKI/HRS."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Complications of Liver Disease and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G257",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Esophageal Variceal Hemorrhage Initial Medical Bundle",
+      "stem": "A 54-year-old man with Child-Pugh C cirrhosis presents with massive hematemesis. Prior to urgent upper endoscopy within 12 hours, which trio of medical interventions is recommended by AASLD guidelines?",
+      "options": [
+        {
+          "text": "Liberal RBC transfusion to Hb >10, fresh frozen plasma, and propranolol",
+          "rationale": "Incorrect. Liberal transfusion (>7–8 g/dL) increases portal pressure and rebleeding, FFP is unhelpful, and beta-blockers are contraindicated in acute hemorrhagic shock."
+        },
+        {
+          "text": "IV proton pump inhibitor alone without vasoactive or antibiotic therapy",
+          "rationale": "Incorrect. PPIs do not lower portal venous pressure or prevent SBP/bacteremia in variceal bleeding."
+        },
+        {
+          "text": "IV octreotide/terlipressin, IV ceftriaxone prophylaxis, and restrictive transfusion (Hb <7)",
+          "rationale": "Correct. Acute variceal hemorrhage requires immediate vasoactive therapy (octreotide/terlipressin), short-term IV ceftriaxone (5–7 days) to prevent infection/rebleeding, and restrictive RBC transfusion (Hb <7 g/dL) before endoscopic band ligation."
+        },
+        {
+          "text": "Oral nadolol, oral lactulose, and emergent surgical portacaval shunt",
+          "rationale": "Incorrect. Nadolol is for prophylaxis (not acute bleeding), and surgical shunts are obsolete."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Portal Hypertension Bleeding in Cirrhosis",
+          "url": "https://www.aasld.org/practice-guidelines/portal-hypertension-bleeding-cirrhosis",
+          "locator": "Management of Acute Variceal Hemorrhage",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G258",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatic Encephalopathy Secondary Prophylaxis Add-On",
+      "stem": "A 61-year-old man with cirrhosis has had two hospital admissions for overt hepatic encephalopathy over the past 4 months despite taking lactulose titrated to 3 soft bowel movements daily. Which medication should be added to reduce recurrent encephalopathy episodes?",
+      "options": [
+        {
+          "text": "Oral neomycin 1 g four times daily lifelong",
+          "rationale": "Incorrect. Neomycin carries significant nephrotoxicity and ototoxicity and is no longer preferred."
+        },
+        {
+          "text": "Strict dietary protein restriction below 0.5 g/kg/day",
+          "rationale": "Incorrect. Protein restriction worsens sarcopenia and paradoxically increases ammonia levels; normal protein intake (1.2–1.5 g/kg/day) is recommended."
+        },
+        {
+          "text": "Oral lorazepam at bedtime for sleep-wake reversal",
+          "rationale": "Incorrect. Benzodiazepines precipitate and worsen hepatic encephalopathy."
+        },
+        {
+          "text": "Oral rifaximin 550 mg twice daily added to lactulose",
+          "rationale": "Correct. Rifaximin (non-absorbable gut antibiotic) added to lactulose significantly reduces recurrent overt hepatic encephalopathy and hospitalizations."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Complications of Liver Disease and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G259",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatorenal Syndrome-AKI First-Line Vasoconstrictor Therapy",
+      "stem": "A 55-year-old man with decompensated cirrhosis and ascites has serum creatinine rising from 1.0 to 2.8 mg/dL over 4 days with bland urine sediment and no response after 48 hours of diuretic withdrawal and IV albumin (1 g/kg/day). What is the first-line pharmacologic regimen for HRS-AKI?",
+      "options": [
+        {
+          "text": "Intravenous terlipressin (or norepinephrine) plus intravenous albumin",
+          "rationale": "Correct. AASLD guidelines recommend IV terlipressin (preferred splanchnic vasoconstrictor, or norepinephrine in ICU; midodrine/octreotide if unavailable) combined with IV albumin for HRS-AKI."
+        },
+        {
+          "text": "High-dose intravenous furosemide continuous infusion",
+          "rationale": "Incorrect. Diuretics worsen prerenal hypoperfusion and are contraindicated in HRS-AKI."
+        },
+        {
+          "text": "Oral lisinopril to dilate efferent glomerular arterioles",
+          "rationale": "Incorrect. ACE inhibitors worsen systemic hypotension and abolish renal autoregulation in cirrhosis."
+        },
+        {
+          "text": "Intravenous dopamine low-dose renal infusion",
+          "rationale": "Incorrect. Low-dose dopamine has no proven benefit in HRS-AKI."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Complications of Liver Disease and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G260",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatopulmonary Syndrome Classic Clinical Hallmark",
+      "stem": "A 53-year-old man with cirrhosis presents with dyspnea and hypoxemia that markedly worsen when he sits upright and improve when he lies flat (platypnea and orthodeoxia), with digital clubbing and spider angiomas. Contrast agitated-saline echocardiography shows microbubbles in the left atrium 5 cardiac cycles after right-heart opacification. What is the definitive cure?",
+      "options": [
+        {
+          "text": "Oral sildenafil pulmonary vasodilator therapy",
+          "rationale": "Incorrect. Pulmonary vasodilators treat portopulmonary hypertension (elevated mPAP), NOT hepatopulmonary syndrome (intrapulmonary vasodilation/shunting)."
+        },
+        {
+          "text": "Orthotopic liver transplantation with MELD exception",
+          "rationale": "Correct. Hepatopulmonary syndrome (platypnea-orthodeoxia + delayed left-heart bubbles >3–6 beats from intrapulmonary vascular dilations) is definitively cured only by liver transplantation."
+        },
+        {
+          "text": "Transjugular intrahepatic portosystemic shunt (TIPS)",
+          "rationale": "Incorrect. TIPS does not reliably reverse hepatopulmonary syndrome and is not definitive therapy."
+        },
+        {
+          "text": "Lifelong oral anticoagulation with apixaban",
+          "rationale": "Incorrect. Anticoagulation treats chronic thromboembolic pulmonary hypertension, not HPS."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Complications of Liver Disease and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G261",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Biliary Cholangitis Autoantibody and First-Line Drug",
+      "stem": "A 51-year-old woman presents with severe pruritus, fatigue, xanthelasma, alkaline phosphatase 490 U/L, elevated IgM, and positive anti-mitochondrial antibody (AMA, anti-M2). Ultrasound shows normal bile ducts. What is the first-line disease-modifying treatment?",
+      "options": [
+        {
+          "text": "Oral prednisolone plus azathioprine combination",
+          "rationale": "Incorrect. Prednisolone plus azathioprine is first-line for autoimmune hepatitis, not PBC."
+        },
+        {
+          "text": "Endoscopic biliary stenting via ERCP",
+          "rationale": "Incorrect. PBC destroys microscopic intrahepatic bile ducts; there is no large-duct stricture to stent."
+        },
+        {
+          "text": "Oral ursodeoxycholic acid (UDCA) 13 to 15 mg/kg/day",
+          "rationale": "Correct. UDCA is the established first-line therapy for PBC, improving cholestasis and transplant-free survival (obeticholic acid or fibrates/PPAR agonists for incomplete responders)."
+        },
+        {
+          "text": "Therapeutic phlebotomy targeting ferritin <50 ng/mL",
+          "rationale": "Incorrect. Phlebotomy treats hereditary hemochromatosis, not PBC."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Cholestatic Liver Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G262",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Autoimmune Hepatitis Type 1 vs Type 2 Antibodies",
+      "stem": "A 33-year-old woman presents with fatigue, AST 640 U/L, ALT 720 U/L, elevated total serum IgG, negative viral hepatitis panel, and liver biopsy showing interface hepatitis with abundant plasma cells. Which autoantibodies define Type 1 autoimmune hepatitis?",
+      "options": [
+        {
+          "text": "Anti-mitochondrial antibody (AMA) and elevated IgM",
+          "rationale": "Incorrect. AMA and elevated IgM are classic for primary biliary cholangitis."
+        },
+        {
+          "text": "Anti-LKM-1 and anti-LC-1 antibodies in children",
+          "rationale": "Incorrect. Anti-LKM-1 and anti-LC-1 define Type 2 autoimmune hepatitis (predominantly pediatric)."
+        },
+        {
+          "text": "Anti-tissue transglutaminase IgA and anti-endomysial antibodies",
+          "rationale": "Incorrect. These are celiac disease autoantibodies."
+        },
+        {
+          "text": "Antinuclear antibody (ANA) and anti-smooth muscle antibody (ASMA)",
+          "rationale": "Correct. Type 1 AIH (most common in adults) is characterized by positive ANA and/or ASMA (and anti-SLA/LP), elevated IgG, and interface hepatitis, treated with corticosteroids plus azathioprine."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Gastrointestinal Manifestations of Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585761/",
+          "locator": "Autoimmune Hepatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G263",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hereditary Hemochromatosis Genetics and First-Line Therapy",
+      "stem": "A 52-year-old man presents with bronze skin hyperpigmentation, new-onset diabetes mellitus, cirrhosis, and painful swelling of his 2nd and 3rd MCP joints ('iron fist'). Transferrin saturation is 78% and ferritin is 1,850 ng/mL. What is the most common mutation and first-line therapy?",
+      "options": [
+        {
+          "text": "Homozygous HFE C282Y mutation treated with therapeutic phlebotomy",
+          "rationale": "Correct. Homozygous C282Y mutation in the HFE gene (chromosome 6) reduces hepcidin, causing excess duodenal iron absorption; serial phlebotomy (targeting ferritin 50–100 ng/mL) is first-line therapy."
+        },
+        {
+          "text": "Homozygous ATP7B mutation treated with D-penicillamine",
+          "rationale": "Incorrect. ATP7B mutation causes Wilson disease (copper overload), not hemochromatosis."
+        },
+        {
+          "text": "Heterozygous SERPINA1 PiMZ mutation treated with augmentation",
+          "rationale": "Incorrect. SERPINA1 mutations cause alpha-1-antitrypsin deficiency (PiZZ), not iron overload."
+        },
+        {
+          "text": "Homozygous UGT1A1 mutation treated with phenobarbital",
+          "rationale": "Incorrect. UGT1A1 mutations cause Gilbert or Crigler-Najjar unconjugated hyperbilirubinemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Inherited Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G264",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Budd-Chiari Syndrome Classic Triad and Underlying Cause",
+      "stem": "A 38-year-old woman with polycythemia vera presents with acute right upper quadrant pain, painful hepatomegaly, and rapidly developing high-SAAG/high-protein ascites. Doppler ultrasound shows absent flow in the hepatic veins and caudate lobe hypertrophy. What explains why the caudate lobe hypertrophies?",
+      "options": [
+        {
+          "text": "Caudate lobe receives exclusively hepatic arterial blood",
+          "rationale": "Incorrect. The caudate lobe has dual blood supply, but its sparing is due to its unique venous drainage."
+        },
+        {
+          "text": "Caudate lobe drains directly into the IVC via emissary veins",
+          "rationale": "Correct. Because the caudate lobe drains directly into the inferior vena cava independently of the three main hepatic veins, it is spared in Budd-Chiari thrombosis and undergoes compensatory hypertrophy."
+        },
+        {
+          "text": "Caudate lobe is protected by extrahepatic bile ducts",
+          "rationale": "Incorrect. Biliary drainage does not protect against hepatic venous outflow obstruction."
+        },
+        {
+          "text": "Caudate lobe lacks sinusoidal endothelial fenestrations",
+          "rationale": "Incorrect. Caudate sinusoids are structurally normal; direct IVC venous drainage explains its sparing."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Vascular Liver Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G265",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acetaminophen Acute Liver Failure Antidote Mechanism",
+      "stem": "A 24-year-old woman presents 6 hours after ingesting 18 grams of acetaminophen. Serum acetaminophen plots above the Rumack-Matthew treatment line. How does N-acetylcysteine (NAC) prevent fulminant centrilobular hepatic necrosis?",
+      "options": [
+        {
+          "text": "Directly induces CYP2E1 to speed acetaminophen clearance",
+          "rationale": "Incorrect. Inducing CYP2E1 (as chronic alcohol does) increases toxic NAPQI formation."
+        },
+        {
+          "text": "Chelates acetaminophen directly in the gastric lumen",
+          "rationale": "Incorrect. Activated charcoal (within 4 hours) binds drug in the gut; NAC works hepatically."
+        },
+        {
+          "text": "Replenishes hepatic glutathione stores to detoxify NAPQI",
+          "rationale": "Correct. NAC provides cysteine to regenerate hepatic glutathione and directly conjugates the toxic CYP2E1 metabolite NAPQI into non-toxic mercapturic acid."
+        },
+        {
+          "text": "Blocks hepatic sinusoidal stellate cell activation",
+          "rationale": "Incorrect. Stellate cell activation drives chronic fibrosis, not acute NAPQI necrosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Acute Liver Failure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G266",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Severe Alcoholic Hepatitis Steroid Indication and Lille Score",
+      "stem": "A 47-year-old man with heavy alcohol use presents with jaundice, fever, tender hepatomegaly, AST 190 U/L, ALT 74 U/L (AST:ALT >2), total bilirubin 14 mg/dL, and Maddrey Discriminant Function of 48 (MELD 25). Active infection and GI bleeding are excluded. What is the first-line pharmacotherapy, and how is response assessed at day 7?",
+      "options": [
+        {
+          "text": "Oral pentoxifylline assessed by Child-Pugh score at day 14",
+          "rationale": "Incorrect. The STOPAH trial proved pentoxifylline offers no survival benefit in alcoholic hepatitis."
+        },
+        {
+          "text": "Intravenous infliximab assessed by serum bilirubin at day 3",
+          "rationale": "Incorrect. Anti-TNF agents increased severe infections and mortality in alcoholic hepatitis trials."
+        },
+        {
+          "text": "Oral ursodeoxycholic acid assessed by alkaline phosphatase at day 30",
+          "rationale": "Incorrect. UDCA treats PBC, not acute severe alcoholic hepatitis."
+        },
+        {
+          "text": "Oral prednisolone 40 mg/day assessed by Lille score at day 7",
+          "rationale": "Correct. Prednisolone 40 mg/day for 28 days improves 28-day survival in severe alcoholic hepatitis (MDF ≥32 or MELD >20); a Lille score ≥0.45 at day 7 indicates non-response and warrants stopping steroids."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Alcohol-Associated Liver Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G267",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatocellular Carcinoma Surveillance Protocol in Cirrhosis",
+      "stem": "A 60-year-old man with compensated hepatitis C cirrhosis who achieved sustained virologic response (SVR) asks whether he still needs liver cancer screening. What is the AASLD recommendation?",
+      "options": [
+        {
+          "text": "Abdominal ultrasound with or without serum AFP every 6 months lifelong",
+          "rationale": "Correct. Cirrhosis remains a permanent HCC risk factor even after HCV cure; AASLD recommends semiannual (every 6 months) liver ultrasound plus AFP surveillance."
+        },
+        {
+          "text": "Discontinue screening once HCV RNA is undetectable for 1 year",
+          "rationale": "Incorrect. Achieving SVR reduces but does NOT eliminate HCC risk in patients who already have cirrhosis."
+        },
+        {
+          "text": "Serum AFP alone every 12 months without imaging",
+          "rationale": "Incorrect. AFP alone has poor sensitivity (~40–60%) and must not replace semiannual abdominal ultrasound."
+        },
+        {
+          "text": "Triphasic CT abdomen every 3 months in all cirrhotic patients",
+          "rationale": "Incorrect. Routine quarterly CT causes excessive radiation and contrast nephrotoxicity; triphasic CT/MRI is used to diagnose lesions ≥1 cm found on ultrasound."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Hepatocellular Carcinoma: 2023 AASLD Practice Guidance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G268",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "HCC Non-Invasive Diagnostic Imaging Hallmark (LI-RADS 5)",
+      "stem": "A 63-year-old man with hepatitis B cirrhosis has a 2.6 cm liver nodule detected on surveillance ultrasound. Multiphasic contrast MRI shows intense arterial-phase hyperenhancement followed by portal venous/delayed-phase washout and an enhancing capsule. What is the next step?",
+      "options": [
+        {
+          "text": "Mandatory percutaneous core biopsy before staging",
+          "rationale": "Incorrect. Classic LI-RADS 5 imaging features in a cirrhotic liver have nearly 100% specificity for HCC and obviate the need for biopsy."
+        },
+        {
+          "text": "Diagnose HCC non-invasively and stage via BCLC criteria",
+          "rationale": "Correct. Arterial-phase hyperenhancement with venous/delayed washout in a ≥1 cm lesion in a cirrhotic liver (LI-RADS 5) confirms HCC without biopsy."
+        },
+        {
+          "text": "Repeat ultrasound in 6 months as a benign hemangioma",
+          "rationale": "Incorrect. Hemangiomas show peripheral nodular enhancement with progressive centripetal fill-in, NOT venous washout."
+        },
+        {
+          "text": "Treat empirically with IV metronidazole for amebic abscess",
+          "rationale": "Incorrect. Amebic abscesses are cystic/necrotic with rim enhancement and fever, not solid arterial-enhancing washout tumors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Hepatocellular Carcinoma: 2023 AASLD Practice Guidance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G269",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MASLD (NAFLD) Non-Invasive Fibrosis Risk Stratification",
+      "stem": "A 51-year-old obese man with type 2 diabetes has hepatic steatosis on ultrasound and ALT 62 U/L. Which simple blood-based score is recommended by AASLD as the initial primary-care screen for advanced liver fibrosis?",
+      "options": [
+        {
+          "text": "Maddrey Discriminant Function score",
+          "rationale": "Incorrect. Maddrey DF assesses acute severe alcoholic hepatitis mortality, not chronic MASLD fibrosis."
+        },
+        {
+          "text": "Child-Turcotte-Pugh classification score",
+          "rationale": "Incorrect. Child-Pugh grades already established cirrhosis severity rather than screening for early/advanced fibrosis."
+        },
+        {
+          "text": "FIB-4 index (age, AST, ALT, platelet count)",
+          "rationale": "Correct. AASLD recommends FIB-4 as the initial non-invasive screen in MASLD; FIB-4 <1.3 rules out advanced fibrosis, while ≥1.3 prompts vibration-controlled transient elastography (FibroScan)."
+        },
+        {
+          "text": "King's College Hospital criteria",
+          "rationale": "Incorrect. King's College criteria assess urgent liver transplant need in acute liver failure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "MASLD/MASH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G270",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Resmetirom First FDA-Approved Drug for Non-Cirrhotic MASH",
+      "stem": "A 55-year-old woman with type 2 diabetes and biopsy-proven non-cirrhotic MASH with F3 fibrosis is started on resmetirom alongside lifestyle weight loss. What is the molecular target of resmetirom?",
+      "options": [
+        {
+          "text": "Farnesoid X receptor (FXR) nuclear agonist",
+          "rationale": "Incorrect. Obeticholic acid is an FXR agonist used in PBC."
+        },
+        {
+          "text": "Apical sodium-dependent bile acid transporter",
+          "rationale": "Incorrect. ASBT inhibitors (odevixibat/maralixibat) treat cholestatic pruritus in Alagille/PFIC."
+        },
+        {
+          "text": "Pan-PPAR alpha/delta/gamma receptor agonist",
+          "rationale": "Incorrect. Lanifibranor is an investigational pan-PPAR agonist, not resmetirom."
+        },
+        {
+          "text": "Liver-directed thyroid hormone receptor-beta (THR-β) agonist",
+          "rationale": "Correct. Resmetirom is an oral liver-selective THR-β agonist approved for non-cirrhotic MASH with moderate-to-advanced fibrosis (F2–F3), reducing hepatic steatosis and fibrosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "MASLD/MASH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G271",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Carvedilol Preferred Beta-Blocker in Clinically Significant Portal Hypertension",
+      "stem": "A 57-year-old man with compensated cirrhosis and clinically significant portal hypertension (liver stiffness 26 kPa, platelets 110,000/µL) needs pharmacologic prophylaxis to prevent first decompensation and variceal bleeding. Per AASLD/Baveno VII guidance, which nonselective beta-blocker is preferred?",
+      "options": [
+        {
+          "text": "Carvedilol because added alpha-1 blockade further lowers HVPG",
+          "rationale": "Correct. Carvedilol combines nonselective beta-blockade with intrahepatic alpha-1 blockade, achieving greater HVPG reduction than propranolol/nadolol and reducing first decompensation (PREDESCI)."
+        },
+        {
+          "text": "Metoprolol succinate because it is cardioselective",
+          "rationale": "Incorrect. Beta-1 selective blockers lack splanchnic beta-2 vasoconstriction and are ineffective for portal hypertension."
+        },
+        {
+          "text": "Amlodipine because calcium channel blockers dilate portal veins",
+          "rationale": "Incorrect. Calcium channel blockers do not lower HVPG and worsen systemic hypotension in cirrhosis."
+        },
+        {
+          "text": "Isosorbide mononitrate monotherapy without beta-blockers",
+          "rationale": "Incorrect. Nitrate monotherapy increases mortality in cirrhosis and is not recommended."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Portal Hypertension Bleeding in Cirrhosis",
+          "url": "https://www.aasld.org/practice-guidelines/portal-hypertension-bleeding-cirrhosis",
+          "locator": "Primary Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G272",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Wilson Disease Fulminant Hepatic Failure Lab Clues",
+      "stem": "A 17-year-old girl presents with acute liver failure, Coombs-negative hemolytic anemia, total bilirubin 22 mg/dL, AST 180 U/L, ALT 70 U/L, and strikingly low serum alkaline phosphatase of 18 U/L. What is the single definitive life-saving treatment?",
+      "options": [
+        {
+          "text": "Oral zinc acetate monotherapy for 6 months",
+          "rationale": "Incorrect. Zinc acts slowly for maintenance/presymptomatic Wilson disease and cannot rescue fulminant hepatic failure."
+        },
+        {
+          "text": "Urgent orthotopic liver transplantation",
+          "rationale": "Correct. Acute liver failure from Wilson disease (hallmark: Coombs-negative hemolysis + ALP/bilirubin ratio <4 + AST/ALT >2.2) is almost uniformly fatal without urgent liver transplantation."
+        },
+        {
+          "text": "High-dose intravenous methylprednisolone pulse",
+          "rationale": "Incorrect. Corticosteroids do not treat copper-induced fulminant hepatic necrosis."
+        },
+        {
+          "text": "Intravenous N-acetylcysteine monotherapy",
+          "rationale": "Incorrect. NAC does not clear massive hepatic copper release or cure fulminant Wilson disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Inherited Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G273",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Alpha-1 Antitrypsin Deficiency Liver Biopsy Hallmark",
+      "stem": "A 46-year-old non-smoker with early-onset panacinar emphysema develops cirrhosis. Liver biopsy shows eosinophilic cytoplasmic globules in periportal hepatocytes that stain strongly positive with PAS and are diastase-resistant. What causes the liver injury in PiZZ alpha-1-antitrypsin deficiency?",
+      "options": [
+        {
+          "text": "Loss of hepatic protease inhibition causing hepatocyte lysis",
+          "rationale": "Incorrect. Protease-antiprotease imbalance explains the LUNG emphysema, not the liver cirrhosis."
+        },
+        {
+          "text": "Excessive copper accumulation inside hepatocyte lysosomes",
+          "rationale": "Incorrect. Copper accumulation causes Wilson disease."
+        },
+        {
+          "text": "Toxic polymerization and ER retention of misfolded Z-AAT protein",
+          "rationale": "Correct. Liver injury in PiZZ AAT deficiency is a toxic gain-of-function caused by retention of misfolded polymerized Z-AAT inside hepatocyte endoplasmic reticulum (PAS-positive, diastase-resistant globules)."
+        },
+        {
+          "text": "Autoimmune cytotoxic T-cell attack on bile ductules",
+          "rationale": "Incorrect. Bile ductule destruction defines primary biliary cholangitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Inherited Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G274",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dubin-Johnson vs Rotor Syndrome Differentiation",
+      "stem": "An asymptomatic 22-year-old man has isolated conjugated hyperbilirubinemia (total bilirubin 3.4 mg/dL, direct 2.6 mg/dL) with completely normal AST, ALT, and alkaline phosphatase. Liver biopsy reveals a grossly black liver with coarse dark melanin-like lysosomal pigment in centrilobular hepatocytes. Which transporter is mutated?",
+      "options": [
+        {
+          "text": "UGT1A1 glucuronosyltransferase enzyme",
+          "rationale": "Incorrect. UGT1A1 deficiency causes UNCONJUGATED hyperbilirubinemia (Gilbert and Crigler-Najjar syndromes)."
+        },
+        {
+          "text": "OATP1B1 and OATP1B3 hepatic uptake transporters",
+          "rationale": "Incorrect. OATP1B1/1B3 deficiency causes Rotor syndrome, which has NO black liver pigmentation."
+        },
+        {
+          "text": "ATP7B copper-transporting P-type ATPase",
+          "rationale": "Incorrect. ATP7B mutations cause Wilson disease."
+        },
+        {
+          "text": "MRP2 (ABCC2) canalicular organic anion exporter",
+          "rationale": "Correct. Dubin-Johnson syndrome is an autosomal recessive MRP2 (ABCC2) mutation causing benign conjugated hyperbilirubinemia and a classic grossly black pigmented liver."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Inherited Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G275",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gilbert Syndrome Clinical Presentation and Management",
+      "stem": "A 23-year-old medical student notices mild scleral icterus after 2 days of fasting and exam stress. Labs show total bilirubin 2.8 mg/dL (direct 0.3 mg/dL), completely normal AST, ALT, ALP, hemoglobin, reticulocyte count, and haptoglobin. What is the appropriate management?",
+      "options": [
+        {
+          "text": "Reassurance and patient education with no pharmacotherapy needed",
+          "rationale": "Correct. Gilbert syndrome (mildly reduced UGT1A1 promoter activity) is a benign condition causing intermittent unconjugated hyperbilirubinemia during fasting/stress/illness; reassurance alone is needed."
+        },
+        {
+          "text": "Urgent liver biopsy to exclude chronic active hepatitis",
+          "rationale": "Incorrect. Invasive biopsy is completely unnecessary with normal transaminases and no hemolysis."
+        },
+        {
+          "text": "Lifelong oral phenobarbital 60 mg nightly",
+          "rationale": "Incorrect. Phenobarbital is used in Crigler-Najjar type II, not benign Gilbert syndrome."
+        },
+        {
+          "text": "Oral ursodeoxycholic acid 15 mg/kg/day",
+          "rationale": "Incorrect. UDCA has no role in Gilbert syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Inherited Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G276",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatitis D Superinfection vs Coinfection Prognosis",
+      "stem": "A 38-year-old man known to be an inactive HBsAg carrier for 8 years develops an acute severe hepatitis flare after injection drug use, testing positive for anti-HDV IgM and HDV RNA. How does HDV superinfection compare with HBV/HDV coinfection?",
+      "options": [
+        {
+          "text": "Superinfection almost always resolves spontaneously within 4 weeks",
+          "rationale": "Incorrect. Coinfection usually resolves (~95%), whereas superinfection onto chronic HBsAg carriers progresses to chronicity in >80–90%."
+        },
+        {
+          "text": "Superinfection carries high risk of chronic hepatitis D and rapid cirrhosis",
+          "rationale": "Correct. Because HBsAg is already established, HDV superinfection becomes chronic in >80% of cases and accelerates progression to cirrhosis and HCC."
+        },
+        {
+          "text": "HDV can replicate independently once HBV clears",
+          "rationale": "Incorrect. HDV is a defective RNA satellite virus that strictly requires HBsAg envelope protein for assembly and infectivity."
+        },
+        {
+          "text": "Entecavir monotherapy eradicates HDV RNA in 90% of cases",
+          "rationale": "Incorrect. Nucleos(t)ide analogs do not clear HBsAg or inhibit HDV replication; pegylated interferon or bulevirtide is used."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Viral Hepatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G277",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatitis C Extrahepatic Manifestation: Mixed Cryoglobulinemia",
+      "stem": "A 56-year-old man with chronic hepatitis C presents with palpable purpura on his shins, arthralgias, peripheral neuropathy, low serum C4, positive rheumatoid factor, and membranoproliferative glomerulonephritis. What is the definitive underlying treatment?",
+      "options": [
+        {
+          "text": "Lifelong oral prednisone 40 mg daily monotherapy",
+          "rationale": "Incorrect. Steroids alone do not eliminate the viral antigenic trigger and increase HCV replication."
+        },
+        {
+          "text": "Splenectomy to remove cryoglobulin-producing cells",
+          "rationale": "Incorrect. Splenectomy has no role in HCV-associated mixed cryoglobulinemic vasculitis."
+        },
+        {
+          "text": "Pan-genotypic direct-acting antiviral therapy",
+          "rationale": "Correct. Eradicating HCV with DAAs (e.g., sofosbuvir/velpatasvir or glecaprevir/pibrentasvir) resolves type II mixed cryoglobulinemic vasculitis; rituximab/plasmapheresis is added for severe organ-threatening disease."
+        },
+        {
+          "text": "Oral colchicine 0.6 mg twice daily alone",
+          "rationale": "Incorrect. Colchicine does not address cryoglobulinemic MPGN or underlying HCV viremia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Viral Hepatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G278",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cirrhosis Ascites Diuretic Regimen and Ratio",
+      "stem": "A 58-year-old man with cirrhosis and moderate ascites is started on oral diuretics alongside a 2 g/day sodium restriction. What is the standard initial oral diuretic combination and ratio to maintain normokalemia?",
+      "options": [
+        {
+          "text": "Furosemide 80 mg alone without potassium-sparing agents",
+          "rationale": "Incorrect. Loop diuretic monotherapy is less effective than aldosterone antagonism in cirrhosis and causes severe hypokalemia that precipitates hepatic encephalopathy."
+        },
+        {
+          "text": "Hydrochlorothiazide 50 mg plus triamterene 100 mg",
+          "rationale": "Incorrect. Thiazides cause rapid hyponatremia in cirrhosis and are avoided."
+        },
+        {
+          "text": "Acetazolamide 500 mg plus mannitol infusion",
+          "rationale": "Incorrect. Acetazolamide causes metabolic acidosis and worsens hepatic encephalopathy."
+        },
+        {
+          "text": "Spironolactone 100 mg plus furosemide 40 mg",
+          "rationale": "Correct. Starting spironolactone 100 mg and furosemide 40 mg daily (maintaining a 100:40 ratio up to max 400:160 mg) targets secondary hyperaldosteronism while preserving normokalemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Complications of Liver Disease and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G279",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Large-Volume Paracentesis Albumin Replacement Rule",
+      "stem": "A 61-year-old woman with tense cirrhotic ascites undergoes therapeutic paracentesis removing 7.5 liters of ascitic fluid. What IV albumin replacement dose is recommended by AASLD to prevent paracentesis-induced circulatory dysfunction (PICD)?",
+      "options": [
+        {
+          "text": "6 to 8 grams of IV albumin per liter of ascites removed",
+          "rationale": "Correct. Whenever >5 L of ascites is removed, AASLD recommends 6–8 g of 20–25% IV albumin per total liter removed to prevent PICD, hyponatremia, and AKI."
+        },
+        {
+          "text": "1 gram of IV albumin per liter removed only if >10 L",
+          "rationale": "Incorrect. The threshold is >5 L and the dose is 6–8 g/L."
+        },
+        {
+          "text": "Replace 1:1 with 0.9% normal saline without albumin",
+          "rationale": "Incorrect. Crystalloids are inferior to albumin for preventing PICD and worsen ascitic reaccumulation."
+        },
+        {
+          "text": "Transfuse 4 units of fresh frozen plasma immediately",
+          "rationale": "Incorrect. FFP is not used for volume expansion after paracentesis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Complications of Liver Disease and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G280",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "SBP Secondary Prophylaxis Antibiotic Choice",
+      "stem": "A 55-year-old man with cirrhosis recovers from his first episode of spontaneous bacterial peritonitis (SBP). To prevent the ~70% 1-year recurrence rate, what lifelong outpatient prophylaxis is indicated until liver transplantation?",
+      "options": [
+        {
+          "text": "Oral metronidazole 500 mg three times daily",
+          "rationale": "Incorrect. Metronidazole lacks aerobic Gram-negative enteric coverage (E. coli, Klebsiella) that causes SBP."
+        },
+        {
+          "text": "Daily oral ciprofloxacin or trimethoprim-sulfamethoxazole",
+          "rationale": "Correct. Secondary SBP prophylaxis with daily norfloxacin 400 mg, ciprofloxacin 500 mg, or TMP-SMX DS dramatically lowers SBP recurrence and mortality."
+        },
+        {
+          "text": "Weekly intravenous ceftriaxone 1 g injections",
+          "rationale": "Incorrect. Weekly IV ceftriaxone is not an evidence-based outpatient prophylaxis regimen."
+        },
+        {
+          "text": "Oral vancomycin 125 mg once daily",
+          "rationale": "Incorrect. Vancomycin covers Gram-positive bacteria only and does not prevent enteric Gram-negative translocation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Complications of Liver Disease and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G281",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatic Hydrothorax Contraindicated Intervention",
+      "stem": "A 62-year-old man with cirrhosis develops a large recurrent right-sided transudative pleural effusion (SAAG 1.5 g/dL, total protein 1.4 g/dL) due to diaphragmatic micro-defects. Which intervention should be strictly AVOIDED in hepatic hydrothorax?",
+      "options": [
+        {
+          "text": "Sodium restriction and spironolactone/furosemide diuresis",
+          "rationale": "Incorrect. Sodium restriction and diuretics are first-line medical therapy for hepatic hydrothorax."
+        },
+        {
+          "text": "Therapeutic thoracentesis for acute dyspnea relief",
+          "rationale": "Incorrect. Intermittent therapeutic thoracentesis is safe and appropriate for symptomatic relief."
+        },
+        {
+          "text": "Indwelling chest tube thoracostomy drainage",
+          "rationale": "Correct. Chest tube placement in hepatic hydrothorax causes massive refractory fluid/protein/electrolyte depletion, hepatorenal syndrome, and empyema with very high mortality; TIPS or transplant is preferred."
+        },
+        {
+          "text": "Evaluation for TIPS or liver transplantation",
+          "rationale": "Incorrect. TIPS and liver transplantation are definitive treatments for refractory hepatic hydrothorax."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Complications of Liver Disease and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G282",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Fatty Liver of Pregnancy (AFLP) vs HELLP Syndrome",
+      "stem": "A 29-year-old primigravida at 36 weeks gestation presents with nausea, jaundice, polyuria/polydipsia, blood glucose 46 mg/dL, INR 2.4, serum ammonia 130 µmol/L, bilirubin 9.5 mg/dL, and normal blood pressure. Which metabolic defect in the fetus is classically linked to maternal AFLP?",
+      "options": [
+        {
+          "text": "Fetal glucose-6-phosphate dehydrogenase deficiency",
+          "rationale": "Incorrect. G6PD deficiency causes neonatal hemolytic jaundice, not maternal AFLP."
+        },
+        {
+          "text": "Fetal galactose-1-phosphate uridyltransferase deficiency",
+          "rationale": "Incorrect. Galactosemia causes neonatal liver failure after milk feeding, not maternal AFLP."
+        },
+        {
+          "text": "Fetal alpha-1-antitrypsin PiZZ homozygosity",
+          "rationale": "Incorrect. AAT deficiency does not cause acute fatty liver of pregnancy."
+        },
+        {
+          "text": "Fetal long-chain 3-hydroxyacyl-CoA dehydrogenase (LCHAD) deficiency",
+          "rationale": "Correct. Fetal LCHAD deficiency causes accumulation of toxic long-chain fatty acid metabolites that cross into maternal circulation, producing microvesicular hepatic steatosis, hypoglycemia, and coagulopathy (AFLP); urgent delivery is curative."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Pregnancy-Related Liver Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G283",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intrahepatic Cholestasis of Pregnancy Diagnostic Marker and Drug",
+      "stem": "A 30-year-old woman at 31 weeks gestation develops intense nocturnal itching of her palms and soles without any primary skin rash. Which serum test confirms intrahepatic cholestasis of pregnancy (ICP) and predicts fetal stillbirth risk, and what is the first-line treatment?",
+      "options": [
+        {
+          "text": "Elevated total serum bile acids treated with ursodeoxycholic acid",
+          "rationale": "Correct. Total serum bile acids ≥10 µmol/L (highest stillbirth risk at ≥100 µmol/L) confirm ICP; UDCA relieves maternal pruritus and lowers bile acids, with planned early delivery around 36–39 weeks."
+        },
+        {
+          "text": "Elevated serum anti-mitochondrial antibody treated with cholestyramine",
+          "rationale": "Incorrect. AMA diagnoses primary biliary cholangitis, not ICP."
+        },
+        {
+          "text": "Elevated serum ceruloplasmin treated with oral prednisone",
+          "rationale": "Incorrect. Ceruloplasmin is physiologically elevated in normal pregnancy and does not diagnose ICP."
+        },
+        {
+          "text": "Elevated serum lipase treated with IV fluids",
+          "rationale": "Incorrect. Lipase diagnoses pancreatitis, not cholestasis of pregnancy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Pregnancy-Related Liver Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G284",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Drug-Induced Liver Injury Hy's Law Prognostic Rule",
+      "stem": "A 48-year-old man started on isoniazid for latent TB develops ALT 480 U/L (>10× ULN), total bilirubin 4.2 mg/dL (>2× ULN), and normal alkaline phosphatase without biliary obstruction or viral hepatitis. According to Hy's Law, what does this combination signify?",
+      "options": [
+        {
+          "text": "Benign transient enzyme adaptation allowing drug continuation",
+          "rationale": "Incorrect. Mild isolated ALT elevation (<3× ULN) may adapt, but hepatocellular injury WITH jaundice (Hy's Law) is a severe emergency requiring immediate drug cessation."
+        },
+        {
+          "text": "Severe hepatocellular DILI carrying ≥10% risk of acute liver failure or death",
+          "rationale": "Correct. Hy's Law (ALT/AST >3× ULN + total bilirubin >2× ULN without cholestasis or alternative cause) predicts ≥10% mortality/liver transplant risk and mandates immediate discontinuation of the offending drug."
+        },
+        {
+          "text": "Pure cholestatic DILI with zero mortality risk",
+          "rationale": "Incorrect. Hy's Law specifically describes hepatocellular (not pure cholestatic) injury with jaundice."
+        },
+        {
+          "text": "Chronic autoimmune hepatitis requiring azathioprine",
+          "rationale": "Incorrect. Acute hepatocellular jaundice after starting isoniazid is classic DILI."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Drug-Induced Liver Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G285",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MELD 3.0 Score Components for Liver Transplant Allocation",
+      "stem": "A 57-year-old woman with decompensated cirrhosis is being listed for liver transplantation. Beyond bilirubin, INR, creatinine, and serum sodium, which two additional variables were incorporated into the updated MELD 3.0 score to reduce waitlist sex disparity?",
+      "options": [
+        {
+          "text": "Ascites grade and hepatic encephalopathy grade",
+          "rationale": "Incorrect. Ascites and encephalopathy are subjective variables in the Child-Pugh score, excluded from MELD."
+        },
+        {
+          "text": "Serum AST and platelet count",
+          "rationale": "Incorrect. AST and platelets are used in APRI and FIB-4, not MELD 3.0."
+        },
+        {
+          "text": "Female sex and serum albumin",
+          "rationale": "Correct. MELD 3.0 adds female sex (+1.33 points) and serum albumin to bilirubin, INR, creatinine (capped at 3.0), and sodium to improve mortality prediction and address female waitlist disadvantage."
+        },
+        {
+          "text": "Serum alpha-fetoprotein and liver stiffness",
+          "rationale": "Incorrect. AFP and elastography are not components of MELD 3.0."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Liver Transplantation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G286",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatic Adenoma vs Focal Nodular Hyperplasia Management",
+      "stem": "A 32-year-old woman taking combined oral contraceptives for 10 years has an incidental 5.6 cm hypervascular right hepatic lobe mass on MRI with intralesional fat, absence of a central scar, and lack of hepatobiliary-phase gadoxetate uptake. What is the diagnosis and key management?",
+      "options": [
+        {
+          "text": "Focal nodular hyperplasia requiring no follow-up or OCP cessation",
+          "rationale": "Incorrect. FNH shows a classic central stellate scar and retains hepatobiliary contrast; it is not driven by OCPs."
+        },
+        {
+          "text": "Cavernous hemangioma requiring immediate embolization",
+          "rationale": "Incorrect. Hemangiomas show peripheral nodular discontinuous enhancement and rarely require intervention."
+        },
+        {
+          "text": "Hydatid cyst requiring albendazole and PAIR drainage",
+          "rationale": "Incorrect. Hydatid cysts are fluid-filled cystic lesions with daughter cysts, not solid hypervascular fat-containing masses."
+        },
+        {
+          "text": "Hepatocellular adenoma requiring OCP cessation and surgical resection (>5 cm)",
+          "rationale": "Correct. Hepatic adenomas are estrogen/anabolic-steroid driven; lesions ≥5 cm (or in men) carry high risks of spontaneous hemorrhage and malignant transformation, warranting OCP cessation and resection."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Neoplasms of the Liver",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G287",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Liver Failure Definition and Hallmark",
+      "stem": "A 34-year-old woman with no prior liver disease develops jaundice, INR 2.4, and confusion with asterixis 10 days after ingesting wild Amanita phalloides mushrooms. Which two clinical features are strictly required to define acute liver failure (ALF)?",
+      "options": [
+        {
+          "text": "Coagulopathy (INR ≥1.5) and hepatic encephalopathy without preexisting cirrhosis",
+          "rationale": "Correct. ALF requires acute liver injury (<26 weeks) with BOTH coagulopathy (INR ≥1.5) AND any degree of hepatic encephalopathy in a patient without preexisting cirrhosis."
+        },
+        {
+          "text": "Serum ALT >1,000 U/L and total bilirubin >10 mg/dL alone",
+          "rationale": "Incorrect. Severe transaminitis and jaundice without encephalopathy and coagulopathy represent acute liver injury, not ALF."
+        },
+        {
+          "text": "Ascites and esophageal varices on endoscopy",
+          "rationale": "Incorrect. Varices and chronic ascites signify chronic portal hypertension/cirrhosis rather than ALF."
+        },
+        {
+          "text": "Elevated serum ammonia with normal INR and normal mental status",
+          "rationale": "Incorrect. Both coagulopathy and clinical encephalopathy are mandatory to define ALF."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Acute Liver Failure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G288",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cirrhosis Coagulopathy: Why Prophylactic FFP Before Paracentesis Is Avoided",
+      "stem": "A 59-year-old man with cirrhosis and tense ascites needs a diagnostic and therapeutic paracentesis. His INR is 2.3 and platelet count is 58,000/µL. Per AASLD guidance, what blood product should be transfused before paracentesis?",
+      "options": [
+        {
+          "text": "Four units of fresh frozen plasma to normalize INR below 1.5",
+          "rationale": "Incorrect. Cirrhosis has rebalanced hemostasis (low procoagulants AND low protein C/S); INR does not predict procedural bleeding, and FFP raises portal pressure without reducing bleeding."
+        },
+        {
+          "text": "No routine FFP or platelet transfusion is required for paracentesis",
+          "rationale": "Correct. AASLD guidelines explicitly recommend against routine prophylactic FFP or platelets prior to low-risk procedures like paracentesis or diagnostic endoscopy in cirrhosis."
+        },
+        {
+          "text": "Two apheresis units of platelets to exceed 100,000/µL",
+          "rationale": "Incorrect. Routine platelet transfusion is unnecessary for paracentesis at platelet counts >20,000–50,000/µL."
+        },
+        {
+          "text": "Intravenous vitamin K 10 mg daily for 5 days before paracentesis",
+          "rationale": "Incorrect. Vitamin K does not correct impaired hepatic synthetic function in cirrhosis and delays urgent paracentesis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Vascular Liver Disorders, Portal Vein Thrombosis and Procedural Bleeding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G289",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ischemic Hepatitis ('Shock Liver') Lab Signature",
+      "stem": "A 71-year-old man with cardiogenic shock (EF 20%) and 4 hours of hypotension develops AST 4,200 U/L, ALT 3,100 U/L, and LDH 5,800 U/L within 24 hours, followed by rapid decline over 5 days once perfusion is restored. Which ratio strongly distinguishes ischemic hepatitis from acute viral hepatitis?",
+      "options": [
+        {
+          "text": "Alkaline phosphatase exceeding 1,000 U/L with normal LDH",
+          "rationale": "Incorrect. Markedly elevated ALP indicates biliary obstruction or cholestasis, not ischemic hepatitis."
+        },
+        {
+          "text": "Elevated IgM anti-HAV with ALT/LDH ratio >5",
+          "rationale": "Incorrect. Viral hepatitis typically has an ALT/LDH ratio >1.5, whereas ischemic hepatitis causes massive early LDH elevation."
+        },
+        {
+          "text": "Massive early LDH elevation yielding an ALT/LDH ratio <1.5",
+          "rationale": "Correct. Centrilobular zone 3 hypoxic necrosis in ischemic hepatitis releases massive LDH early (ALT/LDH ratio <1.5) with rapid normalization after hemodynamic recovery."
+        },
+        {
+          "text": "Isolated indirect bilirubin elevation with normal AST/ALT",
+          "rationale": "Incorrect. Isolated unconjugated hyperbilirubinemia indicates hemolysis or Gilbert syndrome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Vascular Liver Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G290",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Sclerosing Cholangitis Dominant Stricture Workup",
+      "stem": "A 40-year-old man with primary sclerosing cholangitis develops worsening jaundice, weight loss, and a new focal high-grade stricture of the common hepatic duct on MRCP. Which malignancy must be urgently excluded via ERCP brush cytology and FISH?",
+      "options": [
+        {
+          "text": "Hepatocellular carcinoma of the caudate lobe",
+          "rationale": "Incorrect. HCC arises in liver parenchyma rather than as a dominant extrahepatic biliary stricture."
+        },
+        {
+          "text": "Ampullary neuroendocrine carcinoid tumor",
+          "rationale": "Incorrect. Carcinoid tumors are not specifically associated with PSC."
+        },
+        {
+          "text": "Gastric adenocarcinoma invading the porta hepatis",
+          "rationale": "Incorrect. PSC specifically predisposes to cholangiocarcinoma, gallbladder carcinoma, and (with UC) colorectal cancer."
+        },
+        {
+          "text": "Cholangiocarcinoma complicating primary sclerosing cholangitis",
+          "rationale": "Correct. PSC carries a 10–15% lifetime risk of cholangiocarcinoma; any new dominant biliary stricture or clinical deterioration mandates ERCP brush cytology, FISH, and CA 19-9."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Cholestatic Liver Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G291",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatitis B Vertical Transmission Prevention in High Viral Load",
+      "stem": "A 28-year-old pregnant woman at 28 weeks gestation is HBsAg-positive with HBV DNA of 4.5 × 10⁶ IU/mL. In addition to newborn HBIG and HBV vaccine within 12 hours of birth, what maternal intervention further prevents vertical transmission?",
+      "options": [
+        {
+          "text": "Oral tenofovir disoproxil fumarate (TDF) from 28–32 weeks until delivery",
+          "rationale": "Correct. AASLD recommends maternal TDF starting at 28–32 weeks gestation when maternal HBV DNA exceeds 200,000 IU/mL, alongside infant HBIG + HBV vaccine at birth."
+        },
+        {
+          "text": "Elective cesarean delivery at 37 weeks without maternal antivirals",
+          "rationale": "Incorrect. Cesarean section solely to prevent HBV transmission is not recommended; TDF + newborn HBIG/vaccine is >99% effective."
+        },
+        {
+          "text": "Subcutaneous pegylated interferon-alpha during the third trimester",
+          "rationale": "Incorrect. Interferon is contraindicated in pregnancy."
+        },
+        {
+          "text": "Strict prohibition of breastfeeding after infant immunoprophylaxis",
+          "rationale": "Incorrect. Breastfeeding is safe and encouraged once the infant receives birth HBIG and first HBV vaccine dose."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Viral Hepatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G292",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Isolated Gastric Fundal Varices (IGV1) First-Line Endoscopic Therapy",
+      "stem": "A 55-year-old man with chronic pancreatitis and splenic vein thrombosis presents with hematemesis. Endoscopy reveals large isolated gastric fundal varices (IGV1) with active bleeding and no esophageal varices. What is the preferred endoscopic hemostatic intervention?",
+      "options": [
+        {
+          "text": "Standard rubber band ligation of the fundal varix",
+          "rationale": "Incorrect. Band ligation of large fundal varices carries high rates of catastrophic post-banding ulcer rebleeding."
+        },
+        {
+          "text": "Endoscopic cyanoacrylate glue injection",
+          "rationale": "Correct. Cyanoacrylate tissue adhesive injection (or EUS-guided coil + glue, or BRTO/splenectomy for sinistral splenic vein thrombosis) is superior to band ligation for bleeding fundal varices."
+        },
+        {
+          "text": "Argon plasma coagulation of the gastric fundus",
+          "rationale": "Incorrect. Argon plasma coagulation treats superficial GAVE, not high-pressure fundal varices."
+        },
+        {
+          "text": "High-dose oral sucralfate suspension alone",
+          "rationale": "Incorrect. Sucralfate does not stop active variceal hemorrhage."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Portal Hypertension Bleeding in Cirrhosis",
+          "url": "https://www.aasld.org/practice-guidelines/portal-hypertension-bleeding-cirrhosis",
+          "locator": "Gastric Varices",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G293",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "TIPS Contraindications in Decompensated Cirrhosis",
+      "stem": "A 64-year-old man with cirrhosis and refractory ascites is evaluated for a transjugular intrahepatic portosystemic shunt (TIPS). Which finding is an absolute contraindication to TIPS placement?",
+      "options": [
+        {
+          "text": "History of prior esophageal variceal band ligation",
+          "rationale": "Incorrect. Prior variceal bleeding is actually a strong indication for TIPS."
+        },
+        {
+          "text": "Moderate thrombocytopenia with platelets 65,000/µL",
+          "rationale": "Incorrect. Moderate thrombocytopenia from hypersplenism is expected in cirrhosis and is not a contraindication."
+        },
+        {
+          "text": "Severe heart failure or pulmonary hypertension",
+          "rationale": "Correct. TIPS abruptly increases venous return to the right heart; severe heart failure, severe tricuspid regurgitation, and severe pulmonary hypertension (>45 mmHg) are absolute contraindications."
+        },
+        {
+          "text": "Mildly prolonged prothrombin time with INR of 1.6",
+          "rationale": "Incorrect. Mild INR elevation is routine in cirrhosis and not an absolute contraindication."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Portal Hypertension Bleeding in Cirrhosis",
+          "url": "https://www.aasld.org/practice-guidelines/portal-hypertension-bleeding-cirrhosis",
+          "locator": "TIPS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G294",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pyogenic vs Amebic Liver Abscess Differentiation",
+      "stem": "A 36-year-old man returning from rural travel presents with 10 days of fever, right upper quadrant pain, and a solitary 7 cm right hepatic lobe cyst on ultrasound. Entamoeba histolytica IgG serology is strongly positive. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Immediate surgical open hepatic lobectomy",
+          "rationale": "Incorrect. Uncomplicated amebic liver abscesses respond rapidly to medical therapy without surgery."
+        },
+        {
+          "text": "Oral albendazole for 28 days alone",
+          "rationale": "Incorrect. Albendazole treats echinococcal hydatid cysts, not Entamoeba histolytica."
+        },
+        {
+          "text": "Intravenous vancomycin plus gentamicin",
+          "rationale": "Incorrect. Neither vancomycin nor gentamicin has anti-amebic activity."
+        },
+        {
+          "text": "Metronidazole (or tinidazole) followed by a luminal agent",
+          "rationale": "Correct. Uncomplicated amebic liver abscess is cured medically with metronidazole/tinidazole (tissue amebicide) followed by a luminal agent (paromomycin/diloxanide) to eradicate intestinal cysts."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Liver Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G295",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cirrhosis Vaccination Recommendations",
+      "stem": "A 53-year-old man newly diagnosed with alcoholic cirrhosis has negative anti-HAV IgG and negative HBsAg/anti-HBs/anti-HBc. Which vaccines are specifically prioritized to prevent acute-on-chronic liver failure?",
+      "options": [
+        {
+          "text": "Hepatitis A, hepatitis B, pneumococcal, and annual influenza vaccines",
+          "rationale": "Correct. Superinfection with HAV or HBV in cirrhotic patients carries high risk of acute-on-chronic liver failure; HAV, HBV, pneumococcal, and annual influenza vaccines are strongly recommended."
+        },
+        {
+          "text": "Live-attenuated yellow fever vaccine for all cirrhotics",
+          "rationale": "Incorrect. Yellow fever vaccine is only for travel to endemic regions and requires caution if immunosuppressed."
+        },
+        {
+          "text": "No vaccines because cirrhosis prevents all antibody responses",
+          "rationale": "Incorrect. Although seroconversion is lower in advanced cirrhosis, early vaccination produces protective immunity and reduces mortality."
+        },
+        {
+          "text": "BCG and oral polio vaccine boosters",
+          "rationale": "Incorrect. Neither BCG nor oral polio vaccine is indicated for adult cirrhosis care."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Complications of Liver Disease and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G296",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Porphyria Cutanea Tarda Association with Hepatitis C and Iron",
+      "stem": "A 54-year-old man with chronic hepatitis C and heavy alcohol use develops painless fragile blisters, erosions, and milia on the dorsal aspects of his hands along with facial hypertrichosis. Urine shows coral-red fluorescence under Wood lamp. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Porphobilinogen deaminase (acute intermittent porphyria)",
+          "rationale": "Incorrect. PBG deaminase deficiency causes acute neurovisceral abdominal pain without cutaneous photosensitivity."
+        },
+        {
+          "text": "Uroporphyrinogen decarboxylase (porphyria cutanea tarda)",
+          "rationale": "Correct. PCT results from hepatic uroporphyrinogen decarboxylase (UROD) deficiency triggered by HCV, alcohol, iron overload, or estrogen; treated with phlebotomy, low-dose hydroxychloroquine, and HCV eradication."
+        },
+        {
+          "text": "Ferrochelatase (erythropoietic protoporphyria)",
+          "rationale": "Incorrect. Ferrochelatase deficiency causes painful non-blistering childhood photosensitivity."
+        },
+        {
+          "text": "ALA dehydratase (lead poisoning mimic)",
+          "rationale": "Incorrect. ALA dehydratase deficiency causes acute neurovisceral attacks without blistering hand lesions."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Inherited Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G297",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Unresectable Advanced HCC First-Line Systemic Therapy",
+      "stem": "A 66-year-old man with Child-Pugh A cirrhosis has unresectable multifocal hepatocellular carcinoma with main portal vein tumor thrombosis (BCLC stage C). Endoscopy shows no high-risk bleeding varices. What is the preferred first-line systemic regimen per AASLD?",
+      "options": [
+        {
+          "text": "Conventional cytotoxic doxorubicin chemotherapy",
+          "rationale": "Incorrect. Cytotoxic chemotherapy is ineffective and toxic in hepatocellular carcinoma."
+        },
+        {
+          "text": "Oral sorafenib monotherapy as superior to immunotherapy",
+          "rationale": "Incorrect. IMbrave150 and HIMALAYA proved immunotherapy combinations significantly improve overall survival over sorafenib."
+        },
+        {
+          "text": "Atezolizumab plus bevacizumab",
+          "rationale": "Correct. Atezolizumab + bevacizumab (anti-PD-L1 + anti-VEGF, after ruling out untreated high-risk varices) or durvalumab + tremelimumab (STRIDE) are AASLD preferred first-line systemic regimens for advanced HCC."
+        },
+        {
+          "text": "Oral tamoxifen hormonal therapy",
+          "rationale": "Incorrect. Hormonal therapy has no efficacy in HCC."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Hepatocellular Carcinoma: 2023 AASLD Practice Guidance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G298",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Zieve Syndrome in Alcoholic Liver Disease",
+      "stem": "A 45-year-old man with heavy alcohol use presents with acute jaundice, abdominal pain, severe hypertriglyceridemia (950 mg/dL), and transient Coombs-negative hemolytic anemia that resolves spontaneously with alcohol abstinence. What is this eponymous triad called?",
+      "options": [
+        {
+          "text": "Mirizzi syndrome of cystic duct stone impaction",
+          "rationale": "Incorrect. Mirizzi syndrome is extrinsic compression of the common hepatic duct by an impacted gallstone."
+        },
+        {
+          "text": "Caroli syndrome of intrahepatic biliary ectasia",
+          "rationale": "Incorrect. Caroli disease is congenital segmental dilation of intrahepatic bile ducts."
+        },
+        {
+          "text": "Crigler-Najjar syndrome of neonatal unconjugated jaundice",
+          "rationale": "Incorrect. Crigler-Najjar is a congenital absence of UGT1A1."
+        },
+        {
+          "text": "Zieve syndrome (jaundice, hyperlipidemia, hemolytic anemia)",
+          "rationale": "Correct. Zieve syndrome is the classic triad of jaundice, hyperlipidemia, and Coombs-negative hemolytic anemia in acute alcoholic liver disease; it resolves with abstinence and avoids unnecessary steroids."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Alcohol-Associated Liver Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G299",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sinusoidal Obstruction Syndrome (Veno-Occlusive Disease) Post-HSCT",
+      "stem": "A 35-year-old man 14 days after myeloablative allogeneic hematopoietic stem cell transplantation develops painful hepatomegaly, rapid weight gain (>5%), ascites, and total bilirubin 4.8 mg/dL. Which agent is FDA-approved for severe sinusoidal obstruction syndrome with organ dysfunction?",
+      "options": [
+        {
+          "text": "Intravenous defibrotide endothelial-protective therapy",
+          "rationale": "Correct. Hepatic sinusoidal obstruction syndrome (formerly VOD) follows conditioning chemotherapy/busulfan; IV defibrotide stabilizes sinusoidal endothelium and improves survival in severe SOS."
+        },
+        {
+          "text": "Intravenous alteplase systemic thrombolysis",
+          "rationale": "Incorrect. Systemic thrombolysis causes prohibitive fatal hemorrhage in severely thrombocytopenic HSCT recipients."
+        },
+        {
+          "text": "Oral tenofovir antiviral therapy",
+          "rationale": "Incorrect. Tenofovir treats HBV, not endothelial sinusoidal obstruction."
+        },
+        {
+          "text": "Oral D-penicillamine chelation",
+          "rationale": "Incorrect. D-penicillamine chelates copper in Wilson disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Vascular Liver Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G300",
+      "unitId": "W5G-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Non-Cirrhotic Portal Hypertension Classic Indian Etiology",
+      "stem": "A 29-year-old woman from rural India presents with massive splenomegaly, hypersplenism, and recurrent esophageal variceal bleeding, yet her serum albumin is 4.2 g/dL, INR is 1.0, bilirubin is 0.8 mg/dL, and liver biopsy shows obliterative portal venopathy without cirrhosis. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Decompensated alcoholic micronodular cirrhosis",
+          "rationale": "Incorrect. Cirrhosis shows regenerative nodules, fibrosis, and impaired synthetic function (low albumin, high INR)."
+        },
+        {
+          "text": "Idiopathic non-cirrhotic portal hypertension (NCPF)",
+          "rationale": "Correct. Non-cirrhotic portal fibrosis (NCPF / porto-sinusoidal vascular disease) presents with preserved liver synthetic function, massive splenomegaly, and well-tolerated variceal bleeding with obliterative portal venopathy."
+        },
+        {
+          "text": "Acute Budd-Chiari hepatic vein thrombosis",
+          "rationale": "Incorrect. Budd-Chiari causes painful hepatomegaly and rapid ascites rather than isolated splenomegaly and obliterated portal venules."
+        },
+        {
+          "text": "Primary biliary cholangitis stage IV",
+          "rationale": "Incorrect. Advanced PBC causes cholestatic jaundice, pruritus, and cirrhosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AASLD — Portal Hypertension Bleeding in Cirrhosis",
+          "url": "https://www.aasld.org/practice-guidelines/portal-hypertension-bleeding-cirrhosis",
+          "locator": "Non-Cirrhotic Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

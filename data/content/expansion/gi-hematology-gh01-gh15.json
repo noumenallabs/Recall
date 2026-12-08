@@ -1,0 +1,1446 @@
+{
+  "module": "gi-hematology",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "GH01-N",
+      "unitId": "GH01",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Microcytic Anemias: Iron Deficiency, ACD, Thalassemia & Sideroblastic",
+      "note": "Iron deficiency anemia (IDA): low ferritin (most specific), low serum iron, HIGH TIBC, low transferrin saturation, high RDW, Mentzer index (MCV/RBC) >13. Anemia of chronic disease (ACD): IL-6 upregulates hepatic hepcidin -> degrades ferroportin -> traps iron in macrophages -> HIGH/normal ferritin, low iron, LOW TIBC. Beta-thalassemia trait: normal/high RBC count, normal RDW, Mentzer index <13, target cells, elevated HbA2 (>3.5%). Sideroblastic anemia (X-linked ALAS2, lead, isoniazid, alcohol): impaired heme synthesis -> ringed sideroblasts on Prussian blue stain, high iron, high ferritin, basophilic stippling in lead poisoning.",
+      "reviewTrap": "Trap: Ferritin is an acute-phase reactant; in inflammation, TIBC (high in IDA vs low in ACD) and soluble transferrin receptor help separate IDA from ACD.",
+      "anchors": [
+        {
+          "label": "StatPearls · Iron Deficiency Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448065/",
+          "locator": "Iron panel and Mentzer index",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Mentzer index and HbA2",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH02-N",
+      "unitId": "GH02",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Megaloblastic Anemias: Vitamin B12 vs Folate Deficiency",
+      "note": "Both B12 and folate deficiency impair DNA synthesis causing macro-ovalocytes (MCV >100 fL), hypersegmented neutrophils (>=5% with >=5 lobes or any >=6 lobes), and intramedullary hemolysis (high LDH, high indirect bilirubin). B12 is a cofactor for BOTH methionine synthase (homocysteine -> methionine) and methylmalonyl-CoA mutase -> B12 deficiency elevates BOTH homocysteine and methylmalonic acid (MMA) and causes subacute combined degeneration. Folate deficiency elevates homocysteine ONLY (normal MMA) and causes NO neurologic deficits. Never treat B12 deficiency with folate alone — folate corrects the anemia while neurologic degeneration progresses.",
+      "reviewTrap": "Trap: Elevated methylmalonic acid (MMA) specifically identifies vitamin B12 deficiency; folate deficiency raises homocysteine alone.",
+      "anchors": [
+        {
+          "label": "StatPearls · Megaloblastic Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537254/",
+          "locator": "B12 vs folate metabolites",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH03-N",
+      "unitId": "GH03",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Hemolytic Anemias: G6PD, Hereditary Spherocytosis, Sickle Cell & PNH",
+      "note": "Intravascular hemolysis shows low haptoglobin, hemoglobinemia/hemoglobinuria, and hemosiderinuria; extravascular hemolysis causes splenomegaly and pigment gallstones. G6PD deficiency (X-linked): oxidative stress (fava beans, primaquine, dapsone, sulfonamides, rasburicase) -> Heinz bodies and bite cells (test G6PD activity weeks AFTER acute crisis). Hereditary spherocytosis (ankyrin/spectrin/band 3): elevated MCHC, osmotic fragility, EMA binding test; splenectomy is curative. Sickle cell (HbS Glu6Val): autosplenectomy (Howell-Jolly bodies), encapsulated sepsis, acute chest syndrome, hydroxyurea (raises HbF). PNH (acquired PIGA mutation -> missing GPI anchor -> absent CD55/CD59): complement-mediated nocturnal hemolysis, hepatic vein thrombosis (Budd-Chiari), flow cytometry diagnosis, eculizumab/ravulizumab (anti-C5).",
+      "reviewTrap": "Trap: G6PD enzyme assays can be falsely normal during an acute hemolytic crisis because the oldest G6PD-deficient RBCs have already lysed; retest 2-3 months later.",
+      "anchors": [
+        {
+          "label": "StatPearls · G6PD Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470315/",
+          "locator": "Heinz bodies, bite cells, timing",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Paroxysmal Nocturnal Hemoglobinuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562292/",
+          "locator": "CD55/CD59 and eculizumab",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH04-N",
+      "unitId": "GH04",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Hemophilia, von Willebrand Disease & Mixing Studies",
+      "note": "Primary hemostasis (platelets/vWF) causes mucocutaneous bleeding (epistaxis, menorrhagia, petechiae); secondary hemostasis (coagulation factors) causes deep hemarthroses and muscle hematomas. vWD (most common inherited bleeding disorder, AD): prolonged bleeding time/PFA-100, normal/prolonged aPTT (vWF stabilizes Factor VIII), abnormal ristocetin cofactor assay; treat mild Type 1 with desmopressin (DDAVP). Hemophilia A (Factor VIII) and B (Factor IX) are X-linked recessive with isolated prolonged aPTT that CORRECTS on a 1:1 mixing study. Failure of prolonged aPTT to correct on mixing indicates an inhibitor (anti-Factor VIII antibody or lupus anticoagulant — note lupus anticoagulant causes thrombosis, not bleeding).",
+      "reviewTrap": "Trap: Lupus anticoagulant prolongs aPTT in vitro (does not correct on mixing) yet causes THROMBOSIS in vivo, not bleeding.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hemophilia A",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470265/",
+          "locator": "Mixing study and Factor VIII",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · von Willebrand Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459222/",
+          "locator": "Ristocetin assay and DDAVP",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH05-N",
+      "unitId": "GH05",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Thrombocytopenias & TMAs: ITP, TTP, HUS & DIC",
+      "note": "ITP (anti-GPIIb/IIIa IgG): isolated thrombocytopenia with normal PT/aPTT and normal smear (megakaryocytes increased in marrow); treat bleeding/platelets <30k with steroids or IVIG. TTP (ADAMTS13 deficiency -> ultra-large vWF multimers): MAHA (schistocytes), thrombocytopenia, neurologic signs, fever, mild AKI, NORMAL PT/aPTT; emergency treatment is therapeutic plasma exchange (+ steroids + caplacizumab) — AVOID platelet transfusion! HUS (Shiga toxin E. coli O157:H7): bloody diarrhea -> MAHA, thrombocytopenia, severe AKI, normal PT/aPTT; supportive care (avoid antibiotics). DIC: MAHA + thrombocytopenia + PROLONGED PT/aPTT + LOW fibrinogen + HIGH D-dimer.",
+      "reviewTrap": "Trap: PT, aPTT, and fibrinogen are NORMAL in TTP and HUS, whereas DIC shows prolonged PT/aPTT, low fibrinogen, and high D-dimer.",
+      "anchors": [
+        {
+          "label": "StatPearls · Thrombotic Thrombocytopenic Purpura",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430721/",
+          "locator": "ADAMTS13 and plasma exchange",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Disseminated Intravascular Coagulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441834/",
+          "locator": "Coagulation profile vs TMA",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH06-N",
+      "unitId": "GH06",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Acute Leukemias: AML, APL & ALL (WHO-HAEM5)",
+      "note": "Acute myeloid leukemia (AML) features myeloblasts (MPO+, Auer rods); under WHO-HAEM5, AML with defining genetic abnormalities (e.g., PML::RARA, RUNX1::RUNX1T1, CBFB::MYH11, NPM1) no longer requires a strict >=20% blast threshold. Acute promyelocytic leukemia (APL, t(15;17) PML::RARA) presents with faggot cells (bundles of Auer rods) and life-threatening DIC; start oral ATRA (all-trans retinoic acid) IMMEDIATELY upon suspicion (+ arsenic trioxide), watching for differentiation syndrome (treat with dexamethasone). Acute lymphoblastic leukemia (ALL, pediatric peak) shows TdT+ lymphoblasts (B-ALL CD19/CD10+; T-ALL CD3/CD7+ with mediastinal mass); t(12;21) carries good prognosis while t(9;22) Ph+ carries worse prognosis.",
+      "reviewTrap": "Trap: Do not wait for cytogenetic confirmation to start ATRA in suspected APL — immediate ATRA reverses fatal DIC.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Auer rods, APL, and ATRA",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "PMC · WHO-HAEM5 Myeloid Classification",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287910/",
+          "locator": "Defining genetic abnormalities",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH07-N",
+      "unitId": "GH07",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Chronic Leukemias & Lymphomas: CML, CLL, HL & NHL",
+      "note": "CML (t(9;22) BCR::ABL1 tyrosine kinase): massive splenomegaly, leukocytosis with full myeloid left shift (myelocytes/basophils), LOW LAP score (distinguishing from leukemoid reaction where LAP is high); treat with imatinib/dasatinib. CLL: older adults, smudge cells, CD5+/CD19+/CD20+/CD23+ B-cells; Richter transformation to DLBCL. Hodgkin lymphoma: bimodal age, contiguous nodal spread, Reed-Sternberg cells (CD15+, CD30+, owl-eye); nodular sclerosis is most common. NHL translocations: Burkitt t(8;14) c-MYC (starry-sky, EBV), Follicular t(14;18) BCL2 (waxing/waning), Mantle cell t(11;14) Cyclin D1 (CD5+, CD23-).",
+      "reviewTrap": "Trap: Low leukocyte alkaline phosphatase (LAP) score and basophilia distinguish CML from a reactive leukemoid reaction (high LAP).",
+      "anchors": [
+        {
+          "label": "StatPearls · Chronic Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531459/",
+          "locator": "BCR-ABL1, LAP, and TKIs",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Hodgkin Lymphoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499969/",
+          "locator": "CD15/CD30 Reed-Sternberg cells",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH08-N",
+      "unitId": "GH08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Multiple Myeloma & SLiM-CRAB Criteria",
+      "note": "Multiple myeloma is a clonal plasma cell neoplasm (>=10% marrow plasma cells) diagnosed by SLiM-CRAB: CRAB (hyperCalcemia, Renal cast nephropathy/Bence Jones light chains, Anemia/rouleaux, punched-out lytic Bone lesions with NORMAL ALP and cold bone scan) or SLiM biomarkers (>=60% marrow plasma cells, involved/uninvolved serum Free Light Chain ratio >=100, or >1 focal MRI lesion >=5 mm). SPEP shows an M-spike (IgG > IgA). MGUS has <10% marrow plasma cells, M-protein <3 g/dL, and NO SLiM-CRAB. Waldenstrom macroglobulinemia is IgM lymphoplasmacytic lymphoma (MYD88 L265P) causing hyperviscosity syndrome WITHOUT lytic bone lesions.",
+      "reviewTrap": "Trap: Multiple myeloma produces pure osteolytic lesions with NORMAL serum alkaline phosphatase and negative technetium bone scans (use low-dose whole-body CT/PET-CT).",
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "SLiM-CRAB and lytic bone scan",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH09-N",
+      "unitId": "GH09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Esophageal Disorders, Peptic Ulcer Disease & 2024 ACG H. pylori",
+      "note": "Achalasia (loss of Auerbach myenteric inhibitory neurons) causes dysphagia to BOTH solids and liquids from onset, bird-beak barium swallow, and high-resolution manometry showing impaired LES relaxation (elevated IRP) + aperistalsis. Barrett esophagus (intestinal metaplasia with goblet cells from chronic GERD) predisposes to distal esophageal adenocarcinoma. Peptic ulcer disease: duodenal ulcers improve with food (90% H. pylori); gastric ulcers worsen with food (biopsy to rule out cancer). Per 2024 ACG H. pylori Guidelines, 14-day bismuth quadruple therapy (PPI + bismuth + tetracycline + metronidazole) is the preferred empiric first-line regimen (avoiding clarithromycin triple therapy without susceptibility testing); confirm eradication >=4 weeks post-therapy (off PPI >=2 weeks).",
+      "reviewTrap": "Trap: 2024 ACG guidelines recommend 14-day bismuth quadruple therapy as empiric first-line for H. pylori rather than clarithromycin triple therapy.",
+      "anchors": [
+        {
+          "label": "StatPearls · Achalasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519515/",
+          "locator": "Manometry and bird-beak sign",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Helicobacter pylori",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534233/",
+          "locator": "Bismuth quadruple eradication",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH10-N",
+      "unitId": "GH10",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Malabsorption: Celiac Disease, Tropical Sprue & Whipple Disease",
+      "note": "Celiac disease (HLA-DQ2/DQ8 gluten sensitivity) affects proximal duodenum/jejunum with villous atrophy, crypt hyperplasia, intraepithelial lymphocytosis, dermatitis herpetiformis (pruritic vesicles on elbows/knees with granular IgA at dermal papillae), and iron-deficiency anemia; screen with anti-tTG IgA + total serum IgA (check IgG deamidated gliadin if IgA-deficient). Tropical sprue affects the entire small bowel (including ileum -> B12/folate deficiency) and responds to tetracycline + folate. Whipple disease (Tropheryma whipplei) causes steatorrhea, arthralgias, lymphadenopathy, and CNS/ocular signs with PAS-positive foamy macrophages in lamina propria; treat with IV ceftriaxone then 1-year TMP-SMX.",
+      "reviewTrap": "Trap: Always measure total serum IgA alongside anti-tTG IgA to avoid a false-negative celiac screen in selective IgA deficiency.",
+      "anchors": [
+        {
+          "label": "StatPearls · Celiac Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441900/",
+          "locator": "Anti-tTG IgA and duodenal biopsy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH11-N",
+      "unitId": "GH11",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Inflammatory Bowel Disease: Ulcerative Colitis vs Crohn Disease",
+      "note": "Ulcerative colitis (UC) affects mucosa/submucosa continuously starting from the rectum proximally (never skips, never involves ileum except mild backwash), causing bloody diarrhea, crypt abscesses, pseudopolyps, lead-pipe colon, primary sclerosing cholangitis (p-ANCA+), toxic megacolon, and colorectal cancer risk; smoking is paradoxically protective. Crohn disease causes transmural, skip lesions anywhere mouth-to-anus (most common: terminal ileum), non-caseating granulomas, creeping fat, cobblestone mucosa, string sign, fistulas/strictures, ASCA+, and oxalate kidney stones; smoking WORSENS Crohn.",
+      "reviewTrap": "Trap: Smoking worsens Crohn disease and improves/protects against ulcerative colitis; p-ANCA + PSC associate with UC, whereas ASCA + transmural fistulas associate with Crohn.",
+      "anchors": [
+        {
+          "label": "StatPearls · Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Continuous mucosal disease and PSC",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Crohn Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Transmural skip lesions and fistulas",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH12-N",
+      "unitId": "GH12",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Viral Hepatitis Serology & Modern Antiviral Therapy",
+      "note": "Hepatitis B serology: HBsAg = active infection (>6 mo = chronic); anti-HBs = immunity (alone = vaccinated; with anti-HBc IgG = resolved natural infection); anti-HBc IgM = acute infection (sole marker during the 'window period'); HBeAg = high infectivity/replication. First-line chronic HBV drugs: entecavir or tenofovir (TDF/TAF). Hepatitis C: screen with anti-HCV Ab, confirm active infection with HCV RNA PCR, and cure (>95% SVR) with pan-genotypic direct-acting antivirals (sofosbuvir/velpatasvir or glecaprevir/pibrentasvir). Hepatitis E (fecal-oral RNA virus, common in India) carries ~20-25% fulminant hepatic failure mortality in 3rd-trimester pregnant women.",
+      "reviewTrap": "Trap: During the acute HBV window period (HBsAg cleared, anti-HBs not yet risen), IgM anti-HBc is the ONLY positive serologic marker.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology table and window period",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Hepatitis C",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430897/",
+          "locator": "HCV RNA and pan-genotypic DAAs",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH13-N",
+      "unitId": "GH13",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Cirrhosis Complications: SAAG, Varices, SBP & Hepatorenal Syndrome",
+      "note": "Serum-ascites albumin gradient (SAAG) >=1.1 g/dL indicates portal hypertension (cirrhosis has ascitic protein <2.5 g/dL; cardiac/Budd-Chiari has >=2.5 g/dL); SAAG <1.1 indicates peritoneal carcinomatosis, TB peritonitis, or nephrotic syndrome. Acute variceal bleed: IV octreotide/terlipressin + IV ceftriaxone + urgent endoscopic band ligation (prevent recurrence with carvedilol/propranolol). Spontaneous bacterial peritonitis (SBP): ascitic PMN >=250/mm3 -> IV cefotaxime/ceftriaxone + IV albumin (1.5 g/kg day 1, 1 g/kg day 3) to prevent HRS. Hepatorenal syndrome (HRS-AKI): functional renal vasoconstriction unresponsive to albumin challenge -> IV terlipressin + albumin.",
+      "reviewTrap": "Trap: High SAAG (>=1.1) with HIGH ascitic protein (>=2.5 g/dL) points to right heart failure or Budd-Chiari rather than uncomplicated cirrhosis (<2.5 g/dL).",
+      "anchors": [
+        {
+          "label": "StatPearls · Spontaneous Bacterial Peritonitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448208/",
+          "locator": "PMN >=250 and IV albumin",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Ascites & SAAG",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470482/",
+          "locator": "SAAG classification",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH14-N",
+      "unitId": "GH14",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Metabolic Liver Disease: Wilson Disease & Hereditary Hemochromatosis",
+      "note": "Wilson disease (AR ATP7B mutation, chr 13): defective biliary copper excretion and ceruloplasmin incorporation -> low serum ceruloplasmin, high 24h urinary copper, Coombs-negative hemolytic anemia with low ALP, Kayser-Fleischer rings (Descemet membrane), basal ganglia parkinsonism/dysarthria, and cirrhosis; treat with trientine/penicillamine + zinc. Hereditary hemochromatosis (AR HFE C282Y, chr 6): excess gut iron absorption -> transferrin saturation >45% (best screen), high ferritin, micronodular cirrhosis, 'bronze diabetes', dilated cardiomyopathy, chondrocalcinosis/2nd-3rd MCP arthropathy, and high HCC risk; treat with serial phlebotomy.",
+      "reviewTrap": "Trap: Acute Wilsonian liver failure presents with a classic low ALP-to-total bilirubin ratio (<4) and Coombs-negative hemolytic anemia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Wilson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441990/",
+          "locator": "ATP7B, KF rings, and chelation",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Hereditary Hemochromatosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430862/",
+          "locator": "HFE C282Y and phlebotomy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH15-N",
+      "unitId": "GH15",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute Pancreatitis & Biliary Tract Emergencies",
+      "note": "Acute pancreatitis (gallstones #1, alcohol #2) requires >=2 of 3 Atlanta criteria: epigastric pain radiating to back, serum lipase/amylase >=3x ULN, or characteristic CT/MRI. Management: moderate Lactated Ringer's resuscitation (WATERFALL trial showed aggressive fluids increased fluid overload without benefit), early enteral nutrition once tolerated, analgesia, and NO prophylactic antibiotics for sterile necrosis. Acute cholangitis presents with Charcot triad (RUQ pain, fever, jaundice) or Reynolds pentad (+ hypotension, altered sensorium); treat with IV broad-spectrum antibiotics and urgent ERCP biliary decompression.",
+      "reviewTrap": "Trap: Prophylactic antibiotics are NOT indicated in sterile necrotizing pancreatitis; reserve antibiotics (carbapenems) for proven infected necrosis or cholangitis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Atlanta criteria and LR resuscitation",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Ascending Cholangitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558946/",
+          "locator": "Charcot triad and urgent ERCP",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "GH01-Q1",
+      "unitId": "GH01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Beta-thalassemia trait vs iron deficiency anemia",
+      "stem": "An asymptomatic 24-year-old man has Hb 11.4 g/dL, MCV 64 fL, RBC count 5.9 million/uL, normal RDW (13.1%), and normal serum ferritin. What is the Mentzer index and most likely diagnosis?",
+      "options": [
+        {
+          "text": "Mentzer 16.5; anemia of chronic disease",
+          "rationale": "Miscalculates Mentzer index and ACD is typically normocytic or mildly microcytic."
+        },
+        {
+          "text": "Mentzer 10.8; beta-thalassemia minor",
+          "rationale": "MCV/RBC = 64/5.9 = 10.8 (<13) with normal RDW and normal ferritin is classic for beta-thalassemia trait (confirm with HbA2 >3.5%)."
+        },
+        {
+          "text": "Mentzer 16.5; sideroblastic anemia",
+          "rationale": "Sideroblastic anemia shows high iron/ferritin and ringed sideroblasts."
+        },
+        {
+          "text": "Mentzer 10.8; iron deficiency anemia",
+          "rationale": "IDA shows Mentzer >13, elevated RDW, and low ferritin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Mentzer index <13",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH01-Q2",
+      "unitId": "GH01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hepcidin mechanism in anemia of chronic disease",
+      "stem": "In rheumatoid arthritis-associated anemia of chronic disease, how does IL-6-induced hepcidin alter iron kinetics?",
+      "options": [
+        {
+          "text": "Increases intestinal divalent metal transporter",
+          "rationale": "Hepcidin decreases rather than increases gut iron export."
+        },
+        {
+          "text": "Destroys intrinsic factor in gastric parietal cells",
+          "rationale": "Causes pernicious B12 megaloblastic anemia."
+        },
+        {
+          "text": "Degrades ferroportin, trapping iron in macrophages",
+          "rationale": "Hepcidin binds and degrades ferroportin on enterocytes and macrophages, lowering serum iron/TIBC while keeping ferritin high."
+        },
+        {
+          "text": "Blocks heme synthase in erythroblasts",
+          "rationale": "Causes sideroblastic anemia with high serum iron."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Iron Deficiency Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448065/",
+          "locator": "ACD hepcidin pathway",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH02-Q1",
+      "unitId": "GH02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Methylmalonic acid separates B12 from folate deficiency",
+      "stem": "A 60-year-old man has Hb 8.8 g/dL, MCV 116 fL, hypersegmented neutrophils, elevated serum homocysteine, and NORMAL serum methylmalonic acid. Which deficiency is present?",
+      "options": [
+        {
+          "text": "Vitamin B12 deficiency",
+          "rationale": "B12 deficiency elevates both homocysteine and methylmalonic acid."
+        },
+        {
+          "text": "Folate deficiency",
+          "rationale": "Folate is required for methionine synthase (elevating homocysteine) but NOT methylmalonyl-CoA mutase (normal MMA)."
+        },
+        {
+          "text": "Pyridoxine deficiency",
+          "rationale": "Causes microcytic sideroblastic anemia, not macrocytic anemia."
+        },
+        {
+          "text": "Iron deficiency",
+          "rationale": "Causes microcytic anemia without hypersegmented neutrophils."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Megaloblastic Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537254/",
+          "locator": "Homocysteine vs MMA",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH02-Q2",
+      "unitId": "GH02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Danger of empiric folate in undiagnosed B12 deficiency",
+      "stem": "Why must clinicians exclude vitamin B12 deficiency before treating megaloblastic anemia with folic acid monotherapy?",
+      "options": [
+        {
+          "text": "Folate corrects anemia while neuropathy progresses",
+          "rationale": "High-dose folate restores DNA synthesis and hematologic indices without restoring B12-dependent myelin maintenance."
+        },
+        {
+          "text": "Folate induces severe thrombocytopenia",
+          "rationale": "Folate improves megakaryopoiesis rather than causing thrombocytopenia."
+        },
+        {
+          "text": "Folate blocks intrinsic factor binding",
+          "rationale": "Folate does not interfere with intrinsic factor."
+        },
+        {
+          "text": "Folate precipitates acute intravascular hemolysis",
+          "rationale": "Folate does not cause acute hemolysis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Megaloblastic Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537254/",
+          "locator": "Folate masking B12 neuropathy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH03-Q1",
+      "unitId": "GH03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Paroxysmal nocturnal hemoglobinuria diagnosis and therapy",
+      "stem": "A 34-year-old woman presents with dark morning urine, pancytopenia, elevated LDH, negative Coombs test, and hepatic vein thrombosis (Budd-Chiari). Which flow cytometry finding confirms the diagnosis?",
+      "options": [
+        {
+          "text": "Positive direct Coombs IgG at 37°C",
+          "rationale": "Defines warm autoimmune hemolytic anemia."
+        },
+        {
+          "text": "Reduced EMA binding on erythrocytes",
+          "rationale": "Confirms hereditary spherocytosis, not PNH."
+        },
+        {
+          "text": "Presence of HbS on electrophoresis",
+          "rationale": "Defines sickle cell disease."
+        },
+        {
+          "text": "Absent CD55 and CD59 on RBCs/granulocytes",
+          "rationale": "Acquired PIGA mutation prevents GPI-anchor synthesis, eliminating complement regulators CD55 (DAF) and CD59 (MIRL)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Paroxysmal Nocturnal Hemoglobinuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562292/",
+          "locator": "CD55/CD59 flow cytometry",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH03-Q2",
+      "unitId": "GH03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "G6PD crisis smear and testing timing",
+      "stem": "Three days after starting primaquine for P. vivax malaria, a 26-year-old man develops back pain, dark urine, Heinz bodies, and bite cells on peripheral smear. When should quantitative G6PD enzyme assay be performed to avoid a false negative?",
+      "options": [
+        {
+          "text": "Only after starting oral iron therapy",
+          "rationale": "Iron does not affect G6PD assay validity."
+        },
+        {
+          "text": "Immediately after RBC transfusion",
+          "rationale": "Donor RBCs contain normal G6PD and mask deficiency."
+        },
+        {
+          "text": "Immediately during peak hemoglobinuria",
+          "rationale": "Peak reticulocytosis can yield a falsely normal G6PD result."
+        },
+        {
+          "text": "2–3 months after acute hemolysis resolves",
+          "rationale": "During acute crisis, senescent G6PD-deficient RBCs are lysed and young reticulocytes have near-normal G6PD activity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · G6PD Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470315/",
+          "locator": "False negative during crisis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH04-Q1",
+      "unitId": "GH04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "von Willebrand disease lab profile and therapy",
+      "stem": "A 20-year-old woman with lifelong epistaxis and heavy menses has normal platelets, normal PT, mildly prolonged aPTT, prolonged PFA-100 closure time, and abnormal ristocetin cofactor assay. What is the first-line treatment for mild bleeding?",
+      "options": [
+        {
+          "text": "Recombinant Factor IX concentrate",
+          "rationale": "Factor IX treats Hemophilia B, not vWD."
+        },
+        {
+          "text": "IV vitamin K",
+          "rationale": "Vitamin K treats warfarin/deficiency of II, VII, IX, X."
+        },
+        {
+          "text": "Platelet transfusion",
+          "rationale": "Platelet count and intrinsic platelet function are normal in vWD."
+        },
+        {
+          "text": "Desmopressin (DDAVP)",
+          "rationale": "DDAVP triggers release of stored vWF and Factor VIII from endothelial Weibel-Palade bodies in Type 1 vWD."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · von Willebrand Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459222/",
+          "locator": "DDAVP mechanism",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH04-Q2",
+      "unitId": "GH04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Mixing study interpretation in prolonged aPTT",
+      "stem": "A 4-year-old boy with hemarthrosis has normal PT and aPTT 72 seconds. After a 1:1 mix with normal pooled plasma, the aPTT corrects immediately to 30 seconds. What does this indicate?",
+      "options": [
+        {
+          "text": "Unfractionated heparin contamination",
+          "rationale": "Heparin acts as an inhibitor and fails to correct on mixing."
+        },
+        {
+          "text": "Intrinsic factor deficiency",
+          "rationale": "Correction on 1:1 mixing indicates missing clotting factor (hemophilia A/B), whereas non-correction indicates an inhibitor."
+        },
+        {
+          "text": "Acquired Factor VIII autoantibody inhibitor",
+          "rationale": "Inhibitors fail to correct on 1:1 mixing (especially after incubation)."
+        },
+        {
+          "text": "Lupus anticoagulant antiphospholipid antibody",
+          "rationale": "Lupus anticoagulant does not correct on mixing and causes thrombosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hemophilia A",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470265/",
+          "locator": "1:1 mixing study",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH05-Q1",
+      "unitId": "GH05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Emergency treatment of TTP",
+      "stem": "A 38-year-old woman presents with confusion, fever, Hb 7.2 g/dL, platelets 14,000/uL, abundant schistocytes, Cr 1.6 mg/dL, and NORMAL PT, aPTT, and fibrinogen. What is the single most urgent life-saving intervention?",
+      "options": [
+        {
+          "text": "Emergent therapeutic plasma exchange",
+          "rationale": "Plasma exchange removes anti-ADAMTS13 autoantibodies and replenishes active ADAMTS13 enzyme in TTP."
+        },
+        {
+          "text": "Splenectomy within 24 hours",
+          "rationale": "Plasma exchange + steroids/caplacizumab is first-line emergency therapy."
+        },
+        {
+          "text": "IV unfractionated heparin infusion",
+          "rationale": "Heparin does not treat ADAMTS13-mediated TTP."
+        },
+        {
+          "text": "Immediate prophylactic platelet transfusion",
+          "rationale": "Platelet transfusions fuel microvascular thrombosis and are contraindicated unless life-threatening bleeding occurs."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Thrombotic Thrombocytopenic Purpura",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430721/",
+          "locator": "Plasma exchange",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH05-Q2",
+      "unitId": "GH05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Separating DIC from TTP/HUS on lab panel",
+      "stem": "Which coagulation panel finding reliably distinguishes disseminated intravascular coagulation (DIC) from TTP and HUS?",
+      "options": [
+        {
+          "text": "Prolonged PT/aPTT with low fibrinogen",
+          "rationale": "DIC consumes clotting factors and fibrinogen (raising PT/aPTT and D-dimer), whereas TTP/HUS preserve normal PT/aPTT/fibrinogen."
+        },
+        {
+          "text": "Elevated LDH and low haptoglobin",
+          "rationale": "Intravascular hemolysis markers are elevated in all three."
+        },
+        {
+          "text": "Severe thrombocytopenia <30,000/uL",
+          "rationale": "Thrombocytopenia occurs in DIC, TTP, and HUS."
+        },
+        {
+          "text": "Presence of schistocytes on smear",
+          "rationale": "Schistocytes occur in all three microangiopathic hemolytic anemias."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Disseminated Intravascular Coagulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441834/",
+          "locator": "DIC vs TMA labs",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH06-Q1",
+      "unitId": "GH06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Acute promyelocytic leukemia emergency therapy",
+      "stem": "A 32-year-old man presents with gingival bleeding, fibrinogen 78 mg/dL, elevated D-dimer, and abnormal promyelocytes containing bundles of Auer rods ('faggot cells'). What must be started IMMEDIATELY?",
+      "options": [
+        {
+          "text": "Oral imatinib mesylate",
+          "rationale": "Imatinib targets BCR::ABL1 in CML/Ph+ ALL, not APL."
+        },
+        {
+          "text": "IV rituximab monotherapy",
+          "rationale": "Targets CD20+ B-cell malignancies, not myeloid APL."
+        },
+        {
+          "text": "Oral all-trans retinoic acid (ATRA)",
+          "rationale": "ATRA induces maturation of t(15;17) PML::RARA promyelocytes and rapidly halts fatal DIC; never wait for FISH/PCR."
+        },
+        {
+          "text": "Wait 5 days for karyotype confirmation",
+          "rationale": "Delay risks fatal intracranial hemorrhage from DIC."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "APL and immediate ATRA",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH06-Q2",
+      "unitId": "GH06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "WHO-HAEM5 AML blast threshold update",
+      "stem": "Under the WHO 5th edition (WHO-HAEM5) classification of myeloid neoplasms, when can AML be diagnosed even if bone marrow blasts are below 20%?",
+      "options": [
+        {
+          "text": "Whenever ring sideroblasts exceed 15%",
+          "rationale": "Defines SF3B1-mutant myelodysplastic neoplasm, not AML."
+        },
+        {
+          "text": "When defining genetic abnormalities (e.g., PML::RARA, NPM1) exist",
+          "rationale": "WHO-HAEM5 removes the rigid 20% blast cutoff for most AML subtypes with defining recurrent genetic abnormalities."
+        },
+        {
+          "text": "Whenever TdT positivity is present",
+          "rationale": "TdT is a marker of lymphoblasts in ALL, not AML."
+        },
+        {
+          "text": "Whenever reactive leukocytosis exceeds 50,000/uL",
+          "rationale": "High WBC count alone can be a leukemoid reaction or CML."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "PMC · WHO-HAEM5 Myeloid Classification",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11287910/",
+          "locator": "Blast cutoff removal",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH07-Q1",
+      "unitId": "GH07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "CML vs leukemoid reaction",
+      "stem": "A 51-year-old man has massive splenomegaly, WBC 140,000/uL with myelocytes, metamyelocytes, and 6% basophils. Which lab test distinguishes CML from a severe infection-driven leukemoid reaction?",
+      "options": [
+        {
+          "text": "Low LAP score and BCR::ABL1 positivity",
+          "rationale": "Neoplastic CML neutrophils have a low leukocyte alkaline phosphatase (LAP) score and t(9;22) BCR::ABL1; leukemoid reactions have high LAP."
+        },
+        {
+          "text": "CD5+/CD23+ smudge cells on smear",
+          "rationale": "Defines chronic lymphocytic leukemia (CLL)."
+        },
+        {
+          "text": "CD15+/CD30+ binucleated giant cells",
+          "rationale": "Defines Hodgkin lymphoma Reed-Sternberg cells."
+        },
+        {
+          "text": "High LAP score and Dohle bodies",
+          "rationale": "High LAP and toxic granulation/Dohle bodies characterize reactive leukemoid reactions."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Chronic Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531459/",
+          "locator": "LAP score and BCR-ABL1",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH07-Q2",
+      "unitId": "GH07",
+      "format": "match",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Non-Hodgkin lymphoma translocations match",
+      "stem": "Match the B-cell NHL with its defining chromosomal translocation:\n1. Burkitt lymphoma — (a) t(8;14) c-MYC\n2. Follicular lymphoma — (b) t(14;18) BCL2\n3. Mantle cell lymphoma — (c) t(11;14) Cyclin D1",
+      "options": [
+        {
+          "text": "1-a, 2-c, 3-b",
+          "rationale": "Swaps follicular and mantle cell lymphoma."
+        },
+        {
+          "text": "1-c, 2-b, 3-a",
+          "rationale": "Reverses Burkitt and mantle cell lymphoma."
+        },
+        {
+          "text": "1-a, 2-b, 3-c",
+          "rationale": "Burkitt = t(8;14), Follicular = t(14;18), Mantle cell = t(11;14)."
+        },
+        {
+          "text": "1-b, 2-a, 3-c",
+          "rationale": "Swaps Burkitt and follicular lymphoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Hodgkin Lymphoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499969/",
+          "locator": "Lymphoma differential",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH08-Q1",
+      "unitId": "GH08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Multiple myeloma bone lesions and ALP",
+      "stem": "A 67-year-old man has back pain, Hb 9.2 g/dL, Cr 2.4 mg/dL, Ca2+ 11.8 mg/dL, rouleaux on smear, and punched-out skull lesions. Why is his serum alkaline phosphatase NORMAL?",
+      "options": [
+        {
+          "text": "Hepatic ALP synthesis is blocked by IgG",
+          "rationale": "Bone-specific ALP is low/normal due to absent osteoblastic repair."
+        },
+        {
+          "text": "Myeloma cells stimulate osteoclasts and suppress osteoblasts",
+          "rationale": "RANKL activation plus DKK1-mediated osteoblast suppression causes pure osteolysis without reactive osteoblastic ALP rise."
+        },
+        {
+          "text": "Bence Jones proteins degrade circulating ALP",
+          "rationale": "Light chains cause tubular cast nephropathy, not ALP degradation."
+        },
+        {
+          "text": "Hypercalcemia directly inhibits ALP assays",
+          "rationale": "Hypercalcemia does not interfere with ALP measurement."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Normal ALP in osteolysis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH08-Q2",
+      "unitId": "GH08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SLiM myeloma-defining biomarkers",
+      "stem": "An asymptomatic patient with 65% clonal bone marrow plasma cells has normal Ca2+, Cr, Hb, and no bone lesions. How is this patient classified under IMWG SLiM-CRAB criteria?",
+      "options": [
+        {
+          "text": "Waldenstrom macroglobulinemia",
+          "rationale": "Waldenstrom is IgM lymphoplasmacytic lymphoma."
+        },
+        {
+          "text": "Active multiple myeloma (requires therapy)",
+          "rationale": ">=60% clonal marrow plasma cells is a SLiM myeloma-defining event predicting >80% 2-year progression."
+        },
+        {
+          "text": "Monoclonal gammopathy of undetermined significance",
+          "rationale": "MGUS requires <10% marrow plasma cells."
+        },
+        {
+          "text": "Smoldering multiple myeloma (observe only)",
+          "rationale": "Smoldering myeloma has 10-59% plasma cells and no SLiM-CRAB."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "SLiM criteria",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH09-Q1",
+      "unitId": "GH09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "2024 ACG empiric first-line H. pylori therapy",
+      "stem": "A 42-year-old man with duodenal ulcer tests positive for H. pylori by stool antigen; antibiotic susceptibility testing is unavailable. Per 2024 ACG guidelines, what is the preferred empiric first-line regimen?",
+      "options": [
+        {
+          "text": "7-day clarithromycin triple therapy",
+          "rationale": "Empiric clarithromycin triple therapy is no longer recommended without susceptibility testing."
+        },
+        {
+          "text": "5-day oral azithromycin monotherapy",
+          "rationale": "Macrolide monotherapy rapidly induces resistance and fails eradication."
+        },
+        {
+          "text": "14-day bismuth quadruple therapy",
+          "rationale": "High global clarithromycin resistance makes 14-day PPI + bismuth + tetracycline + metronidazole the preferred empiric first-line regimen."
+        },
+        {
+          "text": "14-day PPI monotherapy",
+          "rationale": "PPI alone heals ulcers transiently without eradicating H. pylori."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Helicobacter pylori",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534233/",
+          "locator": "Bismuth quadruple therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH09-Q2",
+      "unitId": "GH09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Achalasia diagnostic gold standard",
+      "stem": "A 38-year-old woman has progressive dysphagia to both solids and liquids from onset with regurgitation of undigested food. Barium esophagram shows a dilated esophagus with distal 'bird-beak' tapering. Which test confirms the diagnosis?",
+      "options": [
+        {
+          "text": "Urea breath test",
+          "rationale": "Detects gastric H. pylori infection."
+        },
+        {
+          "text": "Serum anti-tTG IgA antibody",
+          "rationale": "Screens for celiac disease."
+        },
+        {
+          "text": "High-resolution esophageal manometry",
+          "rationale": "Manometry is the gold standard, demonstrating incomplete LES relaxation (high IRP) and esophageal aperistalsis."
+        },
+        {
+          "text": "24-hour ambulatory esophageal pH study",
+          "rationale": "Diagnoses GERD rather than achalasia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Achalasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519515/",
+          "locator": "Manometry gold standard",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH10-Q1",
+      "unitId": "GH10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Celiac screening in selective IgA deficiency",
+      "stem": "A 29-year-old woman with chronic bloating, iron-deficiency anemia, and pruritic vesicles on her elbows has a negative anti-tTG IgA test, while total serum IgA is undetectable. What is the best next serologic test?",
+      "options": [
+        {
+          "text": "Exclude celiac disease permanently",
+          "rationale": "IgA deficiency is 10-15x more common in celiac disease and causes false-negative anti-tTG IgA."
+        },
+        {
+          "text": "Check serum intrinsic factor antibody",
+          "rationale": "Screens for pernicious anemia, not celiac disease."
+        },
+        {
+          "text": "Repeat anti-tTG IgA after gluten-free diet",
+          "rationale": "Removing gluten lowers antibody titers further."
+        },
+        {
+          "text": "IgG anti-deamidated gliadin / IgG anti-tTG",
+          "rationale": "Selective IgA deficiency causes false-negative IgA serologies; order IgG-based celiac antibodies and duodenal biopsy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Celiac Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441900/",
+          "locator": "IgA deficiency testing",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH10-Q2",
+      "unitId": "GH10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Whipple disease biopsy hallmark",
+      "stem": "A 52-year-old farmer has weight loss, steatorrhea, migratory arthralgias, generalized lymphadenopathy, and oculomasticatory myorhythmia. Duodenal biopsy shows distended lamina propria filled with PAS-positive foamy macrophages. What is the causative organism?",
+      "options": [
+        {
+          "text": "Tropheryma whipplei",
+          "rationale": "Gram-positive actinomycete Tropheryma whipplei causes PAS+ diastase-resistant foamy macrophages in Whipple disease."
+        },
+        {
+          "text": "Giardia lamblia",
+          "rationale": "Pear-shaped flagellated trophozoites on luminal surface, not PAS+ macrophages."
+        },
+        {
+          "text": "Mycobacterium avium complex",
+          "rationale": "MAC shows acid-fast bacilli in advanced HIV, not oculomasticatory myorhythmia."
+        },
+        {
+          "text": "Helicobacter pylori",
+          "rationale": "Causes chronic antral gastritis and peptic ulcers."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Celiac Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441900/",
+          "locator": "Malabsorption differential",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH11-Q1",
+      "unitId": "GH11",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Ulcerative colitis vs Crohn disease features",
+      "stem": "A 27-year-old man has bloody diarrhea for 4 months, p-ANCA positivity, and MRCP showing multifocal 'beading' of the intra- and extrahepatic bile ducts. Colonoscopy shows continuous friable mucosal ulceration extending from the rectum to the splenic flexure. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Ischemic colitis with choledocholithiasis",
+          "rationale": "Ischemic colitis typically spares the rectum and affects older vascular patients."
+        },
+        {
+          "text": "Crohn disease with primary biliary cholangitis",
+          "rationale": "Crohn causes skip lesions/transmural disease; PBC is AMA+ affecting small ducts."
+        },
+        {
+          "text": "Ulcerative colitis with primary sclerosing cholangitis",
+          "rationale": "Continuous rectal-origin mucosal ulceration + p-ANCA + beaded bile ducts (PSC) is classic for ulcerative colitis."
+        },
+        {
+          "text": "Microscopic colitis with viral hepatitis",
+          "rationale": "Microscopic colitis has normal endoscopic mucosa and watery diarrhea."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "PSC and continuous involvement",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH11-Q2",
+      "unitId": "GH11",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Crohn disease pathology and smoking effect",
+      "stem": "Regarding Crohn disease:\n1. Inflammation is transmural and predisposes to fistulas and strictures.\n2. Cigarette smoking worsens disease flares and postoperative recurrence.\n3. Proctocolectomy is curative.\nWhich statements are true?",
+      "options": [
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 3 is false; Crohn can recur anywhere along the GI tract."
+        },
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 is true and statement 3 is false."
+        },
+        {
+          "text": "1, 2, and 3",
+          "rationale": "Colectomy is not curative in Crohn disease."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "Crohn is transmural, worsened by smoking, and recurs after surgery (proctocolectomy cures UC, not Crohn)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Crohn Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Transmural inflammation and smoking",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH12-Q1",
+      "unitId": "GH12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hepatitis B window period serology",
+      "stem": "A 30-year-old healthcare worker has resolving acute jaundice. Serology shows HBsAg negative, anti-HBs negative, anti-HBc IgM positive, and HBeAg negative. What stage of HBV infection is this?",
+      "options": [
+        {
+          "text": "Resolved remote natural HBV infection",
+          "rationale": "Resolved infection shows anti-HBs+ and IgG (not IgM) anti-HBc+."
+        },
+        {
+          "text": "Acute HBV window period",
+          "rationale": "Anti-HBc IgM is the sole positive serologic marker during the window period after HBsAg clears and before anti-HBs appears."
+        },
+        {
+          "text": "Chronic active high-infectivity HBV",
+          "rationale": "Chronic active HBV is HBsAg+ and HBeAg+ with IgG anti-HBc."
+        },
+        {
+          "text": "Immunity from HBV vaccination",
+          "rationale": "Vaccination produces isolated anti-HBs positivity with negative anti-HBc."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Window period",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH12-Q2",
+      "unitId": "GH12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Confirming active Hepatitis C infection",
+      "stem": "A 45-year-old man screens positive for anti-HCV antibody on a routine health check. What is the mandatory next diagnostic test before initiating pan-genotypic DAA therapy?",
+      "options": [
+        {
+          "text": "Quantitative HCV RNA PCR",
+          "rationale": "Anti-HCV stays positive after spontaneous clearance (~20-30%); HCV RNA PCR confirms active viremia requiring DAAs."
+        },
+        {
+          "text": "Immediate sofosbuvir without PCR",
+          "rationale": "Never treat anti-HCV positivity without confirming detectable HCV RNA."
+        },
+        {
+          "text": "Percutaneous liver biopsy",
+          "rationale": "Non-invasive FIB-4/elastography replaced routine biopsy, and viremia must be confirmed first."
+        },
+        {
+          "text": "Serum anti-HBc IgM",
+          "rationale": "Tests for acute HBV, not active HCV replication."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Hepatitis C",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430897/",
+          "locator": "HCV RNA confirmation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH13-Q1",
+      "unitId": "GH13",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SBP diagnosis and albumin protection against HRS",
+      "stem": "A 56-year-old cirrhotic man with ascites develops fever and diffuse abdominal tenderness. Paracentesis shows ascitic WBC 680/mm3 (60% PMNs = 408/mm3) and SAAG 1.6 g/dL. Along with IV ceftriaxone, what reduces hepatorenal syndrome and mortality?",
+      "options": [
+        {
+          "text": "Wait for ascitic fluid culture before antibiotics",
+          "rationale": "Empiric 3rd-generation cephalosporin starts immediately once PMN >=250/mm3."
+        },
+        {
+          "text": "Oral lactulose monotherapy",
+          "rationale": "Lactulose treats hepatic encephalopathy, not SBP."
+        },
+        {
+          "text": "High-dose IV furosemide bolus",
+          "rationale": "Aggressive diuresis worsens renal hypoperfusion and precipitates HRS."
+        },
+        {
+          "text": "IV albumin on day 1 and day 3",
+          "rationale": "IV albumin (1.5 g/kg day 1, 1 g/kg day 3) prevents HRS and significantly lowers mortality in SBP (PMN >=250/mm3)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Spontaneous Bacterial Peritonitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448208/",
+          "locator": "Albumin protocol",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH13-Q2",
+      "unitId": "GH13",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SAAG and ascitic protein interpretation",
+      "stem": "A 62-year-old woman with elevated JVP and hepatomegaly has ascites with serum albumin 3.8 g/dL, ascitic albumin 2.2 g/dL (SAAG 1.6 g/dL), and ascitic total protein 3.4 g/dL. What is the most likely etiology?",
+      "options": [
+        {
+          "text": "Peritoneal carcinomatosis",
+          "rationale": "Peritoneal malignancy shows SAAG <1.1 g/dL."
+        },
+        {
+          "text": "Tuberculous peritonitis",
+          "rationale": "TB peritonitis shows SAAG <1.1 g/dL."
+        },
+        {
+          "text": "Uncomplicated alcoholic cirrhosis",
+          "rationale": "Cirrhosis has SAAG >=1.1 but LOW ascitic protein (<2.5 g/dL)."
+        },
+        {
+          "text": "Right heart failure / cardiac ascites",
+          "rationale": "SAAG >=1.1 indicates portal hypertension, and high ascitic protein (>=2.5 g/dL) indicates intact hepatic sinusoids (cardiac ascites or Budd-Chiari)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Ascites & SAAG",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470482/",
+          "locator": "High SAAG high protein",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH14-Q1",
+      "unitId": "GH14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Wilson disease diagnostic triad",
+      "stem": "A 19-year-old man presents with dysarthria, wing-beating tremor, elevated transaminases, Coombs-negative hemolytic anemia, and brownish corneal rings on slit-lamp exam. Which lab pattern confirms the diagnosis?",
+      "options": [
+        {
+          "text": "Low ceruloplasmin and high 24h urine copper",
+          "rationale": "ATP7B mutation impairs biliary copper excretion and ceruloplasmin assembly, lowering serum ceruloplasmin and raising urinary copper."
+        },
+        {
+          "text": "Positive anti-mitochondrial antibody",
+          "rationale": "Defines primary biliary cholangitis."
+        },
+        {
+          "text": "Transferrin saturation >45% and high ferritin",
+          "rationale": "Defines hereditary hemochromatosis."
+        },
+        {
+          "text": "High ceruloplasmin and low urine copper",
+          "rationale": "Opposite of Wilson disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Wilson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441990/",
+          "locator": "Ceruloplasmin and urine copper",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH14-Q2",
+      "unitId": "GH14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hereditary hemochromatosis classic triad and treatment",
+      "stem": "A 54-year-old man has skin hyperpigmentation, new-onset diabetes, 2nd/3rd MCP arthropathy, transferrin saturation 74%, and ferritin 1,850 ng/mL. What is the definitive first-line treatment?",
+      "options": [
+        {
+          "text": "Oral ursodeoxycholic acid",
+          "rationale": "Used for primary biliary cholangitis."
+        },
+        {
+          "text": "Oral zinc acetate monotherapy",
+          "rationale": "Zinc blocks gut copper absorption in Wilson disease, not iron in hemochromatosis."
+        },
+        {
+          "text": "Regular therapeutic phlebotomy",
+          "rationale": "Serial phlebotomy is the safest and most effective iron-depletion therapy in HFE hereditary hemochromatosis."
+        },
+        {
+          "text": "Oral penicillamine chelation",
+          "rationale": "Copper chelator used in Wilson disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Hereditary Hemochromatosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430862/",
+          "locator": "Phlebotomy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH15-Q1",
+      "unitId": "GH15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Evidence-based acute pancreatitis fluid and antibiotic management",
+      "stem": "A 47-year-old man is admitted with gallstone acute pancreatitis (lipase 1,800 U/L) without fever or cholangitis. Which initial fluid and antibiotic strategy is best supported by modern evidence?",
+      "options": [
+        {
+          "text": "Strict NPO for 7 days; total parenteral nutrition",
+          "rationale": "Early enteral nutrition is superior to TPN and reduces infectious complications."
+        },
+        {
+          "text": "Moderate Lactated Ringer's; no routine antibiotics",
+          "rationale": "Moderate LR resuscitation (WATERFALL trial) prevents fluid overload and SIRS; prophylactic antibiotics are avoided in sterile pancreatitis."
+        },
+        {
+          "text": "Immediate surgical necrosectomy",
+          "rationale": "Surgery is avoided early in acute pancreatitis."
+        },
+        {
+          "text": "Aggressive 0.9% saline; empiric meropenem",
+          "rationale": "Aggressive hydration increases overload and routine antibiotics are not indicated without infection."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Fluid and antibiotic guidelines",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "GH15-Q2",
+      "unitId": "GH15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Reynolds pentad and urgent management of ascending cholangitis",
+      "stem": "A 66-year-old woman with gallstones presents with RUQ pain, fever 39.4°C, jaundice, BP 84/50 mmHg, and confusion. Ultrasound shows a 14 mm dilated common bile duct. After IV fluids and broad-spectrum antibiotics, what is the definitive procedure?",
+      "options": [
+        {
+          "text": "Urgent ERCP with biliary decompression",
+          "rationale": "Severe ascending cholangitis (Reynolds pentad) requires urgent biliary drainage via ERCP (sphincterotomy/stent) alongside IV antibiotics."
+        },
+        {
+          "text": "Oral ursodeoxycholic acid dissolution",
+          "rationale": "Ineffective in acute septic biliary obstruction."
+        },
+        {
+          "text": "Diagnostic HIDA scan first",
+          "rationale": "HIDA evaluates cystic duct cholecystitis, not septic CBD obstruction."
+        },
+        {
+          "text": "Elective cholecystectomy in 6 weeks",
+          "rationale": "Delaying decompression in septic shock is fatal."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Ascending Cholangitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558946/",
+          "locator": "Urgent ERCP",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pathology-part08",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5C351",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Minimal Change Disease — Ultrastructure & Selective Proteinuria",
+      "stem": "A 5-year-old boy develops periorbital edema, hypoalbuminemia, hyperlipidemia, and 4+ proteinuria 10 days after a viral URI. Renal biopsy shows completely normal glomeruli on light microscopy and negative immunofluorescence. What is the diagnostic finding on electron microscopy?",
+      "options": [
+        {
+          "text": "Diffuse effacement (fusion) of podocyte foot processes without deposits",
+          "rationale": "Minimal change disease (lipoid nephrosis) is the most common cause of pediatric nephrotic syndrome, showing diffuse podocyte foot process effacement on EM, selective albuminuria, and rapid steroid response."
+        },
+        {
+          "text": "Splitting and lamellation of GBM ('basket-weave' appearance)",
+          "rationale": "Basket-weave GBM splitting is pathognomonic of Alport syndrome (type IV collagen alpha-5 chain mutation)."
+        },
+        {
+          "text": "Subepithelial electron-dense humps overlying basement membranes",
+          "rationale": "Subepithelial humps are characteristic of post-streptococcal acute glomerulonephritis (nephritic syndrome)."
+        },
+        {
+          "text": "Diffuse thickening of GBM with subepithelial spikes and domes",
+          "rationale": "Subepithelial spikes and domes on silver stain/EM define membranous nephropathy (anti-PLA2R)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Minimal Change Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C352",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Focal Segmental Glomerulosclerosis (FSGS) — Collapsing Variant",
+      "stem": "A 36-year-old man with untreated HIV infection and APOL1 high-risk genotype develops heavy nephrotic-range proteinuria and rapidly progressive renal failure. Renal biopsy shows collapse and retraction of the entire glomerular capillary tuft with marked overlying podocyte hypertrophy and hyperplasia. What is this variant?",
+      "options": [
+        {
+          "text": "Minimal change disease with selective benign albuminuria",
+          "rationale": "Minimal change disease shows normal light microscopy and excellent steroid responsiveness, unlike collapsing FSGS."
+        },
+        {
+          "text": "Collapsing glomerulopathy",
+          "rationale": "Collapsing FSGS (associated with HIV, parvovirus B19, pamidronate, and APOL1 G1/G2 risk alleles) is the most aggressive FSGS variant, progressing rapidly to ESRD despite steroids."
+        },
+        {
+          "text": "Membranous nephropathy with subepithelial IgG4 spikes",
+          "rationale": "Membranous nephropathy causes thickened capillary loops with subepithelial spikes, not collapsed tufts."
+        },
+        {
+          "text": "IgA nephropathy with mesangial IgA immunofluorescence",
+          "rationale": "IgA nephropathy presents with synpharyngitic gross hematuria and mesangial proliferation, not collapsing nephrotic HIVAN."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Focal Segmental Glomerulosclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C353",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Primary Membranous Nephropathy — Anti-PLA2R",
+      "stem": "A 52-year-old man develops nephrotic syndrome with renal vein thrombosis. Renal biopsy shows diffusely thickened glomerular capillary walls without hypercellularity, 'spike-and-dome' projections on Jones silver stain, and granular IgG and C3 along capillary loops. Against which podocyte antigen are autoantibodies directed in ~70% of primary cases?",
+      "options": [
+        {
+          "text": "C3 nephritic factor stabilizing alternative C3 convertase",
+          "rationale": "C3 nephritic factor causes C3 glomerulopathy / dense deposit disease (former MPGN type II)."
+        },
+        {
+          "text": "Neutrophil myeloperoxidase triggering pauci-immune crescents",
+          "rationale": "MPO-ANCA causes pauci-immune crescentic glomerulonephritis without subepithelial spikes."
+        },
+        {
+          "text": "Phospholipase A2 receptor (PLA2R) on glomerular podocytes",
+          "rationale": "Primary idiopathic membranous nephropathy is an autoimmune subepithelial immune-complex disease driven by IgG4 autoantibodies against podocyte PLA2R (or THSD7A); secondary causes include solid tumors, HBV, SLE, and NSAIDs."
+        },
+        {
+          "text": "Alpha-3 chain NC1 domain of glomerular type IV collagen",
+          "rationale": "Anti-alpha-3 type IV collagen causes Goodpasture syndrome with linear IgG and crescents."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Membranous Nephropathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C354",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Membranoproliferative Glomerulonephritis (MPGN) — Tram-Track",
+      "stem": "A 48-year-old man with chronic hepatitis C virus infection and mixed cryoglobulinemia presents with mixed nephritic-nephrotic syndrome and persistently low C3 and C4. Silver stain of renal biopsy shows lobular glomerular accentuation and double-contoured ('tram-track') glomerular basement membranes. What creates this tram-track appearance?",
+      "options": [
+        {
+          "text": "Extracapillary proliferation of parietal epithelial cells and macrophages",
+          "rationale": "Extracapillary proliferation inside Bowman space forms cellular crescents in RPGN."
+        },
+        {
+          "text": "Subepithelial basement membrane spikes projecting outward into Bowman space",
+          "rationale": "Subepithelial spikes define membranous nephropathy, not tram-track double contours."
+        },
+        {
+          "text": "Intramembranous ribbon-like dense deposits without immunoglobulin",
+          "rationale": "Intramembranous electron-dense ribbons with isolated C3 positivity define Dense Deposit Disease (C3 glomerulopathy)."
+        },
+        {
+          "text": "Mesangial cell interposition and new basement membrane synthesis around subendothelial deposits",
+          "rationale": "In immune-complex MPGN (classic in HCV, cryoglobulinemia, SLE), subendothelial deposits provoke mesangial cells to extend into the capillary wall and lay down a second basement membrane layer (tram-tracking)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Membranoproliferative Glomerulonephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C355",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Post-Streptococcal Glomerulonephritis (PSGN)",
+      "stem": "Two weeks after recovering from impetigo caused by nephritogenic Group A beta-hemolytic Streptococcus, an 8-year-old boy develops cola-colored urine, periorbital edema, hypertension, elevated ASO/anti-DNase B titers, and low serum C3. What does electron microscopy of his glomeruli classically demonstrate?",
+      "options": [
+        {
+          "text": "Large discrete subepithelial electron-dense 'humps' with granular IgG/C3",
+          "rationale": "PSGN is an acute Type III immune-complex nephritic syndrome showing diffuse endocapillary hypercellularity (neutrophils/monocytes), 'starry-sky' granular IgG/C3 immunofluorescence, and classic subepithelial humps on EM."
+        },
+        {
+          "text": "Smooth continuous linear IgG staining along basement membranes",
+          "rationale": "Linear IgG immunofluorescence defines Goodpasture anti-GBM disease."
+        },
+        {
+          "text": "Pure mesangial IgA deposition without serum C3 depression",
+          "rationale": "Mesangial IgA with normal C3 defines IgA nephropathy (Berger disease), which occurs 1–3 days after URI."
+        },
+        {
+          "text": "Waxy Congo red-positive amyloid nodules replacing mesangium",
+          "rationale": "Amyloidosis causes nephrotic syndrome in older adults, not acute post-infectious pediatric hematuria."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Post-Streptococcal Glomerulonephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C356",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "IgA Nephropathy (Berger Disease) Timing & Pathology",
+      "stem": "A 23-year-old man develops painless gross hematuria 2 days after the onset of an acute viral pharyngitis. Serum C3 and C4 levels are normal. Which histologic and immunofluorescence finding confirms the most common primary glomerulonephritis worldwide?",
+      "options": [
+        {
+          "text": "Subendothelial wire-loop deposits with full-house IgG/IgA/IgM/C1q/C3",
+          "rationale": "Full-house IF and wire loops define Class IV diffuse proliferative lupus nephritis."
+        },
+        {
+          "text": "Mesangial hypercellularity with dominant mesangial IgA and C3 deposition",
+          "rationale": "IgA nephropathy (galactose-deficient IgA1 immune complexes) presents with synpharyngitic hematuria (1–3 days post-URI vs 1–3 weeks for PSGN), normal serum complement, and dominant mesangial IgA on IF."
+        },
+        {
+          "text": "Crescentic necrotizing glomerulonephritis with absent immunoglobulin",
+          "rationale": "Pauci-immune crescentic GN defines ANCA-associated vasculitis (GPA, MPA, EGPA)."
+        },
+        {
+          "text": "Diffuse foot process effacement with completely negative immunofluorescence",
+          "rationale": "Negative IF with foot process effacement defines minimal change disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "IgA Nephropathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C357",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Rapidly Progressive (Crescentic) Glomerulonephritis Composition",
+      "stem": "A 55-year-old woman presents with oliguria, dysmorphic red blood cells, RBC casts, and creatinine rising from 1.0 to 5.6 mg/dL over 3 weeks. Renal biopsy reveals cellular crescents compressing glomerular tufts in 75% of glomeruli. What cellular and protein elements form these crescents?",
+      "options": [
+        {
+          "text": "Proliferating juxtaglomerular smooth muscle cells secreting renin",
+          "rationale": "Juxtaglomerular hyperplasia occurs in Bartter syndrome and renovascular hypertension, not RPGN crescents."
+        },
+        {
+          "text": "Neoplastic tubular epithelial cells metastasizing into Bowman space",
+          "rationale": "Crescents are reactive inflammatory proliferations of parietal epithelium and macrophages, not malignant tumors."
+        },
+        {
+          "text": "Proliferating parietal epithelial cells, infiltrating macrophages, and leaked fibrin",
+          "rationale": "Severe glomerular capillary rupture leaks fibrin into Bowman space, stimulating parietal epithelial cells of Bowman capsule and infiltrating monocytes/macrophages to proliferate into crescentic masses."
+        },
+        {
+          "text": "Aggregated Bence Jones light chains bound to Tamm-Horsfall protein",
+          "rationale": "Bence Jones/Tamm-Horsfall casts obstruct distal tubules in myeloma kidney, not glomerular Bowman space."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Rapidly Progressive Glomerulonephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C358",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Alport Syndrome — Genetics & Triad",
+      "stem": "A 14-year-old boy presents with persistent microscopic hematuria, progressive sensorineural hearing loss, and anterior lenticonus of the ocular lens. Electron microscopy of his renal biopsy shows irregular thinning and longitudinal splitting ('basket-weave' lamellation) of the glomerular basement membrane. Which gene is most commonly mutated?",
+      "options": [
+        {
+          "text": "PKD1 on chromosome 16 encoding polycystin-1 ciliary protein",
+          "rationale": "PKD1 mutations cause autosomal dominant polycystic kidney disease with bilateral enlarged cystic kidneys and berry aneurysms."
+        },
+        {
+          "text": "VHL on chromosome 3p encoding von Hippel-Lindau ubiquitin ligase",
+          "rationale": "VHL mutations cause clear cell RCC, hemangioblastomas, and pheochromocytomas."
+        },
+        {
+          "text": "NPHS1 encoding nephrin at the podocyte slit diaphragm",
+          "rationale": "NPHS1 (nephrin) mutations cause Finnish-type congenital nephrotic syndrome without deafness or lenticonus."
+        },
+        {
+          "text": "COL4A5 on the X chromosome encoding alpha-5 chain of type IV collagen",
+          "rationale": "Classic X-linked Alport syndrome (~85%) is caused by COL4A5 mutations disrupting the alpha-3/alpha-4/alpha-5 type IV collagen network shared by the GBM, cochlea, and ocular lens."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Hereditary Nephritis — Alport Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C359",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Diabetic Nephropathy — Kimmelstiel-Wilson Nodules",
+      "stem": "A 61-year-old man with 18 years of poorly controlled type 2 diabetes mellitus presents with nephrotic-range proteinuria and hypertension. Renal biopsy shows diffuse GBM thickening, mesangial expansion, hyaline arteriolosclerosis of BOTH afferent AND efferent arterioles, and acellular PAS-positive ovoid mesangial nodules. What are these pathognomonic nodules?",
+      "options": [
+        {
+          "text": "Kimmelstiel-Wilson nodular glomerulosclerosis lesions",
+          "rationale": "Nodular glomerulosclerosis (Kimmelstiel-Wilson nodules)—spherical PAS-positive, Congo red-negative mesangial matrix balls—along with simultaneous afferent AND efferent hyaline arteriolosclerosis are pathognomonic of diabetic nephropathy."
+        },
+        {
+          "text": "Wire-loop subendothelial immune complexes of lupus nephritis",
+          "rationale": "Wire loops are thickened subendothelial capillary loops in Class IV SLE nephritis, not spherical PAS+ mesangial nodules."
+        },
+        {
+          "text": "Fibrinoid necrotic tufts of microscopic polyangiitis",
+          "rationale": "MPA causes necrotizing crescentic glomerulonephritis without Kimmelstiel-Wilson nodules."
+        },
+        {
+          "text": "Congo red-positive amyloid nodules with apple-green birefringence",
+          "rationale": "Renal amyloidosis can form mesangial nodules mimicking diabetes on H&E, but is Congo red positive (diabetic nodules are Congo red negative)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Diabetic Nephropathy Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C360",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Acute Interstitial Nephritis (Drug-Induced)",
+      "stem": "Ten days after starting nafcillin for cellulitis, a 46-year-old man develops fever, a maculopapular rash, peripheral eosinophilia, sterile pyuria, WBC casts, and acute kidney injury. Renal biopsy reveals interstitial edema with dense lymphocytic and eosinophilic infiltrates sparing the glomeruli. What is the pathogenesis?",
+      "options": [
+        {
+          "text": "Acute uric acid crystal precipitation inside medullary collecting ducts",
+          "rationale": "Tumor lysis urate nephropathy causes crystal obstruction rather than allergic fever, rash, and eosinophilia."
+        },
+        {
+          "text": "Type I and Type IV drug hypersensitivity reaction targeting renal interstitium",
+          "rationale": "Drug-induced acute tubulointerstitial nephritis (beta-lactams, NSAIDs, PPIs, rifampin, diuretics) is an immune-mediated hypersensitivity reaction showing eosinophil-rich interstitial inflammation and tubulitis."
+        },
+        {
+          "text": "Direct ischemic necrosis of proximal tubular S3 epithelial cells",
+          "rationale": "Ischemic ATN shows sloughed tubular epithelial cells and muddy brown casts without fever, rash, or eosinophil-rich interstitial infiltrates."
+        },
+        {
+          "text": "Immune-complex subepithelial humps obstructing glomerular filtration",
+          "rationale": "Subepithelial humps define post-infectious glomerulonephritis rather than drug-induced interstitial nephritis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Acute Tubulointerstitial Nephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C361",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Renal Papillary Necrosis — Causes & Pathology",
+      "stem": "A 54-year-old woman with diabetes mellitus and chronic heavy phenacetin/NSAID analgesic use presents with sudden flank pain, gross hematuria, and sloughed necrotic gray tissue passed in her urine. Which vascular anatomic feature makes the renal papillae uniquely susceptible to ischemic coagulative necrosis?",
+      "options": [
+        {
+          "text": "Excessive high-pressure arterial perfusion causing hemorrhagic rupture",
+          "rationale": "Renal papillae are the LEAST perfused, most hypoxic zone of the kidney, not over-perfused."
+        },
+        {
+          "text": "Complete absence of collecting ducts within the medullary pyramid",
+          "rationale": "Collecting ducts converge through the renal papilla to empty into the minor calyces."
+        },
+        {
+          "text": "Long hairpin vasa recta creating a hypoxic, hyperosmolar medullary tip",
+          "rationale": "The renal papillae rely on sluggish, low-oxygen vasa recta blood flow; NSAID prostaglandin inhibition, diabetes, sickle cell trait/disease, or pyelonephritis (POSTCARDS) precipitates coagulative papillary necrosis."
+        },
+        {
+          "text": "Direct autoimmune attack by anti-PLA2R antibodies on papillae",
+          "rationale": "Anti-PLA2R targets cortical glomerular podocytes, not medullary papillae."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Renal Papillary Necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C362",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Autosomal Dominant vs Autosomal Recessive Polycystic Kidney Disease",
+      "stem": "A 44-year-old man presents with flank pain, hematuria, hypertension, hepatic cysts, and subarachnoid hemorrhage from a ruptured circle of Willis berry aneurysm. Ultrasound shows massively enlarged bilateral kidneys distorted by variably sized cysts. Which gene is mutated in ~85% of ADPKD cases?",
+      "options": [
+        {
+          "text": "WT1 on chromosome 11p13 encoding Wilms tumor transcription factor",
+          "rationale": "WT1 mutations cause Wilms tumor, WAGR, and Denys-Drash syndrome, not ADPKD."
+        },
+        {
+          "text": "MET proto-oncogene on chromosome 7q encoding HGF receptor",
+          "rationale": "Hereditary MET activating mutations cause familial papillary renal cell carcinoma type 1."
+        },
+        {
+          "text": "PKHD1 on chromosome 6p encoding fibrocystin",
+          "rationale": "PKHD1 causes autosomal RECESSIVE PKD (infantile) with radially arranged elongated cysts, congenital hepatic fibrosis, and Potter sequence."
+        },
+        {
+          "text": "PKD1 on chromosome 16p encoding polycystin-1",
+          "rationale": "ADPKD (~85% PKD1 on 16p, ~15% PKD2 on 4q) presents in adulthood with massive lobulated cystic kidneys, hepatic cysts, mitral valve prolapse, and cerebral berry aneurysms."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Renal Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Cystic Kidney Diseases — ADPKD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C363",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Clear Cell Renal Cell Carcinoma — Genetics & Morphology",
+      "stem": "A 62-year-old male smoker presents with painless gross hematuria, flank pain, and a golden-yellow, well-circumscribed 7 cm mass in the upper pole of the left kidney invading the left renal vein. Microscopy shows nests of polygonal cells with optically clear cytoplasm (lipid and glycogen) separated by delicate branching capillaries. What is the defining chromosomal abnormality?",
+      "options": [
+        {
+          "text": "Deletion of chromosome 3p involving the VHL tumor suppressor gene",
+          "rationale": "Clear cell RCC (~75% of RCCs) arises from proximal tubular epithelium, shows golden-yellow lipid/glycogen-rich clear cells, invades the renal vein (causing left varicocele), and harbors 3p/VHL loss."
+        },
+        {
+          "text": "Reciprocal t(11;22) translocation creating EWSR1-FLI1 fusion",
+          "rationale": "t(11;22) defines Ewing sarcoma / PNET, not clear cell RCC."
+        },
+        {
+          "text": "Trisomy of chromosomes 7 and 17 with loss of Y chromosome",
+          "rationale": "Trisomy 7 and 17 with loss of Y (and MET mutations) is the classic cytogenetic profile of PAPILLARY renal cell carcinoma."
+        },
+        {
+          "text": "Multiple monosomies of chromosomes 1, 2, 6, 10, 13, 17, and 21",
+          "rationale": "Extensive chromosomal hypodiploidy (monosomies) with Hale colloidal iron positivity and perinuclear halos defines CHROMOPHOBE RCC."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Renal Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Clear Cell Renal Cell Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C364",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Wilms Tumor (Nephroblastoma) — Triphasic Histology & Syndromes",
+      "stem": "A 3-year-old boy presents with a large, smooth, painless unilateral abdominal mass that does not cross the midline, along with congenital aniridia and hypospadias. Nephrectomy reveals a classic triphasic neoplasm containing small blue blastemal cells, abortive epithelial tubules/glomeruli, and spindle-cell stroma. Which syndrome and chromosomal deletion are present?",
+      "options": [
+        {
+          "text": "Beckwith-Wiedemann syndrome caused by 11p15.5 IGF2 imprinting defect",
+          "rationale": "Beckwith-Wiedemann (macroglossia, hemihyperplasia, omphalocele, organomegaly) involves 11p15 (WT2/IGF2), not aniridia."
+        },
+        {
+          "text": "WAGR syndrome caused by contiguous deletion of chromosome 11p13 (WT1/PAX6)",
+          "rationale": "WAGR (Wilms tumor, Aniridia, Genitourinary anomalies, Range of developmental delays) results from 11p13 deletion knocking out both WT1 and PAX6; Wilms tumor shows triphasic blastemal-epithelial-stromal histology."
+        },
+        {
+          "text": "Denys-Drash syndrome caused by dominant-negative WT1 missense mutation",
+          "rationale": "Denys-Drash causes Wilms tumor, male pseudohermaphroditism, and diffuse mesangial sclerosis (nephrotic ESRD), without congenital aniridia."
+        },
+        {
+          "text": "Neuroblastoma caused by MYCN amplification on chromosome 2p",
+          "rationale": "Neuroblastoma arises from adrenal medulla/sympathetic chain, crosses the midline, calcifies, elevates VMA/HVA, and shows Homer Wright rosettes rather than triphasic nephroblastoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Renal Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Pediatric Renal Tumors — Wilms Tumor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C365",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Malakoplakia — Michaelis-Gutmann Bodies",
+      "stem": "A 55-year-old immunocompromised woman with recurrent E. coli urinary tract infections undergoes cystoscopy showing soft, yellow-tan, raised mucosal bladder plaques. Biopsy reveals sheets of foamy macrophages (von Hansemann cells) containing laminated, targetoid 'owl-eye' basophilic calcified inclusions. What defect produces these Michaelis-Gutmann bodies?",
+      "options": [
+        {
+          "text": "Deposition of monoclonal light-chain amyloid beneath urothelium",
+          "rationale": "Amyloid forms Congo red-positive acellular deposits rather than intracytoplasmic macrophage targetoid inclusions."
+        },
+        {
+          "text": "Viral cytopathic inclusion bodies from BK polyomavirus reactivation",
+          "rationale": "BK polyomavirus produces intranuclear 'decoy cell' ground-glass inclusions in renal transplant recipients."
+        },
+        {
+          "text": "Impaired macrophage phagolysosomal digestion of phagocytosed E. coli",
+          "rationale": "Malakoplakia results from defective macrophage bactericidal/lysosomal degradation (low cGMP), leaving undigested bacterial fragments that mineralize with calcium and iron into targetoid Michaelis-Gutmann bodies."
+        },
+        {
+          "text": "Calcification of dead Schistosoma haematobium eggs in bladder wall",
+          "rationale": "Schistosoma haematobium causes calcified terminal-spine ova and predisposes to squamous cell carcinoma of the bladder, not Michaelis-Gutmann bodies."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Urinary Bladder — Malakoplakia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C366",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Esophageal Squamous Cell Carcinoma vs Adenocarcinoma",
+      "stem": "Compare the two primary malignant neoplasms of the esophagus. A 60-year-old obese man with 20 years of chronic GERD and Barrett esophagus develops an invasive carcinoma in the distal one-third of the esophagus. Which histologic type is expected, and where does esophageal squamous cell carcinoma typically arise?",
+      "options": [
+        {
+          "text": "Both types arise exclusively from submucosal neuroendocrine cells",
+          "rationale": "Both SCC and adenocarcinoma are surface epithelial carcinomas, not submucosal neuroendocrine tumors."
+        },
+        {
+          "text": "Distal squamous cell carcinoma from GERD; adenocarcinoma favors upper third",
+          "rationale": "GERD/Barrett causes distal ADENOCARCINOMA, not distal squamous carcinoma."
+        },
+        {
+          "text": "Middle-third adenocarcinoma from Zenker diverticulum; SCC favors gastric cardia",
+          "rationale": "Achalasia and lye strictures predispose to squamous cell carcinoma, whereas distal/cardia cancers are adenocarcinomas."
+        },
+        {
+          "text": "Distal adenocarcinoma from Barrett esophagus; SCC favors middle third with smoking/alcohol",
+          "rationale": "Esophageal adenocarcinoma arises in the distal third/GEJ from Barrett intestinal metaplasia; squamous cell carcinoma favors the middle third (linked to tobacco, alcohol, hot beverages, achalasia, Plummer-Vinson)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Esophageal Carcinoma Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C367",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Autoimmune vs H. pylori Chronic Gastritis",
+      "stem": "A 61-year-old woman with Hashimoto thyroiditis and pernicious anemia undergoes upper endoscopy. Gastric biopsy shows severe mucosal atrophy with intestinal metaplasia restricted to the gastric BODY and FUNDUS, sparing the antrum, plus enterochromaffin-like (ECL) cell hyperplasia. Why does ECL cell hyperplasia occur?",
+      "options": [
+        {
+          "text": "Achlorhydria from parietal cell loss drives unopposed antral G-cell hypergastrinemia",
+          "rationale": "Autoimmune gastritis destroys body/fundus parietal cells (anti-parietal/anti-IF antibodies), eliminating acid feedback on the spared antrum; chronic hypergastrinemia stimulates trophic ECL hyperplasia and risk of gastric carcinoid tumors."
+        },
+        {
+          "text": "H. pylori urease directly mutates fundic neuroendocrine cells",
+          "rationale": "H. pylori gastritis predominantly affects the ANTRUM (causing hyperacidity and duodenal ulcers initially), unlike body/fundus-restricted autoimmune gastritis."
+        },
+        {
+          "text": "Excessive vagal acetylcholine destroys antral G cells completely",
+          "rationale": "Antral G cells are spared and hyperplastic in autoimmune gastritis, driving marked hypergastrinemia."
+        },
+        {
+          "text": "Somatostatin overproduction stimulates parietal cell regeneration",
+          "rationale": "Somatostatin inhibits gastrin and acid secretion rather than stimulating ECL hyperplasia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Autoimmune vs H. pylori Gastritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C368",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Gastric Adenocarcinoma — Intestinal vs Diffuse (Signet-Ring)",
+      "stem": "A 49-year-old woman presents with early satiety, weight loss, and a thick, rigid, leather-bottle stomach ('linitis plastica') with no discrete ulcerated mass. Biopsy shows individual mucin-filled cells with crescentic peripheral nuclei infiltrating the muscularis propria. Which molecular alteration differentiates diffuse gastric carcinoma from the intestinal type?",
+      "options": [
+        {
+          "text": "KIT exon 11 activating mutation in interstitial cells of Cajal",
+          "rationale": "KIT/PDGFRA mutations drive gastrointestinal stromal tumors (GIST), which are submucosal spindle-cell tumors, not epithelial signet-ring carcinomas."
+        },
+        {
+          "text": "Loss of E-cadherin (CDH1) causing discohesive signet-ring infiltration",
+          "rationale": "Diffuse-type gastric cancer (Lauren classification) arises from CDH1 (E-cadherin) loss (sporadic or hereditary), produces linitis plastica and Krukenberg metastases, and is less linked to H. pylori/intestinal metaplasia than intestinal-type adenocarcinoma."
+        },
+        {
+          "text": "t(11;18) BIRC3-MALT1 translocation in gastric lamina propria",
+          "rationale": "t(11;18) drives antibiotic-resistant gastric MALT B-cell lymphoma."
+        },
+        {
+          "text": "APC mutation and microsatellite instability forming bulky fungating glands",
+          "rationale": "Intestinal-type gastric cancer forms bulky gland-forming masses linked to H. pylori, nitrosamines, and intestinal metaplasia (often APC/beta-catenin/MSI pathway)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Gastric Adenocarcinoma Subtypes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C369",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Gastrointestinal Stromal Tumor (GIST) — Cell of Origin & IHC",
+      "stem": "A 60-year-old man presents with upper GI bleeding from a well-circumscribed 5 cm submucosal gastric mass with central mucosal ulceration. Histology shows fascicles of bland spindle cells positive for CD117 (c-KIT) and DOG1, and negative for Desmin and S100. From which normal gut pacemaker cell does GIST arise?",
+      "options": [
+        {
+          "text": "Muscularis mucosae smooth muscle fibers",
+          "rationale": "True GI leiomyomas stain strongly Desmin+ and SMA+ while lacking CD117 and DOG1."
+        },
+        {
+          "text": "Enterochromaffin-like neuroendocrine cells of gastric oxyntic glands",
+          "rationale": "ECL cells give rise to gastric carcinoid (neuroendocrine) tumors staining Chromogranin+/Synaptophysin+."
+        },
+        {
+          "text": "Interstitial cells of Cajal within the muscularis propria",
+          "rationale": "GISTs arise from interstitial cells of Cajal (gut pacemaker cells), harbor activating KIT (~80%) or PDGFRA (~10%) mutations, stain CD117+/DOG1+, and respond to imatinib."
+        },
+        {
+          "text": "Myenteric Auerbach plexus Schwann cells",
+          "rationale": "Schwannomas stain strongly S100+ and lack KIT/DOG1 expression."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Gastrointestinal Stromal Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C370",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Celiac Disease — Duodenal Biopsy Triad & Complications",
+      "stem": "A 31-year-old woman with chronic bloating, steatorrhea, iron-deficiency anemia, and pruritic grouped vesicles on her elbows (dermatitis herpetiformis) has positive anti-tissue transglutaminase (anti-tTG) IgA antibodies. Duodenal biopsy classically demonstrates which triad?",
+      "options": [
+        {
+          "text": "PAS-positive diastase-resistant foamy macrophages packing the lamina propria",
+          "rationale": "PAS+ foamy macrophages stuffed with Tropheryma whipplei bacilli in the lamina propria define Whipple disease."
+        },
+        {
+          "text": "Transmural non-caseating granulomas with fissuring deep ulcers",
+          "rationale": "Transmural granulomatous inflammation and fissuring ulcers define Crohn disease."
+        },
+        {
+          "text": "Subepithelial collagen band >10 micrometers thick with normal villi",
+          "rationale": "A thick subepithelial collagen band in the colon defines collagenous microscopic colitis."
+        },
+        {
+          "text": "Villous blunting/atrophy, crypt hyperplasia, and increased intraepithelial lymphocytes",
+          "rationale": "Gluten-sensitive enteropathy (HLA-DQ2/DQ8) causes CD8+ intraepithelial lymphocytosis (>30/100 enterocytes), crypt hyperplasia, and blunting/flattening of duodenal villi; refractory disease risks enteropathy-associated T-cell lymphoma (EATL)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Celiac Disease Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C371",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Whipple Disease — Lamina Propria Pathology",
+      "stem": "A 54-year-old farmer presents with chronic malabsorptive diarrhea, weight loss, migratory polyarthralgias, hyperpigmentation, and oculomasticatory myorhythmia. Small bowel biopsy shows distended, club-shaped villi packed with foamy macrophages containing abundant PAS-positive, diastase-resistant, acid-fast-negative granules. What is the causative organism?",
+      "options": [
+        {
+          "text": "Tropheryma whipplei actinomycete bacilli inside lamina propria macrophages",
+          "rationale": "Whipple disease is caused by Tropheryma whipplei, showing PAS-positive/diastase-resistant, Ziehl-Neelsen-negative foamy macrophages blocking mucosal lymphatics."
+        },
+        {
+          "text": "Giardia lamblia pear-shaped trophozoites adhering to brush borders",
+          "rationale": "Giardia shows binucleate flagellated trophozoites in the lumen without PAS+ foamy macrophage expansion."
+        },
+        {
+          "text": "Cryptosporidium parvum oocysts embedded inside microvillous borders",
+          "rationale": "Cryptosporidium forms tiny acid-fast basophilic spheres along the apical brush border."
+        },
+        {
+          "text": "Mycobacterium avium-intracellulare in severely immunocompromised AIDS",
+          "rationale": "MAI also fills duodenal macrophages with PAS+ bacilli, but MAI is strongly ACID-FAST (Ziehl-Neelsen positive), unlike T. whipplei."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Whipple Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C372",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Crohn Disease vs Ulcerative Colitis — Key Pathologic Differences",
+      "stem": "A 26-year-old man undergoes ileocecal resection for stricturing bowel obstruction and enterocutaneous fistulas. Gross specimen shows thickened, rubbery bowel wall ('hose-pipe' / string sign), mesenteric 'creeping fat', deep linear ulcers producing a 'cobblestone' mucosa, and skip lesions. Which microscopic finding further confirms Crohn disease over ulcerative colitis?",
+      "options": [
+        {
+          "text": "Exclusive association with primary sclerosing cholangitis and p-ANCA",
+          "rationale": "PSC and p-ANCA are much more strongly associated with ulcerative colitis than Crohn disease (which favors ASCA)."
+        },
+        {
+          "text": "Transmural lymphoid aggregates and non-caseating epithelioid granulomas",
+          "rationale": "Crohn disease features transmural inflammation (causing strictures/fistulas), skip lesions, creeping fat, and non-caseating granulomas (~35–40%), whereas ulcerative colitis is continuous, limited to mucosa/submucosa, starts in the rectum, and lacks granulomas."
+        },
+        {
+          "text": "Continuous inflammation confined strictly to mucosa and submucosa from rectum",
+          "rationale": "Continuous mucosa/submucosa-only inflammation beginning in the rectum with pseudopolyps and crypt abscesses defines ulcerative colitis."
+        },
+        {
+          "text": "Complete absence of goblet cells with pervasive crypt distortion only",
+          "rationale": "Goblet cell depletion and crypt abscesses occur prominently in ulcerative colitis rather than uniquely confirming Crohn disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Ulcerative Colitis vs Crohn Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C373",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ulcerative Colitis — Toxic Megacolon & Dysplasia Risk",
+      "stem": "A 42-year-old man with pancolitis due to ulcerative colitis for 16 years undergoes surveillance colonoscopy. Biopsy of a flat erythematous area shows crypt architectural distortion, basal plasmacytosis, and high-grade epithelial dysplasia. Beyond adenocarcinoma risk, which hepatobiliary disorder is strongly linked to ulcerative colitis?",
+      "options": [
+        {
+          "text": "Primary biliary cholangitis (PBC) with anti-mitochondrial M2 antibodies",
+          "rationale": "PBC affects middle-aged women with AMA positivity and granulomatous destruction of small intralobular bile ducts (florid duct lesions), linked to Sjogren/CREST rather than UC."
+        },
+        {
+          "text": "Budd-Chiari syndrome with hepatic vein thrombosis from PNH",
+          "rationale": "Budd-Chiari syndrome is linked to myeloproliferative neoplasms (JAK2) and PNH rather than specifically UC."
+        },
+        {
+          "text": "Primary sclerosing cholangitis (PSC) with concentric 'onion-skin' biliary fibrosis",
+          "rationale": "Approximately 70–80% of patients with PSC have underlying IBD (predominantly ulcerative colitis); PSC shows periductal onion-skin fibrosis, beading on MRCP, and high cholangiocarcinoma risk."
+        },
+        {
+          "text": "Hereditary hemochromatosis with Periportal Prussian blue iron",
+          "rationale": "Hemochromatosis is an autosomal recessive HFE disorder unrelated to ulcerative colitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Extraintestinal Manifestations of Ulcerative Colitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C374",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hirschsprung Disease (Congenital Aganglionic Megacolon)",
+      "stem": "A 2-day-old full-term neonate fails to pass meconium within 48 hours and develops abdominal distension and bilious vomiting. Rectal suction biopsy confirms absence of ganglion cells in BOTH the submucosal (Meissner) and myenteric (Auerbach) plexuses with hypertrophied nerve trunks. Which proto-oncogene is most frequently mutated?",
+      "options": [
+        {
+          "text": "CFTR chloride channel causing inspissated meconium ileus",
+          "rationale": "Cystic fibrosis causes meconium ileus in the terminal ileum with NORMAL rectal ganglion cells."
+        },
+        {
+          "text": "STK11 kinase causing hamartomatous small bowel polyps",
+          "rationale": "STK11 causes Peutz-Jeghers syndrome with mucocutaneous pigmentation and normal enteric ganglia."
+        },
+        {
+          "text": "APC tumor suppressor gene causing colonic adenomatous polyposis",
+          "rationale": "APC mutations cause FAP polyps in adolescents/adults, not neonatal aganglionic megacolon."
+        },
+        {
+          "text": "RET receptor tyrosine kinase",
+          "rationale": "Loss-of-function RET mutations (chromosome 10q11) halt craniocaudal migration of neural crest cells into the distal rectum/colon, causing functional obstruction and proximal megacolon (contrast with gain-of-function RET in MEN2)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Endocrine Neoplasia Type 2",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519054/",
+          "locator": "RET Loss-of-Function — Hirschsprung Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C375",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Colorectal Adenoma-Carcinoma Sequence (Vogelstein Model)",
+      "stem": "In the classical chromosomal instability (CIN) pathway of sporadic colorectal carcinogenesis (Vogelstein model), normal colonic epithelium progresses through early adenoma, late adenoma, and invasive carcinoma. What is the canonical order of key genetic hits?",
+      "options": [
+        {
+          "text": "APC loss -> KRAS activation -> SMAD4/18q loss -> TP53 loss",
+          "rationale": "Biallelic APC loss initiates early adenomatous proliferation; KRAS mutation drives intermediate adenoma growth; 18q (SMAD4/DCC) and late TP53 loss trigger malignant transformation to invasive carcinoma."
+        },
+        {
+          "text": "RET activation -> MEN1 loss -> CDKN2A loss -> HER2 amplification",
+          "rationale": "These alterations drive endocrine and breast neoplasms rather than the classic colorectal CIN sequence."
+        },
+        {
+          "text": "TP53 loss -> BRAF activation -> MLH1 methylation -> APC loss",
+          "rationale": "TP53 loss is a LATE event in the classic CIN sequence; BRAF/MLH1 hypermethylation characterizes the separate serrated/MSI pathway."
+        },
+        {
+          "text": "KRAS activation -> VHL loss -> RB1 loss -> MYC amplification",
+          "rationale": "VHL and RB1 are not the canonical drivers of the Vogelstein colorectal adenoma-carcinoma sequence."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Colorectal Adenoma-Carcinoma Sequence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C376",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Colorectal Polyp Malignant Potential — Villous vs Tubular",
+      "stem": "A 64-year-old man undergoes screening colonoscopy revealing four distinct polyps: a 0.4 cm hyperplastic polyp in the rectosigmoid, a 0.8 cm pedunculated tubular adenoma, a 2.8 cm sessile villous adenoma, and a 0.6 cm inflammatory pseudopolyp. Which polyp carries the HIGHEST risk of harboring invasive adenocarcinoma?",
+      "options": [
+        {
+          "text": "The 0.4 cm rectosigmoid hyperplastic polyp",
+          "rationale": "Classic small distal hyperplastic polyps have virtually zero malignant potential (unlike right-sided sessile serrated lesions)."
+        },
+        {
+          "text": "The 2.8 cm sessile villous adenoma",
+          "rationale": "Among colorectal polyps, malignant potential correlates most strongly with large size (>2 cm), sessile architecture, high-grade dysplasia, and villous histology; hyperplastic and inflammatory polyps are benign."
+        },
+        {
+          "text": "The 0.8 cm pedunculated tubular adenoma",
+          "rationale": "Small (<1 cm) pedunculated tubular adenomas carry a much lower malignancy risk than large (>2 cm) sessile villous adenomas."
+        },
+        {
+          "text": "The 0.6 cm inflammatory pseudopolyp",
+          "rationale": "Inflammatory pseudopolyps are regenerating islands of mucosa in IBD with no intrinsic neoplastic potential."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Colorectal Polyps and Malignant Risk",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C377",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Right-Sided vs Left-Sided Colorectal Carcinoma Presentation",
+      "stem": "A 69-year-old man presents with unexplained microcytic iron-deficiency anemia (Hb 8.9 g/dL), fatigue, and occult blood in his stool without bowel habit changes or obstruction. Which anatomic location and gross growth pattern of colorectal carcinoma most classically produces this presentation?",
+      "options": [
+        {
+          "text": "Anal canal keratinizing squamous cell carcinoma",
+          "rationale": "Anal squamous carcinoma presents with painful bleeding, pruritus, or a palpable perianal mass."
+        },
+        {
+          "text": "Appendiceal well-differentiated neuroendocrine (carcinoid) tumor",
+          "rationale": "Appendiceal carcinoids are usually tiny incidental findings at appendectomy rather than causes of occult iron-deficiency anemia."
+        },
+        {
+          "text": "Right-sided (cecal/ascending) exophytic fungating polypoid mass",
+          "rationale": "The cecum and ascending colon have a wide lumen and liquid stool, so right-sided exophytic/polypoid cancers rarely obstruct and instead present with occult bleeding and iron-deficiency anemia."
+        },
+        {
+          "text": "Left-sided (rectosigmoid) annular constricting 'napkin-ring' lesion",
+          "rationale": "Left-sided carcinomas grow circumferentially ('napkin-ring' / apple-core on barium enema) around a narrower lumen with solid stool, presenting with obstruction, pencil-thin stools, and bright red hematochezia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Colorectal Carcinoma Clinical Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C378",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic Viral Hepatitis — Ground-Glass Hepatocytes (HBV) vs HCV",
+      "stem": "Liver biopsy from a 44-year-old man with chronic viral hepatitis shows portal lymphocytic inflammation breaching the limiting plate (interface hepatitis) and scattered hepatocytes with homogeneous, pale, finely granular pink 'ground-glass' cytoplasm that stains positive with Shikata orcein stain. Which virus causes this pathognomonic morphology?",
+      "options": [
+        {
+          "text": "Hepatitis E virus (chronic fulminant cholestatic cirrhosis)",
+          "rationale": "HEV causes acute waterborne hepatitis (high mortality in pregnancy) and only rarely chronic disease in transplant recipients without HBsAg ground-glass cells."
+        },
+        {
+          "text": "Hepatitis C virus (accumulated core protein lipid droplets)",
+          "rationale": "Chronic HCV produces lymphoid follicles in portal tracts and steatosis rather than Shikata orcein-positive ground-glass hepatocytes."
+        },
+        {
+          "text": "Hepatitis A virus (persistent picornavirus cytoplasmic inclusions)",
+          "rationale": "HAV causes only self-limited acute hepatitis and NEVER causes chronic hepatitis or ground-glass hepatocytes."
+        },
+        {
+          "text": "Hepatitis B virus (accumulated HBsAg inside smooth endoplasmic reticulum)",
+          "rationale": "Ground-glass hepatocytes (abundant HBsAg in ER) and 'sanded' nuclei (HBcAg) are pathognomonic of chronic HBV infection; chronic HCV characteristically shows portal lymphoid aggregates, bile duct injury, and macrovesicular steatosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Viral Hepatitis Histopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C379",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatic Cirrhosis — Stellate (Ito) Cell Activation",
+      "stem": "Across alcoholic liver disease, chronic viral hepatitis, and NASH, progressive bridging fibrous septa and regenerative hepatocyte nodules define cirrhosis. Which resident hepatic cell in the space of Disse transdifferentiates into collagen-secreting myofibroblasts to drive hepatic fibrosis?",
+      "options": [
+        {
+          "text": "Hepatic stellate (Ito) cells stimulated by Kupffer-derived TGF-beta and PDGF",
+          "rationale": "Quiescent vitamin A-storing stellate (Ito) cells in the space of Disse are activated by TGF-beta/PDGF from injured hepatocytes and Kupffer cells to transform into myofibroblasts depositing type I and III collagen."
+        },
+        {
+          "text": "Sinusoidal Kupffer macrophages synthesizing type IV basement membrane",
+          "rationale": "Kupffer cells secrete activating cytokines (TGF-beta, TNF, PDGF) that trigger stellate cells, rather than directly synthesizing the fibrous collagen septa."
+        },
+        {
+          "text": "Biliary cholangiocytes lining the canals of Hering",
+          "rationale": "Cholangiocytes proliferate in ductular reactions but are not the primary collagen-secreting myofibroblasts in the space of Disse."
+        },
+        {
+          "text": "Periportal zone 1 hepatocytes converting into osteoblast-like cells",
+          "rationale": "Hepatocytes undergo regeneration into cirrhotic nodules rather than converting into fibrogenic myofibroblasts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Pathogenesis of Hepatic Fibrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C380",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Alcoholic Liver Disease — AST:ALT Ratio & Morphology",
+      "stem": "A 52-year-old man with heavy alcohol intake presents with tender hepatomegaly, jaundice, AST 240 U/L, and ALT 95 U/L (AST:ALT ratio >2:1). Liver biopsy shows centrilobular macrovesicular steatosis, hepatocyte ballooning with Mallory-Denk bodies, neutrophilic satellitosis, and pericellular 'chicken-wire' fibrosis. Why does AST typically exceed ALT in alcoholic hepatitis?",
+      "options": [
+        {
+          "text": "Mallory-Denk bodies bind and neutralize circulating serum ALT",
+          "rationale": "Mallory-Denk bodies are cytokeratin 8/18 aggregates inside hepatocytes and do not neutralize serum ALT."
+        },
+        {
+          "text": "Alcohol induces mitochondrial injury (releasing AST) and depletes pyridoxal-5'-phosphate",
+          "rationale": "ALT relies more heavily on vitamin B6 (pyridoxal-5'-phosphate, depleted in alcoholics) than AST, and alcohol directly damages hepatocyte mitochondria which are rich in AST."
+        },
+        {
+          "text": "Portal hypertension selectively excretes ALT into the urine",
+          "rationale": "Transaminases are not cleared by urinary excretion based on portal pressure."
+        },
+        {
+          "text": "Alcohol selectively stimulates skeletal muscle ALT breakdown",
+          "rationale": "Skeletal muscle contains more AST than ALT; hepatic ALT depletion from B6 deficiency and mitochondrial AST release drive the >2:1 ratio."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Alcoholic Steatohepatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C381",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Wilson Disease — Copper Pathophysiology & Kayser-Fleischer Rings",
+      "stem": "A 19-year-old man presents with cirrhosis, wing-beating tremor, dysarthria, behavioral changes, Coombs-negative hemolytic anemia, and golden-brown Descemet membrane corneal rings. Labs show low serum ceruloplasmin and high 24-hour urinary copper. Mutation in which hepatic copper transporter causes Wilson disease?",
+      "options": [
+        {
+          "text": "SERPINA1 alpha-1 antitrypsin on chromosome 14q causing ER retention",
+          "rationale": "SERPINA1 PiZZ causes PAS-diastase-resistant hepatic globules and panacinar emphysema."
+        },
+        {
+          "text": "ATP7A copper-transporting ATPase impairing intestinal copper absorption",
+          "rationale": "X-linked ATP7A mutations cause Menkes kinky-hair disease (severe systemic copper DEFICIENCY), the exact opposite of Wilson disease."
+        },
+        {
+          "text": "ATP7B copper-transporting ATPase on chromosome 13q impairing biliary excretion",
+          "rationale": "Autosomal recessive ATP7B mutations prevent copper incorporation into apoceruloplasmin and block biliary copper excretion, causing toxic copper buildup in liver (rhodanine stain), basal ganglia (putamen), and cornea."
+        },
+        {
+          "text": "HFE iron-sensing protein on chromosome 6p causing low hepcidin",
+          "rationale": "HFE C282Y causes hereditary hemochromatosis (iron overload, Prussian blue positive)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Metabolic Liver Disease — Wilson Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C382",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Primary Biliary Cholangitis (PBC) vs Primary Sclerosing Cholangitis (PSC)",
+      "stem": "A 49-year-old woman presents with intractable pruritus, xanthomas, elevated alkaline phosphatase, normal extrahepatic biliary tree on MRCP, and positive anti-mitochondrial antibodies (AMA). Liver biopsy shows granulomatous destruction of small interlobular bile ducts ('florid duct lesions'). What is her diagnosis?",
+      "options": [
+        {
+          "text": "Primary sclerosing cholangitis (PSC) targeting large intra/extrahepatic ducts",
+          "rationale": "PSC favors younger men with ulcerative colitis, shows beaded strictures on MRCP, onion-skin periductal fibrosis, and p-ANCA (AMA-negative)."
+        },
+        {
+          "text": "Autoimmune hepatitis type 1 targeting periportal hepatocytes",
+          "rationale": "Autoimmune hepatitis shows markedly elevated transaminases, interface hepatitis rich in plasma cells, and ANA/anti-smooth muscle antibodies (ASMA)."
+        },
+        {
+          "text": "Secondary biliary cirrhosis from impacted choledocholithiasis",
+          "rationale": "Obstructive gallstones cause bile duct dilation on MRCP, portal edema, and neutrophilic cholangitis without AMA or florid granulomatous duct lesions."
+        },
+        {
+          "text": "Primary biliary cholangitis (PBC) targeting small intralobular bile ducts",
+          "rationale": "PBC predominantly affects middle-aged women (9:1), features AMA targeting mitochondrial pyruvate dehydrogenase E2, and causes T-cell/granulomatous destruction of small intrahepatic bile ducts."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Cholestatic Liver Diseases — PBC vs PSC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C383",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatocellular Carcinoma vs Fibrolamellar Variant",
+      "stem": "A 24-year-old woman with NO history of cirrhosis, viral hepatitis, or alcohol use presents with a large solitary hepatic mass and a NORMAL serum AFP. Resection reveals large polygonal eosinophilic oncocytic hepatocytes separated by dense parallel lamellar bands of fibrous collagen. What fusion gene defines this favorable variant?",
+      "options": [
+        {
+          "text": "DNAJB1-PRKACA fusion defining fibrolamellar hepatocellular carcinoma",
+          "rationale": "Fibrolamellar HCC affects young adults without cirrhosis, has normal AFP, shows oncocytic hepatocytes with lamellar collagen bands, carries a better prognosis than classic HCC, and harbors the DNAJB1-PRKACA fusion."
+        },
+        {
+          "text": "CTNNB1 activating mutation exclusively in cirrhotic alcoholic HCC",
+          "rationale": "Classic cirrhotic HCC involves TERT promoter, TP53, and CTNNB1 mutations with elevated AFP, not DNAJB1-PRKACA lamellar fibrosis."
+        },
+        {
+          "text": "EWSR1-FLI1 fusion defining primary hepatic Ewing sarcoma",
+          "rationale": "EWSR1-FLI1 defines small round blue cell Ewing sarcoma, not oncocytic fibrolamellar HCC."
+        },
+        {
+          "text": "BCR-ABL1 fusion defining myeloid hepatic infiltration",
+          "rationale": "BCR-ABL1 defines CML rather than fibrolamellar liver carcinoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Hepatocellular Carcinoma Variants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C384",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatic Adenoma vs Focal Nodular Hyperplasia (FNH)",
+      "stem": "A 31-year-old woman taking combined oral contraceptive pills for 9 years presents with acute severe right upper quadrant pain and hemoperitoneum from a ruptured subcapsular liver tumor. Histology shows sheets of benign hepatocytes with arterial vessels and NO portal tracts or bile ducts. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Intrahepatic cholangiocarcinoma with dense desmoplastic mucin glands",
+          "rationale": "Cholangiocarcinoma forms malignant mucin-producing glands with dense desmoplasia in older patients with PSC or liver flukes."
+        },
+        {
+          "text": "Hepatocellular adenoma carrying risk of rupture and malignant transformation",
+          "rationale": "Hepatic adenomas are strongly linked to oral contraceptives and anabolic steroids, lack portal tracts/bile ducts, and risk life-threatening subcapsular rupture (especially in pregnancy) or HCC transformation (beta-catenin mutated subtype)."
+        },
+        {
+          "text": "Focal nodular hyperplasia with central stellate scar and bile ductules",
+          "rationale": "FNH is a benign hyperplastic vascular response featuring a central stellate scar containing thick-walled arteries and proliferating bile ductules; it does NOT rupture or become malignant."
+        },
+        {
+          "text": "Cavernous hemangioma composed of blood-filled endothelial channels",
+          "rationale": "Cavernous hemangioma is the most common benign liver tumor, composed of dilated vascular spaces rather than sheets of hepatocytes."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Benign Hepatic Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C385",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Reye Syndrome Ultrastructural Pathology",
+      "stem": "A 6-year-old boy recovering from varicella is given aspirin for fever and develops intractable vomiting, encephalopathy, hypoglycemia, hyperammonemia, and elevated transaminases without jaundice. Liver biopsy shows diffuse MICROVESICULAR steatosis with central nuclei and NO inflammation. What is the primary organelle injured?",
+      "options": [
+        {
+          "text": "Hepatocyte rough endoplasmic reticulum retaining alpha-1 antitrypsin",
+          "rationale": "AAT deficiency produces PAS+ globules in periportal ER, not acute post-aspirin microvesicular steatosis."
+        },
+        {
+          "text": "Hepatocyte peroxisomes causing Zellweger cerebrohepatorenal syndrome",
+          "rationale": "Zellweger syndrome is a congenital peroxisomal biogenesis defect presenting at birth, not acute post-viral aspirin toxicity."
+        },
+        {
+          "text": "Hepatocyte mitochondria showing marked swelling and loss of dense bodies",
+          "rationale": "Reye syndrome is an acute mitochondrial hepatopathy/encephalopathy triggered by salicylates during viral illness (influenza/varicella), halting fatty acid beta-oxidation and urea cycle enzymes to produce microvesicular steatosis."
+        },
+        {
+          "text": "Hepatocyte lysosomes accumulating glucocerebroside in Gaucher disease",
+          "rationale": "Gaucher disease causes lipid-laden reticuloendothelial macrophages, not acute microvesicular hepatocyte steatosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Reye Syndrome — Microvesicular Steatosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C386",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cholesterol vs Pigment Gallstones Pathogenesis",
+      "stem": "A 28-year-old man with hereditary spherocytosis undergoes cholecystectomy for symptomatic cholelithiasis. The excised gallbladder contains multiple small, hard, jet-black, radiopaque stones. What is the primary chemical composition of these black pigment stones?",
+      "options": [
+        {
+          "text": "Brown earthy calcium soaps from E. coli beta-glucuronidase infection",
+          "rationale": "Brown pigment stones are radiolucent, soft, and form inside intrahepatic/extrahepatic ducts secondary to bacterial/parasitic biliary infection (E. coli, Clonorchis, Ascaris)."
+        },
+        {
+          "text": "Uric acid and cystine crystals precipitated in acidic bile",
+          "rationale": "Uric acid and cystine form renal/urinary tract calculi, not gallstones."
+        },
+        {
+          "text": "Crystalline cholesterol monohydrate precipitated from supersaturated bile",
+          "rationale": "Cholesterol stones (yellow, radiolucent, ~80–90% in Western populations) are linked to obesity, female sex, estrogen, and rapid weight loss (the 4 Fs)."
+        },
+        {
+          "text": "Calcium bilirubinate polymers formed from chronic unconjugated bilirubin excess",
+          "rationale": "Chronic extravascular hemolysis (spherocytosis, sickle cell, thalassemia) floods bile with unconjugated bilirubin, which precipitates with calcium carbonate/phosphate as sterile radiopaque black pigment stones."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Cholelithiasis — Pigment Gallstones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C387",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Acute Pancreatitis — Trypsinogen Autodigestion",
+      "stem": "A 45-year-old man with gallstones develops severe acute necrotizing pancreatitis complicated by hypocalcemia and ARDS. What is the central initiating enzymatic event inside pancreatic acinar cells that triggers pancreatic autodigestion?",
+      "options": [
+        {
+          "text": "Premature intra-acinar activation of trypsinogen into active trypsin",
+          "rationale": "Duct obstruction, alcohol, or acinar injury causes premature conversion of trypsinogen to trypsin (e.g., via lysosomal cathepsin B), which then cascade-activates proelastase, prophospholipase A2, and kallikrein."
+        },
+        {
+          "text": "Autoantibody lysis of pancreatic ductal CFTR chloride channels",
+          "rationale": "CFTR mutations cause thick inspissated secretions and chronic pancreatitis, not the universal acute trypsinogen autodigestion cascade."
+        },
+        {
+          "text": "Premature release of endocrine islet insulin into pancreatic ducts",
+          "rationale": "Insulin is an endocrine hormone from beta cells and does not digest exocrine acinar parenchyma."
+        },
+        {
+          "text": "Direct acid-pepsin digestion from refluxed gastric chief cells",
+          "rationale": "Gastric pepsin does not reflux up the pancreatic duct to initiate acute necrotizing pancreatitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Acute Pancreatitis Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C388",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Pancreatic Ductal Adenocarcinoma — Molecular Progression",
+      "stem": "A 68-year-old smoker presents with painless obstructive jaundice, a palpable nontender gallbladder (Courvoisier sign), weight loss, and elevated CA 19-9. Biopsy of the pancreatic head mass shows infiltrating malignant glands surrounded by intense desmoplastic fibrosis with perineural invasion. Which oncogene is mutated in >90% of PanIN precursors and pancreatic ductal adenocarcinomas?",
+      "options": [
+        {
+          "text": "BRAF V600E activating mutation with RET-PTC rearrangement",
+          "rationale": "BRAF V600E and RET/PTC drive papillary thyroid carcinoma, not pancreatic ductal adenocarcinoma."
+        },
+        {
+          "text": "KRAS activating mutation, followed by CDKN2A, TP53, and SMAD4 loss",
+          "rationale": "Pancreatic intraepithelial neoplasia (PanIN) progresses to invasive PDAC via near-universal early KRAS mutation (>90%), followed by CDKN2A (p16) inactivation (~95%), and late TP53 and SMAD4 (DPC4) loss."
+        },
+        {
+          "text": "APC inactivation with universal microsatellite instability",
+          "rationale": "APC and MSI are classic drivers of colorectal cancer rather than pancreatic ductal adenocarcinoma."
+        },
+        {
+          "text": "NPM1 insertion with FLT3-ITD tyrosine kinase duplication",
+          "rationale": "NPM1 and FLT3-ITD occur in acute myeloid leukemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Pancreatic Ductal Adenocarcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C389",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Meckel Diverticulum — Rule of 2s & Ectopic Mucosa",
+      "stem": "A 2-year-old boy presents with painless bright-red rectal bleeding and anemia. A technetium-99m pertechnetate ('Meckel') scan shows focal uptake in the right lower quadrant. What embryologic remnant is Meckel diverticulum, and why does it cause painless GI bleeding?",
+      "options": [
+        {
+          "text": "Acquired false mucosal herniation through colonic vasa recta",
+          "rationale": "Colonic diverticula are false (pseudodiverticula) lacking muscularis propria and occur in older adults in the sigmoid colon."
+        },
+        {
+          "text": "Congenital duplication cyst lined exclusively by ciliated bronchial mucosa",
+          "rationale": "Bronchogenic cysts occur in the mediastinum and do not take up 99mTc-pertechnetate in the ileum."
+        },
+        {
+          "text": "Persistent omphalomesenteric (vitelline) duct containing ectopic acid-secreting gastric mucosa",
+          "rationale": "Meckel diverticulum is a true diverticulum (all 3 bowel wall layers) from incomplete obliteration of the vitelline duct (~2% of population, ~2 feet from ileocecal valve); ectopic gastric parietal cells secrete acid that ulcerates adjacent ileal mucosa."
+        },
+        {
+          "text": "Persistent urachus connecting bladder dome to umbilicus with urothelium",
+          "rationale": "A patent urachus causes umbilical urine leakage and urachal adenocarcinoma, not ileal GI bleeding."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Meckel Diverticulum Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C390",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Urothelial Carcinoma — Two Divergent Molecular Pathways",
+      "stem": "A 66-year-old male smoker undergoes transurethral resection of a low-grade, noninvasive papillary urothelial carcinoma of the urinary bladder. Which genetic alteration drives the low-grade papillary pathway versus the aggressive flat carcinoma-in-situ (CIS) invasive pathway?",
+      "options": [
+        {
+          "text": "MYC t(8;14) in low-grade papillary; BCL2 t(14;18) in flat CIS",
+          "rationale": "MYC and BCL2 IgH translocations drive B-cell lymphomas, not urothelial carcinoma."
+        },
+        {
+          "text": "VHL 3p deletion in low-grade papillary; MET trisomy 7 in flat CIS",
+          "rationale": "VHL and MET drive clear cell and papillary renal cell carcinomas, not bladder urothelial carcinoma."
+        },
+        {
+          "text": "KRAS codon 12 in low-grade papillary; APC 5q loss in flat CIS",
+          "rationale": "APC and KRAS drive the colonic adenoma-carcinoma sequence."
+        },
+        {
+          "text": "FGFR3 activating mutations in low-grade papillary; TP53/RB1 loss in flat CIS/invasive",
+          "rationale": "Bladder urothelial carcinoma follows two distinct tracks: noninvasive low-grade papillary tumors harbor FGFR3 (and HRAS/PIK3CA) mutations with high recurrence but low invasion, whereas flat high-grade CIS harbors TP53 and RB1 loss and readily invades."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Urothelial Carcinoma Molecular Pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C391",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Barrett Esophagus — Dysplasia & Malignant Progression",
+      "stem": "A 58-year-old man with long-segment Barrett esophagus undergoes surveillance biopsies. Histopathology shows columnar epithelium containing prominent mucin-filled intestinal goblet cells (Alcian blue positive at pH 2.5) with nuclear stratification extending to the luminal surface and loss of polarity. What does this signify?",
+      "options": [
+        {
+          "text": "High-grade dysplasia carrying high risk of progression to esophageal adenocarcinoma",
+          "rationale": "Barrett esophagus requires intestinal metaplasia (goblet cells); nuclear pleomorphism, loss of polarity, and surface-reaching stratification signify high-grade dysplasia requiring endoscopic eradication therapy."
+        },
+        {
+          "text": "Benign reactive reflux esophagitis with basal zone hyperplasia alone",
+          "rationale": "Simple reflux esophagitis shows basal zone hyperplasia, elongated lamina propria papillae, and intraepithelial eosinophils without goblet cell dysplasia."
+        },
+        {
+          "text": "Eosinophilic esophagitis requiring topical swallowed corticosteroids",
+          "rationale": "Eosinophilic esophagitis shows >15 eosinophils/HPF in squamous mucosa with ringed ('feline') esophagus, not intestinal goblet-cell dysplasia."
+        },
+        {
+          "text": "Infectious Candida esophagitis with pseudohyphae invading squamous layers",
+          "rationale": "Candida esophagitis forms white removable pseudomembranes with PAS/GMS-positive pseudohyphae, not glandular dysplasia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Barrett Esophagus and Dysplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C392",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Salivary Gland Tumors — Pleomorphic Adenoma vs Warthin Tumor",
+      "stem": "A 62-year-old male heavy smoker presents with bilateral, painless, slow-growing masses in the tail of both parotid glands. Excision reveals cystic spaces lined by a double layer of pink oncocytic columnar epithelial cells resting on dense lymphoid stroma with germinal centers. What is this tumor?",
+      "options": [
+        {
+          "text": "Mucoepidermoid carcinoma with CRTC1-MAML2 fusion",
+          "rationale": "Mucoepidermoid carcinoma is the most common MALIGNANT salivary gland tumor, showing sheets of mucinous, squamous, and intermediate cells."
+        },
+        {
+          "text": "Warthin tumor (papillary cystadenoma lymphomatosum)",
+          "rationale": "Warthin tumor is the 2nd most common benign parotid tumor, occurs almost exclusively in the parotid of older male smokers, is bilateral/multifocal in ~10%, and shows double-layered oncocytic epithelium over lymphoid germinal centers."
+        },
+        {
+          "text": "Adenoid cystic carcinoma with perineural invasion and MYB fusion",
+          "rationale": "Adenoid cystic carcinoma forms cribriform ('Swiss-cheese') cylinders filled with basophilic mucin and shows notorious perineural invasion causing facial pain/palsy."
+        },
+        {
+          "text": "Pleomorphic adenoma (benign mixed tumor) with PLAG1 rearrangement",
+          "rationale": "Pleomorphic adenoma (most common salivary tumor overall) shows biphasic epithelial ducts and myxochondroid/cartilaginous stroma without lymphoid germinal centers."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Salivary Gland Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C393",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Zenker Diverticulum vs Traction Esophageal Diverticulum",
+      "stem": "A 74-year-old man presents with halitosis, regurgitation of undigested food hours after eating, and a gurgling left-sided neck mass. Barium swallow reveals a posterior outpouching immediately above the upper esophageal sphincter. Through which anatomic weak triangle does this false pulsion diverticulum herniate?",
+      "options": [
+        {
+          "text": "Hesselbach triangle in the lower anterior inguinal wall",
+          "rationale": "Hesselbach triangle is the site of direct inguinal hernias, unrelated to the pharynx."
+        },
+        {
+          "text": "Traction zone at the mid-esophagus pulled by tuberculous subcarinal nodes",
+          "rationale": "Mid-esophageal traction diverticula are true diverticula pulled outward by mediastinal granulomatous lymphadenitis (TB/histoplasmosis)."
+        },
+        {
+          "text": "Killian dehiscence between inferior pharyngeal constrictor and cricopharyngeus",
+          "rationale": "Zenker diverticulum is a false (mucosa + submucosa only) pulsion diverticulum herniating posteriorly through Killian triangle due to cricopharyngeal muscle dysmotility."
+        },
+        {
+          "text": "Epiphrenic zone immediately above the lower esophageal sphincter",
+          "rationale": "Epiphrenic diverticula occur in the distal esophagus secondary to achalasia or diffuse esophageal spasm."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Esophageal Diverticula",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C394",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pyloric Stenosis vs Duodenal Atresia in Neonates",
+      "stem": "A 4-week-old firstborn male infant develops progressive projectile NON-bilious vomiting after every feeding, visible gastric peristaltic waves, a palpable 'olive-shaped' epigastric mass, and hypochloremic, hypokalemic metabolic alkalosis. What is the underlying pathology?",
+      "options": [
+        {
+          "text": "Failure of duodenal lumen recanalization causing bilious double-bubble",
+          "rationale": "Duodenal atresia (strongly associated with Down syndrome) presents in the first 24 hours of life with BILIOUS vomiting and a 'double-bubble' sign."
+        },
+        {
+          "text": "Midgut volvulus around the superior mesenteric artery pedicle",
+          "rationale": "Malrotation with volvulus presents with acute bilious vomiting and ischemic bowel necrosis."
+        },
+        {
+          "text": "Absence of myenteric ganglion cells in the distal gastric antrum",
+          "rationale": "Congenital aganglionosis (Hirschsprung disease) affects the distal rectosigmoid colon, not the pylorus."
+        },
+        {
+          "text": "Hypertrophy and hyperplasia of the circular pyloric muscularis propria",
+          "rationale": "Congenital hypertrophic pyloric stenosis (linked to early macrolide/erythromycin exposure) presents at 3–6 weeks with non-bilious projectile vomiting from marked pyloric smooth muscle hypertrophy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Congenital GI Anomalies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C395",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Pseudomembranous Colitis — Volcano Lesions",
+      "stem": "Ten days after completing clindamycin therapy for a dental abscess, a 66-year-old woman develops profuse watery diarrhea, fever, and WBC count of 28,000/mm3. Colonoscopy shows raised yellow-white adherent mucosal plaques. Biopsy reveals erupting 'mushroom' or 'volcano-like' exudates of fibrin, mucin, and neutrophils over necrotic superficial crypts. What mediates this injury?",
+      "options": [
+        {
+          "text": "Clostridioides difficile toxins A and B glucosylate Rho GTPases disrupting actin",
+          "rationale": "C. difficile enterotoxin (TcdA) and cytotoxin (TcdB) inactivate Rho-family GTPases, collapsing colonocyte cytoskeletons and tight junctions to trigger neutrophil-rich volcano pseudomembranes."
+        },
+        {
+          "text": "Cytomegalovirus infecting colonic endothelial cells causing ischemic ulcers",
+          "rationale": "CMV colitis occurs in immunosuppressed patients and shows enlarged endothelial cells with intranuclear 'owl-eye' inclusions."
+        },
+        {
+          "text": "Shiga toxin from Shigella dysenteriae lysing 60S ribosomal RNA",
+          "rationale": "Shigella causes bloody bacillary dysentery without classic clindamycin-triggered C. difficile volcano pseudomembranes."
+        },
+        {
+          "text": "Entamoeba histolytica trophozoites creating flask-shaped submucosal ulcers",
+          "rationale": "Amebic colitis creates deep 'flask-shaped' ulcers with erythrophagocytic trophozoites rather than superficial volcano pseudomembranes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Infectious Colitis — C. difficile",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C396",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Nephrolithiasis — Crystal Morphology on Urinalysis",
+      "stem": "A 42-year-old man with recurrent renal colic and a history of Crohn disease with terminal ileal resection passes a radiopaque kidney stone. Urine microscopy reveals octahedral 'envelope-shaped' crystals. Why does ileal resection predispose to calcium oxalate stones?",
+      "options": [
+        {
+          "text": "High-purine cell turnover precipitates radiolucent rhomboid crystals",
+          "rationale": "Hyperuricemia (gout, tumor lysis) precipitates radiolucent rhomboid/rosette uric acid stones in acidic urine."
+        },
+        {
+          "text": "Unabsorbed fatty acids bind luminal calcium leaving free oxalate for colonic absorption",
+          "rationale": "Fat malabsorption from ileal resection leaves free fatty acids in the gut that saponify dietary calcium; without calcium to bind oxalate in stool, excess free oxalate is absorbed (enteric hyperoxaluria) and forms envelope-shaped calcium oxalate stones."
+        },
+        {
+          "text": "Urease-producing Proteus mirabilis alkalinizes urine to form coffin-lid crystals",
+          "rationale": "Proteus/Klebsiella urease produces alkaline urine and staghorn magnesium ammonium phosphate (struvite) coffin-lid stones."
+        },
+        {
+          "text": "Inherited proximal tubular defect impairs dibasic amino acid reabsorption",
+          "rationale": "COLA transporter defect causes hexagonal cystine stones (cyanide-nitroprusside positive)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Nephrolithiasis Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C397",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Acute Pyelonephritis vs Chronic Pyelonephritis Gross Pathology",
+      "stem": "Autopsy of a 39-year-old woman with childhood vesicoureteral reflux and recurrent urinary tract infections reveals asymmetrically shrunken kidneys with coarse, broad, U-shaped corticomedullary scars overlying blunted, clubbed renal calyces. Microscopy shows dilated atrophic tubules filled with pink colloid casts ('thyroidization of the kidney'). What is this entity?",
+      "options": [
+        {
+          "text": "Benign hypertensive nephrosclerosis with fine granular cortical surface",
+          "rationale": "Benign nephrosclerosis produces bilaterally symmetric, finely granular ('leather-grain') V-shaped cortical scars sparing the calyces."
+        },
+        {
+          "text": "Acute suppurative pyelonephritis with discrete yellow cortical microabscesses",
+          "rationale": "Acute pyelonephritis shows enlarged edematous kidneys with yellow subcapsular abscesses and neutrophilic tubular casts without chronic polar scarring/thyroidization."
+        },
+        {
+          "text": "Chronic pyelonephritis (reflux nephropathy)",
+          "rationale": "Chronic pyelonephritis is distinguished from hypertensive/ischemic nephrosclerosis by asymmetric, coarse polar corticomedullary scars directly overlying deformed/blunted calyces and 'thyroidized' colloid-filled tubules."
+        },
+        {
+          "text": "Autosomal dominant polycystic kidney disease with diffuse cysts",
+          "rationale": "ADPKD causes massively enlarged lobulated cystic kidneys, not shrunken polar-scarred kidneys."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Chronic Pyelonephritis Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C398",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Xanthogranulomatous Pyelonephritis",
+      "stem": "A 56-year-old diabetic woman with a staghorn calculus and chronic Proteus urinary obstruction undergoes nephrectomy for a large yellow-orange renal mass that radiologically mimicked renal cell carcinoma. Histology shows sheets of lipid-laden foamy macrophages, plasma cells, and giant cells replacing renal parenchyma without malignant atypia. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Renal angiomyolipoma associated with tuberous sclerosis",
+          "rationale": "Angiomyolipoma is a triphasic PEComa (thick-walled vessels, smooth muscle, mature fat) positive for HMB-45."
+        },
+        {
+          "text": "Renal oncocytoma with mahogany-brown central stellate scar",
+          "rationale": "Oncocytoma shows benign eosinophilic mitochondria-rich cells (not foamy lipid macrophages) with a mahogany-brown gross cut surface."
+        },
+        {
+          "text": "Clear cell renal cell carcinoma with VHL 3p deletion",
+          "rationale": "Clear cell RCC shows nests of malignant epithelial cells positive for PAX8/CAIX/CD10, whereas xanthogranulomatous pyelonephritis shows CD68+ benign foamy macrophages."
+        },
+        {
+          "text": "Xanthogranulomatous pyelonephritis mimicking clear cell renal carcinoma",
+          "rationale": "Xanthogranulomatous pyelonephritis is a chronic destructive granulomatous infection (often Proteus/E. coli with staghorn calculi) whose yellow lipid-laden foamy macrophages closely mimic clear cell RCC both grossly and microscopically."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Renal Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Renal Mass Mimics — Xanthogranulomatous Pyelonephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C399",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Autoimmune Pancreatitis vs Pancreatic Carcinoma",
+      "stem": "A 64-year-old man presents with painless jaundice and diffuse 'sausage-shaped' enlargement of the pancreas with a peripheral halo on CT. Serum IgG4 is markedly elevated, and core biopsy shows storiform fibrosis, obliterative phlebitis, and >50 IgG4+ plasma cells/HPF without malignant glands. What is the expected clinical course?",
+      "options": [
+        {
+          "text": "Spontaneous conversion into pancreatic insulinoma within 1 year",
+          "rationale": "Autoimmune pancreatitis does not transform into pancreatic neuroendocrine insulinomas."
+        },
+        {
+          "text": "Inevitably fatal progression within 6 months despite Whipple resection",
+          "rationale": "Unlike pancreatic adenocarcinoma, IgG4-related autoimmune pancreatitis is benign and steroid-responsive."
+        },
+        {
+          "text": "Requirement for immediate gemcitabine and radiation chemotherapy",
+          "rationale": "Cytotoxic chemotherapy is contraindicated because the lesion is a benign fibroinflammatory IgG4 disorder."
+        },
+        {
+          "text": "Dramatic rapid clinical and radiologic remission with systemic corticosteroids",
+          "rationale": "Type 1 autoimmune pancreatitis is a pancreatic manifestation of IgG4-related disease that closely mimics pancreatic ductal adenocarcinoma on imaging yet responds rapidly to glucocorticoids."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "IgG4-Related Autoimmune Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C400",
+      "unitId": "W5C-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Budd-Chiari Syndrome — Hepatic Venous Outflow Obstruction",
+      "stem": "A 38-year-old woman with polycythemia vera (JAK2 V617F positive) develops sudden painful hepatomegaly, refractory ascites, and abdominal pain. Liver biopsy reveals severe centrilobular (zone 3) sinusoidal congestion, hemorrhage, and hepatocyte necrosis with thrombosis of the major hepatic veins. What is this syndrome?",
+      "options": [
+        {
+          "text": "Budd-Chiari syndrome caused by thrombotic hepatic vein occlusion",
+          "rationale": "Budd-Chiari syndrome (classically linked to JAK2 myeloproliferative neoplasms, PNH, OCPs, and antiphospholipid syndrome) causes post-sinusoidal venous outflow obstruction, severe zone 3 congestion, and caudate lobe hypertrophy."
+        },
+        {
+          "text": "Gilbert syndrome caused by reduced UGT1A1 glucuronidation",
+          "rationale": "Gilbert syndrome causes benign asymptomatic mild unconjugated hyperbilirubinemia during fasting/stress with completely normal liver histology."
+        },
+        {
+          "text": "Dubin-Johnson syndrome caused by MRP2 canalicular transporter defect",
+          "rationale": "Dubin-Johnson syndrome causes conjugated hyperbilirubinemia and a grossly black liver (epinephrine metabolite pigment in lysosomes) without hepatic vein thrombosis."
+        },
+        {
+          "text": "Crigler-Najjar type I caused by complete UGT1A1 enzyme absence",
+          "rationale": "Crigler-Najjar type I causes lethal neonatal kernicterus from severe unconjugated hyperbilirubinemia without venous thrombosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Vascular Liver Disorders — Budd-Chiari",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

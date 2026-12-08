@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-physiology-part05",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5B201",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Glomerular Filtration Barrier Charge Selectivity",
+      "stem": "A 6-year-old boy with minimal change disease develops massive albuminuria (nephrotic syndrome) despite normal light microscopy of glomeruli. Which structural change in the filtration barrier explains selective albumin loss?",
+      "options": [
+        {
+          "text": "Destruction of endothelial fenestrations widening pores to 500 nm",
+          "rationale": "Endothelial fenestrations (~70–100 nm) already allow albumin-sized molecules; minimal change disease loses negative charge and effaces podocyte foot processes."
+        },
+        {
+          "text": "Loss of negatively charged heparan sulfate proteoglycans in GBM",
+          "rationale": "Polyanionic glycosaminoglycans in the glomerular basement membrane and podocyte foot processes electrostatically repel negatively charged albumin."
+        },
+        {
+          "text": "Rupture of Bowman's capsule allowing direct capillary bleeding",
+          "rationale": "Capillary wall rupture causes hematuria and RBC casts (nephritic syndrome), not pure minimal change disease."
+        },
+        {
+          "text": "Complete sloughing of proximal tubular cuboidal brush border",
+          "rationale": "Proximal tubular necrosis causes tubular proteinuria (low-molecular-weight proteins), not massive selective albuminuria."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B202",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Net Glomerular Filtration Pressure Calculation",
+      "stem": "At the afferent end of a glomerular capillary, glomerular hydrostatic pressure (PGC) is 55 mmHg, Bowman's space hydrostatic pressure (PBS) is 15 mmHg, and glomerular oncotic pressure (πGC) is 25 mmHg (πBS = 0). What is the net filtration pressure?",
+      "options": [
+        {
+          "text": "+65 mmHg",
+          "rationale": "Adding rather than subtracting opposing pressures yields a non-physiological result."
+        },
+        {
+          "text": "+30 mmHg",
+          "rationale": "Subtracting only πGC (55 - 25) omits opposing Bowman's capsule hydrostatic pressure."
+        },
+        {
+          "text": "+40 mmHg",
+          "rationale": "Subtracting only PBS (55 - 15) omits the opposing plasma oncotic pressure πGC."
+        },
+        {
+          "text": "+15 mmHg",
+          "rationale": "NFP = PGC - PBS - πGC + πBS = 55 - 15 - 25 + 0 = +15 mmHg favoring filtration into Bowman's space."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B203",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Afferent vs Efferent Arteriolar Constriction Effects on GFR and FF",
+      "stem": "A patient with bilateral renal artery stenosis is started on an ACE inhibitor (enalapril) and develops an acute rise in serum creatinine. How does blocking angiotensin II at the efferent arteriole alter GFR, RPF, and filtration fraction (FF)?",
+      "options": [
+        {
+          "text": "GFR increases, RPF decreases, and filtration fraction increases",
+          "rationale": "That pattern describes efferent arteriolar CONSTRICTION by angiotensin II, not dilation by ACE inhibitors."
+        },
+        {
+          "text": "Both GFR and RPF increase while filtration fraction doubles",
+          "rationale": "Efferent dilation lowers glomerular capillary hydrostatic pressure, reducing GFR rather than increasing it."
+        },
+        {
+          "text": "Both GFR and RPF decrease while filtration fraction stays constant",
+          "rationale": "Simultaneous proportional drops in GFR and RPF occur with afferent arteriolar constriction (e.g., NSAIDs)."
+        },
+        {
+          "text": "GFR decreases, RPF increases, and filtration fraction decreases",
+          "rationale": "Angiotensin II preferentially constricts the efferent arteriole to maintain PGC; ACE inhibitors dilate the efferent arteriole, raising RPF while dropping PGC, GFR, and FF."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Glomerular Filtration Rate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500032/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B204",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "NSAIDs and Afferent Arteriolar Prostaglandins",
+      "stem": "A volume-depleted elderly patient takes high-dose ibuprofen for knee pain and develops oliguric acute kidney injury. Which hemodynamic change causes NSAID-induced drop in GFR?",
+      "options": [
+        {
+          "text": "Precipitation of uric acid crystals obstructing the renal pelvis",
+          "rationale": "NSAID hemodynamic AKI is pre-renal afferent vasoconstriction, not uric acid stone obstruction."
+        },
+        {
+          "text": "Loss of vasodilatory PGE2/PGI2 causing afferent arteriolar constriction",
+          "rationale": "In hypovolemia, local prostaglandins keep afferent arterioles dilated against sympathetic/Ang II tone; NSAIDs block COX, constricting afferent arterioles and slashing RPF and GFR."
+        },
+        {
+          "text": "Excess vasodilatory nitric oxide causing efferent arteriolar collapse",
+          "rationale": "NSAIDs inhibit cyclooxygenase (prostaglandins), not nitric oxide synthase."
+        },
+        {
+          "text": "Direct blockade of proximal tubular SGLT2 sodium transporters",
+          "rationale": "SGLT2 inhibitors, not NSAIDs, block proximal glucose/Na+ cotransport."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Glomerular Filtration Rate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500032/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B205",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Renal Clearance: Inulin vs PAH vs Creatinine",
+      "stem": "A 40-year-old man has plasma PAH 0.02 mg/mL, urine PAH 12 mg/mL, urine flow rate 1.0 mL/min, and hematocrit 45%. Assuming 100% extraction, what are his effective RPF and renal blood flow (RBF)?",
+      "options": [
+        {
+          "text": "RPF = 600 mL/min; RBF ≈ 1,091 mL/min",
+          "rationale": "RPF = C_PAH = (12 × 1.0) / 0.02 = 600 mL/min; RBF = RPF / (1 - Hct) = 600 / 0.55 ≈ 1,091 mL/min."
+        },
+        {
+          "text": "RPF = 120 mL/min; RBF ≈ 218 mL/min",
+          "rationale": "120 mL/min is typical GFR (inulin clearance), not PAH clearance."
+        },
+        {
+          "text": "RPF = 600 mL/min; RBF ≈ 1,333 mL/min",
+          "rationale": "Dividing by Hct (0.45) instead of (1 - Hct = 0.55) overestimates RBF."
+        },
+        {
+          "text": "RPF = 600 mL/min; RBF ≈ 870 mL/min",
+          "rationale": "Multiplying 600 × 1.45 underestimates total renal blood flow."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal Blood Flow and Filtration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482248/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B206",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Filtration Fraction and Peritubular Capillary Reabsorption",
+      "stem": "When angiotensin II mildly constricts the efferent arteriole, filtration fraction (GFR/RPF) rises from 20% to 28%. How does this elevated filtration fraction alter proximal tubular fluid reabsorption?",
+      "options": [
+        {
+          "text": "Increases proximal reabsorption by raising peritubular oncotic pressure",
+          "rationale": "Filtering a larger fraction of plasma concentrates proteins in the efferent blood entering peritubular capillaries (higher πpc, lower Ppc), pulling more Na+/water from the PCT."
+        },
+        {
+          "text": "Leaves proximal reabsorption unchanged because PCT is unregulated",
+          "rationale": "Glomerulotubular balance dynamically couples proximal reabsorption to filtration fraction and Starling forces."
+        },
+        {
+          "text": "Decreases proximal reabsorption by raising peritubular hydrostatic pressure",
+          "rationale": "Efferent constriction LOWERS downstream peritubular hydrostatic pressure and RAISES oncotic pressure."
+        },
+        {
+          "text": "Halts proximal reabsorption by reversing the basolateral Na+ gradient",
+          "rationale": "Higher peritubular oncotic pressure enhances rather than reverses PCT uptake."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal Blood Flow and Filtration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482248/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B207",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Tubuloglomerular Feedback (TGF) at the Macula Densa",
+      "stem": "An acute rise in systemic blood pressure from 100 to 140 mmHg increases GFR and NaCl delivery to the macula densa. Which paracrine mediator released by macula densa cells restores GFR to normal?",
+      "options": [
+        {
+          "text": "Nitric oxide dilating the afferent arteriole via cGMP",
+          "rationale": "Dilating the afferent arteriole would worsen hyperfiltration instead of autoregulating GFR."
+        },
+        {
+          "text": "Aldosterone stimulating proximal tubular bicarbonate excretion",
+          "rationale": "Aldosterone acts on collecting duct principal/intercalated cells, not rapid TGF autoregulation."
+        },
+        {
+          "text": "Adenosine (from ATP) constricting the afferent arteriole via A1 receptors",
+          "rationale": "Increased NKCC2 uptake in macula densa cells releases ATP/adenosine, which constricts the adjacent afferent arteriole and inhibits renin release."
+        },
+        {
+          "text": "Renin directly constricting the efferent arteriole within seconds",
+          "rationale": "High NaCl at the macula densa SUPPRESSES renin release."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B208",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Glucose Titration Curve: Renal Threshold vs Transport Maximum",
+      "stem": "In a healthy person, glucose begins appearing in urine (renal threshold) at plasma glucose ~180–200 mg/dL, even though theoretical saturation (TmG = 375 mg/min at GFR 125 mL/min) predicts a threshold of 300 mg/dL. What explains this 'splay'?",
+      "options": [
+        {
+          "text": "Insulin-dependent degradation of glucose inside Bowman's space",
+          "rationale": "Insulin does not degrade filtered glucose in Bowman's space."
+        },
+        {
+          "text": "Active secretion of glucose by distal convoluted tubule cells",
+          "rationale": "The nephron does not secrete glucose into tubular fluid."
+        },
+        {
+          "text": "Complete saturation of GLUT2 before SGLT2 reaches half-maximal rate",
+          "rationale": "Apical SGLT2/SGLT1 transport capacity is rate-limiting, not basolateral GLUT2."
+        },
+        {
+          "text": "Nephron heterogeneity and finite SGLT2-glucose binding affinity",
+          "rationale": "Individual nephrons vary in glomerulus-to-tubule length ratios, and SGLT2 exhibits Michaelis-Menten kinetics before full saturation, causing early glucose spillover."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B209",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renal Handling of Creatinine vs Inulin",
+      "stem": "Why does 24-hour creatinine clearance slightly overestimate true GFR (~10%) in healthy adults, and how does cimetidine or trimethoprim affect serum creatinine without changing true GFR?",
+      "options": [
+        {
+          "text": "Creatinine is synthesized inside collecting ducts; TMP boosts synthesis",
+          "rationale": "Creatinine originates from skeletal muscle phosphocreatine turnover, not collecting duct synthesis."
+        },
+        {
+          "text": "Creatinine is mildly reabsorbed in DCT; cimetidine enhances reabsorption",
+          "rationale": "If creatinine were reabsorbed, its clearance would UNDERestimate GFR."
+        },
+        {
+          "text": "Creatinine binds plasma albumin tightly; cimetidine displaces albumin",
+          "rationale": "Creatinine is freely filtered and unbound to plasma proteins."
+        },
+        {
+          "text": "Creatinine is mildly secreted in PCT; cimetidine/TMP block its secretion",
+          "rationale": "Because OCT2/MATE transporters secrete ~10% of urinary creatinine in the PCT, blocking them raises serum creatinine without truly injuring the glomerulus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Glomerular Filtration Rate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500032/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B210",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Proximal Convoluted Tubule (PCT) Iso-Osmotic Reabsorption",
+      "stem": "The proximal convoluted tubule reabsorbs ~65–70% of filtered Na+, water, Cl-, K+, and ~85% of HCO3-, plus 100% of glucose and amino acids. What is the tubular fluid-to-plasma (TF/P) osmolarity ratio at the end of the PCT?",
+      "options": [
+        {
+          "text": "Approximately 1.0 (tubular fluid remains iso-osmotic to plasma)",
+          "rationale": "High water permeability via AQP1 ensures water follows solute immediately, so TF/P osmolarity and TF/P Na+ stay ~1.0 along the entire PCT."
+        },
+        {
+          "text": "Approximately 0.3 (markedly hypo-osmotic diluting segment)",
+          "rationale": "Fluid becomes hypo-osmotic only in the water-impermeable thick ascending limb (diluting segment)."
+        },
+        {
+          "text": "Approximately 2.0 (hyperosmotic due to active water secretion)",
+          "rationale": "The nephron does not actively secrete water; water moves passively by osmosis."
+        },
+        {
+          "text": "Approximately 4.0 (maximally hyperosmotic medullary fluid)",
+          "rationale": "1,200 mOsm/L (TF/P ~4.0) occurs at the hairpin tip of the loop of Henle, not the PCT."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B211",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "TF/P Concentration Ratios Along the Proximal Tubule",
+      "stem": "Along the length of the proximal convoluted tubule, which substance shows a steady RISE in its tubular fluid-to-plasma concentration ratio (TF/P > 1, reaching ~3.0 at the end of PCT)?",
+      "options": [
+        {
+          "text": "Inulin (and creatinine) because water is reabsorbed while solute stays",
+          "rationale": "Since inulin is freely filtered and neither reabsorbed nor secreted, reabsorbing 67% of water concentrates inulin 3-fold (TF/P_inulin = 3.0)."
+        },
+        {
+          "text": "Bicarbonate because it is preferentially reabsorbed ahead of water",
+          "rationale": "TF/P HCO3- falls below 1.0 as carbonic anhydrase-driven reabsorption outpaces water."
+        },
+        {
+          "text": "Glucose because it is completely reabsorbed in early PCT",
+          "rationale": "TF/P glucose falls rapidly toward 0 in the first half of the PCT."
+        },
+        {
+          "text": "Sodium because water and sodium are reabsorbed in equal proportion",
+          "rationale": "TF/P Na+ remains close to 1.0 throughout the PCT."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B212",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Thick Ascending Limb (TAL) and Lumen-Positive Potential",
+      "stem": "Loop diuretics (furosemide) inhibit the apical Na+-K+-2Cl- (NKCC2) cotransporter in the thick ascending limb. Why does furosemide also increase urinary excretion of Ca2+ and Mg2+?",
+      "options": [
+        {
+          "text": "Directly inhibits apical TRPV5 calcium channels in the distal tubule",
+          "rationale": "TRPV5 is in the DCT/connecting tubule and is stimulated by PTH and thiazides, not blocked by furosemide."
+        },
+        {
+          "text": "Abolishes ROMK K+ recycling and the lumen-positive voltage driving paracellular uptake",
+          "rationale": "Normally, K+ back-diffusion via apical ROMK creates a +8 mV lumen-positive potential that repels Ca2+ and Mg2+ paracellularly via claudin-16/19; loop diuretics eliminate this drive."
+        },
+        {
+          "text": "Blocks basolateral Ca2+-ATPase pumps in the proximal tubule",
+          "rationale": "Furosemide selectively targets NKCC2 in the TAL, not proximal Ca2+-ATPase."
+        },
+        {
+          "text": "Prevents parathyroid hormone binding to cortical collecting ducts",
+          "rationale": "PTH enhances Ca2+ reabsorption in the TAL and DCT, independent of furosemide binding."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B213",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Thiazide Diuretics and Hypocalciuria Mechanism",
+      "stem": "Unlike loop diuretics, thiazide diuretics (hydrochlorothiazide) inhibit apical Na+-Cl- (NCC) cotransport in the early distal convoluted tubule and REDUCE urinary calcium excretion. Why?",
+      "options": [
+        {
+          "text": "Thiazides directly stimulate renal 1-alpha-hydroxylase to absorb Ca2+",
+          "rationale": "Thiazides act on NCC in the DCT without directly activating 1-alpha-hydroxylase."
+        },
+        {
+          "text": "Thiazides create a massive lumen-positive voltage in the early DCT",
+          "rationale": "Lumen-positive paracellular Ca2+ uptake occurs in the TAL, not the DCT."
+        },
+        {
+          "text": "Thiazides precipitate calcium oxalate inside the renal cortex",
+          "rationale": "Thiazides actually prevent calcium kidney stones by lowering urine calcium."
+        },
+        {
+          "text": "Lower intracellular Na+ enhances basolateral 3Na+/Ca2+ exchange for Ca2+ uptake",
+          "rationale": "Blocking apical Na+ entry drops cytosolic [Na+], strengthening the inward gradient for basolateral NCX1 to extrude Ca2+ into blood (plus volume contraction boosts PCT Ca2+ uptake)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B214",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Countercurrent Multiplier vs Countercurrent Exchanger",
+      "stem": "How do the Loop of Henle and the vasa recta collaborate to create and preserve the 1,200 mOsm/L corticomedullary osmotic gradient?",
+      "options": [
+        {
+          "text": "Vasa recta actively pumps NaCl into medulla; Loop of Henle preserves it passively",
+          "rationale": "Vasa recta capillaries are passive exchangers, whereas the TAL provides active energy for multiplication."
+        },
+        {
+          "text": "Proximal tubule generates 1,200 mOsm/L; collecting duct washes it out",
+          "rationale": "PCT stays iso-osmotic at 300 mOsm/L; urea recycling from inner medullary collecting duct actually contributes ~50% of inner medullary hyperosmolarity."
+        },
+        {
+          "text": "Loop of Henle multiplies the gradient via TAL pumping; vasa recta preserves it passively",
+          "rationale": "Active NaCl extrusion by water-impermeable TAL (single effect) multiplied by countercurrent flow builds the gradient; sluggish countercurrent vasa recta removes water without washing out solutes."
+        },
+        {
+          "text": "Descending thin limb actively pumps NaCl out; ascending limb reabsorbs water",
+          "rationale": "The permeability properties are exact opposites: descending limb is water-permeable, ascending limb is water-impermeable and pumps NaCl."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B215",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Urea Recycling in the Inner Medulla",
+      "stem": "In the presence of high ADH, urea contributes nearly half (~600 mOsm/L) of the osmotic gradient in the inner renal medulla. Which transporter mediates ADH-stimulated urea reabsorption in the inner medullary collecting duct (IMCD)?",
+      "options": [
+        {
+          "text": "UT-A1 (apical) and UT-A3 (basolateral) urea transporters in IMCD",
+          "rationale": "ADH via V2/cAMP activates UT-A1/UT-A3 in the IMCD, letting concentrated urea diffuse into the inner medullary interstitium and recycle into thin loops of Henle."
+        },
+        {
+          "text": "ENaC channels in the cortical collecting duct principal cells",
+          "rationale": "ENaC conducts Na+ ions and is impermeable to urea."
+        },
+        {
+          "text": "NKCC2 cotransporters in the cortical thick ascending limb",
+          "rationale": "NKCC2 transports Na+, K+, and 2Cl-, not urea."
+        },
+        {
+          "text": "SGLT1 sodium-urea cotransporters in the proximal straight tubule",
+          "rationale": "SGLT1 transports glucose and galactose, not urea."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B216",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Free Water Clearance (CH2O) Interpretation",
+      "stem": "A patient with SIADH has urine flow rate (V) = 1.0 mL/min, urine osmolarity (Uosm) = 600 mOsm/L, and plasma osmolarity (Posm) = 270 mOsm/L. What is the free water clearance (CH2O)?",
+      "options": [
+        {
+          "text": "+2.22 mL/min (osmolar clearance equals free water clearance)",
+          "rationale": "2.22 mL/min is the osmolar clearance (Cosm), not free water clearance."
+        },
+        {
+          "text": "0.0 mL/min (iso-osmotic urine excretion)",
+          "rationale": "CH2O is zero only when Uosm equals Posm."
+        },
+        {
+          "text": "-1.22 mL/min (net free water reabsorption / conservation)",
+          "rationale": "Cosm = (Uosm × V)/Posm = (600 × 1.0)/270 = 2.22 mL/min; CH2O = V - Cosm = 1.0 - 2.22 = -1.22 mL/min (negative in concentrated urine)."
+        },
+        {
+          "text": "+1.22 mL/min (net free water excretion in dilute urine)",
+          "rationale": "Positive CH2O occurs only when Uosm < Posm (dilute urine, e.g., diabetes insipidus or water diuresis)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B217",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Aldosterone Action on Principal and Alpha-Intercalated Cells",
+      "stem": "A 44-year-old woman with primary hyperaldosteronism (Conn syndrome) presents with hypertension, hypokalemia, and metabolic alkalosis. Which collecting duct transporters are upregulated by aldosterone?",
+      "options": [
+        {
+          "text": "Principal cell ENaC, ROMK, Na+/K+-ATPase; alpha-intercalated H+-ATPase",
+          "rationale": "Aldosterone increases Na+ reabsorption (creating lumen-negative potential that drives K+ efflux via ROMK) and directly stimulates H+-ATPase on alpha-intercalated cells."
+        },
+        {
+          "text": "Proximal tubule NHE3 and thick ascending limb NKCC2 only",
+          "rationale": "Aldosterone's primary genomic targets are in the late DCT and cortical collecting duct."
+        },
+        {
+          "text": "Beta-intercalated cell pendrin (Cl-/HCO3- exchanger) secreting HCO3-",
+          "rationale": "Beta-intercalated cells secrete HCO3- during alkalosis; aldosterone drives H+ secretion via alpha-intercalated cells."
+        },
+        {
+          "text": "Principal cell AQP2 channels causing isolated water retention",
+          "rationale": "AQP2 is regulated primarily by ADH (vasopressin), whereas aldosterone drives Na+ retention."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Metabolic Alkalosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482291/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B218",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Aldosterone Escape Phenomenon",
+      "stem": "Why do patients with primary hyperaldosteronism develop hypertension without severe peripheral pitting edema (the 'aldosterone escape' phenomenon)?",
+      "options": [
+        {
+          "text": "Adrenal adenoma stops secreting aldosterone after 72 hours",
+          "rationale": "Aldosterone levels remain autonomously elevated in Conn syndrome."
+        },
+        {
+          "text": "Volume expansion triggers ANP release and pressure natriuresis in PCT",
+          "rationale": "After retaining ~2–3 L of Na+/water, elevated arterial pressure and ANP suppress proximal Na+ reabsorption, restoring Na+ balance at a higher BP (though K+/H+ wasting persists)."
+        },
+        {
+          "text": "Collecting duct mineralocorticoid receptors undergo complete degradation",
+          "rationale": "ENaC remains active, which is why hypokalemia and metabolic alkalosis continue despite Na+ balance."
+        },
+        {
+          "text": "ADH secretion drops to zero, causing massive diabetes insipidus",
+          "rationale": "ADH suppression does not cause natriuresis; pressure natriuresis and ANP restore sodium excretion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Metabolic Alkalosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482291/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B219",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "11-Beta-Hydroxysteroid Dehydrogenase Type 2 (11β-HSD2) Deficiency",
+      "stem": "A patient who consumes large amounts of black licorice (glycyrrhetinic acid) develops hypertension, hypokalemia, metabolic alkalosis, and LOW plasma renin and LOW aldosterone. What is the mechanism?",
+      "options": [
+        {
+          "text": "Inhibition of renal 11β-HSD2 lets cortisol activate mineralocorticoid receptors",
+          "rationale": "Cortisol binds MR with equal affinity to aldosterone; 11β-HSD2 normally inactivates cortisol to cortisone in collecting duct cells, and blocking it causes apparent mineralocorticoid excess."
+        },
+        {
+          "text": "Inhibition of renal 1-alpha-hydroxylase raising ionized calcium",
+          "rationale": "Licorice inhibits 11β-HSD2, not vitamin D activation."
+        },
+        {
+          "text": "Gain-of-function mutation of collecting duct ENaC channels",
+          "rationale": "Constitutive ENaC activation is Liddle syndrome, not licorice-induced 11β-HSD2 inhibition."
+        },
+        {
+          "text": "Direct stimulation of adrenal zona glomerulosa by glycyrrhetinic acid",
+          "rationale": "Direct adrenal stimulation would produce HIGH aldosterone, not suppressed aldosterone."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Metabolic Alkalosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482291/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B220",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renal Potassium Handling: Determinants of K+ Secretion",
+      "stem": "Which combination of physiological changes maximizes potassium secretion by principal cells of the cortical collecting duct?",
+      "options": [
+        {
+          "text": "Low aldosterone, low distal tubular flow rate, acute metabolic acidosis",
+          "rationale": "All three of these factors strongly INHIBIT collecting duct K+ secretion, predisposing to hyperkalemia."
+        },
+        {
+          "text": "Amiloride administration, low intracellular K+, hypermagnesemia",
+          "rationale": "Amiloride blocks ENaC (eliminating lumen-negative driving force) and is potassium-sparing."
+        },
+        {
+          "text": "High aldosterone, high distal tubular flow rate, acute alkalosis",
+          "rationale": "Aldosterone opens ENaC/ROMK, high distal flow (e.g., loop/thiazide diuretics) washes away luminal K+ maintaining the gradient, and alkalosis shifts K+ into principal cells."
+        },
+        {
+          "text": "High ADH, low luminal Na+ delivery, spironolactone administration",
+          "rationale": "Low luminal Na+ and MR blockade (spironolactone) decrease K+ secretion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B221",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Bicarbonate Reabsorption in the Proximal Tubule",
+      "stem": "Roughly 85% of filtered HCO3- is reclaimed in the proximal convoluted tubule without net excretion of acid. Which enzyme located on the luminal brush border is inhibited by acetazolamide?",
+      "options": [
+        {
+          "text": "Na+/K+-ATPase on the basolateral membrane of TAL cells",
+          "rationale": "Acetazolamide does not inhibit Na+/K+-ATPase."
+        },
+        {
+          "text": "Glutaminase generating ammonium ions from plasma glutamine",
+          "rationale": "Glutaminase mediates ammoniagenesis in PCT mitochondria to generate NEW bicarbonate, not filtered HCO3- reclamation."
+        },
+        {
+          "text": "Carbonic anhydrase type IV (luminal) and type II",
+          "rationale": "Filtered HCO3- combines with secreted H+ (via NHE3) to form H2CO3 -> CO2 + H2O via luminal CA-IV; CO2 diffuses inside and reforms HCO3- via CA-II."
+        },
+        {
+          "text": "Vacuolar H+-ATPase on alpha-intercalated collecting duct cells",
+          "rationale": "Acetazolamide acts predominantly in the PCT by inhibiting carbonic anhydrase, not H+-ATPase."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Acid Base Balance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B222",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Titratable Acid vs Ammonium Excretion in Acidosis",
+      "stem": "In a patient with prolonged diabetic ketoacidosis, the kidneys must excrete large amounts of fixed H+ and generate new HCO3-. Which urinary buffer system exhibits the largest adaptive increase during chronic metabolic acidosis?",
+      "options": [
+        {
+          "text": "Ammonium (NH4+) synthesis from glutamine in the proximal tubule",
+          "rationale": "While phosphate (titratable acid) is limited by filtered load, renal ammoniagenesis (glutamine -> NH4+ + new HCO3-) can increase 5- to 10-fold in chronic acidosis."
+        },
+        {
+          "text": "Free unbuffered H+ ions lowering urine pH below 2.0",
+          "rationale": "The minimum achievable human urine pH is ~4.4–4.5, representing negligible free H+ (<0.1 mEq/day)."
+        },
+        {
+          "text": "Filtered bicarbonate acting as an intraluminal proton acceptor",
+          "rationale": "Binding H+ to filtered HCO3- merely reclaims filtered HCO3- and creates zero new bicarbonate."
+        },
+        {
+          "text": "Monohydrogen phosphate (HPO4^2-) titration in the collecting duct",
+          "rationale": "Phosphate excretion is constrained by dietary intake and PTH, so it cannot expand massively like NH4+."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Acid Base Balance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B223",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Winters Formula for Metabolic Acidosis Compensation",
+      "stem": "A 22-year-old woman with diabetic ketoacidosis has arterial pH 7.22, HCO3- 10 mEq/L, and PaCO2 23 mmHg. Using Winters formula, how do you interpret her respiratory status?",
+      "options": [
+        {
+          "text": "Uncompensated respiratory acidosis with renal bicarbonate loss",
+          "rationale": "Low pH with low HCO3- and low PaCO2 is a primary metabolic acidosis, not respiratory acidosis."
+        },
+        {
+          "text": "Concomitant primary respiratory acidosis due to muscle fatigue",
+          "rationale": "Concomitant respiratory acidosis would be diagnosed if measured PaCO2 exceeded 25 mmHg."
+        },
+        {
+          "text": "Appropriate respiratory compensation",
+          "rationale": "Winters formula: Expected PaCO2 = 1.5(10) + 8 ± 2 = 23 ± 2 (21–25 mmHg); measured PaCO2 of 23 mmHg indicates pure compensated metabolic acidosis."
+        },
+        {
+          "text": "Concomitant primary respiratory alkalosis from salicylate toxicity",
+          "rationale": "Concomitant respiratory alkalosis would be diagnosed if measured PaCO2 were below 21 mmHg."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Acid Base Balance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B224",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Serum Anion Gap and Delta-Delta Ratio",
+      "stem": "A patient with sepsis has Na+ 140 mEq/L, Cl- 100 mEq/L, HCO3- 12 mEq/L, and normal albumin (4.0 g/dL). What is the serum anion gap and what does it indicate?",
+      "options": [
+        {
+          "text": "Anion gap = 28 mEq/L; high anion gap metabolic acidosis (HAGMA)",
+          "rationale": "AG = Na+ - (Cl- + HCO3-) = 140 - (100 + 12) = 28 mEq/L (normal 8–12), indicating unmeasured organic acids such as lactate."
+        },
+        {
+          "text": "Anion gap = 40 mEq/L; hyperchloremic renal tubular acidosis",
+          "rationale": "Hyperchloremic RTA presents with a NORMAL anion gap because Cl- rises to replace lost HCO3-."
+        },
+        {
+          "text": "Anion gap = 28 mEq/L; primary metabolic alkalosis",
+          "rationale": "An HCO3- of 12 mEq/L reflects metabolic acidosis, not alkalosis."
+        },
+        {
+          "text": "Anion gap = 12 mEq/L; normal anion gap metabolic acidosis",
+          "rationale": "140 - 112 equals 28, not 12."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Acid Base Balance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B225",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Albumin Correction of the Serum Anion Gap",
+      "stem": "A critically ill cirrhotic patient has serum albumin 2.0 g/dL (normal 4.0 g/dL), Na+ 138, Cl- 106, HCO3- 20 mEq/L (uncorrected AG = 12). What is his albumin-corrected anion gap?",
+      "options": [
+        {
+          "text": "22 mEq/L (each 1 g/dL albumin drop adds 5 mEq/L)",
+          "rationale": "The standard Figge correction factor is 2.5 mEq/L per 1 g/dL drop in albumin, not 5."
+        },
+        {
+          "text": "17 mEq/L (unmasking a hidden high anion gap metabolic acidosis)",
+          "rationale": "Each 1 g/dL drop in negatively charged albumin lowers baseline AG by ~2.5 mEq/L; Corrected AG = 12 + 2.5(4.0 - 2.0) = 17 mEq/L."
+        },
+        {
+          "text": "12 mEq/L (albumin does not affect unmeasured anions)",
+          "rationale": "Albumin accounts for the majority of normal unmeasured plasma anions."
+        },
+        {
+          "text": "7 mEq/L (confirming normal anion gap acidosis)",
+          "rationale": "Hypoalbuminemia masks an elevated AG, so you ADD 2.5 per g/dL drop rather than subtracting."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Acid Base Balance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B226",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Urine Anion Gap in Normal Anion Gap Metabolic Acidosis",
+      "stem": "A patient with normal anion gap (hyperchloremic) metabolic acidosis has urine Na+ 40, urine K+ 25, and urine Cl- 95 mEq/L (urine anion gap = -30 mEq/L). What is the most likely etiology?",
+      "options": [
+        {
+          "text": "Distal (Type 1) renal tubular acidosis with impaired H+ secretion",
+          "rationale": "In Type 1 (and Type 4) RTA, impaired NH4+ excretion produces a POSITIVE urine anion gap."
+        },
+        {
+          "text": "Hypoaldosteronism (Type 4 RTA) with hyperkalemic NH4+ suppression",
+          "rationale": "Type 4 RTA impairs ammoniagenesis and yields a positive urine anion gap."
+        },
+        {
+          "text": "Lactic acidosis from severe mesenteric ischemia",
+          "rationale": "Lactic acidosis produces a HIGH serum anion gap, not hyperchloremic NAGMA."
+        },
+        {
+          "text": "Severe gastrointestinal HCO3- loss (diarrhea) with intact renal NH4+ excretion",
+          "rationale": "A strongly negative UAG (Na + K - Cl = -30) reflects abundant unmeasured urinary NH4+ paired with Cl-, proving intact distal renal acidification."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Acid Base Balance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B227",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Acute vs Chronic Respiratory Acidosis Compensation",
+      "stem": "In acute respiratory acidosis (e.g., sudden opioid overdose), plasma HCO3- rises by ~1 mEq/L per 10 mmHg rise in PaCO2. How much does plasma HCO3- rise per 10 mmHg rise in PaCO2 in CHRONIC respiratory acidosis (e.g., COPD)?",
+      "options": [
+        {
+          "text": "Plasma HCO3- falls by 4–5 mEq/L per 10 mmHg rise in PaCO2",
+          "rationale": "HCO3- falls by 4–5 mEq/L per 10 mmHg DROP in PaCO2 during chronic respiratory ALKALOSIS."
+        },
+        {
+          "text": "Approximately 0.5 mEq/L per 10 mmHg rise in PaCO2",
+          "rationale": "0.5 mEq/L is even less than acute chemical buffering."
+        },
+        {
+          "text": "Approximately 3.5–4.0 mEq/L per 10 mmHg rise in PaCO2",
+          "rationale": "Over 3–5 days, kidneys upregulate H+ secretion and NH4+ excretion, generating 3.5–4 mEq/L of new HCO3- per 10 mmHg PaCO2 elevation."
+        },
+        {
+          "text": "Approximately 10.0 mEq/L per 10 mmHg rise in PaCO2",
+          "rationale": "Renal compensation never fully normalizes pH and does not reach 10 mEq/L per 10 mmHg."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Respiratory Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482430/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B228",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Saline-Responsive vs Saline-Resistant Metabolic Alkalosis",
+      "stem": "A patient with persistent vomiting from gastric outlet obstruction develops hypochloremic, hypokalemic metabolic alkalosis with urine Cl- of 8 mEq/L. Why does IV 0.9% NaCl correct this alkalosis?",
+      "options": [
+        {
+          "text": "Normal saline has a pH of 2.0 that directly neutralizes blood HCO3-",
+          "rationale": "Although 0.9% NaCl has a pH ~5.5, it contains negligible titratable acid; correction occurs via renal volume and Cl- repletion."
+        },
+        {
+          "text": "Restores ECF volume and supplies Cl- for beta-intercalated pendrin HCO3- excretion",
+          "rationale": "Volume repletion suppresses RAAS/PCT HCO3- reclamation, and delivering Cl- to beta-intercalated cells enables apical Cl-/HCO3- (pendrin) secretion of excess HCO3-."
+        },
+        {
+          "text": "Saline triggers massive aldosterone release to excrete bicarbonate",
+          "rationale": "Saline SUPPRESSES aldosterone; high aldosterone maintains metabolic alkalosis."
+        },
+        {
+          "text": "Sodium directly inhibits gastric parietal cell H+/K+-ATPase pumps",
+          "rationale": "IV saline does not inhibit gastric proton pumps."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Metabolic Alkalosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482291/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B229",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Bartter vs Gitelman Syndrome Tubular Defects",
+      "stem": "A 24-year-old man presents with normotensive hypokalemic metabolic alkalosis, hypomagnesemia, and markedly LOW urinary calcium excretion (hypocalciuria). Which renal transporter is mutated?",
+      "options": [
+        {
+          "text": "Apical H+-ATPase in collecting duct alpha-intercalated cells",
+          "rationale": "Loss of H+-ATPase causes distal Type 1 renal tubular ACIDOSIS, not metabolic alkalosis."
+        },
+        {
+          "text": "Apical Na+-Cl- cotransporter (NCC) in early DCT (Gitelman syndrome)",
+          "rationale": "Gitelman syndrome mimics chronic thiazide use: hypokalemic metabolic alkalosis, hypomagnesemia, and hypocalciuria."
+        },
+        {
+          "text": "Apical Na+-K+-2Cl- cotransporter (NKCC2) in TAL (Bartter syndrome)",
+          "rationale": "Bartter syndrome mimics loop diuretics and presents with HYPERcalciuria (often with nephrocalcinosis), not hypocalciuria."
+        },
+        {
+          "text": "Constitutively active ENaC channel in collecting duct (Liddle syndrome)",
+          "rationale": "Liddle syndrome presents with severe HYPERTENSION and suppressed renin/aldosterone."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Metabolic Alkalosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482291/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B230",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Henderson-Hasselbalch Equation and Carbonic Acid System",
+      "stem": "Why is the bicarbonate/CO2 buffer system (pKa = 6.1) the most effective physiological extracellular buffer at pH 7.40 despite its pKa being 1.3 units away from blood pH?",
+      "options": [
+        {
+          "text": "Its pKa of 6.1 shifts upward to 7.4 inside systemic capillaries",
+          "rationale": "The thermodynamic pKa of carbonic acid remains 6.1 at 37°C."
+        },
+        {
+          "text": "Bicarbonate is present at 100-fold higher concentration than hemoglobin",
+          "rationale": "Plasma HCO3- (~24 mEq/L) is abundant, but its open-system physiological regulation is the key reason it works far from pKa."
+        },
+        {
+          "text": "Carbonic anhydrase eliminates H+ ions by converting them to O2",
+          "rationale": "Carbonic anhydrase catalyzes reversible hydration of CO2 to H2CO3, not O2 generation."
+        },
+        {
+          "text": "It is an open system: lungs regulate PCO2 and kidneys regulate HCO3-",
+          "rationale": "Because CO2 can be blown off by the lungs and HCO3- independently adjusted by the kidneys, the open bicarbonate buffer achieves huge effective buffering power."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Acid Base Balance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B231",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Three Stimuli for Juxtaglomerular Renin Secretion",
+      "stem": "Which three primary physiological signals stimulate juxtaglomerular (granular) cells of the afferent arteriole to secrete renin?",
+      "options": [
+        {
+          "text": "Low afferent arteriolar stretch, low macula densa NaCl, beta-1 adrenergic tone",
+          "rationale": "Reduced renal perfusion pressure (intrarenal baroreceptor), low NaCl delivery sensed by macula densa (via PGE2), and sympathetic beta-1 stimulation all trigger renin release."
+        },
+        {
+          "text": "High angiotensin II, high atrial natriuretic peptide, high plasma K+",
+          "rationale": "Angiotensin II (short-loop negative feedback) and ANP inhibit renin release."
+        },
+        {
+          "text": "High extracellular calcium, high ADH, parasympathetic vagal tone",
+          "rationale": "Elevated Ca2+ and ADH inhibit renin release, and the kidney lacks significant parasympathetic innervation."
+        },
+        {
+          "text": "High afferent arteriolar stretch, high macula densa NaCl, alpha-1 tone",
+          "rationale": "High stretch and high macula densa NaCl INHIBIT renin release."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B232",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renal Autoregulation Pressure Range",
+      "stem": "In a healthy normotensive adult, renal blood flow (RBF) and GFR remain nearly constant across which range of mean arterial blood pressure (MAP)?",
+      "options": [
+        {
+          "text": "60 to 150 mmHg",
+          "rationale": "60–150 mmHg is the classic autoregulatory range for CEREBRAL blood flow, whereas renal autoregulation spans ~80–180 mmHg."
+        },
+        {
+          "text": "80 to 180 mmHg",
+          "rationale": "Myogenic response and tubuloglomerular feedback keep RBF and GFR stable between MAP ~80 and ~180 mmHg; below 80 mmHg GFR drops steeply."
+        },
+        {
+          "text": "40 to 120 mmHg",
+          "rationale": "Below 70–80 mmHg, renal autoregulation fails and GFR declines proportionally with MAP."
+        },
+        {
+          "text": "100 to 240 mmHg",
+          "rationale": "Renal autoregulation operates effectively down to 80 mmHg, and above 180 mmHg forced vasodilation/pressure natriuresis occurs."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal Blood Flow and Filtration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482248/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B233",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renal Oxygen Consumption vs Blood Flow Relationship",
+      "stem": "Unlike almost every other organ where increased blood flow is driven by metabolic demand, renal oxygen consumption increases linearly with renal blood flow (and GFR). Why?",
+      "options": [
+        {
+          "text": "Glomerular filtration itself hydrolyzes ATP inside podocyte slits",
+          "rationale": "Glomerular filtration is purely passive, driven by hydrostatic Starling forces."
+        },
+        {
+          "text": "Renal parenchymal cells rely exclusively on anaerobic glycolysis",
+          "rationale": "Cortical tubules have dense mitochondria and depend heavily on aerobic oxidative phosphorylation."
+        },
+        {
+          "text": "Renal medullary capillaries have zero hemoglobin oxygen saturation",
+          "rationale": "Cortical RBF is huge (~420 mL/min/100g) with very small A-V O2 difference (~1.5 mL/dL)."
+        },
+        {
+          "text": "Higher GFR increases filtered Na+ load, demanding more Na+/K+-ATPase work",
+          "rationale": "Over 80% of renal O2 consumption powers active Na+ reabsorption; higher RBF/GFR means more filtered Na+ that must be actively pumped back."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal Blood Flow and Filtration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482248/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B234",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Medullary Hypoxia Vulnerability of S3 Segment and mTAL",
+      "stem": "During ischemic acute tubular necrosis (ATN), which two nephron segments are most susceptible to hypoxic injury?",
+      "options": [
+        {
+          "text": "Cortical collecting duct and juxtaglomerular granular cells",
+          "rationale": "Cortical segments enjoy high cortical blood flow and oxygenation."
+        },
+        {
+          "text": "Proximal straight tubule (S3 segment) and medullary thick ascending limb",
+          "rationale": "Both S3 and mTAL reside in the outer medulla where baseline PO2 is very low (~10–20 mmHg) due to countercurrent O2 shunting, yet their Na+/K+-ATPase metabolic demand is high."
+        },
+        {
+          "text": "Glomerular endothelial tufts and Bowman's parietal epithelium",
+          "rationale": "The renal cortex receives ~90% of RBF and has high PO2, sparing glomeruli in pure ischemic ATN."
+        },
+        {
+          "text": "Inner medullary collecting duct and thin descending limb",
+          "rationale": "Thin limbs and IMCD have minimal active transport and very low O2 requirements."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal Blood Flow and Filtration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482248/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B235",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Osmotic Diuresis vs Water Diuresis",
+      "stem": "A patient with uncontrolled diabetes mellitus (blood glucose 520 mg/dL) has polyuria of 4.5 L/day. How do urine osmolarity and urinary Na+ excretion in osmotic diuresis compare with central diabetes insipidus (water diuresis)?",
+      "options": [
+        {
+          "text": "Osmotic diuresis: Uosm ~300 mOsm/L and high Na+ loss; DI: Uosm <100 and low Na+ loss",
+          "rationale": "Unreabsorbed glucose traps water in the PCT and TAL (washing out the gradient and impairing Na+ uptake), giving near-isotonic urine with natriuresis; pure ADH absence excretes very dilute urine."
+        },
+        {
+          "text": "Osmotic diuresis responds completely to exogenous desmopressin (DDAVP)",
+          "rationale": "Desmopressin corrects central DI, not glucosuric osmotic diuresis."
+        },
+        {
+          "text": "Osmotic diuresis: Uosm <50 mOsm/L; DI: Uosm >800 mOsm/L",
+          "rationale": "Central DI produces maximally dilute urine (<100 mOsm/L), never >800 mOsm/L."
+        },
+        {
+          "text": "Both osmotic diuresis and DI produce maximally dilute urine (<80 mOsm/L)",
+          "rationale": "Osmotic diuresis contains high solute (glucose/mannitol), keeping Uosm close to plasma (~300 mOsm/L)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B236",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Water Deprivation Test: Central vs Nephrogenic DI vs Primary Polydipsia",
+      "stem": "During a water deprivation test, a polyuric patient's urine osmolarity stays at 120 mOsm/L even as plasma osmolarity reaches 302 mOsm/L. After administering desmopressin (DDAVP), urine osmolarity jumps to 540 mOsm/L. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Primary (psychogenic) polydipsia",
+          "rationale": "In primary polydipsia, urine concentrates appropriately (>600 mOsm/L) during water deprivation alone."
+        },
+        {
+          "text": "Central diabetes insipidus",
+          "rationale": "Failure to concentrate during dehydration rules out primary polydipsia; a >50% rise in Uosm after exogenous ADH (DDAVP) proves intact renal V2 receptors and deficient pituitary AVP."
+        },
+        {
+          "text": "Syndrome of inappropriate ADH secretion (SIADH)",
+          "rationale": "SIADH causes hyponatremia with inappropriately concentrated urine at baseline, not dilute polyuria."
+        },
+        {
+          "text": "Complete nephrogenic diabetes insipidus",
+          "rationale": "Nephrogenic DI shows no significant Uosm increase (<10%) after DDAVP because collecting ducts are ADH-resistant."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B237",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renal Handling of Calcium Across Nephron Segments",
+      "stem": "In a healthy adult, ~98–99% of filtered calcium is reabsorbed along the nephron. Where is the largest fraction reabsorbed, and where does PTH selectively regulate active transcellular Ca2+ reabsorption?",
+      "options": [
+        {
+          "text": "Bulk (~80%) in thin descending limb; PTH-regulated uptake in Bowman's space",
+          "rationale": "Thin descending limb is impermeable to solutes including calcium."
+        },
+        {
+          "text": "Bulk (~70%) in early DCT; PTH inhibits calcium reabsorption there",
+          "rationale": "PTH STIMULATES renal calcium reabsorption while INHIBITING proximal phosphate reabsorption."
+        },
+        {
+          "text": "Bulk (~65%) passively in PCT; PTH-regulated active uptake in DCT/CNT",
+          "rationale": "PCT reabsorbs ~65% and TAL ~20% paracellularly; PTH acts on the distal convoluted tubule and connecting tubule to upregulate apical TRPV5 and calbindin."
+        },
+        {
+          "text": "Bulk (~65%) actively in collecting duct; PTH-regulated uptake in PCT",
+          "rationale": "The collecting duct reabsorbs minimal calcium, and PTH's main Ca2+-conserving site is the DCT/TAL, not PCT."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B238",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renal Phosphate Handling and PTH/FGF-23 Action",
+      "stem": "Both parathyroid hormone (PTH) and fibroblast growth factor-23 (FGF-23) cause phosphaturia. Which proximal tubular transporter do they downregulate?",
+      "options": [
+        {
+          "text": "Apical SGLT2 cotransporter in S1 proximal convoluted tubule",
+          "rationale": "SGLT2 reabsorbs glucose and sodium, not phosphate."
+        },
+        {
+          "text": "Basolateral Cl-/HCO3- exchanger in cortical collecting duct",
+          "rationale": "That exchanger regulates acid-base balance, not phosphate transport."
+        },
+        {
+          "text": "Apical Na+-phosphate cotransporters (NaPi-IIa and NaPi-IIc) in PCT",
+          "rationale": "PTH (via cAMP/PKA) and FGF-23 (via Klotho-FGFR) trigger internalization and lysosomal degradation of NaPi-IIa/IIc, increasing urinary phosphate excretion."
+        },
+        {
+          "text": "Apical NKCC2 cotransporter in medullary thick ascending limb",
+          "rationale": "NKCC2 handles Na+, K+, and Cl-, not inorganic phosphate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B239",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renal Erythropoietin (EPO) Production Site and Stimulus",
+      "stem": "A patient with Stage 4 chronic kidney disease develops normocytic normochromic anemia. Which specific renal cell population normally secretes erythropoietin in response to hypoxia?",
+      "options": [
+        {
+          "text": "Peritubular interstitial fibroblast-like cells of the renal cortex",
+          "rationale": "Cortical peritubular interstitial cells stabilize HIF-2alpha under low O2 tension to transcribe and secrete EPO."
+        },
+        {
+          "text": "Principal cells lining the medullary collecting duct",
+          "rationale": "Principal cells regulate Na+, K+, and water transport."
+        },
+        {
+          "text": "Juxtaglomerular granular smooth muscle cells of afferent arteriole",
+          "rationale": "JG granular cells secrete renin, not erythropoietin."
+        },
+        {
+          "text": "Glomerular mesangial cells inside the capillary tuft",
+          "rationale": "Mesangial cells provide structural support, phagocytosis, and capillary surface regulation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B240",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Micturition Reflex: Autonomic and Somatic Innervation",
+      "stem": "During voluntary voiding (micturition), coordinated detrusor contraction and sphincter relaxation are controlled by the pontine micturition center. Which nerve and receptor mediate detrusor muscle contraction?",
+      "options": [
+        {
+          "text": "Vagus nerve (CN X) via M2 muscarinic receptors on bladder dome",
+          "rationale": "The vagus nerve does not innervate the urinary bladder."
+        },
+        {
+          "text": "Pelvic splanchnic parasympathetic nerves (S2–S4) via M3 receptors",
+          "rationale": "Parasympathetic ACh activates detrusor M3 receptors (contraction) and relaxes internal urethral sphincter, while somatic pudendal nerve (S2–S4) inhibits external sphincter."
+        },
+        {
+          "text": "Pudendal somatic nerves (S2–S4) via nicotinic receptors on detrusor",
+          "rationale": "Pudendal nerve innervates the striated external urethral sphincter, not the smooth muscle detrusor."
+        },
+        {
+          "text": "Hypogastric sympathetic nerves (T11–L2) via beta-3 receptors",
+          "rationale": "Sympathetic beta-3 relaxes the detrusor and alpha-1 contracts the internal sphincter to promote urine STORAGE."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B241",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cystometrogram Phases and Law of Laplace in Bladder",
+      "stem": "On a normal cystometrogram plotting intravesical pressure against bladder volume, Phase II shows a long flat plateau (~10 cmH2O) from 50 mL to 350 mL. Why does pressure stay flat as volume increases 7-fold?",
+      "options": [
+        {
+          "text": "External urethral sphincter leaks small amounts to hold pressure flat",
+          "rationale": "Normally, the sphincters remain completely continent throughout Phase II filling."
+        },
+        {
+          "text": "Detrusor smooth muscle undergoes complete denervation during filling",
+          "rationale": "Sympathetic tone actively aids bladder compliance during filling."
+        },
+        {
+          "text": "Wall tension rises proportionally with radius (Law of Laplace) plus stress-relaxation",
+          "rationale": "By Laplace's law for a sphere (P = 2T/r), as radius r increases, smooth muscle plasticity keeps T/r constant until micturition threshold (~400 mL)."
+        },
+        {
+          "text": "Ureters continuously pump excess urine back up to the renal pelvis",
+          "rationale": "Vesicoureteral valves prevent retrograde urine reflux into the ureters."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B242",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Fractional Excretion of Sodium (FENa) in Pre-Renal vs ATN",
+      "stem": "A patient with oliguria has serum Na+ 140, urine Na+ 10 mEq/L, serum creatinine 2.0 mg/dL, and urine creatinine 100 mg/dL. What is the FENa and what does it indicate?",
+      "options": [
+        {
+          "text": "FENa = 0.01%; nephrogenic diabetes insipidus",
+          "rationale": "The exact arithmetic ratio is 20 / 140 = 0.14%."
+        },
+        {
+          "text": "FENa = 1.4%; indeterminate post-renal obstruction",
+          "rationale": "20 / 140 is 0.14%, not 1.4%."
+        },
+        {
+          "text": "FENa = 0.14%; pre-renal azotemia with avid tubular Na+ conservation",
+          "rationale": "FENa = [(UNa × PCr) / (PNa × UCr)] × 100 = [(10 × 2) / (140 × 100)] × 100 = 20 / 140 = 0.14% (<1% indicates intact tubules in pre-renal state)."
+        },
+        {
+          "text": "FENa = 3.5%; intrinsic acute tubular necrosis (ATN)",
+          "rationale": "Calculation yields 0.14%, not 3.5%; FENa >2% suggests ATN."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Glomerular Filtration Rate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500032/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B243",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renal Tubular Secretion of Organic Acids (OAT1/OAT3)",
+      "stem": "Probenecid was historically co-administered with penicillin to prolong penicillin's plasma half-life. Which renal transport process does probenecid inhibit?",
+      "options": [
+        {
+          "text": "Collecting duct passive reabsorption of unionized penicillin",
+          "rationale": "Penicillin clearance is dominated by active proximal secretion, not collecting duct reabsorption."
+        },
+        {
+          "text": "Glomerular filtration of protein-bound beta-lactam antibiotics",
+          "rationale": "Probenecid does not alter glomerular pore size or GFR."
+        },
+        {
+          "text": "Proximal tubular organic cation secretion (OCT2)",
+          "rationale": "OCT2 secretes organic cations like creatinine, metformin, and cimetidine, not anionic penicillin."
+        },
+        {
+          "text": "Proximal tubular organic anion secretion (OAT1/OAT3)",
+          "rationale": "Penicillin, PAH, loop/thiazide diuretics, and salicylates are actively secreted by PCT organic anion transporters; probenecid competitively blocks this secretion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal Blood Flow and Filtration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482248/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B244",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Acid-Base Effect of Severe Diarrhea vs Severe Vomiting",
+      "stem": "Why does severe secretory diarrhea produce normal anion gap metabolic ACIDOSIS, whereas severe gastric vomiting produces metabolic ALKALOSIS?",
+      "options": [
+        {
+          "text": "Diarrhea stimulates aldosterone loss; vomiting abolishes renin",
+          "rationale": "Both cause volume contraction that activates RAAS."
+        },
+        {
+          "text": "Diarrhea loses massive organic lactic acid; vomiting retains urea",
+          "rationale": "Diarrhea loses bicarbonate rather than organic acids."
+        },
+        {
+          "text": "Intestinal mucosa secretes pure HCl; gastric mucosa secretes HCO3-",
+          "rationale": "The secretory polarities are the exact reverse."
+        },
+        {
+          "text": "Pancreatic/intestinal secretions are HCO3--rich; gastric juice is HCl-rich",
+          "rationale": "Losing alkaline pancreatic/jejunal fluid depletes plasma HCO3- (replaced by Cl-), whereas losing gastric HCl leaves behind equimolar basolateral HCO3- (alkaline tide)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Metabolic Alkalosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482291/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B245",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Paradoxical Aciduria in Severe Gastric Vomiting",
+      "stem": "A patient with prolonged vomiting from pyloric stenosis has arterial pH 7.56, HCO3- 42 mEq/L, K+ 2.6 mEq/L, yet her urine pH is 5.2 (acidic). What explains this paradoxical aciduria?",
+      "options": [
+        {
+          "text": "Renal failure prevents filtration of bicarbonate across glomeruli",
+          "rationale": "Filtered HCO3- load is high, but volume/Cl- depletion forces complete reabsorption."
+        },
+        {
+          "text": "Alkalosis directly opens collecting duct H+ channels to excrete acid",
+          "rationale": "Normally, systemic alkalosis triggers beta-intercalated HCO3- secretion (alkaline urine); volume/Cl-/K+ depletion overrides this."
+        },
+        {
+          "text": "Volume depletion and hypokalemia drive high aldosterone and PCT H+ secretion",
+          "rationale": "Avid Na+ retention (high Ang II/aldosterone) and severe hypokalemia stimulate collecting duct H+-ATPase and PCT NHE3, forcing H+ excretion despite systemic alkalosis."
+        },
+        {
+          "text": "Excess gastric acid is absorbed into blood and filtered by glomeruli",
+          "rationale": "Vomiting loses gastric acid externally rather than absorbing it into blood."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Metabolic Alkalosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482291/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B246",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renal Gluconeogenesis During Prolonged Starvation",
+      "stem": "After 3 weeks of fasting, the renal cortex supplies up to 40–50% of whole-body endogenous glucose production. Which amino acid serves as the primary substrate linking renal gluconeogenesis with ammoniagenesis?",
+      "options": [
+        {
+          "text": "Lysine converted to pyruvate inside the medullary collecting duct",
+          "rationale": "Lysine is strictly ketogenic and does not produce net glucose."
+        },
+        {
+          "text": "Glycine converted to glycogen inside glomerular podocytes",
+          "rationale": "Podocytes do not perform systemic gluconeogenesis."
+        },
+        {
+          "text": "Leucine metabolized directly to oxaloacetate and urea",
+          "rationale": "Leucine is strictly ketogenic and cannot serve as a net gluconeogenic substrate."
+        },
+        {
+          "text": "Glutamine metabolized to alpha-ketoglutarate and NH4+",
+          "rationale": "PCT cells deaminate glutamine to glutamate and alpha-ketoglutarate (which enters gluconeogenesis) while excreting NH4+ to buffer starvation ketoacidosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B247",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Uric Acid Handling in the Proximal Tubule",
+      "stem": "Low-dose aspirin (75–325 mg/day) can precipitate hyperuricemia and gout, whereas high-dose aspirin (>3 g/day) is uricosuric. Why does aspirin exhibit this biphasic effect on uric acid?",
+      "options": [
+        {
+          "text": "Low-dose inhibits tubular secretion; high-dose inhibits URAT1 reabsorption",
+          "rationale": "Urate undergoes bidirectional PCT transport (reabsorption via URAT1/GLUT9 and secretion via OAT1/3); low-dose salicylate blocks secretion while high-dose blocks dominant reabsorption."
+        },
+        {
+          "text": "Low-dose lowers GFR by 50%; high-dose doubles GFR",
+          "rationale": "Low-dose aspirin does not halve GFR in healthy kidneys."
+        },
+        {
+          "text": "Low-dose increases purine synthesis; high-dose inhibits xanthine oxidase",
+          "rationale": "Aspirin's biphasic effect is strictly on renal tubular urate transport, not xanthine oxidase."
+        },
+        {
+          "text": "Low-dose precipitates urate in bladder; high-dose dissolves stones",
+          "rationale": "The effect alters plasma urate via proximal tubular transporters."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538339/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B248",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Distal (Type 1) vs Proximal (Type 2) Renal Tubular Acidosis",
+      "stem": "A patient with Sjögren syndrome has normal anion gap metabolic acidosis (HCO3- 14 mEq/L), hypokalemia, recurrent calcium phosphate kidney stones, and urine pH persistently 6.4 during acidemia. Which RTA type is present?",
+      "options": [
+        {
+          "text": "Incomplete Type 3 RTA from carbonic anhydrase IV excess",
+          "rationale": "Carbonic anhydrase II deficiency (not excess) causes mixed RTA with osteopetrosis."
+        },
+        {
+          "text": "Hyperkalemic (Type 4) RTA due to aldosterone deficiency",
+          "rationale": "Type 4 RTA presents with HYPERkalemia and intact ability to lower urine pH below 5.5."
+        },
+        {
+          "text": "Proximal (Type 2) RTA due to lowered PCT bicarbonate threshold",
+          "rationale": "In Type 2 RTA, once plasma HCO3- drops below the lowered threshold (~15 mEq/L), distal acidification remains intact so urine pH falls below 5.5."
+        },
+        {
+          "text": "Distal (Type 1) RTA due to defective alpha-intercalated H+ secretion",
+          "rationale": "Inability to acidify urine below pH 5.5 during systemic acidemia, paired with hypocitraturia and alkaline urine causing calcium phosphate nephrolithiasis, is classic Type 1 RTA."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Acid Base Balance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B249",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Glomerulotubular Balance Definition",
+      "stem": "If GFR spontaneously rises from 120 mL/min to 150 mL/min, proximal tubular sodium and water reabsorption automatically rises from 80 mL/min to 100 mL/min (keeping fractional reabsorption at 67%). What is this phenomenon?",
+      "options": [
+        {
+          "text": "Tubuloglomerular feedback",
+          "rationale": "Tubuloglomerular feedback acts in the opposite direction: distal macula densa flow regulates upstream GFR."
+        },
+        {
+          "text": "Glomerulotubular balance",
+          "rationale": "Glomerulotubular balance is the intrinsic PCT property of reabsorbing a constant fraction (~67%) of filtered load regardless of GFR fluctuations, driven by peritubular Starling forces and luminal substrate load."
+        },
+        {
+          "text": "Pressure natriuresis",
+          "rationale": "Pressure natriuresis DECREASES proximal Na+ reabsorption when renal perfusion pressure rises."
+        },
+        {
+          "text": "Myogenic autoregulation",
+          "rationale": "Myogenic autoregulation is smooth muscle stretch-induced afferent constriction to stabilize RBF/GFR."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal Blood Flow and Filtration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482248/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B250",
+      "unitId": "W5B-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Effect of Ureteral Obstruction on Glomerular Starling Forces",
+      "stem": "A 45-year-old man passes a 7-mm calcium oxalate stone that acutely obstructs his left ureter. Which Starling force change immediately decreases left-kidney GFR?",
+      "options": [
+        {
+          "text": "Marked increase in Bowman's space oncotic pressure (πBS)",
+          "rationale": "Bowman's space remains virtually protein-free (πBS ≈ 0) during acute obstruction."
+        },
+        {
+          "text": "Marked increase in Bowman's space hydrostatic pressure (PBS)",
+          "rationale": "Retrograde back-pressure from ureteral obstruction raises intratubular and Bowman's capsule hydrostatic pressure, directly opposing net filtration pressure."
+        },
+        {
+          "text": "Marked decrease in plasma colloid osmotic pressure (πGC)",
+          "rationale": "Ureteral stone does not acutely lower plasma albumin or πGC."
+        },
+        {
+          "text": "Marked increase in glomerular filtration coefficient (Kf)",
+          "rationale": "Higher Kf would increase rather than decrease GFR."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Renal Blood Flow and Filtration",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482248/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

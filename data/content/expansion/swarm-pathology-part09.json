@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pathology-part09",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5C401",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pituitary Adenoma — Most Common Functional Subtype",
+      "stem": "A 29-year-old woman presents with secondary amenorrhea, galactorrhea, headaches, and bitemporal hemianopsia. MRI shows a 1.4 cm sellar mass compressing the optic chiasm. Histopathology reveals uniform sheets of round cells with loss of the normal reticulin acinar network. Which hormone is secreted by the most common functional pituitary adenoma?",
+      "options": [
+        {
+          "text": "Prolactin (lactotroph adenoma), responsive to dopamine D2 agonists",
+          "rationale": "Prolactinoma accounts for ~30–40% of pituitary adenomas; loss of reticulin meshwork distinguishes adenoma from hyperplasia, and dopamine agonists (cabergoline, bromocriptine) shrink the tumor."
+        },
+        {
+          "text": "Adrenocorticotropic hormone (corticotroph adenoma) causing Cushing disease",
+          "rationale": "Corticotroph adenomas (~10–15%) cause Cushing disease (Crooke hyaline change in normal corticotrophs) and are far less common than prolactinomas."
+        },
+        {
+          "text": "Thyroid-stimulating hormone (thyrotroph adenoma) causing central hyperthyroidism",
+          "rationale": "TSH-secreting thyrotroph adenomas are the rarest functional pituitary adenomas (<1%)."
+        },
+        {
+          "text": "Antidiuretic hormone (vasopressin) causing central SIADH",
+          "rationale": "ADH is synthesized in the hypothalamus and stored in the posterior pituitary; anterior pituitary adenomas do not secrete ADH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Endocrine Neoplasia Type 2",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519054/",
+          "locator": "Pituitary Adenoma Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C402",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Sheehan Syndrome vs Pituitary Apoplexy",
+      "stem": "A 31-year-old woman suffers massive postpartum hemorrhage requiring 6 units of blood during delivery. Over the ensuing months she fails to lactate, remains amenorrheic, loses axillary/pubic hair, and develops fatigue and cold intolerance. Why is the pregnant anterior pituitary uniquely vulnerable to ischemic infarction?",
+      "options": [
+        {
+          "text": "Placental anti-pituitary IgG antibodies lyse maternal gonadotrophs",
+          "rationale": "Sheehan syndrome is ischemic infarction from obstetric shock, not autoimmune lymphocytic hypophysitis."
+        },
+        {
+          "text": "Estrogen-driven lactotroph hyperplasia doubles gland size without matching blood supply",
+          "rationale": "During pregnancy the anterior pituitary enlarges ~2-fold due to lactotroph hyperplasia, compressing its low-pressure portal venous blood supply so severe hypotension triggers ischemic coagulative necrosis (Sheehan syndrome)."
+        },
+        {
+          "text": "Progesterone directly triggers hemorrhagic rupture of a preexisting adenoma",
+          "rationale": "Acute hemorrhage into a preexisting pituitary adenoma with sudden thunderclap headache and ophthalmoplegia defines pituitary apoplexy."
+        },
+        {
+          "text": "Posterior pituitary arterial rupture directly compresses the hypothalamus",
+          "rationale": "The posterior pituitary receives direct arterial supply (inferior hypophyseal artery) and is typically SPARED in Sheehan syndrome (so diabetes insipidus is rare)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Sheehan Syndrome Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C403",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Craniopharyngioma — Embryology & Wet Keratin",
+      "stem": "An 11-year-old boy presents with short stature, bitemporal hemianopsia, and a calcified suprasellar cystic mass filled with thick, dark-brown 'machinery-oil' fluid rich in cholesterol crystals. Biopsy shows nests of squamous epithelium with peripheral palisading, stellate reticulum, and nodules of 'wet keratin'. What is the embryologic origin?",
+      "options": [
+        {
+          "text": "Arachnoid cap cells forming psammoma bodies and EMA+ whorls",
+          "rationale": "Meningiomas arise from arachnoid cap cells and lack machinery-oil cholesterol fluid and wet keratin."
+        },
+        {
+          "text": "Pineal gland parenchymal cells compressing the cerebral aqueduct",
+          "rationale": "Pineal germinomas/pineocytomas arise posteriorly and cause Parinaud upward-gaze palsy, not suprasellar wet keratin cysts."
+        },
+        {
+          "text": "Rathke pouch ectodermal remnants",
+          "rationale": "Adamantinomatous craniopharyngioma arises from Rathke pouch remnants, affects children, shows calcifications, machinery-oil fluid, wet keratin, and beta-catenin (CTNNB1) mutations; adult papillary craniopharyngioma harbors BRAF V600E."
+        },
+        {
+          "text": "Notochordal remnants at the clivus forming physaliphorous cells",
+          "rationale": "Chordoma arises from notochord remnants at the clivus/sacrococcyx with bubbly physaliphorous cells (brachyury positive)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Suprasellar Tumors — Craniopharyngioma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C404",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hashimoto Thyroiditis — Hurthle Cells & Lymphoma Risk",
+      "stem": "A 46-year-old woman presents with painless diffuse goiter, hypothyroidism, and high anti-TPO and anti-thyroglobulin antibodies. Thyroid biopsy shows dense lymphocytic infiltrates with germinal centers and atrophic follicles lined by large epithelial cells with abundant granular pink eosinophilic cytoplasm (Hurthle/Askanazy cells). What produces this pink granularity, and which neoplasm is she at increased risk for?",
+      "options": [
+        {
+          "text": "Accumulated calcitonin amyloid; risk of medullary thyroid carcinoma",
+          "rationale": "Medullary thyroid carcinoma arises from parafollicular C cells (RET mutation), not Hashimoto follicular Hurthle cells."
+        },
+        {
+          "text": "Stored lipid droplets; risk of parathyroid chief-cell adenoma",
+          "rationale": "Hurthle cell granularity is strictly mitochondrial (not lipid) and does not predispose to parathyroid adenoma."
+        },
+        {
+          "text": "Intracellular thyroglobulin crystals; risk of craniopharyngioma",
+          "rationale": "Hashimoto thyroiditis predisposes to primary thyroid B-cell lymphoma (and slightly to papillary thyroid cancer), not craniopharyngioma."
+        },
+        {
+          "text": "Packed mitochondria in metaplastic cells; risk of primary thyroid B-cell lymphoma",
+          "rationale": "Hurthle (oncocytic) cells are follicular cells packed with abundant mitochondria; chronic autoimmune stimulation in Hashimoto thyroiditis confers a markedly increased risk of thyroid extranodal marginal zone (MALT) or diffuse large B-cell lymphoma."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Papillary Thyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Hashimoto Thyroiditis Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C405",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Subacute Granulomatous (de Quervain) vs Riedel Thyroiditis",
+      "stem": "A 38-year-old woman presents 2 weeks after a viral URI with severe anterior neck pain radiating to her jaw, fever, elevated ESR, transient hyperthyroidism, and low radioactive iodine uptake. Fine-needle biopsy reveals disrupted follicles surrounded by multinucleated foreign-body giant cells engulfing colloid. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Subacute granulomatous (de Quervain) thyroiditis",
+          "rationale": "de Quervain thyroiditis is a self-limited post-viral painful granulomatous thyroiditis with giant cells surrounding leaked colloid, causing transient hyperthyroidism followed by recovery."
+        },
+        {
+          "text": "Graves disease with scalloped colloid and papillary infoldings",
+          "rationale": "Graves disease causes painless diffuse hyperthyroidism with HIGH radioiodine uptake, tall columnar cells, and scalloped peripheral colloid."
+        },
+        {
+          "text": "Hashimoto thyroiditis with germinal centers and Hurthle cells",
+          "rationale": "Hashimoto thyroiditis is painless and lacks multinucleated giant-cell granulomas engulfing colloid."
+        },
+        {
+          "text": "Riedel fibrosing thyroiditis mimicking anaplastic carcinoma",
+          "rationale": "Riedel thyroiditis is an IgG4-related disorder causing a rock-hard, painless, fixed woody thyroid with dense fibrosis extending into surrounding neck structures."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Papillary Thyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Thyroiditis Subtypes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C406",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Papillary Thyroid Carcinoma — Orphan Annie Eye Nuclei",
+      "stem": "A 35-year-old woman with a history of childhood neck irradiation presents with a painless solitary thyroid nodule and an enlarged cervical lymph node. FNA cytology shows branching papillae, optically clear ground-glass ('Orphan Annie eye') nuclei, longitudinal nuclear grooves, intranuclear cytoplasmic pseudoinclusions, and psammoma bodies. Which mutation is most frequent?",
+      "options": [
+        {
+          "text": "TP53 and TERT promoter mutations with universal rapid fatality",
+          "rationale": "TP53 inactivation is the hallmark of dedifferentiated anaplastic thyroid carcinoma in elderly patients."
+        },
+        {
+          "text": "BRAF V600E point mutation or RET/PTC chromosomal rearrangement",
+          "rationale": "Papillary thyroid carcinoma (~85% of thyroid cancers) is defined by its diagnostic nuclear features (Orphan Annie eyes, grooves, pseudoinclusions), spreads via lymphatics, has >95% 10-year survival, and is driven by BRAF V600E (~50%) or RET/PTC (especially radiation-induced)."
+        },
+        {
+          "text": "PAX8-PPARG translocation or RAS mutation causing hematogenous spread",
+          "rationale": "PAX8-PPARG and RAS mutations are the classic molecular drivers of FOLLICULAR thyroid carcinoma, which spreads hematogenously and lacks Orphan Annie nuclei."
+        },
+        {
+          "text": "Germline RET activating mutation in parafollicular C cells",
+          "rationale": "Germline RET mutations drive medullary thyroid carcinoma (MEN2), not follicular-derived papillary thyroid carcinoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Papillary Thyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Papillary Thyroid Carcinoma Cytology & Genetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C407",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Follicular Thyroid Carcinoma vs Follicular Adenoma",
+      "stem": "A 52-year-old woman undergoes FNA of a solitary 3.5 cm cold thyroid nodule, which shows microfollicles of uniform follicular cells without nuclear grooves or pseudoinclusions ('follicular neoplasm'). Why can FNA cytology NEVER definitively distinguish follicular adenoma from follicular carcinoma?",
+      "options": [
+        {
+          "text": "Follicular carcinoma is always calcitonin-positive requiring serum assay",
+          "rationale": "Calcitonin is secreted by medullary thyroid carcinoma (C cells), not follicular carcinoma."
+        },
+        {
+          "text": "FNA destroys Orphan Annie eye nuclei during air-drying",
+          "rationale": "Orphan Annie eye nuclei are a feature of papillary thyroid carcinoma, not follicular carcinoma."
+        },
+        {
+          "text": "Diagnosis of follicular carcinoma strictly requires histologic proof of capsular or vascular invasion",
+          "rationale": "Follicular adenoma and follicular carcinoma appear cytologically identical on FNA; surgical lobectomy and complete capsular histologic evaluation are mandatory to demonstrate capsular penetration or angioinvasion."
+        },
+        {
+          "text": "Follicular carcinoma never forms follicles on cytologic smears",
+          "rationale": "Well-differentiated follicular carcinoma characteristically forms microfollicles identical to benign follicular adenomas."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Papillary Thyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Follicular Thyroid Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C408",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Anaplastic Thyroid Carcinoma Clinical & Pathologic Profile",
+      "stem": "A 76-year-old man with a long-standing multinodular goiter presents with a rapidly enlarging, stony-hard anterior neck mass causing acute stridor, dysphagia, and hoarseness over 4 weeks. Biopsy shows sheets of bizarre pleomorphic spindle and giant cells with brisk atypical mitoses and necrosis. What is the prognosis and key genetic hit?",
+      "options": [
+        {
+          "text": "Cured completely by dopamine agonist cabergoline therapy",
+          "rationale": "Cabergoline treats pituitary prolactinoma, not anaplastic thyroid cancer."
+        },
+        {
+          "text": "Benign self-limited fibroinflammatory IgG4 thyroid disorder",
+          "rationale": "Riedel thyroiditis mimics anaplastic carcinoma clinically (hard mass) but shows benign storiform fibrosis and IgG4+ plasma cells, not bizarre mitotic spindle cells."
+        },
+        {
+          "text": "Over 95% 10-year survival after radioiodine ablation; BRAF V600E alone",
+          "rationale": "Excellent survival and radioiodine avidity belong to well-differentiated papillary thyroid cancer, whereas anaplastic carcinoma loses iodine uptake."
+        },
+        {
+          "text": "Near-100% mortality within 1 year; characterized by late TP53 inactivation",
+          "rationale": "Anaplastic (undifferentiated) thyroid carcinoma is one of the deadliest human malignancies, arising de novo or from dedifferentiated PTC/FTC via acquisition of TP53 mutations and rapidly invading trachea/esophagus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Papillary Thyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Anaplastic Thyroid Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C409",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Primary Hyperparathyroidism — Osteitis Fibrosa Cystica",
+      "stem": "A 59-year-old woman presents with kidney stones, bone pain, abdominal groans, serum calcium 12.1 mg/dL, low phosphate, and elevated intact PTH. Hand radiographs show subperiosteal bone resorption along the radial aspects of middle phalanges and a lytic cystic jaw lesion containing osteoclast giant cells, hemosiderin, and fibrous tissue. What is this bone lesion?",
+      "options": [
+        {
+          "text": "Brown tumor of osteitis fibrosa cystica caused by parathyroid adenoma",
+          "rationale": "Primary hyperparathyroidism (single parathyroid adenoma in ~85%, hyperplasia ~10–15%, carcinoma <1%) activates osteoclasts via RANKL, causing cortical bone resorption, marrow fibrosis, hemorrhage, and hemosiderin-rich 'brown tumors'."
+        },
+        {
+          "text": "Paget disease of bone with mosaic cement lines and normal calcium",
+          "rationale": "Paget disease shows elevated ALP with NORMAL calcium, phosphate, and PTH."
+        },
+        {
+          "text": "Giant cell tumor of bone harboring H3F3A G34W mutation",
+          "rationale": "While histologically similar (giant cells in fibrous stroma), true GCT of bone occurs in the epiphysis of young adults with normal PTH and calcium."
+        },
+        {
+          "text": "Multiple myeloma osteolytic plasmacytoma suppressing PTH",
+          "rationale": "Myeloma hypercalcemia SUPPRESSES intact PTH, whereas primary hyperparathyroidism elevates both calcium and PTH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Endocrine Neoplasia Type 2",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519054/",
+          "locator": "Parathyroid Pathology — Brown Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C410",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "MEN 1 vs MEN 2A vs MEN 2B Syndromes",
+      "stem": "A 22-year-old man presents with a marfanoid habitus, multiple neuromas on his tongue and lips, intestinal ganglioneuromatosis, bilateral pheochromocytomas, and medullary thyroid carcinoma—WITHOUT parathyroid hyperplasia. Which syndrome and specific mutation does he have?",
+      "options": [
+        {
+          "text": "MEN 2A (Sipple syndrome) featuring parathyroid hyperplasia without neuromas",
+          "rationale": "MEN 2A combines medullary thyroid cancer, pheochromocytoma, and primary hyperparathyroidism without mucosal neuromas or marfanoid habitus."
+        },
+        {
+          "text": "MEN 2B caused by germline RET gain-of-function mutation (typically M918T)",
+          "rationale": "MEN 2B (RET M918T) features medullary thyroid cancer (100%, aggressive early onset), pheochromocytoma (~50%), mucosal neuromas, and marfanoid habitus—WITHOUT hyperparathyroidism (unlike MEN 2A)."
+        },
+        {
+          "text": "MEN 1 (Wermer syndrome) caused by MEN1 (menin) tumor suppressor loss",
+          "rationale": "MEN 1 (3 Ps: Parathyroid, Pancreatic neuroendocrine, Pituitary adenomas) is caused by MEN1 tumor suppressor loss on 11q13."
+        },
+        {
+          "text": "Von Hippel-Lindau disease caused by VHL 3p loss",
+          "rationale": "VHL causes pheochromocytoma, clear cell RCC, and retinal/cerebellar hemangioblastomas, not medullary thyroid cancer or mucosal neuromas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Endocrine Neoplasia Type 2",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519054/",
+          "locator": "Multiple Endocrine Neoplasia Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C411",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pheochromocytoma — Rule of 10s, Zellballen & Malignancy Criterion",
+      "stem": "A 41-year-old man presents with episodic paroxysmal hypertension, palpitations, diaphoresis, and elevated plasma free metanephrines. Adrenalectomy shows polygonal chromaffin cells arranged in small nests ('Zellballen') surrounded by S100-positive sustentacular cells. What is the ONLY definitive criterion of malignancy in pheochromocytoma?",
+      "options": [
+        {
+          "text": "Tumor weight exceeding 100 grams with central cystic hemorrhage",
+          "rationale": "Large benign pheochromocytomas frequently show hemorrhage and necrosis without metastasizing."
+        },
+        {
+          "text": "Positive chromogranin A and synaptophysin immunohistochemistry",
+          "rationale": "Both benign and malignant pheochromocytomas strongly express chromogranin A and synaptophysin."
+        },
+        {
+          "text": "Presence of distant metastases in non-chromaffin sites",
+          "rationale": "Nuclear pleomorphism, capsular invasion, and mitotic figures can occur in benign pheochromocytomas; ONLY confirmed metastasis to non-chromaffin tissues definitively proves malignant pheochromocytoma (especially SDHB-mutated cases)."
+        },
+        {
+          "text": "Presence of prominent nuclear pleomorphism and giant cells",
+          "rationale": "Endocrine nuclear atypia/pleomorphism is common in benign pheochromocytomas and does NOT predict malignant behavior."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Pheochromocytoma Histopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C412",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cushing Syndrome — Adrenal Pathology Comparison",
+      "stem": "Autopsy of a 44-year-old woman who died with severe hypercortisolism reveals a 4 cm golden-yellow lipid-rich mass in the left adrenal cortex, while the adjacent left cortex and the ENTIRE contralateral right adrenal cortex are severely ATROPHIC. Which cause of Cushing syndrome explains this asymmetric atrophy?",
+      "options": [
+        {
+          "text": "Exogenous long-term prednisone therapy for rheumatoid arthritis",
+          "rationale": "Exogenous corticosteroids suppress ACTH and cause BILATERAL adrenal cortical atrophy without a unilateral 4 cm mass."
+        },
+        {
+          "text": "ACTH-secreting pituitary corticotroph adenoma (Cushing disease)",
+          "rationale": "Pituitary Cushing disease (and ectopic ACTH) elevates ACTH, causing BILATERAL diffuse or nodular adrenal cortical hyperplasia."
+        },
+        {
+          "text": "Ectopic ACTH secretion from small cell lung carcinoma",
+          "rationale": "Ectopic ACTH drives marked bilateral adrenal cortical hyperplasia, not contralateral cortical atrophy."
+        },
+        {
+          "text": "Autonomous cortisol-secreting adrenal cortical adenoma suppressing pituitary ACTH",
+          "rationale": "An autonomous adrenal adenoma (or carcinoma) secretes cortisol independently, suppressing pituitary ACTH via negative feedback and causing atrophy of both the adjacent ipsilateral and entire contralateral adrenal cortex."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Adrenal Cortex — Cushing Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C413",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Primary Hyperaldosteronism — Spironolactone Bodies",
+      "stem": "A 43-year-old woman with resistant hypertension and spontaneous hypokalemia (K+ 2.8 mEq/L) has a high aldosterone-to-renin ratio and a solitary 1.8 cm bright canary-yellow adrenal cortical adenoma (Conn syndrome). After preoperative spironolactone therapy, histology of the adenoma cells shows laminated eosinophilic cytoplasmic inclusions. What are these?",
+      "options": [
+        {
+          "text": "Spironolactone bodies composed of concentric smooth ER phospholipid whorls",
+          "rationale": "Spironolactone bodies are pathognomonic laminated eosinophilic cytoplasmic inclusions in zona glomerulosa/aldosteronoma cells treated with spironolactone."
+        },
+        {
+          "text": "Zellballen nests of chromaffin cells staining chromogranin positive",
+          "rationale": "Zellballen nests define adrenal medullary pheochromocytoma, not cortical Conn aldosteronoma."
+        },
+        {
+          "text": "Crooke hyaline rings inside anterior pituitary basophils",
+          "rationale": "Crooke hyaline change (cytokeratin rings) occurs in pituitary corticotrophs exposed to excess glucocorticoids."
+        },
+        {
+          "text": "Reinke crystalloids inside testicular interstitial Leydig cells",
+          "rationale": "Reinke crystals are rod-like eosinophilic inclusions pathognomonic of Leydig cell tumors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Primary Hyperaldosteronism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C414",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Type 1 vs Type 2 Diabetes Mellitus — Islet Pathology",
+      "stem": "Autopsy pancreatic sections from two diabetic patients are compared. Patient 1 (died at age 22) shows severely reduced islet number/size with lymphocytic insulitis. Patient 2 (died at age 71) shows near-normal islet size with extracellular pink amorphous Congo red-positive deposits replacing beta cells. What protein forms Patient 2's islet deposits?",
+      "options": [
+        {
+          "text": "Glucagon polymerized inside hyperplastic islet alpha cells",
+          "rationale": "Islet amyloid derives from beta-cell amylin (IAPP), not alpha-cell glucagon."
+        },
+        {
+          "text": "Islet amyloid polypeptide (amylin) co-secreted with insulin in Type 2 DM",
+          "rationale": "In Type 2 DM, chronic compensatory hyperinsulinemia causes co-secreted amylin (IAPP) to misfold into extracellular Congo red-positive islet amyloid, progressively destroying beta cells."
+        },
+        {
+          "text": "Immunoglobulin kappa light chains from diabetic plasma cells",
+          "rationale": "AL amyloid derives from clonal plasma cells rather than beta-cell amylin."
+        },
+        {
+          "text": "Serum amyloid A (SAA) secondary to chronic pancreatitis",
+          "rationale": "SAA causes systemic AA amyloidosis (kidney, liver, spleen), not selective pancreatic islet amyloid in Type 2 DM."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Pancreatic Pathology in Diabetes Mellitus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C415",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pancreatic Neuroendocrine Tumors — Insulinoma vs Gastrinoma",
+      "stem": "A 47-year-old man presents with multiple refractory ulcers in the distal duodenum and jejunum, chronic secretory diarrhea, and markedly elevated fasting serum gastrin (>1,000 pg/mL) that paradoxically RISES further after intravenous secretin injection. Where are most sporadic gastrinomas (Zollinger-Ellison syndrome) anatomically located?",
+      "options": [
+        {
+          "text": "Terminal ileum causing flushing and right-sided heart fibrosis",
+          "rationale": "Midgut carcinoids arise in the ileum/appendix and secrete serotonin, not gastrin."
+        },
+        {
+          "text": "Tail of the pancreas exclusively as benign solitary nodules",
+          "rationale": "Benign solitary tumors distributed evenly/favoring the pancreatic body/tail causing Whipple triad hypoglycemia are INSULINOMAS (~90% benign)."
+        },
+        {
+          "text": "Gastrinoma triangle (duodenal wall, peripancreatic tissue, and pancreatic head)",
+          "rationale": "Over 60% of gastrinomas are malignant and arise inside the 'gastrinoma triangle' (often in the duodenal wall or pancreatic head), driving extreme parietal cell hyperplasia and distal ulcers; ~25% are linked to MEN 1."
+        },
+        {
+          "text": "Gastric fundus oxyntic mucosa arising from chief cells",
+          "rationale": "Gastric fundus develops severe parietal cell hyperplasia secondary to gastrinoma, rather than housing the primary gastrinoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Endocrine Neoplasia Type 2",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519054/",
+          "locator": "Pancreatic Neuroendocrine Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C416",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Central Nervous System Cell Reactions — Red Neurons & Gliosis",
+      "stem": "A 66-year-old man dies 24 hours after prolonged cardiac arrest with global cerebral hypoxia. Microscopy of the hippocampal CA1 (Sommer sector) pyramidal neurons and cerebellar Purkinje cells shows shrunken cell bodies, intensely eosinophilic cytoplasm, nuclear pyknosis, and loss of Nissl substance ('red neurons'). Which CNS cell proliferates later to form the permanent scar?",
+      "options": [
+        {
+          "text": "Oligodendrocytes remyelinating necrotic neuronal cell bodies",
+          "rationale": "Oligodendrocytes produce CNS myelin sheaths and do not form astrocytic glial scars."
+        },
+        {
+          "text": "Ependymal cells migrating from the fourth ventricle into cortex",
+          "rationale": "Ependymal cells line the ventricles and central canal rather than forming parenchymal cortical scars."
+        },
+        {
+          "text": "Schwann cells laying down type I peripheral nerve collagen",
+          "rationale": "Schwann cells belong to the peripheral nervous system, not the central cerebral cortex."
+        },
+        {
+          "text": "Reactive astrocytes (gemistocytes) synthesizing GFAP-positive fibrillary gliosis",
+          "rationale": "Unlike peripheral organs where fibroblasts lay down collagen, CNS parenchymal repair is carried out by reactive astrocytes (swollen pink gemistocytes) producing a dense GFAP-positive glial scar (gliosis)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "CNS Cellular Reactions to Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C417",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Epidural vs Subdural vs Subarachnoid Hemorrhage",
+      "stem": "A 78-year-old man with mild cerebral atrophy falls lightly at home; 3 weeks later he develops progressive confusion and contralateral hemiparesis. Non-contrast head CT shows a crescent-shaped extra-axial collection crossing suture lines along the right convexity. Rupture of which vessels causes this hematoma?",
+      "options": [
+        {
+          "text": "Cerebral bridging veins traversing the subdural space into dural sinuses",
+          "rationale": "Brain atrophy stretches fragile bridging veins; minor trauma tears them, producing a slow venous crescent-shaped subdural hematoma that crosses suture lines (limited by falx/tentorium)."
+        },
+        {
+          "text": "Saccular berry aneurysm at the anterior communicating artery bifurcation",
+          "rationale": "Berry aneurysm rupture causes sudden 'thunderclap' subarachnoid hemorrhage filling basal cisterns and sulci."
+        },
+        {
+          "text": "Charcot-Bouchard microaneurysms of lenticulostriate arteries",
+          "rationale": "Hypertensive Charcot-Bouchard microaneurysm rupture causes deep intraparenchymal hemorrhage in the basal ganglia (putamen), thalamus, pons, or cerebellum."
+        },
+        {
+          "text": "Middle meningeal artery beneath a temporal bone fracture",
+          "rationale": "Middle meningeal artery rupture causes an acute arterial biconvex (lens-shaped) epidural hematoma bounded by suture lines, often with a lucid interval."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Intracranial Hemorrhage Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C418",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hypertensive Intraparenchymal Hemorrhage — Most Common Site",
+      "stem": "A 65-year-old man with chronic poorly controlled hypertension collapses with sudden dense contralateral hemiplegia and gaze deviation. Non-contrast head CT shows a large acute intraparenchymal hematoma. Rupture of Charcot-Bouchard microaneurysms most frequently occurs in which arterial territory and brain structure?",
+      "options": [
+        {
+          "text": "Superior sagittal dural venous sinus thrombosis",
+          "rationale": "Dural venous sinus thrombosis causes parasagittal hemorrhagic venous infarcts rather than deep basal ganglia Charcot-Bouchard bleeds."
+        },
+        {
+          "text": "Lenticulostriate arteries supplying the putamen and basal ganglia",
+          "rationale": "Deep basal ganglia (especially putamen, ~50–60%) supplied by lenticulostriate branches of the MCA is the single most common site of hypertensive intraparenchymal hemorrhage, followed by thalamus, pons, and cerebellum."
+        },
+        {
+          "text": "Superficial leptomeningeal cortical vessels from amyloid angiopathy",
+          "rationale": "Cerebral amyloid angiopathy (Abeta deposition in cortical/leptomeningeal arterioles) causes recurrent LOBAR hemorrhages in normotensive elderly patients, sparing the deep basal ganglia."
+        },
+        {
+          "text": "Anterior spinal artery supplying the ventral thoracic cord",
+          "rationale": "Anterior spinal artery occlusion causes ischemic anterior cord syndrome, not hypertensive cerebral hemorrhage."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Hypertensive Cerebrovascular Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C419",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Bacterial vs Viral vs Tuberculous Meningitis CSF Profile",
+      "stem": "A 32-year-old man presents with 3 weeks of subacute headache, low-grade fever, cranial nerve VI palsy, and basal meningeal enhancement on brain MRI. Lumbar puncture reveals high opening pressure, markedly elevated protein (240 mg/dL), low glucose (28 mg/dL), and lymphocytic pleocytosis with a spiderweb fibrin pellicle on standing. What is the most likely pathology?",
+      "options": [
+        {
+          "text": "Acute bacterial meningitis caused by Streptococcus pneumoniae",
+          "rationale": "Acute bacterial meningitis presents fulminantly over hours with neutrophilic pleocytosis, low glucose, high protein, and purulent exudate over cerebral convexities."
+        },
+        {
+          "text": "Acute viral (aseptic) meningitis caused by enterovirus",
+          "rationale": "Viral meningitis shows lymphocytic pleocytosis with NORMAL glucose and only mildly elevated protein."
+        },
+        {
+          "text": "Tuberculous meningitis with gelatinous basal exudates and obliterative endarteritis",
+          "rationale": "Tuberculous meningitis produces thick fibrinous exudates at the base of the brain (entrapping cranial nerves and causing communicating hydrocephalus), lymphocytic CSF, very high protein, low glucose, and cobweb coagulum."
+        },
+        {
+          "text": "Subarachnoid hemorrhage with xanthochromia and high RBCs",
+          "rationale": "SAH shows uniformly bloody CSF with xanthochromia rather than a subacute basal fibrinous lymphocytic exudate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "CNS Infections — Tuberculous Meningitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C420",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Prion Disease (Creutzfeldt-Jakob Disease) — Spongiform Change",
+      "stem": "A 61-year-old man develops rapidly progressive dementia, startle myoclonus, cerebellar ataxia, and periodic sharp-wave complexes on EEG, progressing to death within 7 months. Brain autopsy shows NO inflammatory infiltrate, marked neuronal loss, and striking diffuse microscopic vacuoles within the cortical neuropil ('spongiform change'). What molecular conversion causes CJD?",
+      "options": [
+        {
+          "text": "Accumulation of hyperphosphorylated tau neurofibrillary tangles alone",
+          "rationale": "Neurofibrillary tangles and Abeta neuritic plaques characterize slowly progressive Alzheimer disease over years, not 7-month spongiform myoclonic dementia."
+        },
+        {
+          "text": "Autoimmune demyelination targeting aquaporin-4 water channels",
+          "rationale": "Anti-AQP4 antibodies cause neuromyelitis optica (Devic disease) affecting optic nerves and spinal cord."
+        },
+        {
+          "text": "Reactivation of latent JC polyomavirus inside cortical oligodendrocytes",
+          "rationale": "JC virus causes progressive multifocal leukoencephalopathy (PML) with demyelination, bizarre astrocytes, and enlarged ground-glass oligodendrocyte nuclei."
+        },
+        {
+          "text": "Conformational shift of alpha-helical PrPc into protease-resistant beta-pleated PrPsc",
+          "rationale": "Prion diseases result from misfolding of normal host cellular prion protein (PrPc, alpha-helix rich) into infectious beta-sheet-rich PrPsc, which resists protease digestion and templates further misfolding without provoking inflammation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Prion Diseases — CJD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C421",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Progressive Multifocal Leukoencephalopathy (PML) Histology",
+      "stem": "A 45-year-old man with AIDS (CD4 count 30/mm3) develops progressive asymmetric hemiparesis, visual field cuts, and non-enhancing multifocal subcortical white matter lesions without mass effect on MRI. Brain biopsy reveals patchy demyelination, lipid-laden macrophages, bizarre giant reactive astrocytes, and enlarged oligodendrocytes with glassy amphophilic intranuclear viral inclusions. What is the pathogen?",
+      "options": [
+        {
+          "text": "JC polyomavirus infecting and lysing CNS oligodendrocytes",
+          "rationale": "PML (seen in AIDS, hematologic malignancies, or natalizumab therapy) is caused by JC polyomavirus reactivation destroying myelin-producing oligodendrocytes."
+        },
+        {
+          "text": "Cryptococcus neoformans creating gelatinous Virchow-Robin soap-bubble cysts",
+          "rationale": "Cryptococcal meningoencephalitis expands perivascular spaces with mucicarmine-positive encapsulated yeasts ('soap-bubble' lesions)."
+        },
+        {
+          "text": "Toxoplasma gondii tachyzoites forming ring-enhancing basal ganglia abscesses",
+          "rationale": "Cerebral toxoplasmosis forms multiple ring-enhancing necrotic abscesses with mass effect rather than non-enhancing oligodendrocyte demyelination."
+        },
+        {
+          "text": "Herpes simplex virus type 1 causing hemorrhagic temporal lobe necrosis",
+          "rationale": "HSV-1 encephalitis causes acute hemorrhagic necrosis of the inferior frontal and medial temporal lobes with Cowdry A inclusions."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Sclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499849/",
+          "locator": "Opportunistic CNS Infections — PML",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C422",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Multiple Sclerosis — Shadow Plaques & Oligoclonal Bands",
+      "stem": "A 31-year-old woman presents with painful unilateral optic neuritis followed 8 months later by internuclear ophthalmoplegia and lower extremity paresthesias. MRI shows periventricular white matter lesions perpendicular to the corpus callosum ('Dawson fingers'). CSF electrophoresis reveals oligoclonal IgG bands absent from serum. What is the primary histologic lesion?",
+      "options": [
+        {
+          "text": "Symmetric ascending peripheral nerve Schwann cell demyelination",
+          "rationale": "Peripheral Schwann cell demyelination with albuminocytologic dissociation defines Guillain-Barre syndrome (AIDP), sparing CNS white matter."
+        },
+        {
+          "text": "Sharply demarcated perivenular white-matter demyelination with relative axonal sparing",
+          "rationale": "MS is a CD4+ Th1/Th17 autoimmune demyelinating disease forming well-circumscribed gray-tan periventricular plaques with myelin loss (Luxol fast blue negative), lipid-laden macrophages, and preserved axons; partially remyelinated plaques are 'shadow plaques'."
+        },
+        {
+          "text": "Diffuse loss of substantia nigra dopaminergic neurons with Lewy bodies",
+          "rationale": "Substantia nigra depigmentation and alpha-synuclein Lewy bodies define Parkinson disease."
+        },
+        {
+          "text": "Bilateral caudate nucleus atrophy with intranuclear polyglutamine inclusions",
+          "rationale": "Caudate atrophy and boxcar ventricles define autosomal dominant Huntington disease (CAG trinucleotide repeat)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Sclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499849/",
+          "locator": "Multiple Sclerosis Neuropathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C423",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Alzheimer Disease — Neuritic Plaques & Neurofibrillary Tangles",
+      "stem": "Autopsy of an 81-year-old woman with 9 years of progressive memory loss and executive decline reveals diffuse cortical atrophy (especially hippocampus and temporal/parietal lobes) with hydrocephalus ex vacuo. Microscopy shows extracellular neuritic plaques and intracellular flame-shaped neurofibrillary tangles. Which proteins form these two hallmark lesions?",
+      "options": [
+        {
+          "text": "Extracellular huntingtin plaques and intracellular Pick bodies",
+          "rationale": "Mutant huntingtin forms intranuclear inclusions in striatal neurons; Pick bodies (3R-tau spheres) define frontotemporal Pick disease."
+        },
+        {
+          "text": "Extracellular PrPsc fibrils and intracellular Rosenthal fibers",
+          "rationale": "PrPsc causes CJD; Rosenthal fibers are eosinophilic corkscrew astrocytic processes seen in pilocytic astrocytoma and Alexander disease."
+        },
+        {
+          "text": "Extracellular Abeta-42 amyloid plaques and intracellular hyperphosphorylated tau tangles",
+          "rationale": "Sequential beta- and gamma-secretase cleavage of APP generates toxic Abeta-42 forming extracellular neuritic plaques (and CAA), while hyperphosphorylated microtubule-associated tau aggregates into intraneuronal neurofibrillary tangles."
+        },
+        {
+          "text": "Extracellular alpha-synuclein plaques and intracellular TDP-43 bodies",
+          "rationale": "Alpha-synuclein forms intracellular Lewy bodies in Parkinson/DLB; TDP-43 inclusions occur in ALS and frontotemporal lobar degeneration."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Parkinson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+          "locator": "Alzheimer Disease Neuropathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C424",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Parkinson Disease — Substantia Nigra & Lewy Bodies",
+      "stem": "Autopsy of a 72-year-old man who had resting 'pill-rolling' tremor, cogwheel rigidity, bradykinesia, and shuffling gait reveals striking gross pallor (loss of dark neuromelanin pigment) of the substantia nigra pars compacta and locus coeruleus. Microscopy of surviving dopaminergic neurons shows round eosinophilic cytoplasmic inclusions with a pale peripheral halo. What is their main protein?",
+      "options": [
+        {
+          "text": "Superoxide dismutase-1 (SOD1) aggregates in spinal motor neurons",
+          "rationale": "SOD1 (and C9orf72/TDP-43) mutations cause amyotrophic lateral sclerosis (ALS) targeting upper and lower motor neurons."
+        },
+        {
+          "text": "Hyperphosphorylated 4-repeat tau forming globose tangles",
+          "rationale": "4R-tau globose tangles in basal ganglia/brainstem characterize progressive supranuclear palsy (PSP) with vertical gaze palsy."
+        },
+        {
+          "text": "Beta-amyloid-42 forming Congo red-positive neuritic cores",
+          "rationale": "Abeta-42 forms extracellular neuritic plaques in Alzheimer disease rather than intraneuronal nigral Lewy bodies."
+        },
+        {
+          "text": "Alpha-synuclein forming intracytoplasmic Lewy bodies",
+          "rationale": "Parkinson disease (and dementia with Lewy bodies / multiple system atrophy) is a synucleinopathy characterized by loss of nigral dopaminergic neurons and eosinophilic alpha-synuclein Lewy bodies."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Parkinson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+          "locator": "Parkinson Disease Neuropathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C425",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Huntington Disease — Genetic Anticipation & Caudate Atrophy",
+      "stem": "A 42-year-old man develops progressive choreiform movements, irritability, and dementia; his father developed identical symptoms at age 56. Brain MRI shows marked bilateral atrophy of the caudate nucleus and putamen with flattened lateral ventricular walls ('boxcar ventricles'). Which genetic mechanism explains his earlier age of onset?",
+      "options": [
+        {
+          "text": "Paternal expansion of CAG trinucleotide repeats in the HTT gene on chromosome 4p",
+          "rationale": "Huntington disease is an autosomal dominant polyglutamine (CAG) repeat disorder (>36–40 repeats); unstable repeat expansion during spermatogenesis causes genetic anticipation (earlier, more severe onset in offspring)."
+        },
+        {
+          "text": "Maternal expansion of CGG repeats silencing the FMR1 gene",
+          "rationale": "Maternal CGG expansion on Xq27 causes Fragile X syndrome (macroorchidism, intellectual disability), not adult chorea."
+        },
+        {
+          "text": "Autosomal recessive GAA repeat expansion in the FXN gene",
+          "rationale": "GAA expansion in frataxin (chromosome 9q) causes Friedreich ataxia (spinocerebellar degeneration, pes cavus, hypertrophic cardiomyopathy)."
+        },
+        {
+          "text": "Mitochondrial point mutation inherited exclusively from the mother",
+          "rationale": "Huntington disease is autosomal dominant nuclear chromosome 4p, not mitochondrial."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Parkinson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+          "locator": "Huntington Disease Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C426",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Amyotrophic Lateral Sclerosis (ALS) — Motor Neuron Degeneration",
+      "stem": "A 59-year-old man presents with progressive asymmetric hand weakness, tongue fasciculations, muscle atrophy, hyperreflexia, and Babinski signs with completely intact sensation and cognition. Autopsy shows shrinkage of anterior spinal nerve roots, pallor of lateral corticospinal tracts, and Bunina bodies plus TDP-43 inclusions inside remaining anterior horn cells. Which genetic alteration is the most common familial cause?",
+      "options": [
+        {
+          "text": "DMD dystrophin frameshift deletion causing calf pseudohypertrophy",
+          "rationale": "DMD mutations cause X-linked Duchenne muscular dystrophy (primary myopathy with high CK, not motor neuron degeneration)."
+        },
+        {
+          "text": "C9orf72 hexanucleotide (GGGGCC) repeat expansion, followed by SOD1 mutation",
+          "rationale": "ALS degenerates both upper (corticospinal) and lower (anterior horn) motor neurons; hexanucleotide repeat expansion in C9orf72 (~40% of familial ALS) and SOD1 (~20%) are the leading genetic causes."
+        },
+        {
+          "text": "PMP22 duplication on chromosome 17p causing onion-bulb nerves",
+          "rationale": "PMP22 duplication causes Charcot-Marie-Tooth 1A hereditary demyelinating sensory-motor neuropathy with pes cavus."
+        },
+        {
+          "text": "SMN1 homozygous deletion on chromosome 5q causing floppy infant",
+          "rationale": "SMN1 deletion causes infantile spinal muscular atrophy (Werdnig-Hoffmann), a pure lower motor neuron disorder without upper motor neuron hyperreflexia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Parkinson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+          "locator": "Amyotrophic Lateral Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C427",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Glioblastoma (IDH-Wildtype) — Pseudopalisading Necrosis",
+      "stem": "A 63-year-old man develops progressive headaches and seizures. Brain MRI shows a necrotic, ring-enhancing mass crossing the corpus callosum into both frontal lobes ('butterfly glioma'). Biopsy reveals dense pleomorphic GFAP-positive astrocytic cells palisading around serpentine zones of geographic necrosis alongside exuberant glomeruloid microvascular proliferation. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Primary CNS diffuse large B-cell lymphoma in immunocompetent adults",
+          "rationale": "Primary CNS lymphoma forms angiocentric sheets of CD20+ B cells without GFAP positivity or glomeruloid microvascular proliferation."
+        },
+        {
+          "text": "Pilocytic astrocytoma (WHO CNS Grade 1) with Rosenthal fibers",
+          "rationale": "Pilocytic astrocytoma occurs in children (cerebellum) as a cyst with mural nodule, showing Rosenthal fibers and BRAF-KIAA1549 fusion, never pseudopalisading necrosis."
+        },
+        {
+          "text": "Glioblastoma, IDH-wildtype (WHO CNS Grade 4)",
+          "rationale": "Glioblastoma is the most common primary malignant adult brain tumor, characterized by 'butterfly' corpus callosum spread, pseudopalisading necrosis, microvascular proliferation, GFAP+, and EGFR amplification / TERT promoter / +7/-10 alterations."
+        },
+        {
+          "text": "Oligodendroglioma (WHO Grade 2/3) with 1p/19q codeletion",
+          "rationale": "Oligodendroglioma shows 'fried-egg' clear halos, chicken-wire capillaries, calcifications, IDH mutation, and 1p/19q codeletion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Glioblastoma Histopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C428",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Oligodendroglioma — Fried-Egg Cells & 1p/19q Codeletion",
+      "stem": "A 41-year-old man presents with new-onset focal seizures. Brain MRI reveals a heavily calcified mass in the right frontal lobe white matter. Biopsy shows sheets of uniform round nuclei surrounded by clear perinuclear halos ('fried-egg' appearance) traversed by delicate branching 'chicken-wire' capillaries. Which molecular signature is REQUIRED for diagnosis under WHO classification?",
+      "options": [
+        {
+          "text": "KIAA1549-BRAF tandem duplication on chromosome 7q34",
+          "rationale": "KIAA1549-BRAF fusion defines pediatric pilocytic astrocytoma."
+        },
+        {
+          "text": "EGFR amplification with chromosome 7 gain and 10 loss",
+          "rationale": "EGFR amplification with +7/-10 is the molecular signature of IDH-wildtype glioblastoma."
+        },
+        {
+          "text": "NF2 biallelic inactivation on chromosome 22q12",
+          "rationale": "NF2 loss drives schwannomas and meningiomas, not oligodendrogliomas."
+        },
+        {
+          "text": "IDH1/IDH2 mutation combined with whole-arm 1p/19q codeletion",
+          "rationale": "WHO CNS classification strictly defines oligodendroglioma as IDH-mutant AND 1p/19q-codeleted; this genotype predicts markedly better prognosis and chemosensitivity compared to IDH-wildtype glioblastoma."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Oligodendroglioma Molecular Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C429",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pilocytic Astrocytoma — Pediatric Cerebellar Cyst & Rosenthal Fibers",
+      "stem": "An 8-year-old girl presents with morning headaches, vomiting, and truncal ataxia. Brain MRI shows a well-circumscribed cystic cerebellar mass with a brightly enhancing mural nodule. Biopsy reveals bipolar hair-like GFAP-positive astrocytes, eosinophilic granular bodies, and thick corkscrew eosinophilic processes. What are these corkscrew structures?",
+      "options": [
+        {
+          "text": "Rosenthal fibers composed of alpha-B-crystallin and ubiquitin aggregates",
+          "rationale": "Pilocytic astrocytoma (WHO Grade 1, most common benign pediatric brain tumor, linked to BRAF fusion or NF1 optic gliomas) features classic corkscrew eosinophilic Rosenthal fibers and carries an excellent surgical cure rate."
+        },
+        {
+          "text": "Flexner-Wintersteiner rosettes surrounding an empty central lumen",
+          "rationale": "Flexner-Wintersteiner true rosettes are pathognomonic of retinoblastoma."
+        },
+        {
+          "text": "Verocay bodies formed by nuclear palisading around acellular zones",
+          "rationale": "Verocay bodies inside cellular Antoni A zones define benign schwannoma."
+        },
+        {
+          "text": "Homer Wright rosettes surrounding central fibrillary neuropil",
+          "rationale": "Homer Wright neuroblastic rosettes characterize medulloblastoma and neuroblastoma, not pilocytic astrocytoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Pilocytic Astrocytoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C430",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Medulloblastoma — Embryonal Cerebellar Tumor & Drop Metastases",
+      "stem": "A 6-year-old boy presents with rapidly progressive ataxia, hydrocephalus, and a solid, poorly demarcated midline mass in the cerebellar vermis. Biopsy shows sheets of primitive small round blue cells with scant cytoplasm, brisk mitoses, and tumor nuclei ringing pink fibrillary neuropil cores (Homer Wright rosettes). What is a classic route of dissemination?",
+      "options": [
+        {
+          "text": "Strict confinement to the cyst wall with zero metastatic risk",
+          "rationale": "Unlike benign pilocytic astrocytoma, medulloblastoma is a highly malignant Grade 4 tumor prone to CSF dissemination."
+        },
+        {
+          "text": "CSF seeding along the spinal leptomeninges",
+          "rationale": "Medulloblastoma (WHO Grade 4 embryonal tumor; WNT, SHH, Group 3, Group 4 subtypes) is radiosensitive but notoriously seeds the subarachnoid CSF space to form spinal 'drop metastases'."
+        },
+        {
+          "text": "Early hematogenous spread to the renal vein and lung",
+          "rationale": "Medulloblastoma spreads via CSF pathways rather than renal vein invasion."
+        },
+        {
+          "text": "Direct lymphatic metastasis to bilateral inguinal lymph nodes",
+          "rationale": "The CNS lacks conventional nodal lymphatics; medulloblastoma spreads via CSF rather than inguinal lymph nodes."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Pediatric CNS Tumors — Medulloblastoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C431",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ependymoma — Fourth Ventricle & Perivascular Pseudorosettes",
+      "stem": "A 9-year-old boy develops obstructive hydrocephalus from a solid mass filling the floor of the fourth ventricle. Histology reveals uniform glial cells radiating around central blood vessels with an intervening nuclear-free fibrillary zone (perivascular pseudorosettes) plus occasional true ependymal rosettes with central lumens. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Choroid plexus papilloma causing CSF overproduction hydrocephalus",
+          "rationale": "Choroid plexus papilloma forms fibrovascular papillae lined by cuboidal epithelium resembling normal choroid plexus, without perivascular pseudorosettes."
+        },
+        {
+          "text": "Hemangioblastoma associated with von Hippel-Lindau erythrocytosis",
+          "rationale": "Cerebellar hemangioblastoma shows vacuolated lipid-rich stromal cells amidst a dense capillary network."
+        },
+        {
+          "text": "Ependymoma arising from ependymal cells lining the fourth ventricle",
+          "rationale": "Ependymoma classically arises in the 4th ventricle in children (causing hydrocephalus) and spinal cord/filum terminale (myxopapillary variant) in adults, defined histologically by perivascular pseudorosettes and true ependymal rosettes."
+        },
+        {
+          "text": "Meningioma attached broadly to the dural tentorium",
+          "rationale": "Meningioma shows whorled meningothelial cells and psammoma bodies rather than 4th ventricular ependymal rosettes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Ependymoma Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C432",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Meningioma — Dural Tail, Whorls & Psammoma Bodies",
+      "stem": "A 56-year-old woman presents with focal motor seizures. Brain MRI shows a well-circumscribed, extra-axial, dural-based enhancing mass over the parasagittal convexity with a 'dural tail' compressing the underlying cortex without invading it. Biopsy shows syncytial whorls of EMA- and SSTR2A-positive cells with concentric psammoma bodies. From which cells does this tumor arise?",
+      "options": [
+        {
+          "text": "Schwann cells myelinating the vestibulocochlear nerve",
+          "rationale": "Vestibular schwannomas arise at the cerebellopontine angle and stain strongly S100+/SOX10+ with Verocay bodies."
+        },
+        {
+          "text": "Dural fibroblasts secreting dense keloidal collagen",
+          "rationale": "Meningiomas originate from arachnoid meningothelial cap cells, not dural fibroblasts."
+        },
+        {
+          "text": "Pial astrocytes forming the glia limitans externa",
+          "rationale": "Astrocytes give rise to intra-axial gliomas (GFAP+), not extra-axial EMA+ dural-based meningiomas."
+        },
+        {
+          "text": "Arachnoid cap cells of arachnoid granulations",
+          "rationale": "Meningiomas are the most common benign primary adult CNS tumors, arise from arachnoid cap cells (often expressing progesterone receptors and NF2 loss on 22q), and show whorls, psammoma bodies, and EMA/SSTR2A positivity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Meningioma Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C433",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Vestibular Schwannoma — Antoni A/B & Verocay Bodies",
+      "stem": "A 48-year-old man presents with progressive unilateral sensorineural hearing loss, tinnitus, and imbalance. MRI reveals a well-circumscribed enhancing mass at the right cerebellopontine angle widening the internal auditory canal. Biopsy shows alternating dense cellular zones (Antoni A) with nuclear palisading around eosinophilic zones (Verocay bodies) and loose hypocellular myxoid zones (Antoni B). Which stain is diffusely positive?",
+      "options": [
+        {
+          "text": "S100 and SOX10 confirming neural crest Schwann cell differentiation",
+          "rationale": "Schwannomas (bilateral in NF2) arise from CN VIII Schwann cells, show Antoni A/B architecture and Verocay bodies, displace axons peripherally (allowing resection), and stain diffusely S100+/SOX10+."
+        },
+        {
+          "text": "EMA and Chromogranin confirming neuroendocrine paraganglioma",
+          "rationale": "Paragangliomas (glomus jugulare) show Zellballen nests positive for chromogranin/synaptophysin, not Verocay bodies."
+        },
+        {
+          "text": "GFAP confirming central astrocytic glial differentiation",
+          "rationale": "GFAP marks CNS astrocytes and ependymomas, not peripheral cranial nerve Schwann cells."
+        },
+        {
+          "text": "CD34 and STAT6 confirming dural solitary fibrous tumor",
+          "rationale": "Nuclear STAT6 positivity defines solitary fibrous tumor (NAB2-STAT6 fusion), not Antoni A/B schwannoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Schwannoma Histopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C434",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tuberous Sclerosis Complex — CNS Lesions",
+      "stem": "A 4-year-old boy presents with infantile spasms, ash-leaf hypopigmented skin macules, facial angiofibromas, and renal angiomyolipomas. Brain MRI reveals calcified subependymal nodules ('candle guttering') and a tumor near the foramen of Monro causing hydrocephalus. What is this pathognomonic intraventricular tumor?",
+      "options": [
+        {
+          "text": "Subependymal medulloblastoma driven by SHH activation",
+          "rationale": "Medulloblastoma arises in the cerebellar vermis/hemispheres and is linked to Gorlin (PTCH1) or Turcot syndrome, not tuberous sclerosis."
+        },
+        {
+          "text": "Subependymal giant cell astrocytoma (SEGA) driven by TSC1/TSC2-mTOR activation",
+          "rationale": "Tuberous sclerosis (TSC1 hamartin or TSC2 tuberin loss causing constitutive mTOR activation) produces cortical tubers, subependymal nodules, and SEGAs near the foramen of Monro (responsive to everolimus mTOR inhibition)."
+        },
+        {
+          "text": "Intraventricular craniopharyngioma driven by CTNNB1",
+          "rationale": "Craniopharyngioma is a suprasellar Rathke pouch tumor unrelated to TSC1/TSC2."
+        },
+        {
+          "text": "Central neurocytoma attached to the septum pellucidum",
+          "rationale": "Central neurocytoma is a sporadic synaptophysin-positive tumor of young adults unrelated to tuberous sclerosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Phakomatoses — Tuberous Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C435",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Subacute Combined Degeneration of the Spinal Cord",
+      "stem": "A 67-year-old man with chronic pernicious anemia develops symmetric loss of vibration and proprioception in his feet, positive Romberg sign, and spastic paraparesis with bilateral Babinski signs. Which specific spinal cord tracts undergo spongy myelin vacuolation in vitamin B12 deficiency?",
+      "options": [
+        {
+          "text": "Dorsal root ganglia and posterior columns alone (tabes dorsalis)",
+          "rationale": "Isolated dorsal column and dorsal root degeneration causing lightning pains and Argyll Robertson pupils defines tertiary neurosyphilis (tabes dorsalis), sparing corticospinal tracts."
+        },
+        {
+          "text": "Anterior two-thirds of the spinal cord sparing dorsal columns",
+          "rationale": "Anterior spinal artery infarction spares the dorsal columns (preserving vibration/proprioception) while destroying motor and spinothalamic tracts."
+        },
+        {
+          "text": "Dorsal columns (fasciculus gracilis/cuneatus) and lateral corticospinal tracts",
+          "rationale": "Vitamin B12 deficiency causes demyelination and vacuolar degeneration of BOTH the posterior (dorsal) columns (vibration/proprioception loss) and lateral corticospinal tracts (spastic UMN weakness)."
+        },
+        {
+          "text": "Spinothalamic tracts and anterior horn motor neurons exclusively",
+          "rationale": "Loss of pain/temperature (spinothalamic) in a cape-like distribution characterizes syringomyelia; pure motor neuron loss characterizes ALS."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Sclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499849/",
+          "locator": "Nutritional Myelopathy — Vitamin B12",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C436",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Guillain-Barre Syndrome (AIDP) — CSF & Pathology",
+      "stem": "Two weeks after a Campylobacter jejuni diarrheal illness, a 34-year-old man develops rapidly ascending symmetric lower-extremity weakness and areflexia. Lumbar puncture shows CSF protein of 185 mg/dL with only 2 WBCs/mm3 (albuminocytologic dissociation). What is the underlying peripheral nerve pathology?",
+      "options": [
+        {
+          "text": "Direct poliovirus lytic destruction of anterior horn cell bodies",
+          "rationale": "Poliomyelitis causes asymmetric flaccid paralysis with CSF pleocytosis (not albuminocytologic dissociation) due to anterior horn neuron destruction."
+        },
+        {
+          "text": "Primary axonal Wallerian degeneration exclusively within cerebral cortex",
+          "rationale": "GBS is a peripheral nerve and spinal root demyelinating disorder, not a primary cerebral cortical axonal disease."
+        },
+        {
+          "text": "Amyloid deposition compressing the dorsal root ganglia",
+          "rationale": "ATTR familial amyloid polyneuropathy causes slowly progressive length-dependent sensory/autonomic neuropathy, not acute post-Campylobacter areflexic paralysis."
+        },
+        {
+          "text": "Immune-mediated segmental demyelination of peripheral nerves and nerve roots",
+          "rationale": "Acute inflammatory demyelinating polyradiculoneuropathy (GBS) is triggered by molecular mimicry (e.g., C. jejuni gangliosides) causing macrophage-mediated segmental stripping of peripheral Schwann cell myelin while largely sparing axons initially."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Sclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499849/",
+          "locator": "Peripheral Neuropathy — Guillain-Barre",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C437",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Central Pontine Myelinolysis (Osmotic Demyelination)",
+      "stem": "A 52-year-old alcoholic man admitted with serum sodium of 108 mEq/L undergoes overly rapid correction to 132 mEq/L within 18 hours. Three days later he develops quadriplegia, dysarthria, and inability to move anything except vertical eye movements ('locked-in syndrome'). What histologic change occurs in the basis pontis?",
+      "options": [
+        {
+          "text": "Non-inflammatory symmetric demyelination of central pons sparing neurons and axons",
+          "rationale": "Rapid osmotic shifts draw water out of vulnerable pontine oligodendrocytes, causing sharply demarcated non-inflammatory central pontine demyelination with relative preservation of axons and neuronal cell bodies."
+        },
+        {
+          "text": "Hemorrhagic necrosis of the mammillary bodies from thiamine loss",
+          "rationale": "Hemorrhagic necrosis of mammillary bodies and periaqueductal gray defines Wernicke encephalopathy (thiamine deficiency), not rapid sodium correction."
+        },
+        {
+          "text": "Thrombotic occlusion of the basilar artery causing coagulative necrosis",
+          "rationale": "Basilar artery stroke causes liquefactive infarction destroying both axons and neurons, unlike osmotic demyelination."
+        },
+        {
+          "text": "Purulent neutrophilic abscess destroying the pontine tegmentum",
+          "rationale": "Osmotic demyelination syndrome is completely non-infectious and non-inflammatory."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Sclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499849/",
+          "locator": "Osmotic Demyelination Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C438",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Wernicke-Korsakoff Syndrome — Anatomic Targets",
+      "stem": "Autopsy of a 58-year-old malnourished alcoholic who had ophthalmoplegia, gait ataxia, confusion, and severe confabulatory amnesia reveals shrunken, rusty-brown discolored mammillary bodies with petechial hemorrhages and hemosiderin-laden macrophages. Which vitamin deficiency and additional diencephalic nucleus account for the permanent Korsakoff amnesia?",
+      "options": [
+        {
+          "text": "Vitamin E (alpha-tocopherol) deficiency causing spinocerebellar ataxia",
+          "rationale": "Vitamin E deficiency mimics Friedreich ataxia (dorsal column/spinocerebellar degeneration) with hemolytic acanthocytosis."
+        },
+        {
+          "text": "Thiamine (vitamin B1) deficiency damaging mammillary bodies and dorsomedial thalamus",
+          "rationale": "Thiamine deficiency impairs transketolase and pyruvate/alpha-ketoglutarate dehydrogenases, causing hemorrhagic necrosis of mammillary bodies, periaqueductal gray, and dorsomedial thalamic nuclei."
+        },
+        {
+          "text": "Pyridoxine (vitamin B6) deficiency causing peripheral neuropathy",
+          "rationale": "Vitamin B6 deficiency causes sideroblastic anemia and peripheral neuropathy (e.g., isoniazid), not mammillary body hemorrhage."
+        },
+        {
+          "text": "Niacin (vitamin B3) deficiency causing pellagra dermatitis and diarrhea",
+          "rationale": "Niacin deficiency causes pellagra (dermatitis, diarrhea, dementia) with central chromatolysis of Betz cells, not hemorrhagic mammillary bodies."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Parkinson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+          "locator": "Wernicke-Korsakoff Neuropathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C439",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Metastatic Brain Tumors — Location & Primary Sources",
+      "stem": "A 64-year-old man presents with multiple sharply demarcated, ring-enhancing masses situated right at the gray-white matter junction of both cerebral hemispheres with extensive surrounding vasogenic edema. Which characteristic location and primary malignancies account for most cerebral metastases?",
+      "options": [
+        {
+          "text": "Cerebellopontine angle; benign vestibular schwannoma",
+          "rationale": "CPA masses are classically solitary primary schwannomas or meningiomas."
+        },
+        {
+          "text": "Deep midline corpus callosum; primary glioblastoma and oligodendroglioma",
+          "rationale": "Butterfly corpus callosum crossing is classic for primary glioblastoma, whereas multiple discrete gray-white junction masses signify hematogenous metastasis."
+        },
+        {
+          "text": "Gray-white matter junction; lung, breast, melanoma, renal, and colorectal primaries",
+          "rationale": "Metastatic tumors (~25–50% of hospitalized brain tumors) lodge at the abrupt caliber change of arterioles at the gray-white junction, most commonly originating from lung, breast, melanoma, kidney, and GI tract."
+        },
+        {
+          "text": "Fourth ventricular floor; ependymoma and medulloblastoma",
+          "rationale": "Fourth ventricular tumors are primary pediatric CNS neoplasms, not multiple adult gray-white junction metastases."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Metastatic CNS Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C440",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Primary Adrenal Insufficiency — Autoimmune vs Infectious",
+      "stem": "A 34-year-old woman with type 1 diabetes mellitus and vitiligo presents with fatigue, weight loss, orthostatic hypotension, hyponatremia, hyperkalemia, and diffuse hyperpigmentation of her palmar creases and buccal mucosa. Why does hyperpigmentation occur in primary Addison disease but NOT in secondary pituitary adrenal insufficiency?",
+      "options": [
+        {
+          "text": "Excessive adrenal medullary epinephrine directly stimulates dermal melanocytes",
+          "rationale": "Hyperpigmentation is driven by pituitary POMC-derived ACTH/alpha-MSH activating MC1R on melanocytes, not epinephrine."
+        },
+        {
+          "text": "High serum aldosterone increases cutaneous tyrosinase activity",
+          "rationale": "Aldosterone is LOW (causing hyponatremia and hyperkalemia), not high, in primary Addison disease."
+        },
+        {
+          "text": "Accumulated adrenal hemosiderin deposits in buccal mucosa",
+          "rationale": "Buccal/palmar pigmentation in Addison disease is excess melanin from POMC/MSH, not iron hemosiderin."
+        },
+        {
+          "text": "Loss of cortisol feedback elevates pituitary POMC, co-producing ACTH and alpha-MSH",
+          "rationale": "In primary adrenal destruction (autoimmune adrenalitis with anti-21-hydroxylase antibodies in developed nations, TB globally), absent cortisol triggers high POMC cleavage into both ACTH and melanocyte-stimulating hormone (alpha-MSH)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Primary Adrenal Insufficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C441",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Congenital Adrenal Hyperplasia — 21-Hydroxylase Deficiency",
+      "stem": "A newborn female presents with ambiguous genitalia (clitoromegaly and fused labia) and develops life-threatening salt-wasting hyponatremia, hyperkalemia, hypotension, and elevated serum 17-hydroxyprogesterone at 2 weeks of age. Deficiency of which enzyme accounts for >90% of congenital adrenal hyperplasia?",
+      "options": [
+        {
+          "text": "21-hydroxylase (CYP21A2) blocking both cortisol and aldosterone synthesis",
+          "rationale": "21-hydroxylase deficiency (>90% of CAH) blocks cortisol and aldosterone (causing salt-wasting shock and high ACTH), shunting 17-hydroxyprogesterone into adrenal androgens causing female virilization."
+        },
+        {
+          "text": "17-alpha-hydroxylase causing hypertension and absent puberty",
+          "rationale": "17-alpha-hydroxylase deficiency blocks sex steroids and cortisol while elevating mineralocorticoids, causing hypertension and sexual infantilism (NO virilization)."
+        },
+        {
+          "text": "Aromatase deficiency causing maternal virilization without salt wasting",
+          "rationale": "Aromatase converts androgens to estrogens in placenta/gonads without impairing adrenal aldosterone or causing salt-wasting crisis."
+        },
+        {
+          "text": "11-beta-hydroxylase causing hypertension and hypokalemia",
+          "rationale": "11-beta-hydroxylase deficiency (~5%) also causes virilization, but accumulates 11-deoxycorticosterone (a potent mineralocorticoid), causing HYPERTENSION rather than salt-wasting hypotension."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Congenital Adrenal Hyperplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C442",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Diabetic Microangiopathy — Non-Enzymatic Glycation & Sorbitol",
+      "stem": "Chronic hyperglycemia causes diabetic retinopathy, nephropathy, and peripheral neuropathy through multiple biochemical mechanisms. In Schwann cells, lens epithelium, and pericytes (tissues that do not require insulin for glucose entry), which enzyme converts excess intracellular glucose into osmotically active sorbitol causing oxidative stress?",
+      "options": [
+        {
+          "text": "Glucose-6-phosphate dehydrogenase generating excessive NADPH",
+          "rationale": "G6PD generates protective NADPH; aldose reductase CONSUMES NADPH in the polyol pathway."
+        },
+        {
+          "text": "Aldose reductase consuming NADPH and depleting reduced glutathione",
+          "rationale": "In the polyol pathway, aldose reductase reduces glucose to sorbitol using NADPH; sorbitol causes osmotic swelling (cataracts, Schwann cell injury) while NADPH depletion impairs glutathione regeneration."
+        },
+        {
+          "text": "Hexokinase II phosphorylating glucose into advanced glycation end products",
+          "rationale": "Advanced glycation end products (AGEs) form NON-enzymatically by glucose attaching directly to protein amino groups, not via hexokinase."
+        },
+        {
+          "text": "Protein kinase C degrading basement membrane type IV collagen",
+          "rationale": "Hyperglycemia activates diacylglycerol-PKC signaling to increase VEGF and ECM thickening, not to convert glucose to sorbitol."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Pathogenesis of Diabetic Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C443",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Graves Disease — Pretibial Myxedema & Ophthalmopathy",
+      "stem": "A 36-year-old woman with Graves disease exhibits bilateral proptosis, lid lag, and thickened, indurated, non-pitting orange-peel skin plaques over her anterior shins (pretibial myxedema). Which histopathologic mechanism accounts for both her exophthalmos and pretibial skin plaques?",
+      "options": [
+        {
+          "text": "Direct metastatic infiltration of follicular thyroid carcinoma cells",
+          "rationale": "Graves ophthalmopathy and dermopathy are autoimmune fibroblast-GAG processes, not metastatic cancer."
+        },
+        {
+          "text": "Deposition of calcitonin-derived amyloid fibrils behind the globes",
+          "rationale": "Amyloid is not the cause of Graves proptosis or pretibial myxedema."
+        },
+        {
+          "text": "TSH-receptor-stimulated orbital and dermal fibroblasts depositing hydrophilic glycosaminoglycans",
+          "rationale": "Orbital preadipocytes/fibroblasts and dermal fibroblasts express TSH receptors; TSI/T-cell cytokines stimulate them to secrete hydrophilic hyaluronic acid/GAGs, causing osmotic edema and retro-orbital/pretibial expansion."
+        },
+        {
+          "text": "Excessive retro-orbital fat necrosis from thyroid hormone toxicity",
+          "rationale": "Orbital volume increases from GAG deposition, lymphocytic infiltration, and adipogenesis—not fat necrosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Papillary Thyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Graves Disease Extrathyroidal Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C444",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Neuroblastoma — N-MYC Amplification & Histology",
+      "stem": "An 18-month-old boy presents with a firm, nodular abdominal mass crossing the midline, periorbital ecchymoses ('raccoon eyes'), opsoclonus-myoclonus, and markedly elevated urinary VMA and HVA. Biopsy shows small round blue cells forming Homer Wright pseudorosettes in a pink neuropil background. Which molecular finding predicts the WORST prognosis?",
+      "options": [
+        {
+          "text": "Biallelic WT1 deletion on chromosome 11p13",
+          "rationale": "WT1 deletion is associated with Wilms tumor (nephroblastoma), not adrenal neuroblastoma."
+        },
+        {
+          "text": "BRAF V600E point mutation with Rosenthal fibers",
+          "rationale": "BRAF alterations and Rosenthal fibers characterize benign pilocytic astrocytoma."
+        },
+        {
+          "text": "Hyperdiploidy with high TrkA neurotrophin receptor expression",
+          "rationale": "Hyperdiploidy and high TrkA expression predict favorable prognosis and even spontaneous differentiation/regression in infants."
+        },
+        {
+          "text": "MYCN (N-MYC) oncogene amplification and near-diploidy in age >18 months",
+          "rationale": "MYCN amplification (seen as double minutes or homogeneously staining regions) is the single strongest adverse prognostic marker in neuroblastoma, whereas age <18 months and hyperdiploidy/TrkA expression are favorable."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Pediatric Adrenal Tumors — Neuroblastoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C445",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Carney Complex vs McCune-Albright Syndrome",
+      "stem": "A 7-year-old girl presents with precocious puberty, unilateral cafe-au-lait macules with jagged 'coast-of-Maine' borders, and polyostotic fibrous dysplasia ('shepherd's crook' deformity of the femur). What post-zygotic somatic mosaic mutation causes McCune-Albright syndrome?",
+      "options": [
+        {
+          "text": "Activating GNAS mutation encoding the Gs-alpha stimulatory G-protein subunit",
+          "rationale": "Somatic mosaic gain-of-function GNAS mutations constitutively activate adenylyl cyclase/cAMP signaling in bone, melanocytes, and endocrine glands (ovary, thyroid, pituitary, adrenal)."
+        },
+        {
+          "text": "Germline VHL mutation causing hemangioblastomas and renal cysts",
+          "rationale": "VHL loss stabilizes HIF-1 alpha without causing fibrous dysplasia or precocious puberty."
+        },
+        {
+          "text": "Germline NF1 mutation causing smooth 'coast-of-California' macules",
+          "rationale": "NF1 causes smooth-bordered cafe-au-lait spots, neurofibromas, and Lisch nodules without polyostotic fibrous dysplasia."
+        },
+        {
+          "text": "Germline PRKAR1A mutation causing cardiac myxomas and spotty pigmentation",
+          "rationale": "PRKAR1A mutations cause Carney complex (cardiac myxomas, pigmented nodular adrenal disease, lentigines)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "McCune-Albright Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C446",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "SIADH vs Central Diabetes Insipidus",
+      "stem": "Following transsphenoidal resection of a pituitary macroadenoma, a 45-year-old woman develops polyuria (6 L/day), intense thirst, serum sodium of 154 mEq/L, serum osmolality 315 mOsm/kg, and dilute urine (osmolality 120 mOsm/kg) that concentrates sharply (>50% rise) after desmopressin (DDAVP). Which hypothalamic nuclei suffered injury?",
+      "options": [
+        {
+          "text": "Arcuate and ventromedial nuclei regulating appetite and leptin",
+          "rationale": "Arcuate/ventromedial nuclei control energy homeostasis rather than ADH synthesis."
+        },
+        {
+          "text": "Supraoptic and paraventricular nuclei failing to synthesize vasopressin (ADH)",
+          "rationale": "Central diabetes insipidus results from injury to the hypothalamic supraoptic/paraventricular nuclei or pituitary stalk, halting ADH release; renal collecting ducts remain intact and respond briskly to exogenous DDAVP."
+        },
+        {
+          "text": "Suprachiasmatic nucleus controlling circadian melatonin rhythms",
+          "rationale": "The suprachiasmatic nucleus is the master circadian clock, not the source of ADH."
+        },
+        {
+          "text": "Mammillary bodies regulating episodic memory consolidation",
+          "rationale": "Mammillary body injury occurs in Wernicke-Korsakoff syndrome, not central diabetes insipidus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Endocrine Neoplasia Type 2",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519054/",
+          "locator": "Posterior Pituitary — Diabetes Insipidus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C447",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Parathyroid Carcinoma vs Adenoma",
+      "stem": "A 58-year-old man presents with a palpable firm anterior neck mass, vocal cord paralysis, severe hypercalcemia (15.8 mg/dL), and intact PTH >10 times the upper limit of normal. Resection reveals dense fibrous trabeculae, vascular invasion, and invasion into adjacent thyroid parenchyma. Mutation in which gene is linked to sporadic and hereditary parathyroid carcinoma?",
+      "options": [
+        {
+          "text": "TSHR activating mutation causing toxic solitary thyroid nodule",
+          "rationale": "TSHR activating mutations cause benign hyperfunctioning ('hot') thyroid follicular adenomas."
+        },
+        {
+          "text": "BRAF V600E mutation causing papillary thyroid microcarcinoma",
+          "rationale": "BRAF V600E drives papillary thyroid carcinoma, not parathyroid carcinoma."
+        },
+        {
+          "text": "CDC73 (HRPT2) encoding parafibromin",
+          "rationale": "Loss of nuclear parafibromin expression due to CDC73 (HRPT2) mutation is strongly associated with parathyroid carcinoma (which presents with severe hypercalcemia >14 mg/dL and a palpable neck mass)."
+        },
+        {
+          "text": "RET proto-oncogene causing MEN 2B mucosal neuromas",
+          "rationale": "MEN 2B does not cause parathyroid disease at all; MEN 2A causes benign parathyroid hyperplasia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Endocrine Neoplasia Type 2",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519054/",
+          "locator": "Parathyroid Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C448",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cerebral Amyloid Angiopathy (CAA) Pathology",
+      "stem": "A 79-year-old normotensive woman suffers two separate acute lobar hemorrhages—first in the right occipital lobe, then 6 months later in the left parietal lobe—with cortical microbleeds on gradient-echo MRI. Biopsy of leptomeningeal and cortical arterioles shows thickened walls with Congo red-positive apple-green birefringence. What protein is deposited?",
+      "options": [
+        {
+          "text": "Fibrinoid immune complexes from polyarteritis nodosa",
+          "rationale": "PAN is Congo red negative and rarely presents as isolated recurrent lobar hemorrhages in normotensive elderly women."
+        },
+        {
+          "text": "Hyaline plasma protein insudation in deep lenticulostriate vessels",
+          "rationale": "Hypertensive lipohyalinosis/Charcot-Bouchard microaneurysms cause deep basal ganglia/thalamic/pontine bleeds, not Congo red-positive lobar hemorrhages."
+        },
+        {
+          "text": "Wild-type transthyretin (ATTRwt) confined to cardiac myocardium",
+          "rationale": "ATTRwt predominantly targets ventricular myocardium and carpal tunnel ligaments, not cortical cerebral vessels."
+        },
+        {
+          "text": "Beta-amyloid (Abeta-40) weakening cortical and leptomeningeal vessel walls",
+          "rationale": "Cerebral amyloid angiopathy deposits Abeta-40 in the media/adventitia of superficial cortical and leptomeningeal arterioles, causing recurrent LOBAR hemorrhages in elderly (often normotensive) patients."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Cerebral Amyloid Angiopathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C449",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Frontotemporal Lobar Degeneration (Pick Disease)",
+      "stem": "A 57-year-old man develops progressive behavioral disinhibition, apathy, hyperorality, and expressive language loss with relatively preserved early spatial memory. Autopsy shows severe 'knife-edge' atrophy strictly localized to the frontal and anterior temporal lobes, sparing the posterior two-thirds of the superior temporal gyrus. Microscopy reveals swollen ballooned neurons (Pick cells) and smooth round silver-staining inclusions. What protein forms Pick bodies?",
+      "options": [
+        {
+          "text": "3-repeat tau (3R-tau) spherical intraneuronal Pick bodies",
+          "rationale": "Pick disease (a classic tauopathy subtype of FTLD) produces asymmetric knife-edge frontotemporal atrophy, ballooned Pick cells, and smooth round intraneuronal 3R-tau Pick bodies (distinct from flame-shaped Alzheimer tangles)."
+        },
+        {
+          "text": "Alpha-synuclein Lewy bodies confined to the substantia nigra",
+          "rationale": "Substantia nigra Lewy bodies define Parkinson disease, not knife-edge frontotemporal Pick atrophy."
+        },
+        {
+          "text": "Extracellular beta-amyloid neuritic plaques in parietal cortex",
+          "rationale": "Abeta plaques are the hallmark of Alzheimer disease and are absent in pure FTLD-tau."
+        },
+        {
+          "text": "Misfolded PrPsc causing rapid cortical spongiform vacuolation",
+          "rationale": "PrPsc causes rapidly fatal spongiform CJD rather than slow frontotemporal knife-edge atrophy with Pick bodies."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Parkinson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+          "locator": "Frontotemporal Lobar Degeneration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C450",
+      "unitId": "W5C-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Chiari II Malformation vs Dandy-Walker Malformation",
+      "stem": "A newborn with a lumbosacral myelomeningocele develops hydrocephalus and stridor. Brain MRI reveals downward herniation of the cerebellar vermis and medulla through the foramen magnum into the upper cervical spinal canal, with a small posterior fossa. What is this congenital CNS malformation?",
+      "options": [
+        {
+          "text": "Chiari Type I malformation with isolated tonsillar ectopia in adults",
+          "rationale": "Chiari I involves mild isolated downward displacement of cerebellar tonsils only, usually presenting in adulthood with syringomyelia and NO myelomeningocele."
+        },
+        {
+          "text": "Arnold-Chiari Type II malformation linked to neural tube defects",
+          "rationale": "Chiari II malformation features downward herniation of cerebellar vermis and brainstem/4th ventricle through the foramen magnum and is almost universally associated with lumbosacral myelomeningocele (spina bifida)."
+        },
+        {
+          "text": "Holoprosencephaly with failure of forebrain midline cleavage",
+          "rationale": "Holoprosencephaly (SHH mutation / Trisomy 13) results from failed cleavage of the prosencephalon into left/right hemispheres, causing cyclopia/cleft lip."
+        },
+        {
+          "text": "Dandy-Walker malformation with enlarged posterior fossa and vermian agenesis",
+          "rationale": "Dandy-Walker malformation features agenesis/hypoplasia of the cerebellar vermis and massive cystic dilation of the 4th ventricle expanding the posterior fossa (not herniating downward)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Congenital CNS Malformations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

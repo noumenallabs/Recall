@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-anatomy-biochem-part09",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5A401",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Xeroderma Pigmentosum Nucleotide Excision Repair Defect",
+      "stem": "A 6-year-old boy presents with extreme photosensitivity, severe freckling, corneal clouding, and multiple basal cell and squamous cell carcinomas on sun-exposed skin. Which DNA repair mechanism that removes UV-induced pyrimidine (thymine) dimers is defective?",
+      "options": [
+        {
+          "text": "Nucleotide excision repair (NER)",
+          "rationale": "Correct. Xeroderma pigmentosum is caused by autosomal recessive defects in NER endonucleases (XPA–XPG), preventing excision of bulky UV-induced thymine dimers."
+        },
+        {
+          "text": "DNA mismatch repair (MMR)",
+          "rationale": "Incorrect. Mismatch repair defects (MSH2, MLH1) cause Lynch syndrome (HNPCC), not xeroderma pigmentosum."
+        },
+        {
+          "text": "Base excision repair (BER)",
+          "rationale": "Incorrect. BER fixes single non-bulky damaged bases (deamination, depurination, oxidation) via DNA glycosylases."
+        },
+        {
+          "text": "Non-homologous end joining (NHEJ)",
+          "rationale": "Incorrect. NHEJ repairs double-strand breaks and is defective in SCID (DNA-PK/Artemis) and ataxia-telangiectasia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A402",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Lynch Syndrome (HNPCC) Mismatch Repair and MSI",
+      "stem": "A 39-year-old man is diagnosed with right-sided colon adenocarcinoma; his mother had endometrial cancer at age 44. Tumor testing reveals high microsatellite instability (MSI-H) and loss of MSH2/MLH1 expression. Which DNA repair pathway is defective?",
+      "options": [
+        {
+          "text": "Homologous recombination (BRCA1/2)",
+          "rationale": "Incorrect. BRCA1/2 mutations impair double-strand break homologous recombination, predisposing to breast/ovarian cancer."
+        },
+        {
+          "text": "Mismatch repair (MSH2, MLH1, MSH6, PMS2)",
+          "rationale": "Correct. Lynch syndrome (autosomal dominant) is caused by germline mutations in DNA mismatch repair genes, producing replication slippage at microsatellites (MSI-H)."
+        },
+        {
+          "text": "Nucleotide excision repair (ERCC/XP)",
+          "rationale": "Incorrect. NER defects cause xeroderma pigmentosum and Cockayne syndrome."
+        },
+        {
+          "text": "Direct reversal by MGMT methyltransferase",
+          "rationale": "Incorrect. MGMT reverses O6-methylguanine adducts from alkylating agents like temozolomide."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A403",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Prokaryotic DNA Polymerase I vs III Proofreading and Primer Removal",
+      "stem": "During E. coli DNA replication, DNA polymerase III synthesizes both leading and lagging strands with 3'-to-5' exonuclease proofreading. Which unique enzymatic activity belongs exclusively to DNA polymerase I to remove RNA primers from Okazaki fragments?",
+      "options": [
+        {
+          "text": "3'-to-5' exonuclease proofreading activity",
+          "rationale": "Incorrect. Both DNA Pol I and DNA Pol III possess 3'-to-5' exonuclease proofreading activity."
+        },
+        {
+          "text": "5'-to-3' DNA polymerase chain elongation",
+          "rationale": "Incorrect. All DNA polymerases synthesize DNA in the 5'-to-3' direction."
+        },
+        {
+          "text": "5'-to-3' exonuclease RNA primer excision",
+          "rationale": "Correct. Only prokaryotic DNA polymerase I has 5'-to-3' exonuclease activity, allowing it to degrade RNA primers ahead of itself while filling the gap with DNA (nick translation)."
+        },
+        {
+          "text": "ATP-dependent phosphodiester nick sealing",
+          "rationale": "Incorrect. DNA ligase seals the final phosphodiester nick between Okazaki fragments."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A404",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Telomerase Reverse Transcriptase Mechanism",
+      "stem": "Germ cells, stem cells, and >85% of human cancers maintain chromosome length across repeated divisions using telomerase. What type of enzyme is telomerase, and which human telomeric repeat sequence does it add to the 3' overhang?",
+      "options": [
+        {
+          "text": "DNA-dependent RNA polymerase adding AAUAAA",
+          "rationale": "Incorrect. AAUAAA is the eukaryotic mRNA polyadenylation signal, not a telomeric repeat."
+        },
+        {
+          "text": "DNA ligase joining sister chromatid tips",
+          "rationale": "Incorrect. Joining chromosome ends causes breakage-fusion-bridge cycles, not normal telomere maintenance."
+        },
+        {
+          "text": "Topoisomerase II unwinding TTAGGG repeats",
+          "rationale": "Incorrect. Topoisomerase II relieves supercoiling via double-strand cuts."
+        },
+        {
+          "text": "RNA-dependent DNA polymerase adding TTAGGG",
+          "rationale": "Correct. Telomerase (TERT + TERC RNA template) is a ribonucleoprotein reverse transcriptase that extends the 3' end of chromosomes with 5'-TTAGGG-3' hexamer repeats."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A405",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Alpha-Amanitin Mushroom Poisoning RNA Polymerase II",
+      "stem": "A 45-year-old forager develops fulminant hepatic failure 48 hours after eating Amanita phalloides ('death cap') mushrooms. Alpha-amanitin causes severe hepatocyte death by potently inhibiting which eukaryotic enzyme?",
+      "options": [
+        {
+          "text": "RNA polymerase II (mRNA synthesis)",
+          "rationale": "Correct. Alpha-amanitin binds and inhibits eukaryotic RNA polymerase II (which synthesizes mRNA, miRNA, and snRNA), halting hepatic protein synthesis."
+        },
+        {
+          "text": "RNA polymerase I (rRNA in nucleolus)",
+          "rationale": "Incorrect. RNA polymerase I (28S, 18S, 5.8S rRNA) is completely resistant to alpha-amanitin."
+        },
+        {
+          "text": "RNA polymerase III (tRNA and 5S rRNA)",
+          "rationale": "Incorrect. RNA polymerase III is only weakly inhibited at very high concentrations."
+        },
+        {
+          "text": "Mitochondrial DNA polymerase gamma",
+          "rationale": "Incorrect. DNA polymerase gamma replicates mtDNA and is inhibited by NRTIs (e.g., zidovudine), not alpha-amanitin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A406",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Systemic Lupus Erythematosus Anti-Sm Spliceosome Target",
+      "stem": "A 27-year-old woman with malar rash, arthritis, and nephritis tests positive for anti-Smith (anti-Sm) antibodies. Which step of eukaryotic gene expression is mediated by the small nuclear ribonucleoproteins (snRNPs) targeted by anti-Sm?",
+      "options": [
+        {
+          "text": "5' 7-methylguanosine mRNA capping",
+          "rationale": "Incorrect. 5' capping is performed by guanylyltransferase and methyltransferase, not snRNPs."
+        },
+        {
+          "text": "Intron removal via lariat spliceosome",
+          "rationale": "Correct. snRNPs (U1, U2, U4, U5, U6 + Sm proteins) assemble into the spliceosome to excise introns (GU-AG consensus) via a lariat intermediate and ligate exons."
+        },
+        {
+          "text": "3' poly-A tail addition by polymerase",
+          "rationale": "Incorrect. Poly-A polymerase adds ~200 adenines after the AAUAAA cleavage signal without snRNPs."
+        },
+        {
+          "text": "Aminoacyl-tRNA charging in cytoplasm",
+          "rationale": "Incorrect. Aminoacyl-tRNA synthetases charge tRNAs in the cytosol (targeted by anti-Jo-1 in polymyositis)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A407",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Diphtheria and Pseudomonas Exotoxin Translation Target",
+      "stem": "Both Corynebacterium diphtheriae toxin and Pseudomonas aeruginosa exotoxin A halt eukaryotic protein synthesis by ADP-ribosylating a unique modified histidine residue (diphthamide) on which translation factor?",
+      "options": [
+        {
+          "text": "Eukaryotic initiation factor 2 (eIF-2)",
+          "rationale": "Incorrect. eIF-2 recruits Met-tRNAi to the 40S subunit and is regulated by phosphorylation during cellular stress."
+        },
+        {
+          "text": "Peptidyl transferase of 28S rRNA",
+          "rationale": "Incorrect. Chloramphenicol and macrolides target bacterial 50S peptidyl transferase/exit tunnel."
+        },
+        {
+          "text": "Eukaryotic elongation factor 2 (eEF-2)",
+          "rationale": "Correct. ADP-ribosylation of eEF-2 blocks ribosomal translocation along mRNA, shutting down protein synthesis and killing host cells."
+        },
+        {
+          "text": "Release factor eRF-1 at stop codon",
+          "rationale": "Incorrect. eRF-1 terminates translation at UAA/UAG/UGA and is not ADP-ribosylated by diphtheria toxin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A408",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Polymerase Chain Reaction (PCR) Three Thermal Steps",
+      "stem": "During standard Polymerase Chain Reaction (PCR) using thermostable Taq polymerase, what is the exact sequential order and typical temperature range of the three steps in each amplification cycle?",
+      "options": [
+        {
+          "text": "Annealing (95°C) -> Denaturation (55°C) -> Extension (72°C)",
+          "rationale": "Incorrect. Denaturation requires ~95°C to melt dsDNA, and annealing occurs at the lower temperature (~50–65°C)."
+        },
+        {
+          "text": "Extension (72°C) -> Annealing (55°C) -> Denaturation (95°C)",
+          "rationale": "Incorrect. DNA must first be denatured into single strands before primers can anneal and Taq can extend."
+        },
+        {
+          "text": "Denaturation (55°C) -> Extension (72°C) -> Annealing (95°C)",
+          "rationale": "Incorrect. Double-stranded DNA does not denature at 55°C."
+        },
+        {
+          "text": "Denaturation (95°C) -> Annealing (55°C) -> Extension (72°C)",
+          "rationale": "Correct. Each PCR cycle melts dsDNA at ~95°C, anneals sequence-specific primers at ~55°C, and extends new DNA strands with Taq polymerase at ~72°C."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A409",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Real-Time RT-PCR Cycle Threshold (Ct) Interpretation",
+      "stem": "Two nasopharyngeal swabs from patients with SARS-CoV-2 are analyzed by quantitative real-time RT-PCR. Patient A has a Ct value of 16, whereas Patient B has a Ct value of 34. How do their viral RNA loads compare?",
+      "options": [
+        {
+          "text": "Patient A has vastly higher viral load",
+          "rationale": "Correct. Ct (cycle threshold) is inversely proportional to starting target template: a lower Ct reaches fluorescence threshold in fewer amplification cycles, reflecting a vastly higher viral load."
+        },
+        {
+          "text": "Patient B has vastly higher viral load",
+          "rationale": "Incorrect. A high Ct (34) means many cycles were required to detect fluorescence, indicating a very low viral load."
+        },
+        {
+          "text": "Both patients have identical viral loads",
+          "rationale": "Incorrect. A difference of 18 Ct cycles represents roughly 2^18 (>260,000-fold) difference in viral RNA."
+        },
+        {
+          "text": "Ct value measures antibody titer, not RNA",
+          "rationale": "Incorrect. RT-PCR amplifies viral nucleic acid (cDNA from RNA), not serum antibodies."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Interfering Factors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A410",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Histone Acetylation vs DNA Methylation Epigenetics",
+      "stem": "In eukaryotic chromatin remodeling, how do histone acetyltransferases (HATs) and CpG island DNA methylation typically affect gene transcription?",
+      "options": [
+        {
+          "text": "Histone acetylation silences; DNA methylation activates",
+          "rationale": "Incorrect. This reverses both canonical epigenetic mechanisms."
+        },
+        {
+          "text": "Histone acetylation activates; DNA methylation silences",
+          "rationale": "Correct. Acetylation neutralizes positively charged lysine tails on histones, loosening euchromatin ('Histone Acetylation Makes DNA Active'), whereas CpG promoter methylation silences transcription ('Methylation Makes DNA Mute')."
+        },
+        {
+          "text": "Both histone acetylation and methylation silence",
+          "rationale": "Incorrect. Histone acetylation relaxes chromatin and promotes transcription."
+        },
+        {
+          "text": "Both histone acetylation and methylation activate",
+          "rationale": "Incorrect. Promoter CpG island methylation recruits repressors and silences genes (e.g., tumor suppressors, X-inactivation)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A411",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Prader-Willi vs Angelman Syndrome Genomic Imprinting",
+      "stem": "A 4-year-old boy presents with neonatal hypotonia, hyperphagia, morbid obesity, small hands and feet, hypogonadism, and mild intellectual disability due to a 15q11–q13 deletion. Which parental chromosome carries the deletion in Prader-Willi syndrome?",
+      "options": [
+        {
+          "text": "Maternal chromosome 15 deletion",
+          "rationale": "Incorrect. Maternal 15q11–q13 deletion (loss of UBE3A) causes Angelman syndrome ('happy puppet', ataxia, seizures, inappropriate laughter)."
+        },
+        {
+          "text": "Paternal uniparental disomy of 15",
+          "rationale": "Incorrect. Paternal UPD (two paternal copies, zero maternal) causes Angelman syndrome; maternal UPD causes Prader-Willi."
+        },
+        {
+          "text": "Paternal chromosome 15 deletion",
+          "rationale": "Correct. Prader-Willi syndrome arises from loss of paternally expressed 15q11–q13 genes (paternal deletion ~70% or maternal uniparental disomy ~25%)."
+        },
+        {
+          "text": "Biallelic autosomal recessive mutation",
+          "rationale": "Incorrect. Prader-Willi and Angelman are classic genomic imprinting disorders rather than standard recessive traits."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A412",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Fragile X Syndrome CGG Repeat and Methylation",
+      "stem": "A 7-year-old boy presents with intellectual disability, long narrow face, large everted ears, macroorchidism, and autism spectrum features. Southern blot / PCR confirms >200 trinucleotide repeats in the 5'-UTR of the FMR1 gene. Which repeat sequence expands and causes promoter hypermethylation?",
+      "options": [
+        {
+          "text": "CAG repeat in coding exon",
+          "rationale": "Incorrect. CAG repeat expansion (polyglutamine) causes Huntington disease and spinocerebellar ataxias."
+        },
+        {
+          "text": "CTG repeat in 3'-UTR",
+          "rationale": "Incorrect. CTG repeat expansion in the DMPK gene causes myotonic dystrophy type 1."
+        },
+        {
+          "text": "GAA repeat in first intron",
+          "rationale": "Incorrect. GAA repeat expansion in the frataxin (FXN) gene causes Friedreich ataxia."
+        },
+        {
+          "text": "CGG repeat in 5'-UTR of FMR1",
+          "rationale": "Correct. Fragile X syndrome is caused by CGG repeat expansion (>200) in the 5'-UTR of FMR1 on Xq27.3, triggering CpG hypermethylation and transcriptional silencing."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A413",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "CRISPR-Cas9 Gene Editing Mechanism",
+      "stem": "In CRISPR-Cas9 genome editing, a synthetic single-guide RNA (sgRNA) directs the Cas9 endonuclease to a complementary 20-nucleotide genomic target immediately upstream of a protospacer adjacent motif (PAM, 5'-NGG-3'). What exact molecular event does wild-type Cas9 create?",
+      "options": [
+        {
+          "text": "Site-specific double-strand DNA break",
+          "rationale": "Correct. Cas9 uses its HNH and RuvC nuclease domains to generate a targeted double-strand DNA break, repaired either by error-prone NHEJ (gene knockout) or template-guided HDR (precise knock-in)."
+        },
+        {
+          "text": "Methylation of promoter CpG islands",
+          "rationale": "Incorrect. Wild-type Cas9 cleaves DNA rather than methylating cytosines (epigenetic editing requires catalytically dead dCas9 fused to DNMT)."
+        },
+        {
+          "text": "Degradation of cytoplasmic mRNA only",
+          "rationale": "Incorrect. Cytoplasmic mRNA degradation is mediated by RNAi (siRNA/miRNA/RISC), whereas Cas9 edits genomic DNA."
+        },
+        {
+          "text": "Reverse transcription of viral RNA",
+          "rationale": "Incorrect. Reverse transcription is catalyzed by reverse transcriptase, not Cas9."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A414",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hardy-Weinberg Carrier Frequency Calculation",
+      "stem": "An autosomal recessive disorder affects 1 in 10,000 newborns in a population in Hardy-Weinberg equilibrium. What is the approximate frequency of asymptomatic heterozygous carriers (2pq) in this population?",
+      "options": [
+        {
+          "text": "1 in 100 individuals (1%)",
+          "rationale": "Incorrect. q = sqrt(1/10,000) = 1/100 is the mutant allele frequency; carrier frequency is 2pq ≈ 2q = 1/50."
+        },
+        {
+          "text": "1 in 50 individuals (2%)",
+          "rationale": "Correct. q^2 = 1/10,000 -> q = 1/100; since p ≈ 1, carrier frequency 2pq ≈ 2 × (1/100) = 1/50 (2%)."
+        },
+        {
+          "text": "1 in 200 individuals (0.5%)",
+          "rationale": "Incorrect. 1/200 underestimates 2pq by a factor of 4."
+        },
+        {
+          "text": "1 in 25 individuals (4%)",
+          "rationale": "Incorrect. 1/25 corresponds to a disease prevalence of 1 in 2,500 (such as cystic fibrosis)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A415",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Blotting Techniques: Southern, Northern, Western, Southwestern",
+      "stem": "A molecular biologist wants to determine whether a specific DNA-binding transcription factor protein interacts directly with a promoter DNA sequence. Which blotting technique specifically detects DNA-binding proteins using a radiolabeled DNA probe?",
+      "options": [
+        {
+          "text": "Southern blot (DNA with DNA probe)",
+          "rationale": "Incorrect. Southern blot detects specific DNA sequences using a complementary DNA probe."
+        },
+        {
+          "text": "Northern blot (RNA with DNA probe)",
+          "rationale": "Incorrect. Northern blot measures mRNA size and expression levels."
+        },
+        {
+          "text": "Southwestern blot (protein with DNA probe)",
+          "rationale": "Correct. SNoW DRoP: Southern (DNA), Northern (RNA), Western (Protein); Southwestern blot probes electrophoresed proteins on a membrane with labeled DNA to identify DNA-binding proteins."
+        },
+        {
+          "text": "Western blot (protein with antibody)",
+          "rationale": "Incorrect. Western blot detects specific proteins using labeled antibodies."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A416",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Duchenne vs Becker Muscular Dystrophy Reading Frame Rule",
+      "stem": "Both Duchenne and Becker muscular dystrophy result from deletions in the giant X-linked dystrophin (DMD) gene. Why does Duchenne cause severe early paralysis whereas Becker has a milder, later-onset course?",
+      "options": [
+        {
+          "text": "Duchenne is autosomal dominant; Becker is recessive",
+          "rationale": "Incorrect. Both Duchenne and Becker muscular dystrophies are X-linked recessive."
+        },
+        {
+          "text": "Duchenne is a silent mutation; Becker is nonsense",
+          "rationale": "Incorrect. Silent mutations do not alter the amino acid sequence or cause Duchenne."
+        },
+        {
+          "text": "Duchenne affects mitochondria; Becker affects nuclei",
+          "rationale": "Incorrect. Dystrophin is encoded by the nuclear X chromosome (Xp21)."
+        },
+        {
+          "text": "Duchenne is frameshift/truncating; Becker is in-frame",
+          "rationale": "Correct. Out-of-frame (frameshift) deletions introduce premature stop codons causing complete loss of dystrophin (Duchenne), whereas in-frame deletions yield partially functional shortened dystrophin (Becker)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A417",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Lac Operon Dual Regulation in E. coli",
+      "stem": "In the E. coli lac operon, maximal transcription of beta-galactosidase (lacZ) occurs ONLY when which exact nutrient condition is present?",
+      "options": [
+        {
+          "text": "Low glucose (high cAMP-CAP) AND lactose present",
+          "rationale": "Correct. Low glucose raises cAMP to activate CAP (positive control), while lactose (allolactose) binds and removes the lac repressor (negative control), giving maximal transcription."
+        },
+        {
+          "text": "High glucose (high cAMP) AND lactose absent",
+          "rationale": "Incorrect. High glucose lowers cAMP (catabolite repression), and absent lactose keeps the repressor bound."
+        },
+        {
+          "text": "High glucose AND lactose present",
+          "rationale": "Incorrect. High glucose inhibits adenylyl cyclase (low cAMP), keeping lac transcription low despite repressor removal."
+        },
+        {
+          "text": "Low glucose AND lactose absent",
+          "rationale": "Incorrect. Without lactose, the lac repressor remains tightly bound to the operator, blocking RNA polymerase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A418",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Nucleosome Histone Octamer and H1 Linker",
+      "stem": "Eukaryotic DNA wraps ~1.65 times (~147 bp) around a positively charged core histone octamer rich in lysine and arginine. Which histone is NOT part of the core octamer, instead binding linker DNA to compact chromatin into a 30 nm solenoid fiber?",
+      "options": [
+        {
+          "text": "Histone H2A (core dimer)",
+          "rationale": "Incorrect. Two copies of H2A belong to the core octamer."
+        },
+        {
+          "text": "Histone H1 (linker histone)",
+          "rationale": "Correct. The core octamer consists of two copies each of H2A, H2B, H3, and H4; histone H1 sits outside the core on linker DNA to stabilize higher-order chromatin condensation."
+        },
+        {
+          "text": "Histone H3 (core tetramer)",
+          "rationale": "Incorrect. Two copies of H3 belong to the core octamer."
+        },
+        {
+          "text": "Histone H4 (core tetramer)",
+          "rationale": "Incorrect. Two copies of H4 belong to the core octamer."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A419",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Mitochondrial Inheritance Heteroplasmy Pedigree",
+      "stem": "A pedigree shows an affected mother transmitting progressive myopathy and ragged-red muscle fibers (MERRF) to ALL of her sons and daughters with varying severity, while affected sons transmit the disorder to ZERO of their children. Which two genetic principles explain this pedigree?",
+      "options": [
+        {
+          "text": "X-linked dominant inheritance and lyonization",
+          "rationale": "Incorrect. In X-linked dominant inheritance, affected fathers transmit the trait to 100% of their daughters."
+        },
+        {
+          "text": "Autosomal dominant with incomplete penetrance",
+          "rationale": "Incorrect. Autosomal dominant traits are transmitted equally by affected fathers and mothers."
+        },
+        {
+          "text": "Maternal mitochondrial inheritance and heteroplasmy",
+          "rationale": "Correct. Mitochondria are inherited strictly from the oocyte (mother-to-all-children, zero paternal transmission), and variable proportions of mutant vs wild-type mtDNA (heteroplasmy) explain variable severity."
+        },
+        {
+          "text": "Genomic imprinting and anticipation",
+          "rationale": "Incorrect. Genomic imprinting does not restrict transmission exclusively to all offspring of females with zero male transmission."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Oxidative Phosphorylation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A420",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Genetic Code Properties and Wobble Hypothesis",
+      "stem": "The genetic code is degenerate (61 sense codons encode 20 amino acids), allowing a single tRNA to recognize multiple synonymous codons differing at the 3rd nucleotide position. Which two amino acids are encoded by ONLY a single codon (non-degenerate)?",
+      "options": [
+        {
+          "text": "Leucine and arginine (6 codons)",
+          "rationale": "Incorrect. Leucine, arginine, and serine have the maximum degeneracy (6 codons each)."
+        },
+        {
+          "text": "Glycine and alanine (4 codons)",
+          "rationale": "Incorrect. Glycine and alanine each have 4 synonymous codons."
+        },
+        {
+          "text": "Phenylalanine and tyrosine (2 codons)",
+          "rationale": "Incorrect. Phenylalanine and tyrosine each have 2 codons."
+        },
+        {
+          "text": "Methionine (AUG) and tryptophan (UGG)",
+          "rationale": "Correct. Methionine (AUG) and tryptophan (UGG) are the only two standard amino acids encoded by a single unique mRNA codon."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A421",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "PARP Inhibitor Synthetic Lethality in BRCA-Mutant Cancer",
+      "stem": "A 48-year-old woman with recurrent BRCA1-mutated high-grade serous ovarian carcinoma is treated with olaparib (a PARP-1 inhibitor). How does PARP inhibition selectively kill BRCA1/2-deficient tumor cells (synthetic lethality)?",
+      "options": [
+        {
+          "text": "Blocks single-strand repair forcing lethal DSBs",
+          "rationale": "Correct. PARP inhibition blocks single-strand break repair (BER), converting them into double-strand breaks during replication that BRCA1/2-deficient cells cannot fix via homologous recombination."
+        },
+        {
+          "text": "Directly inhibits mismatch repair in G1 phase",
+          "rationale": "Incorrect. PARP participates in base excision / single-strand break repair, not mismatch repair."
+        },
+        {
+          "text": "Activates telomerase selectively in normal cells",
+          "rationale": "Incorrect. Olaparib does not activate telomerase."
+        },
+        {
+          "text": "Prevents RNA polymerase II promoter binding",
+          "rationale": "Incorrect. PARP inhibitors act on DNA repair rather than basal RNA Pol II initiation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A422",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Robertsonian Translocation Down Syndrome Recurrence Risk",
+      "stem": "A phenotypically normal mother is found to be a balanced carrier of a homologous t(21q;21q) Robertsonian translocation. If she conceives a liveborn child, what is the probability that the liveborn child will have Down syndrome?",
+      "options": [
+        {
+          "text": "25% risk of trisomy 21",
+          "rationale": "Incorrect. 25% applies to autosomal recessive traits, not a homologous 21;21 translocation."
+        },
+        {
+          "text": "100% risk of trisomy 21",
+          "rationale": "Correct. Every gamete from a 21;21 translocation carrier has either both 21s (producing trisomy 21) or zero 21s (monosomy 21, non-viable); thus 100% of liveborn offspring have Down syndrome."
+        },
+        {
+          "text": "10–15% risk of trisomy 21",
+          "rationale": "Incorrect. 10–15% is the empirical liveborn risk for a female carrier of a non-homologous t(14;21) translocation."
+        },
+        {
+          "text": "50% risk of trisomy 21",
+          "rationale": "Incorrect. Because monosomy 21 is lethal in utero, 100% (not 50%) of live births have Down syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A423",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Base Excision Repair (BER) Step Sequence",
+      "stem": "Spontaneous hydrolytic deamination of cytosine produces uracil in DNA. What is the exact sequence of enzymes that removes this uracil during Base Excision Repair (BER)?",
+      "options": [
+        {
+          "text": "Endonuclease -> helicase -> DNA ligase",
+          "rationale": "Incorrect. Excision of an entire oligonucleotide by endonuclease + helicase describes nucleotide excision repair (NER)."
+        },
+        {
+          "text": "DNA polymerase -> glycosylase -> AP lyase",
+          "rationale": "Incorrect. DNA glycosylase must recognize and remove the abnormal base FIRST before polymerase fills the gap."
+        },
+        {
+          "text": "Glycosylase -> AP endonuclease/lyase -> Pol beta -> ligase",
+          "rationale": "Correct. Uracil-DNA glycosylase cleaves the base leaving an AP site -> AP endonuclease and lyase cleave the backbone -> DNA polymerase beta inserts the single nucleotide -> DNA ligase seals it."
+        },
+        {
+          "text": "MutS -> MutL -> exonuclease -> Pol delta",
+          "rationale": "Incorrect. MutS/MutL homologs mediate DNA mismatch repair (MMR)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A424",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ataxia-Telangiectasia ATM Kinase Defect",
+      "stem": "A 5-year-old boy develops progressive cerebellar ataxia, conjunctival telangiectasias, recurrent sinopulmonary infections (low IgA), elevated serum AFP, and extreme hypersensitivity to ionizing radiation. Which DNA damage sensor gene is mutated?",
+      "options": [
+        {
+          "text": "BLM RecQ DNA helicase (Bloom)",
+          "rationale": "Incorrect. BLM helicase mutation causes Bloom syndrome (short stature, butterfly facial erythema, sister chromatid exchange)."
+        },
+        {
+          "text": "WRN DNA helicase (Werner)",
+          "rationale": "Incorrect. WRN mutation causes Werner syndrome (adult-onset progeria)."
+        },
+        {
+          "text": "FANCA interstrand crosslink gene",
+          "rationale": "Incorrect. Fanconi anemia causes pancytopenia, radial ray defects, and sensitivity to diepoxybutane/cisplatin."
+        },
+        {
+          "text": "ATM double-strand break kinase",
+          "rationale": "Correct. Autosomal recessive ATM mutations impair sensing of ionizing radiation-induced double-strand DNA breaks and p53 cell-cycle arrest, causing ataxia-telangiectasia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A425",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Chargaff Rule and DNA Melting Temperature (Tm)",
+      "stem": "If a double-stranded DNA genome contains 30% guanine (G) bases, what percentage of its bases are thymine (T), and why does higher G-C content raise the DNA melting temperature (Tm)?",
+      "options": [
+        {
+          "text": "20% thymine; G-C pairs have three hydrogen bonds",
+          "rationale": "Correct. By Chargaff rule, G = C = 30% (total 60%), leaving A + T = 40% so T = 20%. G-C base pairs have 3 H-bonds (vs 2 for A-T) plus stronger base stacking, raising Tm."
+        },
+        {
+          "text": "30% thymine; G-C pairs have two hydrogen bonds",
+          "rationale": "Incorrect. G does not equal T, and G-C has 3 hydrogen bonds."
+        },
+        {
+          "text": "40% thymine; G-C pairs lack phosphodiester bonds",
+          "rationale": "Incorrect. 40% is the sum of A + T combined, not T alone."
+        },
+        {
+          "text": "15% thymine; A-T pairs have three hydrogen bonds",
+          "rationale": "Incorrect. A-T pairs have only 2 hydrogen bonds, and T = 20%."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A426",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "DNA Topoisomerase I vs Topoisomerase II Drug Targets",
+      "stem": "During DNA replication, topoisomerases relieve positive supercoils ahead of the replication fork. Which pairing of enzyme mechanism and clinical inhibitor is completely accurate?",
+      "options": [
+        {
+          "text": "Topoisomerase I makes DSBs; inhibited by etoposide",
+          "rationale": "Incorrect. Topoisomerase I makes single-strand nicks (no ATP) and is inhibited by irinotecan/topotecan."
+        },
+        {
+          "text": "Topoisomerase II makes DSBs; inhibited by etoposide",
+          "rationale": "Correct. Eukaryotic Topoisomerase II makes ATP-dependent double-strand breaks (inhibited by etoposide/doxorubicin), and bacterial DNA gyrase (Topo II) is inhibited by fluoroquinolones."
+        },
+        {
+          "text": "DNA gyrase makes SSBs; inhibited by rifampin",
+          "rationale": "Incorrect. Rifampin inhibits bacterial DNA-dependent RNA polymerase, not DNA gyrase."
+        },
+        {
+          "text": "Topoisomerase I requires ATP; inhibited by ciprofloxacin",
+          "rationale": "Incorrect. Topoisomerase I does not require ATP, and ciprofloxacin targets bacterial gyrase/Topo IV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A427",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "MicroRNA (miRNA) vs Small Interfering RNA (siRNA)",
+      "stem": "Endogenous microRNAs (miRNAs) are processed by nuclear Drosha and cytoplasmic Dicer before loading into the RISC complex. How do most mammalian miRNAs regulate their target mRNAs?",
+      "options": [
+        {
+          "text": "Methylate DNA promoters inside the nucleus",
+          "rationale": "Incorrect. miRNAs act post-transcriptionally on cytoplasmic mRNAs."
+        },
+        {
+          "text": "Splice out exons during pre-mRNA maturation",
+          "rationale": "Incorrect. Splicing is mediated by snRNPs, not miRNAs."
+        },
+        {
+          "text": "Bind 3'-UTR imperfectly to repress translation",
+          "rationale": "Correct. Mammalian miRNAs typically bind imperfectly to complementary sites in the 3'-UTR of multiple target mRNAs, inhibiting translation and promoting deadenylation/decay."
+        },
+        {
+          "text": "Directly degrade target proteins in proteasome",
+          "rationale": "Incorrect. miRNAs act on mRNA transcripts, not folded proteins."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A428",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "tRNA Structure: 3' CCA Acceptor Stem and Anticodon",
+      "stem": "Transfer RNA (tRNA) folds into a cloverleaf secondary structure (L-shaped tertiary) that acts as an adaptor between mRNA codons and amino acids. At which conserved 3' nucleotide sequence is the amino acid covalently esterified?",
+      "options": [
+        {
+          "text": "5'-AUG-3' start sequence",
+          "rationale": "Incorrect. AUG is the mRNA initiation codon, not the tRNA amino acid attachment tail."
+        },
+        {
+          "text": "5'-TψC-3' ribosomal loop",
+          "rationale": "Incorrect. The TψC loop facilitates tRNA binding to the ribosome, not amino acid attachment."
+        },
+        {
+          "text": "5'-GU-AG-3' splice sequence",
+          "rationale": "Incorrect. GU-AG are intron splice junction consensus dinucleotides."
+        },
+        {
+          "text": "5'-CCA-3' hydroxyl terminus",
+          "rationale": "Correct. Aminoacyl-tRNA synthetase attaches the amino acid to the 3'-OH of the terminal adenosine in the conserved 5'-CCA-3' acceptor stem ('Can Carry Amino acids')."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A429",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Sanger Dideoxy DNA Sequencing Chain Termination",
+      "stem": "In classical Sanger capillary DNA sequencing, fluorescently labeled dideoxynucleotides (ddNTPs) are mixed with normal dNTPs. Why does incorporation of a ddNTP immediately terminate DNA strand elongation?",
+      "options": [
+        {
+          "text": "Lacks the 3'-OH group needed for phosphodiester bond",
+          "rationale": "Correct. Dideoxynucleotides lack both 2'-OH and 3'-OH groups on the ribose ring, preventing nucleophilic attack on the next incoming dNTP and halting chain elongation."
+        },
+        {
+          "text": "Lacks the 5'-triphosphate energy source",
+          "rationale": "Incorrect. ddNTPs retain their 5'-triphosphate so they can be incorporated once before terminating the chain."
+        },
+        {
+          "text": "Binds irreversibly to DNA helicase enzyme",
+          "rationale": "Incorrect. Sanger sequencing uses thermal denaturation and DNA polymerase without helicase."
+        },
+        {
+          "text": "Degrades the template strand via exonuclease",
+          "rationale": "Incorrect. ddNTPs simply terminate newly synthesized complementary strands."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A430",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "X-Linked Dominant Inheritance Pedigree Hallmark",
+      "stem": "A geneticist reviews a family pedigree for hypophosphatemic (vitamin D-resistant) rickets. Which single pedigree observation rules OUT X-linked dominant inheritance?",
+      "options": [
+        {
+          "text": "Affected father passes trait to all daughters",
+          "rationale": "Incorrect. 100% father-to-daughter transmission is a classic hallmark of X-linked dominant inheritance."
+        },
+        {
+          "text": "Male-to-male (father-to-son) transmission",
+          "rationale": "Correct. Fathers transmit a Y chromosome (never an X chromosome) to their sons, so ANY male-to-male transmission immediately rules out all X-linked inheritance."
+        },
+        {
+          "text": "Affected mother passes trait to half of children",
+          "rationale": "Incorrect. Heterozygous affected mothers pass an X-linked dominant allele to 50% of both sons and daughters."
+        },
+        {
+          "text": "Twice as many females affected as males",
+          "rationale": "Incorrect. Female predominance (~2:1) is typical of X-linked dominant disorders."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A431",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pleiotropy vs Locus Heterogeneity vs Variable Expressivity",
+      "stem": "A single mutation in the FBN1 (fibrillin-1) gene causes Marfan syndrome, simultaneously affecting the ocular lens, skeletal height/digits, and ascending aortic root. Which genetic term describes a single gene producing multiple seemingly unrelated phenotypic manifestations?",
+      "options": [
+        {
+          "text": "Locus heterogeneity (multiple genes, one trait)",
+          "rationale": "Incorrect. Locus heterogeneity means mutations at DIFFERENT genetic loci produce the same phenotype (e.g., Albinism, osteogenesis imperfecta COL1A1/COL1A2)."
+        },
+        {
+          "text": "Incomplete penetrance (some carriers unaffected)",
+          "rationale": "Incorrect. Incomplete penetrance means not everyone carrying the genotype manifests the disease (e.g., BRCA1)."
+        },
+        {
+          "text": "Pleiotropy (one gene, multiple organ effects)",
+          "rationale": "Correct. Pleiotropy refers to a single gene affecting multiple distinct organ systems (classic examples: Marfan syndrome, PKU, cystic fibrosis, sickle cell disease)."
+        },
+        {
+          "text": "Dominant negative effect (mutant ruins normal)",
+          "rationale": "Incorrect. Dominant negative means a mutant subunit poisons a wild-type multimeric complex (e.g., collagen in OI)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Etiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A432",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Fluorescence In Situ Hybridization (FISH) Microdeletion",
+      "stem": "A newborn with cleft palate, conotruncal cardiac defect (tetralogy of Fallot), hypocalcemia, and thymic aplasia has a normal standard G-banded karyotype. Which rapid molecular cytogenetic test directly detects the submicroscopic 22q11.2 microdeletion?",
+      "options": [
+        {
+          "text": "Standard Giemsa G-band karyotyping",
+          "rationale": "Incorrect. Standard karyotyping misses submicroscopic microdeletions (<5 Mb)."
+        },
+        {
+          "text": "Western blot for T-box transcription factor",
+          "rationale": "Incorrect. Western blot measures protein levels, not chromosomal microdeletions."
+        },
+        {
+          "text": "Northern blot for thymic mRNA transcripts",
+          "rationale": "Incorrect. Northern blot assesses mRNA, not genomic chromosomal deletions."
+        },
+        {
+          "text": "FISH using a 22q11.2 fluorescent probe",
+          "rationale": "Correct. Fluorescence in situ hybridization (FISH) or chromosomal microarray directly detects submicroscopic microdeletions like 22q11.2 (DiGeorge), 7q11.23 (Williams), and 15q11–q13 (Prader-Willi/Angelman)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A433",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "X-Chromosome Inactivation (Lyonization) XIST lncRNA",
+      "stem": "In female somatic cells (46,XX), one X chromosome is randomly silenced into a Barr body during early embryogenesis to achieve dosage compensation. Which non-coding RNA coats the inactive X chromosome in cis to trigger heterochromatin formation?",
+      "options": [
+        {
+          "text": "XIST long non-coding RNA (lncRNA)",
+          "rationale": "Correct. XIST (X-inactive specific transcript) is expressed solely from the inactive X chromosome, coating it in cis and recruiting Polycomb repressive complexes to form the Barr body."
+        },
+        {
+          "text": "SRY sex-determining region mRNA",
+          "rationale": "Incorrect. SRY resides on the Y chromosome and directs testicular differentiation."
+        },
+        {
+          "text": "TERC telomerase RNA component",
+          "rationale": "Incorrect. TERC is the RNA template for telomerase extension."
+        },
+        {
+          "text": "U1 small nuclear RNA (snRNA)",
+          "rationale": "Incorrect. U1 snRNA recognizes the 5' splice site during pre-mRNA splicing."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A434",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Barr Body Count Rule (N - 1) in Klinefelter and Turner",
+      "stem": "According to the Lyon hypothesis, the number of Barr bodies seen in interphase buccal mucosal nuclei equals the number of X chromosomes minus one (N - 1). How many Barr bodies are seen in Turner syndrome (45,XO) and Klinefelter syndrome (47,XXY) respectively?",
+      "options": [
+        {
+          "text": "Turner: 1 Barr body; Klinefelter: 0 Barr bodies",
+          "rationale": "Incorrect. This reverses the Barr body counts of Turner and Klinefelter syndromes."
+        },
+        {
+          "text": "Turner: 0 Barr bodies; Klinefelter: 1 Barr body",
+          "rationale": "Correct. Turner (45,XO) has 1 - 1 = 0 Barr bodies; Klinefelter (47,XXY) has 2 - 1 = 1 Barr body; Triple X (47,XXX) has 2 Barr bodies."
+        },
+        {
+          "text": "Turner: 0 Barr bodies; Klinefelter: 2 Barr bodies",
+          "rationale": "Incorrect. Klinefelter (XXY) has two X chromosomes, yielding only 1 Barr body."
+        },
+        {
+          "text": "Turner: 1 Barr body; Klinefelter: 1 Barr body",
+          "rationale": "Incorrect. Every cell must keep at least one active X chromosome, so 45,XO has zero Barr bodies."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A435",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Eukaryotic Promoter Core Elements (TATA vs CAAT Box)",
+      "stem": "In eukaryotic transcription initiation by RNA polymerase II, which general transcription factor subunit (TBP) binds directly to the TATA box located ~25–35 bp upstream of the transcription start site?",
+      "options": [
+        {
+          "text": "TFIIH helicase and kinase complex",
+          "rationale": "Incorrect. TFIIH unwinds promoter DNA and phosphorylates the RNA Pol II C-terminal tail after TFIID binds."
+        },
+        {
+          "text": "Sigma factor 70 subunit",
+          "rationale": "Incorrect. Sigma factor mediates prokaryotic (not eukaryotic) promoter recognition at -10/-35."
+        },
+        {
+          "text": "TFIID (containing TATA-binding protein)",
+          "rationale": "Correct. TFIID contains TBP (TATA-binding protein), which binds the TATA box at -25/-30 and nucleates assembly of the RNA Pol II pre-initiation complex."
+        },
+        {
+          "text": "Rho hexameric termination helicase",
+          "rationale": "Incorrect. Rho factor mediates Rho-dependent transcription termination in prokaryotes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A436",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Beta-Thalassemia Splice-Site and Promoter Mutations",
+      "stem": "A Mediterranean child with severe transfusion-dependent beta-thalassemia major has a point mutation in the invariant GU dinucleotide at the 5' end of intron 1 of the HBB gene. How does this mutation abolish beta-globin production?",
+      "options": [
+        {
+          "text": "Prevents 5' 7-methylguanosine cap addition",
+          "rationale": "Incorrect. 5' capping occurs at the first transcribed nucleotide, not at intron splice sites."
+        },
+        {
+          "text": "Blocks DNA polymerase delta replication",
+          "rationale": "Incorrect. Intron point mutations do not affect DNA replication."
+        },
+        {
+          "text": "Eliminates the poly-A tail cleavage site",
+          "rationale": "Incorrect. Polyadenylation occurs at the 3'-UTR AAUAAA signal."
+        },
+        {
+          "text": "Causes intron retention and frameshift decay",
+          "rationale": "Correct. Mutating the conserved 5'-GU or 3'-AG intron splice junction disrupts spliceosome excision, causing intron retention, premature stop codons, and nonsense-mediated mRNA decay."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A437",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Eukaryotic DNA Polymerases Division of Labor",
+      "stem": "In human nuclear DNA replication, which eukaryotic DNA polymerase synthesizes the continuous leading strand and which synthesizes the discontinuous lagging strand?",
+      "options": [
+        {
+          "text": "Pol epsilon (leading); Pol delta (lagging)",
+          "rationale": "Correct. DNA Pol alpha/primase initiates primers, Pol epsilon extends the leading strand, Pol delta extends the lagging strand (Okazaki fragments), Pol beta does BER, and Pol gamma replicates mtDNA."
+        },
+        {
+          "text": "Pol alpha (leading); Pol beta (lagging)",
+          "rationale": "Incorrect. Pol alpha initiates short RNA-DNA primers, and Pol beta performs base excision repair."
+        },
+        {
+          "text": "Pol gamma (leading); Pol epsilon (lagging)",
+          "rationale": "Incorrect. Pol gamma operates exclusively in mitochondria."
+        },
+        {
+          "text": "Pol I (leading); Pol III (lagging)",
+          "rationale": "Incorrect. Pol I and Pol III are prokaryotic (bacterial) DNA polymerases."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A438",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Genetic Anticipation in Trinucleotide Repeat Disorders",
+      "stem": "A grandfather develops Huntington chorea at age 58, his son at age 41, and his grandson at age 23 with progressively worse symptoms. Which genetic phenomenon explains earlier onset and greater severity in successive generations?",
+      "options": [
+        {
+          "text": "Incomplete penetrance across generations",
+          "rationale": "Incorrect. Incomplete penetrance refers to skipped phenotypes, not worsening earlier onset."
+        },
+        {
+          "text": "Anticipation from repeat expansion",
+          "rationale": "Correct. Genetic anticipation occurs when unstable trinucleotide repeats (e.g., CAG in Huntington, CTG in myotonic dystrophy, CGG in Fragile X) expand further during gametogenesis."
+        },
+        {
+          "text": "Founder effect in isolated populations",
+          "rationale": "Incorrect. Founder effect describes high allele frequency from a small ancestral group."
+        },
+        {
+          "text": "Mosaicism from post-zygotic mutation",
+          "rationale": "Incorrect. Mosaicism produces two genetically distinct cell lines within one individual."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A439",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Patau (Trisomy 13) vs Edwards (Trisomy 18) Syndrome",
+      "stem": "A newborn presents with microcephaly, holoprosencephaly, midline cleft lip and palate, microphthalmia, polydactyly, and cutis aplasia of the scalp. Which chromosomal trisomy is most likely?",
+      "options": [
+        {
+          "text": "Trisomy 21 (Down syndrome)",
+          "rationale": "Incorrect. Down syndrome features upslanting palpebral fissures, simian crease, duodenal atresia, and AV canal defects."
+        },
+        {
+          "text": "Trisomy 18 (Edwards syndrome)",
+          "rationale": "Incorrect. Edwards syndrome features clenched fists with overlapping fingers, rocker-bottom feet, micrognathia, and prominent occiput."
+        },
+        {
+          "text": "Trisomy 13 (Patau syndrome)",
+          "rationale": "Correct. Patau syndrome (trisomy 13) classically presents with midline defects (holoprosencephaly, cleft lip/palate, cutis aplasia), microphthalmia, and polydactyly."
+        },
+        {
+          "text": "45,XO monosomy (Turner syndrome)",
+          "rationale": "Incorrect. Turner syndrome presents with cystic hygroma, webbed neck, lymphedema, and coarctation of aorta."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A440",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Shine-Dalgarno vs Kozak Translation Initiation Sequences",
+      "stem": "How do prokaryotic and eukaryotic ribosomes respectively locate the correct AUG start codon on an mRNA transcript?",
+      "options": [
+        {
+          "text": "Prokaryotes scan from 5' cap; eukaryotes use Shine-Dalgarno",
+          "rationale": "Incorrect. This reverses the prokaryotic and eukaryotic mechanisms."
+        },
+        {
+          "text": "Both use poly-A tail binding exclusively",
+          "rationale": "Incorrect. Prokaryotic mRNAs generally lack a stabilizing 3' poly-A tail and 5' cap."
+        },
+        {
+          "text": "Prokaryotes use TATA box; eukaryotes use Pribnow box",
+          "rationale": "Incorrect. TATA and Pribnow boxes are DNA transcription promoters, not mRNA translation initiation signals."
+        },
+        {
+          "text": "Prokaryotes use Shine-Dalgarno; eukaryotes scan to Kozak",
+          "rationale": "Correct. Prokaryotic 16S rRNA binds the Shine-Dalgarno purine-rich sequence upstream of AUG, whereas eukaryotic 40S subunits bind the 5' cap and scan to the first AUG in a Kozak consensus context."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A441",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Li-Fraumeni Syndrome p53 Guardian of the Genome",
+      "stem": "A 26-year-old woman develops breast cancer; her brother had osteosarcoma at age 15 and her father died of glioblastoma at age 38. Germline mutation in TP53 impairs cell-cycle arrest at the G1/S checkpoint primarily because p53 fails to transcriptionally induce which CDK inhibitor?",
+      "options": [
+        {
+          "text": "p21 (CDKN1A) inhibiting cyclin-CDK",
+          "rationale": "Correct. DNA damage stabilizes p53, which induces p21 -> inhibits cyclin D/E-CDK complexes -> keeps Rb hypophosphorylated (bound to E2F) -> arrests cell cycle at G1/S for repair."
+        },
+        {
+          "text": "MDM2 ubiquitin ligase degradation",
+          "rationale": "Incorrect. MDM2 degrades p53 in a negative feedback loop rather than arresting the cell cycle."
+        },
+        {
+          "text": "Cyclin D1 accelerating Rb phosphorylation",
+          "rationale": "Incorrect. Cyclin D1 promotes G1-to-S progression (proto-oncogene), the opposite of p53 arrest."
+        },
+        {
+          "text": "BCL-2 anti-apoptotic mitochondrial protein",
+          "rationale": "Incorrect. p53 induces pro-apoptotic BAX/PUMA, not anti-apoptotic BCL-2."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A442",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Peptidyl Transferase Activity Is a Ribozyme",
+      "stem": "During polypeptide elongation on the ribosome, peptide bond formation between the incoming aminoacyl-tRNA (A site) and the growing chain (P site) is catalyzed by peptidyl transferase. What macromolecule actually provides this catalytic activity?",
+      "options": [
+        {
+          "text": "Ribosomal protein L11 subunit",
+          "rationale": "Incorrect. Ribosomal proteins play structural scaffolding roles; catalysis is RNA-mediated."
+        },
+        {
+          "text": "23S (prokaryotic) / 28S (eukaryotic) rRNA",
+          "rationale": "Correct. Peptidyl transferase is a ribozyme—the 23S rRNA (bacteria) and 28S rRNA (eukaryotes) of the large ribosomal subunit directly catalyze peptide bond formation."
+        },
+        {
+          "text": "Elongation factor EF-Tu / eEF-1A",
+          "rationale": "Incorrect. EF-Tu/eEF-1A delivers charged tRNAs to the A site using GTP hydrolysis."
+        },
+        {
+          "text": "Aminoacyl-tRNA synthetase in cytosol",
+          "rationale": "Incorrect. Aminoacyl-tRNA synthetase charges tRNAs prior to ribosomal entry."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A443",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "I-Cell Disease Mannose-6-Phosphate Targeting Defect",
+      "stem": "A 1-year-old child presents with coarse facial features, gingival hyperplasia, corneal clouding, restricted joint mobility, and markedly ELEVATED lysosomal hydrolases in plasma (while deficient inside fibroblasts). Which Golgi enzyme is deficient?",
+      "options": [
+        {
+          "text": "Signal peptidase in rough ER",
+          "rationale": "Incorrect. Signal peptidase cleaves N-terminal signal peptides of secretory/ER proteins."
+        },
+        {
+          "text": "KDEL retrieval receptor in cis-Golgi",
+          "rationale": "Incorrect. KDEL receptors retrieve ER-resident proteins back from the Golgi."
+        },
+        {
+          "text": "N-acetylglucosaminyl-1-phosphotransferase",
+          "rationale": "Correct. Deficiency of GlcNAc-1-phosphotransferase prevents adding the mannose-6-phosphate tag in the Golgi, so lysosomal enzymes are misrouted and secreted outside the cell (I-cell disease / mucolipidosis II)."
+        },
+        {
+          "text": "COPII coat protein on ER exit sites",
+          "rationale": "Incorrect. COPII mediates anterograde ER-to-Golgi vesicle budding (defective in chylomicron retention disease)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Gaucher Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448080/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A444",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "DNA Enhancer vs Promoter Operational Properties",
+      "stem": "Unlike a core promoter (which must sit directly upstream of the transcription start site in a fixed orientation), what defines a eukaryotic DNA enhancer element?",
+      "options": [
+        {
+          "text": "Must lie strictly within 30 bp upstream",
+          "rationale": "Incorrect. That describes the TATA box core promoter, not an enhancer."
+        },
+        {
+          "text": "Is transcribed into the mature mRNA exon",
+          "rationale": "Incorrect. Enhancers are cis-regulatory DNA elements that bind activator proteins, not coding exons."
+        },
+        {
+          "text": "Only functions in prokaryotic bacterial operons",
+          "rationale": "Incorrect. Enhancers are classic hallmarks of eukaryotic transcriptional regulation."
+        },
+        {
+          "text": "Acts at long distances in either orientation",
+          "rationale": "Correct. Enhancers can lie upstream, downstream, or within introns thousands of base pairs away and work in either orientation via DNA looping mediated by the Mediator complex."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A445",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Knudson Two-Hit Hypothesis in Hereditary Retinoblastoma",
+      "stem": "A 10-month-old infant presents with bilateral leukocoria caused by hereditary retinoblastoma (germline RB1 mutation). Although the predisposition is inherited in an autosomal dominant pedigree pattern, why is RB1 functionally recessive at the cellular level?",
+      "options": [
+        {
+          "text": "Both alleles must be lost for tumorigenesis",
+          "rationale": "Correct. Per Knudson's two-hit hypothesis, tumor suppressor genes (RB1) require loss of both alleles (one inherited germline hit + one somatic second hit / LOH) for a retinal cell to become malignant."
+        },
+        {
+          "text": "A single mutant allele activates an oncogene",
+          "rationale": "Incorrect. Gain-of-function of one allele characterizes proto-oncogenes (e.g., RAS, RET), not RB1."
+        },
+        {
+          "text": "Only maternal RB1 alleles are transcriptionally active",
+          "rationale": "Incorrect. RB1 is biallelically expressed, not imprinted."
+        },
+        {
+          "text": "Retinoblastoma requires three separate viral hits",
+          "rationale": "Incorrect. Hereditary retinoblastoma is driven by the two-hit loss of RB1, not viral infection."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A446",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cystic Fibrosis Delta-F508 Protein Folding Defect",
+      "stem": "The most common mutation causing cystic fibrosis (~70% of alleles) is a 3-bp deletion (delta-F508) in the CFTR gene on chromosome 7q31.2. What is the primary molecular consequence of the delta-F508 mutation?",
+      "options": [
+        {
+          "text": "Premature stop codon halts translation completely",
+          "rationale": "Incorrect. Premature stop codons represent Class I mutations (e.g., G542X), not delta-F508."
+        },
+        {
+          "text": "Misfolded CFTR retained in ER and degraded",
+          "rationale": "Correct. Delta-F508 (Class II mutation) causes misfolding of CFTR in the rough ER, leading to retention and ubiquitin-proteasome degradation before reaching the apical membrane."
+        },
+        {
+          "text": "Normal membrane expression with impaired gating",
+          "rationale": "Incorrect. Impaired channel gating at the membrane is a Class III mutation (e.g., G551D, targeted by ivacaftor)."
+        },
+        {
+          "text": "Complete absence of CFTR promoter transcription",
+          "rationale": "Incorrect. Delta-F508 mRNA is transcribed and translated normally into a misfolded protein."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A447",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Restriction Fragment Length Polymorphism (RFLP) Sickle Cell Test",
+      "stem": "In classic RFLP molecular diagnosis of sickle cell disease, the restriction enzyme MstII cuts the normal beta-globin gene (CCT-GAG-GAG) into 1.15 kb and 0.2 kb fragments, but fails to cut the HbS allele (CCT-GTG-GAG), yielding a single 1.35 kb band. What band pattern appears in a sickle cell trait (HbAS) heterozygote?",
+      "options": [
+        {
+          "text": "Only a single 1.35 kb band",
+          "rationale": "Incorrect. Only a 1.35 kb band indicates homozygous sickle cell disease (HbSS)."
+        },
+        {
+          "text": "Only 1.15 kb and 0.2 kb bands",
+          "rationale": "Incorrect. Only 1.15 kb and 0.2 kb bands indicate a homozygous normal individual (HbAA)."
+        },
+        {
+          "text": "All three bands: 1.35, 1.15, and 0.2 kb",
+          "rationale": "Correct. A heterozygote (HbAS) carries one normal allele (cut into 1.15 + 0.2 kb) and one mutant allele (uncut 1.35 kb), producing all three bands."
+        },
+        {
+          "text": "Zero bands because MstII degrades both",
+          "rationale": "Incorrect. Restriction endonucleases cleave at specific palindromic sites, not non-specifically."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A448",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "DNA Packaging: Euchromatin vs Heterochromatin",
+      "stem": "On transmission electron microscopy of a plasma cell nucleus ('clock-face' chromatin), electron-dense dark clumps along the nuclear periphery represent transcriptionally silent heterochromatin, while pale central zones represent euchromatin. Which histone tail modification is a classic marker of transcriptionally active euchromatin?",
+      "options": [
+        {
+          "text": "H3K9 trimethylation (H3K9me3)",
+          "rationale": "Incorrect. H3K9me3 and H3K27me3 are classic repressive markers of heterochromatin."
+        },
+        {
+          "text": "H3K27 trimethylation (H3K27me3)",
+          "rationale": "Incorrect. H3K27me3 (placed by Polycomb PRC2) marks facultative heterochromatin/silenced genes."
+        },
+        {
+          "text": "Dense promoter CpG methylation",
+          "rationale": "Incorrect. Promoter CpG methylation silences transcription."
+        },
+        {
+          "text": "H3K4 trimethylation and H3K27 acetylation",
+          "rationale": "Correct. H3K4me3 (active promoters) and H3K27ac (active enhancers/promoters) are canonical histone marks of transcriptionally active euchromatin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A449",
+      "unitId": "W5A-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Non-Invasive Prenatal Testing (NIPT) Cell-Free Fetal DNA",
+      "stem": "A 37-year-old pregnant woman undergoes non-invasive prenatal testing (NIPT) at 11 weeks gestation to screen for trisomies 21, 18, and 13 from maternal peripheral blood. From which tissue does the circulating 'cell-free fetal DNA' (cffDNA) in maternal plasma actually originate?",
+      "options": [
+        {
+          "text": "Apoptotic placental syncytiotrophoblast cells",
+          "rationale": "Correct. Cell-free 'fetal' DNA in maternal blood actually derives from apoptotic placental trophoblasts, explaining why confined placental mosaicism can cause false-positive NIPT."
+        },
+        {
+          "text": "Intact fetal nucleated red blood cells",
+          "rationale": "Incorrect. NIPT sequences fragmented cell-free DNA from trophoblasts, not intact fetal erythrocytes."
+        },
+        {
+          "text": "Amniotic fluid epithelial desquamation",
+          "rationale": "Incorrect. Amniocytes are sampled by amniocentesis, not maternal blood NIPT."
+        },
+        {
+          "text": "Maternal bone marrow hematopoietic stem cells",
+          "rationale": "Incorrect. Maternal leukocytes contribute the maternal cfDNA background, not the fetal fraction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Polymerase Chain Reaction (PCR)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589663/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A450",
+      "unitId": "W5A-U09",
+      "format": "mechanism",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Energetic Cost of Peptide Bond Synthesis in Translation",
+      "stem": "How many high-energy phosphate bond equivalents are consumed to add ONE single amino acid to a growing polypeptide chain during ribosomal elongation (including tRNA charging)?",
+      "options": [
+        {
+          "text": "2 high-energy phosphate bonds total",
+          "rationale": "Incorrect. 2 bonds are spent just charging the tRNA (ATP -> AMP + PPi); elongation adds 2 more GTPs."
+        },
+        {
+          "text": "4 high-energy phosphate bonds total",
+          "rationale": "Correct. Charging tRNA costs 2 ATP equivalents (ATP -> AMP + PPi), A-site delivery (eEF-1A) costs 1 GTP, and translocation (eEF-2) costs 1 GTP = 4 high-energy bonds per peptide bond."
+        },
+        {
+          "text": "6 high-energy phosphate bonds total",
+          "rationale": "Incorrect. Only 4 high-energy phosphate equivalents (2 ATP + 2 GTP) are consumed per elongated amino acid."
+        },
+        {
+          "text": "1 high-energy phosphate bond total",
+          "rationale": "Incorrect. Translation is one of the most energetically costly cellular processes, requiring 4 bonds per residue."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

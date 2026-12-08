@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pharmacology-part08",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5D351",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Isoniazid Activation and Resistance",
+      "stem": "A patient with pulmonary tuberculosis fails isoniazid therapy, and genetic testing of the Mycobacterium tuberculosis isolate reveals a katG gene deletion. Why does katG loss confer high-level INH resistance?",
+      "options": [
+        {
+          "text": "katG encodes catalase-peroxidase needed to activate INH",
+          "rationale": "Isoniazid is a prodrug activated by mycobacterial KatG to inhibit InhA (mycolic acid synthesis); katG mutations prevent activation, whereas inhA mutations alter the target."
+        },
+        {
+          "text": "katG encodes pyrazinamidase for acid conversion",
+          "rationale": "pncA encodes pyrazinamidase (pyrazinamide resistance)."
+        },
+        {
+          "text": "katG encodes RNA polymerase beta subunit",
+          "rationale": "rpoB encodes RNA polymerase beta subunit (rifampin resistance)."
+        },
+        {
+          "text": "katG encodes arabinosyltransferase for cell wall",
+          "rationale": "embB encodes arabinosyltransferase (ethambutol resistance)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Isoniazid",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557617/",
+          "locator": "Mechanism and Resistance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D352",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Isoniazid Neuropathy and Seizure Antidote",
+      "stem": "A 32-year-old man on isoniazid develops stocking-glove paresthesias; later, another patient intentionally overdoses on 10 g of isoniazid and develops refractory status epilepticus unresponsive to lorazepam. What prevents neuropathy and stops INH seizures?",
+      "options": [
+        {
+          "text": "Thiamine (vitamin B1) restoring pyruvate dehydrogenase",
+          "rationale": "Thiamine treats Wernicke encephalopathy, not isoniazid-induced GABA depletion."
+        },
+        {
+          "text": "Pyridoxine (vitamin B6) restoring GABA synthesis",
+          "rationale": "Isoniazid chelates pyridoxal-5-phosphate (active B6), depleting the cofactor for glutamate decarboxylase (GABA synthesis); high-dose IV pyridoxine (gram-for-gram) stops refractory INH seizures."
+        },
+        {
+          "text": "Folic acid restoring thymidylate synthesis",
+          "rationale": "Folate rescues methotrexate toxicity, not INH neurotoxicity."
+        },
+        {
+          "text": "Cyanocobalamin restoring myelin synthesis",
+          "rationale": "Vitamin B12 treats pernicious anemia neuropathy, not acute INH seizures."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Isoniazid",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557617/",
+          "locator": "Toxicity and Pyridoxine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D353",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Pyrazinamide Unique Sterilizing Activity",
+      "stem": "Why is pyrazinamide essential during the first 2 months of tuberculosis therapy to shorten total treatment duration to 6 months, and what metabolic side effect is classic?",
+      "options": [
+        {
+          "text": "Inhibits mycobacterial DNA gyrase; tendon rupture",
+          "rationale": "Fluoroquinolones inhibit DNA gyrase."
+        },
+        {
+          "text": "Inhibits mycobacterial 30S ribosomes; ototoxicity",
+          "rationale": "Streptomycin and amikacin inhibit 30S ribosomes and cause ototoxicity."
+        },
+        {
+          "text": "Active in acidic macrophage phagolysosomes; hyperuricemia",
+          "rationale": "Pyrazinamide converts via mycobacterial pyrazinamidase to pyrazinoic acid in acidic caseous/intracellular environments, killing dormant persisters; it inhibits renal urate excretion causing hyperuricemia/gout."
+        },
+        {
+          "text": "Active only in alkaline cavities; hypouricemia",
+          "rationale": "Pyrazinamide requires acidic pH (<5.5) for activity and raises rather than lowers uric acid."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Isoniazid",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557617/",
+          "locator": "First-Line Antitubercular Drugs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D354",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ethambutol Ocular Toxicity",
+      "stem": "A 46-year-old man receiving RIPE therapy for pulmonary TB notices blurred vision and inability to distinguish red from green traffic lights on Ishihara plates. Which drug is responsible and what is its mechanism?",
+      "options": [
+        {
+          "text": "Isoniazid; inhibits mycolic acid synthase",
+          "rationale": "INH causes peripheral neuropathy and hepatotoxicity, rarely optic neuritis compared with ethambutol."
+        },
+        {
+          "text": "Rifampin; inhibits RNA polymerase (rpoB)",
+          "rationale": "Rifampin stains tears/contact lenses orange-red but does not cause optic neuritis."
+        },
+        {
+          "text": "Pyrazinamide; disrupts membrane energetics",
+          "rationale": "Pyrazinamide causes hepatotoxicity and hyperuricemia, not optic neuritis."
+        },
+        {
+          "text": "Ethambutol; inhibits arabinosyltransferase (EmbB)",
+          "rationale": "Ethambutol inhibits arabinogalactan cell wall synthesis and causes dose-dependent retrobulbar optic neuritis (central scotoma and red-green dyschromatopsia); it is the only bacteriostatic RIPE drug."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Isoniazid",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557617/",
+          "locator": "Ethambutol Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D355",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bedaquiline in MDR-TB (BPaL Regimen)",
+      "stem": "A patient with multidrug-resistant tuberculosis (MDR-TB) is started on the all-oral BPaL regimen (bedaquiline, pretomanid, linezolid). What is bedaquiline's novel mycobacterial target and major cardiac warning?",
+      "options": [
+        {
+          "text": "Inhibits mycobacterial ATP synthase; prolongs QTc",
+          "rationale": "Bedaquiline selectively inhibits mycobacterial F1F0-ATP synthase (atpE) with an ultra-long terminal half-life (~5.5 months) and carries a boxed warning for QTc prolongation."
+        },
+        {
+          "text": "Inhibits mycolic acid synthesis; causes optic neuritis",
+          "rationale": "Delamanid and pretomanid are nitroimidazoles inhibiting mycolic acid/respiration; ethambutol causes optic neuritis."
+        },
+        {
+          "text": "Inhibits RNA polymerase; causes orange tears",
+          "rationale": "Rifampin inhibits RNA polymerase."
+        },
+        {
+          "text": "Blocks cell wall D-Ala-D-Ala; causes red man syndrome",
+          "rationale": "Vancomycin binds D-Ala-D-Ala."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "MDR-TB Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D356",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Dapsone in Leprosy and G6PD Hemolysis",
+      "stem": "A 34-year-old man with multibacillary leprosy receives WHO multidrug therapy (rifampin, dapsone, clofazimine) and develops dark urine, jaundice, Heinz bodies, and chocolate-brown blood. Which drug caused both hemolysis and methemoglobinemia?",
+      "options": [
+        {
+          "text": "Rifampin monthly bactericidal component",
+          "rationale": "Rifampin causes orange urine and flu-like syndrome with intermittent dosing."
+        },
+        {
+          "text": "Dapsone dihydropteroate synthase inhibitor",
+          "rationale": "Dapsone's hydroxylamine metabolite causes dose-dependent methemoglobinemia and oxidative hemolysis in G6PD deficiency; clofazimine causes reddish-brown skin pigmentation."
+        },
+        {
+          "text": "Minocycline second-line antileprotic",
+          "rationale": "Minocycline causes blue-gray pigmentation and vestibular dizziness."
+        },
+        {
+          "text": "Clofazimine phenazine dye antimycobacterial",
+          "rationale": "Clofazimine causes reddish-brown skin discoloration and GI crystal enteropathy, not methemoglobinemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antileprotic Drugs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D357",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "First-Line HIV ART Regimen (INSTI Backbone)",
+      "stem": "A newly diagnosed treatment-naive patient with HIV-1 (no HBV coinfection) initiates standard first-line antiretroviral therapy. Which modern regimen is preferred for rapid viral suppression and high resistance barrier?",
+      "options": [
+        {
+          "text": "Ritonavir monotherapy twice daily",
+          "rationale": "Ritonavir is used only at low doses as a CYP3A4 pharmacokinetic booster, never as monotherapy."
+        },
+        {
+          "text": "Zidovudine plus stavudine plus indinavir",
+          "rationale": "Older thymidine NRTIs (AZT, d4T) and first-generation PIs (indinavir) are obsolete due to severe mitochondrial toxicity, lipodystrophy, and nephrolithiasis."
+        },
+        {
+          "text": "Dolutegravir or bictegravir plus dual NRTI backbone",
+          "rationale": "Second-generation integrase strand transfer inhibitors (dolutegravir, bictegravir) paired with tenofovir (TAF/TDF) + emtricitabine/lamivudine offer fastest suppression, tolerability, and highest genetic barrier."
+        },
+        {
+          "text": "Efavirenz monotherapy once daily",
+          "rationale": "HIV monotherapy rapidly selects resistant mutants and is never used."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — HIV and AIDS Antiretroviral Therapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534860/",
+          "locator": "First-Line Antiretroviral Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D358",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Abacavir Hypersensitivity HLA Screening",
+      "stem": "Before prescribing abacavir (an NRTI) to an HIV-positive patient, which mandatory pharmacogenetic blood test must be negative to prevent a potentially fatal systemic hypersensitivity reaction?",
+      "options": [
+        {
+          "text": "HLA-B*1502 allele testing",
+          "rationale": "HLA-B*1502 predicts carbamazepine-induced SJS/TEN."
+        },
+        {
+          "text": "HLA-B*5801 allele testing",
+          "rationale": "HLA-B*5801 predicts allopurinol-induced SCAR."
+        },
+        {
+          "text": "CCR5-delta32 receptor tropism assay",
+          "rationale": "CCR5 tropism testing is required before prescribing maraviroc (CCR5 entry inhibitor)."
+        },
+        {
+          "text": "HLA-B*5701 allele testing",
+          "rationale": "HLA-B*5701 positivity strongly predicts fatal abacavir hypersensitivity (fever, rash, GI/respiratory symptoms); abacavir must NEVER be rechallenged if hypersensitivity occurs."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — HIV and AIDS Antiretroviral Therapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534860/",
+          "locator": "Abacavir Safety",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D359",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tenofovir TDF vs TAF Toxicity Profile",
+      "stem": "Why has tenofovir alafenamide (TAF) largely replaced tenofovir disoproxil fumarate (TDF) in many modern HIV regimens?",
+      "options": [
+        {
+          "text": "Lower plasma levels reduce proximal tubulopathy and bone loss",
+          "rationale": "TAF delivers higher intracellular tenofovir diphosphate to lymphoid cells at ~90% lower plasma concentrations, markedly reducing Fanconi syndrome renal toxicity and osteopenia."
+        },
+        {
+          "text": "TDF has zero activity against Hepatitis B virus",
+          "rationale": "Both TDF and TAF are potent first-line agents against both HIV and HBV."
+        },
+        {
+          "text": "TAF completely eliminates need for combination ART",
+          "rationale": "TAF is still used as part of combination antiretroviral therapy."
+        },
+        {
+          "text": "TAF is an integrase inhibitor rather than an NRTI",
+          "rationale": "Both TDF and TAF are nucleotide reverse transcriptase inhibitor (NtRTI) prodrugs of tenofovir."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — HIV and AIDS Antiretroviral Therapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534860/",
+          "locator": "Tenofovir Prodrugs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D360",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Integrase Inhibitor Cation Chelation Interaction",
+      "stem": "A patient stabilized on bictegravir/emtricitabine/TAF starts taking over-the-counter calcium carbonate and iron supplements at the same time as his HIV pill, leading to viral rebound. What caused this failure?",
+      "options": [
+        {
+          "text": "Antacids destroy the enteric coating of TAF",
+          "rationale": "Chelation of the integrase inhibitor by polyvalent cations drives the virologic failure."
+        },
+        {
+          "text": "Divalent/trivalent cations chelate INSTI active site",
+          "rationale": "Integrase inhibitors bind Mg2+ at the HIV integrase active site; polyvalent cations (Ca2+, Mg2+, Al3+, Fe2+) chelate INSTIs in the gut, sharply reducing absorption."
+        },
+        {
+          "text": "Calcium induces hepatic CYP3A4 degradation of bictegravir",
+          "rationale": "This is a physical gut chelation interaction, not CYP3A4 induction."
+        },
+        {
+          "text": "Iron irreversibly oxidizes emtricitabine in plasma",
+          "rationale": "Emtricitabine is not oxidized by oral iron."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — HIV and AIDS Antiretroviral Therapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534860/",
+          "locator": "INSTI Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D361",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Efavirenz Classic CNS Adverse Effects",
+      "stem": "A patient starting an efavirenz-based HIV regimen reports vivid bizarre nightmares, dizziness, and dysphoria during the first 2 weeks. How is efavirenz classified?",
+      "options": [
+        {
+          "text": "Nucleoside reverse transcriptase inhibitor (NRTI)",
+          "rationale": "NRTIs require intracellular triphosphorylation and cause chain termination."
+        },
+        {
+          "text": "HIV protease inhibitor (PI)",
+          "rationale": "Protease inhibitors cause dyslipidemia, hyperglycemia, and lipodystrophy."
+        },
+        {
+          "text": "Non-nucleoside reverse transcriptase inhibitor (NNRTI)",
+          "rationale": "Efavirenz binds allosterically to HIV-1 reverse transcriptase (does not require phosphorylation), has no HIV-2 activity, and classically causes early CNS/psychiatric dreams."
+        },
+        {
+          "text": "CCR5 coreceptor entry antagonist",
+          "rationale": "Maraviroc blocks host CCR5 coreceptors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — HIV and AIDS Antiretroviral Therapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534860/",
+          "locator": "NNRTIs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D362",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ritonavir and Cobicistat Pharmacoenhancement",
+      "stem": "Why is low-dose ritonavir or cobicistat co-administered with darunavir (HIV) or nirmatrelvir (Paxlovid for COVID-19)?",
+      "options": [
+        {
+          "text": "Blocks HIV gp41 fusion synergistically",
+          "rationale": "Enfuvirtide blocks HIV gp41 fusion."
+        },
+        {
+          "text": "Induces CYP2C19 to bioactivate darunavir",
+          "rationale": "Darunavir and nirmatrelvir are active drugs, not prodrugs needing CYP2C19."
+        },
+        {
+          "text": "Prevents renal tubular crystallization of protease inhibitors",
+          "rationale": "They act via hepatic/gut CYP3A4 inhibition, not renal crystallization prevention."
+        },
+        {
+          "text": "Potent CYP3A4 inhibition boosts active drug levels",
+          "rationale": "Ritonavir and cobicistat strongly inhibit intestinal and hepatic CYP3A4, dramatically prolonging the half-life and peak levels of co-administered protease inhibitors."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Pharmacokinetic Boosting",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D363",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Maraviroc and Enfuvirtide Entry Inhibitors",
+      "stem": "An HIV patient with multidrug-resistant virus starts maraviroc after a tropism assay confirms R5-tropic HIV-1. Which host cell receptor does maraviroc block?",
+      "options": [
+        {
+          "text": "Host CD4 T-cell CCR5 chemokine coreceptor",
+          "rationale": "Maraviroc binds host CCR5, blocking gp120 attachment; it is completely ineffective against CXCR4-tropic or dual-tropic HIV strains."
+        },
+        {
+          "text": "Host CD4 receptor domain 2",
+          "rationale": "Ibalizumab is a post-attachment monoclonal antibody binding host CD4."
+        },
+        {
+          "text": "Viral gp41 transmembrane fusion peptide",
+          "rationale": "Enfuvirtide (T-20) binds viral gp41 to block membrane fusion."
+        },
+        {
+          "text": "Viral gp120 CD4-binding pocket directly",
+          "rationale": "Fostemsavir (temsavir) binds viral gp120 directly."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — HIV and AIDS Antiretroviral Therapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534860/",
+          "locator": "HIV Entry Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D364",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Lenacapavir First-in-Class Capsid Inhibitor",
+      "stem": "Which twice-yearly subcutaneous HIV-1 drug inhibits viral capsid assembly and nuclear import, approved for heavily treatment-experienced MDR HIV and PrEP?",
+      "options": [
+        {
+          "text": "Cabotegravir long-acting integrase inhibitor",
+          "rationale": "Cabotegravir is a long-acting injectable INSTI given every 1–2 months."
+        },
+        {
+          "text": "Lenacapavir HIV-1 capsid inhibitor",
+          "rationale": "Lenacapavir targets multiple stages of the HIV-1 capsid protein lifecycle with an ultra-long subcutaneous half-life allowing every-6-month dosing."
+        },
+        {
+          "text": "Zidovudine thymidine analog NRTI",
+          "rationale": "Zidovudine is an oral twice-daily NRTI causing macrocytic anemia and myopathy."
+        },
+        {
+          "text": "Rilpivirine long-acting NNRTI",
+          "rationale": "Rilpivirine is an NNRTI paired with cabotegravir for monthly/bimonthly IM maintenance."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — HIV and AIDS Antiretroviral Therapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534860/",
+          "locator": "Newer Antiretrovirals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D365",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Acyclovir Selective Viral Activation",
+      "stem": "Why does acyclovir selectively inhibit Herpes Simplex Virus and Varicella-Zoster Virus DNA replication with minimal toxicity to uninfected human cells?",
+      "options": [
+        {
+          "text": "Cannot cross uninfected human cell membranes",
+          "rationale": "Acyclovir enters host cells freely but remains unphosphorylated and inactive without viral TK."
+        },
+        {
+          "text": "Inhibits viral neuraminidase exclusively",
+          "rationale": "Oseltamivir inhibits influenza neuraminidase."
+        },
+        {
+          "text": "Requires viral thymidine kinase for first phosphorylation",
+          "rationale": "Acyclovir is monophosphorylated only by viral thymidine kinase (HSV/VZV), then triphosphorylated by host kinases to inhibit viral DNA polymerase and terminate chains."
+        },
+        {
+          "text": "Binds selectively to viral RNA polymerase",
+          "rationale": "HSV and VZV are double-stranded DNA viruses."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Anti-Herpesvirus Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D366",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Acyclovir Crystalline Nephropathy",
+      "stem": "A patient receiving high-dose IV acyclovir for HSV encephalitis develops rising serum creatinine and birefringent needle-shaped crystals in the urine sediment. How is this prevented?",
+      "options": [
+        {
+          "text": "Oral pyridoxine 100 mg daily",
+          "rationale": "Pyridoxine has no role in preventing acyclovir nephropathy."
+        },
+        {
+          "text": "Co-administration of probenecid to block secretion",
+          "rationale": "Probenecid raises serum acyclovir levels and is used with cidofovir, not to prevent acyclovir crystalluria."
+        },
+        {
+          "text": "Acidification of urine with ammonium chloride",
+          "rationale": "Hydration and slow infusion prevent acyclovir crystallization."
+        },
+        {
+          "text": "Slow IV infusion over 1 hour with vigorous hydration",
+          "rationale": "Rapid IV bolus of poorly soluble acyclovir precipitates crystals in renal tubules; slow infusion plus adequate IV hydration prevents obstructive nephropathy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Acyclovir Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D367",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Foscarnet in Acyclovir-Resistant HSV/CMV",
+      "stem": "An immunocompromised patient with AIDS develops mucocutaneous HSV resistant to acyclovir (thymidine kinase-deficient mutant). Why does IV foscarnet remain effective, and what electrolyte abnormalities does it cause?",
+      "options": [
+        {
+          "text": "Pyrophosphate analog needing no kinase; hypocalcemia/hypomagnesemia",
+          "rationale": "Foscarnet directly inhibits viral DNA polymerase without viral kinase phosphorylation; it chelates divalent cations causing hypocalcemia, hypomagnesemia, seizures, and nephrotoxicity."
+        },
+        {
+          "text": "Requires UL97 viral kinase; causes myelosuppression",
+          "rationale": "Ganciclovir requires CMV UL97 kinase and causes severe neutropenia/myelosuppression."
+        },
+        {
+          "text": "Inhibits viral terminase complex; causes no toxicity",
+          "rationale": "Letermovir inhibits the CMV DNA terminase complex for transplant prophylaxis."
+        },
+        {
+          "text": "Inhibits viral integrase; causes hyperkalemia",
+          "rationale": "Foscarnet inhibits DNA polymerase, not integrase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Foscarnet Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D368",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ganciclovir vs Valganciclovir in CMV",
+      "stem": "A renal transplant recipient develops CMV retinitis and starts oral valganciclovir. What is the major dose-limiting toxicity of ganciclovir/valganciclovir?",
+      "options": [
+        {
+          "text": "Severe hemorrhagic cystitis via acrolein",
+          "rationale": "Hemorrhagic cystitis is caused by cyclophosphamide and ifosfamide."
+        },
+        {
+          "text": "Severe myelosuppression",
+          "rationale": "Ganciclovir is activated by CMV UL97 kinase and causes profound dose-limiting bone marrow suppression (often requiring G-CSF/filgrastim)."
+        },
+        {
+          "text": "Acute lactic acidosis from mitochondrial depletion",
+          "rationale": "Severe lactic acidosis is classic for older NRTIs (stavudine, didanosine)."
+        },
+        {
+          "text": "Irreversible pulmonary interstitial fibrosis",
+          "rationale": "Pulmonary fibrosis is classic for bleomycin and amiodarone."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Filgrastim",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559282/",
+          "locator": "CMV Antivirals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D369",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Oseltamivir vs Baloxavir in Influenza",
+      "stem": "How does single-dose oral baloxavir marboxil differ mechanistically from 5-day oral oseltamivir in treating acute influenza A and B?",
+      "options": [
+        {
+          "text": "Both act exclusively by stimulating host interferon-alpha",
+          "rationale": "Both are direct-acting antivirals targeting distinct viral enzymes."
+        },
+        {
+          "text": "Baloxavir blocks M2 ion channel; oseltamivir blocks hemagglutinin",
+          "rationale": "Amantadine/rimantadine block influenza A M2 channels (now obsolete due to resistance)."
+        },
+        {
+          "text": "Baloxavir inhibits cap-dependent endonuclease; oseltamivir inhibits neuraminidase",
+          "rationale": "Baloxavir halts viral mRNA transcription inside the cell via PA endonuclease inhibition, whereas oseltamivir/zanamivir block neuraminidase-mediated virion release."
+        },
+        {
+          "text": "Baloxavir inhibits viral protease; oseltamivir inhibits integrase",
+          "rationale": "Neither influenza drug targets HIV protease or integrase."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Anti-Influenza Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D370",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Hepatitis C Direct-Acting Antivirals (DAAs)",
+      "stem": "A patient with chronic Hepatitis C genotype 1 receives a 12-week pangenotypic course of sofosbuvir plus velpatasvir, achieving sustained virologic response (cure). What are their respective HCV targets?",
+      "options": [
+        {
+          "text": "Sofosbuvir inhibits NS3/4A protease; velpatasvir inhibits NS5B",
+          "rationale": "This swaps the targets; '-previr' agents (glecaprevir, grazoprevir) inhibit NS3/4A."
+        },
+        {
+          "text": "Both inhibit host reverse transcriptase",
+          "rationale": "HCV is an RNA virus that does not use reverse transcriptase."
+        },
+        {
+          "text": "Sofosbuvir activates host Toll-like receptors; velpatasvir binds CD81",
+          "rationale": "Both are direct-acting inhibitors of HCV non-structural proteins."
+        },
+        {
+          "text": "Sofosbuvir inhibits NS5B polymerase; velpatasvir inhibits NS5A",
+          "rationale": "Suffix rule: '-buvir' = NS5B RNA polymerase inhibitor, '-asvir' = NS5A replication complex inhibitor, '-previr' = NS3/4A protease inhibitor."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Hepatitis C Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D371",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Sofosbuvir-Amiodarone Bradycardia Warning",
+      "stem": "A 68-year-old man on chronic amiodarone for ventricular tachycardia starts sofosbuvir/ledipasvir for Hepatitis C and develops symptomatic severe sinus bradycardia requiring pacing. What is this known interaction?",
+      "options": [
+        {
+          "text": "Sofosbuvir plus amiodarone causes life-threatening bradycardia",
+          "rationale": "Co-administration of amiodarone with sofosbuvir-containing DAA regimens is contraindicated/warned due to severe symptomatic bradycardia and cardiac arrest."
+        },
+        {
+          "text": "Amiodarone destroys sofosbuvir in the stomach",
+          "rationale": "The interaction causes severe bradycardia, not loss of HCV cure."
+        },
+        {
+          "text": "Sofosbuvir precipitates amiodarone thyroid storm",
+          "rationale": "Symptomatic bradycardia, not thyroid storm, is the FDA boxed interaction."
+        },
+        {
+          "text": "Sofosbuvir blocks renal excretion of amiodarone",
+          "rationale": "Amiodarone is not renally excreted; the mechanism involves P-gp/cardiac calcium/nodal synergy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Sofosbuvir Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D372",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Hepatitis B First-Line Nucleos(t)ide Analogs",
+      "stem": "Which two oral antiviral agents are preferred first-line monotherapy for chronic Hepatitis B infection due to their exceptionally high genetic barrier to resistance?",
+      "options": [
+        {
+          "text": "Ribavirin and boceprevir",
+          "rationale": "These were older Hepatitis C agents, not first-line HBV therapy."
+        },
+        {
+          "text": "Entecavir and tenofovir (TDF or TAF)",
+          "rationale": "Entecavir and tenofovir potently suppress HBV DNA polymerase with minimal resistance, whereas lamivudine develops high resistance rates (>70% at 5 years)."
+        },
+        {
+          "text": "Lamivudine and telbivudine",
+          "rationale": "Both have low genetic barriers to resistance and are no longer first-line."
+        },
+        {
+          "text": "Acyclovir and valacyclovir",
+          "rationale": "Acyclovir has no clinical efficacy against HBV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Hepatitis B Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D373",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ribavirin Teratogenicity and Hemolytic Anemia",
+      "stem": "A patient receives ribavirin for severe RSV or Lassa fever and develops a 3 g/dL drop in hemoglobin with elevated reticulocytes. What are ribavirin's two classic toxicities?",
+      "options": [
+        {
+          "text": "Irreversible ototoxicity and renal tubular acidosis",
+          "rationale": "These are not ribavirin's hallmark toxicities."
+        },
+        {
+          "text": "Agranulocytosis and dilated cardiomyopathy",
+          "rationale": "These are characteristic of clozapine/doxorubicin, not ribavirin."
+        },
+        {
+          "text": "Dose-dependent hemolytic anemia and extreme teratogenicity",
+          "rationale": "Ribavirin triphosphate accumulates in RBCs causing extravascular hemolysis, and it is profoundly teratogenic (requiring contraception for 6 months post-therapy in BOTH men and women)."
+        },
+        {
+          "text": "Severe hyperkalemia and tendon rupture",
+          "rationale": "Ribavirin does not cause hyperkalemia or tendinopathy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Ribavirin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D374",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Nirmatrelvir-Ritonavir COVID-19 Mechanism",
+      "stem": "How does nirmatrelvir (the active antiviral in Paxlovid) inhibit SARS-CoV-2 replication?",
+      "options": [
+        {
+          "text": "Blocks host ACE2 spike protein binding",
+          "rationale": "Monoclonal antibodies against spike protein block ACE2 binding."
+        },
+        {
+          "text": "Inhibits host JAK1/JAK2 inflammatory signaling",
+          "rationale": "Baricitinib inhibits JAK1/2 to dampen COVID-19 cytokine storm."
+        },
+        {
+          "text": "Inhibits viral RNA-dependent RNA polymerase directly",
+          "rationale": "Remdesivir and molnupiravir target SARS-CoV-2 RdRp."
+        },
+        {
+          "text": "Inhibits SARS-CoV-2 main protease",
+          "rationale": "Nirmatrelvir covalently blocks SARS-CoV-2 3CL protease preventing polyprotein cleavage, while ritonavir inhibits CYP3A4 to boost nirmatrelvir levels."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "COVID-19 Antivirals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D375",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Amphotericin B Mechanism and Electrolyte Toxicity",
+      "stem": "A patient with mucormycosis receives conventional amphotericin B deoxycholate and develops fever/rigors ('shake and bake'), rising creatinine, distal RTA, and severe electrolyte wasting. Which two electrolytes are classically wasted?",
+      "options": [
+        {
+          "text": "Potassium (hypokalemia) and magnesium (hypomagnesemia)",
+          "rationale": "Amphotericin B binds ergosterol to form membrane pores; cross-binding to renal tubular cholesterol causes vasoconstriction, distal RTA, and severe K+/Mg2+ wasting (reduced by liposomal L-AMB and saline loading)."
+        },
+        {
+          "text": "Chloride (hypochloremia) and bicarbonate (alkalosis)",
+          "rationale": "Distal renal tubular acidosis causes hyperchloremic metabolic ACIDOSIS."
+        },
+        {
+          "text": "Sodium (hypernatremia) and calcium (hypercalcemia)",
+          "rationale": "Amphotericin B causes K+ and Mg2+ wasting, not hypercalcemia."
+        },
+        {
+          "text": "Phosphate (hyperphosphatemia) and potassium (hyperkalemia)",
+          "rationale": "Amphotericin B causes profound HYPOkalemia rather than hyperkalemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amphotericin B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482327/",
+          "locator": "Mechanism and Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D376",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Amphotericin B Plus Flucytosine Synergy",
+      "stem": "A patient with AIDS and cryptococcal meningitis receives induction therapy with liposomal amphotericin B plus flucytosine (5-FC). Why is flucytosine NEVER used as monotherapy, and how does it work?",
+      "options": [
+        {
+          "text": "Poor CSF penetration alone; inhibits ergosterol synthesis",
+          "rationale": "Flucytosine has EXCELLENT CSF penetration and is an antimetabolite, not an ergosterol inhibitor."
+        },
+        {
+          "text": "Rapid resistance alone; fungal cytosine deaminase converts to 5-FU",
+          "rationale": "Flucytosine enters fungal cells via cytosine permease and is converted by fungal-specific cytosine deaminase to 5-fluorouracil (inhibiting DNA/RNA synthesis); amphotericin pores enhance 5-FC entry."
+        },
+        {
+          "text": "Inactivated by human plasma; blocks beta-1,3-glucan",
+          "rationale": "Echinocandins block beta-1,3-glucan synthesis."
+        },
+        {
+          "text": "Requires amphotericin to activate hepatic CYP3A4",
+          "rationale": "Flucytosine is renally excreted unchanged without hepatic CYP activation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Flucytosine",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557607/",
+          "locator": "Indications and Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D377",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Azole Antifungal Mechanism of Action",
+      "stem": "How do fluconazole, itraconazole, voriconazole, and posaconazole disrupt fungal cell membranes?",
+      "options": [
+        {
+          "text": "Inhibit squalene epoxidase causing squalene buildup",
+          "rationale": "Allylamines (terbinafine, naftifine) inhibit squalene epoxidase."
+        },
+        {
+          "text": "Inhibit beta-1,3-D-glucan synthase in cell wall",
+          "rationale": "Echinocandins (caspofungin, micafungin, anidulafungin) inhibit beta-1,3-D-glucan synthase."
+        },
+        {
+          "text": "Inhibit 14-alpha-demethylase (CYP51) blocking ergosterol",
+          "rationale": "Azoles block lanosterol conversion to ergosterol, causing toxic 14-alpha-methyl sterol accumulation and membrane dysfunction; cross-inhibition of human CYP450 drives major drug interactions."
+        },
+        {
+          "text": "Bind ergosterol directly creating transmembrane pores",
+          "rationale": "Polyenes (amphotericin B, nystatin) bind ergosterol directly to form pores."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Azoles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D378",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Voriconazole in Invasive Aspergillosis",
+      "stem": "A neutropenic AML patient develops invasive pulmonary aspergillosis (halo sign on CT) and is started on voriconazole. Which unique transient adverse effect is classic for voriconazole?",
+      "options": [
+        {
+          "text": "Severe bone marrow aplasia within 48 hours",
+          "rationale": "Bone marrow suppression is classic for flucytosine, not voriconazole."
+        },
+        {
+          "text": "Severe irreversible peripheral neuropathy",
+          "rationale": "Peripheral neuropathy is not the classic acute visual hallmark of voriconazole."
+        },
+        {
+          "text": "Profound gynecomastia via cortisol/testosterone block",
+          "rationale": "Endocrine steroidogenesis blockade (gynecomastia, adrenal insufficiency) is classic for ketoconazole."
+        },
+        {
+          "text": "Reversible visual disturbances (photopsia/color changes) and photosensitivity",
+          "rationale": "Voriconazole is first-line for invasive aspergillosis and classically causes transient visual blurring/photopsia (~30%), phototoxic skin reactions, and periostitis with prolonged use."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Voriconazole",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D379",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Fluconazole Intrinsic Resistance Species",
+      "stem": "An ICU patient with candidemia is treated empirically with fluconazole, but blood cultures return positive for Candida krusei (and in another patient, Aspergillus fumigatus). Why does fluconazole fail against BOTH?",
+      "options": [
+        {
+          "text": "C. krusei is intrinsically resistant; fluconazole lacks mold coverage",
+          "rationale": "Fluconazole has NO activity against filamentous molds (Aspergillus, Mucorales) and Candida krusei is intrinsically resistant (C. glabrata has dose-dependent resistance)."
+        },
+        {
+          "text": "Fluconazole cannot achieve therapeutic plasma levels",
+          "rationale": "Fluconazole has >90% oral bioavailability and excellent plasma/CSF/urine penetration."
+        },
+        {
+          "text": "Both organisms lack ergosterol in their membranes",
+          "rationale": "Both fungi have ergosterol, but altered/resistant CYP51 enzymes confer resistance to fluconazole."
+        },
+        {
+          "text": "Fluconazole is only active topically on skin",
+          "rationale": "Fluconazole is a systemic oral/IV triazole."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Azole Spectrum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D380",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Echinocandin Mechanism and Cryptococcus Gap",
+      "stem": "A patient with candidemia (Candida glabrata) receives IV micafungin. Which fungal cell wall enzyme does micafungin inhibit, and which major yeast is intrinsically RESISTANT to all echinocandins?",
+      "options": [
+        {
+          "text": "Squalene epoxidase; Aspergillus resistant",
+          "rationale": "Echinocandins are fungistatic against Aspergillus and do not inhibit squalene epoxidase."
+        },
+        {
+          "text": "Beta-1,3-D-glucan synthase; Cryptococcus neoformans resistant",
+          "rationale": "Echinocandins (caspofungin, micafungin, anidulafungin) are fungicidal against Candida (including azole-resistant C. krusei/glabrata) but have ZERO activity against Cryptococcus, Mucorales, or Fusarium."
+        },
+        {
+          "text": "Ergosterol demethylase; Histoplasma resistant",
+          "rationale": "Azoles inhibit 14-alpha-demethylase."
+        },
+        {
+          "text": "Chitin synthase; Candida albicans resistant",
+          "rationale": "Echinocandins inhibit beta-1,3-glucan synthase and are highly active against C. albicans."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Echinocandins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D381",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Posaconazole and Isavuconazole Against Mucormycosis",
+      "stem": "A diabetic patient recovering from rhinocerebral mucormycosis after surgical debridement and liposomal amphotericin B needs oral step-down therapy. Which triazoles retain activity against Mucorales?",
+      "options": [
+        {
+          "text": "Terbinafine or griseofulvin",
+          "rationale": "These are dermatophyte agents with no systemic Mucorales coverage."
+        },
+        {
+          "text": "Voriconazole or fluconazole",
+          "rationale": "Neither voriconazole nor fluconazole covers Mucorales; prior voriconazole exposure actually predisposes to breakthrough mucormycosis."
+        },
+        {
+          "text": "Posaconazole or isavuconazole",
+          "rationale": "Unlike fluconazole, itraconazole, and voriconazole (which have ZERO Mucorales activity), posaconazole and isavuconazole cover Mucorales (and isavuconazole uniquely SHORTENS QTc)."
+        },
+        {
+          "text": "Caspofungin or anidulafungin",
+          "rationale": "Echinocandins have no activity against Mucorales and are IV-only."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Mucormycosis Step-Down Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D382",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Terbinafine in Onychomycosis",
+      "stem": "A 48-year-old man with dermatophyte toenail onychomycosis (Trichophyton rubrum) is prescribed oral terbinafine for 12 weeks. What is its mechanism of action?",
+      "options": [
+        {
+          "text": "Disrupts fungal mitotic spindle microtubules",
+          "rationale": "Griseofulvin binds fungal tubulin to disrupt mitosis."
+        },
+        {
+          "text": "Inhibits fungal 14-alpha-demethylase",
+          "rationale": "Azoles inhibit 14-alpha-demethylase."
+        },
+        {
+          "text": "Forms pores directly in nail bed chitin",
+          "rationale": "Polyenes bind ergosterol, not chitin."
+        },
+        {
+          "text": "Inhibits fungal squalene epoxidase accumulating toxic squalene",
+          "rationale": "Terbinafine concentrates in keratin/nails and blocks ergosterol synthesis upstream at squalene epoxidase, causing fungicidal squalene accumulation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Allylamines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D383",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Griseofulvin Pharmacokinetics and Interaction",
+      "stem": "A child with tinea capitis is prescribed oral griseofulvin. How should griseofulvin be taken to maximize absorption, and how does it affect hepatic CYP450 enzymes?",
+      "options": [
+        {
+          "text": "Take with fatty meal; potent CYP450 enzyme inducer",
+          "rationale": "Lipophilic griseofulvin absorption doubles with a fatty meal, and it induces CYP450 (lowering warfarin/OCP efficacy) and can precipitate acute intermittent porphyria."
+        },
+        {
+          "text": "Take with antacids; zero hepatic metabolism",
+          "rationale": "Griseofulvin is hepatically metabolized and induces CYP enzymes."
+        },
+        {
+          "text": "Apply only topically; never absorbed orally",
+          "rationale": "Griseofulvin is strictly an ORAL drug that deposits in newly formed keratin."
+        },
+        {
+          "text": "Take on empty stomach; potent CYP3A4 inhibitor",
+          "rationale": "Taking griseofulvin fasting reduces absorption, and it is a CYP inducer, not inhibitor."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antifungal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538168/",
+          "locator": "Griseofulvin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D384",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Severe Falciparum Malaria Drug of Choice",
+      "stem": "A 30-year-old traveler returns with cerebral Plasmodium falciparum malaria (parasitemia 12%, coma). What is the immediate first-line parenteral drug of choice (WHO guideline)?",
+      "options": [
+        {
+          "text": "Intravenous metronidazole infusion",
+          "rationale": "Metronidazole has no antimalarial activity."
+        },
+        {
+          "text": "Intravenous artesunate",
+          "rationale": "IV artesunate rapidly clears all erythrocytic stages (including ring forms) via heme-iron activated free radicals, proven superior to IV quinine in mortality (AQUAMAT/SEAQUAMAT trials)."
+        },
+        {
+          "text": "Oral chloroquine phosphate loading dose",
+          "rationale": "P. falciparum is widely chloroquine-resistant, and oral therapy is unsuitable for cerebral malaria."
+        },
+        {
+          "text": "Oral primaquine daily for 14 days",
+          "rationale": "Primaquine targets hepatic hypnozoites (P. vivax/ovale) and gametocytes, not severe asexual P. falciparum parasitemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Severe Malaria Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D385",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Artemisinin Combination Therapy (ACT) Rationale",
+      "stem": "Why are artemisinin derivatives (artemether, artesunate) always paired with a longer-acting partner drug (e.g., lumefantrine, piperaquine, mefloquine) in uncomplicated P. falciparum malaria?",
+      "options": [
+        {
+          "text": "Artemisinins are inactive against blood schizonts alone",
+          "rationale": "Artemisinins are the most rapidly acting blood schizonticides known."
+        },
+        {
+          "text": "Partner drugs prevent artemisinin-induced cinchonism",
+          "rationale": "Cinchonism is caused by quinine/quinidine, not artemisinins."
+        },
+        {
+          "text": "Artemisinins have ultra-short half-life (~1 h) needing partner clearance",
+          "rationale": "Artemisinins rapidly reduce parasite biomass by 10,000-fold per cycle, while the long-half-life partner clears residual parasites and prevents recrudescence and resistance."
+        },
+        {
+          "text": "Partner drugs activate artemisinin in the liver",
+          "rationale": "Artemisinins are activated by intraparasitic heme iron inside infected RBCs."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Artemisinin Combination Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D386",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Radical Cure of Plasmodium vivax and ovale",
+      "stem": "A patient recovers from acute Plasmodium vivax malaria after chloroquine therapy. Which drug eradicates dormant hepatic hypnozoites to prevent relapse, and what test is mandatory before giving it?",
+      "options": [
+        {
+          "text": "Mefloquine; baseline audiometry testing",
+          "rationale": "Mefloquine causes neuropsychiatric adverse effects and does not eradicate hypnozoites."
+        },
+        {
+          "text": "Doxycycline; serum creatinine testing",
+          "rationale": "Doxycycline is a blood schizonticide and prophylaxis agent, not a hypnozoiticide."
+        },
+        {
+          "text": "Atovaquone-proguanil; HLA-B*5701 testing",
+          "rationale": "Atovaquone-proguanil acts on causal liver schizonts and blood stages, not dormant hypnozoites."
+        },
+        {
+          "text": "Primaquine (or single-dose tafenoquine); G6PD testing",
+          "rationale": "8-Aminoquinolines (primaquine, tafenoquine) eradicate liver hypnozoites but cause severe oxidative hemolysis in G6PD-deficient patients and are contraindicated in pregnancy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Radical Cure of Relapsing Malaria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D387",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Chloroquine Mechanism and Resistance",
+      "stem": "How does chloroquine kill susceptible Plasmodium trophozoites inside red blood cells, and how does resistant P. falciparum escape?",
+      "options": [
+        {
+          "text": "Inhibits heme polymerase; PfCRT mutation pumps drug out",
+          "rationale": "Chloroquine concentrates in the acidic food vacuole and blocks detoxification of toxic heme into hemozoin; resistant strains mutate the PfCRT transporter to efflux chloroquine."
+        },
+        {
+          "text": "Generates endoperoxide radicals; Kelch13 mutation",
+          "rationale": "Artemisinins generate free radicals; K13 propeller mutations cause partial artemisinin resistance."
+        },
+        {
+          "text": "Inhibits parasite DHFR; DHPS mutation blocks binding",
+          "rationale": "Pyrimethamine inhibits parasite DHFR and sulfadoxine inhibits DHPS."
+        },
+        {
+          "text": "Disrupts mitochondrial electron transport; cytochrome b mutation",
+          "rationale": "Atovaquone blocks parasite mitochondrial cytochrome bc1 complex."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Chloroquine Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D388",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Quinine Toxicity Triad",
+      "stem": "A patient treated with IV quinine for severe malaria develops tinnitus, vertigo, blurred vision, and sudden diaphoresis with capillary blood glucose of 38 mg/dL. What causes quinine-induced hypoglycemia?",
+      "options": [
+        {
+          "text": "Inhibition of intestinal SGLT1 glucose uptake",
+          "rationale": "Quinine stimulates endogenous insulin secretion rather than blocking gut glucose uptake."
+        },
+        {
+          "text": "Direct stimulation of pancreatic beta-cell insulin release",
+          "rationale": "Quinine blocks beta-cell K-ATP channels (like sulfonylureas), triggering hyperinsulinemic hypoglycemia alongside cinchonism, QTc prolongation, and blackwater fever."
+        },
+        {
+          "text": "Destruction of hepatic glycogen synthase",
+          "rationale": "Hyperinsulinemia (compounded by parasite glucose consumption) drives quinine hypoglycemia."
+        },
+        {
+          "text": "Blockade of adrenal cortisol receptors",
+          "rationale": "Quinine does not block glucocorticoid receptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Quinine Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D389",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mefloquine Contraindication",
+      "stem": "A 26-year-old traveler with a history of major depression, panic disorder, and epilepsy asks for weekly malaria chemoprophylaxis before visiting sub-Saharan Africa. Which antimalarial is strictly CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Doxycycline daily prophylaxis",
+          "rationale": "Doxycycline causes photosensitivity and esophagitis, not psychiatric psychosis."
+        },
+        {
+          "text": "Chloroquine weekly prophylaxis",
+          "rationale": "Chloroquine fails in resistant areas but does not carry mefloquine's neuropsychiatric contraindication."
+        },
+        {
+          "text": "Mefloquine (neuropsychiatric and seizure risk)",
+          "rationale": "Mefloquine can trigger severe depression, psychosis, hallucinations, seizures, and cardiac conduction defects; atovaquone-proguanil or doxycycline should be used instead."
+        },
+        {
+          "text": "Atovaquone-proguanil daily prophylaxis",
+          "rationale": "Atovaquone-proguanil is well tolerated and safe in psychiatric illness."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Malaria Chemoprophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D390",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Luminal Amebicide After Metronidazole",
+      "stem": "A 40-year-old man completes 10 days of metronidazole for an Entamoeba histolytica liver abscess with clinical cure. Why must he follow this with oral paromomycin or diloxanide furoate?",
+      "options": [
+        {
+          "text": "Neutralizes residual hepatic metronidazole metabolites",
+          "rationale": "Luminal agents are poorly absorbed and do not act in the liver."
+        },
+        {
+          "text": "Prevents metronidazole-induced peripheral neuropathy",
+          "rationale": "Luminal amebicides target colonic cysts, not nerve toxicity."
+        },
+        {
+          "text": "Treats concurrent bacterial abscess superinfection",
+          "rationale": "Paromomycin is given specifically to clear residual Entamoeba cysts in the gut lumen."
+        },
+        {
+          "text": "Eradicates asymptomatic intraluminal colonic cysts",
+          "rationale": "Metronidazole is a tissue amebicide that is well absorbed and fails to eradicate dormant colonic cysts; a luminal agent prevents relapse and transmission."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antiamoebic Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D391",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Visceral Leishmaniasis First-Line Drug",
+      "stem": "A 25-year-old man from Bihar presents with prolonged fever, massive splenomegaly, and pancytopenia diagnosed as visceral leishmaniasis (kala-azar). What is the current single-dose IV drug of choice and the only effective oral drug?",
+      "options": [
+        {
+          "text": "Liposomal amphotericin B IV; miltefosine oral",
+          "rationale": "Single-dose liposomal amphotericin B is the WHO/NVBDCP drug of choice for Indian kala-azar; miltefosine (teratogenic) is the only oral antileishmanial agent."
+        },
+        {
+          "text": "Sodium stibogluconate IV; chloroquine oral",
+          "rationale": "Antimonial resistance is widespread in Bihar, and chloroquine has no activity against Leishmania."
+        },
+        {
+          "text": "Praziquantel IV; albendazole oral",
+          "rationale": "Praziquantel and albendazole are antihelminthics, not antileishmanials."
+        },
+        {
+          "text": "Pentamidine IV; metronidazole oral",
+          "rationale": "Metronidazole is ineffective for visceral leishmaniasis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amphotericin B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482327/",
+          "locator": "Visceral Leishmaniasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D392",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Albendazole Mechanism and Neurocysticercosis",
+      "stem": "A 28-year-old man presents with new-onset focal seizures and a ring-enhancing parenchymal brain lesion with scolex (neurocysticercosis). How does albendazole kill helminths, and what must be co-administered?",
+      "options": [
+        {
+          "text": "Increases tegument Ca2+ influx; give atropine",
+          "rationale": "Praziquantel increases flatworm calcium permeability causing tetanic paralysis."
+        },
+        {
+          "text": "Inhibits parasite beta-tubulin; co-administer corticosteroids",
+          "rationale": "Albendazole blocks parasite microtubule polymerization (depleting glucose uptake); dexamethasone/prednisolone is given alongside to suppress inflammatory perilesional edema and seizures."
+        },
+        {
+          "text": "Blocks neuromuscular nicotinic receptors; give pyridoxine",
+          "rationale": "Pyrantel pamoate causes depolarizing neuromuscular blockade in nematodes."
+        },
+        {
+          "text": "Opens parasite glutamate-Cl- channels; give epinephrine",
+          "rationale": "Ivermectin opens invertebrate glutamate-gated chloride channels."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Benzimidazole Antihelminthics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D393",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Praziquantel Broad Flatworm Activity",
+      "stem": "Which single oral antihelminthic is the drug of choice for ALL Schistosoma species (flukes/trematodes) and most tapeworms (cestodes) by increasing tegument calcium influx?",
+      "options": [
+        {
+          "text": "Niclosamide salicylanilide",
+          "rationale": "Niclosamide acts only on intestinal tapeworms and has no systemic fluke activity."
+        },
+        {
+          "text": "Ivermectin macrocyclic lactone",
+          "rationale": "Ivermectin targets nematodes (Strongyloides, Onchocerca) and ectoparasites (scabies), not flatworms."
+        },
+        {
+          "text": "Praziquantel broad-spectrum trematode/cestode drug",
+          "rationale": "Praziquantel increases Ca2+ permeability in flatworms, causing spastic contraction, tegument vacuolization, and host immune clearance (notable exception: Fasciola hepatica uses triclabendazole)."
+        },
+        {
+          "text": "Diethylcarbamazine piperazine derivative",
+          "rationale": "DEC is used for lymphatic filariasis (Wuchereria bancrofti) and tropical pulmonary eosinophilia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antitrematodal and Anticestodal Drugs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D394",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ivermectin Mechanism and Mazzotti Reaction",
+      "stem": "A patient with Strongyloides stercoralis hyperinfection or Onchocerca volvulus (river blindness) is treated with oral ivermectin. What is ivermectin's target, and why is it safer than DEC in onchocerciasis?",
+      "options": [
+        {
+          "text": "Inhibits parasite beta-tubulin; kills adult worms rapidly",
+          "rationale": "Ivermectin kills microfilariae rather than adult Onchocerca worms and acts on Cl- channels, not tubulin."
+        },
+        {
+          "text": "Blocks nicotinic receptors; crosses BBB freely",
+          "rationale": "P-glycoprotein excludes ivermectin from the human CNS."
+        },
+        {
+          "text": "Inhibits parasite folic acid synthesis; causes hemolysis",
+          "rationale": "Ivermectin has no antifolate or hemolytic mechanism."
+        },
+        {
+          "text": "Activates glutamate-gated Cl- channels; milder microfilarial reaction",
+          "rationale": "Ivermectin hyperpolarizes parasite nerve/muscle via glutamate-gated Cl- channels causing tonic paralysis (human BBB P-gp blocks CNS entry); DEC causes severe ocular Mazzotti reactions in onchocerciasis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Ivermectin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D395",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Diethylcarbamazine in Lymphatic Filariasis",
+      "stem": "A 32-year-old man with nocturnal microfilaremia (Wuchereria bancrofti) and tropical pulmonary eosinophilia responds dramatically to diethylcarbamazine (DEC). Why is DEC contraindicated in patients co-infected with high-burden Loa loa?",
+      "options": [
+        {
+          "text": "Risk of fatal encephalopathy from massive microfilarial lysis",
+          "rationale": "Rapid DEC-induced microfilarial death in high-density loiasis (>8,000 mf/mL) triggers severe CNS inflammation and fatal encephalopathy."
+        },
+        {
+          "text": "Induces severe methemoglobinemia and hemolysis",
+          "rationale": "Methemoglobinemia is caused by dapsone and primaquine, not DEC."
+        },
+        {
+          "text": "Inhibits cardiac Na+/K+-ATPase causing arrest",
+          "rationale": "DEC has no cardiac glycoside activity."
+        },
+        {
+          "text": "Causes immediate acute renal tubular necrosis",
+          "rationale": "CNS encephalopathy from Loa loa microfilarial lysis is the classic lethal contraindication."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antifilarial Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D396",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Toxoplasmosis in HIV Drug of Choice",
+      "stem": "An HIV patient (CD4 45/uL) presents with multiple ring-enhancing brain abscesses diagnosed as cerebral toxoplasmosis. What is the first-line treatment regimen?",
+      "options": [
+        {
+          "text": "Liposomal amphotericin B plus flucytosine",
+          "rationale": "This regimen treats cryptococcal meningitis."
+        },
+        {
+          "text": "Pyrimethamine plus sulfadiazine plus leucovorin",
+          "rationale": "Pyrimethamine (DHFR inhibitor) and sulfadiazine (DHPS inhibitor) synergistically block Toxoplasma folate synthesis; leucovorin (folinic acid) rescues host bone marrow without rescuing the parasite."
+        },
+        {
+          "text": "Albendazole plus praziquantel plus steroids",
+          "rationale": "This regimen treats neurocysticercosis, not cerebral toxoplasmosis."
+        },
+        {
+          "text": "Metronidazole plus paromomycin",
+          "rationale": "This regimen treats invasive amebiasis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antiprotozoal Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D397",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Nitazoxanide in Cryptosporidiosis",
+      "stem": "A 5-year-old immunocompetent child develops protracted watery diarrhea from Cryptosporidium parvum after visiting a swimming pool. Which broad-spectrum oral antiprotozoal inhibits parasite pyruvate:ferredoxin oxidoreductase (PFOR)?",
+      "options": [
+        {
+          "text": "Chloroquine 4-aminoquinoline",
+          "rationale": "Chloroquine has no activity against Cryptosporidium."
+        },
+        {
+          "text": "Praziquantel antihelminthic",
+          "rationale": "Praziquantel treats flukes and tapeworms, not protozoa."
+        },
+        {
+          "text": "Nitazoxanide thiazolide antiprotozoal",
+          "rationale": "Nitazoxanide inhibits PFOR-dependent anaerobic energy metabolism and is FDA-approved for Cryptosporidium and Giardia diarrhea."
+        },
+        {
+          "text": "Ivermectin macrocyclic lactone",
+          "rationale": "Ivermectin treats nematodes and scabies, not Cryptosporidium."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antiprotozoal Drugs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D398",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Pentamidine Toxicities in Pneumocystis and Trypanosomiasis",
+      "stem": "A patient with sulfa-allergic HIV receives IV pentamidine for severe Pneumocystis jirovecii pneumonia and develops initial severe hypoglycemia followed weeks later by insulin-dependent diabetes mellitus. What explains this biphasic glucose disturbance?",
+      "options": [
+        {
+          "text": "Inhibition of renal SGLT2 followed by SGLT1",
+          "rationale": "Pentamidine does not act on renal SGLT transporters."
+        },
+        {
+          "text": "Autoimmune destruction of insulin antibodies",
+          "rationale": "The toxicity is direct chemical beta-cell necrosis."
+        },
+        {
+          "text": "Stimulation then blockade of hepatic glucagon receptors",
+          "rationale": "Pentamidine directly injures pancreatic beta cells rather than glucagon receptors."
+        },
+        {
+          "text": "Direct pancreatic beta-cell cytolysis releasing then depleting insulin",
+          "rationale": "Pentamidine destroys pancreatic beta cells: acute cytolysis dumps stored insulin (severe hypoglycemia), followed by permanent insulin deficiency (hyperglycemia/diabetes), plus QTc prolongation and pancreatitis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Pentamidine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D399",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Scabies First-Line Topical Therapy",
+      "stem": "A family of four develops intense nocturnal pruritus with burrows in the interdigital web spaces (Sarcoptes scabiei). What is the first-line topical scabicide and its mechanism?",
+      "options": [
+        {
+          "text": "Mupirocin 2% ointment; blocks tRNA synthetase",
+          "rationale": "Mupirocin is an antibacterial agent."
+        },
+        {
+          "text": "Permethrin 5% cream; delays insect Na+ channel repolarization",
+          "rationale": "Permethrin (pyrethroid) keeps arthropod voltage-gated sodium channels open, causing neurotoxic paralysis with minimal mammalian toxicity (safe in infants >2 months and pregnancy)."
+        },
+        {
+          "text": "Lindane 1% lotion; first-line in neonates and pregnancy",
+          "rationale": "Lindane (GABA blocker) causes neurotoxicity/seizures and is contraindicated in infants, pregnancy, and low-weight patients."
+        },
+        {
+          "text": "Ketoconazole 2% cream; blocks ergosterol synthesis",
+          "rationale": "Ketoconazole is an antifungal with no scabicidal activity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Ectoparasiticides",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D400",
+      "unitId": "W5D-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Chagas Disease and African Trypanosomiasis",
+      "stem": "Which oral nitroheterocyclic agent is first-line for acute Trypanosoma cruzi (Chagas disease), and which modern oral drug is WHO first-line for non-severe Trypanosoma brucei gambiense sleeping sickness?",
+      "options": [
+        {
+          "text": "Chloroquine for Chagas; primaquine for sleeping sickness",
+          "rationale": "Antimalarials are ineffective against trypanosomes."
+        },
+        {
+          "text": "Albendazole for Chagas; praziquantel for sleeping sickness",
+          "rationale": "Antihelminthics do not treat Trypanosoma protozoa."
+        },
+        {
+          "text": "Amphotericin B for Chagas; fluconazole for sleeping sickness",
+          "rationale": "Antifungals are not first-line for trypanosomiasis."
+        },
+        {
+          "text": "Benznidazole for Chagas; fexinidazole for T. b. gambiense",
+          "rationale": "Benznidazole (or nifurtimox) treats acute Chagas disease, while oral fexinidazole has replaced toxic parenteral melarsoprol/pentamidine for most T. b. gambiense sleeping sickness."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Trypanosomiasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

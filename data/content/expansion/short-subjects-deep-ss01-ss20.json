@@ -1,0 +1,2271 @@
+{
+  "module": "short-subjects-deep",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "SS01-N",
+      "unitId": "SS01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Retinal Detachment, Diabetic & Hypertensive Retinopathy",
+      "note": "Rhegmatogenous retinal detachment (most common; high myopia, trauma, posterior vitreous detachment) presents with flashes (photopsias), floaters, and a painless curtain over vision; macula-on detachment requires urgent surgery. Diabetic retinopathy: microaneurysms (earliest sign), dot-blot hemorrhages, hard exudates (NPDR) -> neovascularization (PDR) treated with panretinal photocoagulation (PRP) and anti-VEGF (ranibizumab/aflibercept). Hypertensive retinopathy: arteriolar narrowing, AV nicking, flame hemorrhages, cotton-wool spots, and papilledema (grade IV malignant HTN).",
+      "reviewTrap": "Trap: Microaneurysms are the earliest clinically visible lesion of diabetic retinopathy, while neovascularization defines proliferative DR requiring PRP or anti-VEGF.",
+      "anchors": [
+        {
+          "label": "StatPearls · Retinal Detachment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551502/",
+          "locator": "Rhegmatogenous presentation",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "NPDR vs PDR",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS02-N",
+      "unitId": "SS02",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Retinoblastoma & Leukocoria Differential",
+      "note": "Most common primary intraocular malignancy in children (<5y); RB1 tumor suppressor gene on 13q14 (Knudson two-hit hypothesis: germline mutation = bilateral/multifocal + osteosarcoma risk + trilateral pinealoblastoma; sporadic = unilateral). Presents with leukocoria (white pupillary reflex) and strabismus. Histology: Flexner-Wintersteiner rosettes (true lumen) and Homer-Wright pseudorosettes; intraocular calcification on USG/CT (avoid CT radiation if germline; use MRI). Never perform fine-needle biopsy (tumor seeding).",
+      "reviewTrap": "Trap: Germline RB1 carriers have a lifelong secondary malignancy risk — especially osteosarcoma — and radiation therapy dramatically accelerates secondary sarcomas.",
+      "anchors": [
+        {
+          "label": "StatPearls · Retinoblastoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545276/",
+          "locator": "RB1 and histology",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GeneReviews · Retinoblastoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1452/",
+          "locator": "Germline counseling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS03-N",
+      "unitId": "SS03",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Strabismus, Hirschberg Test & Amblyopia",
+      "note": "Amblyopia ('lazy eye') is reduced best-corrected visual acuity from abnormal visual experience during the critical period (<7–8y); causes: strabismic (most common), refractive/anisometropic, and deprivation (congenital cataract — most severe). Hirschberg corneal light reflex: nasal shift = exotropia, temporal shift = esotropia (1 mm ~ 7° or 15 prism diopters). Cover-uncover test detects manifest tropia; alternate cover test reveals latent phoria. Treat refractive error first, then occlusion patching (or atropine penalization) of the stronger eye.",
+      "reviewTrap": "Trap: Deprivation amblyopia from a dense congenital cataract causes irreversible blindness unless operated on within the first 6–8 weeks of life.",
+      "anchors": [
+        {
+          "label": "StatPearls · Strabismus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560782/",
+          "locator": "Cover tests and Hirschberg",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Amblyopia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430890/",
+          "locator": "Patching and critical period",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS04-N",
+      "unitId": "SS04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "ASOM, Acute Mastoiditis & Gradenigo Syndrome",
+      "note": "Acute suppurative otitis media (S. pneumoniae, nontypeable H. influenzae, M. catarrhalis): bulging opaque immobile tympanic membrane -> high-dose amoxicillin first-line. Acute mastoiditis: postauricular erythema/tenderness pushing the pinna downward and forward ('ironed-out' retroauricular crease) -> IV antibiotics + myringotomy/cortical mastoidectomy. Gradenigo syndrome (petrous apicitis): triad of otorrhea, retro-orbital pain (CN V1), and diplopia (CN VI abducens palsy).",
+      "reviewTrap": "Trap: Gradenigo triad (otorrhea + retro-orbital trigeminal pain + CN VI lateral rectus palsy) localizes infection to the petrous apex of the temporal bone.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Otitis Media",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470332/",
+          "locator": "Microbiology and treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Mastoiditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560877/",
+          "locator": "Pinna displacement and Gradenigo",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS05-N",
+      "unitId": "SS05",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Vestibular Schwannoma (Acoustic Neuroma) & CP Angle",
+      "note": "Benign Schwann cell tumor of the vestibular division of CN VIII at the cerebellopontine (CP) angle; bilateral tumors are pathognomonic of Neurofibromatosis Type 2 (NF2, chromosome 22q merlin). Earliest symptom: progressive unilateral sensorineural hearing loss + tinnitus (disproportionately poor speech discrimination). Earliest neurological sign: diminished ipsilateral corneal reflex (CN V compression); later facial weakness (CN VII) and cerebellar ataxia. Investigation of choice: gadolinium-enhanced MRI of internal auditory canal ('ice-cream cone' sign).",
+      "reviewTrap": "Trap: Loss of the ipsilateral corneal reflex (CN V) is the earliest cranial nerve sign beyond CN VIII in a growing cerebellopontine angle vestibular schwannoma.",
+      "anchors": [
+        {
+          "label": "StatPearls · Vestibular Schwannoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562312/",
+          "locator": "CP angle presentation and MRI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS06-N",
+      "unitId": "SS06",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Epistaxis (Little's Area), Sinusitis & Vocal Cord Palsy",
+      "note": "Anterior epistaxis (90%) arises from Kiesselbach plexus (Little's area) on the anteroinferior nasal septum (anterior ethmoidal, sphenopalatine, greater palatine, superior labial arteries); posterior epistaxis arises from Woodruff plexus (sphenopalatine artery). All intrinsic laryngeal muscles are supplied by the recurrent laryngeal nerve (RLN) EXCEPT cricothyroid (external branch of superior laryngeal nerve, EBSLN -> loss of high pitch). Posterior cricoarytenoid is the ONLY abductor of the vocal cords ('safety muscle'); bilateral RLN injury causes paramedian cords and acute stridor.",
+      "reviewTrap": "Trap: Posterior cricoarytenoid is the sole abductor of the vocal cords; bilateral RLN injury leaves both cords paramedian, causing life-threatening inspiratory stridor rather than aphonia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Epistaxis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Kiesselbach vs Woodruff plexus",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Vocal Cord Paralysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560852/",
+          "locator": "RLN vs EBSLN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS07-N",
+      "unitId": "SS07",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Lichen Planus & Vitiligo",
+      "note": "Lichen planus (T-cell mediated interface dermatitis; strong association with Hepatitis C): 6 Ps (pruritic, purple, polygonal, planar, papules, plaques) on flexor wrists/ankles with lacy white Wickham striae on buccal mucosa, Koebner phenomenon, and saw-tooth rete ridges with Civatte (colloid) bodies on biopsy -> topical steroids. Vitiligo: autoimmune melanocyte destruction with sharply demarcated depigmented macules that fluoresce chalky white under Wood's lamp; associated with autoimmune thyroiditis -> topical steroids/calcineurin inhibitors + narrowband UVB (311 nm).",
+      "reviewTrap": "Trap: Always screen patients with extensive or oral lichen planus for Hepatitis C virus infection.",
+      "anchors": [
+        {
+          "label": "StatPearls · Lichen Planus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526126/",
+          "locator": "6 Ps, Wickham striae, HCV",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Vitiligo",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559149/",
+          "locator": "Wood lamp and NB-UVB",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS08-N",
+      "unitId": "SS08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Superficial Fungal Infections, Scabies & Pediculosis",
+      "note": "Tinea capitis (Trichophyton tonsurans, Microsporum) requires ORAL antifungals (griseofulvin or terbinafine; topicals fail to penetrate hair shaft). Pityriasis versicolor (Malassezia furfur): hypo/hyperpigmented scaly macules on upper trunk; KOH shows 'spaghetti and meatballs' (short hyphae + spores) -> topical ketoconazole/selenium sulfide. Scabies (Sarcoptes scabiei): nocturnal pruritus + linear burrows in finger webs/wrists/genitalia (spares face in adults, involves palms/soles in infants) -> 5% permethrin cream neck-to-toe (repeat 7d) + treat all household contacts; Norwegian crusted scabies needs oral ivermectin + permethrin.",
+      "reviewTrap": "Trap: Topical antifungals CANNOT cure tinea capitis; systemic oral griseofulvin or terbinafine is mandatory.",
+      "anchors": [
+        {
+          "label": "StatPearls · Tinea Capitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "Systemic therapy",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Scabies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544360/",
+          "locator": "Permethrin and burrows",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS09-N",
+      "unitId": "SS09",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Acne Vulgaris, Alopecia Areata & Cutaneous Malignancies",
+      "note": "Acne vulgaris: comedonal -> topical retinoid; inflammatory -> benzoyl peroxide + topical clindamycin/doxycycline; severe nodulocystic -> oral isotretinoin (teratogenic; check pregnancy test, lipids, LFTs; avoid with tetracyclines due to pseudotumor cerebri). Alopecia areata: non-scarring autoimmune hair loss with 'exclamation-mark' hairs and nail pitting -> intralesional triamcinolone. Basal cell carcinoma (most common skin cancer, upper lip/face): pearly papule with telangiectasias, rolled borders, palisading basaloid nuclei, rarely metastasizes. Melanoma: ABCDE criteria; Breslow depth is the single most important prognostic factor.",
+      "reviewTrap": "Trap: Combining oral isotretinoin with tetracyclines (doxycycline/minocycline) is strictly contraindicated due to high risk of idiopathic intracranial hypertension (pseudotumor cerebri).",
+      "anchors": [
+        {
+          "label": "StatPearls · Basal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482439/",
+          "locator": "Palisading nuclei",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Cutaneous Melanoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572149/",
+          "locator": "Breslow thickness",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS10-N",
+      "unitId": "SS10",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute Hematogenous Osteomyelitis & Septic Arthritis",
+      "note": "Acute hematogenous osteomyelitis (children: metaphysis of long bones; adults: vertebrae): S. aureus is #1 overall (Salmonella is classic in sickle cell; Pseudomonas in puncture wounds through sneakers). MRI is the most sensitive early test (X-ray normal for 10–14 days); sequestrum (dead necrotic bone) surrounded by involucrum (new reactive bone). Septic arthritis: acute hot swollen joint with severely restricted active AND passive ROM -> urgent arthrocentesis (WBC >50,000/mm3, >90% PMNs) + surgical washout + IV vancomycin + ceftriaxone.",
+      "reviewTrap": "Trap: Plain radiographs remain normal for the first 10–14 days of acute osteomyelitis — MRI is the imaging modality of choice for early diagnosis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Osteomyelitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Metaphysis, MRI, sequestrum",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Septic Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538176/",
+          "locator": "Synovial WBC >50,000",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS11-N",
+      "unitId": "SS11",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Pott Disease (Spinal TB) & Femoral Neck Fracture / AVN",
+      "note": "Pott disease (thoracolumbar junction most common): paradiscal involvement destroying the intervertebral disc early (unlike metastases, which spare the disc), gibbus deformity, cold paravertebral/psoas abscess -> 9–12 months ATT; surgery for neurological deficit/instability. Intracapsular femoral neck fracture disrupts the medial femoral circumflex artery (retinacular vessels) causing high risk of avascular necrosis (AVN) and nonunion -> hemiarthroplasty/THR in elderly vs urgent internal fixation in young; presents with shortened, externally rotated limb.",
+      "reviewTrap": "Trap: Pott disease destroys the intervertebral disc space early, whereas spinal metastases classically spare the disc and destroy the pedicles ('winking owl' sign).",
+      "anchors": [
+        {
+          "label": "StatPearls · Pott Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538331/",
+          "locator": "Paradiscal disc destruction",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Femoral Neck Fracture",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537347/",
+          "locator": "Medial circumflex AVN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS12-N",
+      "unitId": "SS12",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Pediatric Orthopedics: DDH, Legg-Calve-Perthes & SCFE",
+      "note": "DDH (female, breech, oligohydramnios, firstborn): Barlow (dislocates) and Ortolani (reduces with clunk); USG <4–6 mo (ossification center not yet visible on X-ray) -> Pavlik harness. Legg-Calve-Perthes (4–8y boy): idiopathic AVN of femoral head -> painless limp, limited abduction/internal rotation. Slipped Capital Femoral Epiphysis (SCFE, 10–15y obese adolescent): externally rotated hip on flexion (Drehmann sign), Klein line misses epiphysis ('ice cream slipping off cone' on frog-leg lateral X-ray) -> immediate non-weight-bearing + in-situ single screw pinning.",
+      "reviewTrap": "Trap: Hip ultrasonography is the test of choice for DDH in infants under 4–6 months because the cartilaginous femoral head is radiolucent on X-ray.",
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Dysplasia of Hip",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563157/",
+          "locator": "Barlow, Ortolani, Pavlik",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Slipped Capital Femoral Epiphysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538302/",
+          "locator": "Klein line and pinning",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Legg-Calve-Perthes Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513230/",
+          "locator": "Pediatric femoral head AVN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS13-N",
+      "unitId": "SS13",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Psychiatry: Mood Disorders, Bipolar & Lithium",
+      "note": "Major depressive disorder: >=5 SIGECAPS symptoms for >=2 weeks (must include depressed mood or anhedonia) -> SSRIs first-line (fluoxetine in adolescents); ECT is fastest/safest in psychotic depression, catatonia, severe suicidality, or pregnancy. Bipolar I requires >=1 manic episode (>=7 days or hospitalization/psychosis); Bipolar II requires hypomania (>=4 days, no psychosis/hospitalization) + MDE. Lithium (narrow index 0.6–1.2 mEq/L): renally cleared (NSAIDs, thiazides, ACEi raise levels!); causes nephrogenic DI, hypothyroidism, fine tremor, and Ebstein anomaly.",
+      "reviewTrap": "Trap: Never start antidepressant monotherapy in Bipolar depression without a mood stabilizer (lithium/valproate/quetiapine/lamotrigine) — it triggers manic switching.",
+      "anchors": [
+        {
+          "label": "StatPearls · Mood Disorders & Psychiatry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Lithium and mood management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS14-N",
+      "unitId": "SS14",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Psychiatry: Anxiety, OCD, PTSD & Schizophrenia Spectrum",
+      "note": "OCD: ego-dystonic intrusive obsessions + neutralizing compulsions -> high-dose SSRI (fluoxetine/fluvoxamine/sertraline) + exposure and response prevention (ERP) CBT; clomipramine second-line. PTSD: >1 month after trauma (acute stress disorder = 3d–1 mo) -> trauma-focused CBT + SSRI (prazosin for nightmares). Schizophrenia: >=6 months total with >=1 month active psychosis (brief psychotic <1 mo; schizophreniform 1–6 mo); clozapine is gold standard for treatment-resistant schizophrenia (monitor ANC for agranulocytosis; also causes myocarditis and sialorrhea).",
+      "reviewTrap": "Trap: Prazosin (alpha-1 blocker) is specifically used to reduce trauma-related nightmares in PTSD, while SSRIs + CBT treat core PTSD symptoms.",
+      "anchors": [
+        {
+          "label": "StatPearls · Schizophrenia & Psychosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Duration cutoffs and clozapine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS15-N",
+      "unitId": "SS15",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Alcohol Withdrawal, Delirium Tremens & Wernicke-Korsakoff",
+      "note": "Alcohol withdrawal timeline: 6–12h mild tremor/anxiety; 12–24h alcoholic hallucinosis (visual/tactile, intact orientation); 12–48h generalized withdrawal seizures; 48–96h delirium tremens (confusion, severe autonomic instability, mortality up to 15% untreated). First-line therapy: benzodiazepines (diazepam/chlordiazepoxide; use lorazepam/oxazepam in cirrhosis — 'LOT' drugs). Always give IV THIAMINE (vitamin B1) BEFORE glucose to prevent precipitating Wernicke encephalopathy (triad: ophthalmoplegia, ataxia, confusion -> irreversible Korsakoff confabulation/mammillary body necrosis).",
+      "reviewTrap": "Trap: Administering IV dextrose before thiamine in a malnourished alcoholic can acutely precipitate Wernicke encephalopathy.",
+      "anchors": [
+        {
+          "label": "StatPearls · Alcohol Withdrawal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Timeline and benzodiazepines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS16-N",
+      "unitId": "SS16",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Eating Disorders & Personality Disorder Clusters",
+      "note": "Anorexia nervosa (BMI <18.5, fear of weight gain, distorted body image): amenorrhea, lanugo, bradycardia, osteopenia; watch for refeeding syndrome (hypophosphatemia, hypokalemia, hypomagnesemia). Bulimia nervosa (normal/high BMI, binge + purge): parotid hypertrophy, Russell sign (knuckle calluses), enamel erosion, hypokalemic hypochloremic metabolic alkalosis -> CBT + fluoxetine (AVOID bupropion — lowers seizure threshold!). Personality clusters: A (odd: paranoid, schizoid, schizotypal), B (dramatic: antisocial, borderline [DBT therapy, splitting], histrionic, narcissistic), C (anxious: avoidant, dependent, OCPD [ego-syntonic]).",
+      "reviewTrap": "Trap: Bupropion is strictly contraindicated in bulimia and anorexia nervosa because electrolyte abnormalities markedly increase seizure risk.",
+      "anchors": [
+        {
+          "label": "StatPearls · Behavioral & Eating Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Cluster B and eating disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS17-N",
+      "unitId": "SS17",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Anesthesia: IV Induction Agents, Inhalational MAC & Spinal Block",
+      "note": "Propofol: rapid GABA-A induction, antiemetic, causes hypotension/pain on injection and propofol infusion syndrome (metabolic acidosis, rhabdomyolysis). Etomidate: most hemodynamically stable induction agent (inhibits 11-beta-hydroxylase -> transient adrenal suppression). Ketamine: NMDA antagonist, dissociative analgesia, bronchodilation, maintains BP/airway reflexes (emergence hallucinations). Inhalational agents: low blood:gas partition coefficient (desflurane, sevoflurane, N2O) = FAST induction; potency = 1/MAC. Spinal anesthesia (subarachnoid L3-L4/L4-L5): post-dural puncture headache (orthostatic, worse upright -> fluids/caffeine/epidural blood patch) and hypotension (sympathetic block).",
+      "reviewTrap": "Trap: Low blood:gas partition coefficient (e.g., desflurane, N2O) determines rapid onset/recovery, whereas low MAC (high oil:gas solubility, e.g., halothane/isoflurane) determines high potency.",
+      "anchors": [
+        {
+          "label": "StatPearls · General Anesthesia & MAC",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "Induction agents and MAC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS18-N",
+      "unitId": "SS18",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Anesthesia: Neuromuscular Blockers, Malignant Hyperthermia & Capnography",
+      "note": "Succinylcholine (depolarizing NMB): fastest onset (45–60s) for RSI; contraindicated in hyperkalemia, burns (>24h), crush/denervation injury, and malignant hyperthermia susceptibility (RYR1 mutation -> rigidity, rapidly rising ETCO2, hyperthermia -> immediate IV DANTROLENE). Non-depolarizing NMBs (rocuronium, vecuronium, cisatracurium [Hofmann elimination — safe in renal/hepatic failure]): reversed by neostigmine + glycopyrrolate, or SUGAMMADEX (specifically encapsulates rocuronium/vecuronium). Capnography (ETCO2): gold standard confirming endotracheal intubation; 'shark-fin' upsloping waveform = bronchospasm/COPD; sudden drop to zero = esophageal intubation, circuit disconnect, or massive PE/cardiac arrest.",
+      "reviewTrap": "Trap: A sudden rise in end-tidal CO2 (ETCO2) is the earliest sensitive intraoperative sign of malignant hyperthermia, well before core body temperature spikes.",
+      "anchors": [
+        {
+          "label": "StatPearls · Malignant Hyperthermia & NMBs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "Dantrolene, sugammadex, ETCO2",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS19-N",
+      "unitId": "SS19",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Radiology: High-Yield Chest, Neuro & Abdominal Imaging Signs",
+      "note": "Neuro CT (non-contrast first for acute stroke/trauma): epidural hematoma = biconvex/lentiform (middle meningeal artery, stops at sutures); subdural hematoma = crescentic (bridging veins, crosses sutures); SAH = hyperdense 'star' in basal cisterns. Chest: Westermark sign (oligemia) and Hampton hump in PE; Kerley B lines + bat-wing opacities in pulmonary edema; deep sulcus sign = supine pneumothorax. Abdomen: Rigler sign (both sides of bowel wall visible) = pneumoperitoneum; string-of-beads = SBO; coffee-bean = sigmoid volvulus. Contrast MRI uses gadolinium (risk of nephrogenic systemic fibrosis in eGFR <30).",
+      "reviewTrap": "Trap: In a supine ICU trauma patient, air collects anteriorly at the costophrenic sulcus producing the 'deep sulcus sign' of pneumothorax rather than an apical pleural line.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Imaging Signs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "CT head and chest trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS20-N",
+      "unitId": "SS20",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Forensic Medicine: Postmortem Changes, Asphyxia & Indian Legal Updates (BNS)",
+      "note": "Time since death: algor mortis (cooling ~1°C/h), rigor mortis (ATP depletion; starts eyelids/jaw at 1–2h, full body 12h, persists 12h, fades 12h — Nysten rule), livor mortis (hypostasis; starts 30 min–1h, fixed by 6–8h; cherry-red in CO/cyanide, chocolate-brown in methemoglobinemia), greenish discoloration of right iliac fossa (earliest putrefaction, 18–24h). Hanging vs strangulation: hanging has oblique non-continuous ligature mark high above thyroid cartilage with intact hyoid/thyroid often; strangulation has horizontal continuous mark below thyroid with fractured thyroid/cricoid and neck bruising. Indian criminal law (Bharatiya Nyaya Sanhita 2023): Section 103 (murder, formerly IPC 302), Section 106 (causing death by negligence, formerly IPC 304A), Section 63/64 (rape, formerly IPC 375/376).",
+      "reviewTrap": "Trap: Cherry-red postmortem lividity occurs in carbon monoxide and cyanide poisoning (plus cold exposure), whereas chocolate-brown lividity indicates methemoglobinemia (nitrites/dapsone).",
+      "anchors": [
+        {
+          "label": "StatPearls · Postmortem Changes & Forensic Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Rigor, livor, asphyxia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "SS01-Q1",
+      "unitId": "SS01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Rhegmatogenous retinal detachment emergency",
+      "stem": "A 56-year-old high myope notices sudden lightning flashes, dozens of new floaters, and a painless gray curtain descending over the superior visual field of his right eye. Visual acuity is still 6/6 (macula-on). What is the priority management?",
+      "options": [
+        {
+          "text": "Routine outpatient refraction in 4 weeks",
+          "rationale": "Delay allows detachment to progress across the macula with permanent vision loss."
+        },
+        {
+          "text": "Immediate IV methylprednisolone pulse",
+          "rationale": "Used for optic neuritis or GCA, not mechanical retinal detachment."
+        },
+        {
+          "text": "Topical timolol and pilocarpine drops",
+          "rationale": "Glaucoma drops do not reattach a retinal tear."
+        },
+        {
+          "text": "Urgent ophthalmologic surgical reattachment",
+          "rationale": "Macula-on rhegmatogenous detachment is a sight-saving surgical emergency to preserve central 6/6 acuity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Retinal Detachment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551502/",
+          "locator": "Macula-on urgency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS01-Q2",
+      "unitId": "SS01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Earliest funduscopic sign of diabetic retinopathy",
+      "stem": "During annual dilated fundoscopy of a patient with type 2 diabetes, which retinal finding is the earliest clinically visible sign of non-proliferative diabetic retinopathy (NPDR)?",
+      "options": [
+        {
+          "text": "Vitreous hemorrhage with traction bands",
+          "rationale": "Late complication of proliferative DR."
+        },
+        {
+          "text": "Neovascularization of the optic disc",
+          "rationale": "Defines advanced proliferative DR, not early NPDR."
+        },
+        {
+          "text": "Capillary microaneurysms",
+          "rationale": "Pericyte loss causes capillary outpouchings (microaneurysms), the earliest clinical sign of NPDR."
+        },
+        {
+          "text": "Cherry-red spot at the fovea",
+          "rationale": "Classic sign of central retinal artery occlusion (CRAO)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "Earliest NPDR lesion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS01-Q3",
+      "unitId": "SS01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Treatment of proliferative diabetic retinopathy",
+      "stem": "A 52-year-old diabetic has neovascularization of the disc (NVD) and retinal periphery without macular edema. What is the definitive retinal treatment to induce regression of neovascularization?",
+      "options": [
+        {
+          "text": "Oral acetazolamide monotherapy",
+          "rationale": "Lowers IOP, does not regress retinal neovascularization."
+        },
+        {
+          "text": "Topical prednisolone acetate drops",
+          "rationale": "Treats anterior uveitis, not proliferative DR."
+        },
+        {
+          "text": "Panretinal photocoagulation",
+          "rationale": "PRP ablates ischemic peripheral retina, lowering VEGF drive; intravitreal anti-VEGF is an established alternative/adjunct."
+        },
+        {
+          "text": "YAG laser peripheral iridotomy",
+          "rationale": "Used for angle-closure glaucoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "PDR treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS02-Q1",
+      "unitId": "SS02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Retinoblastoma histology and genetics",
+      "stem": "An 18-month-old infant presents with bilateral white pupillary reflexes (leukocoria). Enucleation of the severely affected eye reveals small round blue cells forming rosettes around a true central lumen. What are these structures and the mutated gene?",
+      "options": [
+        {
+          "text": "Call-Exner bodies; BRCA1 (17q21)",
+          "rationale": "Call-Exner bodies are seen in ovarian granulosa cell tumors."
+        },
+        {
+          "text": "Flexner-Wintersteiner rosettes; RB1 (13q14)",
+          "rationale": "True-lumen Flexner-Wintersteiner rosettes are pathognomonic of retinoblastoma (germline RB1 on 13q14 in bilateral disease)."
+        },
+        {
+          "text": "Psammoma bodies; NF2 (22q12)",
+          "rationale": "Seen in meningiomas and papillary carcinomas."
+        },
+        {
+          "text": "Schiller-Duval bodies; WT1 (11p13)",
+          "rationale": "Schiller-Duval bodies characterize yolk sac tumors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Retinoblastoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545276/",
+          "locator": "Flexner-Wintersteiner rosettes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS02-Q2",
+      "unitId": "SS02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Secondary malignancy in hereditary retinoblastoma",
+      "stem": "A 14-year-old boy cured of bilateral retinoblastoma in infancy develops progressive distal femur pain with a Sunburst periosteal reaction on X-ray. Which secondary malignancy is most classically linked to germline RB1 mutation?",
+      "options": [
+        {
+          "text": "Chronic myeloid leukemia",
+          "rationale": "Driven by BCR-ABL t(9;22)."
+        },
+        {
+          "text": "Renal cell carcinoma",
+          "rationale": "Linked to VHL syndrome."
+        },
+        {
+          "text": "Follicular thyroid carcinoma",
+          "rationale": "Not the classic RB1 secondary cancer."
+        },
+        {
+          "text": "Osteosarcoma",
+          "rationale": "Germline RB1 carriers have a dramatically increased risk of osteosarcoma (and soft-tissue sarcomas), especially after prior radiation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "GeneReviews · Retinoblastoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1452/",
+          "locator": "Second primary osteosarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS02-Q3",
+      "unitId": "SS02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Contraindicated diagnostic procedure in retinoblastoma",
+      "stem": "Why is fine-needle aspiration biopsy strictly contraindicated when evaluating an intraocular mass suspected to be retinoblastoma?",
+      "options": [
+        {
+          "text": "Calcification breaks biopsy needles",
+          "rationale": "Tumor seeding along the needle track is the true hazard."
+        },
+        {
+          "text": "High risk of extraocular tumor seeding",
+          "rationale": "Breaching the sclera disseminates retinoblastoma cells into the orbit and systemic circulation."
+        },
+        {
+          "text": "It invariably causes sympathetic ophthalmia",
+          "rationale": "Extraocular tumor dissemination is the overriding contraindication."
+        },
+        {
+          "text": "Retinoblastoma cells dissolve in formalin",
+          "rationale": "False; histology is routinely examined post-enucleation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Retinoblastoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545276/",
+          "locator": "Biopsy contraindication",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS03-Q1",
+      "unitId": "SS03",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hirschberg corneal light reflex interpretation",
+      "stem": "During a Hirschberg test in a 3-year-old boy, the corneal light reflex is centered on the right pupil but falls 2 mm temporal to the center of the left pupil. What is the ocular alignment?",
+      "options": [
+        {
+          "text": "Left hypertropia (~15 prism diopters)",
+          "rationale": "Hypertropia displaces the light reflex inferiorly."
+        },
+        {
+          "text": "Left exotropia (~30 prism diopters)",
+          "rationale": "Exotropia (outward turn) displaces the light reflex NASALLY."
+        },
+        {
+          "text": "Left esotropia (~30 prism diopters)",
+          "rationale": "A temporally displaced light reflex means the eye is turned INWARD (esotropia); 1 mm ~ 15 PD, so 2 mm ~ 30 PD."
+        },
+        {
+          "text": "Normal orthophoria",
+          "rationale": "Symmetric centered reflexes indicate orthophoria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Strabismus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560782/",
+          "locator": "Hirschberg test",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS03-Q2",
+      "unitId": "SS03",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Core therapy for pediatric strabismic amblyopia",
+      "stem": "A 4-year-old girl has 6/6 acuity in her right eye and 6/24 in her left eye due to esotropia after full cycloplegic refraction correction. What is the cornerstone therapy to restore left-eye acuity?",
+      "options": [
+        {
+          "text": "Wait until age 12 before starting therapy",
+          "rationale": "Beyond age 7–8 years, cortical plasticity declines markedly."
+        },
+        {
+          "text": "Continuous patching of the weaker left eye",
+          "rationale": "Patching the amblyopic eye worsens visual deprivation."
+        },
+        {
+          "text": "Topical pilocarpine in the left eye",
+          "rationale": "Does not reverse amblyopia."
+        },
+        {
+          "text": "Part-time occlusion patching of the right eye",
+          "rationale": "Patching (or atropine penalization) of the stronger right eye forces cortical visual development in the amblyopic left eye."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Amblyopia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430890/",
+          "locator": "Occlusion patching",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS03-Q3",
+      "unitId": "SS03",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cover-uncover vs alternate cover test",
+      "stem": "Which bedside strabismus test specifically differentiates a manifest deviation (tropia) from a latent deviation (phoria)?",
+      "options": [
+        {
+          "text": "Amsler grid test",
+          "rationale": "Screens for macular metamorphopsia."
+        },
+        {
+          "text": "Ishihara color plate test",
+          "rationale": "Tests red-green color vision."
+        },
+        {
+          "text": "Schirmer tear strip test",
+          "rationale": "Measures basal/reflex tear production."
+        },
+        {
+          "text": "Cover-uncover test",
+          "rationale": "Refixation of the uncovered eye during the cover-uncover test proves a manifest tropia; alternate cover reveals total phoria + tropia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Strabismus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560782/",
+          "locator": "Cover-uncover test",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS04-Q1",
+      "unitId": "SS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Gradenigo syndrome anatomical localization",
+      "stem": "A 12-year-old boy with neglected chronic suppurative otitis media develops persistent purulent otorrhea, deep right retro-orbital pain, and horizontal diplopia worse on right lateral gaze. Where has the infection spread?",
+      "options": [
+        {
+          "text": "Jugular foramen",
+          "rationale": "Affects CN IX, X, XI (Vernet syndrome), not CN VI."
+        },
+        {
+          "text": "Sphenoid sinus roof",
+          "rationale": "Does not cause the classic otorrhea + CN V/VI Gradenigo triad."
+        },
+        {
+          "text": "Petrous apex of the temporal bone",
+          "rationale": "Petrous apicitis irritates CN V (retro-orbital pain) and CN VI in Dorello canal (lateral rectus palsy) = Gradenigo triad."
+        },
+        {
+          "text": "Cribriform plate of ethmoid",
+          "rationale": "Causes anosmia and CSF rhinorrhea."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Mastoiditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560877/",
+          "locator": "Gradenigo syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS04-Q2",
+      "unitId": "SS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute mastoiditis physical examination hallmark",
+      "stem": "A 4-year-old child with inadequately treated acute otitis media returns with high fever, fluctuant postauricular swelling, and loss of the retroauricular crease. In which direction is the pinna typically displaced?",
+      "options": [
+        {
+          "text": "No pinna displacement occurs",
+          "rationale": "Classic pinna protrusion is a hallmark of acute mastoiditis."
+        },
+        {
+          "text": "Downward and forward",
+          "rationale": "Subperiosteal abscess over the mastoid cortex pushes the auricle downward and forward (outward)."
+        },
+        {
+          "text": "Medially into the ear canal",
+          "rationale": "Subperiosteal fluid pushes the pinna outward/forward."
+        },
+        {
+          "text": "Upward and backward",
+          "rationale": "Opposite of classic mastoiditis displacement."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Mastoiditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560877/",
+          "locator": "Pinna displacement",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS04-Q3",
+      "unitId": "SS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line antibiotic for uncomplicated pediatric ASOM",
+      "stem": "A 2-year-old boy with no drug allergies presents with acute severe earache, fever 39°C, and a bulging erythematous immobile tympanic membrane. What is the first-line oral antibiotic?",
+      "options": [
+        {
+          "text": "Oral ciprofloxacin",
+          "rationale": "Fluoroquinolones are avoided in young children and have poor S. pneumoniae coverage."
+        },
+        {
+          "text": "High-dose amoxicillin",
+          "rationale": "High-dose amoxicillin overcomes penicillin-intermediate S. pneumoniae and remains first-line for uncomplicated AOM."
+        },
+        {
+          "text": "Topical neomycin ear drops alone",
+          "rationale": "Cannot cross an intact tympanic membrane."
+        },
+        {
+          "text": "Oral vancomycin",
+          "rationale": "Not absorbed systemically from the GI tract."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Otitis Media",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470332/",
+          "locator": "First-line amoxicillin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS05-Q1",
+      "unitId": "SS05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Earliest non-CN VIII sign in acoustic neuroma",
+      "stem": "A 48-year-old man has 18 months of progressive right unilateral sensorineural hearing loss and tinnitus, with poor speech discrimination. Beyond CN VIII, which cranial nerve sign appears EARLIEST as the cerebellopontine angle tumor enlarges?",
+      "options": [
+        {
+          "text": "Loss of pupillary light reflex (CN III)",
+          "rationale": "CN III is in the midbrain, distant from the CP angle."
+        },
+        {
+          "text": "Diminished ipsilateral corneal reflex (CN V)",
+          "rationale": "Compression of the trigeminal nerve superiorly at the CP angle causes loss of the ipsilateral corneal reflex first."
+        },
+        {
+          "text": "Ipsilateral tongue deviation (CN XII)",
+          "rationale": "CN XII exits far inferiorly via the hypoglossal canal."
+        },
+        {
+          "text": "Ipsilateral anosmia (CN I)",
+          "rationale": "Olfactory tract lies in the anterior cranial fossa."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Vestibular Schwannoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562312/",
+          "locator": "Corneal reflex loss",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS05-Q2",
+      "unitId": "SS05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Bilateral vestibular schwannomas genetic syndrome",
+      "stem": "A 22-year-old woman presents with bilateral progressive sensorineural hearing loss; gadolinium MRI reveals bilateral enhancing masses in both internal auditory canals. Which gene and chromosome are mutated?",
+      "options": [
+        {
+          "text": "VHL on chromosome 3p",
+          "rationale": "Causes cerebellar hemangioblastomas and RCC."
+        },
+        {
+          "text": "NF1 (neurofibromin) on chromosome 17q",
+          "rationale": "NF1 causes optic gliomas, Lisch nodules, and café-au-lait macules."
+        },
+        {
+          "text": "TSC1 on chromosome 9q",
+          "rationale": "Causes tuberous sclerosis."
+        },
+        {
+          "text": "NF2 (merlin) on chromosome 22q",
+          "rationale": "Bilateral vestibular schwannomas are diagnostic of Neurofibromatosis Type 2 (chromosome 22q)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Vestibular Schwannoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562312/",
+          "locator": "NF2 bilateral tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS05-Q3",
+      "unitId": "SS05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Gold standard imaging for acoustic neuroma",
+      "stem": "Which imaging modality is the gold standard to detect small intracanalicular vestibular schwannomas?",
+      "options": [
+        {
+          "text": "Non-contrast CT temporal bone",
+          "rationale": "Beam-hardening artifact in the posterior fossa limits soft-tissue detection."
+        },
+        {
+          "text": "Gadolinium-enhanced MRI of internal auditory canal",
+          "rationale": "Contrast MRI detects tumors as small as 1–2 mm with near-100% sensitivity ('ice-cream cone' appearance)."
+        },
+        {
+          "text": "Carotid Doppler ultrasonography",
+          "rationale": "Evaluates cervical carotid atherosclerosis, not CP angle."
+        },
+        {
+          "text": "Plain Stenvers view skull radiograph",
+          "rationale": "Obsolete; misses small intracanalicular lesions."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Vestibular Schwannoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562312/",
+          "locator": "Gadolinium MRI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS06-Q1",
+      "unitId": "SS06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Bilateral recurrent laryngeal nerve injury post-thyroidectomy",
+      "stem": "Immediately after extubation following total thyroidectomy, a 40-year-old woman develops severe inspiratory stridor and respiratory distress while her vocal cords are fixed in the paramedian position. Loss of which muscle explains this airway emergency?",
+      "options": [
+        {
+          "text": "Lateral cricoarytenoid",
+          "rationale": "Adducts the vocal cords."
+        },
+        {
+          "text": "Transverse arytenoid",
+          "rationale": "Closes the posterior interarytenoid glottis."
+        },
+        {
+          "text": "Posterior cricoarytenoid",
+          "rationale": "Posterior cricoarytenoid is the SOLE abductor of the vocal cords; bilateral RLN palsy leaves cords adducted/paramedian, obstructing the glottis."
+        },
+        {
+          "text": "Cricothyroid",
+          "rationale": "Supplied by external branch of SLN; tenses cords for high pitch."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Vocal Cord Paralysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560852/",
+          "locator": "Bilateral RLN stridor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS06-Q2",
+      "unitId": "SS06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "External branch of superior laryngeal nerve injury",
+      "stem": "A professional soprano undergoes thyroidectomy with ligation of the superior thyroid artery close to the gland; afterward her speaking voice is normal, but she cannot hit high notes and her voice tires rapidly. Which nerve was injured?",
+      "options": [
+        {
+          "text": "Recurrent laryngeal nerve",
+          "rationale": "Causes hoarseness/breathy voice (unilateral) or stridor (bilateral)."
+        },
+        {
+          "text": "External branch of superior laryngeal nerve",
+          "rationale": "EBSLN runs with the superior thyroid artery and innervates the cricothyroid tensor muscle."
+        },
+        {
+          "text": "Hypoglossal nerve",
+          "rationale": "Innervates tongue musculature."
+        },
+        {
+          "text": "Internal branch of superior laryngeal nerve",
+          "rationale": "Provides sensory innervation above the vocal cords (cough reflex)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Vocal Cord Paralysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560852/",
+          "locator": "EBSLN cricothyroid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS06-Q3",
+      "unitId": "SS06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Arterial supply of Kiesselbach plexus (Little's area)",
+      "stem": "Which artery does NOT contribute to Kiesselbach plexus in Little's area on the anteroinferior nasal septum?",
+      "options": [
+        {
+          "text": "Posterior ethmoidal artery",
+          "rationale": "Kiesselbach plexus is formed by anterior ethmoidal, sphenopalatine, greater palatine, and superior labial arteries — NOT posterior ethmoidal."
+        },
+        {
+          "text": "Sphenopalatine artery",
+          "rationale": "Major posterior-inferior contributor from maxillary artery."
+        },
+        {
+          "text": "Superior labial artery",
+          "rationale": "Anterior contributor from facial artery."
+        },
+        {
+          "text": "Anterior ethmoidal artery",
+          "rationale": "Key superior contributor from the internal carotid system."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Epistaxis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Kiesselbach arteries",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS07-Q1",
+      "unitId": "SS07",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lichen planus viral association",
+      "stem": "A 45-year-old man presents with intensely pruritic, violaceous, flat-topped polygonal papules on the volar wrists and white lacy reticular plaques on the buccal mucosa. Screening for which chronic viral infection is strongly indicated?",
+      "options": [
+        {
+          "text": "Parvovirus B19",
+          "rationale": "Causes erythema infectiosum and aplastic crisis."
+        },
+        {
+          "text": "Hepatitis C virus",
+          "rationale": "Lichen planus has a well-established epidemiologic association with chronic HCV infection."
+        },
+        {
+          "text": "Cytomegalovirus",
+          "rationale": "Not classically linked to lichen planus."
+        },
+        {
+          "text": "Molluscum contagiosum poxvirus",
+          "rationale": "Causes umbilicated pearly papules."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Lichen Planus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526126/",
+          "locator": "HCV association",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS07-Q2",
+      "unitId": "SS07",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Wood's lamp appearance of vitiligo",
+      "stem": "Under Wood's lamp (365 nm UVA) examination, how do patches of vitiligo appear compared with pityriasis alba or tinea versicolor?",
+      "options": [
+        {
+          "text": "Yellow-green fluorescence of hairs",
+          "rationale": "Classic for Microsporum tinea capitis."
+        },
+        {
+          "text": "Coral-red fluorescence",
+          "rationale": "Coral-red fluorescence is pathognomonic of erythrasma (Corynebacterium minutissimum)."
+        },
+        {
+          "text": "No enhancement under Wood's lamp",
+          "rationale": "Vitiligo strongly accentuates under Wood's lamp."
+        },
+        {
+          "text": "Bright chalky bluish-white fluorescence",
+          "rationale": "Complete absence of epidermal melanin produces intense chalk-white accentuation under Wood's lamp."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Vitiligo",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559149/",
+          "locator": "Wood lamp chalk-white",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS07-Q3",
+      "unitId": "SS07",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Histopathology of lichen planus",
+      "stem": "Skin biopsy of a violaceous wrist papule shows band-like lymphocytic infiltrate at the dermoepidermal junction, saw-tooth rete ridges, and apoptotic basal keratinocytes. What are those apoptotic bodies called?",
+      "options": [
+        {
+          "text": "Munro microabscesses",
+          "rationale": "Neutrophil collections in stratum corneum seen in psoriasis."
+        },
+        {
+          "text": "Civatte (colloid) bodies",
+          "rationale": "Civatte bodies are necrotic basal keratinocytes characteristic of lichen planus."
+        },
+        {
+          "text": "Henderson-Paterson bodies",
+          "rationale": "Intracytoplasmic inclusions of molluscum contagiosum."
+        },
+        {
+          "text": "Tzanck multinucleated giant cells",
+          "rationale": "Seen in HSV and VZV vesicles."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Lichen Planus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526126/",
+          "locator": "Civatte bodies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS08-Q1",
+      "unitId": "SS08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Mandatory systemic therapy for tinea capitis",
+      "stem": "A 6-year-old boy has a scaly, boggy, alopecia patch on the scalp with broken black-dot hairs and posterior cervical lymphadenopathy. Which treatment is required for cure?",
+      "options": [
+        {
+          "text": "Oral acyclovir for 7 days",
+          "rationale": "Antiviral without antifungal activity."
+        },
+        {
+          "text": "Topical betamethasone monotherapy",
+          "rationale": "Steroids worsen fungal invasion (tinea incognito)."
+        },
+        {
+          "text": "Oral griseofulvin or oral terbinafine",
+          "rationale": "Dermatophytes invade the hair shaft; topical creams cannot penetrate follicles, so systemic oral therapy is mandatory."
+        },
+        {
+          "text": "Topical clotrimazole cream alone",
+          "rationale": "Fails to eradicate intrafollicular fungi in tinea capitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Tinea Capitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "Oral griseofulvin/terbinafine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS08-Q2",
+      "unitId": "SS08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line treatment of classic scabies",
+      "stem": "A hostel student and two roommates develop intense nocturnal itching with excoriated papules and thread-like burrows in the finger web spaces and flexor wrists. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Topical 1% hydrocortisone cream only",
+          "rationale": "Does not kill Sarcoptes scabiei mites."
+        },
+        {
+          "text": "Oral doxycycline for 10 days",
+          "rationale": "Antibiotic without scabicidal activity."
+        },
+        {
+          "text": "5% permethrin cream neck-to-toe for all contacts",
+          "rationale": "5% permethrin applied overnight (repeated in 7 days) plus simultaneous treatment of all close contacts is first-line."
+        },
+        {
+          "text": "5% permethrin applied only to itchy spots",
+          "rationale": "Must cover entire body from neck down (including head/scalp in infants)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Scabies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544360/",
+          "locator": "5% permethrin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS08-Q3",
+      "unitId": "SS08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pityriasis versicolor KOH microscopy",
+      "stem": "A 21-year-old athlete has multiple hypopigmented, finely scaly macules over his upper chest and back that become more prominent after sun exposure. What does a 10% KOH scraping show?",
+      "options": [
+        {
+          "text": "Long branching septate hyphae only",
+          "rationale": "Characteristic of dermatophytes (tinea corporis)."
+        },
+        {
+          "text": "Short hyphae and yeast clusters",
+          "rationale": "Pathognomonic KOH appearance of Malassezia furfur in pityriasis (tinea) versicolor."
+        },
+        {
+          "text": "Pseudohyphae with budding blastoconidia",
+          "rationale": "Characteristic of Candida albicans."
+        },
+        {
+          "text": "Acantholytic rounded Tzanck cells",
+          "rationale": "Seen in pemphigus vulgaris."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Tinea Capitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "KOH microscopy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS09-Q1",
+      "unitId": "SS09",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Most important prognostic factor in cutaneous melanoma",
+      "stem": "A 58-year-old man has an asymmetric, variegated 9-mm pigmented lesion excised from his back, confirmed as superficial spreading melanoma. Which histologic parameter is the SINGLE most important determinant of prognosis and margin width?",
+      "options": [
+        {
+          "text": "Presence of solar elastosis in dermis",
+          "rationale": "Indicates UV exposure, not tumor prognosis."
+        },
+        {
+          "text": "Breslow vertical tumor thickness (mm)",
+          "rationale": "Breslow depth (epidermal granular layer to deepest tumor cell) is the primary staging and prognostic driver in melanoma."
+        },
+        {
+          "text": "Horizontal surface diameter (mm)",
+          "rationale": "Depth of invasion, not horizontal width, governs metastasis risk."
+        },
+        {
+          "text": "Degree of melanin pigmentation",
+          "rationale": "Amelanotic melanoma can be equally or more aggressive."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cutaneous Melanoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572149/",
+          "locator": "Breslow depth",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS09-Q2",
+      "unitId": "SS09",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Isotretinoin and tetracycline interaction",
+      "stem": "A 20-year-old man taking oral isotretinoin for severe nodulocystic acne is inadvertently prescribed oral doxycycline for a concurrent infection and develops severe headache with bilateral papilledema. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Idiopathic intracranial hypertension",
+          "rationale": "Co-administering vitamin A derivatives (isotretinoin) and tetracyclines synergistically precipitates pseudotumor cerebri."
+        },
+        {
+          "text": "Subarachnoid hemorrhage",
+          "rationale": "Presents with thunderclap headache, not drug-induced papilledema."
+        },
+        {
+          "text": "Cavernous sinus thrombosis",
+          "rationale": "Presents with fever, proptosis, and CN III/IV/VI palsies."
+        },
+        {
+          "text": "Stevens-Johnson syndrome",
+          "rationale": "Presents with mucosal necrosis and epidermal detachment."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Basal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482439/",
+          "locator": "Dermatologic pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS09-Q3",
+      "unitId": "SS09",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Basal cell carcinoma classic histology",
+      "stem": "Excision of a slow-growing, pearly, centrally ulcerated papule with rolled telangiectatic borders on the nasal bridge shows nests of basaloid cells with peripheral palisading and stromal retraction clefts. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Seborrheic keratosis",
+          "rationale": "Stuck-on waxy plaque with horn pseudocysts."
+        },
+        {
+          "text": "Basal cell carcinoma",
+          "rationale": "Pearly rolled telangiectatic papule with peripheral palisading nuclei is classic nodular BCC."
+        },
+        {
+          "text": "Squamous cell carcinoma",
+          "rationale": "Shows keratin pearls and intercellular bridges."
+        },
+        {
+          "text": "Keratoacanthoma",
+          "rationale": "Rapidly growing crateriform nodule with central keratin plug."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Basal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482439/",
+          "locator": "Nodular BCC histology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS10-Q1",
+      "unitId": "SS10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Early imaging of acute pediatric osteomyelitis",
+      "stem": "A 7-year-old boy has 3 days of fever, refusal to bear weight, and point tenderness over the distal femoral metaphysis. Plain radiographs of the femur are completely normal. What is the most sensitive diagnostic imaging test?",
+      "options": [
+        {
+          "text": "Repeat plain X-ray in 48 hours",
+          "rationale": "Still too early for radiographic lucency."
+        },
+        {
+          "text": "DEXA bone densitometry",
+          "rationale": "Measures osteoporosis, not acute infection."
+        },
+        {
+          "text": "Venous duplex ultrasound",
+          "rationale": "Evaluates DVT, not marrow infection."
+        },
+        {
+          "text": "MRI of the femur",
+          "rationale": "MRI detects bone marrow edema within 24–48 hours (plain X-rays take 10–14 days to show osteolysis/periosteal reaction)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Osteomyelitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "MRI early sensitivity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS10-Q2",
+      "unitId": "SS10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute septic arthritis synovial fluid threshold",
+      "stem": "A 54-year-old diabetic man presents with an acutely hot, swollen right knee held in slight flexion with excruciating pain on 5° of passive motion. Arthrocentesis reveals turbid fluid. Which WBC count strongly confirms bacterial septic arthritis?",
+      "options": [
+        {
+          "text": "WBC < 200/mm3 with <25% neutrophils",
+          "rationale": "Normal synovial fluid."
+        },
+        {
+          "text": "WBC 1,000/mm3 with mononuclear predominance",
+          "rationale": "Non-inflammatory osteoarthritis profile."
+        },
+        {
+          "text": "WBC 12,000/mm3 with rhomboid positive crystals",
+          "rationale": "Profile of pseudogout (CPPD)."
+        },
+        {
+          "text": "WBC > 50,000/mm3 with >90% neutrophils",
+          "rationale": "Synovial WBC >50,000/mm3 (>90% PMNs) with Gram stain/culture confirms septic arthritis requiring urgent washout and IV antibiotics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Septic Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538176/",
+          "locator": "Arthrocentesis criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS10-Q3",
+      "unitId": "SS10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Osteomyelitis pathogens in special host groups",
+      "stem": "Which bacterial pathogen is uniquely associated with osteomyelitis in patients with sickle cell disease, even though S. aureus remains common?",
+      "options": [
+        {
+          "text": "Pasteurella multocida",
+          "rationale": "Associated with cat/dog bites."
+        },
+        {
+          "text": "Salmonella species",
+          "rationale": "Bone infarcts + functional asplenia predispose sickle cell patients to Salmonella osteomyelitis."
+        },
+        {
+          "text": "Pseudomonas aeruginosa",
+          "rationale": "Classic after puncture wounds through rubber-soled sneakers."
+        },
+        {
+          "text": "Kingella kingae",
+          "rationale": "Common pediatric osteoarticular pathogen in toddlers <4y."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Osteomyelitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Sickle cell Salmonella",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS11-Q1",
+      "unitId": "SS11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Differentiating Pott disease from spinal metastasis",
+      "stem": "A 38-year-old man has 4 months of thoracolumbar back pain, evening fever, and weight loss. Spine MRI shows destruction of T11 and T12 vertebral bodies with complete obliteration of the intervening intervertebral disc and a paravertebral fluid collection. What distinguishes this from metastasis?",
+      "options": [
+        {
+          "text": "Elevated ESR and CRP",
+          "rationale": "Inflammatory markers are nonspecific."
+        },
+        {
+          "text": "Early intervertebral disc destruction",
+          "rationale": "Spinal tuberculosis (paradiscal) destroys the intervertebral disc early, whereas metastases classically spare the disc and erode pedicles."
+        },
+        {
+          "text": "Involvement of the thoracic spine",
+          "rationale": "Both TB and metastases commonly affect the thoracic spine."
+        },
+        {
+          "text": "Presence of back pain at night",
+          "rationale": "Night pain occurs in both infection and malignancy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pott Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538331/",
+          "locator": "Disc involvement vs metastasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS11-Q2",
+      "unitId": "SS11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Blood supply disrupted in intracapsular femoral neck fracture",
+      "stem": "A 76-year-old woman slips at home and presents with a shortened, externally rotated right leg; X-ray confirms a displaced subcapital (intracapsular) femoral neck fracture. Injury to which artery causes the high risk of femoral head avascular necrosis?",
+      "options": [
+        {
+          "text": "Artery of ligamentum teres",
+          "rationale": "Provides minimal blood flow to the adult femoral head."
+        },
+        {
+          "text": "Popliteal artery",
+          "rationale": "Supplies the knee and distal leg."
+        },
+        {
+          "text": "Medial femoral circumflex artery",
+          "rationale": "Retinacular branches of the medial femoral circumflex artery provide the dominant blood supply to the adult femoral head."
+        },
+        {
+          "text": "Inferior gluteal artery",
+          "rationale": "Supplies gluteal muscles and sciatic nerve."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Femoral Neck Fracture",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537347/",
+          "locator": "Medial circumflex artery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS12-Q1",
+      "unitId": "SS12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SCFE presentation and immediate management",
+      "stem": "An obese 13-year-old boy presents with 3 weeks of vague left knee pain and a limp; on exam his left hip obligatorily externally rotates as it is flexed. Frog-leg lateral X-ray shows the femoral epiphysis displaced posteromedially off the neck. What is the immediate treatment?",
+      "options": [
+        {
+          "text": "Forceful closed reduction under traction",
+          "rationale": "Aggressive manipulation increases avascular necrosis risk."
+        },
+        {
+          "text": "Strict non-weight-bearing and in-situ screw pinning",
+          "rationale": "SCFE requires immediate non-weight-bearing (crutches/bedrest) and urgent in-situ single cannulated screw fixation to prevent slip progression and AVN."
+        },
+        {
+          "text": "Pavlik harness for 3 months",
+          "rationale": "Used for infant DDH, not adolescent SCFE."
+        },
+        {
+          "text": "Physical therapy and NSAIDs for 6 weeks",
+          "rationale": "Weight-bearing causes catastrophic slip progression and AVN."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Slipped Capital Femoral Epiphysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538302/",
+          "locator": "In-situ pinning",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS12-Q2",
+      "unitId": "SS12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "DDH diagnostic imaging under 4 months",
+      "stem": "A 6-week-old firstborn girl delivered breech has asymmetric thigh folds and a positive Ortolani clunk on the left hip. Which imaging test confirms the diagnosis and guides Pavlik harness therapy?",
+      "options": [
+        {
+          "text": "Technetium-99m bone scan",
+          "rationale": "Not used for DDH screening."
+        },
+        {
+          "text": "CT pelvis with 3D reconstruction",
+          "rationale": "Unnecessary ionizing radiation."
+        },
+        {
+          "text": "Dynamic hip ultrasonography",
+          "rationale": "Before 4–6 months, the femoral head is unossified cartilage (invisible on X-ray), making ultrasound the diagnostic standard."
+        },
+        {
+          "text": "AP pelvic plain radiograph",
+          "rationale": "Unreliable under 4–6 months due to unossified femoral epiphysis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Developmental Dysplasia of Hip",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563157/",
+          "locator": "Infant hip ultrasound",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS13-Q1",
+      "unitId": "SS13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Drug interactions precipitating lithium toxicity",
+      "stem": "A 42-year-old man stable on lithium (level 0.8 mEq/L) for bipolar I disorder starts taking over-the-counter ibuprofen daily for knee pain and presents 1 week later with coarse tremor, ataxia, vomiting, and lithium level 2.3 mEq/L. What is the mechanism?",
+      "options": [
+        {
+          "text": "NSAIDs enhance GI absorption of lithium",
+          "rationale": "Reduced renal clearance is the true mechanism."
+        },
+        {
+          "text": "NSAIDs reduce GFR and increase proximal lithium reabsorption",
+          "rationale": "NSAIDs, thiazide diuretics, and ACE inhibitors decrease renal lithium clearance and precipitate toxicity."
+        },
+        {
+          "text": "NSAIDs displace lithium from serum albumin",
+          "rationale": "Lithium is not protein-bound."
+        },
+        {
+          "text": "NSAIDs inhibit hepatic CYP3A4 lithium metabolism",
+          "rationale": "Lithium is not hepatically metabolized; it is 100% renally excreted."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Mood Disorders & Psychiatry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Lithium renal interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS13-Q2",
+      "unitId": "SS13",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bipolar I vs Bipolar II diagnostic distinction",
+      "stem": "Which single clinical feature automatically classifies a patient as having Bipolar I disorder rather than Bipolar II disorder?",
+      "options": [
+        {
+          "text": "History of recurrent major depressive episodes",
+          "rationale": "MDEs are required for Bipolar II and common in Bipolar I."
+        },
+        {
+          "text": "Presence of psychosis or need for hospitalization during elevation",
+          "rationale": "Any psychotic feature or hospitalization during a mood elevation defines mania (Bipolar I), regardless of duration."
+        },
+        {
+          "text": "Onset of symptoms before age 25",
+          "rationale": "Age of onset does not separate Bipolar I from II."
+        },
+        {
+          "text": "Response to oral lamotrigine",
+          "rationale": "Used in both Bipolar I and II depression."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Mood Disorders & Psychiatry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Mania vs hypomania",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS14-Q1",
+      "unitId": "SS14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Clozapine mandatory blood monitoring",
+      "stem": "A 29-year-old man with schizophrenia refractory to risperidone and olanzapine is started on clozapine. Which routine hematologic laboratory parameter MUST be monitored to prevent a fatal adverse reaction?",
+      "options": [
+        {
+          "text": "Absolute neutrophil count (ANC) for agranulocytosis",
+          "rationale": "Clozapine carries a ~1% risk of severe neutropenia/agranulocytosis, mandating strict ANC monitoring."
+        },
+        {
+          "text": "Serum erythropoietin level",
+          "rationale": "Not monitored for clozapine."
+        },
+        {
+          "text": "Prothrombin time (INR) for coagulopathy",
+          "rationale": "Clozapine does not require INR monitoring."
+        },
+        {
+          "text": "Serum haptoglobin for hemolytic anemia",
+          "rationale": "Not the mandatory clozapine REMS lab."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Schizophrenia & Psychosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Clozapine ANC monitoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS14-Q2",
+      "unitId": "SS14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Targeted pharmacotherapy for PTSD nightmares",
+      "stem": "A 34-year-old soldier with PTSD receiving sertraline and trauma-focused CBT still wakes nightly drenched in sweat from vivid combat nightmares. Which adjunctive medication specifically targets PTSD nightmares?",
+      "options": [
+        {
+          "text": "Haloperidol",
+          "rationale": "First-generation antipsychotic not indicated for PTSD nightmares."
+        },
+        {
+          "text": "Prazosin",
+          "rationale": "Central alpha-1 blockade with prazosin reduces noradrenergic hyperactivity and trauma-related nightmares."
+        },
+        {
+          "text": "Methylphenidate",
+          "rationale": "Stimulant that worsens anxiety and insomnia."
+        },
+        {
+          "text": "Lithium carbonate",
+          "rationale": "Mood stabilizer without specific nightmare efficacy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Schizophrenia & Psychosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "PTSD prazosin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS15-Q1",
+      "unitId": "SS15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Preventing Wernicke encephalopathy in alcohol withdrawal",
+      "stem": "A disheveled 52-year-old man with severe alcohol use disorder is brought to the ED confused, ataxic, with horizontal nystagmus and blood glucose 48 mg/dL. What must be administered BEFORE or simultaneously with IV dextrose?",
+      "options": [
+        {
+          "text": "High-dose IV thiamine (vitamin B1)",
+          "rationale": "Glucose metabolism consumes thiamine pyrophosphate; giving dextrose first can acutely precipitate/worsen Wernicke encephalopathy."
+        },
+        {
+          "text": "IV folic acid alone",
+          "rationale": "Does not prevent Wernicke mammillary body necrosis."
+        },
+        {
+          "text": "IV cyanocobalamin (vitamin B12)",
+          "rationale": "Treats subacute combined degeneration, not acute Wernicke."
+        },
+        {
+          "text": "IV pyridoxine (vitamin B6)",
+          "rationale": "Used for isoniazid toxicity, not Wernicke."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Alcohol Withdrawal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Thiamine before glucose",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS15-Q2",
+      "unitId": "SS15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Preferred benzodiazepine in cirrhotic alcohol withdrawal",
+      "stem": "A 55-year-old man with decompensated alcoholic cirrhosis (Child-Pugh C) develops delirium tremens 60 hours after admission. Which benzodiazepine is safest due to pure glucuronidation without active hepatic metabolites?",
+      "options": [
+        {
+          "text": "Lorazepam",
+          "rationale": "'LOT' drugs (Lorazepam, Oxazepam, Temazepam) undergo direct phase II glucuronidation and avoid toxic accumulation in cirrhosis."
+        },
+        {
+          "text": "Chlordiazepoxide",
+          "rationale": "Long-acting oxidized metabolites accumulate dangerously in liver failure."
+        },
+        {
+          "text": "Flurazepam",
+          "rationale": "Very long-acting active hepatic metabolites."
+        },
+        {
+          "text": "Diazepam",
+          "rationale": "Produces active desmethyldiazepam with prolonged sedation in cirrhosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Alcohol Withdrawal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "LOT benzodiazepines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS16-Q1",
+      "unitId": "SS16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Contraindicated antidepressant in bulimia nervosa",
+      "stem": "A 22-year-old woman with normal BMI, bilateral parotid enlargement, knuckle calluses (Russell sign), and hypokalemia seeks pharmacotherapy for bulimia nervosa and depression. Which antidepressant is STRICTLY CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Bupropion",
+          "rationale": "Bupropion lowers the seizure threshold and carries an unacceptably high seizure risk in eating disorders with purging/electrolyte shifts."
+        },
+        {
+          "text": "Escitalopram",
+          "rationale": "Safe SSRI option."
+        },
+        {
+          "text": "Sertraline",
+          "rationale": "Safe SSRI option."
+        },
+        {
+          "text": "Fluoxetine",
+          "rationale": "Fluoxetine (60 mg/day) is the FDA-approved first-line SSRI for bulimia nervosa."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Behavioral & Eating Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Bulimia bupropion contraindication",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS16-Q2",
+      "unitId": "SS16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Refeeding syndrome hallmark electrolyte abnormality",
+      "stem": "A severely malnourished 17-year-old girl with anorexia nervosa (BMI 13.5) is started on aggressive high-calorie enteral nutrition and develops heart failure, rhabdomyolysis, and arrhythmias on day 3. Which electrolyte shift is the hallmark driver?",
+      "options": [
+        {
+          "text": "Severe hypercalcemia",
+          "rationale": "Not the hallmark of refeeding syndrome."
+        },
+        {
+          "text": "Severe hyperphosphatemia",
+          "rationale": "Phosphate plummets during refeeding."
+        },
+        {
+          "text": "Severe hypophosphatemia",
+          "rationale": "Insulin surge drives extracellular phosphate, potassium, and magnesium into cells, causing ATP depletion and fatal cardiac/respiratory failure."
+        },
+        {
+          "text": "Severe hypermagnesemia",
+          "rationale": "Hypomagnesemia occurs, not hypermagnesemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Behavioral & Eating Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Refeeding hypophosphatemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS17-Q1",
+      "unitId": "SS17",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Hemodynamically stable IV induction agent",
+      "stem": "A 68-year-old man with severe aortic stenosis and BP 88/56 mmHg requires emergency rapid-sequence intubation. Which IV induction agent best preserves systemic vascular resistance and blood pressure?",
+      "options": [
+        {
+          "text": "Etomidate",
+          "rationale": "Etomidate offers the greatest cardiovascular stability during induction (caveat: transient 11-beta-hydroxylase inhibition)."
+        },
+        {
+          "text": "Thiopental",
+          "rationale": "Causes significant venodilation and hypotension."
+        },
+        {
+          "text": "Propofol",
+          "rationale": "Causes marked vasodilation and myocardial depression (severe hypotension)."
+        },
+        {
+          "text": "High-dose midazolam",
+          "rationale": "Slow onset and drops BP in shock."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · General Anesthesia & MAC",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "Etomidate hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS17-Q2",
+      "unitId": "SS17",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Inhalational anesthetic speed of induction vs potency",
+      "stem": "Which pharmacokinetic property of an inhalational anesthetic directly determines how RAPIDLY it induces anesthesia and allows awakening?",
+      "options": [
+        {
+          "text": "High hepatic CYP2E1 metabolism",
+          "rationale": "Increases toxicity (e.g., halothane hepatitis), not induction speed."
+        },
+        {
+          "text": "High blood:gas partition coefficient",
+          "rationale": "High solubility (halothane, methoxyflurane) acts as a sink and slows induction."
+        },
+        {
+          "text": "High oil:gas partition coefficient",
+          "rationale": "Correlates with high POTENCY (low MAC), not rapid induction."
+        },
+        {
+          "text": "Low blood:gas partition coefficient",
+          "rationale": "Low blood solubility (desflurane, sevoflurane, N2O) lets alveolar/brain partial pressure equilibrate rapidly."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · General Anesthesia & MAC",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "Blood-gas coefficient",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS18-Q1",
+      "unitId": "SS18",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Earliest sign and antidote of malignant hyperthermia",
+      "stem": "Ten minutes after induction with succinylcholine and sevoflurane, a 19-year-old develops masseter muscle rigidity, tachycardia, and a sudden spike in end-tidal CO2 from 36 to 74 mmHg. What is the immediate specific antidote?",
+      "options": [
+        {
+          "text": "IV dantrolene",
+          "rationale": "Dantrolene blocks RYR1 calcium release from sarcoplasmic reticulum, stopping malignant hyperthermia hypermetabolism."
+        },
+        {
+          "text": "IV sugammadex",
+          "rationale": "Reverses rocuronium/vecuronium, not succinylcholine or MH."
+        },
+        {
+          "text": "IV neostigmine",
+          "rationale": "Ineffective in MH and depolarizing blockade."
+        },
+        {
+          "text": "IV bromocriptine",
+          "rationale": "Used for neuroleptic malignant syndrome (NMS), not MH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Malignant Hyperthermia & NMBs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "Dantrolene for MH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS18-Q2",
+      "unitId": "SS18",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Neuromuscular blocker safe in combined renal and hepatic failure",
+      "stem": "Which non-depolarizing neuromuscular blocker is cleared spontaneously in plasma via temperature- and pH-dependent Hofmann elimination, making it ideal in severe renal and hepatic failure?",
+      "options": [
+        {
+          "text": "Succinylcholine",
+          "rationale": "Depolarizing blocker cleaved by plasma pseudocholinesterase."
+        },
+        {
+          "text": "Cisatracurium",
+          "rationale": "Hofmann degradation is organ-independent; cisatracurium also avoids histamine release."
+        },
+        {
+          "text": "Vecuronium",
+          "rationale": "Cleared hepatically and renally with an active 3-desacetyl metabolite."
+        },
+        {
+          "text": "Pancuronium",
+          "rationale": "80% renally excreted; accumulates in renal failure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Malignant Hyperthermia & NMBs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "Cisatracurium Hofmann elimination",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS19-Q1",
+      "unitId": "SS19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Epidural vs subdural hematoma on non-contrast head CT",
+      "stem": "After a temporal skull fracture, a 26-year-old motorcyclist has a brief lucid interval followed by rapid coma and a dilated ipsilateral pupil. Non-contrast CT shows a hyperdense biconvex (lens-shaped) hematoma that does NOT cross cranial sutures. Which vessel ruptured?",
+      "options": [
+        {
+          "text": "Cortical bridging veins",
+          "rationale": "Ruptured bridging veins produce a crescent-shaped subdural hematoma that crosses sutures."
+        },
+        {
+          "text": "Lenticulostriate arteries",
+          "rationale": "Cause deep hypertensive basal ganglia intraparenchymal hemorrhage."
+        },
+        {
+          "text": "Anterior communicating artery aneurysm",
+          "rationale": "Produces subarachnoid hemorrhage in basal cisterns."
+        },
+        {
+          "text": "Middle meningeal artery",
+          "rationale": "Arterial epidural hematoma forms a biconvex/lentiform bleed bounded by dural attachments at suture lines."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Imaging Signs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Epidural hematoma CT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS19-Q2",
+      "unitId": "SS19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Deep sulcus sign on supine chest radiograph",
+      "stem": "A ventilated trauma patient in the ICU has a supine portable AP chest radiograph showing an abnormally deep, lucent right costophrenic angle ('deep sulcus sign'). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Massive right hemothorax",
+          "rationale": "Causes diffuse hazy opacity of the hemithorax when supine."
+        },
+        {
+          "text": "Pericardial tamponade",
+          "rationale": "Produces a globular water-bottle cardiac silhouette."
+        },
+        {
+          "text": "Right-sided pneumothorax",
+          "rationale": "In supine patients, pleural air rises anteriorly and inferiorly to deepen the lateral costophrenic sulcus."
+        },
+        {
+          "text": "Right lower lobe consolidation",
+          "rationale": "Produces increased radiopacity with air bronchograms."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Imaging Signs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Deep sulcus sign",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS20-Q1",
+      "unitId": "SS20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Postmortem lividity color in carbon monoxide poisoning",
+      "stem": "During a medicolegal autopsy of a victim found in a closed garage with a running generator, the postmortem hypostasis (livor mortis) and internal viscera display a bright cherry-red discoloration. What is the cause?",
+      "options": [
+        {
+          "text": "Hydrogen sulfide poisoning",
+          "rationale": "Causes greenish-black lividity (sulfhemoglobin)."
+        },
+        {
+          "text": "Organophosphate poisoning",
+          "rationale": "Produces normal bluish-purple lividity with kerosene odor."
+        },
+        {
+          "text": "Carbon monoxide poisoning (carboxyhemoglobin)",
+          "rationale": "Carboxyhemoglobin imparts a classic bright cherry-red hue to livor mortis and blood."
+        },
+        {
+          "text": "Sodium nitrite poisoning (methemoglobin)",
+          "rationale": "Causes chocolate-brown lividity and blood."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Postmortem Changes & Forensic Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Cherry-red livor mortis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SS20-Q2",
+      "unitId": "SS20",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ligature mark distinguishing hanging from strangulation",
+      "stem": "At autopsy, which neck ligature mark pattern strongly favors suicidal hanging over homicidal ligature strangulation?",
+      "options": [
+        {
+          "text": "Horizontal, completely encircling mark below thyroid",
+          "rationale": "Classic for homicidal ligature strangulation."
+        },
+        {
+          "text": "Oblique, non-continuous mark high above thyroid cartilage",
+          "rationale": "In hanging, gravity pulls the noose obliquely upward toward the knot (gap/non-continuous) above the thyroid cartilage."
+        },
+        {
+          "text": "Multiple crescentic fingernail marks over larynx",
+          "rationale": "Classic for manual strangulation (throttling)."
+        },
+        {
+          "text": "Fractured cricoid cartilage with deep strap bruising",
+          "rationale": "Strongly indicates homicidal strangulation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Postmortem Changes & Forensic Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Hanging vs strangulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1919 @@
+{
+  "module": "swarm-medicine-crr-part06",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5F251",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Idiopathic Pulmonary Fibrosis HRCT Hallmarks",
+      "stem": "A 68-year-old male ex-smoker presents with 18 months of progressive exertional dyspnea, dry cough, digital clubbing, and fine bibasilar 'Velcro' inspiratory crackles. Which HRCT pattern confirms Usual Interstitial Pneumonia (UIP) without requiring surgical lung biopsy?",
+      "options": [
+        {
+          "text": "Upper-lobe cystic nodules with apical cavitation",
+          "rationale": "Upper-lobe cysts/nodules suggest Langerhans cell histiocytosis, silicosis, or TB rather than UIP."
+        },
+        {
+          "text": "Bilateral symmetric hilar lymphadenopathy alone",
+          "rationale": "Symmetric hilar lymphadenopathy is characteristic of Stage I sarcoidosis."
+        },
+        {
+          "text": "Subpleural basilar honeycombing and traction bronchiectasis",
+          "rationale": "A definite UIP pattern on HRCT—subpleural and basilar predominant reticular opacities, honeycombing, and traction bronchiectasis without inconsistent features—establishes IPF once secondary causes are excluded."
+        },
+        {
+          "text": "Diffuse ground-glass opacities with subpleural sparing",
+          "rationale": "Extensive ground-glass opacity with subpleural sparing is the classic HRCT hallmark of NSIP, not UIP."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F252",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "IPF Disease-Modifying Antifibrotic Therapy",
+      "stem": "A 66-year-old man with confirmed idiopathic pulmonary fibrosis (FVC 68% predicted, DLCO 48% predicted) asks about pharmacotherapy to slow FVC decline. Which two oral antifibrotic agents are approved first-line therapies?",
+      "options": [
+        {
+          "text": "High-dose inhaled fluticasone and salmeterol",
+          "rationale": "Inhaled asthma/COPD regimens do not alter fibrotic progression in IPF."
+        },
+        {
+          "text": "Oral methotrexate and hydroxychloroquine",
+          "rationale": "Immunosuppressants are ineffective and harmful in idiopathic UIP/IPF."
+        },
+        {
+          "text": "Prednisone, azathioprine, and N-acetylcysteine",
+          "rationale": "The PANTHER-IPF trial was stopped early because prednisone + azathioprine + NAC increased hospitalizations and death."
+        },
+        {
+          "text": "Pirfenidone or nintedanib antifibrotic therapy",
+          "rationale": "Pirfenidone (TGF-beta/collagen inhibitor) and nintedanib (triple tyrosine kinase inhibitor) slow annual FVC decline by ~50% in IPF; immunosuppressive triple therapy (PANTHER-IPF) increased mortality."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F253",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sarcoidosis Lofgren Syndrome Recognition",
+      "stem": "A 29-year-old woman presents with acute fever, painful erythematous nodules on both shins (erythema nodosum), bilateral ankle arthralgias, and symmetric bilateral hilar lymphadenopathy on chest X-ray. What is this syndrome and its prognosis?",
+      "options": [
+        {
+          "text": "Stage IV fibrotic sarcoidosis with poor prognosis",
+          "rationale": "Stage IV shows irreversible upper-lobe pulmonary fibrosis without spontaneous remission."
+        },
+        {
+          "text": "Disseminated miliary tuberculosis requiring RIPE",
+          "rationale": "Symmetric hilar adenopathy with erythema nodosum and ankle arthritis is classic Lofgren sarcoidosis."
+        },
+        {
+          "text": "Lofgren syndrome with > 80% spontaneous remission",
+          "rationale": "Lofgren syndrome (erythema nodosum + bilateral hilar lymphadenopathy + polyarthralgia/fever) is an acute presentation of sarcoidosis with an excellent prognosis and high spontaneous resolution rate."
+        },
+        {
+          "text": "Heerfordt syndrome requiring immediate transplant",
+          "rationale": "Heerfordt syndrome (uveoparotid fever) comprises uveitis, parotid enlargement, facial palsy, and fever."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F254",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sarcoidosis Hypercalcemia Mechanism",
+      "stem": "A 40-year-old man with pulmonary sarcoidosis develops hypercalcemia (serum calcium 11.8 mg/dL), suppressed PTH, and elevated 1,25-dihydroxyvitamin D (calcitriol). What is the mechanism?",
+      "options": [
+        {
+          "text": "Increased renal tubular calcium reabsorption by PTH",
+          "rationale": "Intact PTH is appropriately suppressed in sarcoidosis-related hypercalcemia."
+        },
+        {
+          "text": "Ectopic parathyroid hormone-related peptide secretion",
+          "rationale": "PTHrP secretion is the mechanism of humoral hypercalcemia of malignancy (e.g., squamous cell lung cancer)."
+        },
+        {
+          "text": "Osteolytic bone metastases from granulomas",
+          "rationale": "Granulomatous hypercalcemia is calcitriol-mediated rather than osteolytic metastasis."
+        },
+        {
+          "text": "Granuloma macrophage 1-alpha-hydroxylase activity",
+          "rationale": "Activated macrophages inside non-caseating sarcoid granulomas express unregulated 1-alpha-hydroxylase, converting 25(OH)D to active calcitriol and increasing gut calcium absorption."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F255",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sarcoidosis BAL CD4:CD8 Ratio",
+      "stem": "A 36-year-old man with bilateral hilar adenopathy and perilymphatic upper-lobe nodules undergoes bronchoscopy with bronchoalveolar lavage (BAL). Which BAL lymphocyte profile strongly supports sarcoidosis?",
+      "options": [
+        {
+          "text": "Neutrophilia > 80% with numerous macrophages",
+          "rationale": "Marked neutrophilia suggests bacterial pneumonia, ARDS, or IPF rather than sarcoidosis."
+        },
+        {
+          "text": "Lymphocytosis with elevated CD4:CD8 ratio > 3.5",
+          "rationale": "Sarcoidosis is a Th1-mediated CD4+ T-cell alveolitis yielding a BAL CD4:CD8 ratio > 3.5 (highly specific), whereas hypersensitivity pneumonitis shows a LOW CD4:CD8 ratio (< 1.0)."
+        },
+        {
+          "text": "Lymphocytosis with markedly low CD4:CD8 < 0.8",
+          "rationale": "A low CD4:CD8 ratio (< 1.0) with marked lymphocytosis (> 50%) is characteristic of hypersensitivity pneumonitis."
+        },
+        {
+          "text": "Eosinophilia exceeding 25% of BAL cells",
+          "rationale": "BAL eosinophils > 25% characterize acute or chronic eosinophilic pneumonia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F256",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hypersensitivity Pneumonitis HRCT & Trigger",
+      "stem": "A 45-year-old pigeon breeder presents with subacute dyspnea, cough, and low-grade fever. HRCT shows centrilobular ground-glass nodules, mosaic attenuation, and 'three-density pattern' (headcheese sign) with air trapping. What is the cornerstone of management?",
+      "options": [
+        {
+          "text": "Complete antigen avoidance plus corticosteroids",
+          "rationale": "Hypersensitivity pneumonitis (extrinsic allergic alveolitis) is caused by inhaled organic antigens (avian proteins, thermophilic actinomycetes); strict antigen avoidance is essential, with prednisone for acute/subacute flares."
+        },
+        {
+          "text": "Broad-spectrum intravenous piperacillin-tazobactam",
+          "rationale": "HP is an immune-mediated granulomatous pneumonitis, not bacterial pneumonia."
+        },
+        {
+          "text": "Surgical decortication of the visceral pleura",
+          "rationale": "HP affects bronchioles and alveoli, not the pleural space."
+        },
+        {
+          "text": "Lifelong oral pirfenidone without antigen removal",
+          "rationale": "Continued exposure drives irreversible fibrotic progression despite antifibrotics."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F257",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Silicosis Classic Radiologic & Infectious Risk",
+      "stem": "A 55-year-old sandblaster presents with dyspnea. Chest CT reveals upper-lobe predominant small rounded nodules and 'eggshell' calcification of hilar and mediastinal lymph nodes. Which opportunistic infection carries a dramatically elevated risk in silicosis?",
+      "options": [
+        {
+          "text": "Pneumocystis jirovecii fungal pneumonia",
+          "rationale": "PCP occurs primarily in severe CD4+ T-cell depletion (HIV, high-dose steroids), not isolated silicosis."
+        },
+        {
+          "text": "Mycobacterium tuberculosis",
+          "rationale": "Silica particles are directly toxic to alveolar macrophages, impairing phagolysosomal killing and increasing the risk of pulmonary tuberculosis 3- to 30-fold."
+        },
+        {
+          "text": "Strongyloides stercoralis hyperinfection",
+          "rationale": "Strongyloides hyperinfection is triggered by systemic corticosteroids or HTLV-1."
+        },
+        {
+          "text": "Legionella pneumophila lobar pneumonia",
+          "rationale": "Silicosis specifically impairs macrophage mycobacterial defense rather than selectively predisposing to Legionella."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F258",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Asbestosis vs Pleural Plaques & Malignancy",
+      "stem": "A 69-year-old retired shipyard pipefitter with a 35-pack-year smoking history has bilateral calcified diaphragmatic pleural plaques and lower-lobe reticular fibrosis on CT. Which malignancy is statistically the MOST COMMON cancer in asbestos-exposed smokers?",
+      "options": [
+        {
+          "text": "Nasopharyngeal squamous cell carcinoma",
+          "rationale": "Nasopharyngeal carcinoma is linked to EBV and nitrosamines, not asbestos."
+        },
+        {
+          "text": "Malignant pleural mesothelioma of pleura",
+          "rationale": "Mesothelioma is the most specific asbestos malignancy, but lung cancer is far more common in smokers."
+        },
+        {
+          "text": "Primary cardiac angiosarcoma of atrium",
+          "rationale": "Cardiac angiosarcoma is unrelated to asbestos exposure."
+        },
+        {
+          "text": "Primary bronchogenic carcinoma of the lung",
+          "rationale": "Although malignant mesothelioma is the most specific tumor for asbestos, bronchogenic lung cancer is far more common overall, with a synergistic multiplicative risk (50–90x) in smokers."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F259",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Berylliosis Diagnostic Confirmation",
+      "stem": "A 42-year-old aerospace alloy machinist develops non-caseating pulmonary granulomas indistinguishable from sarcoidosis on biopsy. Which specific test confirms chronic beryllium disease?",
+      "options": [
+        {
+          "text": "Serum angiotensin-converting enzyme level",
+          "rationale": "ACE levels can be elevated in both sarcoidosis and berylliosis and cannot distinguish them."
+        },
+        {
+          "text": "Beryllium lymphocyte proliferation test (BeLPT)",
+          "rationale": "Chronic beryllium disease is a cell-mediated hypersensitivity reaction confirmed by an abnormal blood or BAL beryllium lymphocyte proliferation test (BeLPT)."
+        },
+        {
+          "text": "Serum IgE against metallic beryllium",
+          "rationale": "Berylliosis is a Type IV T-cell hypersensitivity, not an IgE-mediated Type I allergy."
+        },
+        {
+          "text": "24-hour urine beryllium excretion alone",
+          "rationale": "Urine beryllium reflects exposure, not immunologic sensitization causing granulomatous lung disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F260",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Caplan Syndrome in Coal Workers",
+      "stem": "A 58-year-old coal miner with seropositive rheumatoid arthritis develops multiple well-defined, rapidly enlarging peripheral pulmonary nodules (1–5 cm), some with cavitation, on chest radiograph. What is this entity?",
+      "options": [
+        {
+          "text": "Meigs syndrome benign ovarian fibroma",
+          "rationale": "Meigs syndrome is ovarian fibroma with ascites and right pleural effusion."
+        },
+        {
+          "text": "Caplan syndrome",
+          "rationale": "Caplan syndrome is the combination of coal worker's pneumoconiosis (or silicosis) and rheumatoid arthritis producing large peripheral necrobiotic rheumatoid nodules."
+        },
+        {
+          "text": "Goodpasture anti-GBM pulmonary hemorrhage",
+          "rationale": "Goodpasture causes diffuse alveolar hemorrhage and crescentic GN, not cavitary rheumatoid nodules."
+        },
+        {
+          "text": "Lofgren syndrome acute granulomatosis",
+          "rationale": "Lofgren syndrome is acute sarcoidosis with erythema nodosum and hilar adenopathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F261",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lymphangioleiomyomatosis (LAM) Presentation",
+      "stem": "A 33-year-old non-smoking woman presents with recurrent spontaneous pneumothoraces and a milky right pleural effusion (chylothorax). HRCT reveals diffuse, thin-walled, uniform round cysts throughout all lung zones. Which drug targets the underlying mTOR pathway?",
+      "options": [
+        {
+          "text": "Oral pirfenidone antifibrotic agent",
+          "rationale": "Pirfenidone targets IPF fibroblasts and has no role in mTOR-driven LAM."
+        },
+        {
+          "text": "Oral sirolimus (mTOR inhibitor)",
+          "rationale": "LAM (sporadic or tuberous sclerosis-associated TSC1/TSC2 mutations) causes mTOR hyperactivation and smooth-muscle proliferation around airways/lymphatics; sirolimus stabilizes FEV1 and resolves chylous effusions (MILES trial)."
+        },
+        {
+          "text": "Inhaled pentamidine monthly prophylaxis",
+          "rationale": "Pentamidine prevents PCP, unrelated to LAM."
+        },
+        {
+          "text": "Oral azathioprine purine antimetabolite",
+          "rationale": "Azathioprine does not inhibit mTOR or halt cystic lung destruction in LAM."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F262",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pulmonary Langerhans Cell Histiocytosis (PLCH)",
+      "stem": "A 31-year-old heavy cigarette smoker (20 pack-years) presents with spontaneous pneumothorax. HRCT reveals bizarre-shaped thick- and thin-walled cysts and stellate nodules predominantly in the UPPER and middle lobes, sparing the costophrenic angles. What is the single most important intervention?",
+      "options": [
+        {
+          "text": "Complete and immediate smoking cessation",
+          "rationale": "Over 95% of adult PLCH cases occur in active smokers; smoking cessation alone leads to stabilization or complete regression of nodules and cysts in many patients (CD1a+/Langerin+ Birbeck granules)."
+        },
+        {
+          "text": "Immediate bilateral lung transplantation",
+          "rationale": "Transplantation is last-line for end-stage fibrotic/PH disease, and PLCH can recur if smoking continues."
+        },
+        {
+          "text": "Intravenous cyclophosphamide pulse therapy",
+          "rationale": "Cytotoxic chemotherapy is reserved for refractory multisystem disease, not isolated smoking-related PLCH."
+        },
+        {
+          "text": "Oral sirolimus mTOR pathway blockade",
+          "rationale": "Sirolimus is specific for LAM (uniform diffuse cysts in women), not upper-lobe smoking-related PLCH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F263",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pulmonary Alveolar Proteinosis (PAP)",
+      "stem": "A 44-year-old man presents with progressive dyspnea. HRCT shows diffuse ground-glass opacities with superimposed interlobular septal thickening ('crazy-paving' pattern). BAL returns opaque, milky fluid containing PAS-positive lipoproteinaceous material, and serum anti-GM-CSF antibodies are positive. What is the standard first-line treatment?",
+      "options": [
+        {
+          "text": "High-dose intravenous methylprednisolone",
+          "rationale": "Systemic corticosteroids worsen PAP by further impairing macrophage clearance and predisposing to Nocardia infection."
+        },
+        {
+          "text": "Whole-lung lavage under general anesthesia",
+          "rationale": "Autoimmune PAP (anti-GM-CSF antibodies impairing alveolar macrophage surfactant clearance) is treated first-line with therapeutic whole-lung lavage (plus inhaled GM-CSF in refractory cases)."
+        },
+        {
+          "text": "Oral nintedanib antifibrotic therapy",
+          "rationale": "Antifibrotics do not clear accumulated intra-alveolar surfactant lipoprotein."
+        },
+        {
+          "text": "Intravenous voriconazole antifungal therapy",
+          "rationale": "PAP is an autoimmune surfactant-clearance disorder, not invasive fungal pneumonia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F264",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cryptogenic Organizing Pneumonia (COP)",
+      "stem": "A 56-year-old woman has 2 months of cough, low-grade fever, and bilateral patchy peripheral consolidations that migrate from one lobe to another despite three courses of antibiotics. Biopsy shows intra-alveolar Masson bodies (fibroblastic plugs). What is the treatment of choice?",
+      "options": [
+        {
+          "text": "Oral systemic glucocorticoids (prednisone)",
+          "rationale": "Cryptogenic organizing pneumonia (formerly BOOP) shows migratory peripheral consolidations, reverse-halo (atoll) sign, and Masson bodies, responding dramatically to oral corticosteroids."
+        },
+        {
+          "text": "Intravenous meropenem plus vancomycin",
+          "rationale": "Failure to respond to multiple antibiotic courses with migratory infiltrates excludes typical bacterial pneumonia."
+        },
+        {
+          "text": "Immediate surgical wedge resection",
+          "rationale": "Multifocal migratory COP is treated medically with systemic steroids."
+        },
+        {
+          "text": "Oral pirfenidone antifibrotic monotherapy",
+          "rationale": "COP is highly steroid-responsive inflammatory granulation tissue, not irreversible UIP fibrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F265",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Eosinophilic Pneumonia vs Chronic",
+      "stem": "A 22-year-old man who started smoking cigarettes 2 weeks ago develops acute fever, severe hypoxemic respiratory failure over 4 days, bilateral diffuse infiltrates, and normal peripheral blood eosinophil count. BAL reveals 42% eosinophils. What is the diagnosis and expected response?",
+      "options": [
+        {
+          "text": "Chronic eosinophilic pneumonia; frequent relapses",
+          "rationale": "CEP presents subacutely over months in middle-aged asthmatics with 'photographic negative of pulmonary edema' and frequent relapses."
+        },
+        {
+          "text": "Idiopathic pulmonary fibrosis acute flare",
+          "rationale": "IPF occurs in older adults with honeycombing and neutrophilic BAL, not 42% eosinophils."
+        },
+        {
+          "text": "Churg-Strauss EGPA systemic vasculitis",
+          "rationale": "EGPA presents with longstanding asthma, peripheral eosinophilia, neuropathy, and ANCA-associated vasculitis."
+        },
+        {
+          "text": "Acute eosinophilic pneumonia; rapid steroid cure",
+          "rationale": "AEP is strongly linked to recent smoking initiation, often lacks peripheral blood eosinophilia initially, shows > 25% BAL eosinophils, and resolves rapidly with corticosteroids without relapse."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F266",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Drug-Induced ILD: Amiodarone vs Bleomycin",
+      "stem": "A 70-year-old man taking amiodarone 400 mg daily for 2 years develops dyspnea and dry cough. Non-contrast chest CT shows high-attenuation (bright) pulmonary infiltrates and an abnormally hyperdense liver. BAL shows foamy macrophages with lamellar inclusions. What is the management?",
+      "options": [
+        {
+          "text": "Continue amiodarone and add furosemide",
+          "rationale": "Continuing amiodarone leads to progressive irreversible fibrosis and high mortality."
+        },
+        {
+          "text": "Start high-flow 100% FiO2 oxygen therapy",
+          "rationale": "High FiO2 worsens free-radical pulmonary toxicity (especially notorious in bleomycin and amiodarone lung injury)."
+        },
+        {
+          "text": "Give oral N-acetylcysteine monotherapy",
+          "rationale": "NAC alone does not reverse amiodarone-induced pneumonitis."
+        },
+        {
+          "text": "Discontinue amiodarone and start prednisone",
+          "rationale": "Amiodarone pulmonary toxicity (lipidosis/phospholipidosis with foamy macrophages and high-attenuation iodine-rich infiltrates) requires stopping amiodarone and giving systemic steroids for symptomatic disease."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F267",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Systemic Sclerosis ILD First-Line Immunotherapy",
+      "stem": "A 48-year-old woman with diffuse cutaneous systemic sclerosis (anti-Scl-70 positive) develops NSIP-pattern interstitial lung disease with FVC declining from 82% to 68%. Which immunosuppressive agent is preferred first-line therapy (with nintedanib for progressive fibrosis)?",
+      "options": [
+        {
+          "text": "Oral colchicine twice daily monotherapy",
+          "rationale": "Colchicine does not halt fibrotic progression in SSc-ILD."
+        },
+        {
+          "text": "Oral mycophenolate mofetil (MMF)",
+          "rationale": "Based on SLS-II, mycophenolate mofetil is preferred first-line therapy for SSc-ILD (equal efficacy and far better tolerability than cyclophosphamide); high-dose steroids are avoided due to scleroderma renal crisis risk."
+        },
+        {
+          "text": "Oral hydroxychloroquine monotherapy",
+          "rationale": "Hydroxychloroquine has no disease-modifying efficacy for systemic sclerosis ILD."
+        },
+        {
+          "text": "High-dose oral prednisone 60 mg daily",
+          "rationale": "High-dose glucocorticoids (> 15 mg/day) trigger life-threatening scleroderma renal crisis in diffuse SSc."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F268",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Light Criteria for Exudative Pleural Effusion",
+      "stem": "A 62-year-old man undergoes thoracentesis for a right pleural effusion. Pleural fluid protein is 3.8 g/dL (serum 6.4 g/dL), pleural LDH is 180 U/L (serum 240 U/L; lab upper normal limit 200 U/L). How is this effusion classified by Light criteria?",
+      "options": [
+        {
+          "text": "Transudative pleural effusion (meets none)",
+          "rationale": "All three Light criteria exceed the exudative cutoffs here."
+        },
+        {
+          "text": "Exudative pleural effusion (meets all criteria)",
+          "rationale": "Light criteria define an exudate if ANY ONE is met: pleural/serum protein > 0.5 (here 0.59), pleural/serum LDH > 0.6 (here 0.75), or pleural LDH > 2/3 serum ULN (> 133 U/L; here 180)."
+        },
+        {
+          "text": "Indeterminate requiring pleural biopsy now",
+          "rationale": "Light criteria unambiguously classify this fluid as an exudate."
+        },
+        {
+          "text": "Chylothorax based on LDH ratio alone",
+          "rationale": "Chylothorax requires pleural triglycerides > 110 mg/dL, not Light LDH ratios."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F269",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pseudoexudate in Diuresed Heart Failure",
+      "stem": "A 74-year-old man with HFrEF receives aggressive IV furosemide for 4 days. Subsequent thoracentesis yields a borderline exudate by Light criteria (pleural/serum protein 0.54). Which calculation best confirms a true transudate misclassified by diuresis?",
+      "options": [
+        {
+          "text": "Pleural fluid amylase > 200 U/L",
+          "rationale": "Elevated pleural amylase indicates pancreatitis, esophageal rupture, or malignancy."
+        },
+        {
+          "text": "Pleural fluid pH exceeding 7.45",
+          "rationale": "A high pleural pH does not distinguish diuresed HF transudates from benign exudates."
+        },
+        {
+          "text": "Serum-to-pleural albumin gradient > 1.2 g/dL",
+          "rationale": "Diuresis concentrates pleural protein, causing ~25% of HF transudates to meet Light exudate criteria; a serum-minus-pleural albumin gradient > 1.2 g/dL (or protein gradient > 3.1 g/dL) correctly reclassifies it as a transudate."
+        },
+        {
+          "text": "Pleural fluid glucose > 100 mg/dL",
+          "rationale": "Normal glucose occurs in both transudates and many uncomplicated exudates."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F270",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Complicated Parapneumonic Effusion Tube Thoracostomy",
+      "stem": "A 55-year-old man with right lower lobe pneumonia undergoes thoracentesis for a moderate pleural effusion. Fluid is turbid with pH 7.12, glucose 34 mg/dL, LDH 1,450 U/L, and negative Gram stain. What is the immediate management beyond IV antibiotics?",
+      "options": [
+        {
+          "text": "Start high-dose oral prednisolone taper",
+          "rationale": "Corticosteroids do not drain infected acidic pleural fluid."
+        },
+        {
+          "text": "Continue oral antibiotics without drainage",
+          "rationale": "Undrained complicated parapneumonic effusions progress to organized empyema and trapped lung."
+        },
+        {
+          "text": "Insert chest tube for pleural space drainage",
+          "rationale": "A complicated parapneumonic effusion (pleural pH < 7.20, glucose < 60 mg/dL, frank pus/empyema, positive Gram stain/culture, or loculations) will not resolve with antibiotics alone and mandates tube thoracostomy drainage."
+        },
+        {
+          "text": "Perform chemical talc pleurodesis immediately",
+          "rationale": "Pleurodesis is contraindicated in active pleural infection and reserved for malignant effusions."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F271",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tuberculous Pleural Effusion Diagnostic Biomarker",
+      "stem": "A 32-year-old man in India presents with subacute fever, pleuritic pain, and a unilateral right pleural effusion. Thoracentesis reveals a lymphocyte-predominant (88%) exudate with very few mesothelial cells (< 5%), negative AFB smear, and adenosine deaminase (ADA) of 74 U/L. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Rheumatoid pleural effusion without TB",
+          "rationale": "While rheumatoid effusions can raise ADA, they typically show very low glucose (< 30 mg/dL) in known RA patients."
+        },
+        {
+          "text": "Congestive heart failure transudate",
+          "rationale": "Heart failure causes a transudate with low ADA and abundant mesothelial cells."
+        },
+        {
+          "text": "Tuberculous pleuritis",
+          "rationale": "In high-TB-prevalence settings, a lymphocytic exudate with ADA > 40 U/L and scant mesothelial cells has > 90% sensitivity and specificity for tuberculous pleuritis; pleural biopsy/GeneXpert further confirms."
+        },
+        {
+          "text": "Acute bacterial empyema from pneumococcus",
+          "rationale": "Bacterial empyema is neutrophil-predominant with purulent fluid, not 88% lymphocytes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F272",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chylothorax vs Pseudochylothorax Criteria",
+      "stem": "Following esophagectomy, a 61-year-old man develops a milky left pleural effusion. Pleural fluid analysis shows triglycerides 320 mg/dL and presence of chylomicrons. What structure was injured?",
+      "options": [
+        {
+          "text": "Left phrenic artery collateral",
+          "rationale": "Arterial injury causes bloody hemothorax (pleural Hct > 50% serum Hct)."
+        },
+        {
+          "text": "Thoracic duct lymphatic channel",
+          "rationale": "Pleural triglycerides > 110 mg/dL (and chylomicrons) confirm true chylothorax from thoracic duct injury/obstruction (below T5 right-sided, above T5 left-sided); pseudochylothorax has high cholesterol (> 200 mg/dL) and cholesterol crystals."
+        },
+        {
+          "text": "Distal thoracic esophageal mucosa",
+          "rationale": "Esophageal rupture causes high salivary amylase, pH < 7.0, and food particles."
+        },
+        {
+          "text": "Left pulmonary venous confluence",
+          "rationale": "Pulmonary vein injury causes hemothorax rather than triglyceride-rich chylothorax."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F273",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hemothorax Quantitative Diagnostic Cutoff",
+      "stem": "A 40-year-old man sustains blunt chest trauma and has a bloody pleural effusion on thoracentesis. Peripheral venous hematocrit is 36%. What pleural fluid hematocrit confirms a true hemothorax?",
+      "options": [
+        {
+          "text": "Pleural fluid hematocrit >= 2% (any pink tint)",
+          "rationale": "Minor trauma or malignant effusions can look red at Hct 1–5% without representing a true hemothorax."
+        },
+        {
+          "text": "Pleural fluid hematocrit strictly > 100% serum",
+          "rationale": "Pleural hematocrit cannot exceed 100% of peripheral blood hematocrit."
+        },
+        {
+          "text": "Pleural fluid hematocrit >= 18% (>= 50% serum)",
+          "rationale": "A true hemothorax is defined by pleural fluid hematocrit >= 50% of the peripheral blood hematocrit (here >= 18%), whereas even 1–2% blood can make an effusion look grossly red."
+        },
+        {
+          "text": "Pleural fluid hematocrit >= 10% (> 25% serum)",
+          "rationale": "The validated diagnostic threshold for hemothorax is >= 50% of peripheral blood hematocrit."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F274",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Re-Expansion Pulmonary Edema Prevention",
+      "stem": "A 65-year-old woman with a massive malignant pleural effusion undergoes therapeutic thoracentesis. What volume limit per session is recommended to prevent re-expansion pulmonary edema?",
+      "options": [
+        {
+          "text": "Limit drainage to <= 1.5 liters per session",
+          "rationale": "Limiting single-session thoracentesis removal to <= 1,500 mL (or stopping immediately if chest discomfort/cough develops or pleural pressure falls < -20 cm H2O) prevents re-expansion pulmonary edema."
+        },
+        {
+          "text": "Drain up to 4.5 liters rapidly via suction",
+          "rationale": "Rapid massive drainage causes microvascular reperfusion injury and fatal re-expansion pulmonary edema."
+        },
+        {
+          "text": "Apply -80 cm H2O wall suction continuously",
+          "rationale": "High negative suction dramatically increases the risk of re-expansion pulmonary edema."
+        },
+        {
+          "text": "Limit drainage strictly to 100 mL per day",
+          "rationale": "Removing only 100 mL is purely diagnostic and provides no symptomatic relief."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F275",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Urinothorax Diagnostic Ratio",
+      "stem": "A 58-year-old man with obstructive uropathy develops a right pleural effusion. Thoracentesis yields a clear, acidic (pH 6.8) transudate smelling faintly of ammonia. Which pleural-to-serum ratio confirms urinothorax?",
+      "options": [
+        {
+          "text": "Pleural fluid-to-serum bilirubin ratio > 1.0",
+          "rationale": "High pleural bilirubin indicates bilothorax (biliopleural fistula)."
+        },
+        {
+          "text": "Pleural fluid-to-serum glucose ratio > 2.0",
+          "rationale": "Pleural glucose does not exceed twice serum glucose in urinothorax."
+        },
+        {
+          "text": "Pleural fluid-to-serum creatinine ratio > 1.0",
+          "rationale": "Urinothorax is a rare cause of transudative effusion with low pH (< 7.40) and is definitively diagnosed when pleural fluid creatinine exceeds serum creatinine (ratio > 1.0)."
+        },
+        {
+          "text": "Pleural fluid-to-serum amylase ratio > 2.0",
+          "rationale": "High pleural amylase indicates pancreatitis, esophageal rupture, or adenocarcinoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F276",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Esophageal Rupture (Boerhaave) Pleural Fluid",
+      "stem": "A 52-year-old man develops severe chest pain, subcutaneous emphysema, and a left pleural effusion after forceful retching. Pleural fluid shows pH 6.4, very low glucose, and amylase 1,200 U/L. Which amylase isoenzyme predominates?",
+      "options": [
+        {
+          "text": "Salivary-type amylase isoenzyme",
+          "rationale": "Boerhaave esophageal perforation leaks swallowed saliva into the left pleural space, producing profoundly acidic fluid (pH < 7.0) with elevated SALIVARY amylase (unlike pancreatic amylase in pancreatitis)."
+        },
+        {
+          "text": "Macroamylase immunoglobulin complexes",
+          "rationale": "Macroamylase is a benign serum assay interference unrelated to esophageal perforation."
+        },
+        {
+          "text": "Pancreatic-type amylase isoenzyme",
+          "rationale": "Pancreatic amylase predominates in pancreaticopleural fistula or acute pancreatitis effusions."
+        },
+        {
+          "text": "Hepatic-type alkaline phosphatase",
+          "rationale": "Alkaline phosphatase is not the diagnostic pleural enzyme in Boerhaave syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F277",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tension Pneumothorax Immediate Bedside Action",
+      "stem": "A 30-year-old man on mechanical ventilation suddenly develops BP 68/40 mmHg, HR 142/min, SpO2 78%, absent breath sounds and hyperresonance over the right hemithorax, distended neck veins, and leftward tracheal deviation. What is the immediate action?",
+      "options": [
+        {
+          "text": "Obtain portable stat chest radiograph first",
+          "rationale": "Waiting for radiography in tension pneumothorax causes preventable cardiac arrest."
+        },
+        {
+          "text": "Perform urgent CT pulmonary angiography",
+          "rationale": "Moving an unstable tension pneumothorax patient to CT is fatal."
+        },
+        {
+          "text": "Immediate needle decompression followed by chest tube",
+          "rationale": "Tension pneumothorax is a clinical diagnosis causing obstructive shock; never delay for chest X-ray—perform immediate needle/finger thoracostomy decompression followed by definitive chest tube insertion."
+        },
+        {
+          "text": "Increase ventilator PEEP from 5 to 15 cm H2O",
+          "rationale": "Higher PEEP forces more air into the pleural space and worsens tension physiology."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F278",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary vs Secondary Spontaneous Pneumothorax",
+      "stem": "A 66-year-old man with severe bullous COPD develops acute dyspnea and a 2.5 cm right pneumothorax (secondary spontaneous pneumothorax). He is hypoxic (SpO2 88%). What is the appropriate management?",
+      "options": [
+        {
+          "text": "Discharge home with repeat X-ray in 1 week",
+          "rationale": "Discharging a hypoxic secondary pneumothorax patient risks fatal respiratory failure."
+        },
+        {
+          "text": "Simple needle aspiration and immediate discharge",
+          "rationale": "Simple aspiration with discharge may be considered in small stable primary pneumothorax, not hypoxic secondary pneumothorax."
+        },
+        {
+          "text": "Start high-dose oral corticosteroids alone",
+          "rationale": "Steroids do not evacuate pleural air or re-expand a collapsed lung."
+        },
+        {
+          "text": "Hospitalize, give oxygen, and insert chest tube",
+          "rationale": "Secondary spontaneous pneumothorax occurs in diseased lungs (COPD, ILD, CF) with minimal reserve and high mortality, requiring hospitalization, supplemental oxygen, and small-bore chest tube drainage (plus pleurodesis/VATS to prevent recurrence)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F279",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Trapped Lung vs Lung Entrapment",
+      "stem": "A 64-year-old man with remote empyema has a chronic asymptomatic transudative pleural effusion. After thoracentesis, chest X-ray shows a 'pneumothorax ex vacuo' (air/fluid rim with unexpanded lung) and pleural manometry shows markedly steep elastance (> 14.5 cm H2O/L). What is this condition?",
+      "options": [
+        {
+          "text": "Acute bronchopleural fistula from needle",
+          "rationale": "Pneumothorax ex vacuo is asymptomatic air drawn into the vacuum space and does not respond to aggressive suction."
+        },
+        {
+          "text": "Trapped lung from chronic fibrous visceral peel",
+          "rationale": "A mature fibrous visceral pleural peel prevents full lung re-expansion (trapped lung), causing negative pleural pressure, transudative fluid, and pneumothorax ex vacuo after drainage; pleurodesis will fail, requiring tunneled catheter or decortication if symptomatic."
+        },
+        {
+          "text": "Acute hepatic hydrothorax translocation",
+          "rationale": "Hepatic hydrothorax occurs in portal hypertension/cirrhosis with diaphragmatic defects."
+        },
+        {
+          "text": "Acute malignant pleural effusion progression",
+          "rationale": "Malignant active inflammation causes exudative 'lung entrapment', whereas remote healed peel causes transudative 'trapped lung'."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F280",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Malignant Pleural Effusion Recurrent Management",
+      "stem": "A 68-year-old woman with metastatic lung adenocarcinoma has recurrent symptomatic right malignant pleural effusions requiring repeated thoracenteses, and her lung fails to fully expand (trapped lung). What is the best palliative option?",
+      "options": [
+        {
+          "text": "Indwelling tunneled pleural catheter (PleurX)",
+          "rationale": "When a malignant pleural effusion recurs with a non-expandable (trapped) lung, chemical pleurodesis fails because visceral and parietal pleura cannot appose; an indwelling tunneled pleural catheter provides optimal outpatient palliation."
+        },
+        {
+          "text": "Talc slurry chemical pleurodesis via tube",
+          "rationale": "Pleurodesis requires full lung re-expansion and pleural apposition to succeed."
+        },
+        {
+          "text": "Radical extrapleural pneumonectomy surgery",
+          "rationale": "Extensive curative-intent surgery is inappropriate in metastatic adenocarcinoma."
+        },
+        {
+          "text": "High-dose intravenous furosemide infusion",
+          "rationale": "Loop diuretics do not clear exudative malignant pleural effusions."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F281",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatic Hydrothorax Management Pitfall",
+      "stem": "A 59-year-old man with decompensated alcoholic cirrhosis and tense ascites has a large right-sided transudative pleural effusion (hepatic hydrothorax). Why should routine chest tube placement be avoided?",
+      "options": [
+        {
+          "text": "Massive protein/fluid loss, renal failure, infection",
+          "rationale": "Chest tubes in hepatic hydrothorax cause relentless liters-per-day fluid/electrolyte/albumin depletion, acute kidney injury, spontaneous empyema, and high mortality; use salt restriction, diuretics, therapeutic thoracentesis, TIPS, or liver transplant."
+        },
+        {
+          "text": "Risk of immediate pulmonary artery rupture",
+          "rationale": "Chest tubes do not typically rupture the pulmonary artery in cirrhosis."
+        },
+        {
+          "text": "Hepatic hydrothorax is always a left exudate",
+          "rationale": "Hepatic hydrothorax is right-sided in ~85% of cases and transudative."
+        },
+        {
+          "text": "Pleural fluid contains high levels of ammonia",
+          "rationale": "The major lethal hazard of chest tubes is intractable fluid/protein depletion and infection."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F282",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Yellow Nail Syndrome Classic Triad",
+      "stem": "A 55-year-old woman presents with slow-growing thick yellow dystrophic nails, chronic bilateral lower-extremity lymphedema, and recurrent lymphocytic exudative pleural effusions. What is the underlying defect?",
+      "options": [
+        {
+          "text": "Chronic disseminated nail dermatophyte infection",
+          "rationale": "Yellow nail syndrome is a lymphatic disorder, not simple onychomycosis."
+        },
+        {
+          "text": "Autoimmune destruction of alveolar type II cells",
+          "rationale": "Surfactant deficiency is unrelated to yellow nail syndrome."
+        },
+        {
+          "text": "Hypoplastic or impaired lymphatic drainage",
+          "rationale": "Yellow nail syndrome (thick yellow nails, lymphedema, and pleural effusions/bronchiectasis) is caused by congenital or acquired functional lymphatic drainage impairment."
+        },
+        {
+          "text": "Severe chronic zinc and biotin deficiency",
+          "rationale": "Nutritional deficiency does not produce lymphedema and recurrent pleural effusions."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F283",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rheumatoid Pleural Effusion Classic Fluid",
+      "stem": "A 57-year-old man with longstanding seropositive rheumatoid arthritis develops a persistent pleural effusion. Thoracentesis reveals an exudate with glucose 18 mg/dL, pH 7.10, high LDH, low complement, and sterile cultures. What causes the profoundly low glucose?",
+      "options": [
+        {
+          "text": "Severe systemic fasting hypoglycemia",
+          "rationale": "Serum glucose is normal; the glucose drop is strictly localized to the pleural space."
+        },
+        {
+          "text": "Occult anaerobic bacterial empyema always",
+          "rationale": "Sterile rheumatoid effusions notoriously mimic empyema biochemically (very low glucose and pH)."
+        },
+        {
+          "text": "Excessive pleural insulin secretion",
+          "rationale": "Pleural mesothelial cells do not secrete insulin."
+        },
+        {
+          "text": "Impaired glucose transport across thickened pleura",
+          "rationale": "Rheumatoid pleural effusions characteristically have markedly low glucose (< 30 mg/dL) and low pH due to selective impairment of glucose transport across the inflamed rheumatoid pleura and local metabolic consumption."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F284",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Goodpasture Syndrome Pulmonary-Renal Biopsy",
+      "stem": "A 26-year-old male smoker presents with hemoptysis, bilateral alveolar infiltrates, and rapidly progressive glomerulonephritis (creatinine 4.1 mg/dL). Immunofluorescence on renal biopsy shows linear IgG deposition along the glomerular basement membrane. What is the antigenic target?",
+      "options": [
+        {
+          "text": "Myeloperoxidase in neutrophil granules",
+          "rationale": "Anti-MPO (p-ANCA) causes pauci-immune crescentic GN without linear IgG deposition."
+        },
+        {
+          "text": "Phospholipase A2 receptor on podocytes",
+          "rationale": "Anti-PLA2R causes primary membranous nephropathy with granular subepithelial deposits."
+        },
+        {
+          "text": "Double-stranded DNA immune complexes",
+          "rationale": "Lupus nephritis produces granular 'full-house' immune complex deposition, not linear IgG."
+        },
+        {
+          "text": "Alpha-3 chain of type IV collagen",
+          "rationale": "Anti-GBM disease (Goodpasture syndrome) targets the NC1 domain of the alpha-3 chain of type IV collagen found in glomerular and alveolar basement membranes; treat urgently with plasmapheresis, cyclophosphamide, and steroids."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F285",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Malignant Pleural Mesothelioma Imaging & Biopsy",
+      "stem": "A 71-year-old man with 30 years of asbestos exposure develops constant non-pleuritic right chest wall pain and dyspnea. Chest CT shows nodular circumferential pleural thickening encasing the right lung with volume loss and mediastinal pleural involvement. What is the definitive diagnostic procedure?",
+      "options": [
+        {
+          "text": "Thoracoscopic (VATS) full-thickness pleural biopsy",
+          "rationale": "Pleural fluid cytology has poor sensitivity (~30%) for mesothelioma; VATS-guided pleural biopsy (calretinin+, WT1+, CK5/6+, BAP1 loss) is the gold standard."
+        },
+        {
+          "text": "Single thoracentesis for cytology alone",
+          "rationale": "Cytology alone frequently misses sarcomatoid/biphasic mesothelioma and cannot prove stromal invasion."
+        },
+        {
+          "text": "Serum mesothelin biomarker without biopsy",
+          "rationale": "Biomarkers lack sufficient specificity to establish a cancer diagnosis without histology."
+        },
+        {
+          "text": "Sputum cytology on three consecutive mornings",
+          "rationale": "Mesothelioma arises from the pleura, not bronchial epithelium, so sputum cytology is negative."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F286",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Lateral Decubitus X-Ray Sensitivity for Effusion",
+      "stem": "A hospitalized patient has suspected small right pleural effusion. While an upright PA chest X-ray typically requires 200–300 mL of fluid to blunt the costophrenic angle, how little fluid can a lateral decubitus radiograph detect (and what modality is even more sensitive)?",
+      "options": [
+        {
+          "text": "At least 500 mL on lateral decubitus",
+          "rationale": "Five hundred milliliters is easily visible on standard upright radiographs."
+        },
+        {
+          "text": "About 50 mL on decubitus; ultrasound most sensitive",
+          "rationale": "A lateral decubitus view detects as little as 50 mL of free-flowing fluid (and checks if thickness > 10 mm for safe tap), while bedside thoracic ultrasound is even more sensitive and guides safe thoracentesis."
+        },
+        {
+          "text": "Decubitus X-ray cannot detect pleural fluid",
+          "rationale": "Lateral decubitus radiography specifically layers free-flowing pleural fluid along the dependent chest wall."
+        },
+        {
+          "text": "At least 1,000 mL on lateral decubitus",
+          "rationale": "One liter produces a massive meniscus on upright PA chest X-ray."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F287",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Interstitial Lung Disease in Rheumatoid Arthritis",
+      "stem": "A 62-year-old male smoker with high-titer anti-CCP rheumatoid arthritis develops progressive dyspnea. Unlike most other connective tissue diseases (which predominantly cause NSIP), which ILD histologic/radiologic pattern is MOST COMMON in rheumatoid arthritis?",
+      "options": [
+        {
+          "text": "Usual interstitial pneumonia (UIP) pattern",
+          "rationale": "Rheumatoid arthritis is the key connective tissue disease exception where UIP (honeycombing, worse prognosis) is more common than NSIP."
+        },
+        {
+          "text": "Desquamative interstitial pneumonia (DIP)",
+          "rationale": "DIP is a smoking-related macrophage-filled ILD rather than the predominant RA pattern."
+        },
+        {
+          "text": "Lymphocytic interstitial pneumonia (LIP)",
+          "rationale": "LIP is classically associated with Sjogren syndrome and HIV, not predominantly RA."
+        },
+        {
+          "text": "Pulmonary alveolar proteinosis (PAP)",
+          "rationale": "PAP is caused by anti-GM-CSF antibodies, not rheumatoid arthritis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F288",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Antisynthetase Syndrome Pulmonary Presentation",
+      "stem": "A 49-year-old woman presents with progressive NSIP/organizing pneumonia ILD, proximal muscle weakness, Raynaud phenomenon, non-erosive arthritis, and hyperkeratotic fissured skin on the radial fingers ('mechanic's hands'). Which autoantibody is classically positive?",
+      "options": [
+        {
+          "text": "Anti-centromere antibody (limited SSc)",
+          "rationale": "Anti-centromere antibodies associate with limited cutaneous SSc and pulmonary arterial hypertension rather than mechanic's hands."
+        },
+        {
+          "text": "Anti-Jo-1 (histidyl-tRNA synthetase) antibody",
+          "rationale": "Antisynthetase syndrome (ILD, myositis, mechanic's hands, Raynaud, arthritis, fever) is most commonly associated with anti-Jo-1 antibodies."
+        },
+        {
+          "text": "Anti-Smith antibody (systemic lupus)",
+          "rationale": "Anti-Smith is highly specific for SLE, not antisynthetase syndrome."
+        },
+        {
+          "text": "Anti-mitochondrial antibody (PBC)",
+          "rationale": "AMA is specific for primary biliary cholangitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F289",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Radiation Pneumonitis Timing & Treatment",
+      "stem": "A 63-year-old woman who completed thoracic radiotherapy for breast cancer 8 weeks ago develops fever, dry cough, and dyspnea. Chest CT shows ground-glass opacities and consolidation strictly conforming to the straight geometric borders of the radiation port. What is the management?",
+      "options": [
+        {
+          "text": "Intravenous broad-spectrum antibiotics only",
+          "rationale": "Straight geometric port-confined infiltrates 8 weeks post-RT indicate radiation pneumonitis, not bacterial pneumonia."
+        },
+        {
+          "text": "Anticoagulation with therapeutic enoxaparin",
+          "rationale": "Anticoagulation treats PE, not radiation-induced pneumonitis."
+        },
+        {
+          "text": "Systemic oral corticosteroids",
+          "rationale": "Acute radiation pneumonitis occurs 1–6 months post-RT with straight-edged port-confined infiltrates; symptomatic patients respond well to systemic prednisone tapered slowly over 4–8 weeks."
+        },
+        {
+          "text": "Immediate surgical lobectomy of irradiated lung",
+          "rationale": "Surgery is never indicated for acute radiation pneumonitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F290",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nitrofurantoin Chronic Pulmonary Toxicity",
+      "stem": "A 74-year-old woman taking daily nitrofurantoin for 14 months for recurrent UTI prophylaxis develops progressive dyspnea, dry cough, and bilateral basilar reticular fibrosis on CT. What is the first essential step?",
+      "options": [
+        {
+          "text": "Continue drug and add oral theophylline",
+          "rationale": "Theophylline does not prevent drug-induced pulmonary fibrosis."
+        },
+        {
+          "text": "Continue drug and schedule annual X-rays",
+          "rationale": "Ongoing exposure is directly fibrogenic and must be stopped."
+        },
+        {
+          "text": "Immediately discontinue nitrofurantoin prophylaxis",
+          "rationale": "Chronic nitrofurantoin lung toxicity (> 6 months use) causes progressive interstitial fibrosis mimicking IPF; immediate drug withdrawal is mandatory and may stabilize or partially reverse fibrosis."
+        },
+        {
+          "text": "Switch to double-dose nitrofurantoin",
+          "rationale": "Continuing or escalating nitrofurantoin causes progressive irreversible respiratory failure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F291",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Combined Pulmonary Fibrosis and Emphysema (CPFE)",
+      "stem": "A 67-year-old heavy smoker has severe exertional dyspnea and hypoxemia. PFTs paradoxically show near-normal spirometry (FEV1 92%, FVC 90%, TLC 94%) alongside a severely reduced DLCO of 26% predicted. Chest CT shows upper-lobe emphysema and lower-lobe UIP fibrosis. What explains the normal lung volumes?",
+      "options": [
+        {
+          "text": "Technical calibration error of spirometer",
+          "rationale": "Near-normal volumes with profoundly low DLCO is the classic physiologic signature of CPFE."
+        },
+        {
+          "text": "Opposing hyperinflation and fibrotic restriction",
+          "rationale": "In CPFE, upper-lobe emphysema (increasing compliance/volume) and lower-lobe fibrosis (increasing elastic recoil/shrinking volume) cancel out on spirometry, leaving normal volumes but catastrophic DLCO loss and frequent Group 3 PH."
+        },
+        {
+          "text": "Early-stage mild bronchial asthma only",
+          "rationale": "Asthma preserves or elevates DLCO and lacks UIP honeycombing."
+        },
+        {
+          "text": "Isolated chest wall kyphoscoliosis",
+          "rationale": "Kyphoscoliosis lowers TLC while preserving DLCO/VA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Pulmonary Hypertension Due to Lung Disease or Hypoxia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK587358/",
+          "locator": "Hemodynamic Definition and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F292",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Desquamative Interstitial Pneumonia (DIP)",
+      "stem": "A 46-year-old smoker presents with subacute dyspnea and diffuse basilar ground-glass opacities on HRCT. Lung biopsy demonstrates uniform accumulation of pigmented brown macrophages filling alveolar spaces without honeycombing. What is the diagnosis and key treatment?",
+      "options": [
+        {
+          "text": "Desquamative interstitial pneumonia; stop smoking",
+          "rationale": "DIP (along with RB-ILD) is a smoking-related ILD characterized by intra-alveolar pigmented macrophages; smoking cessation (plus steroids if severe) yields a very favorable prognosis."
+        },
+        {
+          "text": "Acute interstitial pneumonia; emergent transplant",
+          "rationale": "AIP (Hamman-Rich) presents as fulminant diffuse alveolar damage (ARDS-like), not subacute pigmented macrophages."
+        },
+        {
+          "text": "Pulmonary alveolar proteinosis; whole-lung lavage",
+          "rationale": "PAP shows acellular PAS-positive lipoproteinaceous exudate rather than pigmented macrophages."
+        },
+        {
+          "text": "Idiopathic pulmonary fibrosis; nintedanib only",
+          "rationale": "IPF shows heterogeneous fibroblastic foci and honeycombing, not uniform alveolar macrophage filling."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F293",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Meigs Syndrome Clinical Triad",
+      "stem": "A 56-year-old woman presents with a right-sided transudative pleural effusion, moderate ascites, elevated CA-125, and a solid benign right ovarian mass (fibroma). What happens to the pleural effusion and ascites after surgical resection of the ovarian fibroma?",
+      "options": [
+        {
+          "text": "Progression to malignant pleural mesothelioma",
+          "rationale": "Meigs syndrome is completely benign and does not cause mesothelioma."
+        },
+        {
+          "text": "Requirement for lifelong chest tube drainage",
+          "rationale": "Pleural effusion resolves spontaneously after resection of the benign ovarian fibroma."
+        },
+        {
+          "text": "Mandatory six cycles of platinum chemotherapy",
+          "rationale": "Chemotherapy is unnecessary for a benign ovarian fibroma."
+        },
+        {
+          "text": "Complete permanent resolution of both effusions",
+          "rationale": "Meigs syndrome (benign ovarian fibroma + ascites + pleural effusion) mimics metastatic ovarian cancer (even raising CA-125), but surgical tumor resection completely and permanently cures both ascites and pleural effusion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F294",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Birt-Hogg-Dube Syndrome Lung Cysts",
+      "stem": "A 42-year-old non-smoker presents with recurrent spontaneous pneumothoraces, multiple flesh-colored facial papules (fibrofolliculomas), and a family history of renal cell carcinoma. Chest CT shows thin-walled basilar and subpleural lung cysts. Which gene is mutated?",
+      "options": [
+        {
+          "text": "SERPINA1 alpha-1 antitrypsin gene",
+          "rationale": "SERPINA1 causes basilar panacinar emphysema without fibrofolliculomas or renal tumors."
+        },
+        {
+          "text": "FBN1 fibrillin-1 structural protein gene",
+          "rationale": "FBN1 causes Marfan syndrome with apical blebs and aortic root aneurysms."
+        },
+        {
+          "text": "Folliculin (FLCN) tumor suppressor gene",
+          "rationale": "Birt-Hogg-Dube syndrome is caused by autosomal-dominant FLCN mutations, presenting with facial fibrofolliculomas, lower-lobe cysts/pneumothoraces, and chromophobe/oncocytic renal tumors."
+        },
+        {
+          "text": "TSC2 tuberous sclerosis complex gene",
+          "rationale": "TSC2 mutations cause LAM with diffuse uniform cysts and renal angiomyolipomas."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F295",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "IPF GAP Prognostic Index Variables",
+      "stem": "Which four clinical variables are used in the validated GAP model to stage mortality risk in idiopathic pulmonary fibrosis?",
+      "options": [
+        {
+          "text": "Gender, Age, FVC% predicted, DLCO% predicted",
+          "rationale": "The GAP index assigns points for Gender (male), Age, and two Physiology variables (FVC% and DLCO%) to estimate 1-, 2-, and 3-year mortality and guide lung transplant referral."
+        },
+        {
+          "text": "Glucose, Age, FEV1/FVC, Neutrophil count",
+          "rationale": "FEV1/FVC is elevated/normal in IPF and is not part of the GAP score."
+        },
+        {
+          "text": "Genetics, ANA titer, PaO2, Pleural fluid",
+          "rationale": "None of these four parameters are included in the GAP staging model."
+        },
+        {
+          "text": "Gender, Albumin, PEEP, Pulmonary pressure",
+          "rationale": "Albumin and PEEP are not GAP model variables."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F296",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pulmonary Sarcoidosis Scadding Stage II",
+      "stem": "A 38-year-old woman with sarcoidosis has a chest radiograph showing bilateral hilar lymphadenopathy PLUS bilateral upper-lobe reticular parenchymal infiltrates without fibrosis. What is her Scadding stage?",
+      "options": [
+        {
+          "text": "Scadding Stage II sarcoidosis",
+          "rationale": "Scadding radiographic staging: 0 = normal CXR, I = hilar adenopathy alone, II = hilar adenopathy + parenchymal infiltrates, III = parenchymal infiltrates alone, IV = pulmonary fibrosis/honeycombing."
+        },
+        {
+          "text": "Scadding Stage I sarcoidosis",
+          "rationale": "Stage I exhibits bilateral hilar lymphadenopathy without parenchymal infiltrates."
+        },
+        {
+          "text": "Scadding Stage IV sarcoidosis",
+          "rationale": "Stage IV denotes irreversible pulmonary fibrosis, architectural distortion, and volume loss."
+        },
+        {
+          "text": "Scadding Stage III sarcoidosis",
+          "rationale": "Stage III exhibits parenchymal infiltrates without hilar lymphadenopathy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F297",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pleural Fluid Eosinophilia Most Common Causes",
+      "stem": "A 48-year-old man undergoes repeat thoracentesis 5 days after a first tap and pleural fluid shows 22% eosinophils. What are the two most common causes of eosinophilic pleural effusion (> 10% eosinophils)?",
+      "options": [
+        {
+          "text": "Acute uncomplicated pneumococcal empyema",
+          "rationale": "Acute bacterial empyema is overwhelmingly neutrophil-predominant."
+        },
+        {
+          "text": "Isolated cirrhosis with hepatic hydrothorax",
+          "rationale": "Hepatic hydrothorax is a bland mononuclear transudate."
+        },
+        {
+          "text": "Uncomplicated congestive heart failure transudate",
+          "rationale": "Heart failure transudates are mononuclear/lymphocytic, not eosinophilic."
+        },
+        {
+          "text": "Air (pneumothorax) or blood (hemothorax) in pleura",
+          "rationale": "Presence of air or blood in the pleural space (including from a prior thoracentesis) is the most common cause of pleural eosinophilia, followed by malignancy, drugs, and parasitic infections."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F298",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Catamenial Pneumothorax Pathophysiology",
+      "stem": "A 32-year-old woman experiences three recurrent right-sided spontaneous pneumothoraces, each beginning within 48 hours of the onset of menstruation. What is the most likely etiology?",
+      "options": [
+        {
+          "text": "Lymphangioleiomyomatosis hormonal cysts",
+          "rationale": "LAM causes diffuse cysts and chylothorax, whereas menses-synchronized right pneumothorax defines catamenial pneumothorax."
+        },
+        {
+          "text": "Rupture of congenital apical Marfan blebs",
+          "rationale": "Apical bleb rupture occurs randomly without synchronization to menstrual cycles."
+        },
+        {
+          "text": "Primary spontaneous idiopathic bullae",
+          "rationale": "Strict menstrual timing identifies thoracic endometriosis rather than idiopathic primary pneumothorax."
+        },
+        {
+          "text": "Thoracic endometriosis with diaphragmatic fenestrations",
+          "rationale": "Catamenial pneumothorax (90% right-sided, occurring within 72 hours of menses) is caused by thoracic/diaphragmatic endometriosis allowing air or endometrial tissue to traverse diaphragmatic defects; treated with VATS pleurodesis + GnRH/hormonal suppression."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F299",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pleural Manometry & Safe Thoracentesis Landmark",
+      "stem": "When performing an ultrasound-guided diagnostic and therapeutic thoracentesis, where should the needle be inserted relative to the rib to avoid injuring the intercostal neurovascular bundle?",
+      "options": [
+        {
+          "text": "Through the anterior second intercostal space",
+          "rationale": "The second anterior space is used for apical pneumothorax decompression, not dependent pleural effusion drainage."
+        },
+        {
+          "text": "Immediately below the inferior border of rib",
+          "rationale": "Passing beneath the inferior rib border risks lacerating the intercostal artery and causing massive hemothorax."
+        },
+        {
+          "text": "Directly through the mid-intercostal center",
+          "rationale": "Mid-space insertion risks collateral vessels; riding the superior edge of the lower rib is safest."
+        },
+        {
+          "text": "Immediately above the superior border of rib",
+          "rationale": "The intercostal vein, artery, and nerve run in the costal groove along the INFERIOR margin of each rib; inserting the needle directly over the SUPERIOR border of the lower rib avoids hemothorax."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Evaluation and Light Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F300",
+      "unitId": "W5F-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Exacerbation of IPF Management",
+      "stem": "A 69-year-old man with known IPF presents with acute worsening dyspnea over 10 days, PaO2/FiO2 160, and new bilateral ground-glass opacities superimposed on basilar honeycombing on CT. PE, HF, and infection are excluded. What is the prognosis and standard supportive/empiric therapy?",
+      "options": [
+        {
+          "text": "High mortality; oxygen and systemic corticosteroids",
+          "rationale": "Acute exacerbation of IPF (diffuse alveolar damage superimposed on UIP) carries ~50% in-hospital mortality; management includes supportive oxygen/HFNC (avoiding invasive ventilation when possible) and empiric systemic corticosteroids."
+        },
+        {
+          "text": "Curative response to oral azithromycin alone",
+          "rationale": "Antibiotics alone do not reverse acute diffuse alveolar damage in IPF."
+        },
+        {
+          "text": "Immediate bilateral lung volume reduction",
+          "rationale": "LVRS is for upper-lobe emphysema, not fibrotic IPF exacerbations."
+        },
+        {
+          "text": "Benign self-limiting course; discharge home",
+          "rationale": "Acute exacerbation of IPF is a catastrophic, high-mortality event."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

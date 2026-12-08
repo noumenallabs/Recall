@@ -1,0 +1,1943 @@
+{
+  "module": "swarm-medicine-crr-part08",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5F351",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Minimal Change Disease Classic Associations",
+      "stem": "A 26-year-old man with newly diagnosed Hodgkin lymphoma develops sudden periorbital edema, urine protein 8.2 g/day, serum albumin 1.9 g/dL, and serum cholesterol 380 mg/dL. Light microscopy and immunofluorescence of the kidney biopsy are normal; electron microscopy shows diffuse podocyte foot-process effacement. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Oral cyclophosphamide monotherapy first-line",
+          "rationale": "Cyclophosphamide is reserved for frequent relapsers or steroid-dependent/resistant MCD."
+        },
+        {
+          "text": "Oral systemic glucocorticoids (prednisone) + treat HL",
+          "rationale": "Minimal change disease (strongly linked to Hodgkin lymphoma and NSAIDs) shows diffuse foot-process effacement on EM and responds dramatically to high-dose oral prednisone (plus treating underlying malignancy)."
+        },
+        {
+          "text": "Immediate hemodialysis and plasmapheresis",
+          "rationale": "MCD has preserved GFR and no circulating anti-GBM antibody requiring plasmapheresis."
+        },
+        {
+          "text": "High-dose NSAIDs to reduce proteinuria",
+          "rationale": "NSAIDs are a classic trigger of minimal change disease and acute kidney injury."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F352",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Membranous Nephropathy Serologic Marker",
+      "stem": "A 54-year-old man presents with nephrotic syndrome (proteinuria 7.4 g/day, albumin 2.2 g/dL). Renal biopsy shows diffuse glomerular basement membrane thickening with subepithelial 'spike-and-dome' projections on silver stain and granular IgG/C3 on immunofluorescence. Which serum autoantibody confirms primary membranous nephropathy?",
+      "options": [
+        {
+          "text": "Anti-double-stranded DNA (anti-dsDNA)",
+          "rationale": "Anti-dsDNA characterizes lupus nephritis (secondary Class V MN is usually anti-PLA2R negative)."
+        },
+        {
+          "text": "Cytoplasmic anti-proteinase 3 (c-ANCA)",
+          "rationale": "c-ANCA causes pauci-immune crescentic glomerulonephritis (GPA)."
+        },
+        {
+          "text": "Anti-glomerular basement membrane (anti-GBM)",
+          "rationale": "Anti-GBM causes linear IgG deposition and crescentic rapidly progressive GN."
+        },
+        {
+          "text": "Anti-phospholipase A2 receptor (anti-PLA2R)",
+          "rationale": "Anti-PLA2R antibodies are present in 70–80% of primary membranous nephropathy cases; per KDIGO, a positive anti-PLA2R with normal eGFR can even diagnose primary MN without biopsy and tracks treatment response."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F353",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Renal Vein Thrombosis in Nephrotic Syndrome",
+      "stem": "A 56-year-old man with primary membranous nephropathy (serum albumin 1.7 g/dL) develops sudden left flank pain, gross hematuria, a new left varicocele, and rising creatinine. Which hypercoagulable mechanism predominantly drives renal vein thrombosis in nephrotic syndrome?",
+      "options": [
+        {
+          "text": "Autoimmune destruction of platelets by IgM",
+          "rationale": "Thrombocytopenia causes bleeding rather than renal vein thrombosis."
+        },
+        {
+          "text": "Excessive urinary loss of fibrinogen and factor VIII",
+          "rationale": "High-molecular-weight fibrinogen is retained and overproduced by the liver in nephrotic syndrome."
+        },
+        {
+          "text": "Acquired von Willebrand factor deficiency",
+          "rationale": "vWF loss causes mucosal bleeding (Heyde syndrome), not venous thrombosis."
+        },
+        {
+          "text": "Urinary loss of antithrombin III and protein S",
+          "rationale": "Heavy glomerular proteinuria wastes natural anticoagulants (antithrombin III, protein S) while the liver compensatorily overproduces fibrinogen and factors V/VIII; membranous nephropathy carries the highest RVT risk."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F354",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Collapsing FSGS Classic Associations",
+      "stem": "A 34-year-old man with untreated HIV (CD4 90/uL) and APOL1 high-risk alleles presents with nephrotic-range proteinuria (11 g/day), rapid decline in eGFR, and normal-to-enlarged echogenic kidneys on ultrasound. Biopsy reveals collapse of glomerular capillary tufts with podocyte hypertrophy. What is the diagnosis and primary therapy?",
+      "options": [
+        {
+          "text": "Primary membranous nephropathy; rituximab",
+          "rationale": "Membranous nephropathy shows thickened GBM spikes, not collapsed capillary tufts."
+        },
+        {
+          "text": "HIV-associated collapsing FSGS; initiate ART",
+          "rationale": "Collapsing focal segmental glomerulosclerosis (HIVAN) is strongly linked to APOL1 variants, HIV, COVID-19, pamidronate, and parvovirus B19; immediate antiretroviral therapy (plus RAAS blockade) is the cornerstone of treatment."
+        },
+        {
+          "text": "Diabetic nodular glomerulosclerosis; insulin",
+          "rationale": "Diabetic nephropathy shows Kimmelstiel-Wilson mesangial nodules over years of diabetes."
+        },
+        {
+          "text": "Post-streptococcal GN; oral penicillin",
+          "rationale": "PSGN presents with nephritic syndrome, low C3, and subepithelial humps."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F355",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "IgA Nephropathy vs Post-Streptococcal GN Timing",
+      "stem": "A 22-year-old man develops painless gross tea-colored hematuria 2 days after the onset of an upper respiratory viral pharyngitis. Serum C3 and C4 complement levels are normal. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "IgA nephropathy (synpharyngitic hematuria)",
+          "rationale": "IgA nephropathy (Berger disease, the #1 primary GN worldwide) presents with gross hematuria simultaneously with or within 1–5 days of a mucosal URI ('synpharyngitic') and NORMAL serum complement, whereas PSGN occurs 1–3 weeks later with LOW C3."
+        },
+        {
+          "text": "Post-streptococcal glomerulonephritis (PSGN)",
+          "rationale": "PSGN has a 1–3 week latent period after pharyngitis (3–6 weeks after impetigo) and markedly depressed serum C3."
+        },
+        {
+          "text": "Membranoproliferative GN type I",
+          "rationale": "MPGN typically presents with persistently low complement (C3/C4) rather than synpharyngitic gross hematuria."
+        },
+        {
+          "text": "Minimal change nephrotic syndrome",
+          "rationale": "MCD causes severe edema and nephrotic proteinuria without gross hematuria."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F356",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Post-Streptococcal GN Electron Microscopy Finding",
+      "stem": "A 14-year-old boy presents 3 weeks after impetigo with periorbital edema, BP 154/96 mmHg, cola-colored urine with RBC casts, elevated anti-DNase B titer, and low serum C3 with normal C4. What is the classic electron microscopy hallmark?",
+      "options": [
+        {
+          "text": "Subendothelial wire-loop immune deposits",
+          "rationale": "Subendothelial wire-loop deposits are classic for Class IV diffuse proliferative lupus nephritis."
+        },
+        {
+          "text": "Subepithelial electron-dense 'humps' on GBM",
+          "rationale": "PSGN shows diffuse endocapillary proliferation on LM, 'starry-sky' granular IgG/C3 on IF, and large dome-shaped subepithelial electron-dense humps on EM; serum C3 normalizes within 6–8 weeks."
+        },
+        {
+          "text": "Intramembranous dense ribbon-like deposits",
+          "rationale": "Dense intramembranous ribbon deposits define Dense Deposit Disease (C3 glomerulopathy)."
+        },
+        {
+          "text": "Basket-weave laminated GBM splitting",
+          "rationale": "Basket-weave splitting of the lamina densa is pathognomonic for Alport syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F357",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypocomplementemic Glomerulonephritis Differential",
+      "stem": "A 42-year-old man presents with nephritic syndrome (RBC casts, hypertension, AKI) and markedly LOW serum C3 and C4. Which set of glomerular diseases classically presents with hypocomplementemia?",
+      "options": [
+        {
+          "text": "Minimal change disease, FSGS, diabetic nephropathy",
+          "rationale": "These are non-inflammatory nephrotic/metabolic diseases with normal complement."
+        },
+        {
+          "text": "PSGN, lupus nephritis, MPGN/C3G, cryoglobulinemia, IE",
+          "rationale": "Low complement narrows nephritic GN to: PSGN, lupus nephritis, MPGN/C3 glomerulopathy, cryoglobulinemic GN, endocarditis-associated GN, and shunt nephritis (IgA, ANCA, and anti-GBM have NORMAL complement)."
+        },
+        {
+          "text": "Alport syndrome, thin basement membrane disease",
+          "rationale": "Hereditary collagen IV basement membrane disorders have normal serum complement."
+        },
+        {
+          "text": "IgA nephropathy, ANCA vasculitis, Goodpasture",
+          "rationale": "All three of these classic nephritic/RPGN diseases have NORMAL serum C3 and C4."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F358",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lupus Nephritis Class IV Induction Regimen",
+      "stem": "A 28-year-old woman with SLE develops hypertension, creatinine 2.1 mg/dL, proteinuria 4.5 g/day, active urinary sediment (RBC casts), high anti-dsDNA, and low C3/C4. Renal biopsy shows diffuse proliferative glomerulonephritis involving > 50% of glomeruli with wire-loop lesions and 'full-house' IF (IgG, IgA, IgM, C3, C1q). What is the KDIGO-recommended induction therapy?",
+      "options": [
+        {
+          "text": "ACE inhibitor and observation without steroids",
+          "rationale": "Untreated Class IV lupus nephritis rapidly progresses to irreversible ESRD."
+        },
+        {
+          "text": "Oral NSAIDs for glomerular inflammation",
+          "rationale": "NSAIDs worsen renal perfusion and AKI in lupus nephritis."
+        },
+        {
+          "text": "Glucocorticoids plus MMF or low-dose cyclophosphamide",
+          "rationale": "ISN/RPS Class IV (and III) lupus nephritis requires systemic glucocorticoids combined with mycophenolate mofetil (or Euro-Lupus low-dose IV cyclophosphamide), often with belimumab or voclosporin added per 2024 KDIGO guidelines."
+        },
+        {
+          "text": "Oral hydroxychloroquine monotherapy alone",
+          "rationale": "Hydroxychloroquine is universal background therapy in SLE but is grossly inadequate alone for Class IV nephritis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F359",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ANCA-Associated Pauci-Immune RPGN",
+      "stem": "A 62-year-old man presents with chronic epistaxis, saddle-nose deformity, cavitary pulmonary nodules, and creatinine rising from 1.0 to 4.2 mg/dL over 3 weeks with RBC casts. Serum c-ANCA (anti-PR3) is positive and complement is normal. What will renal biopsy immunofluorescence show?",
+      "options": [
+        {
+          "text": "Dominant mesangial IgA deposition alone",
+          "rationale": "Mesangial IgA characterizes IgA nephropathy and IgA vasculitis."
+        },
+        {
+          "text": "Full-house IgG, IgA, IgM, C3, and C1q",
+          "rationale": "Full-house immunofluorescence is characteristic of lupus nephritis."
+        },
+        {
+          "text": "Pauci-immune crescentic GN",
+          "rationale": "Granulomatosis with polyangiitis (GPA, c-ANCA/PR3) and microscopic polyangiitis (MPA, p-ANCA/MPO) cause necrotizing crescentic RPGN with absent or scant immunoglobulin deposition ('pauci-immune')."
+        },
+        {
+          "text": "Smooth linear IgG along glomerular capillaries",
+          "rationale": "Linear IgG is pathognomonic for anti-GBM (Goodpasture) disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F360",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ANCA Vasculitis Induction & Steroid-Sparing Drug",
+      "stem": "A 60-year-old woman with newly diagnosed severe MPO-ANCA-associated glomerulonephritis (creatinine 3.4 mg/dL) requires induction immunotherapy. Which two primary immunosuppressive regimens are first-line per KDIGO 2024, and which oral C5a receptor inhibitor reduces steroid exposure?",
+      "options": [
+        {
+          "text": "Azathioprine monotherapy; oral colchicine",
+          "rationale": "Azathioprine is for maintenance therapy only and is inadequate for severe AAV induction."
+        },
+        {
+          "text": "Methotrexate monotherapy; oral allopurinol",
+          "rationale": "Methotrexate is contraindicated in significant renal impairment and never used for severe RPGN."
+        },
+        {
+          "text": "Rituximab or cyclophosphamide; avacopan C5aR blocker",
+          "rationale": "KDIGO 2024 recommends glucocorticoids plus either rituximab or cyclophosphamide for induction in organ-threatening AAV; avacopan (oral C5a receptor antagonist, ADVOCATE trial) may substitute for steroids to lower glucocorticoid toxicity."
+        },
+        {
+          "text": "Hydroxychloroquine alone; oral sulfasalazine",
+          "rationale": "Neither agent controls necrotizing ANCA-associated crescentic glomerulonephritis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F361",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cryoglobulinemic Glomerulonephritis (Type II) Cause",
+      "stem": "A 55-year-old man with palpable purpura on his legs, arthralgias, peripheral neuropathy, and nephritic syndrome has markedly LOW serum C4 (nearly undetectable), positive rheumatoid factor, and MPGN with PAS-positive hyaline intracapillary thrombi on biopsy. Which chronic viral infection is the #1 cause?",
+      "options": [
+        {
+          "text": "Chronic Hepatitis A virus infection",
+          "rationale": "Hepatitis A is an acute self-limiting infection that does not cause mixed cryoglobulinemia."
+        },
+        {
+          "text": "Acute Parvovirus B19 infection",
+          "rationale": "Parvovirus B19 causes aplastic crisis and occasional collapsing FSGS, not HCV-like Type II cryoglobulinemia."
+        },
+        {
+          "text": "Chronic Hepatitis C virus (HCV) infection",
+          "rationale": "Type II mixed cryoglobulinemia (monoclonal IgM RF + polyclonal IgG) is caused by chronic HCV in > 80% of cases, classically depleting C4 dramatically; direct-acting antiviral (DAA) cure of HCV is foundational."
+        },
+        {
+          "text": "Chronic Epstein-Barr virus infection",
+          "rationale": "EBV is not the primary driver of Type II cryoglobulinemic MPGN."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F362",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Alport Syndrome Inheritance & Extrarenal Signs",
+      "stem": "A 19-year-old man presents with microscopic hematuria, progressive proteinuria, high-frequency sensorineural hearing loss, and anterior lenticonus on slit-lamp exam. Renal biopsy EM shows alternating thinning/thickening and 'basket-weave' splitting of the GBM. Which gene is most commonly mutated?",
+      "options": [
+        {
+          "text": "X-linked COL4A5",
+          "rationale": "About 80% of Alport syndrome is X-linked dominant due to COL4A5 mutations (affecting kidney, cochlea, and lens capsule); ACEi/ARB therapy delays progression to ESRD."
+        },
+        {
+          "text": "Autosomal-dominant PKD1 polycystin-1 gene",
+          "rationale": "PKD1 causes autosomal dominant polycystic kidney disease with bilateral renal cysts."
+        },
+        {
+          "text": "Autosomal-recessive SLC12A1 NKCC2 gene",
+          "rationale": "SLC12A1 mutations cause Bartter syndrome type 1 (hypokalemic metabolic alkalosis)."
+        },
+        {
+          "text": "Autosomal-dominant NPHS2 podocin gene",
+          "rationale": "NPHS2 mutations cause autosomal-recessive steroid-resistant congenital nephrotic syndrome (FSGS)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F363",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thin Basement Membrane Nephropathy Prognosis",
+      "stem": "A 28-year-old asymptomatic woman has persistent isolated microscopic hematuria on routine urinalysis with normal BP, normal creatinine, no proteinuria, and normal hearing; her mother also has benign microscopic hematuria. EM shows uniform thinning of the GBM (< 250 nm) without splitting. What is the expected prognosis?",
+      "options": [
+        {
+          "text": "High risk of pulmonary alveolar hemorrhage",
+          "rationale": "TBMN does not cause anti-GBM pulmonary-renal syndrome."
+        },
+        {
+          "text": "Rapid progression to ESRD within 2 years",
+          "rationale": "TBMN rarely progresses to end-stage kidney disease."
+        },
+        {
+          "text": "Immediate need for cyclophosphamide induction",
+          "rationale": "Immunosuppression is completely unwarranted in benign thin basement membrane disease."
+        },
+        {
+          "text": "Benign course with preserved renal function",
+          "rationale": "Thin basement membrane nephropathy (heterozygous COL4A3/COL4A4) causes benign familial hematuria with an excellent long-term prognosis, requiring only periodic monitoring of BP and urine protein."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F364",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diabetic Nephropathy Earliest Biomarker & Histology",
+      "stem": "A 52-year-old man with 12 years of type 2 diabetes mellitus has a urine albumin-to-creatinine ratio of 95 mg/g on two of three morning samples. What is the pathognomonic histologic lesion of advanced diabetic nephropathy on kidney biopsy?",
+      "options": [
+        {
+          "text": "Cellular epithelial crescents in > 50% glomeruli",
+          "rationale": "Crescents define rapidly progressive GN, not diabetic nephropathy."
+        },
+        {
+          "text": "Subepithelial spike-and-dome silver projections",
+          "rationale": "Spike-and-dome lesions define membranous nephropathy."
+        },
+        {
+          "text": "Apple-green birefringence on Congo red stain",
+          "rationale": "Apple-green birefringence under polarized light is pathognomonic for renal amyloidosis."
+        },
+        {
+          "text": "Nodular glomerulosclerosis",
+          "rationale": "While GBM thickening and mesangial expansion occur earliest, acellular PAS-positive Kimmelstiel-Wilson mesangial nodules (plus arteriolar hyalinosis of both afferent and efferent arterioles) are pathognomonic."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F365",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diabetic Kidney Disease Renoprotective Pillars",
+      "stem": "A 58-year-old man with type 2 diabetes mellitus, eGFR 44 mL/min, UACR 620 mg/g, and K 4.3 mEq/L is already taking maximally tolerated losartan. Which two drug classes are KDIGO-recommended additions to markedly slow CKD progression and cut CV events?",
+      "options": [
+        {
+          "text": "Dual ACE inhibitor plus ARB combination",
+          "rationale": "Combining an ACEi with an ARB (ONTARGET/VA NEPHRON-D) increases hyperkalemia and AKI without benefit and is contraindicated."
+        },
+        {
+          "text": "SGLT2 inhibitor plus nonsteroidal MRA finerenone",
+          "rationale": "CREDENCE/DAPA-CKD/EMPA-KIDNEY established SGLT2 inhibitors, and FIDELIO-DKD/FIGARO-DKD established finerenone (plus GLP-1 RA semaglutide per FLOW) to slow diabetic CKD progression and reduce CV death."
+        },
+        {
+          "text": "Oral NSAIDs plus high-protein diet",
+          "rationale": "Both NSAIDs and excessive protein intake accelerate diabetic nephron loss."
+        },
+        {
+          "text": "Oral high-dose prednisolone and azathioprine",
+          "rationale": "Immunosuppressants have no role in diabetic kidney disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F366",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Renal Amyloidosis AL vs AA Differentiation",
+      "stem": "A 64-year-old man with monoclonal lambda light chain gammopathy presents with nephrotic proteinuria (9 g/day), orthostatic hypotension, macroglossia, and enlarged kidneys on ultrasound. Kidney biopsy shows amorphous mesangial deposits staining positive with Congo red and apple-green birefringence under polarized light. How is AL definitively distinguished from AA amyloidosis?",
+      "options": [
+        {
+          "text": "Immunofluorescence/mass spectrometry for light chains",
+          "rationale": "Congo red detects all amyloid types; immunofluorescence (lambda or kappa restriction) or laser microdissection/mass spectrometry definitively identifies AL (immunoglobulin light chain) versus AA (serum amyloid A in chronic inflammation)."
+        },
+        {
+          "text": "Kidney ultrasound size alone distinguishes them",
+          "rationale": "Both AL and AA amyloidosis can present with normal-to-enlarged kidneys despite CKD."
+        },
+        {
+          "text": "Urine dipstick albumin alone distinguishes them",
+          "rationale": "Both cause heavy albuminuria on dipstick (unlike pure Bence-Jones cast nephropathy which is dipstick-negative)."
+        },
+        {
+          "text": "Serum complement C3 level alone distinguishes them",
+          "rationale": "Complement levels are normal in both AL and AA renal amyloidosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F367",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Myeloma Cast Nephropathy Urine Dipstick Clue",
+      "stem": "A 68-year-old man with back pain, hypercalcemia, anemia, and AKI (creatinine 4.4 mg/dL) has a urine dipstick showing TRACE protein, whereas his 24-hour urine sulfosalicylic acid / total protein is 4.8 g/day. What explains this dramatic discrepancy?",
+      "options": [
+        {
+          "text": "Excessive urinary glucose blocking dipstick pad",
+          "rationale": "Glucosuria does not prevent albumin detection on urine dipstick."
+        },
+        {
+          "text": "Laboratory dilution error in urine dipstick",
+          "rationale": "The dipstick-versus-total-protein dissociation is a classic diagnostic clue for paraproteinuria."
+        },
+        {
+          "text": "Severe hematuria masking albuminuria",
+          "rationale": "Hematuria does not cause false-negative dipstick protein readings."
+        },
+        {
+          "text": "Dipstick detects albumin, missing free light chains",
+          "rationale": "Standard urine dipsticks detect only negatively charged albumin; monoclonal immunoglobulin free light chains (Bence-Jones proteins) are missed by dipstick, creating a huge gap between dipstick and total urine protein/UACR vs UPCR."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F368",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "IgA Vasculitis (Henoch-Schonlein Purpura) Tetrad",
+      "stem": "A 17-year-old boy develops palpable purpura on his buttocks and legs, colicky abdominal pain, bilateral knee arthralgias, and microscopic hematuria with normal platelet count (280,000/uL) 10 days after a viral URI. Skin biopsy shows leukocytoclastic vasculitis with IgA deposition. What is the diagnosis?",
+      "options": [
+        {
+          "text": "IgA vasculitis (Henoch-Schonlein purpura)",
+          "rationale": "IgA vasculitis is an immune-complex small-vessel vasculitis characterized by the classic tetrad of non-thrombocytopenic palpable purpura, arthralgias, GI pain/bleeding, and IgA glomerulonephritis."
+        },
+        {
+          "text": "Thrombotic thrombocytopenic purpura (TTP)",
+          "rationale": "TTP presents with microangiopathic hemolytic anemia, severe thrombocytopenia, and ADAMTS13 < 10%."
+        },
+        {
+          "text": "Polyarteritis nodosa medium-vessel vasculitis",
+          "rationale": "PAN spares the glomeruli (causes renal microaneurysms/infarcts, not GN) and lacks IgA skin deposits."
+        },
+        {
+          "text": "Immune thrombocytopenic purpura (ITP)",
+          "rationale": "ITP presents with severe thrombocytopenia (< 20,000/uL) and non-palpable petechiae, without arthritis or GN."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F369",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "C3 Glomerulopathy & Dense Deposit Disease Mechanism",
+      "stem": "A 16-year-old girl has persistent hematuria, nephrotic-range proteinuria, persistently depressed serum C3 with NORMAL serum C4, and positive serum C3 nephritic factor (C3NeF). Immunofluorescence shows bright C3-only glomerular staining without immunoglobulins. Which complement pathway is dysregulated?",
+      "options": [
+        {
+          "text": "Terminal C9 membrane attack deficiency",
+          "rationale": "Terminal complement deficiency predisposes to Neisseria infections, not isolated low C3 GN."
+        },
+        {
+          "text": "Classical pathway alone via C1q deficiency",
+          "rationale": "Classical pathway activation consumes both C4 and C3 together."
+        },
+        {
+          "text": "Alternative complement pathway dysregulation",
+          "rationale": "C3 glomerulopathy (C3GN and Dense Deposit Disease) is driven by uncontrolled activation of the ALTERNATIVE complement pathway (via C3NeF stabilizing C3 convertase or Factor H/I mutations), consuming C3 while sparing C4."
+        },
+        {
+          "text": "Lectin pathway deficiency via MBL mutation",
+          "rationale": "MBL deficiency causes susceptibility to childhood infections, not C3NeF-mediated glomerulopathy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F370",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Typical STEC-HUS vs Atypical HUS",
+      "stem": "A 24-year-old woman without diarrhea develops acute hemolytic anemia (schistocytes, high LDH, undetectable haptoglobin), platelets 32,000/uL, and creatinine 5.2 mg/dL. ADAMTS13 activity is 68% (normal) and stool Shiga toxin PCR is negative. What is the diagnosis and targeted first-line biologic?",
+      "options": [
+        {
+          "text": "Disseminated intravascular coagulation; FFP only",
+          "rationale": "DIC prolongs PT/aPTT and lowers fibrinogen, whereas TMA/aHUS has normal coagulation times."
+        },
+        {
+          "text": "Shiga-toxin HUS; IV ciprofloxacin immediately",
+          "rationale": "Stool Shiga toxin is negative, and antibiotics are actually avoided in STEC-HUS because they increase toxin release."
+        },
+        {
+          "text": "Thrombotic thrombocytopenic purpura; steroids only",
+          "rationale": "TTP requires severe ADAMTS13 deficiency (< 10%) and is treated with emergent plasma exchange + caplacizumab/rituximab."
+        },
+        {
+          "text": "Atypical HUS; anti-C5 antibody eculizumab/ravulizumab",
+          "rationale": "Complement-mediated TMA (atypical HUS) presents with severe AKI, MAHA, thrombocytopenia, normal ADAMTS13 (> 10%), and negative Shiga toxin; terminal complement C5 inhibition (eculizumab/ravulizumab) rapidly halts microvascular injury (vaccinate against meningococcus)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F371",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "TTP Emergency Management (PLASMIC / ADAMTS13)",
+      "stem": "A 36-year-old woman presents with confusion, fever, hemoglobin 7.4 g/dL with numerous schistocytes, platelets 14,000/uL, creatinine 1.6 mg/dL, and normal PT/aPTT. PLASMIC score is 7 (high risk for TTP). While awaiting ADAMTS13 activity results, what is the immediate life-saving intervention?",
+      "options": [
+        {
+          "text": "Transfuse 2 units of platelets immediately",
+          "rationale": "Platelet transfusions in TTP fuel microvascular thrombosis and can trigger fatal stroke or cardiac arrest."
+        },
+        {
+          "text": "Wait 5 days for ADAMTS13 result before treating",
+          "rationale": "Delaying plasma exchange while awaiting send-out ADAMTS13 assays is fatal."
+        },
+        {
+          "text": "Start high-dose intravenous unfractionated heparin",
+          "rationale": "Heparin does not remove anti-ADAMTS13 autoantibodies or replenish functional enzyme."
+        },
+        {
+          "text": "Emergent therapeutic plasma exchange + steroids",
+          "rationale": "Suspected TTP is a hematologic emergency with > 90% untreated mortality; initiate therapeutic plasma exchange (PEX) immediately (plus steroids, rituximab, and caplacizumab) without waiting for ADAMTS13 confirmation, and AVOID prophylactic platelet transfusions."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F372",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Secondary Membranous Nephropathy Screening",
+      "stem": "A 66-year-old male smoker is diagnosed with membranous nephropathy, and both serum anti-PLA2R and biopsy PLA2R staining are NEGATIVE. What crucial clinical evaluation must be prioritized?",
+      "options": [
+        {
+          "text": "Age-appropriate and targeted malignancy screening",
+          "rationale": "PLA2R-negative membranous nephropathy in older adults has a strong association with occult solid malignancies (lung, colon, prostate, GI), alongside hepatitis B, SLE, and NSAIDs/drugs."
+        },
+        {
+          "text": "Immediate empiric cyclophosphamide without workup",
+          "rationale": "Treating secondary malignancy-associated MN with alkylating agents without finding the tumor is harmful."
+        },
+        {
+          "text": "Sweat chloride test for cystic fibrosis",
+          "rationale": "Cystic fibrosis is unrelated to adult PLA2R-negative membranous nephropathy."
+        },
+        {
+          "text": "Genetic testing for X-linked COL4A5",
+          "rationale": "COL4A5 causes Alport syndrome, not membranous nephropathy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F373",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fibrillary Glomerulonephritis Specific Marker",
+      "stem": "A 55-year-old woman with nephrotic-range proteinuria and hematuria undergoes renal biopsy showing randomly arranged non-branching 18–22 nm fibrils that are Congo red-NEGATIVE. Which immunohistochemical marker is > 98% sensitive and specific for fibrillary GN?",
+      "options": [
+        {
+          "text": "HMB-45 melanocytic smooth-muscle marker",
+          "rationale": "HMB-45 identifies LAM and renal angiomyolipoma."
+        },
+        {
+          "text": "PLA2R podocyte antigen staining",
+          "rationale": "PLA2R is specific for primary membranous nephropathy."
+        },
+        {
+          "text": "DNAJB9 (DnaJ heat shock protein B9)",
+          "rationale": "DNAJB9 immunohistochemistry is virtually pathognomonic for fibrillary glomerulonephritis, cleanly distinguishing it from amyloidosis (Congo red+, 8–12 nm fibrils) and immunotactoid GN (microtubules > 30 nm)."
+        },
+        {
+          "text": "CD1a Langerhans cell antigen staining",
+          "rationale": "CD1a identifies Langerhans cell histiocytosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F374",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Urine Microscopy: Glomerular vs Non-Glomerular Hematuria",
+      "stem": "A 38-year-old man has microscopic hematuria. Urine sediment microscopy shows 45% dysmorphic RBCs with prominent ring-like blebs (acanthocytes) and red blood cell casts. What does this localize?",
+      "options": [
+        {
+          "text": "Glomerular source of hematuria",
+          "rationale": "Acanthocytes (> 5% of urinary RBCs) and RBC casts are virtually pathognomonic for glomerular bleeding across a damaged basement membrane, sparing unnecessary cystoscopy when glomerulonephritis is clear."
+        },
+        {
+          "text": "Benign prostatic hyperplasia mucosal bleeding",
+          "rationale": "Prostatic bleeding produces isomorphic RBCs without glomerular casts."
+        },
+        {
+          "text": "Distal ureteral calcium oxalate nephrolithiasis",
+          "rationale": "Urolithiasis causes isomorphic (normal-shaped) RBCs without acanthocytes or RBC casts."
+        },
+        {
+          "text": "Urothelial transitional cell carcinoma of bladder",
+          "rationale": "Bladder tumors cause painless isomorphic hematuria without RBC casts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F375",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nephrotic Syndrome Lipid & Cast Findings",
+      "stem": "A 45-year-old woman with nephrotic syndrome (proteinuria 9.5 g/day) has urinalysis showing lipid-laden renal tubular epithelial cells ('oval fat bodies') and fatty casts that produce a classic 'Maltese cross' pattern under polarized light. What drives severe hyperlipidemia in nephrotic syndrome?",
+      "options": [
+        {
+          "text": "Compensatory hepatic lipoprotein synthesis + low LPL",
+          "rationale": "Hypoalbuminemia reduces plasma oncotic pressure, triggering hepatic overproduction of ApoB-containing lipoproteins (VLDL/LDL) alongside impaired lipoprotein lipase and PCSK9 upregulation."
+        },
+        {
+          "text": "Direct glomerular leakage of HDL cholesterol only",
+          "rationale": "Hyperlipidemia is driven by hepatic overproduction and impaired clearance, not isolated HDL loss."
+        },
+        {
+          "text": "Acute pancreatic lipase deficiency",
+          "rationale": "Pancreatic insufficiency causes malabsorption and low lipids, not hyperlipidemia."
+        },
+        {
+          "text": "Excessive intestinal absorption of dietary fat",
+          "rationale": "Dietary fat intake is not the primary driver of nephrotic hypercholesterolemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F376",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nephrotic Syndrome Infectious Vulnerability",
+      "stem": "A 10-year-old child with severe relapsing nephrotic syndrome develops acute fever, diffuse abdominal pain, and rebound tenderness (spontaneous bacterial peritonitis). Which encapsulated organism is the classic pathogen, and why?",
+      "options": [
+        {
+          "text": "Mycobacterium avium (CD4 T-cell depletion)",
+          "rationale": "MAC occurs in advanced HIV (CD4 < 50), not isolated nephrotic syndrome."
+        },
+        {
+          "text": "Streptococcus pneumoniae (urinary IgG/Factor B loss)",
+          "rationale": "Urinary loss of IgG and complement Factor B impairs opsonization of encapsulated bacteria, predisposing nephrotic patients to S. pneumoniae spontaneous peritonitis and sepsis (pneumococcal vaccination is mandatory)."
+        },
+        {
+          "text": "Candida albicans (mucosal barrier loss)",
+          "rationale": "Encapsulated bacteria, especially S. pneumoniae, are the classic SBP pathogens in nephrotic syndrome."
+        },
+        {
+          "text": "Pseudomonas aeruginosa (neutrophil defect)",
+          "rationale": "Pseudomonas is not the classic community cause of nephrotic SBP."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F377",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "IgA Nephropathy Supportive vs Immunosuppressive Therapy",
+      "stem": "A 31-year-old man with biopsy-proven IgA nephropathy has eGFR 72 mL/min, BP 136/84 mmHg, and persistent proteinuria of 1.4 g/day. According to KDIGO guidelines, what is the mandatory first-line foundational therapy for at least 3–6 months before considering immunosuppression?",
+      "options": [
+        {
+          "text": "Immediate plasmapheresis for 10 sessions",
+          "rationale": "Plasmapheresis has no proven role in standard non-crescentic IgA nephropathy."
+        },
+        {
+          "text": "Prophylactic bilateral tonsillectomy alone",
+          "rationale": "Routine tonsillectomy is not recommended as first-line therapy in KDIGO global guidelines."
+        },
+        {
+          "text": "Immediate high-dose IV cyclophosphamide",
+          "rationale": "Cyclophosphamide is reserved only for rapidly progressive crescentic IgA nephropathy."
+        },
+        {
+          "text": "Maximally tolerated ACEi/ARB plus SGLT2 inhibitor",
+          "rationale": "Optimized supportive care—maximally tolerated RAAS blockade (ACEi/ARB) targeting BP < 120–130/80 plus SGLT2 inhibition (DAPA-CKD/EMPA-KIDNEY) and lifestyle—is mandatory first-line; targeted-release budesonide or sparsentan/steroids are considered if proteinuria remains high."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F378",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Endocarditis-Associated Glomerulonephritis Trap",
+      "stem": "A 52-year-old man with fever, a new aortic regurgitation murmur, low C3, and positive c-ANCA develops AKI with RBC casts. Blood cultures grow Staphylococcus aureus. Why is distinguishing endocarditis-associated GN from idiopathic ANCA vasculitis critical?",
+      "options": [
+        {
+          "text": "Antibiotics cure IE-GN; immunosuppression is fatal",
+          "rationale": "Staphylococcus/Streptococcus endocarditis can trigger ANCA positivity and crescentic GN; treating with heavy immunosuppression instead of targeted IV antibiotics (and valve surgery if needed) causes fatal disseminated sepsis."
+        },
+        {
+          "text": "Endocarditis only causes minimal change disease",
+          "rationale": "Infective endocarditis classically causes immune-complex or IgA-dominant proliferative/crescentic GN."
+        },
+        {
+          "text": "IE-associated GN never shows low C3",
+          "rationale": "Hypocomplementemia (low C3) is actually very common in IE-associated GN, unlike idiopathic AAV."
+        },
+        {
+          "text": "Both conditions are treated with rituximab alone",
+          "rationale": "Rituximab without antibiotics is catastrophic in active S. aureus endocarditis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F379",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "IgA-Dominant Post-Infectious GN (Staph)",
+      "stem": "A 66-year-old diabetic man develops AKI, hematuria, low C3, and nephrotic proteinuria 2 weeks after an MRSA diabetic foot ulcer infection. Renal biopsy shows endocapillary proliferation with dominant IgA and C3 staining plus subepithelial humps. What is this entity?",
+      "options": [
+        {
+          "text": "Primary idiopathic IgA nephropathy flare",
+          "rationale": "Primary IgA nephropathy has normal C3 and lacks subepithelial humps or active MRSA trigger."
+        },
+        {
+          "text": "Membranous nephropathy from insulin",
+          "rationale": "Insulin does not cause IgA-dominant proliferative GN with humps."
+        },
+        {
+          "text": "Primary minimal change disease",
+          "rationale": "MCD has normal light microscopy and no IgA/C3 humps."
+        },
+        {
+          "text": "Staphylococcus infection-related IgA-dominant GN",
+          "rationale": "Unlike classic childhood PSGN, adult Staphylococcus (MRSA) infection-related GN occurs during active infection (often in diabetics), shows dominant IgA/C3 with humps, and is treated with infection eradication rather than immunosuppression."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F380",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Secondary FSGS vs Primary FSGS Clue",
+      "stem": "A 48-year-old man with BMI 44 kg/m2 and solitary kidney has 4.2 g/day of proteinuria, yet his serum albumin is completely normal (4.1 g/dL) and he has NO peripheral edema. EM shows only focal (< 50%) foot-process effacement and glomerulomegaly. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Adaptive secondary FSGS; weight loss and RAAS/SGLT2i",
+          "rationale": "Secondary/adaptive FSGS (obesity, solitary kidney, reflux nephropathy) causes subnephrotic or nephrotic-range proteinuria WITHOUT hypoalbuminemia or full nephrotic syndrome, shows partial foot-process effacement, and is treated with weight loss and RAAS/SGLT2 blockade—NOT steroids."
+        },
+        {
+          "text": "Primary podocytopathy FSGS; high-dose prednisone",
+          "rationale": "Primary FSGS presents with abrupt full nephrotic syndrome (low albumin, edema) and diffuse (> 80%) foot-process effacement."
+        },
+        {
+          "text": "Membranous nephropathy; rituximab infusion",
+          "rationale": "Membranous nephropathy shows subepithelial deposits and typically causes hypoalbuminemia."
+        },
+        {
+          "text": "Minimal change disease; tacrolimus immediately",
+          "rationale": "MCD causes severe hypoalbuminemia, edema, and diffuse foot-process effacement."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F381",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lupus Nephritis Class V (Membranous) Presentation",
+      "stem": "A 33-year-old woman with SLE develops severe peripheral edema, proteinuria 6.8 g/day, serum albumin 2.1 g/dL, normal creatinine (0.8 mg/dL), and bland urine sediment without RBC casts. Biopsy shows subepithelial deposits with thickened capillary loops and negative anti-PLA2R. What is her ISN/RPS class?",
+      "options": [
+        {
+          "text": "Class V membranous lupus nephritis",
+          "rationale": "Class V lupus nephritis presents primarily with nephrotic syndrome and bland sediment (often normal complement and negative anti-PLA2R, though EXT1/EXT2 may be positive); treat with RAAS blockade plus MMF/steroids/CNI if nephrotic."
+        },
+        {
+          "text": "Class IV diffuse proliferative lupus nephritis",
+          "rationale": "Class IV presents with active nephritic sediment (RBC casts), AKI, hypertension, and subendothelial deposits."
+        },
+        {
+          "text": "Class I minimal mesangial lupus nephritis",
+          "rationale": "Class I shows normal light microscopy with mesangial deposits only and minimal/no proteinuria."
+        },
+        {
+          "text": "Class VI advanced sclerosing lupus nephritis",
+          "rationale": "Class VI denotes >= 90% globally sclerosed glomeruli with irreversible ESRD."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F382",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Scleroderma Renal Crisis Presentation & Drug of Choice",
+      "stem": "A 51-year-old woman with diffuse cutaneous systemic sclerosis (anti-RNA polymerase III positive) recently started prednisone 40 mg daily. Two weeks later she presents with BP 218/128 mmHg, creatinine jumping from 0.9 to 3.8 mg/dL, schistocytes, and thrombocytopenia. What is the single most critical medication?",
+      "options": [
+        {
+          "text": "Intravenous furosemide monotherapy",
+          "rationale": "Loop diuretics worsen renin activation without blocking angiotensin II."
+        },
+        {
+          "text": "Oral captopril (short-acting ACE inhibitor)",
+          "rationale": "Scleroderma renal crisis is a renin-driven thrombotic microangiopathy; immediate initiation and aggressive titration of an ACE inhibitor (classically captopril) dramatically cuts mortality, even if creatinine rises transiently."
+        },
+        {
+          "text": "Oral cyclosporine calcineurin inhibitor",
+          "rationale": "Calcineurin inhibitors cause afferent arteriolar vasoconstriction and worsen TMA."
+        },
+        {
+          "text": "High-dose intravenous methylprednisolone",
+          "rationale": "Corticosteroids precipitate and worsen scleroderma renal crisis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F383",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cholesterol Atheroembolic Renal Disease",
+      "stem": "Three weeks after coronary angiography, a 71-year-old man with severe aortic atherosclerosis develops subacute AKI (creatinine 3.4 mg/dL), purple-blue mottled toes ('blue toe syndrome') with palpable pedal pulses, livedo reticularis, eosinophilia, and low C3. Biopsy shows needle-shaped clefts inside small arterioles. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Renal artery fibromuscular dysplasia",
+          "rationale": "FMD affects young women and does not cause cholesterol emboli."
+        },
+        {
+          "text": "Atheroembolic (cholesterol crystal) renal disease",
+          "rationale": "Catheter manipulation dislodges cholesterol crystals into renal and digital arterioles, causing subacute AKI (weeks post-procedure), eosinophilia, hypocomplementemia, livedo reticularis, blue toes with intact pulses, and biconvex needle-shaped clefts on biopsy."
+        },
+        {
+          "text": "Contrast-associated acute kidney injury",
+          "rationale": "Contrast AKI peaks 3–5 days post-angiography and lacks livedo reticularis, blue toes, eosinophilia, or low C3."
+        },
+        {
+          "text": "Acute allergic interstitial nephritis alone",
+          "rationale": "AIN does not produce blue toe syndrome, livedo reticularis, or arteriolar cholesterol clefts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F384",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anti-GBM Disease Plasmapheresis Endpoint",
+      "stem": "A 35-year-old man with Goodpasture (anti-GBM) disease presenting with hemoptysis and creatinine 3.2 mg/dL is started on daily therapeutic plasma exchange, IV cyclophosphamide, and prednisone. How long is plasmapheresis typically continued?",
+      "options": [
+        {
+          "text": "Indefinitely three times weekly for life",
+          "rationale": "Anti-GBM disease is typically monophasic; once antibodies clear with cyclophosphamide, relapses are rare."
+        },
+        {
+          "text": "Until serum C3 complement normalizes",
+          "rationale": "Serum C3 is normal in anti-GBM disease and does not guide plasmapheresis duration."
+        },
+        {
+          "text": "Until circulating anti-GBM antibodies are undetectable",
+          "rationale": "Daily plasma exchange is continued for ~14 days or until serum anti-GBM antibody titers become negative (and alveolar hemorrhage resolves) to prevent ongoing basement membrane destruction."
+        },
+        {
+          "text": "Exactly one single session on admission",
+          "rationale": "A single session clears only a fraction of circulating IgG and fails to halt crescentic injury."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F385",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fabry Disease Renal & Systemic Clues",
+      "stem": "A 28-year-old man with burning neuropathic pain in his hands and feet (acroparesthesias), dark red-purple papules in a bathing-trunk distribution (angiokeratomas), hypohidrosis, and concentric LVH develops progressive proteinuria and CKD. Kidney biopsy EM shows laminated 'zebra bodies' in podocytes. What enzyme is deficient?",
+      "options": [
+        {
+          "text": "Sphingomyelinase (Niemann-Pick disease)",
+          "rationale": "Niemann-Pick causes cherry-red macula and foamy histiocytes, not angiokeratomas and zebra bodies."
+        },
+        {
+          "text": "Homogentisate oxidase (alkaptonuria)",
+          "rationale": "Alkaptonuria causes dark urine on standing and ochronosis of cartilage."
+        },
+        {
+          "text": "Alpha-galactosidase A (X-linked Fabry disease)",
+          "rationale": "Alpha-galactosidase A deficiency causes glycosphingolipid (Gb3) accumulation producing podocyte zebra bodies, angiokeratoma corporis diffusum, corneal verticillata, LVH, and stroke; treated with enzyme replacement (agalsidase) or migalastat."
+        },
+        {
+          "text": "Glucocerebrosidase (Gaucher disease)",
+          "rationale": "Gaucher disease causes crumpled-tissue-paper macrophages, hepatosplenomegaly, and bone crises."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F386",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diabetic Nephropathy Biopsy Indication (Red Flags)",
+      "stem": "A 55-year-old man with type 2 diabetes mellitus for ONLY 2 years and NO diabetic retinopathy suddenly develops nephrotic-range proteinuria (8 g/day), RBC casts, and rapid creatinine doubling in 1 month. What is the appropriate next step?",
+      "options": [
+        {
+          "text": "Start empiric hemodialysis immediately",
+          "rationale": "Establishing a tissue diagnosis first is essential to initiate potentially renal-saving therapy."
+        },
+        {
+          "text": "Assume diabetic nephropathy and observe",
+          "rationale": "RBC casts and rapid doubling without retinopathy strongly point to a treatable non-diabetic glomerulonephritis."
+        },
+        {
+          "text": "Perform kidney biopsy for non-diabetic GN",
+          "rationale": "Red flags suggesting non-diabetic renal disease in a diabetic—short duration (< 5 years), absence of diabetic retinopathy (especially in T1DM), abrupt nephrotic onset, active sediment (RBC casts), or rapid eGFR drop—warrant kidney biopsy."
+        },
+        {
+          "text": "Double metformin dose immediately",
+          "rationale": "Metformin is contraindicated in acute severe AKI and does not treat glomerulonephritis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F387",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Polyarteritis Nodosa Renal Vascular Pattern",
+      "stem": "A 49-year-old man with chronic Hepatitis B surface antigen positivity presents with weight loss, mononeuritis multiplex (foot drop), testicular pain, hypertension, and renal insufficiency WITHOUT glomerulonephritis or ANCA positivity. Renal angiography shows multiple small microaneurysms and focal stenoses. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Granulomatosis with polyangiitis (PR3-ANCA)",
+          "rationale": "GPA involves upper/lower airways and crescentic GN with positive c-ANCA."
+        },
+        {
+          "text": "Polyarteritis nodosa (HBV-associated PAN)",
+          "rationale": "PAN is a necrotizing medium-vessel vasculitis classically associated with Hepatitis B (and ANCA-negative) that spares pulmonary capillaries and glomeruli, instead causing renal microaneurysms, infarcts, and renovascular hypertension (avoid kidney biopsy due to aneurysm rupture risk)."
+        },
+        {
+          "text": "Microscopic polyangiitis (MPO-ANCA)",
+          "rationale": "MPA is a small-vessel p-ANCA vasculitis causing crescentic GN and pulmonary capillaritis without microaneurysms."
+        },
+        {
+          "text": "Cryoglobulinemic glomerulonephritis (HCV)",
+          "rationale": "Cryoglobulinemia is a small-vessel HCV-linked immune-complex GN with low C4."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F388",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nephrotic Syndrome Diuretic Physiology & Albumin",
+      "stem": "A 48-year-old man with severe nephrotic syndrome (albumin 1.4 g/dL, anasarca) shows poor natriuresis to standard oral furosemide 40 mg. Why do loop diuretics show reduced efficacy in severe nephrotic syndrome?",
+      "options": [
+        {
+          "text": "Furosemide is completely inactivated by cholesterol",
+          "rationale": "Hyperlipidemia does not chemically inactivate loop diuretics."
+        },
+        {
+          "text": "Furosemide causes massive aldosterone secretion only",
+          "rationale": "The specific nephrotic resistance mechanism is impaired protein-bound delivery and intraluminal albumin binding."
+        },
+        {
+          "text": "Low albumin impairs tubular delivery; luminal binding",
+          "rationale": "Furosemide is > 95% protein-bound; severe hypoalbuminemia expands its volume of distribution reducing delivery to proximal tubular organic anion transporters, while filtered tubular albumin binds furosemide in the lumen (higher/IV doses or co-infusion with 25% albumin may help)."
+        },
+        {
+          "text": "Nephrotic syndrome destroys the loop of Henle",
+          "rationale": "The primary lesion in nephrotic syndrome is the glomerular filtration barrier, not loop destruction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F389",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Monoclonal Gammopathy of Renal Significance (MGRS)",
+      "stem": "A 63-year-old woman has a small serum IgG-kappa M-spike (0.6 g/dL) with only 6% bone marrow plasma cells (does not meet criteria for multiple myeloma), yet kidney biopsy reveals kappa light-chain deposition disease causing progressive CKD and proteinuria. What is the management principle?",
+      "options": [
+        {
+          "text": "Oral ACE inhibitor monotherapy only",
+          "rationale": "RAAS blockade alone cannot stop ongoing monoclonal immunoglobulin deposition."
+        },
+        {
+          "text": "Immediate bilateral nephrectomy",
+          "rationale": "Nephrectomy is never indicated for MGRS."
+        },
+        {
+          "text": "Clone-directed chemotherapy to preserve kidney function",
+          "rationale": "MGRS denotes a non-malignant B-cell/plasma-cell clone causing direct renal injury; despite not meeting myeloma criteria, clone-directed therapy (e.g., bortezomib-based) is required to halt irreversible ESRD and prevent post-transplant recurrence."
+        },
+        {
+          "text": "Watchful waiting as benign MGUS only",
+          "rationale": "Unlike benign MGUS, MGRS causes progressive organ destruction and cannot simply be observed."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F390",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lupus Nephritis Pregnancy-Safe Immunosuppression",
+      "stem": "A 27-year-old woman with quiescent Class IV lupus nephritis on mycophenolate mofetil wishes to conceive. Which maintenance immunosuppressant should replace mycophenolate at least 3 months prior to conception?",
+      "options": [
+        {
+          "text": "Oral azathioprine (and/or tacrolimus) + HCQ",
+          "rationale": "Mycophenolate mofetil and cyclophosphamide are strongly teratogenic; switching to azathioprine (or tacrolimus) alongside continuing hydroxychloroquine and low-dose aspirin safely maintains remission during pregnancy."
+        },
+        {
+          "text": "Oral methotrexate 15 mg once weekly",
+          "rationale": "Methotrexate is a potent abortifacient and teratogen strictly contraindicated in pregnancy."
+        },
+        {
+          "text": "Continue mycophenolate mofetil throughout pregnancy",
+          "rationale": "MMF causes severe congenital malformations (EMFO embryopathy) and high miscarriage rates."
+        },
+        {
+          "text": "Oral cyclophosphamide 100 mg daily",
+          "rationale": "Cyclophosphamide is severely teratogenic and gonadotoxic."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F391",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Prophylactic Anticoagulation in Membranous Nephropathy",
+      "stem": "A 52-year-old man with primary membranous nephropathy has serum albumin 1.8 g/dL, proteinuria 10 g/day, and low bleeding risk. Per KDIGO guidelines, what preventive strategy is considered specifically when serum albumin falls below 2.0–2.5 g/dL in membranous nephropathy?",
+      "options": [
+        {
+          "text": "Immediate prophylactic bilateral renal venography",
+          "rationale": "Invasive venography is not performed in asymptomatic patients."
+        },
+        {
+          "text": "Prophylactic anticoagulation",
+          "rationale": "Because primary membranous nephropathy with serum albumin < 2.0–2.5 g/dL carries a very high risk of venous/renal vein thromboembolism, KDIGO suggests prophylactic anticoagulation in patients with low bleeding risk until albumin recovers > 3.0 g/dL."
+        },
+        {
+          "text": "High-dose dual antiplatelet therapy alone",
+          "rationale": "Antiplatelets are less effective than anticoagulation for venous thromboembolism prophylaxis in severe MN."
+        },
+        {
+          "text": "Routine prophylactic inferior vena cava filter",
+          "rationale": "IVC filters are never placed prophylactically in uncomplicated nephrotic syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F392",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Membranoproliferative GN Tram-Track Appearance",
+      "stem": "A 45-year-old woman presents with mixed nephritic-nephrotic syndrome and low C3/C4. Kidney biopsy light microscopy with silver stain reveals mesangial interposition and duplication ('splitting' or 'tram-track' appearance) of the glomerular basement membrane. What is this histologic pattern?",
+      "options": [
+        {
+          "text": "Minimal change disease normal glomeruli",
+          "rationale": "Minimal change disease shows completely normal glomeruli on light microscopy."
+        },
+        {
+          "text": "Primary membranous spike-and-dome pattern",
+          "rationale": "Membranous nephropathy shows subepithelial spikes without mesangial interposition or tram-tracking."
+        },
+        {
+          "text": "Acute post-streptococcal exudative GN",
+          "rationale": "PSGN shows neutrophil-rich endocapillary proliferation without chronic GBM tram-track splitting."
+        },
+        {
+          "text": "Membranoproliferative glomerulonephritis (MPGN) pattern",
+          "rationale": "GBM duplication ('tram-tracking') from mesangial cell interposition and new basement membrane synthesis is the classic light-microscopic hallmark of the MPGN injury pattern (driven by immune complexes such as HCV/cryoglobulinemia or complement C3G)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F393",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Focal Segmental Glomerulosclerosis Tip Variant Prognosis",
+      "stem": "Among the Columbia histologic variants of primary FSGS (collapsing, tip, cellular, perihilar, NOS), which variant has the BEST response to corticosteroids and the most favorable renal prognosis?",
+      "options": [
+        {
+          "text": "Collapsing variant of FSGS",
+          "rationale": "Collapsing FSGS is the most aggressive variant with rapid progression to ESRD and poor steroid response."
+        },
+        {
+          "text": "Advanced global sclerosis variant",
+          "rationale": "Global sclerosis denotes irreversible chronic nephron loss."
+        },
+        {
+          "text": "Perihilar adaptive variant of FSGS",
+          "rationale": "Perihilar FSGS is typically secondary/adaptive (obesity, reduced nephron mass) and not steroid-treated."
+        },
+        {
+          "text": "Tip lesion variant of FSGS",
+          "rationale": "The glomerular tip variant (lesion at the proximal tubular origin) behaves most like minimal change disease with the highest remission rate (~80%) and best prognosis, whereas the collapsing variant has the worst prognosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F394",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nephrotic vs Nephritic Syndrome Defining Threshold",
+      "stem": "Which laboratory threshold formally defines nephrotic-range proteinuria in an adult?",
+      "options": [
+        {
+          "text": "Urine protein >= 300 mg/day (0.3 g/day)",
+          "rationale": "300 mg/day is the threshold for overt proteinuria/preeclampsia, far below nephrotic range."
+        },
+        {
+          "text": "Urine protein >= 3.5 g/day (or UPCR >= 3.5 g/g)",
+          "rationale": "Nephrotic-range proteinuria is classically defined as >= 3.5 g/24 hours (or spot urine protein-to-creatinine ratio >= 3.5 g/g; >= 3.0–3.5 g/day), accompanied by hypoalbuminemia (< 3.0 g/dL), edema, and hyperlipidemia in full nephrotic syndrome."
+        },
+        {
+          "text": "Urine albumin >= 30 mg/day (microalbuminuria)",
+          "rationale": "30–300 mg/day defines moderately increased albuminuria (formerly microalbuminuria)."
+        },
+        {
+          "text": "Urine protein >= 1.0 g/day (1,000 mg/day)",
+          "rationale": "1.0 g/day represents subnephrotic proteinuria."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F395",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Double-Positive Anti-GBM and ANCA Disease",
+      "stem": "A 64-year-old man with RPGN tests positive for BOTH serum anti-GBM antibodies AND MPO-ANCA (p-ANCA). Compared with pure anti-GBM disease, how does double-positive disease behave clinically?",
+      "options": [
+        {
+          "text": "Never relapses after initial antibody clearance",
+          "rationale": "Unlike pure anti-GBM, double-positive patients have high long-term relapse rates driven by ANCA."
+        },
+        {
+          "text": "Behaves like anti-GBM acutely, relapses like ANCA",
+          "rationale": "Double-positive patients (~25–30% of anti-GBM cases) experience severe acute renal/pulmonary injury requiring urgent plasmapheresis like anti-GBM, but unlike monophasic anti-GBM they carry a long-term relapse risk like ANCA vasculitis and require maintenance immunosuppression."
+        },
+        {
+          "text": "Contraindication to therapeutic plasma exchange",
+          "rationale": "Plasmapheresis remains mandatory acutely to clear pathogenic anti-GBM antibodies."
+        },
+        {
+          "text": "Completely benign self-limiting course without therapy",
+          "rationale": "Double-positive disease causes severe crescentic RPGN requiring immediate aggressive therapy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F396",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kidney Biopsy Absolute Contraindications",
+      "stem": "A 54-year-old man requires a native percutaneous kidney biopsy to evaluate rapidly progressive glomerulonephritis. Which finding is an absolute contraindication to standard percutaneous native renal biopsy?",
+      "options": [
+        {
+          "text": "Controlled hypertension at 128/76 mmHg",
+          "rationale": "Well-controlled blood pressure makes percutaneous kidney biopsy safe."
+        },
+        {
+          "text": "Uncorrectable coagulopathy or uncontrolled severe HTN",
+          "rationale": "Uncontrolled severe hypertension (> 160–180/100 mmHg), uncorrectable bleeding diathesis/coagulopathy, solitary native kidney (relative/strong), active pyelonephritis, or severe hydronephrosis contraindicate standard percutaneous biopsy (transjugular biopsy may be used if essential)."
+        },
+        {
+          "text": "Nephrotic-range proteinuria of 8 g/day",
+          "rationale": "Adult nephrotic syndrome is a primary indication for kidney biopsy, not a contraindication."
+        },
+        {
+          "text": "Presence of urinary red blood cell casts",
+          "rationale": "Active nephritic sediment with RBC casts is a major indication for urgent renal biopsy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F397",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Drug-Induced Lupus Nephritis Paradox",
+      "stem": "A 62-year-old man taking hydralazine for 18 months develops arthralgias, pleuritis, positive ANA, and high-titer anti-histone antibodies. How frequently does classic drug-induced lupus (hydralazine, procainamide, isoniazid) involve the kidneys compared with idiopathic SLE?",
+      "options": [
+        {
+          "text": "Characterized by high-titer anti-Smith antibodies",
+          "rationale": "Anti-Smith and anti-dsDNA are rare in classic drug-induced lupus."
+        },
+        {
+          "text": "Over 90% develop Class IV lupus nephritis",
+          "rationale": "Severe proliferative lupus nephritis is rare in classic anti-histone drug-induced lupus."
+        },
+        {
+          "text": "Always causes irreversible ESRD despite stopping drug",
+          "rationale": "Stopping the offending drug almost always leads to complete remission."
+        },
+        {
+          "text": "Renal and CNS involvement are typically rare/spared",
+          "rationale": "Classic drug-induced lupus (anti-histone+, anti-dsDNA negative) typically spares the kidneys and CNS and resolves on drug withdrawal (notable exception: hydralazine/PTU can trigger drug-induced ANCA vasculitis with GN)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F398",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "IgA Nephropathy Oxford MEST-C Score",
+      "stem": "A 30-year-old man's IgA nephropathy biopsy report lists an Oxford classification score of M1 E1 S1 T2 C1. What does the 'T' component stand for, and why is it the strongest histologic predictor of progression to ESRD?",
+      "options": [
+        {
+          "text": "Tubular atrophy and interstitial fibrosis (IFTA)",
+          "rationale": "MEST-C stands for Mesangial hypercellularity, Endocapillary hypercellularity, Segmental glomerulosclerosis, Tubular atrophy/interstitial fibrosis (T0/T1/T2), and Crescents (C0/C1/C2); T2 (> 50% IFTA) is the strongest predictor of irreversible renal failure."
+        },
+        {
+          "text": "Thickening of subepithelial spikes",
+          "rationale": "Subepithelial spikes define membranous nephropathy, not the Oxford MEST-C score."
+        },
+        {
+          "text": "Total number of circulating T lymphocytes",
+          "rationale": "T is a histologic interstitial fibrosis grade, not a blood lymphocyte count."
+        },
+        {
+          "text": "Thrombotic microangiopathy in arterioles",
+          "rationale": "T represents tubular atrophy/interstitial fibrosis, not TMA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F399",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NSAID-Induced Glomerular Disease Pattern",
+      "stem": "Beyond prerenal hemodynamic AKI and acute interstitial nephritis, which primary glomerular disease (often presenting simultaneously with AIN and nephrotic syndrome) is classically triggered by NSAIDs?",
+      "options": [
+        {
+          "text": "Alport hereditary collagen IV nephropathy",
+          "rationale": "Alport syndrome is a genetic disorder unrelated to NSAID exposure."
+        },
+        {
+          "text": "Post-streptococcal crescentic GN",
+          "rationale": "NSAIDs do not cause post-streptococcal exudative glomerulonephritis."
+        },
+        {
+          "text": "Minimal change disease",
+          "rationale": "NSAIDs can uniquely trigger acute interstitial nephritis WITH full nephrotic syndrome due to minimal change disease (or secondary membranous nephropathy), resolving after NSAID cessation."
+        },
+        {
+          "text": "Kimmelstiel-Wilson diabetic glomerulosclerosis",
+          "rationale": "Nodular glomerulosclerosis is specific to longstanding diabetes mellitus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Etiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F400",
+      "unitId": "W5F-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Preeclampsia Glomerular Histology (Endotheliosis)",
+      "stem": "A 29-year-old primigravida at 34 weeks gestation develops BP 164/102 mmHg, proteinuria 2.4 g/day, and mild edema (preeclampsia). If a kidney biopsy were performed, what reversible glomerular lesion would be seen?",
+      "options": [
+        {
+          "text": "Glomerular capillary endotheliosis",
+          "rationale": "Excess placental sFlt-1 antagonizes VEGF, causing swelling and vacuolization of glomerular endothelial cells ('bloodless' glomeruli / endotheliosis) without immune deposits; it reverses completely after delivery."
+        },
+        {
+          "text": "Subepithelial dense humps on EM",
+          "rationale": "Subepithelial humps are seen in post-infectious glomerulonephritis."
+        },
+        {
+          "text": "Diffuse crescentic necrotizing vasculitis",
+          "rationale": "Preeclampsia causes endothelial swelling, not crescentic necrotizing vasculitis."
+        },
+        {
+          "text": "Linear IgG anti-GBM deposition",
+          "rationale": "Immunofluorescence is negative for linear IgG in preeclampsia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

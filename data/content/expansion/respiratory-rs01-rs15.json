@@ -1,0 +1,1428 @@
+{
+  "module": "respiratory",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "RS01-N",
+      "unitId": "RS01",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Lung Volumes, Spirometry & Flow-Volume Loops",
+      "note": "Spirometry measures dynamic airflow (FEV1, FVC, FEV1/FVC) but cannot measure RV, FRC (ERV + RV, equilibrium point where inward lung recoil equals outward chest wall recoil), or TLC (requires helium dilution, N2 washout, or body plethysmography). Obstructive disease: FEV1/FVC <0.70, scooped expiratory loop, high RV/TLC; DLCO low in emphysema, normal/high in asthma. Restrictive disease: normal/high FEV1/FVC, low TLC (<80%); low DLCO in intrinsic ILD vs normal DLCO in chest-wall/neuromuscular restriction. Upper airway flow-volume loops: fixed obstruction flattens both limbs; variable extrathoracic flattens inspiratory limb; variable intrathoracic flattens expiratory limb.",
+      "reviewTrap": "Trap: Variable extrathoracic obstruction flattens inspiration; variable intrathoracic obstruction flattens expiration.",
+      "anchors": [
+        {
+          "label": "StatPearls · Spirometry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560526/",
+          "locator": "Flow-volume loops",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Pulmonary Function Tests",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482339/",
+          "locator": "Volumes and DLCO",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS02-N",
+      "unitId": "RS02",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "O2-Hb Dissociation Curve & V/Q Mismatch",
+      "note": "Right shift (higher P50, easier O2 unloading): increased H+/acidosis (Bohr effect), CO2, temperature, and 2,3-BPG (high altitude, chronic hypoxia, anemia). Left shift (lower P50, tighter binding): alkalosis, hypothermia, low 2,3-BPG (stored blood), HbF, methemoglobin, CO. Haldane effect: deoxygenated Hb carries more CO2/H+. Upright lung: apex has highest V/Q (~3.0, high PAO2 favoring reactivation TB); base has lowest V/Q (~0.6) but highest absolute ventilation and perfusion. Hypoxemia with normal A-a gradient = low FiO2 or hypoventilation; elevated A-a gradient = V/Q mismatch (corrects with 100% O2), diffusion block, or right-to-left shunt (refractory to 100% O2).",
+      "reviewTrap": "Trap: CO poisoning produces normal PaO2 and falsely normal SpO2, with low SaO2 on co-oximetry and a left-shifted curve.",
+      "anchors": [
+        {
+          "label": "StatPearls · Oxyhemoglobin Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499818/",
+          "locator": "Bohr/Haldane shifts",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Pulmonary V/Q",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "A-a gradient and shunt",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS03-N",
+      "unitId": "RS03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Bronchial Asthma: GINA 2026 Strategy & MART",
+      "note": "GINA 2026 eliminates SABA-only therapy in adults, adolescents, and children >=6 years. Track 1 (Preferred, >=12y) uses ICS-formoterol anti-inflammatory reliever (AIR) in Steps 1-2, low/medium-dose ICS-formoterol MART in Steps 3-4, and adds LAMA + phenotype-targeted biologics (anti-IgE omalizumab, anti-IL-5/5R mepolizumab/benralizumab/depemokimab, anti-IL-4Ralpha dupilumab, anti-TSLP tezepelumab) in Step 5. Formoterol works for MART because of rapid 1-3 min onset plus long duration (salmeterol cannot be used as reliever). Acute exacerbations: target SpO2 92-95%, SABA + ipratropium + systemic corticosteroids.",
+      "reviewTrap": "Trap: Salmeterol has slow onset and can NEVER be used as a reliever in MART; only ICS-formoterol qualifies.",
+      "anchors": [
+        {
+          "label": "GINA · 2026 Strategy Report",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Track 1 AIR/MART and biologics",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS04-N",
+      "unitId": "RS04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "COPD: GOLD 2026 ABE Classification & Oxygen Therapy",
+      "note": "GOLD 2026 confirms COPD with post-bronchodilator FEV1/FVC <0.70 and updates Group E so that >=1 moderate or severe exacerbation in the past year places a patient in Group E (initial LABA+LAMA, or LABA+LAMA+ICS if blood eosinophils >=300 cells/uL). Group A (0 exacerbations, mMRC 0-1/CAT <10) -> single bronchodilator; Group B (0 exacerbations, mMRC >=2/CAT >=10) -> LABA+LAMA. LTOT (>=15 h/day) improves survival if PaO2 <=55 mmHg (SaO2 <=88%) or 56-59 mmHg with cor pulmonale/hematocrit >55%. Acute exacerbations: controlled O2 targeting SpO2 88-92%, SABA/SAMA, prednisolone 40 mg x 5d, and NIV for acute respiratory acidosis (pH <=7.35).",
+      "reviewTrap": "Trap: GOLD 2026 lowered Group E from >=2 moderate exacerbations to >=1 moderate exacerbation.",
+      "anchors": [
+        {
+          "label": "GOLD · 2026 Report & Pocket Guide",
+          "url": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+          "locator": "ABE classification and LTOT",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "PMC · GOLD 2026 COPD Management",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13109179/",
+          "locator": "Group E update",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS05-N",
+      "unitId": "RS05",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "India NTEP Guidelines: DS-TB & DR-TB BPaLM Regimens",
+      "note": "India NTEP DS-TB: 2HRZE daily + 4HRE daily (weight-band FDCs; extended to 12m total for CNS, skeletal/spinal, disseminated TB). DR-TB first-line for eligible MDR/RR-TB >=14 years: 6-month (26-week) all-oral BPaLM (Bedaquiline 400 mg OD wks 1-2 then 200 mg TIW + Pretomanid 200 mg OD + Linezolid 600 mg OD + Moxifloxacin 400 mg OD). If FQ resistance develops, drop Mfx (continue BPaL) and extend to 39 weeks (9 months); if grade 3-4 linezolid toxicity occurs after week 9, cut Lzd to 300 mg OD and extend to 39 weeks. Correct K+/Mg2+/Ca2+ before QTc-prolonging drugs (QTcF <=500 ms).",
+      "reviewTrap": "Trap: BPaLM is contraindicated in CNS, skeletal, and disseminated TB and in pregnancy/lactation.",
+      "anchors": [
+        {
+          "label": "NTEP · 2025 National DR-TB Guidelines",
+          "url": "https://tbcindia.mohfw.gov.in/wp-content/uploads/2025/01/National-Guidelines-for-Management-of-DR-TB_Final.pdf",
+          "locator": "BPaLM eligibility and modifications",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "NTEP · BPaLM Updates",
+          "url": "https://ntep.in/node/6946/bpalm-updates-management-dr-tb",
+          "locator": "26-week vs 39-week regimen",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS06-N",
+      "unitId": "RS06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Community & Hospital-Acquired Pneumonia / CURB-65",
+      "note": "CURB-65 (1 pt each): Confusion, BUN >20 mg/dL, RR >=30/min, BP <90/60, Age >=65 (0-1 outpatient, 2 ward, >=3 ICU). Healthy outpatient CAP: amoxicillin or doxycycline; inpatient non-ICU: ceftriaxone + azithromycin or respiratory FQ; ICU severe CAP: beta-lactam + macrolide/FQ + early IV hydrocortisone (avoid steroids in influenza). Lobar pneumonia stages: congestion -> red hepatization -> gray hepatization -> resolution. HAP (>=48h admission) / VAP (>48-72h intubation) require antipseudomonal beta-lactam +/- vancomycin/linezolid for MRSA. Legionella presents with hyponatremia, diarrhea, relative bradycardia, and positive urinary antigen.",
+      "reviewTrap": "Trap: Never use macrolide or fluoroquinolone monotherapy in ICU-admitted severe CAP.",
+      "anchors": [
+        {
+          "label": "StatPearls · Community-Acquired Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430749/",
+          "locator": "CURB-65 and empiric regimens",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS07-N",
+      "unitId": "RS07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Pleural Effusion: Light's Criteria & Empyema",
+      "note": "Light's criteria (exudate if >=1 met): pleural/serum protein >0.5, pleural/serum LDH >0.6, or pleural LDH >2/3 ULN serum LDH. In diuretic-treated heart failure pseudo-exudates, serum-to-pleural albumin gradient >1.2 g/dL confirms transudate. Chest tube (CTT) drainage is mandatory for complicated parapneumonic effusion/empyema: gross pus, positive Gram stain/culture, pH <7.20, glucose <60 mg/dL, or loculations. Chylothorax (thoracic duct injury/lymphoma) shows triglycerides >110 mg/dL; TB effusion is lymphocytic with ADA >40 U/L.",
+      "reviewTrap": "Trap: Use serum-pleural albumin gradient >1.2 g/dL to unmask a diuretic-induced pseudo-exudate in heart failure.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Light's criteria and empyema",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS08-N",
+      "unitId": "RS08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Pulmonary Embolism: Wells/PERC & Anticoagulation",
+      "note": "Modified Wells score (<=4 PE unlikely, >4 PE likely): DVT signs (3), PE most likely (3), HR >100 (1.5), immobilization/surgery (1.5), prior VTE (1.5), hemoptysis (1), malignancy (1). Low probability + all 8 PERC criteria negative -> stop; PERC positive -> D-dimer -> CTPA if positive; Wells >4 -> direct CTPA. Stable PE: DOACs (apixaban/rivaroxaban directly) or LMWH; reserve UFH for hemodynamic instability or CrCl <30. Massive PE (SBP <90 mmHg >=15 min): systemic thrombolysis; avoid aggressive fluid boluses that worsen RV overdistension.",
+      "reviewTrap": "Trap: Sinus tachycardia is the most common ECG finding in PE; S1Q3T3 is specific for RV strain but insensitive.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Wells, PERC, anticoagulation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS09-N",
+      "unitId": "RS09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "ARDS: 2024 Global Definition & Lung-Protective Ventilation",
+      "note": "The 2024 Global ARDS Definition expands the 2012 Berlin criteria (<=1 week onset, bilateral non-cardiogenic opacities, PaO2/FiO2 <=300 on PEEP >=5) by adding non-intubated ARDS on HFNO >=30 L/min, accepting SpO2/FiO2 <=315 (when SpO2 <=97%), and including lung ultrasound. Pathology: diffuse alveolar damage with hyaline membranes. Lung-protective ventilation (ARDSNet): Vt 4-6 mL/kg predicted body weight (PBW), plateau pressure <=30 cmH2O, driving pressure <15 cmH2O, adequate PEEP, permissive hypercapnia, and prone positioning >=16 h/day when PaO2/FiO2 <150.",
+      "reviewTrap": "Trap: Calculate tidal volume from Predicted Body Weight (height/sex), NEVER actual body weight.",
+      "anchors": [
+        {
+          "label": "PMC · 2024 Global Definition of ARDS",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870872/",
+          "locator": "HFNO and SpO2/FiO2 criteria",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · ARDS",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Lung-protective ventilation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS10-N",
+      "unitId": "RS10",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "ILD: IPF, Sarcoidosis & Hypersensitivity Pneumonitis",
+      "note": "IPF: older smokers, Velcro crackles, clubbing, basal/subpleural UIP honeycombing on HRCT, fibroblastic foci; treat with pirfenidone or nintedanib (steroids harmful). Sarcoidosis: non-caseating granulomas (Schaumann/asteroid bodies), high ACE, hypercalcemia (macrophage 1-alpha-hydroxylase), BAL CD4/CD8 >3.5, Lofgren syndrome (BHL + erythema nodosum + arthralgia). Hypersensitivity pneumonitis: organic antigen inhalation, HRCT three-density/headcheese sign, BAL lymphocytosis with low CD4/CD8 (<1.0); cornerstone is antigen avoidance.",
+      "reviewTrap": "Trap: BAL CD4/CD8 ratio is HIGH (>3.5) in sarcoidosis and LOW (<1.0) in hypersensitivity pneumonitis.",
+      "anchors": [
+        {
+          "label": "StatPearls · IPF",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "UIP and antifibrotics",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Sarcoidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430687/",
+          "locator": "BAL and Scadding stages",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS11-N",
+      "unitId": "RS11",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Pneumoconioses: Silicosis & Asbestosis",
+      "note": "Silicosis (sandblasting, quarrying): upper-zone predilection, concentric 'onion-skin' collagen nodules, birefringent silica particles, hilar 'eggshell' calcification, and markedly elevated risk of pulmonary TB (silicotuberculosis). Asbestosis (shipbuilding, insulation): lower-zone subpleural fibrosis, calcified pleural plaques (most common marker of exposure), golden-brown beaded ferruginous/asbestos bodies (Prussian blue+); bronchogenic carcinoma is the most common malignancy (synergistic with smoking), while malignant mesothelioma (calretinin+, WT1+, long microvilli on EM) is the most specific.",
+      "reviewTrap": "Trap: In asbestos-exposed smokers, bronchogenic carcinoma is far more common than mesothelioma.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pneumoconiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Silicosis upper-lobe pattern",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Asbestosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555985/",
+          "locator": "Pleural plaques and malignancies",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS12-N",
+      "unitId": "RS12",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Lung Carcinoma: Paraneoplastic Syndromes & Targeted Therapy",
+      "note": "Adenocarcinoma (most common overall and in non-smokers, peripheral, TTF-1+, mucin+): test actionable drivers — EGFR (osimertinib), ALK/ROS1 (alectinib/lorlatinib), KRAS G12C (sotorasib), PD-L1. Squamous cell carcinoma (central, smoking, keratin pearls/intercellular bridges, p40/p63+): cavitation + PTHrP hypercalcemia. Small cell lung cancer (central, neuroendocrine synaptophysin/chromogranin+, Kulchitsky cells): SIADH, ectopic ACTH, Lambert-Eaton (anti-VGCC), rapid metastases (platinum-etoposide + immunotherapy, rarely surgical). Pancoast superior sulcus tumor causes Horner syndrome + C8-T1 brachial plexopathy.",
+      "reviewTrap": "Trap: SCLC causes SIADH, ectopic ACTH, and LEMS, whereas hypercalcemia (PTHrP) points to squamous cell carcinoma.",
+      "anchors": [
+        {
+          "label": "StatPearls · Lung Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482357/",
+          "locator": "Subtypes, paraneoplastic, drivers",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS13-N",
+      "unitId": "RS13",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Bronchiectasis & Cystic Fibrosis",
+      "note": "Bronchiectasis is permanent airway dilation from transmural inflammation (HRCT 'signet-ring' sign, tram-tracks, lack of tapering); causes include post-infectious/TB, ABPA (central bronchiectasis + IgE >1000), Kartagener syndrome (dynein arm defect: bronchiectasis + situs inversus + chronic sinusitis), and CF. Cystic fibrosis (autosomal recessive CFTR delF508 misfolding -> Cl- channel failure): sweat Cl- >=60 mEq/L, pancreatic insufficiency, meconium ileus, congenital absence of vas deferens, Pseudomonas/S. aureus colonization; elexacaftor/tezacaftor/ivacaftor (Trikafta) restores CFTR function.",
+      "reviewTrap": "Trap: Central bronchiectasis in an asthmatic with markedly elevated IgE (>1000 IU/mL) and eosinophilia is classic for ABPA.",
+      "anchors": [
+        {
+          "label": "StatPearls · Bronchiectasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430810/",
+          "locator": "HRCT signet-ring sign",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Cystic Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493206/",
+          "locator": "CFTR and sweat test",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS14-N",
+      "unitId": "RS14",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Pneumothorax: Tension vs Spontaneous",
+      "note": "Tension pneumothorax is a clinical diagnosis (hypotension/obstructive shock, tracheal deviation away from affected side, distended neck veins, absent breath sounds, hyperresonance): NEVER delay decompression for a chest X-ray; perform immediate needle/finger decompression (ATLS 10th ed: 4th/5th ICS anterior/mid-axillary line in adults; 2nd ICS midclavicular line in children) followed by tube thoracostomy. Primary spontaneous pneumothorax occurs in tall thin young smokers (apical subpleural blebs); secondary occurs in underlying COPD/ILD/PCP.",
+      "reviewTrap": "Trap: Tension pneumothorax requires immediate bedside decompression — waiting for a chest X-ray is a fatal error.",
+      "anchors": [
+        {
+          "label": "StatPearls · Tension Pneumothorax",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559090/",
+          "locator": "Clinical diagnosis and decompression",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS15-N",
+      "unitId": "RS15",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Obstructive Sleep Apnea & Pulmonary Hypertension",
+      "note": "OSA causes repetitive nocturnal pharyngeal collapse, intermittent hypoxia, daytime somnolence, resistant hypertension, and pulmonary hypertension; diagnosed by polysomnography (AHI >=5 with symptoms or >=15 alone); first-line treatment is CPAP. Pulmonary hypertension (mean PAP >20 mmHg on right heart catheterization): Group 1 PAH (BMPR2 mutation, scleroderma; PCWP <=15, PVR >2 WU -> endothelin antagonists bosentan/macitentan, PDE5i sildenafil, prostacyclins, sotatercept); Group 2 left heart disease (most common overall, PCWP >15); Group 3 chronic lung/hypoxia; Group 4 CTEPH (riociguat, pulmonary endarterectomy).",
+      "reviewTrap": "Trap: Group 2 (left heart disease) is the most common cause of pulmonary hypertension overall and has elevated PCWP (>15 mmHg).",
+      "anchors": [
+        {
+          "label": "StatPearls · Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482461/",
+          "locator": "WHO groups and hemodynamics",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Obstructive Sleep Apnea",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459252/",
+          "locator": "Polysomnography and CPAP",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "RS01-Q1",
+      "unitId": "RS01",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Variable extrathoracic airway obstruction flow-volume loop",
+      "stem": "A 46-year-old woman develops stridor after total thyroidectomy. Her flow-volume loop shows a flattened inspiratory limb with a preserved expiratory curve. Which lesion matches this pattern?",
+      "options": [
+        {
+          "text": "Variable extrathoracic obstruction",
+          "rationale": "Bilateral vocal cord paralysis collapses during negative inspiratory airway pressure, flattening inspiration."
+        },
+        {
+          "text": "Fixed upper airway obstruction",
+          "rationale": "Flattens both inspiratory and expiratory limbs equally."
+        },
+        {
+          "text": "Variable intrathoracic obstruction",
+          "rationale": "Flattens the expiratory limb due to positive pleural pressure."
+        },
+        {
+          "text": "Small-airway obstructive emphysema",
+          "rationale": "Causes a scooped-out concave expiratory curve, not an inspiratory plateau."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Spirometry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560526/",
+          "locator": "Upper airway flow-volume loops",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS01-Q2",
+      "unitId": "RS01",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Body plethysmography vs helium dilution in bullous COPD",
+      "stem": "A 65-year-old man with severe bullous emphysema has a TLC of 7.8 L on body plethysmography but 6.1 L on helium dilution. What accounts for this discrepancy?",
+      "options": [
+        {
+          "text": "Helium diffuses rapidly into pulmonary capillaries",
+          "rationale": "Helium is used specifically because it is essentially insoluble in blood."
+        },
+        {
+          "text": "Plethysmography excludes functional residual capacity",
+          "rationale": "Plethysmography directly measures thoracic gas volume (FRC)."
+        },
+        {
+          "text": "Helium overestimates dead space in emphysema",
+          "rationale": "Helium underestimates TLC in air-trapping disease."
+        },
+        {
+          "text": "Plethysmography measures non-communicating trapped gas",
+          "rationale": "Boyle's law plethysmography captures all intrathoracic gas including unventilated bullae, whereas helium only equilibrates with ventilated spaces."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Pulmonary Function Tests",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482339/",
+          "locator": "Plethysmography vs helium",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS02-Q1",
+      "unitId": "RS02",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Refractory hypoxemia from right-to-left shunt",
+      "stem": "A patient with severe lobar consolidation has PaO2 52 mmHg on room air with an elevated A-a gradient. After breathing 100% FiO2 for 20 minutes, PaO2 rises only to 56 mmHg. Which mechanism predominates?",
+      "options": [
+        {
+          "text": "Mild V/Q mismatch without shunt",
+          "rationale": "Pure V/Q mismatch corrects robustly on 100% FiO2."
+        },
+        {
+          "text": "Simple alveolar hypoventilation",
+          "rationale": "Hypoventilation has a normal A-a gradient and corrects readily with O2."
+        },
+        {
+          "text": "High-altitude low inspired FiO2",
+          "rationale": "Low FiO2 has a normal A-a gradient and corrects immediately with O2."
+        },
+        {
+          "text": "Intrapulmonary right-to-left shunt",
+          "rationale": "Perfused but unventilated alveoli (V/Q = 0) cannot see supplemental O2, making shunt hypoxemia refractory to 100% FiO2."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Pulmonary V/Q",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Shunt vs V/Q mismatch",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS02-Q2",
+      "unitId": "RS02",
+      "format": "multi_statement",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Carbon monoxide poisoning oxygenation profile",
+      "stem": "In acute carbon monoxide poisoning:\n1. Dissolved arterial PaO2 remains normal.\n2. Standard pulse oximetry (SpO2) reads falsely normal.\n3. The O2-Hb dissociation curve shifts to the left.\nWhich statements are correct?",
+      "options": [
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 1 is also true; CO does not alter dissolved O2 (PaO2)."
+        },
+        {
+          "text": "1, 2, and 3",
+          "rationale": "All three are classic CO poisoning physiology pearls."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "Statement 3 is also true; CO tightens O2 binding on remaining heme sites (left shift)."
+        },
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 is also true; COHb mimics O2Hb on two-wavelength pulse oximeters."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Oxyhemoglobin Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499818/",
+          "locator": "Carbon monoxide left shift",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS03-Q1",
+      "unitId": "RS03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "GINA 2026 Track 1 preferred initial asthma therapy",
+      "stem": "A 24-year-old woman with newly diagnosed mild intermittent asthma (symptoms twice monthly, normal FEV1) asks for a reliever inhaler. Under GINA 2026 Track 1, what is the preferred regimen?",
+      "options": [
+        {
+          "text": "As-needed low-dose ICS-formoterol",
+          "rationale": "GINA 2026 Track 1 recommends as-needed ICS-formoterol (AIR) for Steps 1-2 to prevent severe exacerbations."
+        },
+        {
+          "text": "As-needed salbutamol inhaler alone",
+          "rationale": "GINA eliminates SABA-only treatment due to increased exacerbation and mortality risk."
+        },
+        {
+          "text": "As-needed fluticasone-salmeterol inhaler",
+          "rationale": "Salmeterol has slow onset and cannot be used as a reliever."
+        },
+        {
+          "text": "Daily oral montelukast monotherapy",
+          "rationale": "LTRAs are less effective than ICS-formoterol and carry neuropsychiatric warnings."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "GINA · 2026 Strategy Report",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Track 1 Steps 1-2",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS03-Q2",
+      "unitId": "RS03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Why formoterol uniquely enables asthma MART",
+      "stem": "Why is budesonide-formoterol suitable for both maintenance and acute relief (MART) in GINA 2026 Track 1, whereas fluticasone-salmeterol is not?",
+      "options": [
+        {
+          "text": "Formoterol blocks leukotriene CysLT1 receptors",
+          "rationale": "Formoterol is a beta-2 agonist, not a leukotriene antagonist."
+        },
+        {
+          "text": "Budesonide is a long-acting muscarinic antagonist",
+          "rationale": "Budesonide is an inhaled corticosteroid."
+        },
+        {
+          "text": "Formoterol has rapid 1-3 min bronchodilation",
+          "rationale": "Formoterol combines SABA-like rapid onset (1-3 min) with 12-hour duration; salmeterol takes 15-30 min."
+        },
+        {
+          "text": "Salmeterol has a shorter duration than salbutamol",
+          "rationale": "Salmeterol is a 12-hour LABA, not short-acting."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "GINA · 2026 Strategy Report",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "MART pharmacology",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS04-Q1",
+      "unitId": "RS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "GOLD 2026 Group E classification and triple therapy",
+      "stem": "A 64-year-old smoker with post-BD FEV1/FVC 0.58 had 1 moderate COPD exacerbation requiring oral steroids 4 months ago; his blood eosinophil count is 360 cells/uL. Under GOLD 2026, what is his group and preferred initial regimen?",
+      "options": [
+        {
+          "text": "Group A; single LAMA monotherapy",
+          "rationale": "Group A requires 0 exacerbations and minimal symptoms."
+        },
+        {
+          "text": "Group E; LABA + LAMA + ICS",
+          "rationale": "GOLD 2026 places >=1 moderate exacerbation into Group E, with initial triple therapy when eosinophils >=300 cells/uL."
+        },
+        {
+          "text": "Group E; ICS monotherapy alone",
+          "rationale": "ICS monotherapy is never recommended in COPD."
+        },
+        {
+          "text": "Group B; LABA + LAMA without ICS",
+          "rationale": "GOLD 2026 lowered Group E from >=2 to >=1 moderate exacerbation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "GOLD · 2026 Report",
+          "url": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+          "locator": "Group E >=1 exacerbation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS04-Q2",
+      "unitId": "RS04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Oxygen-induced hypercapnia in acute COPD exacerbation",
+      "stem": "A COPD patient in exacerbation receives high-flow 100% O2 and develops worsening hypercapnia (PaCO2 78 mmHg) and somnolence. Which two mechanisms contribute most strongly to this rise in PaCO2?",
+      "options": [
+        {
+          "text": "Worsened V/Q mismatch and Haldane effect",
+          "rationale": "Loss of hypoxic pulmonary vasoconstriction increases dead space, and O2 displaces CO2 from Hb (Haldane effect)."
+        },
+        {
+          "text": "Acute bronchospasm from dry oxygen gas",
+          "rationale": "Dry gas does not account for acute hypercapnic narcosis."
+        },
+        {
+          "text": "Increased metabolic CO2 production by RBCs",
+          "rationale": "RBCs lack mitochondria and do not increase CO2 production."
+        },
+        {
+          "text": "Complete abolition of peripheral chemoreceptors",
+          "rationale": "Hypoxic drive suppression plays a minor role compared to V/Q mismatch and Haldane effect."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "GOLD · 2026 Report",
+          "url": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+          "locator": "Target SpO2 88-92%",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS05-Q1",
+      "unitId": "RS05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "India NTEP BPaLM modification for FQ resistance",
+      "stem": "A 26-year-old non-pregnant woman with pulmonary MDR/RR-TB starts the 26-week NTEP BPaLM regimen. Two weeks later, her second-line LPA returns positive for fluoroquinolone resistance. What is the correct NTEP action?",
+      "options": [
+        {
+          "text": "Switch immediately to 2HRZE + 4HRE",
+          "rationale": "First-line DS-TB regimen fails in MDR/RR-TB."
+        },
+        {
+          "text": "Drop moxifloxacin and extend BPaL to 39 weeks",
+          "rationale": "Under NTEP, FQ resistance requires stopping Mfx and continuing BPaL for a total of 39 weeks (9 months)."
+        },
+        {
+          "text": "Continue full BPaLM unchanged for 26 weeks",
+          "rationale": "Ineffective moxifloxacin adds QTc toxicity without efficacy."
+        },
+        {
+          "text": "Stop linezolid and add streptomycin",
+          "rationale": "Linezolid is a core drug; injectables are no longer preferred."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NTEP · 2025 DR-TB Guidelines",
+          "url": "https://tbcindia.mohfw.gov.in/wp-content/uploads/2025/01/National-Guidelines-for-Management-of-DR-TB_Final.pdf",
+          "locator": "BPaLM to BPaL",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS05-Q2",
+      "unitId": "RS05",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "NTEP BPaLM eligibility exclusions",
+      "stem": "Which of the following MDR/RR-TB patients are INELIGIBLE for the NTEP 6-month BPaLM regimen?\n1. A 28-year-old man with tuberculous meningitis\n2. A 10-year-old child with pulmonary MDR-TB\n3. A 32-year-old woman at 30 weeks of pregnancy\nSelect the correct answer:",
+      "options": [
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 is also ineligible (age >=14 years required)."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "Statement 3 is also ineligible (pregnancy/lactation excluded from BPaLM)."
+        },
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 1 is also ineligible (CNS/skeletal/disseminated EPTB excluded)."
+        },
+        {
+          "text": "1, 2, and 3",
+          "rationale": "All three are NTEP exclusions for BPaLM."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NTEP · BPaLM Updates",
+          "url": "https://ntep.in/node/6946/bpalm-updates-management-dr-tb",
+          "locator": "Eligibility criteria",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS06-Q1",
+      "unitId": "RS06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "CURB-65 scoring and Legionella pneumonia",
+      "stem": "A 68-year-old hotel engineer presents with confusion, RR 32/min, BP 96/62 mmHg, BUN 26 mg/dL, serum Na+ 126 mEq/L, and watery diarrhea. What is his CURB-65 score and best diagnostic test?",
+      "options": [
+        {
+          "text": "CURB-65 = 4; urinary Legionella antigen",
+          "rationale": "Confusion + BUN>20 + RR>=30 + Age>=65 = 4 (ICU); hyponatremia + diarrhea + hotel exposure = Legionella."
+        },
+        {
+          "text": "CURB-65 = 3; serum galactomannan",
+          "rationale": "Score is 4, and galactomannan tests invasive aspergillosis."
+        },
+        {
+          "text": "CURB-65 = 5; sputum acid-fast smear",
+          "rationale": "BP 96/62 does not meet <90/60, so score is 4."
+        },
+        {
+          "text": "CURB-65 = 2; cold agglutinin titer",
+          "rationale": "Score is 4, and cold agglutinins point to Mycoplasma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Community-Acquired Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430749/",
+          "locator": "CURB-65 and Legionella",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS06-Q2",
+      "unitId": "RS06",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lobar pneumonia gray hepatization stage",
+      "stem": "At autopsy, a consolidated lung lobe is firm, dry, and grayish-brown; histology shows lysed red cells and a dense fibrinosuppurative exudate filling alveolar spaces. Which stage of lobar pneumonia is this?",
+      "options": [
+        {
+          "text": "Congestion (0-24 hours)",
+          "rationale": "Congestion features vascular engorgement and proteinaceous edema."
+        },
+        {
+          "text": "Resolution (after day 8)",
+          "rationale": "Resolution shows enzymatic digestion and macrophage clearance."
+        },
+        {
+          "text": "Gray hepatization (days 4-8)",
+          "rationale": "RBC disintegration with persistent fibrinosuppurative exudate defines gray hepatization."
+        },
+        {
+          "text": "Red hepatization (days 2-4)",
+          "rationale": "Red hepatization shows intact RBCs, neutrophils, and fibrin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Typical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534295/",
+          "locator": "Histopathologic stages",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS07-Q1",
+      "unitId": "RS07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Complicated parapneumonic effusion chest tube indication",
+      "stem": "A 52-year-old man with right lower lobe pneumonia has a moderate pleural effusion. Thoracentesis shows turbid fluid with pH 7.12, glucose 38 mg/dL, and LDH 1,100 U/L. What is the mandatory next step?",
+      "options": [
+        {
+          "text": "Continue IV antibiotics alone and repeat CXR",
+          "rationale": "Antibiotics alone fail without drainage when pH <7.20."
+        },
+        {
+          "text": "Start empiric four-drug anti-TB therapy",
+          "rationale": "Neutrophilic low-pH parapneumonic fluid requires drainage, not ATT."
+        },
+        {
+          "text": "Perform chemical pleurodesis with talc",
+          "rationale": "Talc pleurodesis is for recurrent malignant effusions, not infection."
+        },
+        {
+          "text": "Insert tube thoracostomy alongside IV antibiotics",
+          "rationale": "Pleural pH <7.20 and glucose <60 mg/dL define a complicated parapneumonic effusion requiring chest tube drainage."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Empyema drainage criteria",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS07-Q2",
+      "unitId": "RS07",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diuretic pseudo-exudate in heart failure",
+      "stem": "A heart failure patient receiving high-dose furosemide has a pleural/serum protein ratio of 0.54 (borderline exudate by Light's criteria). Which calculation best confirms a true transudate?",
+      "options": [
+        {
+          "text": "Serum minus pleural albumin >1.2 g/dL",
+          "rationale": "A serum-to-pleural albumin gradient >1.2 g/dL (or protein gradient >3.1 g/dL) correctly reclassifies diuretic pseudo-exudates."
+        },
+        {
+          "text": "Pleural fluid amylase >200 U/L",
+          "rationale": "Elevated amylase indicates pancreatitis or esophageal rupture."
+        },
+        {
+          "text": "Pleural adenosine deaminase >40 U/L",
+          "rationale": "Suggests tuberculous pleural effusion."
+        },
+        {
+          "text": "Pleural fluid triglycerides >110 mg/dL",
+          "rationale": "Indicates chylothorax."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "Albumin gradient",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS08-Q1",
+      "unitId": "RS08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Modified Wells >4 direct CTPA pathway",
+      "stem": "A 54-year-old woman 10 days after knee arthroplasty presents with acute dyspnea, HR 116/min, unilateral calf swelling, and no alternative diagnosis (Modified Wells score 7.5). BP is 124/78 mmHg. What is the next diagnostic step?",
+      "options": [
+        {
+          "text": "Order routine chest X-ray and discharge if clear",
+          "rationale": "A normal CXR is common in acute PE and never excludes it."
+        },
+        {
+          "text": "Check quantitative D-dimer to rule out PE",
+          "rationale": "D-dimer should not be used to exclude PE in high pretest probability."
+        },
+        {
+          "text": "Apply PERC rule to avoid imaging",
+          "rationale": "PERC applies only to low pretest probability."
+        },
+        {
+          "text": "Proceed directly to CT pulmonary angiography",
+          "rationale": "When Modified Wells >4 (PE likely), skip D-dimer and obtain CTPA directly (after starting anticoagulation if no contraindication)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Wells diagnostic algorithm",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS08-Q2",
+      "unitId": "RS08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Fluid resuscitation trap in massive PE",
+      "stem": "Why can aggressive IV crystalloid boluses (>1-2 L) acutely worsen shock in a patient with massive pulmonary embolism and RV dilation?",
+      "options": [
+        {
+          "text": "RV overdistension bows the septum into the LV",
+          "rationale": "Excess preload overstretches the failing RV, shifting the septum leftward (ventricular interdependence) and dropping LV output."
+        },
+        {
+          "text": "Volume overload directly blocks the pulmonary valve",
+          "rationale": "The hemodynamic collapse stems from RV wall tension and septal shift."
+        },
+        {
+          "text": "Crystalloids dilute circulating tissue plasminogen",
+          "rationale": "The acute deterioration is mechanical RV/LV interdependence, not fibrinolytic dilution."
+        },
+        {
+          "text": "Saline triggers immediate pulmonary vasospasm",
+          "rationale": "Obstruction is thromboembolic, not saline-induced vasospasm."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Massive PE hemodynamics",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS09-Q1",
+      "unitId": "RS09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "ARDSNet tidal volume and prone positioning",
+      "stem": "A 175 cm tall man (actual weight 105 kg, PBW 70 kg) with septic shock develops severe ARDS (PaO2/FiO2 108 on PEEP 14). Which ventilator setting and adjunct improve survival?",
+      "options": [
+        {
+          "text": "Vt 840 mL (12 mL/kg PBW) to normalize PaCO2",
+          "rationale": "High tidal volumes increase ARDS mortality."
+        },
+        {
+          "text": "Vt 420 mL (6 mL/kg PBW) + prone >=16 h/day",
+          "rationale": "ARDSNet uses 4-6 mL/kg PBW (70 x 6 = 420 mL) and early prone positioning >=16 h/day when PaO2/FiO2 <150."
+        },
+        {
+          "text": "Zero PEEP to prevent barotrauma",
+          "rationale": "Zero PEEP causes cyclic alveolar collapse (atelectrauma)."
+        },
+        {
+          "text": "Vt 630 mL (6 mL/kg actual weight) + supine",
+          "rationale": "Using actual weight causes severe volutrauma in obese patients."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · ARDS",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "PBW Vt and proning",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS09-Q2",
+      "unitId": "RS09",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "2024 Global ARDS Definition updates",
+      "stem": "Under the 2024 Global Definition of ARDS:\n1. Non-intubated patients on HFNO >=30 L/min can be diagnosed with ARDS.\n2. SpO2/FiO2 <=315 is accepted as an oxygenation metric when SpO2 <=97%.\n3. Bilateral lung ultrasound B-lines/consolidations can satisfy imaging criteria.\nWhich statements are true?",
+      "options": [
+        {
+          "text": "1, 2, and 3",
+          "rationale": "All three are headline expansions of the 2024 Global ARDS Definition."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "Statement 3 (lung ultrasound) is also included in the 2024 Global Definition."
+        },
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 (SpO2/FiO2 <=315 when SpO2 <=97%) is also included."
+        },
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 1 (HFNO >=30 L/min) is also included."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "PMC · 2024 Global Definition of ARDS",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870872/",
+          "locator": "Global criteria",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS10-Q1",
+      "unitId": "RS10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sarcoidosis vs hypersensitivity pneumonitis BAL",
+      "stem": "A 33-year-old woman presents with bilateral hilar lymphadenopathy, tender erythematous shin nodules, hypercalcemia, and BAL CD4/CD8 ratio of 4.6. What is the mechanism of her hypercalcemia?",
+      "options": [
+        {
+          "text": "Thiazide-like renal tubular calcium retention",
+          "rationale": "Hypercalciuria actually accompanies sarcoid calcitriol excess."
+        },
+        {
+          "text": "Granuloma macrophage 1-alpha-hydroxylase activity",
+          "rationale": "Activated macrophages in sarcoid non-caseating granulomas convert 25(OH)D to calcitriol independently of PTH."
+        },
+        {
+          "text": "Ectopic parathyroid hormone secretion",
+          "rationale": "PTH is suppressed in sarcoidosis hypercalcemia."
+        },
+        {
+          "text": "Osteolytic bone metastases",
+          "rationale": "Lofgren syndrome is benign acute sarcoidosis, not malignancy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Sarcoidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430687/",
+          "locator": "Hypercalcemia and Lofgren",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS10-Q2",
+      "unitId": "RS10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "IPF antifibrotic therapy",
+      "stem": "A 69-year-old former smoker has progressive dry cough, bibasilar Velcro crackles, clubbing, and HRCT showing basal subpleural honeycombing and traction bronchiectasis. Which medication slows FVC decline?",
+      "options": [
+        {
+          "text": "Prednisolone plus azathioprine",
+          "rationale": "PANTHER-IPF trial proved triple immunosuppression increases death and hospitalizations."
+        },
+        {
+          "text": "Nintedanib or pirfenidone",
+          "rationale": "Antifibrotics (nintedanib, pirfenidone) slow FVC decline in IPF; systemic steroids/azathioprine increase mortality."
+        },
+        {
+          "text": "Oral cyclophosphamide monotherapy",
+          "rationale": "Not effective and harmful in IPF."
+        },
+        {
+          "text": "Inhaled fluticasone-salmeterol",
+          "rationale": "No benefit in idiopathic pulmonary fibrosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · IPF",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Pirfenidone and nintedanib",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS11-Q1",
+      "unitId": "RS11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Silicosis eggshell calcification and TB risk",
+      "stem": "A 51-year-old quarry worker has upper-lobe fibrotic nodules and peripheral 'eggshell' calcification of hilar lymph nodes. Which infectious complication carries the highest elevated risk?",
+      "options": [
+        {
+          "text": "Invasive mucormycosis",
+          "rationale": "Mucormycosis associates with DKA and neutropenia, not silicosis."
+        },
+        {
+          "text": "Pulmonary tuberculosis",
+          "rationale": "Crystalline silica impairs macrophage phagolysosome killing, sharply raising M. tuberculosis risk."
+        },
+        {
+          "text": "Legionella pneumophila",
+          "rationale": "Legionella comes from contaminated water aerosols."
+        },
+        {
+          "text": "Pneumocystis jirovecii pneumonia",
+          "rationale": "PCP associates with CD4 <200 immunodeficiency."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pneumoconiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Silicotuberculosis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS11-Q2",
+      "unitId": "RS11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Asbestosis most common vs most specific malignancy",
+      "stem": "A 66-year-old retired shipyard insulator who smoked 40 pack-years has bilateral calcified pleural plaques and lower-lobe fibrosis. Which malignancy is MOST COMMON in his risk profile?",
+      "options": [
+        {
+          "text": "Primary pulmonary angiosarcoma",
+          "rationale": "Not associated with asbestos exposure."
+        },
+        {
+          "text": "Thymic neuroendocrine carcinoma",
+          "rationale": "Unrelated to asbestos exposure."
+        },
+        {
+          "text": "Bronchogenic lung carcinoma",
+          "rationale": "Asbestos and smoking act synergistically (~50x risk), making bronchogenic carcinoma far more common than mesothelioma."
+        },
+        {
+          "text": "Malignant pleural mesothelioma",
+          "rationale": "Mesothelioma is the most specific tumor for asbestos, not the most common."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Asbestosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555985/",
+          "locator": "Malignancy risk",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS12-Q1",
+      "unitId": "RS12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Lung adenocarcinoma actionable EGFR mutation",
+      "stem": "A 49-year-old never-smoking woman has a peripheral right upper lobe lung mass staining positive for TTF-1 and napsin A. Molecular testing detects an EGFR exon 19 deletion. Which first-line targeted agent is preferred?",
+      "options": [
+        {
+          "text": "Alectinib",
+          "rationale": "Alectinib targets ALK rearrangements, not EGFR mutations."
+        },
+        {
+          "text": "Sotorasib",
+          "rationale": "Sotorasib targets KRAS G12C mutations."
+        },
+        {
+          "text": "Osimertinib",
+          "rationale": "Third-generation EGFR TKI osimertinib is first-line for EGFR-mutant metastatic lung adenocarcinoma."
+        },
+        {
+          "text": "Cisplatin plus etoposide",
+          "rationale": "Standard backbone for small cell lung cancer."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Lung Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482357/",
+          "locator": "EGFR targeted therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS12-Q2",
+      "unitId": "RS12",
+      "format": "match",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Lung cancer paraneoplastic syndrome match",
+      "stem": "Match the lung cancer histology with its classic paraneoplastic syndrome:\n1. Squamous cell carcinoma — (a) PTHrP hypercalcemia\n2. Small cell carcinoma — (b) SIADH / ectopic ACTH / LEMS\n3. Adenocarcinoma — (c) Hypertrophic pulmonary osteoarthropathy\n4. Pancoast apical tumor — (d) Horner syndrome + C8-T1 plexopathy",
+      "options": [
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps squamous cell and small cell syndromes."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps small cell and adenocarcinoma."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "Each lung tumor subtype maps cleanly to its signature paraneoplastic or local syndrome."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps squamous cell and Pancoast tumor."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Lung Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482357/",
+          "locator": "Paraneoplastic syndromes",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS13-Q1",
+      "unitId": "RS13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kartagener syndrome ciliary dynein defect",
+      "stem": "A 22-year-old man with chronic productive cough, recurrent sinusitis, and male infertility has dextrocardia on CXR and signet-ring airway dilation on HRCT. Which structural defect causes this syndrome?",
+      "options": [
+        {
+          "text": "Alpha-1 antitrypsin deficiency",
+          "rationale": "Causes panacinar lower-lobe emphysema and cirrhosis."
+        },
+        {
+          "text": "Ciliary dynein arm defect",
+          "rationale": "Primary ciliary dyskinesia (Kartagener triad: situs inversus, bronchiectasis, sinusitis) results from dynein arm mutations."
+        },
+        {
+          "text": "IgE hypersensitivity to Aspergillus",
+          "rationale": "Causes ABPA central bronchiectasis without situs inversus."
+        },
+        {
+          "text": "CFTR chloride channel misfolding",
+          "rationale": "Cystic fibrosis does not cause situs inversus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Bronchiectasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430810/",
+          "locator": "Kartagener syndrome",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS13-Q2",
+      "unitId": "RS13",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Most common CFTR mutation mechanism",
+      "stem": "How does the most common cystic fibrosis mutation (delF508 in CFTR) cause defective epithelial chloride transport?",
+      "options": [
+        {
+          "text": "Autoantibodies destroy normal apical CFTR",
+          "rationale": "CF is autosomal recessive, not autoimmune."
+        },
+        {
+          "text": "Apical channel opens normally but blocks Na+",
+          "rationale": "ENaC actually hyperabsorbs Na+ in CF airways."
+        },
+        {
+          "text": "Misfolded protein retained and degraded in ER",
+          "rationale": "Class II delF508 causes CFTR misfolding, ER retention, and proteasomal degradation before reaching the apical membrane."
+        },
+        {
+          "text": "Premature stop codon halts all mRNA synthesis",
+          "rationale": "Describes Class I nonsense mutations (e.g., G542X), not delF508."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Cystic Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493206/",
+          "locator": "delF508 trafficking defect",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS14-Q1",
+      "unitId": "RS14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Immediate management of tension pneumothorax",
+      "stem": "A 27-year-old motorcyclist arrives with BP 72/44 mmHg, HR 138/min, distended neck veins, tracheal shift to the left, and absent breath sounds with hyperresonance on the right. What is the immediate next step?",
+      "options": [
+        {
+          "text": "Urgent CT chest with IV contrast",
+          "rationale": "Contraindicated in an unstable shock patient."
+        },
+        {
+          "text": "High-flow oxygen and observe for 30 minutes",
+          "rationale": "Obstructive shock will rapidly progress to PEA arrest without decompression."
+        },
+        {
+          "text": "Portable supine anteroposterior chest X-ray",
+          "rationale": "Waiting for imaging in tension pneumothorax risks cardiac arrest."
+        },
+        {
+          "text": "Immediate needle or finger thoracostomy",
+          "rationale": "Tension pneumothorax is a clinical emergency requiring immediate decompression (4th/5th ICS anterior/mid-axillary line) before any imaging."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Tension Pneumothorax",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559090/",
+          "locator": "Immediate decompression",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS14-Q2",
+      "unitId": "RS14",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Obstructive shock mechanism in tension pneumothorax",
+      "stem": "Why does a tension pneumothorax rapidly cause severe hypotension and distended neck veins?",
+      "options": [
+        {
+          "text": "Vagal stretch causes profound vasodilation",
+          "rationale": "SVR is elevated in obstructive shock, not vasodilated."
+        },
+        {
+          "text": "Hypoxia triggers immediate left ventricular infarction",
+          "rationale": "Shock is obstructive from impaired venous return, not primary MI."
+        },
+        {
+          "text": "Mediastinal shift kinks venae cavae, cutting preload",
+          "rationale": "Positive pleural pressure compresses the venae cavae and right atrium, collapsing venous return and cardiac output."
+        },
+        {
+          "text": "Pleural air enters coronary arteries as emboli",
+          "rationale": "Air stays in the pleural cavity rather than entering coronaries."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Tension Pneumothorax",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559090/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS15-Q1",
+      "unitId": "RS15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Group 1 PAH hemodynamics vs Group 2",
+      "stem": "A 36-year-old woman with limited systemic sclerosis undergoes right heart catheterization showing mean PAP 42 mmHg, PCWP 9 mmHg, and PVR 6.5 Wood units. Which WHO group and targeted drug class apply?",
+      "options": [
+        {
+          "text": "Group 1 PAH; endothelin antagonist or PDE5i",
+          "rationale": "Precapillary PH (mPAP >20, PCWP <=15, PVR >2 WU) in scleroderma is Group 1 PAH, treated with ERA/PDE5i/prostacyclins."
+        },
+        {
+          "text": "Group 4 CTEPH; lifelong aspirin alone",
+          "rationale": "CTEPH requires anticoagulation + pulmonary endarterectomy/riociguat."
+        },
+        {
+          "text": "Group 2 PH; aggressive pulmonary vasodilators",
+          "rationale": "Group 2 requires PCWP >15 mmHg, and PAH vasodilators can worsen pulmonary edema."
+        },
+        {
+          "text": "Group 3 PH; long-term oxygen alone",
+          "rationale": "Group 3 is secondary to chronic hypoxic lung disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482461/",
+          "locator": "Precapillary PAH criteria",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RS15-Q2",
+      "unitId": "RS15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Obstructive sleep apnea gold-standard test and therapy",
+      "stem": "A 48-year-old obese man with resistant hypertension, morning headaches, and witnessed apneas has an Epworth Sleepiness Scale of 16. What are the diagnostic gold standard and first-line therapy?",
+      "options": [
+        {
+          "text": "Echocardiography and uvulopalatopharyngoplasty",
+          "rationale": "Surgery is not first-line over CPAP."
+        },
+        {
+          "text": "Daytime spirometry and nocturnal oxygen alone",
+          "rationale": "Oxygen alone does not relieve upper airway collapse or hypercapnia."
+        },
+        {
+          "text": "Nocturnal pulse oximetry and oral theophylline",
+          "rationale": "Oximetry alone misses non-desaturating arousals; theophylline is not first-line."
+        },
+        {
+          "text": "Overnight polysomnography and CPAP",
+          "rationale": "Polysomnography measures AHI to diagnose OSA, and CPAP maintains upper airway patency first-line."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Obstructive Sleep Apnea",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459252/",
+          "locator": "Diagnosis and CPAP",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}

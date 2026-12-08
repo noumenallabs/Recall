@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-obg-peds-part07",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5I301",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Normal Infant Weight Doubling and Tripling",
+      "stem": "A healthy term infant weighs 3.0 kg at birth. Assuming normal exclusive breastfeeding and growth, at what ages should the infant's weight double (6 kg) and triple (9 kg)?",
+      "options": [
+        {
+          "text": "Doubles at 9 months; triples at 2 years",
+          "rationale": "Failing to double birth weight by 5–6 months suggests inadequate intake or failure to thrive."
+        },
+        {
+          "text": "Doubles at 1 year; triples at 3 years",
+          "rationale": "Doubling only by 1 year indicates severe growth faltering."
+        },
+        {
+          "text": "Doubles at 2 months; triples at 6 months",
+          "rationale": "Doubling by 2 months and tripling by 6 months is far faster than normal physiological infant weight gain."
+        },
+        {
+          "text": "Doubles at 5 months; triples at 1 year",
+          "rationale": "A normal term infant regains birth weight by day 10–14, doubles birth weight by 4–5 months, triples by 1 year, and quadruples by 2 years."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Somatic Growth Rules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I302",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Normal Infant Length Milestones",
+      "stem": "A healthy term newborn measures 50 cm at birth. Approximately what length is expected at 1 year and at 4 years of age?",
+      "options": [
+        {
+          "text": "75 cm at 1 year; 100 cm at 4 years",
+          "rationale": "Length increases by ~25 cm in the first year (to ~75 cm, 1.5x birth length), reaches ~87 cm at 2 years, and doubles birth length (~100 cm) by 4 years."
+        },
+        {
+          "text": "100 cm at 1 year; 150 cm at 4 years",
+          "rationale": "Birth length doubles at 4 years (~100 cm), not at 1 year."
+        },
+        {
+          "text": "60 cm at 1 year; 80 cm at 4 years",
+          "rationale": "Growing only 10 cm in the first year represents severe stunting/growth hormone deficiency."
+        },
+        {
+          "text": "90 cm at 1 year; 130 cm at 4 years",
+          "rationale": "90 cm is typical of a 2.5-year-old, not a 1-year-old infant."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Linear Growth",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I303",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anterior Fontanelle Closure Window",
+      "stem": "During a well-child examination, a mother asks when her infant's soft spot (anterior fontanelle) should close. What is the normal closure window for the anterior fontanelle?",
+      "options": [
+        {
+          "text": "Between 2 and 4 weeks of age",
+          "rationale": "Closure before 6 months is premature and raises concern for craniosynostosis or microcephaly."
+        },
+        {
+          "text": "Between 9 and 18 months of age",
+          "rationale": "The anterior fontanelle normally closes between 9 and 18 months (mean ~12–15 months), whereas the posterior fontanelle closes by 6–8 weeks of life."
+        },
+        {
+          "text": "Between 2 and 3 months of age",
+          "rationale": "2–3 months is the normal closure time of the POSTERIOR fontanelle, not the anterior fontanelle."
+        },
+        {
+          "text": "Between 3 and 4 years of age",
+          "rationale": "Persistence of an open anterior fontanelle beyond 18–24 months suggests rickets, congenital hypothyroidism, hydrocephalus, Down syndrome, or achondroplasia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Cranial Growth",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I304",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gross Motor Milestone — Sitting Without Support",
+      "stem": "A healthy infant can roll over both ways and sit independently without hand support for several minutes, while transferring objects from hand to hand. What is the expected developmental age?",
+      "options": [
+        {
+          "text": "Twelve to fourteen months of age",
+          "rationale": "By 12–14 months, infants are walking independently."
+        },
+        {
+          "text": "Eighteen to twenty months of age",
+          "rationale": "By 18 months, toddlers run stiffly and walk up stairs holding one hand."
+        },
+        {
+          "text": "Seven to eight months of age",
+          "rationale": "Infants typically sit with support at 6 months, sit independently without support at 7–8 months, stand with support at 9 months, and walk alone at 12–15 months."
+        },
+        {
+          "text": "Three to four months of age",
+          "rationale": "At 3–4 months, infants achieve steady head control and push up on forearms when prone, not independent sitting."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Gross Motor Milestones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I305",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Fine Motor Milestone — Mature Pincer Grasp",
+      "stem": "At what age does a typically developing infant acquire a mature thumb-and-index-finger pincer grasp to pick up a small raisin or pellet?",
+      "options": [
+        {
+          "text": "Fifteen to eighteen months of age",
+          "rationale": "Absence of pincer grasp by 12 months is a fine-motor developmental red flag."
+        },
+        {
+          "text": "Four to five months of age",
+          "rationale": "At 4–5 months, infants only perform a crude palmar/bidextrous reach and grasp."
+        },
+        {
+          "text": "Six to seven months of age",
+          "rationale": "At 6–7 months, infants transfer objects hand-to-hand using a palmar/radial-palmar grasp."
+        },
+        {
+          "text": "Nine to ten months of age",
+          "rationale": "Ulnar/palmar grasp appears at 4–6 months, radial-digital/immature pincer at 7–8 months, and mature pincer grasp at 9–10 months (with waving bye-bye and 'mama/dada' nonspecifically)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Fine Motor Milestones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I306",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fine Motor Milestone — Tower of Cubes and Shapes",
+      "stem": "A preschooler builds a tower of 9 cubes, rides a tricycle, knows their name, age, and gender, and copies a circle cleanly (but cannot yet copy a cross or square). What is the child's developmental age?",
+      "options": [
+        {
+          "text": "Three years of age (36 months)",
+          "rationale": "At 3 years: rides a tricycle, builds a tower of 9 cubes, copies a circle, goes upstairs alternating feet, and speaks in 3-word sentences (4 years = copies cross/square, hops on 1 foot; 5 years = copies triangle, skips)."
+        },
+        {
+          "text": "Two years of age (24 months)",
+          "rationale": "A 2-year-old builds a tower of 6 cubes, draws a vertical line, kicks a ball, and uses 2-word phrases."
+        },
+        {
+          "text": "Four years of age (48 months)",
+          "rationale": "A 4-year-old hops on one foot, copies a cross/square, and tells detailed stories."
+        },
+        {
+          "text": "Five years of age (60 months)",
+          "rationale": "A 5-year-old skips alternating feet, copies a triangle, and ties shoelaces."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Preschool Milestones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I307",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Social Smile and Stranger Anxiety Ages",
+      "stem": "At what ages do a social smile in response to a caregiver's face and stranger anxiety normally emerge in infancy?",
+      "options": [
+        {
+          "text": "Social smile 4 mo; stranger anxiety 18 mo",
+          "rationale": "Social smile begins at 2 months and stranger anxiety starts around 7–9 months."
+        },
+        {
+          "text": "Social smile 2 mo; stranger anxiety 7-9 mo",
+          "rationale": "A responsive social smile appears at 6–8 weeks (2 months), smiling at mirror image at 6 months, and stranger anxiety/separation anxiety peaks around 7–9 months."
+        },
+        {
+          "text": "Social smile at birth; stranger anxiety 3 mo",
+          "rationale": "Newborn smiles during sleep are reflexive, not true interactive social smiles."
+        },
+        {
+          "text": "Social smile 6 mo; stranger anxiety 2 mo",
+          "rationale": "Lack of social smile by 2–3 months is a serious developmental red flag."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Social-Emotional Milestones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I308",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Language Developmental Red Flag",
+      "stem": "During an 18-month well-child visit, which language finding is a definite red flag requiring immediate formal audiometry and Early Intervention referral?",
+      "options": [
+        {
+          "text": "Uses two-word phrases like 'more milk'",
+          "rationale": "Two-word phrases at 18 months is actually advanced (typical at 24 months)."
+        },
+        {
+          "text": "Cannot yet recite the entire alphabet",
+          "rationale": "Reciting the alphabet is a 4–5 year preschool skill, not expected at 18 months."
+        },
+        {
+          "text": "Fewer than 6-10 words or no pointing",
+          "rationale": "By 18 months, a child should speak at least 10–25 words, point to show interest (joint attention), and follow 1-step commands; absence of single words by 16 months or 2-word phrases by 24 months warrants urgent audiology and EI referral."
+        },
+        {
+          "text": "Speech is only 50% clear to strangers",
+          "rationale": "Speech intelligibility is ~25% at 1 year, ~50% at 2 years, ~75% at 3 years, and ~100% at 4 years."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Delay",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562231/",
+          "locator": "Red Flags in Language",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I309",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Autism Spectrum Disorder Screening Tool and Age",
+      "stem": "According to AAP guidelines, when should all children undergo universal standardized screening for Autism Spectrum Disorder, and which validated checklist is most widely used?",
+      "options": [
+        {
+          "text": "At 6 and 12 months using Apgar score",
+          "rationale": "Apgar is for delivery room transition, and universal ASD screening is performed at 18 and 24 months."
+        },
+        {
+          "text": "At 5 years using Vanderbilt scale",
+          "rationale": "Vanderbilt scales evaluate ADHD in school-aged children; waiting until age 5 misses the critical early-intervention window for ASD."
+        },
+        {
+          "text": "Only if IQ testing falls below 70",
+          "rationale": "Many children with ASD have normal or superior intelligence, so universal screening is independent of IQ."
+        },
+        {
+          "text": "At 18 and 24 months using M-CHAT-R/F",
+          "rationale": "AAP recommends universal ASD screening at 18 and 24 months using the Modified Checklist for Autism in Toddlers, Revised with Follow-Up (M-CHAT-R/F), alongside routine surveillance at every visit."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Autism Screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I310",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ADHD Diagnostic Criteria and First-Line Therapy",
+      "stem": "An 8-year-old boy has persistent inattention, fidgeting, interrupting, and poor homework completion noticed both at school and at home for 14 months (onset age 6). What is the DSM-5 setting requirement and first-line therapy for age >=6 years?",
+      "options": [
+        {
+          "text": ">=2 settings; stimulant + behavior therapy",
+          "rationale": "DSM-5 ADHD requires >=6 symptoms for >=6 months, onset before age 12, impairment in >=2 settings (home and school); for children >=6 years, stimulant medication (methylphenidate/amphetamine) plus behavioral therapy is first-line (behavior therapy alone for ages 4–5)."
+        },
+        {
+          "text": ">=2 settings; fluoxetine SSRI first",
+          "rationale": "SSRIs treat depression/anxiety, not core ADHD symptoms."
+        },
+        {
+          "text": "Onset after age 14; diazepam daily",
+          "rationale": "ADHD requires onset before age 12, and benzodiazepines are contraindicated."
+        },
+        {
+          "text": "One setting only; risperidone first",
+          "rationale": "Symptoms confined to a single setting do not meet ADHD criteria, and antipsychotics are not first-line."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Behavioral Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I311",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Nocturnal Enuresis First-Line Therapy",
+      "stem": "A healthy 7-year-old boy wets the bed 4 nights per week, has never been dry for 6 months, has normal daytime voiding, normal physical exam, and normal urinalysis (specific gravity 1.022). What is the most effective long-term first-line treatment?",
+      "options": [
+        {
+          "text": "Immediate voiding cystourethrogram",
+          "rationale": "VCUG is unnecessary in monosymptomatic primary nocturnal enuresis with normal urinalysis and no daytime symptoms."
+        },
+        {
+          "text": "Enuresis moisture alarm + motivation",
+          "rationale": "After reassurance and motivational behavioral measures, a bedwetting moisture alarm has the highest long-term cure rate and lowest relapse rate; oral desmopressin (DDAVP) is used for short-term control (sleepovers/camps) or alarm failure."
+        },
+        {
+          "text": "Oral imipramine tricyclic first-line",
+          "rationale": "Imipramine is third-line due to lethal cardiotoxicity in overdose and high relapse rates."
+        },
+        {
+          "text": "Fluid restriction after 12 noon daily",
+          "rationale": "Severe daytime fluid restriction is harmful and ineffective; only avoid excess fluids/caffeine 1–2 hours before bedtime."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Elimination Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I312",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Puberty First Sign in Girls vs Boys",
+      "stem": "During adolescent anticipatory guidance, what is the earliest normal physical sign of true central puberty in girls and in boys?",
+      "options": [
+        {
+          "text": "Menarche in girls; voice break in boys",
+          "rationale": "Menarche and voice deepening are LATE pubertal events (Tanner 4), not the earliest signs."
+        },
+        {
+          "text": "Pubarche in girls; facial hair in boys",
+          "rationale": "Adrenarche/pubic hair is driven by adrenal DHEA-S and usually follows thelarche/gonadarche in true central puberty."
+        },
+        {
+          "text": "Thelarche in girls; testicular >=4 mL in boys",
+          "rationale": "Breast budding (thelarche, Tanner 2, avg age 9–10.5 yrs) is the first sign in girls (menarche follows ~2–2.5 yrs later); testicular enlargement (>=4 mL volume or >=2.5 cm length, avg age 11–12 yrs) is the first sign in boys."
+        },
+        {
+          "text": "Growth spurt peak first in both sexes",
+          "rationale": "Girls hit peak height velocity early (Tanner 2–3), whereas boys hit peak height velocity late (Tanner 4)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Adolescent Puberty",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I313",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Precocious Puberty Age Cutoffs",
+      "stem": "A 6-year-old girl presents with Tanner stage 3 breast development, accelerated linear growth velocity, and advanced bone age (9 years) on left wrist X-ray. Below what ages is puberty defined as precocious in girls and boys?",
+      "options": [
+        {
+          "text": "Before age 5 in girls; before age 6 in boys",
+          "rationale": "Using cutoffs of 5 and 6 misses true precocious puberty between ages 6 and 8."
+        },
+        {
+          "text": "Before age 12 in girls; before age 14 in boys",
+          "rationale": "Ages 12 and 14 are closer to delayed puberty thresholds (no breast by 13 in girls, no testicular growth by 14 in boys)."
+        },
+        {
+          "text": "Before age 10 in girls; before age 12 in boys",
+          "rationale": "Puberty starting at age 9–10 in girls and 10–12 in boys is completely normal."
+        },
+        {
+          "text": "Before age 8 in girls; before age 9 in boys",
+          "rationale": "Precocious puberty is defined as secondary sexual characteristics appearing before age 8 years in girls and before age 9 years in boys; central precocious puberty (high LH/FSH) is treated with depot GnRH agonists."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Pubertal Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I314",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Constitutional Growth Delay vs Familial Short Stature",
+      "stem": "A 13-year-old boy is below the 3rd percentile for height with normal growth velocity (5.5 cm/year), prepubertal exam, father who was a 'late bloomer', and a left wrist X-ray showing bone age of 10.5 years (delayed relative to chronological age, matching height age). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Constitutional delay of growth & puberty",
+          "rationale": "In constitutional growth delay, Bone Age < Chronological Age (BA ≈ Height Age), growth velocity is normal, and final adult height is normal; in familial short stature, Bone Age == Chronological Age."
+        },
+        {
+          "text": "Achondroplasia skeletal dysplasia",
+          "rationale": "Achondroplasia causes disproportionate rhizomelic short stature with macrocephaly and frontal bossing."
+        },
+        {
+          "text": "Familial genetic short stature",
+          "rationale": "In familial short stature, bone age equals chronological age (not delayed), and parents are short."
+        },
+        {
+          "text": "Growth hormone deficiency disorder",
+          "rationale": "GH deficiency causes abnormally SLOW growth velocity (<4–5 cm/year) with progressive downward crossing of percentiles."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Short Stature Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I315",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Severe Acute Malnutrition Diagnostic Criteria",
+      "stem": "A 20-month-old child in a rural clinic is evaluated for malnutrition. Which anthropometric or clinical criterion independently establishes the diagnosis of Severe Acute Malnutrition (SAM) in children aged 6–59 months under WHO/IAP guidelines?",
+      "options": [
+        {
+          "text": "Weight-for-age <-2 SD alone",
+          "rationale": "Weight-for-age <-2 SD defines moderate underweight, not SAM."
+        },
+        {
+          "text": "WHZ <-3 SD, MUAC <115 mm, or bipedal edema",
+          "rationale": "WHO/IAP defines SAM in 6–59 month children by ANY ONE of: weight-for-height/length z-score <-3 SD, mid-upper arm circumference (MUAC) <115 mm (<11.5 cm), or bilateral pitting pedal edema."
+        },
+        {
+          "text": "Height-for-age <-3 SD without wasting",
+          "rationale": "Height-for-age <-3 SD defines severe stunting (chronic malnutrition), not acute SAM."
+        },
+        {
+          "text": "MUAC <135 mm without pedal edema",
+          "rationale": "MUAC 115–125 mm defines Moderate Acute Malnutrition (MAM); SAM requires MUAC <115 mm."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Diagnosis of SAM",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I316",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Marasmus vs Kwashiorkor Key Clinical Difference",
+      "stem": "A 2-year-old child presents with bilateral pitting pedal edema, apathy, hepatomegaly (fatty liver), sparse depigmented 'flag-sign' hair, and 'flaky paint' dermatosis. Which pathophysiologic/clinical feature classically distinguishes kwashiorkor from marasmus?",
+      "options": [
+        {
+          "text": "Ravenous appetite and alert demeanor",
+          "rationale": "Children with marasmus are often alert and hungry; children with kwashiorkor are characteristically apathetic and anorexic."
+        },
+        {
+          "text": "Complete absence of hepatomegaly",
+          "rationale": "Fatty liver (hepatic steatosis causing hepatomegaly) is classic in kwashiorkor, not absent."
+        },
+        {
+          "text": "Bilateral edema and hypoalbuminemia",
+          "rationale": "Kwashiorkor (edematous SAM) features bilateral pitting edema, hypoalbuminemia, fatty liver (hepatomegaly), flaky-paint dermatosis, and apathy, whereas marasmus features severe wasting ('baggy pants') with alert appetite and no edema."
+        },
+        {
+          "text": "Severe wasting without any edema",
+          "rationale": "Severe loss of subcutaneous fat and muscle without edema is the hallmark of marasmus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Clinical Presentation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I317",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO 10-Step SAM Management — Iron Timing",
+      "stem": "A 16-month-old child with complicated SAM and severe anemia (Hb 6.5 g/dL) is admitted to a Nutritional Rehabilitation Center. According to the WHO 10-step SAM protocol, when should oral IRON supplementation be started?",
+      "options": [
+        {
+          "text": "Never give iron to children with SAM",
+          "rationale": "Oral iron (3 mg/kg/day) IS given during the rehabilitation phase to correct anemia once stabilized."
+        },
+        {
+          "text": "On Day 1 immediately upon admission",
+          "rationale": "Giving iron on Day 1 during stabilization increases sepsis mortality and oxidative stress in SAM."
+        },
+        {
+          "text": "Intravenous iron bolus in first hour",
+          "rationale": "IV iron is contraindicated in acute SAM stabilization."
+        },
+        {
+          "text": "In rehabilitation phase after weight gain",
+          "rationale": "Iron is STRICTLY WITHHELD during the initial stabilization phase (Week 1) because free iron promotes bacterial growth and oxidative free-radical injury; start iron only in the rehabilitation phase (Week 2+) once infection is controlled and appetite/weight gain resume."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "WHO 10-Step SAM Protocol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I318",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "SAM Stabilization vs Rehabilitation Feeds",
+      "stem": "During inpatient management of complicated SAM, what are the energy and protein compositions of the WHO F-75 starter formula (stabilization phase) and F-100 catch-up formula (rehabilitation phase)?",
+      "options": [
+        {
+          "text": "F-75: 75 kcal/0.9 g; F-100: 100 kcal/2.9 g",
+          "rationale": "Per 100 mL, F-75 provides 75 kcal and 0.9 g protein (low sodium, low protein to prevent refeeding syndrome/heart failure during stabilization); F-100 provides 100 kcal and 2.9 g protein for catch-up growth (150–220 kcal/kg/day)."
+        },
+        {
+          "text": "F-75: 150 kcal/5 g; F-100: 50 kcal/1 g",
+          "rationale": "F-75 is lower calorie and lower protein than F-100, never higher."
+        },
+        {
+          "text": "F-75: 75 kcal/4 g; F-100: 100 kcal/0.5 g",
+          "rationale": "High protein in the stabilization phase overwhelms reductive adaptation; F-75 has only 0.9 g protein/100 mL."
+        },
+        {
+          "text": "Both formulas have identical 100 kcal",
+          "rationale": "F-75 and F-100 have distinct caloric and protein densities for stabilization vs rehabilitation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Management of Severe and Moderate Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK361900/",
+          "locator": "Nutritional Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I319",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "ReSoMal vs Standard WHO ORS in SAM",
+      "stem": "A 15-month-old child with complicated SAM has watery diarrhea and dehydration without shock. Why is ReSoMal (Rehydration Solution for Malnutrition) preferred over standard low-osmolarity WHO ORS?",
+      "options": [
+        {
+          "text": "Identical electrolytes with added iron",
+          "rationale": "ReSoMal has dramatically different Na+/K+ levels and never contains iron."
+        },
+        {
+          "text": "Lower sodium (45) and higher potassium (40)",
+          "rationale": "Children with SAM have total-body sodium excess (despite hyponatremia) and severe intracellular potassium depletion; ReSoMal has lower Na+ (45 vs 75 mEq/L) and higher K+ (40 vs 20 mEq/L) plus magnesium to prevent fluid overload/heart failure."
+        },
+        {
+          "text": "Hyperosmolar dextrose for rapid shock",
+          "rationale": "ReSoMal is hypo-osmolar (~300 mOsm/L) and given slowly orally/NG over 12 hours; IV fluids are avoided in SAM unless in frank shock."
+        },
+        {
+          "text": "Higher sodium (90) and zero potassium",
+          "rationale": "High sodium precipitates fatal heart failure and cerebral edema in SAM."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Rehydration in SAM",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I320",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Refeeding Syndrome Hallmark Electrolyte Shift",
+      "stem": "A severely malnourished child started aggressively on high-calorie carbohydrate feeds develops muscle weakness, arrhythmias, and acute heart failure on day 3. Which triad of serum electrolyte drops defines refeeding syndrome?",
+      "options": [
+        {
+          "text": "Isolated hypercalcemia and alkalosis",
+          "rationale": "Severe hypophosphatemia is the signature laboratory hallmark of refeeding syndrome."
+        },
+        {
+          "text": "Hyperphosphatemia, hyperkalemia, hypercalcemia",
+          "rationale": "Elevated phosphate and potassium occur in tumor lysis syndrome or renal failure, not refeeding syndrome."
+        },
+        {
+          "text": "Hypophosphatemia, hypokalemia, hypomagnesemia",
+          "rationale": "Carbohydrate-triggered insulin surge drives phosphorus, potassium, and magnesium intracellularly (along with thiamine depletion), causing hallmark severe hypophosphatemia, hypokalemia, and hypomagnesemia."
+        },
+        {
+          "text": "Hypernatremia, hyperchloremia, acidosis",
+          "rationale": "Refeeding causes intracellular electrolyte shifts and fluid retention, not hypernatremic acidosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Complications of Refeeding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I321",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Exclusive Breastfeeding Duration and Complementary Start",
+      "stem": "According to WHO and IAP Infant and Young Child Feeding (IYCF) guidelines, how long should exclusive breastfeeding be continued, and when should complementary foods be introduced?",
+      "options": [
+        {
+          "text": "Exclusive 3 months; complementary at 4 mo",
+          "rationale": "Introducing complementary foods before 6 months increases diarrheal risk and displaces breast milk."
+        },
+        {
+          "text": "Exclusive 12 months; complementary at 1 yr",
+          "rationale": "Delaying complementary foods beyond 6 months leads to growth faltering and iron/zinc deficiency."
+        },
+        {
+          "text": "Exclusive 4 weeks; formula at 2 months",
+          "rationale": "Routine formula supplementation undermines lactation and increases infant morbidity."
+        },
+        {
+          "text": "Exclusive 6 months; complementary at 6 mo",
+          "rationale": "WHO/IAP recommend early initiation within 1 hour of birth, exclusive breastfeeding for the first 6 completed months (no water/honey), and timely complementary feeding at 6 months while continuing breastfeeding up to 2 years and beyond."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Infant Feeding Guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I322",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Human Breast Milk vs Cow Milk Composition",
+      "stem": "Why is unmodified whole cow's milk contraindicated in infants under 12 months of age?",
+      "options": [
+        {
+          "text": "High casein/solute load; low iron causes bleeding",
+          "rationale": "Whole cow's milk has 3x higher protein (predominantly casein, harder to digest) and high renal solute load, very low bioavailable iron, and induces occult GI blood loss causing iron deficiency anemia (human milk is whey-predominant, rich in lactose, IgA, and lactoferrin)."
+        },
+        {
+          "text": "Human milk has higher renal solute load",
+          "rationale": "Human milk has a much LOWER renal solute load than cow's milk, protecting immature infant kidneys."
+        },
+        {
+          "text": "Cow milk causes vitamin D toxicity",
+          "rationale": "Both human milk and unfortified cow's milk are low in vitamin D."
+        },
+        {
+          "text": "Cow milk has zero protein and high iron",
+          "rationale": "Cow's milk has excess protein and very poor iron content/bioavailability."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Breast Milk Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I323",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vitamin D Supplementation in Breastfed Infants",
+      "stem": "A healthy term 2-week-old newborn is exclusively breastfed. Which routine daily vitamin supplement is recommended by AAP/IAP starting in the first days of life?",
+      "options": [
+        {
+          "text": "Oral vitamin K 5 mg every morning",
+          "rationale": "A single IM vitamin K1 dose at birth suffices; daily oral vitamin K is not given."
+        },
+        {
+          "text": "Oral vitamin D3 400 IU daily",
+          "rationale": "Because human milk contains minimal vitamin D (~25 IU/L), all exclusively or partially breastfed infants require 400 IU/day of oral vitamin D3 (cholecalciferol) throughout the first year to prevent nutritional rickets."
+        },
+        {
+          "text": "Oral vitamin A 200,000 IU weekly",
+          "rationale": "High-dose vitamin A is given at 9 months (100,000 IU) then every 6 months (200,000 IU) up to age 5, never weekly in newborns."
+        },
+        {
+          "text": "Oral vitamin C 500 mg daily",
+          "rationale": "Breast milk provides ample vitamin C; routine megadose vitamin C is unnecessary."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Infant Supplementation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I324",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nutritional Rickets Classic X-Ray and Lab Profile",
+      "stem": "An 18-month-old exclusively breastfed toddler with minimal sun exposure presents with bowed legs (genu varum), widened wrists, beading of costochondral junctions (rachitic rosary), and Harrison sulcus. Wrist X-ray shows cupping, fraying, and splaying of the metaphysis. What is the classic biochemical profile?",
+      "options": [
+        {
+          "text": "High Ca, high PO4, suppressed PTH",
+          "rationale": "Hypercalcemia with suppressed PTH occurs in vitamin D toxicity, not rickets."
+        },
+        {
+          "text": "Normal ALP, low PTH, high 25(OH)D",
+          "rationale": "Alkaline phosphatase is the most sensitive biochemical marker of active rickets and is markedly elevated."
+        },
+        {
+          "text": "Low/normal Ca, low PO4, very high ALP & PTH",
+          "rationale": "Vitamin D deficiency rickets causes hypocalcemia/normocalcemia, marked hypophosphatemia (from secondary hyperparathyroidism), markedly elevated alkaline phosphatase (ALP), high PTH, and low 25(OH)D."
+        },
+        {
+          "text": "High Ca, low PO4, low ALP",
+          "rationale": "Elevated calcium with low ALP is inconsistent with vitamin D deficiency rickets."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Micronutrient Deficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I325",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Vitamin A Deficiency WHO Xerophthalmia Staging",
+      "stem": "A 3-year-old malnourished child presents with night blindness and foamy, triangular, dry whitish plaques on the temporal bulbar conjunctiva (Bitot spots). What is the WHO xerophthalmia stage and therapeutic vitamin A dose?",
+      "options": [
+        {
+          "text": "Stage XN; 10,000 IU for 2 days",
+          "rationale": "XN is night blindness without visible conjunctival plaques; Bitot spots are Stage X1B."
+        },
+        {
+          "text": "Stage X2; topical antibiotic only",
+          "rationale": "X2 is corneal xerosis, and xerophthalmia requires systemic high-dose oral vitamin A."
+        },
+        {
+          "text": "Stage X3B; 50,000 IU single dose",
+          "rationale": "X3B is severe keratomalacia (>=1/3 cornea), and 50,000 IU is only for infants <6 months."
+        },
+        {
+          "text": "Stage X1B; 200,000 IU on Days 0, 1, 14",
+          "rationale": "WHO xerophthalmia stages: XN (night blindness), X1A (conjunctival xerosis), X1B (Bitot spots), X2 (corneal xerosis), X3A/X3B (corneal ulcer/keratomalacia). Treatment for >=1 year: 200,000 IU oral vitamin A on Days 0, 1, and 14."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Vitamin A Deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I326",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Scurvy (Vitamin C Deficiency) Classic X-Ray Signs",
+      "stem": "A 14-month-old infant fed exclusively boiled cow's milk presents with extreme irritability, frog-leg posture (pseudoparalysis from subperiosteal hemorrhage), bleeding swollen gums, and petechiae. Knee X-ray shows a dense white line at the metaphysis (Frankel line), Pelkan spurs, and ring epiphysis (Wimberger sign). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Infantile scurvy",
+          "rationale": "Vitamin C deficiency impairs collagen hydroxylation, causing capillary fragility, subperiosteal bleeds (frog-leg pseudoparalysis), bleeding gums, and classic X-ray signs (Frankel white line, Trummerfeld zone, Wimberger ring, Pelkan spur)."
+        },
+        {
+          "text": "Congenital syphilis osteochondritis",
+          "rationale": "Congenital syphilis shows Wimberger sign (medial tibial metaphyseal erosion, distinct from scurvy's Wimberger ring epiphysis) with snuffles and positive RPR."
+        },
+        {
+          "text": "Vitamin D deficiency rickets",
+          "rationale": "Rickets shows metaphyseal cupping/fraying and rachitic rosary (nontender), whereas scurvy causes tender scorbutic rosary and subperiosteal hemorrhage."
+        },
+        {
+          "text": "Osteogenesis imperfecta type I",
+          "rationale": "OI presents with blue sclerae and multiple fractures at different stages of healing without bleeding gums or Frankel line."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Vitamin Deficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I327",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Acrodermatitis Enteropathica (Zinc Deficiency)",
+      "stem": "A 5-month-old infant weaned from breast milk to formula develops sharply demarcated erythematous, crusted, eczematous plaques strictly around the mouth, anus, and fingertips (periorificial and acral), accompanied by alopecia and chronic diarrhea. What is the defect and treatment?",
+      "options": [
+        {
+          "text": "Biotinidase deficiency; oral biotin",
+          "rationale": "Biotinidase deficiency causes seizures, hypotonia, metabolic ketoacidosis, and optic atrophy alongside alopecia/rash."
+        },
+        {
+          "text": "SLC39A4 zinc transporter defect; oral zinc",
+          "rationale": "Acrodermatitis enteropathica is an autosomal recessive mutation in the intestinal zinc transporter ZIP4 (SLC39A4) causing periorificial/acral dermatitis, alopecia, and diarrhea; lifelong oral elemental zinc is rapidly curative."
+        },
+        {
+          "text": "Niacin deficiency; oral nicotinamide",
+          "rationale": "Pellagra (niacin deficiency) causes photosensitive dermatitis (Casal necklace), diarrhea, and dementia in older children/adults."
+        },
+        {
+          "text": "Essential fatty acid excess; low-fat diet",
+          "rationale": "Acrodermatitis enteropathica is classic inherited zinc malabsorption, not fatty acid excess."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Trace Element Deficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I328",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Iron Deficiency Anemia Pediatric Diagnosis",
+      "stem": "A 15-month-old toddler drinking 1.2 liters of whole cow's milk daily presents with pallor, pica (eating clay), Hb 7.8 g/dL, MCV 62 fL, RDW 19%, and Mentzer index (MCV/RBC) of 16. What confirms iron deficiency and what is the oral elemental iron dose?",
+      "options": [
+        {
+          "text": "Normal RDW; immediate splenectomy",
+          "rationale": "Splenectomy has no role in iron deficiency anemia."
+        },
+        {
+          "text": "Mentzer <13; lifelong blood transfusions",
+          "rationale": "Mentzer index <13 suggests thalassemia trait, not iron deficiency."
+        },
+        {
+          "text": "Low ferritin; 3-6 mg/kg/day elemental iron",
+          "rationale": "Microcytic anemia with high RDW (>15%), Mentzer index >13, and low serum ferritin (<12 ng/mL) confirms iron deficiency anemia (vs beta-thalassemia trait: normal RDW, Mentzer <13); treat with 3–6 mg/kg/day elemental iron for 3 months after Hb normalizes."
+        },
+        {
+          "text": "High ferritin; 1 mg/kg/day for 2 weeks",
+          "rationale": "Ferritin is LOW in iron deficiency, and 2 weeks of therapy does not replenish marrow iron stores."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Pediatric Anemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I329",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pellagra 3 Ds and Maize Diet Link",
+      "stem": "A 7-year-old child from a maize-staple subsistence region presents with symmetric hyperpigmented, scaly photosensitive plaques on the dorsal hands and neck ('Casal necklace'), chronic watery diarrhea, and irritability. Deficiency of which vitamin causes this?",
+      "options": [
+        {
+          "text": "Vitamin B12 (cobalamin deficiency)",
+          "rationale": "Vitamin B12 deficiency causes megaloblastic anemia, knuckle hyperpigmentation, and subacute combined degeneration."
+        },
+        {
+          "text": "Vitamin B1 (thiamine hydrochloride)",
+          "rationale": "Thiamine deficiency causes wet beriberi (high-output heart failure) or dry beriberi (peripheral neuropathy/Wernicke)."
+        },
+        {
+          "text": "Vitamin B6 (pyridoxine phosphate)",
+          "rationale": "Pyridoxine deficiency causes sideroblastic anemia, peripheral neuropathy, and refractory neonatal seizures."
+        },
+        {
+          "text": "Vitamin B3 (niacin / nicotinic acid)",
+          "rationale": "Niacin (vitamin B3) deficiency causes pellagra (Dermatitis, Diarrhea, Dementia, Death), classically linked to untreated maize (niacin is bound and tryptophan is low) or isoniazid/carcinoid/Hartnup disease."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Water-Soluble Vitamins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I330",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Infantile Tremor Syndrome (B12 Deficiency)",
+      "stem": "A 10-month-old exclusively breastfed infant of a strict vegan mother presents with developmental regression, pallor, knuckle hyperpigmentation, sparse light-colored hair, and coarse rhythmic tremors of the hands and head. What is the underlying deficiency?",
+      "options": [
+        {
+          "text": "Vitamin B12 (cobalamin) deficiency",
+          "rationale": "Infantile Tremor Syndrome (classic in Indian pediatrics) is strongly linked to maternal/infantile vitamin B12 deficiency, presenting with megaloblastic anemia, knuckle hyperpigmentation, neuroregression, and tremors; responds to IM/oral B12."
+        },
+        {
+          "text": "Vitamin E (alpha-tocopherol) deficiency",
+          "rationale": "Vitamin E deficiency causes hemolytic anemia in preterms and spinocerebellar ataxia, not knuckle hyperpigmentation and megaloblastic anemia."
+        },
+        {
+          "text": "Copper (Menkes kinky hair) deficiency",
+          "rationale": "Menkes disease (ATP7A) causes steely kinky pili torti hair, severe seizures, and low ceruloplasmin."
+        },
+        {
+          "text": "Selenium (Keshan disease) deficiency",
+          "rationale": "Selenium deficiency causes Keshan dilated cardiomyopathy, not infantile tremor syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Vitamin B12 Deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I331",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Breath-Holding Spells Benign Course",
+      "stem": "An 18-month-old toddler frequently cries vigorously after being scolded, holds his breath in expiration, turns cyanotic, loses consciousness for 15 seconds with brief stiffening, and immediately recovers normal alertness. Physical exam and ECG are normal. What lab test should be checked and what is the prognosis?",
+      "options": [
+        {
+          "text": "Emergency brain MRI and lumbar puncture",
+          "rationale": "Typical triggered breath-holding spells with normal exam/ECG do not require invasive neuroimaging or LP."
+        },
+        {
+          "text": "Check ferritin/CBC; benign, outgrows by 5y",
+          "rationale": "Cyanotic (and pallid) breath-holding spells are benign involuntary reflexes triggered by anger/pain/fright, strongly associated with iron deficiency anemia (iron therapy reduces frequency), and resolve spontaneously by age 4–6 years."
+        },
+        {
+          "text": "Implant permanent cardiac pacemaker",
+          "rationale": "A normal ECG rules out long QT syndrome; pacemakers are almost never needed for benign breath-holding spells."
+        },
+        {
+          "text": "Start oral levetiracetam for 2 years",
+          "rationale": "Breath-holding spells are NOT epileptic seizures and do not require anticonvulsant drugs."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I332",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Handedness Development Red Flag",
+      "stem": "A mother proudly mentions that her 7-month-old infant exclusively reaches for toys with his right hand and never uses his left hand. How should the pediatrician interpret clear hand preference at 7 months?",
+      "options": [
+        {
+          "text": "Indication for immediate wrist splinting",
+          "rationale": "A formal neurologic evaluation (and MRI if hemiparesis confirmed) is required before any therapy."
+        },
+        {
+          "text": "Normal sign of advanced intelligence",
+          "rationale": "Early hand dominance <12 months is a neurologic red flag, not a marker of giftedness."
+        },
+        {
+          "text": "Pathologic red flag; assess hemiplegia",
+          "rationale": "Consistent hand preference before 12–18 months of age is ABNORMAL and strongly suggests contralateral motor weakness (e.g., congenital hemiplegic cerebral palsy or brachial plexus injury); normal handedness emerges at 18–36 months."
+        },
+        {
+          "text": "Expected milestone at 6 to 7 months",
+          "rationale": "Healthy 7-month-olds should use both hands symmetrically and transfer objects freely."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Delay",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562231/",
+          "locator": "Motor Red Flags",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I333",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Object Permanence Age of Acquisition",
+      "stem": "A 9-month-old infant watches a toy get hidden under a blanket and immediately pulls the blanket away to retrieve it. Which Piagetian cognitive milestone has the infant achieved?",
+      "options": [
+        {
+          "text": "Conservation of volume (concrete stage)",
+          "rationale": "Conservation of mass/volume develops during the concrete operational stage (ages 7–11 years)."
+        },
+        {
+          "text": "Abstract hypothetical logic (formal)",
+          "rationale": "Abstract hypothetical reasoning develops in adolescence (formal operational stage, >=12 years)."
+        },
+        {
+          "text": "Magical egocentric animism (preoperational)",
+          "rationale": "Animism and egocentrism characterize the preoperational stage (ages 2–7 years)."
+        },
+        {
+          "text": "Object permanence (sensorimotor stage)",
+          "rationale": "Object permanence—understanding that an object continues to exist when out of sight—emerges around 8–9 months during Piaget's sensorimotor stage (0–2 years)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Cognitive Development",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I334",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Tanner Staging — Breast Stage 4 Feature",
+      "stem": "During an adolescent physical exam, a 13-year-old girl's breast shows enlargement with the areola and papilla projecting forward as a distinct secondary mound above the contour of the breast. Which Sexual Maturity Rating (Tanner stage) is this?",
+      "options": [
+        {
+          "text": "Tanner Stage 4 (secondary mound)",
+          "rationale": "Breast Tanner stages: 1 = prepubertal; 2 = breast bud; 3 = further enlargement, no contour separation; 4 = areola/papilla form a secondary mound; 5 = mature adult contour (areola recedes into general breast contour)."
+        },
+        {
+          "text": "Tanner Stage 3 (single smooth contour)",
+          "rationale": "Tanner 3 has further breast/areola enlargement WITHOUT separation of their contours."
+        },
+        {
+          "text": "Tanner Stage 5 (mature adult breast)",
+          "rationale": "In Tanner 5, the secondary mound recedes so only the nipple projects beyond the smooth breast contour."
+        },
+        {
+          "text": "Tanner Stage 2 (breast bud stage)",
+          "rationale": "Tanner 2 is only a small subareolar breast bud with slight areolar widening."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Tanner Staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I335",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Growth Chart Z-Score Stunting vs Wasting",
+      "stem": "A 3-year-old child has Weight-for-Height z-score of -0.5 SD, Height-for-Age z-score of -2.8 SD, and Weight-for-Age z-score of -2.1 SD. How is this child's nutritional status classified under WHO growth standards?",
+      "options": [
+        {
+          "text": "Completely normal across all indices",
+          "rationale": "Height-for-Age of -2.8 SD is abnormally low (moderate stunting) and requires chronic growth evaluation."
+        },
+        {
+          "text": "Moderately stunted, not wasted",
+          "rationale": "Height-for-Age between -2 and -3 SD defines moderate stunting (chronic undernutrition); Weight-for-Height > -2 SD indicates NO acute wasting (normal proportionality)."
+        },
+        {
+          "text": "Severely wasted (acute SAM)",
+          "rationale": "Severe wasting requires Weight-for-Height <-3 SD; here WHZ is normal (-0.5 SD)."
+        },
+        {
+          "text": "Severely stunted (HAZ <-3 SD)",
+          "rationale": "Severe stunting requires Height-for-Age <-3 SD; -2.8 SD is moderate stunting (-2 to -3 SD)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Anthropometric Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I336",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Shakir Tape MUAC Color Zones",
+      "stem": "During community nutritional screening of a 24-month-old child using a tri-colored Shakir MUAC tape, which measurement ranges correspond to Red (SAM), Yellow (MAM), and Green (Normal)?",
+      "options": [
+        {
+          "text": "Red <13.5 cm; Yellow 13.5-15; Green >15",
+          "rationale": "13.5 cm and above is well within the normal green zone for children aged 6–59 months."
+        },
+        {
+          "text": "Red <9.0 cm; Yellow 9.0-11.0; Green >11.0",
+          "rationale": "9.0 cm is far below the 11.5 cm SAM cutoff and would miss critically malnourished children."
+        },
+        {
+          "text": "Red <11.5 cm; Yellow 11.5-12.5; Green >12.5",
+          "rationale": "Under current WHO/UNICEF MUAC cutoffs for children 6–59 months: Red <11.5 cm (<115 mm) = SAM; Yellow 11.5–12.5 cm = MAM; Green >12.5 cm (>125 mm) = normal."
+        },
+        {
+          "text": "Red <15.0 cm; Yellow 15.0-17; Green >17",
+          "rationale": "15–17 cm represents normal or overweight arm circumference in preschoolers."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "MUAC Screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I337",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Head Circumference Growth First Year",
+      "stem": "A term newborn has an occipitofrontal head circumference (OFC) of 35 cm at birth. What is the expected head circumference at 1 year of age in a normally growing infant?",
+      "options": [
+        {
+          "text": "Approximately 55 centimeters (+20 cm)",
+          "rationale": "55 cm is adult head circumference; reaching 55 cm at 1 year indicates severe hydrocephalus/macrocephaly."
+        },
+        {
+          "text": "Approximately 36 centimeters (+1 cm)",
+          "rationale": "An OFC of 36 cm at 1 year reflects severe brain growth arrest."
+        },
+        {
+          "text": "Approximately 40 centimeters (+5 cm)",
+          "rationale": "Gaining only 5 cm in the first year indicates progressive microcephaly."
+        },
+        {
+          "text": "Approximately 47 centimeters (+12 cm)",
+          "rationale": "OFC grows ~2 cm/month in months 0–3 (+6 cm), ~1 cm/month in months 3–6 (+3 cm), and ~0.5 cm/month in months 6–12 (+3 cm), totaling +12 cm in the first year (35 -> ~47 cm)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Cranial Growth",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I338",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Teeth Eruption Sequence",
+      "stem": "A healthy 7-month-old infant is drooling and chewing on objects. Which deciduous (primary) teeth typically erupt FIRST, and how many total deciduous teeth does a child have by age 2.5–3 years?",
+      "options": [
+        {
+          "text": "Lower central incisors; 20 total teeth",
+          "rationale": "Lower central incisors erupt first at ~6–8 months (followed by upper central incisors), and a full set of 20 primary teeth is complete by 2.5–3 years (permanent first molars erupt at ~6 years)."
+        },
+        {
+          "text": "Upper lateral incisors; 28 total teeth",
+          "rationale": "Lower central incisors erupt first, and total deciduous dentition is 20 teeth."
+        },
+        {
+          "text": "Upper canines; 32 total primary teeth",
+          "rationale": "32 is the count of permanent adult teeth; canines erupt at 16–20 months."
+        },
+        {
+          "text": "Lower first molars; 16 total teeth",
+          "rationale": "First primary molars erupt at 12–16 months, and total deciduous teeth is 20."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Dental Development",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I339",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Corrected Age Calculation for Preterm Infant",
+      "stem": "A baby born at 28 weeks of gestation is now 6 months old chronologically. To accurately plot growth and assess developmental milestones, what is her corrected (adjusted) age, and until what age is correction applied?",
+      "options": [
+        {
+          "text": "6 months corrected; never adjust age",
+          "rationale": "Failing to correct for 12 weeks of prematurity falsely labels normal preterm infants as severely delayed."
+        },
+        {
+          "text": "3 months corrected; apply until age 2 yrs",
+          "rationale": "Preterm weeks = 40 - 28 = 12 weeks (~3 months). Corrected age = 6 - 3 = 3 months. Age correction is routinely applied for growth and development up to 24 months (2 years) of age."
+        },
+        {
+          "text": "4 months corrected; apply until age 10 yrs",
+          "rationale": "12 weeks equals 3 months (not 2 months), and correction is stopped around age 2 years."
+        },
+        {
+          "text": "1 month corrected; apply for 6 months",
+          "rationale": "6 months minus 3 months equals 3 months, not 1 month."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Preterm Developmental Assessment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I340",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Upper-to-Lower Body Segment Ratio",
+      "stem": "At birth, a newborn's upper-to-lower body segment (US:LS) ratio is approximately 1.7:1. At approximately what age does the US:LS ratio reach 1.0:1 (equal upper and lower segments)?",
+      "options": [
+        {
+          "text": "At 2 years of toddlerhood",
+          "rationale": "At 2–3 years, US:LS is still ~1.3–1.4:1."
+        },
+        {
+          "text": "Only after age 25 years",
+          "rationale": "Adult-like 1:1 proportions are achieved in middle childhood (7–10 years)."
+        },
+        {
+          "text": "Around 7 to 10 years of age",
+          "rationale": "Because the legs grow faster than the trunk during childhood, US:LS decreases from 1.7:1 at birth to ~1.3:1 at 3 years and reaches ~1.0:1 by 7–10 years (adults ~0.95–1.0; high US:LS = achondroplasia/hypothyroidism; low US:LS = Marfan/Klinefelter)."
+        },
+        {
+          "text": "At 6 months of infancy",
+          "rationale": "At 6 months, the trunk still dominates with US:LS ~1.6:1."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Development",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564386/",
+          "locator": "Body Proportions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I341",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pyloric Stenosis Metabolic Abnormality",
+      "stem": "A 4-week-old first-born male infant presents with worsening non-bilious, projectile vomiting after every feed and remains ravenously hungry afterward. Exam reveals a palpable olive-shaped epigastric mass. What is the classic acid-base and electrolyte derangement?",
+      "options": [
+        {
+          "text": "High-anion-gap lactic metabolic acidosis",
+          "rationale": "Pyloric stenosis causes metabolic ALKALOSIS from HCl loss, unless severe untreated shock supervenes."
+        },
+        {
+          "text": "Hyperchloremic normal-anion-gap acidosis",
+          "rationale": "Hyperchloremic metabolic acidosis occurs in diarrhea or renal tubular acidosis, not gastric outlet obstruction."
+        },
+        {
+          "text": "Hyperkalemic hyponatremic metabolic acidosis",
+          "rationale": "Hyperkalemia with hyponatremia and acidosis is classic for salt-wasting 21-hydroxylase CAH, not pyloric stenosis."
+        },
+        {
+          "text": "Hypochloremic hypokalemic metabolic alkalosis",
+          "rationale": "Loss of gastric HCl causes hypochloremic metabolic alkalosis, and renal Na+/K+ exchange (aldosterone + paradoxical aciduria) produces hypokalemia; ALWAYS correct fluids/electrolytes before Ramstedt pyloromyotomy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Pediatric GI Emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I342",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Intussusception Classic Presentation & Treatment",
+      "stem": "A 9-month-old infant presents with episodic severe colicky abdominal pain (drawing legs up to chest every 15 minutes), lethargy between episodes, a sausage-shaped right upper quadrant mass, and 'currant-jelly' stools. Ultrasound shows a 'target/donut' sign. What is the first-line treatment in a stable child?",
+      "options": [
+        {
+          "text": "Pneumatic (air) or hydrostatic enema",
+          "rationale": "Ileocolic intussusception is both diagnosed and treated non-operatively via ultrasound/fluoroscopy-guided pneumatic (air) or hydrostatic (saline) enema reduction in hemodynamically stable children without peritonitis."
+        },
+        {
+          "text": "Immediate exploratory laparotomy",
+          "rationale": "Surgery is reserved for perforation/peritonitis, hemodynamic instability, or failed enema reduction."
+        },
+        {
+          "text": "Oral loperamide and discharge home",
+          "rationale": "Antimotility agents are dangerous and intussusception risks bowel ischemia/necrosis if untreated."
+        },
+        {
+          "text": "High-dose intravenous corticosteroids",
+          "rationale": "Steroids do not reduce a telescoped bowel segment."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Pediatric Abdominal Emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I343",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Celiac Disease Screening and Biopsy Findings",
+      "stem": "A 3-year-old child presents with chronic foul-smelling bulky diarrhea, abdominal distension, irritability, and poor weight gain starting after wheat cereals were introduced. What is the best initial serologic screening test (with total IgA) and classic duodenal biopsy finding?",
+      "options": [
+        {
+          "text": "Sweat chloride >60; pancreatic fibrosis",
+          "rationale": "Sweat chloride diagnoses cystic fibrosis, not gluten-sensitive enteropathy."
+        },
+        {
+          "text": "Anti-tTG IgA; villous atrophy + crypt hyperplasia",
+          "rationale": "Serum tissue transglutaminase IgA (anti-tTG IgA) plus total serum IgA (to rule out selective IgA deficiency) is first-line screening; duodenal biopsy shows villous atrophy, crypt hyperplasia, and intraepithelial lymphocytosis."
+        },
+        {
+          "text": "Serum gastrin; gastric mucosal ulcer",
+          "rationale": "Elevated gastrin diagnoses Zollinger-Ellison syndrome."
+        },
+        {
+          "text": "Anti-Saccharomyces IgG; transmural granulomas",
+          "rationale": "ASCA and transmural non-caseating granulomas are features of Crohn disease, not celiac disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Malabsorption Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I344",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lead Poisoning Pediatric Neurotoxicity",
+      "stem": "A 2-year-old toddler living in an old peeling-paint house presents with developmental delay, abdominal colic, constipation, microcytic anemia with basophilic stippling on peripheral smear, and dense metaphyseal 'lead lines' on knee X-ray. What is the most important initial management step?",
+      "options": [
+        {
+          "text": "Blood transfusion for basophilic stippling",
+          "rationale": "Transfusion does not remove tissue lead burden."
+        },
+        {
+          "text": "Immediate IV deferoxamine chelation",
+          "rationale": "Deferoxamine chelates iron overload (thalassemia/iron poisoning), not lead."
+        },
+        {
+          "text": "Remove exposure; chelate if BLL >=45 ug/dL",
+          "rationale": "Environmental lead abatement and nutritional support (iron/calcium) are essential for all elevated blood lead levels; oral succimer (DMSA) is used for BLL 45–69 ug/dL, and IV CaNa2EDTA + BAL (dimercaprol) for >=70 ug/dL or encephalopathy."
+        },
+        {
+          "text": "Oral D-penicillamine at BLL 10 ug/dL",
+          "rationale": "Chelation is not indicated for BLL <45 ug/dL; environmental removal is primary."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Delay",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562231/",
+          "locator": "Environmental Neurotoxins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I345",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Kwashiorkor Refeeding Dermatosis & Hair Sign",
+      "stem": "What does the 'flag sign' (alternating horizontal bands of pale/depigmented and dark normal-colored hair) observed in a child recovering from kwashiorkor signify?",
+      "options": [
+        {
+          "text": "Congenital oculocutaneous albinism",
+          "rationale": "Albinism causes uniform lifelong hair/skin hypopigmentation, not alternating bands."
+        },
+        {
+          "text": "Acute heavy metal arsenic poisoning",
+          "rationale": "Arsenic causes transverse white Mees lines on fingernails, not the nutritional flag sign of hair."
+        },
+        {
+          "text": "Fungal tinea capitis scalp infection",
+          "rationale": "Tinea capitis causes patchy alopecia and scaling, not banded hair pigmentation."
+        },
+        {
+          "text": "Alternating periods of poor & good nutrition",
+          "rationale": "The flag sign reflects episodic protein-energy deficiency (pale hypopigmented hair band during malnutrition) alternating with periods of improved nutritional intake (normal dark hair band)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Clinical Signs of Kwashiorkor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I346",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Pediatric Fluid Maintenance Holliday-Segar Formula",
+      "stem": "A 14 kg toddler is admitted NPO for an elective procedure. Using the Holliday-Segar (4-2-1) rule, what is his daily and hourly maintenance IV fluid requirement?",
+      "options": [
+        {
+          "text": "1,200 mL/day (50 mL/hour)",
+          "rationale": "Holliday-Segar: First 10 kg = 100 mL/kg (1,000 mL) + next 4 kg x 50 mL/kg (200 mL) = 1,200 mL/day; or 4x10 + 2x4 = 48 mL/hr (~50 mL/hr)."
+        },
+        {
+          "text": "2,000 mL/day (83 mL/hour)",
+          "rationale": "2,000 mL/day overestimates needs and risks hyponatremia/fluid overload."
+        },
+        {
+          "text": "1,400 mL/day (58 mL/hour)",
+          "rationale": "Multiplying 14 kg x 100 mL/kg ignores the step-down to 50 mL/kg above 10 kg."
+        },
+        {
+          "text": "700 mL/day (29 mL/hour)",
+          "rationale": "700 mL/day underestimates maintenance needs for a 14 kg child (would fit a 7 kg infant)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Pediatric Fluid Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I347",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Failure to Thrive Most Common Cause",
+      "stem": "A 10-month-old infant has dropped from the 50th to the 5th percentile for weight while length and head circumference remain at the 40th percentile. Detailed feeding history reveals diluted formula preparation. What accounts for >80% of failure to thrive (FTT) cases?",
+      "options": [
+        {
+          "text": "Pituitary growth hormone deficiency",
+          "rationale": "GH deficiency primarily impairs linear height velocity while preserving weight-for-height."
+        },
+        {
+          "text": "Inadequate caloric intake",
+          "rationale": "Over 80% of FTT cases are due to inadequate caloric intake (improper feeding/formula dilution, poverty, caregiver neglect), classically affecting weight FIRST, then length, and lastly head circumference."
+        },
+        {
+          "text": "Inborn errors of organic acid metabolism",
+          "rationale": "Inborn errors of metabolism are rare (<1–2% of FTT) and present with acute metabolic decompensation/acidosis."
+        },
+        {
+          "text": "Congenital cyanotic heart disease",
+          "rationale": "Structural heart disease is an important organic cause but far less common than inadequate caloric intake."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Failure to Thrive",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I348",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Speech Intelligibility Rule of Fourths",
+      "stem": "Parents of a healthy 3-year-old boy ask whether it is normal that unfamiliar strangers understand most, but not all, of what he says. According to the pediatric Rule of Fourths, approximately what percentage of a 3-year-old's speech should be intelligible to strangers?",
+      "options": [
+        {
+          "text": "Only 25% intelligible (1/4)",
+          "rationale": "25% intelligibility at age 3 indicates significant speech/articulation delay."
+        },
+        {
+          "text": "Exactly 100% intelligible with no errors",
+          "rationale": "Near-100% intelligibility to strangers is expected by age 4, not strictly at age 3."
+        },
+        {
+          "text": "At least 75% intelligible (3/4)",
+          "rationale": "Rule of Fourths: by age 1 yr = 25% (1/4), 2 yrs = 50% (2/4), 3 yrs = 75% (3/4), and 4 yrs = ~100% (4/4) intelligible to unfamiliar listeners."
+        },
+        {
+          "text": "Less than 10% intelligible",
+          "rationale": "<10% intelligibility at age 3 is severe expressive/phonological delay requiring speech therapy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Speech Milestones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I349",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Developmental Quotient (DQ) Formula",
+      "stem": "A 12-month-old infant demonstrates motor skills equivalent to a 6-month-old. Using the standard Developmental Quotient formula (DQ = Developmental Age / Chronological Age x 100), what is his motor DQ and interpretation?",
+      "options": [
+        {
+          "text": "DQ 75%; completely normal variation",
+          "rationale": "6 divided by 12 is 50%, not 75%, and <70% is definitely delayed."
+        },
+        {
+          "text": "DQ 50%; normal until age 3 years",
+          "rationale": "A DQ of 50% at 12 months is never normal and requires immediate intervention."
+        },
+        {
+          "text": "DQ 200%; advanced motor development",
+          "rationale": "Inverting the ratio gives 200%; DQ is Developmental Age divided by Chronological Age."
+        },
+        {
+          "text": "DQ 50%; significant motor delay (<70%)",
+          "rationale": "DQ = (6 / 12) x 100 = 50%. A DQ <70% indicates definite developmental delay requiring comprehensive diagnostic evaluation and early intervention."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Delay",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562231/",
+          "locator": "Developmental Assessment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I350",
+      "unitId": "W5I-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Breastfeeding Absolute Contraindications",
+      "stem": "A newborn is diagnosed on newborn screening with classic galactosemia (GALT enzyme deficiency). Why is breastfeeding strictly contraindicated in this infant?",
+      "options": [
+        {
+          "text": "Breast milk lactose yields toxic galactose",
+          "rationale": "Classic galactosemia (inability to metabolize galactose-1-phosphate causing liver failure, E. coli sepsis, cataracts) is one of the few absolute infant contraindications to breastfeeding; feed lactose-free soy formula (maternal contraindications include active untreated TB until non-infectious, maternal HIV in high-resource settings with safe formula, HTLV-1/2, active breast HSV lesions, chemotherapy/radioisotopes)."
+        },
+        {
+          "text": "Breast milk is only stopped for 48 hours",
+          "rationale": "Galactosemia requires lifelong strict avoidance of galactose/lactose-containing dairy."
+        },
+        {
+          "text": "Breast milk lacks essential glucose",
+          "rationale": "Breast milk lactose breaks down into glucose + galactose; the issue is toxic galactose accumulation, not lack of glucose."
+        },
+        {
+          "text": "Infants with galactosemia cannot suck",
+          "rationale": "These infants can suck normally, but ingesting lactose/galactose causes severe hepatotoxicity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Breastfeeding Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

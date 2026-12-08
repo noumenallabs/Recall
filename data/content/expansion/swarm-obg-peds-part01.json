@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-obg-peds-part01",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5I001",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Naegele Rule EDD Calculation",
+      "stem": "A 26-year-old primigravida with regular 28-day menstrual cycles reports her last menstrual period began on May 12. Using Naegele's rule, what is her expected date of delivery?",
+      "options": [
+        {
+          "text": "February 26 of the next year",
+          "rationale": "This adds 14 days instead of 7 days, which overestimates the expected delivery date by one week."
+        },
+        {
+          "text": "February 19 of the next year",
+          "rationale": "Naegele's rule adds 9 months and 7 days to the first day of the LMP: May 12 + 9 months = February 12 + 7 days = February 19."
+        },
+        {
+          "text": "January 19 of the next year",
+          "rationale": "This subtracts 4 months instead of 3 months from May, underestimating gestational length by one month."
+        },
+        {
+          "text": "February 12 of the next year",
+          "rationale": "This adds 9 calendar months without adding the mandatory 7 days required by Naegele's rule."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Antenatal Care Dating",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I002",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Crown-Rump Length Dating Accuracy",
+      "stem": "A 29-year-old woman with irregular menstrual cycles presents for her first antenatal scan at an uncertain gestational age. Which ultrasonographic parameter provides the most accurate gestational age estimate in the first trimester?",
+      "options": [
+        {
+          "text": "Femur length measurement",
+          "rationale": "Femur length is a second- and third-trimester biometric parameter not used for primary first-trimester dating."
+        },
+        {
+          "text": "Biparietal diameter measurement",
+          "rationale": "Biparietal diameter is used for second-trimester dating (14–26 weeks) and is less precise than first-trimester CRL."
+        },
+        {
+          "text": "Crown-rump length measurement",
+          "rationale": "First-trimester crown-rump length (CRL) between 7 and 13+6 weeks is the gold standard for dating, accurate within +/- 5 to 7 days."
+        },
+        {
+          "text": "Mean gestational sac diameter",
+          "rationale": "Mean sac diameter is used before an embryo is visible and has wider error margins than embryonic CRL."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "First-Trimester Ultrasound",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I003",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Folic Acid Dose for Prior NTD",
+      "stem": "A 30-year-old G2P1 woman whose previous neonate had myelomeningocele plans a pregnancy. What daily folic acid regimen should be advised preconceptually and through the first trimester?",
+      "options": [
+        {
+          "text": "400 mcg oral folic acid daily",
+          "rationale": "400 mcg/day is the standard preventive dose for low-risk women without a prior NTD history."
+        },
+        {
+          "text": "800 mcg oral folic acid daily",
+          "rationale": "800 mcg/day is insufficient for secondary prevention after a previous NTD-affected pregnancy."
+        },
+        {
+          "text": "10 mg oral folic acid daily",
+          "rationale": "10 mg/day exceeds guideline recommendations and offers no additional protection over 4 mg/day."
+        },
+        {
+          "text": "4 mg oral folic acid daily",
+          "rationale": "Women with a prior neural tube defect-affected pregnancy require high-dose folic acid 4 mg/day starting at least 1 month preconceptually through 12 weeks."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Preconception Nutrition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I004",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hegar Sign in Early Pregnancy",
+      "stem": "During a bimanual pelvic examination of a 24-year-old woman at 8 weeks of gestation, the examiner notes marked softening of the uterine isthmus between the cervix and fundus. What is this clinical sign called?",
+      "options": [
+        {
+          "text": "Hegar sign of pregnancy",
+          "rationale": "Hegar sign is the compressible softening of the lower uterine segment/isthmus detectable on bimanual exam between 6 and 10 weeks."
+        },
+        {
+          "text": "Chadwick sign of pregnancy",
+          "rationale": "Chadwick sign is bluish-violet discoloration of the vaginal and cervical mucosa from venous congestion."
+        },
+        {
+          "text": "Piskacek sign of pregnancy",
+          "rationale": "Piskacek sign is asymmetrical lateral enlargement of the uterus due to lateral implantation."
+        },
+        {
+          "text": "Goodell sign of pregnancy",
+          "rationale": "Goodell sign refers to cyanosis and softening of the vaginal portion of the cervix, not specifically the isthmus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Antenatal Physical Exam",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I005",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Physiologic Anemia of Pregnancy",
+      "stem": "A 27-year-old primigravida at 28 weeks of gestation has a hemoglobin of 11.2 g/dL, MCV 88 fL, and normal ferritin. What physiological mechanism explains this normal mid-trimester hematologic shift?",
+      "options": [
+        {
+          "text": "Renal erythropoietin secretion is inhibited",
+          "rationale": "Maternal erythropoietin levels rise during gestation to drive the 20–30% expansion in red cell mass."
+        },
+        {
+          "text": "Plasma volume rises more than RBC mass",
+          "rationale": "In pregnancy, plasma volume increases by 40–50% whereas red cell mass increases by only 20–30%, producing hemodilution."
+        },
+        {
+          "text": "RBC mass falls due to marrow suppression",
+          "rationale": "Erythropoiesis actually increases during pregnancy under erythropoietin stimulation; marrow suppression does not occur."
+        },
+        {
+          "text": "Intravascular hemolysis accelerates at mid-term",
+          "rationale": "Normal pregnancy does not cause hemolysis; hemolysis suggests pathology such as HELLP syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Maternal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I006",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Supine Hypotension Syndrome",
+      "stem": "A 31-year-old woman at 34 weeks of gestation becomes lightheaded, diaphoretic, and hypotensive (BP 84/50 mmHg) while lying flat on an ultrasound table. What is the immediate first-line intervention?",
+      "options": [
+        {
+          "text": "Administer intravenous ephedrine bolus",
+          "rationale": "Vasopressors are unnecessary before correcting mechanical aortocaval compression with lateral positioning."
+        },
+        {
+          "text": "Elevate both legs to ninety degrees",
+          "rationale": "Leg elevation alone does not relieve inferior vena caval compression by the gravid uterus."
+        },
+        {
+          "text": "Place her in left lateral tilt",
+          "rationale": "Left lateral decubitus positioning displaces the gravid uterus off the inferior vena cava, restoring venous return and cardiac output."
+        },
+        {
+          "text": "Infuse rapid isotonic crystalloid bolus",
+          "rationale": "Fluid resuscitation is secondary when simple mechanical relief of caval compression rapidly reverses hypotension."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Cardiovascular Adaptation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I007",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pregnancy Respiratory Acid-Base State",
+      "stem": "An arterial blood gas obtained from a healthy 25-year-old woman at 32 weeks of gestation shows pH 7.44, PaCO2 30 mmHg, and HCO3- 20 mEq/L. What does this represent?",
+      "options": [
+        {
+          "text": "Compensated metabolic alkalosis",
+          "rationale": "Metabolic alkalosis would show elevated bicarbonate (>26 mEq/L) and compensatory hypercapnia, not low PaCO2."
+        },
+        {
+          "text": "Acute hyperventilation syndrome",
+          "rationale": "Normal pregnancy lowers PaCO2 to 28–32 mmHg with renal bicarbonate excretion (18–22 mEq/L) as a chronic physiological adaptation."
+        },
+        {
+          "text": "Uncompensated metabolic acidosis",
+          "rationale": "The pH is mildly alkalemic (7.44) rather than acidemic, ruling out primary metabolic acidosis."
+        },
+        {
+          "text": "Compensated respiratory alkalosis",
+          "rationale": "Progesterone stimulates the medullary respiratory center, increasing tidal volume and minute ventilation to produce chronic compensated respiratory alkalosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Respiratory Adaptation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I008",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Renal Glomerular Filtration in Pregnancy",
+      "stem": "A 28-year-old healthy woman at 24 weeks of gestation undergoes routine prenatal labs. Which renal function finding is expected as a normal physiological change of pregnancy?",
+      "options": [
+        {
+          "text": "Serum creatinine around 0.5 mg/dL",
+          "rationale": "GFR increases by 40–50% in pregnancy, lowering normal serum creatinine to 0.4–0.6 mg/dL; values >=0.9 mg/dL suggest renal impairment."
+        },
+        {
+          "text": "Marked elevation in serum uric acid",
+          "rationale": "Serum uric acid falls in early and mid-pregnancy due to increased GFR; elevation suggests preeclampsia."
+        },
+        {
+          "text": "Serum creatinine around 1.1 mg/dL",
+          "rationale": "A serum creatinine of 1.1 mg/dL is abnormally elevated in pregnancy despite being normal in nonpregnant adults."
+        },
+        {
+          "text": "Reduced renal plasma flow by half",
+          "rationale": "Effective renal plasma flow increases by up to 50–80% in early-to-mid pregnancy rather than decreasing."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Renal Adaptation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I009",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "First-Trimester Combined Screening",
+      "stem": "A 35-year-old primigravida at 12 weeks of gestation undergoes first-trimester combined screening for trisomy 21. Which biochemical and ultrasound pattern is classic for Down syndrome?",
+      "options": [
+        {
+          "text": "Low beta-hCG, low PAPP-A, thick NT",
+          "rationale": "Low free beta-hCG with low PAPP-A and thick NT is characteristic of trisomy 18 (Edwards) or trisomy 13 (Patau)."
+        },
+        {
+          "text": "High beta-hCG, low PAPP-A, thick NT",
+          "rationale": "Trisomy 21 classically shows elevated free beta-hCG, decreased PAPP-A, and increased nuchal translucency (>=3 mm) at 11–13+6 weeks."
+        },
+        {
+          "text": "High beta-hCG, high PAPP-A, thin NT",
+          "rationale": "PAPP-A is reduced and nuchal translucency is increased—not decreased—in trisomy 21."
+        },
+        {
+          "text": "Low beta-hCG, high PAPP-A, thin NT",
+          "rationale": "This pattern does not match any major fetal aneuploidy screening profile."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Down Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526016/",
+          "locator": "Prenatal Screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I010",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Second-Trimester Quadruple Screen",
+      "stem": "A 33-year-old woman at 16 weeks of gestation undergoes quadruple marker screening. Her report shows low MSAFP, low unconjugated estriol, high beta-hCG, and high inhibin A. Which fetal condition is most strongly suspected?",
+      "options": [
+        {
+          "text": "Open fetal neural tube defect",
+          "rationale": "Open neural tube defects present with markedly elevated MSAFP (>2.5 MoM), not low MSAFP."
+        },
+        {
+          "text": "Fetal ventral wall gastroschisis",
+          "rationale": "Gastroschisis causes markedly elevated MSAFP due to exposed fetal bowel, not decreased MSAFP."
+        },
+        {
+          "text": "Fetal trisomy 21 aneuploidy",
+          "rationale": "Down syndrome shows the classic quadruple screen pattern: low MSAFP, low uE3, high beta-hCG, and high inhibin A."
+        },
+        {
+          "text": "Fetal trisomy 18 aneuploidy",
+          "rationale": "Trisomy 18 shows low MSAFP, low uE3, and low beta-hCG with normal or low inhibin A."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Down Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526016/",
+          "locator": "Second-Trimester Screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I011",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Chorionic Villus Sampling Timing",
+      "stem": "A couple who are both carriers of beta-thalassemia major request the earliest possible definitive prenatal genetic diagnosis. At what gestational window should chorionic villus sampling be performed to minimize limb reduction defects?",
+      "options": [
+        {
+          "text": "21 to 24 weeks of gestation",
+          "rationale": "Late second-trimester diagnostic sampling is performed via amniocentesis or cordocentesis, not CVS."
+        },
+        {
+          "text": "7 to 9 weeks of gestation",
+          "rationale": "CVS before 10 weeks carries an unacceptable risk of fetal oromandibular-limb hypogenesis and limb reduction defects."
+        },
+        {
+          "text": "15 to 20 weeks of gestation",
+          "rationale": "15 to 20 weeks is the standard window for second-trimester genetic amniocentesis rather than CVS."
+        },
+        {
+          "text": "10 to 13 weeks of gestation",
+          "rationale": "CVS is performed between 10 and 13 weeks; performing it before 10 weeks is associated with transverse limb reduction defects."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Prenatal Diagnostic Procedures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I012",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Elevated MSAFP Workup Step",
+      "stem": "A 26-year-old primigravida at 17 weeks has a maternal serum AFP level of 3.1 MoM. What is the most appropriate immediate next step in evaluation?",
+      "options": [
+        {
+          "text": "Targeted fetal anomaly ultrasound",
+          "rationale": "Ultrasound first verifies gestational age, fetal number, fetal viability, and screens for open neural tube or abdominal wall defects."
+        },
+        {
+          "text": "Immediate diagnostic amniocentesis",
+          "rationale": "Amniocentesis is reserved for unclear cases after ultrasound confirms dating and rules out multiple gestation."
+        },
+        {
+          "text": "Repeat serum AFP in four weeks",
+          "rationale": "Delaying evaluation by 4 weeks misses the optimal diagnostic window for anomaly assessment."
+        },
+        {
+          "text": "Offer immediate pregnancy termination",
+          "rationale": "Elevated MSAFP is only a screening result (most commonly caused by dating error) and never warrants termination without diagnosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Anomaly Screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I013",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tdap Vaccination in Pregnancy",
+      "stem": "A 28-year-old primigravida at 30 weeks of gestation asks about pertussis protection for her newborn. When is Tdap vaccination recommended during pregnancy to maximize transplacental antibody transfer?",
+      "options": [
+        {
+          "text": "Immediately after delivery in hospital",
+          "rationale": "Postpartum vaccination does not provide transplacental antibodies to protect the neonate during the vulnerable first 2 months."
+        },
+        {
+          "text": "Between 27 and 36 weeks each pregnancy",
+          "rationale": "Administering Tdap at 27–36 weeks (ideally earlier in this window) maximizes maternal IgG transfer to protect the infant before primary immunization."
+        },
+        {
+          "text": "Only if not vaccinated within ten years",
+          "rationale": "Tdap is recommended in every pregnancy regardless of prior vaccination history to boost transplacental pertussis IgG."
+        },
+        {
+          "text": "During the first trimester only once",
+          "rationale": "First-trimester administration results in waning maternal antibody titers by term and lower transplacental IgG."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Antenatal Immunization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I014",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Contraindicated Vaccines in Pregnancy",
+      "stem": "A 24-year-old woman at 14 weeks of gestation is found to be rubella non-immune (IgG negative) on routine antenatal screening. What is the correct management?",
+      "options": [
+        {
+          "text": "Advise termination for susceptibility",
+          "rationale": "Susceptibility (negative IgG) without acute infection poses no fetal risk and never warrants termination."
+        },
+        {
+          "text": "Administer MMR vaccine immediately",
+          "rationale": "Live-attenuated vaccines such as MMR and varicella are contraindicated during pregnancy."
+        },
+        {
+          "text": "Vaccinate postpartum before discharge",
+          "rationale": "Rubella (MMR) is a live-attenuated vaccine contraindicated during pregnancy due to theoretical fetal risk; administer immediately postpartum."
+        },
+        {
+          "text": "Give rubella immunoglobulin monthly",
+          "rationale": "Routine monthly immunoglobulin is not indicated for rubella-susceptible pregnant women without acute exposure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Antenatal Immunization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I015",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bishop Score Favorable Threshold",
+      "stem": "A 29-year-old G1P0 at 41+2 weeks presents for induction of labor. Cervical exam shows dilation 2 cm, effacement 50%, station -2, medium consistency, and posterior position. What is her Bishop score and management implication?",
+      "options": [
+        {
+          "text": "Score 9; start oxytocin immediately",
+          "rationale": "A score >=8 is favorable; this cervix has only 4 points and is unfavorable for direct oxytocin induction."
+        },
+        {
+          "text": "Score 10; perform amniotomy alone",
+          "rationale": "Amniotomy without ripening on an unfavorable cervix increases failed induction and chorioamnionitis risk."
+        },
+        {
+          "text": "Score 8; proceed to cesarean delivery",
+          "rationale": "An unfavorable cervix at 41+2 weeks is an indication for cervical ripening, not primary cesarean delivery."
+        },
+        {
+          "text": "Score 5; needs cervical ripening",
+          "rationale": "Dilation 2 cm (1) + effacement 50% (1) + station -2 (1) + medium (1) + posterior (0) = 4 (or <=5 unfavorable); cervical ripening (e.g., PGE2/misoprostol/Foley) is needed."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Induction of Labor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I016",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Reactive Non-Stress Test Criteria",
+      "stem": "A 32-year-old woman at 36 weeks of gestation undergoes a non-stress test for decreased fetal movements. Which cardiotocography finding defines a reactive NST at this gestational age?",
+      "options": [
+        {
+          "text": "Two accelerations >=15 bpm for >=15 s",
+          "rationale": "At >=32 weeks, a reactive NST requires at least 2 fetal heart rate accelerations peaking >=15 bpm above baseline for >=15 seconds within 20 minutes."
+        },
+        {
+          "text": "Baseline rate 100 bpm with no accelerations",
+          "rationale": "A baseline <110 bpm is fetal bradycardia and absence of accelerations makes the NST non-reactive."
+        },
+        {
+          "text": "One acceleration >=20 bpm for >=30 s",
+          "rationale": "At least two qualifying accelerations within 20 minutes are required to call an NST reactive."
+        },
+        {
+          "text": "Two accelerations >=10 bpm for >=10 s",
+          "rationale": "The 10 bpm for 10 seconds criterion applies only to fetuses <32 weeks of gestation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Fetal Surveillance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I017",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Biophysical Profile Components",
+      "stem": "A 30-year-old woman with growth-restricted fetus at 35 weeks undergoes a Manning biophysical profile. Which component is the first to be lost during acute fetal hypoxemia and which reflects chronic uteroplacental insufficiency?",
+      "options": [
+        {
+          "text": "Fetal movement; fetal heart reactivity",
+          "rationale": "FHR reactivity and breathing are affected earlier than gross body movement, and FHR reactivity reflects acute rather than chronic status."
+        },
+        {
+          "text": "Fetal heart rate reactivity; amniotic fluid",
+          "rationale": "Acute hypoxia impairs CNS-regulated parameters first (FHR reactivity/breathing, then movement, then tone), whereas oligohydramnios reflects chronic hypoxia."
+        },
+        {
+          "text": "Amniotic fluid volume; fetal tone",
+          "rationale": "Amniotic fluid volume reflects chronic redistribution over days to weeks, whereas fetal tone is the last acute parameter lost."
+        },
+        {
+          "text": "Fetal tone; fetal breathing movements",
+          "rationale": "Fetal tone is the last acute variable to disappear in severe acidemia, not the first."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Fetal Surveillance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I018",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Umbilical Artery Doppler Absent End-Diastolic Flow",
+      "stem": "A 28-year-old woman at 32 weeks with severe early-onset fetal growth restriction has absent end-diastolic flow on umbilical artery Doppler with normal ductus venosus flow. What is the recommended delivery timing?",
+      "options": [
+        {
+          "text": "Expectant management until 39 weeks",
+          "rationale": "Waiting until 39 weeks with absent end-diastolic flow carries a high risk of intrauterine fetal demise."
+        },
+        {
+          "text": "Immediate emergency cesarean today",
+          "rationale": "With reassuring fetal surveillance and normal ductus venosus, steroids and delivery at 33–34 weeks avoid unnecessary extreme prematurity."
+        },
+        {
+          "text": "Deliver by 33 to 34 weeks after steroids",
+          "rationale": "ACOG/SMFM guidelines recommend antenatal corticosteroids and delivery at 33–34 weeks for absent end-diastolic flow (and 30–32 weeks for reversed flow)."
+        },
+        {
+          "text": "Weekly Doppler until spontaneous labor",
+          "rationale": "Absent end-diastolic flow requires twice-weekly surveillance and planned preterm delivery rather than awaiting spontaneous labor."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "FGR Doppler Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I019",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Late Decelerations Pathophysiology",
+      "stem": "During active labor at 39 weeks, cardiotocography shows repetitive symmetrical drops in fetal heart rate whose nadir occurs after the peak of uterine contractions. What is the underlying mechanism?",
+      "options": [
+        {
+          "text": "Fetal head compression during descent",
+          "rationale": "Fetal head compression produces mirror-image early decelerations whose nadir coincides with the contraction peak."
+        },
+        {
+          "text": "Maternal fever and fetal tachycardia",
+          "rationale": "Maternal fever causes baseline fetal tachycardia (>160 bpm), not repetitive late decelerations."
+        },
+        {
+          "text": "Umbilical cord compression reflex",
+          "rationale": "Umbilical cord compression causes abrupt, V-shaped variable decelerations unrelated to contraction timing."
+        },
+        {
+          "text": "Uteroplacental insufficiency hypoxia",
+          "rationale": "Late decelerations are caused by uteroplacental insufficiency leading to transient fetal hypoxemia and chemoreceptor-mediated vagal slowing."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Intrapartum Fetal Monitoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I020",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sinusoidal FHR Pattern Significance",
+      "stem": "A 31-year-old Rh-negative multipara at 36 weeks presents with decreased fetal movements. Cardiotocography reveals a smooth, undulating, sine-wave baseline at 130 bpm with cycle frequency 4/min and absent variability for 25 minutes. What is the most urgent diagnosis to consider?",
+      "options": [
+        {
+          "text": "Severe fetal anemia and hypoxia",
+          "rationale": "A true sinusoidal pattern (>=20 min, 3–5 cycles/min, absent variability) is a Category III tracing strongly associated with severe fetal anemia or fetomaternal hemorrhage."
+        },
+        {
+          "text": "Mild umbilical cord entanglement",
+          "rationale": "Cord entanglement causes variable decelerations rather than a sustained sinusoidal FHR pattern."
+        },
+        {
+          "text": "Benign fetal sleep cycle state",
+          "rationale": "Fetal sleep cycles cause transient minimal variability with normal baseline, not a persistent smooth sine-wave pattern."
+        },
+        {
+          "text": "Normal response to maternal meals",
+          "rationale": "Maternal glucose intake increases fetal accelerations rather than producing a sinusoidal baseline."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Intrapartum Fetal Monitoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I021",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Antenatal Corticosteroids Window",
+      "stem": "A 27-year-old woman at 30 weeks of gestation presents in threatened preterm labor with cervical dilation of 3 cm. Which antenatal corticosteroid regimen reduces neonatal RDS, IVH, and NEC?",
+      "options": [
+        {
+          "text": "Hydrocortisone 100 mg IV q8h x 3 doses",
+          "rationale": "Hydrocortisone is extensively metabolized by placental 11-beta-HSD2 and does not adequately cross to mature fetal lungs."
+        },
+        {
+          "text": "Betamethasone 12 mg IM q24h x 2 doses",
+          "rationale": "Betamethasone 12 mg IM every 24 hours for 2 doses (or dexamethasone 6 mg IM q12h x 4 doses) is standard between 24+0 and 33+6 weeks."
+        },
+        {
+          "text": "Prednisolone 40 mg oral daily x 5 days",
+          "rationale": "Prednisolone is inactivated by the placenta and is ineffective for fetal lung maturation."
+        },
+        {
+          "text": "Methylprednisolone 500 mg IV single dose",
+          "rationale": "Methylprednisolone does not cross the placenta effectively for fetal surfactant induction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Preterm Labor Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I022",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Magnesium Sulfate for Fetal Neuroprotection",
+      "stem": "A 25-year-old primigravida at 29 weeks of gestation is in inevitable preterm labor with 6 cm dilation. Besides antenatal corticosteroids, which medication is indicated specifically to reduce neonatal cerebral palsy?",
+      "options": [
+        {
+          "text": "Intramuscular 17-OH progesterone",
+          "rationale": "Progesterone is used for prevention in asymptomatic women with prior preterm birth or short cervix, not acute neuroprotection."
+        },
+        {
+          "text": "Intravenous ampicillin and erythromycin",
+          "rationale": "Antibiotics are used for GBS prophylaxis or PPROM latency, not specifically for cerebral palsy prevention."
+        },
+        {
+          "text": "Intravenous magnesium sulfate infusion",
+          "rationale": "Intrapartum IV magnesium sulfate given before anticipated preterm delivery <32 weeks significantly reduces cerebral palsy and severe motor dysfunction."
+        },
+        {
+          "text": "Oral nifedipine loading regimen",
+          "rationale": "Nifedipine is a tocolytic used to delay delivery for 48 hours for steroids, not a direct fetal neuroprotectant."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Preterm Birth Neuroprotection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I023",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tocolytic Contraindication in Preterm Labor",
+      "stem": "A 30-year-old woman at 31 weeks of gestation presents with regular painful contractions, fever of 38.6°C, maternal tachycardia 118/min, uterine tenderness, and foul-smelling discharge. Why is tocolysis contraindicated?",
+      "options": [
+        {
+          "text": "Maternal age is thirty years old",
+          "rationale": "Maternal age of 30 years is not a contraindication to tocolytic therapy."
+        },
+        {
+          "text": "Gestational age exceeds thirty weeks",
+          "rationale": "Tocolysis can be used up to 34 weeks when no contraindications exist, so 31 weeks is not a contraindication."
+        },
+        {
+          "text": "Cervical dilation is not yet documented",
+          "rationale": "Even before cervical dilation is documented, overt chorioamnionitis precludes delaying delivery."
+        },
+        {
+          "text": "Suspected intra-amniotic infection",
+          "rationale": "Chorioamnionitis is an absolute contraindication to tocolysis; management requires broad-spectrum IV antibiotics and delivery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Preterm Labor Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I024",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Indomethacin Tocolysis Fetal Risk",
+      "stem": "A 26-year-old woman at 33 weeks of gestation receives indomethacin for 72 hours to arrest preterm contractions. Which fetal complication limits indomethacin use beyond 32 weeks?",
+      "options": [
+        {
+          "text": "Premature ductus arteriosus closure",
+          "rationale": "NSAIDs inhibit fetal prostaglandin synthesis, risking premature constriction of the ductus arteriosus and oligohydramnios, especially >=32 weeks."
+        },
+        {
+          "text": "Fetal hyperkalemia and bradycardia",
+          "rationale": "Indomethacin does not primarily cause fetal hyperkalemia; its main toxicity is ductal constriction and reduced fetal renal perfusion."
+        },
+        {
+          "text": "Neonatal hypoglycemia at delivery",
+          "rationale": "Neonatal hypoglycemia is linked to beta-agonists or maternal diabetes, not indomethacin."
+        },
+        {
+          "text": "Fetal skeletal dysplasia deformity",
+          "rationale": "Short-course indomethacin does not cause skeletal dysplasia; its risks are hemodynamic and renal."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Tocolytic Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I025",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "PPROM Diagnosis Confirmation",
+      "stem": "A 28-year-old woman at 31 weeks reports a sudden gush of clear fluid per vaginam. On sterile speculum exam, clear fluid pools in the posterior fornix, turns Nitrazine paper blue, and shows ferning on microscopy. What should be strictly avoided?",
+      "options": [
+        {
+          "text": "Administration of antenatal steroids",
+          "rationale": "Antenatal corticosteroids are strongly recommended in PPROM <34 weeks to reduce neonatal RDS and IVH."
+        },
+        {
+          "text": "Routine digital cervical examination",
+          "rationale": "Digital vaginal exam in PPROM without active labor introduces ascending bacteria, shortens latency, and increases chorioamnionitis risk."
+        },
+        {
+          "text": "Ultrasound assessment of amniotic fluid",
+          "rationale": "Transabdominal ultrasound to assess AFI and fetal presentation is safe and indicated in PPROM."
+        },
+        {
+          "text": "Administration of latency antibiotics",
+          "rationale": "Latency antibiotics (ampicillin + erythromycin/azithromycin) prolong pregnancy and reduce neonatal sepsis in PPROM."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "PPROM Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I026",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Latency Antibiotics in PPROM",
+      "stem": "A 29-year-old woman is admitted at 30 weeks with confirmed PPROM and no signs of infection or labor. Which antibiotic regimen is standard to prolong the latency period?",
+      "options": [
+        {
+          "text": "Intravenous gentamicin monotherapy",
+          "rationale": "Gentamicin monotherapy lacks adequate Gram-positive/GBS coverage and is not a standard latency regimen."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate alone",
+          "rationale": "Amoxicillin-clavulanate is avoided in PPROM because the ORACLE trial linked it to increased neonatal necrotizing enterocolitis."
+        },
+        {
+          "text": "IV ampicillin plus oral azithromycin",
+          "rationale": "The Mercer/ACOG latency regimen uses IV ampicillin + erythromycin (or single-dose oral azithromycin) followed by oral amoxicillin for 7 days total."
+        },
+        {
+          "text": "Oral metronidazole for three days",
+          "rationale": "Metronidazole monotherapy does not adequately cover GBS and aerobic pathogens in PPROM."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "PPROM Latency Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I027",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cervical Insufficiency Cerclage Timing",
+      "stem": "A 31-year-old G4P0 woman has a history of three painless second-trimester pregnancy losses at 18, 19, and 20 weeks. When should a history-indicated prophylactic McDonald cerclage be placed in her current pregnancy?",
+      "options": [
+        {
+          "text": "At 6 to 8 weeks of gestation",
+          "rationale": "Placing cerclage at 6–8 weeks precedes confirmation of a viable pregnancy past the peak early miscarriage window."
+        },
+        {
+          "text": "At 24 to 26 weeks of gestation",
+          "rationale": "Waiting until 24–26 weeks is too late for a woman with prior losses at 18–20 weeks."
+        },
+        {
+          "text": "At 32 to 34 weeks of gestation",
+          "rationale": "Cerclage is never initiated in the third trimester; elective removal is usually performed at 36–37 weeks."
+        },
+        {
+          "text": "At 12 to 14 weeks of gestation",
+          "rationale": "History-indicated cervical cerclage is placed electively at 12–14 weeks after first-trimester viability and aneuploidy screening."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Cervical Insufficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I028",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Labour Care Guide Active Phase",
+      "stem": "Under the WHO Labour Care Guide (next-generation partograph), at what cervical dilation does the active first stage of labor begin?",
+      "options": [
+        {
+          "text": "Five centimeters cervical dilation",
+          "rationale": "The WHO Labour Care Guide defines the onset of the active first stage of labor at 5 cm cervical dilation (updated from the older 4 cm cutoff)."
+        },
+        {
+          "text": "Four centimeters cervical dilation",
+          "rationale": "4 cm was the threshold on the older modified WHO partograph, now updated to 5 cm."
+        },
+        {
+          "text": "Seven centimeters cervical dilation",
+          "rationale": "7 cm is well into active labor, not the starting point of the active first stage."
+        },
+        {
+          "text": "Three centimeters cervical dilation",
+          "rationale": "3 cm is part of the latent phase under current WHO and ACOG labor definitions."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "WHO Labour Care Guide",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I029",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Partograph Alert and Action Lines",
+      "stem": "On the classic modified WHO partograph, the action line is plotted parallel and to the right of the alert line. How many hours separate the alert line from the action line?",
+      "options": [
+        {
+          "text": "Eight hours to the right",
+          "rationale": "8 hours delays intervention excessively and is not the standard partograph spacing."
+        },
+        {
+          "text": "Four hours to the right",
+          "rationale": "On the classic modified WHO partograph, the alert line slopes at 1 cm/hour and the action line lies 4 hours to its right."
+        },
+        {
+          "text": "Two hours to the right",
+          "rationale": "A 2-hour separation is shorter than the standard 4-hour interval between alert and action lines."
+        },
+        {
+          "text": "Six hours to the right",
+          "rationale": "6 hours is wider than the standard 4-hour action line interval on the modified WHO partograph."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Partograph Interpretation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I030",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Active Phase Arrest Criteria",
+      "stem": "A 27-year-old primigravida at 39 weeks has been dilated at 7 cm for 4 hours despite adequate uterine contractions measuring 240 Montevideo units on IUPC with ruptured membranes. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Prolonged latent phase of labor",
+          "rationale": "At 7 cm dilation, the patient is already in the active phase, not the latent phase."
+        },
+        {
+          "text": "Arrest of descent in second stage",
+          "rationale": "Second stage begins only after full (10 cm) cervical dilation."
+        },
+        {
+          "text": "Active phase arrest of labor",
+          "rationale": "ACOG defines active phase arrest as >=6 cm dilation with ruptured membranes and no cervical change for >=4 hours of adequate contractions (>200 MVU) or >=6 hours of inadequate contractions."
+        },
+        {
+          "text": "Precipitate labor progression",
+          "rationale": "Precipitate labor refers to abnormally rapid delivery (<3 hours total), the opposite of arrest."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Labor Dystocia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I031",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cardinal Movements of Labor Sequence",
+      "stem": "During normal vertex vaginal delivery in an occipito-anterior position, what is the correct sequence of cardinal movements immediately following descent and flexion?",
+      "options": [
+        {
+          "text": "External rotation then extension",
+          "rationale": "External rotation occurs after delivery of the head by extension, not before."
+        },
+        {
+          "text": "Expulsion then internal rotation",
+          "rationale": "Expulsion is the final movement after external rotation delivers the shoulders."
+        },
+        {
+          "text": "Extension then internal rotation",
+          "rationale": "Internal rotation aligns the sagittal suture anteroposteriorly before the head extends under the pubic symphysis."
+        },
+        {
+          "text": "Internal rotation then extension",
+          "rationale": "The classic 7 cardinal movements are engagement, descent, flexion, internal rotation, extension, external rotation (restitution), and expulsion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Mechanism of Normal Labor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I032",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Engaging Diameter in Vertex Presentation",
+      "stem": "In a well-flexed fetal head presenting as vertex in normal labor, which anteroposterior fetal skull diameter engages the maternal pelvic inlet?",
+      "options": [
+        {
+          "text": "Suboccipitobregmatic diameter 9.5 cm",
+          "rationale": "Full flexion presents the smallest AP diameter—suboccipitobregmatic (9.5 cm)—from the nape of the neck to the anterior fontanelle."
+        },
+        {
+          "text": "Submentobregmatic diameter 9.5 cm",
+          "rationale": "Submentobregmatic (9.5 cm) is the engaging diameter of a fully extended mento-anterior face presentation."
+        },
+        {
+          "text": "Occipitofrontal diameter 11.5 cm",
+          "rationale": "Occipitofrontal (11.5 cm) is the engaging diameter of a deflexed occipitoposterior/military attitude head."
+        },
+        {
+          "text": "Mentovertical diameter 14.0 cm",
+          "rationale": "Mentovertical (14 cm) is the largest skull diameter, seen in brow presentation, which cannot deliver vaginally at term."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Fetal Skull Diameters",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I033",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Obstetric Conjugate Measurement",
+      "stem": "On clinical pelvimetry, a 25-year-old primigravida has a diagonal conjugate of 12.0 cm. What is her estimated obstetric conjugate, the shortest anteroposterior diameter of the pelvic inlet?",
+      "options": [
+        {
+          "text": "12.0 to 12.5 centimeters",
+          "rationale": "12.0 cm is the diagonal conjugate itself, not the shorter obstetric conjugate."
+        },
+        {
+          "text": "10.0 to 10.5 centimeters",
+          "rationale": "The obstetric conjugate equals the diagonal conjugate minus 1.5 to 2.0 cm (12.0 - 1.5 to 2.0 = 10.0 to 10.5 cm)."
+        },
+        {
+          "text": "8.0 to 8.5 centimeters",
+          "rationale": "Subtracting 3.5–4.0 cm markedly underestimates the obstetric conjugate."
+        },
+        {
+          "text": "13.5 to 14.0 centimeters",
+          "rationale": "The obstetric conjugate is always shorter than the diagonal conjugate, never longer."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Clinical Pelvimetry",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I034",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mento-Posterior Face Presentation",
+      "stem": "A 29-year-old G2P1 at 39 weeks is in active labor at 7 cm dilation. Vaginal exam identifies orbital ridges, nose, mouth, and chin directed toward the maternal sacrum (persistent mento-posterior). What is the definitive mode of delivery?",
+      "options": [
+        {
+          "text": "Vacuum extractor assisted delivery",
+          "rationale": "Vacuum extraction is strictly contraindicated in face presentation due to severe ocular and facial trauma."
+        },
+        {
+          "text": "Internal podalic version delivery",
+          "rationale": "Internal podalic version is reserved for a second twin, never a singleton in active labor."
+        },
+        {
+          "text": "Cesarean section delivery",
+          "rationale": "Persistent mento-posterior face presentation cannot deliver vaginally because the fetal neck is too short to span the 12 cm sacrum and the head cannot extend further."
+        },
+        {
+          "text": "Outlet forceps assisted delivery",
+          "rationale": "Forceps cannot safely deliver a persistent mento-posterior presentation at term."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Malpresentations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I035",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "External Cephalic Version Timing",
+      "stem": "A 28-year-old primigravida with an uncomplicated singleton frank breech presentation has normal amniotic fluid and posterior placenta. At what gestational age should external cephalic version be offered?",
+      "options": [
+        {
+          "text": "At 41 weeks of gestation",
+          "rationale": "Waiting until 41 weeks decreases ECV success due to reduced amniotic fluid and fetal engagement."
+        },
+        {
+          "text": "At 30 weeks of gestation",
+          "rationale": "Many breech fetuses spontaneously turn to cephalic before 36 weeks, so ECV at 30 weeks is premature."
+        },
+        {
+          "text": "At 33 weeks of gestation",
+          "rationale": "ECV at 33 weeks risks iatrogenic preterm delivery if complications occur and high reversion rates."
+        },
+        {
+          "text": "At 37 weeks of gestation",
+          "rationale": "ACOG recommends offering ECV at 37 weeks (term) so that if emergent cesarean is needed, the infant is mature, while maximizing success before engagement."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Breech Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I036",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lovset Maneuver in Breech Delivery",
+      "stem": "During an assisted vaginal breech delivery of a 3.1 kg infant, the fetal body is delivered to the inferior angle of the scapulae, but the arms are extended above the head. Which maneuver delivers the extended or nuchal arms?",
+      "options": [
+        {
+          "text": "Lovset rotational maneuver",
+          "rationale": "Lovset maneuver rotates the fetal trunk 180 degrees with gentle downward traction so the posterior shoulder sweeps below the pubic symphysis for arm delivery."
+        },
+        {
+          "text": "Mauriceau-Smellie-Veit maneuver",
+          "rationale": "Mauriceau-Smellie-Veit maneuver is used to flex and deliver the aftercoming fetal head, not the extended arms."
+        },
+        {
+          "text": "Pinard knee flexion maneuver",
+          "rationale": "Pinard maneuver brings down extended legs in frank breech by pressing the popliteal fossa."
+        },
+        {
+          "text": "McRoberts hip flexion maneuver",
+          "rationale": "McRoberts maneuver is the first-line maneuver for shoulder dystocia in cephalic deliveries."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Assisted Breech Delivery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I037",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Shoulder Dystocia First-Line Maneuver",
+      "stem": "Immediately after delivery of the fetal head in a 32-year-old woman with gestational diabetes, the head retracts tightly against the perineum (turtle sign) and the anterior shoulder fails to deliver. What is the immediate first-line maneuver?",
+      "options": [
+        {
+          "text": "Immediate Zavanelli cephalic replacement",
+          "rationale": "Zavanelli maneuver is a last-resort salvage procedure after all vaginal maneuvers fail."
+        },
+        {
+          "text": "McRoberts and suprapubic pressure",
+          "rationale": "Hyperflexion of maternal thighs onto the abdomen (McRoberts) combined with directed suprapubic pressure resolves most cases of shoulder dystocia."
+        },
+        {
+          "text": "Forceful downward traction on head",
+          "rationale": "Excessive downward traction causes brachial plexus injury (Erb-Duchenne palsy) without disimpacting the shoulder."
+        },
+        {
+          "text": "Firm fundal pressure by assistant",
+          "rationale": "Fundal pressure is strictly contraindicated because it further impacts the anterior shoulder and risks uterine rupture."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Shoulder Dystocia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I038",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Operative Vaginal Delivery Prerequisites",
+      "stem": "A 26-year-old primigravida at 39 weeks has maternal exhaustion in the second stage of labor. Which condition is an absolute prerequisite before attempting vacuum-assisted vaginal delivery?",
+      "options": [
+        {
+          "text": "Gestational age of 32 weeks",
+          "rationale": "Vacuum extraction is contraindicated before 34 weeks due to high risk of neonatal intraventricular hemorrhage."
+        },
+        {
+          "text": "Intact fetal membranes at +1 station",
+          "rationale": "Membranes must be ruptured before applying a vacuum cup or forceps."
+        },
+        {
+          "text": "Engaged head and full dilation",
+          "rationale": "Operative vaginal delivery requires full cervical dilation (10 cm), ruptured membranes, engaged vertex head, known position, empty bladder, and >=34 weeks for vacuum."
+        },
+        {
+          "text": "Eight centimeters dilation at 0 station",
+          "rationale": "Applying vacuum before full 10 cm dilation causes severe cervical laceration and fetal trauma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Operative Vaginal Delivery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I039",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Third-Degree Perineal Tear Classification",
+      "stem": "Following a forceps-assisted delivery, inspection of the perineum reveals a laceration extending through the perineal body and involving 70% of the external anal sphincter thickness, while the internal anal sphincter and rectal mucosa remain intact. How is this classified?",
+      "options": [
+        {
+          "text": "Grade 3a perineal laceration",
+          "rationale": "Grade 3a involves less than 50% of the external anal sphincter thickness."
+        },
+        {
+          "text": "Grade 3c perineal laceration",
+          "rationale": "Grade 3c involves tearing of both the external and internal anal sphincters."
+        },
+        {
+          "text": "Fourth-degree perineal laceration",
+          "rationale": "Fourth-degree tears extend completely through the anal sphincter complex into the anal/rectal epithelium."
+        },
+        {
+          "text": "Grade 3b perineal laceration",
+          "rationale": "RCOG/ACOG classification: 3a (<50% EAS torn), 3b (>50% EAS torn, IAS intact), 3c (both EAS and IAS torn), 4th degree (rectal mucosa torn)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Obstetric Anal Sphincter Injuries",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I040",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Active Management of Third Stage Labor",
+      "stem": "Immediately following vaginal delivery of a healthy term neonate, what is the single most effective component of Active Management of the Third Stage of Labor (AMTSL) for preventing postpartum hemorrhage?",
+      "options": [
+        {
+          "text": "Prophylactic uterotonic oxytocin 10 IU",
+          "rationale": "WHO identifies prophylactic uterotonic administration (oxytocin 10 IU IM/IV) as the single most critical component of AMTSL for PPH prevention."
+        },
+        {
+          "text": "Routine manual placental removal",
+          "rationale": "Routine manual removal increases hemorrhage and infection risk and is reserved for retained placenta."
+        },
+        {
+          "text": "Prophylactic uterine gauze packing",
+          "rationale": "Routine uterine packing is not part of AMTSL and is only a temporizing rescue measure in refractory PPH."
+        },
+        {
+          "text": "Immediate cord clamping within 10 s",
+          "rationale": "WHO recommends delayed cord clamping (1–3 minutes) in vigorous newborns; immediate clamping does not reduce PPH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Prevention of PPH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I041",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Umbilical Cord Prolapse Immediate Action",
+      "stem": "A 30-year-old G3P2 at 38 weeks with polyhydramnios has spontaneous rupture of membranes. A pulsating loop of umbilical cord is palpated in the vagina ahead of a floating vertex. What is the immediate priority while preparing for emergency cesarean?",
+      "options": [
+        {
+          "text": "Clamp and cut the prolapsed cord",
+          "rationale": "Clamping the cord before delivery immediately terminates fetal oxygenation and is fatal."
+        },
+        {
+          "text": "Elevate presenting part manually",
+          "rationale": "Continuous manual elevation of the fetal presenting part via vaginal hand (plus knee-chest/Trendelenburg positioning) relieves cord compression until delivery."
+        },
+        {
+          "text": "Push the cord back into uterus",
+          "rationale": "Attempting to replace the cord into the uterus causes vasospasm and worsens fetal hypoxia."
+        },
+        {
+          "text": "Administer intravenous oxytocin drip",
+          "rationale": "Oxytocin increases uterine contractions and worsens cord compression; tocolysis may instead be used if delivery is delayed."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Umbilical Cord Prolapse",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I042",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Trial of Labor After Cesarean Contraindication",
+      "stem": "A 31-year-old G2P1 at 38 weeks requests a vaginal birth after cesarean (VBAC). Which prior uterine incision is an absolute contraindication to a trial of labor after cesarean?",
+      "options": [
+        {
+          "text": "One prior low transverse scar",
+          "rationale": "A single prior low transverse cesarean scar is the ideal candidate for TOLAC, with <1% rupture risk."
+        },
+        {
+          "text": "Two prior low transverse scars",
+          "rationale": "ACOG permits TOLAC in selected women with two prior low transverse uterine incisions."
+        },
+        {
+          "text": "Prior classical vertical uterine scar",
+          "rationale": "A classical (upper-segment vertical) or T-shaped uterine incision carries a 4–9% rupture risk and is an absolute contraindication to TOLAC."
+        },
+        {
+          "text": "Prior vertical skin incision alone",
+          "rationale": "Skin incision orientation does not determine uterine scar type; operative notes must confirm the uterine incision."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "VBAC Guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I043",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Uterine Rupture Most Common Sign",
+      "stem": "A 30-year-old G2P1 undergoing TOLAC at 39 weeks develops sudden severe abdominal pain, loss of fetal station on vaginal exam, and cessation of uterine contractions. What is the most common and earliest clinical sign of uterine rupture?",
+      "options": [
+        {
+          "text": "Maternal fever above 39 degrees C",
+          "rationale": "Fever suggests chorioamnionitis, not acute mechanical uterine rupture."
+        },
+        {
+          "text": "Rapid cervical dilation to 10 cm",
+          "rationale": "Uterine rupture typically causes loss of uterine tone and upward retraction of the presenting part, not rapid dilation."
+        },
+        {
+          "text": "Massive bright red vaginal bleeding",
+          "rationale": "Bleeding in uterine rupture is often concealed intraperitoneally, so vaginal bleeding may be minimal or absent."
+        },
+        {
+          "text": "Sudden fetal heart rate bradycardia",
+          "rationale": "Abrupt fetal heart rate abnormality—most commonly severe bradycardia or prolonged deceleration—occurs in ~70% of uterine ruptures and is the most consistent sign."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Uterine Rupture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I044",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Group B Streptococcus Intrapartum Prophylaxis",
+      "stem": "A 27-year-old primigravida at 39 weeks in active labor had a positive rectovaginal GBS culture at 36 weeks and has no drug allergies. Which intrapartum antibiotic regimen is first-line?",
+      "options": [
+        {
+          "text": "IV penicillin G loading then q4h",
+          "rationale": "IV penicillin G (5 million units loading, then 2.5–3 million units q4h until delivery) is the preferred narrow-spectrum agent for GBS prophylaxis."
+        },
+        {
+          "text": "IV metronidazole 500 mg q8h",
+          "rationale": "Metronidazole targets anaerobes and has no activity against Group B Streptococcus."
+        },
+        {
+          "text": "Oral amoxicillin 500 mg q8h",
+          "rationale": "Oral antibiotics do not reliably achieve therapeutic amniotic fluid and fetal levels during labor."
+        },
+        {
+          "text": "IV vancomycin 1 g every 12 hours",
+          "rationale": "Vancomycin is reserved for severe penicillin-allergic patients whose GBS isolate is resistant to clindamycin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "GBS Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I045",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Normal Lochia Progression",
+      "stem": "A 28-year-old postpartum woman asks about her vaginal discharge on day 7 after an uncomplicated vaginal delivery. Which lochia phase is expected normally between days 4 and 10 postpartum?",
+      "options": [
+        {
+          "text": "Lochia rubra bright red with clots",
+          "rationale": "Bright red discharge with clots on day 7 suggests retained products of conception or subinvolution."
+        },
+        {
+          "text": "Lochia serosa pinkish-brown fluid",
+          "rationale": "Lochia progresses from rubra (red, days 1–3/4) to serosa (pinkish-brown, days 4–10) to alba (yellowish-white, days 10–21+)."
+        },
+        {
+          "text": "Lochia alba thick white discharge",
+          "rationale": "Lochia alba typically begins after day 10 and persists for 2–6 weeks."
+        },
+        {
+          "text": "Foul-smelling purulent green fluid",
+          "rationale": "Foul-smelling purulent discharge is abnormal and indicates postpartum endometritis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Normal Puerperium",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I046",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Postpartum Endometritis First-Line Therapy",
+      "stem": "A 26-year-old woman 36 hours post-cesarean delivery develops fever of 38.8°C, uterine fundal tenderness, tachycardia, and foul-smelling lochia. What is the gold-standard empiric antibiotic regimen?",
+      "options": [
+        {
+          "text": "Oral azithromycin single one gram",
+          "rationale": "Azithromycin monotherapy misses anaerobic Bacteroides and Gram-negative Enterobacteriaceae."
+        },
+        {
+          "text": "IV penicillin G monotherapy q6h",
+          "rationale": "Penicillin G lacks adequate coverage against beta-lactamase-producing anaerobes and Gram-negative rods."
+        },
+        {
+          "text": "IV clindamycin plus gentamicin",
+          "rationale": "Postpartum endometritis is polymicrobial; IV clindamycin plus gentamicin is the gold-standard empiric regimen until afebrile for 24–48 hours."
+        },
+        {
+          "text": "Oral nitrofurantoin for five days",
+          "rationale": "Nitrofurantoin treats uncomplicated lower UTI and achieves poor uterine tissue concentrations."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Postpartum Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I047",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lactational Mastitis Management",
+      "stem": "A 29-year-old breastfeeding mother at 3 weeks postpartum presents with a painful, erythematous, wedge-shaped induration on the outer quadrant of her right breast and fever of 38.5°C, with no fluctuance. What is the appropriate management?",
+      "options": [
+        {
+          "text": "Prescribe cabergoline to halt milk",
+          "rationale": "Suppressing lactation is unnecessary and counterproductive during acute mastitis."
+        },
+        {
+          "text": "Stop breastfeeding and bind breasts",
+          "rationale": "Abrupt cessation of breastfeeding causes milk stasis and increases the risk of breast abscess formation."
+        },
+        {
+          "text": "Immediate surgical incision drainage",
+          "rationale": "Incision or needle aspiration is reserved for a fluctuant breast abscess, not non-fluctuant mastitis."
+        },
+        {
+          "text": "Continue breastfeeding plus dicloxacillin",
+          "rationale": "Uncomplicated lactational mastitis (most commonly S. aureus) is treated with anti-staphylococcal antibiotics (dicloxacillin/cephalexin) and continued frequent milk emptying."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Postpartum Breast Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I048",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Postpartum Blues vs Postpartum Depression",
+      "stem": "A 25-year-old primipara at day 5 postpartum reports tearfulness, mild anxiety, and mood lability, but sleeps when the baby sleeps, bonds well, and has no suicidal thoughts. What is the most likely diagnosis and management?",
+      "options": [
+        {
+          "text": "Postpartum blues; reassurance only",
+          "rationale": "Postpartum blues peaks at days 4–5 and resolves spontaneously within 2 weeks; supportive counseling and reassurance are appropriate."
+        },
+        {
+          "text": "Postpartum depression; start SSRI",
+          "rationale": "Postpartum depression lasts >=2 weeks with significant functional impairment or anhedonia."
+        },
+        {
+          "text": "Postpartum psychosis; admit urgently",
+          "rationale": "Postpartum psychosis presents with delusions, hallucinations, or disorganized behavior requiring emergency hospitalization."
+        },
+        {
+          "text": "Bipolar mania; start lithium therapy",
+          "rationale": "Transient tearfulness on day 5 without grandiosity, decreased need for sleep, or psychosis is not mania."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Postpartum Mental Health",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I049",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Delayed Cord Clamping Benefit",
+      "stem": "A vigorous term infant is delivered vaginally after an uncomplicated pregnancy. According to WHO and ACOG guidelines, delaying umbilical cord clamping for 30–60 seconds (or 1–3 minutes) primarily confers which neonatal benefit?",
+      "options": [
+        {
+          "text": "Complete prevention of birth asphyxia",
+          "rationale": "Apneic or non-vigorous neonates requiring immediate resuscitation should not have resuscitation delayed for cord clamping."
+        },
+        {
+          "text": "Higher iron stores and hemoglobin",
+          "rationale": "Delayed cord clamping increases placental transfusion, improving neonatal hemoglobin and iron stores through 4–6 months of infancy."
+        },
+        {
+          "text": "Reduced risk of maternal mastitis",
+          "rationale": "Cord clamping timing has no direct physiological effect on postpartum lactational mastitis."
+        },
+        {
+          "text": "Lower risk of neonatal jaundice",
+          "rationale": "Delayed cord clamping slightly increases the need for phototherapy for jaundice rather than reducing it."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Immediate Newborn Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I050",
+      "unitId": "W5I-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Post-Term Pregnancy Induction Timing",
+      "stem": "A 27-year-old primigravida with reliable first-trimester CRL dating reaches 41+0 weeks of gestation with an uncomplicated singleton cephalic fetus. What is the recommended obstetric management?",
+      "options": [
+        {
+          "text": "Start oral tocolytics until 42 weeks",
+          "rationale": "Tocolytics are never indicated in term or post-term pregnancies."
+        },
+        {
+          "text": "Wait for spontaneous labor until 43 weeks",
+          "rationale": "Allowing pregnancy to continue past 42 weeks significantly increases stillbirth and placental insufficiency risk."
+        },
+        {
+          "text": "Offer induction of labor at 41 weeks",
+          "rationale": "Induction at 41+0 to 41+6 weeks reduces perinatal mortality, meconium aspiration, and macrosomia compared with expectant management beyond 42 weeks."
+        },
+        {
+          "text": "Schedule elective cesarean at 41 weeks",
+          "rationale": "Post-term gestation alone without obstetric contraindications is not an indication for primary cesarean delivery."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Post-Term Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

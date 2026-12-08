@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-microbiology-part02",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5E051",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Anaphylaxis Mediator & Receptor",
+      "stem": "Within 10 minutes of receiving intravenous amoxicillin, a 28-year-old man develops urticaria, wheezing, and hypotension (BP 76/48 mmHg). Cross-linking of which antibody-receptor complex triggers mast cell degranulation?",
+      "options": [
+        {
+          "text": "IgG bound to macrophage Fc-gamma-RIII",
+          "rationale": "IgG binding Fc-gamma receptors mediates Type II antibody-dependent cellular cytotoxicity and opsonization."
+        },
+        {
+          "text": "IgM bound to complement C1q complex",
+          "rationale": "IgM-mediated classical complement activation drives Type II lysis and Type III immune complex disease."
+        },
+        {
+          "text": "IgE bound to high-affinity Fc-epsilon-RI",
+          "rationale": "Type I hypersensitivity occurs when multivalent antigen cross-links specific IgE bound to high-affinity Fc-epsilon-RI receptors on mast cells and basophils, releasing histamine, tryptase, and leukotrienes."
+        },
+        {
+          "text": "Secretory IgA bound to polymeric receptor",
+          "rationale": "Secretory IgA protects mucosal surfaces without triggering mast cell degranulation or complement."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Type I Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560561/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E052",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "First-Line Anaphylaxis Treatment",
+      "stem": "A 19-year-old woman develops stridor, generalized flushing, and dizziness 5 minutes after a bee sting. What is the immediate life-saving first-line pharmacological intervention?",
+      "options": [
+        {
+          "text": "Intravenous diphenhydramine antihistamine bolus",
+          "rationale": "H1 antihistamines relieve cutaneous urticaria and pruritus but do not reverse airway edema or shock."
+        },
+        {
+          "text": "Intravenous hydrocortisone steroid infusion",
+          "rationale": "Corticosteroids have a delayed onset of hours and serve only as adjuncts to reduce biphasic reactions."
+        },
+        {
+          "text": "Subcutaneous omalizumab anti-IgE injection",
+          "rationale": "Omalizumab is a chronic maintenance biologic for asthma/urticaria, never for acute anaphylaxis."
+        },
+        {
+          "text": "Intramuscular epinephrine into anterolateral thigh",
+          "rationale": "Intramuscular epinephrine (0.3–0.5 mg of 1:1000 in adults) into the vastus lateralis rapidly reverses bronchospasm (beta-2), vasodilation (alpha-1), and further mast cell mediator release."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Type I Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560561/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E053",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Type II Hypersensitivity: Goodpasture Syndrome",
+      "stem": "A 26-year-old man presents with hemoptysis and rapidly progressive glomerulonephritis. Renal biopsy shows linear IgG deposits along the glomerular basement membrane. Which target antigen is bound by these autoantibodies?",
+      "options": [
+        {
+          "text": "Alpha-3 chain of type IV collagen",
+          "rationale": "Goodpasture syndrome is a Type II hypersensitivity disease caused by IgG autoantibodies directed against the non-collagenous domain of the alpha-3 chain of type IV collagen in alveolar and glomerular basement membranes."
+        },
+        {
+          "text": "Desmoglein-3 keratinocyte adhesion protein",
+          "rationale": "Autoantibodies against desmoglein-3 cause pemphigus vulgaris, presenting with flaccid intraepidermal bullae."
+        },
+        {
+          "text": "Nicotinic acetylcholine receptor subunit",
+          "rationale": "Autoantibodies against postsynaptic nicotinic ACh receptors cause myasthenia gravis."
+        },
+        {
+          "text": "Thyroid-stimulating hormone cell receptor",
+          "rationale": "Stimulating IgG autoantibodies against the TSH receptor cause Graves disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Type II Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563264/",
+          "locator": "Mechanisms of Tissue Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E054",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Type II Hypersensitivity: Graves Disease",
+      "stem": "A 32-year-old woman has weight loss, exophthalmos, diffusely enlarged thyroid, suppressed TSH, and elevated free T4. Which immunologic mechanism explains her hyperthyroidism?",
+      "options": [
+        {
+          "text": "CD8 T-cell destruction of thyroid follicles",
+          "rationale": "Cytotoxic T-cell-mediated thyroid follicular destruction characterizes Hashimoto thyroiditis, leading to hypothyroidism."
+        },
+        {
+          "text": "Stimulatory IgG targeting the TSH receptor",
+          "rationale": "Graves disease is a non-cytotoxic Type II (sometimes called Type V) hypersensitivity where thyroid-stimulating IgG binds and constitutively activates the TSH receptor without causing cell lysis."
+        },
+        {
+          "text": "Immune complex vasculitis of thyroid vessels",
+          "rationale": "Immune complex deposition causes Type III vasculitis rather than receptor-mediated hormonal stimulation."
+        },
+        {
+          "text": "IgE-mediated mast cell activation in goiter",
+          "rationale": "IgE-mediated degranulation causes allergic reactions, not autonomous thyroid hormone synthesis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Type II Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563264/",
+          "locator": "Mechanisms of Tissue Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E055",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Type III Hypersensitivity: Arthus Reaction",
+      "stem": "Six hours after receiving a tetanus toxoid booster, a hyperimmunized nurse develops a localized, painful, erythematous, indurated swelling with focal necrosis at the injection site. What is the pathogenesis?",
+      "options": [
+        {
+          "text": "Delayed CD4 Th1 macrophage granuloma formation",
+          "rationale": "CD4 Th1-mediated delayed hypersensitivity (Type IV) peaks at 48–72 hours, as in the Mantoux test."
+        },
+        {
+          "text": "Immediate IgE-mediated mast cell degranulation",
+          "rationale": "Type I reactions occur within minutes and present with wheal-and-flare urticaria rather than hemorrhagic vasculitis."
+        },
+        {
+          "text": "Localized immune complex deposition in venules",
+          "rationale": "The Arthus reaction is a localized Type III hypersensitivity occurring when injected antigen complexes with high titers of preexisting IgG in vessel walls, activating complement (C3a/C5a) and recruiting neutrophils."
+        },
+        {
+          "text": "Direct antibody lysis of deltoid myocytes",
+          "rationale": "Type II antibody-mediated cytotoxicity targets cell-surface antigens rather than soluble toxoid immune complexes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Immune Complex Deposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E056",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Type III Hypersensitivity: Serum Sickness",
+      "stem": "Ten days after receiving equine anti-tetanus serum, a patient develops fever, urticarial rash, migratory polyarthralgia, lymphadenopathy, and low serum C3/C4 levels. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Type I biphasic systemic anaphylaxis",
+          "rationale": "Anaphylaxis occurs within minutes to hours of exposure and does not cause low C3/C4 or 10-day polyarthralgia."
+        },
+        {
+          "text": "Type IV allergic contact dermatitis",
+          "rationale": "Contact dermatitis is a localized T-cell-mediated vesicular skin eruption at the site of hapten contact."
+        },
+        {
+          "text": "Type II warm autoimmune hemolytic anemia",
+          "rationale": "Warm AIHA causes extravascular RBC destruction with positive direct Coombs test, not systemic immune complex disease."
+        },
+        {
+          "text": "Systemic Type III serum sickness reaction",
+          "rationale": "Serum sickness is a systemic Type III hypersensitivity caused by circulating soluble antigen-antibody complexes (formed in antigen excess 7–14 days post-exposure) depositing in vessels, joints, and glomeruli and consuming complement."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Immune Complex Deposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E057",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Type IV Hypersensitivity: Mantoux Test",
+      "stem": "Forty-eight hours after intradermal injection of purified protein derivative (PPD), a healthcare worker develops a 16-mm firm indurated papule. Which immune cells predominantly infiltrate this lesion?",
+      "options": [
+        {
+          "text": "Sensitized CD4 Th1 cells and macrophages",
+          "rationale": "The tuberculin skin test is a classic Type IV (delayed-type) hypersensitivity mediated by antigen-specific memory CD4+ Th1 cells secreting IFN-gamma, which recruits and activates macrophages causing induration."
+        },
+        {
+          "text": "Mast cells and circulating eosinophils",
+          "rationale": "Mast cells and eosinophils are the hallmark effectors of Type I allergic reactions."
+        },
+        {
+          "text": "Plasma cells and complement-fixing neutrophils",
+          "rationale": "Antibody-producing plasma cells and neutrophils predominate in Type III immune complex reactions."
+        },
+        {
+          "text": "Natural killer cells and basophils",
+          "rationale": "NK cells and basophils do not drive classic tuberculin induration."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Immune Complex Deposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E058",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Terminal Complement (C5-C9) Deficiency",
+      "stem": "A 17-year-old boy experiences his third episode of Neisseria meningitidis meningitis within 2 years. Serum immunoglobulin levels are normal, but CH50 is markedly reduced. Which defect is most likely?",
+      "options": [
+        {
+          "text": "C1 esterase inhibitor deficiency",
+          "rationale": "C1-INH deficiency causes hereditary angioedema (excess bradykinin) without recurrent meningococcal meningitis."
+        },
+        {
+          "text": "Membrane attack complex (C5-C9) deficiency",
+          "rationale": "Deficiency of terminal complement components (C5, C6, C7, C8, or C9) impairs formation of the membrane attack complex (MAC), uniquely predisposing patients to recurrent invasive Neisseria infections."
+        },
+        {
+          "text": "Bruton tyrosine kinase gene mutation",
+          "rationale": "BTK mutation causes X-linked agammaglobulinemia with absent B cells and low serum immunoglobulins."
+        },
+        {
+          "text": "NADPH oxidase gp91phox subunit defect",
+          "rationale": "NADPH oxidase deficiency causes chronic granulomatous disease with catalase-positive bacterial and fungal infections."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Complement Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557581/",
+          "locator": "Complement Pathways and Defects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E059",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Early Classical Complement Deficiency",
+      "stem": "A 22-year-old woman presents with malar rash, arthritis, and glomerulonephritis. Complement testing shows undetectable CH50 with normal AH50. Deficiency of which complement protein strongly predisposes to SLE?",
+      "options": [
+        {
+          "text": "Alternative pathway Factor D enzyme",
+          "rationale": "Factor D deficiency lowers AH50 while keeping the classical CH50 assay normal."
+        },
+        {
+          "text": "Terminal MAC component C9 protein",
+          "rationale": "C9 deficiency predisposes to Neisseria infections rather than classic SLE immune complex failure."
+        },
+        {
+          "text": "Early classical pathway C1q, C2, or C4",
+          "rationale": "Early classical pathway components (C1q, C1r, C1s, C4, C2) are essential for clearing apoptotic bodies and immune complexes; their deficiency gives low CH50 with normal AH50 and strongly predisposes to SLE."
+        },
+        {
+          "text": "Decay-accelerating factor (CD55) anchor",
+          "rationale": "Acquired deficiency of CD55 and CD59 on RBCs causes paroxysmal nocturnal hemoglobinuria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Complement Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557581/",
+          "locator": "Complement Pathways and Defects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E060",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hereditary Angioedema Mechanism",
+      "stem": "A 15-year-old girl has recurrent episodes of non-pruritic, non-pitting facial and laryngeal edema triggered by dental trauma, without urticaria. Lab testing shows low C4 and low C1-esterase inhibitor. Which mediator directly causes the edema?",
+      "options": [
+        {
+          "text": "Mast cell release of preformed histamine",
+          "rationale": "Histamine-mediated angioedema responds to antihistamines and is typically accompanied by pruritic urticaria."
+        },
+        {
+          "text": "Excessive generation of C5b-9 lytic pores",
+          "rationale": "C5b-9 causes cellular lysis rather than bradykinin-driven mucosal angioedema."
+        },
+        {
+          "text": "Hypersecretion of leukotriene B4",
+          "rationale": "LTB4 is a neutrophil chemoattractant, not the primary vasoactive mediator in C1-INH deficiency."
+        },
+        {
+          "text": "Unchecked accumulation of vasoactive bradykinin",
+          "rationale": "C1-esterase inhibitor normally inhibits kallikrein and factor XIIa; its deficiency causes unopposed kinin system activation and excess bradykinin, leading to severe vascular permeability and non-pruritic angioedema."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Complement Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557581/",
+          "locator": "Complement Pathways and Defects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E061",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "X-Linked Agammaglobulinemia (Bruton)",
+      "stem": "A 9-month-old boy presents with recurrent Haemophilus influenzae otitis media and Streptococcus pneumoniae pneumonia after maternal antibodies waned. Physical exam shows absent tonsils; flow cytometry shows absent CD19+ B cells. What is the defect?",
+      "options": [
+        {
+          "text": "Bruton tyrosine kinase (BTK) gene mutation",
+          "rationale": "X-linked agammaglobulinemia is caused by a BTK mutation that arrests B-cell maturation at the pre-B-cell stage in bone marrow, causing absent circulating B cells, lymphoid hypoplasia, and pan-hypogammaglobulinemia."
+        },
+        {
+          "text": "CD40 ligand mutation on T helper cells",
+          "rationale": "CD40L mutation causes X-linked Hyper-IgM syndrome with normal B-cell counts and elevated IgM."
+        },
+        {
+          "text": "Adenosine deaminase enzyme deficiency",
+          "rationale": "ADA deficiency causes autosomal recessive SCID affecting B, T, and NK cells."
+        },
+        {
+          "text": "22q11.2 chromosomal microdeletion syndrome",
+          "rationale": "22q11.2 deletion (DiGeorge syndrome) causes thymic aplasia and T-cell deficiency, not isolated absent B cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E062",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Selective IgA Deficiency Transfusion Risk",
+      "stem": "A 30-year-old man with recurrent Giardia lamblia diarrhea and chronic sinusitis develops severe anaphylaxis minutes after receiving a unit of packed red blood cells. What is his underlying primary immunodeficiency?",
+      "options": [
+        {
+          "text": "Common variable immunodeficiency syndrome",
+          "rationale": "CVID involves low IgG plus low IgA/IgM and typically does not present solely as anti-IgA transfusion anaphylaxis."
+        },
+        {
+          "text": "Selective IgA deficiency with anti-IgA antibodies",
+          "rationale": "Selective IgA deficiency is the most common primary immunodeficiency; patients lack IgA (predisposing to sinopulmonary and Giardia infections) and may form anti-IgA antibodies that trigger anaphylaxis upon blood transfusion."
+        },
+        {
+          "text": "Wiskott-Aldrich syndrome WASP mutation",
+          "rationale": "Wiskott-Aldrich presents in boys with eczema, microthrombocytopenia, and recurrent infections."
+        },
+        {
+          "text": "Chronic granulomatous disease phagocyte defect",
+          "rationale": "CGD causes catalase-positive abscesses and granulomas, not Giardia diarrhea and IgA transfusion anaphylaxis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E063",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "DiGeorge Syndrome (22q11.2 Deletion)",
+      "stem": "A neonate with truncus arteriosus and cleft palate develops hypocalcemic tetany at 48 hours of life. Chest radiograph shows an absent thymic shadow. Which embryologic defect underlies this T-cell immunodeficiency?",
+      "options": [
+        {
+          "text": "Failure of 1st and 2nd pharyngeal arches",
+          "rationale": "1st and 2nd arch defects cause craniofacial/ossicular anomalies (e.g., Treacher Collins), not thymic aplasia."
+        },
+        {
+          "text": "Defective V(D)J recombinase RAG1 gene",
+          "rationale": "RAG1/RAG2 mutations cause Omenn syndrome or T-B-NK+ SCID without parathyroid hypoplasia."
+        },
+        {
+          "text": "Failure of 3rd and 4th pharyngeal pouches",
+          "rationale": "22q11.2 deletion (DiGeorge syndrome) impairs development of the 3rd and 4th pharyngeal pouches, causing thymic aplasia (T-cell deficiency) and parathyroid hypoplasia (hypocalcemic tetany)."
+        },
+        {
+          "text": "Mutation in WASP cytoskeletal regulator",
+          "rationale": "WASP mutations cause Wiskott-Aldrich syndrome with thrombocytopenia and eczema."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E064",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "SCID Newborn Screening (TREC)",
+      "stem": "A 3-month-old infant presents with chronic diarrhea, oral thrush, Pneumocystis pneumonia, and failure to thrive. Which newborn screening assay detects virtually all forms of Severe Combined Immunodeficiency (SCID)?",
+      "options": [
+        {
+          "text": "Dihydrorhodamine-123 oxidation flow assay",
+          "rationale": "The DHR-123 test evaluates neutrophil respiratory burst to diagnose chronic granulomatous disease."
+        },
+        {
+          "text": "Total serum IgE radioimmunoassay test",
+          "rationale": "Markedly elevated IgE is seen in Hyper-IgE (Job) syndrome, not SCID screening."
+        },
+        {
+          "text": "Serum CH50 hemolytic complement assay",
+          "rationale": "CH50 screens for classical and terminal complement deficiencies, not SCID."
+        },
+        {
+          "text": "T-cell receptor excision circles (TRECs)",
+          "rationale": "TRECs are circular DNA byproducts excised during normal TCR gene rearrangement in the thymus; absent or markedly reduced TRECs on newborn dried blood spots sensitively screen for T-cell lymphopenia in SCID."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E065",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hyper-IgM Syndrome Defect",
+      "stem": "A 2-year-old boy has recurrent Pneumocystis jirovecii pneumonia and Cryptosporidium cholangitis. Labs reveal markedly elevated serum IgM with undetectable IgG, IgA, and IgE, and normal B-cell numbers. What is the molecular defect?",
+      "options": [
+        {
+          "text": "Defective CD40L on activated CD4 T cells",
+          "rationale": "X-linked Hyper-IgM syndrome results from mutations in CD40L (CD154) on helper T cells, preventing CD40-CD40L interaction needed for B-cell immunoglobulin class switching and macrophage activation."
+        },
+        {
+          "text": "Absence of MHC class II transactivator",
+          "rationale": "Bare lymphocyte syndrome type II causes CD4+ T-cell deficiency rather than isolated class-switch failure with high IgM."
+        },
+        {
+          "text": "Deficiency of leukocyte integrin CD18",
+          "rationale": "CD18 deficiency causes leukocyte adhesion deficiency type 1 with neutrophilia and absent pus."
+        },
+        {
+          "text": "Mutation in STAT3 transcription factor",
+          "rationale": "STAT3 loss-of-function causes autosomal dominant Hyper-IgE (Job) syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E066",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic Granulomatous Disease Diagnosis",
+      "stem": "A 4-year-old boy develops recurrent liver abscesses caused by Staphylococcus aureus and pulmonary invasive aspergillosis. Which diagnostic test confirms impaired neutrophil respiratory burst?",
+      "options": [
+        {
+          "text": "Absent CD18 integrin on flow cytometry",
+          "rationale": "Absent CD18 diagnoses leukocyte adhesion deficiency type 1, not CGD."
+        },
+        {
+          "text": "Abnormal dihydrorhodamine-123 (DHR) flow cytometry",
+          "rationale": "Chronic granulomatous disease (NADPH oxidase deficiency) prevents superoxide radical production; DHR-123 flow cytometry (which replaced NBT dye test) shows failure of neutrophils to fluoresce after stimulation."
+        },
+        {
+          "text": "Giant azurophilic granules on blood smear",
+          "rationale": "Giant lysosomal granules in neutrophils are diagnostic of Chediak-Higashi syndrome (LYST mutation)."
+        },
+        {
+          "text": "Elevated serum IgE above 2000 IU/mL",
+          "rationale": "Markedly elevated IgE with cold abscesses and retained primary teeth characterizes Job syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E067",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Leukocyte Adhesion Deficiency Type 1",
+      "stem": "A 3-week-old neonate presents with delayed umbilical cord separation, omphalitis without pus formation, and a peripheral white blood cell count of 68,000/mm³ (90% neutrophils). Which molecule is defective?",
+      "options": [
+        {
+          "text": "Sialyl-Lewis X carbohydrate ligand",
+          "rationale": "Defective fucosylation of Sialyl-Lewis X causes the much rarer LAD-2, associated with Bombay blood group and developmental delay."
+        },
+        {
+          "text": "LYST lysosomal trafficking regulator protein",
+          "rationale": "LYST mutation causes Chediak-Higashi syndrome with oculocutaneous albinism and giant granules."
+        },
+        {
+          "text": "CD18 beta-2 integrin subunit (LFA-1)",
+          "rationale": "LAD-1 is an autosomal recessive defect in the CD18 subunit of beta-2 integrins (LFA-1, Mac-1), preventing firm neutrophil adhesion and transendothelial migration—causing marked leukocytosis and absent pus."
+        },
+        {
+          "text": "Myeloperoxidase azurophilic granule enzyme",
+          "rationale": "MPO deficiency impairs hypochlorous acid synthesis and is usually asymptomatic or linked to Candida."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E068",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chediak-Higashi Syndrome",
+      "stem": "A 2-year-old child with partial oculocutaneous albinism, silver hair, and peripheral neuropathy develops recurrent staphylococcal skin abscesses. Peripheral smear reveals giant granules in neutrophils. What is the cellular defect?",
+      "options": [
+        {
+          "text": "Defective NADPH oxidase superoxide generation",
+          "rationale": "NADPH oxidase defects cause chronic granulomatous disease without albinism or giant granules."
+        },
+        {
+          "text": "Impaired IFN-gamma receptor macrophage signaling",
+          "rationale": "IFN-gamma receptor deficiency causes Mendelian susceptibility to mycobacterial disease."
+        },
+        {
+          "text": "Defective thymic positive T-cell selection",
+          "rationale": "Thymic selection defects cause SCID or autoimmune polyendocrinopathy, not giant neutrophil granules."
+        },
+        {
+          "text": "Impaired phagosome-lysosome fusion",
+          "rationale": "Chediak-Higashi syndrome is an autosomal recessive LYST gene mutation impairing microtubule-dependent lysosomal trafficking and phagolysosome fusion, causing giant granules, albinism, and recurrent pyogenic infections."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E069",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hyper-IgE (Job) Syndrome",
+      "stem": "A 10-year-old boy has coarse facial features, retained primary teeth, eczema, pathologic bone fractures, and recurrent non-inflamed ('cold') staphylococcal abscesses. Which cytokine pathway is impaired?",
+      "options": [
+        {
+          "text": "STAT3 mutation impairing Th17 differentiation",
+          "rationale": "Autosomal dominant Hyper-IgE (Job) syndrome is caused by STAT3 mutations, impairing Th17 cell development and neutrophil chemotaxis, resulting in cold S. aureus abscesses, high IgE, and skeletal/dental anomalies."
+        },
+        {
+          "text": "FOXP3 mutation impairing Treg cells",
+          "rationale": "FOXP3 deficiency causes IPEX syndrome (immune dysregulation, polyendocrinopathy, enteropathy, X-linked)."
+        },
+        {
+          "text": "AIRE mutation impairing central tolerance",
+          "rationale": "AIRE mutation causes APECED (chronic mucocutaneous candidiasis, hypoparathyroidism, adrenal insufficiency)."
+        },
+        {
+          "text": "FAS mutation impairing lymphocyte apoptosis",
+          "rationale": "FAS/FASL mutations cause autoimmune lymphoproliferative syndrome (ALPS) with double-negative T cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E070",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Wiskott-Aldrich Syndrome Triad",
+      "stem": "An 8-month-old boy presents with bloody diarrhea, severe atopic eczema, recurrent otitis media, and petechiae. Complete blood count shows platelet count of 22,000/mm³ with abnormally small mean platelet volume. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Ataxia-telangiectasia (ATM kinase mutation)",
+          "rationale": "Ataxia-telangiectasia presents with cerebellar ataxia, oculocutaneous telangiectasias, IgA deficiency, and elevated AFP."
+        },
+        {
+          "text": "Wiskott-Aldrich syndrome (X-linked WAS mutation)",
+          "rationale": "Wiskott-Aldrich syndrome (WATER: Wiskott-Aldrich, Thrombocytopenia with small platelets, Eczema, Recurrent infections) is an X-linked defect in WASP impairing actin cytoskeleton remodeling in leukocytes and platelets."
+        },
+        {
+          "text": "X-linked agammaglobulinemia (BTK mutation)",
+          "rationale": "BTK deficiency presents with absent B cells and recurrent encapsulated bacterial infections without eczema or microthrombocytopenia."
+        },
+        {
+          "text": "Severe combined immunodeficiency (IL2RG mutation)",
+          "rationale": "X-linked SCID presents with severe opportunistic infections and lymphopenia without microthrombocytopenia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E071",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Immunoglobulin Placental Transfer",
+      "stem": "A full-term newborn is protected against measles and tetanus for the first 6 months of life by maternal antibodies transferred actively across the placenta via the neonatal Fc receptor (FcRn). Which immunoglobulin isotype crosses the placenta?",
+      "options": [
+        {
+          "text": "Pentameric IgM with J-chain linkage",
+          "rationale": "IgM is too large (~900 kDa) to cross the placenta; elevated neonatal IgM indicates congenital intrauterine infection."
+        },
+        {
+          "text": "Dimeric secretory IgA with secretory piece",
+          "rationale": "Secretory IgA is transferred to newborns via breast milk (colostrum), not transplacentally."
+        },
+        {
+          "text": "IgG (especially subclasses IgG1, IgG3, IgG4)",
+          "rationale": "IgG is the only immunoglobulin isotype transported across the syncytiotrophoblast via FcRn-mediated transcytosis, providing passive humoral immunity to the newborn."
+        },
+        {
+          "text": "Monomeric IgE bound to mast cells",
+          "rationale": "IgE does not cross the placenta and is present in minimal serum concentrations."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E072",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Secretory IgA Mucosal Protection",
+      "stem": "Secretory IgA resists proteolytic digestion by pepsin and trypsin in the gastrointestinal lumen while preventing bacterial adherence to enterocytes. Which epithelial-derived polypeptide confers this protease resistance?",
+      "options": [
+        {
+          "text": "J-chain synthesized by mucosal plasma cells",
+          "rationale": "The J-chain links two IgA monomers into a dimer (or five IgM into a pentamer) but is not the epithelial protease shield."
+        },
+        {
+          "text": "Beta-2 microglobulin light chain protein",
+          "rationale": "Beta-2 microglobulin stabilizes MHC class I heavy chains on nucleated cells."
+        },
+        {
+          "text": "Invariant chain (CD74) chaperone peptide",
+          "rationale": "The invariant chain blocks the peptide-binding groove of MHC class II inside the endoplasmic reticulum."
+        },
+        {
+          "text": "Secretory component from polymeric Ig receptor",
+          "rationale": "Dimeric IgA binds the basolateral polymeric Ig receptor (pIgR) on epithelial cells, is transcytosed, and cleaved—retaining the secretory component wrapped around the dimer to shield it from luminal proteases."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E073",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "IgM Classical Complement Efficiency",
+      "stem": "Which immunoglobulin isotype is the most potent activator of the classical complement pathway on a per-molecule basis because a single bound molecule can simultaneously engage multiple globular heads of C1q?",
+      "options": [
+        {
+          "text": "Pentameric IgM in staple conformation",
+          "rationale": "A single pentameric IgM molecule bound to surface antigen changes from planar to staple conformation, exposing multiple Fc regions that avidly bind C1q; by contrast, IgG requires at least two closely spaced molecules."
+        },
+        {
+          "text": "Monomeric IgG4 heavy chain subclass",
+          "rationale": "IgG4 does not fix complement at all; among IgG subclasses, IgG3 and IgG1 fix complement best."
+        },
+        {
+          "text": "Dimeric secretory IgA on mucosa",
+          "rationale": "IgA does not activate the classical complement pathway (aggregated IgA can weakly trigger the alternative pathway)."
+        },
+        {
+          "text": "Monomeric IgD on naive B cells",
+          "rationale": "IgD functions primarily as a B-cell surface antigen receptor and does not fix complement."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Complement Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557581/",
+          "locator": "Complement Pathways and Defects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E074",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "MHC Class I vs Class II Presentation",
+      "stem": "An intracellular virus replicates in the cytoplasm of a hepatocyte. Viral proteins are degraded by the proteasome, transported into the endoplasmic reticulum via TAP1/TAP2, and presented on the cell surface. Which molecule presents this peptide to which T cell?",
+      "options": [
+        {
+          "text": "MHC class II to CD4 helper T cells",
+          "rationale": "MHC class II (HLA-DP, DQ, DR) presents exogenous phagocytosed antigens processed in endolysosomes to CD4+ T cells."
+        },
+        {
+          "text": "MHC class I to CD8 cytotoxic T cells",
+          "rationale": "Endogenous cytosolic antigens (e.g., viral or tumor proteins) are processed by the proteasome, transported via TAP into the ER, loaded onto MHC class I (HLA-A, B, C), and presented to CD8+ cytotoxic T cells."
+        },
+        {
+          "text": "CD1d molecule to follicular B cells",
+          "rationale": "CD1d presents glycolipid antigens to invariant natural killer T (NKT) cells, not viral peptides to B cells."
+        },
+        {
+          "text": "MHC class II to CD8 cytotoxic T cells",
+          "rationale": "CD8 coreceptors bind the alpha-3 domain of MHC class I, whereas CD4 binds the beta-2 domain of MHC class II."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E075",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HLA-B27 Disease Association",
+      "stem": "A 24-year-old man presents with chronic inflammatory lower back pain improving with exercise, anterior uveitis, and sacroiliitis on MRI. Which MHC class I allele shows the strongest genetic association with this condition?",
+      "options": [
+        {
+          "text": "HLA-DR4 class II allele",
+          "rationale": "HLA-DR4 is classically associated with rheumatoid arthritis and type 1 diabetes mellitus."
+        },
+        {
+          "text": "HLA-DQ2 and HLA-DQ8 alleles",
+          "rationale": "HLA-DQ2 and HLA-DQ8 are strongly associated with celiac disease."
+        },
+        {
+          "text": "HLA-B27 class I allele",
+          "rationale": "HLA-B27 is strongly associated with seronegative spondyloarthropathies—including ankylosing spondylitis (~90% positive), reactive arthritis, psoriatic arthritis, and IBD-associated arthritis."
+        },
+        {
+          "text": "HLA-DR2 (DRB1*15:01) allele",
+          "rationale": "HLA-DR2 is associated with multiple sclerosis, Goodpasture syndrome, and narcolepsy (DQB1*06:02)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E076",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Superantigen T-Cell Activation",
+      "stem": "A young woman develops high fever, hypotension, diffuse erythroderma, and multiorgan dysfunction due to Staphylococcus aureus TSST-1. How do superantigens bypass normal antigen processing to cause massive cytokine release?",
+      "options": [
+        {
+          "text": "Bind TLR4 on endothelial cells like LPS",
+          "rationale": "TLR4 activation is the mechanism of Gram-negative Lipid A endotoxin, not Gram-positive superantigens."
+        },
+        {
+          "text": "Cleave SNAP-25 at peripheral nerve terminals",
+          "rationale": "Cleavage of SNARE proteins (SNAP-25/synaptobrevin) is the mechanism of botulinum and tetanus neurotoxins."
+        },
+        {
+          "text": "Inhibit elongation factor-2 via ADP-ribosylation",
+          "rationale": "EF-2 ADP-ribosylation is the mechanism of diphtheria toxin and Pseudomonas exotoxin A."
+        },
+        {
+          "text": "Cross-link MHC-II and TCR beta chain externally",
+          "rationale": "Superantigens bind directly to the outside of MHC class II on APCs and the V-beta region of the T-cell receptor without intracellular processing, polyclonally activating up to 20% of all T cells."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E077",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hyperacute Transplant Rejection",
+      "stem": "Within 20 minutes of restoring vascular anastomosis during a renal transplant, the donor kidney becomes mottled, cyanotic, and flaccid, requiring immediate removal. What is the underlying immunologic mechanism?",
+      "options": [
+        {
+          "text": "Preformed anti-HLA or anti-ABO IgG antibodies",
+          "rationale": "Hyperacute rejection occurs within minutes to hours due to preexisting recipient antibodies (against ABO or donor HLA) binding graft endothelium, activating complement and causing widespread microvascular thrombosis."
+        },
+        {
+          "text": "De novo CD8 T-cell tubulitis infiltration",
+          "rationale": "Cell-mediated acute rejection occurs days to weeks post-transplant via newly primed recipient CD8+ T cells."
+        },
+        {
+          "text": "Chronic intimal fibrosis from indirect allorecognition",
+          "rationale": "Chronic rejection develops over months to years, causing obliterative arteriosclerosis and interstitial fibrosis."
+        },
+        {
+          "text": "Donor T cells attacking recipient host tissues",
+          "rationale": "Donor T cells attacking host tissues describes graft-versus-host disease (GVHD), typical of HSCT."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Type II Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563264/",
+          "locator": "Mechanisms of Tissue Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E078",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Graft-Versus-Host Disease (GVHD)",
+      "stem": "Three weeks after an allogeneic hematopoietic stem cell transplant for acute myeloid leukemia, a patient develops a maculopapular rash on the palms and soles, watery diarrhea, and elevated bilirubin. What cells mediate this reaction?",
+      "options": [
+        {
+          "text": "Residual recipient B-cell plasma blasts",
+          "rationale": "GVHD is mediated by donor T cells attacking the host, not recipient B cells."
+        },
+        {
+          "text": "Immunocompetent donor T lymphocytes",
+          "rationale": "Acute GVHD occurs when immunocompetent donor T cells infused with the graft recognize mismatched host MHC antigens in an immunocompromised recipient, targeting skin, GI tract, and liver."
+        },
+        {
+          "text": "Donor natural killer cells lacking KIRs",
+          "rationale": "Classic acute GVHD is driven by alloreactive donor alpha-beta T lymphocytes."
+        },
+        {
+          "text": "Recipient mast cells releasing histamine",
+          "rationale": "Mast cell degranulation causes Type I hypersensitivity, not GVHD cholestasis and enteritis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E079",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Prozone Phenomenon in Serology",
+      "stem": "A patient with secondary syphilis and a diffuse palmar rash initially tests non-reactive on an undiluted RPR test, but becomes strongly reactive at a 1:64 serum dilution. What explains this initial false-negative result?",
+      "options": [
+        {
+          "text": "Postzone phenomenon from extreme antigen excess",
+          "rationale": "Postzone occurs in antigen excess, whereas secondary syphilis causes massive antibody excess (prozone)."
+        },
+        {
+          "text": "Cross-reaction with heterophile sheep antibodies",
+          "rationale": "Heterophile antibodies cause false positives in monospot testing, not prozone false negatives in RPR."
+        },
+        {
+          "text": "Prozone phenomenon from extreme antibody excess",
+          "rationale": "In the prozone phenomenon, excessive antibody concentrations prevent formation of the cross-linked antigen-antibody lattice required for visible flocculation; diluting the serum restores the zone of equivalence."
+        },
+        {
+          "text": "Complement depletion blocking antigen binding",
+          "rationale": "RPR does not require complement; prozone is purely a stoichiometry effect of antibody excess."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Immune Complex Deposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E080",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Direct vs Indirect Coombs Test",
+      "stem": "A newborn of an Rh-negative mother and Rh-positive father develops severe jaundice and hemolytic anemia 12 hours after birth. Which test directly detects maternal anti-D IgG already bound to the infant's erythrocytes?",
+      "options": [
+        {
+          "text": "Indirect antiglobulin (indirect Coombs) test",
+          "rationale": "The indirect Coombs test detects free circulating anti-RBC antibodies in maternal serum prior to binding."
+        },
+        {
+          "text": "Paul-Bunnell heterophile agglutination test",
+          "rationale": "Paul-Bunnell detects EBV-associated heterophile antibodies, not anti-D IgG."
+        },
+        {
+          "text": "Cold agglutinin titration at 4 °C",
+          "rationale": "Cold agglutinin titers detect anti-I IgM antibodies seen in Mycoplasma pneumoniae infection."
+        },
+        {
+          "text": "Direct antiglobulin (direct Coombs) test",
+          "rationale": "The direct Coombs test adds anti-human globulin (Coombs reagent) directly to washed patient RBCs to detect IgG or C3d already coated on the red cell surface in vivo."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Type II Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563264/",
+          "locator": "Mechanisms of Tissue Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E081",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "ELISA Sandwich Assay Principle",
+      "stem": "A hospital lab uses a fourth-generation HIV sandwich ELISA to detect p24 viral antigen in patient serum. What is immobilized on the solid-phase microtiter well in a sandwich ELISA?",
+      "options": [
+        {
+          "text": "Capture antibody specific for target antigen",
+          "rationale": "In a sandwich ELISA, a capture antibody coats the well to bind target antigen from the specimen, followed by an enzyme-linked detection antibody forming an antibody-antigen-antibody sandwich."
+        },
+        {
+          "text": "Purified recombinant viral antigen alone",
+          "rationale": "Immobilized antigen is used in an indirect ELISA to detect patient antibodies, not in an antigen-capture sandwich ELISA."
+        },
+        {
+          "text": "Chromogenic TMB enzyme substrate alone",
+          "rationale": "TMB substrate is added in the final step to produce a measurable color change."
+        },
+        {
+          "text": "Sheep erythrocytes coated with complement",
+          "rationale": "Complement-coated sheep RBCs are used in the classic complement fixation test."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E082",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Polysaccharide vs Conjugate Vaccines",
+      "stem": "Why is the 13-valent pneumococcal conjugate vaccine (PCV13) immunogenic in infants under 2 years of age, whereas the unconjugated 23-valent polysaccharide vaccine (PPSV23) is poorly effective in this age group?",
+      "options": [
+        {
+          "text": "Conjugate vaccines replicate live in mucosa",
+          "rationale": "PCV13 is a non-replicating subunit conjugate vaccine, not a live attenuated vaccine."
+        },
+        {
+          "text": "Protein conjugation recruits CD4 T-cell help",
+          "rationale": "Pure capsular polysaccharides are T-independent antigens that elicit weak IgM responses without memory in infants <2 years; conjugating them to a carrier protein (e.g., CRM197) engages CD4+ T cells for class switching and memory."
+        },
+        {
+          "text": "Polysaccharides are destroyed by infant IgA",
+          "rationale": "Infants have immature marginal-zone B cells rather than polysaccharide-destroying IgA."
+        },
+        {
+          "text": "Carrier proteins directly lyse pneumococci",
+          "rationale": "Carrier proteins provide T-cell epitopes for B-cell help; they have no direct bactericidal activity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E083",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Live Attenuated Vaccine Contraindication",
+      "stem": "A 6-month-old infant with confirmed Severe Combined Immunodeficiency (SCID) is brought to an immunization clinic. Which vaccine poses a severe risk of disseminated fatal infection and is strictly contraindicated?",
+      "options": [
+        {
+          "text": "Inactivated injectable polio vaccine (IPV)",
+          "rationale": "IPV is a killed/inactivated vaccine and is safe (though less immunogenic) in immunocompromised hosts."
+        },
+        {
+          "text": "Recombinant hepatitis B surface antigen",
+          "rationale": "Hepatitis B vaccine is a recombinant subunit protein with zero risk of viral replication."
+        },
+        {
+          "text": "BCG and live oral rotavirus vaccines",
+          "rationale": "Live attenuated vaccines (BCG, OPV, MMR, varicella, yellow fever, live rotavirus) can cause disseminated vaccine-strain disease in severely immunocompromised hosts such as SCID patients."
+        },
+        {
+          "text": "Diphtheria and tetanus toxoid vaccine",
+          "rationale": "Toxoid vaccines contain chemically inactivated bacterial toxins and cannot cause infection."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E084",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Th1 vs Th2 Cytokine Polarization",
+      "stem": "In tuberculoid leprosy, a robust cell-mediated immune response confines Mycobacterium leprae within epithelioid granulomas with very few bacilli. Which cytokine profile drives this protective Th1 response?",
+      "options": [
+        {
+          "text": "IL-4, IL-5, and IL-13",
+          "rationale": "IL-4, IL-5, and IL-13 are Th2 cytokines driving humoral/IgE responses and eosinophils, predominating in lepromatous leprosy."
+        },
+        {
+          "text": "TGF-beta and IL-10 exclusively",
+          "rationale": "TGF-beta and IL-10 are immunosuppressive Treg cytokines that dampen macrophage activation."
+        },
+        {
+          "text": "IL-17 and IL-22 predominantly",
+          "rationale": "IL-17 and IL-22 are Th17 cytokines that recruit neutrophils against extracellular bacteria and fungi."
+        },
+        {
+          "text": "IL-12, IFN-gamma, and IL-2",
+          "rationale": "Macrophage-derived IL-12 polarizes naive CD4+ T cells into Th1 cells, which secrete IFN-gamma (activating macrophage intracellular killing) and IL-2 (driving T-cell proliferation)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E085",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "IL-5 and Eosinophil Activation",
+      "stem": "A traveler returning from sub-Saharan Africa has peripheral eosinophilia (28%) due to helminthic infection. Which Th2 cytokine is primarily responsible for eosinophil differentiation, survival, and activation?",
+      "options": [
+        {
+          "text": "Interleukin-5 (IL-5) from Th2 cells",
+          "rationale": "IL-5 promotes bone marrow eosinophilopoiesis, activation, and survival, while also stimulating IgA production; IL-4 drives IgE class switching."
+        },
+        {
+          "text": "Interleukin-1 (IL-1) from macrophages",
+          "rationale": "IL-1 is an endogenous pyrogen that induces fever and acute-phase reactant synthesis."
+        },
+        {
+          "text": "Interleukin-8 (CXCL8) chemokine",
+          "rationale": "IL-8 is a potent neutrophil chemoattractant, not the primary eosinophil growth factor."
+        },
+        {
+          "text": "Interferon-gamma (IFN-gamma) cytokine",
+          "rationale": "IFN-gamma activates macrophages and promotes Th1 differentiation while suppressing Th2 responses."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Type I Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560561/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E086",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Natural Killer Cell Target Recognition",
+      "stem": "Certain herpesviruses and tumor cells downregulate surface MHC class I molecules to evade CD8+ cytotoxic T cells. How do Natural Killer (NK) cells detect and eliminate these abnormal target cells?",
+      "options": [
+        {
+          "text": "Direct recognition of viral peptides on MHC-II",
+          "rationale": "NK cells do not express T-cell receptors and do not recognize MHC class II-restricted peptides."
+        },
+        {
+          "text": "Loss of inhibitory KIR signaling",
+          "rationale": "NK cells express killer immunoglobulin-like receptors (KIRs) that recognize normal MHC class I and inhibit lysis; when MHC class I is downregulated ('missing self'), inhibition is lost and NK cells release perforin and granzymes."
+        },
+        {
+          "text": "Activation via membrane-bound IgM receptors",
+          "rationale": "Surface IgM is the antigen receptor of B lymphocytes, not NK cells."
+        },
+        {
+          "text": "C5b-9 membrane attack complex assembly",
+          "rationale": "NK cells kill via perforin/granzyme apoptosis and FasL, not complement MAC pores."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E087",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Toll-Like Receptor 3 Recognition",
+      "stem": "During viral replication inside endosomes of dendritic cells, double-stranded RNA intermediates trigger rapid type I interferon (IFN-alpha/beta) production. Which innate pattern recognition receptor detects endosomal dsRNA?",
+      "options": [
+        {
+          "text": "Toll-like receptor 4 (TLR4)",
+          "rationale": "TLR4 is on the plasma membrane and recognizes Gram-negative bacterial lipopolysaccharide (LPS)."
+        },
+        {
+          "text": "Toll-like receptor 5 (TLR5)",
+          "rationale": "TLR5 is on the plasma membrane and recognizes bacterial flagellin protein."
+        },
+        {
+          "text": "Toll-like receptor 3 (TLR3)",
+          "rationale": "TLR3 resides in endosomal membranes and specifically recognizes viral double-stranded RNA (dsRNA), signaling via TRIF to induce type I interferons; TLR3 deficiency predisposes to HSV-1 encephalitis."
+        },
+        {
+          "text": "Toll-like receptor 9 (TLR9)",
+          "rationale": "TLR9 is endosomal and recognizes unmethylated bacterial and viral CpG DNA motifs."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E088",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Alternative Complement Pathway C3 Convertase",
+      "stem": "In the innate alternative complement pathway, spontaneous hydrolysis of C3 in serum allows Factor B to bind and be cleaved by Factor D on a microbial surface. Which complex acts as the alternative pathway C3 convertase?",
+      "options": [
+        {
+          "text": "C4b2a complex from C1s cleavage",
+          "rationale": "C4b2a (also written C4b2b) is the C3 convertase of the classical and lectin pathways."
+        },
+        {
+          "text": "C4b2a3b complex on bacterial surface",
+          "rationale": "C4b2a3b is the C5 convertase of the classical and lectin pathways."
+        },
+        {
+          "text": "C5b6789 transmembrane pore complex",
+          "rationale": "C5b-9 is the terminal membrane attack complex (MAC) causing osmotic lysis."
+        },
+        {
+          "text": "C3bBb stabilized by properdin (Factor P)",
+          "rationale": "C3bBb is the alternative pathway C3 convertase, stabilized by properdin (Factor P). Properdin deficiency is X-linked and predisposes to severe Neisseria meningitidis infection."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Complement Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557581/",
+          "locator": "Complement Pathways and Defects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E089",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Opsonization Receptors & Molecules",
+      "stem": "Encapsulated bacteria resist phagocytosis unless coated by host opsonins that bridge the pathogen to macrophage surface receptors. Which two serum molecules are the primary physiologic opsonins?",
+      "options": [
+        {
+          "text": "IgG antibody and complement fragment C3b",
+          "rationale": "IgG (bound via Fc-gamma receptors) and complement C3b/iC3b (bound via CR1/CR3 receptors) are the two major opsonins that dramatically enhance phagocytosis of encapsulated microbes."
+        },
+        {
+          "text": "IgE antibody and complement fragment C5a",
+          "rationale": "C5a is a potent anaphylatoxin and neutrophil chemoattractant, while IgE triggers mast cells."
+        },
+        {
+          "text": "IgD antibody and serum albumin protein",
+          "rationale": "Neither IgD nor albumin functions as a phagocytic opsonin."
+        },
+        {
+          "text": "IgA antibody and complement C9 monomer",
+          "rationale": "C9 polymerizes into the MAC pore and IgA acts by mucosal immune exclusion rather than systemic opsonization."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Complement Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557581/",
+          "locator": "Complement Pathways and Defects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E090",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Complement Anaphylatoxins",
+      "stem": "During acute bacterial peritonitis, complement activation generates soluble peptide fragments that directly stimulate mast cell degranulation, increase vascular permeability, and attract neutrophils to the site. Which fragment is the most potent neutrophil chemoattractant?",
+      "options": [
+        {
+          "text": "Complement split product C3b",
+          "rationale": "C3b binds covalently to microbial surfaces to act as an opsonin and part of C5 convertase."
+        },
+        {
+          "text": "Complement split product C5a",
+          "rationale": "Both C3a and C5a are anaphylatoxins that trigger mast cell histamine release, and C5a is additionally the most potent complement-derived neutrophil chemoattractant."
+        },
+        {
+          "text": "Complement component C1q hexamer",
+          "rationale": "C1q initiates the classical pathway by binding Fc regions of IgM or IgG."
+        },
+        {
+          "text": "Complement regulator Factor H",
+          "rationale": "Factor H downregulates the alternative pathway on host cells by promoting C3b inactivation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Complement Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557581/",
+          "locator": "Complement Pathways and Defects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E091",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Somatic Hypermutation & Affinity Maturation",
+      "stem": "Two weeks after a booster immunization, circulating antigen-specific IgG antibodies exhibit a 100-fold higher binding affinity than early antibodies. In which anatomic lymphoid site and by which enzyme does this occur?",
+      "options": [
+        {
+          "text": "Bone marrow via terminal deoxynucleotidyl transferase",
+          "rationale": "TdT adds non-templated N-nucleotides during early V(D)J recombination in primary lymphoid organs."
+        },
+        {
+          "text": "Thymic cortex via RAG1/RAG2 recombinase",
+          "rationale": "RAG1/RAG2 mediate initial V(D)J gene rearrangement in developing B and T cells, not affinity maturation."
+        },
+        {
+          "text": "Germinal center via activation-induced cytidine deaminase",
+          "rationale": "Affinity maturation occurs in secondary lymphoid germinal centers through somatic hypermutation of variable (V) region genes mediated by activation-induced cytidine deaminase (AID), followed by selection on follicular dendritic cells."
+        },
+        {
+          "text": "Splenic red pulp via reverse transcriptase",
+          "rationale": "Red pulp filters senescent RBCs and does not mediate B-cell affinity maturation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E092",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Central T-Cell Tolerance (AIRE)",
+      "stem": "A 7-year-old girl develops chronic mucocutaneous candidiasis, hypoparathyroidism, and primary adrenal insufficiency (APECED / APS-1). Which thymic mechanism fails due to mutation in the AIRE gene?",
+      "options": [
+        {
+          "text": "Positive selection of MHC-restricted thymocytes",
+          "rationale": "Positive selection occurs in the thymic cortex to ensure T cells recognize self-MHC, independent of AIRE."
+        },
+        {
+          "text": "B-cell receptor editing in bone marrow",
+          "rationale": "Receptor editing is a central B-cell tolerance mechanism in bone marrow, not thymic AIRE expression."
+        },
+        {
+          "text": "Treg suppression via CTLA-4 blockade",
+          "rationale": "CTLA-4 and Treg cells mediate peripheral tolerance rather than medullary thymic negative selection."
+        },
+        {
+          "text": "Negative selection of self-reactive thymocytes",
+          "rationale": "AIRE (autoimmune regulator) drives expression of tissue-restricted self-antigens in medullary thymic epithelial cells so self-reactive T cells undergo negative selection (apoptosis); loss of AIRE causes multi-organ autoimmunity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E093",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Monoclonal Antibody Nomenclature (-umab)",
+      "stem": "A rheumatologist prescribes adalimumab (anti-TNF-alpha) for severe rheumatoid arthritis. Based on the suffix '-umab', what is the structural composition of this therapeutic monoclonal antibody?",
+      "options": [
+        {
+          "text": "Fully human monoclonal antibody",
+          "rationale": "In WHO monoclonal antibody nomenclature: -omab = murine, -ximab = chimeric (mouse variable + human constant), -zumab = humanized (mouse CDRs grafted onto human framework), and -umab = fully human."
+        },
+        {
+          "text": "Chimeric mouse-human monoclonal antibody",
+          "rationale": "Chimeric antibodies end in -ximab (e.g., infliximab, rituximab)."
+        },
+        {
+          "text": "Humanized CDR-grafted monoclonal antibody",
+          "rationale": "Humanized antibodies end in -zumab (e.g., trastuzumab, omalizumab)."
+        },
+        {
+          "text": "100% murine hybridoma monoclonal antibody",
+          "rationale": "Pure murine antibodies end in -omab (e.g., muromonab-CD3) and carry high immunogenicity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E094",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Anti-TNF-alpha Reactivation Risk",
+      "stem": "Before initiating infliximab (anti-TNF-alpha monoclonal antibody) for refractory Crohn disease, a gastroenterologist mandates a QuantiFERON-TB Gold assay and chest X-ray. Why is TNF-alpha blockade uniquely hazardous in latent TB?",
+      "options": [
+        {
+          "text": "TNF-alpha directly lyses mycobacterial cell walls",
+          "rationale": "TNF-alpha is a host signaling cytokine, not a direct lytic antimicrobial peptide."
+        },
+        {
+          "text": "TNF-alpha maintains granuloma structural integrity",
+          "rationale": "TNF-alpha is essential for macrophage activation and maintaining the structural integrity of tuberculous granulomas; neutralizing TNF-alpha causes granuloma breakdown and disseminated TB reactivation."
+        },
+        {
+          "text": "Infliximab depletes circulating IgG antibodies",
+          "rationale": "Humoral IgG is not the primary defense maintaining latent Mycobacterium tuberculosis containment."
+        },
+        {
+          "text": "TNF-alpha blocks isoniazid hepatic metabolism",
+          "rationale": "The reactivation risk is immunologic granuloma disruption, unrelated to isoniazid metabolism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E095",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Interferon-Gamma Release Assay (IGRA)",
+      "stem": "An Indian medical student who received BCG vaccination at birth undergoes pre-employment screening for latent tuberculosis. Why is QuantiFERON-TB Gold preferred over the Mantoux skin test in BCG-vaccinated individuals?",
+      "options": [
+        {
+          "text": "Measures serum IgM against mycobacterial lipids",
+          "rationale": "IGRAs are cellular T-cell IFN-gamma assays, not serologic antibody tests."
+        },
+        {
+          "text": "Reliably distinguishes active from latent TB",
+          "rationale": "Neither IGRA nor Mantoux can distinguish active tuberculosis disease from latent TB infection."
+        },
+        {
+          "text": "Uses ESAT-6 and CFP-10 absent from BCG",
+          "rationale": "IGRAs measure IFN-gamma released by T cells stimulated with RD1-encoded antigens (ESAT-6, CFP-10) present in M. tuberculosis but deleted from all BCG vaccine strains and most environmental NTM."
+        },
+        {
+          "text": "Directly amplifies mycobacterial rpoB DNA",
+          "rationale": "Amplification of rpoB DNA is performed by GeneXpert MTB/RIF PCR, not IGRA."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E096",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Passive vs Active-Passive Post-Exposure",
+      "stem": "A newborn delivered to an HBsAg-positive, HBeAg-positive mother receives both Hepatitis B immune globulin (HBIG) and the first dose of recombinant HBV vaccine at separate anatomical sites within 12 hours of birth. What is the rationale?",
+      "options": [
+        {
+          "text": "HBIG acts as an adjuvant to boost vaccine titer",
+          "rationale": "HBIG is passive antibody; injecting it at the same site would actually neutralize the vaccine antigen."
+        },
+        {
+          "text": "HBIG permanently eliminates integrated viral cccDNA",
+          "rationale": "HBIG prevents initial infection of hepatocytes but cannot clear established nuclear cccDNA."
+        },
+        {
+          "text": "Vaccine provides immediate immunity within 12 hours",
+          "rationale": "Active humoral immunity from vaccination takes weeks to reach protective titers."
+        },
+        {
+          "text": "Immediate passive protection while active immunity develops",
+          "rationale": "HBIG supplies immediate neutralizing anti-HBs antibodies to block perinatal viral entry, while the vaccine administered at a separate site induces durable active endogenous immunity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E097",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Coombs-Positive Cold Agglutinin Hemolysis",
+      "stem": "A 21-year-old college student recovering from Mycoplasma pneumoniae pneumonia develops hemoglobinuria and acrocyanosis on cold exposure. Direct Coombs test is positive for C3d only. Which antibody mediates this hemolysis?",
+      "options": [
+        {
+          "text": "Cold-reacting IgM targeting RBC I antigen",
+          "rationale": "Mycoplasma pneumoniae induces polyclonal cold-reacting IgM autoantibodies against erythrocyte I antigen; IgM binds RBCs in cool peripheral capillaries, fixes complement (C3b/C3d), and dissociates upon warming."
+        },
+        {
+          "text": "Warm-reacting IgG targeting Rh antigens",
+          "rationale": "Warm AIHA is mediated by IgG binding at 37 °C (positive direct Coombs for IgG) and causes extravascular hemolysis."
+        },
+        {
+          "text": "IgE antibodies targeting RBC glycophorin",
+          "rationale": "IgE does not fix complement or mediate autoimmune hemolytic anemia."
+        },
+        {
+          "text": "Biphasic IgG targeting RBC P antigen",
+          "rationale": "Donath-Landsteiner IgG against P antigen causes paroxysmal cold hemoglobinuria, classically post-viral or tertiary syphilis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Type II Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563264/",
+          "locator": "Mechanisms of Tissue Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E098",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Splenectomy Infection Susceptibility",
+      "stem": "A 34-year-old man who underwent emergency splenectomy after a motorcycle crash develops fulminant septic shock with DIC within 12 hours of fever onset. Why does asplenia predispose to overwhelming sepsis by encapsulated bacteria?",
+      "options": [
+        {
+          "text": "Absence of thymic CD8 T-cell maturation",
+          "rationale": "T-cell maturation occurs in the thymus, not the spleen."
+        },
+        {
+          "text": "Loss of splenic macrophages and IgM memory B cells",
+          "rationale": "The spleen is the primary site for clearing opsonized encapsulated bacteria (S. pneumoniae, H. influenzae, N. meningitidis) via splenic macrophages and houses marginal-zone B cells producing rapid anti-polysaccharide IgM."
+        },
+        {
+          "text": "Failure of hepatic complement C3 synthesis",
+          "rationale": "Complement proteins are synthesized predominantly by hepatocytes, not splenic tissue."
+        },
+        {
+          "text": "Inability to produce bone marrow neutrophils",
+          "rationale": "Neutrophil hematopoiesis occurs in the bone marrow; splenectomy actually increases circulating leukocyte and platelet counts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E099",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "CD4/CD8 Ratio & MHC Class II Deficiency",
+      "stem": "An infant with severe recurrent viral, bacterial, and fungal infections has normal total B-cell and CD8+ T-cell counts, but severely reduced CD4+ T cells and absent HLA-DR expression on lymphocytes. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Bare lymphocyte syndrome type I (TAP defect)",
+          "rationale": "TAP1/TAP2 deficiency impairs MHC class I expression and leads to selective CD8+ T-cell deficiency."
+        },
+        {
+          "text": "X-linked agammaglobulinemia (BTK defect)",
+          "rationale": "BTK deficiency eliminates circulating B cells while leaving CD4+ T cells and HLA-DR expression normal."
+        },
+        {
+          "text": "Bare lymphocyte syndrome type II (MHC-II defect)",
+          "rationale": "Bare lymphocyte syndrome type II results from mutations in MHC-II transcription factors (e.g., CIITA, RFX), abolishing HLA-DP/DQ/DR expression and preventing positive selection of CD4+ helper T cells."
+        },
+        {
+          "text": "Selective IgM immunodeficiency disorder",
+          "rationale": "Selective IgM deficiency does not abolish HLA-DR expression or deplete CD4+ T lymphocytes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E100",
+      "unitId": "W5E-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tumor Immunity: Checkpoint Inhibitor Target",
+      "stem": "A patient with metastatic melanoma responds dramatically to pembrolizumab therapy. Which T-cell inhibitory surface receptor is blocked by pembrolizumab to restore antitumor cytotoxic T-cell activity?",
+      "options": [
+        {
+          "text": "Cytotoxic T-lymphocyte antigen 4 (CTLA-4)",
+          "rationale": "CTLA-4 is the target of ipilimumab, which acts earlier during T-cell priming in lymph nodes."
+        },
+        {
+          "text": "CD20 transmembrane B-cell antigen",
+          "rationale": "CD20 is targeted by rituximab for B-cell lymphomas and autoimmune diseases."
+        },
+        {
+          "text": "CD25 interleukin-2 receptor alpha chain",
+          "rationale": "CD25 is targeted by basiliximab to suppress T-cell proliferation in transplant immunosuppression."
+        },
+        {
+          "text": "Programmed cell death protein 1 (PD-1)",
+          "rationale": "Pembrolizumab and nivolumab are anti-PD-1 monoclonal antibodies that prevent tumor PD-L1 from engaging T-cell PD-1, reversing T-cell exhaustion and restoring tumor lysis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Immunodeficiency Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500027/",
+          "locator": "Primary Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

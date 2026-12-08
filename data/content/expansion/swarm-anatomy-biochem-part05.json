@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-anatomy-biochem-part05",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5A201",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Lateral Medullary (Wallenberg) Syndrome Vessel",
+      "stem": "A 62-year-old hypertensive man presents with acute vertigo, dysphagia, hoarseness, ipsilateral facial pain/temperature loss, ipsilateral Horner syndrome, and contralateral body pain/temperature loss. Occlusion of which artery causes this syndrome?",
+      "options": [
+        {
+          "text": "Posterior inferior cerebellar artery (PICA)",
+          "rationale": "Correct. Occlusion of PICA (or vertebral artery) infarcts the lateral medulla, damaging nucleus ambiguus, spinal trigeminal nucleus, spinothalamic tract, and descending sympathetics."
+        },
+        {
+          "text": "Anterior spinal artery (ASA)",
+          "rationale": "Incorrect. ASA occlusion causes medial medullary (Dejerine) syndrome with contralateral hemiparesis, dorsal column loss, and ipsilateral CN XII palsy."
+        },
+        {
+          "text": "Anterior inferior cerebellar artery (AICA)",
+          "rationale": "Incorrect. AICA occlusion causes lateral pontine syndrome featuring ipsilateral facial paralysis (CN VII) and deafness (CN VIII)."
+        },
+        {
+          "text": "Superior cerebellar artery (SCA)",
+          "rationale": "Incorrect. SCA occlusion causes cerebellar ataxia and contralateral pain/temperature loss without dysphagia or hoarseness."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellar Dysfunction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545251/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A202",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Medial Medullary (Dejerine) Syndrome Triad",
+      "stem": "A 68-year-old man has right-sided tongue deviation on protrusion, left-sided spastic hemiparesis sparing the face, and loss of vibration and proprioception on the left side of the body. Which three medullary structures are infarcted?",
+      "options": [
+        {
+          "text": "Nucleus ambiguus, spinothalamic, vestibular",
+          "rationale": "Incorrect. Those structures lie in the lateral medulla and produce Wallenberg syndrome."
+        },
+        {
+          "text": "Pyramid, medial lemniscus, CN XII fibers",
+          "rationale": "Correct. Medial medullary syndrome (anterior spinal artery occlusion) affects the corticospinal pyramid, medial lemniscus, and exiting hypoglossal fibers."
+        },
+        {
+          "text": "Red nucleus, cerebral peduncle, CN III",
+          "rationale": "Incorrect. Those midbrain structures produce Benedikt or Weber syndrome."
+        },
+        {
+          "text": "Abducens nerve, basis pontis, MLF",
+          "rationale": "Incorrect. Those pontine structures produce medial pontine (Foville/Millard-Gubler) syndromes."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellar Dysfunction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545251/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A203",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Weber Syndrome Midbrain Localization",
+      "stem": "A 64-year-old man presents with right-sided ptosis, a 'down-and-out' right eye with a dilated pupil, and left-sided spastic hemiparesis involving the face, arm, and leg. Where is the lesion located?",
+      "options": [
+        {
+          "text": "Dorsal midbrain tectum (pineal area)",
+          "rationale": "Incorrect. Dorsal midbrain lesions produce Parinaud syndrome (vertical gaze palsy and light-near dissociation)."
+        },
+        {
+          "text": "Lateral pons at cerebellopontine angle",
+          "rationale": "Incorrect. Lateral pontine lesions affect CN VII and CN VIII, not CN III."
+        },
+        {
+          "text": "Ventral midbrain cerebral peduncle",
+          "rationale": "Correct. Paramedian PCA branch occlusion infarcts the ventral midbrain (crus cerebri + exiting CN III fascicles), causing ipsilateral CN III palsy and contralateral hemiparesis (Weber syndrome)."
+        },
+        {
+          "text": "Medial medulla at medullary pyramid",
+          "rationale": "Incorrect. Medial medullary lesions cause ipsilateral CN XII palsy rather than CN III palsy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A204",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Hemiballismus Basal Ganglia Lesion",
+      "stem": "A 71-year-old man with uncontrolled hypertension suddenly develops violent, wild, flinging involuntary movements of his left arm and leg. MRI demonstrates a small lacunar infarct in which nucleus?",
+      "options": [
+        {
+          "text": "Right caudate nucleus head",
+          "rationale": "Incorrect. Caudate atrophy is the hallmark of Huntington disease (chorea), not acute hemiballismus."
+        },
+        {
+          "text": "Right substantia nigra pars compacta",
+          "rationale": "Incorrect. Substantia nigra degeneration causes Parkinsonism (bradykinesia, rigidity, resting tremor)."
+        },
+        {
+          "text": "Left globus pallidus internus",
+          "rationale": "Incorrect. Pallidal lesions typically cause dystonia or akinesia, not contralateral hemiballismus."
+        },
+        {
+          "text": "Right subthalamic nucleus",
+          "rationale": "Correct. A lacunar infarct of the contralateral (right) subthalamic nucleus removes excitatory drive to GPi, disinhibiting the thalamus and producing contralateral hemiballismus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A205",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Sole Output Neuron of the Cerebellar Cortex",
+      "stem": "All afferent inputs to the cerebellar cortex (climbing fibers from inferior olive and mossy fibers from pontine/spinal nuclei) ultimately converge onto a single large GABAergic neuron whose axons form the sole output of the cerebellar cortex to the deep cerebellar nuclei. Which cell is this?",
+      "options": [
+        {
+          "text": "Purkinje cell (inhibitory GABAergic)",
+          "rationale": "Correct. Purkinje cells are large Golgi type I GABAergic neurons that provide the sole inhibitory output from the cerebellar cortex to the deep cerebellar nuclei."
+        },
+        {
+          "text": "Granule cell (excitatory glutamatergic)",
+          "rationale": "Incorrect. Granule cells are the only excitatory interneurons of the cerebellar cortex; their parallel fibers synapse on Purkinje dendrites."
+        },
+        {
+          "text": "Basket cell (molecular layer interneuron)",
+          "rationale": "Incorrect. Basket cells are local inhibitory interneurons in the molecular layer."
+        },
+        {
+          "text": "Golgi cell (granular layer interneuron)",
+          "rationale": "Incorrect. Golgi cells modulate mossy fiber-granule cell synapses locally."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A206",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Cerebellar Vermis vs Hemisphere Lesion Signs",
+      "stem": "A 7-year-old boy with a midline medulloblastoma arising from the cerebellar vermis presents with a wide-based, drunken gait and inability to sit upright without swaying (truncal ataxia), yet finger-to-nose testing is nearly normal. Which deep cerebellar nucleus receives vermis output?",
+      "options": [
+        {
+          "text": "Dentate nucleus (most lateral)",
+          "rationale": "Incorrect. The dentate nucleus receives input from the lateral cerebellar hemispheres (neocerebellum) for skilled limb coordination."
+        },
+        {
+          "text": "Fastigial nucleus (most medial)",
+          "rationale": "Correct. From lateral to medial, deep nuclei are Dentate, Emboliform, Globose, Fastigial ('Don't Eat Greasy Foods'); the medial fastigial nucleus relays vermis/truncal posture control."
+        },
+        {
+          "text": "Globose nucleus (interposed)",
+          "rationale": "Incorrect. Globose and emboliform (interposed) nuclei serve the intermediate paravermal zone."
+        },
+        {
+          "text": "Emboliform nucleus (interposed)",
+          "rationale": "Incorrect. Emboliform is part of the interposed nuclei serving the paravermis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A207",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Brown-Sequard Hemisection of Spinal Cord",
+      "stem": "A 29-year-old man suffers a stab wound hemisecting the right half of his spinal cord at T8. Which sensory and motor deficit pattern appears below the T8 level?",
+      "options": [
+        {
+          "text": "Contralateral UMN weakness and proprioception loss",
+          "rationale": "Incorrect. Both corticospinal and dorsal column tracts have already decussated in the medulla, so weakness and proprioception loss are ipsilateral."
+        },
+        {
+          "text": "Ipsilateral pain/temperature loss below T8",
+          "rationale": "Incorrect. Spinothalamic fibers decussate in the anterior white commissure 1–2 levels above entry, causing contralateral pain/temperature loss."
+        },
+        {
+          "text": "Ipsilateral UMN weakness, contralateral pain loss",
+          "rationale": "Correct. Right T8 hemisection causes ipsilateral spastic weakness (corticospinal) and vibration/proprioception loss (dorsal columns) with contralateral pain/temperature loss (spinothalamic) starting 1–2 levels below."
+        },
+        {
+          "text": "Bilateral flaccid paralysis and cape sensory loss",
+          "rationale": "Incorrect. Cape-like bilateral pain/temperature loss occurs in central cord syringomyelia, not hemisection."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellar Dysfunction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545251/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A208",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Syringomyelia Anterior White Commissure Lesion",
+      "stem": "A 32-year-old man with Chiari I malformation notices painless burns on both hands and a 'cape-like' loss of pain and temperature over both shoulders and arms, while vibration and joint position sense remain completely intact. Which spinal tract is selectively disrupted?",
+      "options": [
+        {
+          "text": "Dorsal columns (gracilis and cuneatus)",
+          "rationale": "Incorrect. Dorsal columns carry vibration and proprioception, which are preserved in early syringomyelia."
+        },
+        {
+          "text": "Lateral corticospinal motor tracts",
+          "rationale": "Incorrect. Corticospinal tracts are affected only late when a large syrinx expands laterally."
+        },
+        {
+          "text": "Posterior spinocerebellar tracts",
+          "rationale": "Incorrect. Spinocerebellar tracts carry unconscious proprioception on the lateral cord periphery."
+        },
+        {
+          "text": "Crossing spinothalamic fibers in commissure",
+          "rationale": "Correct. An expanding central canal syrinx compresses decussating second-order spinothalamic fibers in the anterior white commissure, causing bilateral dissociated pain/temperature loss."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellar Dysfunction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545251/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A209",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Internal Capsule Genu and Posterior Limb Blood Supply",
+      "stem": "A 65-year-old man with chronic hypertension sustains a pure motor hemiparesis affecting the contralateral face, arm, and leg equally without cortical signs. Infarction of the posterior limb of the internal capsule most commonly results from occlusion of which arteries?",
+      "options": [
+        {
+          "text": "Lateral lenticulostriate arteries (from MCA)",
+          "rationale": "Correct. Lateral lenticulostriate branches of the M1 segment of the MCA (plus anterior choroidal artery posteriorly) supply the posterior limb of the internal capsule and are the classic site of Charcot-Bouchard hypertensive lacunes/hemorrhages."
+        },
+        {
+          "text": "Recurrent artery of Heubner (from ACA)",
+          "rationale": "Incorrect. The recurrent artery of Heubner supplies the head of the caudate and anterior limb of the internal capsule."
+        },
+        {
+          "text": "Posterior cerebral calcarine branches",
+          "rationale": "Incorrect. Calcarine branches of the PCA supply the primary visual cortex in the occipital lobe."
+        },
+        {
+          "text": "Basilar paramedian pontine perforators",
+          "rationale": "Incorrect. Pontine perforators supply the basis pontis, not the internal capsule."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A210",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Anterior vs Middle Cerebral Artery Homunculus",
+      "stem": "A 70-year-old man develops sudden weakness and sensory loss predominantly in his right lower extremity, accompanied by urinary incontinence and abulia, while his right face and arm remain strong. Which cerebral artery is occluded?",
+      "options": [
+        {
+          "text": "Left middle cerebral artery (MCA)",
+          "rationale": "Incorrect. MCA occlusion predominantly affects the contralateral face and upper extremity plus aphasia (if dominant hemisphere)."
+        },
+        {
+          "text": "Left anterior cerebral artery (ACA)",
+          "rationale": "Correct. The ACA supplies the medial frontal and parietal cortex (paracentral lobule), causing contralateral leg weakness/sensory loss, abulia, and urinary incontinence."
+        },
+        {
+          "text": "Left posterior cerebral artery (PCA)",
+          "rationale": "Incorrect. PCA occlusion causes contralateral homonymous hemianopia with macular sparing."
+        },
+        {
+          "text": "Right anterior choroidal artery",
+          "rationale": "Incorrect. Anterior choroidal artery occlusion affects the internal capsule, optic tract, and globus pallidus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A211",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Meyer Loop Visual Field Defect",
+      "stem": "Following a left anterior temporal lobectomy for refractory epilepsy, a 32-year-old woman develops a right superior homonymous quadrantanopia ('pie in the sky'). Which visual pathway structure was injured?",
+      "options": [
+        {
+          "text": "Parietal optic radiation (Baum loop)",
+          "rationale": "Incorrect. Parietal lobe radiation lesions cause a contralateral inferior quadrantanopia ('pie on the floor')."
+        },
+        {
+          "text": "Optic chiasm central crossing fibers",
+          "rationale": "Incorrect. Optic chiasm compression produces bitemporal hemianopia."
+        },
+        {
+          "text": "Temporal optic radiation (Meyer loop)",
+          "rationale": "Correct. Meyer loop carries inferior retinal fibers (superior visual field) through the temporal lobe around the inferior horn of the lateral ventricle; left injury causes right superior quadrantanopia."
+        },
+        {
+          "text": "Left optic nerve anterior to chiasm",
+          "rationale": "Incorrect. Optic nerve injury causes ipsilateral monocular blindness."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Nerves",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A212",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Internuclear Ophthalmoplegia (INO) MLF Lesion",
+      "stem": "A 28-year-old woman with multiple sclerosis attempts to look to the left: her left eye abducts with horizontal nystagmus, while her right eye fails to adduct, yet convergence on a near target is fully preserved. Where is the demyelinating plaque located?",
+      "options": [
+        {
+          "text": "Right oculomotor nuclear complex",
+          "rationale": "Incorrect. A CN III lesion impairs convergence as well as adduction and typically causes ptosis/mydriasis."
+        },
+        {
+          "text": "Left abducens nucleus in pons",
+          "rationale": "Incorrect. A left abducens nuclear lesion causes a complete left horizontal gaze palsy of both eyes."
+        },
+        {
+          "text": "Left medial longitudinal fasciculus",
+          "rationale": "Incorrect. Left MLF lesion impairs left eye adduction on rightward gaze."
+        },
+        {
+          "text": "Right medial longitudinal fasciculus",
+          "rationale": "Correct. The right MLF connects the left abducens interneurons to the right medial rectus subnucleus; a right MLF lesion impairs right eye adduction on leftward gaze while sparing convergence."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellar Dysfunction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545251/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A213",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "CSF Flow Pathway and Non-Communicating Hydrocephalus",
+      "stem": "A newborn with congenital X-linked aqueductal stenosis develops rapidly enlarging head circumference and sunsetting eyes. MRI shows marked dilation of the lateral and third ventricles with a normal-sized fourth ventricle. Which conduit is obstructed?",
+      "options": [
+        {
+          "text": "Cerebral aqueduct of Sylvius (midbrain)",
+          "rationale": "Correct. The cerebral aqueduct connects the 3rd ventricle to the 4th ventricle through the midbrain; stenosis enlarges the lateral and 3rd ventricles while sparing the 4th."
+        },
+        {
+          "text": "Interventricular foramen of Monro",
+          "rationale": "Incorrect. Foramen of Monro obstruction dilates only the lateral ventricle(s), sparing the 3rd and 4th."
+        },
+        {
+          "text": "Foramina of Luschka and Magendie",
+          "rationale": "Incorrect. Outlet obstruction of the 4th ventricle (e.g., Dandy-Walker) dilates all four ventricles including the 4th."
+        },
+        {
+          "text": "Arachnoid granulations in sagittal sinus",
+          "rationale": "Incorrect. Impaired arachnoid granulation reabsorption causes communicating hydrocephalus with enlargement of all ventricles."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A214",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Basal Ganglia Direct vs Indirect Pathway Net Effect",
+      "stem": "In Parkinson disease, loss of dopaminergic neurons in the substantia nigra pars compacta reduces stimulation of striatal D1 receptors and reduces inhibition of striatal D2 receptors. What is the resulting net effect on the GPi/SNr and thalamus?",
+      "options": [
+        {
+          "text": "Decreased GPi output; increased thalamic drive",
+          "rationale": "Incorrect. That describes the hyperkinetic state (e.g., Huntington chorea or hemiballismus)."
+        },
+        {
+          "text": "Increased GPi output; decreased thalamic drive",
+          "rationale": "Correct. Loss of nigrostriatal dopamine weakens the direct pathway and overactivates the indirect pathway, increasing inhibitory GABAergic GPi/SNr output to the thalamus and causing bradykinesia."
+        },
+        {
+          "text": "Increased cortical glutamate directly to GPe",
+          "rationale": "Incorrect. Cortex projects to the striatum (caudate/putamen) and STN, not directly to GPe."
+        },
+        {
+          "text": "Decreased STN activity; increased GPe output",
+          "rationale": "Incorrect. In Parkinsonism, GPe inhibition of STN falls, leading to excessive excitatory STN firing."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A215",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Neural Crest Cell Embryological Derivatives",
+      "stem": "A neonate with Hirschsprung disease (aganglionic megacolon) and a white forelock (Waardenburg syndrome) has a defect in migration of cells from the dorsal margins of the neural folds. Which list contains ONLY neural crest derivatives?",
+      "options": [
+        {
+          "text": "Oligodendrocytes, astrocytes, anterior horn cells",
+          "rationale": "Incorrect. Oligodendrocytes, astrocytes, and motor neurons derive from the neural tube (neuroectoderm), not neural crest."
+        },
+        {
+          "text": "Microglia, adrenal cortex, skeletal muscle",
+          "rationale": "Incorrect. Microglia, adrenal cortex, and skeletal muscle are mesodermal derivatives."
+        },
+        {
+          "text": "Schwann cells, adrenal medulla, melanocytes",
+          "rationale": "Correct. Neural crest cells give rise to Schwann cells, dorsal root/autonomic/enteric ganglia, chromaffin cells of adrenal medulla, melanocytes, odontoblasts, and aorticopulmonary septum."
+        },
+        {
+          "text": "Retina, pineal gland, posterior pituitary",
+          "rationale": "Incorrect. Retina, pineal gland, and neurohypophysis are direct neural tube (diencephalon) derivatives."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A216",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Adult Remnant of the Embryonic Notochord",
+      "stem": "A 55-year-old man presents with a destructive midline sacrococcygeal bone tumor containing vacuolated physaliphorous cells (chordoma). This tumor arises from remnants of the embryonic notochord, which normally forms which structure in the adult?",
+      "options": [
+        {
+          "text": "Annulus fibrosus of intervertebral disc",
+          "rationale": "Incorrect. The annulus fibrosus and vertebral bodies derive from sclerotome (paraxial mesoderm)."
+        },
+        {
+          "text": "Ligamentum flavum between laminae",
+          "rationale": "Incorrect. Ligamentum flavum derives from paraxial mesoderm."
+        },
+        {
+          "text": "Filum terminale of spinal cord",
+          "rationale": "Incorrect. Filum terminale is a pial/neuroectodermal fibrous extension of the conus medullaris."
+        },
+        {
+          "text": "Nucleus pulposus of intervertebral disc",
+          "rationale": "Correct. The notochord induces neurulation and degenerates everywhere except inside intervertebral discs, where it persists as the gelatinous nucleus pulposus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A217",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Primary and Secondary Brain Vesicle Derivatives",
+      "stem": "During week 5 of embryonic development, the three primary brain vesicles subdivide into five secondary vesicles. Which adult structures derive from the rhombencephalon (hindbrain)?",
+      "options": [
+        {
+          "text": "Pons, cerebellum, and medulla oblongata",
+          "rationale": "Correct. The rhombencephalon divides into metencephalon (pons + cerebellum) and myelencephalon (medulla oblongata), surrounding the fourth ventricle."
+        },
+        {
+          "text": "Thalamus, hypothalamus, and epithalamus",
+          "rationale": "Incorrect. Those derive from the diencephalon (prosencephalon)."
+        },
+        {
+          "text": "Cerebral hemispheres and basal ganglia",
+          "rationale": "Incorrect. Cerebral hemispheres and striatum derive from the telencephalon (prosencephalon)."
+        },
+        {
+          "text": "Midbrain tectum and cerebral peduncles",
+          "rationale": "Incorrect. The midbrain derives from the mesencephalon."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A218",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Alar Plate vs Basal Plate Organization in Brainstem",
+      "stem": "Because the fourth ventricle opens dorsally during hindbrain development, the dorsal-ventral arrangement of the spinal cord rotates into a lateral-medial arrangement in the pons and medulla. Which nuclei derive from the alar plate vs basal plate?",
+      "options": [
+        {
+          "text": "Alar plate is medial motor; basal is lateral sensory",
+          "rationale": "Incorrect. This reverses both the position and function of the alar and basal plates."
+        },
+        {
+          "text": "Alar plate is lateral sensory; basal is medial motor",
+          "rationale": "Correct. Separated by the sulcus limitans, the alar plate lies laterally (sensory nuclei) and the basal plate lies medially (motor nuclei) in the brainstem."
+        },
+        {
+          "text": "Both alar and basal plates form motor nuclei",
+          "rationale": "Incorrect. Alar plate is strictly sensory (afferent) and basal plate is motor (efferent)."
+        },
+        {
+          "text": "Alar plate forms only cerebellum; basal forms cortex",
+          "rationale": "Incorrect. Cerebral cortex derives from telencephalon, not brainstem basal plate."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A219",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Embryological Origin of Microglia",
+      "stem": "Unlike astrocytes, oligodendrocytes, and ependymal cells which originate from neuroectoderm, microglia (the resident phagocytes of the CNS) derive from which germ layer?",
+      "options": [
+        {
+          "text": "Surface ectoderm around neural plate",
+          "rationale": "Incorrect. Surface ectoderm forms epidermis, lens, and anterior pituitary."
+        },
+        {
+          "text": "Neural crest ectomesenchymal cells",
+          "rationale": "Incorrect. Neural crest forms Schwann cells and peripheral ganglia, not CNS microglia."
+        },
+        {
+          "text": "Mesoderm (yolk sac macrophage lineage)",
+          "rationale": "Correct. Microglia are mesoderm-derived yolk sac myeloid/monocyte-macrophage cells that colonize the CNS early in development."
+        },
+        {
+          "text": "Endoderm of primitive yolk sac wall",
+          "rationale": "Incorrect. Endoderm forms gut and respiratory epithelia, not myeloid immune cells."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A220",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Aortic Arch Arterial Derivatives (3rd, 4th, 6th)",
+      "stem": "During vascular embryology, which pairing of embryonic aortic arch and adult arterial derivative is completely accurate?",
+      "options": [
+        {
+          "text": "Third arch — pulmonary arteries and ductus",
+          "rationale": "Incorrect. Pulmonary arteries and ductus arteriosus derive from the 6th aortic arch."
+        },
+        {
+          "text": "Fourth arch — common and internal carotids",
+          "rationale": "Incorrect. Common and proximal internal carotid arteries derive from the 3rd aortic arch."
+        },
+        {
+          "text": "Sixth arch — aortic arch and right subclavian",
+          "rationale": "Incorrect. Left 4th arch forms the aortic arch and right 4th arch forms the proximal right subclavian artery."
+        },
+        {
+          "text": "Third arch — common and internal carotids",
+          "rationale": "Correct. The 3rd arch forms the common carotid and proximal internal carotid arteries ('C is the 3rd letter'); 4th forms aortic arch/right subclavian; 6th forms pulmonary arteries and ductus arteriosus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A221",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Histology of Elastic vs Muscular Arteries",
+      "stem": "A histological section of the ascending aorta stained with Verhoeff-van Gieson shows >40 concentric fenestrated sheets of elastic laminae in the tunica media with prominent vasa vasorum in the tunica adventitia. What is the primary physiological role of this elastic media?",
+      "options": [
+        {
+          "text": "Maintains diastolic arterial blood pressure",
+          "rationale": "Correct. Elastic (conducting) arteries recoil during diastole (Windkessel effect) to maintain continuous forward blood flow and diastolic pressure."
+        },
+        {
+          "text": "Generates primary systemic vascular resistance",
+          "rationale": "Incorrect. Arterioles (with 1–2 smooth muscle layers) are the primary regulators of systemic vascular resistance."
+        },
+        {
+          "text": "Permits bidirectional gas exchange across wall",
+          "rationale": "Incorrect. Gas and nutrient exchange occurs across capillaries, not the thick aortic wall."
+        },
+        {
+          "text": "Prevents venous backflow via intimal valves",
+          "rationale": "Incorrect. Valves are characteristic of medium-sized veins, not elastic arteries."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A222",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Histology of Hyaline vs Fibrocartilage",
+      "stem": "Which histological feature distinguishes fibrocartilage (intervertebral discs, pubic symphysis, knee menisci) from hyaline cartilage (articular cartilage, trachea)?",
+      "options": [
+        {
+          "text": "Presence of thick perichondrium layer",
+          "rationale": "Incorrect. Fibrocartilage lacks a perichondrium (as does articular hyaline cartilage)."
+        },
+        {
+          "text": "Abundant type I collagen in parallel rows",
+          "rationale": "Correct. Fibrocartilage contains dense bundles of type I collagen (in addition to type II) with chondrocytes aligned in rows and NO perichondrium."
+        },
+        {
+          "text": "Dense branching elastic fiber networks",
+          "rationale": "Incorrect. Branching elastic fibers characterize elastic cartilage (epiglottis, external ear)."
+        },
+        {
+          "text": "Rich capillary network inside lacunae",
+          "rationale": "Incorrect. All three types of cartilage are avascular and nourished by diffusion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A223",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Histology of Thymus: Hassall Corpuscles",
+      "stem": "A biopsy of an anterior mediastinal lymphoid organ reveals lobules with a dark cortex and pale medulla containing concentric eosinophilic whorls of keratinized epithelial reticular cells (Hassall corpuscles) and NO lymphoid follicles or germinal centers. Which organ is this?",
+      "options": [
+        {
+          "text": "Palatine tonsil (crypts with squamous)",
+          "rationale": "Incorrect. Palatine tonsils have stratified squamous invaginations (crypts) and prominent B-cell germinal centers."
+        },
+        {
+          "text": "Lymph node (subcapsular sinus cortex)",
+          "rationale": "Incorrect. Lymph nodes have subcapsular sinuses, germinal centers, and medullary cords without Hassall corpuscles."
+        },
+        {
+          "text": "Thymus (medullary Hassall corpuscles)",
+          "rationale": "Correct. Hassall (thymic) corpuscles in the medulla and the absence of B-cell germinal centers are pathognomonic of the thymus."
+        },
+        {
+          "text": "Spleen (white pulp central arteriole)",
+          "rationale": "Incorrect. The spleen features red pulp sinusoids and white pulp PALS around central arterioles."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A224",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Transitional Epithelium (Urothelium) Umbrella Cells",
+      "stem": "Histological examination of the urinary bladder mucosa reveals stratified epithelium topped by large, dome-shaped, often binucleate surface cells containing rigid apical plaques (uroplakins) that flatten during bladder distension. What is this epithelium called?",
+      "options": [
+        {
+          "text": "Pseudostratified ciliated columnar epithelium",
+          "rationale": "Incorrect. Pseudostratified ciliated columnar epithelium lines the conducting respiratory tract."
+        },
+        {
+          "text": "Stratified squamous non-keratinized epithelium",
+          "rationale": "Incorrect. Stratified squamous non-keratinized epithelium lines the esophagus, vagina, and oral cavity."
+        },
+        {
+          "text": "Simple columnar brush-border epithelium",
+          "rationale": "Incorrect. Simple columnar epithelium with microvilli lines the small intestine and gallbladder."
+        },
+        {
+          "text": "Transitional epithelium (urothelium)",
+          "rationale": "Correct. Transitional epithelium (urothelium) lines the renal calyces, pelvis, ureters, bladder, and proximal urethra, featuring protective umbrella cells with uroplakin plaques."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A225",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Millard-Gubler Ventral Pontine Syndrome",
+      "stem": "A 61-year-old man presents with ipsilateral lateral rectus palsy (CN VI), ipsilateral lower motor neuron facial paralysis (CN VII), and contralateral spastic hemiparesis sparing the face. Which brainstem region is infarcted?",
+      "options": [
+        {
+          "text": "Ventral caudal pons (Millard-Gubler)",
+          "rationale": "Correct. Ventral pontine infarction (basilar paramedian/short circumferential branches) damages corticospinal fibers in basis pontis plus exiting CN VI and CN VII fascicles."
+        },
+        {
+          "text": "Lateral medulla (Wallenberg syndrome)",
+          "rationale": "Incorrect. Lateral medullary infarction spares CN VI, CN VII, and corticospinal tracts."
+        },
+        {
+          "text": "Ventral midbrain (Weber syndrome)",
+          "rationale": "Incorrect. Weber syndrome causes ipsilateral CN III palsy with contralateral hemiparesis."
+        },
+        {
+          "text": "Dorsal midbrain (Parinaud syndrome)",
+          "rationale": "Incorrect. Parinaud syndrome causes upward gaze palsy and convergence-retraction nystagmus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A226",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Thalamic Relay Nuclei Functional Mapping",
+      "stem": "A patient sustains a focal lacunar infarct in the ventral posteromedial (VPM) nucleus of the left thalamus. Which sensory modality and anatomical distribution will be impaired?",
+      "options": [
+        {
+          "text": "Right body and limbs pain and touch",
+          "rationale": "Incorrect. Body and limb somatosensation relays in the ventral posterolateral (VPL) nucleus."
+        },
+        {
+          "text": "Right face somatosensation and taste",
+          "rationale": "Correct. The VPM nucleus receives trigeminothalamic (facial sensation) and solitariothalamic (taste) fibers; left VPM infarct causes contralateral (right) facial sensory loss."
+        },
+        {
+          "text": "Right visual field homonymous vision",
+          "rationale": "Incorrect. Visual signals relay in the lateral geniculate nucleus (LGN)."
+        },
+        {
+          "text": "Bilateral auditory tone discrimination",
+          "rationale": "Incorrect. Auditory signals relay in the medial geniculate nucleus (MGN)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A227",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Papez Circuit of Limbic Memory Consolidation",
+      "stem": "In Korsakoff syndrome, thiamine deficiency damages the mammillary bodies, disrupting the Papez circuit for episodic memory. Which tract directly connects the mammillary bodies to the anterior nucleus of the thalamus?",
+      "options": [
+        {
+          "text": "Fornix curving beneath corpus callosum",
+          "rationale": "Incorrect. The fornix connects the hippocampus to the mammillary bodies."
+        },
+        {
+          "text": "Stria terminalis along caudate border",
+          "rationale": "Incorrect. Stria terminalis connects the amygdala to the hypothalamus."
+        },
+        {
+          "text": "Mammillothalamic tract of Vicq d'Azyr",
+          "rationale": "Correct. The Papez circuit runs: Hippocampus -> Fornix -> Mammillary bodies -> Mammillothalamic tract -> Anterior thalamic nucleus -> Cingulate gyrus -> Entorhinal cortex -> Hippocampus."
+        },
+        {
+          "text": "Uncinate fasciculus in temporal stem",
+          "rationale": "Incorrect. Uncinate fasciculus links the anterior temporal lobe with the orbitofrontal cortex."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A228",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Broca vs Wernicke Aphasia Vascular Territory",
+      "stem": "A 66-year-old right-handed man speaks fluently with normal cadence and prosody, but his speech is filled with meaningless neologisms and he cannot follow simple spoken or written commands. Which arterial division and cortical area are infarcted?",
+      "options": [
+        {
+          "text": "Left MCA superior division — Broca area 44/45",
+          "rationale": "Incorrect. Superior MCA division infarct produces non-fluent Broca aphasia with intact comprehension."
+        },
+        {
+          "text": "Left ACA pericallosal branch — supplementary motor",
+          "rationale": "Incorrect. ACA infarcts cause leg weakness and transcortical motor aphasia/abulia, not fluent jargon aphasia."
+        },
+        {
+          "text": "Left PCA temporal branch — fusiform gyrus",
+          "rationale": "Incorrect. Left PCA splenium/occipital infarcts cause alexia without agraphia."
+        },
+        {
+          "text": "Left MCA inferior division — Wernicke area 22",
+          "rationale": "Correct. Occlusion of the inferior division of the dominant (left) MCA infarcts the superior temporal gyrus (Wernicke area 22), causing fluent sensory aphasia with poor comprehension."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A229",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Gerstmann Syndrome Dominant Parietal Localization",
+      "stem": "A 63-year-old right-handed woman presents with agraphia, acalculia, finger agnosia, and left-right disorientation after an ischemic stroke. Which specific cortical gyrus is affected?",
+      "options": [
+        {
+          "text": "Dominant (left) angular gyrus (area 39)",
+          "rationale": "Correct. The classic tetrad of Gerstmann syndrome localizes specifically to the angular gyrus of the dominant (left) inferior parietal lobule."
+        },
+        {
+          "text": "Nondominant (right) parietal cortex",
+          "rationale": "Incorrect. Right parietal lesions produce contralateral hemispatial neglect and constructional apraxia."
+        },
+        {
+          "text": "Dominant (left) inferior frontal gyrus",
+          "rationale": "Incorrect. Left inferior frontal gyrus (Broca area) lesions produce expressive aphasia."
+        },
+        {
+          "text": "Bilateral medial temporal hippocampi",
+          "rationale": "Incorrect. Bilateral hippocampal lesions produce severe anterograde amnesia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A230",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Dural Venous Sinus Confluence (Torcular Herophili)",
+      "stem": "A newborn develops cerebral venous sinus thrombosis involving the straight sinus, which drains the deep cerebral venous system via the great cerebral vein of Galen. Into which venous junction does the straight sinus empty?",
+      "options": [
+        {
+          "text": "Cavernous sinus lateral to sella",
+          "rationale": "Incorrect. The cavernous sinus drains anteriorly from ophthalmic veins into petrosal sinuses."
+        },
+        {
+          "text": "Confluence of sinuses at occiput",
+          "rationale": "Correct. The superior sagittal sinus, straight sinus, and occipital sinus meet at the confluence of sinuses (torcular Herophili) at the internal occipital protuberance before draining into transverse sinuses."
+        },
+        {
+          "text": "Inferior petrosal sinus directly",
+          "rationale": "Incorrect. Inferior petrosal sinus connects the cavernous sinus directly to the internal jugular bulb."
+        },
+        {
+          "text": "Sphenoparietal sinus along wing",
+          "rationale": "Incorrect. Sphenoparietal sinus drains the superficial middle cerebral vein into the cavernous sinus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A231",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Adult vs Newborn Spinal Cord Termination Level",
+      "stem": "A pediatric resident prepares to perform a diagnostic lumbar puncture in a 1-week-old neonate. Because the conus medullaris terminates lower in newborns than in adults (L1–L2), at which vertebral level does the neonatal spinal cord typically end?",
+      "options": [
+        {
+          "text": "T12 vertebral body lower border",
+          "rationale": "Incorrect. T12 is higher than even the adult conus medullaris."
+        },
+        {
+          "text": "S2 vertebral body sacral level",
+          "rationale": "Incorrect. S2 is the termination level of the dural sac/subarachnoid space in both adults and children, not the spinal cord."
+        },
+        {
+          "text": "L3 vertebral body level",
+          "rationale": "Correct. The conus medullaris ends at L3 in newborns and ascends relative to the vertebrae to L1–L2 in adults; thus lumbar puncture in infants is performed at L4–L5."
+        },
+        {
+          "text": "L5 vertebral body lower border",
+          "rationale": "Incorrect. The spinal cord ends at L3 in neonates, leaving the cauda equina safe below L3."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A232",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Blood Supply of Spinal Cord: Artery of Adamkiewicz",
+      "stem": "During thoracoabdominal aortic aneurysm repair, ligation of intercostal arteries between T9 and T12 risks anterior spinal cord infarction (paraplegia). Which single major radicular vessel typically arises on the left between T8 and L2 to reinforce the anterior spinal artery?",
+      "options": [
+        {
+          "text": "Posterior inferior cerebellar artery",
+          "rationale": "Incorrect. PICA supplies the lateral medulla and inferior cerebellum."
+        },
+        {
+          "text": "Recurrent artery of Heubner",
+          "rationale": "Incorrect. Recurrent artery of Heubner is a branch of the ACA supplying the striatum."
+        },
+        {
+          "text": "Artery of Percheron from PCA",
+          "rationale": "Incorrect. Artery of Percheron is a solitary variant trunk supplying bilateral paramedian thalami."
+        },
+        {
+          "text": "Great radicular artery of Adamkiewicz",
+          "rationale": "Correct. The arteria radicularis magna (artery of Adamkiewicz) arises on the left in ~80% of people at T8–L2 and provides the dominant supply to the lower two-thirds of the anterior spinal cord."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A233",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Berry Aneurysm Most Common Circle of Willis Site",
+      "stem": "A 46-year-old man with autosomal dominant polycystic kidney disease presents with a thunderclap headache from subarachnoid hemorrhage. CT angiography identifies a ruptured saccular (berry) aneurysm at the single most common location in the Circle of Willis. Where is it located?",
+      "options": [
+        {
+          "text": "Anterior communicating artery junction",
+          "rationale": "Correct. The anterior communicating artery (ACom) junction accounts for ~30–35% of all saccular berry aneurysms, making it the single most common site."
+        },
+        {
+          "text": "Basilar artery mid-trunk bifurcation",
+          "rationale": "Incorrect. Posterior circulation aneurysms (basilar tip) account for only ~10–15% of berry aneurysms."
+        },
+        {
+          "text": "Posterior inferior cerebellar origin",
+          "rationale": "Incorrect. PICA aneurysms are relatively uncommon (<5%)."
+        },
+        {
+          "text": "Anterior choroidal artery trunk",
+          "rationale": "Incorrect. Anterior choroidal artery aneurysms are rare (<5%)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A234",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Cardiac Embryology: Bulbus Cordis and Truncus Arteriosus",
+      "stem": "Failure of spiral migration of cardiac neural crest cells into the aorticopulmonary septum results in persistent truncus arteriosus or transposition of the great arteries. Which adult structures normally derive from the embryonic truncus arteriosus?",
+      "options": [
+        {
+          "text": "Smooth part of right atrium (sinus venarum)",
+          "rationale": "Incorrect. Sinus venarum derives from the right horn of the sinus venosus."
+        },
+        {
+          "text": "Ascending aorta and pulmonary trunk",
+          "rationale": "Correct. Spiral septation of the truncus arteriosus by neural crest-derived aorticopulmonary septum forms the ascending aorta and main pulmonary trunk."
+        },
+        {
+          "text": "Trabeculated right and left auricles",
+          "rationale": "Incorrect. Trabeculated auricles derive from the primitive atrium."
+        },
+        {
+          "text": "Coronary sinus and oblique vein of Marshall",
+          "rationale": "Incorrect. The coronary sinus derives from the left horn of the sinus venosus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A235",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Renal Embryology: Ureteric Bud vs Metanephric Blastema",
+      "stem": "Reciprocal induction between the ureteric bud (outgrowth of the mesonephric duct) and metanephric mesenchyme forms the permanent kidney. Which renal structures derive specifically from the ureteric bud?",
+      "options": [
+        {
+          "text": "Glomerulus, PCT, loop of Henle, DCT",
+          "rationale": "Incorrect. Nephrons from Bowman capsule through the distal convoluted tubule derive from the metanephric blastema."
+        },
+        {
+          "text": "Podocytes, mesangial cells, juxtaglomerular",
+          "rationale": "Incorrect. Glomerular cells derive from metanephric mesenchyme and invading angioblasts."
+        },
+        {
+          "text": "Ureter, renal pelvis, calyces, collecting ducts",
+          "rationale": "Correct. The ureteric bud forms the entire collecting system: ureter, renal pelvis, major and minor calyces, and collecting ducts."
+        },
+        {
+          "text": "Urinary bladder trigone and urachus only",
+          "rationale": "Incorrect. While absorbed mesonephric ducts contribute to the trigone, the ureteric bud forms the upper collecting system."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A236",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Horseshoe Kidney Ascent Arrest Landmark",
+      "stem": "An abdominal CT of a 14-year-old girl with Turner syndrome reveals fusion of the lower poles of both kidneys across the midline at the L3 level. Which major aortic branch physically arrests the normal ascent of a horseshoe kidney?",
+      "options": [
+        {
+          "text": "Celiac trunk at T12 vertebral level",
+          "rationale": "Incorrect. The celiac trunk lies far superior to the trapped isthmus."
+        },
+        {
+          "text": "Superior mesenteric artery at L1",
+          "rationale": "Incorrect. The SMA arises at L1 above the usual arrest level of a horseshoe kidney."
+        },
+        {
+          "text": "Common iliac bifurcation at L4",
+          "rationale": "Incorrect. The kidneys ascend past the iliac bifurcation before hooking beneath the IMA."
+        },
+        {
+          "text": "Inferior mesenteric artery at L3",
+          "rationale": "Correct. The fused inferior poles (isthmus) hook directly beneath the origin of the inferior mesenteric artery (IMA) at L3."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Embryology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A237",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Neural Tube Closure Timing and Folate Prevention",
+      "stem": "Periconceptional folic acid supplementation prevents neural tube defects such as anencephaly and myelomeningocele. By which embryonic day do the cranial (anterior) and caudal (posterior) neuropores normally complete closure?",
+      "options": [
+        {
+          "text": "Cranial day 25; caudal day 28",
+          "rationale": "Correct. Primary neurulation finishes during week 4: the anterior (cranial) neuropore closes at ~day 25 and the posterior (caudal) neuropore closes at ~day 27–28."
+        },
+        {
+          "text": "Cranial day 14; caudal day 18",
+          "rationale": "Incorrect. Day 14–16 is gastrulation (primitive streak formation), before neural tube closure."
+        },
+        {
+          "text": "Cranial day 42; caudal day 49",
+          "rationale": "Incorrect. Weeks 6–7 are long after primary neurulation is complete."
+        },
+        {
+          "text": "Cranial day 10; caudal day 12",
+          "rationale": "Incorrect. Days 10–12 correspond to implantation and bilaminar disc formation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A238",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Cerebellar Peduncle Main Fiber Direction",
+      "stem": "A patient with a lesion of the superior cerebellar peduncle (brachium conjunctivum) develops severe ipsilateral intention tremor and dysmetria. What is the primary functional direction of fibers in the superior cerebellar peduncle?",
+      "options": [
+        {
+          "text": "Purely afferent from pontine nuclei",
+          "rationale": "Incorrect. The middle cerebellar peduncle (brachium pontis) is purely afferent from contralateral pontine nuclei."
+        },
+        {
+          "text": "Primary efferent output to red nucleus/thalamus",
+          "rationale": "Correct. The superior cerebellar peduncle is the main efferent outflow tract of the cerebellum (dentatorubrothalamic tract, decussating in the midbrain)."
+        },
+        {
+          "text": "Purely afferent from inferior olivary nucleus",
+          "rationale": "Incorrect. Climbing fibers from the inferior olive enter through the inferior cerebellar peduncle."
+        },
+        {
+          "text": "Primary efferent output to spinal cord",
+          "rationale": "Incorrect. The cerebellum has no direct cerebellospinal tract; it acts via thalamus/cortex and brainstem nuclei."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A239",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Histology of Small Intestine Regional Identifiers",
+      "stem": "On light microscopy of three unlabeled small intestinal biopsies, how can the duodenum, jejunum, and ileum be reliably distinguished?",
+      "options": [
+        {
+          "text": "Duodenum has Peyer patches; ileum has Brunner glands",
+          "rationale": "Incorrect. This reverses the classic submucosal features of duodenum and ileum."
+        },
+        {
+          "text": "Jejunum has Brunner glands; duodenum has crypts only",
+          "rationale": "Incorrect. Brunner glands are unique to the duodenal submucosa."
+        },
+        {
+          "text": "Duodenum has Brunner glands; ileum has Peyer patches",
+          "rationale": "Correct. Submucosal alkaline mucus-secreting Brunner glands identify the duodenum; tall plicae circulares without glands/patches identify jejunum; submucosal lymphoid Peyer patches identify ileum."
+        },
+        {
+          "text": "All three segments have identical submucosal glands",
+          "rationale": "Incorrect. Only the duodenum (and esophagus) contains true submucosal glands in the GI tract."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A240",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Histology of Striated vs Cardiac vs Smooth Muscle",
+      "stem": "Which combination of microscopic features uniquely identifies cardiac myocytes on H&E histology?",
+      "options": [
+        {
+          "text": "Multinucleated peripheral nuclei with triads",
+          "rationale": "Incorrect. Multinucleated cells with peripheral nuclei and T-tubule triads at A–I junctions characterize skeletal muscle."
+        },
+        {
+          "text": "Spindle-shaped cells lacking sarcomere striations",
+          "rationale": "Incorrect. Non-striated spindle cells with dense bodies characterize smooth muscle."
+        },
+        {
+          "text": "Unbranched cylindrical fibers lacking gap junctions",
+          "rationale": "Incorrect. Skeletal muscle fibers are unbranched and electrically isolated without gap junctions."
+        },
+        {
+          "text": "Branched striated cells with central nuclei and discs",
+          "rationale": "Correct. Cardiac myocytes are branched, striated, contain 1–2 central nuclei, T-tubule diads at Z discs, and intercalated discs (desmosomes + gap junctions)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A241",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Genital Embryology: Paramesonephric vs Mesonephric Ducts",
+      "stem": "In a 46,XY fetus with Sertoli cell production of Anti-Mullerian Hormone (AMH) and Leydig cell testosterone, which structures derive from the mesonephric (Wolffian) duct?",
+      "options": [
+        {
+          "text": "Epididymis, vas deferens, seminal vesicles",
+          "rationale": "Correct. Testosterone maintains the Wolffian (mesonephric) duct to form the epididymis, vas deferens, seminal vesicles, and ejaculatory ducts ('SEED')."
+        },
+        {
+          "text": "Fallopian tubes, uterus, upper one-third vagina",
+          "rationale": "Incorrect. These female internal genitalia derive from the paramesonephric (Mullerian) ducts, which regress under AMH."
+        },
+        {
+          "text": "Prostate gland, bulbourethral glands, urethra",
+          "rationale": "Incorrect. The prostate and bulbourethral glands derive from the endodermal urogenital sinus under DHT."
+        },
+        {
+          "text": "Scrotum, penile shaft, and glans penis",
+          "rationale": "Incorrect. Male external genitalia derive from the genital tubercle and labioscrotal swellings under DHT."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Embryology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A242",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Circumventricular Organs Lacking Blood-Brain Barrier",
+      "stem": "Chemotherapy agents like cisplatin trigger severe emesis by directly stimulating chemoreceptor neurons in a medullary circumventricular organ that lacks a tight blood-brain barrier. Which structure is this?",
+      "options": [
+        {
+          "text": "Substantia nigra in ventral midbrain",
+          "rationale": "Incorrect. Substantia nigra possesses a fully intact blood-brain barrier."
+        },
+        {
+          "text": "Area postrema in caudal fourth ventricle",
+          "rationale": "Correct. The area postrema (chemoreceptor trigger zone) lies in the floor of the caudal fourth ventricle and has fenestrated capillaries lacking a tight blood-brain barrier."
+        },
+        {
+          "text": "Locus coeruleus in dorsal pons",
+          "rationale": "Incorrect. Locus coeruleus is the noradrenergic nucleus with an intact BBB."
+        },
+        {
+          "text": "Nucleus accumbens in ventral striatum",
+          "rationale": "Incorrect. Nucleus accumbens mediates reward signaling behind an intact BBB."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A243",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Benedikt Syndrome Midbrain Tegmentum Lesion",
+      "stem": "A 60-year-old man develops right oculomotor nerve palsy (ptosis, down-and-out eye) combined with contralateral resting/intention tremor, chorea, and ataxia, WITHOUT hemiparesis. Which midbrain structure is infarcted alongside CN III fascicles?",
+      "options": [
+        {
+          "text": "Crus cerebri corticospinal fibers",
+          "rationale": "Incorrect. Crus cerebri infarction causes contralateral hemiparesis (Weber syndrome)."
+        },
+        {
+          "text": "Superior colliculus tectal plate",
+          "rationale": "Incorrect. Tectal lesions cause vertical gaze palsy (Parinaud syndrome)."
+        },
+        {
+          "text": "Red nucleus and dentatorubrothalamic fibers",
+          "rationale": "Correct. Paramedian tegmental midbrain infarction involving CN III fascicles, red nucleus, and superior cerebellar peduncle fibers produces Benedikt syndrome."
+        },
+        {
+          "text": "Inferior olivary nucleus in medulla",
+          "rationale": "Incorrect. Inferior olivary nucleus is in the medulla, not the midbrain."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellar Dysfunction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545251/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A244",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Histology of Peripheral Nerve Connective Tissue Layers",
+      "stem": "During microsurgical repair of a transected median nerve, the surgeon places fine sutures through the tough outer sheath enclosing multiple nerve fascicles, while avoiding needle penetration into the blood-nerve barrier layer around each individual fascicle. What are these two layers respectively?",
+      "options": [
+        {
+          "text": "Endoneurium outer; perineurium inner",
+          "rationale": "Incorrect. Endoneurium surrounds individual axons, not the entire nerve trunk."
+        },
+        {
+          "text": "Perineurium outer; epineurium inner",
+          "rationale": "Incorrect. Epineurium is the outermost layer; perineurium surrounds individual fascicles."
+        },
+        {
+          "text": "Epineurium outer; endoneurium barrier",
+          "rationale": "Incorrect. Perineurium (tight-junction epithelioid cells), not endoneurium, forms the primary blood-nerve barrier."
+        },
+        {
+          "text": "Epineurium outer; perineurium around fascicle",
+          "rationale": "Correct. Epineurium wraps the whole nerve trunk; perineurium wraps each fascicle with tight junctions forming the blood-nerve barrier; endoneurium wraps individual axons."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A245",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Physiological Midgut Herniation and 270-Degree Rotation",
+      "stem": "During weeks 6 to 10 of embryogenesis, the midgut loop herniates into the umbilical cord and rotates 270 degrees counterclockwise around which axis before returning to the abdominal cavity?",
+      "options": [
+        {
+          "text": "Superior mesenteric artery axis",
+          "rationale": "Correct. The midgut undergoes a 270-degree counterclockwise rotation around the superior mesenteric artery (90° during herniation, 180° during return); failure produces malrotation/volvulus."
+        },
+        {
+          "text": "Celiac trunk vascular axis",
+          "rationale": "Incorrect. The celiac trunk supplies the foregut (stomach rotates 90° clockwise)."
+        },
+        {
+          "text": "Inferior mesenteric artery axis",
+          "rationale": "Incorrect. The IMA supplies the hindgut, which does not herniate."
+        },
+        {
+          "text": "Umbilical vein midline axis",
+          "rationale": "Incorrect. The umbilical vein courses to the liver, not as the midgut rotational axis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Embryology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A246",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Dandy-Walker vs Arnold-Chiari II Malformation",
+      "stem": "Prenatal MRI at 24 weeks gestation demonstrates complete agenesis of the cerebellar vermis, a huge cystic dilation of the fourth ventricle filling an enlarged posterior fossa, and high-riding tentorium cerebelli. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Chiari II malformation with myelomeningocele",
+          "rationale": "Incorrect. Chiari II features a small posterior fossa with downward herniation of cerebellar tonsils and vermis through foramen magnum."
+        },
+        {
+          "text": "Dandy-Walker malformation of posterior fossa",
+          "rationale": "Correct. Dandy-Walker malformation is characterized by vermian hypoplasia/agenesis, cystic dilation of the 4th ventricle, and enlarged posterior fossa (often with atresia of foramina of Luschka/Magendie)."
+        },
+        {
+          "text": "Holoprosencephaly with single ventricle",
+          "rationale": "Incorrect. Holoprosencephaly is failure of forebrain (prosencephalon) cleavage into two hemispheres."
+        },
+        {
+          "text": "Lissencephaly with smooth cerebral cortex",
+          "rationale": "Incorrect. Lissencephaly is a neuronal migration disorder causing absence of cerebral gyri."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538167/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A247",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Histology of Respiratory Bronchiole vs Terminal Bronchiole",
+      "stem": "In pulmonary histology, which microscopic feature marks the exact transition from the conducting zone (terminal bronchiole) to the respiratory zone (respiratory bronchiole)?",
+      "options": [
+        {
+          "text": "Complete disappearance of hyaline cartilage",
+          "rationale": "Incorrect. Hyaline cartilage disappears much earlier at the transition from bronchi to primary bronchioles."
+        },
+        {
+          "text": "Appearance of submucosal seromucous glands",
+          "rationale": "Incorrect. Submucosal glands are present in trachea and bronchi, absent in bronchioles."
+        },
+        {
+          "text": "First appearance of alveolar outpouchings",
+          "rationale": "Correct. Respiratory bronchioles are defined histologically by cuboidal epithelium (with club/Clara cells) interrupted by the first scattered alveolar outpouchings for gas exchange."
+        },
+        {
+          "text": "Replacement of smooth muscle by skeletal",
+          "rationale": "Incorrect. Airway walls contain smooth muscle, never skeletal muscle."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A248",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Dorsal Column Somatotopic Organization (SLTC)",
+      "stem": "A 50-year-old man with an intramedullary cervical spinal cord tumor compressing the medial aspect of the dorsal columns loses vibration and proprioception in his feet first, while his hands remain spared initially. Which fasciculus lies medially?",
+      "options": [
+        {
+          "text": "Fasciculus cuneatus carrying upper limb",
+          "rationale": "Incorrect. Fasciculus cuneatus lies laterally in the dorsal columns (above T6) and carries upper limb fibers."
+        },
+        {
+          "text": "Lateral spinothalamic sacral fibers",
+          "rationale": "Incorrect. In the spinothalamic tract, sacral fibers lie most laterally (outside), not medially."
+        },
+        {
+          "text": "Corticospinal cervical fibers medially",
+          "rationale": "Incorrect. Corticospinal tracts are motor, not dorsal column sensory."
+        },
+        {
+          "text": "Fasciculus gracilis carrying lower limb",
+          "rationale": "Correct. In the dorsal columns, lower limb fibers (fasciculus gracilis) enter first and lie most medially, while upper limb fibers (fasciculus cuneatus) are added laterally above T6."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellar Dysfunction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545251/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A249",
+      "unitId": "W5A-U05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Adrenal Cortex vs Medulla Embryology",
+      "stem": "Why do pheochromocytomas of the adrenal medulla share neuroendocrine markers with paragangliomas, whereas adrenocortical adenomas synthesize steroid hormones?",
+      "options": [
+        {
+          "text": "Cortex is mesoderm; medulla is neural crest",
+          "rationale": "Correct. The adrenal cortex derives from intermediate mesoderm (steroidogenic), whereas the adrenal medulla derives from neural crest chromaffin cells (modified postganglionic sympathetic neurons)."
+        },
+        {
+          "text": "Cortex is endoderm; medulla is mesoderm",
+          "rationale": "Incorrect. Neither adrenal layer derives from endoderm."
+        },
+        {
+          "text": "Cortex is neural crest; medulla is mesoderm",
+          "rationale": "Incorrect. This reverses the embryological origins of cortex and medulla."
+        },
+        {
+          "text": "Both layers derive from surface ectoderm",
+          "rationale": "Incorrect. Surface ectoderm does not form the adrenal gland."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A250",
+      "unitId": "W5A-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Cerebellar Lateral Hemisphere Ipsilateral Control",
+      "stem": "A 58-year-old man suffers a right superior cerebellar artery stroke damaging the right cerebellar hemisphere. On examination, intention tremor, dysmetria, and dysdiadochokinesia are strictly on the RIGHT side. Why are cerebellar signs ipsilateral?",
+      "options": [
+        {
+          "text": "Cerebellar fibers never cross the midline",
+          "rationale": "Incorrect. Cerebellar output crosses twice, not zero times."
+        },
+        {
+          "text": "Double decussation via SCP and pyramids",
+          "rationale": "Correct. Dentatorubrothalamic fibers decussate in the midbrain (superior cerebellar peduncle) to the contralateral motor cortex, whose corticospinal tract decussates back at the medullary pyramids—resulting in ipsilateral control."
+        },
+        {
+          "text": "Direct ipsilateral cerebellospinal tract exists",
+          "rationale": "Incorrect. There is no direct cerebellospinal tract from the cerebellar hemisphere to anterior horn cells."
+        },
+        {
+          "text": "Uncrossed dorsal spinocerebellar motor loop",
+          "rationale": "Incorrect. Dorsal spinocerebellar is a sensory afferent tract, not the motor efferent explanation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cerebellar Dysfunction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545251/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-medicine-negr-part08",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5G351",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SLE Universal Anchor Therapy and Retinal Dose Limit",
+      "stem": "A 27-year-old woman is newly diagnosed with systemic lupus erythematosus featuring malar rash, arthritis, positive ANA, and anti-dsDNA. According to the 2023 EULAR SLE recommendations, which medication is recommended for ALL SLE patients unless contraindicated, and at what target daily dose to minimize retinopathy?",
+      "options": [
+        {
+          "text": "Hydroxychloroquine at target dose of 5 mg/kg real body weight/day",
+          "rationale": "Correct. EULAR recommends hydroxychloroquine for all SLE patients (reducing flares, organ damage, thrombosis, and mortality) at a target dose of 5 mg/kg real body weight/day with baseline and periodic retinal screening."
+        },
+        {
+          "text": "Oral prednisolone 40 mg/day lifelong for every SLE patient",
+          "rationale": "Incorrect. EULAR emphasizes minimizing or withdrawing glucocorticoids (≤5 mg/day maintenance) to prevent cumulative organ damage."
+        },
+        {
+          "text": "Intravenous cyclophosphamide for mild cutaneous and articular SLE",
+          "rationale": "Incorrect. Cyclophosphamide is reserved for severe organ-threatening SLE (e.g., proliferative lupus nephritis, CNS lupus)."
+        },
+        {
+          "text": "Oral chloroquine 1,000 mg/day because it has less retinal toxicity",
+          "rationale": "Incorrect. Chloroquine carries HIGHER retinal toxicity than hydroxychloroquine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "EULAR — Recommendations for Management of SLE (2023)",
+          "url": "https://ard.bmj.com/content/83/1/15",
+          "locator": "Individual recommendations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G352",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lupus Nephritis Most Specific Serologic Marker vs Disease Activity Marker",
+      "stem": "A 29-year-old woman with SLE develops edema, dysmorphic RBC casts, proteinuria (3.4 g/day), and rising creatinine. While anti-Smith (anti-Sm) is the most specific antibody for SLE overall, which two lab markers best correlate with active lupus nephritis flares?",
+      "options": [
+        {
+          "text": "Rising anti-histone antibodies and elevated C3/C4",
+          "rationale": "Incorrect. Anti-histone antibodies characterize drug-induced lupus, and active lupus nephritis CONSUMES complement (low C3/C4)."
+        },
+        {
+          "text": "Rising anti-dsDNA antibody titers and falling complement C3/C4",
+          "rationale": "Correct. Rising anti-dsDNA titers and hypocomplementemia (low C3/C4 from immune-complex consumption) strongly correlate with active proliferative lupus nephritis flares."
+        },
+        {
+          "text": "Rising anti-centromere antibodies and elevated ferritin",
+          "rationale": "Incorrect. Anti-centromere antibodies are specific for limited cutaneous systemic sclerosis."
+        },
+        {
+          "text": "Rising anti-Jo-1 antibodies and elevated creatine kinase",
+          "rationale": "Incorrect. Anti-Jo-1 and CK characterize antisynthetase inflammatory myopathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "EULAR — Recommendations for Management of SLE (2023)",
+          "url": "https://ard.bmj.com/content/83/1/15",
+          "locator": "Lupus Nephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G353",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Drug-Induced Lupus Classic Offending Agents and Autoantibody",
+      "stem": "A 61-year-old man started on hydralazine 8 months ago for resistant hypertension develops symmetric arthralgias, fever, pleuritic chest pain, and a positive ANA. Renal and CNS exams are completely normal. Which autoantibody is characteristically positive in >95% of classic drug-induced lupus?",
+      "options": [
+        {
+          "text": "Anti-dsDNA antibody with profound hypocomplementemia",
+          "rationale": "Incorrect. Anti-dsDNA and low C3/C4 are typical of idiopathic SLE and rare in classic hydralazine/procainamide drug-induced lupus."
+        },
+        {
+          "text": "Anti-Smith (anti-Sm) antibody",
+          "rationale": "Incorrect. Anti-Sm is specific for idiopathic SLE and absent in drug-induced lupus."
+        },
+        {
+          "text": "Anti-histone antibody with normal complement levels",
+          "rationale": "Correct. Hydralazine, procainamide, isoniazid, and minocycline cause drug-induced lupus featuring positive anti-histone antibodies, spared kidneys/CNS, and resolution upon drug withdrawal."
+        },
+        {
+          "text": "Anti-RNA polymerase III antibody",
+          "rationale": "Incorrect. Anti-RNA polymerase III predicts scleroderma renal crisis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Systemic Lupus Erythematosus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G354",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Antiphospholipid Syndrome Anticoagulation Drug of Choice (TRAPS Trial)",
+      "stem": "A 34-year-old woman with triple-positive antiphospholipid syndrome (lupus anticoagulant, anticardiolipin, and anti-β2-glycoprotein I positive on two occasions 12 weeks apart) develops an unprovoked deep vein thrombosis and ischemic stroke. Which long-term oral anticoagulant is preferred?",
+      "options": [
+        {
+          "text": "Oral rivaroxaban 20 mg once daily",
+          "rationale": "Incorrect. The TRAPS trial was halted early because rivaroxaban caused significantly higher recurrent arterial thrombosis (stroke/MI) than warfarin in high-risk/triple-positive APS."
+        },
+        {
+          "text": "Oral apixaban 5 mg twice daily",
+          "rationale": "Incorrect. Direct oral anticoagulants (DOACs) are inferior to warfarin and avoided in triple-positive or arterial APS."
+        },
+        {
+          "text": "Oral aspirin 81 mg monotherapy",
+          "rationale": "Incorrect. Aspirin alone is inadequate secondary prevention after APS thrombosis."
+        },
+        {
+          "text": "Oral warfarin targeting INR 2.0 to 3.0",
+          "rationale": "Correct. Vitamin K antagonists (warfarin, target INR 2.0–3.0) remain the gold standard for thrombotic APS (especially triple-positive or arterial APS), whereas DOACs carry excess arterial thromboembolism."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Antiphospholipid Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G355",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Obstetric Antiphospholipid Syndrome Pregnancy Regimen",
+      "stem": "A 30-year-old woman with obstetric antiphospholipid syndrome (history of three consecutive early miscarriages and persistent anticardiolipin antibodies, no prior VTE) has a positive pregnancy test. What regimen optimizes live birth rate?",
+      "options": [
+        {
+          "text": "Low-dose aspirin plus prophylactic subcutaneous low-molecular-weight heparin",
+          "rationale": "Correct. Combining low-dose aspirin (81 mg/day) with prophylactic-dose LMWH (enoxaparin) throughout pregnancy and 6 weeks postpartum significantly increases live birth rates in obstetric APS."
+        },
+        {
+          "text": "Oral warfarin throughout the first trimester",
+          "rationale": "Incorrect. Warfarin is teratogenic (nasal hypoplasia, chondrodysplasia punctata) and strictly contraindicated in pregnancy."
+        },
+        {
+          "text": "High-dose oral prednisone 60 mg daily throughout pregnancy",
+          "rationale": "Incorrect. Steroids do not improve pregnancy outcomes in APS and increase preeclampsia and gestational diabetes."
+        },
+        {
+          "text": "Oral rivaroxaban 10 mg daily until delivery",
+          "rationale": "Incorrect. DOACs cross the placenta and are contraindicated in pregnancy and APS."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Antiphospholipid Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G356",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Scleroderma Renal Crisis Risk Factor and First-Line Drug",
+      "stem": "A 49-year-old woman with early diffuse cutaneous systemic sclerosis (anti-RNA polymerase III positive) recently started on prednisone 30 mg/day develops abrupt malignant hypertension (220/126 mmHg), oliguric AKI (Cr 3.8 mg/dL), and schistocytes with thrombocytopenia. What is the life-saving first-line drug?",
+      "options": [
+        {
+          "text": "High-dose intravenous methylprednisolone 1 g pulse",
+          "rationale": "Incorrect. Corticosteroids (>15 mg/day prednisone) are a major PRECIPITANT of scleroderma renal crisis and worsen outcomes."
+        },
+        {
+          "text": "Oral captopril (short-acting ACE inhibitor) titrated aggressively",
+          "rationale": "Correct. Scleroderma renal crisis is renin-driven thrombotic microangiopathy; immediate ACE inhibitor therapy (captopril) dramatically improves survival even if creatinine rises transiently."
+        },
+        {
+          "text": "Therapeutic plasma exchange alone without antihypertensives",
+          "rationale": "Incorrect. Unlike TTP, scleroderma renal crisis has normal ADAMTS13 and requires immediate ACE inhibition rather than plasma exchange."
+        },
+        {
+          "text": "Intravenous cyclophosphamide pulse therapy",
+          "rationale": "Incorrect. Immunosuppression does not treat the renin-mediated obliterative arteriolar vasculopathy of scleroderma renal crisis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Systemic Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G357",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Systemic Sclerosis Subtype Autoantibody Associations",
+      "stem": "A 52-year-old woman has Raynaud phenomenon, telangiectasias, subcutaneous finger calcinosis, esophageal dysmotility, and skin thickening confined strictly distal to the elbows and knees. Which autoantibody and major late visceral complication are classically associated with this subtype?",
+      "options": [
+        {
+          "text": "Anti-Scl-70 (topoisomerase I) with early severe diffuse ILD",
+          "rationale": "Incorrect. Anti-Scl-70 is associated with DIFFUSE cutaneous systemic sclerosis (proximal skin involvement) and severe interstitial lung disease."
+        },
+        {
+          "text": "Anti-RNA polymerase III with scleroderma renal crisis",
+          "rationale": "Incorrect. Anti-RNA polymerase III is linked to rapidly progressive diffuse SSc, renal crisis, and synchronous malignancy."
+        },
+        {
+          "text": "Anti-centromere antibody with pulmonary arterial hypertension (PAH)",
+          "rationale": "Correct. Limited cutaneous SSc (CREST) is classically anti-centromere positive and carries a high late risk of isolated pulmonary arterial hypertension."
+        },
+        {
+          "text": "Anti-U1 RNP antibody with inflammatory myositis",
+          "rationale": "Incorrect. High-titer anti-U1 RNP defines mixed connective tissue disease (MCTD)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Systemic Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G358",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sjögren Syndrome Associated Malignancy and Neonatal Risk",
+      "stem": "A 48-year-old woman with primary Sjögren syndrome (dry eyes, dry mouth, anti-Ro/SSA and anti-La/SSB positive) develops persistent unilateral painless parotid enlargement, low C4, and palpable purpura. Which malignancy must be urgently excluded?",
+      "options": [
+        {
+          "text": "Squamous cell carcinoma of the buccal mucosa",
+          "rationale": "Incorrect. Sjögren syndrome specifically increases B-cell lymphoma risk (~10–40×), not oral squamous cell carcinoma."
+        },
+        {
+          "text": "Salivary duct adenocarcinoma of the submandibular gland",
+          "rationale": "Incorrect. Epithelial salivary adenocarcinoma is not the classic Sjögren-associated neoplasm."
+        },
+        {
+          "text": "Multiple myeloma of the mandible",
+          "rationale": "Incorrect. Multiple myeloma is not the classic parotid malignancy in Sjögren syndrome."
+        },
+        {
+          "text": "Extranodal marginal zone B-cell (MALT) non-Hodgkin lymphoma",
+          "rationale": "Correct. Primary Sjögren syndrome carries a markedly elevated risk of parotid/salivary MALT B-cell lymphoma, heralded by persistent parotid swelling, low C4, cryoglobulinemia, and lymphadenopathy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Sjogren Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G359",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Neonatal Lupus Congenital Complete Heart Block Autoantibody",
+      "stem": "A 28-year-old asymptomatic woman with positive anti-Ro/SSA antibodies is 18 weeks pregnant. Which fetal cardiac complication requires serial fetal echocardiography between weeks 16 and 26, and is reduced by maternal hydroxychloroquine?",
+      "options": [
+        {
+          "text": "Irreversible fetal congenital complete (third-degree) heart block",
+          "rationale": "Correct. Transplacental maternal anti-Ro/SSA (and anti-La/SSB) IgG antibodies can inflame and fibrose the fetal AV node; maternal hydroxychloroquine reduces recurrence by >50%."
+        },
+        {
+          "text": "Fetal transposition of the great arteries",
+          "rationale": "Incorrect. Structural conotruncal anomalies are not caused by maternal anti-Ro antibodies."
+        },
+        {
+          "text": "Fetal hypertrophic obstructive cardiomyopathy",
+          "rationale": "Incorrect. Fetal septal hypertrophy is linked to poorly controlled maternal diabetes, not anti-Ro."
+        },
+        {
+          "text": "Fetal coarctation of the aorta",
+          "rationale": "Incorrect. Coarctation is associated with Turner syndrome (45,X), not neonatal lupus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "EULAR — Recommendations for Management of SLE (2023)",
+          "url": "https://ard.bmj.com/content/83/1/15",
+          "locator": "Pregnancy in SLE",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G360",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dermatomyositis Pathognomonic Cutaneous Signs and Malignancy Screening",
+      "stem": "A 61-year-old woman presents with symmetric proximal hip and shoulder weakness, CK 4,600 U/L, violaceous periorbital edema (heliotrope rash), erythematous papules over the dorsal MCP/PIP joints (Gottron papules), and positive anti-TIF1-gamma antibody. Beyond starting corticosteroids, what is essential?",
+      "options": [
+        {
+          "text": "Immediate muscle-sparing total thyroidectomy",
+          "rationale": "Incorrect. Thyroidectomy has no role in dermatomyositis."
+        },
+        {
+          "text": "Comprehensive age-appropriate and CT cancer screening for occult malignancy",
+          "rationale": "Correct. Adult dermatomyositis (especially anti-TIF1-γ or anti-NXP2 positive) carries a 15–30% risk of underlying malignancy (ovarian, lung, GI, breast, lymphoma) within 3 years of diagnosis."
+        },
+        {
+          "text": "Avoid all sunscreens because UV light improves Gottron papules",
+          "rationale": "Incorrect. Dermatomyositis skin rashes are intensely photosensitive and require strict photoprotection."
+        },
+        {
+          "text": "Withhold corticosteroids until muscle biopsy confirms inclusion bodies",
+          "rationale": "Incorrect. Classic dermatomyositis with proximal weakness and high CK requires prompt systemic corticosteroid therapy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Inflammatory Myopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G361",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Antisynthetase Syndrome Classic Clinical Cluster",
+      "stem": "A 46-year-old woman presents with proximal muscle weakness, non-erosive inflammatory arthritis, Raynaud phenomenon, hyperkeratotic fissuring along the lateral aspects of her fingers ('mechanic's hands'), and rapidly progressive interstitial lung disease. Which autoantibody is most commonly positive?",
+      "options": [
+        {
+          "text": "Anti-Mi-2 helicase nuclear antibody",
+          "rationale": "Incorrect. Anti-Mi-2 causes classic cutaneous dermatomyositis with low ILD risk and excellent steroid response."
+        },
+        {
+          "text": "Anti-SRP signal recognition particle antibody",
+          "rationale": "Incorrect. Anti-SRP causes severe necrotizing myopathy with dysphagia and cardiac involvement, without mechanic's hands."
+        },
+        {
+          "text": "Anti-Jo-1 (anti-histidyl-tRNA synthetase) antibody",
+          "rationale": "Correct. Anti-Jo-1 is the most common antisynthetase antibody, classically producing myositis, ILD, arthritis, fever, Raynaud phenomenon, and mechanic's hands."
+        },
+        {
+          "text": "Anti-centromere B antibody",
+          "rationale": "Incorrect. Anti-centromere is associated with limited cutaneous systemic sclerosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Inflammatory Myopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G362",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Giant Cell Arteritis Emergency Vision-Preserving Action",
+      "stem": "A 73-year-old woman presents with 3 weeks of new right temporal headache, jaw claudication when chewing meat, polymyalgia rheumatica shoulder stiffness, ESR 96 mm/h, and two episodes of transient right-eye monocular vision loss today. What is the immediate priority?",
+      "options": [
+        {
+          "text": "Schedule temporal artery biopsy first and withhold steroids until pathology returns",
+          "rationale": "Incorrect. Delaying corticosteroids risks irreversible bilateral blindness from anterior ischemic optic neuropathy; biopsy remains diagnostic for ≥2 weeks after starting steroids."
+        },
+        {
+          "text": "Start oral aspirin 81 mg alone and recheck ESR in 1 week",
+          "rationale": "Incorrect. Aspirin alone does not halt granulomatous arteritis or prevent blindness."
+        },
+        {
+          "text": "Order carotid duplex ultrasound before starting any medication",
+          "rationale": "Incorrect. Never delay high-dose corticosteroids in suspected GCA with visual symptoms."
+        },
+        {
+          "text": "Administer immediate IV pulse methylprednisolone (500–1000 mg/day) then biopsy",
+          "rationale": "Correct. Visual symptoms in GCA represent an ophthalmic emergency requiring immediate IV methylprednisolone (and tocilizumab as steroid-sparing agent) BEFORE scheduling temporal artery biopsy or ultrasound."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Large Vessel Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G363",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Takayasu Arteritis Clinical Presentation and Imaging",
+      "stem": "A 24-year-old Indian woman presents with fatigue, arm claudication when combing her hair, absent left radial pulse, blood pressure 146/84 mmHg in the right arm vs 92/60 mmHg in the left arm, and a left subclavian bruit. What is the diagnosis and preferred non-invasive diagnostic imaging?",
+      "options": [
+        {
+          "text": "Takayasu arteritis confirmed by MR or CT angiography of aorta and branches",
+          "rationale": "Correct. Takayasu arteritis ('pulseless disease') is a granulomatous large-vessel vasculitis in young women (<40 years) causing limb claudication, pulse/BP discrepancies, and aortic branch stenosis on MRA/CTA/PET-CT."
+        },
+        {
+          "text": "Buerger disease confirmed by ankle-brachial index alone",
+          "rationale": "Incorrect. Buerger disease (thromboangiitis obliterans) affects small/medium distal extremity arteries in heavy male smokers."
+        },
+        {
+          "text": "Giant cell arteritis confirmed by temporal artery biopsy",
+          "rationale": "Incorrect. GCA almost exclusively affects adults >50 years old."
+        },
+        {
+          "text": "Polyarteritis nodosa confirmed by renal microaneurysms",
+          "rationale": "Incorrect. PAN is a medium-vessel vasculitis affecting visceral/renal arteries rather than aortic arch branches."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Large Vessel Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G364",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Polyarteritis Nodosa Classic Organ Sparing and Viral Trigger",
+      "stem": "A 47-year-old man with chronic hepatitis B presents with fever, weight loss, livedo reticularis, asymmetric foot drop (mononeuritis multiplex), testicular pain, postprandial abdominal angina, and severe hypertension. ANCA is negative, and renal angiography shows multiple microaneurysms. Which organ is classically SPARED in polyarteritis nodosa?",
+      "options": [
+        {
+          "text": "Peripheral nerves supplying lower extremities",
+          "rationale": "Incorrect. Mononeuritis multiplex (vasa nervorum ischemia) is one of the most common manifestations of PAN."
+        },
+        {
+          "text": "Lungs (pulmonary parenchyma and alveolar capillaries)",
+          "rationale": "Correct. Classic PAN is an ANCA-negative medium-vessel necrotizing vasculitis (strongly linked to HBV) that spares the pulmonary arteries/alveoli and glomeruli (causes renal ischemia/infarcts, not glomerulonephritis)."
+        },
+        {
+          "text": "Mesenteric arteries supplying the small bowel",
+          "rationale": "Incorrect. Mesenteric arteritis causing abdominal angina and bowel infarction is classic in PAN."
+        },
+        {
+          "text": "Testicular arteries causing painful orchitis",
+          "rationale": "Incorrect. Testicular pain/tenderness is a classic diagnostic clue to PAN."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G365",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Granulomatosis with Polyangiitis (GPA) Triad and Serology",
+      "stem": "A 51-year-old man presents with chronic bloody nasal crusting, saddle-nose deformity, subglottic tracheal stenosis, bilateral cavitary pulmonary nodules, and rapidly progressive crescentic pauci-immune glomerulonephritis. Which autoantibody is most specific for this disorder?",
+      "options": [
+        {
+          "text": "Anti-glomerular basement membrane (anti-GBM) IgG antibody",
+          "rationale": "Incorrect. Anti-GBM causes Goodpasture syndrome with linear IgG immunofluorescence and NO upper airway/sinus granulomas."
+        },
+        {
+          "text": "MPO-ANCA (p-ANCA) targeting myeloperoxidase",
+          "rationale": "Incorrect. MPO-ANCA (p-ANCA) is predominantly associated with microscopic polyangiitis (MPA) and EGPA."
+        },
+        {
+          "text": "PR3-ANCA (c-ANCA) targeting proteinase-3",
+          "rationale": "Correct. GPA (formerly Wegener granulomatosis) is strongly associated (~80–90%) with c-ANCA targeting proteinase-3 (PR3), featuring necrotizing granulomas of the upper/lower airways and pauci-immune crescentic GN."
+        },
+        {
+          "text": "Anti-dsDNA antibody with full-house immunofluorescence",
+          "rationale": "Incorrect. Full-house immunofluorescence characterizes lupus nephritis, whereas ANCA glomerulonephritis is pauci-immune."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Granulomatosis With Polyangiitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557827/",
+          "locator": "Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G366",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "ANCA-Associated Vasculitis Remission Induction Therapy",
+      "stem": "A 54-year-old woman with newly diagnosed severe PR3-ANCA-positive GPA presenting with diffuse alveolar hemorrhage and crescentic glomerulonephritis (creatinine 3.2 mg/dL) requires urgent remission induction. Alongside systemic glucocorticoids (or avacopan), what is the preferred first-line induction immunosuppressive agent?",
+      "options": [
+        {
+          "text": "Oral methotrexate 15 mg weekly monotherapy",
+          "rationale": "Incorrect. Methotrexate is used only for non-organ-threatening localized GPA and is contraindicated in renal insufficiency (Cr 3.2)."
+        },
+        {
+          "text": "Oral hydroxychloroquine 400 mg daily",
+          "rationale": "Incorrect. Hydroxychloroquine has no efficacy in ANCA-associated vasculitis."
+        },
+        {
+          "text": "Oral colchicine 0.6 mg twice daily",
+          "rationale": "Incorrect. Colchicine is used for isolated mild cutaneous vasculitis or FMF, not severe renal-pulmonary GPA."
+        },
+        {
+          "text": "Rituximab (or cyclophosphamide) plus systemic glucocorticoids",
+          "rationale": "Correct. Per ACR/EULAR guidelines (RAVE trial), rituximab (preferred for relapsing disease and fertility preservation) or cyclophosphamide plus glucocorticoids (with avacopan as steroid-sparing option) is standard induction for severe GPA/MPA."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Granulomatosis With Polyangiitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557827/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G367",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Eosinophilic Granulomatosis with Polyangiitis (EGPA) Targeted Biologic",
+      "stem": "A 45-year-old woman with adult-onset refractory asthma, nasal polyposis, peripheral eosinophilia (2,800/µL), migratory pulmonary infiltrates, and mononeuritis multiplex is diagnosed with EGPA (Churg-Strauss syndrome). Which anti-IL-5 biologic is FDA-approved for relapsing or refractory non-severe EGPA?",
+      "options": [
+        {
+          "text": "Mepolizumab targeting interleukin-5 (IL-5)",
+          "rationale": "Correct. Mepolizumab (anti-IL-5 monoclonal antibody) significantly increases remission duration and reduces steroid requirements in EGPA."
+        },
+        {
+          "text": "Infliximab targeting tumor necrosis factor-alpha",
+          "rationale": "Incorrect. TNF inhibitors are ineffective in EGPA and ANCA vasculitis."
+        },
+        {
+          "text": "Anakinra targeting interleukin-1 receptor",
+          "rationale": "Incorrect. IL-1 blockade is used for gout, AOSD, and autoinflammatory syndromes, not EGPA."
+        },
+        {
+          "text": "Secukinumab targeting interleukin-17A",
+          "rationale": "Incorrect. IL-17A inhibitors treat spondyloarthritis and psoriasis, not eosinophilic vasculitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "ANCA-Associated Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G368",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "IgA Vasculitis (Henoch-Schönlein Purpura) Classic Tetrad",
+      "stem": "A 19-year-old man develops palpable purpura on his buttocks and lower legs, colicky abdominal pain, bilateral ankle arthralgias, and microscopic hematuria 10 days after a viral URI. Platelet count and coagulation studies are normal. What will direct immunofluorescence of a punch skin biopsy reveal?",
+      "options": [
+        {
+          "text": "Linear IgG along the dermal-epidermal basement membrane",
+          "rationale": "Incorrect. Linear IgG along the basement membrane zone characterizes bullous pemphigoid."
+        },
+        {
+          "text": "Leukocytoclastic vasculitis with predominant IgA and C3 vessel wall deposition",
+          "rationale": "Correct. IgA vasculitis (HSP) is an immune-complex small-vessel vasculitis showing leukocytoclastic vasculitis with dominant IgA and C3 deposits in postcapillary venules."
+        },
+        {
+          "text": "Granular IgA at dermal papillary tips without vasculitis",
+          "rationale": "Incorrect. Granular IgA at dermal papillae tips characterizes dermatitis herpetiformis in celiac disease."
+        },
+        {
+          "text": "Pauci-immune necrotizing granulomatous arteritis",
+          "rationale": "Incorrect. Pauci-immune vasculitis characterizes ANCA-associated vasculitides, not IgA vasculitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G369",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Behçet Disease Pathergy Test and Vascular/Ocular Hallmarks",
+      "stem": "A 30-year-old man from Turkey presents with recurrent painful oral aphthous ulcers (>3/year), scarring genital ulcers, posterior uveitis with hypopyon, and a sterile pustule forming 48 hours after a needle prick (positive pathergy). Which life-threatening vascular complication is uniquely associated with Behçet disease?",
+      "options": [
+        {
+          "text": "Isolated coronary artery aneurysms in toddlers",
+          "rationale": "Incorrect. Coronary artery aneurysms in children <5 years are the hallmark of Kawasaki disease."
+        },
+        {
+          "text": "Renal artery fibromuscular dysplasia",
+          "rationale": "Incorrect. Fibromuscular dysplasia is a non-inflammatory arteriopathy unrelated to Behçet disease."
+        },
+        {
+          "text": "Pulmonary artery aneurysms causing fatal hemoptysis and venous thrombosis",
+          "rationale": "Correct. Behçet disease (variable-vessel vasculitis, HLA-B51) uniquely causes pulmonary artery aneurysms (which must be treated with immunosuppression, NOT anticoagulation, to avoid fatal rupture) and DVT/dural sinus thrombosis."
+        },
+        {
+          "text": "Ascending thoracic aortic dissection from fibrillin defect",
+          "rationale": "Incorrect. Aortic root dissection is characteristic of Marfan syndrome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Behcet Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G370",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Polymyalgia Rheumatica Low-Dose Steroid Response",
+      "stem": "A 68-year-old woman presents with 6 weeks of severe morning stiffness and aching in both shoulders and hips, difficulty rising from a chair, ESR 78 mm/h, completely normal serum CK, and no temporal headache or jaw claudication. What is the standard initial treatment?",
+      "options": [
+        {
+          "text": "High-dose intravenous methylprednisolone 1 g daily",
+          "rationale": "Incorrect. Pulse IV steroids are reserved for giant cell arteritis with visual loss, not isolated PMR."
+        },
+        {
+          "text": "Oral ibuprofen 800 mg three times daily alone",
+          "rationale": "Incorrect. NSAIDs are ineffective for polymyalgia rheumatica."
+        },
+        {
+          "text": "Oral prednisolone 60 mg daily for 6 months",
+          "rationale": "Incorrect. High-dose prednisolone (40–60 mg) is for GCA; isolated PMR responds dramatically within 24–72 hours to low-dose steroids."
+        },
+        {
+          "text": "Low-dose oral prednisone 12.5 to 25 mg daily with slow taper",
+          "rationale": "Correct. Isolated PMR responds rapidly and dramatically to low-dose oral prednisone (15 mg/day typical) followed by a gradual taper over 12–18 months."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Polymyalgia Rheumatica",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G371",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Raynaud Phenomenon Secondary vs Primary Nailfold Capillaroscopy",
+      "stem": "A 38-year-old woman presents with triphasic color changes (white, blue, red) of her fingers on cold exposure along with a painful digital tip ulcer on her right index finger. Which bedside/clinic finding strongly indicates secondary Raynaud phenomenon (e.g., systemic sclerosis) rather than benign primary Raynaud?",
+      "options": [
+        {
+          "text": "Dilated capillary loops, megacapillaries, and avascular dropout on nailfold capillaroscopy",
+          "rationale": "Correct. Abnormal nailfold capillaroscopy (giant dilated capillaries, microhemorrhages, avascular areas), age of onset >30, digital ulcers, and positive ANA/SSc antibodies confirm secondary Raynaud."
+        },
+        {
+          "text": "Symmetric involvement of all fingers beginning at age 16",
+          "rationale": "Incorrect. Teen/early-20s onset with symmetric, mild non-ulcerating attacks is typical of primary Raynaud."
+        },
+        {
+          "text": "Completely negative ANA and normal ESR",
+          "rationale": "Incorrect. Negative ANA and normal inflammatory markers favor benign primary Raynaud."
+        },
+        {
+          "text": "Rapid resolution upon warming hands with no tissue ischemia",
+          "rationale": "Incorrect. Benign reversible attacks without digital pitting or ulceration indicate primary Raynaud."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Systemic Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G372",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Raynaud Phenomenon First-Line Vasodilator Therapy",
+      "stem": "A 42-year-old woman with limited cutaneous systemic sclerosis has frequent, painful Raynaud attacks despite cold avoidance and smoking cessation. What is the first-line pharmacologic therapy?",
+      "options": [
+        {
+          "text": "Oral propranolol nonselective beta-blocker",
+          "rationale": "Incorrect. Beta-blockers worsen peripheral vasospasm and are avoided in Raynaud phenomenon."
+        },
+        {
+          "text": "Dihydropyridine calcium channel blocker",
+          "rationale": "Correct. Long-acting dihydropyridine calcium channel blockers (nifedipine, amlodipine) are first-line pharmacotherapy for Raynaud phenomenon (with PDE-5 inhibitors like sildenafil as second-line)."
+        },
+        {
+          "text": "Oral pseudoephedrine decongestant daily",
+          "rationale": "Incorrect. Sympathomimetic vasoconstrictors severely aggravate Raynaud vasospasm."
+        },
+        {
+          "text": "Oral ergotamine tartrate during attacks",
+          "rationale": "Incorrect. Ergot alkaloids cause intense arterial vasospasm and digital gangrene."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Systemic Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G373",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mixed Connective Tissue Disease (MCTD) Defining Autoantibody",
+      "stem": "A 33-year-old woman presents with puffy swollen fingers, Raynaud phenomenon, inflammatory synovitis, proximal myositis, esophageal dysmotility, and pulmonary hypertension. Which high-titer autoantibody is mandatory for diagnosing mixed connective tissue disease?",
+      "options": [
+        {
+          "text": "Anti-double-stranded DNA (anti-dsDNA) IgG antibody",
+          "rationale": "Incorrect. Anti-dsDNA is specific for SLE, not MCTD."
+        },
+        {
+          "text": "Anti-Scl-70 (topoisomerase I) nuclear antibody",
+          "rationale": "Incorrect. Anti-Scl-70 defines diffuse cutaneous systemic sclerosis."
+        },
+        {
+          "text": "High-titer anti-U1 ribonucleoprotein (RNP) antibody",
+          "rationale": "Correct. MCTD is an overlap syndrome of SLE, systemic sclerosis, and polymyositis defined by high-titer speckled ANA and anti-U1 RNP antibodies; pulmonary hypertension is its leading cause of death."
+        },
+        {
+          "text": "Anti-centromere kinetochore protein antibody",
+          "rationale": "Incorrect. Anti-centromere characterizes limited cutaneous systemic sclerosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Systemic Rheumatic Diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G374",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lupus Nephritis Class IV Proliferative Induction Regimen",
+      "stem": "A 26-year-old woman with SLE undergoes renal biopsy showing Class IV diffuse proliferative lupus nephritis with cellular crescents and active wire-loop lesions. According to updated EULAR/KDIGO guidelines, what is the standard first-line induction regimen alongside glucocorticoids and hydroxychloroquine?",
+      "options": [
+        {
+          "text": "Oral azathioprine monotherapy alone",
+          "rationale": "Incorrect. Azathioprine is a maintenance agent (or pregnancy option), inferior to MMF or cyclophosphamide for induction of Class IV LN."
+        },
+        {
+          "text": "Oral methotrexate 15 mg weekly alone",
+          "rationale": "Incorrect. Methotrexate is ineffective and nephrotoxic in proliferative lupus nephritis."
+        },
+        {
+          "text": "Oral sulfasalazine 2 g daily alone",
+          "rationale": "Incorrect. Sulfasalazine has no role in lupus nephritis."
+        },
+        {
+          "text": "Mycophenolate mofetil or low-dose IV cyclophosphamide",
+          "rationale": "Correct. EULAR 2023 recommends MMF or Euro-Lupus low-dose IV cyclophosphamide with glucocorticoids, with early combination belimumab or calcineurin inhibitor (voclosporin/tacrolimus) to maximize complete renal response."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "EULAR — Recommendations for Management of SLE (2023)",
+          "url": "https://ard.bmj.com/content/83/1/15",
+          "locator": "Lupus Nephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G375",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Catastrophic Antiphospholipid Syndrome (CAPS) Triple Therapy",
+      "stem": "A 32-year-old woman with APS develops acute renal failure, ARDS, cerebral microinfarcts, and adrenal hemorrhage over 5 days following a urinary tract infection. What is the emergency 'triple therapy' for catastrophic APS?",
+      "options": [
+        {
+          "text": "IV unfractionated heparin, high-dose IV glucocorticoids, and plasma exchange or IVIG",
+          "rationale": "Correct. CAPS (multiorgan microvascular thrombosis over <1 week) carries ~30–50% mortality and requires immediate triple therapy: anticoagulation (IV heparin), IV methylprednisolone, and plasmapheresis and/or IVIG."
+        },
+        {
+          "text": "Oral aspirin, oral hydroxychloroquine, and observation",
+          "rationale": "Incorrect. Mild oral outpatient therapy is fatal in acute multiorgan CAPS."
+        },
+        {
+          "text": "Oral rivaroxaban monotherapy alone",
+          "rationale": "Incorrect. DOACs are contraindicated in severe APS and wholly inadequate for CAPS."
+        },
+        {
+          "text": "Intravenous alteplase thrombolysis alone",
+          "rationale": "Incorrect. Systemic thrombolysis does not halt the complement- and antibody-driven cytokine storm of CAPS and risks fatal adrenal/CNS bleeding."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Antiphospholipid Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G376",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Microscopic Polyangiitis vs GPA Key Differentiating Feature",
+      "stem": "A 58-year-old man presents with hemoptysis from diffuse alveolar hemorrhage and rapidly progressive pauci-immune crescentic glomerulonephritis with positive MPO-ANCA (p-ANCA). Which feature distinguishes microscopic polyangiitis (MPA) from granulomatosis with polyangiitis (GPA)?",
+      "options": [
+        {
+          "text": "Presence of linear IgG deposits on kidney biopsy",
+          "rationale": "Incorrect. Both MPA and GPA are pauci-immune on renal immunofluorescence."
+        },
+        {
+          "text": "Absence of necrotizing granulomatous inflammation and destructive sinusitis",
+          "rationale": "Correct. MPA lacks granulomatous inflammation and destructive upper respiratory tract lesions (no saddle nose or granulomatous nodules) and is predominantly MPO-ANCA positive."
+        },
+        {
+          "text": "Presence of severe peripheral eosinophilia and adult-onset asthma",
+          "rationale": "Incorrect. Asthma and peripheral eosinophilia define EGPA (Churg-Strauss), not MPA."
+        },
+        {
+          "text": "Complete sparing of the renal glomeruli",
+          "rationale": "Incorrect. Glomerulonephritis is present in >80% of MPA patients."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Granulomatosis With Polyangiitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557827/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G377",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Buerger Disease (Thromboangiitis Obliterans) Definitive Intervention",
+      "stem": "A 36-year-old man who smokes 2 packs of cigarettes daily presents with ischemic rest pain, painful ulceration of his left second toe, instep claudication, and migratory superficial thrombophlebitis. Angiography shows abrupt distal vessel occlusion with 'corkscrew' collaterals and normal proximal arteries. What is the ONLY proven intervention to prevent amputation?",
+      "options": [
+        {
+          "text": "High-dose intravenous cyclophosphamide and prednisone",
+          "rationale": "Incorrect. Immunosuppressive drugs are completely ineffective in Buerger disease."
+        },
+        {
+          "text": "Lifelong oral warfarin targeting INR 3.0",
+          "rationale": "Incorrect. Anticoagulation does not halt disease progression if tobacco exposure continues."
+        },
+        {
+          "text": "Complete permanent cessation of all tobacco and nicotine products",
+          "rationale": "Correct. Complete abstinence from all tobacco/nicotine (including chewing tobacco and nicotine replacement if possible) is the sole definitive therapy that halts Buerger disease and prevents limb amputation."
+        },
+        {
+          "text": "Immediate surgical femoropopliteal bypass grafting",
+          "rationale": "Incorrect. Distal diffuse vessel involvement provides poor distal runoff, making bypass surgery generally unfeasible."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G378",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SLE Jaccoud Arthropathy vs Rheumatoid Arthritis",
+      "stem": "A 35-year-old woman with SLE develops ulnar deviation and swan-neck deformities of her hands that can be passively reduced back to completely normal alignment on physical exam. Hand X-rays show zero bony erosions. What is this joint condition called?",
+      "options": [
+        {
+          "text": "Erosive rheumatoid arthritis overlap ('rhupus')",
+          "rationale": "Incorrect. Rhupus causes true marginal bony erosions on X-ray and anti-CCP positivity."
+        },
+        {
+          "text": "Psoriatic arthritis mutilans",
+          "rationale": "Incorrect. Arthritis mutilans causes severe destructive osteolysis ('opera-glass hand')."
+        },
+        {
+          "text": "Chronic tophaceous gouty arthropathy",
+          "rationale": "Incorrect. Gout causes punched-out rat-bite erosions with overhanging edges."
+        },
+        {
+          "text": "Jaccoud arthropathy from reducible ligamentous laxity",
+          "rationale": "Correct. Jaccoud arthropathy is a non-erosive, passively reducible deforming arthropathy caused by joint capsule and ligament laxity, classic in SLE and post-rheumatic fever."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Systemic Lupus Erythematosus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G379",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Systemic Sclerosis Leading Cause of Mortality",
+      "stem": "A 50-year-old woman with diffuse cutaneous systemic sclerosis asks what the leading cause of death is in systemic sclerosis today (since the introduction of ACE inhibitors for renal crisis). What is the leading cause of mortality?",
+      "options": [
+        {
+          "text": "Pulmonary complications",
+          "rationale": "Correct. Since ACE inhibitors dramatically cut scleroderma renal crisis mortality, pulmonary disease (SSc-ILD and PAH) is now the leading cause of death in systemic sclerosis."
+        },
+        {
+          "text": "Esophageal adenocarcinoma from chronic GERD",
+          "rationale": "Incorrect. GERD and Barrett esophagus occur in SSc but are not the leading cause of death."
+        },
+        {
+          "text": "Scleroderma renal crisis despite captopril therapy",
+          "rationale": "Incorrect. Renal crisis was historically the leading cause of death before ACE inhibitors, but pulmonary disease now dominates."
+        },
+        {
+          "text": "Digital gangrene causing septic shock",
+          "rationale": "Incorrect. Digital ulcers cause severe morbidity but rarely account for overall SSc mortality."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Systemic Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G380",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "EULAR/ACR 2019 SLE Classification Entry Criterion",
+      "stem": "According to the 2019 EULAR/ACR classification criteria for systemic lupus erythematosus, what single mandatory entry criterion must be met before additive clinical and immunologic points are scored?",
+      "options": [
+        {
+          "text": "Presence of a classic butterfly malar rash",
+          "rationale": "Incorrect. Malar rash is a weighted clinical criterion (6 points), not a mandatory entry criterion."
+        },
+        {
+          "text": "Positive antinuclear antibody (ANA) at a titer of ≥1:80 on HEp-2 cells",
+          "rationale": "Correct. The 2019 EULAR/ACR SLE criteria require ANA ≥1:80 ever as an obligatory entry criterion, followed by ≥10 additive points including at least one clinical criterion."
+        },
+        {
+          "text": "Positive anti-Smith antibody at any titer",
+          "rationale": "Incorrect. Anti-Sm is present in only ~20–30% of SLE patients and is not an obligatory entry criterion."
+        },
+        {
+          "text": "Biopsy-proven Class III or IV lupus nephritis",
+          "rationale": "Incorrect. Lupus nephritis is worth 10 points on its own, but ANA ≥1:80 is the obligatory entry criterion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Systemic Lupus Erythematosus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G381",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anifrolumab and Belimumab Targets in Refractory SLE",
+      "stem": "A 31-year-old woman with SLE has persistent severe cutaneous and musculoskeletal disease despite hydroxychloroquine, methotrexate, and prednisone 10 mg/day. Which biologic blocks the type I interferon receptor (IFNAR1) and is approved for moderate-to-severe SLE?",
+      "options": [
+        {
+          "text": "Belimumab blocking B-lymphocyte stimulator (BLyS/BAFF)",
+          "rationale": "Incorrect. Belimumab targets BLyS/BAFF (also approved for SLE and lupus nephritis), not the type I interferon receptor."
+        },
+        {
+          "text": "Tocilizumab blocking interleukin-6 receptor",
+          "rationale": "Incorrect. Tocilizumab is approved for RA, GCA, and SSc-ILD, not SLE."
+        },
+        {
+          "text": "Anifrolumab blocking type I interferon receptor subunit 1 (IFNAR1)",
+          "rationale": "Correct. Anifrolumab inhibits type I interferon signaling (IFNAR1) and is recommended by EULAR 2023 for moderate-to-severe extrarenal (especially cutaneous/articular) SLE."
+        },
+        {
+          "text": "Eculizumab blocking complement C5 cleavage",
+          "rationale": "Incorrect. Eculizumab is used for PNH, aHUS, NMOSD, and generalized myasthenia gravis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "EULAR — Recommendations for Management of SLE (2023)",
+          "url": "https://ard.bmj.com/content/83/1/15",
+          "locator": "Individual recommendations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G382",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Avacopan Complement C5a Receptor Inhibitor in ANCA Vasculitis",
+      "stem": "A 60-year-old man with severe MPO-ANCA-positive microscopic polyangiitis and poorly controlled diabetes is started on rituximab plus avacopan to minimize high-dose steroid exposure. What is the mechanism of action of avacopan?",
+      "options": [
+        {
+          "text": "Direct inhibition of proteinase-3 neutrophil enzyme",
+          "rationale": "Incorrect. Avacopan does not directly inhibit PR3 or MPO enzymes."
+        },
+        {
+          "text": "Depletion of CD19+ plasma cells in bone marrow",
+          "rationale": "Incorrect. Avacopan is an oral small-molecule complement blocker, not a B-cell-depleting antibody."
+        },
+        {
+          "text": "Inhibition of dihydroorotate dehydrogenase in lymphocytes",
+          "rationale": "Incorrect. DHODH inhibition is the mechanism of leflunomide."
+        },
+        {
+          "text": "Selective oral antagonism of the complement C5a receptor (C5aR1)",
+          "rationale": "Correct. Avacopan blocks C5aR1-mediated neutrophil activation in ANCA vasculitis (ADVOCATE trial), allowing substantial glucocorticoid sparing while maintaining remission."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "ANCA-Associated Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G383",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sjögren Syndrome Distal Renal Tubular Acidosis Complication",
+      "stem": "A 46-year-old woman with primary Sjögren syndrome presents with acute flaccid quadriparesis, serum potassium 1.9 mEq/L, non-anion-gap metabolic acidosis (bicarbonate 13 mEq/L), nephrocalcinosis, and urine pH of 6.8. What renal complication of Sjögren syndrome causes this?",
+      "options": [
+        {
+          "text": "Distal (Type 1) renal tubular acidosis from tubulointerstitial nephritis",
+          "rationale": "Correct. Lymphocytic tubulointerstitial nephritis in Sjögren syndrome impairs collecting duct H+ secretion, causing Type 1 (distal) RTA with urine pH >5.5, severe hypokalemia, and nephrocalcinosis/calcium phosphate stones."
+        },
+        {
+          "text": "Type 4 hyperkalemic renal tubular acidosis",
+          "rationale": "Incorrect. Type 4 RTA causes HYPERkalemia, not severe hypokalemic paralysis."
+        },
+        {
+          "text": "Minimal change nephrotic syndrome",
+          "rationale": "Incorrect. Minimal change disease causes heavy proteinuria and edema without non-anion-gap acidosis and nephrocalcinosis."
+        },
+        {
+          "text": "Scleroderma renal crisis microangiopathy",
+          "rationale": "Incorrect. Scleroderma renal crisis causes malignant hypertension and MAHA, not Type 1 RTA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Sjogren Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G384",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Anti-MDA5 Clinically Amyopathic Dermatomyositis Red Flag",
+      "stem": "A 50-year-old woman presents with Gottron papules, painful cutaneous palmar papules and digital skin ulcers, normal serum CK, and completely normal muscle strength, yet rapidly worsening hypoxemia over 3 weeks. Anti-MDA5 antibody is positive. What life-threatening complication is strongly associated with anti-MDA5?",
+      "options": [
+        {
+          "text": "Scleroderma renal crisis with malignant hypertension",
+          "rationale": "Incorrect. Renal crisis is linked to anti-RNA polymerase III in systemic sclerosis."
+        },
+        {
+          "text": "Rapidly progressive interstitial lung disease (RP-ILD)",
+          "rationale": "Correct. Anti-MDA5 dermatomyositis is classically clinically amyopathic with palmar papules/ulcers and carries a very high risk of fatal rapidly progressive ILD requiring aggressive multi-agent immunosuppression."
+        },
+        {
+          "text": "Acute ascending aortic aneurysm rupture",
+          "rationale": "Incorrect. Aortic rupture is linked to large-vessel vasculitis or Marfan syndrome."
+        },
+        {
+          "text": "Fulminant hepatic failure from portal thrombosis",
+          "rationale": "Incorrect. Hepatic failure is not the hallmark complication of anti-MDA5 dermatomyositis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Inflammatory Myopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G385",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Levamisole-Adulterated Cocaine ANCA Vasculitis Hallmark",
+      "stem": "A 38-year-old man who uses intranasal cocaine presents with tender, necrotic retiform purpura classically involving BOTH earlobes and cheeks, neutropenia, and high-titer dual MPO-ANCA and PR3-ANCA positivity. What is the culprit agent?",
+      "options": [
+        {
+          "text": "Methamphetamine-induced polyarteritis nodosa",
+          "rationale": "Incorrect. Methamphetamine does not characteristically produce earlobe necrotic purpura with dual ANCA and neutropenia."
+        },
+        {
+          "text": "Heroin-induced focal segmental glomerulosclerosis",
+          "rationale": "Incorrect. Heroin nephropathy causes nephrotic syndrome, not retiform earlobe necrosis."
+        },
+        {
+          "text": "Levamisole-adulterated cocaine vasculopathy/vasculitis",
+          "rationale": "Correct. Levamisole (a veterinary antihelminthic commonly cutting cocaine) causes a distinctive syndrome of retiform purpura of the ears/cheeks, agranulocytosis, and extremely high-titer dual ANCA; abstinence is primary treatment."
+        },
+        {
+          "text": "Propylthiouracil-induced drug lupus",
+          "rationale": "Incorrect. PTU can induce ANCA vasculitis, but the classic cocaine-associated earlobe necrosis is due to levamisole."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Granulomatosis With Polyangiitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557827/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G386",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tocilizumab Steroid-Sparing Role in Giant Cell Arteritis",
+      "stem": "A 74-year-old man with biopsy-proven giant cell arteritis and osteoporosis/diabetes relapses whenever his oral prednisone is tapered below 15 mg/day. Based on the GiACTA trial and EULAR guidelines, which biologic is FDA-approved to sustain steroid-free remission in GCA?",
+      "options": [
+        {
+          "text": "Infliximab anti-TNF-alpha monoclonal antibody",
+          "rationale": "Incorrect. Randomized trials proved TNF inhibitors (infliximab, adalimumab) are INEFFECTIVE in giant cell arteritis."
+        },
+        {
+          "text": "Belimumab anti-BLyS monoclonal antibody",
+          "rationale": "Incorrect. Belimumab is approved for SLE, not giant cell arteritis."
+        },
+        {
+          "text": "Mepolizumab anti-IL-5 monoclonal antibody",
+          "rationale": "Incorrect. Mepolizumab is approved for EGPA and severe eosinophilic asthma."
+        },
+        {
+          "text": "Tocilizumab anti-interleukin-6 receptor monoclonal antibody",
+          "rationale": "Correct. Tocilizumab (IL-6R blockade, GiACTA trial) markedly increases sustained glucocorticoid-free remission and reduces cumulative steroid toxicity in GCA."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Large Vessel Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G387",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "SLE Contraindicated Contraceptive in Antiphospholipid Positivity",
+      "stem": "A 25-year-old woman with SLE and positive lupus anticoagulant and anticardiolipin IgG requests contraception. Which contraceptive method is strictly contraindicated due to severe arterial and venous thrombosis risk?",
+      "options": [
+        {
+          "text": "Combined estrogen-progestin oral contraceptive pills",
+          "rationale": "Correct. Estrogen-containing contraceptives are strictly contraindicated in SLE patients with positive antiphospholipid antibodies (or active severe disease); progestin-only IUDs/implants or copper IUDs are safe alternatives."
+        },
+        {
+          "text": "Levonorgestrel-releasing intrauterine device",
+          "rationale": "Incorrect. Progestin-only IUDs do not carry estrogen-mediated thrombosis risk and are safe in APS."
+        },
+        {
+          "text": "Non-hormonal copper intrauterine device",
+          "rationale": "Incorrect. Copper IUDs are hormone-free and completely safe in SLE with APS."
+        },
+        {
+          "text": "Barrier condoms with spermicide",
+          "rationale": "Incorrect. Barrier methods carry no thrombotic risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "EULAR — Recommendations for Management of SLE (2023)",
+          "url": "https://ard.bmj.com/content/83/1/15",
+          "locator": "Contraception and Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G388",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Goodpasture (Anti-GBM) Disease Immunofluorescence Pattern",
+      "stem": "A 28-year-old male smoker presents with massive hemoptysis and rapidly progressive glomerulonephritis (creatinine 4.9 mg/dL). ANCA is negative, complement C3/C4 are normal, and anti-GBM IgG is positive. What will kidney biopsy immunofluorescence demonstrate?",
+      "options": [
+        {
+          "text": "Pauci-immune absence of immunoglobulin staining",
+          "rationale": "Incorrect. Pauci-immune crescentic GN characterizes ANCA-associated vasculitis."
+        },
+        {
+          "text": "Smooth ribbon-like linear IgG along the glomerular basement membrane",
+          "rationale": "Correct. Autoantibodies against the non-collagenous domain of alpha-3 type IV collagen produce pathognomonic linear IgG deposition along GBM and alveolar septa; treated with plasma exchange, cyclophosphamide, and steroids."
+        },
+        {
+          "text": "Granular lumpy-bumpy subepithelial IgG and C3 deposits",
+          "rationale": "Incorrect. Lumpy-bumpy subepithelial humps characterize post-streptococcal glomerulonephritis."
+        },
+        {
+          "text": "Full-house staining for IgG, IgA, IgM, C3, and C1q",
+          "rationale": "Incorrect. Full-house immunofluorescence is pathognomonic for lupus nephritis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Granulomatosis With Polyangiitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557827/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G389",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Systemic Sclerosis-Associated ILD First-Line Therapy",
+      "stem": "A 47-year-old woman with anti-Scl-70-positive diffuse cutaneous systemic sclerosis develops progressive exertional dyspnea with NSIP affecting 25% of lung parenchyma on HRCT and declining FVC. Per SLS-II and SENSCIS trials, which agents are established first-line therapies for SSc-ILD?",
+      "options": [
+        {
+          "text": "High-dose oral prednisone 60 mg daily monotherapy",
+          "rationale": "Incorrect. High-dose steroids are ineffective for SSc-ILD and precipitate scleroderma renal crisis."
+        },
+        {
+          "text": "Oral hydroxychloroquine 400 mg daily alone",
+          "rationale": "Incorrect. Hydroxychloroquine has no efficacy in SSc-ILD."
+        },
+        {
+          "text": "Mycophenolate mofetil",
+          "rationale": "Correct. Mycophenolate mofetil is the preferred first-line immunosuppressant for SSc-ILD (better tolerated than cyclophosphamide in SLS-II), with antifibrotic nintedanib (SENSCIS) or tocilizumab/rituximab added for progression."
+        },
+        {
+          "text": "Oral colchicine and D-penicillamine",
+          "rationale": "Incorrect. Neither colchicine nor D-penicillamine slows SSc-ILD progression."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Systemic Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G390",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SLE Complement C1q/C2/C4 Hereditary Deficiency Association",
+      "stem": "A 14-year-old girl develops severe early-onset systemic lupus erythematosus with prominent discoid rash and recurrent encapsulated bacterial infections. CH50 total hemolytic complement activity is completely undetectable (0 U/mL). Deficiency of which early classical complement component carries the highest (>90%) penetrance for SLE?",
+      "options": [
+        {
+          "text": "Terminal complement C5–C9 membrane attack complex",
+          "rationale": "Incorrect. C5–C9 deficiency predisposes to recurrent Neisseria meningitidis infections, not SLE."
+        },
+        {
+          "text": "C1 esterase inhibitor (C1-INH)",
+          "rationale": "Incorrect. C1-INH deficiency causes hereditary angioedema without urticaria."
+        },
+        {
+          "text": "Factor H alternative pathway regulator",
+          "rationale": "Incorrect. Factor H deficiency causes atypical hemolytic uremic syndrome (aHUS)."
+        },
+        {
+          "text": "Homozygous C1q (followed by C4 and C2) deficiency",
+          "rationale": "Correct. Early classical complement components (especially C1q, >90% SLE penetrance) are essential for clearing apoptotic nuclear debris and immune complexes; their deficiency strongly drives SLE."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Systemic Lupus Erythematosus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G391",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Eosinophilic Fasciitis (Shulman Disease) Groove Sign",
+      "stem": "A 46-year-old man develops symmetric woody induration of his forearms and legs sparing his fingers after intense unaccustomed exercise, with peau d'orange dimpling, a linear depression along superficial veins on arm elevation ('groove sign'), peripheral eosinophilia, and NO Raynaud phenomenon. How is the diagnosis confirmed?",
+      "options": [
+        {
+          "text": "Full-thickness skin-to-muscle biopsy showing thickened fibrotic fascia",
+          "rationale": "Correct. Eosinophilic fasciitis (sparing digits, no Raynaud, positive groove sign, peripheral eosinophilia) requires a deep full-thickness wedge biopsy including fascia; treated with systemic corticosteroids and methotrexate."
+        },
+        {
+          "text": "Serum anti-Scl-70 and anti-centromere antibodies",
+          "rationale": "Incorrect. SSc autoantibodies are negative in eosinophilic fasciitis."
+        },
+        {
+          "text": "Superficial punch biopsy of epidermis only",
+          "rationale": "Incorrect. A superficial punch biopsy misses the deep fascia where inflammation and thickening occur."
+        },
+        {
+          "text": "Electromyography showing myotonic discharges",
+          "rationale": "Incorrect. EMG does not diagnose fascial fibrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Systemic Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G392",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Statin-Induced Immune-Mediated Necrotizing Myopathy (Anti-HMGCR)",
+      "stem": "A 64-year-old man on atorvastatin for 3 years develops progressive proximal muscle weakness and CK of 11,500 U/L that CONTINUES to worsen 2 months after stopping atorvastatin. Muscle biopsy shows myofiber necrosis with minimal lymphocytic infiltrate. Which autoantibody confirms this diagnosis?",
+      "options": [
+        {
+          "text": "Anti-Jo-1 histidyl-tRNA synthetase antibody",
+          "rationale": "Incorrect. Anti-Jo-1 causes antisynthetase syndrome with ILD and mechanic's hands."
+        },
+        {
+          "text": "Anti-HMG-CoA reductase (anti-HMGCR) autoantibody",
+          "rationale": "Correct. Unlike self-limiting toxic statin myopathy, anti-HMGCR immune-mediated necrotizing myopathy persists after statin withdrawal and requires immunosuppression (steroids, IVIG, methotrexate/rituximab)."
+        },
+        {
+          "text": "Anti-acetylcholine receptor antibody",
+          "rationale": "Incorrect. Anti-AChR causes myasthenia gravis with normal CK."
+        },
+        {
+          "text": "Anti-topoisomerase I antibody",
+          "rationale": "Incorrect. Anti-Scl-70 is associated with diffuse systemic sclerosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Inflammatory Myopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G393",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lupus Anticoagulant Paradoxical Lab Finding",
+      "stem": "A 32-year-old woman with recurrent deep vein thrombosis has a prolonged activated partial thromboplastin time (aPTT 58 sec) that FAILS to correct on a 1:1 mixing study with normal plasma, yet she has no bleeding history and normal Factor VIII/IX/XI levels. What does this in-vitro artifact indicate?",
+      "options": [
+        {
+          "text": "Acquired hemophilia A with Factor VIII inhibitor",
+          "rationale": "Incorrect. Acquired hemophilia causes severe spontaneous mucosal/soft-tissue bleeding and markedly reduced Factor VIII activity."
+        },
+        {
+          "text": "Severe hereditary Factor IX deficiency",
+          "rationale": "Incorrect. Factor IX deficiency corrects completely on a 1:1 mixing study."
+        },
+        {
+          "text": "Lupus anticoagulant causing paradoxical in-vivo thrombosis",
+          "rationale": "Correct. Lupus anticoagulant binds phospholipid reagents in vitro (prolonging aPTT without correcting on mixing study, confirmed by dRVVT) while promoting in-vivo arterial and venous thrombosis."
+        },
+        {
+          "text": "Vitamin K deficiency from malabsorption",
+          "rationale": "Incorrect. Vitamin K deficiency prolongs PT/INR predominantly and corrects on a mixing study."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Antiphospholipid Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G394",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary CNS Vasculitis (PACNS) Diagnosis vs RCVS",
+      "stem": "A 45-year-old man presents with 4 months of insidious dull headache, progressive cognitive decline, and recurrent multifocal ischemic strokes in different vascular territories. ESR/CRP are normal, systemic workup is negative, and CSF shows lymphocytic pleocytosis (35 cells/µL) and elevated protein (110 mg/dL). What is the gold standard for confirming primary angiitis of the CNS?",
+      "options": [
+        {
+          "text": "Serum c-ANCA and p-ANCA titers",
+          "rationale": "Incorrect. Systemic inflammatory markers and ANCA are typically normal/negative in isolated primary CNS vasculitis."
+        },
+        {
+          "text": "Temporal artery biopsy of the scalp",
+          "rationale": "Incorrect. Temporal artery biopsy diagnoses giant cell arteritis, not isolated primary CNS vasculitis."
+        },
+        {
+          "text": "Carotid Doppler ultrasonography",
+          "rationale": "Incorrect. Carotid duplex evaluates extracranial atherosclerosis, not small-to-medium intracranial leptomeningeal vasculitis."
+        },
+        {
+          "text": "Leptomeningeal and cortical brain biopsy",
+          "rationale": "Correct. While catheter angiography shows multifocal beading, it cannot reliably distinguish PACNS from RCVS or atherosclerosis; leptomeningeal/cortical biopsy of a radiologically abnormal region is the diagnostic gold standard."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G395",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "IgG4-Related Disease Classic Histopathologic Triad",
+      "stem": "A 61-year-old man presents with painless bilateral submandibular gland swelling, autoimmune pancreatitis, retroperitoneal fibrosis with hydronephrosis, and serum IgG4 of 540 mg/dL. Which histologic triad on tissue biopsy defines IgG4-related disease?",
+      "options": [
+        {
+          "text": "Dense lymphoplasmacytic infiltrate, storiform fibrosis, and obliterative phlebitis",
+          "rationale": "Correct. IgG4-related disease is defined histologically by dense IgG4+ lymphoplasmacytic infiltrate (IgG4+/IgG+ ratio >40%), swirling storiform fibrosis, and obliterative phlebitis."
+        },
+        {
+          "text": "Caseating granulomas with Langhans giant cells",
+          "rationale": "Incorrect. Caseating granulomas define tuberculosis."
+        },
+        {
+          "text": "Fibrinoid necrosis of medium arteries with microaneurysms",
+          "rationale": "Incorrect. Medium-vessel fibrinoid necrosis defines polyarteritis nodosa."
+        },
+        {
+          "text": "Subepithelial IgA deposits with neutrophil microabscesses",
+          "rationale": "Incorrect. Subepithelial IgA microabscesses define dermatitis herpetiformis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Systemic Rheumatic Diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G396",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Behçet Disease Oral Ulcer First-Line Preventive Drug",
+      "stem": "A 29-year-old man with mucocutaneous Behçet disease has frequent painful oral and genital ulcers without ocular, CNS, or major vascular involvement. Alongside topical steroids, which oral agent is first-line to prevent recurrent mucocutaneous flares?",
+      "options": [
+        {
+          "text": "Intravenous cyclophosphamide monthly pulses",
+          "rationale": "Incorrect. Cyclophosphamide is reserved for life-threatening arterial aneurysms or severe CNS parenchymal Behçet, not isolated mucocutaneous ulcers."
+        },
+        {
+          "text": "Oral colchicine (or apremilast for refractory oral ulcers)",
+          "rationale": "Correct. EULAR recommends oral colchicine as first-line preventive therapy for mucocutaneous Behçet disease (especially genital ulcers and erythema nodosum), with apremilast (PDE-4 inhibitor) FDA-approved for refractory oral ulcers."
+        },
+        {
+          "text": "Oral warfarin targeting INR 2.5",
+          "rationale": "Incorrect. Anticoagulation has no role in mucocutaneous Behçet ulcers."
+        },
+        {
+          "text": "Oral acyclovir 400 mg twice daily",
+          "rationale": "Incorrect. Behçet ulcers are sterile autoinflammatory lesions unrelated to HSV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Behcet Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G397",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kawasaki Disease Coronary Aneurysm Prevention Window",
+      "stem": "A 4-year-old boy has 6 days of high fever, bilateral non-purulent conjunctivitis, strawberry tongue, erythematous palms/soles, polymorphous rash, and cervical lymphadenopathy. What is the mandatory treatment within 10 days of fever onset to reduce coronary artery aneurysms from ~25% to <5%?",
+      "options": [
+        {
+          "text": "Oral amoxicillin for 10 days alone",
+          "rationale": "Incorrect. Antibiotics treat scarlet fever, not Kawasaki medium-vessel vasculitis."
+        },
+        {
+          "text": "Oral hydroxychloroquine plus methotrexate",
+          "rationale": "Incorrect. Neither hydroxychloroquine nor methotrexate prevents coronary aneurysms in Kawasaki disease."
+        },
+        {
+          "text": "Single-dose IVIG (2 g/kg) plus oral aspirin",
+          "rationale": "Correct. High-dose IVIG (2 g/kg over 10–12 hours) combined with aspirin within 10 days of fever onset dramatically prevents coronary artery aneurysms in Kawasaki disease."
+        },
+        {
+          "text": "Intravenous cyclophosphamide pulse therapy",
+          "rationale": "Incorrect. Cyclophosphamide is not used for Kawasaki disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G398",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ANCA Vasculitis Maintenance Therapy After Remission",
+      "stem": "A 56-year-old woman with PR3-ANCA-positive GPA achieves complete clinical remission after 4 months of rituximab and glucocorticoids. Based on the MAINRITSAN trials and ACR/EULAR guidelines, what is the preferred remission maintenance regimen?",
+      "options": [
+        {
+          "text": "Continue oral cyclophosphamide for 5 years",
+          "rationale": "Incorrect. Prolonged cyclophosphamide causes severe hemorrhagic cystitis, bladder cancer, infertility, and MDS/AML."
+        },
+        {
+          "text": "Discontinue all immunosuppression immediately at month 4",
+          "rationale": "Incorrect. Stopping maintenance therapy prematurely leads to >50% relapse rates, especially in PR3-ANCA GPA."
+        },
+        {
+          "text": "Switch to oral sulfasalazine 2 g daily",
+          "rationale": "Incorrect. Sulfasalazine has no efficacy in ANCA vasculitis."
+        },
+        {
+          "text": "Scheduled rituximab infusions (500 mg every 6 months) for ≥24–48 months",
+          "rationale": "Correct. Scheduled rituximab (superior to azathioprine in MAINRITSAN) is the preferred remission maintenance therapy for severe GPA/MPA for at least 24–48 months."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Granulomatosis With Polyangiitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557827/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G399",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SLE Neuropsychiatric Psychosis vs Steroid Psychosis",
+      "stem": "A 24-year-old woman with SLE develops acute paranoia, visual hallucinations, and seizures. Which autoantibody is classically associated with neuropsychiatric lupus (lupus psychosis/depression) and lupus hepatitis?",
+      "options": [
+        {
+          "text": "Anti-ribosomal P protein antibody",
+          "rationale": "Correct. Anti-ribosomal P antibodies are strongly associated with neuropsychiatric SLE (especially lupus psychosis and severe depression) as well as lupus-associated hepatitis."
+        },
+        {
+          "text": "Anti-smooth muscle antibody (ASMA)",
+          "rationale": "Incorrect. ASMA is associated with Type 1 autoimmune hepatitis, not lupus psychosis."
+        },
+        {
+          "text": "Anti-parietal cell antibody",
+          "rationale": "Incorrect. Anti-parietal cell antibodies cause pernicious anemia."
+        },
+        {
+          "text": "Anti-phospholipase A2 receptor antibody",
+          "rationale": "Incorrect. Anti-PLA2R causes primary idiopathic membranous nephropathy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Gastrointestinal Manifestations of Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585761/",
+          "locator": "Autoimmune Hepatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G400",
+      "unitId": "W5G-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sjögren Syndrome Objective Diagnostic Biopsy Criterion",
+      "stem": "A 51-year-old woman has severe keratoconjunctivitis sicca (Schirmer test 2 mm/5 min) and xerostomia, but her anti-Ro/SSA and anti-La/SSB antibodies are negative. What is the gold-standard tissue test to establish a diagnosis of seronegative primary Sjögren syndrome?",
+      "options": [
+        {
+          "text": "Punch biopsy of the buccal mucosa for IgA",
+          "rationale": "Incorrect. Buccal mucosa biopsy for IgA does not diagnose Sjögren syndrome."
+        },
+        {
+          "text": "Minor labial salivary gland biopsy showing focal lymphocytic sialadenitis",
+          "rationale": "Correct. Minor labial salivary gland biopsy showing focal lymphocytic sialadenitis with a focus score ≥1 (≥50 lymphocytes per 4 mm²) confirms Sjögren syndrome even when anti-Ro/La are negative."
+        },
+        {
+          "text": "Fine-needle aspiration of a cervical lymph node",
+          "rationale": "Incorrect. Lymph node FNA evaluates lymphoma, not focal lymphocytic sialadenitis."
+        },
+        {
+          "text": "Sural nerve biopsy for necrotizing vasculitis",
+          "rationale": "Incorrect. Sural nerve biopsy evaluates vasculitic neuropathy, not Sjögren sicca criteria."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Sjogren Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

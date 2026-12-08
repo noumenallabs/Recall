@@ -1,0 +1,2259 @@
+{
+  "module": "general-pathology",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "PG01-N",
+      "unitId": "PG01",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Reversible vs Irreversible Cell Injury & Cellular Adaptations",
+      "note": "Reversible cell injury begins with ATP depletion -> Na+/K+-ATPase failure -> cellular swelling (hydropic change, earliest light-microscopy sign), ER swelling/ribosomal detachment, plasma membrane blebs, and myelin figures. Irreversible cell injury is marked by severe mitochondrial dysfunction (amorphous flocculent densities), profound plasma membrane damage, lysosomal rupture, and nuclear pyknosis -> karyorrhexis -> karyolysis. Cellular adaptations include hypertrophy (increased cell size), hyperplasia (increased cell number), atrophy (ubiquitin-proteasome degradation + autophagy), and metaplasia (reversible switch of adult cell type, e.g., Barrett esophagus columnar metaplasia).",
+      "reviewTrap": "Trap: Plasma membrane blebbing and cellular swelling are REVERSIBLE, whereas mitochondrial amorphous densities and membrane rupture signify IRREVERSIBLE cell death.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cell Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Reversible vs irreversible injury",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Cellular Adaptation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430935/",
+          "locator": "Hypertrophy, hyperplasia, metaplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG02-N",
+      "unitId": "PG02",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Necrosis Patterns & Regulated Necrosis (Necroptosis, Pyroptosis, Ferroptosis)",
+      "note": "Coagulative necrosis preserves tissue architecture ('ghost cells') in ischemic solid organs EXCEPT the brain, which undergoes liquefactive necrosis (also seen in bacterial abscesses). Caseous necrosis shows cheese-like granulomatous debris (TB, systemic fungi); enzymatic fat necrosis forms chalky white saponified soaps in acute pancreatitis (von Kossa positive); fibrinoid necrosis deposits bright pink immune complexes/fibrin in malignant hypertension and vasculitis. Regulated necrosis pathways include necroptosis (RIPK1-RIPK3-MLKL, caspase-independent), pyroptosis (caspase-1/inflammasome -> IL-1beta + gasdermin D pores), and ferroptosis (iron-dependent lipid peroxidation inhibited by GPX4).",
+      "reviewTrap": "Trap: Cerebral infarction undergoes LIQUEFACTIVE necrosis despite being ischemic, whereas myocardial, renal, and splenic infarcts undergo coagulative necrosis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Necrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Morphologic patterns and regulated necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG03-N",
+      "unitId": "PG03",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Apoptosis: Intrinsic vs Extrinsic Pathways, BCL-2 & Caspases",
+      "note": "Apoptosis is ATP-dependent, non-inflammatory programmed cell death showing cell shrinkage, chromatin condensation, apoptotic bodies, phosphatidylserine flipping (annexin V+ eat-me signal), and 180-bp DNA laddering on gel electrophoresis (TUNEL+). Intrinsic (mitochondrial) pathway is controlled by pro-apoptotic BAX/BAK (forming mitochondrial pores releasing cytochrome c -> Apaf-1 -> caspase-9) vs anti-apoptotic BCL-2/BCL-xL (overexpressed in follicular lymphoma t(14;18)). Extrinsic (death receptor) pathway uses Fas (CD95)/FasL or TNF-R1 -> FADD -> caspase-8. Both converge on executioner caspases-3 and -6.",
+      "reviewTrap": "Trap: Apoptosis elicits NO acute inflammatory infiltrate and keeps the plasma membrane intact, whereas necrosis ruptures the plasma membrane and provokes intense inflammation.",
+      "anchors": [
+        {
+          "label": "StatPearls · Apoptosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Intrinsic vs extrinsic pathways",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "NCBI Bookshelf · Caspases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK6198/",
+          "locator": "BCL-2 and caspase cascade",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG04-N",
+      "unitId": "PG04",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Intracellular Pigments & Dystrophic vs Metastatic Calcification",
+      "note": "Lipofuscin ('wear-and-tear' lipid peroxidation pigment) causes brown atrophy of heart/liver. Hemosiderin stains deep blue with Prussian blue (Perls stain) in hemorrhage and hemochromatosis; melanin stains black with Fontana-Masson. Dystrophic calcification deposits calcium in DEAD/DAMAGED tissue with NORMAL serum calcium (atherosclerotic plaques, calcific aortic stenosis, TB granulomas, psammoma bodies in papillary thyroid/serous ovarian/meningioma/mesothelioma). Metastatic calcification deposits calcium in NORMAL tissue due to HYPERCALCEMIA (hyperparathyroidism, malignancy, vitamin D toxicity, CKD), preferentially affecting acid-secreting organs (gastric mucosa, kidneys, lungs, systemic arteries).",
+      "reviewTrap": "Trap: Psammoma bodies (concentric laminated dystrophic calcification) occur in Papillary thyroid carcinoma, Serous ovarian cystadenocarcinoma, Meningioma, and Mesothelioma ('PSaMMoma').",
+      "anchors": [
+        {
+          "label": "StatPearls · Pathologic Calcification",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537358/",
+          "locator": "Dystrophic vs metastatic",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Hemosiderosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448127/",
+          "locator": "Prussian blue stain",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG05-N",
+      "unitId": "PG05",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Acute Inflammation, Leukocyte Extravasation & LAD-1 vs LAD-2",
+      "note": "Acute inflammation begins with arteriolar vasodilation (histamine, NO, PGs) and endothelial retraction in postcapillary venules (histamine, bradykinin, leukotrienes C4/D4/E4). Leukocyte extravasation: (1) Rolling — E/P-selectins (from Weibel-Palade bodies) bind Sialyl-Lewis X (defect -> LAD-2, fucosylation error); (2) Tight adhesion — integrins LFA-1/Mac-1 (CD18) bind ICAM-1/VCAM-1 (defect -> LAD-1: delayed umbilical cord separation, neutrophilia, recurrent infections WITHOUT pus); (3) Diapedesis — PECAM-1 (CD31); (4) Chemotaxis — C5a, LTB4, IL-8, bacterial fMLP. Chronic granulomatous disease (NADPH oxidase defect) causes catalase-positive infections with negative DHR/NBT test.",
+      "reviewTrap": "Trap: LAD-1 (CD18 beta-2 integrin defect) causes delayed umbilical cord separation and leukocytosis with ABSENT pus at infection sites.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Leukocyte adhesion cascade",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Leukocyte Adhesion Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539770/",
+          "locator": "LAD-1 vs LAD-2",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG06-N",
+      "unitId": "PG06",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Chemical Mediators of Inflammation, Arachidonic Acid & Complement",
+      "note": "Phospholipase A2 releases arachidonic acid (inhibited by corticosteroids). COX pathway generates PGI2 (vasodilates, inhibits platelets), TXA2 (vasoconstricts, aggregates platelets), and PGE2 (fever, pain sensitization, vasodilation). 5-LOX generates LTB4 (neutrophil chemotaxis) and LTC4/D4/E4 (bronchoconstriction, vasoconstriction, increased permeability). Complement: C3b (opsonization), C3a/C5a (anaphylatoxins; C5a also chemotactic), C5b-9 (MAC — deficiency causes recurrent Neisseria infections). C1-esterase inhibitor deficiency causes hereditary angioedema via excess bradykinin (NO urticaria).",
+      "reviewTrap": "Trap: Bradykinin-mediated hereditary angioedema (C1-INH deficiency) and ACEi angioedema lack urticaria/pruritus and do NOT respond to antihistamines or epinephrine.",
+      "anchors": [
+        {
+          "label": "StatPearls · Inflammatory Mediators",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526114/",
+          "locator": "Eicosanoids and complement",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG07-N",
+      "unitId": "PG07",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Chronic Inflammation, Macrophage Activation & Granulomatous Disease",
+      "note": "Chronic inflammation features macrophages, lymphocytes, plasma cells, tissue destruction, and fibrosis. Classical M1 macrophages (activated by IFN-gamma/LPS) produce ROS, NO, IL-12, and drive Th1 microbicidal killing; alternative M2 macrophages (IL-4/IL-13) produce TGF-beta and IL-10 for tissue repair and fibrosis. Granulomas are organized collections of epithelioid histiocytes (activated macrophages) surrounded by lymphocytes and multinucleated giant cells (Langhans horseshoe nuclei in TB/sarcoid; foreign-body haphazard nuclei). Th1 CD4+ T cells secrete IFN-gamma and TNF-alpha to maintain granulomas — hence anti-TNF biologics risk latent TB reactivation.",
+      "reviewTrap": "Trap: TNF-alpha is essential to maintain granuloma structural integrity, which is why screening for latent tuberculosis is mandatory before starting infliximab or adalimumab.",
+      "anchors": [
+        {
+          "label": "StatPearls · Granulomatous Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554586/",
+          "locator": "Epithelioid cells and Th1 cytokines",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493171/",
+          "locator": "M1 vs M2 macrophages",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG08-N",
+      "unitId": "PG08",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Wound Healing, Collagen Remodeling, Keloids & Hypertrophic Scars",
+      "note": "Cutaneous wound healing progresses through hemostasis -> inflammation (neutrophils 24h -> macrophages 48-72h) -> proliferation (granulation tissue: fibroblasts, VEGF angiogenesis, Type III collagen) -> remodeling (metalloproteinases with ZINC cofactor replace Type III with stronger Type I collagen; tensile strength reaches ~70–80% of normal skin, never 100%). Myofibroblasts mediate wound contraction in secondary intention. Hypertrophic scars stay within original wound borders (parallel Type III collagen) and regress; keloids extend BEYOND wound borders (haphazard thick Type I & III collagen, earlobes/sternum) and recur after excision.",
+      "reviewTrap": "Trap: Matrix metalloproteinases (MMPs) require ZINC to remodel Type III granulation collagen into mature Type I scar collagen; zinc deficiency causes delayed wound healing.",
+      "anchors": [
+        {
+          "label": "StatPearls · Wound Healing",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Phases and tensile strength",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Keloid vs Hypertrophic Scar",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470598/",
+          "locator": "Collagen architecture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG09-N",
+      "unitId": "PG09",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Edema Pathophysiology, Transudate vs Exudate & Chronic Passive Congestion",
+      "note": "Transudates (low protein, low LDH, specific gravity <1.012) arise from raised hydrostatic pressure (heart failure, portal hypertension) or reduced oncotic pressure (nephrotic syndrome, cirrhosis, kwashiorkor). Exudates (high protein, high LDH, specific gravity >1.020) arise from increased vascular permeability in inflammation or malignancy (Light criteria for pleural fluid). Chronic passive pulmonary congestion (left heart failure) produces hemosiderin-laden macrophages ('heart failure cells') and brown induration. Chronic passive hepatic congestion (right heart failure) causes centrilobular (Zone 3) hemorrhagic necrosis giving a mottled 'nutmeg liver' appearance.",
+      "reviewTrap": "Trap: Nutmeg liver reflects centrilobular (Zone 3) necrosis around the central hepatic vein due to right-sided heart failure or Budd-Chiari venous outflow obstruction.",
+      "anchors": [
+        {
+          "label": "StatPearls · Edema",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537065/",
+          "locator": "Transudate vs exudate",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Congestive Hepatopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482447/",
+          "locator": "Nutmeg liver Zone 3",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG10-N",
+      "unitId": "PG10",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Hemostasis, Virchow Triad & Inherited Thrombophilias",
+      "note": "Primary hemostasis: vWF binds subendothelial collagen and platelet GpIb (deficient in Bernard-Soulier -> giant platelets); GpIIb/IIIa cross-links fibrinogen (deficient in Glanzmann thrombasthenia -> normal platelet count, absent aggregation). Virchow triad: endothelial injury, stasis/turbulence, and hypercoagulability. Factor V Leiden (most common inherited thrombophilia) mutates the cleavage site of Factor V, making it resistant to inactivation by Activated Protein C (APC). Lines of Zahn (alternating pale platelet/fibrin layers and dark RBC layers) prove a thrombus formed antemortem in flowing blood (vs postmortem 'chicken-fat/currant-jelly' clot).",
+      "reviewTrap": "Trap: Lines of Zahn are pathognomonic of an ANTEMORTEM thrombus formed in circulating blood; postmortem clots lack lines of Zahn and are not attached to the vessel wall.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538430/",
+          "locator": "Primary and secondary pathways",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Factor V Leiden",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507708/",
+          "locator": "APC resistance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG11-N",
+      "unitId": "PG11",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Embolism Syndromes, Red vs White Infarction & Septic Shock",
+      "note": "Fat embolism syndrome appears 24–72h after long-bone fractures with the classic triad: hypoxemia/dyspnea, neurologic confusion, and petechial rash (axilla/chest/conjunctiva). Amniotic fluid embolism during labor causes sudden cardiopulmonary collapse + DIC with fetal squamous cells/mucin in maternal pulmonary capillaries. White (anemic) infarcts occur in solid organs with end-arterial supply (heart, kidney, spleen); red (hemorrhagic) infarcts occur in dual-blood-supply organs (lung, liver), loose tissues, venous occlusion (testicular/ovarian torsion), or reperfused tissue.",
+      "reviewTrap": "Trap: Pulmonary infarction is RED (hemorrhagic) because of dual pulmonary + bronchial arterial supply, whereas renal and splenic infarcts are WHITE (pale/anemic).",
+      "anchors": [
+        {
+          "label": "StatPearls · Fat Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499885/",
+          "locator": "Classic clinical triad",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Circulatory Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Shock mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG12-N",
+      "unitId": "PG12",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Amyloidosis: AL, AA, ATTR, Dialysis & Congo Red Pathology",
+      "note": "Amyloidosis results from extracellular deposition of misfolded insoluble beta-pleated sheet fibrils staining salmon-pink with Congo red and showing APPLE-GREEN birefringence under polarized light. Major types: AL (immunoglobulin light chains -> multiple myeloma), AA (serum amyloid A -> chronic inflammation like RA, IBD, TB, FMF), ATTR (transthyretin -> wild-type senile systemic cardiac amyloidosis or hereditary neuropathy/cardiomyopathy), A-beta-2M (beta-2-microglobulin -> long-term hemodialysis carpal tunnel/arthropathy), and localized A-beta (Alzheimer) or calcitonin (medullary thyroid carcinoma). Abdominal fat pad aspirate is the safest initial biopsy site.",
+      "reviewTrap": "Trap: Spleen amyloidosis causes 'sago spleen' (localized to splenic white-pulp follicles) or 'lardaceous spleen' (diffuse red-pulp sinusoids); kidney is the most common organ causing death in systemic amyloidosis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "AL, AA, ATTR, and Congo red",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Cardiac Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK580521/",
+          "locator": "AL vs ATTR",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG13-N",
+      "unitId": "PG13",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Neoplasia Hallmarks, Differentiation, Grading vs Staging & Metastasis",
+      "note": "Invasion and metastasis are the most reliable features separating malignant from benign tumors. Tumor GRADE reflects histologic differentiation/mitoses, whereas TNM STAGE (tumor size, nodes, distant metastasis) has far greater prognostic weight. Carcinomas spread primarily via lymphatics (except hematogenous-predominant RCC, HCC, follicular thyroid, choriocarcinoma), while sarcomas spread primarily hematogenously. The Warburg effect refers to cancer cells favoring aerobic glycolysis even with abundant oxygen to supply carbon intermediates for rapid biosynthesis; loss of E-cadherin enables epithelial-mesenchymal transition (EMT) and invasion.",
+      "reviewTrap": "Trap: TNM clinical/pathologic STAGE is more important than histologic GRADE for predicting patient prognosis; follicular thyroid carcinoma spreads hematogenously, whereas papillary thyroid carcinoma spreads lymphatically.",
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer Staging",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "TNM staging principles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG14-N",
+      "unitId": "PG14",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Proto-Oncogenes, Tumor Suppressor Genes & Knudson Two-Hit Hypothesis",
+      "note": "Proto-oncogenes require only ONE gain-of-function hit (dominant at cellular level): RAS (GTPase -> pancreatic/colon/lung), MYC (transcription factor -> Burkitt t(8;14)), HER2/ERBB2 (RTK -> breast), BCR-ABL (t(9;22) -> CML), RET (MEN 2A/2B), BRAF V600E (melanoma, papillary thyroid, hairy cell leukemia). Tumor suppressor genes require TWO loss-of-function hits (Knudson hypothesis): TP53 ('guardian of the genome' -> arrests G1 via p21 or induces BAX apoptosis; germline mutation = Li-Fraumeni SBLA tumors), RB1 (controls G1->S checkpoint by sequestering E2F; germline = bilateral retinoblastoma + osteosarcoma), APC (colon), and VHL (clear cell RCC).",
+      "reviewTrap": "Trap: Hyperphosphorylation of RB protein by cyclin D/CDK4 INACTIVATES RB, releasing E2F to push the cell from G1 into S phase; hypophosphorylated RB is the active tumor-suppressing form.",
+      "anchors": [
+        {
+          "label": "StatPearls · Retinoblastoma & RB1",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545276/",
+          "locator": "Knudson two-hit hypothesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG15-N",
+      "unitId": "PG15",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Viral & Chemical Carcinogenesis (HPV E6/E7, EBV, HBV, Aflatoxin)",
+      "note": "High-risk HPV (16, 18) drives cervical/oropharyngeal SCC via E6 (degrades p53) and E7 (binds/inactivates RB). EBV causes Burkitt lymphoma, nasopharyngeal carcinoma, Hodgkin lymphoma, and CNS lymphoma in HIV. HBV/HCV drive hepatocellular carcinoma; Aspergillus flavus aflatoxin B1 causes a signature codon 249 TP53 mutation in HCC. HTLV-1 causes adult T-cell leukemia/lymphoma (flower cells, hypercalcemia); HHV-8 causes Kaposi sarcoma and primary effusion lymphoma. Chemical carcinogens: asbestos (bronchogenic carcinoma most common, mesothelioma most specific), vinyl chloride (hepatic angiosarcoma), aromatic amines/aniline dyes (urothelial bladder cancer).",
+      "reviewTrap": "Trap: In asbestos-exposed smokers, BRONCHOGENIC CARCINOMA is far more common than mesothelioma, although mesothelioma is more specific to asbestos exposure.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical Cancer & HPV",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "HPV E6 and E7",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG16-N",
+      "unitId": "PG16",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Paraneoplastic Syndromes: Endocrine, Hematologic & Neurologic",
+      "note": "Hypercalcemia of malignancy arises from PTHrP (squamous cell lung/head-neck, RCC, breast) or 1,25-(OH)2-D (Hodgkin/NHL). Small cell lung cancer (SCLC) causes SIADH (ADH), ectopic Cushing syndrome (ACTH), and Lambert-Eaton myasthenic syndrome (anti-presynaptic P/Q-type VGCC antibodies — weakness IMPROVES with repeated use). Thymoma causes myasthenia gravis (anti-AChR) and pure red cell aplasia. Pancreatic adenocarcinoma causes Trousseau migratory superficial thrombophlebitis. Polycythemia via ectopic EPO occurs in RCC, HCC, hemangioblastoma, and pheochromocytoma.",
+      "reviewTrap": "Trap: Squamous cell lung cancer classically produces PTHrP (hypercalcemia), whereas small cell lung cancer produces ADH (SIADH), ACTH (Cushing), and Lambert-Eaton syndrome.",
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Paraneoplastic syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG17-N",
+      "unitId": "PG17",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Hypersensitivity Reactions (Types I–IV) & Transplant Immunology",
+      "note": "Type I (Immediate/Anaphylactic): IgE cross-links Fc-epsilon-RI on mast cells/basophils -> histamine/tryptase (early) and leukotrienes/eosinophils (late). Type II (Antibody-mediated): IgG/IgM directly against cell/matrix antigens (AIHA, Goodpasture, Graves stimulating, Myasthenia blocking). Type III (Immune complex): circulating antigen-antibody complexes activate complement -> neutrophil vasculitis/nephritis (SLE, PSGN, Arthus reaction, serum sickness). Type IV (Delayed T-cell mediated): CD4+ Th1/macrophages or CD8+ CTLs, NO antibodies (PPD/Mantoux test, contact dermatitis, Type 1 diabetes, Guillain-Barre).",
+      "reviewTrap": "Trap: Both Graves disease (stimulating TSH-R antibody) and myasthenia gravis (blocking ACh-R antibody) are Type II hypersensitivity reactions without cell lysis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Type III immune complex disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG18-N",
+      "unitId": "PG18",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Primary Immunodeficiencies: XLA, CVID, Hyper-IgM, Wiskott-Aldrich & SCID",
+      "note": "Bruton X-linked agammaglobulinemia (BTK tyrosine kinase defect): absent B cells, absent lymphoid tissue/tonsils, recurrent sinopulmonary/enteroviral infections after 6 months (when maternal IgG wanes). Selective IgA deficiency (most common): mucosal infections, Giardia, anaphylaxis to IgA-containing blood products. Hyper-IgM syndrome (CD40L defect on T cells): impaired class switching -> high IgM, low IgG/IgA/IgE, opportunistic Pneumocystis/Cryptosporidium. Wiskott-Aldrich (X-linked WAS gene): WATER (Wiskott, Aldrich, Thrombocytopenia with small platelets, Eczema, Recurrent infections). Chediak-Higashi (LYST phagolysosome fusion defect): oculocutaneous albinism, peripheral neuropathy, giant cytoplasmic granules in neutrophils.",
+      "reviewTrap": "Trap: Wiskott-Aldrich syndrome features MICROTHROMBOCYTOPENIA (small platelets), unlike Bernard-Soulier syndrome which features giant platelets.",
+      "anchors": [
+        {
+          "label": "StatPearls · Leukocyte Adhesion Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539770/",
+          "locator": "Phagocyte immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG19-N",
+      "unitId": "PG19",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Transfusion Reactions: AHTR, FNHTR, TRALI vs TACO & Anaphylaxis",
+      "note": "Acute hemolytic transfusion reaction (ABO mismatch, Type II): fever, flank pain, hemoglobinuria, DIC within minutes -> STOP transfusion, IV saline, direct Coombs test. Febrile non-hemolytic transfusion reaction (most common; donor leukocyte cytokines): benign fever/chills prevented by leukoreduction. TRALI (donor anti-HLA/anti-neutrophil antibodies activating pulmonary neutrophils within 6h): non-cardiogenic pulmonary edema (normal BNP/PCWP, fever/hypotension, leading cause of transfusion fatality). TACO (volume overload within 6h): cardiogenic pulmonary edema (high BNP, JVD, hypertension, responds to furosemide). IgA-deficient recipients suffer rapid anaphylaxis treated with epinephrine and washed RBCs.",
+      "reviewTrap": "Trap: Both TRALI and TACO cause acute bilateral pulmonary infiltrates within 6 hours of transfusion, but TACO shows hypertension, JVD, and high BNP (responds to diuretics), whereas TRALI shows hypotension and normal BNP.",
+      "anchors": [
+        {
+          "label": "StatPearls · ARDS & Non-Cardiogenic Edema",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "TRALI pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG20-N",
+      "unitId": "PG20",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Blood Banking, Storage Lesions & Component Therapy",
+      "note": "Whole blood/PRBCs are stored at 2–6°C (CPDA-1: 35 days; SAGM/AS-1: 42 days); storage lesions include falling 2,3-BPG (left-shifted O2 curve), falling ATP/pH, and rising extracellular K+ and ammonia. Platelets are stored at 20–24°C with continuous gentle agitation for 5 days, making them the blood product with the HIGHEST risk of bacterial contamination. Fresh frozen plasma (FFP, stored <= -18°C) replaces all clotting factors; cryoprecipitate (thawed FFP at 4°C) is rich in fibrinogen, Factor VIII, vWF, Factor XIII, and fibronectin. Gamma-irradiation of cellular blood products prevents transfusion-associated GVHD in immunocompromised hosts by inactivating donor T lymphocytes.",
+      "reviewTrap": "Trap: Room-temperature platelet concentrates (20–24°C) carry the highest risk of bacterial sepsis, and gamma-irradiation—not simple leukoreduction—is required to prevent fatal transfusion-associated GVHD.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538430/",
+          "locator": "Cryoprecipitate and FFP factors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "PG01-Q1",
+      "unitId": "PG01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hallmark of irreversible cell injury",
+      "stem": "During acute myocardial ischemia, which ultrastructural electron-microscopy finding marks the point of no return (irreversible cell injury)?",
+      "options": [
+        {
+          "text": "Plasma membrane surface blebs",
+          "rationale": "Surface blebbing occurs during reversible injury."
+        },
+        {
+          "text": "Detachment of ribosomes from RER",
+          "rationale": "Ribosomal detachment reduces protein synthesis reversibly."
+        },
+        {
+          "text": "Amorphous densities in mitochondria",
+          "rationale": "Flocculent amorphous mitochondrial densities and severe membrane disruption define irreversible cell death."
+        },
+        {
+          "text": "Cellular swelling with ER dilation",
+          "rationale": "Hydropic swelling is the earliest reversible change from Na+/K+-ATPase failure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Cell Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Irreversible hallmarks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG01-Q2",
+      "unitId": "PG01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Barrett esophagus cellular adaptation",
+      "stem": "Distal esophageal biopsy in a 56-year-old man with chronic GERD shows replacement of stratified squamous epithelium by intestinal-type columnar epithelium with goblet cells. What adaptation is this?",
+      "options": [
+        {
+          "text": "Squamous hyperplasia",
+          "rationale": "Hyperplasia increases cell number without changing cell type."
+        },
+        {
+          "text": "Carcinoma in situ",
+          "rationale": "Barrett metaplasia is adaptive and reversible, preceding dysplasia/carcinoma."
+        },
+        {
+          "text": "Columnar metaplasia",
+          "rationale": "Reversible reprogramming of stem cells to an epithelium better suited to chronic acid stress."
+        },
+        {
+          "text": "Cellular hypertrophy",
+          "rationale": "Hypertrophy enlarges existing cells without switching epithelial lineage."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Cellular Adaptation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430935/",
+          "locator": "Metaplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG01-Q3",
+      "unitId": "PG01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Nuclear changes in necrosis sequence",
+      "stem": "In irreversible ischemic necrosis, nuclear shrinkage with intense basophilia followed by fragmentation into nuclear dust represents which two sequential changes?",
+      "options": [
+        {
+          "text": "Karyorrhexis then autophagy",
+          "rationale": "Autophagy is cytoplasmic self-digestion, not nuclear necrosis."
+        },
+        {
+          "text": "Pyknosis then karyorrhexis",
+          "rationale": "Pyknosis (condensation/shrinkage) precedes karyorrhexis (fragmentation) and karyolysis (dissolution)."
+        },
+        {
+          "text": "Karyolysis then pyknosis",
+          "rationale": "Karyolysis is complete nuclear fading, occurring last."
+        },
+        {
+          "text": "Chromatin margination then budding",
+          "rationale": "Describes apoptotic nuclear condensation and blebbing."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cell Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526045/",
+          "locator": "Pyknosis and karyorrhexis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG02-Q1",
+      "unitId": "PG02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Ischemic brain infarction necrosis pattern",
+      "stem": "Two weeks after a massive middle cerebral artery stroke, brain autopsy shows a fluid-filled cystic cavity lined by lipid-laden macrophages (gitter cells). Which necrosis pattern occurred?",
+      "options": [
+        {
+          "text": "Coagulative necrosis",
+          "rationale": "Occurs in ischemic heart, kidney, and spleen, NOT the brain."
+        },
+        {
+          "text": "Caseous necrosis",
+          "rationale": "Seen in tuberculous and fungal granulomas."
+        },
+        {
+          "text": "Fibrinoid necrosis",
+          "rationale": "Seen in arterial walls in vasculitis and malignant hypertension."
+        },
+        {
+          "text": "Liquefactive necrosis",
+          "rationale": "Cerebral ischemia uniquely produces liquefactive necrosis due to high lipid content and microglial enzymatic digestion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Necrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Liquefactive necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG02-Q2",
+      "unitId": "PG02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Pyroptosis caspase and cytokine signature",
+      "stem": "During intracellular bacterial infection, inflammasome activation cleaves a specific caspase that activates IL-1beta and opens gasdermin D plasma membrane pores. Which pathway is this?",
+      "options": [
+        {
+          "text": "Pyroptosis via caspase-1",
+          "rationale": "Pyroptosis is inflammasome/caspase-1-driven lytic cell death releasing fever-inducing IL-1beta."
+        },
+        {
+          "text": "Intrinsic apoptosis via caspase-9",
+          "rationale": "Non-inflammatory cell death without IL-1beta release."
+        },
+        {
+          "text": "Necroptosis via RIPK3/MLKL",
+          "rationale": "Necroptosis is caspase-independent and mediated by RIPK1/RIPK3/MLKL."
+        },
+        {
+          "text": "Ferroptosis via lipid peroxidation",
+          "rationale": "Iron-dependent oxidative membrane death suppressed by GPX4."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Necrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Pyroptosis and ferroptosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG02-Q3",
+      "unitId": "PG02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Enzymatic fat necrosis in acute pancreatitis",
+      "stem": "Laparoscopy in severe acute pancreatitis reveals chalky white, firm nodules scattered across the omentum and mesentery. Which biochemical process creates these chalky deposits?",
+      "options": [
+        {
+          "text": "Immune complexes deposit fibrin in arterioles",
+          "rationale": "Describes fibrinoid necrosis."
+        },
+        {
+          "text": "Dystrophic calcification of hyaline casts",
+          "rationale": "Not the mechanism of pancreatic omental saponification."
+        },
+        {
+          "text": "Macrophages form non-caseating granulomas",
+          "rationale": "Describes sarcoidosis."
+        },
+        {
+          "text": "Lipase releases free fatty acids binding Ca2+",
+          "rationale": "Fat saponification complexes released fatty acids with calcium, causing chalky plaques and hypocalcemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Necrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Fat necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG03-Q1",
+      "unitId": "PG03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Follicular lymphoma BCL-2 anti-apoptotic mechanism",
+      "stem": "A 61-year-old woman has waxing-and-waning lymphadenopathy with t(14;18) follicular lymphoma. Overexpression of BCL-2 prevents B-cell apoptosis by blocking which step?",
+      "options": [
+        {
+          "text": "Annexin V phosphatidylserine exposure",
+          "rationale": "Downstream phagocytosis signal after caspase activation."
+        },
+        {
+          "text": "Mitochondrial cytochrome c release",
+          "rationale": "BCL-2 inhibits BAX/BAK pore formation in the outer mitochondrial membrane, blocking cytochrome c release."
+        },
+        {
+          "text": "Endonuclease 180-bp DNA cleavage",
+          "rationale": "Occurs downstream of executioner caspase-3."
+        },
+        {
+          "text": "Fas-ligand binding on the cell surface",
+          "rationale": "Fas/FasL activates the extrinsic caspase-8 pathway."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Apoptosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "BCL-2 intrinsic pathway",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG03-Q2",
+      "unitId": "PG03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Apoptosis vs necrosis DNA electrophoresis",
+      "stem": "When DNA extracted from apoptotic thymocytes is run on agarose gel electrophoresis, what characteristic pattern appears compared with necrotic tissue?",
+      "options": [
+        {
+          "text": "Complete absence of nucleic acid",
+          "rationale": "Fragmented apoptotic DNA remains detectable on gel and TUNEL."
+        },
+        {
+          "text": "Diffuse continuous DNA smear",
+          "rationale": "Random enzymatic DNA degradation in necrosis produces a diffuse smear."
+        },
+        {
+          "text": "Single intact high-molecular-weight band",
+          "rationale": "Indicates undamaged genomic DNA."
+        },
+        {
+          "text": "Discrete 180-bp step-ladder bands",
+          "rationale": "Caspase-activated DNase cleaves internucleosomal linker DNA every ~180–200 bp."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf · Caspases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK6198/",
+          "locator": "DNA laddering",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG03-Q3",
+      "unitId": "PG03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Apoptotic 'eat-me' membrane signal",
+      "stem": "During early apoptosis, which membrane phospholipid flips from the inner leaflet to the outer leaflet to signal macrophage phagocytosis without triggering inflammation?",
+      "options": [
+        {
+          "text": "Phosphatidylcholine",
+          "rationale": "Normally abundant on the outer plasma membrane leaflet."
+        },
+        {
+          "text": "Cardiolipin",
+          "rationale": "Located in the inner mitochondrial membrane."
+        },
+        {
+          "text": "Phosphatidylserine",
+          "rationale": "Externalized phosphatidylserine binds macrophage receptors and annexin V in flow cytometry."
+        },
+        {
+          "text": "Sphingomyelin",
+          "rationale": "Normal outer-leaflet lipid, not the apoptotic eat-me signal."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Apoptosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499821/",
+          "locator": "Phosphatidylserine flipping",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG04-Q1",
+      "unitId": "PG04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Metastatic vs dystrophic calcification",
+      "stem": "A patient with primary hyperparathyroidism (serum Ca2+ 13.4 mg/dL) has calcium deposits within normal alveolar septa, gastric mucosa, and renal tubules. Why do these organs calcify first?",
+      "options": [
+        {
+          "text": "They express high alkaline phosphatase",
+          "rationale": "Local intracellular alkalinity from H+ loss drives metastatic precipitation."
+        },
+        {
+          "text": "They lack normal lymphatic drainage",
+          "rationale": "Not the mechanism of metastatic calcification."
+        },
+        {
+          "text": "They undergo prior ischemic necrosis",
+          "rationale": "Calcification of dead tissue with normal Ca2+ is dystrophic, not metastatic."
+        },
+        {
+          "text": "They secrete acid creating local alkalinity",
+          "rationale": "Acid-secreting tissues generate an internal alkaline compartment that precipitates calcium salts during hypercalcemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Pathologic Calcification",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537358/",
+          "locator": "Metastatic calcification sites",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG04-Q2",
+      "unitId": "PG04",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Tumors associated with psammoma bodies",
+      "stem": "Which neoplasms are classically associated with laminated dystrophic calcifications (psammoma bodies)?\n1. Papillary thyroid carcinoma\n2. Serous papillary ovarian carcinoma\n3. Meningioma\n4. Follicular thyroid carcinoma",
+      "options": [
+        {
+          "text": "1, 2, and 4 only",
+          "rationale": "Follicular thyroid carcinoma does not feature psammoma bodies."
+        },
+        {
+          "text": "1, 2, and 3 only",
+          "rationale": "PSaMMoma: Papillary thyroid, Serous ovarian, Meningioma, Mesothelioma; follicular thyroid lacks psammoma bodies."
+        },
+        {
+          "text": "2, 3, and 4 only",
+          "rationale": "Omits papillary thyroid carcinoma."
+        },
+        {
+          "text": "1 and 4 only",
+          "rationale": "Incorrectly includes follicular thyroid carcinoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pathologic Calcification",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537358/",
+          "locator": "Psammoma bodies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG04-Q3",
+      "unitId": "PG04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Special stain for hemosiderin",
+      "stem": "A liver biopsy from a patient with hereditary hemochromatosis contains abundant golden-brown cytoplasmic granules in hepatocytes. Which histochemical stain turns these iron granules bright blue?",
+      "options": [
+        {
+          "text": "Fontana-Masson silver stain",
+          "rationale": "Stains melanin black."
+        },
+        {
+          "text": "Perls Prussian blue stain",
+          "rationale": "Potassium ferrocyanide reacts with ferric iron in hemosiderin to form Prussian blue."
+        },
+        {
+          "text": "Congo red stain",
+          "rationale": "Stains amyloid salmon-pink with apple-green birefringence."
+        },
+        {
+          "text": "Periodic acid-Schiff (PAS)",
+          "rationale": "Stains glycogen, mucin, and alpha-1-antitrypsin globules magenta."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hemosiderosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448127/",
+          "locator": "Prussian blue",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG05-Q1",
+      "unitId": "PG05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Leukocyte adhesion deficiency type 1",
+      "stem": "A 4-week-old neonate has delayed separation of the umbilical cord, necrotic skin ulcers completely devoid of pus, and a peripheral WBC count of 68,000/mm3. Which adhesion molecule is defective?",
+      "options": [
+        {
+          "text": "Sialyl-Lewis X selectin ligand",
+          "rationale": "Defective in LAD-2 (associated with Bombay blood group and developmental delay)."
+        },
+        {
+          "text": "NADPH oxidase gp91phox subunit",
+          "rationale": "Causes chronic granulomatous disease with pus/granulomas, not absent pus."
+        },
+        {
+          "text": "PECAM-1 (CD31) junction protein",
+          "rationale": "Mediates transmigration/diapedesis, not classic LAD-1."
+        },
+        {
+          "text": "CD18 (beta-2 integrin subunit)",
+          "rationale": "LAD-1 results from CD18 mutation impairing LFA-1/Mac-1 tight adhesion so neutrophils stay trapped in blood."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Leukocyte Adhesion Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539770/",
+          "locator": "LAD-1 CD18",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG05-Q2",
+      "unitId": "PG05",
+      "format": "match",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Leukocyte extravasation step-molecule pairing",
+      "stem": "Match the extravasation step with its primary receptor-ligand pair:\n1. Rolling — (a) P/E-selectin and Sialyl-Lewis X\n2. Tight adhesion — (b) Integrins (LFA-1/VLA-4) and ICAM-1/VCAM-1\n3. Transmigration — (c) PECAM-1 (CD31)\n4. Chemotaxis — (d) C5a, LTB4, IL-8",
+      "options": [
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps rolling (selectins) and tight adhesion (integrins)."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps tight adhesion and transmigration."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four steps match their exact molecular mediators."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps rolling and chemotaxis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Extravasation steps",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG05-Q3",
+      "unitId": "PG05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Weibel-Palade body endothelial contents",
+      "stem": "Histamine and thrombin rapidly mobilize Weibel-Palade bodies to the luminal surface of postcapillary venule endothelial cells. Which two proteins are co-stored inside Weibel-Palade bodies?",
+      "options": [
+        {
+          "text": "P-selectin and von Willebrand factor",
+          "rationale": "Weibel-Palade bodies store preformed P-selectin (leukocyte rolling) and vWF (platelet adhesion)."
+        },
+        {
+          "text": "ICAM-1 and thrombomodulin",
+          "rationale": "Constitutive/inducible membrane proteins, not Weibel-Palade cargo."
+        },
+        {
+          "text": "E-selectin and tissue factor",
+          "rationale": "E-selectin requires new transcription via TNF/IL-1."
+        },
+        {
+          "text": "Histamine and heparin",
+          "rationale": "Stored in mast cell and basophil granules."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Weibel-Palade bodies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG06-Q1",
+      "unitId": "PG06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hereditary angioedema mediator",
+      "stem": "A 22-year-old woman develops recurrent episodes of non-pruritic lip and laryngeal edema without urticaria, low C4, and absent C1-esterase inhibitor activity. Excess of which mediator causes her swelling?",
+      "options": [
+        {
+          "text": "Leukotriene B4",
+          "rationale": "Primarily a neutrophil chemoattractant."
+        },
+        {
+          "text": "Histamine",
+          "rationale": "Histamine causes pruritic urticaria/hives and responds to antihistamines."
+        },
+        {
+          "text": "Thromboxane A2",
+          "rationale": "Causes vasoconstriction and platelet aggregation."
+        },
+        {
+          "text": "Bradykinin",
+          "rationale": "C1-INH normally inhibits kallikrein; deficiency causes unchecked bradykinin generation and non-pruritic angioedema."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Inflammatory Mediators",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526114/",
+          "locator": "Kinin-bradykinin system",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG06-Q2",
+      "unitId": "PG06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Terminal complement C5-C9 deficiency susceptibility",
+      "stem": "A 17-year-old boy suffers his third episode of invasive Neisseria meningitidis meningitis and has a markedly low CH50 assay. Deficiency of which complement component is most strongly implicated?",
+      "options": [
+        {
+          "text": "C1-esterase inhibitor",
+          "rationale": "Causes hereditary angioedema, not Neisseria meningitis."
+        },
+        {
+          "text": "C1qrs classical complex",
+          "rationale": "Classic early complement deficiencies predispose primarily to SLE-like immune complex disease."
+        },
+        {
+          "text": "C5b-9 membrane attack complex",
+          "rationale": "Terminal MAC (C5–C9) deficiency specifically predisposes to recurrent invasive Neisseria infections."
+        },
+        {
+          "text": "Decay-accelerating factor (CD55)",
+          "rationale": "Acquired loss on RBCs causes paroxysmal nocturnal hemoglobinuria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Inflammatory Mediators",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526114/",
+          "locator": "Complement deficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG06-Q3",
+      "unitId": "PG06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Leukotriene chemotactic vs bronchoconstrictor roles",
+      "stem": "Within the 5-lipoxygenase arachidonic acid pathway, which leukotriene acts specifically as a potent neutrophil chemoattractant rather than a bronchoconstrictor?",
+      "options": [
+        {
+          "text": "Leukotriene B4 (LTB4)",
+          "rationale": "LTB4 drives neutrophil chemotaxis, whereas cysteinyl leukotrienes (LTC4/D4/E4) drive bronchospasm and permeability."
+        },
+        {
+          "text": "Leukotriene D4 (LTD4)",
+          "rationale": "Potent bronchoconstrictor blocked by montelukast."
+        },
+        {
+          "text": "Leukotriene C4 (LTC4)",
+          "rationale": "Cysteinyl leukotriene causing bronchoconstriction and vasospasm."
+        },
+        {
+          "text": "Leukotriene E4 (LTE4)",
+          "rationale": "Cysteinyl leukotriene increasing vascular permeability."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Inflammatory Mediators",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526114/",
+          "locator": "5-lipoxygenase products",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG07-Q1",
+      "unitId": "PG07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Anti-TNF therapy and latent TB reactivation",
+      "stem": "Before starting infliximab for severe Crohn disease, a patient must undergo IGRA/TST screening. Why do TNF-alpha inhibitors specifically trigger reactivation of latent tuberculosis?",
+      "options": [
+        {
+          "text": "TNF-alpha maintains granuloma integrity",
+          "rationale": "Blocking TNF-alpha disrupts macrophage-T-cell granuloma architecture, allowing dormant bacilli to disseminate."
+        },
+        {
+          "text": "TNF-alpha blockade destroys bone marrow stem cells",
+          "rationale": "Infliximab does not cause generalized marrow aplasia."
+        },
+        {
+          "text": "Infliximab depletes circulating IgG antibodies",
+          "rationale": "Cell-mediated Th1 immunity, not humoral IgG, controls M. tuberculosis."
+        },
+        {
+          "text": "TNF-alpha directly lyses mycobacterial walls",
+          "rationale": "TNF-alpha signals macrophage activation and granuloma maintenance rather than direct lysis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Granulomatous Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554586/",
+          "locator": "TNF-alpha in granulomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG07-Q2",
+      "unitId": "PG07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Alternative M2 macrophage cytokine profile",
+      "stem": "Which cytokines drive alternative (M2) macrophage polarization responsible for tissue repair, angiogenesis, and fibrosis?",
+      "options": [
+        {
+          "text": "IL-17 and IL-23",
+          "rationale": "Recruit neutrophils in Th17 inflammation."
+        },
+        {
+          "text": "IFN-gamma and bacterial LPS",
+          "rationale": "Drive classical M1 microbicidal macrophage activation."
+        },
+        {
+          "text": "IL-12 and TNF-alpha",
+          "rationale": "Promote Th1/M1 proinflammatory responses."
+        },
+        {
+          "text": "IL-4 and IL-13",
+          "rationale": "Th2 cytokines IL-4 and IL-13 polarize macrophages to the M2 repair/fibrosis phenotype (secreting TGF-beta and IL-10)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493171/",
+          "locator": "M1 vs M2 polarization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG07-Q3",
+      "unitId": "PG07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Defining cell of a granuloma",
+      "stem": "Which cellular element is strictly required histologically to define a lesion as a granuloma?",
+      "options": [
+        {
+          "text": "Epithelioid activated macrophages",
+          "rationale": "Aggregates of pink-cytoplasm epithelioid histiocytes are the defining hallmark of all granulomas."
+        },
+        {
+          "text": "Langhans multinucleated giant cells",
+          "rationale": "Common but not strictly required in every granuloma."
+        },
+        {
+          "text": "Central caseous necrosis",
+          "rationale": "Non-caseating granulomas (sarcoidosis, Crohn) lack caseation."
+        },
+        {
+          "text": "Surrounding eosinophilic infiltrate",
+          "rationale": "Seen in parasitic or allergic reactions, not defining granulomas."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Granulomatous Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554586/",
+          "locator": "Epithelioid histiocytes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG08-Q1",
+      "unitId": "PG08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Keloid vs hypertrophic scar differentiation",
+      "stem": "Six months after ear piercing, a 21-year-old develops a firm, shiny nodular mass extending well beyond the puncture site. Biopsy shows thick, haphazard eosinophilic bundles of Type I and Type III collagen. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Hypertrophic scar",
+          "rationale": "Remains confined within the original wound margins with parallel Type III collagen."
+        },
+        {
+          "text": "Keloid scar",
+          "rationale": "Extends beyond original wound boundaries with disorganized Type I and III collagen and high recurrence."
+        },
+        {
+          "text": "Pyogenic granuloma",
+          "rationale": "Polypoid lobular capillary hemangioma that bleeds easily."
+        },
+        {
+          "text": "Dermatofibrosarcoma (DFSP)",
+          "rationale": "Spindle-cell storiform CD34+ sarcoma, not collagenous keloid."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Keloid vs Hypertrophic Scar",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470598/",
+          "locator": "Keloid pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG08-Q2",
+      "unitId": "PG08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Trace mineral cofactor for wound remodeling",
+      "stem": "During the remodeling phase of cutaneous wound healing, matrix metalloproteinases (collagenases) replace Type III collagen with Type I collagen. Which trace mineral is their essential cofactor?",
+      "options": [
+        {
+          "text": "Selenium",
+          "rationale": "Cofactor for glutathione peroxidase antioxidant enzyme."
+        },
+        {
+          "text": "Copper",
+          "rationale": "Cofactor for lysyl oxidase cross-linking, not MMPs."
+        },
+        {
+          "text": "Zinc",
+          "rationale": "Zinc is the obligate catalytic cofactor for matrix metalloproteinases (collagenases)."
+        },
+        {
+          "text": "Manganese",
+          "rationale": "Cofactor for mitochondrial superoxide dismutase."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Wound Healing",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "MMP remodeling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG08-Q3",
+      "unitId": "PG08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Maximum tensile strength of a healed wound",
+      "stem": "After complete remodeling of a clean surgical skin incision over 3–6 months, approximately what percentage of original unwounded skin tensile strength is restored?",
+      "options": [
+        {
+          "text": "10% to 15%",
+          "rationale": "Tensile strength at 1 week when sutures are removed is ~10%."
+        },
+        {
+          "text": "70% to 80%",
+          "rationale": "Remodeled scars plateau at roughly 70–80% of normal skin strength and never reach 100%."
+        },
+        {
+          "text": "40% to 50%",
+          "rationale": "Underestimates final remodeled Type I collagen strength."
+        },
+        {
+          "text": "100% to 110%",
+          "rationale": "Scarred skin never fully regains 100% of unwounded tensile strength."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Wound Healing",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Tensile strength timeline",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG09-Q1",
+      "unitId": "PG09",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic passive hepatic congestion Zone 3",
+      "stem": "Autopsy of a patient with longstanding severe right-sided heart failure reveals a mottled red-brown 'nutmeg liver.' Which hepatic acinar zone shows the earliest hemorrhagic necrosis?",
+      "options": [
+        {
+          "text": "Zone 2 (midzonal hepatocytes)",
+          "rationale": "Intermediate oxygenation; classically involved in yellow fever."
+        },
+        {
+          "text": "Zone 1 (periportal hepatocytes)",
+          "rationale": "Best oxygenated; earliest site of viral hepatitis and allyl alcohol toxicity."
+        },
+        {
+          "text": "Portal triad bile ductules",
+          "rationale": "Protected in Zone 1; injured in primary biliary cholangitis."
+        },
+        {
+          "text": "Zone 3 (centrilobular hepatocytes)",
+          "rationale": "Surrounds the central vein, suffers highest venous backpressure and lowest oxygenation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Congestive Hepatopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482447/",
+          "locator": "Centrilobular Zone 3",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG09-Q2",
+      "unitId": "PG09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Transudate vs exudate fluid profile",
+      "stem": "A pleural effusion with specific gravity 1.008, low protein, low LDH, and scant mononuclear cells most likely reflects which underlying pathophysiologic mechanism?",
+      "options": [
+        {
+          "text": "Necrotizing pleural vasculitis",
+          "rationale": "Produces an inflammatory exudate."
+        },
+        {
+          "text": "Elevated hydrostatic or low oncotic pressure",
+          "rationale": "Defines a protein-poor transudate seen in heart failure, cirrhosis, or nephrotic syndrome."
+        },
+        {
+          "text": "Lymphatic obstruction by metastatic tumor",
+          "rationale": "Produces chylous or malignant exudative effusion."
+        },
+        {
+          "text": "Increased vascular permeability from infection",
+          "rationale": "Produces a protein-rich exudate (SG >1.020)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Edema",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537065/",
+          "locator": "Transudate mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG10-Q1",
+      "unitId": "PG10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Factor V Leiden APC resistance",
+      "stem": "A 31-year-old woman on combined oral contraceptives develops an unprovoked DVT and has a family history of venous thromboembolism. Which mutation is the most common inherited thrombophilia?",
+      "options": [
+        {
+          "text": "Factor V Leiden",
+          "rationale": "Arg506Gln mutation prevents Activated Protein C from cleaving Factor Va."
+        },
+        {
+          "text": "Protein S deficiency",
+          "rationale": "Rarer inherited thrombophilia; predisposes to warfarin skin necrosis."
+        },
+        {
+          "text": "Antithrombin III deficiency",
+          "rationale": "Much rarer; causes heparin resistance."
+        },
+        {
+          "text": "Prothrombin G20210A mutation",
+          "rationale": "Second most common inherited thrombophilia after Factor V Leiden."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Factor V Leiden",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507708/",
+          "locator": "Epidemiology and mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG10-Q2",
+      "unitId": "PG10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Lines of Zahn antemortem significance",
+      "stem": "At forensic autopsy, a large saddle mass obstructing the pulmonary artery bifurcation exhibits alternating pale gray (platelet/fibrin) and dark red (RBC) laminations. What do these lines of Zahn confirm?",
+      "options": [
+        {
+          "text": "Antemortem thrombosis in flowing blood",
+          "rationale": "Lines of Zahn form only when platelets and fibrin deposit sequentially in circulating blood before death."
+        },
+        {
+          "text": "Bacterial septic embolization",
+          "rationale": "Lines of Zahn reflect hemodynamic flow layering, not infection."
+        },
+        {
+          "text": "Postmortem gravitational clotting",
+          "rationale": "Postmortem clots form unattached chicken-fat/currant-jelly layers without lines of Zahn."
+        },
+        {
+          "text": "Fat globule embolization",
+          "rationale": "Fat emboli stain with Oil Red O in capillaries, not gross lines of Zahn."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538430/",
+          "locator": "Lines of Zahn",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG10-Q3",
+      "unitId": "PG10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Bernard-Soulier vs Glanzmann thrombasthenia",
+      "stem": "A child with mucocutaneous bleeding has a normal platelet count, prolonged bleeding time, defective aggregation to ADP/collagen/epinephrine, and NORMAL ristocetin aggregation. Which platelet receptor is deficient?",
+      "options": [
+        {
+          "text": "Endothelial vWF multimers",
+          "rationale": "vWD impairs ristocetin-induced platelet agglutination."
+        },
+        {
+          "text": "P2Y12 ADP receptor",
+          "rationale": "Target of clopidogrel; would not knock out collagen and epinephrine equally like Glanzmann."
+        },
+        {
+          "text": "GpIIb/IIIa integrin",
+          "rationale": "Glanzmann thrombasthenia lacks GpIIb/IIIa -> fails to cross-link fibrinogen, sparing vWF-mediated ristocetin agglutination."
+        },
+        {
+          "text": "GpIb-IX-V complex",
+          "rationale": "Deficient in Bernard-Soulier syndrome (giant platelets, abnormal ristocetin)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538430/",
+          "locator": "GpIb vs GpIIb/IIIa",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG11-Q1",
+      "unitId": "PG11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fat embolism syndrome classic triad",
+      "stem": "Forty-eight hours after an open femur shaft fracture, a 25-year-old man develops acute hypoxemia, confusion, and a petechial rash across his axillae, upper chest, and conjunctivae. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Massive saddle pulmonary embolism",
+          "rationale": "Causes shock/hypoxemia without axillary petechial rash."
+        },
+        {
+          "text": "Heparin-induced thrombocytopenia",
+          "rationale": "Presents 5–10 days after heparin with venous/arterial thrombosis."
+        },
+        {
+          "text": "Fat embolism syndrome",
+          "rationale": "Classic triad (respiratory distress, neurologic dysfunction, petechial rash) 24–72h after long-bone fracture."
+        },
+        {
+          "text": "Meningococcal septicemia",
+          "rationale": "Causes fever, shock, and palpable purpura rather than post-fracture fat globule triad."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Fat Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499885/",
+          "locator": "Clinical triad",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG11-Q2",
+      "unitId": "PG11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Red vs white infarction organ distribution",
+      "stem": "Which pair of organs characteristically develops RED (hemorrhagic) infarctions rather than pale white infarctions?",
+      "options": [
+        {
+          "text": "Heart and spleen",
+          "rationale": "Both classically produce white coagulative infarcts."
+        },
+        {
+          "text": "Lung and small intestine",
+          "rationale": "Dual blood supply (lung) and rich collateral/loose tissue (intestine) produce hemorrhagic red infarcts."
+        },
+        {
+          "text": "Heart and kidney",
+          "rationale": "Solid end-arterial organs developing white (anemic) infarcts."
+        },
+        {
+          "text": "Spleen and kidney",
+          "rationale": "Both develop wedge-shaped white infarcts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Circulatory Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Infarction patterns",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG12-Q1",
+      "unitId": "PG12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Amyloidosis subtype in long-term dialysis",
+      "stem": "A 63-year-old man on hemodialysis for 12 years develops bilateral carpal tunnel syndrome and scapulohumeral arthropathy; synovium stains Congo red positive with apple-green birefringence. Which precursor protein is deposited?",
+      "options": [
+        {
+          "text": "Beta-2-microglobulin (A-beta-2M)",
+          "rationale": "Poorly cleared by dialysis membranes, depositing in joints and carpal tunnel."
+        },
+        {
+          "text": "Serum amyloid A (AA)",
+          "rationale": "Seen in chronic inflammatory diseases (RA, IBD, FMF)."
+        },
+        {
+          "text": "Immunoglobulin light chains (AL)",
+          "rationale": "Seen in plasma cell dyscrasias/multiple myeloma."
+        },
+        {
+          "text": "Wild-type transthyretin (ATTR)",
+          "rationale": "Causes senile systemic cardiac amyloidosis in elderly men."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Dialysis amyloidosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG12-Q2",
+      "unitId": "PG12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Safest screening biopsy for systemic amyloidosis",
+      "stem": "A 68-year-old with nephrotic syndrome, macroglossia, hepatomegaly, and low-voltage ECG with thickened LV walls is suspected of having AL amyloidosis. What is the safest, highest-yield initial biopsy site?",
+      "options": [
+        {
+          "text": "Open splenic wedge biopsy",
+          "rationale": "High risk of spontaneous or iatrogenic splenic rupture."
+        },
+        {
+          "text": "Abdominal subcutaneous fat pad",
+          "rationale": "Minimally invasive with ~70–85% sensitivity and minimal bleeding risk compared to liver/kidney biopsy."
+        },
+        {
+          "text": "Percutaneous liver core biopsy",
+          "rationale": "Carries high risk of catastrophic hemorrhage in amyloid liver."
+        },
+        {
+          "text": "Endomyocardial biopsy first",
+          "rationale": "Invasive; reserved if fat pad/bone marrow biopsy is negative."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cardiac Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK580521/",
+          "locator": "Diagnostic biopsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG12-Q3",
+      "unitId": "PG12",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Structural conformation of all amyloid fibrils",
+      "stem": "Despite diverse precursor proteins (AL, AA, ATTR, calcitonin), all amyloid deposits share Congo red apple-green birefringence because they assemble into which secondary protein structure?",
+      "options": [
+        {
+          "text": "Right-handed alpha-helices",
+          "rationale": "Native globular structure, not fibrillar amyloid."
+        },
+        {
+          "text": "Disulfide-linked globular dimers",
+          "rationale": "Does not generate Congo red birefringence."
+        },
+        {
+          "text": "Cross-beta-pleated sheets",
+          "rationale": "Insoluble non-branching fibrils composed of stacked beta-pleated sheets intercalate Congo red dye."
+        },
+        {
+          "text": "Triple-helical collagen coils",
+          "rationale": "Structural motif of extracellular collagen."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Beta-pleated sheet structure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG13-Q1",
+      "unitId": "PG13",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Warburg effect in malignant tumors",
+      "stem": "Positron emission tomography (18F-FDG PET) exploits the Warburg effect in malignant neoplasms. What does the Warburg effect describe?",
+      "options": [
+        {
+          "text": "Inability to import glucose via GLUT transporters",
+          "rationale": "Tumors strongly upregulate GLUT1/GLUT3 transporters."
+        },
+        {
+          "text": "Complete shutdown of pentose phosphate shunt",
+          "rationale": "HMP shunt is upregulated to supply ribose-5-P and NADPH."
+        },
+        {
+          "text": "Exclusive reliance on mitochondrial beta-oxidation",
+          "rationale": "Cancer cells shift toward glycolysis rather than pure fatty acid oxidation."
+        },
+        {
+          "text": "High aerobic glycolysis despite adequate oxygen",
+          "rationale": "Tumors rapidly consume glucose via glycolysis even in normoxia to supply biosynthetic building blocks."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer Staging",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Tumor biology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG13-Q2",
+      "unitId": "PG13",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Carcinomas favoring hematogenous spread",
+      "stem": "Unlike most carcinomas that spread primarily through regional lymphatics, which carcinoma characteristically spreads early via the bloodstream?",
+      "options": [
+        {
+          "text": "Follicular thyroid carcinoma",
+          "rationale": "Follicular thyroid, RCC, HCC, and choriocarcinoma characteristically spread hematogenously."
+        },
+        {
+          "text": "Invasive ductal breast carcinoma",
+          "rationale": "Spreads initially to sentinel axillary lymph nodes."
+        },
+        {
+          "text": "Cutaneous squamous cell carcinoma",
+          "rationale": "Spreads primarily to regional draining lymph nodes."
+        },
+        {
+          "text": "Papillary thyroid carcinoma",
+          "rationale": "Spreads primarily to cervical lymph nodes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer Staging",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Metastatic routes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG14-Q1",
+      "unitId": "PG14",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "RB tumor suppressor G1/S checkpoint control",
+      "stem": "In the normal cell cycle, how does active (hypophosphorylated) RB protein prevent uncontrolled entry into S phase?",
+      "options": [
+        {
+          "text": "Binds and sequesters E2F transcription factor",
+          "rationale": "Hypophosphorylated RB binds E2F; CDK4/6-cyclin D phosphorylation releases E2F to drive S-phase genes."
+        },
+        {
+          "text": "Activates extracellular Fas death receptors",
+          "rationale": "Not the mechanism of RB."
+        },
+        {
+          "text": "Directly ubiquitinates cytoplasmic RAS",
+          "rationale": "RAS is regulated by GAPs (NF1), not RB."
+        },
+        {
+          "text": "Cleaves cyclin B during anaphase",
+          "rationale": "Anaphase-promoting complex (APC/C) degrades cyclin B."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Retinoblastoma & RB1",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545276/",
+          "locator": "RB-E2F pathway",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG14-Q2",
+      "unitId": "PG14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Li-Fraumeni syndrome germline mutation",
+      "stem": "A 27-year-old woman with early-onset breast cancer has a family history of childhood osteosarcoma, soft-tissue sarcoma, adrenal cortical carcinoma, and brain tumors. Which germline gene is mutated?",
+      "options": [
+        {
+          "text": "RET on chromosome 10q",
+          "rationale": "Causes MEN 2A and MEN 2B."
+        },
+        {
+          "text": "BRCA1 on chromosome 17q",
+          "rationale": "Predisposes primarily to breast and ovarian cancers."
+        },
+        {
+          "text": "TP53 on chromosome 17p",
+          "rationale": "Li-Fraumeni syndrome (SBLA tumors) is caused by autosomal dominant germline TP53 mutation."
+        },
+        {
+          "text": "APC on chromosome 5q",
+          "rationale": "Causes familial adenomatous polyposis (FAP)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Retinoblastoma & RB1",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545276/",
+          "locator": "Tumor suppressor syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG15-Q1",
+      "unitId": "PG15",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HPV E6 and E7 oncoprotein targets",
+      "stem": "High-risk human papillomavirus (HPV 16 and 18) drives malignant transformation of cervical epithelium via viral oncoproteins E6 and E7. Which host tumor suppressors do they inactivate?",
+      "options": [
+        {
+          "text": "E6 inhibits RB; E7 degrades p53",
+          "rationale": "Reverses the E6 and E7 targets."
+        },
+        {
+          "text": "E6 activates RAS; E7 activates MYC",
+          "rationale": "HPV acts by disabling tumor suppressors p53 and RB."
+        },
+        {
+          "text": "E6 degrades p53; E7 inhibits RB",
+          "rationale": "E6 targets p53 for ubiquitin degradation, while E7 binds RB to release E2F."
+        },
+        {
+          "text": "E6 blocks APC; E7 blocks BRCA1",
+          "rationale": "Not the molecular targets of HPV."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical Cancer & HPV",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "E6 and E7",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG15-Q2",
+      "unitId": "PG15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Vinyl chloride occupational neoplasm",
+      "stem": "A 58-year-old retired PVC plastics factory worker with long-term vinyl chloride exposure presents with a rapidly enlarging vascular liver tumor. Which malignancy is specifically linked to this exposure?",
+      "options": [
+        {
+          "text": "Hepatic angiosarcoma",
+          "rationale": "Vinyl chloride, arsenic, and Thorotrast are classic causes of hepatic angiosarcoma."
+        },
+        {
+          "text": "Hepatic focal nodular hyperplasia",
+          "rationale": "Benign lesion with central stellate scar."
+        },
+        {
+          "text": "Hepatoblastoma",
+          "rationale": "Pediatric embryonal liver tumor associated with Beckwith-Wiedemann and FAP."
+        },
+        {
+          "text": "Cholangiocarcinoma",
+          "rationale": "Linked to Clonorchis sinensis, primary sclerosing cholangitis, and Caroli disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical Cancer & HPV",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Chemical carcinogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG16-Q1",
+      "unitId": "PG16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lambert-Eaton vs Myasthenia Gravis paraneoplastic profile",
+      "stem": "A 64-year-old heavy smoker with a central hilar lung mass has proximal leg weakness, dry mouth, and diminished deep tendon reflexes that IMPROVE with repeated muscle contraction. Which antibody and tumor apply?",
+      "options": [
+        {
+          "text": "Anti-P/Q-type VGCC; small cell lung cancer",
+          "rationale": "Lambert-Eaton targets presynaptic Ca2+ channels; repeated firing accumulates Ca2+, improving strength."
+        },
+        {
+          "text": "Anti-MuSK; squamous cell lung cancer",
+          "rationale": "MuSK-positive MG causes bulbar fatigue worsening with use."
+        },
+        {
+          "text": "Anti-AChR; anterior mediastinal thymoma",
+          "rationale": "Myasthenia gravis worsens with repetitive use and spares autonomic/reflexes."
+        },
+        {
+          "text": "Anti-Jo-1; pulmonary adenocarcinoma",
+          "rationale": "Antisynthetase myositis shows elevated CK and ILD."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Paraneoplastic syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG16-Q2",
+      "unitId": "PG16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Squamous cell lung cancer hypercalcemia mediator",
+      "stem": "A 67-year-old smoker with a cavitating central squamous cell lung carcinoma has serum Ca2+ 13.8 mg/dL, low intact PTH, and low 1,25-(OH)2-vitamin D. Which factor mediates this hypercalcemia?",
+      "options": [
+        {
+          "text": "Osteoblast RANKL deficiency",
+          "rationale": "RANKL excess—not deficiency—drives osteolysis."
+        },
+        {
+          "text": "Macrophage 1-alpha-hydroxylase",
+          "rationale": "Raises 1,25-(OH)2-D in sarcoidosis and lymphomas."
+        },
+        {
+          "text": "Parathyroid hormone-related peptide (PTHrP)",
+          "rationale": "SCC classically secretes PTHrP, mimicking PTH (high Ca2+, low PO4) while suppressing native PTH."
+        },
+        {
+          "text": "Ectopic native parathyroid hormone",
+          "rationale": "True ectopic PTH secretion is exceedingly rare; native PTH is suppressed here."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "PTHrP hypercalcemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG17-Q1",
+      "unitId": "PG17",
+      "format": "match",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Gell and Coombs hypersensitivity classification",
+      "stem": "Match the disease with its hypersensitivity type:\n1. Anaphylaxis — (a) Type I (IgE/mast cell)\n2. Graves disease — (b) Type II (receptor-stimulating IgG)\n3. Serum sickness — (c) Type III (immune complex)\n4. Tuberculin skin test — (d) Type IV (T-cell delayed)",
+      "options": [
+        {
+          "text": "1-a, 2-b, 3-d, 4-c",
+          "rationale": "Swaps Type III and Type IV."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four classic conditions match Types I through IV accurately."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps Type I and Type II."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps Type II Graves and Type III serum sickness."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Hypersensitivity types",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG17-Q2",
+      "unitId": "PG17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Arthus reaction mechanism",
+      "stem": "Eight hours after a booster tetanus toxoid injection, a patient develops localized painful swelling, erythema, and skin necrosis at the injection site due to preformed circulating IgG forming local subendothelial complexes. What type of reaction is this?",
+      "options": [
+        {
+          "text": "Immediate Type I wheal-and-flare",
+          "rationale": "Occurs within minutes via IgE without necrotizing vasculitis."
+        },
+        {
+          "text": "Localized Type III (Arthus) reaction",
+          "rationale": "Preformed IgG + local antigen triggers complement fixation and fibrinoid vasculitis (Arthus reaction)."
+        },
+        {
+          "text": "Type II cytotoxic lysis",
+          "rationale": "Targets intrinsic cell-surface antigens rather than soluble toxoid."
+        },
+        {
+          "text": "Type IV delayed contact dermatitis",
+          "rationale": "Peaks at 48–72 hours via T cells, not preformed IgG."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Arthus Type III",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG18-Q1",
+      "unitId": "PG18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Wiskott-Aldrich syndrome triad",
+      "stem": "An 11-month-old boy presents with severe eczema, recurrent otitis media, petechiae, platelet count 24,000/mm3 with markedly SMALL platelets (MPV 4.8 fL), low IgM, and elevated IgA/IgE. Which syndrome is this?",
+      "options": [
+        {
+          "text": "Wiskott-Aldrich syndrome",
+          "rationale": "X-linked WAS cytoskeletal defect causes eczema, recurrent infections, and microthrombocytopenia."
+        },
+        {
+          "text": "Chediak-Higashi syndrome",
+          "rationale": "Features partial albinism, neuropathy, and giant neutrophil granules."
+        },
+        {
+          "text": "Hyper-IgM syndrome",
+          "rationale": "Features elevated IgM with absent IgG/IgA/IgE."
+        },
+        {
+          "text": "Bruton X-linked agammaglobulinemia",
+          "rationale": "Features absent B cells/tonsils and pan-hypogammaglobulinemia without eczema or small platelets."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Leukocyte Adhesion Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539770/",
+          "locator": "Primary immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG18-Q2",
+      "unitId": "PG18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chediak-Higashi microtubule trafficking defect",
+      "stem": "A 4-year-old with silvery hair, partial oculocutaneous albinism, nystagmus, peripheral neuropathy, and recurrent S. aureus abscesses has giant azurophilic granules inside neutrophils. What is the cellular defect?",
+      "options": [
+        {
+          "text": "Absent CD18 leukocyte integrin",
+          "rationale": "Defines LAD-1."
+        },
+        {
+          "text": "Absent NADPH oxidase superoxide burst",
+          "rationale": "Defines chronic granulomatous disease without albinism or giant granules."
+        },
+        {
+          "text": "Defective phagolysosome fusion (LYST)",
+          "rationale": "LYST mutation impairs microtubule lysosomal trafficking, producing giant granules and defective bacterial killing."
+        },
+        {
+          "text": "Absent CD40 ligand on T helper cells",
+          "rationale": "Defines X-linked Hyper-IgM syndrome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Leukocyte Adhesion Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539770/",
+          "locator": "Chediak-Higashi LYST",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG19-Q1",
+      "unitId": "PG19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "TRALI vs TACO clinical differentiation",
+      "stem": "Two hours after receiving 2 units of FFP, a 49-year-old develops acute hypoxemia (PaO2/FiO2 135), bilateral pulmonary infiltrates, fever (38.7°C), hypotension (86/52 mmHg), and normal BNP. What is the diagnosis?",
+      "options": [
+        {
+          "text": "IgA-mediated anaphylactic shock",
+          "rationale": "Presents within minutes with wheezing, urticaria, and angioedema."
+        },
+        {
+          "text": "TACO (transfusion-associated circulatory overload)",
+          "rationale": "Presents with hypertension, JVD, elevated BNP, and response to diuretics."
+        },
+        {
+          "text": "Febrile non-hemolytic reaction",
+          "rationale": "Benign fever/chills without hypoxemic bilateral infiltrates."
+        },
+        {
+          "text": "TRALI (transfusion-related acute lung injury)",
+          "rationale": "Donor anti-HLA/anti-neutrophil antibodies trigger non-cardiogenic pulmonary edema with fever, hypotension, and normal BNP."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · ARDS & Non-Cardiogenic Edema",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "TRALI vs TACO",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG19-Q2",
+      "unitId": "PG19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Selective IgA deficiency transfusion anaphylaxis",
+      "stem": "Within 3 minutes of starting a PRBC transfusion, a patient with recurrent Giardia infections develops stridor, urticaria, and hypotension (74/40 mmHg). Which future blood product prevents recurrence?",
+      "options": [
+        {
+          "text": "Leukoreduced unwashed PRBCs",
+          "rationale": "Prevents FNHTR and CMV, but leaves donor plasma IgA intact."
+        },
+        {
+          "text": "Saline-washed or IgA-deficient RBCs",
+          "rationale": "Washing removes residual donor plasma IgA that triggers anti-IgA anaphylaxis."
+        },
+        {
+          "text": "Fresh frozen plasma pre-infusion",
+          "rationale": "FFP contains high IgA and would trigger fatal anaphylaxis."
+        },
+        {
+          "text": "Gamma-irradiated standard PRBCs",
+          "rationale": "Prevents TA-GVHD, not IgA anaphylaxis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · ARDS & Non-Cardiogenic Edema",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Anaphylactic transfusion reaction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG20-Q1",
+      "unitId": "PG20",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Blood component with highest bacterial sepsis risk",
+      "stem": "Which blood component carries the highest risk of transfusion-transmitted bacterial sepsis due to its storage temperature?",
+      "options": [
+        {
+          "text": "Platelet concentrates (20–24°C)",
+          "rationale": "Room-temperature storage at 20–24°C with agitation favors bacterial proliferation."
+        },
+        {
+          "text": "Cryoprecipitate (-18°C)",
+          "rationale": "Frozen storage minimizes bacterial proliferation."
+        },
+        {
+          "text": "Packed red blood cells (2–6°C)",
+          "rationale": "Refrigeration suppresses most bacterial growth (except cold-tolerant Yersinia)."
+        },
+        {
+          "text": "Fresh frozen plasma (-18°C)",
+          "rationale": "Frozen storage prevents bacterial multiplication."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538430/",
+          "locator": "Platelet storage",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PG20-Q2",
+      "unitId": "PG20",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Prevention of transfusion-associated GVHD",
+      "stem": "A patient with severe combined immunodeficiency (SCID) requires a packed RBC transfusion. Which blood-bank modification specifically prevents fatal transfusion-associated graft-versus-host disease (TA-GVHD)?",
+      "options": [
+        {
+          "text": "Warming blood to 37°C before infusion",
+          "rationale": "Prevents hypothermia in massive transfusion, not TA-GVHD."
+        },
+        {
+          "text": "Standard saline washing of RBCs",
+          "rationale": "Removes plasma proteins/IgA, not viable T cells."
+        },
+        {
+          "text": "Adding citrate-phosphate-dextrose",
+          "rationale": "Anticoagulant/preservative with no effect on donor T-cell proliferation."
+        },
+        {
+          "text": "Gamma-irradiation of cellular products",
+          "rationale": "Irradiation damages donor T-lymphocyte DNA so they cannot proliferate and attack host tissues."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538430/",
+          "locator": "Irradiated blood products",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

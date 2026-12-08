@@ -1,0 +1,1434 @@
+{
+  "module": "renal-acid-base",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "RE01-N",
+      "unitId": "RE01",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Nephron Segmental Transport & Diuretic Pharmacology",
+      "note": "PCT reabsorbs ~65% of Na+/water and 85% of HCO3- (acetazolamide inhibits CA -> NAGMA + alkaline urine). Thick ascending limb (TAL) reabsorbs ~25% Na+ via NKCC2; ROMK K+ recycling generates lumen-positive potential driving paracellular Ca2+/Mg2+ reabsorption. Loop diuretics inhibit NKCC2, increase urinary Ca2+ ('loops lose calcium'), and cause hypokalemic metabolic alkalosis, hyperuricemia, and ototoxicity (highest with non-sulfa ethacrynic acid). Early DCT reabsorbs ~5-10% Na+ via NCC; thiazides reduce urinary Ca2+ (prevent calcium stones) and cause hyponatremia, hypokalemia, hyperuricemia, hyperglycemia, and hyperlipidemia. Collecting duct principal cells (ENaC) and alpha-intercalated cells (H+-ATPase) respond to aldosterone; K+-sparing diuretics (amiloride, spironolactone) cause hyperkalemia and NAGMA.",
+      "reviewTrap": "Trap: Loop diuretics increase urinary Ca2+ (acute hypercalcemia), whereas thiazides decrease urinary Ca2+ (calcium stone prophylaxis).",
+      "anchors": [
+        {
+          "label": "StatPearls · Loop Diuretics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546656/",
+          "locator": "NKCC2 and electrolyte effects",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Thiazide Diuretics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532918/",
+          "locator": "NCC and Ca2+ reabsorption",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE02-N",
+      "unitId": "RE02",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "GFR, Starling Forces & Renal Clearance",
+      "note": "Renal clearance C = (U x V) / P. Inulin (freely filtered, neither reabsorbed nor secreted) is the gold standard for GFR (~120 mL/min); creatinine slightly overestimates GFR due to tubular secretion. PAH estimates effective renal plasma flow (~600-720 mL/min); RBF = RPF / (1 - Hct); filtration fraction FF = GFR / RPF (~20%). Afferent constriction (NSAIDs) cuts RPF and GFR (FF unchanged). Efferent constriction (low-dose Ang II) cuts RPF while preserving GFR (FF rises); ACEi/ARBs dilate efferent arterioles, lowering GFR and FF. Autoregulation across MAP 80-180 mmHg uses the myogenic response and macula densa tubuloglomerular feedback (adenosine).",
+      "reviewTrap": "Trap: Higher FF increases peritubular capillary oncotic pressure, enhancing proximal Na+/water reabsorption.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, GFR",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500032/",
+          "locator": "Clearance and Starling forces",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Renal Blood Flow",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482248/",
+          "locator": "Autoregulation and TGF",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE03-N",
+      "unitId": "RE03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acid-Base Disorders, Anion Gap & Winter's Formula",
+      "note": "Serum anion gap AG = Na - (Cl + HCO3), normal 8-12 mEq/L; correct for albumin: Corrected AG = AG + 2.5 x (4.0 - Albumin). Winter's formula predicts respiratory compensation in metabolic acidosis: Expected PaCO2 = (1.5 x HCO3) + 8 +/- 2 mmHg. HAGMA causes follow CAT MUDPILES; osmolar gap >10 mOsm/kg points to methanol/ethylene glycol. Delta ratio = (AG - 12)/(24 - HCO3): <1 = HAGMA + NAGMA; 1-2 = pure HAGMA; >2 = HAGMA + metabolic alkalosis. In NAGMA, negative urine anion gap (UNa + UK - UCl) indicates GI bicarbonate loss (diarrhea), while positive UAG indicates impaired renal NH4+ excretion (RTA).",
+      "reviewTrap": "Trap: Salicylate toxicity causes concurrent primary respiratory alkalosis and HAGMA (PaCO2 lower than Winter's formula).",
+      "anchors": [
+        {
+          "label": "StatPearls · Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "AG, Winter's formula, UAG",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE04-N",
+      "unitId": "RE04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Renal Tubular Acidosis (Types 1, 2 & 4)",
+      "note": "All RTAs produce hyperchloremic NAGMA. Type 1 (Distal RTA): defective alpha-intercalated H+ secretion -> urine pH persistently >5.5, hypokalemia, hypercalciuria, hypocitraturia, nephrocalcinosis/calcium phosphate stones (Sjogren, SLE, amphotericin B, lithium). Type 2 (Proximal RTA): impaired PCT HCO3- reabsorption (FE_HCO3 >15% on loading), hypokalemia, Fanconi syndrome (myeloma, tenofovir, ifosfamide), urine pH <5.5 once below lowered threshold. Type 4 (Hyperkalemic RTA): hyporeninemic hypoaldosteronism (diabetic nephropathy, ACEi/ARB, NSAIDs, TMP, Addison) -> hyperkalemia suppresses ammoniagenesis, urine pH <5.5.",
+      "reviewTrap": "Trap: Both steady-state Type 2 and Type 4 RTA have urine pH <5.5; serum K+ separates them (low in Type 1/2 vs high in Type 4).",
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Tubular Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519044/",
+          "locator": "Types 1, 2, and 4 comparison",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE05-N",
+      "unitId": "RE05",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Nephritic Syndromes: PSGN, IgA Nephropathy & RPGN",
+      "note": "Nephritic syndrome presents with dysmorphic RBCs/RBC casts, hypertension, oliguria, and sub-nephrotic proteinuria. PSGN follows GAS pharyngitis by 1-3 weeks (low C3, starry-sky granular IgG/C3 IF, subepithelial humps on EM). IgA nephropathy presents synpharyngitically (1-3 days, normal C3, mesangial IgA); KDIGO 2025 emphasizes RASi, SGLT2i, sparsentan, and targeted-release budesonide in high-risk disease. RPGN shows >50% crescents: Type I linear IgG (Goodpasture, anti-alpha-3 Type IV collagen); Type II granular immune complexes (SLE, PSGN, IgAN); Type III pauci-immune ANCA vasculitis (PR3/c-ANCA GPA, MPO/p-ANCA MPA).",
+      "reviewTrap": "Trap: PSGN has a 1-3 week latent period with low C3; IgA nephropathy occurs simultaneously with URI with normal C3.",
+      "anchors": [
+        {
+          "label": "StatPearls · Rapidly Progressive GN",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557430/",
+          "locator": "RPGN IF triad",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "KDIGO · 2025 IgA Nephropathy Guideline",
+          "url": "https://kdigo.org/guidelines/iga-nephropathy/",
+          "locator": "Management updates",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE06-N",
+      "unitId": "RE06",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Nephrotic Syndromes: MCD, FSGS & Membranous Nephropathy",
+      "note": "Nephrotic syndrome (>3.5 g/day proteinuria, hypoalbuminemia, edema, hyperlipidemia/oval fat bodies) risks renal vein thrombosis (antithrombin III loss, highest in MN) and encapsulated infections. MCD (70-90% pediatric; Hodgkin lymphoma, NSAIDs): normal LM, negative IF, diffuse podocyte foot-process effacement on EM, steroid-responsive. FSGS (HIV collapsing variant, heroin, sickle cell, APOL1): segmental sclerosis, often steroid-resistant. Membranous nephropathy (older adults; 70-80% anti-PLA2R+): diffuse capillary wall thickening with Jones silver 'spike and dome', granular IgG/C3 IF, subepithelial deposits on EM.",
+      "reviewTrap": "Trap: Anti-PLA2R positivity in preserved eGFR can diagnose primary membranous nephropathy without biopsy per KDIGO.",
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "MCD, FSGS, MN",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "KDIGO · Glomerular Diseases Guideline",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "PLA2R and treatment",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE07-N",
+      "unitId": "RE07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Diabetic Nephropathy & KDIGO CKD Staging",
+      "note": "KDIGO CKD requires >3 months of structural/functional kidney abnormality classified by Cause, GFR (G1 >=90 to G5 <15), and Albuminuria (A1 <30, A2 30-300, A3 >300 mg/g). Diabetic nephropathy shows early hyperfiltration, GBM thickening, mesangial expansion, Kimmelstiel-Wilson nodules, and BOTH afferent and efferent arteriolar hyalinosis. Four-pillar T2D-CKD protection: maximally tolerated ACEi/ARB, SGLT2i (eGFR >=20), non-steroidal MRA finerenone (persistent uACR >=30 with normal K+), and GLP-1 RA. CKD-MBD yields high PO4, low calcitriol, low Ca2+, and secondary hyperparathyroidism.",
+      "reviewTrap": "Trap: A reversible 10-30% initial eGFR dip after starting ACEi/ARB or SGLT2i is expected hemodynamic protection, not AKI.",
+      "anchors": [
+        {
+          "label": "KDIGO · CKD Evaluation & Management",
+          "url": "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
+          "locator": "CGA staging and 4-pillar therapy",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Diabetic Nephropathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534200/",
+          "locator": "Pathology and screening",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE08-N",
+      "unitId": "RE08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute Kidney Injury: Prerenal, ATN & AIN",
+      "note": "KDIGO AKI: Cr rise >=0.3 mg/dL in 48h, >=1.5x baseline in 7d, or urine <0.5 mL/kg/h for >=6h. Prerenal AKI: BUN:Cr >20:1, UNa <20, FENa <1%, FEUrea <35% (preferred on diuretics), UOsm >500, hyaline casts. ATN (ischemia/sepsis or aminoglycosides/cisplatin/myoglobin): S3 PCT and medullary TAL most vulnerable; BUN:Cr <15:1, UNa >40, FENa >2%, muddy brown granular casts. AIN (Type IV hypersensitivity to beta-lactams, NSAIDs, PPIs, rifampin, checkpoint inhibitors): sterile pyuria, WBC casts, variable fever/rash/eosinophilia; stop offending drug immediately.",
+      "reviewTrap": "Trap: Loop/thiazide diuretics falsely elevate FENa in prerenal AKI; use FEUrea <35% instead.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "KDIGO staging and indices",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "KDIGO · AKI Guideline",
+          "url": "https://kdigo.org/guidelines/acute-kidney-injury/",
+          "locator": "Staging criteria",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE09-N",
+      "unitId": "RE09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Emergency Management of Hyperkalemia & Hyponatremia",
+      "note": "Hyperkalemia ECG sequence: peaked T -> prolonged PR/lost P -> wide QRS -> sine wave -> VF. Three-step protocol: (1) IV calcium gluconate FIRST if ECG changes (stabilizes membrane without lowering serum K+); (2) Shift K+ inside cells via IV regular insulin + dextrose, nebulized albuterol, or IV NaHCO3 (if acidemic); (3) Eliminate K+ via loop diuretics, SZC/patiromer, or hemodialysis. Severely symptomatic hyponatremia (seizures/coma): 100 mL IV 3% saline boluses targeting immediate 4-6 mEq/L rise; cap chronic (>48h) correction at <=8-10 mEq/L per 24h (<=6-8 in high-risk alcoholism/malnutrition) to prevent osmotic demyelination syndrome.",
+      "reviewTrap": "Trap: In SIADH, 0.9% normal saline can paradoxically worsen hyponatremia (desalination phenomenon).",
+      "anchors": [
+        {
+          "label": "StatPearls · Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG and emergency therapy",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "3% saline and ODS limits",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE10-N",
+      "unitId": "RE10",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Cystic & Inherited Kidney Disease: ADPKD, ARPKD & Alport",
+      "note": "ADPKD (PKD1 85% chr 16, PKD2 15% chr 4) drives cAMP-mediated cyst growth, early RAAS hypertension (treat with ACEi/ARB), hepatic cysts, berry aneurysms, and MVP; KDIGO 2025 recommends tolvaptan (V2 antagonist) in rapidly progressing adult ADPKD (Mayo 1C-1E). ARPKD (PKHD1) causes neonatal bilateral echogenic kidneys, Potter sequence, and congenital hepatic fibrosis. Alport syndrome (~80% X-linked COL4A5) causes glomerular hematuria/ESKD, high-frequency SNHL, anterior lenticonus, and 'basket-weave' GBM splitting on EM.",
+      "reviewTrap": "Trap: ~3% of X-linked Alport patients develop de novo anti-GBM nephritis after kidney transplantation.",
+      "anchors": [
+        {
+          "label": "StatPearls · ADPKD",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532934/",
+          "locator": "Genetics, Pei criteria, tolvaptan",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Alport Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470419/",
+          "locator": "COL4A5 triad and EM",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE11-N",
+      "unitId": "RE11",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Nephrolithiasis: Stone Types, Crystals & Prophylaxis",
+      "note": "Calcium oxalate (~75-80%; envelope/dumbbell crystals, radiopaque; hypercalciuria, hypocitraturia, enteric hyperoxaluria in Crohn/ileal resection) -> high fluids, normal dietary calcium, low sodium, thiazides, potassium citrate. Struvite (Mg-NH4-PO4; coffin-lid crystals, staghorn calculi, alkaline urine from urease+ Proteus/Klebsiella/S. saprophyticus) -> eradicate infection + surgical clearance. Uric acid (rhomboid/needle crystals, radiolucent on plain X-ray, visible on non-contrast CT; acidic urine pH <5.5, gout/TLS) -> alkalinize urine with potassium citrate + allopurinol. Cystine (hexagonal crystals, positive cyanide-nitroprusside test, COLA transporter defect) -> hydration, alkalinization, tiopronin.",
+      "reviewTrap": "Trap: Restricting dietary calcium WORSENS calcium oxalate stones by increasing intestinal free oxalate absorption.",
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442014/",
+          "locator": "Crystal morphology and prevention",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE12-N",
+      "unitId": "RE12",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Renal Cell Carcinoma & Wilms Tumor",
+      "note": "Clear cell RCC (70-80%, proximal tubular origin) is linked to 3p / VHL tumor-suppressor loss (constitutive HIF-1alpha -> VEGF/PDGF/EPO), lipid/glycogen-rich clear cells, hematogenous spread via renal vein/IVC (left-sided varicocele that fails to empty supine), and paraneoplastic syndromes (polycythemia via EPO, hypercalcemia via PTHrP, Stauffer syndrome). Wilms tumor (nephroblastoma, age 2-5y) shows triphasic histology (blastemal, epithelial, stromal), WT1 (11p13) in WAGR/Denys-Drash, and Beckwith-Wiedemann (11p15); presents as a smooth flank mass that does NOT cross the midline (unlike neuroblastoma).",
+      "reviewTrap": "Trap: Sudden left-sided varicocele in an older man that does not decompress when supine signals left renal vein invasion by RCC.",
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "VHL pathway and paraneoplastic features",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Wilms Tumor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442004/",
+          "locator": "Triphasic histology and syndromes",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE13-N",
+      "unitId": "RE13",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Renovascular Hypertension: Atherosclerosis vs FMD",
+      "note": "Renal artery stenosis activates RAAS causing secondary hypertension, hypokalemia, and flash pulmonary edema (Pickering syndrome in bilateral RAS). Atherosclerotic RAS (~90%, older smokers/diabetics) affects the proximal ostium; fibromuscular dysplasia (FMD, ~10%, young women) affects the distal/mid renal artery with a classic 'string-of-beads' angiogram. ACEi/ARBs are effective in unilateral RAS but contraindicated in bilateral RAS or solitary-kidney RAS because efferent dilation collapses GFR (>30% Cr rise).",
+      "reviewTrap": "Trap: ACEi/ARB-induced acute >30% rise in serum creatinine is a classic diagnostic clue to bilateral renal artery stenosis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Renovascular Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551587/",
+          "locator": "Atherosclerosis vs FMD",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE14-N",
+      "unitId": "RE14",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Contrast-Associated & Drug-Induced Nephrotoxicity",
+      "note": "Contrast-associated AKI causes medullary vasoconstriction + direct tubular toxicity; Cr peaks at 3-5 days and recovers by 7-10 days; best prophylaxis is isotonic IV 0.9% saline before and after contrast (N-acetylcysteine is NOT superior to saline). Aminoglycosides cause non-oliguric ATN after 5-7 days; cisplatin causes proximal tubular injury + severe Mg2+ wasting (amifostine protects); acyclovir/indinavir/methotrexate cause intratubular crystal nephropathy; calcineurin inhibitors (tacrolimus/cyclosporine) cause afferent arteriolar vasoconstriction and striped interstitial fibrosis; lithium causes nephrogenic DI.",
+      "reviewTrap": "Trap: Isotonic crystalloid hydration is the only consistently proven preventive measure for contrast-associated AKI.",
+      "anchors": [
+        {
+          "label": "StatPearls · Contrast-Induced Nephropathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448066/",
+          "locator": "Timing and saline prophylaxis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE15-N",
+      "unitId": "RE15",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Urgent Dialysis Indications & Transplant Rejection",
+      "note": "Emergent dialysis indications follow AEIOU: refractory Acidosis (pH <7.1), refractory Electrolytes (hyperkalemia), Intoxications (methanol, ethylene glycol, lithium, salicylates), refractory fluid Overload (pulmonary edema), and Uremic complications (pericarditis, encephalopathy, bleeding). Transplant rejection timeline: Hyperacute (minutes-hours, preformed anti-HLA/ABO antibodies, Type II, fibrin thrombi); Acute cellular (weeks-months, CD8+ T-cell tubulitis/endothelialitis, Type IV, responds to pulse steroids); Acute antibody-mediated (C4d+ peritubular capillaries); Chronic rejection (months-years, obliterative vascular fibrosis + interstitial fibrosis/tubular atrophy).",
+      "reviewTrap": "Trap: Uremic pericarditis and uremic encephalopathy are absolute indications for urgent hemodialysis regardless of absolute BUN value.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hemodialysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563296/",
+          "locator": "AEIOU indications",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Renal Transplant Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Hyperacute, acute, chronic",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "RE01-Q1",
+      "unitId": "RE01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Loop diuretic vs thiazide calcium handling",
+      "stem": "A 54-year-old man with recurrent calcium oxalate nephrolithiasis and idiopathic hypercalciuria is started on a diuretic that decreases urinary calcium excretion. Which transporter does this drug inhibit?",
+      "options": [
+        {
+          "text": "Apical NCC in early DCT",
+          "rationale": "Thiazides inhibit NCC in the early DCT, enhancing basolateral Na+/Ca2+ exchange and lowering urine Ca2+."
+        },
+        {
+          "text": "Apical NKCC2 in thick ascending limb",
+          "rationale": "Loop diuretics inhibit NKCC2 and increase urinary Ca2+ excretion."
+        },
+        {
+          "text": "Apical ENaC in collecting duct",
+          "rationale": "Amiloride blocks ENaC; thiazides are first-line for hypercalciuria."
+        },
+        {
+          "text": "Luminal carbonic anhydrase in PCT",
+          "rationale": "Acetazolamide causes alkaline urine and promotes calcium phosphate stones."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Thiazide Diuretics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532918/",
+          "locator": "Hypercalciuria mechanism",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE01-Q2",
+      "unitId": "RE01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Non-sulfonamide loop diuretic and ototoxicity",
+      "stem": "A 66-year-old man with acute decompensated heart failure and severe sulfonamide anaphylaxis requires an IV loop diuretic. Which agent avoids sulfonamide cross-reactivity but carries the highest ototoxicity risk?",
+      "options": [
+        {
+          "text": "Ethacrynic acid",
+          "rationale": "Ethacrynic acid is the sole phenoxyacetic acid (non-sulfonamide) loop diuretic and carries the highest ototoxicity risk."
+        },
+        {
+          "text": "Torsemide",
+          "rationale": "Torsemide is a sulfonamide-derived loop diuretic."
+        },
+        {
+          "text": "Bumetanide",
+          "rationale": "Bumetanide is a sulfonamide-derived loop diuretic."
+        },
+        {
+          "text": "Chlorthalidone",
+          "rationale": "Chlorthalidone is a thiazide-like sulfonamide diuretic."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Loop Diuretics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546656/",
+          "locator": "Ethacrynic acid",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE02-Q1",
+      "unitId": "RE02",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Afferent vs efferent arteriolar drug effects on GFR and FF",
+      "stem": "A 60-year-old diabetic man with albuminuria is started on lisinopril. Which hemodynamic change occurs across his glomerular capillaries?",
+      "options": [
+        {
+          "text": "RPF increases, GFR decreases, FF decreases",
+          "rationale": "ACEi dilates the efferent arteriole, raising RPF while lowering intraglomerular pressure, GFR, and filtration fraction."
+        },
+        {
+          "text": "RPF decreases, GFR decreases, FF unchanged",
+          "rationale": "This pattern occurs with afferent arteriolar vasoconstriction (NSAIDs)."
+        },
+        {
+          "text": "RPF decreases, GFR increases, FF increases",
+          "rationale": "This pattern occurs with efferent arteriolar vasoconstriction (Ang II)."
+        },
+        {
+          "text": "RPF increases, GFR increases, FF unchanged",
+          "rationale": "This pattern occurs with afferent arteriolar vasodilation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, GFR",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500032/",
+          "locator": "Arteriolar resistance effects",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE02-Q2",
+      "unitId": "RE02",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Tubuloglomerular feedback mediator",
+      "stem": "Increased NaCl delivery to the macula densa triggers afferent arteriolar vasoconstriction to stabilize GFR. Which paracrine mediator directly mediates this constriction?",
+      "options": [
+        {
+          "text": "Atrial natriuretic peptide via cGMP",
+          "rationale": "ANP dilates the afferent arteriole and constricts the efferent arteriole to raise GFR."
+        },
+        {
+          "text": "Nitric oxide via guanylyl cyclase",
+          "rationale": "Nitric oxide causes vasodilation, not vasoconstriction."
+        },
+        {
+          "text": "Prostaglandin E2 via EP4 receptors",
+          "rationale": "PGE2 vasodilates the afferent arteriole."
+        },
+        {
+          "text": "Adenosine via A1 receptors",
+          "rationale": "Macula densa NaCl uptake via NKCC2 releases ATP/adenosine, constricting the afferent arteriole via A1 receptors."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Blood Flow",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482248/",
+          "locator": "Tubuloglomerular feedback",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE03-Q1",
+      "unitId": "RE03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Winter's formula and salicylate mixed acid-base disorder",
+      "stem": "A 22-year-old woman with tinnitus and tachypnea after an overdose has pH 7.36, PaCO2 18 mmHg, HCO3- 10 mEq/L, Na+ 140, Cl- 104, and albumin 4.0 g/dL. What is the acid-base diagnosis?",
+      "options": [
+        {
+          "text": "Normal anion gap metabolic acidosis",
+          "rationale": "Anion gap is 140 - (104 + 10) = 26 mEq/L, markedly elevated."
+        },
+        {
+          "text": "Pure compensated high anion gap acidosis",
+          "rationale": "Measured PaCO2 (18) falls below the 21–25 mmHg Winter's window."
+        },
+        {
+          "text": "HAGMA with primary respiratory alkalosis",
+          "rationale": "AG = 26 (HAGMA); Winter's expected PaCO2 = 1.5(10)+8 = 23 +/- 2 mmHg; measured 18 mmHg is lower -> concurrent primary respiratory alkalosis (salicylate)."
+        },
+        {
+          "text": "HAGMA with concurrent respiratory acidosis",
+          "rationale": "Concurrent respiratory acidosis requires PaCO2 >25 mmHg."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Winter's formula",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE03-Q2",
+      "unitId": "RE03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Albumin correction of serum anion gap",
+      "stem": "A cirrhotic patient with sepsis has Na+ 136 mEq/L, Cl- 108 mEq/L, HCO3- 16 mEq/L, and serum albumin 1.6 g/dL. What is the albumin-corrected anion gap?",
+      "options": [
+        {
+          "text": "15 mEq/L",
+          "rationale": "Underestimates the 2.5 mEq/L correction per 1 g/dL albumin drop."
+        },
+        {
+          "text": "24 mEq/L",
+          "rationale": "Overestimates the albumin correction factor."
+        },
+        {
+          "text": "12 mEq/L",
+          "rationale": "Uncorrected AG misses the 6 mEq/L drop from severe hypoalbuminemia."
+        },
+        {
+          "text": "18 mEq/L",
+          "rationale": "Measured AG = 12; Corrected AG = 12 + 2.5 x (4.0 - 1.6) = 12 + 6 = 18 mEq/L, unmasking a true HAGMA."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Albumin correction",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE04-Q1",
+      "unitId": "RE04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Distal Type 1 RTA in Sjogren syndrome",
+      "stem": "A 42-year-old woman with Sjogren syndrome has muscle weakness, bilateral medullary nephrocalcinosis, serum HCO3- 14 mEq/L, K+ 2.7 mEq/L, normal anion gap, positive urine anion gap, and urine pH 6.5. Which diagnosis fits best?",
+      "options": [
+        {
+          "text": "Type 4 hyperkalemic tubular acidosis",
+          "rationale": "Type 4 RTA presents with hyperkalemia and urine pH <5.5."
+        },
+        {
+          "text": "Chronic secretory diarrhea",
+          "rationale": "Diarrhea causes a negative urine anion gap due to intact renal NH4+ excretion."
+        },
+        {
+          "text": "Type 1 distal renal tubular acidosis",
+          "rationale": "Sjogren syndrome causes Type 1 RTA with urine pH >5.5, hypokalemia, hypocitraturia, and nephrocalcinosis."
+        },
+        {
+          "text": "Type 2 proximal renal tubular acidosis",
+          "rationale": "Type 2 RTA lowers urine pH <5.5 at steady state and rarely causes nephrocalcinosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Tubular Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519044/",
+          "locator": "Type 1 RTA",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE04-Q2",
+      "unitId": "RE04",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Type 4 RTA pathophysiology",
+      "stem": "Regarding Type 4 renal tubular acidosis:\n1. Diabetic nephropathy is the most common cause.\n2. Hyperkalemia directly suppresses proximal tubular ammoniagenesis.\n3. Urine pH is characteristically persistently above 6.0.\nWhich statements are true?",
+      "options": [
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 3 is false; distal H+ secretion lowers free urine pH <5.5."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "Diabetic hyporeninemic hypoaldosteronism is most common and hyperkalemia suppresses NH3 synthesis; urine pH remains <5.5."
+        },
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 is true and statement 3 is false."
+        },
+        {
+          "text": "1, 2, and 3",
+          "rationale": "Urine pH >5.5 is the hallmark of Type 1, not Type 4 RTA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Tubular Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519044/",
+          "locator": "Type 4 RTA",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE05-Q1",
+      "unitId": "RE05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "PSGN vs IgA nephropathy timing and complement",
+      "stem": "A 19-year-old man develops painless cola-colored urine 2 days after the onset of an upper respiratory tract infection. BP is 138/86 mmHg, urine shows dysmorphic RBCs, and serum C3 is normal. What is the most likely biopsy finding?",
+      "options": [
+        {
+          "text": "Linear IgG along glomerular basement membrane",
+          "rationale": "Linear IgG defines Goodpasture anti-GBM disease."
+        },
+        {
+          "text": "Mesangial IgA immune deposition",
+          "rationale": "Synpharyngitic gross hematuria (1-3 days) with normal C3 is classic for IgA nephropathy."
+        },
+        {
+          "text": "Pauci-immune necrotizing cellular crescents",
+          "rationale": "Pauci-immune RPGN is ANCA-associated vasculitis."
+        },
+        {
+          "text": "Subepithelial humps with starry-sky IgG",
+          "rationale": "PSGN presents 1-3 weeks post-pharyngitis with low C3."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "KDIGO · 2025 IgA Nephropathy Guideline",
+          "url": "https://kdigo.org/guidelines/iga-nephropathy/",
+          "locator": "Clinical presentation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE05-Q2",
+      "unitId": "RE05",
+      "format": "match",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "RPGN immunofluorescence classification",
+      "stem": "Match the RPGN subtype with its immunofluorescence pattern:\n1. Goodpasture syndrome — (a) Linear IgG\n2. Lupus nephritis Class IV — (b) Granular full-house IgG/IgA/IgM/C3/C1q\n3. GPA (c-ANCA/PR3+) — (c) Pauci-immune (negative IF)",
+      "options": [
+        {
+          "text": "1-a, 2-b, 3-c",
+          "rationale": "Type I = linear anti-GBM, Type II = granular immune complex, Type III = pauci-immune ANCA."
+        },
+        {
+          "text": "1-b, 2-a, 3-c",
+          "rationale": "Swaps Goodpasture linear pattern with lupus granular pattern."
+        },
+        {
+          "text": "1-c, 2-b, 3-a",
+          "rationale": "Reverses Goodpasture and GPA."
+        },
+        {
+          "text": "1-a, 2-c, 3-b",
+          "rationale": "Swaps lupus immune complexes with pauci-immune GPA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Rapidly Progressive GN",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557430/",
+          "locator": "RPGN classification",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE06-Q1",
+      "unitId": "RE06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Primary membranous nephropathy and anti-PLA2R",
+      "stem": "A 56-year-old man presents with 6.8 g/day proteinuria, hypoalbuminemia, and sudden left flank pain with gross hematuria (left renal vein thrombosis). Serum anti-PLA2R antibody is strongly positive. Which light-microscopy stain finding is expected?",
+      "options": [
+        {
+          "text": "Apple-green birefringence on Congo red",
+          "rationale": "Congo red birefringence defines renal amyloidosis."
+        },
+        {
+          "text": "Tram-track double contour of GBM",
+          "rationale": "Tram-track splitting is characteristic of MPGN."
+        },
+        {
+          "text": "Spike and dome on Jones silver stain",
+          "rationale": "Subepithelial immune deposits with intervening GBM projections create spike-and-dome morphology in membranous nephropathy."
+        },
+        {
+          "text": "Normal glomeruli with selective albuminuria",
+          "rationale": "Normal LM describes minimal change disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Membranous Nephropathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559169/",
+          "locator": "PLA2R and silver stain",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE06-Q2",
+      "unitId": "RE06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hypercoagulability mechanism in nephrotic syndrome",
+      "stem": "Why do patients with severe membranous nephropathy face a markedly elevated risk of renal vein thrombosis and pulmonary embolism?",
+      "options": [
+        {
+          "text": "Hepatic failure to synthesize fibrinogen",
+          "rationale": "Hepatic fibrinogen synthesis actually increases in nephrotic syndrome."
+        },
+        {
+          "text": "Urinary loss of antithrombin III",
+          "rationale": "Heavy non-selective proteinuria wastes low-molecular-weight antithrombin III while hepatic procoagulant synthesis rises."
+        },
+        {
+          "text": "Severe consumptive thrombocytopenia",
+          "rationale": "Platelet counts are typically normal or elevated (reactive thrombocytosis)."
+        },
+        {
+          "text": "Acquired von Willebrand factor deficiency",
+          "rationale": "vWF deficiency causes bleeding rather than thrombosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Thromboembolism pathophysiology",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE07-Q1",
+      "unitId": "RE07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "KDIGO 4-pillar therapy in diabetic CKD",
+      "stem": "A 59-year-old man with T2D, eGFR 42 mL/min/1.73 m2, uACR 240 mg/g, and K+ 4.3 mEq/L is already on maximal telmisartan and empagliflozin. Which additional KDIGO-recommended agent directly reduces CKD progression and CV events?",
+      "options": [
+        {
+          "text": "Finerenone",
+          "rationale": "KDIGO recommends non-steroidal MRA finerenone for T2D-CKD with persistent uACR >=30 mg/g and normal K+."
+        },
+        {
+          "text": "Indomethacin",
+          "rationale": "NSAIDs worsen GFR and accelerate CKD progression."
+        },
+        {
+          "text": "Glibenclamide",
+          "rationale": "Sulfonylureas risk severe hypoglycemia in CKD and lack renoprotection."
+        },
+        {
+          "text": "Aliskiren",
+          "rationale": "Dual RAAS blockade with aliskiren + ARB increases hyperkalemia and AKI without benefit."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "KDIGO · Diabetes and CKD Guideline",
+          "url": "https://kdigo.org/guidelines/diabetes-ckd/",
+          "locator": "Finerenone and SGLT2i",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE07-Q2",
+      "unitId": "RE07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Diabetic vs hypertensive arteriolar hyalinosis",
+      "stem": "Which renal biopsy vascular finding specifically distinguishes diabetic nephropathy from benign hypertensive nephrosclerosis?",
+      "options": [
+        {
+          "text": "Fibrinoid necrosis of interlobular arteries",
+          "rationale": "Fibrinoid necrosis characterizes malignant hypertension or vasculitis."
+        },
+        {
+          "text": "Hyalinosis of both afferent and efferent arterioles",
+          "rationale": "Efferent arteriolar hyalinosis alongside afferent hyalinosis is specific to diabetic nephropathy."
+        },
+        {
+          "text": "Hyalinosis confined to afferent arterioles",
+          "rationale": "Isolated afferent hyalinosis is characteristic of benign hypertension."
+        },
+        {
+          "text": "Onion-skin hyperplastic arteriolosclerosis",
+          "rationale": "Hyperplastic arteriolosclerosis characterizes malignant hypertension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetic Nephropathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534200/",
+          "locator": "Arteriolar hyalinosis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE08-Q1",
+      "unitId": "RE08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "FEUrea in diuretic-treated prerenal AKI",
+      "stem": "A 68-year-old man on IV furosemide for heart failure has a creatinine rise from 1.0 to 1.8 mg/dL. Urine sediment is bland, FENa is 2.4%, and FEUrea is 26%. Which cause of AKI is most likely?",
+      "options": [
+        {
+          "text": "Drug-induced interstitial nephritis",
+          "rationale": "AIN shows sterile pyuria and WBC casts."
+        },
+        {
+          "text": "Ischemic acute tubular necrosis",
+          "rationale": "ATN shows FEUrea >50% and muddy brown granular casts."
+        },
+        {
+          "text": "Post-renal urinary obstruction",
+          "rationale": "Requires hydronephrosis/bladder outlet obstruction rather than low FEUrea."
+        },
+        {
+          "text": "Prerenal azotemia",
+          "rationale": "Loop diuretics falsely raise FENa >2%; FEUrea <35% with bland sediment confirms prerenal AKI."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "FEUrea on diuretics",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE08-Q2",
+      "unitId": "RE08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Most hypoxia-vulnerable nephron segments in ATN",
+      "stem": "During prolonged septic shock causing ischemic acute tubular necrosis, which two nephron segments suffer the earliest and most severe epithelial necrosis?",
+      "options": [
+        {
+          "text": "Proximal tubule S3 and medullary TAL",
+          "rationale": "Straight PCT (S3) and medullary thick ascending limb have high ATP transport demand in a low-pO2 outer medulla."
+        },
+        {
+          "text": "Distal convoluted tubule and papilla",
+          "rationale": "DCT is better perfused in the cortex than outer-medullary S3/TAL."
+        },
+        {
+          "text": "Glomerular Bowman capsule and macula densa",
+          "rationale": "Glomeruli are typically spared in ischemic ATN."
+        },
+        {
+          "text": "Cortical collecting duct and thin loop",
+          "rationale": "Thin limbs have low metabolic oxygen demand."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Tubular Necrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507815/",
+          "locator": "Vulnerable segments",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE09-Q1",
+      "unitId": "RE09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-step emergency hyperkalemia management",
+      "stem": "A 62-year-old CKD patient has serum K+ 7.3 mEq/L and an ECG showing widened QRS complexes and absent P waves. What is the single most urgent FIRST step?",
+      "options": [
+        {
+          "text": "Nebulized salbutamol alone",
+          "rationale": "Beta-2 agonists shift K+ second-line after IV calcium stabilization."
+        },
+        {
+          "text": "IV calcium gluconate",
+          "rationale": "IV calcium immediately raises cardiac threshold potential within 1-3 minutes to prevent VF/asystole."
+        },
+        {
+          "text": "IV regular insulin with dextrose",
+          "rationale": "Insulin shifts K+ intracellularly within 15-30 min, after membrane stabilization."
+        },
+        {
+          "text": "Oral sodium zirconium cyclosilicate",
+          "rationale": "GI binders act too slowly for emergent wide-QRS hyperkalemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "Membrane stabilization",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE09-Q2",
+      "unitId": "RE09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Desalination phenomenon in SIADH",
+      "stem": "A lung cancer patient with SIADH (serum Na+ 121 mEq/L, urine osmolality 620 mOsm/kg) receives 1 L of 0.9% normal saline (308 mOsm/kg). Why does his serum sodium fall to 118 mEq/L?",
+      "options": [
+        {
+          "text": "Saline triggers aldosterone-mediated sodium wasting",
+          "rationale": "Aldosterone retains sodium rather than wasting it."
+        },
+        {
+          "text": "Normal saline directly stimulates pituitary AVP release",
+          "rationale": "Volume expansion does not stimulate AVP; tumor AVP is autonomous."
+        },
+        {
+          "text": "Infused Na+ is excreted in less water, retaining free water",
+          "rationale": "Fixed high AVP forces excretion of the 308 mOsm solute load in ~0.5 L urine, leaving ~0.5 L electrolyte-free water behind."
+        },
+        {
+          "text": "Chloride load shifts sodium intracellularly",
+          "rationale": "The mechanism is renal free-water retention, not intracellular shift."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "SIADH and normal saline",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE10-Q1",
+      "unitId": "RE10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rapidly progressing ADPKD therapy (KDIGO 2025)",
+      "stem": "A 34-year-old man with PKD1-positive ADPKD, Mayo imaging class 1D, and eGFR 58 mL/min/1.73 m2 is on lisinopril for BP control. Which disease-modifying drug slows cyst growth by lowering tubular cAMP?",
+      "options": [
+        {
+          "text": "Tacrolimus",
+          "rationale": "Calcineurin inhibitors are nephrotoxic and not indicated in ADPKD."
+        },
+        {
+          "text": "Tolvaptan",
+          "rationale": "Tolvaptan blocks V2 receptors, lowering intracellular cAMP and slowing kidney volume growth in Mayo 1C-1E ADPKD."
+        },
+        {
+          "text": "Spironolactone",
+          "rationale": "MRAs do not block V2-mediated cAMP cyst proliferation."
+        },
+        {
+          "text": "Acetazolamide",
+          "rationale": "CA inhibitors have no disease-modifying role in ADPKD."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · ADPKD",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532934/",
+          "locator": "Tolvaptan mechanism",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE10-Q2",
+      "unitId": "RE10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Alport syndrome triad and EM signature",
+      "stem": "A 17-year-old boy has persistent microscopic hematuria, bilateral high-frequency sensorineural hearing loss, and anterior lenticonus. Which electron-microscopy finding confirms the diagnosis?",
+      "options": [
+        {
+          "text": "Alternating thinning and basket-weave GBM splitting",
+          "rationale": "COL4A5 mutation in X-linked Alport syndrome causes classic lamellated 'basket-weave' GBM splitting."
+        },
+        {
+          "text": "Subepithelial humps over normal GBM",
+          "rationale": "Subepithelial humps are seen in PSGN."
+        },
+        {
+          "text": "Uniformly thin GBM without lamellation",
+          "rationale": "Defines thin basement membrane nephropathy (benign familial hematuria)."
+        },
+        {
+          "text": "Diffuse podocyte effacement with normal GBM",
+          "rationale": "Seen in minimal change disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Alport Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470419/",
+          "locator": "Basket-weave GBM",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE11-Q1",
+      "unitId": "RE11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Enteric hyperoxaluria after ileal resection",
+      "stem": "A 38-year-old man who underwent terminal ileal resection for Crohn disease develops recurrent envelope-shaped kidney stones. What is the mechanism of his stone formation?",
+      "options": [
+        {
+          "text": "Defective proximal cystine reabsorption",
+          "rationale": "Causes hexagonal cystine stones."
+        },
+        {
+          "text": "Urease-producing bacteria alkalinize urine",
+          "rationale": "That mechanism produces struvite stones, not calcium oxalate."
+        },
+        {
+          "text": "Excessive purine turnover acidifies urine",
+          "rationale": "Causes radiolucent uric acid stones."
+        },
+        {
+          "text": "Fat malabsorption binds calcium, freeing gut oxalate",
+          "rationale": "Unabsorbed fatty acids saponify luminal Ca2+, leaving free oxalate to be hyperabsorbed in the colon."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442014/",
+          "locator": "Enteric hyperoxaluria",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE11-Q2",
+      "unitId": "RE11",
+      "format": "match",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Urinary crystal morphology match",
+      "stem": "Match the kidney stone type with its classic urine microscopy crystal:\n1. Calcium oxalate — (a) Envelope / dumbbell\n2. Struvite — (b) Coffin-lid\n3. Uric acid — (c) Rhomboid / rosette\n4. Cystine — (d) Hexagonal",
+      "options": [
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "Each stone type has a pathognomonic urinary crystal geometry."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps struvite and uric acid crystals."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps calcium oxalate and struvite crystals."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps calcium oxalate and cystine crystals."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442014/",
+          "locator": "Crystal shapes",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE12-Q1",
+      "unitId": "RE12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Clear cell RCC left varicocele and VHL pathway",
+      "stem": "A 61-year-old smoker presents with painless hematuria, hemoglobin 18.8 g/dL, and a left-sided varicocele that does not decompress when supine. Loss of which tumor-suppressor gene drives the most likely renal neoplasm?",
+      "options": [
+        {
+          "text": "RB1 on chromosome 13q",
+          "rationale": "RB1 drives retinoblastoma and osteosarcoma."
+        },
+        {
+          "text": "MET proto-oncogene on 7q",
+          "rationale": "MET mutations drive hereditary papillary RCC, not clear cell RCC."
+        },
+        {
+          "text": "WT1 on chromosome 11p13",
+          "rationale": "WT1 drives pediatric Wilms tumor."
+        },
+        {
+          "text": "VHL on chromosome 3p",
+          "rationale": "Clear cell RCC involves VHL (3p) loss -> HIF-1alpha stabilization -> EPO (polycythemia) and left renal vein tumor thrombus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "VHL and left renal vein invasion",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE12-Q2",
+      "unitId": "RE12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Wilms tumor vs neuroblastoma",
+      "stem": "A 3-year-old girl has aniridia, genitourinary anomalies, and a smooth, painless right flank mass that does not cross the midline. Which genetic syndrome and histology apply?",
+      "options": [
+        {
+          "text": "Von Hippel-Lindau; clear polygonal cells",
+          "rationale": "VHL causes adult clear cell RCC."
+        },
+        {
+          "text": "Beckwith-Wiedemann; Homer-Wright rosettes",
+          "rationale": "Homer-Wright rosettes characterize neuroblastoma, which typically crosses the midline."
+        },
+        {
+          "text": "WAGR syndrome; triphasic nephroblastoma",
+          "rationale": "11p13 deletion causes WAGR (Wilms, Aniridia, GU anomalies, Retardation) with blastemal/epithelial/stromal histology."
+        },
+        {
+          "text": "Tuberous sclerosis; angiomyolipoma",
+          "rationale": "Angiomyolipoma is benign fat/vessel/muscle hamartoma, not WAGR."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Wilms Tumor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442004/",
+          "locator": "WAGR and triphasic histology",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE13-Q1",
+      "unitId": "RE13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bilateral renal artery stenosis and ACEi AKI",
+      "stem": "A 67-year-old smoker with flash pulmonary edema and resistant hypertension develops a rise in serum creatinine from 1.2 to 2.5 mg/dL four days after starting ramipril. What is the mechanism?",
+      "options": [
+        {
+          "text": "Direct proximal tubular necrosis from ramipril",
+          "rationale": "ACEi causes functional hemodynamic GFR drop, not direct ATN."
+        },
+        {
+          "text": "Efferent dilation collapses GFR in bilateral RAS",
+          "rationale": "In bilateral RAS, GFR depends on Ang II-mediated efferent constriction; ACEi removes that support."
+        },
+        {
+          "text": "Afferent arteriolar spasm reducing renal perfusion",
+          "rationale": "ACEi dilates efferent arterioles rather than constricting afferent arterioles."
+        },
+        {
+          "text": "Allergic interstitial nephritis with eosinophils",
+          "rationale": "Flash pulmonary edema + rapid Cr jump after ACEi is classic bilateral RAS."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Renovascular Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551587/",
+          "locator": "Bilateral RAS and ACEi",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE13-Q2",
+      "unitId": "RE13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fibromuscular dysplasia angiographic signature",
+      "stem": "A 29-year-old woman with new-onset severe hypertension has an epigastric systolic-diastolic bruit and normal lipids. Renal CT angiography shows alternating stenosis and microaneurysms in the distal right renal artery. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Atherosclerotic ostial stenosis",
+          "rationale": "Atherosclerosis affects older patients at the proximal renal ostium."
+        },
+        {
+          "text": "Fibromuscular dysplasia",
+          "rationale": "Medial fibroplasia in young women produces the classic distal/mid-vessel 'string-of-beads' sign."
+        },
+        {
+          "text": "Takayasu arteritis",
+          "rationale": "Takayasu typically causes smooth proximal aortic-branch narrowing with pulse deficits."
+        },
+        {
+          "text": "Polyarteritis nodosa",
+          "rationale": "PAN causes systemic vasculitis and intrarenal microaneurysms, not isolated main-artery FMD."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Renovascular Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551587/",
+          "locator": "FMD string of beads",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE14-Q1",
+      "unitId": "RE14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Contrast-associated AKI prophylaxis",
+      "stem": "A 65-year-old man with CKD stage 3b (eGFR 34 mL/min) requires urgent coronary angiography with iodinated contrast. Which intervention has the strongest evidence to prevent contrast-associated AKI?",
+      "options": [
+        {
+          "text": "Prophylactic IV furosemide bolus",
+          "rationale": "Diuretics without matched hydration worsen volume depletion and AKI."
+        },
+        {
+          "text": "Pre-procedure prophylactic hemodialysis",
+          "rationale": "Prophylactic dialysis does not prevent contrast nephropathy."
+        },
+        {
+          "text": "Oral N-acetylcysteine monotherapy",
+          "rationale": "PRESERVE trial showed NAC offers no benefit over isotonic saline."
+        },
+        {
+          "text": "Pre- and post-procedure IV 0.9% saline",
+          "rationale": "Isotonic crystalloid volume expansion before and after contrast is the cornerstone preventive measure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Contrast-Induced Nephropathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448066/",
+          "locator": "Prevention",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE14-Q2",
+      "unitId": "RE14",
+      "format": "match",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Nephrotoxic drugs and signature mechanisms",
+      "stem": "Match the drug with its characteristic renal toxicity:\n1. Cisplatin — (a) Proximal tubular injury + hypomagnesemia\n2. Acyclovir — (b) Intratubular crystal nephropathy\n3. Tacrolimus — (c) Afferent arteriolar vasoconstriction\n4. Lithium — (d) Nephrogenic diabetes insipidus",
+      "options": [
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps cisplatin and lithium."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps acyclovir and tacrolimus."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps cisplatin and acyclovir."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "Each drug maps directly to its classic high-yield nephrotoxicity mechanism."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Tubular Necrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507815/",
+          "locator": "Nephrotoxins",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE15-Q1",
+      "unitId": "RE15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Absolute indication for urgent hemodialysis",
+      "stem": "A 52-year-old woman with stage 5 CKD develops pleuritic chest pain relieved by leaning forward and a pericardial friction rub; serum K+ is 5.1 mEq/L and pH is 7.31. What is the definitive next step?",
+      "options": [
+        {
+          "text": "Observe with repeat electrolytes in 48 hours",
+          "rationale": "Delay risks hemorrhagic tamponade."
+        },
+        {
+          "text": "Start IV methylprednisolone pulse",
+          "rationale": "Steroids are not definitive therapy for uremic pericarditis."
+        },
+        {
+          "text": "Initiate urgent hemodialysis",
+          "rationale": "Uremic pericarditis is an absolute AEIOU indication for urgent hemodialysis (without systemic heparin if bleeding risk)."
+        },
+        {
+          "text": "Start oral indomethacin and colchicine",
+          "rationale": "NSAIDs do not clear uremic toxins and risk bleeding/tamponade."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Hemodialysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563296/",
+          "locator": "Uremic pericarditis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "RE15-Q2",
+      "unitId": "RE15",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hyperacute vs acute cellular renal allograft rejection",
+      "stem": "Within 20 minutes of vascular anastomosis during kidney transplantation, the graft turns mottled, cyanotic, and flaccid with widespread glomerular fibrin thrombi. What mediates this rejection?",
+      "options": [
+        {
+          "text": "Calcineurin-inhibitor arteriolar hyalinosis",
+          "rationale": "Develops chronically over months to years."
+        },
+        {
+          "text": "CD8+ cytotoxic T-cell tubulitis",
+          "rationale": "Mediates acute cellular rejection weeks to months post-transplant."
+        },
+        {
+          "text": "Preformed recipient anti-HLA or ABO antibodies",
+          "rationale": "Hyperacute rejection is Type II antibody-mediated complement activation causing immediate microvascular thrombosis."
+        },
+        {
+          "text": "Donor-derived BK polyomavirus reactivation",
+          "rationale": "Presents months post-transplant with decoy cells."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Transplant Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Hyperacute rejection",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}

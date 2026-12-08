@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pathology-part04",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5C151",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Definitive Distinction of Malignant vs Benign Neoplasms",
+      "stem": "A surgical pathologist evaluates a well-circumscribed follicular thyroid neoplasm to determine whether it is a follicular adenoma or a follicular carcinoma. Which single histologic or biologic feature definitively proves malignancy across solid neoplasms?",
+      "options": [
+        {
+          "text": "Metastasis to distant organs or capsular and vascular invasion",
+          "rationale": "Metastasis is the single most definitive hallmark of malignancy; for follicular thyroid tumors, capsular and/or vascular invasion distinguishes carcinoma from adenoma."
+        },
+        {
+          "text": "Presence of marked nuclear pleomorphism and hyperchromasia",
+          "rationale": "Ancient schwannomas and benign symplastic leiomyomas exhibit striking nuclear atypia despite completely benign clinical behavior."
+        },
+        {
+          "text": "Large tumor diameter exceeding ten centimeters grossly",
+          "rationale": "Giant benign lipomas, uterine leiomyomas, and ovarian cystadenomas frequently exceed 10 cm without malignant potential."
+        },
+        {
+          "text": "High mitotic rate with frequent typical metaphase figures",
+          "rationale": "Rapidly proliferating benign lesions (e.g., reparative tissue, juvenile fibroadenoma) can show brisk typical mitoses without being malignant."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Characteristics of Benign vs Malignant Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C152",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hamartoma vs Choristoma",
+      "stem": "A 48-year-old asymptomatic man has a solitary 2 cm peripheral 'coin lesion' on chest radiograph. Wedge resection reveals a disorganized nodule of mature hyaline cartilage, bronchial epithelium, fat, and smooth muscle native to the lung. How is this lesion classified?",
+      "options": [
+        {
+          "text": "Carcinosarcoma containing both malignant epithelial and stromal clones",
+          "rationale": "Carcinosarcoma (malignant mixed tumor) is an aggressive malignant neoplasm rather than a benign native tissue nodule."
+        },
+        {
+          "text": "Hamartoma composed of disorganized mature tissues native to the site",
+          "rationale": "A hamartoma is a benign tumor-like malformation of mature cells/tissues indigenous to that organ; pulmonary hamartomas often harbor HMGA2 rearrangements."
+        },
+        {
+          "text": "Choristoma representing heterotopic normal tissue at an ectopic site",
+          "rationale": "A choristoma (heterotopia) is histologically normal tissue found in a foreign anatomic location, such as pancreatic rest in the gastric wall."
+        },
+        {
+          "text": "Mature cystic teratoma derived from all three embryonic germ layers",
+          "rationale": "Teratomas arise from totipotent germ cells (typically gonadal or midline) and contain foreign tissues like hair, teeth, and neural tissue."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Nomenclature — Hamartoma vs Choristoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C153",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Anaplasia and Pleomorphism",
+      "stem": "Histologic section of a high-grade sarcoma shows complete lack of cellular differentiation, extreme variation in cell and nuclear size, nuclear-to-cytoplasmic ratio approaching 1:1, prominent cherry-red nucleoli, and tripolar mitotic figures. Which term specifically denotes this lack of differentiation?",
+      "options": [
+        {
+          "text": "Metaplasia representing reversible replacement of mature epithelium",
+          "rationale": "Metaplasia is a reversible adaptive substitution of one mature differentiated cell type for another."
+        },
+        {
+          "text": "Desmoplasia describing abundant reactive dense fibrous stroma",
+          "rationale": "Desmoplasia refers to the host fibroblast/collagenous stromal reaction provoked by invasive carcinomas, not tumor cell dedifferentiation."
+        },
+        {
+          "text": "Anaplasia reflecting dedifferentiation and stem-cell-like malignancy",
+          "rationale": "Anaplasia literally means 'to form backward' and is the hallmark of high-grade malignant tumors showing pleomorphism, hyperchromasia, and atypical mitoses."
+        },
+        {
+          "text": "Hyperplasia denoting controlled increase in normal cell number",
+          "rationale": "Hyperplasia is a regulated, non-neoplastic increase in cell number in response to physiologic or hormonal stimuli."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Differentiation and Anaplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C154",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Knudson Two-Hit Hypothesis — Retinoblastoma",
+      "stem": "A 14-month-old girl presents with bilateral leukocoria and is diagnosed with bilateral retinoblastoma. Compared with sporadic unilateral retinoblastoma, what genetic mechanism explains her early bilateral presentation?",
+      "options": [
+        {
+          "text": "Epigenetic amplification of telomerase across both optic nerves",
+          "rationale": "Telomerase activation supports cellular immortality but does not explain Knudson's two-hit inheritance of familial retinoblastoma."
+        },
+        {
+          "text": "Chromosomal translocation fusing BCR on chromosome 22 to ABL1",
+          "rationale": "t(9;22) BCR-ABL1 drives chronic myeloid leukemia, not pediatric retinoblastoma."
+        },
+        {
+          "text": "Dominant-negative gain-of-function point mutation in one KRAS allele",
+          "rationale": "KRAS is a proto-oncogene activated by a single dominant hit, whereas RB1 is a classic two-hit tumor suppressor gene."
+        },
+        {
+          "text": "Inherited germline RB1 mutation requiring one somatic second hit",
+          "rationale": "In familial retinoblastoma, one mutated RB1 allele is inherited in every retinal cell (autosomal dominant predisposition), so a single somatic loss-of-heterozygosity hit causes tumors."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Tumor Suppressor Genes — RB1",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C155",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "RB1 Protein and G1/S Cell-Cycle Checkpoint",
+      "stem": "In quiescent cells, the retinoblastoma protein (pRB) acts as the master governor of the G1/S restriction point. How do cyclin D-CDK4/6 complexes normally allow a cell to enter S phase?",
+      "options": [
+        {
+          "text": "Hyperphosphorylating pRB to release active E2F transcription factors",
+          "rationale": "Active hypophosphorylated pRB binds and sequesters E2F; CDK4/6-cyclin D hyperphosphorylates pRB, releasing E2F to transcribe S-phase genes."
+        },
+        {
+          "text": "Cleaving p53 to prevent DNA polymerase proofreading",
+          "rationale": "Cyclin D-CDK4/6 targets pRB rather than proteolytically cleaving p53."
+        },
+        {
+          "text": "Dephosphorylating pRB to recruit histone deacetylases to chromatin",
+          "rationale": "Hypophosphorylated pRB recruits HDACs to silence E2F target genes and block S-phase entry."
+        },
+        {
+          "text": "Ubiquitinating E2F to halt cyclin E synthesis permanently",
+          "rationale": "Degrading E2F would block rather than promote progression into S phase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Cell-Cycle Regulation — pRB Pathway",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C156",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "TP53 Guardian of the Genome and Li-Fraumeni Syndrome",
+      "stem": "A 28-year-old woman develops invasive ductal breast carcinoma; her brother died of childhood osteosarcoma and her father had an adrenocortical carcinoma. Germline mutation in TP53 causes Li-Fraumeni syndrome. How does wild-type p53 normally enforce G1 arrest after DNA damage?",
+      "options": [
+        {
+          "text": "Directly phosphorylating MYC to accelerate S-phase replication",
+          "rationale": "p53 halts replication via p21 rather than activating MYC-driven proliferation."
+        },
+        {
+          "text": "Transcribing CDKN1A (p21) which inhibits cyclin-CDK complexes",
+          "rationale": "DNA damage stabilizes p53, which induces p21 (CDKN1A) to inhibit CDK2/4/6, keeping pRB hypophosphorylated and arresting cells in G1 for repair."
+        },
+        {
+          "text": "Stimulating MDM2 overexpression to degrade nuclear pRB",
+          "rationale": "MDM2 is actually a negative regulator (E3 ubiquitin ligase) that degrades p53 itself."
+        },
+        {
+          "text": "Activating BCL2 transcription to block mitochondrial cytochrome c",
+          "rationale": "If DNA damage is irreparable, p53 upregulates pro-apoptotic BAX and PUMA (not anti-apoptotic BCL2) to trigger apoptosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Tumor Suppressor Genes — TP53",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C157",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "RAS Proto-Oncogene Point Mutation",
+      "stem": "Approximately 90% of pancreatic ductal adenocarcinomas and 40% of colorectal carcinomas harbor activating point mutations in KRAS (codons 12, 13, or 61). What exact biochemical defect locks mutant KRAS in its constitutively active oncogenic state?",
+      "options": [
+        {
+          "text": "Deletion of the tyrosine kinase domain blocking autophosphorylation",
+          "rationale": "RAS is a small monomeric G-protein (GTPase), not a receptor tyrosine kinase."
+        },
+        {
+          "text": "Constitutive dimerization of extracellular ligand-binding domains",
+          "rationale": "RAS is an intracellular inner-membrane GTPase lacking an extracellular ligand-binding domain."
+        },
+        {
+          "text": "Impaired intrinsic GTPase activity preventing GTP hydrolysis to GDP",
+          "rationale": "Oncogenic RAS mutations abolish GAP-stimulated GTP hydrolysis, trapping RAS in its active GTP-bound conformation that continuously drives RAF-MEK-ERK signaling."
+        },
+        {
+          "text": "Loss of GDP binding affinity preventing membrane localization",
+          "rationale": "RAS requires farnesylation for membrane anchoring and active GTP binding to signal; losing nucleotide binding inactivates RAS."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Oncogenes — RAS Signaling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C158",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "MYC Amplification and Translocation",
+      "stem": "A 7-year-old boy from East Africa presents with a rapidly enlarging mandibular mass. Biopsy shows a 'starry-sky' pattern of medium-sized B cells with Ki-67 near 100%. Cytogenetics confirms t(8;14)(q24;q32). How does this translocation drive oncogenesis?",
+      "options": [
+        {
+          "text": "Inactivates the BCL2 anti-apoptotic promoter via methylation",
+          "rationale": "Burkitt lymphoma actually lacks BCL2 expression and undergoes brisk apoptosis (forming starry-sky tingible body macrophages)."
+        },
+        {
+          "text": "Creates a novel chimeric tyrosine kinase fusion protein",
+          "rationale": "t(8;14) does not create a fusion protein; MYC coding sequence remains intact but is overexpressed (unlike t(9;22) BCR-ABL1)."
+        },
+        {
+          "text": "Deletes the TP53 tumor suppressor locus on chromosome 17p",
+          "rationale": "TP53 is on 17p13, unrelated to the t(8;14) translocation of Burkitt lymphoma."
+        },
+        {
+          "text": "Juxtaposes MYC to the IgH enhancer causing constitutive overexpression",
+          "rationale": "In Burkitt lymphoma, t(8;14) places MYC (8q24) under the constitutively active IgH (14q32) enhancer, driving massive transcription of growth and Warburg metabolism genes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Oncogenes — MYC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C159",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "APC/Beta-Catenin Wnt Pathway in Colorectal Cancer",
+      "stem": "A 22-year-old man undergoes colonoscopy revealing over 1,000 tubular adenomatous polyps throughout the colon (familial adenomatous polyposis). Loss of functional APC tumor suppressor protein on chromosome 5q21 drives colonic epithelial proliferation by which mechanism?",
+      "options": [
+        {
+          "text": "Failure to degrade cytosolic beta-catenin allowing nuclear Wnt transcription",
+          "rationale": "APC normally forms a destruction complex that phosphorylates beta-catenin for ubiquitination; APC loss lets beta-catenin accumulate and enter the nucleus to activate MYC and cyclin D1."
+        },
+        {
+          "text": "Constitutive activation of mismatch repair endonucleases in crypts",
+          "rationale": "Mismatch repair loss (MLH1/MSH2) causes Lynch syndrome (HNPCC) with few polyps, not FAP with >1,000 adenomas."
+        },
+        {
+          "text": "Direct inhibition of mitochondrial oxidative phosphorylation",
+          "rationale": "APC loss activates nuclear Wnt/beta-catenin transcription rather than directly poisoning mitochondria."
+        },
+        {
+          "text": "Overexpression of E-cadherin strengthening epithelial cell junctions",
+          "rationale": "Beta-catenin normally links E-cadherin to the cytoskeleton; loss of E-cadherin promotes invasion, not FAP polyp initiation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "APC and Wnt Signaling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C160",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Warburg Effect in Cancer Metabolism",
+      "stem": "Positron emission tomography (FDG-PET) successfully images most aggressive human malignancies because tumor cells avidity take up 18F-fluorodeoxyglucose. Even in the presence of abundant oxygen, tumor cells preferentially metabolize glucose via aerobic glycolysis (Warburg effect). What is the major evolutionary advantage of this metabolic shift?",
+      "options": [
+        {
+          "text": "Eliminates intracellular lactate to keep the tumor microenvironment alkaline",
+          "rationale": "Aerobic glycolysis produces abundant lactic acid that acidifies the tumor microenvironment."
+        },
+        {
+          "text": "Generates glycolytic carbon intermediates for nucleic acid and lipid biosynthesis",
+          "rationale": "Rapidly dividing tumor cells divert glucose-6-phosphate and glycolytic intermediates into pentose phosphate, nucleotide, amino acid, and lipid synthesis needed to build daughter cells."
+        },
+        {
+          "text": "Prevents activation of MYC and HIF-1 alpha transcription factors",
+          "rationale": "MYC and HIF-1 alpha actively induce Warburg glycolysis by upregulating GLUT1 and glycolytic enzymes."
+        },
+        {
+          "text": "Produces 36 ATP molecules per glucose instead of only 2 ATP",
+          "rationale": "Aerobic glycolysis yields only ~2 ATP per glucose (far less than oxidative phosphorylation's ~32–36 ATP), trading ATP efficiency for biosynthetic building blocks."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Hallmarks of Cancer — Warburg Effect",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C161",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "IDH1/IDH2 Oncometabolite 2-Hydroxyglutarate",
+      "stem": "Molecular profiling of a diffuse low-grade astrocytoma in a 34-year-old man detects a heterozygous IDH1 R132H mutation. Rather than simply causing loss of enzymatic function, how does mutant IDH1 act as an oncogenic driver?",
+      "options": [
+        {
+          "text": "Amplifies telomerase RNA template to lengthen glial telomeres",
+          "rationale": "IDH1 mutations act via 2-HG epigenetic reprogramming, not direct telomerase amplification."
+        },
+        {
+          "text": "Directly phosphorylates EGFR to trigger constitutive PI3K signaling",
+          "rationale": "IDH1 is a metabolic Krebs-cycle-related enzyme, not a protein kinase targeting EGFR."
+        },
+        {
+          "text": "Converts alpha-ketoglutarate into 2-hydroxyglutarate inhibiting DNA demethylases",
+          "rationale": "Mutant IDH1/2 acquires neomorphic activity generating the oncometabolite 2-HG, which inhibits TET2 DNA demethylases and histone demethylases, causing a CpG island hypermethylator phenotype."
+        },
+        {
+          "text": "Degrades intracellular glutathione to induce immediate ferroptosis",
+          "rationale": "Mutant IDH1 promotes tumor epigenetics rather than killing tumor cells via ferroptosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glioblastoma Multiforme",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558954/",
+          "locator": "Molecular Pathogenesis — IDH Mutations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C162",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Angiogenic Switch — VHL and HIF-1 Alpha",
+      "stem": "A 44-year-old man with von Hippel-Lindau disease develops bilateral clear cell renal cell carcinomas and a cerebellar hemangioblastoma. Loss of the VHL tumor suppressor protein promotes extreme tumor vascularity by which molecular mechanism?",
+      "options": [
+        {
+          "text": "Overexpression of thrombospondin-1 inhibiting endothelial sprouting",
+          "rationale": "Thrombospondin-1 is an anti-angiogenic inhibitor normally induced by p53, not a pro-angiogenic driver."
+        },
+        {
+          "text": "Direct activation of circulating factor VIII clotting cascades",
+          "rationale": "VHL regulates oxygen-sensing HIF-1 alpha transcription, not plasma coagulation factor VIII."
+        },
+        {
+          "text": "Loss of E-cadherin causing immediate endothelial cell necrosis",
+          "rationale": "VHL loss stimulates intense endothelial proliferation (angiogenesis), not endothelial necrosis."
+        },
+        {
+          "text": "Failure to ubiquitinate HIF-1 alpha driving constitutive VEGF transcription",
+          "rationale": "pVHL is part of an E3 ubiquitin ligase that degrades HIF-1 alpha under normoxia; VHL loss stabilizes HIF-1 alpha, constitutively upregulating VEGF, PDGF, and EPO."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Renal Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "VHL Tumor Suppressor Pathway",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C163",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Epithelial-Mesenchymal Transition (EMT) and E-Cadherin",
+      "stem": "A 52-year-old woman presents with a diffusely thickened, rigid 'linitis plastica' stomach. Biopsy shows discohesive individual signet-ring carcinoma cells infiltrating the lamina propria without forming glands. Germline or somatic loss of which adhesion gene classically underlies diffuse gastric and invasive lobular breast carcinomas?",
+      "options": [
+        {
+          "text": "CDH1 encoding epithelial E-cadherin adhesion glycoprotein",
+          "rationale": "Loss of CDH1 (E-cadherin) destroys adherens junctions, producing discohesive single-file lobular breast cancer and signet-ring diffuse gastric carcinoma."
+        },
+        {
+          "text": "PECAM1 encoding endothelial junctional transmigration receptors",
+          "rationale": "PECAM-1 (CD31) is an endothelial vascular marker rather than an epithelial adherens junction tumor suppressor."
+        },
+        {
+          "text": "DES encoding striated skeletal muscle intermediate filaments",
+          "rationale": "Desmin is a myogenic cytoskeletal marker, not an epithelial cell-cell adhesion tumor suppressor."
+        },
+        {
+          "text": "ITGB2 encoding leukocyte beta-2 integrin adhesion chains",
+          "rationale": "ITGB2 (CD18) is expressed on leukocytes and causes LAD-1, not diffuse gastric or lobular breast cancer."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Invasion and Metastasis — E-Cadherin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C164",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Immune Checkpoint Evasion — PD-1 / PD-L1",
+      "stem": "A patient with metastatic non-small cell lung cancer exhibits high tumor cell surface expression of PD-L1 (CD274) and achieves a durable complete response to pembrolizumab. How does tumor PD-L1 expression normally enable immune evasion?",
+      "options": [
+        {
+          "text": "Neutralizes IgG antibodies secreted by tumor-infiltrating B cells",
+          "rationale": "PD-1/PD-L1 interaction specifically inhibits T-cell effector signaling rather than neutralizing antibodies."
+        },
+        {
+          "text": "Binds PD-1 on infiltrating CD8+ T cells inducing exhaustion",
+          "rationale": "Engagement of inhibitory PD-1 receptors on activated cytotoxic T cells by tumor PD-L1 suppresses TCR signaling and induces T-cell anergy/exhaustion."
+        },
+        {
+          "text": "Triggers complement-mediated lysis of circulating dendritic cells",
+          "rationale": "PD-L1 acts as an inhibitory T-cell checkpoint ligand rather than fixing complement on dendritic cells."
+        },
+        {
+          "text": "Blocks bone marrow hematopoiesis of myeloid progenitor cells",
+          "rationale": "PD-L1 acts locally in the tumor microenvironment on T-cell PD-1 receptors, not on marrow myelopoiesis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Evasion of Immune Destruction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C165",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "DNA Mismatch Repair — Lynch Syndrome (HNPCC)",
+      "stem": "A 41-year-old woman is diagnosed with a mucinous right-sided cecal adenocarcinoma; her mother had endometrial carcinoma at age 46. Tumor immunohistochemistry shows loss of nuclear MLH1 and PMS2 protein expression, and PCR demonstrates high microsatellite instability (MSI-H). What is the underlying genomic defect?",
+      "options": [
+        {
+          "text": "Defective nucleotide excision repair failing to excise UV dimers",
+          "rationale": "Nucleotide excision repair defects cause xeroderma pigmentosum, not right-sided MSI-H colorectal and endometrial cancer."
+        },
+        {
+          "text": "Defective homologous recombination causing BRCA-linked ovarian cancer",
+          "rationale": "BRCA1/2 impair homologous recombination repair of double-strand breaks rather than causing microsatellite instability."
+        },
+        {
+          "text": "Defective DNA mismatch repair allowing nucleotide slippages in repeats",
+          "rationale": "Lynch syndrome (autosomal dominant MLH1, MSH2, MSH6, or PMS2 mutation) impairs DNA mismatch repair, causing length mutations in short tandem repeats (microsatellites)."
+        },
+        {
+          "text": "Defective base excision repair causing MYH-associated polyposis",
+          "rationale": "MUTYH base excision repair defects cause autosomal recessive polyposis without classic MSI-H phenotype."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Genomic Instability — Mismatch Repair",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C166",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "BRCA1/BRCA2 and Synthetic Lethality",
+      "stem": "A 39-year-old woman with high-grade serous ovarian carcinoma harbors a germline BRCA1 mutation. Her oncologist prescribes olaparib (a PARP inhibitor). What molecular rationale explains why PARP inhibition selectively kills BRCA-deficient tumor cells?",
+      "options": [
+        {
+          "text": "Degrades mutant p53 protein inside ovarian tumor nuclei",
+          "rationale": "PARP inhibitors exploit homologous recombination deficiency rather than degrading p53."
+        },
+        {
+          "text": "Triggers immediate Fas-ligand apoptosis in all dividing cells",
+          "rationale": "Synthetic lethality selectively targets HR-deficient tumor cells while sparing heterozygous normal host cells."
+        },
+        {
+          "text": "Directly inhibits estrogen receptors on ovarian surface epithelium",
+          "rationale": "Olaparib inhibits poly(ADP-ribose) polymerase DNA repair, not estrogen receptors."
+        },
+        {
+          "text": "Blocks single-strand repair causing lethal double-strand breaks without HR",
+          "rationale": "PARP inhibition prevents single-strand break repair, converting them into replication-associated double-strand breaks that BRCA1/2-deficient cells cannot repair by homologous recombination (synthetic lethality)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Homologous Recombination and PARP Inhibition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C167",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chemical Carcinogenesis — Initiation vs Promotion",
+      "stem": "In classical two-stage mouse skin carcinogenesis experiments, a single topical dose of dimethylbenzanthracene (initiator) followed by repeated doses of croton oil/phorbol esters (promoter) produces squamous carcinomas, whereas reversing the order yields no tumors. Why?",
+      "options": [
+        {
+          "text": "Initiation causes permanent DNA mutations; promotion drives clonal proliferation",
+          "rationale": "Initiators are electrophilic mutagens creating irreversible genetic lesions; promoters are non-mutagenic mitogens that must follow initiation to expand mutated clones."
+        },
+        {
+          "text": "Both initiators and promoters must be applied simultaneously once",
+          "rationale": "Promotion requires repeated sustained exposure after initiation; a single dose does not yield tumors."
+        },
+        {
+          "text": "Promoters cause irreversible chromosomal translocations before initiation",
+          "rationale": "Promoters (such as phorbol esters, hormones, bile acids) are non-mutagenic and reversible if withdrawn."
+        },
+        {
+          "text": "Initiators act only by suppressing host natural killer cells",
+          "rationale": "Initiators act directly by forming covalent DNA adducts and point mutations in target cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Steps of Chemical Carcinogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C168",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Aflatoxin B1 Hepatocellular Carcinoma Signature",
+      "stem": "A 50-year-old farmer from a region with high hepatitis B prevalence and Aspergillus flavus grain contamination develops hepatocellular carcinoma. Sequencing of the tumor most characteristically demonstrates which specific molecular signature of aflatoxin B1?",
+      "options": [
+        {
+          "text": "T:A to C:G transition at codon 600 of BRAF",
+          "rationale": "BRAF V600E is typical of melanoma, papillary thyroid cancer, and hairy cell leukemia, not aflatoxin HCC."
+        },
+        {
+          "text": "G:C to T:A transversion at codon 249 of TP53",
+          "rationale": "Aflatoxin B1 epoxide binds hepatic DNA and produces a classic hallmark G->T transversion at codon 249 (R249S) of the TP53 tumor suppressor gene."
+        },
+        {
+          "text": "C:C to T:T tandem transition caused by UVB pyrimidine dimers",
+          "rationale": "CC->TT tandem transitions are the classic mutational signature of ultraviolet B radiation in skin cancers."
+        },
+        {
+          "text": "Reciprocal t(11;22) translocation creating EWSR1-FLI1 fusion",
+          "rationale": "t(11;22) EWSR1-FLI1 is the pathognomonic translocation of Ewing sarcoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Chemical Carcinogens — Aflatoxin B1",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C169",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Occupational Chemical Carcinogens — Beta-Naphthylamine",
+      "stem": "A 63-year-old man who worked for 25 years in the aniline dye and rubber manufacturing industry presents with painless gross hematuria. Cystoscopy reveals a papillary urothelial carcinoma. Which mechanism explains why aromatic amines like 2-naphthylamine selectively target the urinary bladder?",
+      "options": [
+        {
+          "text": "Selective deposition of insoluble aniline crystals inside renal glomeruli",
+          "rationale": "Active metabolites act on the urothelium of the renal pelvis, ureters, and bladder rather than forming glomerular crystals."
+        },
+        {
+          "text": "Activation of latent JC polyomavirus inside transitional epithelium",
+          "rationale": "Aromatic amines are direct procarcinogens causing urothelial DNA adducts independent of JC virus."
+        },
+        {
+          "text": "Hepatic glucuronide conjugates are cleaved back to active carcinogen by urinary glucuronidase",
+          "rationale": "Aromatic amines are detoxified in the liver as glucuronides and excreted in urine, where urothelial/urinary beta-glucuronidase releases the active electrophilic carcinogen."
+        },
+        {
+          "text": "Direct percutaneous absorption through the perineal skin into detrusor",
+          "rationale": "Exposure is primarily respiratory/systemic with hepatic metabolism and renal excretion, not direct perineal penetration."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Occupational Chemical Carcinogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C170",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Vinyl Chloride and Hepatic Angiosarcoma",
+      "stem": "A 57-year-old man who cleaned polyvinyl chloride (PVC) polymerization reactors for 18 years presents with right upper quadrant pain, hepatomegaly, and hemorrhagic ascites. Liver biopsy confirms a highly aggressive malignant vascular tumor. Which neoplasm is classically linked to vinyl chloride monomer?",
+      "options": [
+        {
+          "text": "Focal nodular hyperplasia with a central stellate fibrous scar",
+          "rationale": "FNH is a benign hyperplastic vascular malformation unrelated to vinyl chloride exposure."
+        },
+        {
+          "text": "Fibrolamellar hepatocellular carcinoma in non-cirrhotic young adults",
+          "rationale": "Fibrolamellar HCC occurs in young adults with DNAJB1-PRKACA fusion and has no link to vinyl chloride."
+        },
+        {
+          "text": "Intrahepatic cholangiocarcinoma driven by Clonorchis sinensis flukes",
+          "rationale": "Liver flukes (Clonorchis, Opisthorchis) and PSC predispose to cholangiocarcinoma, not vinyl chloride angiosarcoma."
+        },
+        {
+          "text": "Hepatic angiosarcoma arising from sinusoidal endothelial cells",
+          "rationale": "Vinyl chloride monomer (along with arsenic and Thorotrast) is the classic occupational cause of primary hepatic angiosarcoma."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Vinyl Chloride Carcinogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C171",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "UV-B Radiation Mutagenesis",
+      "stem": "Chronic exposure to ultraviolet-B (280–320 nm) sunlight is the leading environmental cause of cutaneous basal cell carcinoma, squamous cell carcinoma, and melanoma. What specific DNA lesion does UV-B radiation directly induce?",
+      "options": [
+        {
+          "text": "Covalent cyclobutane pyrimidine dimers between adjacent thymidines",
+          "rationale": "UV-B photons directly cross-link adjacent pyrimidines (T-T or C-C dimers), distorting the helix and causing C->T or CC->TT mutations if nucleotide excision repair fails."
+        },
+        {
+          "text": "Double-strand chromosomal breaks generated by water radiolysis",
+          "rationale": "Indirect free-radical double-strand DNA breaks are the primary mechanism of ionizing radiation (X-rays, gamma rays), not UV-B."
+        },
+        {
+          "text": "Intercalation of polycyclic rings causing frameshift insertions",
+          "rationale": "Polycyclic aromatic hydrocarbons (e.g., benzo[a]pyrene) form bulky adducts rather than UV-induced pyrimidine dimers."
+        },
+        {
+          "text": "Global promoter hypomethylation activating retrotransposons",
+          "rationale": "UV-B's direct mutagenic mechanism is pyrimidine dimer formation rather than global hypomethylation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Malignant Melanoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470409/",
+          "locator": "UV Radiation Carcinogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C172",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Human Papillomavirus (HPV) E6 and E7 Oncoproteins",
+      "stem": "High-risk human papillomavirus types 16 and 18 integrate into host cervical epithelial DNA and overexpress viral oncoproteins E6 and E7. How do these two viral proteins cooperate to drive cervical carcinogenesis?",
+      "options": [
+        {
+          "text": "E6 activates telomerase degradation; E7 stabilizes p21 checkpoints",
+          "rationale": "E6 actually activates telomerase (TERT) and removes p53/p21 arrest; E7 overrides p21/pRB inhibition."
+        },
+        {
+          "text": "E6 promotes p53 ubiquitin degradation; E7 binds and inactivates pRB",
+          "rationale": "High-risk HPV E6 recruits E6AP ubiquitin ligase to degrade p53 (blocking apoptosis/arrest), while E7 binds hypophosphorylated pRB, releasing E2F for uncontrolled S-phase entry."
+        },
+        {
+          "text": "E6 silences MHC Class II; E7 induces host caspase-3 apoptosis",
+          "rationale": "HPV oncoproteins prevent rather than induce host keratinocyte apoptosis."
+        },
+        {
+          "text": "E6 hyperphosphorylates KRAS; E7 amplifies HER2 receptor expression",
+          "rationale": "HPV E6 and E7 target the p53 and pRB tumor suppressor pathways rather than KRAS or HER2."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Viral Carcinogenesis — HPV",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C173",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Epstein-Barr Virus (EBV) Associated Malignancies",
+      "stem": "Epstein-Barr virus infects B lymphocytes via CD21 (CR2) and expresses latent membrane protein-1 (LMP-1), which mimics a constitutively active CD40 receptor to drive NF-kB and BCL2 survival signaling. Which group of malignancies is strongly associated with EBV?",
+      "options": [
+        {
+          "text": "Merkel cell carcinoma and progressive multifocal leukoencephalopathy",
+          "rationale": "Merkel cell carcinoma is caused by Merkel cell polyomavirus, and PML by JC polyomavirus."
+        },
+        {
+          "text": "Kaposi sarcoma, primary effusion lymphoma, and Castleman disease",
+          "rationale": "Kaposi sarcoma, primary effusion lymphoma, and multicentric Castleman disease are caused by HHV-8 (KSHV), not EBV alone."
+        },
+        {
+          "text": "Endemic Burkitt lymphoma, nasopharyngeal carcinoma, and CNS lymphoma",
+          "rationale": "EBV is strongly linked to endemic Burkitt lymphoma, undifferentiated nasopharyngeal carcinoma, Hodgkin lymphoma (mixed cellularity), NK/T-cell nasal lymphoma, and HIV primary CNS lymphoma."
+        },
+        {
+          "text": "Adult T-cell leukemia/lymphoma and tropical spastic paraparesis",
+          "rationale": "Adult T-cell leukemia/lymphoma (flower cells, hypercalcemia) is caused by HTLV-1 retrovirus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Viral Carcinogenesis — EBV",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C174",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HTLV-1 and Adult T-Cell Leukemia/Lymphoma",
+      "stem": "A 54-year-old man from southern Japan presents with generalized lymphadenopathy, lytic bone lesions, serum calcium of 13.8 mg/dL, and skin plaques. Peripheral smear shows pleomorphic CD4+ T lymphocytes with multilobulated 'cloverleaf' (flower) nuclei. Which viral oncoprotein drives this malignancy?",
+      "options": [
+        {
+          "text": "HHV-8 LANA protein binding host pRB and p53",
+          "rationale": "HHV-8 LANA drives Kaposi sarcoma and primary effusion lymphoma, not CD4+ flower-cell leukemia."
+        },
+        {
+          "text": "HBV HBx protein disrupting hepatocyte p53 transcription",
+          "rationale": "HBV HBx contributes to hepatocellular carcinoma, not T-cell leukemia."
+        },
+        {
+          "text": "HPV E5 protein enhancing epidermal growth factor signaling",
+          "rationale": "HPV E5 participates in epithelial papillomavirus infection, not adult T-cell leukemia."
+        },
+        {
+          "text": "HTLV-1 Tax protein activating NF-kB and repressing p53",
+          "rationale": "HTLV-1 encodes the Tax transactivator protein, which activates NF-kB/PI3K proliferation, induces IL-2/IL-2R autocrine loops, and inhibits p53/p16."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Viral Carcinogenesis — HTLV-1",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C175",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Helicobacter pylori and Gastric MALT Lymphoma",
+      "stem": "A 56-year-old man with chronic dyspepsia undergoes gastric biopsy showing dense lymphoepithelial lesions of marginal zone B cells confined to the mucosa. Antibiotic eradication of H. pylori leads to complete regression of the lymphoma. Which genetic translocation predicts FAILURE to respond to H. pylori eradication?",
+      "options": [
+        {
+          "text": "t(11;18)(q21;q21) creating the BIRC3-MALT1 (API2-MALT1) fusion",
+          "rationale": "When gastric MALT lymphoma acquires t(11;18) BIRC3-MALT1, NF-kB becomes constitutively activated independent of H. pylori T-cell help, rendering antibiotic therapy ineffective."
+        },
+        {
+          "text": "t(15;17)(q24;q21) creating the PML-RARA chimeric receptor",
+          "rationale": "t(15;17) defines acute promyelocytic leukemia (AML-M3), responsive to ATRA."
+        },
+        {
+          "text": "t(9;22)(q34;q11) creating the BCR-ABL1 fusion tyrosine kinase",
+          "rationale": "t(9;22) defines chronic myeloid leukemia and Ph+ ALL, not gastric MALT lymphoma."
+        },
+        {
+          "text": "t(14;18)(q32;q21) juxtaposing BCL2 to the IgH locus",
+          "rationale": "t(14;18) is the hallmark of nodal follicular lymphoma rather than autonomous gastric MALT lymphoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Microbial Carcinogenesis — H. pylori",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C176",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Paraneoplastic Hypercalcemia — PTHrP",
+      "stem": "A 64-year-old heavy smoker with a central cavitary lung mass presents with constipation, polyuria, confusion, serum calcium of 13.4 mg/dL, low phosphate, and suppressed intact PTH (<5 pg/mL). Which histologic subtype of lung cancer most commonly causes this paraneoplastic syndrome?",
+      "options": [
+        {
+          "text": "Pulmonary carcinoid tumor secreting serotonin into portal blood",
+          "rationale": "Bronchial carcinoid causes carcinoid syndrome (flushing, diarrhea) rather than suppressed-PTH hypercalcemia."
+        },
+        {
+          "text": "Squamous cell carcinoma secreting parathyroid hormone-related peptide",
+          "rationale": "Humoral hypercalcemia of malignancy via PTHrP is the most common paraneoplastic endocrine syndrome of squamous cell carcinoma of the lung (and RCC/breast)."
+        },
+        {
+          "text": "Small cell lung carcinoma secreting antidiuretic hormone (SIADH)",
+          "rationale": "Small cell lung cancer classically causes SIADH (hyponatremia), Cushing syndrome (ACTH), and Lambert-Eaton syndrome, rarely PTHrP hypercalcemia."
+        },
+        {
+          "text": "Lung adenocarcinoma secreting calcitonin and somatostatin",
+          "rationale": "Lung adenocarcinoma is classically linked to hypertrophic pulmonary osteoarthropathy and Trousseau syndrome, not PTHrP hypercalcemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Paraneoplastic Syndromes — Hypercalcemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C177",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Paraneoplastic Cushing Syndrome vs SIADH",
+      "stem": "A 60-year-old smoker with a hilar lung mass develops proximal muscle weakness, purple abdominal striae, hypokalemic metabolic alkalosis, and elevated serum cortisol that fails to suppress with high-dose dexamethasone. Biopsy shows small round blue cells with salt-and-pepper chromatin and nuclear molding. What is the hormone secreted?",
+      "options": [
+        {
+          "text": "Ectopic erythropoietin from clear cell renal carcinoma",
+          "rationale": "Ectopic EPO causes secondary polycythemia without Cushingoid striae or hypokalemic alkalosis."
+        },
+        {
+          "text": "Ectopic parathyroid hormone-related peptide from squamous carcinoma",
+          "rationale": "PTHrP causes hypercalcemia and hypophosphatemia rather than hypercortisolism."
+        },
+        {
+          "text": "Ectopic adrenocorticotropic hormone (ACTH) from small cell carcinoma",
+          "rationale": "Small cell lung carcinoma is the leading cause of ectopic ACTH paraneoplastic Cushing syndrome, characterized by high ACTH, hypokalemic alkalosis, and non-suppression on high-dose dexamethasone."
+        },
+        {
+          "text": "Ectopic insulin-like growth factor-2 from mesenchymal sarcoma",
+          "rationale": "IGF-2 secreted by solitary fibrous tumors or sarcomas causes non-islet cell fasting hypoglycemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Paraneoplastic Syndromes — Ectopic ACTH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C178",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Paraneoplastic Polycythemia Causes",
+      "stem": "A 58-year-old man presents with facial plethora, hematocrit of 61%, elevated serum erythropoietin, and normal arterial oxygen saturation. Imaging reveals a solid vascular mass in the upper pole of the right kidney. Which pair of tumors most classically secretes ectopic erythropoietin?",
+      "options": [
+        {
+          "text": "Papillary thyroid carcinoma and colonic tubular adenocarcinoma",
+          "rationale": "Neither papillary thyroid nor colorectal adenocarcinoma is classically associated with ectopic EPO polycythemia."
+        },
+        {
+          "text": "Squamous cell carcinoma of esophagus and gastric MALT lymphoma",
+          "rationale": "Esophageal SCC causes PTHrP hypercalcemia rather than ectopic EPO polycythemia."
+        },
+        {
+          "text": "Small cell lung carcinoma and thymic epithelial carcinoma",
+          "rationale": "SCLC causes SIADH/ACTH/LEMS, and thymoma causes myasthenia gravis and pure red cell aplasia (anemia, not polycythemia)."
+        },
+        {
+          "text": "Renal cell carcinoma and cerebellar hemangioblastoma",
+          "rationale": "Clear cell RCC and cerebellar hemangioblastoma (both linked to VHL loss and HIF-1 alpha stabilization) plus hepatocellular carcinoma classically secrete ectopic EPO."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Renal Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Paraneoplastic Syndromes — Erythropoietin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C179",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Acanthosis Nigricans and Leser-Trelat Sign",
+      "stem": "A 66-year-old man with early satiety and 12 kg weight loss develops velvety, hyperpigmented plaques in both axillae and the posterior neck along with sudden eruption of dozens of pruritic seborrheic keratoses on his back. Which internal malignancy should be investigated first?",
+      "options": [
+        {
+          "text": "Gastric adenocarcinoma or other gastrointestinal visceral carcinoma",
+          "rationale": "Malignant acanthosis nigricans and the sign of Leser-Trelat (eruptive seborrheic keratoses) are classic cutaneous paraneoplastic markers of gastric/GI adenocarcinoma (via TGF-alpha/EGF)."
+        },
+        {
+          "text": "Chronic lymphocytic leukemia with smudge cells on smear",
+          "rationale": "CLL causes autoimmune hemolytic anemia and Richter transformation rather than Leser-Trelat/acanthosis nigricans."
+        },
+        {
+          "text": "Cutaneous basal cell carcinoma of the nasal bridge",
+          "rationale": "Basal cell carcinoma is locally invasive and does not trigger systemic paraneoplastic acanthosis nigricans."
+        },
+        {
+          "text": "Benign pituitary prolactinoma compressing the optic chiasm",
+          "rationale": "Prolactinoma causes galactorrhea and amenorrhea, not malignant acanthosis nigricans."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Cutaneous Paraneoplastic Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C180",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Tumor Grading vs TNM Staging",
+      "stem": "A patient undergoes resection of an invasive colonic adenocarcinoma. Which pathology report parameter provides the single strongest overall predictor of clinical prognosis and survival?",
+      "options": [
+        {
+          "text": "Histologic grade assessing degree of tubular differentiation alone",
+          "rationale": "While grade adds prognostic nuance, anatomic TNM stage consistently outweighs histologic grade in predicting patient survival."
+        },
+        {
+          "text": "TNM stage assessing depth of invasion, lymph nodes, and metastases",
+          "rationale": "Across almost all solid malignancies, anatomic stage (TNM: Tumor size/depth, Nodal spread, Distant Metastasis) correlates far more strongly with prognosis than histologic grade."
+        },
+        {
+          "text": "Preoperative serum carcinoembryonic antigen concentration alone",
+          "rationale": "CEA is useful for monitoring recurrence after resection rather than superseding pathologic TNM staging."
+        },
+        {
+          "text": "Presence of reactive host lymphocytes at the luminal surface",
+          "rationale": "Tumor-infiltrating lymphocytes are a favorable modifier but do not replace TNM stage as the primary prognostic determinant."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Grading and Staging of Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C181",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Immunohistochemistry — Intermediate Filament Lineages",
+      "stem": "A 62-year-old man presents with an undifferentiated malignant tumor in a cervical lymph node. Immunohistochemistry shows strong diffuse positivity for Cytokeratin (AE1/AE3) and negativity for Vimentin, Desmin, CD45, and S100. What is the cell lineage of this metastatic neoplasm?",
+      "options": [
+        {
+          "text": "Hematolymphoid origin confirming diffuse large B-cell lymphoma",
+          "rationale": "Lymphomas express CD45 (leukocyte common antigen) and lineage markers (CD20/CD3) while lacking cytokeratin."
+        },
+        {
+          "text": "Neuroectodermal origin confirming metastatic malignant melanoma",
+          "rationale": "Melanomas strongly express S100, SOX10, HMB-45, and Melan-A, and are negative for cytokeratin."
+        },
+        {
+          "text": "Epithelial origin confirming metastatic carcinoma",
+          "rationale": "Cytokeratins are intermediate filaments specific to epithelial cells, establishing a diagnosis of carcinoma."
+        },
+        {
+          "text": "Mesenchymal origin confirming high-grade soft tissue sarcoma",
+          "rationale": "Mesenchymal sarcomas typically express Vimentin (and Desmin/SMA for myogenic tumors) and are usually cytokeratin-negative."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Immunohistochemistry — Lineage Markers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C182",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Immunohistochemistry — Neuroendocrine Markers",
+      "stem": "A lung biopsy from a 58-year-old woman shows nests of uniform cells with stippled 'salt-and-pepper' nuclear chromatin. Which pair of immunohistochemical stains specifically confirms neuroendocrine differentiation?",
+      "options": [
+        {
+          "text": "CD31 and ERG vascular markers",
+          "rationale": "CD31, CD34, and ERG are endothelial markers used to identify vascular neoplasms such as angiosarcoma."
+        },
+        {
+          "text": "HMB-45 and Melan-A (MART-1)",
+          "rationale": "HMB-45 and Melan-A are melanocytic markers used to diagnose malignant melanoma."
+        },
+        {
+          "text": "GFAP and Olig2 glial markers",
+          "rationale": "GFAP (glial fibrillary acidic protein) and Olig2 are markers of CNS glial neoplasms (astrocytomas, oligodendrogliomas)."
+        },
+        {
+          "text": "Chromogranin A and synaptophysin",
+          "rationale": "Chromogranin A (dense-core neurosecretory granules) and synaptophysin (synaptic vesicles), along with INSM1 and CD56, are the gold-standard neuroendocrine markers."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Immunohistochemistry — Neuroendocrine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C183",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tumor Markers — Clinical Utility of CEA and CA-125",
+      "stem": "A 60-year-old woman undergoes curative resection for stage III colon adenocarcinoma, and her preoperative serum CEA drops from 28 ng/mL to 1.8 ng/mL. Two years later, routine follow-up shows CEA rising to 16 ng/mL. What is the primary validated clinical role of serum CEA?",
+      "options": [
+        {
+          "text": "Monitoring treatment response and detecting early postoperative recurrence",
+          "rationale": "Serum tumor markers like CEA and CA-125 lack sufficient sensitivity/specificity for general population screening but are invaluable for tracking therapy response and relapse."
+        },
+        {
+          "text": "Replacing colonoscopy for primary asymptomatic population screening",
+          "rationale": "CEA has high false-positive rates (smokers, IBD, cirrhosis) and low sensitivity for early-stage colon cancer, making it unsuitable for screening."
+        },
+        {
+          "text": "Establishing definitive histologic diagnosis without tissue biopsy",
+          "rationale": "Elevated CEA never replaces histopathologic biopsy confirmation of malignancy."
+        },
+        {
+          "text": "Determining microsatellite instability status before immunotherapy",
+          "rationale": "MSI status is determined by tumor IHC for MMR proteins or PCR/NGS, not serum CEA levels."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Tumor Markers in Clinical Practice",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C184",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Alpha-Fetoprotein (AFP) Tumor Associations",
+      "stem": "A 26-year-old man presents with a painless solid testicular mass and markedly elevated serum alpha-fetoprotein (AFP) of 2,400 ng/mL alongside normal beta-hCG. Histopathology reveals Schiller-Duval bodies. Which neoplasm is producing this AFP?",
+      "options": [
+        {
+          "text": "Pure gestational or testicular choriocarcinoma",
+          "rationale": "Choriocarcinoma produces markedly elevated beta-hCG from syncytiotrophoblasts rather than AFP."
+        },
+        {
+          "text": "Yolk sac (endodermal sinus) tumor",
+          "rationale": "Yolk sac tumors (characterized by Schiller-Duval bodies) and hepatocellular carcinoma are the two classic neoplasms producing high serum AFP."
+        },
+        {
+          "text": "Spermatocytic tumor of elderly men",
+          "rationale": "Spermatocytic tumor occurs in older men, rarely metastasizes, and does not produce AFP or Schiller-Duval bodies."
+        },
+        {
+          "text": "Pure classic testicular seminoma",
+          "rationale": "Pure seminoma NEVER elevates AFP (an elevated AFP mandates presence of a non-seminomatous yolk sac or embryonal component)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Testicular Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563159/",
+          "locator": "Tumor Markers — Alpha-Fetoprotein",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C185",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Cancer Cachexia Cytokine Mediators",
+      "stem": "A 67-year-old man with advanced pancreatic adenocarcinoma experiences severe progressive loss of both skeletal muscle mass and adipose tissue despite adequate caloric intake. Unlike simple starvation, his basal metabolic rate remains elevated. Which cytokine is the principal driver of this cancer cachexia?",
+      "options": [
+        {
+          "text": "Erythropoietin accelerating red cell precursor turnover",
+          "rationale": "Erythropoietin regulates marrow erythropoiesis and does not cause skeletal muscle wasting."
+        },
+        {
+          "text": "Insulin-like growth factor-1 stimulating muscle protein synthesis",
+          "rationale": "IGF-1 is an anabolic hormone that promotes muscle hypertrophy rather than cachectic wasting."
+        },
+        {
+          "text": "Tumor necrosis factor-alpha (cachectin) with IL-6 and PIF",
+          "rationale": "TNF-alpha, IL-6, and proteolysis-inducing factor mobilize lipid stores and activate skeletal muscle ubiquitin-proteasome catabolism without reducing basal metabolic rate."
+        },
+        {
+          "text": "Leptin suppressing hypothalamic orexigenic peptides alone",
+          "rationale": "While hypothalamic appetite suppression contributes, systemic catabolic muscle breakdown is primarily mediated by TNF-alpha and IL-6."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Clinical Features — Cancer Cachexia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C186",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Routes of Metastasis — Hematogenous Predilection",
+      "stem": "While most epithelial carcinomas initially spread via regional lymphatics, certain carcinomas notoriously invade veins early and spread predominantly via the hematogenous route. Which group of carcinomas classically exhibits early venous/hematogenous dissemination?",
+      "options": [
+        {
+          "text": "Papillary thyroid, lobular breast, and nasopharyngeal carcinoma",
+          "rationale": "Papillary thyroid and nasopharyngeal carcinomas preferentially spread via regional cervical lymphatics first."
+        },
+        {
+          "text": "Basal cell carcinoma of skin and pilocytic astrocytoma",
+          "rationale": "Basal cell carcinoma and pilocytic astrocytoma virtually never metastasize hematogenously or lymphatically."
+        },
+        {
+          "text": "Cervical squamous carcinoma and oral cavity squamous carcinoma",
+          "rationale": "Squamous carcinomas of the cervix and oral cavity spread predominantly through local extension and regional lymphatics initially."
+        },
+        {
+          "text": "Renal cell, hepatocellular, follicular thyroid, and choriocarcinoma",
+          "rationale": "RCC (renal vein/IVC), HCC (portal/hepatic veins), follicular thyroid carcinoma, and choriocarcinoma characteristically metastasize early via blood vessels."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Pathways of Spread — Hematogenous",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C187",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Krukenberg Tumor Pathogenesis",
+      "stem": "A 47-year-old woman presents with abdominal distension and bilateral, solid, bosselated ovarian enlargement. Biopsy of both ovaries reveals mucin-filled signet-ring carcinoma cells infiltrating dense ovarian stroma. What is the most common primary site and route of spread?",
+      "options": [
+        {
+          "text": "Diffuse gastric adenocarcinoma spreading via transcoelomic or lymphatic routes",
+          "rationale": "Krukenberg tumors are bilateral metastatic mucin-producing signet-ring cell carcinomas to the ovaries, most commonly originating from the stomach (followed by colon/breast)."
+        },
+        {
+          "text": "Clear cell renal cell carcinoma metastasizing via ovarian arteries",
+          "rationale": "Clear cell RCC contains glycogen/lipid clear cells rather than mucin-positive signet-ring cells."
+        },
+        {
+          "text": "Endometrial endometrioid carcinoma spreading through fallopian tubes",
+          "rationale": "Endometrioid carcinoma forms back-to-back glands rather than bilateral signet-ring Krukenberg masses."
+        },
+        {
+          "text": "Primary ovarian mucinous cystadenocarcinoma invading the stomach",
+          "rationale": "Krukenberg tumors are metastatic TO the ovaries, not primary ovarian tumors spreading to the stomach."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Metastatic Ovarian Tumors — Krukenberg",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C188",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Virchow Node (Troisier Sign)",
+      "stem": "A 61-year-old man with progressive dysphagia and weight loss is found on physical exam to have a hard, fixed, nontender 2.5 cm lymph node in the left supraclavicular fossa (Virchow node). Which anatomic structure delivers abdominal tumor cells to this specific node?",
+      "options": [
+        {
+          "text": "Azygos venous system draining esophageal submucosal varices",
+          "rationale": "The azygos vein is a systemic venous channel rather than the lymphatic conduit to Virchow node."
+        },
+        {
+          "text": "Thoracic duct draining abdominal lymph into the left subclavian vein",
+          "rationale": "The thoracic duct carries lymph from the abdomen and pelvis up to the junction of the left internal jugular and subclavian veins, seeding the left supraclavicular Virchow node."
+        },
+        {
+          "text": "Right lymphatic duct draining the hepatic portal triad",
+          "rationale": "The right lymphatic duct drains only the right upper extremity, right hemithorax, and right head/neck."
+        },
+        {
+          "text": "Batson paravertebral venous plexus bypassing the vena cava",
+          "rationale": "Batson vertebral venous plexus explains hematogenous prostate/breast metastasis to lumbar vertebrae, not supraclavicular lymphadenopathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Lymphatic Spread — Sentinel and Virchow Nodes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C189",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Osteoblastic Bone Metastases",
+      "stem": "A 72-year-old man with lower back pain has elevated serum alkaline phosphatase and multiple dense sclerotic lesions throughout his lumbar spine and pelvis on radiograph. Which primary malignancy most characteristically produces osteoblastic (bone-forming) metastases?",
+      "options": [
+        {
+          "text": "Multiple myeloma causing punched-out lytic skull lesions",
+          "rationale": "Multiple myeloma produces purely osteolytic lesions by stimulating RANKL and inhibiting osteoblasts via DKK1 (normal ALP)."
+        },
+        {
+          "text": "Clear cell renal cell carcinoma causing expansile lytic lesions",
+          "rationale": "Renal cell carcinoma and thyroid carcinoma classically produce vascular, purely osteolytic bone metastases."
+        },
+        {
+          "text": "Prostatic adenocarcinoma activating osteoblasts via endothelin-1 and Wnt",
+          "rationale": "Prostate cancer classically produces osteoblastic (sclerotic) bone metastases (via Batson plexus) by releasing osteoblast-stimulating factors like endothelin-1 and BMPs."
+        },
+        {
+          "text": "Small cell lung carcinoma causing pure osteolytic resorption",
+          "rationale": "Lung cancers predominantly generate osteolytic metastases (though small cell/carcinoid can occasionally be mixed)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Bone Metastases — Osteoblastic vs Osteolytic",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C190",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Telomerase Reactivation and Cellular Immortality",
+      "stem": "Unlike normal somatic cells that senesce after 60–70 divisions, approximately 85–95% of human malignant tumors achieve limitless replicative potential. Which enzyme is reactivated in most cancers to maintain chromosomal ends?",
+      "options": [
+        {
+          "text": "RNA polymerase II transcribing centromeric satellite alpha repeats",
+          "rationale": "Centromeric transcription does not lengthen telomeric chromosome ends."
+        },
+        {
+          "text": "Topoisomerase I relaxing supercoiled mitochondrial circular DNA",
+          "rationale": "Topoisomerase I relieves DNA supercoiling and has no telomere-extending reverse transcriptase activity."
+        },
+        {
+          "text": "DNA ligase IV fusing broken dicentric chromosome ends",
+          "rationale": "Non-homologous end joining of unprotected telomeres creates toxic dicentric chromosomes and bridge-fusion-breakage cycles, not stable maintenance."
+        },
+        {
+          "text": "Telomerase reverse transcriptase (TERT) adding TTAGGG hexamer repeats",
+          "rationale": "Reactivation of TERT ribonucleoprotein adds TTAGGG repeats to chromosome 3' ends, preventing telomere crisis and enabling cellular immortality."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Hallmarks of Cancer — Immortality",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C191",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Epigenetics in Cancer — Promoter Hypermethylation",
+      "stem": "In sporadic colorectal carcinomas lacking germline mutations, MLH1 mismatch repair protein is frequently absent without any coding-sequence mutation or deletion in the MLH1 gene. What epigenetic alteration silences MLH1 in these sporadic tumors?",
+      "options": [
+        {
+          "text": "CpG island hypermethylation of the MLH1 gene promoter",
+          "rationale": "Local hypermethylation of promoter CpG islands transcriptionally silences tumor suppressor and DNA repair genes (like MLH1, CDKN2A/p16, BRCA1) despite global genomic hypomethylation."
+        },
+        {
+          "text": "Translocation of the IgH enhancer upstream of MLH1",
+          "rationale": "IgH enhancer translocations drive proto-oncogene overexpression in B-cell lymphomas, not MLH1 silencing."
+        },
+        {
+          "text": "Global histone acetylation opening heterochromatin across chromosome 3",
+          "rationale": "Histone acetylation opens chromatin and activates gene transcription rather than silencing MLH1."
+        },
+        {
+          "text": "Amplification of microRNA-21 directly cutting MLH1 DNA strands",
+          "rationale": "MicroRNAs act post-transcriptionally on mRNA translation/stability, not by cutting genomic DNA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Epigenetic Changes in Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C192",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "MicroRNAs — OncomiRs vs Tumor Suppressor miRs",
+      "stem": "Chronic lymphocytic leukemia (CLL) frequently harbors a deletion of chromosome 13q14, removing genes encoding miR-15a and miR-16-1. Loss of these two tumor-suppressor microRNAs directly promotes B-cell survival by allowing overexpression of which target mRNA?",
+      "options": [
+        {
+          "text": "TP53 tumor suppressor inducing premature G1 senescence",
+          "rationale": "Loss of tumor-suppressor miRNAs increases oncogene expression, not wild-type TP53."
+        },
+        {
+          "text": "BCL2 anti-apoptotic protein inhibiting mitochondrial cell death",
+          "rationale": "miR-15a and miR-16-1 normally bind and suppress BCL2 mRNA; their 13q14 deletion in CLL causes constitutive BCL2 overexpression and apoptosis resistance."
+        },
+        {
+          "text": "RB1 pocket protein blocking E2F transcriptional activity",
+          "rationale": "Overexpressing RB1 would suppress rather than promote leukemic B-cell survival."
+        },
+        {
+          "text": "APC destruction complex degrading cytosolic beta-catenin",
+          "rationale": "miR-15a/16-1 specifically target BCL2 in CLL rather than APC."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Non-Coding RNAs in Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C193",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "NF1 Neurofibromin Function",
+      "stem": "A 16-year-old boy presents with multiple cafe-au-lait macules, axillary freckling, Lisch nodules of the iris, and cutaneous neurofibromas. Loss of the NF1 gene on chromosome 17q11.2 drives tumor growth by removing which regulatory activity?",
+      "options": [
+        {
+          "text": "Phosphatase activity converting PIP3 back to inactive PIP2",
+          "rationale": "PTEN (chromosome 10q23) is the lipid phosphatase that opposes PI3K/AKT by dephosphorylating PIP3."
+        },
+        {
+          "text": "E3 ubiquitin ligase activity targeting HIF-1 alpha for degradation",
+          "rationale": "VHL encodes the E3 ubiquitin ligase targeting HIF-1 alpha, not NF1."
+        },
+        {
+          "text": "GTPase-activating protein (GAP) activity that turns off active RAS",
+          "rationale": "Neurofibromin (NF1) is a RAS-GAP that accelerates hydrolysis of RAS-GTP to inactive RAS-GDP; NF1 loss causes sustained RAS-MAPK pathway activation."
+        },
+        {
+          "text": "Cytoskeletal merlin linkage stabilizing Schwann cell contact inhibition",
+          "rationale": "Merlin is encoded by NF2 on chromosome 22q12 (causing bilateral vestibular schwannomas and meningiomas), not NF1."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Tumor Suppressor Genes — NF1",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C194",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "PTEN and Cowden Syndrome",
+      "stem": "A 38-year-old woman presents with macrocephaly, facial trichilemmomas, oral mucosal papillomas, benign thyroid goiter, and invasive breast carcinoma. Loss of function of the PTEN tumor suppressor gene constitutively activates which oncogenic signaling cascade?",
+      "options": [
+        {
+          "text": "Notch1 intracellular domain cleavage pathway in T cells",
+          "rationale": "NOTCH1 activating mutations are classic drivers of T-cell acute lymphoblastic leukemia (T-ALL)."
+        },
+        {
+          "text": "JAK2-STAT5 erythropoietin receptor signaling cascade",
+          "rationale": "JAK2 V617F constitutively activates STAT signaling in myeloproliferative neoplasms, independent of PTEN."
+        },
+        {
+          "text": "Hedgehog-Patched-Smoothened transcription factor pathway",
+          "rationale": "PTCH1 loss activates Smoothened/GLI Hedgehog signaling in Gorlin basal cell nevus syndrome."
+        },
+        {
+          "text": "PI3K-AKT-mTOR survival and protein synthesis pathway",
+          "rationale": "PTEN dephosphorylates PIP3 back to PIP2; loss of PTEN in Cowden syndrome and endometrial/prostate cancers leaves PI3K-AKT-mTOR hyperactive."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Tumor Suppressor Genes — PTEN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C195",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Gorlin Syndrome (Nevoid Basal Cell Carcinoma Syndrome)",
+      "stem": "A 20-year-old man presents with multiple early-onset cutaneous basal cell carcinomas, odontogenic keratocysts of the jaw, palmar pits, and calcified falx cerebri. Germline mutation in which Hedgehog pathway tumor suppressor causes this syndrome?",
+      "options": [
+        {
+          "text": "PTCH1 (Patched-1) releasing constitutive Smoothened inhibition",
+          "rationale": "PTCH1 normally inhibits Smoothened; loss of PTCH1 in Gorlin syndrome constitutively activates Hedgehog-GLI signaling, causing multiple BCCs and medulloblastomas."
+        },
+        {
+          "text": "STK11 (LKB1) impairing AMPK energy-sensing checkpoints",
+          "rationale": "STK11 (LKB1) germline mutations cause Peutz-Jeghers syndrome with mucocutaneous pigmentation and hamartomatous GI polyps."
+        },
+        {
+          "text": "MEN1 (Menin) causing pituitary, parathyroid, and pancreatic tumors",
+          "rationale": "MEN1 mutations cause Wermer syndrome (3 Ps) rather than basal cell nevus syndrome."
+        },
+        {
+          "text": "CDKN2A (p16) causing familial melanoma and pancreatic cancer",
+          "rationale": "CDKN2A mutations predispose to familial atypical multiple mole melanoma (FAMMM) and pancreatic cancer."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Hereditary Cancer Syndromes — Gorlin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C196",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Peutz-Jeghers Syndrome Polyp Pathology",
+      "stem": "A 19-year-old man presents with dark mucocutaneous hyperpigmentation on his lips and buccal mucosa and recurrent small bowel intussusception. Resected jejunal polyps show an arborizing core of smooth muscle dividing normal mucosal glands ('Christmas tree' pattern). Which gene is mutated?",
+      "options": [
+        {
+          "text": "SMAD4 (DPC4) TGF-beta mediator on chromosome 18q21",
+          "rationale": "SMAD4/BMPR1A mutations cause juvenile polyposis syndrome with cystically dilated inflamed hamartomatous polyps without arborizing smooth muscle."
+        },
+        {
+          "text": "STK11 (LKB1) serine-threonine kinase on chromosome 19p13",
+          "rationale": "Peutz-Jeghers syndrome (autosomal dominant STK11 mutation) produces arborizing hamartomatous GI polyps and elevated risk of GI, pancreatic, breast, and ovarian sex-cord tumors."
+        },
+        {
+          "text": "RET receptor tyrosine kinase on chromosome 10q11",
+          "rationale": "RET gain-of-function mutations cause MEN2A and MEN2B syndromes."
+        },
+        {
+          "text": "APC tumor suppressor on chromosome 5q21",
+          "rationale": "APC mutations cause hundreds of tubular/villous adenomatous polyps (FAP), not arborizing smooth muscle hamartomas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Hereditary GI Syndromes — Peutz-Jeghers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C197",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HER2 (ERBB2) Amplification Mechanism",
+      "stem": "Breast biopsy of a 49-year-old woman shows high-grade invasive ductal carcinoma with 3+ complete membranous HER2 staining by immunohistochemistry and HER2/CEP17 ratio of 4.2 on FISH. What mechanism activates HER2 in this tumor?",
+      "options": [
+        {
+          "text": "Point mutation in the GTPase domain locking GTP binding",
+          "rationale": "HER2 is a transmembrane receptor tyrosine kinase, not an intracellular RAS GTPase."
+        },
+        {
+          "text": "Balanced reciprocal translocation fusing HER2 to BCR",
+          "rationale": "HER2 is activated by gene amplification/overexpression, not a reciprocal chromosomal translocation."
+        },
+        {
+          "text": "Gene amplification causing overexpression of an orphan tyrosine kinase",
+          "rationale": "ERBB2 (HER2) on 17q12 is activated by gene amplification (double minutes or homogeneously staining regions), driving ligand-independent dimerization and PI3K/MAPK signaling."
+        },
+        {
+          "text": "Homozygous deletion removing both HER2 promoter regions",
+          "rationale": "HER2 is a proto-oncogene activated by copy-number gain, not homozygous deletion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Oncogene Amplification — HER2",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C198",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "ALK Rearrangement in Lung Adenocarcinoma",
+      "stem": "A 38-year-old female lifelong nonsmoker presents with metastatic lung adenocarcinoma showing signet-ring mucinous features. Molecular testing identifies an EML4-ALK inversion on chromosome 2p. What is the therapeutic implication of identifying this driver alteration?",
+      "options": [
+        {
+          "text": "Complete resistance to all tyrosine kinase inhibitors requiring radiation",
+          "rationale": "ALK-rearranged NSCLC is a prime example of oncogene addiction responsive to oral TKIs."
+        },
+        {
+          "text": "Indication for anti-CD20 monoclonal antibody rituximab therapy",
+          "rationale": "Rituximab targets CD20 on B-cell lymphomas, not ALK-positive lung adenocarcinoma."
+        },
+        {
+          "text": "Confirmation of neuroendocrine small cell lung carcinoma",
+          "rationale": "EML4-ALK inversions occur in non-small cell lung adenocarcinoma (often young nonsmokers), not small cell carcinoma."
+        },
+        {
+          "text": "High responsiveness to targeted ALK tyrosine kinase inhibitors",
+          "rationale": "EML4-ALK fusion creates a constitutively active tyrosine kinase that exhibits dramatic sensitivity to ALK inhibitors (alectinib, lorlatinib, crizotinib)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Targeted Therapy — Oncogene Addiction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C199",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Liquid Biopsy — Circulating Tumor DNA (ctDNA)",
+      "stem": "A patient with EGFR-mutated metastatic lung adenocarcinoma progresses after 14 months on osimertinib. Rather than repeating an invasive lung biopsy, the oncologist orders a peripheral blood liquid biopsy. What tumor-derived analyte is sequenced from plasma to detect acquired resistance mutations?",
+      "options": [
+        {
+          "text": "Circulating bacterial 16S ribosomal RNA from gut microbiota",
+          "rationale": "Bacterial 16S rRNA profiles the microbiome, not somatic EGFR mutations in lung tumors."
+        },
+        {
+          "text": "Serum immunoglobulin light chains secreted by reactive plasma cells",
+          "rationale": "Free light chains monitor multiple myeloma and AL amyloidosis, not EGFR resistance mutations."
+        },
+        {
+          "text": "Intact red blood cell nuclear DNA from bone marrow erythropoiesis",
+          "rationale": "Mature erythrocytes are anucleate and do not carry tumor somatic mutations."
+        },
+        {
+          "text": "Cell-free circulating tumor DNA fragments released by tumor apoptosis",
+          "rationale": "Apoptotic and necrotic tumor cells shed fragmented cell-free ctDNA (~150 bp) into plasma, allowing noninvasive NGS detection of resistance mutations like EGFR T790M or C797S."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Molecular Diagnostics — Liquid Biopsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C200",
+      "unitId": "W5C-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Tumor Lysis Syndrome Metabolic Triad",
+      "stem": "Twenty-four hours after initiating multi-agent chemotherapy for high-burden Burkitt lymphoma, a 15-year-old boy develops oliguria, peaked T waves on ECG, and carpopedal spasm. Which classic electrolyte profile defines tumor lysis syndrome?",
+      "options": [
+        {
+          "text": "Hyperkalemia, hyperphosphatemia, hyperuricemia, and secondary hypocalcemia",
+          "rationale": "Massive rapid lysis of tumor cells releases intracellular K+, PO4^3-, and nucleic acids (metabolized to uric acid); excess phosphate binds serum calcium, causing hypocalcemia."
+        },
+        {
+          "text": "Isolated hypercalcemia with normal potassium and normal uric acid",
+          "rationale": "Isolated hypercalcemia typifies PTHrP paraneoplastic syndrome or osteolytic myeloma, not acute tumor lysis."
+        },
+        {
+          "text": "Hypokalemia, hypophosphatemia, hypouricemia, and severe hypercalcemia",
+          "rationale": "Every electrolyte in this profile is the exact opposite of tumor lysis syndrome."
+        },
+        {
+          "text": "Hypernatremia, hypokalemia, metabolic alkalosis, and low uric acid",
+          "rationale": "Hypokalemic metabolic alkalosis suggests ectopic ACTH or hyperaldosteronism, not tumor lysis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Oncologic Emergencies — Tumor Lysis Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

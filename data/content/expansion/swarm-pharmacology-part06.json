@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pharmacology-part06",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5D251",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Benzodiazepine vs Barbiturate GABA-A Mechanism",
+      "stem": "How does the molecular action of diazepam at the GABA-A chloride channel differ from that of phenobarbital, explaining benzodiazepines' wider therapeutic safety margin?",
+      "options": [
+        {
+          "text": "Increases duration of Cl- opening; no GABA needed",
+          "rationale": "This describes barbiturates, which carry a much higher risk of fatal respiratory depression."
+        },
+        {
+          "text": "Directly blocks postsynaptic NMDA glutamate channels",
+          "rationale": "Ketamine and memantine block NMDA glutamate channels."
+        },
+        {
+          "text": "Increases frequency of Cl- opening; needs GABA",
+          "rationale": "Benzodiazepines increase GABA-A channel opening frequency only in the presence of endogenous GABA (ceiling effect), whereas barbiturates prolong opening duration and directly open channels at high doses."
+        },
+        {
+          "text": "Inhibits presynaptic GABA transaminase breakdown",
+          "rationale": "Vigabatrin irreversibly inhibits GABA transaminase."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Mechanism of Action",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D252",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "LOT Benzodiazepines in Cirrhosis",
+      "stem": "A 58-year-old man with Child-Pugh C alcoholic cirrhosis develops severe alcohol withdrawal tremor and agitation. Which benzodiazepines are safest because they bypass hepatic CYP oxidation via direct glucuronidation?",
+      "options": [
+        {
+          "text": "Alprazolam, triazolam, and midazolam",
+          "rationale": "These rely heavily on hepatic CYP3A4 oxidation."
+        },
+        {
+          "text": "Clonazepam, clorazepate, and prazepam",
+          "rationale": "Clorazepate and prazepam are prodrugs requiring Phase I hepatic conversion to desmethyldiazepam."
+        },
+        {
+          "text": "Diazepam, chlordiazepoxide, and flurazepam",
+          "rationale": "These undergo Phase I CYP oxidation to long-acting active metabolites (e.g., desmethyldiazepam) that accumulate dangerously in cirrhosis."
+        },
+        {
+          "text": "Lorazepam, oxazepam, and temazepam",
+          "rationale": "LOT drugs undergo Phase II glucuronidation directly without active hepatic metabolites, preventing drug accumulation in liver failure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Pharmacokinetics in Liver Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D253",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Flumazenil Contraindication in Mixed Overdose",
+      "stem": "A patient with suspected benzodiazepine and tricyclic antidepressant co-ingestion arrives obtunded with a QRS of 136 ms. Why is IV flumazenil contraindicated?",
+      "options": [
+        {
+          "text": "Precipitates intractable seizures by unmasking TCA toxicity",
+          "rationale": "Flumazenil competitively reverses GABAergic seizure suppression, precipitating status epilepticus in TCA co-ingestion or chronic benzodiazepine dependence."
+        },
+        {
+          "text": "Induces severe opioid withdrawal syndrome",
+          "rationale": "Naloxone precipitates opioid withdrawal, not flumazenil."
+        },
+        {
+          "text": "Directly widens QRS via fast sodium channel blockade",
+          "rationale": "The TCA causes QRS widening; flumazenil triggers seizures by antagonizing benzodiazepine GABA-A protection."
+        },
+        {
+          "text": "Causes irreversible hepatic necrosis within hours",
+          "rationale": "Flumazenil does not cause acute hepatic necrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Benzodiazepine Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482238/",
+          "locator": "Flumazenil Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D254",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Zolpidem Selective Alpha-1 Subunit Action",
+      "stem": "Why does zolpidem treat insomnia with minimal anticonvulsant or muscle-relaxant activity compared with diazepam?",
+      "options": [
+        {
+          "text": "Acts exclusively on hypothalamic orexin receptors",
+          "rationale": "Suvorexant and lemborexant are dual orexin receptor antagonists (DORAs)."
+        },
+        {
+          "text": "Selectively binds GABA-A alpha-1 (BZ1) subunit",
+          "rationale": "Z-drugs (zolpidem, zaleplon, eszopiclone) selectively bind the alpha-1 subunit mediating sedation while sparing alpha-2/3 subunits; their overdose is still reversed by flumazenil."
+        },
+        {
+          "text": "Acts selectively on suprachiasmatic MT1/MT2 receptors",
+          "rationale": "Ramelteon is a melatonin MT1/MT2 receptor agonist."
+        },
+        {
+          "text": "Blocks central histamine H1 receptors only",
+          "rationale": "Low-dose doxepin acts primarily via central H1 blockade."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Non-Benzodiazepine Hypnotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D255",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ramelteon and Suvorexant Insomnia Targets",
+      "stem": "A 62-year-old man with chronic sleep-maintenance insomnia and a history of substance use disorder is started on suvorexant. Which neuropeptide system does suvorexant antagonize?",
+      "options": [
+        {
+          "text": "Brainstem GABA-A benzodiazepine sites",
+          "rationale": "Benzodiazepines and Z-drugs act at GABA-A receptors."
+        },
+        {
+          "text": "Cortical serotonin 5-HT2A receptors",
+          "rationale": "Pimavanserin is a 5-HT2A inverse agonist for Parkinson psychosis."
+        },
+        {
+          "text": "Hypothalamic orexin (OX1R and OX2R) receptors",
+          "rationale": "Suvorexant, lemborexant, and daridorexant block wake-promoting orexin signaling with low dependence risk."
+        },
+        {
+          "text": "Pineal melatonin MT1 and MT2 receptors",
+          "rationale": "Ramelteon and tasimelteon activate MT1/MT2 receptors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Newer Hypnotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D256",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "First-Line Drug for Absence Seizures",
+      "stem": "A 7-year-old girl has 20 daily episodes of 10-second staring spells with 3-Hz spike-and-wave discharges on EEG and no generalized tonic-clonic seizures. What is the drug of choice and its mechanism?",
+      "options": [
+        {
+          "text": "Gabapentin; blocks presynaptic alpha-2-delta Ca2+",
+          "rationale": "Gabapentin is ineffective for absence seizures and can worsen myoclonus."
+        },
+        {
+          "text": "Carbamazepine; blocks voltage-gated Na+ channels",
+          "rationale": "Carbamazepine and phenytoin WORSEN absence and myoclonic seizures."
+        },
+        {
+          "text": "Vigabatrin; inhibits GABA transaminase",
+          "rationale": "Vigabatrin is used for infantile spasms (West syndrome) and causes irreversible visual field constriction."
+        },
+        {
+          "text": "Ethosuximide; blocks thalamic T-type Ca2+ channels",
+          "rationale": "Ethosuximide selectively inhibits thalamic T-type calcium currents driving 3-Hz spike-and-wave oscillations, with fewer systemic toxicities than valproate."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Seizure Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482269/",
+          "locator": "Absence Seizure Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D257",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Valproate Broad-Spectrum Mechanism and Teratogenicity",
+      "stem": "A 23-year-old woman with juvenile myoclonic epilepsy is advised against valproic acid if planning pregnancy. What is valproate's highest-risk fetal malformation and its preferred pregnancy-safe alternative?",
+      "options": [
+        {
+          "text": "Neural tube defects; switch to levetiracetam or lamotrigine",
+          "rationale": "Valproate inhibits HDAC and folate metabolism, causing high rates of spina bifida (~1–2%) and cognitive impairment; levetiracetam and lamotrigine are preferred in pregnancy."
+        },
+        {
+          "text": "Ebstein anomaly; switch to lithium carbonate",
+          "rationale": "Lithium causes Ebstein anomaly and is a mood stabilizer, not an antiepileptic."
+        },
+        {
+          "text": "Phocomelia; switch to phenytoin monotherapy",
+          "rationale": "Thalidomide causes phocomelia; phenytoin causes fetal hydantoin syndrome."
+        },
+        {
+          "text": "Microtia; switch to topiramate high dose",
+          "rationale": "Isotretinoin causes microtia; topiramate increases cleft lip/palate risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Seizure Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482269/",
+          "locator": "Valproate Safety and Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D258",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Levetiracetam Unique Mechanism",
+      "stem": "Why is levetiracetam widely used as a first-line antiepileptic in elderly patients on multiple medications?",
+      "options": [
+        {
+          "text": "Inhibits thalamic T-type Ca2+ channels exclusively",
+          "rationale": "Ethosuximide acts selectively on T-type calcium channels."
+        },
+        {
+          "text": "Binds synaptic vesicle SV2A with minimal CYP interactions",
+          "rationale": "Levetiracetam modulates SV2A neurotransmitter release, is renally cleared without hepatic CYP induction/inhibition, though it can cause irritability/mood changes."
+        },
+        {
+          "text": "Enhances slow inactivation of sodium channels only",
+          "rationale": "Lacosamide selectively enhances slow inactivation of voltage-gated sodium channels."
+        },
+        {
+          "text": "Induces CYP3A4 accelerating clearance of co-drugs",
+          "rationale": "Carbamazepine, phenytoin, and phenobarbital are potent CYP inducers; levetiracetam is not."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Seizure Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482269/",
+          "locator": "Levetiracetam",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D259",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Lamotrigine Titration and SJS Warning",
+      "stem": "A patient with bipolar depression and focal epilepsy taking valproate is started on lamotrigine. Why must lamotrigine be titrated VERY slowly, especially when combined with valproate?",
+      "options": [
+        {
+          "text": "Valproate causes acute renal crystallization of lamotrigine",
+          "rationale": "The critical hazard is severe cutaneous rash (SJS/TEN), not crystalluria."
+        },
+        {
+          "text": "Valproate induces CYP3A4 causing lamotrigine failure",
+          "rationale": "Valproate is a broad enzyme inhibitor (not inducer) of UGT and CYP2C9."
+        },
+        {
+          "text": "Valproate inhibits UGT raising lamotrigine SJS/TEN risk",
+          "rationale": "Valproate inhibits hepatic glucuronidation of lamotrigine, doubling its half-life and sharply increasing the risk of Stevens-Johnson syndrome/TEN if escalated rapidly."
+        },
+        {
+          "text": "Rapid titration causes immediate irreversible blindness",
+          "rationale": "Visual field loss is a toxicity of vigabatrin, not lamotrigine."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Seizure Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482269/",
+          "locator": "Lamotrigine Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D260",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Carbamazepine Autoinduction and Hyponatremia",
+      "stem": "A 45-year-old man started on carbamazepine for trigeminal neuralgia develops serum sodium of 124 mEq/L and requires a higher dose after 3 weeks to maintain therapeutic plasma levels. Which two properties explain this?",
+      "options": [
+        {
+          "text": "Nephrogenic DI and hepatic enzyme inhibition",
+          "rationale": "Lithium causes nephrogenic DI; carbamazepine causes SIADH and enzyme induction."
+        },
+        {
+          "text": "Aldosterone blockade and renal tubular secretion",
+          "rationale": "Carbamazepine does not block aldosterone receptors."
+        },
+        {
+          "text": "Osmotic diuresis and zero-order saturation",
+          "rationale": "Phenytoin exhibits zero-order saturation; carbamazepine induces CYP3A4."
+        },
+        {
+          "text": "SIADH-like ADH potentiation and CYP3A4 autoinduction",
+          "rationale": "Carbamazepine sensitizes renal collecting ducts to ADH (causing euvolemic hyponatremia) and induces its own CYP3A4 metabolism over 2–4 weeks."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Seizure Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482269/",
+          "locator": "Carbamazepine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D261",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Topiramate Adverse Effect Profile",
+      "stem": "A 32-year-old woman taking topiramate for migraine prophylaxis and epilepsy loses 6 kg, develops word-finding difficulty, distal paresthesias, and a calcium phosphate kidney stone. Which secondary mechanism causes the stones and paresthesias?",
+      "options": [
+        {
+          "text": "Weak carbonic anhydrase inhibition causing alkaline urine",
+          "rationale": "Topiramate weakly inhibits carbonic anhydrase (causing mild metabolic acidosis, alkaline urine, nephrolithiasis, paresthesias, and rare acute angle-closure glaucoma)."
+        },
+        {
+          "text": "Direct blockade of renal aquaporin-2 channels",
+          "rationale": "Topiramate does not block aquaporin-2."
+        },
+        {
+          "text": "Excessive vitamin D activation in proximal tubule",
+          "rationale": "Stones result from hypocitraturia and alkaline urine due to carbonic anhydrase inhibition."
+        },
+        {
+          "text": "Potent xanthine oxidase inhibition causing urate stones",
+          "rationale": "Topiramate does not inhibit xanthine oxidase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Seizure Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482269/",
+          "locator": "Topiramate",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D262",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Vigabatrin in Infantile Spasms",
+      "stem": "An 8-month-old infant with tuberous sclerosis complex presents with flexor infantile spasms and hypsarrhythmia on EEG. What is the drug of choice, and what cumulative toxicity limits prolonged use?",
+      "options": [
+        {
+          "text": "Phenobarbital; irreversible pulmonary fibrosis",
+          "rationale": "Phenobarbital causes sedation and cognitive effects, not pulmonary fibrosis."
+        },
+        {
+          "text": "Vigabatrin; irreversible concentric visual field loss",
+          "rationale": "Vigabatrin irreversibly inhibits GABA transaminase, making it first-line for TSC-associated infantile spasms, but retinal toxicity causes permanent peripheral field constriction."
+        },
+        {
+          "text": "Phenytoin; irreversible gingival hyperplasia",
+          "rationale": "Phenytoin is ineffective for infantile spasms."
+        },
+        {
+          "text": "Ethosuximide; irreversible ototoxicity",
+          "rationale": "Ethosuximide treats absence seizures, not infantile spasms."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Seizure Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482269/",
+          "locator": "Infantile Spasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D263",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Status Epilepticus First-Line Protocol",
+      "stem": "A 30-year-old man arrives in generalized convulsive status epilepticus lasting 8 minutes with IV access established. What is the immediate first-line drug of choice?",
+      "options": [
+        {
+          "text": "Intravenous phenytoin slow infusion first",
+          "rationale": "Phenytoin takes 15–20 minutes to infuse and is a second-line agent after benzodiazepines."
+        },
+        {
+          "text": "Oral carbamazepine via nasogastric tube",
+          "rationale": "Oral drugs are far too slow for convulsive status epilepticus."
+        },
+        {
+          "text": "Intravenous lorazepam",
+          "rationale": "IV lorazepam has rapid CNS entry and longer cerebral residence time than diazepam, making it first-line; fosphenytoin, valproate, or levetiracetam follow as second-line."
+        },
+        {
+          "text": "Intravenous ethosuximide loading bolus",
+          "rationale": "Ethosuximide is only for absence seizures and has no IV formulation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Seizure Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482269/",
+          "locator": "Status Epilepticus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D264",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Volatile Anesthetic Blood:Gas Partition Coefficient",
+      "stem": "Desflurane has a blood:gas partition coefficient of 0.42, whereas halothane has a blood:gas partition coefficient of 2.3. How does desflurane compare clinically during induction and emergence?",
+      "options": [
+        {
+          "text": "Higher potency (lower MAC) than halothane",
+          "rationale": "Potency correlates with lipid solubility (oil:gas partition coefficient), not blood:gas solubility; desflurane has a high MAC (~6%)."
+        },
+        {
+          "text": "Greater risk of immune-mediated hepatitis",
+          "rationale": "Halothane carries the highest risk of trifluoroacetyl-mediated halothane hepatitis; desflurane undergoes minimal metabolism (<0.02%)."
+        },
+        {
+          "text": "Much slower induction and slower emergence",
+          "rationale": "High blood solubility (e.g., halothane, methoxyflurane) acts as a sink and slows induction and emergence."
+        },
+        {
+          "text": "Much faster induction and faster emergence",
+          "rationale": "Lower blood solubility means alveolar and brain partial pressures equilibrate rapidly, giving desflurane (and nitrous oxide/sevoflurane) very fast onset and recovery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Topical, Local, and Regional Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430894/",
+          "locator": "Inhaled Anesthetics Kinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D265",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Minimum Alveolar Concentration (MAC) Definition",
+      "stem": "Sevoflurane has a MAC of 2.0% while nitrous oxide has a MAC of 104%. What does MAC measure, and which patient factor DECREASES MAC?",
+      "options": [
+        {
+          "text": "Potency (ED50 for immobility); advanced age lowers MAC",
+          "rationale": "Lower MAC means higher potency (1/MAC); aging, hypothermia, pregnancy, opioids, and acute alcohol intoxication all decrease MAC requirements."
+        },
+        {
+          "text": "Hepatic clearance; pediatric infancy lowers MAC",
+          "rationale": "Infants and young children have HIGHER MAC requirements than older adults."
+        },
+        {
+          "text": "Speed of onset; chronic alcoholism lowers MAC",
+          "rationale": "Speed depends on blood:gas solubility; chronic alcoholism INCREASES MAC via cross-tolerance."
+        },
+        {
+          "text": "Therapeutic index; hyperthermia lowers MAC",
+          "rationale": "Hyperthermia and hypernatremia INCREASE MAC."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Topical, Local, and Regional Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430894/",
+          "locator": "MAC and Potency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D266",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Nitrous Oxide Second Gas and Diffusion Hypoxia",
+      "stem": "At the end of a surgery using 70% nitrous oxide, the anesthesiologist administers 100% oxygen for 5–10 minutes after turning off N2O. What complication does this prevent?",
+      "options": [
+        {
+          "text": "Malignant hyperthermia from N2O withdrawal",
+          "rationale": "Nitrous oxide does not trigger malignant hyperthermia."
+        },
+        {
+          "text": "Diffusion hypoxia from rapid alveolar N2O outpouring",
+          "rationale": "Poorly soluble N2O rapidly diffuses out of blood into alveoli upon discontinuation, diluting alveolar oxygen unless 100% O2 is given."
+        },
+        {
+          "text": "Acute methemoglobinemia from nitric oxide",
+          "rationale": "Methemoglobinemia is associated with prilocaine and benzocaine, not routine N2O emergence."
+        },
+        {
+          "text": "Carbon monoxide production in soda lime",
+          "rationale": "Desflurane (not N2O) reacts with desiccated CO2 absorbent to generate carbon monoxide."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Topical, Local, and Regional Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430894/",
+          "locator": "Nitrous Oxide",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D267",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Propofol Infusion Syndrome (PRIS)",
+      "stem": "A trauma patient in the ICU receives high-dose propofol (>5 mg/kg/h) for 5 days and develops severe unexplained lactic acidosis, rhabdomyolysis, hyperkalemia, lipemia, and refractory bradycardia. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Serotonin syndrome from lipid emulsion",
+          "rationale": "PRIS is a metabolic-mitochondrial crisis, not serotonin toxicity."
+        },
+        {
+          "text": "Etomidate-like adrenal cortical suppression",
+          "rationale": "Adrenal suppression via 11-beta-hydroxylase inhibition is classic for etomidate, not propofol."
+        },
+        {
+          "text": "Propofol infusion syndrome from mitochondrial failure",
+          "rationale": "PRIS results from impaired mitochondrial fatty acid oxidation and respiratory chain failure during prolonged high-dose propofol infusions."
+        },
+        {
+          "text": "Malignant hyperthermia from propofol",
+          "rationale": "Propofol is completely SAFE in malignant hyperthermia-susceptible patients."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Topical, Local, and Regional Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430894/",
+          "locator": "Intravenous Anesthetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D268",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Ketamine Dissociative Anesthesia Profile",
+      "stem": "A hypotensive trauma patient with acute asthma needs emergency rapid-sequence induction. Why is IV ketamine uniquely advantageous here?",
+      "options": [
+        {
+          "text": "Inhibits adrenal cortisol synthesis for stability",
+          "rationale": "Etomidate inhibits 11-beta-hydroxylase and is hemodynamically neutral without bronchodilation."
+        },
+        {
+          "text": "GABA-A activation lowers ICP and blood pressure",
+          "rationale": "Propofol and thiopental act on GABA-A and lower BP and ICP."
+        },
+        {
+          "text": "Alpha-2 agonism causes profound bradycardia",
+          "rationale": "Dexmedetomidine is an alpha-2 agonist."
+        },
+        {
+          "text": "NMDA blockade preserves BP and dilates bronchi",
+          "rationale": "Ketamine inhibits NMDA receptors, causing sympathetic stimulation (maintaining BP/HR) and bronchodilation while preserving pharyngeal reflexes; emergence delirium is blunted with midazolam."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Topical, Local, and Regional Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430894/",
+          "locator": "Ketamine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D269",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Etomidate Hemodynamic Stability and Toxicity",
+      "stem": "Why is etomidate used for single-bolus rapid-sequence induction in hypotensive cardiac patients, yet NEVER used as a continuous ICU sedation infusion?",
+      "options": [
+        {
+          "text": "Inhibits adrenal 11-beta-hydroxylase causing adrenal failure",
+          "rationale": "Etomidate preserves cardiac output and BP on induction, but continuous infusion suppresses cortisol synthesis via 11-beta-hydroxylase inhibition, increasing mortality."
+        },
+        {
+          "text": "Causes severe histamine-mediated bronchospasm",
+          "rationale": "Etomidate does not trigger significant histamine release."
+        },
+        {
+          "text": "Triggers irreversible hepatic necrosis",
+          "rationale": "Etomidate does not cause fulminant hepatic necrosis."
+        },
+        {
+          "text": "Produces severe hypertension and emergence nightmares",
+          "rationale": "Hypertension and emergence delirium are characteristic of ketamine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Topical, Local, and Regional Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430894/",
+          "locator": "Etomidate",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D270",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Local Anesthetic Differential Fiber Blockade",
+      "stem": "When epidural bupivacaine is administered during labor, in what sequence are nerve functions typically lost?",
+      "options": [
+        {
+          "text": "Proprioception first, followed by sympathetic tone last",
+          "rationale": "Sympathetic B and C fibers block earliest, causing vasodilation before proprioception loss."
+        },
+        {
+          "text": "Autonomic/pain/temperature first, then touch, then motor",
+          "rationale": "Small unmyelinated C and thinly myelinated A-delta fibers (autonomic, pain, temperature) block before larger myelinated A-beta (touch) and A-alpha (motor) fibers."
+        },
+        {
+          "text": "Simultaneous blockade of all nerve diameters",
+          "rationale": "Differential blockade occurs due to fiber diameter, myelination, and firing frequency."
+        },
+        {
+          "text": "Large motor fibers first, followed by pain last",
+          "rationale": "Motor fibers (A-alpha) are the largest and last to be blocked."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Topical, Local, and Regional Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430894/",
+          "locator": "Mechanism and Differential Block",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D271",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Bupivacaine Cardiotoxicity and Lipid Rescue",
+      "stem": "During a brachial plexus block, bupivacaine is inadvertently injected intravascularly, causing seizures followed by refractory ventricular fibrillation. What is the specific rescue therapy alongside ACLS?",
+      "options": [
+        {
+          "text": "Intravenous methylene blue",
+          "rationale": "Methylene blue treats methemoglobinemia (e.g., from prilocaine/benzocaine), not bupivacaine VF."
+        },
+        {
+          "text": "Intravenous flumazenil bolus",
+          "rationale": "Flumazenil reverses benzodiazepines, not local anesthetic systemic toxicity (LAST)."
+        },
+        {
+          "text": "Intravenous 20% lipid emulsion (Intralipid)",
+          "rationale": "IV lipid emulsion creates a 'lipid sink' that sequesters lipophilic bupivacaine from cardiac sodium channels and improves myocardial fatty acid metabolism."
+        },
+        {
+          "text": "Intravenous dantrolene infusion",
+          "rationale": "Dantrolene treats malignant hyperthermia, not bupivacaine cardiotoxicity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Topical, Local, and Regional Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430894/",
+          "locator": "Local Anesthetic Systemic Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D272",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Prilocaine and Benzocaine Methemoglobinemia",
+      "stem": "A patient undergoes transesophageal echocardiography using topical benzocaine spray and develops central cyanosis unresponsive to 100% oxygen with pulse oximetry stuck at 85% and chocolate-brown arterial blood. What is the treatment?",
+      "options": [
+        {
+          "text": "Intravenous 20% lipid emulsion",
+          "rationale": "Lipid emulsion treats bupivacaine cardiotoxicity, not methemoglobinemia."
+        },
+        {
+          "text": "Intravenous hydroxocobalamin",
+          "rationale": "Hydroxocobalamin treats cyanide poisoning."
+        },
+        {
+          "text": "Intravenous sodium thiosulfate",
+          "rationale": "Sodium thiosulfate donates sulfur for cyanide detoxification."
+        },
+        {
+          "text": "Intravenous methylene blue",
+          "rationale": "Benzocaine and prilocaine (via o-toluidine) oxidize Fe2+ to Fe3+ (methemoglobin); methylene blue is reduced to leukomethylene blue via NADPH, reducing Fe3+ back to Fe2+."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Methemoglobinemia Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D273",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Opioid Tolerance Exceptions",
+      "stem": "A cancer patient on escalating doses of oral morphine for 6 months develops marked tolerance to analgesia, euphoria, and sedation. Which two opioid effects show MINIMAL or NO tolerance?",
+      "options": [
+        {
+          "text": "Constipation and pupillary miosis",
+          "rationale": "Patients remain constipated and miotic throughout chronic opioid therapy, requiring scheduled stimulant/osmotic laxatives."
+        },
+        {
+          "text": "Analgesia and orthostatic hypotension",
+          "rationale": "Tolerance develops to both analgesia and orthostatic hypotension."
+        },
+        {
+          "text": "Sedation and pruritus",
+          "rationale": "Tolerance develops relatively rapidly to sedation and pruritus."
+        },
+        {
+          "text": "Respiratory depression and euphoria",
+          "rationale": "Significant tolerance develops to euphoria, analgesia, nausea, and respiratory depression."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "Opioid Tolerance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D274",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Naloxone Duration and Re-Sedation Risk",
+      "stem": "A 34-year-old man who overdosed on methadone awakens immediately after 0.4 mg IV naloxone, but 60 minutes later becomes apneic and unresponsive again. Why did respiratory depression recur?",
+      "options": [
+        {
+          "text": "Naloxone stimulates hepatic CYP3A4 production of methadone",
+          "rationale": "Naloxone does not produce methadone."
+        },
+        {
+          "text": "Naloxone half-life (~60 min) is shorter than methadone",
+          "rationale": "Methadone has a very long half-life (24–36 h), so renarcotization occurs once short-acting naloxone wears off, requiring repeated doses or infusion."
+        },
+        {
+          "text": "Naloxone converts into a mu-opioid agonist",
+          "rationale": "Naloxone is a pure competitive opioid antagonist with no agonist metabolites."
+        },
+        {
+          "text": "Methadone irreversibly alkylates mu receptors",
+          "rationale": "Methadone binds reversibly; its long elimination half-life causes renarcotization."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Opioid Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D275",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Methadone QT Prolongation and NMDA Blockade",
+      "stem": "A patient in a methadone maintenance program develops syncope and torsades de pointes after starting voriconazole. Beyond mu-opioid agonism, what dual properties characterize methadone?",
+      "options": [
+        {
+          "text": "Serotonin 5-HT3 blockade and QRS shortening",
+          "rationale": "Methadone prolongs QTc rather than shortening QRS."
+        },
+        {
+          "text": "Alpha-2 agonism and severe bradycardia",
+          "rationale": "Clonidine and dexmedetomidine are alpha-2 agonists."
+        },
+        {
+          "text": "NMDA receptor blockade and hERG K+ channel blockade",
+          "rationale": "Methadone provides neuropathic pain benefit via NMDA antagonism, but blocks cardiac hERG channels causing dose-dependent QTc prolongation (worsened by CYP3A4 inhibitors)."
+        },
+        {
+          "text": "Muscarinic M1 blockade and delirium",
+          "rationale": "Meperidine (not methadone) has prominent antimuscarinic properties."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "Methadone Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D276",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Meperidine (Pethidine) Normeperidine Seizures",
+      "stem": "A patient with renal failure receives repeated doses of meperidine for postoperative pain and develops tremors, myoclonus, and generalized seizures. Why is meperidine avoided in renal failure and with MAOIs?",
+      "options": [
+        {
+          "text": "Blocks cardiac beta-1 receptors causing shock",
+          "rationale": "Meperidine actually has atropine-like antimuscarinic activity causing tachycardia."
+        },
+        {
+          "text": "Causes irreversible bone marrow suppression",
+          "rationale": "Meperidine does not cause bone marrow aplasia."
+        },
+        {
+          "text": "Morphine-6-glucuronide causes hyperalgesia",
+          "rationale": "Morphine-6-glucuronide is a morphine metabolite, not a meperidine metabolite."
+        },
+        {
+          "text": "Normeperidine causes seizures; blocks SERT causing serotonin syndrome",
+          "rationale": "Meperidine's renally cleared metabolite normeperidine lowers seizure threshold (not reversed by naloxone), and meperidine inhibits serotonin reuptake risking lethal serotonin syndrome with MAOIs."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "Meperidine Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D277",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tramadol Dual Mechanism and Risks",
+      "stem": "A patient taking sertraline starts tramadol for chronic back pain and suffers a generalized seizure and hyperreflexia. What dual mechanism explains tramadol's analgesia and toxicity?",
+      "options": [
+        {
+          "text": "Weak mu-opioid agonism plus NE/5-HT reuptake inhibition",
+          "rationale": "Tramadol (and its CYP2D6 metabolite O-desmethyltramadol) activates mu receptors and inhibits NE/5-HT reuptake, lowering seizure threshold and risking serotonin syndrome."
+        },
+        {
+          "text": "NMDA blockade plus dopamine D2 agonism",
+          "rationale": "Tramadol does not act as a dopamine agonist."
+        },
+        {
+          "text": "Pure kappa-opioid agonism plus GABA blockade",
+          "rationale": "Tramadol acts via mu receptors and monoamine reuptake inhibition."
+        },
+        {
+          "text": "COX-2 inhibition plus peripheral alpha-1 blockade",
+          "rationale": "Tramadol has no cyclooxygenase-inhibiting activity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "Atypical Opioids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D278",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Fentanyl Chest Wall Rigidity",
+      "stem": "A patient receives a rapid high-dose IV bolus of fentanyl during anesthetic induction and immediately becomes impossible to bag-mask ventilate due to a board-like stiff chest. What reverses this?",
+      "options": [
+        {
+          "text": "Intravenous nebulized albuterol only",
+          "rationale": "The obstruction is skeletal muscle rigidity, not bronchial smooth muscle bronchospasm."
+        },
+        {
+          "text": "Intravenous naloxone or neuromuscular blocker",
+          "rationale": "Wooden chest syndrome (central mu-mediated glottic/chest wall rigidity) occurs with rapid lipophilic opioid boluses and resolves with naloxone or succinylcholine/rocuronium."
+        },
+        {
+          "text": "Intravenous dantrolene sodium immediately",
+          "rationale": "Dantrolene treats malignant hyperthermia, not fentanyl-induced wooden chest."
+        },
+        {
+          "text": "Intravenous atropine and pralidoxime",
+          "rationale": "Cholinergic antidotes do not reverse opioid-induced chest rigidity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "Fentanyl Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D279",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Naltrexone in Alcohol and Opioid Use Disorder",
+      "stem": "A patient with alcohol use disorder starts oral naltrexone to reduce cravings and heavy drinking days. Why must a patient with co-occurring opioid dependence be opioid-free for 7–10 days before starting naltrexone?",
+      "options": [
+        {
+          "text": "Naltrexone causes lethal lactic acidosis with opioids",
+          "rationale": "The danger is precipitated acute opioid withdrawal, not lactic acidosis."
+        },
+        {
+          "text": "Naltrexone converts opioids into normeperidine",
+          "rationale": "Naltrexone does not alter opioid metabolism into normeperidine."
+        },
+        {
+          "text": "Long-acting mu antagonist precipitates severe withdrawal",
+          "rationale": "Naltrexone is a long-acting oral/depot mu-opioid antagonist that blocks alcohol's endogenous opioid reward but immediately precipitates severe withdrawal if exogenous opioids are present."
+        },
+        {
+          "text": "Naltrexone inhibits hepatic alcohol dehydrogenase",
+          "rationale": "Disulfiram inhibits aldehyde dehydrogenase; naltrexone acts on central opioid receptors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Opioid Antagonists in Addiction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D280",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "First-Generation Antipsychotic EPS Timeline",
+      "stem": "A 24-year-old man started on intramuscular haloperidol 24 hours ago presents with sudden painful torticollis and upward deviation of the eyes (oculogyric crisis). What is the immediate treatment?",
+      "options": [
+        {
+          "text": "Increase haloperidol dose immediately",
+          "rationale": "Increasing haloperidol worsens acute dystonia."
+        },
+        {
+          "text": "Oral propranolol beta-blocker monotherapy",
+          "rationale": "Propranolol is first-line for akathisia (motor restlessness), not acute dystonia."
+        },
+        {
+          "text": "Oral valbenazine VMAT2 inhibitor",
+          "rationale": "Valbenazine and deutetrabenazine treat chronic tardive dyskinesia, not acute dystonia."
+        },
+        {
+          "text": "Intramuscular benztropine or diphenhydramine",
+          "rationale": "Acute dystonia occurs within hours to days of high-potency D2 blockade (cholinergic excess in striatum) and responds rapidly to antimuscarinics (benztropine, diphenhydramine)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Extrapyramidal Symptoms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D281",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Akathisia First-Line Treatment",
+      "stem": "Ten days after starting risperidone, a patient paces constantly, rocks in his chair, and describes an unbearable inner urge to move. What is the diagnosis and first-line symptomatic drug?",
+      "options": [
+        {
+          "text": "Akathisia; oral propranolol",
+          "rationale": "Akathisia is inner motor restlessness; lowering the antipsychotic dose and adding a lipophilic beta-blocker (propranolol) or mirtazapine/benzodiazepine is first-line."
+        },
+        {
+          "text": "Acute dystonia; IV dantrolene sodium",
+          "rationale": "Acute dystonia presents with sustained muscle spasms, not subjective restlessness."
+        },
+        {
+          "text": "Neuroleptic malignant syndrome; bromocriptine",
+          "rationale": "NMS presents with lead-pipe rigidity, hyperthermia, and high CK."
+        },
+        {
+          "text": "Tardive dyskinesia; benztropine",
+          "rationale": "Anticholinergics actually WORSEN tardive dyskinesia and are poorly effective for akathisia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Akathisia Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D282",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Neuroleptic Malignant Syndrome Treatment",
+      "stem": "A patient started on fluphenazine develops temperature 40.2°C, lead-pipe muscular rigidity, autonomic instability, mutism, and serum CK of 18,000 U/L. After stopping fluphenazine and aggressive cooling/hydration, which two specific pharmacologic agents are used?",
+      "options": [
+        {
+          "text": "Benztropine and haloperidol bolus",
+          "rationale": "Haloperidol worsens NMS."
+        },
+        {
+          "text": "Bromocriptine (D2 agonist) and dantrolene",
+          "rationale": "NMS results from acute central D2 blockade; bromocriptine restores central dopaminergic tone while dantrolene relaxes skeletal muscle rigidity via RYR1 blockade."
+        },
+        {
+          "text": "Flumazenil and naloxone infusion",
+          "rationale": "Neither reverses central dopamine blockade."
+        },
+        {
+          "text": "Cyproheptadine and IV lorazepam only",
+          "rationale": "Cyproheptadine is specific for serotonin syndrome, which shows hyperreflexia and clonus rather than lead-pipe rigidity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroleptic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459150/",
+          "locator": "Neuroleptic Malignant Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D283",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Clozapine Indication and Mandatory Monitoring",
+      "stem": "A 30-year-old man with schizophrenia fails adequate trials of risperidone and olanzapine and is started on clozapine. Which life-threatening toxicity requires mandatory regular complete blood count (ANC) monitoring?",
+      "options": [
+        {
+          "text": "Acute nephrogenic diabetes insipidus",
+          "rationale": "Nephrogenic DI is classic for lithium, not clozapine."
+        },
+        {
+          "text": "Irreversible retinal pigmentary degeneration",
+          "rationale": "Pigmentary retinopathy is classic for high-dose thioridazine."
+        },
+        {
+          "text": "Idiosyncratic agranulocytosis",
+          "rationale": "Clozapine is the most effective antipsychotic for treatment-resistant schizophrenia and suicidality, but carries a ~1% risk of agranulocytosis plus myocarditis, seizures, and sialorrhea."
+        },
+        {
+          "text": "Severe hyperprolactinemia and galactorrhea",
+          "rationale": "Clozapine spares tuberoinfundibular D2 receptors and causes virtually no hyperprolactinemia or EPS."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroleptic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459150/",
+          "locator": "Clozapine Monitoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D284",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Aripiprazole Unique Receptor Profile",
+      "stem": "Why does aripiprazole cause significantly less weight gain, metabolic syndrome, and hyperprolactinemia than olanzapine or risperidone?",
+      "options": [
+        {
+          "text": "Pure irreversible D2 antagonist in striatum",
+          "rationale": "Irreversible D2 blockade would cause severe EPS and hyperprolactinemia."
+        },
+        {
+          "text": "Selective histamine H1 and 5-HT2C antagonist",
+          "rationale": "Potent H1 and 5-HT2C blockade drives the severe weight gain of olanzapine and clozapine."
+        },
+        {
+          "text": "Selective muscarinic M1/M4 agonist",
+          "rationale": "Xanomeline (paired with trospium) is an M1/M4 muscarinic agonist antipsychotic."
+        },
+        {
+          "text": "Dopamine D2 partial agonist",
+          "rationale": "Aripiprazole acts as a D2 partial agonist (reducing excess mesolimbic dopamine while preserving tuberoinfundibular dopamine) with low H1/M1 affinity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Second-Generation Antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D285",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Pimavanserin in Parkinson Disease Psychosis",
+      "stem": "A 73-year-old man with advanced Parkinson disease develops distressing visual hallucinations. Which FDA-approved antipsychotic treats Parkinson psychosis without blocking dopamine D2 receptors or worsening motor symptoms?",
+      "options": [
+        {
+          "text": "Pimavanserin selective 5-HT2A inverse agonist",
+          "rationale": "Pimavanserin has virtually zero affinity for D2 receptors, treating hallucinations via 5-HT2A inverse agonism without aggravating parkinsonism."
+        },
+        {
+          "text": "Risperidone potent D2/5-HT2A antagonist",
+          "rationale": "Risperidone causes substantial D2 blockade and worsens Parkinson motor symptoms."
+        },
+        {
+          "text": "Chlorpromazine low-potency phenothiazine",
+          "rationale": "Chlorpromazine blocks D2 and muscarinic receptors, worsening motor and cognitive status."
+        },
+        {
+          "text": "Haloperidol high-potency D2 antagonist",
+          "rationale": "Haloperidol severely worsens parkinsonian rigidity and akinesia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Parkinson Psychosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D286",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Valbenazine in Tardive Dyskinesia",
+      "stem": "A patient with schizophrenia on long-term fluphenazine develops persistent choreoathetoid orofacial movements (tardive dyskinesia) due to striatal D2 receptor supersensitivity. Which FDA-approved drug class treats this?",
+      "options": [
+        {
+          "text": "COMT inhibitors (entacapone)",
+          "rationale": "COMT inhibitors increase striatal dopamine and worsen dyskinesias."
+        },
+        {
+          "text": "VMAT2 inhibitors (valbenazine or deutetrabenazine)",
+          "rationale": "VMAT2 inhibitors deplete presynaptic striatal dopamine vesicles, reducing abnormal hyperkinetic movements."
+        },
+        {
+          "text": "Central antimuscarinics (benztropine)",
+          "rationale": "Anticholinergics worsen tardive dyskinesia and should be discontinued."
+        },
+        {
+          "text": "Direct dopamine agonists (pramipexole)",
+          "rationale": "Dopamine agonists exacerbate hyperkinetic tardive dyskinesia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Tardive Dyskinesia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D287",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "SSRI Adverse Effects and Fluoxetine Half-Life",
+      "stem": "A patient stops fluoxetine abruptly to switch to phenelzine (an MAOI). Why is a 5-week washout required for fluoxetine compared with 2 weeks for other SSRIs?",
+      "options": [
+        {
+          "text": "Fluoxetine covalently binds SERT permanently",
+          "rationale": "Fluoxetine is a reversible SERT inhibitor; its long washout is pharmacokinetic."
+        },
+        {
+          "text": "Fluoxetine induces hepatic MAO-A irreversibly",
+          "rationale": "MAOIs inhibit MAO irreversibly, not fluoxetine."
+        },
+        {
+          "text": "Active metabolite norfluoxetine has ~7–15 day half-life",
+          "rationale": "Fluoxetine and norfluoxetine persist for weeks; starting an MAOI too early precipitates fatal serotonin syndrome."
+        },
+        {
+          "text": "Fluoxetine accumulates in bone marrow for months",
+          "rationale": "Norfluoxetine's long plasma elimination half-life drives the 5-week washout."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidepressants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538182/",
+          "locator": "SSRIs and Washout",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D288",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bupropion Clinical Advantages and Contraindication",
+      "stem": "A 29-year-old woman with major depressive disorder and tobacco use disorder wants an antidepressant with minimal sexual dysfunction and weight gain, but she has a history of bulimia nervosa. Why is bupropion contraindicated?",
+      "options": [
+        {
+          "text": "Induces severe weight gain and sedation",
+          "rationale": "Mirtazapine causes weight gain and sedation; bupropion is activating and weight-neutral/loss."
+        },
+        {
+          "text": "Causes irreversible hypertensive crisis with cheese",
+          "rationale": "Tyramine cheese reaction occurs with non-selective MAOIs, not bupropion."
+        },
+        {
+          "text": "Causes severe serotonin syndrome monotherapy",
+          "rationale": "Bupropion has negligible serotonergic activity and does not cause sexual dysfunction or serotonin syndrome."
+        },
+        {
+          "text": "Lowers seizure threshold in eating disorders",
+          "rationale": "Bupropion (NE/DA reuptake inhibitor) causes dose-dependent seizures and is contraindicated in seizure disorders, bulimia, or anorexia nervosa."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidepressants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538182/",
+          "locator": "Atypical Antidepressants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D289",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mirtazapine Dual Action in Elderly Depression",
+      "stem": "An 80-year-old man with major depression, severe insomnia, and 8 kg weight loss is started on mirtazapine at bedtime. How does mirtazapine increase synaptic norepinephrine and serotonin?",
+      "options": [
+        {
+          "text": "Blocks presynaptic alpha-2 autoreceptors and 5-HT2/3",
+          "rationale": "Alpha-2 blockade disinhibits NE and 5-HT release, while H1 blockade promotes sleep/appetite and 5-HT3 blockade reduces nausea without sexual side effects."
+        },
+        {
+          "text": "Directly stimulates postsynaptic GABA-A channels",
+          "rationale": "Mirtazapine acts on adrenergic, serotonergic, and H1 receptors, not GABA-A."
+        },
+        {
+          "text": "Inhibits SERT and NET reuptake pumps directly",
+          "rationale": "SNRIs (venlafaxine, duloxetine) inhibit SERT and NET directly."
+        },
+        {
+          "text": "Irreversibly inhibits mitochondrial MAO-A and MAO-B",
+          "rationale": "Phenelzine and tranylcypromine irreversibly inhibit MAO."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidepressants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538182/",
+          "locator": "Mirtazapine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D290",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Trazodone Classic Urologic Adverse Effect",
+      "stem": "A 40-year-old man taking trazodone for depression and insomnia presents to the emergency department with a painful, persistent erection lasting 5 hours. Which receptor blockade mediates this adverse effect?",
+      "options": [
+        {
+          "text": "Phosphodiesterase-5 inhibition in corpora cavernosa",
+          "rationale": "Trazodone does not inhibit PDE-5."
+        },
+        {
+          "text": "Alpha-1 adrenergic blockade causing priapism",
+          "rationale": "Trazodone (SARI) blocks 5-HT2A, H1, and vascular alpha-1 receptors, causing orthostatic hypotension and low-flow ischemic priapism ('trazoBONE')."
+        },
+        {
+          "text": "Muscarinic M3 activation in pelvic plexus",
+          "rationale": "Trazodone does not stimulate muscarinic receptors."
+        },
+        {
+          "text": "Dopamine D2 stimulation in hypothalamus",
+          "rationale": "Priapism from trazodone is driven by peripheral alpha-1 blockade impeding venous outflow."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidepressants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538182/",
+          "locator": "Serotonin Modulators",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D291",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "TCA Overdose Emergency Antidote",
+      "stem": "A 25-year-old woman ingests 2 grams of amitriptyline and presents with coma, dry flushed skin, BP 74/42 mmHg, and ECG showing QRS duration of 148 ms and terminal R wave in aVR. What is the immediate first-line antidote?",
+      "options": [
+        {
+          "text": "Intravenous procainamide infusion",
+          "rationale": "Class IA antiarrhythmics worsen sodium channel blockade and QRS widening."
+        },
+        {
+          "text": "Intravenous flumazenil bolus",
+          "rationale": "Flumazenil triggers seizures in TCA overdose."
+        },
+        {
+          "text": "Intravenous sodium bicarbonate bolus",
+          "rationale": "Sodium bicarbonate provides high extracellular Na+ to overcome cardiac fast Na+ channel blockade and alkalinizes plasma to increase TCA protein binding, narrowing QRS."
+        },
+        {
+          "text": "Intravenous physostigmine infusion",
+          "rationale": "Physostigmine is CONTRAINDICATED in TCA overdose because it precipitates asystole and intractable seizures."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Tricyclic Antidepressant Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D292",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Esketamine Rapid Antidepressant Mechanism",
+      "stem": "A patient with severe treatment-resistant depression and acute suicidal ideation receives intranasal esketamine under REMS supervision. Which receptor pathway mediates its rapid 24-hour antidepressant effect?",
+      "options": [
+        {
+          "text": "Direct blockade of voltage-gated Na+ channels",
+          "rationale": "Esketamine acts via glutamatergic NMDA antagonism, not sodium blockade."
+        },
+        {
+          "text": "Irreversible monoamine oxidase-B inhibition",
+          "rationale": "Selegiline selectively inhibits MAO-B."
+        },
+        {
+          "text": "Selective 5-HT1A partial agonism",
+          "rationale": "Buspirone acts via 5-HT1A partial agonism."
+        },
+        {
+          "text": "NMDA glutamate antagonist activating AMPA/mTOR/BDNF",
+          "rationale": "Esketamine (S-enantiomer of ketamine) blocks NMDA receptors on GABA interneurons, triggering a glutamate surge, AMPA activation, BDNF release, and rapid synaptogenesis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidepressants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538182/",
+          "locator": "NMDA Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D293",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Lithium Toxicity Precipitants",
+      "stem": "A 50-year-old woman stabilized on lithium (level 0.9 mEq/L) for bipolar I disorder starts hydrochlorothiazide and ibuprofen, presenting 2 weeks later with coarse tremor, ataxia, dysarthria, and lithium level 2.6 mEq/L. Why did lithium accumulate?",
+      "options": [
+        {
+          "text": "Reduced renal clearance via proximal Na+ reabsorption",
+          "rationale": "Thiazides (and ACEi/NSAIDs/dehydration) lower GFR or induce volume contraction, forcing proximal tubules to reabsorb lithium alongside sodium."
+        },
+        {
+          "text": "Inhibition of hepatic CYP2D6 metabolism",
+          "rationale": "Lithium is a monovalent cation that is NOT metabolized by the liver; it is 100% renally excreted."
+        },
+        {
+          "text": "Displacement from serum albumin binding",
+          "rationale": "Lithium does not bind to plasma proteins."
+        },
+        {
+          "text": "Enhanced gastrointestinal absorption via P-gp",
+          "rationale": "The interaction occurs at the kidney via proximal tubular reabsorption."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Lithium Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D294",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Lithium Teratogenicity and Endocrine Toxicity",
+      "stem": "Which congenital cardiac defect is classically associated with first-trimester maternal lithium exposure, and which two endocrine organs are commonly affected during chronic adult lithium therapy?",
+      "options": [
+        {
+          "text": "Patent ductus arteriosus; adrenal insufficiency",
+          "rationale": "Lithium does not primarily cause PDA or adrenal failure."
+        },
+        {
+          "text": "Ebstein anomaly; hypothyroidism and nephrogenic DI",
+          "rationale": "Lithium causes Ebstein anomaly (apical displacement of tricuspid valve), inhibits thyroid hormone release (goiter/hypothyroidism), and blocks ADH signaling (nephrogenic DI)."
+        },
+        {
+          "text": "Transposition of great arteries; hypoparathyroidism",
+          "rationale": "Lithium actually causes mild hyperparathyroidism and hypercalcemia, not hypoparathyroidism."
+        },
+        {
+          "text": "Tetralogy of Fallot; hyperthyroidism and SIADH",
+          "rationale": "Lithium causes hypothyroidism (not hyperthyroidism) and nephrogenic DI (not SIADH)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Mood Stabilizers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D295",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Carbidopa-Levodopa Combination Rationale",
+      "stem": "Why is levodopa always co-administered with carbidopa in Parkinson disease?",
+      "options": [
+        {
+          "text": "Carbidopa prevents levodopa-induced dyskinesias completely",
+          "rationale": "Carbidopa increases central levodopa delivery and does NOT eliminate central peak-dose dyskinesias or hallucinations."
+        },
+        {
+          "text": "Carbidopa crosses BBB to activate D2 receptors",
+          "rationale": "Carbidopa cannot cross the blood-brain barrier and has no D2 agonist activity."
+        },
+        {
+          "text": "Carbidopa blocks peripheral DDC sparing CNS levodopa",
+          "rationale": "Carbidopa does not cross the BBB; it inhibits peripheral DOPA decarboxylase, raising CNS levodopa availability while reducing peripheral dopamine-induced nausea and arrhythmias."
+        },
+        {
+          "text": "Carbidopa inhibits central MAO-B enzyme",
+          "rationale": "Selegiline and rasagiline inhibit central MAO-B."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Antiparkinsonian Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D296",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Vitamin B6 Interaction with Plain Levodopa",
+      "stem": "Why does high-dose pyridoxine (vitamin B6) abolish the antiparkinsonian effect of plain levodopa, whereas it has NO such effect when carbidopa-levodopa is used?",
+      "options": [
+        {
+          "text": "Pyridoxine chelates levodopa in the stomach",
+          "rationale": "The interaction is enzymatic activation of peripheral DOPA decarboxylase, not gastric chelation."
+        },
+        {
+          "text": "Pyridoxine blocks striatal dopamine D2 receptors",
+          "rationale": "Vitamin B6 has no dopamine receptor blocking activity."
+        },
+        {
+          "text": "Pyridoxine induces hepatic CYP3A4 clearance",
+          "rationale": "Levodopa is metabolized by DDC and COMT, not CYP3A4."
+        },
+        {
+          "text": "Pyridoxine is a cofactor for peripheral DOPA decarboxylase",
+          "rationale": "Vitamin B6 accelerates peripheral conversion of levodopa to dopamine (which cannot cross the BBB); carbidopa blocks peripheral DDC and neutralizes this interaction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Levodopa Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D297",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Pramipexole Impulse Control Adverse Effect",
+      "stem": "A 62-year-old man with early Parkinson disease started on pramipexole develops compulsive gambling, hypersexuality, and sudden sleep attacks. How is pramipexole classified?",
+      "options": [
+        {
+          "text": "Non-ergot dopamine D2/D3 receptor agonist",
+          "rationale": "Pramipexole and ropinirole are non-ergot D2/D3 agonists preferred over ergots (bromocriptine/cabergoline, which cause fibrotic valvulopathy), but carry high risk of impulse control disorders."
+        },
+        {
+          "text": "Irreversible monoamine oxidase-B inhibitor",
+          "rationale": "Rasagiline and selegiline inhibit MAO-B."
+        },
+        {
+          "text": "Central antimuscarinic M1 receptor blocker",
+          "rationale": "Trihexyphenidyl and benztropine block central M1 receptors for tremor."
+        },
+        {
+          "text": "Selective catechol-O-methyltransferase inhibitor",
+          "rationale": "Entacapone and opicapone inhibit COMT."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Dopamine Agonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D298",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Entacapone vs Tolcapone Safety",
+      "stem": "A Parkinson patient experiencing end-of-dose 'wearing-off' on carbidopa-levodopa starts entacapone. Why is entacapone preferred over tolcapone despite tolcapone having central COMT inhibition?",
+      "options": [
+        {
+          "text": "Entacapone acts independently without levodopa",
+          "rationale": "COMT inhibitors have zero antiparkinsonian efficacy unless co-administered with levodopa."
+        },
+        {
+          "text": "Tolcapone carries fatal fulminant hepatotoxicity risk",
+          "rationale": "Tolcapone requires frequent liver monitoring due to fatal acute liver failure, whereas entacapone acts peripherally without hepatotoxicity (though it turns urine orange-brown)."
+        },
+        {
+          "text": "Entacapone completely cures Parkinson disease",
+          "rationale": "Entacapone only extends levodopa's 'on' time by blocking peripheral COMT."
+        },
+        {
+          "text": "Tolcapone causes severe cardiac valve fibrosis",
+          "rationale": "Cardiac valve fibrosis is caused by ergot dopamine agonists (pergolide, cabergoline)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "COMT Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D299",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Amantadine Dual Use in Parkinson Disease",
+      "stem": "A patient with advanced Parkinson disease develops severe levodopa-induced peak-dose choreiform dyskinesias. Adding amantadine reduces dyskinesias without worsening parkinsonism. What mechanism explains this?",
+      "options": [
+        {
+          "text": "Selective inhibition of peripheral DOPA decarboxylase",
+          "rationale": "Carbidopa inhibits peripheral DDC."
+        },
+        {
+          "text": "Direct irreversible blockade of striatal D2 receptors",
+          "rationale": "D2 blockade would severely worsen parkinsonism."
+        },
+        {
+          "text": "Selective activation of cortical GABA-B receptors",
+          "rationale": "Baclofen activates spinal GABA-B receptors for spasticity."
+        },
+        {
+          "text": "NMDA glutamate receptor antagonism in striatum",
+          "rationale": "Amantadine enhances dopamine release and blocks striatal NMDA receptors (reducing dyskinesias); classic side effects include livedo reticularis and ankle edema."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Amantadine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D300",
+      "unitId": "W5D-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Alzheimer Disease Donepezil and Memantine",
+      "stem": "A 76-year-old woman with moderate-to-severe Alzheimer disease on donepezil has memantine added to her regimen. What are the distinct molecular mechanisms of donepezil and memantine?",
+      "options": [
+        {
+          "text": "Donepezil clears amyloid plaques; memantine inhibits BACE1",
+          "rationale": "Lecanemab and donanemab are anti-amyloid-beta monoclonal antibodies."
+        },
+        {
+          "text": "Donepezil inhibits AChE; memantine blocks NMDA excitotoxicity",
+          "rationale": "Donepezil (and rivastigmine/galantamine) boosts cortical acetylcholine via AChE inhibition, while memantine is an uncompetitive NMDA antagonist reducing glutamate-mediated calcium excitotoxicity."
+        },
+        {
+          "text": "Donepezil stimulates D2; memantine inhibits MAO-B",
+          "rationale": "Neither acts primarily on dopaminergic Parkinson pathways."
+        },
+        {
+          "text": "Donepezil blocks M1; memantine activates NMDA",
+          "rationale": "Blocking M1 worsens dementia, and activating NMDA worsens excitotoxicity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538163/",
+          "locator": "Alzheimer Disease Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

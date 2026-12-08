@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pathology-part05",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5C201",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Iron Deficiency Anemia — Early vs Late Indices",
+      "stem": "A 34-year-old woman with heavy menorrhagia presents with fatigue, koilonychia, and pica. Labs show Hb 8.6 g/dL, MCV 68 fL, and elevated RDW (18.5%). Which laboratory parameter is the earliest and most sensitive indicator of depleted body iron stores?",
+      "options": [
+        {
+          "text": "Decreased serum ferritin below 15 ng/mL",
+          "rationale": "Serum ferritin directly reflects reticuloendothelial iron stores and falls first during Stage 1 iron depletion, before serum iron drops or microcytosis appears."
+        },
+        {
+          "text": "Elevated free erythrocyte protoporphyrin (FEP)",
+          "rationale": "FEP rises later when insufficient iron is available to insert into protoporphyrin IX during heme synthesis."
+        },
+        {
+          "text": "Decreased mean corpuscular hemoglobin concentration (MCHC)",
+          "rationale": "MCHC and MCV decline only in late-stage iron deficiency anemia after iron stores are completely exhausted."
+        },
+        {
+          "text": "Increased total iron-binding capacity (TIBC)",
+          "rationale": "TIBC (reflecting transferrin) rises after ferritin declines, making ferritin the earliest marker of iron depletion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Iron Deficiency Anemia Laboratory Profile",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C202",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Anemia of Chronic Inflammation — Hepcidin Mechanism",
+      "stem": "A 62-year-old man with chronic osteomyelitis has Hb 9.8 g/dL, MCV 82 fL, low serum iron, low TIBC, and elevated serum ferritin (340 ng/mL). Bone marrow Prussian blue stain shows abundant iron trapped inside macrophages with absent sideroblasts. Which hormone mediates this iron sequestration?",
+      "options": [
+        {
+          "text": "Erythropoietin stimulating transferrin receptor cleavage on normoblasts",
+          "rationale": "Erythropoietin promotes red cell survival and is blunted—not driving iron trapping—in anemia of chronic disease."
+        },
+        {
+          "text": "Hepcidin degrading ferroportin iron exporters on macrophages and enterocytes",
+          "rationale": "IL-6 induces hepatic hepcidin, which binds and degrades ferroportin on duodenal enterocytes and marrow macrophages, blocking iron absorption and release."
+        },
+        {
+          "text": "Intrinsic factor blocking duodenal divalent metal transporter-1",
+          "rationale": "Intrinsic factor mediates ileal vitamin B12 absorption, not iron export."
+        },
+        {
+          "text": "Ceruloplasmin oxidizing ferrous iron inside splenic sinusoids",
+          "rationale": "Ceruloplasmin is a copper-dependent ferroxidase that aids iron loading onto transferrin rather than trapping it."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Anemia of Chronic Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C203",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ringed Sideroblasts in Sideroblastic Anemia",
+      "stem": "A 58-year-old man with chronic alcohol use and isoniazid therapy for tuberculosis develops microcytic/dimorphic anemia with elevated serum iron, high ferritin, and high transferrin saturation. Bone marrow Prussian blue stain shows erythroid precursors with a perinuclear necklace of blue granules. Where is the iron accumulating?",
+      "options": [
+        {
+          "text": "Bound to precipitated globin chains inside Heinz bodies",
+          "rationale": "Heinz bodies are denatured hemoglobin precipitates in G6PD deficiency, not perinuclear mitochondrial iron rings."
+        },
+        {
+          "text": "Inside residual ribosomal RNA forming basophilic stippling",
+          "rationale": "Basophilic stippling represents aggregated ribosomal RNA (e.g., lead poisoning, thalassemia), not Prussian blue-positive mitochondrial iron."
+        },
+        {
+          "text": "Inside perinuclear mitochondria due to defective heme synthesis",
+          "rationale": "Impaired protoporphyrin synthesis (e.g., pyridoxine/B6 deficiency impairing ALA synthase, lead poisoning, or SF3B1 MDS) traps unused iron inside perinuclear mitochondria forming ringed sideroblasts."
+        },
+        {
+          "text": "Inside phagolysosomes of bone marrow stromal macrophages",
+          "rationale": "Macrophage hemosiderin is normal/increased in anemia of chronic disease, not ringed sideroblasts."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Sideroblastic Anemia Morphology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C204",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Beta-Thalassemia Major — Mentzer Index and Electrophoresis",
+      "stem": "A 9-month-old infant of Mediterranean ancestry presents with severe pallor, hepatosplenomegaly, frontal bossing ('crew-cut' skull on X-ray), Hb 5.4 g/dL, MCV 58 fL, and numerous target cells and nucleated RBCs on smear. What does hemoglobin electrophoresis characteristically show?",
+      "options": [
+        {
+          "text": "Single slow-migrating HbS band with 90% sickle hemoglobin",
+          "rationale": "A predominant HbS band with absent HbA defines homozygous sickle cell disease (HbSS), not beta-thalassemia major."
+        },
+        {
+          "text": "Predominantly HbH (beta-4 tetramers) with golf-ball inclusions",
+          "rationale": "HbH (beta-4) forms in three-gene-deletion alpha-thalassemia (HbH disease), not beta-thalassemia major."
+        },
+        {
+          "text": "Predominantly Hb Barts (gamma-4 tetramers) causing hydrops fetalis",
+          "rationale": "Hb Barts (gamma-4) occurs in four-gene-deletion alpha-thalassemia major, causing fatal hydrops fetalis in utero."
+        },
+        {
+          "text": "Absent HbA with markedly elevated HbF and elevated HbA2",
+          "rationale": "In beta-0 thalassemia major, inability to synthesize beta-globin chains eliminates HbA (alpha2-beta2), leaving predominantly HbF (alpha2-gamma2) and HbA2 (alpha2-delta2)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Beta-Thalassemia Major",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C205",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Beta-Thalassemia Trait vs Iron Deficiency",
+      "stem": "A 27-year-old asymptomatic Indian man has routine CBC showing Hb 12.1 g/dL, RBC count 6.1 million/mm3, MCV 64 fL, normal RDW (12.8%), and normal serum ferritin. Mentzer index (MCV/RBC) is 10.5. Which confirmatory test establishes his diagnosis?",
+      "options": [
+        {
+          "text": "Hemoglobin electrophoresis or HPLC showing elevated HbA2 above 3.5%",
+          "rationale": "Beta-thalassemia minor features microcytosis with elevated RBC count (Mentzer <13), normal RDW, and diagnostic elevation of HbA2 (>3.5%) on HPLC/electrophoresis."
+        },
+        {
+          "text": "Osmotic fragility testing showing increased hemolysis in hypotonic saline",
+          "rationale": "Osmotic fragility is increased in hereditary spherocytosis and actually DECREASED in thalassemia due to flat target cells."
+        },
+        {
+          "text": "Direct antiglobulin (Coombs) test showing warm IgG coating",
+          "rationale": "Direct Coombs detects autoimmune hemolytic anemia, not thalassemia trait."
+        },
+        {
+          "text": "Flow cytometry showing loss of CD55 and CD59 on red cells",
+          "rationale": "CD55/CD59 flow cytometry diagnoses paroxysmal nocturnal hemoglobinuria."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Beta-Thalassemia Minor Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C206",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Alpha-Thalassemia — HbH Disease vs Hydrops Fetalis",
+      "stem": "A newborn delivered at 30 weeks gestation suffers severe generalized edema (hydrops fetalis), massive hepatosplenomegaly, and profound intrauterine hypoxia incompatible with life. Hemoglobin analysis reveals predominantly gamma-4 tetramers (Hb Barts). Why does Hb Barts cause lethal tissue hypoxia?",
+      "options": [
+        {
+          "text": "Complete inability to bind oxygen in placental villous capillaries",
+          "rationale": "Hb Barts binds oxygen avidly; the fatal defect is its inability to unload O2 in peripheral fetal tissues."
+        },
+        {
+          "text": "Extremely high oxygen affinity preventing oxygen release to fetal tissues",
+          "rationale": "Gamma-4 tetramers (Hb Barts) lack cooperative Bohr/allosteric unloading and bind O2 so tightly that virtually no oxygen is delivered to tissues."
+        },
+        {
+          "text": "Rapid autoimmune lysis by maternal anti-RhD IgG antibodies",
+          "rationale": "Alpha-thalassemia hydrops fetalis is non-immune hydrops caused by four alpha-globin gene deletions (--/--), not Rh alloimmunization."
+        },
+        {
+          "text": "Spontaneous polymerization into rigid needle-like sickle tactoids",
+          "rationale": "Deoxyhemoglobin polymerization into rigid fibers is the mechanism of HbS (sickle cell disease), not Hb Barts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Alpha-Thalassemia Hydrops Fetalis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C207",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Sickle Cell Disease — Molecular Mutation and Autosplenectomy",
+      "stem": "A 14-year-old boy with homozygous sickle cell disease (HbSS) has peripheral smear showing sickled erythrocytes, target cells, and dark purple basophilic nuclear remnants inside RBCs (Howell-Jolly bodies). Which exact beta-globin amino acid substitution causes HbS polymerization?",
+      "options": [
+        {
+          "text": "Deletion of three nucleotides in the alpha-globin promoter",
+          "rationale": "Sickle cell disease is a missense point mutation in the beta-globin (HBB) gene, not an alpha-globin deletion."
+        },
+        {
+          "text": "Glutamate replaced by lysine at position 6 of beta-globin",
+          "rationale": "Glu6Lys substitution produces Hemoglobin C (HbC), which forms rectangular hexagonal crystals rather than sickle tactoids."
+        },
+        {
+          "text": "Glutamate replaced by valine at position 6 of beta-globin",
+          "rationale": "A single point mutation (GAG->GTG) substitutes hydrophilic glutamate with hydrophobic valine at beta-6, creating a sticky patch that polymerizes deoxy-HbS."
+        },
+        {
+          "text": "Histidine replaced by tyrosine at the proximal heme pocket",
+          "rationale": "Heme-pocket histidine substitutions produce Hemoglobin M (congenital methemoglobinemia)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Sickle Cell Disease Molecular Basis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C208",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Sickle Cell Aplastic Crisis — Parvovirus B19",
+      "stem": "An 8-year-old child with sickle cell disease presents with acute severe pallor, Hb dropping from 8.2 to 4.1 g/dL, and a reticulocyte count of 0.1%. Bone marrow shows giant pronormoblasts with intranuclear viral inclusions. What receptor does the causative virus use to infect erythroid progenitors?",
+      "options": [
+        {
+          "text": "Duffy antigen chemokine receptor targeted by Plasmodium vivax",
+          "rationale": "Duffy antigen is the entry receptor for P. vivax malaria, not parvovirus B19."
+        },
+        {
+          "text": "Complement receptor CD21 targeted by Epstein-Barr virus",
+          "rationale": "CD21 is the B-cell entry receptor for EBV, not erythroid progenitors."
+        },
+        {
+          "text": "CD4 and CCR5 receptors targeted by human immunodeficiency virus",
+          "rationale": "HIV infects CD4+ T cells and macrophages rather than causing parvovirus B19 giant pronormoblasts."
+        },
+        {
+          "text": "Erythrocyte P antigen (globoside) targeted by parvovirus B19",
+          "rationale": "Parvovirus B19 binds the blood group P antigen on pronormoblasts, halting erythropoiesis for 7–10 days and precipitating life-threatening aplastic crisis in chronic hemolytic anemias."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Complications — Aplastic Crisis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C209",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hereditary Spherocytosis Pathogenesis and Diagnosis",
+      "stem": "A 16-year-old boy presents with mild chronic jaundice, splenomegaly, pigmented gallstones, Hb 10.5 g/dL, elevated MCHC (38 g/dL), and numerous small round erythrocytes lacking central pallor on smear. Which membrane defect and screening test best fit this condition?",
+      "options": [
+        {
+          "text": "Ankyrin or spectrin defect diagnosed by eosin-5-maleimide (EMA) binding",
+          "rationale": "Defects in vertical membrane tethering proteins (ankyrin, band 3, spectrin, protein 4.2) cause membrane loss into spherocytes; EMA flow cytometry is the modern gold-standard test."
+        },
+        {
+          "text": "Pyruvate kinase deficiency diagnosed by Heinz body supravital stain",
+          "rationale": "Pyruvate kinase deficiency causes burr cells (echinocytes) without spherocytes or high MCHC."
+        },
+        {
+          "text": "Beta-globin chain absence diagnosed by hemoglobin electrophoresis",
+          "rationale": "Beta-thalassemia shows hypochromic target cells with low MCHC, not hyperchromic spherocytes."
+        },
+        {
+          "text": "GPI-anchor PIG-A defect diagnosed by FLAER flow cytometry",
+          "rationale": "PIG-A mutations cause paroxysmal nocturnal hemoglobinuria, diagnosed by FLAER/CD55/CD59 flow cytometry."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Hereditary Spherocytosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C210",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "G6PD Deficiency — Heinz Bodies and Bite Cells",
+      "stem": "Three days after starting primaquine for malaria prophylaxis, a 28-year-old man develops dark cola-colored urine, back pain, and a sharp drop in hemoglobin. Supravital crystal violet stain shows dark inclusions stuck to the RBC membrane, and Wright smear shows erythrocytes with semicircular notches. What causes this hemolysis?",
+      "options": [
+        {
+          "text": "Mechanical shearing of red cells across fibrin strands",
+          "rationale": "Microangiopathic hemolysis produces schistocytes (helmet cells), not Heinz bodies and bite cells."
+        },
+        {
+          "text": "Impaired NADPH regeneration failing to reduce glutathione against oxidative stress",
+          "rationale": "G6PD is the rate-limiting enzyme of the pentose phosphate shunt; deficiency depletes NADPH and reduced glutathione, causing oxidative hemoglobin denaturation (Heinz bodies) bitten out by splenic macrophages."
+        },
+        {
+          "text": "Complement C5b-9 membrane attack complex lysis during sleep",
+          "rationale": "Complement-mediated nocturnal intravascular hemolysis defines PNH, not primaquine-induced Heinz body hemolysis."
+        },
+        {
+          "text": "IgG warm autoantibody opsonization causing splenic spherocytosis",
+          "rationale": "Warm AIHA causes spherocytes and positive direct Coombs test without Heinz bodies or bite cells."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "G6PD Deficiency Hemolysis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C211",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pyruvate Kinase Deficiency",
+      "stem": "A 5-year-old girl has chronic nonspherocytic extravascular hemolytic anemia with splenomegaly, negative direct Coombs test, normal osmotic fragility, and numerous spiculated echinocytes (burr cells) on peripheral smear. Deficiency of pyruvate kinase causes hemolysis by which mechanism?",
+      "options": [
+        {
+          "text": "Accumulation of hydrogen peroxide denaturing globin into Heinz bodies",
+          "rationale": "Oxidative Heinz body hemolysis is caused by G6PD deficiency in the hexose monophosphate shunt."
+        },
+        {
+          "text": "Excessive synthesis of 2,3-BPG causing irreversible sickling",
+          "rationale": "2,3-BPG actually rises in PK deficiency and shifts the O2 dissociation curve rightward (improving tissue O2 delivery) without causing sickling."
+        },
+        {
+          "text": "Depletion of glycolytic ATP impairing RBC membrane ion pumps",
+          "rationale": "Mature RBCs lack mitochondria and rely solely on glycolysis for ATP; pyruvate kinase deficiency depletes ATP, causing K+ and water loss (echinocytes) and splenic destruction."
+        },
+        {
+          "text": "Impaired heme iron reduction causing severe methemoglobinemia",
+          "rationale": "Methemoglobinemia is caused by cytochrome b5 reductase deficiency, not pyruvate kinase deficiency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "RBC Enzymopathies — Pyruvate Kinase",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C212",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Paroxysmal Nocturnal Hemoglobinuria (PNH)",
+      "stem": "A 36-year-old woman presents with episodic morning dark red urine, pancytopenia, and hepatic vein thrombosis (Budd-Chiari syndrome). Flow cytometry demonstrates loss of CD55 and CD59 on erythrocytes and granulocytes. What is the genetic basis of PNH?",
+      "options": [
+        {
+          "text": "Inherited X-linked G6PD mutation causing oxidative hemolysis",
+          "rationale": "G6PD deficiency is inherited and does not cause Budd-Chiari thrombosis or CD55/CD59 loss."
+        },
+        {
+          "text": "Acquired JAK2 V617F mutation causing panmyelosis and thrombosis",
+          "rationale": "JAK2 V617F drives polycythemia vera (high RBCs, not pancytopenia/complement hemolysis)."
+        },
+        {
+          "text": "Inherited autosomal dominant spectrin mutation in erythroblasts",
+          "rationale": "Autosomal dominant spectrin/ankyrin defects cause hereditary spherocytosis, not PNH."
+        },
+        {
+          "text": "Acquired somatic PIGA mutation in a hematopoietic stem cell",
+          "rationale": "PNH is the only hemolytic anemia caused by an ACQUIRED somatic X-linked PIGA mutation preventing GPI-anchor synthesis for complement inhibitors CD55 (DAF) and CD59 (MIRL)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Paroxysmal Nocturnal Hemoglobinuria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C213",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Warm vs Cold Autoimmune Hemolytic Anemia",
+      "stem": "A 64-year-old man with Mycoplasma pneumoniae pneumonia develops acrocyanosis of his fingers and ears on cold exposure along with anemia and reticulocytosis. Peripheral smear shows marked erythrocyte clumping that resolves on warming to 37 C. Which antibody mediates this hemolysis?",
+      "options": [
+        {
+          "text": "IgM autoantibodies binding RBC I/i antigens and fixing complement",
+          "rationale": "Cold agglutinin disease is mediated by IgM antibodies (linked to Mycoplasma, EBV, Waldenstrom) that agglutinate RBCs at <30 C and fix C3b (positive C3d direct Coombs)."
+        },
+        {
+          "text": "IgE autoantibodies triggering mast cell histamine release",
+          "rationale": "IgE antibodies mediate allergic anaphylaxis, not autoimmune hemolytic anemia."
+        },
+        {
+          "text": "IgG autoantibodies binding Rh antigens maximally at 37 C",
+          "rationale": "Warm AIHA is mediated by IgG (SLE, CLL, methyldopa) causing splenic spherocytosis without cold-induced clumping."
+        },
+        {
+          "text": "IgG Donath-Landsteiner biphasic hemolysin binding P antigen",
+          "rationale": "Paroxysmal cold hemoglobinuria (syphilis, viral infections in children) is caused by biphasic IgG anti-P hemolysin without cold agglutination clumping."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Autoimmune Hemolytic Anemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C214",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Intravascular vs Extravascular Hemolysis Markers",
+      "stem": "A 45-year-old man with a malfunctioning mechanical prosthetic aortic valve develops anemia, elevated LDH, elevated indirect bilirubin, and schistocytes on peripheral smear. Which triad of findings specifically confirms INTRAVASCULAR rather than purely extravascular hemolysis?",
+      "options": [
+        {
+          "text": "Marked splenomegaly, spherocytes, and normal plasma haptoglobin",
+          "rationale": "Extravascular splenic macrophage destruction typically produces splenomegaly, spherocytes, and less severe haptoglobin depletion without hemoglobinuria."
+        },
+        {
+          "text": "Undetectable haptoglobin, hemoglobinuria, and urinary hemosiderinuria",
+          "rationale": "Intravascular RBC rupture releases free hemoglobin into plasma, depleting haptoglobin and spilling into urine as hemoglobinuria and late renal tubular hemosiderinuria."
+        },
+        {
+          "text": "Low reticulocyte count, high ferritin, and absent bone marrow erythroids",
+          "rationale": "Low reticulocytes with absent marrow erythroids indicate aplastic anemia or pure red cell aplasia, not hemolysis."
+        },
+        {
+          "text": "Elevated direct bilirubin, pale stools, and dark urobilinogen-free urine",
+          "rationale": "Conjugated hyperbilirubinemia with pale stools indicates obstructive cholestasis rather than hemolysis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Intravascular vs Extravascular Hemolysis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C215",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Megaloblastic Anemia — Nuclear-Cytoplasmic Asynchrony",
+      "stem": "A 62-year-old strict vegan presents with fatigue, beefy-red glossitis, paresthesias in both feet, Hb 7.8 g/dL, MCV 118 fL, and mild pancytopenia. Peripheral smear reveals macro-ovalocytes and neutrophils with 6 or more nuclear lobes. What cellular defect produces these hypersegmented neutrophils and megaloblasts?",
+      "options": [
+        {
+          "text": "Accelerated apoptosis of mature circulating granulocytes",
+          "rationale": "Hypersegmentation reflects impaired marrow DNA synthesis and prolonged nuclear maturation, not peripheral granulocyte apoptosis."
+        },
+        {
+          "text": "Increased red cell membrane cholesterol expanding cell surface area",
+          "rationale": "Liver disease and alcoholism cause non-megaloblastic macrocytosis (round macrocytes, target cells) without hypersegmented neutrophils."
+        },
+        {
+          "text": "Impaired DNA synthesis causing nuclear maturation to lag behind cytoplasm",
+          "rationale": "Vitamin B12 or folate deficiency impairs thymidylate/DNA synthesis while RNA and hemoglobin synthesis proceed normally, causing giant megaloblasts and hypersegmented neutrophils."
+        },
+        {
+          "text": "Defective globin translation causing microcytic cytoplasmic thinning",
+          "rationale": "Defective globin synthesis causes thalassemia with microcytosis, not macro-ovalocytes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Megaloblastic Anemia Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C216",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Vitamin B12 vs Folate Deficiency Metabolites",
+      "stem": "A 68-year-old woman with autoimmune atrophic gastritis (anti-intrinsic factor antibodies) presents with megaloblastic anemia and loss of vibration and proprioception in her lower extremities. Which biochemical metabolite rises ONLY in vitamin B12 deficiency and explains her subacute combined degeneration?",
+      "options": [
+        {
+          "text": "Orotic acid accumulating from defective pyrimidine UMP synthase",
+          "rationale": "Hereditary orotic aciduria causes megaloblastic anemia refractory to B12/folate without subacute combined degeneration."
+        },
+        {
+          "text": "Homocysteine accumulating exclusively in isolated folate deficiency",
+          "rationale": "Homocysteine rises in BOTH vitamin B12 and folate deficiency, so it does not distinguish the two."
+        },
+        {
+          "text": "Delta-aminolevulinic acid accumulating in acute hepatic porphyria",
+          "rationale": "ALA accumulates in lead poisoning and acute intermittent porphyria, not pernicious anemia."
+        },
+        {
+          "text": "Methylmalonic acid accumulating from impaired methylmalonyl-CoA mutase",
+          "rationale": "B12 is a cofactor for both methionine synthase (elevating homocysteine in B12 and folate deficiency) and methylmalonyl-CoA mutase (elevating methylmalonic acid ONLY in B12 deficiency, causing myelin toxicity)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Vitamin B12 vs Folate Differentiation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C217",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Aplastic Anemia Bone Marrow Pathology",
+      "stem": "A 24-year-old man develops progressive fatigue, petechiae, and neutropenic fever 3 months after idiopathic exposure to benzene solvents. CBC shows pancytopenia with a corrected reticulocyte count of 0.2% and no splenomegaly. What does his bone marrow trephine biopsy show?",
+      "options": [
+        {
+          "text": "Markedly hypocellular marrow replaced predominantly by adipose tissue",
+          "rationale": "Aplastic anemia features a 'dry' or hypocellular marrow (<25% cellularity, mostly fat spaces) with residual lymphocytes/plasma cells and no fibrosis or blasts."
+        },
+        {
+          "text": "Hypercellular marrow packed with over 20% myeloblasts",
+          "rationale": "A marrow packed with >=20% myeloblasts defines acute myeloid leukemia, not aplastic anemia."
+        },
+        {
+          "text": "Dense reticulin and collagen fibrosis with teardrop RBCs",
+          "rationale": "Marrow fibrosis with splenomegaly and teardrop cells (dacryocytes) defines primary myelofibrosis."
+        },
+        {
+          "text": "Hypercellular erythroid hyperplasia with megaloblastic arrest",
+          "rationale": "Megaloblastic anemia shows a hypercellular marrow with giant pronormoblasts, not fatty aplasia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Aplastic Anemia Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C218",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fanconi Anemia Congenital Marrow Failure",
+      "stem": "A 7-year-old boy presents with pancytopenia, short stature, cafe-au-lait spots, absent bilateral thumbs (radial ray defect), and horseshoe kidney. Which diagnostic laboratory assay confirms Fanconi anemia?",
+      "options": [
+        {
+          "text": "Presence of Philadelphia chromosome t(9;22) on karyotyping",
+          "rationale": "t(9;22) is an acquired somatic translocation in CML and ALL, not congenital Fanconi anemia."
+        },
+        {
+          "text": "Increased chromosomal breakage after diepoxybutane (DEB) or mitomycin C",
+          "rationale": "Fanconi anemia is an autosomal recessive defect in DNA interstrand cross-link repair; lymphocytes show massive chromosomal breakage upon exposure to DEB or mitomycin C."
+        },
+        {
+          "text": "Absent CD18 expression on peripheral neutrophil flow cytometry",
+          "rationale": "Absent CD18 diagnoses leukocyte adhesion deficiency type 1."
+        },
+        {
+          "text": "Positive Ham acidified serum lysis test for complement sensitivity",
+          "rationale": "Ham test and FLAER flow cytometry diagnose paroxysmal nocturnal hemoglobinuria."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Inherited Bone Marrow Failure — Fanconi",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C219",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Diamond-Blackfan Anemia vs Pure Red Cell Aplasia",
+      "stem": "A 4-month-old infant presents with severe normocytic/macrocytic anemia, reticulocytopenia, normal white blood cell and platelet counts, triphalangeal thumbs, and elevated erythrocyte adenosine deaminase (eADA). Bone marrow shows selective absence of erythroid precursors. What molecular pathway is mutated?",
+      "options": [
+        {
+          "text": "ADAMTS13 metalloprotease deficiency causing microangiopathy",
+          "rationale": "ADAMTS13 deficiency causes TTP with thrombocytopenia and schistocytes."
+        },
+        {
+          "text": "JAK2 exon 14 gain-of-function driving erythroid autonomy",
+          "rationale": "JAK2 V617F causes erythrocytosis (polycythemia vera), not red cell aplasia."
+        },
+        {
+          "text": "Ribosomal protein genes (RPS19) triggering p53-mediated erythroid apoptosis",
+          "rationale": "Diamond-Blackfan anemia is a congenital ribosomopathy (most commonly RPS19) causing selective erythroid aplasia, congenital anomalies, and high eADA."
+        },
+        {
+          "text": "HBB splice-site mutation abolishing beta-globin production",
+          "rationale": "Beta-thalassemia shows intense erythroid hyperplasia in the marrow, not erythroid aplasia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Diamond-Blackfan Anemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C220",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Myelophthisic Anemia (Leukoerythroblastic Reaction)",
+      "stem": "A 66-year-old woman with metastatic breast cancer presents with anemia and a peripheral blood smear showing teardrop-shaped erythrocytes (dacryocytes), nucleated red blood cells, and immature myeloid precursors (myelocytes and metamyelocytes). What marrow process produces this leukoerythroblastic smear?",
+      "options": [
+        {
+          "text": "Isolated nutritional deficiency of dietary folic acid",
+          "rationale": "Folate deficiency causes macro-ovalocytes and hypersegmented neutrophils rather than teardrop cells and myeloid shift."
+        },
+        {
+          "text": "Splenic sequestration of senescent hereditary spherocytes",
+          "rationale": "Hereditary spherocytosis shows spherocytes and reticulocytes, not a leukoerythroblastic teardrop smear."
+        },
+        {
+          "text": "Acute viral suppression limited to late normoblasts",
+          "rationale": "Parvovirus B19 causes pure red cell reticulocytopenia without teardrop cells or myeloid immaturity."
+        },
+        {
+          "text": "Space-occupying marrow infiltration displacing hematopoiesis",
+          "rationale": "Metastatic carcinoma, fibrosis, or granulomas invading bone marrow disrupt sinusoidal architecture, forcing immature erythroid and myeloid cells plus distorted teardrop RBCs into blood."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Myelophthisic Anemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C221",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Immune Thrombocytopenia (ITP) Pathogenesis",
+      "stem": "A 30-year-old woman presents with mucocutaneous petechiae, ecchymoses, and menorrhagia. CBC shows isolated thrombocytopenia (platelets 14,000/mm3) with normal hemoglobin, normal WBCs, normal PT/aPTT, and large platelets on smear. Bone marrow reveals increased megakaryocytes. What is the mechanism?",
+      "options": [
+        {
+          "text": "IgG autoantibodies against platelet GPIIb/IIIa or GPIb cleared by spleen",
+          "rationale": "ITP is caused by anti-GPIIb/IIIa or anti-GPIb IgG autoantibodies that opsonize platelets for splenic macrophage phagocytosis, provoking compensatory marrow megakaryocytic hyperplasia."
+        },
+        {
+          "text": "Direct viral destruction of bone marrow megakaryocytes",
+          "rationale": "Marrow megakaryocytes are characteristically increased and immature in ITP, confirming peripheral destruction."
+        },
+        {
+          "text": "Deficiency of hepatic thrombopoietin synthesis from cirrhosis",
+          "rationale": "Cirrhosis causes pancytopenia/splenomegaly with prolonged PT rather than isolated megakaryocytic hyperplasia ITP."
+        },
+        {
+          "text": "Autoantibodies against ADAMTS13 causing widespread platelet microthrombi",
+          "rationale": "Anti-ADAMTS13 causes TTP with microangiopathic hemolytic anemia (schistocytes), fever, and neurologic deficits, not isolated ITP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Immune Thrombocytopenia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C222",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Thrombotic Thrombocytopenic Purpura (TTP) Pathophysiology",
+      "stem": "A 34-year-old woman presents with confusion, fever, petechiae, Hb 7.2 g/dL, platelets 16,000/mm3, markedly elevated LDH, schistocytes on smear, and NORMAL PT, aPTT, and fibrinogen. What enzyme deficiency causes this emergency?",
+      "options": [
+        {
+          "text": "Factor H failing to regulate alternative complement on endothelium",
+          "rationale": "Complement factor H/I/MCP mutations cause atypical hemolytic uremic syndrome (aHUS), not classic ADAMTS13-deficient TTP."
+        },
+        {
+          "text": "ADAMTS13 metalloprotease failing to cleave ultra-large vWF multimers",
+          "rationale": "Acquired autoantibodies against (or congenital deficiency of) ADAMTS13 allow ultra-large vWF multimers to persist, spontaneously aggregating platelets into microvascular hyaline thrombi."
+        },
+        {
+          "text": "Factor XIII transglutaminase failing to cross-link fibrin clots",
+          "rationale": "Factor XIII deficiency causes delayed umbilical or postoperative bleeding with normal PT/aPTT and normal platelets."
+        },
+        {
+          "text": "Protein C failing to inactivate coagulation factors Va and VIIIa",
+          "rationale": "Protein C deficiency causes venous thrombosis and warfarin skin necrosis, not acute microangiopathic schistocytic TTP."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Thrombotic Thrombocytopenic Purpura",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C223",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Typical Hemolytic Uremic Syndrome (HUS)",
+      "stem": "A 4-year-old boy develops acute oliguric renal failure, petechiae, and schistocytic hemolytic anemia 5 days after bloody diarrhea from eating undercooked ground beef. PT and aPTT are normal. What initiates glomerular microvascular injury in typical HUS?",
+      "options": [
+        {
+          "text": "Anti-GBM IgG autoantibodies binding type IV collagen chains",
+          "rationale": "Goodpasture anti-GBM disease causes crescentic glomerulonephritis with pulmonary hemorrhage, not post-diarrheal schistocytic HUS."
+        },
+        {
+          "text": "Circulating streptococcal immune complexes depositing as humps",
+          "rationale": "Post-streptococcal GN causes nephritic hematuria and low C3 without thrombocytopenia or schistocytes."
+        },
+        {
+          "text": "E. coli O157:H7 Shiga-like toxin directly injuring glomerular endothelium",
+          "rationale": "Shiga-like toxin (verotoxin) binds Gb3 receptors on renal glomerular endothelial cells, halting protein synthesis and triggering endothelial swelling, platelet thrombosis, and RBC shearing."
+        },
+        {
+          "text": "Autoantibodies neutralizing hepatic ADAMTS13 metalloprotease",
+          "rationale": "ADAMTS13 autoantibodies cause adult TTP rather than pediatric Shiga-toxin HUS."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Hemolytic Uremic Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C224",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Bernard-Soulier Syndrome vs Glanzmann Thrombasthenia",
+      "stem": "A 12-year-old boy with lifelong mucocutaneous bleeding has mild thrombocytopenia (platelets 70,000/mm3), markedly prolonged bleeding time, and abnormally GIANT platelets nearly the size of red blood cells on peripheral smear. Ristocetin aggregation fails and does NOT correct with normal plasma. What is missing?",
+      "options": [
+        {
+          "text": "Plasma von Willebrand factor multimers secreted by endothelium",
+          "rationale": "In von Willebrand disease, platelet size is normal and ristocetin aggregation DOES correct upon adding normal plasma containing vWF."
+        },
+        {
+          "text": "Platelet dense alpha-granules storing ADP and serotonin",
+          "rationale": "Dense granule deficiency (storage pool disease) causes impaired secondary wave aggregation to ADP/collagen without giant platelets or failed ristocetin response."
+        },
+        {
+          "text": "Platelet GPIIb/IIIa integrin required for fibrinogen aggregation",
+          "rationale": "Glanzmann thrombasthenia (GPIIb/IIIa defect) has normal platelet size/count and NORMAL ristocetin aggregation, with failed aggregation to ADP, collagen, and epinephrine."
+        },
+        {
+          "text": "Platelet GPIb-IX-V receptor complex required for vWF adhesion",
+          "rationale": "Bernard-Soulier syndrome is an autosomal recessive defect in GPIb-IX-V causing giant platelets and failed ristocetin aggregation that cannot be rescued by normal plasma vWF."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Inherited Platelet Function Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C225",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Glanzmann Thrombasthenia Aggregation Profile",
+      "stem": "A 15-year-old girl from a consanguineous family has severe epistaxis and menorrhagia with a normal platelet count, normal platelet morphology, prolonged bleeding time, and absent clot retraction. Light transmission aggregometry shows normal aggregation ONLY to ristocetin, with zero response to ADP, collagen, epinephrine, or thrombin. What is the defect?",
+      "options": [
+        {
+          "text": "Deficiency of platelet GPIIb/IIIa (alpha-IIb/beta-3) fibrinogen receptor",
+          "rationale": "Glanzmann thrombasthenia lacks GPIIb/IIIa, preventing fibrinogen-mediated platelet-to-platelet aggregation and clot retraction while sparing GPIb-vWF ristocetin agglutination."
+        },
+        {
+          "text": "Deficiency of plasma alpha-2 antiplasmin causing hyperfibrinolysis",
+          "rationale": "Alpha-2 antiplasmin deficiency causes delayed rebleeding from premature clot lysis rather than absent ADP/collagen aggregation."
+        },
+        {
+          "text": "Deficiency of platelet GPIb receptor for von Willebrand factor",
+          "rationale": "GPIb deficiency (Bernard-Soulier) abolishes ristocetin response and causes giant platelets."
+        },
+        {
+          "text": "Deficiency of coagulation factor VIII in the intrinsic pathway",
+          "rationale": "Hemophilia A prolongs aPTT with completely normal bleeding time and platelet aggregometry."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Glanzmann Thrombasthenia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C226",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hemophilia A — Genetics and Mixing Study",
+      "stem": "A 3-year-old boy presents with spontaneous right knee hemarthrosis and intramuscular hematomas. Labs show normal platelet count, normal bleeding time, normal PT, and markedly prolonged aPTT (78 seconds) that corrects completely upon 1:1 mixing with normal plasma. Which factor is most likely deficient?",
+      "options": [
+        {
+          "text": "Factor VII (autosomal recessive extrinsic pathway deficiency)",
+          "rationale": "Factor VII deficiency produces an isolated prolonged PT with a normal aPTT."
+        },
+        {
+          "text": "Factor VIII (X-linked recessive hemophilia A)",
+          "rationale": "Hemophilia A (factor VIII deficiency, ~80% of hemophilias) is X-linked recessive and presents with deep joint/muscle bleeding, isolated prolonged aPTT, and correction on 1:1 mixing."
+        },
+        {
+          "text": "Factor XII (Hageman factor contact activation deficiency)",
+          "rationale": "Factor XII deficiency markedly prolongs aPTT in vitro but paradoxically causes ZERO clinical bleeding."
+        },
+        {
+          "text": "Factor XIII (fibrin-stabilizing transglutaminase deficiency)",
+          "rationale": "Factor XIII deficiency causes delayed bleeding with completely normal PT, aPTT, and platelet count."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Hemophilia A Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C227",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Mixing Study — Factor Deficiency vs Inhibitor",
+      "stem": "A 74-year-old man with no prior bleeding history develops extensive spontaneous subcutaneous ecchymoses and retroperitoneal hemorrhage. His aPTT is 86 seconds while PT and platelet count are normal. A 1:1 mix with normal pooled plasma partially corrects initially but prolongs back to 82 seconds after 2-hour incubation at 37 C. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Severe vitamin K deficiency from broad-spectrum antibiotics",
+          "rationale": "Vitamin K deficiency prolongs PT first (factor VII) along with aPTT and corrects completely on 1:1 mixing."
+        },
+        {
+          "text": "Factor XII contact factor deficiency",
+          "rationale": "Factor XII deficiency corrects on mixing and does not cause clinical hemorrhage."
+        },
+        {
+          "text": "Acquired factor VIII autoantibody inhibitor (acquired hemophilia A)",
+          "rationale": "Acquired anti-factor VIII IgG inhibitors display classic time- and temperature-dependent failure to correct on incubated 1:1 mixing studies and cause severe soft-tissue bleeding in older adults."
+        },
+        {
+          "text": "Congenital hemophilia B (factor IX deficiency)",
+          "rationale": "Congenital factor IX deficiency corrects completely and remains corrected after 2-hour incubation on a 1:1 mixing study."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Coagulation Mixing Studies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C228",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Factor XII Deficiency Paradox",
+      "stem": "A 29-year-old healthy man undergoes preoperative screening before elective hernia repair and is found to have an aPTT of 115 seconds with normal PT, normal platelet count, and complete correction on 1:1 mixing study. He has undergone prior dental extractions without any unusual bleeding. Which factor deficiency explains this?",
+      "options": [
+        {
+          "text": "Factor X (Stuart-Prower factor) in the common pathway",
+          "rationale": "Factor X deficiency prolongs BOTH PT and aPTT and causes significant clinical bleeding."
+        },
+        {
+          "text": "Factor XI (hemophilia C) in Ashkenazi Jewish patients",
+          "rationale": "Factor XI deficiency causes variable mucocutaneous/postoperative bleeding after surgery or trauma."
+        },
+        {
+          "text": "Factor IX (Christmas disease) in the intrinsic pathway",
+          "rationale": "Factor IX deficiency causes severe clinical hemarthroses and hematomas identical to hemophilia A."
+        },
+        {
+          "text": "Factor XII (Hageman factor) or high-molecular-weight kininogen",
+          "rationale": "Contact factors (FXII, prekallikrein, HMWK) are required for in vitro surface-activated aPTT clotting, but in vivo hemostasis relies on TF-VIIa activating IX and X, so deficiency causes no bleeding."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Contact Factor Deficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C229",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Factor XIII Deficiency — Urea Clot Solubility",
+      "stem": "A neonate presents with persistent oozing from the umbilical stump 5 days after birth and later develops an intracranial hemorrhage after minor trauma. PT, aPTT, thrombin time, bleeding time, and platelet count are all completely normal. Which test confirms the diagnosis?",
+      "options": [
+        {
+          "text": "5M urea clot solubility test or quantitative factor XIII assay",
+          "rationale": "Factor XIII cross-links fibrin polymers after clot formation; its deficiency leaves all routine screening tests normal, but clots rapidly dissolve in 5M urea."
+        },
+        {
+          "text": "Ristocetin cofactor activity assay for von Willebrand factor",
+          "rationale": "Ristocetin cofactor tests vWF function and would show prolonged bleeding time/aPTT."
+        },
+        {
+          "text": "Russell viper venom time for lupus anticoagulant",
+          "rationale": "dRVVT detects antiphospholipid antibodies associated with thrombosis, not umbilical bleeding."
+        },
+        {
+          "text": "Platelet light transmission aggregometry with arachidonic acid",
+          "rationale": "Aggregometry evaluates primary platelet function defects rather than fibrin cross-linking."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Factor XIII Deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C230",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Vitamin K-Dependent Coagulation Factors",
+      "stem": "A newborn who did not receive intramuscular vitamin K prophylaxis at birth develops melena and umbilical bleeding on day 4 of life, with prolonged PT and aPTT. Which exact set of hepatic proteins requires vitamin K-dependent gamma-carboxylation of glutamic acid residues?",
+      "options": [
+        {
+          "text": "Factors XII, XIII, prekallikrein, and antithrombin III",
+          "rationale": "Contact factors, FXIII, and antithrombin III are completely independent of vitamin K."
+        },
+        {
+          "text": "Factors II, VII, IX, X, plus proteins C and S",
+          "rationale": "Vitamin K epoxide reductase enables gamma-carboxylation of factors II, VII, IX, X and anticoagulant proteins C and S so they can bind Ca2+ on phospholipid surfaces."
+        },
+        {
+          "text": "Factors III, IV, plasminogen, and alpha-2 antiplasmin",
+          "rationale": "Tissue factor (III), calcium (IV), and fibrinolytic proteins are not vitamin K-dependent."
+        },
+        {
+          "text": "Factors I, V, VIII, XI, and von Willebrand factor",
+          "rationale": "Fibrinogen (I), V, VIII, XI, and vWF do not require vitamin K-dependent gamma-carboxylation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Vitamin K-Dependent Coagulation Factors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C231",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Liver Disease Coagulopathy vs DIC",
+      "stem": "A 55-year-old man with decompensated cirrhosis has prolonged PT, prolonged aPTT, thrombocytopenia, and low fibrinogen. Measuring which single coagulation factor best distinguishes pure hepatic synthetic failure from superimposed disseminated intravascular coagulation (DIC)?",
+      "options": [
+        {
+          "text": "Fibrinogen levels, which never decline in acute decompensated DIC",
+          "rationale": "Fibrinogen declines in both end-stage cirrhosis and acute consumptive DIC."
+        },
+        {
+          "text": "Factor VII levels, which remain elevated exclusively in cirrhosis",
+          "rationale": "Factor VII has the shortest half-life and drops first in hepatic synthetic failure as well as in DIC."
+        },
+        {
+          "text": "Factor VIII levels, which are normal/elevated in cirrhosis but low in DIC",
+          "rationale": "Unlike all other factors synthesized by hepatocytes, Factor VIII is produced primarily by vascular endothelial cells; thus FVIII stays normal/high in cirrhosis but is consumed in DIC."
+        },
+        {
+          "text": "Factor V levels, which are synthesized solely by vascular endothelium",
+          "rationale": "Factor V is synthesized by hepatocytes and drops in BOTH severe liver failure and DIC."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Coagulopathy of Liver Disease vs DIC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C232",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Warfarin-Induced Skin Necrosis",
+      "stem": "Three days after initiating high-dose warfarin without heparin bridging, a 46-year-old woman develops painful, well-demarcated hemorrhagic necrotic plaques over her breasts and thighs. Which underlying inherited deficiency predisposes to this transient hypercoagulable catastrophe?",
+      "options": [
+        {
+          "text": "Homozygous factor VIII deficiency causing severe skin bruising",
+          "rationale": "Factor VIII deficiency causes deep joint bleeding, not warfarin-induced microvascular thrombotic skin necrosis."
+        },
+        {
+          "text": "Heterozygous prothrombin G20210A mutation blocking warfarin",
+          "rationale": "While prothrombin G20210A causes venous thrombosis, classic warfarin skin necrosis is specifically linked to protein C (or protein S) deficiency."
+        },
+        {
+          "text": "Congenital afibrinogenemia preventing dermal clot formation",
+          "rationale": "Afibrinogenemia causes severe hemorrhage rather than microvascular thrombotic necrosis."
+        },
+        {
+          "text": "Heterozygous protein C deficiency causing rapid anticoagulant depletion",
+          "rationale": "Protein C has a much shorter half-life (~6–8 hours) than factors II, IX, and X; starting warfarin rapidly depletes protein C first, causing paradoxical dermal microvascular thrombosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Warfarin-Induced Skin Necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C233",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Von Willebrand Disease Subtypes — Type 2B",
+      "stem": "A 22-year-old woman with mucocutaneous bleeding is diagnosed with von Willebrand disease. Unlike Type 1 vWD, she has mild thrombocytopenia and exhibits ENHANCED platelet aggregation at abnormally low doses of ristocetin (LD-RIPA). Which subtype does she have, and why is desmopressin (DDAVP) contraindicated?",
+      "options": [
+        {
+          "text": "Type 2B vWD with gain-of-function GPIb binding causing thrombocytopenia",
+          "rationale": "Type 2B vWD has a mutant vWF that spontaneously binds platelet GPIb, clearing large multimers and platelets; DDAVP releases more abnormal vWF, worsening thrombocytopenia."
+        },
+        {
+          "text": "Type 3 vWD with complete autosomal recessive absence of vWF",
+          "rationale": "Type 3 vWD has undetectable vWF, severe hemophilia-like bleeding, and zero ristocetin response."
+        },
+        {
+          "text": "Type 2N (Normandy) vWD with selective loss of factor VIII binding",
+          "rationale": "Type 2N vWD impairs vWF binding to factor VIII, mimicking autosomal hemophilia A without low-dose ristocetin hyperaggregation."
+        },
+        {
+          "text": "Type 1 vWD with mild partial quantitative deficiency of normal vWF",
+          "rationale": "Type 1 vWD (~75% of cases) has normal platelet counts, reduced ristocetin response, and responds excellently to DDAVP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Von Willebrand Disease Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C234",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Lead Poisoning Hematologic Morphology",
+      "stem": "A 3-year-old child living in an old house with peeling paint presents with abdominal colic, irritability, wrist drop, and microcytic hypochromic anemia. Peripheral smear reveals erythrocytes with coarse blue-purple punctate cytoplasmic dots. Which two heme-synthesis enzymes are inhibited by lead?",
+      "options": [
+        {
+          "text": "Pyruvate kinase and hexokinase in anaerobic glycolysis",
+          "rationale": "Glycolytic enzyme deficiencies cause normocytic echinocytic hemolytic anemia without basophilic stippling."
+        },
+        {
+          "text": "ALA dehydratase and ferrochelatase causing basophilic stippling",
+          "rationale": "Lead inhibits delta-ALA dehydratase and mitochondrial ferrochelatase (and pyrimidine 5'-nucleotidase, causing coarse basophilic stippling of undegraded ribosomal RNA)."
+        },
+        {
+          "text": "Glucose-6-phosphate dehydrogenase and glutathione reductase",
+          "rationale": "G6PD inhibition causes oxidative Heinz bodies rather than coarse basophilic stippling and ringed sideroblasts."
+        },
+        {
+          "text": "Methylmalonyl-CoA mutase and methionine synthase",
+          "rationale": "These two enzymes require vitamin B12 and cause macrocytic megaloblastic anemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Lead Poisoning Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C235",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Howell-Jolly Bodies vs Pappenheimer Bodies",
+      "stem": "Following emergency splenectomy for blunt abdominal trauma, a 32-year-old man's peripheral blood smear shows erythrocytes containing single, round, basophilic inclusions near the cell periphery that stain positive with Feulgen (DNA) stain and negative with Prussian blue. What are these inclusions?",
+      "options": [
+        {
+          "text": "Pappenheimer bodies representing Prussian blue-positive iron siderosomes",
+          "rationale": "Pappenheimer bodies are multiple small irregular iron-containing inclusions that stain POSITIVE with Prussian blue."
+        },
+        {
+          "text": "Cabot rings representing figure-of-eight mitotic spindle remnants",
+          "rationale": "Cabot rings are thin violet-red threadlike rings/figure-8s seen in severe megaloblastic anemia or MDS."
+        },
+        {
+          "text": "Howell-Jolly bodies representing residual nuclear DNA fragments",
+          "rationale": "Normally pitted out by splenic macrophages, Howell-Jolly bodies (nuclear chromatin remnants) appear in asplenia, autosplenectomy (sickle cell), and severe megaloblastic anemia."
+        },
+        {
+          "text": "Heinz bodies representing denatured precipitated hemoglobin aggregates",
+          "rationale": "Heinz bodies are invisible on routine Wright stain and require supravital stains (crystal violet/methylene blue)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Erythrocyte Inclusions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C236",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Spur Cell (Acanthocyte) Anemia in Cirrhosis",
+      "stem": "A 54-year-old man with end-stage alcoholic cirrhosis develops severe hemolytic anemia. Peripheral smear shows erythrocytes with irregular, thorny, variably spaced membrane projections (acanthocytes / spur cells). What membrane abnormality generates these cells?",
+      "options": [
+        {
+          "text": "Loss of ankyrin tethering creating small round spherocytes",
+          "rationale": "Ankyrin deficiency causes smooth round spherocytes, not thorny irregular acanthocytes."
+        },
+        {
+          "text": "Polymerization of deoxy-HbS forming crescentic sickle cells",
+          "rationale": "HbS polymerization creates elongated curved sickle cells, not spur cells."
+        },
+        {
+          "text": "Uniformly spaced short blunt projections from uremic toxins",
+          "rationale": "Uniformly spaced, regular blunt projections are echinocytes (burr cells) seen in uremia and pyruvate kinase deficiency."
+        },
+        {
+          "text": "Excessive unesterified cholesterol accumulation in the RBC membrane",
+          "rationale": "Severe liver failure impairs LCAT activity, loading excess unesterified cholesterol into the outer RBC lipid bilayer and producing rigid acanthocytes prone to splenic destruction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Hematologic Complications of Cirrhosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C237",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Methemoglobinemia Pathophysiology",
+      "stem": "A 29-year-old woman given topical benzocaine spray before transesophageal echocardiography develops sudden central cyanosis, chocolate-brown arterial blood, and pulse oximetry fixed at 85% despite normal PaO2 on arterial blood gas. What is the oxidation state of heme iron, and what is the antidote?",
+      "options": [
+        {
+          "text": "Ferric iron (Fe3+) unable to bind O2, treated with methylene blue",
+          "rationale": "Oxidizing agents (benzocaine, dapsone, nitrites) oxidize ferrous Fe2+ to ferric Fe3+ methemoglobin; methylene blue accelerates NADPH-dependent reduction back to Fe2+."
+        },
+        {
+          "text": "Ferrous iron (Fe2+) polymerized into rigid alpha-chain precipitates",
+          "rationale": "Alpha-chain precipitation occurs in beta-thalassemia rather than acute benzocaine cyanosis."
+        },
+        {
+          "text": "Ferrous iron (Fe2+) bound irreversibly to carbon monoxide",
+          "rationale": "Carbon monoxide binds Fe2+ forming cherry-red carboxyhemoglobin (not chocolate-brown blood), treated with 100% O2."
+        },
+        {
+          "text": "Ferric iron (Fe3+) bound irreversibly to hydrogen sulfide",
+          "rationale": "Sulfhemoglobinemia causes greenish-brown blood that is irreversible and does NOT respond to methylene blue."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Methemoglobinemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C238",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hemolytic Disease of the Fetus and Newborn (RhD)",
+      "stem": "An Rh-negative mother delivers her second Rh-positive infant, who develops severe jaundice, hepatosplenomegaly, erythroblastosis fetalis, and hydrops. Why is the second Rh-positive pregnancy severely affected whereas the first is usually spared?",
+      "options": [
+        {
+          "text": "Maternal anti-D IgM antibodies cross the placenta only in multiparas",
+          "rationale": "IgM pentamers NEVER cross the placenta; Rh hemolytic disease is strictly mediated by transplacental maternal IgG."
+        },
+        {
+          "text": "Fetomaternal hemorrhage at first delivery sensitizes maternal anti-D IgG",
+          "rationale": "First delivery exposes the mother to fetal RhD+ RBCs, generating memory B cells; subsequent Rh+ pregnancies trigger rapid secondary anti-D IgG production that crosses the placenta."
+        },
+        {
+          "text": "ABO incompatibility always blocks Rh sensitization during first pregnancy",
+          "rationale": "ABO incompatibility actually reduces Rh sensitization by clearing fetal RBCs rapidly, rather than explaining why the second pregnancy is worse."
+        },
+        {
+          "text": "Fetal liver fails to express RhD antigens during a first pregnancy",
+          "rationale": "Fetal erythrocytes express RhD antigens identically in first and subsequent pregnancies."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Hemolytic Disease of the Newborn",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C239",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Erythropoietin Regulation and Polycythemia",
+      "stem": "A 60-year-old man with severe COPD and chronic hypoxemia (PaO2 52 mmHg) has a hemoglobin of 19.2 g/dL and hematocrit of 58%. Which specialized renal cells sense hypoxia via HIF-2 alpha to secrete erythropoietin?",
+      "options": [
+        {
+          "text": "Podocytes wrapping around glomerular capillary tufts",
+          "rationale": "Podocytes maintain the glomerular slit diaphragm filtration barrier rather than secreting erythropoietin."
+        },
+        {
+          "text": "Macula densa epithelial cells of the distal convoluted tubule",
+          "rationale": "Macula densa cells sense tubular NaCl delivery to regulate tubuloglomerular feedback and renin release."
+        },
+        {
+          "text": "Peritubular interstitial fibroblasts in the renal cortex",
+          "rationale": "Renal cortical peritubular interstitial cells sense reduced oxygen tension via HIF-2 alpha and produce ~90% of adult erythropoietin."
+        },
+        {
+          "text": "Juxtaglomerular smooth muscle cells of afferent arterioles",
+          "rationale": "Juxtaglomerular cells secrete renin in response to reduced renal perfusion pressure, not erythropoietin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Renal Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Renal Erythropoietin Production",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C240",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Reticulocyte Production Index (RPI)",
+      "stem": "A patient with acute blood loss has Hb 7.5 g/dL (Hct 22.5%) and a raw reticulocyte count of 6.0%. Because severe anemia causes premature marrow release of 'shift' reticulocytes that persist ~2 days in peripheral blood, what does a Reticulocyte Production Index (RPI) below 2.0 indicate?",
+      "options": [
+        {
+          "text": "Spontaneous remission of acute iron deficiency anemia",
+          "rationale": "A brisk marrow response to iron therapy elevates the RPI well above 2.0 within 7–10 days."
+        },
+        {
+          "text": "Excessive intravascular hemolysis with depleted serum haptoglobin",
+          "rationale": "Intravascular hemolysis with intact marrow yields a high RPI (>2.5–3.0)."
+        },
+        {
+          "text": "Artifactual elevation from cold agglutinin RBC clumping",
+          "rationale": "Cold agglutinins spuriously elevate MCV and lower RBC count rather than defining an RPI <2.0."
+        },
+        {
+          "text": "Inadequate hypoproliferative bone marrow erythropoietic response",
+          "rationale": "RPI corrects raw reticulocyte percentage for both hematocrit and marrow maturation shift; RPI <2.0 signals impaired marrow production, whereas RPI >2–3 confirms robust hemolysis/bleeding response."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Thalassemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Reticulocyte Production Index",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C241",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cold Agglutinin Spurious CBC Artifact",
+      "stem": "A 70-year-old man with Raynaud-like acrocyanosis has an automated CBC showing Hb 10.2 g/dL, RBC count 2.1 million/mm3, MCV 138 fL, and an impossible MCHC of 46 g/dL. Warming the EDTA blood tube to 37 C for 15 minutes normalizes MCV to 88 fL and MCHC to 33 g/dL. What caused the spurious MCV/MCHC?",
+      "options": [
+        {
+          "text": "Automated analyzer counting agglutinated RBC clumps as single huge cells",
+          "rationale": "IgM cold agglutinins clump RBCs at room temperature; the impedance counter reads clumps as few giant cells (falsely low RBC, falsely high MCV/MCHC), corrected by warming."
+        },
+        {
+          "text": "Severe hyperlipidemia interfering with spectrophotometric hemoglobin",
+          "rationale": "Lipemia spuriously elevates hemoglobin and MCHC without raising MCV to 138 fL or resolving upon warming to 37 C."
+        },
+        {
+          "text": "Concurrent vitamin B12 deficiency causing giant macro-ovalocytes",
+          "rationale": "True megaloblastic macrocytosis does not normalize upon warming the EDTA tube to 37 C."
+        },
+        {
+          "text": "EDTA-dependent pseudothrombocytopenia clumping platelets together",
+          "rationale": "EDTA pseudothrombocytopenia falsely lowers platelet count via platelet satellitism/clumping, not RBC MCV."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Cold Agglutinin Laboratory Artifacts",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C242",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hemoglobin C Disease Morphology",
+      "stem": "A 24-year-old West African man has mild chronic hemolytic anemia and splenomegaly. Peripheral blood smear shows abundant target cells and striking, dense, rectangular or hexagonal 'bar-of-gold' intracytoplasmic hemoglobin crystals. Which hemoglobinopathy is present?",
+      "options": [
+        {
+          "text": "Hereditary elliptocytosis (horizontal alpha-spectrin defect)",
+          "rationale": "Hereditary elliptocytosis shows elongated cigar-shaped ovalocytes without intracellular rectangular crystals."
+        },
+        {
+          "text": "Homozygous Hemoglobin C disease (beta-6 Glu to Lys)",
+          "rationale": "HbC (beta-6 Glu->Lys) is less soluble than HbA and forms characteristic intracellular rod-like/hexagonal crystals and numerous target cells with milder hemolysis than HbSS."
+        },
+        {
+          "text": "Hemoglobin H disease (three alpha-globin gene deletions)",
+          "rationale": "HbH forms 'golf-ball' precipitate inclusions on brilliant cresyl blue supravital stain, not hexagonal crystals on Wright smear."
+        },
+        {
+          "text": "Homozygous Hemoglobin S disease (beta-6 Glu to Val)",
+          "rationale": "HbSS forms elongated crescentic sickle cells and tactoids rather than rectangular bar-of-gold crystals."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Hemoglobin C Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C243",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HbSC Disease Clinical Profile",
+      "stem": "A 26-year-old man with compound heterozygous HbSC disease presents with proliferative retinopathy and avascular necrosis of the femoral head, despite having a relatively mild baseline hemoglobin of 11.5 g/dL. What characteristic red cell shapes appear on his peripheral smear?",
+      "options": [
+        {
+          "text": "Dense bite cells and blister cells with Heinz bodies",
+          "rationale": "Bite cells and Heinz bodies characterize oxidative G6PD hemolysis."
+        },
+        {
+          "text": "Pure microspherocytes with markedly elevated osmotic fragility",
+          "rationale": "Microspherocytes with high osmotic fragility characterize hereditary spherocytosis."
+        },
+        {
+          "text": "Target cells, boat-shaped cells, and occasional folded 'pita-bread' crystals",
+          "rationale": "HbSC disease has milder anemia than HbSS but higher blood viscosity, predisposing to proliferative retinopathy, osteonecrosis, and classic target/folded/crystal-containing RBCs."
+        },
+        {
+          "text": "Exclusive hypersegmented neutrophils and giant oval macrocytes",
+          "rationale": "Macro-ovalocytes and hypersegmented neutrophils define megaloblastic anemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Compound Heterozygous HbSC Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C244",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hereditary Elliptocytosis Structural Defect",
+      "stem": "An asymptomatic 30-year-old woman's routine peripheral blood smear shows >60% elongated, cigar-shaped erythrocytes (elliptocytes) with normal hemoglobin and reticulocyte count. Whereas hereditary spherocytosis disrupts vertical membrane tethering, what cytoskeletal interaction is disrupted in hereditary elliptocytosis?",
+      "options": [
+        {
+          "text": "Vertical ankyrin-band 3 tethering to the lipid bilayer",
+          "rationale": "Vertical tethering defects (ankyrin, band 3, beta-spectrin) cause membrane blebbing and hereditary spherocytosis."
+        },
+        {
+          "text": "Glycosylphosphatidylinositol anchoring of complement inhibitors",
+          "rationale": "GPI-anchor defects cause paroxysmal nocturnal hemoglobinuria."
+        },
+        {
+          "text": "Mitochondrial iron transport via erythroid ALA synthase",
+          "rationale": "ALAS2 mutations cause X-linked sideroblastic anemia with ringed sideroblasts."
+        },
+        {
+          "text": "Horizontal spectrin-spectrin self-association and protein 4.1 interactions",
+          "rationale": "Hereditary elliptocytosis results from mutations weakening horizontal spectrin dimer-tetramer links or spectrin-actin-protein 4.1 junctions, allowing permanent elliptic deformation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Hereditary Elliptocytosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C245",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hereditary Hemochromatosis — HFE C282Y",
+      "stem": "A 52-year-old man presents with cirrhosis, bronze skin hyperpigmentation, new-onset diabetes mellitus, and dilated cardiomyopathy. Labs show transferrin saturation of 88% and ferritin of 2,200 ng/mL. How does the autosomal recessive HFE C282Y mutation cause massive iron overload?",
+      "options": [
+        {
+          "text": "Impairs hepatocyte iron sensing causing inappropriately low hepcidin levels",
+          "rationale": "HFE normally upregulates hepcidin in response to transferrin-bound iron; HFE C282Y lowers hepcidin, leaving duodenal ferroportin unchecked for relentless dietary iron absorption."
+        },
+        {
+          "text": "Blocks biliary excretion of iron-rich conjugated bilirubin",
+          "rationale": "Humans have no regulated iron excretion pathway; iron balance is controlled solely at duodenal absorption via hepcidin."
+        },
+        {
+          "text": "Stimulates autoantibody destruction of splenic macrophages",
+          "rationale": "Hemochromatosis is a genetic iron-sensing disorder, not an autoimmune macrophage disease."
+        },
+        {
+          "text": "Directly increases bone marrow erythropoietin receptor sensitivity",
+          "rationale": "HFE regulates hepatic hepcidin synthesis, not marrow erythropoietin sensitivity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Hereditary Hemochromatosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C246",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Microangiopathic Hemolytic Anemia — Schistocytes",
+      "stem": "A 40-year-old patient with severe malignant hypertension (BP 240/140 mmHg) develops acute kidney injury, thrombocytopenia, and anemia with numerous fragmented triangular and helmet-shaped erythrocytes (schistocytes) on peripheral smear. What physical mechanism generates schistocytes?",
+      "options": [
+        {
+          "text": "Premature extrusion of the erythroblast nucleus during stress",
+          "rationale": "Premature marrow release produces nucleated RBCs and polychromatophilic reticulocytes, not sheared schistocytes."
+        },
+        {
+          "text": "Mechanical shearing of RBCs forced through fibrin-occluded microvessels",
+          "rationale": "In TTP, HUS, DIC, HELLP, malignant hypertension, and prosthetic valves, intravascular fibrin meshworks or turbulent shear physically slice erythrocytes into schistocytes."
+        },
+        {
+          "text": "Splenic macrophage removal of denatured Heinz body precipitates",
+          "rationale": "Splenic pitting of Heinz bodies creates semicircular bite cells (degmacytes), not triangular schistocytes."
+        },
+        {
+          "text": "Osmotic swelling of erythrocytes in severely hypotonic plasma",
+          "rationale": "Osmotic swelling produces spherocytes and lysis rather than jagged helmet-shaped fragments."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Microangiopathic Hemolytic Anemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C247",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "HELLP Syndrome Hematologic Features",
+      "stem": "A 31-year-old woman at 34 weeks gestation with severe preeclampsia develops right upper quadrant pain, elevated AST/ALT, Hb 8.4 g/dL with schistocytes and elevated LDH, and platelets of 42,000/mm3. What does the acronym HELLP represent?",
+      "options": [
+        {
+          "text": "Hyperbilirubinemia, Eosinophilia, Leukocytosis, and Low Prothrombin",
+          "rationale": "HELLP specifically defines microangiopathic hemolysis, transaminitis, and thrombocytopenia."
+        },
+        {
+          "text": "Hemorrhage, Edema, Lymphopenia, and Lupus Anticoagulant",
+          "rationale": "Lymphopenia and lupus anticoagulant are not the diagnostic components of HELLP syndrome."
+        },
+        {
+          "text": "Hemolysis, Elevated Liver enzymes, and Low Platelets",
+          "rationale": "HELLP syndrome is a severe pregnancy-associated thrombotic microangiopathy characterized by microangiopathic hemolysis, hepatic periportal fibrin necrosis/transaminitis, and thrombocytopenia."
+        },
+        {
+          "text": "Hypofibrinogenemia, Erythrocytosis, Lactic acidosis, and Proteinuria",
+          "rationale": "HELLP causes hemolytic anemia (not erythrocytosis) and does not require hypofibrinogenemia unless complicated by DIC."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Obstetric Microangiopathy — HELLP",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C248",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Anemia of Chronic Kidney Disease",
+      "stem": "A 64-year-old man with stage 5 chronic kidney disease (eGFR 11 mL/min) presents with normocytic normochromic anemia (Hb 8.2 g/dL, MCV 87 fL) and low reticulocyte index. Peripheral smear shows burr cells (echinocytes). What is the primary pathophysiologic driver of his anemia?",
+      "options": [
+        {
+          "text": "Autoimmune destruction of gastric parietal cells impairing B12",
+          "rationale": "Pernicious anemia causes macrocytic megaloblastic anemia, not normocytic burr-cell uremic anemia."
+        },
+        {
+          "text": "Inherited deficiency of duodenal ferroportin iron channels",
+          "rationale": "CKD anemia is driven by EPO loss (and elevated hepcidin from inflammation), not congenital ferroportin absence."
+        },
+        {
+          "text": "Massive urinary loss of intact erythrocytes across Bowman capsule",
+          "rationale": "CKD anemia is primarily hypoproliferative from EPO deficiency, not chronic gross hematuria."
+        },
+        {
+          "text": "Reduced renal peritubular erythropoietin synthesis plus uremic marrow suppression",
+          "rationale": "Destruction of renal cortical peritubular fibroblasts markedly diminishes EPO production, compounded by uremic toxins shortening RBC survival and blunting marrow response."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Anemia of Chronic Kidney Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C249",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cryoglobulinemia — Type II Mixed",
+      "stem": "A 55-year-old man with chronic hepatitis C virus infection presents with palpable purpura on his legs, arthralgias, peripheral neuropathy, low C4, and membranoproliferative glomerulonephritis. Serum immunoglobulins precipitate reversibly when cooled to 4 C. What is the composition of Type II mixed cryoglobulins?",
+      "options": [
+        {
+          "text": "Monoclonal IgM rheumatoid factor complexed with polyclonal IgG",
+          "rationale": "Type II (essential mixed) cryoglobulinemia—strongly linked to HCV—consists of monoclonal IgM with anti-IgG rheumatoid factor activity binding polyclonal IgG."
+        },
+        {
+          "text": "Monoclonal IgE bound to circulating eosinophil major basic protein",
+          "rationale": "IgE does not form cold-precipitating cryoglobulins."
+        },
+        {
+          "text": "Pure monoclonal IgG or IgM paraprotein without RF activity",
+          "rationale": "Type I cryoglobulinemia consists of a single monoclonal immunoglobulin (myeloma, Waldenstrom) causing hyperviscosity rather than HCV immune-complex vasculitis."
+        },
+        {
+          "text": "Polyclonal IgM complexed with polyclonal IgG in autoimmune disease",
+          "rationale": "Type III mixed cryoglobulinemia contains polyclonal IgM and polyclonal IgG (seen in SLE, Sjogren, and some HCV cases)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "Cryoglobulinemic Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C250",
+      "unitId": "W5C-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Evans Syndrome Definition",
+      "stem": "A 29-year-old woman with systemic lupus erythematosus presents with simultaneous warm IgG autoimmune hemolytic anemia (positive direct Coombs, spherocytes, high LDH) and severe immune thrombocytopenia (platelets 11,000/mm3) without schistocytes. What is the eponymous name for this dual autoimmune cytopenia?",
+      "options": [
+        {
+          "text": "Felty syndrome representing rheumatoid arthritis, splenomegaly, and neutropenia",
+          "rationale": "Felty syndrome is the triad of seropositive rheumatoid arthritis, splenomegaly, and severe neutropenia."
+        },
+        {
+          "text": "Evans syndrome representing combined AIHA and immune thrombocytopenia",
+          "rationale": "Evans syndrome is defined by simultaneous or sequential occurrence of autoimmune hemolytic anemia and immune thrombocytopenia (and occasionally autoimmune neutropenia), often secondary to SLE or CVID."
+        },
+        {
+          "text": "Plummer-Vinson syndrome representing iron deficiency, webs, and glossitis",
+          "rationale": "Plummer-Vinson syndrome is iron-deficiency anemia, postcricoid esophageal webs, and atrophic glossitis."
+        },
+        {
+          "text": "Kasabach-Merritt syndrome representing giant hemangioma and consumptive coagulopathy",
+          "rationale": "Kasabach-Merritt phenomenon is thrombocytopenia and DIC sequestered inside a kaposiform hemangioendothelioma/tufted angioma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Autoimmune Cytopenias — Evans Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

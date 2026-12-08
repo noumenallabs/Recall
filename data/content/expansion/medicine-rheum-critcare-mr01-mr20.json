@@ -1,0 +1,2277 @@
+{
+  "module": "medicine-rheum-critcare",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "MR01-N",
+      "unitId": "MR01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Rheumatoid Arthritis: Serology, Deformities, Extra-Articular Disease & DMARDs",
+      "note": "RA is a symmetric erosive polyarthritis (HLA-DR4) affecting MCP, PIP, and wrist joints while SPARING DIP joints and the thoracolumbar spine. Anti-CCP has higher specificity (>95%) than RF (IgM vs IgG Fc) and predicts erosive disease. Classic deformities: swan-neck (PIP hyperextension/DIP flexion), boutonniere (PIP flexion/DIP hyperextension), ulnar deviation, and C1-C2 atlantoaxial subluxation. Extra-articular features: rheumatoid nodules, exudative pleural effusion with markedly low glucose (<30 mg/dL), UIP-predominant ILD, Felty syndrome (RA + splenomegaly + neutropenia), and Caplan syndrome. Methotrexate (+ folic acid) is the anchor first-line DMARD; screen for latent TB and HBV before TNF-alpha or JAK inhibitors.",
+      "reviewTrap": "Trap: RA spares the DIP joints and thoracolumbar spine, and its pleural effusion characteristically shows very low glucose (<30 mg/dL).",
+      "anchors": [
+        {
+          "label": "StatPearls · Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Serology, deformities, DMARDs",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Felty Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560890/",
+          "locator": "Extra-articular RA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR02-N",
+      "unitId": "MR02",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Systemic Lupus Erythematosus: Autoantibodies, Lupus Nephritis & Targeted Therapy",
+      "note": "2019 EULAR/ACR SLE criteria require entry ANA >=1:80 plus >=10 weighted points. Anti-dsDNA tracks disease flares and lupus nephritis alongside falling C3/C4; anti-Smith (anti-Sm) is most specific; anti-histone marks drug-induced lupus (hydralazine, procainamide, isoniazid, minocycline — spares kidneys/CNS); anti-Ro/SSA causes neonatal congenital complete heart block. Class IV diffuse proliferative glomerulonephritis (wire-loop lesions, full-house IF) is the most common and severe lupus nephritis, treated with mycophenolate mofetil or cyclophosphamide plus steroids. Hydroxychloroquine is indicated for all patients (monitor bull's-eye maculopathy); belimumab (anti-BLyS), anifrolumab (anti-IFNAR1), and voclosporin expand refractory options.",
+      "reviewTrap": "Trap: Anti-dsDNA correlates with flares and renal disease, whereas anti-Sm is most specific and does not track flare activity.",
+      "anchors": [
+        {
+          "label": "StatPearls · Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Autoantibodies and nephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR03-N",
+      "unitId": "MR03",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Antiphospholipid Syndrome & Catastrophic APS",
+      "note": "APS causes arterial/venous thrombosis and obstetric morbidity (recurrent early losses, fetal death >=10w, preterm delivery <34w for severe preeclampsia). Confirmation requires persistent positivity >=12 weeks apart for lupus anticoagulant (most predictive of thrombosis), anticardiolipin, or anti-beta-2-glycoprotein I. Lupus anticoagulant prolongs aPTT/dRVVT in vitro without correcting on 1:1 mixing, yet causes thrombosis in vivo. Secondary prevention in thrombotic APS uses WARFARIN (INR 2–3), avoiding DOACs in high-risk/triple-positive patients due to arterial recurrence; obstetric APS uses aspirin + prophylactic LMWH. Catastrophic APS (>=3 organs in <1 week) requires triple therapy: anticoagulation, high-dose IV steroids, and plasma exchange or IVIG.",
+      "reviewTrap": "Trap: Avoid DOACs in triple-positive thrombotic APS — warfarin (INR 2–3) is required, and aPL antibodies must be confirmed twice >=12 weeks apart.",
+      "anchors": [
+        {
+          "label": "StatPearls · Antiphospholipid Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430980/",
+          "locator": "Criteria and warfarin vs DOACs",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Catastrophic APS",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK603749/",
+          "locator": "CAPS triple therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR04-N",
+      "unitId": "MR04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Systemic Sclerosis: Limited vs Diffuse, ILD/PAH & Scleroderma Renal Crisis",
+      "note": "Limited cutaneous SSc (lcSSc/CREST: calcinosis, Raynaud, esophageal dysmotility, sclerodactyly, telangiectasia) spares skin proximal to elbows/knees, links to anti-centromere antibodies, and carries high risk of late pulmonary arterial hypertension (PAH). Diffuse cutaneous SSc (dcSSc) involves trunk/proximal limbs, links to anti-Scl-70 (topoisomerase I -> NSIP ILD) and anti-RNA polymerase III (scleroderma renal crisis). Scleroderma renal crisis (abrupt malignant HTN, MAHA, AKI) is precipitated by high-dose corticosteroids and treated immediately with ACE inhibitors (captopril) even if creatinine transiently rises.",
+      "reviewTrap": "Trap: High-dose glucocorticoids precipitate scleroderma renal crisis, and ACE inhibitors (captopril) are life-saving first-line therapy despite transient creatinine rise.",
+      "anchors": [
+        {
+          "label": "StatPearls · Systemic Sclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430875/",
+          "locator": "Limited vs diffuse SSc",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Scleroderma Renal Crisis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557686/",
+          "locator": "ACEi and steroid trigger",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR05-N",
+      "unitId": "MR05",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Sjogren Disease: Sicca Syndrome, Distal RTA & MALT Lymphoma Risk",
+      "note": "Sjogren disease causes lymphocytic infiltration of lacrimal and salivary glands (keratoconjunctivitis sicca + xerostomia). Diagnosis combines Schirmer test (<=5 mm/5 min), anti-Ro/SSA and anti-La/SSB, and minor labial salivary gland biopsy (focus score >=1 per 4 mm2). Extraglandular features include distal (Type 1) RTA with hypokalemia/nephrocalcinosis, ILD, and leukocytoclastic vasculitis. Persistent unilateral parotid enlargement, falling C4, and cryoglobulinemia herald parotid B-cell MALT lymphoma (40x increased NHL risk).",
+      "reviewTrap": "Trap: Persistent asymmetric parotid swelling with low C4 and palpable purpura in Sjogren disease signals parotid MALT B-cell lymphoma.",
+      "anchors": [
+        {
+          "label": "StatPearls · Sjogren Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431049/",
+          "locator": "Biopsy, RTA, MALT lymphoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR06-N",
+      "unitId": "MR06",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Inflammatory Myopathies: Dermatomyositis, Antisynthetase & Inclusion Body Myositis",
+      "note": "Dermatomyositis presents with proximal muscle weakness, elevated CK, perifascicular atrophy (CD4+ perivascular microangiopathy), Gottron papules, heliotrope rash, shawl sign, and occult internal malignancy (strongest with anti-TIF1-gamma/anti-NXP2). Polymyositis shows CD8+ endomysial invasion without rash; statin IMNM shows anti-HMGCR antibodies. Antisynthetase syndrome (anti-Jo-1) causes myositis, ILD, mechanic's hands, Raynaud, and arthritis. Inclusion body myositis (men >50y) uniquely causes ASYMMETRIC DISTAL finger-flexor and quadriceps weakness, rimmed vacuoles, and fails corticosteroid therapy.",
+      "reviewTrap": "Trap: Inclusion body myositis causes asymmetric distal finger-flexor and quadriceps weakness with rimmed vacuoles and does NOT respond to steroids.",
+      "anchors": [
+        {
+          "label": "StatPearls · Dermatomyositis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558917/",
+          "locator": "Rash and malignancy",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Inclusion Body Myositis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563129/",
+          "locator": "Distal weakness and vacuoles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR07-N",
+      "unitId": "MR07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Spondyloarthritis: Axial SpA, Psoriatic Arthritis & Reactive Arthritis",
+      "note": "HLA-B27 seronegative SpA shares sacroiliitis, enthesitis, dactylitis, and anterior uveitis. Ankylosing spondylitis causes inflammatory back pain (<40y, improves with exercise), positive modified Schober test (<5 cm), MRI STIR bone marrow edema (earliest), bamboo spine, acute anterior uveitis, aortic regurgitation, and upper-lobe fibrosis. Psoriatic arthritis involves DIP joints (pencil-in-cup) and nail pitting; reactive arthritis follows Chlamydia or enteric Shigella/Salmonella/Yersinia/Campylobacter (keratoderma blennorrhagicum, circinate balanitis). Axial SpA escalates directly from NSAIDs to anti-TNF or anti-IL-17 biologics (methotrexate/sulfasalazine fail in axial disease).",
+      "reviewTrap": "Trap: Conventional DMARDs (methotrexate, sulfasalazine) do NOT work for axial ankylosing spondylitis — escalate directly from NSAIDs to TNF or IL-17 inhibitors.",
+      "anchors": [
+        {
+          "label": "StatPearls · Ankylosing Spondylitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470173/",
+          "locator": "MRI sacroiliitis and biologics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Psoriatic Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539753/",
+          "locator": "DIP and pencil-in-cup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR08-N",
+      "unitId": "MR08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Crystal Arthropathies: Gout (MSU) vs Pseudogout (CPPD)",
+      "note": "Gout (monosodium urate: needle-shaped, strongly NEGATIVELY birefringent — yellow parallel) classically affects the 1st MTP (podagra); serum urate may be normal during an acute flare. Treat flares with NSAIDs, colchicine, or steroids; urate-lowering therapy (allopurinol first-line; target <6 mg/dL, <5 mg/dL with tophi; screen HLA-B*5801 in high-risk Asian ancestry) is NOT stopped during a flare if already established. CPPD (rhomboid, weakly POSITIVELY birefringent — blue parallel) causes knee/wrist chondrocalcinosis; young-onset CPPD (<50y) demands screening for hyperparathyroidism, hemochromatosis, hypomagnesemia (Gitelman), and hypophosphatasia.",
+      "reviewTrap": "Trap: Demonstrating MSU or CPP crystals in synovial fluid NEVER excludes coexisting septic arthritis — always send Gram stain and culture.",
+      "anchors": [
+        {
+          "label": "StatPearls · Gout",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "MSU crystals and ULT",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Pseudogout (CPPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540151/",
+          "locator": "Chondrocalcinosis and secondary causes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR09-N",
+      "unitId": "MR09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Large- & Medium-Vessel Vasculitides: GCA, Takayasu & Polyarteritis Nodosa",
+      "note": "Giant cell arteritis (>50y, ESR/CRP high, jaw claudication, temporal headache, PMR overlap): start immediate high-dose glucocorticoids (IV methylprednisolone if visual loss) WITHOUT waiting for temporal artery biopsy; tocilizumab is steroid-sparing. Takayasu arteritis (young Asian women <40y) causes aortic arch/branch stenosis, BP discrepancy >10 mmHg, limb claudication, and pulselessness. Polyarteritis nodosa (medium-vessel necrotizing vasculitis, HBsAg+, ANCA-negative) causes mononeuritis multiplex, livedo reticularis, mesenteric ischemia, and renal microaneurysms while SPARING the lungs and glomeruli.",
+      "reviewTrap": "Trap: Never delay corticosteroids for temporal artery biopsy in suspected GCA, and remember classic PAN spares the lungs and is ANCA-negative.",
+      "anchors": [
+        {
+          "label": "StatPearls · Giant Cell Arteritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459376/",
+          "locator": "Immediate steroids and tocilizumab",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Takayasu Arteritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459127/",
+          "locator": "Pulseless disease",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Polyarteritis Nodosa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482157/",
+          "locator": "HBV link and lung sparing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR10-N",
+      "unitId": "MR10",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Small-Vessel Vasculitides: GPA, MPA, EGPA, IgA Vasculitis & Cryoglobulinemia",
+      "note": "ANCA-associated vasculitides cause pauci-immune crescentic RPGN: GPA (c-ANCA/PR3+) features necrotizing granulomas, saddle-nose/subglottic stenosis, cavitary lung nodules, and RPGN; MPA (p-ANCA/MPO+) features alveolar hemorrhage and RPGN WITHOUT granulomas or upper-airway destruction; EGPA (p-ANCA/MPO+ in ~40%) features late-onset asthma, nasal polyps, eosinophilia (>10%), mononeuritis multiplex, and myocarditis (leading cause of death). Induction uses steroids + rituximab or cyclophosphamide (+ avacopan C5aR blocker). Immune-complex small-vessel vasculitides: IgA vasculitis (palpable purpura, arthralgia, GI pain, nephritis) and HCV-linked mixed cryoglobulinemia (low C4, positive RF).",
+      "reviewTrap": "Trap: Granulomatous inflammation and destructive upper respiratory (sinus/nasal septum) lesions distinguish GPA from MPA.",
+      "anchors": [
+        {
+          "label": "StatPearls · Granulomatosis with Polyangiitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557827/",
+          "locator": "c-ANCA and rituximab",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · EGPA",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537099/",
+          "locator": "Asthma, eosinophilia, myocarditis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR11-N",
+      "unitId": "MR11",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Sarcoidosis: Scadding Staging, Lofgren/Heerfordt Syndromes & Hypercalcemia",
+      "note": "Th1/CD4+ non-caseating epithelioid granulomas (Schaumann/asteroid bodies, BAL CD4:CD8 >3.5). Scadding CXR staging: I (BHL alone -> observe if asymptomatic), II (BHL + infiltrates), III (infiltrates alone), IV (fibrosis). Lofgren syndrome (erythema nodosum, BHL, ankle periarthritis -> acute, benign prognosis, often needs no biopsy); Heerfordt syndrome (anterior uveitis, parotid swelling, facial nerve palsy, fever). Macrophage 1-alpha-hydroxylase generates excess 1,25-(OH)2-D causing PTH-independent hypercalcemia. Cardiac sarcoidosis (AV block/VT) is a leading fatal complication; treat symptomatic organ disease with steroids.",
+      "reviewTrap": "Trap: Asymptomatic Stage I sarcoidosis (bilateral hilar adenopathy alone) is observed without corticosteroids.",
+      "anchors": [
+        {
+          "label": "StatPearls · Sarcoidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430687/",
+          "locator": "Staging and Lofgren syndrome",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Cardiac Sarcoidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK580538/",
+          "locator": "AV block and VT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR12-N",
+      "unitId": "MR12",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Sepsis-3 Definitions & Surviving Sepsis Campaign Bundles",
+      "note": "Sepsis-3 defines sepsis as life-threatening organ dysfunction (acute SOFA rise >=2) due to dysregulated host response; septic shock requires vasopressors for MAP >=65 mmHg AND serum lactate >2 mmol/L despite adequate fluids. qSOFA is NOT recommended as a standalone screening tool. Give broad-spectrum IV antimicrobials within 1 hour for septic shock or definite/probable sepsis, resuscitate hypoperfusion with 30 mL/kg balanced crystalloids within 3 hours, start NOREPINEPHRINE first-line for MAP >=65 mmHg, add vasopressin (0.03 U/min) second-line, and give IV hydrocortisone (200 mg/day) for refractory vasopressor-dependent shock.",
+      "reviewTrap": "Trap: Norepinephrine is the mandatory first-line vasopressor in septic shock (dopamine increases arrhythmias and mortality), and qSOFA is no longer used as a single sepsis screen.",
+      "anchors": [
+        {
+          "label": "StatPearls · Sepsis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Sepsis-3 and SOFA",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594258/",
+          "locator": "Norepinephrine and hydrocortisone",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR13-N",
+      "unitId": "MR13",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Hemodynamic Profiles of Circulatory Shock",
+      "note": "Distributive shock (sepsis, anaphylaxis, neurogenic): LOW SVR, normal/high CO, low/normal PCWP, HIGH SvO2 (>70%; neurogenic uniquely causes bradycardia). Hypovolemic shock: LOW CVP/PCWP, low CO, high SVR, low SvO2. Cardiogenic shock: HIGH PCWP (>18 mmHg, pulmonary edema), low CO, high SVR, low SvO2 (norepinephrine preferred over dopamine). Obstructive shock (tamponade, tension pneumothorax, massive PE): HIGH CVP, low CO, high SVR (massive PE shows low/normal PCWP, distinguishing it from LV cardiogenic shock).",
+      "reviewTrap": "Trap: Neurogenic shock (high thoracic/cervical spinal cord injury) uniquely presents with hypotension PLUS bradycardia and warm skin.",
+      "anchors": [
+        {
+          "label": "StatPearls · Circulatory Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Hemodynamic table",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Cardiogenic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470316/",
+          "locator": "PCWP and norepinephrine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR14-N",
+      "unitId": "MR14",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "ARDS Berlin Criteria & Lung-Protective Mechanical Ventilation",
+      "note": "ARDS (Berlin): onset <=7 days, bilateral non-cardiogenic opacities, PaO2/FiO2 <=300 on PEEP >=5 cmH2O (mild 200–300, moderate 100–200, severe <=100). Proven mortality reducers: low tidal volume 4–6 mL/kg PREDICTED body weight (height + sex; Pplat <=30 cmH2O, driving pressure <=15 cmH2O) and early prone positioning (>=12–16 h/day when PaO2/FiO2 <150). Ventilator mechanics: high PIP + normal Pplat = increased AIRWAY RESISTANCE (bronchospasm, mucus plug, kinked ETT); high PIP + high Pplat = reduced LUNG COMPLIANCE (ARDS, pneumothorax, pulmonary edema, mainstem intubation). RSBI = RR/VT <105 predicts successful extubation.",
+      "reviewTrap": "Trap: Always calculate ARDS tidal volume from PREDICTED body weight (height/sex), never actual weight; high PIP with normal Pplat means airway resistance, not stiff lungs.",
+      "anchors": [
+        {
+          "label": "StatPearls · ARDS",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Low tidal volume and proning",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Mechanical Ventilation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "PIP vs Pplat mechanics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR15-N",
+      "unitId": "MR15",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Sodium & Water Disorders: SIADH, ODS & Central vs Nephrogenic DI",
+      "note": "True hypotonic hyponatremia (<275 mOsm/kg): SIADH is euvolemic with Uosm >100, UNa >30–40, low uric acid, and normal thyroid/adrenal function. Seizures/coma -> immediate 100–150 mL IV 3% saline bolus (raise Na by 4–6 mEq/L); cap chronic (>48h) correction at <=8 mEq/L per 24h (<=4–6 in alcoholics/malnourished) to prevent osmotic demyelination syndrome (locked-in quadriparesis). Diabetes insipidus (hypernatremia + polyuria + dilute urine <300 mOsm/kg): water deprivation test followed by desmopressin -> urine osmolality rises >50% in Central DI vs minimal/no change in Nephrogenic DI (lithium, hypercalcemia).",
+      "reviewTrap": "Trap: Over-correction of chronic hyponatremia (>8 mEq/L in 24h) is reversed urgently with D5W and IV desmopressin to prevent osmotic demyelination syndrome.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Correction limits and SIADH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR16-N",
+      "unitId": "MR16",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Calcium, Magnesium & Phosphate Emergencies",
+      "note": "Always correct serum Ca2+ for albumin: Corrected Ca = Measured Ca + 0.8 x (4.0 - Albumin). Acute severe hypercalcemia (>14 mg/dL or symptomatic): aggressive IV 0.9% saline first, calcitonin for rapid short-term bridge, and IV zoledronic acid/pamidronate (or denosumab in severe CKD). Hypocalcemia (prolonged QT, Chvostek/Trousseau signs, tetany) -> IV calcium gluconate; ALWAYS check and replete MAGNESIUM because severe hypomagnesemia causes functional hypoparathyroidism and refractory hypokalemia. Refeeding syndrome causes catastrophic intracellular shift leading to severe HYPOPHOSPHATEMIA (rhabdomyolysis, hemolysis, diaphragmatic respiratory failure, arrhythmias).",
+      "reviewTrap": "Trap: Refractory hypokalemia and refractory hypocalcemia fail to normalize until concurrent hypomagnesemia is corrected.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hyperkalemia & Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "Electrolyte emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR17-N",
+      "unitId": "MR17",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Anaphylaxis & Biphasic Reaction Management",
+      "note": "Anaphylaxis is a rapid multisystem IgE/mast-cell emergency involving skin/mucosa plus respiratory compromise or hypotension/end-organ hypoperfusion (elevated serum tryptase within 1–3h). Immediate first-line therapy is IM epinephrine 0.3–0.5 mg (0.01 mg/kg in children) of 1:1,000 into the anterolateral thigh (vastus lateralis), repeated every 5–15 min as needed, alongside supine positioning with legs elevated, O2, and IV crystalloid boluses. Patients on beta-blockers with refractory hypotension/bradycardia require IV GLUCAGON. Observe 4–6+ hours for biphasic reactions.",
+      "reviewTrap": "Trap: Patients on beta-blockers experiencing refractory anaphylactic shock require IV glucagon (1–5 mg) to bypass beta-adrenergic blockade.",
+      "anchors": [
+        {
+          "label": "StatPearls · Epinephrine",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482411/",
+          "locator": "Anaphylaxis protocol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR18-N",
+      "unitId": "MR18",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Indian Venomous Snakebite Protocol (Big Four & Polyvalent ASV)",
+      "note": "India's 'Big Four' venomous snakes: Elapids — Spectacled Cobra (Naja naja) and Common Krait (Bungarus caeruleus, painless nocturnal bite causing descending neurotoxic paralysis: ptosis -> ophthalmoplegia -> respiratory failure); Viperids — Russell's Viper (Daboia russelii) and Saw-scaled Viper (Echis carinatus), causing hemotoxic coagulopathy (20-minute whole blood clotting test [20WBCT] non-clotting), local necrosis, and AKI. Indian polyvalent Anti-Snake Venom (ASV, 10 vials IV initial dose — SAME dose for children and adults!) is indicated for systemic envenomation or rapid local swelling; neostigmine (+ atropine) helps post-synaptic cobra neurotoxicity but NOT presynaptic krait bites. Avoid tourniquets, incision, or suction.",
+      "reviewTrap": "Trap: Children receive the EXACT SAME dose of polyvalent Anti-Snake Venom (ASV) as adults because snakes inject the same quantity of venom regardless of victim weight.",
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate & Toxin Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Airway and toxin supportive care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR19-N",
+      "unitId": "MR19",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Heat Stroke, Malignant Hyperthermia & Neuroleptic Malignant Syndrome",
+      "note": "Heat stroke is defined by core temperature >=40°C PLUS CNS dysfunction (delirium, seizures, coma); immediate rapid external cooling (cold-water immersion or evaporative mist + fans) is life-saving — antipyretics (acetaminophen/NSAIDs) are ineffective and harmful. Malignant hyperthermia (AD RYR1 mutation; triggered by succinylcholine/volatile anesthetics) presents with rising EtCO2 (earliest sign), masseter spasm, rigidity, hyperkalemia, and hyperthermia -> treat with IV DANTROLENE. Neuroleptic malignant syndrome (dopamine antagonists -> lead-pipe rigidity, fever, high CK, autonomic instability) -> stop drug, supportive care, dantrolene or bromocriptine.",
+      "reviewTrap": "Trap: Unexplained abrupt rise in end-tidal CO2 (EtCO2) is the EARLIEST intraoperative sign of malignant hyperthermia, well before core temperature spikes.",
+      "anchors": [
+        {
+          "label": "StatPearls · Mechanical Ventilation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "EtCO2 capnography",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR20-N",
+      "unitId": "MR20",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Tumor Lysis Syndrome (TLS): Cairo-Bishop Criteria & Rasburicase",
+      "note": "Tumor lysis syndrome occurs after cytotoxic therapy (or spontaneously) in high-turnover malignancies (Burkitt lymphoma, ALL, AML), releasing intracellular contents: HYPERuricemia, HYPERkalemia, HYPERphosphatemia, and secondary HYPOcalcemia (calcium phosphate precipitation -> AKI and arrhythmias). Prevention: aggressive IV hydration + allopurinol (blocks NEW uric acid formation in low/intermediate risk) or RASBURICASE (recombinant urate oxidase converting existing uric acid to soluble allantoin in high-risk/established TLS). Screen for G6PD deficiency before rasburicase because H2O2 generation causes severe hemolysis and methemoglobinemia.",
+      "reviewTrap": "Trap: Rasburicase is strictly contraindicated in G6PD deficiency because urate oxidation generates hydrogen peroxide causing acute hemolysis and methemoglobinemia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Gout & Urate Oxidase",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Allopurinol vs rasburicase",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "MR01-Q1",
+      "unitId": "MR01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "RA pleural fluid signature",
+      "stem": "A 56-year-old woman with seropositive rheumatoid arthritis develops a right-sided exudative pleural effusion. Which pleural fluid biochemical finding is most characteristic of rheumatoid pleuritis?",
+      "options": [
+        {
+          "text": "Transudate with serum-pleural protein >3.1",
+          "rationale": "Rheumatoid pleuritis is a classic exudate."
+        },
+        {
+          "text": "Markedly elevated pleural amylase",
+          "rationale": "Characteristic of pancreatitis or esophageal rupture."
+        },
+        {
+          "text": "Glucose <30 mg/dL with low pH",
+          "rationale": "Rheumatoid pleural effusions classically show profoundly low glucose (<30 mg/dL), low pH (<7.2), high LDH, and low complement."
+        },
+        {
+          "text": "Glucose >120 mg/dL with chylomicrons",
+          "rationale": "Describes chylothorax, not rheumatoid pleuritis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Extra-articular pleural effusion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR01-Q2",
+      "unitId": "MR01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Felty syndrome triad",
+      "stem": "A 61-year-old man with longstanding erosive seropositive RA presents with recurrent leg ulcers, splenomegaly, and an absolute neutrophil count of 600/mm3. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Still disease",
+          "rationale": "Quotidian fever, salmon-pink rash, and markedly elevated ferritin."
+        },
+        {
+          "text": "Caplan syndrome",
+          "rationale": "RA plus coal-worker pneumoconiosis pulmonary nodules."
+        },
+        {
+          "text": "Felty syndrome",
+          "rationale": "Classic triad of severe seropositive RA, splenomegaly, and neutropenia."
+        },
+        {
+          "text": "Lofgren syndrome",
+          "rationale": "Acute sarcoidosis triad of erythema nodosum, BHL, and ankle arthritis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Felty Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560890/",
+          "locator": "Classic triad",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR01-Q3",
+      "unitId": "MR01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Preoperative airway precaution in RA",
+      "stem": "A 58-year-old woman with 15-year severe RA is scheduled for elective knee arthroplasty under general anesthesia. Which spine radiograph is essential preoperatively to avoid catastrophic spinal cord injury during intubation?",
+      "options": [
+        {
+          "text": "Thoracic spine lateral view",
+          "rationale": "RA spares the thoracolumbar spine."
+        },
+        {
+          "text": "Lumbar spine oblique views",
+          "rationale": "Lumbosacral spine is spared in RA."
+        },
+        {
+          "text": "Sacroiliac joint Ferguson view",
+          "rationale": "Evaluates ankylosing spondylitis, not RA."
+        },
+        {
+          "text": "Cervical flexion-extension views",
+          "rationale": "Screens for C1–C2 atlantoaxial subluxation caused by transverse ligament destruction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Atlantoaxial subluxation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR02-Q1",
+      "unitId": "MR02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SLE antibody tracking renal flares",
+      "stem": "A 27-year-old woman with SLE develops frothy urine, RBC casts, and falling C3/C4 levels. Which autoantibody titer most reliably rises during active lupus nephritis flares?",
+      "options": [
+        {
+          "text": "Anti-centromere",
+          "rationale": "Associated with limited cutaneous systemic sclerosis (CREST)."
+        },
+        {
+          "text": "Anti-histone",
+          "rationale": "Characteristic of drug-induced lupus, which typically spares the kidneys."
+        },
+        {
+          "text": "Anti-Smith (anti-Sm)",
+          "rationale": "Most specific for SLE diagnosis, but levels do not track flare activity."
+        },
+        {
+          "text": "Anti-dsDNA",
+          "rationale": "Anti-dsDNA titers correlate tightly with SLE disease activity and Class IV lupus nephritis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Anti-dsDNA and flares",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR02-Q2",
+      "unitId": "MR02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Neonatal lupus congenital heart block antibody",
+      "stem": "A newborn delivered to a mother with SLE has a persistent fetal heart rate of 52/min due to irreversible complete third-degree AV block. Transplacental passage of which maternal IgG antibody caused this?",
+      "options": [
+        {
+          "text": "Anti-Ro/SSA",
+          "rationale": "Maternal anti-Ro/SSA (and anti-La/SSB) cross the placenta and inflame the fetal AV conduction node."
+        },
+        {
+          "text": "Anti-U1 RNP",
+          "rationale": "High titers define mixed connective tissue disease (MCTD)."
+        },
+        {
+          "text": "Anti-Scl-70",
+          "rationale": "Marker of diffuse systemic sclerosis."
+        },
+        {
+          "text": "Anti-Jo-1",
+          "rationale": "Marker of antisynthetase myositis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Neonatal lupus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR02-Q3",
+      "unitId": "MR02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hydroxychloroquine baseline and monitoring toxicity",
+      "stem": "All patients with SLE are recommended long-term hydroxychloroquine to reduce flares and mortality. Which organ requires baseline and annual specialist screening after 5 years of use?",
+      "options": [
+        {
+          "text": "Hepatic sinusoids (cirrhosis)",
+          "rationale": "Major monitoring target for methotrexate."
+        },
+        {
+          "text": "Cochlea (sensorineural deafness)",
+          "rationale": "Classic toxicity of aminoglycosides or loop diuretics."
+        },
+        {
+          "text": "Pulmonary alveoli (fibrosis)",
+          "rationale": "Classic toxicity of methotrexate, amiodarone, or bleomycin."
+        },
+        {
+          "text": "Retina (bull's-eye maculopathy)",
+          "rationale": "Cumulative hydroxychloroquine exposure risks irreversible retinal pigment epithelial toxicity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Hydroxychloroquine screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR03-Q1",
+      "unitId": "MR03",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anticoagulant choice in triple-positive APS",
+      "stem": "A 34-year-old woman with an unprovoked ischemic stroke and DVT tests persistently positive (>12 weeks apart) for lupus anticoagulant, anticardiolipin IgG, and anti-beta-2-GPI IgG. Which long-term anticoagulant is indicated?",
+      "options": [
+        {
+          "text": "Low-dose aspirin monotherapy",
+          "rationale": "Inadequate secondary prophylaxis after documented arterial and venous thrombosis."
+        },
+        {
+          "text": "Apixaban 5 mg twice daily",
+          "rationale": "DOACs are avoided in high-risk/triple-positive APS."
+        },
+        {
+          "text": "Rivaroxaban 20 mg daily",
+          "rationale": "TRAPS trial showed DOACs increase recurrent arterial thrombosis in triple-positive APS."
+        },
+        {
+          "text": "Warfarin targeting INR 2.0–3.0",
+          "rationale": "Vitamin K antagonists (warfarin) remain the gold-standard secondary prophylaxis in thrombotic APS."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Antiphospholipid Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430980/",
+          "locator": "Warfarin vs DOACs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR03-Q2",
+      "unitId": "MR03",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lupus anticoagulant paradoxical mixing study",
+      "stem": "A patient with recurrent miscarriages and a DVT has an elevated baseline aPTT of 64 seconds that FAILS to correct on a 1:1 normal plasma mixing study. What does this confirm?",
+      "options": [
+        {
+          "text": "Circulating phospholipid inhibitor (lupus anticoagulant)",
+          "rationale": "Lupus anticoagulant interferes with in vitro phospholipid clotting assays without correcting on mixing, yet causes thrombosis in vivo."
+        },
+        {
+          "text": "Factor XII contact deficiency",
+          "rationale": "Corrects on 1:1 mixing and causes neither bleeding nor thrombosis."
+        },
+        {
+          "text": "Factor VIII deficiency (hemophilia A)",
+          "rationale": "Factor deficiencies correct on a 1:1 mixing study."
+        },
+        {
+          "text": "Severe vitamin K deficiency",
+          "rationale": "Corrects on 1:1 mixing and prolongs PT first."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Antiphospholipid Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430980/",
+          "locator": "Mixing study paradox",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR04-Q1",
+      "unitId": "MR04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Scleroderma renal crisis emergency therapy",
+      "stem": "A 48-year-old woman with diffuse systemic sclerosis (anti-RNA polymerase III+) recently given high-dose prednisone develops BP 214/126 mmHg, schistocytes, and creatinine 3.1 mg/dL. What is the immediate life-saving medication?",
+      "options": [
+        {
+          "text": "IV methylprednisolone pulse",
+          "rationale": "High-dose steroids precipitate and worsen scleroderma renal crisis."
+        },
+        {
+          "text": "Oral captopril",
+          "rationale": "Immediate ACE inhibition halts RAAS-driven renal ischemia and drastically cuts mortality."
+        },
+        {
+          "text": "IV propranolol bolus",
+          "rationale": "Beta-blockers worsen Raynaud/vasospasm and fail to block RAAS crisis."
+        },
+        {
+          "text": "Oral cyclophosphamide",
+          "rationale": "Not an acute therapy for malignant hypertensive renal crisis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Scleroderma Renal Crisis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557686/",
+          "locator": "Captopril first-line",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR04-Q2",
+      "unitId": "MR04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Limited cutaneous SSc antibody and late complication",
+      "stem": "A 52-year-old woman with Raynaud phenomenon, esophageal dysmotility, sclerodactyly, and facial telangiectasias tests positive for anti-centromere antibodies. Which pulmonary complication is she at highest risk of developing?",
+      "options": [
+        {
+          "text": "Upper-lobe fibrobullous disease",
+          "rationale": "Classic extra-articular manifestation of ankylosing spondylitis."
+        },
+        {
+          "text": "Cavitary pulmonary necrotizing nodules",
+          "rationale": "Characteristic of GPA (c-ANCA) or rheumatoid nodules."
+        },
+        {
+          "text": "Eosinophilic pulmonary infiltrates",
+          "rationale": "Characteristic of EGPA."
+        },
+        {
+          "text": "Pulmonary arterial hypertension (PAH)",
+          "rationale": "Limited cutaneous SSc (anti-centromere+) carries a high risk of isolated late pulmonary arterial hypertension."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Systemic Sclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430875/",
+          "locator": "lcSSc and PAH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR04-Q3",
+      "unitId": "MR04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Diffuse systemic sclerosis ILD autoantibody",
+      "stem": "Which autoantibody is most strongly associated with diffuse cutaneous systemic sclerosis and progressive fibrotic interstitial lung disease (NSIP)?",
+      "options": [
+        {
+          "text": "Anti-La/SSB antibody",
+          "rationale": "Marker of Sjogren disease."
+        },
+        {
+          "text": "Anti-Scl-70 antibody",
+          "rationale": "Anti-Scl-70 predicts diffuse skin involvement and interstitial lung disease."
+        },
+        {
+          "text": "Anti-Mi-2 antibody",
+          "rationale": "Marker of classic dermatomyositis with favorable prognosis."
+        },
+        {
+          "text": "Anti-centromere",
+          "rationale": "Marker of limited cutaneous SSc."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Systemic Sclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430875/",
+          "locator": "Anti-Scl-70",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR05-Q1",
+      "unitId": "MR05",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sjogren disease lymphoma red flag",
+      "stem": "A 59-year-old woman with primary Sjogren disease develops persistent firm unilateral right parotid enlargement, palpable purpura, cryoglobulinemia, and falling serum C4. Which malignancy must be biopsied immediately?",
+      "options": [
+        {
+          "text": "Extranodal MALT B-cell lymphoma",
+          "rationale": "Chronic B-cell stimulation in Sjogren carries a 40x risk of parotid marginal zone (MALT) lymphoma."
+        },
+        {
+          "text": "Parotid mucoepidermoid carcinoma",
+          "rationale": "Salivary epithelial tumor not linked to low C4/cryoglobulinemia."
+        },
+        {
+          "text": "Anaplastic thyroid carcinoma",
+          "rationale": "Unrelated to parotid enlargement and cryoglobulinemia."
+        },
+        {
+          "text": "Hodgkin nodular sclerosis lymphoma",
+          "rationale": "B-cell NHL (MALT), not Hodgkin lymphoma, is the classic Sjogren complication."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Sjogren Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431049/",
+          "locator": "MALT lymphoma risk",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR05-Q2",
+      "unitId": "MR05",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sjogren renal tubular manifestation",
+      "stem": "A patient with anti-Ro/SSA-positive Sjogren disease presents with hypokalemic paralysis (K+ 2.4 mEq/L), hyperchloremic NAGMA, urine pH 6.8, and bilateral nephrocalcinosis. Which renal lesion is present?",
+      "options": [
+        {
+          "text": "Type 1 distal renal tubular acidosis",
+          "rationale": "Interstitial nephritis in Sjogren classically impairs collecting-duct H+ secretion causing distal RTA."
+        },
+        {
+          "text": "Type 4 hyperkalemic RTA",
+          "rationale": "Presents with hyperkalemia and acidic urine <5.5."
+        },
+        {
+          "text": "Minimal change disease",
+          "rationale": "Causes selective albuminuria without acidosis."
+        },
+        {
+          "text": "Membranous glomerulonephritis",
+          "rationale": "Presents with nephrotic proteinuria, not distal RTA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Sjogren Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431049/",
+          "locator": "Extraglandular RTA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR06-Q1",
+      "unitId": "MR06",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Inclusion body myositis distinctive pattern",
+      "stem": "A 66-year-old man has slowly progressive asymmetric weakness of finger flexion (difficulty opening jars) and knee extension (falls), mild CK elevation, rimmed vacuoles on muscle biopsy, and zero improvement on prednisone. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Statin necrotizing myopathy",
+          "rationale": "Severe symmetric proximal weakness with markedly high CK (>5,000) and anti-HMGCR."
+        },
+        {
+          "text": "Polymyositis",
+          "rationale": "Symmetric proximal weakness responsive to corticosteroids."
+        },
+        {
+          "text": "Inclusion body myositis",
+          "rationale": "Older men with asymmetric distal finger-flexor/quadriceps weakness, rimmed vacuoles, and steroid resistance."
+        },
+        {
+          "text": "Antisynthetase syndrome",
+          "rationale": "Presents with symmetric proximal myositis, ILD, and mechanic's hands."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Inclusion Body Myositis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563129/",
+          "locator": "Clinical and biopsy features",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR06-Q2",
+      "unitId": "MR06",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dermatomyositis malignancy autoantibody",
+      "stem": "A 62-year-old woman diagnosed with dermatomyositis (violaceous heliotrope eyelids, Gottron papules, perifascicular atrophy) tests strongly positive for anti-TIF1-gamma. What mandatory next workup is indicated?",
+      "options": [
+        {
+          "text": "Comprehensive age-appropriate cancer screening",
+          "rationale": "Anti-TIF1-gamma (and anti-NXP2) carries a very strong association with occult internal malignancy (ovarian, breast, lung, GI)."
+        },
+        {
+          "text": "Immediate temporal artery biopsy",
+          "rationale": "Indicated for giant cell arteritis, not dermatomyositis."
+        },
+        {
+          "text": "Minor labial salivary gland biopsy",
+          "rationale": "Diagnostic test for Sjogren disease."
+        },
+        {
+          "text": "Renal biopsy for wire-loop lesions",
+          "rationale": "Lupus nephritis evaluation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Dermatomyositis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558917/",
+          "locator": "Malignancy association",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR07-Q1",
+      "unitId": "MR07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Refractory axial spondyloarthritis escalation",
+      "stem": "A 29-year-old man with HLA-B27+ ankylosing spondylitis has persistent severe sacroiliitis and morning stiffness despite maximal continuous naproxen and physical therapy. What is the next recommended drug class?",
+      "options": [
+        {
+          "text": "TNF-alpha or IL-17A biologic inhibitor",
+          "rationale": "Axial SpA escalates directly from NSAIDs to anti-TNF (adalimumab) or anti-IL-17 (secukinumab)."
+        },
+        {
+          "text": "Oral methotrexate monotherapy",
+          "rationale": "Conventional DMARDs fail to control axial spine inflammation."
+        },
+        {
+          "text": "Oral sulfasalazine monotherapy",
+          "rationale": "Helps peripheral arthritis only, not axial spine disease."
+        },
+        {
+          "text": "Long-term systemic prednisone",
+          "rationale": "Chronic systemic glucocorticoids are strongly avoided in axial SpA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Ankylosing Spondylitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470173/",
+          "locator": "Biologic escalation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR07-Q2",
+      "unitId": "MR07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Earliest imaging modality for non-radiographic axial SpA",
+      "stem": "A 24-year-old man has 6 months of nocturnal inflammatory low back pain improving with exercise, yet plain pelvic X-rays of the sacroiliac joints are completely normal. Which test detects early active sacroiliitis?",
+      "options": [
+        {
+          "text": "Repeat plain X-ray in 2 weeks",
+          "rationale": "Radiographic sacroiliitis takes years to develop."
+        },
+        {
+          "text": "DEXA bone mineral density scan",
+          "rationale": "Measures osteoporosis, not active sacroiliitis."
+        },
+        {
+          "text": "Serum rheumatoid factor and anti-CCP",
+          "rationale": "Axial SpA is seronegative."
+        },
+        {
+          "text": "MRI of sacroiliac joints",
+          "rationale": "MRI detects active subchondral bone marrow edema years before plain radiographs show erosions or ankylosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Ankylosing Spondylitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470173/",
+          "locator": "Early MRI diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR07-Q3",
+      "unitId": "MR07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Psoriatic arthritis radiographic hallmark",
+      "stem": "A 44-year-old with nail pitting, sausage toes (dactylitis), and symmetric DIP joint arthritis has hand X-rays showing central bony resorption of the middle phalanx into a flared distal phalanx base. What is this sign called?",
+      "options": [
+        {
+          "text": "Pencil-in-cup deformity",
+          "rationale": "Classic erosive osteolysis of psoriatic arthritis (arthritis mutilans)."
+        },
+        {
+          "text": "Bamboo spine sign",
+          "rationale": "Syndesmophyte fusion in ankylosing spondylitis."
+        },
+        {
+          "text": "Punched-out rat-bite erosion",
+          "rationale": "Overhanging-edge erosions of chronic tophaceous gout."
+        },
+        {
+          "text": "Subchondral ivory eburnation",
+          "rationale": "Classic radiographic feature of osteoarthritis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Psoriatic Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539753/",
+          "locator": "Pencil-in-cup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR08-Q1",
+      "unitId": "MR08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Young-onset CPPD secondary metabolic workup",
+      "stem": "A 41-year-old man presents with acute knee swelling, chondrocalcinosis on X-ray, and rhomboid weakly positively birefringent crystals. Because he is under 50, which secondary metabolic disorders must be ruled out?",
+      "options": [
+        {
+          "text": "Hypothyroidism and acromegaly alone",
+          "rationale": "Hyperparathyroidism, hemochromatosis, and Gitelman hypomagnesemia are the core metabolic triggers."
+        },
+        {
+          "text": "Lesch-Nyhan and Von Gierke disease",
+          "rationale": "Cause hyperuricemia/gout, not CPPD."
+        },
+        {
+          "text": "Hyperparathyroidism and hemochromatosis",
+          "rationale": "Young-onset CPPD (<50y) is a classic clue to primary hyperparathyroidism, hemochromatosis, or hypomagnesemia."
+        },
+        {
+          "text": "Wilson disease and acute porphyria",
+          "rationale": "Not primary causes of young-onset chondrocalcinosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pseudogout (CPPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540151/",
+          "locator": "Secondary metabolic causes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR08-Q2",
+      "unitId": "MR08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute gout flare while already on allopurinol",
+      "stem": "A 58-year-old man taking allopurinol 300 mg daily for 2 years develops an acute tender swollen 1st MTP joint; serum uric acid is 5.8 mg/dL. What should you do with his allopurinol during the flare?",
+      "options": [
+        {
+          "text": "Replace allopurinol with low-dose aspirin",
+          "rationale": "Aspirin impairs urate excretion and is avoided for gout flares."
+        },
+        {
+          "text": "Continue allopurinol and add acute anti-inflammatory",
+          "rationale": "Continue established ULT unchanged while treating the flare with NSAID, colchicine, or steroid."
+        },
+        {
+          "text": "Stop allopurinol until the flare resolves",
+          "rationale": "Abruptly stopping established ULT causes urate fluctuations that prolong or worsen the flare."
+        },
+        {
+          "text": "Double allopurinol immediately without anti-inflammatories",
+          "rationale": "Rapid dose jump without flare therapy can worsen crystal shedding."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Gout",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Managing ULT during flares",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR08-Q3",
+      "unitId": "MR08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Polarized light microscopy of gout vs CPPD",
+      "stem": "On compensated polarized light microscopy of synovial fluid, needle-shaped crystals that appear YELLOW when parallel to the slow axis of the red compensator indicate which diagnosis?",
+      "options": [
+        {
+          "text": "Gout (monosodium urate, negatively birefringent)",
+          "rationale": "MSU needles are strongly negatively birefringent (Yellow when Parallel = 'Negative')."
+        },
+        {
+          "text": "Calcium oxalate arthritis",
+          "rationale": "Forms bipyramidal envelope crystals."
+        },
+        {
+          "text": "Pseudogout (CPPD, positively birefringent)",
+          "rationale": "CPPD rhomboids are weakly positively birefringent (Blue when Parallel)."
+        },
+        {
+          "text": "Basic calcium phosphate (hydroxyapatite)",
+          "rationale": "Too small to see clearly on light microscopy; requires Alizarin red stain."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Gout",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Birefringence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR09-Q1",
+      "unitId": "MR09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Giant cell arteritis immediate visual protection",
+      "stem": "A 71-year-old woman with temporal headache, jaw claudication, and ESR 96 mm/hr reports transient painless vision loss in her right eye this morning. What is the single most urgent next step?",
+      "options": [
+        {
+          "text": "Schedule temporal artery biopsy before steroids",
+          "rationale": "Delaying steroids risks irreversible bilateral blindness; biopsy stays positive for 1–2 weeks after starting steroids."
+        },
+        {
+          "text": "Start low-dose oral prednisone 10 mg daily",
+          "rationale": "10–15 mg treats isolated PMR, NOT vision-threatening GCA."
+        },
+        {
+          "text": "Start immediate high-dose IV methylprednisolone",
+          "rationale": "Visual symptoms in suspected GCA mandate immediate IV pulse glucocorticoids to prevent permanent blindness."
+        },
+        {
+          "text": "Order carotid duplex ultrasound first",
+          "rationale": "Do not delay steroid therapy for imaging."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Giant Cell Arteritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459376/",
+          "locator": "Immediate IV steroids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR09-Q2",
+      "unitId": "MR09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Polyarteritis nodosa distinguishing feature",
+      "stem": "A 47-year-old HBsAg-positive man develops wrist drop (mononeuritis multiplex), livedo reticularis, postprandial abdominal pain, and renal microaneurysms on angiography. Which organ is classically SPARED?",
+      "options": [
+        {
+          "text": "Mesenteric arteries",
+          "rationale": "Commonly involved, causing abdominal angina/bowel infarction."
+        },
+        {
+          "text": "Lungs (pulmonary vasculature)",
+          "rationale": "PAN is ANCA-negative and characteristically spares the lungs and renal glomeruli."
+        },
+        {
+          "text": "Peripheral vasa nervorum",
+          "rationale": "Commonly affected, causing mononeuritis multiplex."
+        },
+        {
+          "text": "Renal arcuate/interlobar arteries",
+          "rationale": "Produces hypertension and angiographic microaneurysms."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Polyarteritis Nodosa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482157/",
+          "locator": "Pulmonary sparing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR09-Q3",
+      "unitId": "MR09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Takayasu arteritis classic profile",
+      "stem": "A 26-year-old Indian woman has arm claudication, absent left radial pulse, BP 156/92 mmHg in the right arm vs 114/70 mmHg in the left arm, and a subclavian bruit. Which vasculitis fits best?",
+      "options": [
+        {
+          "text": "Buerger disease (thromboangiitis obliterans)",
+          "rationale": "Affects distal small/medium limb vessels in heavy male smokers."
+        },
+        {
+          "text": "Takayasu arteritis",
+          "rationale": "Granulomatous large-vessel panarteritis in young Asian women (<40y) causing pulse/BP discrepancy."
+        },
+        {
+          "text": "Microscopic polyangiitis",
+          "rationale": "Small-vessel p-ANCA vasculitis causing RPGN and alveolar hemorrhage."
+        },
+        {
+          "text": "Giant cell arteritis",
+          "rationale": "Occurs almost exclusively in adults >50 years old."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Takayasu Arteritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459127/",
+          "locator": "Young women pulse deficit",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR10-Q1",
+      "unitId": "MR10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "GPA vs MPA clinical and serologic distinction",
+      "stem": "A 51-year-old man has chronic bloody nasal crusts, a saddle-nose deformity, cavitary lung nodules, RBC casts, and c-ANCA (anti-PR3) positivity. Which pathologic feature separates this from microscopic polyangiitis?",
+      "options": [
+        {
+          "text": "Linear IgG glomerular deposits",
+          "rationale": "Seen in Goodpasture anti-GBM disease, not AAV."
+        },
+        {
+          "text": "Diffuse alveolar capillaritis",
+          "rationale": "Can occur in both GPA and MPA."
+        },
+        {
+          "text": "Pauci-immune crescentic glomerulonephritis",
+          "rationale": "Shared by both GPA and MPA."
+        },
+        {
+          "text": "Necrotizing granulomatous inflammation",
+          "rationale": "Both GPA and MPA cause pauci-immune RPGN, but ONLY GPA has necrotizing granulomas and destructive upper airway lesions."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Granulomatosis with Polyangiitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557827/",
+          "locator": "GPA vs MPA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR10-Q2",
+      "unitId": "MR10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Leading cause of mortality in EGPA",
+      "stem": "A 45-year-old with adult-onset severe asthma, nasal polyps, 24% peripheral eosinophilia, and foot drop is diagnosed with EGPA. Involvement of which organ is the leading cause of death?",
+      "options": [
+        {
+          "text": "Peripheral nerves (mononeuritis)",
+          "rationale": "Common cause of morbidity, not mortality."
+        },
+        {
+          "text": "Nasal septum (cartilage perforation)",
+          "rationale": "Characteristic of GPA, not a leading cause of EGPA death."
+        },
+        {
+          "text": "Glomeruli (crescentic nephritis)",
+          "rationale": "Less common and less fatal in EGPA than cardiac disease."
+        },
+        {
+          "text": "Myocardium (eosinophilic myocarditis)",
+          "rationale": "Cardiac involvement (myocarditis, arrhythmias, heart failure) accounts for nearly half of EGPA deaths."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · EGPA",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537099/",
+          "locator": "Cardiac mortality",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR10-Q3",
+      "unitId": "MR10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Mixed cryoglobulinemia viral etiology",
+      "stem": "A 55-year-old develops palpable purpura, arthralgias, membranoproliferative GN, positive rheumatoid factor, and markedly depressed C4. Which chronic viral infection is the most common cause?",
+      "options": [
+        {
+          "text": "Hepatitis C virus (HCV)",
+          "rationale": "Chronic HCV drives >80% of Type II/III mixed cryoglobulinemic vasculitis."
+        },
+        {
+          "text": "Parvovirus B19",
+          "rationale": "Causes erythema infectiosum and aplastic crisis."
+        },
+        {
+          "text": "Epstein-Barr virus (EBV)",
+          "rationale": "Not the predominant driver of mixed cryoglobulinemia."
+        },
+        {
+          "text": "Hepatitis B virus (HBV)",
+          "rationale": "Classic viral association of polyarteritis nodosa (PAN)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Granulomatosis with Polyangiitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557827/",
+          "locator": "Small-vessel vasculitis differential",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR11-Q1",
+      "unitId": "MR11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lofgren syndrome acute sarcoidosis",
+      "stem": "A 30-year-old woman presents with acute fever, painful erythematous pretibial nodules (erythema nodosum), bilateral ankle periarthritis, and symmetric bilateral hilar adenopathy on CXR. What is the diagnosis and prognosis?",
+      "options": [
+        {
+          "text": "Primary tuberculosis; start 4-drug RIPE immediately",
+          "rationale": "Symmetric BHL + erythema nodosum + ankle periarthritis is classic Lofgren syndrome."
+        },
+        {
+          "text": "Heerfordt syndrome; requires immediate pacemaker",
+          "rationale": "Heerfordt triad is uveitis, parotitis, and CN VII palsy."
+        },
+        {
+          "text": "Lofgren syndrome; high spontaneous remission rate",
+          "rationale": "Classic acute sarcoidosis triad with >80% spontaneous remission, usually managed with NSAIDs."
+        },
+        {
+          "text": "Stage IV pulmonary sarcoidosis; poor prognosis",
+          "rationale": "BHL alone is Stage I, not fibrotic Stage IV."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Sarcoidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430687/",
+          "locator": "Lofgren syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR11-Q2",
+      "unitId": "MR11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mechanism of hypercalcemia in sarcoidosis",
+      "stem": "A sarcoidosis patient has serum Ca2+ 12.1 mg/dL, suppressed intact PTH, and elevated 1,25-dihydroxyvitamin D. What enzyme inside granuloma macrophages drives this?",
+      "options": [
+        {
+          "text": "Alkaline phosphatase",
+          "rationale": "Does not hydroxylate vitamin D."
+        },
+        {
+          "text": "Angiotensin-converting enzyme",
+          "rationale": "Elevated as a granuloma marker, but does not activate vitamin D."
+        },
+        {
+          "text": "25-hydroxylase",
+          "rationale": "Hepatic enzyme unaffected by granulomas."
+        },
+        {
+          "text": "1-alpha-hydroxylase",
+          "rationale": "Activated epithelioid macrophages autonomously express 1-alpha-hydroxylase, converting 25-OH-D to active calcitriol."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Sarcoidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430687/",
+          "locator": "Hypercalcemia mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR12-Q1",
+      "unitId": "MR12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Surviving Sepsis first-line vasopressor",
+      "stem": "A 64-year-old man with urosepsis remains hypotensive (MAP 54 mmHg, lactate 4.2 mmol/L) after 30 mL/kg balanced crystalloid resuscitation. What is the first-line vasopressor and target MAP?",
+      "options": [
+        {
+          "text": "Phenylephrine targeting MAP >=80 mmHg",
+          "rationale": "Pure alpha-1 agonist decreases stroke volume and is not first-line."
+        },
+        {
+          "text": "Norepinephrine targeting MAP >=65 mmHg",
+          "rationale": "Norepinephrine is mandatory first-line for septic shock with initial MAP target >=65 mmHg."
+        },
+        {
+          "text": "Dobutamine monotherapy targeting MAP >=65",
+          "rationale": "Inotrope that can worsen vasodilation; not a first-line vasopressor."
+        },
+        {
+          "text": "Dopamine targeting MAP >=75 mmHg",
+          "rationale": "Dopamine increases tachyarrhythmias and mortality."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594258/",
+          "locator": "First-line norepinephrine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR12-Q2",
+      "unitId": "MR12",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sepsis-3 septic shock diagnostic criteria",
+      "stem": "Under Sepsis-3 criteria, which two clinical findings after adequate fluid resuscitation define septic shock?",
+      "options": [
+        {
+          "text": "SIRS >=2 criteria AND fever >38.3°C",
+          "rationale": "Replaced by SOFA organ dysfunction in Sepsis-3."
+        },
+        {
+          "text": "Positive blood culture AND WBC >15,000",
+          "rationale": "Neither bacteremia nor leukocytosis defines shock."
+        },
+        {
+          "text": "qSOFA >=2 AND procalcitonin >0.5",
+          "rationale": "qSOFA is not a diagnostic criterion for septic shock."
+        },
+        {
+          "text": "Vasopressor for MAP >=65 AND lactate >2 mmol/L",
+          "rationale": "Both persistent vasopressor need and hyperlactatemia >2 mmol/L define Sepsis-3 septic shock."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Sepsis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Sepsis-3 criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR12-Q3",
+      "unitId": "MR12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Refractory septic shock adjuncts",
+      "stem": "A septic shock patient on high-dose norepinephrine (0.4 mcg/kg/min) still has MAP 58 mmHg. Which second-line vasopressor and adjunctive steroid are recommended by Surviving Sepsis guidelines?",
+      "options": [
+        {
+          "text": "Midodrine and fludrocortisone alone",
+          "rationale": "Not acute ICU shock rescue agents."
+        },
+        {
+          "text": "Vasopressin (0.03 U/min) and IV hydrocortisone",
+          "rationale": "Fixed-dose vasopressin is second-line, and IV hydrocortisone 200 mg/day is added for ongoing vasopressor-refractory shock."
+        },
+        {
+          "text": "Dopamine and oral prednisone",
+          "rationale": "Dopamine is avoided; IV hydrocortisone is preferred over oral prednisone."
+        },
+        {
+          "text": "Isoproterenol and IV dexamethasone",
+          "rationale": "Isoproterenol drops SVR and worsens septic shock."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594258/",
+          "locator": "Vasopressin and hydrocortisone",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR13-Q1",
+      "unitId": "MR13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Neurogenic shock hemodynamic signature",
+      "stem": "After a T3 spinal cord transection in a motorcycle crash, a 28-year-old has BP 74/42 mmHg, warm flushed extremities, and a heart rate of 46/min. Which shock state is present?",
+      "options": [
+        {
+          "text": "Hypovolemic hemorrhagic shock",
+          "rationale": "Causes cold clammy skin and compensatory tachycardia."
+        },
+        {
+          "text": "Obstructive tension pneumothorax",
+          "rationale": "Causes JVD, tachycardia, and high SVR."
+        },
+        {
+          "text": "Cardiogenic shock",
+          "rationale": "Causes cold extremities, tachycardia, and high SVR."
+        },
+        {
+          "text": "Neurogenic distributive shock",
+          "rationale": "Loss of T1–T4 cardiac sympathetic tone causes vasodilation (low SVR) plus unopposed vagal bradycardia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Circulatory Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Neurogenic shock",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR13-Q2",
+      "unitId": "MR13",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pulmonary artery catheter profile of cardiogenic shock",
+      "stem": "Which Swan-Ganz hemodynamic profile confirms left-ventricular cardiogenic shock after an anterior STEMI?",
+      "options": [
+        {
+          "text": "PCWP low, CO low, SVR high, SvO2 low",
+          "rationale": "Classic hypovolemic shock."
+        },
+        {
+          "text": "PCWP low, CO low, SVR low, SvO2 high",
+          "rationale": "Not a standard cardiogenic profile."
+        },
+        {
+          "text": "PCWP low, CO high, SVR low, SvO2 high",
+          "rationale": "Classic early distributive (septic) shock."
+        },
+        {
+          "text": "PCWP high, CO low, SVR high, SvO2 low",
+          "rationale": "Pump failure backs pressure into the LA (high PCWP >18), drops CO/SvO2, and triggers reflex vasoconstriction (high SVR)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Cardiogenic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470316/",
+          "locator": "Hemodynamic profile",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR14-Q1",
+      "unitId": "MR14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ventilator high PIP with normal plateau pressure",
+      "stem": "An intubated COPD patient suddenly triggers a high-pressure alarm: peak inspiratory pressure (PIP) jumps from 26 to 44 cmH2O, while inspiratory-hold plateau pressure (Pplat) remains 19 cmH2O. What is the cause?",
+      "options": [
+        {
+          "text": "Increased airway resistance",
+          "rationale": "Widened PIP-Pplat gradient (>5 cmH2O) with normal Pplat localizes the problem to airway resistance."
+        },
+        {
+          "text": "Acute tension pneumothorax",
+          "rationale": "Reduces compliance, raising BOTH PIP and Pplat."
+        },
+        {
+          "text": "Worsening ARDS pulmonary edema",
+          "rationale": "Reduces compliance, raising BOTH PIP and Pplat."
+        },
+        {
+          "text": "Right mainstem bronchus intubation",
+          "rationale": "Reduces effective lung compliance, raising BOTH PIP and Pplat."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Mechanical Ventilation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "PIP vs Pplat",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR14-Q2",
+      "unitId": "MR14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "ARDS mortality-reducing interventions",
+      "stem": "A 52-year-old with severe pneumonia ARDS has PaO2/FiO2 of 92 mmHg on PEEP 14 cmH2O. Which two ventilator/positioning interventions have the strongest RCT evidence for reducing mortality?",
+      "options": [
+        {
+          "text": "Aggressive IV fluid loading and supine rest",
+          "rationale": "Conservative fluid strategy—not fluid loading—shortens ventilator days."
+        },
+        {
+          "text": "Zero PEEP and routine high-frequency oscillation",
+          "rationale": "Zero PEEP worsens atelectrauma; HFOV does not improve adult ARDS survival."
+        },
+        {
+          "text": "Tidal volume 10 mL/kg actual weight and inhaled NO",
+          "rationale": "High tidal volumes cause barotrauma; inhaled NO improves oxygenation without lowering mortality."
+        },
+        {
+          "text": "Tidal volume 4–6 mL/kg PBW and prone positioning",
+          "rationale": "Low tidal volume (PBW, Pplat <=30) and early prone ventilation (>=12–16 h/day for P/F <150) reduce ARDS mortality."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · ARDS",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Lung-protective ventilation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR14-Q3",
+      "unitId": "MR14",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Extubation readiness RSBI threshold",
+      "stem": "During a spontaneous breathing trial (SBT), a patient breathes at RR 20/min with tidal volume 0.50 L (RSBI = 40). What RSBI threshold generally predicts successful weaning from mechanical ventilation?",
+      "options": [
+        {
+          "text": "RSBI exactly equal to PaCO2",
+          "rationale": "RSBI is purely RR divided by tidal volume in liters."
+        },
+        {
+          "text": "RSBI > 150 breaths/min/L",
+          "rationale": "Indicates rapid shallow breathing and high extubation failure risk."
+        },
+        {
+          "text": "RSBI > 200 breaths/min/L",
+          "rationale": "Strongly predicts weaning failure."
+        },
+        {
+          "text": "RSBI < 105 breaths/min/L",
+          "rationale": "Rapid shallow breathing index (RR/VT in liters) <105 indicates adequate respiratory reserve for extubation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Mechanical Ventilation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Weaning and RSBI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR15-Q1",
+      "unitId": "MR15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Severe symptomatic hyponatremia initial bolus",
+      "stem": "A 68-year-old woman on hydrochlorothiazide arrives actively seizing with serum Na+ 112 mEq/L. What is the immediate life-saving intervention?",
+      "options": [
+        {
+          "text": "Oral tolvaptan 15 mg tablet",
+          "rationale": "Too slow and unpredictable for acute seizing patients."
+        },
+        {
+          "text": "Fluid restriction to 800 mL/day alone",
+          "rationale": "Too slow for active hyponatremic cerebral edema and seizures."
+        },
+        {
+          "text": "IV 3% hypertonic saline 100 mL bolus",
+          "rationale": "Rapidly raising Na+ by 4–6 mEq/L with 3% saline aborts seizures and prevents herniation."
+        },
+        {
+          "text": "IV 5% dextrose in water (D5W)",
+          "rationale": "Worsens free-water excess and fatal brain herniation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "3% saline emergency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR15-Q2",
+      "unitId": "MR15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Rescue for over-corrected chronic hyponatremia",
+      "stem": "A malnourished alcoholic admitted with Na+ 114 mEq/L has his sodium rise to 126 mEq/L (+12 mEq/L) within 10 hours due to brisk water diuresis. What immediate action prevents osmotic demyelination syndrome?",
+      "options": [
+        {
+          "text": "Administer IV D5W and IV desmopressin",
+          "rationale": "Desmopressin halts aquaresis while D5W re-lowers serum Na+ back under the <=8 mEq/L 24-hour cap."
+        },
+        {
+          "text": "Administer IV furosemide bolus",
+          "rationale": "Increases free-water loss and worsens over-correction."
+        },
+        {
+          "text": "Give IV mannitol 20% immediately",
+          "rationale": "Further raises plasma osmolality and accelerates demyelination."
+        },
+        {
+          "text": "Continue current saline infusion unchanged",
+          "rationale": "Risks catastrophic pontine myelinolysis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "ODS re-lowering",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR15-Q3",
+      "unitId": "MR15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Water deprivation test Central vs Nephrogenic DI",
+      "stem": "A patient with 7 L/day polyuria and urine osmolality 120 mOsm/kg undergoes water deprivation without urine concentration; after IV desmopressin, urine osmolality jumps to 480 mOsm/kg. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Primary psychogenic polydipsia",
+          "rationale": "Concentrates urine appropriately during water deprivation BEFORE desmopressin."
+        },
+        {
+          "text": "Complete nephrogenic diabetes insipidus",
+          "rationale": "Shows <10% change in urine osmolality after desmopressin."
+        },
+        {
+          "text": "Syndrome of inappropriate ADH",
+          "rationale": "Presents with concentrated urine and hyponatremia."
+        },
+        {
+          "text": "Central diabetes insipidus",
+          "rationale": ">50% rise in urine osmolality after exogenous desmopressin proves intact renal V2 receptors with deficient pituitary AVP."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Water balance and AVP",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR16-Q1",
+      "unitId": "MR16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Refractory hypokalemia and hypocalcemia cofactor",
+      "stem": "A patient with chronic alcoholism has persistent serum K+ 2.7 mEq/L and ionized Ca2+ 0.88 mmol/L despite large IV KCl and calcium gluconate infusions. Which unmeasured electrolyte deficiency explains this resistance?",
+      "options": [
+        {
+          "text": "Hypochloremia",
+          "rationale": "Associated with contraction alkalosis, not impaired PTH secretion."
+        },
+        {
+          "text": "Hypomagnesemia",
+          "rationale": "Low Mg2+ opens renal ROMK channels (wasting K+) and impairs PTH secretion/action (causing refractory hypocalcemia)."
+        },
+        {
+          "text": "Hyperphosphatemia",
+          "rationale": "Does not cause refractory renal potassium wasting."
+        },
+        {
+          "text": "Hypernatremia",
+          "rationale": "Not the driver of refractory hypokalemia and hypocalcemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hyperkalemia & Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "Magnesium-potassium coupling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR16-Q2",
+      "unitId": "MR16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Refeeding syndrome hallmark electrolyte crash",
+      "stem": "Three days after starting aggressive TPN in a severely malnourished patient, he develops acute heart failure, rhabdomyolysis, hemolysis, and respiratory failure. Which electrolyte crash defines refeeding syndrome?",
+      "options": [
+        {
+          "text": "Severe hypercalcemia",
+          "rationale": "Calcium is not elevated in refeeding syndrome."
+        },
+        {
+          "text": "Severe hypermagnesemia",
+          "rationale": "Refeeding causes HYPOmagnesemia."
+        },
+        {
+          "text": "Severe hypophosphatemia",
+          "rationale": "Insulin surge drives rapid cellular uptake of phosphate (plus K+ and Mg2+), depleting ATP and 2,3-BPG."
+        },
+        {
+          "text": "Severe hyperkalemia",
+          "rationale": "Refeeding causes HYPOkalemia via insulin-mediated shift."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Hyperkalemia & Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "Refeeding hypophosphatemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR17-Q1",
+      "unitId": "MR17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Beta-blocker refractory anaphylaxis rescue",
+      "stem": "A 65-year-old taking metoprolol develops contrast anaphylaxis with BP 66/38 mmHg and HR 50/min that fails to respond to two doses of IM epinephrine and IV crystalloids. Which drug reverses this refractory shock?",
+      "options": [
+        {
+          "text": "IV diphenhydramine alone",
+          "rationale": "H1 blockers relieve urticaria but do not reverse anaphylactic shock."
+        },
+        {
+          "text": "IV glucagon",
+          "rationale": "Glucagon increases cardiac cAMP and contractility independently of blocked beta-adrenergic receptors."
+        },
+        {
+          "text": "IV hydrocortisone monotherapy",
+          "rationale": "Takes hours to act and does not acutely rescue beta-blocked shock."
+        },
+        {
+          "text": "Oral cetirizine",
+          "rationale": "Ineffective for acute circulatory collapse."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Epinephrine",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482411/",
+          "locator": "Refractory anaphylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR17-Q2",
+      "unitId": "MR17",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diagnostic biomarker confirming anaphylaxis",
+      "stem": "Which serum mediator released from degranulated mast cells is measured within 1–3 hours of an acute event to confirm true anaphylaxis?",
+      "options": [
+        {
+          "text": "Serum tryptase",
+          "rationale": "Mast-cell tryptase has a longer half-life than histamine and peaks 1–3 hours after anaphylaxis."
+        },
+        {
+          "text": "Serum complement C1q",
+          "rationale": "Not an acute anaphylaxis degranulation marker."
+        },
+        {
+          "text": "Serum procalcitonin",
+          "rationale": "Marker of bacterial sepsis."
+        },
+        {
+          "text": "Serum angiotensin-converting enzyme",
+          "rationale": "Associated with sarcoidosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Epinephrine",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482411/",
+          "locator": "Mast cell tryptase",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR18-Q1",
+      "unitId": "MR18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Indian polyvalent ASV pediatric dosing rule",
+      "stem": "A 6-year-old boy (18 kg) in rural Andhra Pradesh is bitten by a Russell's viper and has a non-clotting 20-minute whole blood clotting test (20WBCT). How should the initial Indian polyvalent ASV dose be calculated?",
+      "options": [
+        {
+          "text": "Wait until serum creatinine rises >2.0",
+          "rationale": "Positive 20WBCT mandates immediate ASV without delay."
+        },
+        {
+          "text": "Exact same 10-vial dose as an adult",
+          "rationale": "ASV neutralizes injected venom load, which is identical regardless of victim age or body weight."
+        },
+        {
+          "text": "One-quarter of the adult dose by weight",
+          "rationale": "Weight-based reduction leaves unneutralized venom and risks fatal coagulopathy/AKI."
+        },
+        {
+          "text": "Half of the adult dose over 24 hours",
+          "rationale": "Underdosing delays venom neutralization."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate & Toxin Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Envenomation protocols",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR18-Q2",
+      "unitId": "MR18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Common Krait vs Spectacled Cobra neurotoxicity",
+      "stem": "A farmer sleeping on the floor wakes up with abdominal pain, bilateral ptosis, ophthalmoplegia, and progressive respiratory paralysis with minimal local bite-site swelling. Why is neostigmine ineffective if this is a Common Krait bite?",
+      "options": [
+        {
+          "text": "Krait venom acts solely on cardiac conduction",
+          "rationale": "Causes descending neuromuscular respiratory paralysis."
+        },
+        {
+          "text": "Neostigmine degrades polyvalent ASV antibodies",
+          "rationale": "No interaction between neostigmine and ASV."
+        },
+        {
+          "text": "Krait venom is purely hemotoxic without neurotoxins",
+          "rationale": "Krait venom is potently neurotoxic."
+        },
+        {
+          "text": "Krait beta-bungarotoxin destroys presynaptic terminals",
+          "rationale": "Presynaptic damage prevents ACh release, unlike cobra postsynaptic alpha-neurotoxin which responds to neostigmine."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate & Toxin Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Neuromuscular toxins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR19-Q1",
+      "unitId": "MR19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Earliest intraoperative sign of malignant hyperthermia",
+      "stem": "Ten minutes after induction with succinylcholine and sevoflurane, a patient develops masseter rigidity and a sudden steep rise in end-tidal CO2 from 36 to 68 mmHg before core temperature climbs. What is the specific antidote?",
+      "options": [
+        {
+          "text": "IV dantrolene",
+          "rationale": "Dantrolene blocks skeletal muscle ryanodine (RYR1) receptors, halting uncontrolled Ca2+ release and hypermetabolism."
+        },
+        {
+          "text": "IV bromocriptine",
+          "rationale": "Dopamine agonist used in neuroleptic malignant syndrome."
+        },
+        {
+          "text": "IV acetaminophen",
+          "rationale": "Ineffective in hypermetabolic ryanodine hyperthermia."
+        },
+        {
+          "text": "IV cyproheptadine",
+          "rationale": "5-HT2 antagonist used in serotonin syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Mechanical Ventilation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Rising EtCO2 emergency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR19-Q2",
+      "unitId": "MR19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Exertional heat stroke priority intervention",
+      "stem": "A marathon runner collapses with rectal temperature 41.4°C, confusion, and seizures. What is the single most critical mortality-reducing intervention?",
+      "options": [
+        {
+          "text": "Immediate rapid cold-water immersion cooling",
+          "rationale": "Rapid physical cooling to <39°C within 30 minutes is the cornerstone of heat stroke survival."
+        },
+        {
+          "text": "Oral electrolyte solution alone",
+          "rationale": "Unsafe in a seizing/confused patient and far too slow."
+        },
+        {
+          "text": "High-dose IV acetaminophen and ibuprofen",
+          "rationale": "Antipyretics do not lower hypothalamic set-point in heat stroke and worsen liver/renal injury."
+        },
+        {
+          "text": "IV dantrolene infusion first",
+          "rationale": "Not effective for environmental heat stroke."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Mechanical Ventilation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539742/",
+          "locator": "Hyperthermia resuscitation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR20-Q1",
+      "unitId": "MR20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tumor lysis syndrome metabolic tetrad",
+      "stem": "Twenty-four hours after initiating induction chemotherapy for Burkitt lymphoma, a patient develops acute oliguria and muscle cramps. Which classic electrolyte tetrad defines tumor lysis syndrome?",
+      "options": [
+        {
+          "text": "Low K+, high PO4, low uric acid, low Ca2+",
+          "rationale": "Potassium and uric acid are markedly elevated."
+        },
+        {
+          "text": "High K+, high PO4, high uric acid, low Ca2+",
+          "rationale": "Massive cell lysis releases K+, PO4, and nucleic acids (uric acid); excess phosphate chelates Ca2+ causing hypocalcemia."
+        },
+        {
+          "text": "High K+, low PO4, high uric acid, high Ca2+",
+          "rationale": "Phosphate is high and calcium is low."
+        },
+        {
+          "text": "Low K+, low PO4, low uric acid, high Ca2+",
+          "rationale": "Reverses all four TLS derangements."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Gout & Urate Oxidase",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Tumor lysis syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MR20-Q2",
+      "unitId": "MR20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rasburicase contraindication in TLS",
+      "stem": "Before administering rasburicase to a high-risk Burkitt lymphoma patient with serum uric acid 14.2 mg/dL, screening for which inherited enzyme deficiency is mandatory?",
+      "options": [
+        {
+          "text": "Glucose-6-phosphatase deficiency",
+          "rationale": "Von Gierke disease; not the rasburicase oxidative contraindication."
+        },
+        {
+          "text": "Pyruvate kinase deficiency",
+          "rationale": "Does not cause H2O2 methemoglobinemia like G6PD."
+        },
+        {
+          "text": "G6PD deficiency",
+          "rationale": "Rasburicase produces H2O2 while oxidizing urate to allantoin, triggering severe hemolysis and methemoglobinemia in G6PD deficiency."
+        },
+        {
+          "text": "Aldolase B deficiency",
+          "rationale": "Hereditary fructose intolerance."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Gout & Urate Oxidase",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Rasburicase G6PD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

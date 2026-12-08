@@ -1,0 +1,939 @@
+{
+  "module": "cardiovascular-inicet",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [],
+  "questions": [
+    {
+      "id": "CV01-INI1",
+      "unitId": "CV01",
+      "format": "multi_statement",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pulmonary vs systemic vascular resistance and flow",
+      "stem": "Consider the following statements regarding the normal adult pulmonary and systemic circulations at rest:\n1. Both circuits receive essentially identical cardiac output in series.\n2. Pulmonary vascular resistance is roughly one-tenth of systemic vascular resistance.\n3. Pulmonary veins carry deoxygenated blood from the lungs to the left atrium.\nWhich of the above statements are correct?",
+      "options": [
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 3 is false; pulmonary arteries carry deoxygenated blood."
+        },
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 3 is false because pulmonary veins return oxygenated blood."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "Output is matched in series and pulmonary resistance is ~1/10th of systemic; pulmonary veins carry oxygenated blood."
+        },
+        {
+          "text": "1, 2, and 3",
+          "rationale": "Statement 3 reverses pulmonary venous oxygenation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NIH/NHLBI · How blood flows through the heart",
+          "url": "https://www.nhlbi.nih.gov/health/heart/blood-flow",
+          "locator": "Pulmonary and systemic circuits",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV03-INI1",
+      "unitId": "CV03",
+      "format": "assertion_reason",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Physiologic splitting of S2 during inspiration",
+      "stem": "Assertion (A): The interval between A2 and P2 widens during normal inspiration.\nReason (R): Negative intrathoracic pressure increases venous return to the right heart, prolonging right ventricular ejection and delaying P2.",
+      "options": [
+        {
+          "text": "Both A and R are true, and R explains A",
+          "rationale": "Inspiratory venous return delays P2 while pulmonary pooling slightly advances A2, widening physiologic S2 splitting."
+        },
+        {
+          "text": "A is false, but R is true",
+          "rationale": "Normal S2 splitting clearly widens on inspiration and narrows on expiration."
+        },
+        {
+          "text": "A is true, but R is false",
+          "rationale": "Inspiratory fall in intrathoracic pressure genuinely increases right-sided venous return."
+        },
+        {
+          "text": "Both A and R are true, but R does not explain A",
+          "rationale": "R is the primary hemodynamic mechanism explaining physiologic inspiratory S2 splitting."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "OpenStax A&P 2e · §19.3 Cardiac cycle",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle",
+          "locator": "Heart sounds and valve closure",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV05-INI1",
+      "unitId": "CV05",
+      "format": "match",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cardiac action potential phases and ionic currents",
+      "stem": "Match the ventricular myocyte action potential phase with its dominant ionic current:\n1. Phase 0 — (a) Rapid inward Na+ current (INa)\n2. Phase 1 — (b) Transient outward K+ current (Ito)\n3. Phase 2 — (c) L-type Ca2+ influx balanced by K+ efflux\n4. Phase 3 — (d) Delayed rectifier K+ efflux (IKr/IKs)",
+      "options": [
+        {
+          "text": "1-c, 2-b, 3-a, 4-d",
+          "rationale": "ICa-L drives pacemaker phase 0, not ventricular myocyte phase 0."
+        },
+        {
+          "text": "1-a, 2-d, 3-c, 4-b",
+          "rationale": "Phase 1 notch is Ito, whereas phase 3 is delayed rectifier K+ efflux."
+        },
+        {
+          "text": "1-b, 2-a, 3-d, 4-c",
+          "rationale": "Reverses depolarization, notch, plateau, and repolarization currents."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "Upstroke is INa, notch is Ito, plateau is ICa-L vs IK, and repolarization is delayed rectifier IK."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "OpenStax A&P 2e · §19.2 Electrical activity",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity",
+          "locator": "Cardiac action potentials",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV07-INI1",
+      "unitId": "CV07",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Laplace law and concentric LV hypertrophy",
+      "stem": "In chronic severe aortic stenosis, left ventricular myocardial wall thickness increases in parallel with rising intraventricular systolic pressure. According to the Law of Laplace, which mechanical variable is primarily normalized by concentric hypertrophy?",
+      "options": [
+        {
+          "text": "End-diastolic chamber radius",
+          "rationale": "Concentric hypertrophy reduces or maintains chamber radius rather than normalizing it by dilation."
+        },
+        {
+          "text": "Peak systolic wall stress",
+          "rationale": "Wall stress = (P × r) / (2h); increasing wall thickness (h) offsets higher pressure (P) to normalize wall stress."
+        },
+        {
+          "text": "Aortic pulse wave velocity",
+          "rationale": "Pulse wave velocity reflects arterial stiffness, not ventricular wall geometry."
+        },
+        {
+          "text": "Diastolic coronary perfusion time",
+          "rationale": "Concentric LVH actually compromises subendocardial perfusion reserve rather than normalizing it."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "J Physiol · Cardiac efficiency and Starling Law",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9826111/",
+          "locator": "Wall stress and afterload",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV10-INI1",
+      "unitId": "CV10",
+      "format": "multi_statement",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Carotid sinus vs aortic arch baroreceptor afferents",
+      "stem": "Regarding arterial baroreceptor reflex pathways:\n1. Carotid sinus baroreceptors transmit via Hering's nerve (CN IX) to the NTS.\n2. Aortic arch baroreceptors transmit via the vagus nerve (CN X) to the NTS.\n3. Carotid sinus baroreceptors respond only to rises in blood pressure, not drops.\nWhich statements are true?",
+      "options": [
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 3 is false; aortic arch baroreceptors are less sensitive to falls, whereas carotid sinus detects both."
+        },
+        {
+          "text": "1, 2, and 3",
+          "rationale": "Statement 3 misstates carotid sinus bidirectional sensitivity."
+        },
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 is true and statement 3 is false."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "CN IX serves carotid sinus and CN X serves aortic arch; carotid sinus responds to both rises and falls in BP."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "PMC · Arterial and Cardiopulmonary Baroreflexes",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3253263/",
+          "locator": "Afferent cranial nerve pathways",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV12-INI1",
+      "unitId": "CV12",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "AV nodal artery origin and inferior MI conduction block",
+      "stem": "A 61-year-old man with acute inferior wall STEMI develops transient Mobitz type I second-degree AV block. Occlusion of which coronary vessel most commonly compromises the AV nodal artery?",
+      "options": [
+        {
+          "text": "Left anterior descending artery",
+          "rationale": "LAD supplies the anterior two-thirds of the septum and His–Purkinje bundles, not typically the AV node."
+        },
+        {
+          "text": "Obtuse marginal branch",
+          "rationale": "Obtuse marginals arise from LCx and supply the lateral LV wall."
+        },
+        {
+          "text": "Right coronary artery",
+          "rationale": "In ~80–85% of hearts (right-dominant), the AV nodal artery arises from the distal RCA near the crux."
+        },
+        {
+          "text": "Left main coronary artery",
+          "rationale": "Left main occlusion causes catastrophic anterolateral ischemia/cardiogenic shock, not isolated RCA nodal block."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "OpenStax A&P 2e · §19.1 Heart anatomy",
+          "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/19-1-heart-anatomy",
+          "locator": "Coronary arteries and dominance",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV14-INI1",
+      "unitId": "CV14",
+      "format": "match",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Fetal circulatory structures and adult remnants",
+      "stem": "Match each fetal vascular structure with its adult fibrous remnant:\n1. Umbilical vein — (a) Ligamentum teres hepatis\n2. Ductus venosus — (b) Ligamentum venosum\n3. Ductus arteriosus — (c) Ligamentum arteriosum\n4. Umbilical arteries — (d) Medial umbilical ligaments",
+      "options": [
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps ligamentum teres (umbilical vein) and ligamentum venosum (ductus venosus)."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps umbilical vein and umbilical artery remnants."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "Each fetal shunt/vessel obliterates cleanly into its named adult ligament."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps ductus venosus and ductus arteriosus remnants."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Embryology, Fetal Circulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537149/",
+          "locator": "Postnatal remnants",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV16-INI1",
+      "unitId": "CV16",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Guyton venous return and cardiac function curves in acute hemorrhage",
+      "stem": "Immediately after acute uncompensated blood loss (before baroreflex activation), how does the Guyton venous return curve shift on a cardiac output vs right atrial pressure plot?",
+      "options": [
+        {
+          "text": "Parallel shift rightward with higher MSFP",
+          "rationale": "Rightward shift occurs with fluid transfusion or venoconstriction, not hemorrhage."
+        },
+        {
+          "text": "Upward shift of the cardiac function curve",
+          "rationale": "Upward cardiac curve shift reflects increased contractility (positive inotropy)."
+        },
+        {
+          "text": "Parallel shift leftward with lower MSFP",
+          "rationale": "Reduced stressed blood volume lowers mean systemic filling pressure (x-intercept) without immediately altering venous resistance."
+        },
+        {
+          "text": "Counterclockwise rotation with higher slope",
+          "rationale": "Higher slope reflects decreased resistance to venous return (e.g., AV fistula)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Critical Care · Venous return and MSFP",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9128096/",
+          "locator": "Guyton venous return model",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV18-INI1",
+      "unitId": "CV18",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "LV pressure–volume loop in isolated afterload increase",
+      "stem": "In an isolated left ventricle with fixed preload and fixed contractility, arterial resistance increases acutely. How does the next single-beat pressure–volume loop deform?",
+      "options": [
+        {
+          "text": "Taller and narrower with increased ESV",
+          "rationale": "Higher aortic pressure delays valve opening and halts ejection earlier, raising peak pressure and ESV while shrinking stroke volume."
+        },
+        {
+          "text": "Steeper ESPVR with decreased ESV",
+          "rationale": "Reflects increased intrinsic contractility, which is held fixed here."
+        },
+        {
+          "text": "Wider rightward with unchanged peak pressure",
+          "rationale": "Reflects increased preload (EDV) at constant afterload."
+        },
+        {
+          "text": "Shorter and wider with decreased ESV",
+          "rationale": "Occurs with decreased afterload (arteriolar vasodilation), not increased afterload."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CV Physiology · Ventricular PV relationship",
+          "url": "https://cvphysiology.com/cardiac-function/cf024",
+          "locator": "Effects of afterload on PV loop",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV22-INI1",
+      "unitId": "CV22",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "2025 AHA/ACC High Blood Pressure Guideline updates",
+      "stem": "Regarding the 2025 AHA/ACC High Blood Pressure Guideline:\n1. The PREVENT risk equation (>=7.5% 10-year CVD risk) guides Stage 1 hypertension pharmacotherapy.\n2. Urine albumin-to-creatinine ratio (uACR) is added to routine initial laboratory evaluation.\n3. Asymptomatic BP >=180/120 mmHg without target-organ injury is termed 'severe hypertension' and managed orally.\nWhich of the above statements are correct?",
+      "options": [
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 is also correct; uACR is now part of initial testing."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "Statement 3 is also correct under the 2025 AHA/ACC terminology update."
+        },
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 1 is also correct; PREVENT replaces Pooled Cohort Equations."
+        },
+        {
+          "text": "1, 2, and 3",
+          "rationale": "All three reflect verified 2025 AHA/ACC High Blood Pressure Guideline changes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CCJM · 2025 AHA/ACC HBP Guideline Review",
+          "url": "https://www.ccjm.org/content/93/12/724",
+          "locator": "PREVENT >=7.5%, uACR, severe hypertension",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV24-INI1",
+      "unitId": "CV24",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Post-MI free wall rupture timing and histology",
+      "stem": "A 64-year-old man collapses with pulseless electrical activity and hemopericardium 5 days after an anterior transmural STEMI. Which microscopic finding dominates the infarcted myocardium at this stage?",
+      "options": [
+        {
+          "text": "Macrophage phagocytosis of necrotic myocytes",
+          "rationale": "At days 3–7, macrophages clear necrotic debris, leaving the wall maximally soft and vulnerable to free-wall, septal, or papillary rupture."
+        },
+        {
+          "text": "Dense mature acellular collagen scar",
+          "rationale": "Mature collagen scar forms after >2 weeks to 2 months and resists rupture."
+        },
+        {
+          "text": "Wavy myofibers with preserved nuclei",
+          "rationale": "Wavy fibers appear in the first 0–4 hours before significant softening."
+        },
+        {
+          "text": "Contraction band necrosis alone",
+          "rationale": "Contraction bands reflect immediate reperfusion injury rather than day-5 softening."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Myocardial Infarction Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Histologic timeline and mechanical complications",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV26-INI1",
+      "unitId": "CV26",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Acute rheumatic fever pathology and Jones criteria",
+      "stem": "Consider the following statements about acute rheumatic fever (ARF):\n1. Aschoff bodies contain Anitschkow (caterpillar) cells and multinucleated Aschoff giant cells.\n2. ARF typically follows Group A streptococcal pharyngitis via molecular mimicry to M protein.\n3. In moderate/high-risk endemic populations, monoarthritis counts as a major Jones criterion.\nWhich statements are correct?",
+      "options": [
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 accurately describes GAS pharyngitis M-protein mimicry."
+        },
+        {
+          "text": "1, 2, and 3",
+          "rationale": "All three statements are true for ARF pathology and endemic diagnostic criteria."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "Statement 3 is also true in moderate/high-risk populations under revised Jones criteria."
+        },
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 1 accurately describes pathognomonic Aschoff bodies."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO · 2024 Rheumatic Fever & RHD Guideline",
+          "url": "https://www.who.int/publications/i/item/9789240100077",
+          "locator": "Diagnosis and secondary prophylaxis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV27-INI1",
+      "unitId": "CV27",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "2023 Duke-ISCVID Infective Endocarditis Criteria",
+      "stem": "Which of the following are recognized as Major Criteria in the 2023 Duke-ISCVID Infective Endocarditis Criteria?\n1. Cardiac CT demonstrating paravalvular abscess or pseudoaneurysm\n2. 18F-FDG PET/CT showing abnormal prosthetic valve metabolic activity\n3. Intraoperative surgical inspection revealing vegetations\nSelect the correct combination:",
+      "options": [
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 (18F-FDG PET/CT) is also a Major Imaging Criterion."
+        },
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 1 (cardiac CT) is also a Major Imaging Criterion."
+        },
+        {
+          "text": "1, 2, and 3",
+          "rationale": "All three are Major Criteria in the 2023 Duke-ISCVID update."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "Statement 3 (Major Surgical Criterion) was also newly introduced in 2023 Duke-ISCVID."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "PMC · 2023 Duke-ISCVID IE Criteria",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681650/",
+          "locator": "Major imaging and surgical criteria",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV28-INI1",
+      "unitId": "CV28",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "2023 ESC Endocarditis prophylaxis in penicillin allergy",
+      "stem": "A 55-year-old man with a mechanical mitral valve and severe IgE-mediated penicillin allergy requires dental extraction. Under the 2023 ESC Endocarditis Guidelines, which antibiotic is NO LONGER recommended for prophylaxis?",
+      "options": [
+        {
+          "text": "Doxycycline",
+          "rationale": "Doxycycline is explicitly listed as an acceptable alternative in the 2023 ESC guideline."
+        },
+        {
+          "text": "Azithromycin",
+          "rationale": "Azithromycin remains an approved oral macrolide alternative in penicillin allergy."
+        },
+        {
+          "text": "Clarithromycin",
+          "rationale": "Clarithromycin remains an approved oral alternative in penicillin allergy."
+        },
+        {
+          "text": "Clindamycin",
+          "rationale": "2023 ESC removed clindamycin from IE prophylaxis due to higher risk of Clostridioides difficile infection."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ESC · 2023 Endocarditis Guidelines",
+          "url": "https://academic.oup.com/eurheartj/article/44/39/3948/7243107?login=false",
+          "locator": "Antibiotic prophylaxis recommendations",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV29-INI1",
+      "unitId": "CV29",
+      "format": "assertion_reason",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ventricular interdependence in constrictive pericarditis",
+      "stem": "Assertion (A): Simultaneous LV and RV catheterization in constrictive pericarditis shows discordant systolic pressure changes during respiration.\nReason (R): A rigid pericardial shell fixes total cardiac volume, so inspiratory RV filling shifts the interventricular septum leftward and reduces LV stroke volume.",
+      "options": [
+        {
+          "text": "Both A and R are true, and R explains A",
+          "rationale": "Fixed pericardial volume drives inspiratory septal bounce and discordant LV/RV systolic pressures, distinguishing constriction from RCM."
+        },
+        {
+          "text": "Both A and R are true, but R does not explain A",
+          "rationale": "R directly explains the mechanism of respiratory ventricular interdependence."
+        },
+        {
+          "text": "A is true, but R is false",
+          "rationale": "Fixed total pericardial volume is the exact cause of septal shift."
+        },
+        {
+          "text": "A is false, but R is true",
+          "rationale": "Discordant LV/RV systolic pressures are the hemodynamic hallmark of constriction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Constrictive Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431090/",
+          "locator": "Hemodynamics and ventricular interdependence",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV32-INI1",
+      "unitId": "CV32",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "ACEi to ARNI washout mechanism",
+      "stem": "Why is a mandatory 36-hour washout required when switching a heart failure patient from enalapril to sacubitril/valsartan, whereas no washout is needed when switching from losartan?",
+      "options": [
+        {
+          "text": "Competitive binding at AT1 receptors triggers hyperkalemia",
+          "rationale": "ACEi does not bind AT1 receptors; the specific 36-hour washout targets angioedema."
+        },
+        {
+          "text": "Dual blockade of bradykinin breakdown causes angioedema",
+          "rationale": "Both ACE and neprilysin degrade bradykinin; overlapping ACEi + sacubitril spikes bradykinin, whereas ARBs spare ACE."
+        },
+        {
+          "text": "Dual blockade of renin secretion causes severe hypotension",
+          "rationale": "Neither ACEi nor sacubitril directly inhibits renin release."
+        },
+        {
+          "text": "Hepatic CYP3A4 inhibition doubles valsartan levels",
+          "rationale": "The contraindication is pharmacodynamic (bradykinin), not CYP3A4 pharmacokinetics."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Sacubitril/Valsartan",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507904/",
+          "locator": "Mechanism and 36-hour ACEi washout",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV35-INI1",
+      "unitId": "CV35",
+      "format": "match",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Vaughan Williams Class I sub-class electrophysiology",
+      "stem": "Match the Class I antiarrhythmic drug with its signature effect on action potential duration (APD) and QRS:\n1. Procainamide (IA) — (a) Prolongs APD and QT interval\n2. Lidocaine (IB) — (b) Shortens APD; acts on ischemic tissue\n3. Flecainide (IC) — (c) Markedly widens QRS; minimal APD change\n4. Mavacamten — (d) Cardiac myosin inhibitor for obstructive HCM",
+      "options": [
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps Class IA (prolongs APD) and Class IB (shortens APD)."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps Class IB and Class IC properties."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "IA prolongs APD, IB shortens APD, IC strongly slows phase 0 with minimal APD change, and mavacamten inhibits cardiac myosin."
+        },
+        {
+          "text": "1-c, 2-b, 3-a, 4-d",
+          "rationale": "Swaps Class IA and Class IC properties."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Vaughan Williams Class I",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "AHA/ACC · 2024 HCM Guideline",
+          "url": "https://www.heart.org/-/media/PHD-Files/Education/2024_HCM_Guideline_for_the_Management_of_HCM_Slide_Deck.pdf",
+          "locator": "Mavacamten in obstructive HCM",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV37-INI1",
+      "unitId": "CV37",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Bempedoic acid hepatoselectivity and statin intolerance",
+      "stem": "Under the 2025 ESC/EAS Dyslipidaemias Update, bempedoic acid is recommended for statin-intolerant patients because it rarely causes myopathy. What explains its skeletal muscle sparing?",
+      "options": [
+        {
+          "text": "It binds luminal bile acids without systemic entry",
+          "rationale": "That describes bile acid sequestrants like cholestyramine."
+        },
+        {
+          "text": "Activating enzyme ACSVL1 is absent in skeletal muscle",
+          "rationale": "Bempedoic acid is a prodrug activated by very-long-chain acyl-CoA synthetase-1 (ACSVL1), expressed in liver but not skeletal muscle."
+        },
+        {
+          "text": "It blocks intestinal NPC1L1 cholesterol absorption",
+          "rationale": "That describes ezetimibe, not bempedoic acid."
+        },
+        {
+          "text": "It degrades PCSK9 mRNA selectively in hepatocytes",
+          "rationale": "That describes inclisiran (siRNA targeting PCSK9), not bempedoic acid."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ESC/EAS · 2025 Dyslipidaemias Focused Update",
+          "url": "https://academic.oup.com/eurheartj/article/46/42/4359/8234482",
+          "locator": "Bempedoic acid and inclisiran",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV38-INI1",
+      "unitId": "CV38",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Right ventricular myocardial infarction nitrate trap",
+      "stem": "A 58-year-old man presents with crushing chest pain, BP 82/50 mmHg, clear lung fields, raised JVP, ST elevation in leads II, III, aVF (III > II), and ST elevation in V4R. Why does sublingual nitroglycerin precipitate shock here?",
+      "options": [
+        {
+          "text": "Venodilation cuts RV preload needed for LV filling",
+          "rationale": "An infarcted RV is strictly preload-dependent; nitrate venodilation collapses RV output and downstream LV filling."
+        },
+        {
+          "text": "Direct negative inotropy suppresses LV contractility",
+          "rationale": "Nitrates are vascular smooth muscle relaxants, not negative inotropes."
+        },
+        {
+          "text": "Reflex bradycardia abolishes atrial kick",
+          "rationale": "Nitrates trigger reflex tachycardia, not bradycardia."
+        },
+        {
+          "text": "Coronary steal diverts flow from the LAD to RCA",
+          "rationale": "The acute collapse is driven by preload reduction, not coronary steal."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Right Ventricular Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532281/",
+          "locator": "Preload dependence and nitrate avoidance",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV39-INI1",
+      "unitId": "CV39",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "2026 ESC Heart Failure phenotype & foundational therapy",
+      "stem": "Regarding the 2026 ESC Heart Failure Guidelines:\n1. The intermediate HFmrEF label is retired, consolidating LVEF phenotypes into HFrEF (<50%) and HFpEF (>=50%).\n2. SGLT2 inhibitors are recommended across the heart failure LVEF spectrum.\n3. Non-dihydropyridine calcium channel blockers are first-line in HFrEF.\nWhich statements are correct?",
+      "options": [
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 is true and statement 3 is false."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "2026 ESC consolidates to HFrEF <50% vs HFpEF >=50% and keeps SGLT2i foundational; verapamil/diltiazem are harmful in HFrEF."
+        },
+        {
+          "text": "1, 2, and 3",
+          "rationale": "Statement 3 is contraindicated in HFrEF."
+        },
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 3 is false; non-DHP CCBs worsen systolic heart failure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ESC · 2026 Heart Failure Guidelines",
+          "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302",
+          "locator": "Phenotype consolidation and FMT",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV41-INI1",
+      "unitId": "CV41",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Dynamic LVOT murmur response in HCM vs valvular AS",
+      "stem": "A 24-year-old athlete has a harsh systolic ejection murmur at the left lower sternal border that becomes markedly louder during the strain phase of a Valsalva maneuver and softer on squatting. Which diagnosis and mechanism fit best?",
+      "options": [
+        {
+          "text": "Aortic regurgitation; lower afterload widens gradient",
+          "rationale": "AR is an early diastolic decrescendo murmur, not a systolic ejection murmur."
+        },
+        {
+          "text": "Mitral regurgitation; higher afterload increases leak",
+          "rationale": "Valsalva lowers preload and typically softens MR; handgrip louder MR."
+        },
+        {
+          "text": "Valvular AS; lower preload raises transvalvular flow",
+          "rationale": "Reduced preload decreases stroke volume and softens a fixed valvular AS murmur."
+        },
+        {
+          "text": "HCM; lower LV preload narrows the outflow tract",
+          "rationale": "Decreased LV volume during Valsalva brings the hypertrophied septum and anterior mitral leaflet closer, worsening dynamic obstruction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Hypertrophic Cardiomyopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430788/",
+          "locator": "Bedside maneuvers",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV43-INI1",
+      "unitId": "CV43",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pre-excited atrial fibrillation in WPW syndrome",
+      "stem": "A 29-year-old man with known WPW presents with palpitations, BP 112/72 mmHg, and an irregularly irregular wide-complex tachycardia at 210 bpm with beat-to-beat QRS morphology variation. Why must IV verapamil and adenosine be avoided?",
+      "options": [
+        {
+          "text": "AV nodal block promotes rapid accessory-pathway VF",
+          "rationale": "Blocking the AV node removes competitive concealed conduction and channels rapid atrial impulses unopposed down the bundle of Kent into VF."
+        },
+        {
+          "text": "They cause irreversible complete heart block",
+          "rationale": "Adenosine has a <10-second half-life; the lethal danger is ventricular fibrillation."
+        },
+        {
+          "text": "They prolong the QT interval causing torsades",
+          "rationale": "Verapamil and adenosine do not cause torsades; the hazard is accessory pathway acceleration."
+        },
+        {
+          "text": "They directly stimulate ventricular automaticity",
+          "rationale": "Neither agent stimulates ventricular automaticity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Wolff-Parkinson-White Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554437/",
+          "locator": "Pre-excited AF management",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV45-INI1",
+      "unitId": "CV45",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "2024 ESC Atrial Fibrillation CHA2DS2-VA update",
+      "stem": "Under the 2024 ESC Guidelines for Atrial Fibrillation:\n1. Female sex is removed from the stroke risk score, creating CHA2DS2-VA.\n2. Oral anticoagulation is recommended for CHA2DS2-VA >=2 and considered at 1.\n3. Direct oral anticoagulants (DOACs) are preferred over warfarin in mechanical mitral valves.\nWhich statements are correct?",
+      "options": [
+        {
+          "text": "1, 2, and 3",
+          "rationale": "DOACs increase thrombosis/bleeding in mechanical valves (RE-ALIGN)."
+        },
+        {
+          "text": "1 and 2 only",
+          "rationale": "CHA2DS2-VA removes female sex and sets >=2 recommended / 1 considered; DOACs remain contraindicated in mechanical valves."
+        },
+        {
+          "text": "2 and 3 only",
+          "rationale": "Statement 3 is false; warfarin (VKA) is mandatory for mechanical heart valves."
+        },
+        {
+          "text": "1 and 3 only",
+          "rationale": "Statement 2 is true and statement 3 is false."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ESC · 2024 Atrial Fibrillation Guidelines",
+          "url": "https://academic.oup.com/eurheartj/advance-article/doi/10.1093/eurheartj/ehae176/7738779",
+          "locator": "CHA2DS2-VA and AF-CARE",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV46-INI1",
+      "unitId": "CV46",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "JVP waveform in cardiac tamponade vs constriction",
+      "stem": "Why is the jugular venous y descent characteristically blunted or absent in acute cardiac tamponade, whereas it is steep and prominent in constrictive pericarditis?",
+      "options": [
+        {
+          "text": "Tamponade impedes filling throughout diastole",
+          "rationale": "High pericardial fluid pressure blocks early rapid ventricular filling after tricuspid opening, abolishing the y descent."
+        },
+        {
+          "text": "Constriction prevents atrial contraction completely",
+          "rationale": "Atrial contraction (a wave) is preserved in sinus-rhythm constriction."
+        },
+        {
+          "text": "Tamponade eliminates systolic x descent alone",
+          "rationale": "In tamponade the systolic x descent is preserved while the diastolic y descent is blunted."
+        },
+        {
+          "text": "Tamponade causes severe tricuspid regurgitation",
+          "rationale": "Severe TR produces a giant cv wave and steep y descent, not an absent y descent."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Jugular Venous Pulse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Tamponade vs constriction descents",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "CV50-INI1",
+      "unitId": "CV50",
+      "format": "assertion_reason",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Beta-blocker before vasodilator in acute aortic dissection",
+      "stem": "Assertion (A): In acute Stanford Type A/B aortic dissection, IV esmolol or labetalol must be initiated before IV nicardipine or nitroprusside.\nReason (R): Unopposed vasodilators trigger reflex sympathetic tachycardia and increased LV dP/dt, which propagates the intimal tear.",
+      "options": [
+        {
+          "text": "A is true, but R is false",
+          "rationale": "Pure vasodilators genuinely induce reflex tachycardia and raise dP/dt."
+        },
+        {
+          "text": "A is false, but R is true",
+          "rationale": "Beta-blocker-first therapy is a Class I acute aortic dissection rule."
+        },
+        {
+          "text": "Both A and R are true, but R does not explain A",
+          "rationale": "R is the exact hemodynamic rationale for beta-blocker-first therapy."
+        },
+        {
+          "text": "Both A and R are true, and R explains A",
+          "rationale": "Impulse-control (HR <60 bpm) with beta-blockers prevents reflex tachycardia and shear-stress propagation before vasodilator BP lowering."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Aortic Dissection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441963/",
+          "locator": "Anti-impulse therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}

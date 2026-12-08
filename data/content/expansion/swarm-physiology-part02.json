@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-physiology-part02",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5B051",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Axon Initial Segment Spike Initiation",
+      "stem": "When excitatory postsynaptic potentials arrive on the soma and dendrites of a spinal motor neuron, where is the action potential first generated and why?",
+      "options": [
+        {
+          "text": "Apical dendritic spines due to highest NMDA receptor density",
+          "rationale": "Dendritic spines generate graded EPSPs rather than the lowest-threshold all-or-none spike initiation."
+        },
+        {
+          "text": "Axon hillock / initial segment due to highest Nav channel density",
+          "rationale": "The axon initial segment has ~50-fold higher voltage-gated Na+ channel density, giving it the lowest firing threshold."
+        },
+        {
+          "text": "Neuronal soma due to largest surface area and capacitance",
+          "rationale": "Large somatic capacitance raises current requirements and the soma has a higher threshold than the axon hillock."
+        },
+        {
+          "text": "First node of Ranvier due to absence of myelin sheath",
+          "rationale": "Nodes propagate spikes saltatorily, but initiation occurs proximally at the axon initial segment."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B052",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Absolute Refractory Period Mechanism",
+      "stem": "During an action potential in a myelinated nerve fiber, no stimulus regardless of strength can elicit a second action potential for ~1 ms. What is the precise channel gating state responsible?",
+      "options": [
+        {
+          "text": "Activation (m) gates of voltage-gated Na+ channels are closed",
+          "rationale": "Closed m-gates with open h-gates represent the resting closed state, which can readily open upon depolarization."
+        },
+        {
+          "text": "Na+/K+-ATPase pumps are temporarily depleted of ATP",
+          "rationale": "Single action potentials move negligible ion quantities and do not deplete intracellular ATP."
+        },
+        {
+          "text": "Inactivation (h) gates of voltage-gated Na+ channels are closed",
+          "rationale": "Once closed at depolarization, h-gates cannot reopen until the membrane repolarizes sufficiently to reset them."
+        },
+        {
+          "text": "Delayed rectifier K+ channels are permanently inactivated",
+          "rationale": "K+ channels remain open during late repolarization and contribute to the relative, not absolute, refractory period."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B053",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Relative Refractory Period Physiology",
+      "stem": "Immediately following the absolute refractory period, a suprathreshold stimulus can trigger a second action potential with reduced amplitude. Which dual mechanism accounts for this relative refractory period?",
+      "options": [
+        {
+          "text": "Complete Nav inactivation plus closed voltage-gated K+ channels",
+          "rationale": "Complete Nav inactivation produces the absolute refractory period, not the relative refractory period."
+        },
+        {
+          "text": "Enhanced Ca2+ influx plus decreased Cl- membrane conductance",
+          "rationale": "Voltage-gated Ca2+ influx is not the basis of the neuronal relative refractory period."
+        },
+        {
+          "text": "Partial Na+ channel recovery plus persistent high K+ conductance",
+          "rationale": "Some Nav channels have recovered from inactivation, but lingering open Kv channels hyperpolarize the membrane and oppose depolarization."
+        },
+        {
+          "text": "Hyperactive Na+/K+-ATPase plus depleted extracellular sodium",
+          "rationale": "Extracellular Na+ is not significantly depleted by a single action potential."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B054",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Tetrodotoxin Blockade of Voltage-Gated Sodium Channels",
+      "stem": "A diner eats improperly prepared pufferfish containing tetrodotoxin (TTX) and develops rapid ascending paralysis and respiratory arrest. Which electrical parameter is directly abolished by TTX?",
+      "options": [
+        {
+          "text": "Resting membrane potential across neuronal plasma membranes",
+          "rationale": "RMP depends on K+ leak channels and Na+/K+-ATPase, which are unaffected by TTX."
+        },
+        {
+          "text": "Rapid depolarization upstroke of nerve and skeletal muscle APs",
+          "rationale": "TTX selectively occludes the extracellular pore of voltage-gated Na+ channels, blocking phase 0 depolarization."
+        },
+        {
+          "text": "Acetylcholine binding to nicotinic receptors at motor endplate",
+          "rationale": "Alpha-bungarotoxin and curare block nicotinic ACh receptors, whereas TTX blocks Nav channels."
+        },
+        {
+          "text": "Repolarization phase mediated by delayed rectifier K+ efflux",
+          "rationale": "Tetraethylammonium (TEA), not TTX, blocks voltage-gated K+ channels."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B055",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Local Anesthetic State-Dependent Blockade",
+      "stem": "Lidocaine is injected near a peripheral nerve trunk. Why does lidocaine block rapidly firing nociceptive fibers more effectively than resting fibers, and from which side of the membrane does it bind?",
+      "options": [
+        {
+          "text": "Binds extracellular Nav selectivity filter only in resting state",
+          "rationale": "Extracellular pore blockade is characteristic of TTX and saxitoxin, not local anesthetics."
+        },
+        {
+          "text": "Binds presynaptic Ca2+ channels to prevent ACh exocytosis",
+          "rationale": "Lidocaine blocks axonal Na+ conduction rather than acting primarily on presynaptic Ca2+ channels."
+        },
+        {
+          "text": "Binds extracellular Kv channels to prolong hyperpolarization",
+          "rationale": "Local anesthetics primarily block voltage-gated Na+ channels rather than K+ channels."
+        },
+        {
+          "text": "Binds intracellular Nav pore preferentially in open/inactivated states",
+          "rationale": "Uncharged lidocaine crosses the membrane, becomes protonated intracellularly, and binds open/inactivated Nav pores (use-dependent block)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B056",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Hypocalcemia and Neuronal Hyperexcitability (Tetany)",
+      "stem": "Following total thyroidectomy, a 38-year-old woman develops carpopedal spasm and a positive Trousseau sign with serum ionized Ca2+ of 0.7 mmol/L. How does hypocalcemia increase nerve excitability?",
+      "options": [
+        {
+          "text": "Increases acetylcholine release at neuromuscular junctions",
+          "rationale": "Low extracellular Ca2+ actually reduces vesicular ACh release at synapses; tetany is driven by axonal hyperexcitability."
+        },
+        {
+          "text": "Lowers threshold potential toward RMP by reducing surface screening",
+          "rationale": "Extracellular Ca2+ screens negative membrane surface charges; low Ca2+ makes Nav channels activate at more negative voltages."
+        },
+        {
+          "text": "Directly depolarizes resting membrane potential to -40 mV",
+          "rationale": "Hypocalcemia has minimal effect on RMP; it shifts the Nav activation threshold closer to RMP."
+        },
+        {
+          "text": "Blocks delayed rectifier K+ channels, halting repolarization",
+          "rationale": "Hypocalcemia alters Nav voltage sensitivity rather than directly blocking K+ channels."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B057",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Erlanger-Gasser Nerve Fiber Classification",
+      "stem": "During a peripheral nerve block with lidocaine, a patient loses pain and temperature sensation first, followed by touch, and finally motor power. Which fiber type has the smallest diameter and slowest conduction velocity?",
+      "options": [
+        {
+          "text": "Myelinated A-delta fibers (12–30 m/s) mediating fast pain",
+          "rationale": "A-delta fibers are thinly myelinated and conduct significantly faster than unmyelinated C fibers."
+        },
+        {
+          "text": "Myelinated B fibers (3–15 m/s) mediating preganglionic outflow",
+          "rationale": "B fibers are thinly myelinated preganglionic autonomic fibers conducting faster than C fibers."
+        },
+        {
+          "text": "Unmyelinated C fibers (0.5–2 m/s) mediating slow pain",
+          "rationale": "C fibers are unmyelinated, 0.4–1.2 µm in diameter, conduct at 0.5–2 m/s, and carry slow burning pain and postganglionic autonomic outflow."
+        },
+        {
+          "text": "Myelinated A-alpha fibers (70–120 m/s) mediating proprioception",
+          "rationale": "A-alpha fibers are the largest (12–20 µm) and fastest conducting somatic motor and muscle spindle fibers."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B058",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Differential Susceptibility of Nerve Fibers to Pressure vs Hypoxia",
+      "stem": "When a blood pressure cuff is inflated above systolic pressure on the upper arm for 20 minutes, which nerve fiber class loses conduction first due to mechanical compression, and which is most sensitive to hypoxia?",
+      "options": [
+        {
+          "text": "Type A fibers most sensitive to pressure; Type B to hypoxia",
+          "rationale": "Large myelinated A fibers fail first with pressure, B fibers are most sensitive to hypoxia, and C/A-delta fibers are most sensitive to local anesthetics."
+        },
+        {
+          "text": "Type C fibers most sensitive to pressure; Type A to hypoxia",
+          "rationale": "Unmyelinated C fibers are relatively resistant to mechanical pressure compared to large A fibers."
+        },
+        {
+          "text": "Type B fibers most sensitive to pressure; Type C to hypoxia",
+          "rationale": "Large diameter A fibers, not B fibers, are most susceptible to mechanical compression."
+        },
+        {
+          "text": "Type A fibers most sensitive to local anesthetics and hypoxia",
+          "rationale": "Local anesthetics block small/thinly myelinated fibers (C, A-delta, B) before large A-alpha motor fibers."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B059",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Strength-Duration Curve: Rheobase and Chronaxie",
+      "stem": "In an electrodiagnostic study of an excitable nerve, the minimum constant current of infinite duration needed to elicit an action potential is 4 mA. How is chronaxie defined on this strength-duration curve?",
+      "options": [
+        {
+          "text": "Time interval between stimulus onset and action potential peak",
+          "rationale": "That interval represents the latent period plus rise time, not chronaxie."
+        },
+        {
+          "text": "Minimum stimulus duration needed at twice rheobase (8 mA)",
+          "rationale": "Chronaxie is the shortest duration required to excite a tissue using a current equal to twice the rheobase; shorter chronaxie means higher excitability."
+        },
+        {
+          "text": "Maximum stimulus duration that produces accommodation",
+          "rationale": "Accommodation occurs with slowly rising currents, unrelated to the definition of chronaxie."
+        },
+        {
+          "text": "Minimum current intensity needed at half the utilization time",
+          "rationale": "Intensity at a fixed duration does not define chronaxie; chronaxie is a time measurement."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B060",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Saltatory Conduction and Demyelination",
+      "stem": "A 29-year-old woman with multiple sclerosis develops optic neuritis with delayed visual evoked potentials (prolonged P100 latency). Why does demyelination slow or block axonal conduction?",
+      "options": [
+        {
+          "text": "Demyelination directly destroys all nodal voltage-gated Na+ channels",
+          "rationale": "Nodal Nav channels remain initially intact, whereas the exposed internodal axolemma has very sparse Nav channels."
+        },
+        {
+          "text": "Demyelination reverses the intracellular potassium gradient",
+          "rationale": "Myelin loss does not invert intracellular/extracellular K+ concentrations."
+        },
+        {
+          "text": "Internodal current leaks out across exposed low-Nav membrane",
+          "rationale": "Loss of myelin decreases Rm and increases Cm, dissipating electrotonic current before reaching the next node of Ranvier."
+        },
+        {
+          "text": "Demyelination triggers excess myelin basic protein conductance",
+          "rationale": "Myelin is an insulator; conduction block results from current leakage, not active protein conductance."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B061",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Wallerian Degeneration After Axotomy",
+      "stem": "Ten days after complete radial nerve laceration at the mid-humerus, what histological change occurs in the distal nerve segment and the proximal neuronal cell body?",
+      "options": [
+        {
+          "text": "Distal myelin thickening with shrinkage of the neuronal soma",
+          "rationale": "Myelin breaks down into ovoids phagocytosed by macrophages and Schwann cells."
+        },
+        {
+          "text": "Immediate fusion of severed ends without macrophage infiltration",
+          "rationale": "Macrophage clearance of myelin debris is essential before bands of Büngner can guide regenerating sprouts."
+        },
+        {
+          "text": "Proximal axonal disintegration with preserved distal Schwann cells",
+          "rationale": "Wallerian degeneration affects the entire distal segment separated from the trophic soma."
+        },
+        {
+          "text": "Distal axonal/myelin breakdown with proximal chromatolysis",
+          "rationale": "The distal segment undergoes anterograde Wallerian degeneration while the soma shows swelling, eccentric nucleus, and Nissl dispersion (chromatolysis)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B062",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Orthodromic vs Antidromic Conduction in Axons",
+      "stem": "If a single peripheral myelinated axon is stimulated electrically at its midpoint in vitro, action potentials propagate in both directions. Why is physiological transmission unidirectional in vivo?",
+      "options": [
+        {
+          "text": "Myelin sheaths act as one-way electrical rectifiers at nodes",
+          "rationale": "Myelin is a passive insulator and does not rectify current direction."
+        },
+        {
+          "text": "Axonal microtubules conduct current solely toward the terminal",
+          "rationale": "Action potentials propagate via membrane ionic currents, not microtubule conduction."
+        },
+        {
+          "text": "Axonal Nav channels allow ion flow only in the orthodromic direction",
+          "rationale": "Voltage-gated Na+ channels have no directional polarity along the axon."
+        },
+        {
+          "text": "Chemical synapses transmit only from presynaptic to postsynaptic side",
+          "rationale": "Axons can conduct bidirectionally, but chemical synapses enforce one-way flow because vesicles are presynaptic and receptors postsynaptic."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B063",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Presynaptic Calcium Influx and Synaptotagmin",
+      "stem": "At the neuromuscular junction, arrival of a motor nerve action potential opens P/Q-type voltage-gated Ca2+ channels. Which presynaptic protein directly acts as the Ca2+ sensor triggering SNARE-mediated vesicle fusion?",
+      "options": [
+        {
+          "text": "Synaptotagmin located on the synaptic vesicle membrane",
+          "rationale": "Ca2+ binding to synaptotagmin triggers conformational interaction with SNAREs (synaptobrevin, syntaxin, SNAP-25) to drive exocytosis."
+        },
+        {
+          "text": "Dystrophin linking sarcolemma to extracellular laminin",
+          "rationale": "Dystrophin is a postsynaptic/sarcolemmal structural protein mutated in Duchenne muscular dystrophy."
+        },
+        {
+          "text": "Calmodulin bound to postsynaptic nicotinic receptors",
+          "rationale": "Calmodulin regulates smooth muscle MLCK and intracellular kinases, not fast presynaptic fusion."
+        },
+        {
+          "text": "Synapsin tethering vesicles to the actin cytoskeleton",
+          "rationale": "Synapsin anchors reserve-pool vesicles and is regulated by CaMKII phosphorylation, not fast fusion sensing."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Junction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B064",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Miniature End-Plate Potentials (MEPPs)",
+      "stem": "Microelectrode recording from a resting skeletal muscle motor endplate in the absence of motor nerve stimulation reveals spontaneous 0.5 mV depolarizations. What generates these miniature end-plate potentials?",
+      "options": [
+        {
+          "text": "Random opening of voltage-gated L-type Ca2+ channels in T-tubules",
+          "rationale": "MEPPs are recorded at the motor endplate and are abolished by curare, proving nicotinic receptor mediation."
+        },
+        {
+          "text": "Leakage of sodium through basolateral Na+/K+-ATPase pumps",
+          "rationale": "Na+/K+-ATPase pumps net positive charge outward and cannot create discrete depolarizing pulses."
+        },
+        {
+          "text": "Subthreshold firing of gamma motor neurons at rest",
+          "rationale": "Gamma motor neurons innervate intrafusal fibers and do not generate resting extrafusal MEPPs."
+        },
+        {
+          "text": "Spontaneous exocytosis of single acetylcholine quanta (vesicles)",
+          "rationale": "Each MEPP represents the random release of one synaptic vesicle containing ~5,000–10,000 ACh molecules."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Junction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B065",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Myasthenia Gravis vs Lambert-Eaton Myasthenic Syndrome",
+      "stem": "A 61-year-old smoker with proximal leg weakness and dry mouth shows an incremental (>100%) increase in compound muscle action potential amplitude on high-frequency repetitive nerve stimulation. What is the target antigen?",
+      "options": [
+        {
+          "text": "Sarcolemmal voltage-gated sodium channels (Nav1.4)",
+          "rationale": "Nav1.4 mutations cause hyperkalemic periodic paralysis or paramyotonia congenita."
+        },
+        {
+          "text": "Postsynaptic muscle nicotinic acetylcholine receptors",
+          "rationale": "Anti-nAChR antibodies cause myasthenia gravis, which shows a decremental response on repetitive stimulation."
+        },
+        {
+          "text": "Presynaptic P/Q-type voltage-gated calcium channels",
+          "rationale": "Lambert-Eaton myasthenic syndrome (LEMS) involves autoantibodies against presynaptic P/Q-type Ca2+ channels; high-frequency stimulation accumulates Ca2+ and facilitates ACh release."
+        },
+        {
+          "text": "Synaptic cleft acetylcholinesterase enzyme",
+          "rationale": "AChE inhibition causes cholinergic excess and fasciculations rather than LEMS facilitation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Junction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B066",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Botulinum Toxin Mechanism at NMJ",
+      "stem": "An infant fed raw honey develops descending flaccid paralysis, ptosis, and weak cry. How does Clostridium botulinum neurotoxin cause paralysis?",
+      "options": [
+        {
+          "text": "Competitive antagonism of postsynaptic nicotinic ACh receptors",
+          "rationale": "Competitive nAChR blockade is the mechanism of d-tubocurarine and pancuronium."
+        },
+        {
+          "text": "Irreversible phosphorylation of synaptic acetylcholinesterase",
+          "rationale": "Organophosphates irreversibly inhibit AChE, causing spastic/cholinergic crisis rather than flaccid paralysis."
+        },
+        {
+          "text": "Zinc endopeptidase cleaving SNARE proteins to block ACh release",
+          "rationale": "Botulinum toxin cleaves SNAP-25, synaptobrevin, or syntaxin in peripheral cholinergic terminals, abolishing vesicular ACh exocytosis."
+        },
+        {
+          "text": "Retrograde blockade of glycine release from Renshaw cells",
+          "rationale": "Tetanus toxin (tetanospasmin) travels retrogradely to block inhibitory glycine/GABA release, producing spastic paralysis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Junction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B067",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Nicotinic ACh Receptor Reversal Potential",
+      "stem": "Why does opening of postsynaptic nicotinic acetylcholine receptors at the skeletal muscle motor endplate drive the membrane potential toward ~0 mV rather than +60 mV?",
+      "options": [
+        {
+          "text": "Acetylcholinesterase closes the channel before reaching +60 mV",
+          "rationale": "Even with AChE inhibited, the reversal potential remains ~0 mV because of dual Na+/K+ permeability."
+        },
+        {
+          "text": "The channel is equally permeable to both Na+ influx and K+ efflux",
+          "rationale": "Because nAChR is a nonselective cation channel conducting both Na+ (E_Na +60) and K+ (E_K -90), its reversal potential is near 0 mV."
+        },
+        {
+          "text": "The channel selectively conducts Cl- along with Na+ ions",
+          "rationale": "nAChR is cation-selective and excludes negatively charged chloride ions."
+        },
+        {
+          "text": "Intracellular Na+ equals extracellular Na+ at the motor endplate",
+          "rationale": "Standard transmembrane Na+ gradients exist across the entire sarcolemma including the endplate."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Transmission",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541133/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B068",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Depolarizing vs Non-Depolarizing Neuromuscular Blockers",
+      "stem": "Succinylcholine produces brief muscle fasciculations followed by flaccid paralysis (Phase I block) that is NOT reversed by neostigmine. What explains Phase I neuromuscular blockade?",
+      "options": [
+        {
+          "text": "Depletion of presynaptic acetylcholine stores halts release",
+          "rationale": "Hemicholinium blocks choline reuptake to deplete ACh, not succinylcholine."
+        },
+        {
+          "text": "Persistent endplate depolarization inactivates adjacent Nav channels",
+          "rationale": "Succinylcholine resists AChE hydrolysis, keeping nAChRs open and perijunctional Nav channels locked in the inactivated state."
+        },
+        {
+          "text": "Competitive blockade of nAChR prevents initial depolarization",
+          "rationale": "Non-depolarizing blockers (rocuronium, vecuronium) prevent depolarization and are reversed by neostigmine."
+        },
+        {
+          "text": "Direct blockade of sarcoplasmic reticulum ryanodine receptors",
+          "rationale": "Dantrolene blocks RyR1 channels in malignant hyperthermia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Junction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B069",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Sarcomere Band Changes During Isometric vs Isotonic Shortening",
+      "stem": "During concentric shortening of a skeletal muscle fiber, which sarcomere structural bands shorten and which remain constant in width?",
+      "options": [
+        {
+          "text": "Z-disc spacing increases while M-line width decreases",
+          "rationale": "Z discs move closer together during sarcomere shortening."
+        },
+        {
+          "text": "A band and I band shorten; H zone width stays constant",
+          "rationale": "The H zone (thick filaments without overlap) disappears as thin filaments slide inward."
+        },
+        {
+          "text": "A band and H zone shorten; I band width stays constant",
+          "rationale": "Thick filaments do not shorten; the A band stays constant while the I band narrows."
+        },
+        {
+          "text": "I band and H zone shorten; A band width stays constant",
+          "rationale": "Thin actin filaments slide over thick myosin filaments; A band equals thick filament length and stays constant while I band and H zone narrow."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B070",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Role of Titin and Nebulin in Sarcomere Architecture",
+      "stem": "Which giant sarcomeric protein spans from the Z disc to the M line, centers thick myosin filaments, and provides passive elasticity when a skeletal muscle is stretched?",
+      "options": [
+        {
+          "text": "Alpha-actinin Z-disc anchor",
+          "rationale": "Alpha-actinin cross-links actin filaments at the Z disc rather than spanning to the M line."
+        },
+        {
+          "text": "Tropomodulin capping protein",
+          "rationale": "Tropomodulin caps the pointed (minus) end of thin actin filaments near the M line."
+        },
+        {
+          "text": "Nebulin actin ruler",
+          "rationale": "Nebulin runs along thin actin filaments and acts as a molecular ruler regulating actin filament length."
+        },
+        {
+          "text": "Titin elastic filament",
+          "rationale": "Titin is the largest known human protein; it anchors myosin to the Z disc and acts as a molecular spring generating passive tension."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B071",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Excitation-Contraction Coupling in Skeletal vs Cardiac Muscle",
+      "stem": "If a skeletal muscle fiber and a ventricular cardiomyocyte are placed in a Ca2+-free extracellular bath and stimulated electrically, what happens to their contractions?",
+      "options": [
+        {
+          "text": "Skeletal muscle still contracts; cardiac muscle fails to contract",
+          "rationale": "Skeletal DHPR mechanically gates RyR1 without needing Ca2+ influx, whereas cardiac muscle requires extracellular Ca2+ influx for CICR."
+        },
+        {
+          "text": "Both skeletal and cardiac muscle immediately fail to contract",
+          "rationale": "Skeletal muscle relies solely on intracellular SR Ca2+ via mechanical DHPR-RyR1 coupling."
+        },
+        {
+          "text": "Cardiac muscle still contracts; skeletal muscle fails to contract",
+          "rationale": "Cardiac contraction is strictly dependent on extracellular Ca2+ entry through L-type Ca2+ channels."
+        },
+        {
+          "text": "Both skeletal and cardiac muscle contract with normal force",
+          "rationale": "Without extracellular Ca2+, cardiac CICR cannot trigger SR Ca2+ release."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Junction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B072",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Malignant Hyperthermia and Ryanodine Receptor Mutation",
+      "stem": "Minutes after induction with halothane and succinylcholine, a surgical patient develops masseter rigidity, hypercarbia, and core temperature of 41.2°C. Which channel defect and antidote apply?",
+      "options": [
+        {
+          "text": "Nicotinic receptor mutation treated with IV sugammadex",
+          "rationale": "Sugammadex reverses rocuronium/vecuronium, not succinylcholine or malignant hyperthermia."
+        },
+        {
+          "text": "Nav1.4 channel mutation treated with IV neostigmine",
+          "rationale": "Neostigmine increases ACh at the NMJ and does not treat SR Ca2+ release."
+        },
+        {
+          "text": "Loss-of-function SERCA mutation treated with IV calcium gluconate",
+          "rationale": "Calcium gluconate would worsen Ca2+ overload; malignant hyperthermia is an RyR1 defect."
+        },
+        {
+          "text": "Gain-of-function RyR1 mutation treated with IV dantrolene",
+          "rationale": "Defective RyR1 causes uncontrolled SR Ca2+ release and hypermetabolism; dantrolene directly inhibits RyR1 Ca2+ release."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B073",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "ATP Role in Cross-Bridge Detachment and Rigor Mortis",
+      "stem": "In the skeletal muscle cross-bridge cycle, what is the exact step that requires binding of a NEW ATP molecule to the myosin head, and what occurs when ATP is depleted postmortem?",
+      "options": [
+        {
+          "text": "Detachment of myosin head from actin; depletion causes rigor mortis",
+          "rationale": "ATP binding reduces myosin's affinity for actin, causing detachment; without ATP, myosin remains locked to actin in rigor."
+        },
+        {
+          "text": "Power stroke sliding of actin; depletion causes flaccid paralysis",
+          "rationale": "The power stroke is driven by Pi and ADP release after ATP hydrolysis, not new ATP binding."
+        },
+        {
+          "text": "Opening of ryanodine receptors; depletion prevents Ca2+ release",
+          "rationale": "RyR1 is mechanically gated by DHPR without direct ATP hydrolysis."
+        },
+        {
+          "text": "Binding of Ca2+ to troponin C; depletion blocks tropomyosin shift",
+          "rationale": "Ca2+ binding to troponin C is passive and does not directly consume ATP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B074",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Troponin Subunits and Functions",
+      "stem": "Which subunit of the skeletal muscle troponin complex binds Ca2+ ions to initiate the conformational shift of tropomyosin, and which subunit binds tropomyosin itself?",
+      "options": [
+        {
+          "text": "Troponin I binds Ca2+; Troponin C binds tropomyosin",
+          "rationale": "TnI is the inhibitory subunit that binds actin; TnC binds Ca2+."
+        },
+        {
+          "text": "Troponin C binds actin; Troponin T inhibits myosin ATPase",
+          "rationale": "TnI inhibits actomyosin interaction; TnC does not directly bind actin."
+        },
+        {
+          "text": "Troponin C binds Ca2+; Troponin T binds tropomyosin",
+          "rationale": "TnC binds Ca2+ (4 sites), TnT anchors the complex to tropomyosin, and TnI inhibits actin-myosin interaction at rest."
+        },
+        {
+          "text": "Troponin T binds Ca2+; Troponin I binds tropomyosin",
+          "rationale": "TnT anchors to tropomyosin and does not bind Ca2+."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B075",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Length-Tension Relationship in Skeletal Muscle",
+      "stem": "A skeletal muscle fiber is stretched to a sarcomere length of 3.6 µm (well beyond its optimal length of 2.0–2.2 µm) and stimulated maximally. How do active tension and passive tension behave?",
+      "options": [
+        {
+          "text": "Active tension peaks maximally; passive tension falls to zero",
+          "rationale": "Active tension peaks at 2.0–2.2 µm where cross-bridge overlap is maximal."
+        },
+        {
+          "text": "Active tension falls near zero; passive tension rises steeply",
+          "rationale": "At 3.6 µm, thin and thick filaments lose overlap so no cross-bridges form (active tension = 0), while stretched titin generates high passive tension."
+        },
+        {
+          "text": "Both active and passive tension fall simultaneously to zero",
+          "rationale": "Passive elastic tension increases exponentially as sarcomeres are stretched beyond resting length."
+        },
+        {
+          "text": "Both active and passive tension rise linearly with stretch",
+          "rationale": "Active tension has an inverted-U (bell-shaped) relationship with sarcomere length."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B076",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Force-Velocity Curve (Hill Equation) in Skeletal Muscle",
+      "stem": "An isolated skeletal muscle contracts isotonically against progressively heavier afterloads. What happens to the shortening velocity and latent period as afterload increases?",
+      "options": [
+        {
+          "text": "Shortening velocity increases; latent period shortens",
+          "rationale": "Velocity is inversely related to load on Hill's hyperbolic force-velocity curve."
+        },
+        {
+          "text": "Shortening velocity decreases; latent period lengthens",
+          "rationale": "Heavier loads require longer isometric tension buildup before lifting (longer latency) and slow cross-bridge cycling (lower velocity; Vmax occurs at zero load)."
+        },
+        {
+          "text": "Shortening velocity stays constant; latent period lengthens",
+          "rationale": "Velocity falls smoothly to zero when afterload equals maximal isometric force (Po)."
+        },
+        {
+          "text": "Shortening velocity decreases; latent period shortens",
+          "rationale": "More time is required to develop enough isometric tension to overcome a heavier load."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B077",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Henneman's Size Principle of Motor Unit Recruitment",
+      "stem": "When a person gradually increases grip strength from holding a feather to lifting a heavy suitcase, in what order are motor units recruited according to Henneman's size principle?",
+      "options": [
+        {
+          "text": "Small slow-oxidative (Type I) first, then large fast-glycolytic (Type IIb)",
+          "rationale": "Small alpha motor neurons have higher input resistance (R = V/I), depolarizing to threshold first before larger fast motor units are recruited."
+        },
+        {
+          "text": "All motor units fire simultaneously with graded action potential height",
+          "rationale": "Action potentials are all-or-none; force is graded by recruitment order and firing frequency."
+        },
+        {
+          "text": "Fast-oxidative (Type IIa) first, followed randomly by Type I units",
+          "rationale": "Recruitment follows an orderly size-based hierarchy rather than random activation."
+        },
+        {
+          "text": "Large fast-glycolytic (Type IIb) first, then small slow-oxidative (Type I)",
+          "rationale": "Recruiting large fatigue-prone units first would make fine motor control impossible."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B078",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Type I vs Type IIb Skeletal Muscle Fiber Properties",
+      "stem": "A biopsy of the soleus (postural) muscle is compared with the lateral rectus (extraocular) muscle. Which set of features characterizes Type I (slow-twitch oxidative) fibers?",
+      "options": [
+        {
+          "text": "High glycogenolysis, large fiber diameter, extensive SR, fast twitch",
+          "rationale": "Extensive SR and rapid glycolysis characterize fast-twitch Type IIb fibers."
+        },
+        {
+          "text": "Low myoglobin, sparse mitochondria, high myosin ATPase, rapid fatigue",
+          "rationale": "These features describe Type IIb (IIx) white fast-glycolytic fibers used for brief bursts of power."
+        },
+        {
+          "text": "Absence of troponin C, dense bodies, calmodulin-dependent contraction",
+          "rationale": "Calmodulin and dense bodies are features of smooth muscle, not skeletal muscle fibers."
+        },
+        {
+          "text": "High myoglobin, rich mitochondria, low myosin ATPase, fatigue-resistant",
+          "rationale": "Type I red fibers rely on aerobic oxidative phosphorylation, have slow myosin ATPase activity, and sustain prolonged posture."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B079",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Tetanus and Wave Summation Mechanism",
+      "stem": "Why can skeletal muscle undergo complete fused tetanus when stimulated at 50–100 Hz, whereas ventricular cardiac muscle cannot be tetanized?",
+      "options": [
+        {
+          "text": "Cardiac muscle contracts solely by calmodulin-MLCK activation",
+          "rationale": "Cardiac muscle is striated and uses troponin C, not MLCK."
+        },
+        {
+          "text": "Cardiac muscle lacks sarcoplasmic reticulum calcium stores",
+          "rationale": "Cardiac muscle possesses functional SR and releases Ca2+ via RyR2."
+        },
+        {
+          "text": "Skeletal muscle lacks an absolute refractory period altogether",
+          "rationale": "Skeletal muscle has a brief (~1–2 ms) absolute refractory period, far shorter than its mechanical twitch."
+        },
+        {
+          "text": "Skeletal AP (~2–5 ms) is much shorter than twitch (~50–100 ms)",
+          "rationale": "Skeletal muscle recovers excitability while tension is still rising, allowing summation; cardiac AP (~250 ms) lasts nearly as long as contraction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B080",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Treppe (Staircase Phenomenon)",
+      "stem": "When a rested skeletal muscle is stimulated repeatedly at a low frequency (allowing complete relaxation between twitches), the first few twitches increase progressively in amplitude. What causes treppe?",
+      "options": [
+        {
+          "text": "Progressive rise in cytosolic Ca2+ availability and warmer muscle",
+          "rationale": "Incomplete SERCA reuptake leaves slightly higher residual Ca2+ and increased enzymatic efficiency between closely spaced twitches."
+        },
+        {
+          "text": "Accumulation of extracellular potassium depolarizing the T-tubule",
+          "rationale": "Excess extracellular K+ would cause fatigue and reduced excitability, not enhanced force."
+        },
+        {
+          "text": "Recruitment of additional motor units with each stimulus",
+          "rationale": "Treppe occurs even in a single isolated muscle fiber or with maximal stimulation recruiting all units."
+        },
+        {
+          "text": "Depletion of muscle phosphocreatine stores accelerating ATPase",
+          "rationale": "Phosphocreatine depletion contributes to fatigue rather than enhanced twitch tension."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B081",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Smooth Muscle Contraction: Calmodulin and MLCK",
+      "stem": "Smooth muscle lacks troponin. What is the exact biochemical cascade by which elevated cytosolic Ca2+ initiates cross-bridge cycling in vascular smooth muscle?",
+      "options": [
+        {
+          "text": "Ca2+ binds caldesmon to hydrolyze cGMP into active GMP",
+          "rationale": "Calmodulin-MLCK activation is the primary trigger; cGMP promotes relaxation via PKG activation of MLCP."
+        },
+        {
+          "text": "Ca2+ activates myosin light chain phosphatase to trigger shortening",
+          "rationale": "MLC phosphatase (MLCP) dephosphorylates myosin light chain, causing smooth muscle RELAXATION."
+        },
+        {
+          "text": "Ca2+-calmodulin activates MLCK, which phosphorylates myosin light chain",
+          "rationale": "Phosphorylation of the 20-kDa regulatory myosin light chain enables myosin ATPase activation by actin and cross-bridge cycling."
+        },
+        {
+          "text": "Ca2+ binds tropomyosin directly to expose actin binding sites",
+          "rationale": "Smooth muscle regulation is myosin-linked (thick-filament regulated), not tropomyosin-gated by direct Ca2+ binding."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Transmission",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541133/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B082",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Smooth Muscle Latch-Bridge State",
+      "stem": "Arteriolar and sphincter smooth muscles can maintain high tonic force for hours while consuming only 1/100th the ATP of skeletal muscle. What mechanism accounts for this 'latch state'?",
+      "options": [
+        {
+          "text": "Continuous anaerobic synthesis of phosphocreatine in caveolae",
+          "rationale": "Energy economy is due to ultra-slow cross-bridge cycling, not enhanced phosphocreatine synthesis."
+        },
+        {
+          "text": "Dephosphorylated myosin stays attached to actin with very slow detachment",
+          "rationale": "When MLCP dephosphorylates an already attached cross-bridge, detachment slows dramatically, maintaining tension at minimal ATP cost."
+        },
+        {
+          "text": "Permanent cross-linking of dense bodies by covalent disulfide bonds",
+          "rationale": "Latch bridges are reversible non-covalent actomyosin attachments, not covalent cross-links."
+        },
+        {
+          "text": "Absence of myosin ATPase activity eliminates ATP hydrolysis",
+          "rationale": "Myosin ATPase is present and active during initial shortening; ATP consumption drops once latch bridges form."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Transmission",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541133/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B083",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Single-Unit vs Multi-Unit Smooth Muscle",
+      "stem": "Which pair of organs correctly illustrates single-unit (visceral) smooth muscle versus multi-unit smooth muscle?",
+      "options": [
+        {
+          "text": "Piloerector muscles (single-unit); large elastic arteries (multi-unit)",
+          "rationale": "Piloerector muscles are classic multi-unit smooth muscle."
+        },
+        {
+          "text": "Uterus and GI tract (single-unit); iris and vas deferens (multi-unit)",
+          "rationale": "Single-unit smooth muscle has abundant gap junctions, pacemaker waves, and stretch-induced myogenic contraction; multi-unit fibers are discretely innervated."
+        },
+        {
+          "text": "Iris and ciliary muscle (single-unit); ureter and bladder (multi-unit)",
+          "rationale": "Iris and ciliary muscles require fine discrete neural control (multi-unit), whereas ureters and GI tract are single-unit."
+        },
+        {
+          "text": "Vas deferens (single-unit); intestinal longitudinal layer (multi-unit)",
+          "rationale": "Intestinal smooth muscle is prototypical single-unit smooth muscle coupled by gap junctions."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Transmission",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541133/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B084",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Nitric Oxide Relaxation of Vascular Smooth Muscle",
+      "stem": "Endothelium-derived nitric oxide diffuses into adjacent vascular smooth muscle and produces vasodilation. Which enzyme is activated by PKG to cause relaxation?",
+      "options": [
+        {
+          "text": "Rho-associated protein kinase (ROCK)",
+          "rationale": "Rho-kinase inhibits MLCP to cause Ca2+ sensitization and sustained vasoconstriction."
+        },
+        {
+          "text": "Myosin light chain phosphatase (MLCP)",
+          "rationale": "NO raises cGMP -> activates PKG -> stimulates MLCP (and inhibits Ca2+ influx/IP3 release), dephosphorylating myosin light chain."
+        },
+        {
+          "text": "Myosin light chain kinase (MLCK)",
+          "rationale": "Activating MLCK would phosphorylate myosin light chain and induce vasoconstriction."
+        },
+        {
+          "text": "Phospholipase C-beta (PLC-beta)",
+          "rationale": "PLC-beta generates IP3 and DAG, which raise cytosolic Ca2+ and constrict smooth muscle."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Transmission",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541133/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B085",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Plasticity (Stress-Relaxation) of Visceral Smooth Muscle",
+      "stem": "When the urinary bladder fills from 50 mL to 300 mL, intravesical pressure rises transiently and then falls back near baseline despite the larger volume. What property of smooth muscle explains this?",
+      "options": [
+        {
+          "text": "Stress-relaxation (plasticity) from cross-bridge rearrangement",
+          "rationale": "Visceral smooth muscle adapts to sustained stretch by rearranging filament overlap, allowing storage at low pressure."
+        },
+        {
+          "text": "Myogenic stretch reflex causing immediate detrusor contraction",
+          "rationale": "Stretch-induced contraction occurs at micturition threshold (~400 mL), not during low-pressure filling."
+        },
+        {
+          "text": "Depletion of ATP halting detrusor cross-bridge attachment",
+          "rationale": "Stress-relaxation is a normal physiological property of healthy, ATP-replete smooth muscle."
+        },
+        {
+          "text": "Sympathetic cholinergic blockade of nicotinic receptors",
+          "rationale": "Bladder filling compliance is an intrinsic viscoelastic/plastic smooth muscle property aided by sympathetic beta-3 relaxation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Transmission",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541133/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B086",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Excitatory vs Inhibitory Postsynaptic Potentials (EPSP vs IPSP)",
+      "stem": "Glycine released by spinal Renshaw cells binds ligand-gated channels on alpha motor neurons, producing a hyperpolarizing IPSP. Which ion movement mediates this fast IPSP?",
+      "options": [
+        {
+          "text": "Influx of Cl- ions shifting Vm toward E_Cl (~ -75 to -80 mV)",
+          "rationale": "Glycine and GABA-A receptors are ligand-gated Cl- channels; Cl- entry hyperpolarizes (or shunts) the postsynaptic membrane."
+        },
+        {
+          "text": "Efflux of Ca2+ ions shifting Vm toward E_Ca (+120 mV)",
+          "rationale": "Ca2+ flows inward down its gradient, causing depolarization rather than hyperpolarization."
+        },
+        {
+          "text": "Blockade of leak K+ channels trapping positive charge inside",
+          "rationale": "Closing leak K+ channels depolarizes a neuron rather than hyperpolarizing it."
+        },
+        {
+          "text": "Influx of Na+ ions shifting Vm toward E_Na (+60 mV)",
+          "rationale": "Na+ influx produces a depolarizing EPSP, as seen with AMPA and nicotinic receptors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B087",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Presynaptic Inhibition via Axo-Axonic Synapses",
+      "stem": "In the spinal dorsal horn, a GABAergic interneuron forms an axo-axonic synapse on the presynaptic terminal of a primary afferent sensory neuron. How does presynaptic inhibition reduce EPSP amplitude?",
+      "options": [
+        {
+          "text": "Directly hyperpolarizes the postsynaptic motor neuron soma",
+          "rationale": "Hyperpolarizing the postsynaptic soma is postsynaptic inhibition, not presynaptic inhibition."
+        },
+        {
+          "text": "Blocks axonal kinesin transport of synaptic vesicles",
+          "rationale": "Presynaptic inhibition acts within milliseconds via ionic conductance changes, not slow axonal transport."
+        },
+        {
+          "text": "Opens terminal Cl- channels, reducing AP amplitude and Ca2+ influx",
+          "rationale": "Chloride shunting at the afferent terminal shrinks the invading action potential, decreasing voltage-gated Ca2+ entry and glutamate release."
+        },
+        {
+          "text": "Destroys postsynaptic AMPA receptors via proteolytic cleavage",
+          "rationale": "Presynaptic inhibition selectively attenuates transmitter release from one input without altering postsynaptic receptor sensitivity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B088",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renshaw Cell Recurrent Inhibition",
+      "stem": "An alpha motor neuron sends a collateral branch to an inhibitory interneuron in the ventral horn that feeds back onto the same motor neuron. Which neurotransmitter pair operates at these two sequential synapses?",
+      "options": [
+        {
+          "text": "Glycine onto Renshaw cell; acetylcholine back onto motor neuron",
+          "rationale": "This reverses the excitatory motor collateral and inhibitory interneuron transmitters."
+        },
+        {
+          "text": "Norepinephrine onto Renshaw cell; serotonin back onto motor neuron",
+          "rationale": "Norepinephrine and serotonin arise from descending brainstem pathways, not spinal motor collaterals."
+        },
+        {
+          "text": "Acetylcholine onto Renshaw cell; glycine back onto motor neuron",
+          "rationale": "Motor neuron collaterals release ACh onto nicotinic receptors on Renshaw cells, which release glycine to inhibit the motor neuron."
+        },
+        {
+          "text": "Glutamate onto Renshaw cell; GABA back onto motor neuron",
+          "rationale": "Alpha motor neurons are cholinergic (ACh), and Renshaw cells are classically glycinergic."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B089",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Strychnine Poisoning Mechanism",
+      "stem": "A patient with strychnine poisoning develops violent, generalized extensor spasms triggered by minor auditory or tactile stimuli while remaining fully conscious. Which receptor does strychnine antagonize?",
+      "options": [
+        {
+          "text": "Postsynaptic NMDA glutamate receptors in cerebral cortex",
+          "rationale": "NMDA antagonism (e.g., ketamine) produces dissociative anesthesia, not spinal convulsions."
+        },
+        {
+          "text": "Presynaptic voltage-gated sodium channels in dorsal roots",
+          "rationale": "Blocking Nav channels causes anesthesia or paralysis rather than hyperexcitable spasms."
+        },
+        {
+          "text": "Muscarinic M2 receptors on sinoatrial nodal pacemaker cells",
+          "rationale": "Atropine blocks muscarinic receptors and causes tachycardia, not spinal extensor spasms."
+        },
+        {
+          "text": "Postsynaptic glycine receptors in the spinal cord and brainstem",
+          "rationale": "Strychnine competitively blocks strychnine-sensitive glycine Cl- channels, removing Renshaw and reciprocal inhibition."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B090",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "NMDA Receptor Coincidence Detection",
+      "stem": "Why does the ionotropic NMDA glutamate receptor require both glutamate binding and postsynaptic depolarization to conduct Ca2+ and Na+ ions?",
+      "options": [
+        {
+          "text": "Depolarization expels extracellular Mg2+ blocking the channel pore",
+          "rationale": "At resting potential, extracellular Mg2+ plugs the NMDA pore; AMPA-mediated depolarization electrostatically removes Mg2+."
+        },
+        {
+          "text": "Depolarization opens gap junctions supplying extracellular Na+",
+          "rationale": "NMDA channels conduct directly across the postsynaptic membrane once Mg2+ is expelled."
+        },
+        {
+          "text": "Depolarization synthesizes intracellular glycine as a ligand",
+          "rationale": "Glycine (or D-serine) is a required co-agonist present extracellularly, not synthesized by depolarization."
+        },
+        {
+          "text": "Depolarization phosphorylates the receptor via protein kinase A",
+          "rationale": "Mg2+ unblocking is an immediate voltage-dependent electrostatic event, not slow enzymatic phosphorylation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B091",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Post-Tetanic Potentiation vs Long-Term Potentiation",
+      "stem": "After a brief high-frequency tetanus of a presynaptic nerve, subsequent single shocks evoke larger EPSPs for ~30–60 seconds (post-tetanic potentiation). What is the primary mechanism of this short-term enhancement?",
+      "options": [
+        {
+          "text": "De novo synthesis of presynaptic voltage-gated sodium channels",
+          "rationale": "Protein synthesis takes hours and does not explain a 60-second synaptic potentiation."
+        },
+        {
+          "text": "Residual Ca2+ accumulation in the presynaptic nerve terminal",
+          "rationale": "Rapid firing outpaces presynaptic Ca2+ clearance, leaving elevated residual Ca2+ that boosts vesicle release probability."
+        },
+        {
+          "text": "Retrograde axonal transport of neurotrophins to the soma",
+          "rationale": "Short-term PTP is strictly local to the presynaptic terminal."
+        },
+        {
+          "text": "Insertion of new AMPA receptors into the postsynaptic density",
+          "rationale": "AMPA receptor insertion via CaMKII underlies long-term potentiation (LTP), lasting hours to weeks."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B092",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Synaptic Delay Minimum Duration",
+      "stem": "In a monosynaptic spinal reflex (such as the patellar tendon jerk), what is the approximate minimum synaptic delay across a single central chemical synapse, and which step is rate-limiting?",
+      "options": [
+        {
+          "text": "Approximately 5.0 ms; diffusion of neurotransmitter across cleft",
+          "rationale": "Diffusion across the 20–40 nm cleft takes only microseconds; 5 ms is tenfold too long for a single synapse."
+        },
+        {
+          "text": "Approximately 0.01 ms; electrical flow through connexon pores",
+          "rationale": "Sub-millisecond (~0.01 ms) delay occurs at electrical gap-junction synapses, not chemical synapses."
+        },
+        {
+          "text": "Approximately 0.5 ms; presynaptic Ca2+ influx and exocytosis",
+          "rationale": "The ~0.5 ms minimum delay is dominated by voltage-gated Ca2+ channel opening, vesicle fusion, and transmitter release."
+        },
+        {
+          "text": "Approximately 15 ms; enzymatic breakdown of neurotransmitter",
+          "rationale": "Enzymatic breakdown terminates the signal after receptor activation rather than delaying onset."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Neuron Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B093",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Compound Action Potential of a Mixed Nerve",
+      "stem": "When a sciatic nerve trunk is stimulated with progressively stronger shocks while recording extracellularly downstream, the compound action potential increases in amplitude and develops multiple peaks. Why?",
+      "options": [
+        {
+          "text": "Extracellular recording amplifies synaptic potentials inside the trunk",
+          "rationale": "Peripheral nerve trunks contain axons without chemical synapses."
+        },
+        {
+          "text": "Multiple peaks represent repetitive firing of the same A-alpha fiber",
+          "rationale": "Refractory periods prevent a single fiber from firing multiple peaks to one brief shock."
+        },
+        {
+          "text": "Progressive recruitment of fibers with different thresholds and velocities",
+          "rationale": "Individual axons are all-or-none, but a nerve trunk contains A-alpha, A-beta, A-delta, and C fibers that activate at different thresholds and separate by conduction speed."
+        },
+        {
+          "text": "Individual axons generate larger action potentials at higher shocks",
+          "rationale": "Each individual axon obeys the all-or-none law with fixed spike amplitude."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B094",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Muscle Fatigue: Primary Metabolic Cause in Intense Exercise",
+      "stem": "During maximal isometric handgrip held to exhaustion, tension declines markedly even though intracellular ATP remains ~70% of resting levels. Which accumulation is a major contributor to peripheral muscle fatigue?",
+      "options": [
+        {
+          "text": "Excess accumulation of phosphocreatine inhibiting myosin ATPase",
+          "rationale": "Phosphocreatine is depleted—not accumulated—during intense anaerobic contraction."
+        },
+        {
+          "text": "Depletion of acetylcholine synthesis at the neuromuscular junction",
+          "rationale": "In healthy individuals, peripheral excitation-contraction and metabolic factors predominate over ACh depletion."
+        },
+        {
+          "text": "Inorganic phosphate (Pi) and H+ impairing cross-bridge force and Ca2+ sensitivity",
+          "rationale": "High Pi reverses the Pi-release power stroke step, while H+ reduces troponin C affinity for Ca2+ and inhibits SR Ca2+ release."
+        },
+        {
+          "text": "Complete exhaustion of intracellular ATP to 0 mM",
+          "rationale": "ATP never falls to zero in vivo; rigor would occur before complete ATP depletion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B095",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Electromyography (EMG) in Neuropathy vs Myopathy",
+      "stem": "Needle EMG of a patient with chronic motor neuron denervation and reinnervation is compared with a patient with polymyositis (myopathy). What motor unit action potential (MUAP) pattern characterizes myopathy?",
+      "options": [
+        {
+          "text": "Large-amplitude, long-duration MUAPs with reduced recruitment",
+          "rationale": "Giant long-duration MUAPs with reduced recruitment reflect collateral sprouting in chronic neuropathic denervation."
+        },
+        {
+          "text": "Small-amplitude, short-duration, polyphasic MUAPs with early recruitment",
+          "rationale": "Loss of individual muscle fibers within each motor unit shrinks MUAP amplitude/duration, requiring early recruitment of many units."
+        },
+        {
+          "text": "Repetitive decremental response reversing with edrophonium",
+          "rationale": "Decremental response on repetitive stimulation is characteristic of neuromuscular junction disorders like myasthenia gravis."
+        },
+        {
+          "text": "Complete electrical silence during maximal voluntary contraction",
+          "rationale": "Complete silence occurs in total nerve transection, not myopathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B096",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Dystrophin-Glycoprotein Complex in Skeletal Muscle",
+      "stem": "In Duchenne muscular dystrophy, absence of functional dystrophin leads to progressive myofiber necrosis and markedly elevated serum creatine kinase. What is dystrophin's normal structural role?",
+      "options": [
+        {
+          "text": "Links intracellular F-actin to sarcolemmal dystroglycan and laminin",
+          "rationale": "Dystrophin transmits contractile force laterally to the extracellular matrix, stabilizing the sarcolemma against mechanical tearing."
+        },
+        {
+          "text": "Pumps cytosolic calcium back into the sarcoplasmic reticulum",
+          "rationale": "SERCA pumps cytosolic Ca2+ into the SR lumen."
+        },
+        {
+          "text": "Phosphorylates myosin light chains during eccentric contraction",
+          "rationale": "Myosin light chain kinase (MLCK), not dystrophin, phosphorylates myosin light chains."
+        },
+        {
+          "text": "Forms the voltage sensor inside the transverse tubule membrane",
+          "rationale": "The dihydropyridine receptor (CaV1.1) is the T-tubule voltage sensor."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B097",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Skeletal Muscle Triad Anatomy",
+      "stem": "On electron microscopy of human skeletal muscle, where are the T-tubule triads located relative to the sarcomere, and how many triads exist per sarcomere?",
+      "options": [
+        {
+          "text": "Two triads per sarcomere located at each A-I band junction",
+          "rationale": "In mammalian skeletal muscle, T-tubules invaginate at the A-I junctions (two per sarcomere), flanked by two SR terminal cisternae."
+        },
+        {
+          "text": "One triad per sarcomere located directly at the Z disc",
+          "rationale": "Cardiac muscle has one diad per sarcomere located at the Z disc, not skeletal muscle."
+        },
+        {
+          "text": "One triad per sarcomere located directly at the M line",
+          "rationale": "T-tubules do not invaginate at the M line in mammalian striated muscle."
+        },
+        {
+          "text": "Four triads per sarcomere located along the H zone",
+          "rationale": "Skeletal muscle contains two triads per sarcomere at the A-I junctions."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B098",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Skeletal Muscle Oxygen Debt (EPOC)",
+      "stem": "After a 400-meter sprint, an athlete continues breathing heavily for 15 minutes at rest. What accounts for this excess post-exercise oxygen consumption (oxygen debt)?",
+      "options": [
+        {
+          "text": "Oxidizing excess urea produced by immediate muscle catabolism",
+          "rationale": "Urea is excreted renally, not oxidized by excess post-exercise oxygen."
+        },
+        {
+          "text": "Compensating for persistent pulmonary bronchoconstriction",
+          "rationale": "Airways dilate via sympathetic beta-2 activity during and immediately after exercise."
+        },
+        {
+          "text": "Synthesizing new fast-twitch myosin heavy chains immediately",
+          "rationale": "Structural protein synthesis occurs over days of training adaptation, not within 15 minutes."
+        },
+        {
+          "text": "Restoring phosphocreatine, myoglobin O2, and converting lactate to glucose",
+          "rationale": "Elevated post-exercise O2 uptake replenishes ATP/PCr stores, reloads Hb/myoglobin O2, and fuels hepatic Cori-cycle gluconeogenesis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B099",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Isometric vs Eccentric Muscle Contraction Force",
+      "stem": "During resistance training, lowering a heavy dumbbell slowly (eccentric contraction) generates greater force per active motor unit than lifting it (concentric contraction). Why?",
+      "options": [
+        {
+          "text": "Forced lengthening stretches attached cross-bridges and titin",
+          "rationale": "Eccentric lengthening resists detachment while adding passive elastic force, yielding peak force exceeding maximal isometric tension."
+        },
+        {
+          "text": "Eccentric contraction recruits twice as many sarcomeres in series",
+          "rationale": "Sarcomere number in series is fixed during a single contraction."
+        },
+        {
+          "text": "Myosin ATPase hydrolyzes twice as much ATP during lengthening",
+          "rationale": "Eccentric contractions consume LESS ATP per unit of force generated than concentric contractions."
+        },
+        {
+          "text": "Eccentric contraction uses exclusively aerobic Type I fibers",
+          "rationale": "Eccentric actions actually show preferential recruitment of high-threshold fast fibers with lower overall EMG per unit force."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Skeletal Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537139/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B100",
+      "unitId": "W5B-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Acetylcholine Synthesis and Choline Reuptake at NMJ",
+      "stem": "Which step is rate-limiting for acetylcholine synthesis in the motor nerve terminal, and which experimental drug blocks it?",
+      "options": [
+        {
+          "text": "Vesicular loading of ACh via VAChT; blocked by botulinum toxin",
+          "rationale": "Vesamicol blocks VAChT, while botulinum toxin blocks SNARE-mediated exocytosis."
+        },
+        {
+          "text": "Hydrolysis of acetyl-CoA in mitochondria; blocked by curare",
+          "rationale": "Curare blocks postsynaptic nicotinic receptors, not mitochondrial acetyl-CoA."
+        },
+        {
+          "text": "Enzymatic condensation by ChAT; blocked by neostigmine",
+          "rationale": "Neostigmine inhibits acetylcholinesterase in the cleft, not choline acetyltransferase."
+        },
+        {
+          "text": "High-affinity Na+-dependent choline reuptake; blocked by hemicholinium",
+          "rationale": "Choline reuptake into the presynaptic terminal via CHT1 is rate-limiting and inhibited by hemicholinium; vesamicol blocks VAChT."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Neuromuscular Junction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

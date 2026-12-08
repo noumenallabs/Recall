@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-microbiology-part04",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5E151",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Neisseria meningitidis Sugar Fermentation",
+      "stem": "Cerebrospinal fluid from a 19-year-old military recruit with fever, neck stiffness, and petechial rash shows intracellular Gram-negative kidney-shaped diplococci. Which biochemical fermentation profile differentiates Neisseria meningitidis from Neisseria gonorrhoeae?",
+      "options": [
+        {
+          "text": "Ferments both glucose and maltose",
+          "rationale": "Both N. meningitidis and N. gonorrhoeae are oxidase-positive Gram-negative diplococci, but N. meningitidis ferments both glucose and maltose (M for Meningitidis/Maltose), whereas N. gonorrhoeae ferments only glucose."
+        },
+        {
+          "text": "Ferments glucose only without maltose",
+          "rationale": "Fermenting glucose only is the characteristic profile of Neisseria gonorrhoeae."
+        },
+        {
+          "text": "Ferments sucrose and lactose rapidly",
+          "rationale": "Neither N. meningitidis nor N. gonorrhoeae ferments sucrose or lactose."
+        },
+        {
+          "text": "Fails to ferment any carbohydrate",
+          "rationale": "Asaccharolytic Gram-negative diplococci that reduce nitrate are Moraxella catarrhalis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E152",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Waterhouse-Friderichsen Syndrome",
+      "stem": "A 16-year-old boy with meningococcemia deteriorates rapidly with purpura fulminans, refractory hypotension, hyponatremia, and hyperkalemia. Autopsy shows bilateral adrenal cortical hemorrhage. Which bacterial factor drives this fulminant endotoxic shock?",
+      "options": [
+        {
+          "text": "Exotoxin A inhibiting elongation factor-2",
+          "rationale": "Exotoxin A is produced by Pseudomonas aeruginosa, not Neisseria meningitidis."
+        },
+        {
+          "text": "Lipooligosaccharide (LOS) outer membrane blebs",
+          "rationale": "Neisseria meningitidis sheds massive quantities of outer membrane blebs rich in lipooligosaccharide (LOS endotoxin), triggering severe DIC, microvascular thrombosis, and bilateral adrenal hemorrhage (Waterhouse-Friderichsen syndrome)."
+        },
+        {
+          "text": "Tetanospasmin blocking spinal interneurons",
+          "rationale": "Tetanospasmin is produced by Clostridium tetani."
+        },
+        {
+          "text": "Heat-labile enterotoxin raising cAMP",
+          "rationale": "Heat-labile enterotoxin is produced by enterotoxigenic E. coli and Vibrio cholerae."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E153",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Meningococcal Chemoprophylaxis",
+      "stem": "A college roommate slept in the same dorm room as a student diagnosed with Neisseria meningitidis meningitis. Which oral chemoprophylaxis regimen eradicates nasopharyngeal carriage in close contacts?",
+      "options": [
+        {
+          "text": "Oral amoxicillin for 7 days",
+          "rationale": "Penicillins/amoxicillin do not reliably eradicate nasopharyngeal meningococcal carriage."
+        },
+        {
+          "text": "Oral vancomycin for 5 days",
+          "rationale": "Vancomycin has zero activity against Gram-negative Neisseria species."
+        },
+        {
+          "text": "Rifampin, single-dose ciprofloxacin, or IM ceftriaxone",
+          "rationale": "Close contacts of meningococcal meningitis require chemoprophylaxis within 24 hours using oral rifampin (2 days), a single oral dose of ciprofloxacin (adults), or a single IM dose of ceftriaxone (preferred in pregnancy)."
+        },
+        {
+          "text": "Oral metronidazole for 3 days",
+          "rationale": "Metronidazole targets anaerobes and protozoa, not aerobic Neisseria meningitidis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E154",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Neisseria gonorrhoeae Selective Media",
+      "stem": "An endocervical swab from a woman with mucopurulent cervicitis is plated on modified Thayer-Martin chocolate agar. Which antibiotics in this medium suppress normal genital flora while allowing gonococci to grow?",
+      "options": [
+        {
+          "text": "Penicillin, gentamicin, and fluconazole",
+          "rationale": "Penicillin and gentamicin would inhibit susceptible Neisseria gonorrhoeae strains."
+        },
+        {
+          "text": "Cefoxitin, cycloserine, and fructose",
+          "rationale": "Cycloserine-cefoxitin-fructose agar (CCFA) is selective for Clostridioides difficile."
+        },
+        {
+          "text": "Polymyxin B, bacitracin, and cycloheximide",
+          "rationale": "These are not the standard VCNT antibiotics of modified Thayer-Martin medium."
+        },
+        {
+          "text": "Vancomycin, colistin, nystatin, and trimethoprim",
+          "rationale": "Modified Thayer-Martin agar contains vancomycin (inhibits Gram-positives), colistin (inhibits Gram-negative rods), nystatin (inhibits yeast), and trimethoprim (inhibits Proteus swarming)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Microbiological Culture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E155",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Gonococcal Antigenic Variation",
+      "stem": "A 24-year-old man experiences repeated episodes of gonococcal urethritis despite developing specific mucosal antibodies after each prior infection. Which virulence mechanism enables Neisseria gonorrhoeae to evade lasting immunity and thwart vaccine development?",
+      "options": [
+        {
+          "text": "High-frequency antigenic variation of pilin (PilE)",
+          "rationale": "N. gonorrhoeae undergoes rapid homologous recombination between silent pilS loci and the expressed pilE gene (plus phase variation of Opa proteins), constantly altering surface pilin epitopes."
+        },
+        {
+          "text": "Thick sialic acid polysaccharide capsule",
+          "rationale": "Unlike N. meningitidis, Neisseria gonorrhoeae completely lacks a polysaccharide capsule."
+        },
+        {
+          "text": "Intracellular latency in dorsal root ganglia",
+          "rationale": "Neuronal latency in sensory ganglia is a hallmark of HSV and VZV, not gonococci."
+        },
+        {
+          "text": "Secretion of IgG Fc-binding Protein A",
+          "rationale": "Protein A is a cell wall virulence factor of Staphylococcus aureus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E156",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Disseminated Gonococcal Infection Triad",
+      "stem": "A 23-year-old woman presents during menstruation with fever, migratory asymmetric polyarthralgia, tenosynovitis of the wrist extensors, and sparse pustular skin lesions on the distal extremities. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Reactive arthritis (Reiter triad)",
+          "rationale": "Reactive arthritis causes sterile oligoarthritis, conjunctivitis, and keratoderma blennorrhagicum after Chlamydia or enteric infection."
+        },
+        {
+          "text": "Disseminated gonococcal infection (arthritis-dermatitis)",
+          "rationale": "Disseminated gonococcal infection classically presents with the triad of migratory polyarthralgia, tenosynovitis, and acral pustular/petechial dermatitis (or purulent monoarthritis); menstruation increases risk of dissemination."
+        },
+        {
+          "text": "Secondary syphilis condylomata lata",
+          "rationale": "Secondary syphilis causes diffuse maculopapular palmar-plantar rash and mucosal patches, not purulent tenosynovitis."
+        },
+        {
+          "text": "Acute rheumatic fever polyarthritis",
+          "rationale": "ARF follows GAS pharyngitis and causes carditis/erythema marginatum without distal pustules or tenosynovitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E157",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Enterotoxigenic E. coli (ETEC) Mechanism",
+      "stem": "A backpacker visiting a tropical resort develops profuse, non-bloody watery diarrhea without fever after drinking tap water. How do ETEC heat-labile (LT) and heat-stable (ST) enterotoxins cause secretory diarrhea?",
+      "options": [
+        {
+          "text": "LT raises cGMP; ST raises cAMP",
+          "rationale": "The cyclic nucleotide targets are reversed: LT acts via cAMP and ST acts via cGMP."
+        },
+        {
+          "text": "Both cleave 28S rRNA halting protein synthesis",
+          "rationale": "28S rRNA cleavage is the mechanism of Shiga toxin in EHEC and Shigella dysenteriae."
+        },
+        {
+          "text": "LT raises cAMP; ST raises cGMP",
+          "rationale": "ETEC heat-labile toxin (LT) ADP-ribosylates Gs-alpha to elevate cAMP (identical to cholera toxin), while heat-stable toxin (ST) activates guanylate cyclase to elevate cGMP; both open CFTR chloride channels causing watery secretion."
+        },
+        {
+          "text": "Both invade colonic mucosa causing ulcers",
+          "rationale": "ETEC is strictly non-invasive and causes secretory diarrhea without mucosal ulceration or fecal leukocytes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cholera (Vibrio cholerae)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526099/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E158",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "EHEC (O157:H7) & Hemolytic Uremic Syndrome",
+      "stem": "Five days after eating an undercooked hamburger, a 6-year-old girl develops bloody diarrhea without fever, followed by pallor, oliguria, thrombocytopenia, and schistocytes on blood smear. Which agar differentiates E. coli O157:H7 from commensal E. coli?",
+      "options": [
+        {
+          "text": "Thiosulfate-citrate-bile-sucrose (TCBS) yellow colonies",
+          "rationale": "TCBS agar is used to isolate Vibrio cholerae (yellow sucrose-fermenting colonies)."
+        },
+        {
+          "text": "Xylose-lysine-deoxycholate (XLD) black-centered colonies",
+          "rationale": "Black-centered red colonies on XLD agar are characteristic of H2S-producing Salmonella."
+        },
+        {
+          "text": "Potassium tellurite gray-black colonies",
+          "rationale": "Tellurite blood agar is selective for Corynebacterium diphtheriae."
+        },
+        {
+          "text": "Sorbitol-MacConkey agar (colorless non-fermenter)",
+          "rationale": "Unlike >90% of commensal E. coli strains, EHEC O157:H7 does not ferment sorbitol, producing colorless colonies on Sorbitol-MacConkey (SMAC) agar. Antibiotics are avoided as they increase Shiga toxin release and HUS risk."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Microbiological Culture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E159",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "E. coli Neonatal Meningitis Virulence",
+      "stem": "A 5-day-old neonate develops fever, lethargy, and bulging fontanelle. CSF grows lactose-fermenting, indole-positive Gram-negative rods. Which specific capsular antigen is present in ~80% of neonatal meningitis E. coli strains?",
+      "options": [
+        {
+          "text": "K1 sialic acid capsular antigen",
+          "rationale": "The K1 capsular polysaccharide (alpha-2,8-linked polysialic acid) mimics host neural cell adhesion molecule (NCAM), confers serum resistance, and enables E. coli to cross the neonatal blood-brain barrier."
+        },
+        {
+          "text": "O157 somatic lipopolysaccharide antigen",
+          "rationale": "O157:H7 is an enterohemorrhagic diarrheal strain associated with HUS, not neonatal meningitis."
+        },
+        {
+          "text": "P-fimbriae PapG adhesin tip",
+          "rationale": "P-fimbriae mediate ascent to the renal pelvis in pyelonephritis, not neonatal meningitis."
+        },
+        {
+          "text": "Vi virulence capsular polysaccharide",
+          "rationale": "Vi capsular antigen is produced by Salmonella Typhi (and Paratyphi C / Citrobacter freundii)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E160",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "IMViC Biochemical Profile of E. coli",
+      "stem": "A lactose-fermenting coliform isolated from a patient with acute cystitis is tested using the classic IMViC biochemical panel (Indole, Methyl Red, Voges-Proskauer, Citrate). Which pattern confirms Escherichia coli?",
+      "options": [
+        {
+          "text": "Indole (-), MR (-), VP (+), Citrate (+)",
+          "rationale": "IMViC (- - + +) is the classic profile of Klebsiella pneumoniae and Enterobacter cloacae."
+        },
+        {
+          "text": "Indole (+), MR (+), VP (-), Citrate (-)",
+          "rationale": "Escherichia coli is classically IMViC (+ + - -): Indole positive, Methyl Red positive (mixed acid fermentation), Voges-Proskauer negative, and Citrate negative—the exact inverse of Klebsiella/Enterobacter (- - + +)."
+        },
+        {
+          "text": "Indole (+), MR (-), VP (+), Citrate (+)",
+          "rationale": "This pattern does not match E. coli, which is strictly MR-positive and VP/Citrate-negative."
+        },
+        {
+          "text": "Indole (-), MR (+), VP (-), Citrate (+)",
+          "rationale": "E. coli cannot utilize citrate as its sole carbon source and is reliably indole-positive."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Microbiological Culture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E161",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Klebsiella pneumoniae Currant-Jelly Sputum",
+      "stem": "A 58-year-old man with chronic alcohol use disorder and diabetes presents with high fever, right upper lobe pneumonia with a bulging interlobar fissure, and thick mucoid bloody ('currant-jelly') sputum. What is the organism's key laboratory feature?",
+      "options": [
+        {
+          "text": "Motile, oxidase-positive, non-lactose fermenter",
+          "rationale": "Motile, oxidase-positive, non-lactose fermenting rods describe Pseudomonas aeruginosa."
+        },
+        {
+          "text": "Swarming, H2S-positive, phenylalanine deaminase-positive",
+          "rationale": "Swarming motility, H2S production, and PPA positivity define Proteus species."
+        },
+        {
+          "text": "Non-motile, lactose-fermenting, urease-positive, mucoid rod",
+          "rationale": "Klebsiella pneumoniae has a massive antiphagocytic polysaccharide capsule giving mucoid pink colonies on MacConkey agar; it is non-motile, urease-positive, and IMViC (- - + +)."
+        },
+        {
+          "text": "Non-motile, non-lactose fermenter, H2S-negative",
+          "rationale": "Non-motile, non-lactose fermenting, H2S-negative rods characterize Shigella species."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Gram-Negative Pathogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E162",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Klebsiella granulomatis (Donovanosis)",
+      "stem": "A 32-year-old man from southern India presents with a slowly progressive, painless, beefy-red genital ulcer that bleeds easily on contact, without regional lymphadenopathy. Tissue crush smear shows macrophages packed with safety-pin shaped intracellular inclusions. What are these?",
+      "options": [
+        {
+          "text": "School-of-fish chains of Haemophilus ducreyi",
+          "rationale": "H. ducreyi causes painful chancroid ulcers with tender suppurative inguinal buboes."
+        },
+        {
+          "text": "Leishman-Donovan amastigotes with kinetoplasts",
+          "rationale": "Leishman-Donovan bodies are protozoal amastigotes with a nucleus and rod-shaped kinetoplast in kala-azar."
+        },
+        {
+          "text": "Multinucleated giant cells of HSV-2",
+          "rationale": "HSV-2 causes painful grouped vesicles/ulcers with Tzanck smear multinucleated giant cells."
+        },
+        {
+          "text": "Donovan bodies of Klebsiella granulomatis",
+          "rationale": "Granuloma inguinale (donovanosis) is caused by Klebsiella granulomatis (formerly Calymmatobacterium); Giemsa/Wright-stained tissue smears reveal bipolar-staining intracellular bacteria inside large mononuclear macrophages (Donovan bodies)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E163",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Typhoid Fever Diagnostic Timeline (BASU)",
+      "stem": "A 24-year-old man presents on Day 4 of stepwise rising fever, relative bradycardia, headache, and coated tongue. Which microbiological test has the highest diagnostic sensitivity during the first week of enteric fever?",
+      "options": [
+        {
+          "text": "Blood culture (80–90% positive in week 1)",
+          "rationale": "Following the BASU mnemonic for Salmonella Typhi: Blood culture is optimal in Week 1, Widal Antibodies rise in Week 2, Stool culture peaks in Week 3, and Urine culture in Week 3–4 (bone marrow culture remains sensitive longest even after antibiotics)."
+        },
+        {
+          "text": "Widal tube agglutination test on Day 4",
+          "rationale": "Widal anti-O and anti-H antibodies typically appear only by the end of Week 1 and peak in Week 2–3."
+        },
+        {
+          "text": "Urine culture on MacConkey agar",
+          "rationale": "Bacilluria in typhoid fever occurs late (Week 3–4) and has low sensitivity (~25%)."
+        },
+        {
+          "text": "Stool culture on Wilson-Blair agar",
+          "rationale": "Stool cultures become reliably positive mainly in Week 2–3 and in chronic carriers."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Typhoid Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E164",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Typhoid Fever Chronic Carrier State",
+      "stem": "A restaurant cook recovered from typhoid fever 2 years ago but continues to shed Salmonella Typhi intermittently in stool, causing a local outbreak. Where does the bacterium persist, and which serologic test screens for chronic carriers?",
+      "options": [
+        {
+          "text": "Renal medullary tubules; anti-O agglutinin",
+          "rationale": "Anti-O antibodies decline rapidly after acute infection and do not persist in chronic carriers."
+        },
+        {
+          "text": "Gallbladder biofilm; anti-Vi antibody assay",
+          "rationale": "Salmonella Typhi forms chronic biofilms on gallstones inside the gallbladder (~2–5% of patients, especially women with cholelithiasis); elevated serum anti-Vi capsular antibody titers identify chronic carriers."
+        },
+        {
+          "text": "Mesenteric lymph nodes; Weil-Felix test",
+          "rationale": "Weil-Felix tests for rickettsial infections, not Salmonella carriage."
+        },
+        {
+          "text": "Gastric antral mucosa; urea breath test",
+          "rationale": "Gastric antral colonization and urea breath testing apply to Helicobacter pylori."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Typhoid Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E165",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Salmonella vs Shigella Differentiation",
+      "stem": "Two non-lactose fermenting Gram-negative rods are isolated from dysentery stools and inoculated into Triple Sugar Iron (TSI) agar and motility medium. Which features reliably distinguish Salmonella enterica from Shigella species?",
+      "options": [
+        {
+          "text": "Shigella is motile and produces abundant H2S",
+          "rationale": "Shigella is strictly non-motile and never produces H2S or gas."
+        },
+        {
+          "text": "Salmonella is oxidase-positive and urease-positive",
+          "rationale": "Both Salmonella and Shigella are Enterobacterales (oxidase-negative) and urease-negative."
+        },
+        {
+          "text": "Salmonella is motile and produces H2S/gas",
+          "rationale": "Both Salmonella and Shigella are non-lactose fermenters (alkaline slant/acid butt on TSI), but Salmonella is motile and typically produces H2S (blackening of TSI butt) and gas (except S. Typhi produces trace H2S without gas), whereas Shigella is non-motile and H2S/gas-negative."
+        },
+        {
+          "text": "Shigella ferments lactose rapidly on MacConkey",
+          "rationale": "Shigella is a non-lactose fermenter (except S. sonnei, which is a late lactose fermenter)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Typhoid Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E166",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Salmonella Osteomyelitis in Sickle Cell Disease",
+      "stem": "A 9-year-old boy with homozygous sickle cell anemia presents with fever, localized tibial bone tenderness, and subperiosteal elevation on radiograph. Which pathogen is classically disproportionately responsible for osteomyelitis in sickle cell disease?",
+      "options": [
+        {
+          "text": "Pseudomonas aeruginosa",
+          "rationale": "Pseudomonas osteomyelitis classically follows puncture wounds through rubber-soled sneakers."
+        },
+        {
+          "text": "Pasteurella multocida",
+          "rationale": "Pasteurella osteomyelitis follows deep cat or dog bite wounds."
+        },
+        {
+          "text": "Bartonella henselae",
+          "rationale": "Bartonella henselae causes cat-scratch regional lymphadenitis and bacillary angiomatosis."
+        },
+        {
+          "text": "Non-typhoidal Salmonella enterica",
+          "rationale": "Microinfarctions of gut mucosa and bone combined with functional asplenia in sickle cell disease uniquely predispose patients to hematogenous osteomyelitis caused by non-typhoidal Salmonella species (alongside S. aureus)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Typhoid Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E167",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Shigella Infectious Dose & Pathogenesis",
+      "stem": "A daycare center experiences a rapid outbreak of bloody mucoid diarrhea with tenesmus and high fever among toddlers. Why is Shigella dysenteriae transmitted so efficiently from person to person?",
+      "options": [
+        {
+          "text": "Acid-resistant with tiny infectious dose",
+          "rationale": "Shigella survives gastric acidity remarkably well, giving it an extremely low infectious dose (10–100 bacilli) compared to Salmonella (~10^5) or Vibrio (~10^8), enabling direct fecal-oral person-to-person spread."
+        },
+        {
+          "text": "Forms heat-resistant endospores on toys",
+          "rationale": "Gram-negative Shigella cannot form endospores."
+        },
+        {
+          "text": "Spread primarily via airborne respiratory droplets",
+          "rationale": "Shigella is transmitted strictly via the fecal-oral route (4 Fs: food, fingers, feces, flies)."
+        },
+        {
+          "text": "Multiplies rapidly inside gallbladder stones",
+          "rationale": "Chronic biliary carriage is characteristic of Salmonella Typhi, not Shigella."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E168",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Shiga Toxin Mechanism of Action",
+      "stem": "A child with Shigella dysenteriae type 1 dysentery develops hemolytic uremic syndrome. How does Shiga toxin (and EHEC Shiga-like toxin) kill vascular endothelial and intestinal epithelial cells?",
+      "options": [
+        {
+          "text": "ADP-ribosylates elongation factor-2 (EF-2)",
+          "rationale": "EF-2 ADP-ribosylation is the mechanism of diphtheria toxin and Pseudomonas exotoxin A."
+        },
+        {
+          "text": "Inactivates 60S ribosome by cleaving 28S rRNA",
+          "rationale": "Shiga toxin binds Gb3 receptors on glomerular endothelium and enterocytes; its A subunit acts as an N-glycosidase that cleaves a single adenine residue from 28S rRNA of the 60S ribosomal subunit, halting protein synthesis."
+        },
+        {
+          "text": "Activates adenylate cyclase via Gs-alpha",
+          "rationale": "Adenylate cyclase activation via Gs-alpha is the mechanism of cholera toxin and ETEC LT."
+        },
+        {
+          "text": "Glucosylates Rho GTPases in enterocytes",
+          "rationale": "Rho GTPase glucosylation is the mechanism of Clostridioides difficile toxins A and B."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E169",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Proteus mirabilis Struvite Renal Stones",
+      "stem": "A 60-year-old man with chronic neurogenic bladder and recurrent UTIs has a large branching staghorn calculus on CT scan and alkaline urine (pH 8.5). Urine culture shows swarming Gram-negative rods. Which enzyme drives stone formation?",
+      "options": [
+        {
+          "text": "Phenylalanine deaminase producing phenylpyruvic acid",
+          "rationale": "Although Proteus is PPA-positive, it is urease (not PPA) that alkalinizes urine to form struvite stones."
+        },
+        {
+          "text": "Tryptophanase producing extracellular indole",
+          "rationale": "Proteus mirabilis is actually indole-negative (unlike P. vulgaris, which is indole-positive)."
+        },
+        {
+          "text": "Urease hydrolyzing urea into ammonia",
+          "rationale": "Proteus mirabilis produces potent urease, splitting urea into ammonia and CO2; the resulting alkaline urine precipitates magnesium ammonium phosphate (struvite) staghorn calculi."
+        },
+        {
+          "text": "Coagulase converting urinary fibrinogen",
+          "rationale": "Coagulase is produced by Staphylococcus aureus, not Proteus species."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Gram-Negative Pathogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E170",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Proteus Swarming Inhibition (Dienes Phenomenon)",
+      "stem": "When two different clinical isolates of Proteus mirabilis are inoculated at opposite ends of a nutrient agar plate, a clear line of demarcation appears where their swarming waves meet. What is this phenomenon used for?",
+      "options": [
+        {
+          "text": "Elek reaction confirming exotoxin neutralization",
+          "rationale": "The Elek reaction detects diphtheria exotoxin using antitoxin-impregnated filter strips."
+        },
+        {
+          "text": "Satellitism confirming X and V factor dependence",
+          "rationale": "Satellitism occurs with Haemophilus influenzae growing around S. aureus on blood agar."
+        },
+        {
+          "text": "Quellung reaction confirming capsular swelling",
+          "rationale": "Quellung uses type-specific antiserum to swell bacterial capsules microscopically."
+        },
+        {
+          "text": "Dienes phenomenon confirming two distinct strains",
+          "rationale": "In the Dienes phenomenon, identical strains of Proteus merge seamlessly when their swarming fronts meet, whereas distinct strains form a sharp inhibition furrow (demarcation line) due to bacteriocin/proticine incompatibility."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Microbiological Culture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E171",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Yersinia pestis Bubonic Plague",
+      "stem": "A hunter in a rural endemic area develops sudden high fever, prostration, and a fluctuant, exquisitely painful inguinal lymph node (bubo) 3 days after flea bites. Wayson stain of bubo aspirate shows bipolar 'safety-pin' Gram-negative coccobacilli. What is the vector and treatment?",
+      "options": [
+        {
+          "text": "Xenopsylla cheopis rat flea; streptomycin or doxycycline",
+          "rationale": "Yersinia pestis is transmitted by the Oriental rat flea (Xenopsylla cheopis), shows bipolar safety-pin staining (Wayson/Giemsa) and stalactite growth in ghee broth, and is treated with gentamicin/streptomycin or doxycycline."
+        },
+        {
+          "text": "Pediculus humanus body louse; penicillin G",
+          "rationale": "Body lice transmit Rickettsia prowazekii, Borrelia recurrentis, and Bartonella quintana."
+        },
+        {
+          "text": "Ixodes scapularis hard tick; ceftriaxone",
+          "rationale": "Ixodes ticks transmit Borrelia burgdorferi, Babesia microti, and Anaplasma phagocytophilum."
+        },
+        {
+          "text": "Phlebotomus sandfly; liposomal amphotericin B",
+          "rationale": "Sandflies transmit Leishmania species causing kala-azar and cutaneous leishmaniasis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E172",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Yersinia enterocolitica Pseudoappendicitis",
+      "stem": "A 10-year-old boy presents with fever, right lower quadrant abdominal pain mimicking acute appendicitis, and bloody diarrhea after drinking raw milk. Laparotomy shows a normal appendix with enlarged mesenteric lymph nodes. What is a distinctive lab feature of the pathogen?",
+      "options": [
+        {
+          "text": "Grows optimally at 42 °C in microaerophilic jars",
+          "rationale": "Growth at 42 °C in microaerophilic conditions is characteristic of Campylobacter jejuni."
+        },
+        {
+          "text": "Motile at 25 °C, non-motile at 37 °C; cold enrichment",
+          "rationale": "Yersinia enterocolitica causes mesenteric adenitis (pseudoappendicitis) and terminal ileitis (also iron-overload sepsis); like Listeria, it is motile at 25 °C, non-motile at 37 °C, grows on CIN agar ('bull's-eye' colonies), and survives at 4 °C."
+        },
+        {
+          "text": "Requires 6.5% NaCl and alkaline pH 8.6",
+          "rationale": "Halophilic alkaline growth at pH 8.6 is characteristic of Vibrio species."
+        },
+        {
+          "text": "Obligate intracellular growth in McCoy cells",
+          "rationale": "Obligate intracellular growth in McCoy cells is used for Chlamydia trachomatis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E173",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Vibrio cholerae Pathogenesis & Toxin",
+      "stem": "During a monsoon flood outbreak, a 30-year-old man presents with massive, painless, fishy-smelling 'rice-water' stools leading to hypovolemic shock within 12 hours. How does cholera toxin cause this profound secretory diarrhea?",
+      "options": [
+        {
+          "text": "ADP-ribosylates Gi-alpha inhibiting adenylate cyclase",
+          "rationale": "Inactivating Gi-alpha (which also raises cAMP) is the mechanism of Bordetella pertussis toxin."
+        },
+        {
+          "text": "Activates guanylate cyclase elevating intracellular cGMP",
+          "rationale": "Guanylate cyclase activation elevating cGMP is the mechanism of ETEC heat-stable (ST) toxin."
+        },
+        {
+          "text": "ADP-ribosylates Gs-alpha locking adenylate cyclase active",
+          "rationale": "Cholera toxin B-subunits bind GM1 ganglioside receptors on enterocytes; the A1 subunit permanently ADP-ribosylates Gs-alpha, constitutively activating adenylate cyclase, raising cAMP, and driving massive CFTR-mediated Cl- and water secretion."
+        },
+        {
+          "text": "Destroys enterocyte microvilli via Shiga toxin",
+          "rationale": "Vibrio cholerae is strictly non-invasive and causes zero mucosal inflammation or cell death."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cholera (Vibrio cholerae)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526099/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E174",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Vibrio cholerae Culture & String Test",
+      "stem": "A stool specimen from a patient with suspected cholera is enriched in alkaline peptone water (pH 8.6) and plated onto TCBS agar. What colony appearance and rapid biochemical test confirm Vibrio cholerae?",
+      "options": [
+        {
+          "text": "Green non-sucrose colonies; oxidase-negative",
+          "rationale": "Green colonies on TCBS indicate V. parahaemolyticus or V. vulnificus, and all Vibrios are oxidase-positive."
+        },
+        {
+          "text": "Black metallic colonies on Wilson-Blair agar",
+          "rationale": "Jet-black colonies with metallic sheen on Wilson-Blair bismuth sulfite agar are classic for Salmonella Typhi."
+        },
+        {
+          "text": "Pink mucoid colonies on MacConkey; oxidase-negative",
+          "rationale": "Pink mucoid oxidase-negative colonies on MacConkey agar characterize Klebsiella pneumoniae."
+        },
+        {
+          "text": "Yellow sucrose-fermenting colonies; oxidase- and string-positive",
+          "rationale": "Vibrio cholerae ferments sucrose to produce bright yellow colonies on TCBS agar (unlike sucrose-negative V. parahaemolyticus which is green), is oxidase-positive, and forms a mucoid string with 0.5% sodium deoxycholate."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cholera (Vibrio cholerae)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526099/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E175",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Vibrio cholerae Classical vs El Tor Biotype",
+      "stem": "An epidemiologist differentiates the current pandemic El Tor biotype of Vibrio cholerae O1 from the historical Classical biotype. Which laboratory profile characterizes the El Tor biotype?",
+      "options": [
+        {
+          "text": "VP-positive, polymyxin B-resistant, chick RBC agglutination",
+          "rationale": "El Tor biotype is Voges-Proskauer positive, resistant to polymyxin B (50 U disk), agglutinates chicken RBCs, hemolyzes sheep RBCs, and is resistant to Mukerjee Group IV phage (Classical is the opposite)."
+        },
+        {
+          "text": "VP-negative, polymyxin B-sensitive, no hemolysis",
+          "rationale": "VP-negative, polymyxin B-sensitive, and non-hemolytic describe the Classical biotype."
+        },
+        {
+          "text": "Urease-positive, oxidase-negative, non-motile",
+          "rationale": "All V. cholerae biotypes are oxidase-positive, urease-negative, and darting-motile."
+        },
+        {
+          "text": "Salt-requiring (6% NaCl), green on TCBS",
+          "rationale": "Halophilic (6% NaCl-requiring) green TCBS colonies describe Vibrio parahaemolyticus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cholera (Vibrio cholerae)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526099/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E176",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Vibrio vulnificus Sepsis in Cirrhosis",
+      "stem": "A 54-year-old man with alcoholic cirrhosis and hemochromatosis eats raw oysters and 24 hours later presents with septic shock and rapidly progressive hemorrhagic bullae on both legs. Which pathogen and treatment are indicated?",
+      "options": [
+        {
+          "text": "Vibrio cholerae; oral rehydration solution alone",
+          "rationale": "V. cholerae causes secretory diarrhea without hemorrhagic bullae or primary bacteremic shock."
+        },
+        {
+          "text": "Vibrio vulnificus; doxycycline plus ceftazidime/ceftriaxone",
+          "rationale": "Vibrio vulnificus is a lactose-fermenting marine halophile that causes fulminant primary septicemia and necrotizing hemorrhagic bullae in patients with cirrhosis/iron overload; treat emergently with doxycycline plus a 3rd-generation cephalosporin."
+        },
+        {
+          "text": "Aeromonas hydrophila; oral metronidazole",
+          "rationale": "Aeromonas causes freshwater wound infections and is treated with fluoroquinolones/cephalosporins, not metronidazole."
+        },
+        {
+          "text": "Plesiomonas shigelloides; oral vancomycin",
+          "rationale": "Plesiomonas causes watery/invasive diarrhea and is Gram-negative (vancomycin-resistant)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cholera (Vibrio cholerae)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526099/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E177",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Vibrio parahaemolyticus Kanagawa Phenomenon",
+      "stem": "Sixteen hours after eating raw shellfish, a patient develops explosive watery diarrhea and abdominal cramps. Stool grows green colonies on TCBS agar requiring 3–8% NaCl. What is the Kanagawa phenomenon that identifies pathogenic strains?",
+      "options": [
+        {
+          "text": "Zone of satellite growth around S. aureus",
+          "rationale": "Satellitism around S. aureus is seen with Haemophilus influenzae and Abiotrophia."
+        },
+        {
+          "text": "Inhibition of swarming between two distinct strains",
+          "rationale": "Demarcation between swarming fronts is the Dienes phenomenon of Proteus."
+        },
+        {
+          "text": "Beta-hemolysis on high-salt Wagatsuma blood agar",
+          "rationale": "Pathogenic Vibrio parahaemolyticus strains produce thermostable direct hemolysin (TDH), causing beta-hemolysis on high-salt human blood agar (Wagatsuma agar)—the Kanagawa phenomenon."
+        },
+        {
+          "text": "Capsular swelling upon adding specific antiserum",
+          "rationale": "Capsular swelling with specific antiserum is the Quellung reaction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cholera (Vibrio cholerae)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526099/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E178",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Campylobacter jejuni & Guillain-Barre",
+      "stem": "Two weeks after recovering from bloody diarrhea acquired from undercooked poultry, a 34-year-old man develops symmetric ascending lower-limb weakness and areflexia. Which organism and immunologic mechanism explain this complication?",
+      "options": [
+        {
+          "text": "Salmonella Typhi Vi antigen lysing myelin",
+          "rationale": "Salmonella Typhi does not classically trigger anti-GM1 Guillain-Barre syndrome."
+        },
+        {
+          "text": "Vibrio cholerae enterotoxin blocking NMJ receptors",
+          "rationale": "Cholera toxin acts on intestinal epithelial cAMP and does not cause ascending neuropathy."
+        },
+        {
+          "text": "Helicobacter pylori CagA causing axonal loss",
+          "rationale": "H. pylori causes peptic ulcer disease and MALT lymphoma, not acute ascending GBS."
+        },
+        {
+          "text": "Campylobacter jejuni LOS mimicking peripheral nerve gangliosides",
+          "rationale": "Campylobacter jejuni is the most common antecedent infection of Guillain-Barre syndrome (especially AMAN); molecular mimicry between bacterial lipooligosaccharide (LOS) and human GM1/GD1a gangliosides induces demyelinating/axonal autoantibodies."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E179",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Campylobacter jejuni Culture Conditions",
+      "stem": "A stool specimen from a patient with febrile bloody diarrhea is cultured specifically for Campylobacter jejuni. What selective agar, temperature, and atmosphere are required?",
+      "options": [
+        {
+          "text": "Skirrow or Campy-BAP agar at 42 °C, microaerophilic",
+          "rationale": "Campylobacter jejuni is thermophilic (grows optimally at 42 °C), microaerophilic (5% O2, 10% CO2, 85% N2), oxidase-positive, hippurate-positive, and forms curved seagull-wing Gram-negative rods on Skirrow/Butzler/Campy-BAP media."
+        },
+        {
+          "text": "MacConkey agar at 37 °C, strictly anaerobic",
+          "rationale": "Campylobacter is microaerophilic (not strictly anaerobic) and fails to grow on MacConkey agar."
+        },
+        {
+          "text": "TCBS agar at 25 °C, ambient room air",
+          "rationale": "TCBS agar is for Vibrio species; C. jejuni requires 42 °C microaerophilic incubation."
+        },
+        {
+          "text": "CIN agar at 4 °C, capnophilic atmosphere",
+          "rationale": "CIN agar and cold enrichment at 4 °C are used for Yersinia enterocolitica."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Microbiological Culture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E180",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Helicobacter pylori Urea Breath Test",
+      "stem": "A 49-year-old man with duodenal ulcer disease undergoes a non-invasive 13C-urea breath test to confirm eradication 6 weeks after quadruple therapy. Which bacterial enzyme enables both gastric survival and this test?",
+      "options": [
+        {
+          "text": "Catalase neutralizing gastric pepsinogen",
+          "rationale": "Although H. pylori is catalase- and oxidase-positive, urease (not catalase) hydrolyzes 13C-urea."
+        },
+        {
+          "text": "Potent urease generating alkaline ammonia cloud",
+          "rationale": "Helicobacter pylori produces abundant urease that hydrolyzes gastric urea into ammonia (neutralizing local HCl) and 13CO2, which is exhaled and measured in the urea breath test."
+        },
+        {
+          "text": "Mucinase dissolving duodenal bicarbonate",
+          "rationale": "Urease is specifically the enzyme assayed by the 13C-urea breath test and rapid CLO biopsy test."
+        },
+        {
+          "text": "VacA cytotoxin cleaving parietal H+/K+ ATPase",
+          "rationale": "VacA induces epithelial vacuolation and apoptosis, not urea hydrolysis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E181",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Helicobacter pylori MALT Lymphoma",
+      "stem": "A 61-year-old woman with dyspepsia undergoes upper endoscopy, revealing a localized low-grade gastric extranodal marginal zone B-cell lymphoma (MALToma) positive for H. pylori. What is the first-line curative treatment for Stage IE disease?",
+      "options": [
+        {
+          "text": "Immediate total gastrectomy with splenectomy",
+          "rationale": "Surgical gastrectomy is no longer first-line for localized H. pylori-positive gastric MALToma."
+        },
+        {
+          "text": "R-CHOP systemic chemotherapy immediately",
+          "rationale": "Systemic chemotherapy is reserved for advanced, t(11;18)-positive, or eradication-refractory disease."
+        },
+        {
+          "text": "H. pylori antibiotic eradication therapy alone",
+          "rationale": "Early-stage (Stage IE) H. pylori-positive gastric MALT lymphoma is driven by chronic antigenic T-cell stimulation; eradicating H. pylori (e.g., bismuth quadruple therapy) induces complete histologic remission in 70–80% of cases."
+        },
+        {
+          "text": "Lifelong high-dose proton pump inhibitor alone",
+          "rationale": "Acid suppression alone does not eradicate H. pylori or eliminate the antigenic drive of MALToma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E182",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "ESBL-Producing Enterobacterales Therapy",
+      "stem": "A 72-year-old nursing home resident develops urosepsis. Blood cultures grow Escherichia coli resistant to ceftriaxone, cefotaxime, and aztreonam, with synergy demonstrated on clavulanate double-disk testing (ESBL producer). What is the drug of choice?",
+      "options": [
+        {
+          "text": "Intravenous ceftriaxone high-dose monotherapy",
+          "rationale": "ESBLs actively hydrolyze third-generation cephalosporins like ceftriaxone, causing clinical failure."
+        },
+        {
+          "text": "Intravenous aztreonam monotherapy",
+          "rationale": "Aztreonam is reliably hydrolyzed by ESBL enzymes."
+        },
+        {
+          "text": "Intravenous vancomycin plus metronidazole",
+          "rationale": "Neither vancomycin nor metronidazole has activity against aerobic Gram-negative Enterobacterales."
+        },
+        {
+          "text": "Carbapenem (meropenem or ertapenem)",
+          "rationale": "Extended-spectrum beta-lactamases (ESBLs, e.g., CTX-M, SHV, TEM) hydrolyze penicillins, 3rd-generation cephalosporins, and aztreonam while being inhibited by clavulanate; for severe ESBL bacteremia, carbapenems (meropenem/ertapenem) are the drugs of choice."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Gram-Negative Pathogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E183",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Carbapenem-Resistant Enterobacterales (NDM-1)",
+      "stem": "An ICU patient develops ventilator-associated pneumonia with Klebsiella pneumoniae resistant to meropenem and ceftazidime-avibactam. PCR detects the blaNDM-1 metallo-beta-lactamase gene. Why does avibactam fail against NDM-1?",
+      "options": [
+        {
+          "text": "NDM-1 is a zinc-dependent Ambler class B enzyme",
+          "rationale": "NDM-1 (New Delhi metallo-beta-lactamase) is an Ambler Class B zinc-dependent metallo-beta-lactamase that hydrolyzes all beta-lactams EXCEPT aztreonam and is NOT inhibited by avibactam (which inhibits Class A KPC and Class D OXA-48). Combination ceftazidime-avibactam plus aztreonam (or cefiderocol) is used."
+        },
+        {
+          "text": "NDM-1 is a serine Class A enzyme like KPC",
+          "rationale": "KPC is an Ambler Class A serine carbapenemase that IS effectively inhibited by avibactam."
+        },
+        {
+          "text": "NDM-1 modifies the 30S ribosomal subunit",
+          "rationale": "Beta-lactamases hydrolyze beta-lactam rings; they do not modify bacterial ribosomes."
+        },
+        {
+          "text": "NDM-1 confers resistance solely via porin loss",
+          "rationale": "While porin loss contributes to MIC elevation, NDM-1 is a potent enzymatic zinc metallo-beta-lactamase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Gram-Negative Pathogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E184",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Serratia marcescens Nosocomial Infection",
+      "stem": "A neonatal ICU outbreak of bloodstream and urinary infections is traced to contaminated liquid soap dispensers. The Gram-negative rod is a late lactose fermenter, DNase-positive, and produces a bright red non-diffusible pigment at 25 °C. What is the organism?",
+      "options": [
+        {
+          "text": "Pseudomonas aeruginosa (pyocyanin pigment)",
+          "rationale": "P. aeruginosa produces blue-green diffusible pyocyanin and is oxidase-positive."
+        },
+        {
+          "text": "Serratia marcescens (prodigiosin pigment)",
+          "rationale": "Serratia marcescens is an opportunistic nosocomial Enterobacterales member that is DNase-, lipase-, and gelatinase-positive, resists some disinfectants, and produces the red non-diffusible pigment prodigiosin at room temperature."
+        },
+        {
+          "text": "Chromobacterium violaceum (violacein pigment)",
+          "rationale": "Chromobacterium violaceum produces deep violet pigment and causes tropical soil/water sepsis."
+        },
+        {
+          "text": "Staphylococcus aureus (staphyloxanthin pigment)",
+          "rationale": "S. aureus is a Gram-positive coccus producing golden-yellow carotenoid pigment."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Gram-Negative Pathogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E185",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Enterobacter cloacae Inducible AmpC",
+      "stem": "A hospitalized patient with Enterobacter cloacae bacteremia initially shows in vitro susceptibility to ceftriaxone, but relapses on day 5 of ceftriaxone therapy with pan-cephalosporin resistance. What mechanism explains this on-therapy resistance?",
+      "options": [
+        {
+          "text": "Acquisition of mecA PBP2a cassette",
+          "rationale": "mecA occurs in MRSA, not Gram-negative Enterobacterales."
+        },
+        {
+          "text": "Spontaneous mutation of gyrA DNA gyrase",
+          "rationale": "gyrA mutations confer fluoroquinolone resistance, not beta-lactam hydrolysis."
+        },
+        {
+          "text": "Derepression of chromosomal AmpC beta-lactamase",
+          "rationale": "Enterobacter cloacae, Klebsiella aerogenes, and Citrobacter freundii carry inducible chromosomal AmpC beta-lactamase (Ambler Class C); exposure to 3rd-generation cephalosporins selects for stably derepressed mutants. Cefepime or carbapenems are preferred."
+        },
+        {
+          "text": "Loss of outer membrane Lipid A endotoxin",
+          "rationale": "Bacteria cannot survive without Lipid A, and resistance here is enzymatic AmpC derepression."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Gram-Negative Pathogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E186",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Moraxella catarrhalis Identification",
+      "stem": "Sputum from an elderly COPD patient with acute exacerbation shows Gram-negative diplococci. Colonies on blood agar slide intact across the plate like a 'hockey puck', are oxidase-positive, butyrate esterase-positive, and do not ferment glucose or maltose. What is the organism?",
+      "options": [
+        {
+          "text": "Neisseria meningitidis",
+          "rationale": "N. meningitidis ferments both glucose and maltose and does not show hockey-puck sliding or DNase positivity."
+        },
+        {
+          "text": "Neisseria gonorrhoeae",
+          "rationale": "N. gonorrhoeae ferments glucose and causes genital/disseminated STI rather than COPD exacerbations."
+        },
+        {
+          "text": "Haemophilus influenzae",
+          "rationale": "H. influenzae is a pleomorphic Gram-negative coccobacillus requiring X and V factors, not diplococci."
+        },
+        {
+          "text": "Moraxella catarrhalis",
+          "rationale": "Moraxella catarrhalis is an asaccharolytic (sugar-negative), DNase-positive, butyrate esterase-positive Gram-negative diplococcus with 'hockey-puck' colonies; >90% produce beta-lactamase (treat with amoxicillin-clavulanate or macrolides)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E187",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Enteroaggregative E. coli (EAEC)",
+      "stem": "A 2-year-old child in a developing region has persistent watery mucoid diarrhea lasting 18 days with growth faltering. Tissue culture assay on HEp-2 cells reveals E. coli adhering in a 'stacked-brick' pattern. Which diarrheagenic pathotype is this?",
+      "options": [
+        {
+          "text": "Enteroaggregative E. coli (EAEC)",
+          "rationale": "EAEC adheres to intestinal mucosa in a classic 'stacked-brick' biofilm via aggregative adherence fimbriae (AAF), causing persistent pediatric diarrhea (>14 days) and traveler's diarrhea."
+        },
+        {
+          "text": "Enteropathogenic E. coli (EPEC)",
+          "rationale": "EPEC causes attaching-and-effacing lesions (pedestal formation, microvilli loss) via bundle-forming pili and intimin."
+        },
+        {
+          "text": "Enteroinvasive E. coli (EIEC)",
+          "rationale": "EIEC invades colonic epithelial cells via an invasion plasmid (Sereny test positive), mimicking Shigella dysentery."
+        },
+        {
+          "text": "Enterotoxigenic E. coli (ETEC)",
+          "rationale": "ETEC causes acute self-limited watery traveler's diarrhea via LT/ST toxins without stacked-brick adherence."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E188",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Enteropathogenic E. coli (EPEC) Pathogenesis",
+      "stem": "An infant nursery outbreak of severe protracted watery diarrhea is linked to an E. coli strain that produces neither LT/ST nor Shiga toxin. Electron microscopy of jejunal biopsy shows loss of microvilli and actin pedestals beneath adherent bacteria. What mediates this?",
+      "options": [
+        {
+          "text": "Preformed heat-stable cereulide emetic toxin",
+          "rationale": "Cereulide is produced by Bacillus cereus, not E. coli."
+        },
+        {
+          "text": "Intimin and Tir causing attaching-effacing lesions",
+          "rationale": "EPEC uses a Type III secretion system to inject Tir (translocated intimin receptor) into host enterocytes; bacterial intimin binds Tir, causing actin pedestal polymerization and effacement of brush-border microvilli."
+        },
+        {
+          "text": "Cholera-like GM1 ganglioside ADP-ribosylation",
+          "rationale": "GM1 ganglioside binding and Gs-alpha ADP-ribosylation occur in ETEC LT and Vibrio cholerae."
+        },
+        {
+          "text": "Invasion of M cells and intercellular actin tails",
+          "rationale": "M-cell invasion with IcsA actin tails is classic for Shigella and EIEC."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E189",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Typhoid Fever Rose Spots & Complications",
+      "stem": "During the third week of untreated Salmonella Typhi infection, a 28-year-old man develops sudden severe abdominal pain, board-like rigidity, and free air under the diaphragm on upright X-ray. What is the anatomic site of perforation?",
+      "options": [
+        {
+          "text": "Transverse ulcers in sigmoid colon",
+          "rationale": "Transverse stricturing ulcers are classic for intestinal tuberculosis, while flask-shaped colonic ulcers occur in amebiasis."
+        },
+        {
+          "text": "Posterior wall of first part of duodenum",
+          "rationale": "Posterior duodenal ulceration eroding the gastroduodenal artery is classic for Helicobacter pylori."
+        },
+        {
+          "text": "Hyperplastic Peyer patches in distal ileum",
+          "rationale": "Salmonella Typhi proliferates inside macrophages of ileal Peyer patches, causing longitudinal mucosal necrosis and ulceration that peaks in Week 3 with life-threatening ileal perforation or lower GI hemorrhage."
+        },
+        {
+          "text": "Esophagogastric junction Mallory-Weiss tear",
+          "rationale": "Mallory-Weiss tears result from forceful retching, not typhoid fever."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Typhoid Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E190",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Typhoid Fever Drug of Choice (XDR Awareness)",
+      "stem": "A traveler returning from South Asia has blood-culture-confirmed Salmonella Typhi resistant to ampicillin, chloramphenicol, TMP-SMX, and fluoroquinolones. What is the standard intravenous first-line empiric therapy for hospitalized enteric fever?",
+      "options": [
+        {
+          "text": "Oral ciprofloxacin monotherapy",
+          "rationale": "High-level fluoroquinolone resistance (gyrA/parC) makes ciprofloxacin unreliable as empiric therapy in South Asia."
+        },
+        {
+          "text": "Intravenous gentamicin monotherapy",
+          "rationale": "Aminoglycosides have poor intracellular macrophage penetration and fail clinically in typhoid fever despite in vitro susceptibility."
+        },
+        {
+          "text": "Oral vancomycin monotherapy",
+          "rationale": "Vancomycin has no activity against Gram-negative Salmonella species."
+        },
+        {
+          "text": "Intravenous ceftriaxone",
+          "rationale": "Due to widespread multidrug-resistant and fluoroquinolone-resistant S. Typhi in South Asia, IV ceftriaxone is first-line for severe/hospitalized enteric fever (oral azithromycin for uncomplicated cases; meropenem for XDR strains resistant to ceftriaxone)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Typhoid Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E191",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Gonococcal Ophthalmia Neonatorum",
+      "stem": "A 3-day-old newborn delivered vaginally develops profuse bilateral purulent conjunctival exudate with marked eyelid edema. Gram stain shows intracellular Gram-negative diplococci. What is the immediate management to prevent corneal perforation?",
+      "options": [
+        {
+          "text": "Single-dose IV/IM ceftriaxone plus saline irrigation",
+          "rationale": "Gonococcal ophthalmia neonatorum presents early (days 2–5 post-delivery) and rapidly risks corneal ulceration/blindness; treat immediately with systemic ceftriaxone (or cefotaxime if hyperbilirubinemic) and frequent saline irrigation."
+        },
+        {
+          "text": "Topical erythromycin ointment alone for 5 days",
+          "rationale": "Topical erythromycin prevents gonococcal ophthalmia as prophylaxis, but established infection requires systemic therapy."
+        },
+        {
+          "text": "Oral azithromycin monotherapy for 14 days",
+          "rationale": "Oral azithromycin/erythromycin treats Chlamydia trachomatis ophthalmia (presenting later, days 5–14), not gonococcal ophthalmia."
+        },
+        {
+          "text": "Topical acyclovir eye ointment alone",
+          "rationale": "Acyclovir treats HSV keratitis, not bacterial Neisseria gonorrhoeae conjunctivitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E192",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fitz-Hugh-Curtis Syndrome",
+      "stem": "A 22-year-old woman with pelvic inflammatory disease develops sharp pleuritic right upper quadrant pain radiating to the right shoulder. Laparoscopy reveals 'violin-string' fibrous adhesions between the liver capsule and anterior abdominal wall. Which two pathogens most commonly cause this?",
+      "options": [
+        {
+          "text": "Entamoeba histolytica and Echinococcus granulosus",
+          "rationale": "These parasites cause hepatic abscesses and hydatid cysts, not PID-associated violin-string perihepatitis."
+        },
+        {
+          "text": "Chlamydia trachomatis and Neisseria gonorrhoeae",
+          "rationale": "Fitz-Hugh-Curtis syndrome (perihepatitis) results from ascending transperitoneal spread of Chlamydia trachomatis or Neisseria gonorrhoeae from PID to Glisson's capsule, forming classic violin-string adhesions."
+        },
+        {
+          "text": "Salmonella Typhi and Brucella melitensis",
+          "rationale": "Typhoid and brucellosis cause hepatosplenomegaly and granulomatous hepatitis, not ascending PID adhesions."
+        },
+        {
+          "text": "Treponema pallidum and Haemophilus ducreyi",
+          "rationale": "Syphilis and chancroid cause genital ulcers, not classic violin-string perihepatitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E193",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Neisseria meningitidis Serogroup B Vaccine",
+      "stem": "Why could standard polysaccharide-conjugate vaccines (MenACWY) NOT be formulated against Neisseria meningitidis serogroup B, necessitating reverse-vaccinology recombinant protein vaccines (4CMenB)?",
+      "options": [
+        {
+          "text": "Serogroup B completely lacks any outer capsule",
+          "rationale": "Serogroup B is fully encapsulated; its capsule is simply self-mimicking polysialic acid."
+        },
+        {
+          "text": "Serogroup B only infects immunocompromised adults",
+          "rationale": "Serogroup B is a major cause of invasive meningococcal disease in healthy infants and adolescents."
+        },
+        {
+          "text": "Serogroup B capsule mimics human neural sialic acid",
+          "rationale": "The serogroup B capsular polysaccharide (alpha-2,8-linked polysialic acid) is structurally identical to human fetal neural cell adhesion molecule (NCAM), making it poorly immunogenic and risking CNS autoimmunity."
+        },
+        {
+          "text": "Serogroup B undergoes daily plasmid loss",
+          "rationale": "The obstacle is host molecular mimicry of the polysialic acid capsule, not plasmid instability."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E194",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Cronobacter sakazakii Neonatal Meningitis",
+      "stem": "A 2-week-old premature infant fed powdered infant formula develops necrotizing enterocolitis and severe brain abscesses. Blood cultures grow a motile, yellow-pigmented Gram-negative Enterobacterales rod. What is this notorious formula-associated pathogen?",
+      "options": [
+        {
+          "text": "Listeria monocytogenes",
+          "rationale": "Listeria is a Gram-positive rod associated with unpasteurized dairy/deli meats, not powdered formula."
+        },
+        {
+          "text": "Streptococcus agalactiae",
+          "rationale": "Group B Streptococcus is a Gram-positive coccus acquired vertically from the maternal birth canal."
+        },
+        {
+          "text": "Citrobacter freundii",
+          "rationale": "While Citrobacter koseri also causes neonatal brain abscesses, Cronobacter sakazakii is the classic powdered infant formula pathogen."
+        },
+        {
+          "text": "Cronobacter sakazakii",
+          "rationale": "Cronobacter sakazakii is a desiccation-resistant Gram-negative rod that contaminates powdered infant formula and causes high-mortality neonatal meningitis with brain abscesses and NEC."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Gram-Negative Pathogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E195",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Citrobacter koseri Neonatal Brain Abscess",
+      "stem": "A 10-day-old neonate develops seizures and hydrocephalus. Brain MRI shows multiple liquefied parenchymal abscesses. CSF grows a lactose-fermenting, indole-positive, H2S-negative, citrate-positive Gram-negative rod. Which organism has an extraordinary tropism for neonatal brain abscesses?",
+      "options": [
+        {
+          "text": "Citrobacter koseri",
+          "rationale": "Citrobacter koseri causes severe neonatal meningitis complicated by brain abscesses in up to 75% of infected neonates (much higher than E. coli or GBS)."
+        },
+        {
+          "text": "Klebsiella oxytoca",
+          "rationale": "K. oxytoca causes antibiotic-associated hemorrhagic colitis and nosocomial UTIs, not classic 75% neonatal brain abscesses."
+        },
+        {
+          "text": "Proteus vulgaris",
+          "rationale": "P. vulgaris is a swarming H2S-positive non-lactose fermenter associated with UTIs."
+        },
+        {
+          "text": "Morganella morganii",
+          "rationale": "M. morganii is a non-lactose fermenting nosocomial urinary/wound pathogen."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Gram-Negative Pathogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E196",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Salmonella Typhi Widal Test Interpretation",
+      "stem": "A 20-year-old unvaccinated patient from an endemic region has a single Widal test showing TO 1:320 and TH 1:320 during Week 2 of fever. What represents the gold-standard serologic confirmation using Widal?",
+      "options": [
+        {
+          "text": "Isolated elevated TH with negative TO",
+          "rationale": "Elevated TH alone typically reflects past infection, prior TAB vaccination, or an anamnestic response."
+        },
+        {
+          "text": "Four-fold rise in titer on paired sera",
+          "rationale": "Because endemic populations have baseline antibodies and prior vaccination elevates TH (flagellar) titers, a >=4-fold rise in anti-O (and anti-H) titers between acute and convalescent paired sera 7–10 days apart is diagnostic."
+        },
+        {
+          "text": "Single TO titer of 1:20 on Day 2",
+          "rationale": "A low titer of 1:20 on Day 2 is non-diagnostic and well within baseline background."
+        },
+        {
+          "text": "Positive Vi titer alone in Week 1",
+          "rationale": "Anti-Vi antibodies are used to detect chronic carriers rather than acute Week 1 enteric fever."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Typhoid Fever",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557513/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E197",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Aeromonas hydrophila Freshwater Wound",
+      "stem": "A 35-year-old fisherman cuts his leg on a submerged log in a freshwater river and develops rapid cellulitis and watery diarrhea. Culture grows beta-hemolytic, oxidase-positive Gram-negative rods that do NOT require NaCl for growth. What is the organism?",
+      "options": [
+        {
+          "text": "Vibrio vulnificus",
+          "rationale": "V. vulnificus is a halophilic saltwater/brackish organism requiring NaCl, not a freshwater rod."
+        },
+        {
+          "text": "Pseudomonas aeruginosa",
+          "rationale": "P. aeruginosa is a strict aerobe (non-fermenter), whereas Aeromonas ferments glucose and causes freshwater/leech-bite wounds."
+        },
+        {
+          "text": "Aeromonas hydrophila",
+          "rationale": "Aeromonas hydrophila is an oxidase-positive, freshwater Gram-negative rod (unlike marine halophilic Vibrios, it grows in 0% NaCl and is O/129-resistant) causing freshwater wound infections, leech-bite cellulitis, and diarrhea."
+        },
+        {
+          "text": "Erysipelothrix rhusiopathiae",
+          "rationale": "Erysipelothrix is a catalase-negative Gram-positive bacillus, not an oxidase-positive Gram-negative rod."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E198",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Helicobacter pylori Virulence (CagA/VacA)",
+      "stem": "Which Helicobacter pylori virulence protein is injected directly into gastric epithelial cells via a Type IV secretion system, phosphorylated by host kinases, and strongly associated with gastric adenocarcinoma?",
+      "options": [
+        {
+          "text": "Flagellin A motility filament protein",
+          "rationale": "Flagella enable corkscrew motility through gastric mucus but are not injected oncogenic effectors."
+        },
+        {
+          "text": "Lipopolysaccharide O-antigen side chain",
+          "rationale": "H. pylori LPS mimics Lewis blood group antigens to evade immunity rather than acting as a Type IV oncoprotein."
+        },
+        {
+          "text": "BabA blood-group antigen adhesin",
+          "rationale": "BabA mediates adherence to Lewis-b antigens on gastric mucosa, not intracellular phosphorylation."
+        },
+        {
+          "text": "Cytotoxin-associated gene A (CagA) protein",
+          "rationale": "CagA is encoded on the cag pathogenicity island and translocated via a Type IV secretion system into gastric epithelial cells, disrupting cell polarity, activating SHP-2 signaling, and driving oncogenic transformation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Negative Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E199",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Klebsiella pneumoniae Hypervirulent Liver Abscess",
+      "stem": "A previously healthy 45-year-old diabetic man presents with a monomicrobial pyogenic liver abscess and endogenous endophthalmitis without biliary tract disease. Blood culture grows Klebsiella pneumoniae that forms a >5 mm viscous filament when touched with an inoculating loop. What test is this?",
+      "options": [
+        {
+          "text": "Positive Camp-Nagler lecithinase test",
+          "rationale": "Nagler test detects Clostridium perfringens alpha-toxin."
+        },
+        {
+          "text": "Positive D-zone erythromycin induction test",
+          "rationale": "D-test detects inducible clindamycin resistance in Staphylococcus aureus."
+        },
+        {
+          "text": "Positive string test",
+          "rationale": "Hypervirulent Klebsiella pneumoniae (serotypes K1/K2 carrying rmpA) produces a hypermucoviscous capsule yielding a positive string test (>5 mm), classically causing community-acquired monomicrobial liver abscess with metastatic endophthalmitis or meningitis."
+        },
+        {
+          "text": "Positive Voges-Proskauer acetoin test",
+          "rationale": "VP detects acetoin production (positive in all K. pneumoniae), not hypermucoviscosity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "Gram-Negative Pathogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E200",
+      "unitId": "W5E-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cholera Management Cornerstone",
+      "stem": "A 22-year-old woman arrives at a cholera treatment center with sunken eyes, skin tenting, lethargy, and unrecordable blood pressure after 10 liters of rice-water stool. What is the single most critical life-saving intervention?",
+      "options": [
+        {
+          "text": "Immediate high-dose loperamide antimotility",
+          "rationale": "Antimotility agents do not stop cAMP-driven secretion and can cause ileus or fluid sequestration."
+        },
+        {
+          "text": "Intravenous vancomycin and metronidazole",
+          "rationale": "Neither drug targets V. cholerae, and fluid resuscitation always precedes antimicrobials."
+        },
+        {
+          "text": "Oral ciprofloxacin monotherapy without IV fluids",
+          "rationale": "Antibiotics alone cannot reverse imminent hypovolemic shock and renal failure."
+        },
+        {
+          "text": "Rapid IV Ringer lactate rehydration plus ORS",
+          "rationale": "Aggressive fluid and electrolyte replacement (IV Ringer's lactate for severe dehydration, transitioning to low-osmolarity WHO ORS) reduces cholera mortality from >50% to <1%; antibiotics (doxycycline/azithromycin) are secondary adjuncts to shorten stool duration."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cholera (Vibrio cholerae)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526099/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

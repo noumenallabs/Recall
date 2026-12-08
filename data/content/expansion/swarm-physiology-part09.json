@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-physiology-part09",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5B401",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Sensory Receptor Adaptation: Tonic vs Phasic Mechanoreceptors",
+      "stem": "When holding a vibrating tuning fork against the medial malleolus, which cutaneous mechanoreceptor responds specifically to high-frequency vibration (200–300 Hz) with ultra-rapid (phasic) adaptation?",
+      "options": [
+        {
+          "text": "Meissner corpuscle (dermal papillae, low-frequency flutter)",
+          "rationale": "Meissner corpuscles are rapidly adapting but tuned to low-frequency flutter (30–50 Hz) and fine texture slip in glabrous skin."
+        },
+        {
+          "text": "Merkel disc (basal epidermis, slowly adapting Type I)",
+          "rationale": "Merkel discs are slowly adapting (tonic) receptors with tiny receptive fields encoding fine edges, points, and sustained light touch."
+        },
+        {
+          "text": "Ruffini ending (dermis, slowly adapting Type II)",
+          "rationale": "Ruffini corpuscles are slowly adapting receptors detecting sustained skin stretch and joint angle."
+        },
+        {
+          "text": "Pacinian corpuscle (deep dermis/subcutis, concentric lamellae)",
+          "rationale": "Pacinian corpuscles are rapidly adapting (phasic) mechanoreceptors with large receptive fields tuned to high-frequency vibration and deep transient pressure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B402",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Dorsal Column-Medial Lemniscus vs Spinothalamic Tract",
+      "stem": "A patient with a right-sided spinal cord hemisection at T10 (Brown-Séquard syndrome) undergoes neurological testing below T10. Which pattern of sensory loss is present?",
+      "options": [
+        {
+          "text": "Ipsilateral loss of pain/temperature with intact vibration bilaterally",
+          "rationale": "Pain/temperature loss is contralateral below a hemisection, and ipsilateral vibration/proprioception is lost."
+        },
+        {
+          "text": "Contralateral loss of vibration/proprioception; ipsilateral loss of pain/temperature",
+          "rationale": "This reverses the decussation levels of the DCML and spinothalamic tracts."
+        },
+        {
+          "text": "Bilateral complete loss of all sensory modalities below T10",
+          "rationale": "Bilateral total loss occurs in complete cord transection, not unilateral hemisection."
+        },
+        {
+          "text": "Ipsilateral loss of vibration/proprioception; contralateral loss of pain/temperature",
+          "rationale": "DCML ascends ipsilaterally to decussate in the lower medulla (ipsilateral loss); anterolateral spinothalamic fibers decussate within 1–2 segments in the anterior white commissure (contralateral loss below T11–T12)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B403",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Gate Control Theory of Pain (Melzack and Wall)",
+      "stem": "Rubbing the skin around a bruised shin immediately reduces perceived pain. According to the Gate Control Theory, which afferent fiber class and dorsal horn interneuron mediate this analgesia?",
+      "options": [
+        {
+          "text": "Unmyelinated C fibers inhibit A-alpha motor neurons in ventral horn",
+          "rationale": "C fibers open the pain gate by inhibiting substantia gelatinosa interneurons."
+        },
+        {
+          "text": "Large myelinated A-beta touch fibers activate inhibitory substantia gelatinosa interneurons",
+          "rationale": "A-beta mechanoreceptor collaterals excite inhibitory GABA/enkephalin interneurons in Rexed lamina II (substantia gelatinosa), presynaptically inhibiting C-fiber nociceptive transmission to projection neurons."
+        },
+        {
+          "text": "Sympathetic postganglionic fibers hyperpolarize dorsal root ganglia",
+          "rationale": "Gate control analgesia is mediated by somatic A-beta afferents and dorsal horn inhibitory interneurons."
+        },
+        {
+          "text": "A-delta fibers directly block substance P synthesis in the thalamus",
+          "rationale": "The pain gate operates at the spinal dorsal horn (lamina II), driven by A-beta input."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — TRP Channels and Pain",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK476120/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B404",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Descending Endogenous Analgesia Pathway (PAG-RVM)",
+      "stem": "During intense stress or battlefield injury, endogenous descending pain suppression can abolish acute pain perception. Which brainstem relay sequence and neurotransmitter inhibit spinal dorsal horn nociception?",
+      "options": [
+        {
+          "text": "Substantia nigra -> Ventral striatum -> dorsal horn dopamine release",
+          "rationale": "The nigrostriatal pathway regulates motor initiation in the basal ganglia."
+        },
+        {
+          "text": "Superior colliculus -> Lateral geniculate nucleus -> spinal glycine",
+          "rationale": "Superior colliculus and LGN are visual system structures."
+        },
+        {
+          "text": "Periaqueductal gray (PAG) -> Nucleus raphe magnus (5-HT) / Locus coeruleus (NE) -> dorsal horn enkephalin",
+          "rationale": "Opioid-rich PAG excites serotonergic nucleus raphe magnus and noradrenergic locus coeruleus, which descend in the dorsolateral funiculus to excite dorsal horn enkephalin interneurons blocking C-fiber transmission."
+        },
+        {
+          "text": "Red nucleus -> Inferior olive -> dorsal horn glutamate release",
+          "rationale": "Red nucleus and inferior olive belong to motor/cerebellar circuits, not descending pain modulation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — TRP Channels and Pain",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK476120/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B405",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "TRPV1 Nociceptor Channel and Capsaicin",
+      "stem": "Chili peppers feel 'hot' because capsaicin activates a polymodal nonselective cation channel on A-delta and C nociceptors. Which channel responds to capsaicin, noxious heat (>43°C), and acidic pH?",
+      "options": [
+        {
+          "text": "TRPM8 (transient receptor potential melastatin 8)",
+          "rationale": "TRPM8 is the cold- and menthol-activated receptor, not the heat/capsaicin receptor."
+        },
+        {
+          "text": "Piezo2 mechanosensitive cation channel",
+          "rationale": "Piezo2 transduces innocuous light touch and proprioception in Merkel cells and muscle spindles."
+        },
+        {
+          "text": "TRPV1 (transient receptor potential vanilloid 1)",
+          "rationale": "TRPV1 is gated by capsaicin, heat >43°C, and protons (tissue acidosis); TRPM8 senses cool temperatures (<25°C) and menthol."
+        },
+        {
+          "text": "ENaC epithelial sodium channel",
+          "rationale": "ENaC mediates salty taste transduction and renal Na+ reabsorption, not capsaicin heat pain."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — TRP Channels and Pain",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK476120/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B406",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Muscle Spindle (Ia/II) vs Golgi Tendon Organ (Ib) Reflexes",
+      "stem": "When lifting an excessively heavy weight, a sudden protective relaxation (clasp-knife / inverse myotatic reflex) prevents tendon avulsion. Which receptor, afferent fiber, and synaptic circuit mediate this reflex?",
+      "options": [
+        {
+          "text": "Golgi tendon organ (in series) -> Ib afferent -> disynaptic inhibition of homonymous alpha motor neuron",
+          "rationale": "GTOs sense active muscle TENSION; Ib fibers excite inhibitory spinal interneurons (glycine) that hyperpolarize the homonymous alpha motor neuron and relax the muscle."
+        },
+        {
+          "text": "Muscle spindle -> gamma motor neuron -> monosynaptic inhibition of antagonist",
+          "rationale": "Gamma motor neurons are efferent fibers setting spindle sensitivity, not sensory afferents."
+        },
+        {
+          "text": "Muscle spindle (in parallel) -> Ia afferent -> monosynaptic excitation of alpha motor neuron",
+          "rationale": "That describes the stretch (myotatic) reflex sensing muscle LENGTH, not the inverse myotatic reflex."
+        },
+        {
+          "text": "Free nerve endings -> C fiber -> crossed extensor contraction",
+          "rationale": "Nociceptive C/A-delta fibers mediate the polysynaptic withdrawal/crossed-extensor reflex."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B407",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Alpha-Gamma Coactivation During Voluntary Movement",
+      "stem": "When the motor cortex commands a biceps curl (shortening extrafusal fibers), it simultaneously fires both alpha and gamma motor neurons (alpha-gamma coactivation). What is the physiological purpose of gamma motor neuron firing?",
+      "options": [
+        {
+          "text": "Directly generates 50% of the mechanical lifting force of the biceps",
+          "rationale": "Intrafusal fibers are tiny and generate negligible macroscopic force."
+        },
+        {
+          "text": "Contracts intrafusal polar ends so the muscle spindle stays taut and sensitive during shortening",
+          "rationale": "Without gamma-driven intrafusal contraction, shortening of the extrafusal muscle would slacken the spindle and silence Ia length feedback."
+        },
+        {
+          "text": "Inhibits the Golgi tendon organ so maximum tendon tension is ignored",
+          "rationale": "Gamma motor neurons innervate intrafusal spindle fibers, not Golgi tendon organs."
+        },
+        {
+          "text": "Synchronizes antagonistic triceps contraction to lock the elbow joint",
+          "rationale": "Alpha-gamma coactivation keeps the agonist spindle responsive throughout shortening."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B408",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Decerebrate vs Decorticate Rigidity (Brainstem Transection Levels)",
+      "stem": "A comatose patient with transtentorial herniation exhibits rigid extension of all four extremities, internal rotation of the arms, and plantar flexion (decerebrate posturing). Where is the lesion located relative to the red nucleus?",
+      "options": [
+        {
+          "text": "Lower cervical spinal cord (C7–C8) severing corticospinal tracts",
+          "rationale": "Spinal transection causes acute spinal shock (flaccid areflexia) followed later by spasticity, not brainstem decerebrate rigidity."
+        },
+        {
+          "text": "Cerebellar vermis causing isolated truncal ataxia",
+          "rationale": "Midline cerebellar lesions cause truncal/gait ataxia, not decerebrate extensor rigidity."
+        },
+        {
+          "text": "Cerebral cortex or internal capsule (ABOVE the red nucleus)",
+          "rationale": "Lesions above the red nucleus produce DECORTICATE posturing (upper limb flexion via intact rubrospinal tract, lower limb extension)."
+        },
+        {
+          "text": "Midbrain between superior and inferior colliculi (BELOW the red nucleus)",
+          "rationale": "Lesions below the red nucleus eliminate rubrospinal flexor drive to the upper limbs, leaving unopposed vestibulospinal and pontine reticulospinal extensor tone in all four limbs."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B409",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Basal Ganglia Direct vs Indirect Pathways",
+      "stem": "In the basal ganglia motor loop, dopamine from the substantia nigra pars compacta (SNpc) facilitates voluntary movement via opposing D1 and D2 striatal receptors. What is the net effect of the DIRECT pathway versus the INDIRECT pathway on the motor thalamus?",
+      "options": [
+        {
+          "text": "Direct (D2): inhibits thalamus; Indirect (D1): disinhibits thalamus",
+          "rationale": "This reverses both the dopamine receptors (D1 = direct, D2 = indirect) and their net effects on movement."
+        },
+        {
+          "text": "Both direct and indirect pathways directly project to spinal alpha motor neurons",
+          "rationale": "The basal ganglia have NO direct spinal projections; they modulate movement exclusively via thalamus -> motor cortex."
+        },
+        {
+          "text": "Direct pathway uses acetylcholine to excite GPi directly",
+          "rationale": "Striatal medium spiny projection neurons are strictly GABAergic."
+        },
+        {
+          "text": "Direct (D1): disinhibits thalamus (excites cortex); Indirect (D2): inhibits thalamus (brakes movement)",
+          "rationale": "SNpc dopamine excites the direct pathway via D1 (striatum inhibits GPi/SNr -> disinhibits VA/VL thalamus) and inhibits the indirect pathway via D2 (preventing STN overactivation of GPi)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B410",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Hemiballismus and Subthalamic Nucleus Lesion",
+      "stem": "A 70-year-old hypertensive man suddenly develops violent, involuntary flinging movements of his left arm and leg (hemiballismus). Which basal ganglia nucleus has suffered a lacunar infarct, and on which side?",
+      "options": [
+        {
+          "text": "Ipsilateral (left) substantia nigra pars compacta",
+          "rationale": "SNpc degeneration causes hypokinetic bradykinesia and rigidity (Parkinsonism), not hyperkinetic hemiballismus."
+        },
+        {
+          "text": "Ipsilateral (left) caudate nucleus",
+          "rationale": "Caudate degeneration causes chorea (Huntington disease), not acute contralateral hemiballismus."
+        },
+        {
+          "text": "Contralateral (right) subthalamic nucleus (STN)",
+          "rationale": "Loss of excitatory glutamatergic STN drive to the right GPi reduces GPi inhibition of the right VA/VL thalamus, causing excessive right motor cortex firing and contralateral (left) hemiballismus."
+        },
+        {
+          "text": "Contralateral (right) globus pallidus interna (GPi)",
+          "rationale": "STN is the classic anatomical localization for acute hemiballismus (the only excitatory glutamatergic intrinsic basal ganglia nucleus)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B411",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cerebellar Circuitry: Sole Output Neuron and Inhibitory Nature",
+      "stem": "In the cerebellar cortex, which neuron provides the SOLE efferent output from the cerebellar cortex to the deep cerebellar nuclei, and what neurotransmitter does it release?",
+      "options": [
+        {
+          "text": "Climbing fiber; strictly excitatory (acetylcholine)",
+          "rationale": "Climbing fibers are glutamatergic AFFERENTS entering from the contralateral inferior olivary nucleus, not cerebellar efferents."
+        },
+        {
+          "text": "Basket cell; strictly inhibitory (glycine)",
+          "rationale": "Basket and stellate cells are local molecular-layer GABAergic interneurons."
+        },
+        {
+          "text": "Purkinje cell; strictly inhibitory (GABA)",
+          "rationale": "Purkinje cells receive excitatory input from climbing fibers (inferior olive) and parallel fibers (granule cells) and send purely inhibitory GABAergic output to deep cerebellar nuclei."
+        },
+        {
+          "text": "Granule cell; strictly excitatory (glutamate)",
+          "rationale": "Granule cells are the ONLY excitatory neurons inside the cerebellar cortex, but their axons (parallel fibers) stay within the cortex rather than exiting."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B412",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cerebellar Functional Divisions: Vestibulocerebellum vs Cerebrocerebellum",
+      "stem": "A patient with a medulloblastoma compressing the flocculonodular lobe (archicerebellum) exhibits severe truncal unsteadiness and nystagmus without limb dysmetria. Which cerebellar zone controls fine distal limb coordination and motor planning?",
+      "options": [
+        {
+          "text": "Paravermis (intermediate zone) via emboliform and globose nuclei exclusively for eye movements",
+          "rationale": "Paravermis regulates proximal limb execution and tone via interposed nuclei."
+        },
+        {
+          "text": "Lateral cerebellar hemispheres (cerebrocerebellum / neocerebellum) via dentate nucleus",
+          "rationale": "Lateral hemispheres connect with cerebral cortex via dentate nucleus to coordinate skilled distal movements (lesions cause ipsilateral intention tremor, dysmetria, dysdiadochokinesia)."
+        },
+        {
+          "text": "Flocculonodular lobe (vestibulocerebellum) via vestibular nuclei",
+          "rationale": "Flocculonodular lobe controls ocular balance, VOR, and equilibrium."
+        },
+        {
+          "text": "Midline vermis (spinocerebellum) via fastigial nucleus",
+          "rationale": "Vermis regulates axial/truncal posture and gait."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B413",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Electroencephalogram (EEG) Rhythms: Alpha, Beta, Theta, Delta",
+      "stem": "A healthy awake adult sits quietly with eyes closed; EEG shows prominent 8–13 Hz waves over the occipital cortex that immediately desynchronize into low-voltage 14–30 Hz waves when the eyes open. What is this transition called?",
+      "options": [
+        {
+          "text": "Sawtooth wave onset (transition from beta to REM sleep)",
+          "rationale": "Sawtooth waves occur in REM sleep, not upon opening eyes while awake."
+        },
+        {
+          "text": "Sleep spindle generation (transition from delta to theta rhythm)",
+          "rationale": "Sleep spindles (12–14 Hz) and K-complexes are hallmarks of Stage N2 NREM sleep."
+        },
+        {
+          "text": "Berger delta arrest (transition from theta to delta rhythm)",
+          "rationale": "Delta waves (<4 Hz) characterize deep slow-wave sleep (N3) or coma."
+        },
+        {
+          "text": "Alpha block (transition from occipital alpha rhythm to beta rhythm)",
+          "rationale": "Relaxed awake eyes-closed state produces synchronized occipital alpha waves (8–13 Hz); opening eyes or mental arithmetic replaces alpha with faster desynchronized beta waves (14–30 Hz)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B414",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Sleep Architecture: NREM Stage N2 vs N3 vs REM Sleep",
+      "stem": "On overnight polysomnography, a patient enters a sleep stage showing low-voltage mixed-frequency EEG (beta-like), sawtooth waves, rapid conjugate eye movements, vivid dreaming, and profound skeletal muscle atonia. Which brainstem center drives REM sleep?",
+      "options": [
+        {
+          "text": "GABAergic ventrolateral preoptic nucleus (VLPO) exclusively",
+          "rationale": "VLPO initiates and maintains NREM slow-wave sleep by inhibiting arousal nuclei."
+        },
+        {
+          "text": "Cholinergic PGO neurons in the pontine tegmentum (LDT/PPT)",
+          "rationale": "Pontine cholinergic neurons initiate REM sleep and descend via medullary reticular glycinergic inhibition to produce muscle atonia (sparing diaphragm and extraocular muscles); raphe 5-HT and locus coeruleus NE are silent in REM."
+        },
+        {
+          "text": "Dopaminergic substantia nigra pars compacta",
+          "rationale": "SNpc regulates basal ganglia motor tone, not REM initiation."
+        },
+        {
+          "text": "Histaminergic tuberomammillary nucleus of the posterior hypothalamus",
+          "rationale": "TMN histamine and lateral hypothalamic orexin maintain WAKEFULNESS, not REM sleep."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B415",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Narcolepsy and Orexin (Hypocretin) Deficiency",
+      "stem": "A 21-year-old student experiences sudden episodes of bilateral knee buckling triggered by laughter (cataplexy), hypnagogic hallucinations, and sleep-onset REM periods (SOREMPs). Loss of which hypothalamic neuropeptide causes Type 1 narcolepsy?",
+      "options": [
+        {
+          "text": "Orexin (hypocretin) from neurons in the lateral hypothalamus",
+          "rationale": "Lateral hypothalamic orexin stabilizes the wake-sleep flip-flop switch and prevents inappropriate intrusion of REM atonia into wakefulness; CSF orexin-A is markedly low in narcolepsy Type 1."
+        },
+        {
+          "text": "Dopamine from the arcuate nucleus",
+          "rationale": "Arcuate dopamine inhibits pituitary prolactin."
+        },
+        {
+          "text": "Melatonin from the pineal gland",
+          "rationale": "Melatonin regulates circadian phase timing, not REM atonia intrusion."
+        },
+        {
+          "text": "Somatostatin from the periventricular nucleus",
+          "rationale": "Somatostatin inhibits pituitary GH and TSH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B416",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Hippocampus and Declarative (Explicit) vs Procedural (Implicit) Memory",
+      "stem": "After bilateral medial temporal lobe (hippocampal) resection (as in classic patient H.M.), a patient cannot form new memories of facts or daily events, yet still learns and improves at mirror-drawing motor tasks. Which memory systems are dissociated?",
+      "options": [
+        {
+          "text": "Anterograde declarative (explicit) memory lost; procedural (implicit) motor memory intact",
+          "rationale": "The hippocampus consolidates new declarative (episodic/semantic) memories into neocortex; procedural motor skills rely on basal ganglia and cerebellum, and remote consolidated memories stay intact."
+        },
+        {
+          "text": "Fear conditioning lost; verbal episodic memory intact",
+          "rationale": "Emotional fear conditioning depends primarily on the amygdala, not the hippocampus."
+        },
+        {
+          "text": "Immediate working memory (digit span) abolished; long-term declarative memory intact",
+          "rationale": "Working memory depends on the dorsolateral prefrontal cortex and remains intact after hippocampal resection."
+        },
+        {
+          "text": "Procedural motor memory lost; declarative episodic memory completely intact",
+          "rationale": "Hippocampal lesions selectively impair declarative memory consolidation while sparing procedural skills."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Prefrontal Cortex",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499919/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B417",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Klüver-Bucy Syndrome and Bilateral Amygdala Lesion",
+      "stem": "Following herpes simplex encephalitis damaging both anterior temporal lobes and amygdalae, a patient displays hyperorality, hypersexuality, placidity (loss of fear), and visual agnosia. Which structure's loss produces Klüver-Bucy syndrome?",
+      "options": [
+        {
+          "text": "Bilateral mammillary bodies",
+          "rationale": "Mammillary body / dorsomedial thalamic damage (thiamine deficiency) produces Wernicke-Korsakoff syndrome with confabulation."
+        },
+        {
+          "text": "Bilateral ventromedial hypothalamic nuclei",
+          "rationale": "VMH lesions produce hyperphagia and severe obesity."
+        },
+        {
+          "text": "Bilateral amygdalae",
+          "rationale": "The amygdala assigns emotional salience and fear responses to stimuli; bilateral destruction produces the classic tameness, hyperorality, and hypersexuality of Klüver-Bucy syndrome."
+        },
+        {
+          "text": "Bilateral caudate heads",
+          "rationale": "Caudate damage produces Huntington chorea and executive dysfunction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B418",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Language Centers: Broca vs Wernicke vs Conduction Aphasia",
+      "stem": "A 66-year-old man after a left MCA stroke speaks fluently with normal grammar and comprehends spoken commands well, but CANNOT repeat simple phrases like 'No ifs, ands, or buts.' Where is his lesion?",
+      "options": [
+        {
+          "text": "Wernicke area in left superior temporal gyrus (Brodmann 22)",
+          "rationale": "Wernicke aphasia features fluent word-salad speech with severely impaired comprehension and impaired repetition."
+        },
+        {
+          "text": "Arcuate fasciculus (conduction aphasia)",
+          "rationale": "Disconnection of the white-matter arcuate fasciculus linking Wernicke (comprehension) and Broca (fluency) areas produces selective impairment of repetition with intact fluency and comprehension."
+        },
+        {
+          "text": "Left angular gyrus in the inferior parietal lobule",
+          "rationale": "Angular gyrus lesions produce Gerstmann syndrome (acalculia, agraphia, finger agnosia, left-right disorientation)."
+        },
+        {
+          "text": "Broca area in left inferior frontal gyrus (Brodmann 44/45)",
+          "rationale": "Broca aphasia features non-fluent telegraphic speech with intact comprehension and impaired repetition."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Prefrontal Cortex",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499919/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B419",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Phototransduction: Dark Current and Light-Induced Hyperpolarization",
+      "stem": "Unlike almost all other sensory receptors that depolarize upon stimulation, retinal rods and cones HYPERPOLARIZE when struck by light. What exact biochemical cascade produces light-induced hyperpolarization?",
+      "options": [
+        {
+          "text": "Light opens voltage-gated Na+ channels -> action potential -> increased glutamate release",
+          "rationale": "Rods and cones generate graded hyperpolarizing potentials (not action potentials) and DECREASE glutamate release in light."
+        },
+        {
+          "text": "Light activates guanylyl cyclase -> cGMP rises -> opens K+ channels -> hyperpolarization",
+          "rationale": "Light LOWERS cGMP via phosphodiesterase rather than raising cGMP."
+        },
+        {
+          "text": "Light inhibits transducin -> raises IP3 -> releases Ca2+ -> depolarizes rod",
+          "rationale": "Transducin (Gt) is ACTIVATED by metarhodopsin II to stimulate cGMP phosphodiesterase."
+        },
+        {
+          "text": "11-cis -> all-trans retinal -> transducin -> activates cGMP PDE -> cGMP falls -> Na+/Ca2+ channels close",
+          "rationale": "In darkness, high cGMP holds CNG Na+/Ca2+ channels open (depolarized ~ -40 mV, tonic glutamate release); light activates rhodopsin -> transducin -> PDE -> hydrolyzes cGMP -> closes CNG channels -> hyperpolarizes to -70 mV -> LESS glutamate."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Neuroscience: Phototransduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK10806/",
+          "locator": "Phototransduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B420",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "ON-Center vs OFF-Center Retinal Bipolar Cells",
+      "stem": "Because light reduces glutamate release from photoreceptors, how can the retina simultaneously signal both 'light ON' and 'light OFF' pathways to ganglion cells?",
+      "options": [
+        {
+          "text": "Photoreceptors release glutamate onto OFF-bipolars and GABA onto ON-bipolars",
+          "rationale": "All vertebrate rods and cones release ONLY glutamate; opposite responses arise strictly from distinct postsynaptic bipolar receptors."
+        },
+        {
+          "text": "Horizontal cells invert the action potential polarity inside optic nerve axons",
+          "rationale": "Horizontal cells mediate lateral inhibition (center-surround contrast), not the primary ON/OFF sign inversion."
+        },
+        {
+          "text": "ON-bipolar cells express inhibitory metabotropic mGluR6; OFF-bipolar cells express excitatory AMPA/kainate",
+          "rationale": "In darkness, glutamate inhibits (hyperpolarizes) ON-bipolars via mGluR6 and excites OFF-bipolars via AMPA; when light stops glutamate release, ON-bipolars DEPOLARIZE while OFF-bipolars HYPERPOLARIZE."
+        },
+        {
+          "text": "ON-bipolar cells connect exclusively to rods; OFF-bipolar cells connect exclusively to cones",
+          "rationale": "Both rods and cones feed into ON/OFF retinal circuits."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Eye",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470322/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B421",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Rods vs Cones: Convergence, Acuity, and Dark Adaptation",
+      "stem": "During dark adaptation upon entering a dim theater, the biphasic threshold curve shows a rapid initial cone drop (~5–10 min) followed by a much deeper rod drop (~20–30 min, rod-cone break). Why do rods achieve ~1,000× higher light sensitivity than cones?",
+      "options": [
+        {
+          "text": "Presence of three distinct opsin photopigments inside every rod",
+          "rationale": "Rods have only ONE pigment (rhodopsin, peak ~500 nm), making scotopic vision achromatic; cones have three opsins (S, M, L) for color."
+        },
+        {
+          "text": "Faster regeneration of rhodopsin than cone iodopsins after bleaching",
+          "rationale": "Cone photopigments regenerate much FASTER than rod rhodopsin, which is why cones adapt first."
+        },
+        {
+          "text": "High synaptic convergence onto ganglion cells and high rhodopsin content in outer segments",
+          "rationale": "Hundreds of rods converge onto a single ganglion cell (summating faint photons at the cost of low acuity), whereas foveal cones have 1:1 private lines for maximal visual acuity."
+        },
+        {
+          "text": "1:1 private synaptic wiring of every rod to its own ganglion cell",
+          "rationale": "1:1 wiring maximizes acuity in foveal cones, whereas high convergence maximizes rod sensitivity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Photopic Vision",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542177/",
+          "locator": "Issues of Concern",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B422",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Accommodation Reflex (Near Response Triad)",
+      "stem": "When shifting gaze from a distant mountain to a printed page 25 cm away, what three coordinated ocular changes occur, and which cranial nerve mediates the ciliary and pupillary components?",
+      "options": [
+        {
+          "text": "Convergence (medial recti), miosis (sphincter pupillae), lens thickening (ciliary contraction); CN III",
+          "rationale": "Parasympathetic Edinger-Westphal -> CN III -> ciliary ganglion contracts circular ciliary muscle, relaxing zonular ligaments so the elastic lens bulges (increasing refractive power); requires visual cortex."
+        },
+        {
+          "text": "Lens flattening due to tightened zonules mediated by CN VI",
+          "rationale": "Ciliary muscle contraction SLACKENS zonular tension, letting the lens become more spherical."
+        },
+        {
+          "text": "Convergence, miosis, lens thickening via sympathetic superior cervical ganglion",
+          "rationale": "Near accommodation and pupillary constriction are parasympathetic (CN III), not sympathetic."
+        },
+        {
+          "text": "Divergence (lateral recti), mydriasis, lens flattening (ciliary relaxation); CN IV",
+          "rationale": "Sympathetic dilation and lens flattening occur for FAR vision, not near accommodation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Vision",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538493/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B423",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Argyll Robertson Pupil vs Pupillary Light Reflex Pathway",
+      "stem": "A patient's pupils fail to constrict to direct or consensual light, yet constrict briskly when focusing on a near finger (light-near dissociation / Argyll Robertson pupil). Which brainstem nucleus is damaged in the light reflex while sparing the cortical near pathway?",
+      "options": [
+        {
+          "text": "Superior cervical sympathetic ganglion",
+          "rationale": "Sympathetic damage produces Horner syndrome (miosis, ptosis, anhidrosis), not light-near dissociation."
+        },
+        {
+          "text": "Lateral geniculate nucleus (LGN) of the thalamus",
+          "rationale": "Optic tract fibers for the pupillary light reflex branch off BEFORE the LGN to reach the pretectal nucleus."
+        },
+        {
+          "text": "Pretectal olivary nucleus (dorsal midbrain)",
+          "rationale": "The pupillary light reflex runs retina -> CN II -> pretectal nucleus -> bilateral Edinger-Westphal -> CN III; the accommodation near reflex descends from visual cortex directly to Edinger-Westphal, bypassing the pretectum."
+        },
+        {
+          "text": "Ciliary ganglion inside the posterior orbit",
+          "rationale": "Ciliary ganglion damage (Adie tonic pupil) impairs both light and early near responses unilaterally."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Vision",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538493/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B424",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Visual Field Defects: Optic Chiasm vs Meyer's Loop",
+      "stem": "A 48-year-old man has a right temporal lobe glioblastoma damaging Meyer's loop (inferior optic radiations). Which exact visual field defect appears on perimetry?",
+      "options": [
+        {
+          "text": "Left inferior homonymous quadrantanopia ('pie on the floor')",
+          "rationale": "Contralateral inferior quadrantanopia results from a PARIETAL lobe lesion damaging superior optic radiations (Baum's loop)."
+        },
+        {
+          "text": "Left superior homonymous quadrantanopia ('pie in the sky')",
+          "rationale": "Right Meyer's loop carries inferior retinal fibers viewing the contralateral (left) UPPER visual quadrant."
+        },
+        {
+          "text": "Bitemporal heteronymous hemianopia",
+          "rationale": "Bitemporal hemianopia results from optic chiasm compression (e.g., pituitary adenoma)."
+        },
+        {
+          "text": "Right superior homonymous quadrantanopia",
+          "rationale": "Post-chiasmal lesions always affect the CONTRALATERAL visual hemifield."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Vision",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538493/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B425",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Aqueous Humor Production, Outflow, and Intraocular Pressure",
+      "stem": "Normal intraocular pressure (10–21 mmHg) is maintained by balanced aqueous humor dynamics. Where is aqueous humor actively secreted, and what is its main drainage pathway?",
+      "options": [
+        {
+          "text": "Secreted by corneal endothelium; drains via central retinal vein",
+          "rationale": "Corneal endothelium pumps water OUT of the stroma to keep the cornea transparent; it does not secrete aqueous humor."
+        },
+        {
+          "text": "Secreted by ciliary body non-pigmented epithelium; drains via trabecular meshwork -> canal of Schlemm",
+          "rationale": "Carbonic anhydrase in ciliary epithelium secretes aqueous into posterior chamber -> through pupil to anterior chamber -> trabecular meshwork -> canal of Schlemm -> episcleral veins (~85%; ~15% uveoscleral)."
+        },
+        {
+          "text": "Secreted by retinal pigment epithelium; drains through the optic disc",
+          "rationale": "RPE phagocytoses photoreceptor discs and forms the outer blood-retinal barrier."
+        },
+        {
+          "text": "Secreted by iris pigment epithelium; drains via nasolacrimal duct",
+          "rationale": "Tears (lacrimal gland), not intraocular aqueous humor, drain via the nasolacrimal duct."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Eye",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470322/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B426",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Middle Ear Impedance Matching Mechanism",
+      "stem": "Airborne sound waves would lose 99.9% of their energy by reflection at the air-to-cochlear-fluid interface without the middle ear ossicles. Which two mechanical factors amplify pressure ~22-fold from tympanic membrane to oval window?",
+      "options": [
+        {
+          "text": "Direct piezoelectric conversion of pressure inside the incus bone",
+          "rationale": "Middle ear impedance matching is purely mechanical hydraulic/lever physics."
+        },
+        {
+          "text": "Area ratio of tympanic membrane to stapes footplate (~17:1) times ossicular lever ratio (~1.3:1)",
+          "rationale": "Concentrating force from the large tympanic membrane (~55 mm^2) onto the tiny oval window (~3.2 mm^2) plus the malleus-incus lever boosts pressure ~22-fold (~27 dB gain)."
+        },
+        {
+          "text": "Resonance of endolymph inside the Eustachian tube",
+          "rationale": "The Eustachian tube contains air (equalizing middle ear pressure), not endolymph."
+        },
+        {
+          "text": "Active contraction of stapedius and tensor tympani muscles amplifying sound",
+          "rationale": "The acoustic (tympanic) reflex dampens loud low-frequency sounds to PROTECT the cochlea rather than amplifying quiet sounds."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Inner Ear Anatomy and Cochlear Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538335/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B427",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cochlear Tonotopic Organization (Place Theory of Pitch)",
+      "stem": "A patient with early noise-induced hearing loss or presbycusis loses high-frequency hearing (4–8 kHz) first while low-frequency hearing stays intact. Which region of the basilar membrane transduces high-frequency sounds and why?",
+      "options": [
+        {
+          "text": "Tectorial membrane center, which vibrates uniformly at all frequencies",
+          "rationale": "Tonotopic place coding depends on graded mechanical stiffness of the basilar membrane."
+        },
+        {
+          "text": "Base of the cochlea (near oval window), where the basilar membrane is narrow and stiff",
+          "rationale": "The narrow, thick, stiff base resonates at high frequencies (~20,000 Hz), whereas the wide, floppy apex near the helicotrema resonates at low frequencies (~20 Hz)."
+        },
+        {
+          "text": "Apex of the cochlea (near helicotrema), where the basilar membrane is wide and floppy",
+          "rationale": "The flexible apex transduces LOW-frequency sounds, not high frequencies."
+        },
+        {
+          "text": "Saccule macula, which transduces frequencies above 4,000 Hz",
+          "rationale": "The saccule is a vestibular otolith organ sensing vertical linear acceleration and gravity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Inner Ear Anatomy and Cochlear Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538335/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B428",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Endocochlear Potential and Hair Cell K+ Depolarization",
+      "stem": "Unlike neurons that depolarize via Na+ influx, cochlear inner hair cells DEPOLARIZE via K+ influx when stereocilia deflect toward the tallest kinocilium. What unique ionic environment powers this K+ influx?",
+      "options": [
+        {
+          "text": "Endolymph in scala media is high-K+ (~150 mM) with +80 mV endocochlear potential from stria vascularis",
+          "rationale": "Because hair cell interior is -60 mV and scala media endolymph is +80 mV with high K+, opening MET channels creates a huge ~140 mV electrical driving force driving K+ INTO the hair cell!"
+        },
+        {
+          "text": "Perilymph in scala tympani is high-K+ (~150 mM) with -80 mV potential",
+          "rationale": "Perilymph is ECF/CSF-like (high Na+, low K+, 0 mV) bathing the hair cell base; endolymph bathes the apical stereocilia."
+        },
+        {
+          "text": "Stria vascularis pumps Na+ into scala media to create a -100 mV luminal voltage",
+          "rationale": "Stria vascularis actively secretes K+ and generates a POSITIVE +80 mV endocochlear potential."
+        },
+        {
+          "text": "Hair cells contain 0 mM intracellular K+ so K+ diffuses down a concentration gradient",
+          "rationale": "Hair cells have normal ~140 mM intracellular K+; K+ enters driven purely by the huge electrical gradient (+80 mV outside vs -60 mV inside)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Inner Ear Anatomy and Cochlear Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538335/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B429",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Inner Hair Cells vs Outer Hair Cells and Otoacoustic Emissions",
+      "stem": "Newborn hearing screening uses Otoacoustic Emissions (OAEs) to detect cochlear dysfunction non-invasively. Which cochlear cell population acts as the active cochlear amplifier (via prestin electromotility) generating OAEs, versus the primary auditory sensory receptor?",
+      "options": [
+        {
+          "text": "Outer hair cells act as prestin-driven cochlear amplifiers (OAEs); inner hair cells send ~95% of CN VIII afferents",
+          "rationale": "Outer hair cells (3 rows) lengthen/shorten via motor protein prestin to sharpen tuning and amplify quiet sounds by ~40–50 dB; inner hair cells (1 row) synapse with ~95% of spiral ganglion afferents."
+        },
+        {
+          "text": "Semicircular canal cristae generate OAEs during stapedius contraction",
+          "rationale": "OAEs originate strictly from cochlear outer hair cell electromotility."
+        },
+        {
+          "text": "Inner hair cells generate OAEs via prestin; outer hair cells send ~95% of CN VIII afferents",
+          "rationale": "This reverses the classic division of labor between inner (sensory) and outer (motor amplifier) hair cells."
+        },
+        {
+          "text": "Stria vascularis cells generate OAEs; Deiters supporting cells send auditory spikes",
+          "rationale": "Deiters cells are structural supporting cells, not sensory receptors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Inner Ear Anatomy and Cochlear Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538335/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B430",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Central Auditory Pathway and Unilateral Deafness Localization",
+      "stem": "Why does a unilateral lesion of the primary auditory cortex (Heschl's gyrus) or inferior colliculus NOT cause complete unilateral deafness, whereas a cochlear nerve schwannoma does?",
+      "options": [
+        {
+          "text": "Efferent olivocochlear fibers replace lost cortical auditory neurons",
+          "rationale": "Bilateral redundancy above the cochlear nucleus explains why central lesions spare pure-tone thresholds."
+        },
+        {
+          "text": "Auditory fibers project bilaterally starting at the superior olivary complex above the cochlear nuclei",
+          "rationale": "Because ascending fibers decussate partially at the trapezoid body/superior olive, only lesions of the cochlea, CN VIII, or ipsilateral cochlear nucleus cause complete unilateral deafness."
+        },
+        {
+          "text": "Auditory cortex plays no role in conscious sound detection",
+          "rationale": "Bilateral auditory cortex lesions cause cortical deafness, proving its necessity."
+        },
+        {
+          "text": "Each ear connects exclusively to the ipsilateral auditory cortex without crossing",
+          "rationale": "Auditory projections are bilateral with slight contralateral predominance."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Inner Ear Anatomy and Cochlear Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538335/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B431",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Vestibular System: Semicircular Canals vs Otolith Organs",
+      "stem": "When an elevator suddenly accelerates upward, which vestibular end-organ detects this vertical linear acceleration, versus the organ detecting horizontal head rotation ('shaking head no')?",
+      "options": [
+        {
+          "text": "Saccule (vertical linear acceleration); horizontal semicircular canal (angular rotation)",
+          "rationale": "Otolith organs detect linear acceleration and gravity (saccule = vertical; utricle = horizontal); semicircular canals detect ANGULAR (rotational) acceleration via cupula deflection by endolymph inertia."
+        },
+        {
+          "text": "Utricle (vertical linear acceleration); superior semicircular canal (horizontal rotation)",
+          "rationale": "Utricle macula lies horizontally (horizontal linear acceleration), whereas saccule macula lies vertically (vertical linear acceleration)."
+        },
+        {
+          "text": "Cochlear organ of Corti (linear acceleration); utricle (sound pitch)",
+          "rationale": "Organ of Corti is strictly auditory, not vestibular."
+        },
+        {
+          "text": "Posterior semicircular canal (vertical linear acceleration); saccule (angular rotation)",
+          "rationale": "Semicircular canals respond solely to rotational/angular acceleration, not pure linear acceleration."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Inner Ear Anatomy and Cochlear Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538335/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B432",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Vestibulo-Ocular Reflex (VOR) and Caloric Testing (COWS)",
+      "stem": "In a comatose patient with an intact brainstem, cold water is irrigated into the RIGHT external auditory canal. Which direction do the eyes tonically deviate, and in an awake person which direction does the fast nystagmus phase beat?",
+      "options": [
+        {
+          "text": "Vertical downward deviation occurs because cold water stimulates the saccule",
+          "rationale": "Cold/warm caloric irrigation selectively induces convection currents in the HORIZONTAL semicircular canal."
+        },
+        {
+          "text": "No eye movement occurs unless the cerebral cortex is fully awake",
+          "rationale": "The slow tonic deviation is a pure brainstem reflex (preserved in coma); only the fast corrective phase requires intact cerebral cortex."
+        },
+        {
+          "text": "Slow tonic deviation to the LEFT; fast cortical nystagmus to the RIGHT",
+          "rationale": "Warm water—not cold water—drives slow deviation to the opposite side and fast nystagmus to the same side."
+        },
+        {
+          "text": "Slow tonic deviation to the RIGHT (same side); fast cortical nystagmus to the LEFT (COWS)",
+          "rationale": "Cold water cools the right horizontal canal (decreasing right vestibular firing), creating relative left-side dominance that drives slow conjugate deviation to the RIGHT; an awake cortex corrects with fast beats to the LEFT (Cold-Opposite, Warm-Same)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Inner Ear Anatomy and Cochlear Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538335/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B433",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Taste Transduction Mechanisms (Five Primary Modalities)",
+      "stem": "Which pairing accurately matches the five primary taste modalities with their gustatory receptor mechanisms?",
+      "options": [
+        {
+          "text": "Salty: ENaC Na+ channel; Sour: OTOP1 H+ channel; Sweet/Bitter/Umami: T1R/T2R GPCRs (gustducin)",
+          "rationale": "Salty and sour are ionotropic direct ion-channel modalities, whereas sweet (T1R2/T1R3), umami (T1R1/T1R3), and bitter (T2R family) are GPCR-mediated via gustducin/PLC-beta2/IP3/TRPM5."
+        },
+        {
+          "text": "All five taste modalities use direct ligand-gated Na+ channels",
+          "rationale": "Sweet, bitter, and umami use G-protein coupled receptors."
+        },
+        {
+          "text": "Bitter: OTOP1 H+ channel; Umami: direct K+ channel blockade",
+          "rationale": "Bitter uses T2R GPCRs, and umami detects L-glutamate via T1R1/T1R3 GPCRs."
+        },
+        {
+          "text": "Sweet and salty: ENaC ion channels; Sour and bitter: Gs-coupled cAMP GPCRs",
+          "rationale": "Sweet is a T1R2/T1R3 GPCR, and sour is an ionotropic H+ channel (OTOP1)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B434",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Olfactory Transduction and Unique Cortical Projection",
+      "stem": "Olfactory sensory neurons are unique among all human sensory pathways in two major ways: they continuously regenerate from basal stem cells, and their central projection bypasses which major diencephalic relay before reaching primary olfactory (piriform) cortex?",
+      "options": [
+        {
+          "text": "Cerebellum (olfactory tract bypasses deep cerebellar nuclei)",
+          "rationale": "All primary sensory pathways bypass the cerebellum on their way to neocortex."
+        },
+        {
+          "text": "Brainstem reticular formation (olfactory tract enters spinal cord)",
+          "rationale": "Olfactory axons enter the olfactory bulb (forebrain) via the cribriform plate, never entering the spinal cord."
+        },
+        {
+          "text": "Hypothalamus (olfactory fibers never connect to limbic structures)",
+          "rationale": "Olfaction projects richly to limbic structures (amygdala, entorhinal cortex, hypothalamus)."
+        },
+        {
+          "text": "Thalamus (olfactory tract projects directly to piriform cortex and amygdala)",
+          "rationale": "Olfaction is the ONLY sensory modality that reaches primary cerebral cortex without first synapsing in the thalamus; transduction uses Golf -> adenylyl cyclase III -> cAMP -> CNG Ca2+/Na+ channels -> Ca2+-activated Cl- efflux."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B435",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Blood-Brain Barrier (BBB) Structure and Circumventricular Organs",
+      "stem": "Which anatomical element forms the primary physical seal of the blood-brain barrier, and which circumventricular organ is an exception that lacks a tight BBB?",
+      "options": [
+        {
+          "text": "Oligodendrocyte myelin sheaths; cerebral cortex lacks BBB",
+          "rationale": "Oligodendrocytes myelinate CNS axons; endothelial tight junctions form the BBB."
+        },
+        {
+          "text": "Pia mater collagen fibers; hippocampus lacks BBB",
+          "rationale": "The hippocampus has an intact BBB; circumventricular organs lie along the 3rd and 4th ventricles."
+        },
+        {
+          "text": "Microglial phagocytic membranes; basal ganglia lack BBB",
+          "rationale": "Basal ganglia have a full intact blood-brain barrier."
+        },
+        {
+          "text": "Tight junctions between brain capillary endothelial cells (induced by astrocyte foot processes); area postrema lacks BBB",
+          "rationale": "Endothelial tight junctions (claudin-5, occludin) form the BBB seal; circumventricular organs (area postrema, OVLT, subfornical organ, median eminence, neurohypophysis, pineal) have fenestrated capillaries to sense/secrete hormones."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B436",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cerebrospinal Fluid (CSF) Production, Volume, and Composition",
+      "stem": "Approximately how much CSF is produced daily by the choroid plexus, what is the total circulating CSF volume at any instant, and how does CSF composition compare with plasma?",
+      "options": [
+        {
+          "text": "Produced ~500 mL/day; identical protein (7 g/dL) and K+ (4.5 mEq/L) to plasma",
+          "rationale": "CSF protein is ~15–45 mg/dL (not 7 g/dL) and CSF K+ is tightly buffered around ~2.8–3.0 mEq/L."
+        },
+        {
+          "text": "Produced ~2,000 mL/day by arachnoid granulations; absorbed by choroid plexus",
+          "rationale": "Choroid plexus PRODUCES CSF and arachnoid granulations ABSORB CSF into the dural venous sinuses."
+        },
+        {
+          "text": "Produced ~150 mL/day; total volume ~1,500 mL; higher protein and glucose than plasma",
+          "rationale": "Total volume is ~125–150 mL and CSF protein is <1% of plasma protein."
+        },
+        {
+          "text": "Produced ~500 mL/day; total volume ~150 mL; lower protein/glucose/K+/Ca2+, higher Cl-/Mg2+",
+          "rationale": "Choroid plexus actively secretes ~500 mL/day (turning over ~3.3× daily), absorbed by arachnoid granulations; CSF has virtually no protein (<45 mg/dL), ~60% of plasma glucose, slightly lower pH (7.33) and K+, and slightly higher Cl- and Mg2+."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B437",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Upper Motor Neuron (UMN) vs Lower Motor Neuron (LMN) Lesion Signs",
+      "stem": "A 60-year-old man with amyotrophic lateral sclerosis (ALS) has both UMN and LMN degeneration. Which cluster of clinical findings specifically indicates a LOWER motor neuron (anterior horn / peripheral nerve) lesion?",
+      "options": [
+        {
+          "text": "Spastic velocity-dependent hypertonia, clonus, hyperreflexia, Babinski sign",
+          "rationale": "Those are classic UPPER motor neuron (corticospinal/bulbospinal) release signs."
+        },
+        {
+          "text": "Flaccid paralysis, marked muscle atrophy, fasciculations, hyporeflexia/areflexia",
+          "rationale": "Loss of alpha motor neuron trophic and electrical input causes severe denervation atrophy, spontaneous fasciculations, flaccidity, and absent reflexes (Babinski absent)."
+        },
+        {
+          "text": "Cogwheel rigidity, resting pill-rolling tremor, bradykinesia",
+          "rationale": "Those are extrapyramidal basal ganglia (Parkinsonian) signs."
+        },
+        {
+          "text": "Intention tremor, dysmetria, broad-based ataxic gait, pendular reflexes",
+          "rationale": "Those are classic cerebellar signs."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B438",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Hypothalamic Functional Nuclei: Hunger, Satiety, and Thermoregulation",
+      "stem": "Match the hypothalamic nuclei with their classic physiological functions: satiety center, hunger/feeding center, heat dissipation (cooling) center, and heat conservation (warming) center.",
+      "options": [
+        {
+          "text": "Lateral = satiety; Ventromedial = hunger; Posterior = cooling; Anterior = warming",
+          "rationale": "This reverses both the feeding/satiety pair and the anterior/posterior thermoregulatory pair."
+        },
+        {
+          "text": "Suprachiasmatic = hunger; Arcuate = cooling; Supraoptic = satiety",
+          "rationale": "SCN is circadian rhythm, and supraoptic produces ADH."
+        },
+        {
+          "text": "Ventromedial = satiety; Lateral = hunger; Anterior/preoptic = cooling; Posterior = warming",
+          "rationale": "Mnemonic: 'VMH makes you fat if lesioned (satiety); Lateral makes you lean if lesioned (hunger); Anterior = A/C (cooling); Posterior = Puffer coat (warming/shivering).'"
+        },
+        {
+          "text": "Mammillary = cooling; Paraventricular = hunger; Ventromedial = circadian clock",
+          "rationale": "Mammillary bodies belong to the Papez memory circuit, not thermoregulation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B439",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Long-Term Potentiation (LTP) in Hippocampal CA1 Synapses",
+      "stem": "High-frequency stimulation of Schaffer collateral axons in the hippocampal CA1 region strengthens synaptic transmission for days to weeks (LTP). Which postsynaptic cascade underlies early-phase LTP?",
+      "options": [
+        {
+          "text": "AMPA depolarization -> NMDA Mg2+ unblock -> Ca2+ influx -> CaMKII -> insertion of new AMPA receptors",
+          "rationale": "Ca2+ entry through NMDA channels activates CaMKII, which phosphorylates existing AMPA channels and drives insertion of additional AMPA receptors into the postsynaptic membrane; late-phase LTP requires CREB gene transcription."
+        },
+        {
+          "text": "Glycine receptor opening -> complete silencing of postsynaptic spines",
+          "rationale": "Silencing spines decreases rather than potentiates synaptic strength."
+        },
+        {
+          "text": "GABA-A Cl- influx -> hyperpolarization -> removal of AMPA receptors",
+          "rationale": "AMPA receptor internalization via calcineurin (low prolonged Ca2+) mediates Long-Term Depression (LTD), not LTP."
+        },
+        {
+          "text": "Direct dopamine binding to presynaptic D2 receptors blocking glutamate",
+          "rationale": "Hippocampal CA1 LTP is classically glutamatergic (AMPA/NMDA-dependent)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B440",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Spinal Cord Reflexes: Flexor Withdrawal and Crossed Extensor Reflex",
+      "stem": "When stepping barefoot on a sharp tack with the right foot, the right leg rapidly flexes while the left leg simultaneously extends to support body weight. What type of spinal circuit mediates this crossed extensor reflex?",
+      "options": [
+        {
+          "text": "Purely cortical voluntary reflex requiring primary motor cortex before withdrawal",
+          "rationale": "The flexor withdrawal and crossed extensor reflexes persist even in a chronic spinal animal after cord transection."
+        },
+        {
+          "text": "Monosynaptic Ib Golgi tendon reflex confined to the right foot",
+          "rationale": "GTO Ib reflexes are disynaptic and respond to muscle tension, not cutaneous noxious stimuli."
+        },
+        {
+          "text": "Polysynaptic interneuronal reflex with ipsilateral flexor excitation and contralateral extensor excitation",
+          "rationale": "A-delta/C nociceptive afferents synapse on multiple spinal interneurons (including commissural interneurons crossing the midline) to coordinate ipsilateral withdrawal and contralateral weight-bearing extension."
+        },
+        {
+          "text": "Monosynaptic Ia reflex requiring zero spinal interneurons",
+          "rationale": "Only the stretch (myotatic) reflex is monosynaptic; withdrawal and crossed extensor reflexes are polysynaptic."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B441",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Visual Cortex Organization: Simple, Complex, and Ocular Dominance Columns",
+      "stem": "In the primary visual cortex (V1, Brodmann area 17), Hubel and Wiesel described vertical functional columns processing visual orientation and binocularity. What stimulus optimally excites a V1 'simple cell'?",
+      "options": [
+        {
+          "text": "Specific human faces regardless of angle or distance",
+          "rationale": "Face-selective neurons reside far downstream in the ventral temporal fusiform face area, not V1."
+        },
+        {
+          "text": "A bar or edge of light at a specific orientation and exact retinal position",
+          "rationale": "Simple cells receive aligned inputs from circular LGN center-surround cells to detect oriented bars/edges at a fixed location; complex cells detect oriented bars moving across a broader receptive field."
+        },
+        {
+          "text": "Diffuse uniform white illumination covering the entire visual field",
+          "rationale": "Uniform illumination cancels center-surround antagonism and produces minimal firing in V1 cells."
+        },
+        {
+          "text": "Pure auditory tones paired with olfactory cues",
+          "rationale": "V1 is strictly primary visual cortex."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Vision",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538493/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B442",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Color Vision and X-Linked Red-Green Color Blindness",
+      "stem": "Why is red-green color blindness (protanopia / deuteranopia) ~15× more common in males than females, whereas blue-yellow tritanopia affects males and females equally?",
+      "options": [
+        {
+          "text": "Blue (S) opsin gene lies on the Y chromosome; red/green lie on chromosome 1",
+          "rationale": "No cone opsin gene resides on the Y chromosome."
+        },
+        {
+          "text": "Testosterone suppresses green cone transcription in all adult men",
+          "rationale": "Sex hormones do not suppress retinal cone opsin genes."
+        },
+        {
+          "text": "Red (L) and green (M) cone opsin genes lie on X chromosome; blue (S) opsin lies on chromosome 7",
+          "rationale": "X-linked recessive inheritance of L- and M-opsin defects on Xq28 makes red-green dichromacy common in males (~8%), whereas autosomal S-opsin on chromosome 7 affects both sexes equally."
+        },
+        {
+          "text": "Males naturally lack retinal horizontal cells needed for red-green opponency",
+          "rationale": "Males have normal horizontal cells; the disparity is strictly due to X-linked opsin gene location."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Photopic Vision",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542177/",
+          "locator": "Issues of Concern",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B443",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Acoustic (Stapedius) Reflex Localization in Facial Nerve Palsy",
+      "stem": "A patient with Bell's palsy (CN VII paralysis) complains that ordinary everyday sounds in the ipsilateral ear feel painfully loud (hyperacusis). Where is the facial nerve lesion localized?",
+      "options": [
+        {
+          "text": "Proximal to the branch of the nerve to the stapedius muscle",
+          "rationale": "The stapedius (innervated by CN VII) dampens stapes footplate vibration in response to loud sounds; CN VII palsy proximal to the stapedius branch abolishes this reflex, causing hyperacusis."
+        },
+        {
+          "text": "Within the contralateral primary auditory cortex",
+          "rationale": "Hyperacusis in Bell's palsy is a peripheral middle-ear reflex loss, not cortical."
+        },
+        {
+          "text": "Distal to the stylomastoid foramen within the parotid gland",
+          "rationale": "Lesions distal to the stylomastoid foramen cause isolated facial muscle weakness without hyperacusis or taste loss."
+        },
+        {
+          "text": "Within the mandibular division of the trigeminal nerve (CN V3)",
+          "rationale": "CN V3 innervates the tensor tympani, whereas Bell's palsy involves CN VII and the stapedius."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Inner Ear Anatomy and Cochlear Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538335/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B444",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Weber and Rinne Tuning Fork Tests in Conductive vs Sensorineural Loss",
+      "stem": "A patient with right-sided otosclerosis (stapes fixation, conductive hearing loss) undergoes 512-Hz tuning fork testing. What classic Rinne and Weber findings are expected?",
+      "options": [
+        {
+          "text": "Both ears Rinne negative; Weber heard strictly in the midline",
+          "rationale": "Unilateral otosclerosis produces unilateral right Rinne negative and right Weber lateralization."
+        },
+        {
+          "text": "Right Rinne negative (BC > AC); Weber lateralizes to the RIGHT (affected) ear",
+          "rationale": "In conductive loss, bone conduction bypasses the blocked middle ear (BC > AC), and reduced ambient room noise masking makes the Weber sound louder in the affected right ear."
+        },
+        {
+          "text": "Right Rinne positive (AC > BC); Weber lateralizes to the LEFT (normal) ear",
+          "rationale": "Rinne positive (AC > BC) with Weber lateralizing to the unaffected ear characterizes right-sided SENSORINEURAL hearing loss."
+        },
+        {
+          "text": "Right Rinne positive (AC > BC); Weber lateralizes to the RIGHT ear",
+          "rationale": "In conductive loss, bone conduction exceeds air conduction (Rinne negative)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Inner Ear Anatomy and Cochlear Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538335/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B445",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Prefrontal Cortex Subregions: Dorsolateral vs Orbitofrontal",
+      "stem": "Following bilateral orbitofrontal (ventromedial) prefrontal cortex injury (as in classic Phineas Gage), a patient retains normal IQ and working memory yet becomes socially disinhibited, impulsive, and unable to judge risks. Which prefrontal region mediates executive working memory versus social/impulse control?",
+      "options": [
+        {
+          "text": "Orbitofrontal PFC: motor speech fluency; Dorsolateral PFC: primary visual acuity",
+          "rationale": "Motor speech fluency is in Broca area (inferior frontal gyrus), and visual acuity is in occipital V1."
+        },
+        {
+          "text": "Dorsolateral PFC: autonomic breathing; Orbitofrontal PFC: cochlear pitch",
+          "rationale": "Breathing rhythm is medullary and pitch is auditory cortex."
+        },
+        {
+          "text": "Anterior cingulate: fine finger dexterity; Orbitofrontal PFC: patellar reflex",
+          "rationale": "Fine dexterity is primary motor cortex (M1), and patellar reflex is spinal L2–L4."
+        },
+        {
+          "text": "Dorsolateral PFC: working memory/planning; Orbitofrontal PFC: social inhibition/emotion",
+          "rationale": "DLPFC lesions cause dysexecutive syndrome (poor planning, perseveration on Wisconsin Card Sorting); orbitofrontal lesions cause disinhibition and poor decision-making; anterior cingulate lesions cause akinetic mutism/apathy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Prefrontal Cortex",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499919/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B446",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Parkinson Disease Pathophysiology in Striatal Neurochemistry",
+      "stem": "Why do anticholinergic drugs (trihexyphenidyl / benztropine) reduce resting tremor in Parkinson disease even though the primary pathology is loss of nigrostriatal dopamine?",
+      "options": [
+        {
+          "text": "Anticholinergics directly synthesize new dopamine inside the substantia nigra",
+          "rationale": "Anticholinergics block striatal muscarinic receptors; they do not synthesize dopamine."
+        },
+        {
+          "text": "Striatal cholinergic interneurons are the primary source of nigrostriatal dopamine",
+          "rationale": "Nigrostriatal dopamine arises from SNpc, while striatal interneurons are cholinergic."
+        },
+        {
+          "text": "Parkinson disease is caused by autoimmune destruction of nicotinic NMJ receptors",
+          "rationale": "NMJ nicotinic antibodies cause myasthenia gravis, not Parkinson disease."
+        },
+        {
+          "text": "Loss of inhibitory D2 dopamine disinhibits striatal cholinergic interneurons, causing excess ACh",
+          "rationale": "Normally SNpc dopamine inhibits striatal cholinergic interneurons via D2 receptors; in Parkinson disease, relative cholinergic excess over dopamine drives tremor and rigidity, which antimuscarinics rebalance."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B447",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Huntington Disease Striatal Degeneration and Pathway Imbalance",
+      "stem": "In early Huntington disease (CAG repeat expansion in HTT), preferential degeneration of GABAergic enkephalin-expressing medium spiny neurons in the striatum selectively impairs which basal ganglia pathway to cause chorea?",
+      "options": [
+        {
+          "text": "Indirect pathway (D2 striatal neurons -> GPe), causing excessive thalamic excitation",
+          "rationale": "Loss of indirect-pathway inhibition of GPe leads to over-inhibition of STN -> under-activation of GPi -> disinhibition of VA/VL thalamus -> hyperkinetic choreiform movements."
+        },
+        {
+          "text": "Direct pathway (D1 striatal neurons -> GPi), causing akinetic rigidity",
+          "rationale": "Loss of direct pathway causes hypokinesia/bradykinesia (seen only in late juvenile/end-stage Huntington)."
+        },
+        {
+          "text": "Corticospinal pyramidal tract, causing flaccid paraplegia",
+          "rationale": "Huntington chorea is a classic extrapyramidal basal ganglia disorder."
+        },
+        {
+          "text": "Spinocerebellar tract, causing isolated loss of proprioception",
+          "rationale": "Spinocerebellar degeneration causes ataxia (e.g., Friedreich ataxia), not chorea."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B448",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Two-Point Discrimination and Cortical Somatosensory Homunculus",
+      "stem": "On a sensory exam, a healthy adult can distinguish two blunt points 2 mm apart on the fingertip, whereas on the mid-back two points must be 40 mm apart to feel distinct. What neurophysiological factors explain fingertip acuity?",
+      "options": [
+        {
+          "text": "High receptor density, small receptive fields, low convergence, and large S1 cortical area",
+          "rationale": "Fingertips and lips pack dense mechanoreceptors with tiny non-overlapping receptive fields, minimal convergence, strong lateral inhibition, and huge cortical representation on the postcentral gyrus."
+        },
+        {
+          "text": "Absence of lateral inhibition inside the dorsal column nuclei",
+          "rationale": "Lateral inhibition via inhibitory interneurons SHARPENS spatial contrast and improves two-point discrimination."
+        },
+        {
+          "text": "Low receptor density with massive convergence onto single thalamic neurons",
+          "rationale": "High convergence enlarges receptive fields and REDUCES spatial resolution (as on the back)."
+        },
+        {
+          "text": "Exclusive innervation by unmyelinated C fibers bypassing the thalamus",
+          "rationale": "Fine two-point discrimination travels via large myelinated A-beta fibers in the DCML -> VPL thalamus -> S1."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B449",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Electroretinogram (ERG) Waves: a-Wave and b-Wave Origins",
+      "stem": "In clinical electroretinography (ERG) used to diagnose congenital stationary night blindness or retinitis pigmentosa, which retinal cell layers generate the initial negative a-wave and the subsequent large positive b-wave?",
+      "options": [
+        {
+          "text": "a-wave: photoreceptors (rods/cones); b-wave: ON-bipolar cells",
+          "rationale": "Hyperpolarization of photoreceptors creates the cornea-negative a-wave; depolarization of ON-bipolar cells creates the cornea-positive b-wave; RPE generates the slow c-wave (ganglion cells contribute minimal flash ERG)."
+        },
+        {
+          "text": "a-wave: retinal pigment epithelium; b-wave: corneal endothelial pump",
+          "rationale": "RPE generates the slow c-wave, not the fast a-wave."
+        },
+        {
+          "text": "a-wave: horizontal cells; b-wave: lateral geniculate nucleus",
+          "rationale": "The ERG records strictly retinal electrical potentials, not thalamic LGN activity."
+        },
+        {
+          "text": "a-wave: retinal ganglion cells; b-wave: optic nerve myelinated axons",
+          "rationale": "Ganglion cells do not generate the flash ERG a- or b-waves (pattern ERG or VEP tests ganglion cells)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Photopic Vision",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542177/",
+          "locator": "Issues of Concern",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B450",
+      "unitId": "W5B-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Thalamic Sensory Relay Nuclei (VPL, VPM, LGN, MGN)",
+      "stem": "Which thalamic nucleus correctly relays facial somatosensation and taste (CN V, VII, IX, X) to the primary somatosensory cortex?",
+      "options": [
+        {
+          "text": "Medial geniculate nucleus (MGN)",
+          "rationale": "MGN relays auditory information from the inferior colliculus to primary auditory cortex."
+        },
+        {
+          "text": "Ventral anterior / ventral lateral (VA/VL) nucleus",
+          "rationale": "VA/VL relays motor feedback from basal ganglia and cerebellum to motor/premotor cortex."
+        },
+        {
+          "text": "Ventral posteromedial (VPM) nucleus",
+          "rationale": "VPM relays face/head somatosensation (trigeminal) and taste (solitary tract); VPL relays body/limb sensation (DCML/spinothalamic); LGN relays vision; MGN relays audition."
+        },
+        {
+          "text": "Ventral posterolateral (VPL) nucleus",
+          "rationale": "VPL relays somatic sensation from the trunk and limbs, not the face."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neurophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

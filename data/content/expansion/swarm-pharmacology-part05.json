@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pharmacology-part05",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5D201",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Loop Diuretic Target and Calcium Handling",
+      "stem": "A 68-year-old man with acute pulmonary edema receives IV furosemide. Which tubular cotransporter is inhibited, and how does this alter urinary calcium excretion?",
+      "options": [
+        {
+          "text": "Inhibits carbonic anhydrase in PCT; spares calcium",
+          "rationale": "Acetazolamide inhibits proximal tubular carbonic anhydrase."
+        },
+        {
+          "text": "Inhibits NKCC2 in TAL; increases calciuria",
+          "rationale": "Blocking NKCC2 in the thick ascending limb abolishes the lumen-positive potential, halting paracellular Ca2+ and Mg2+ reabsorption (Loops Lose Calcium)."
+        },
+        {
+          "text": "Inhibits NCC in DCT; decreases calciuria",
+          "rationale": "Thiazides inhibit NCC in the distal convoluted tubule and decrease urinary calcium excretion."
+        },
+        {
+          "text": "Blocks ENaC in collecting duct; spares calcium",
+          "rationale": "Amiloride and triamterene block collecting duct ENaC channels."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Loop Diuretics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546656/",
+          "locator": "Mechanism of Action",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D202",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Ethacrynic Acid in Sulfonamide Allergy",
+      "stem": "A patient with decompensated heart failure and documented anaphylaxis to sulfonamides requires a potent loop diuretic. Which non-sulfonamide loop diuretic is chosen, and what toxicity is highest with it?",
+      "options": [
+        {
+          "text": "Torsemide; highest risk of hyperkalemia",
+          "rationale": "Torsemide is a sulfonamide loop diuretic and causes hypokalemia."
+        },
+        {
+          "text": "Bumetanide; highest risk of nephrolithiasis",
+          "rationale": "Bumetanide is a sulfonamide derivative and does not uniquely cause nephrolithiasis."
+        },
+        {
+          "text": "Ethacrynic acid; highest risk of ototoxicity",
+          "rationale": "Ethacrynic acid is a phenoxyacetic acid derivative lacking a sulfonamide group, but it carries the highest risk of reversible/irreversible ototoxicity."
+        },
+        {
+          "text": "Indapamide; highest risk of metabolic acidosis",
+          "rationale": "Indapamide is a thiazide-like sulfonamide diuretic causing metabolic alkalosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Loop Diuretics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546656/",
+          "locator": "Administration and Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D203",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Torsemide Advantage in Cirrhosis and HF",
+      "stem": "Why is oral torsemide often preferred over oral furosemide in patients with severe edematous heart failure and gut wall edema?",
+      "options": [
+        {
+          "text": "Completely avoids potassium wasting",
+          "rationale": "Like all loop diuretics, torsemide causes kaliuresis and hypokalemia."
+        },
+        {
+          "text": "Excreted 100% unchanged in the lungs",
+          "rationale": "Torsemide is predominantly hepatically metabolized (~80%) with ~20% renal clearance."
+        },
+        {
+          "text": "Blocks aldosterone receptors in collecting duct",
+          "rationale": "Torsemide inhibits NKCC2 and does not directly block mineralocorticoid receptors."
+        },
+        {
+          "text": "High predictable oral bioavailability (~80%)",
+          "rationale": "Furosemide oral bioavailability is erratic (10%–90%), whereas torsemide has consistent ~80%–90% oral bioavailability and a longer duration of action."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Loop Diuretics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546656/",
+          "locator": "Pharmacokinetics of Loop Diuretics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D204",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Thiazide Mechanism in Nephrolithiasis",
+      "stem": "A 44-year-old man with recurrent calcium oxalate kidney stones and idiopathic hypercalciuria is started on chlorthalidone. How do thiazides reduce urinary calcium?",
+      "options": [
+        {
+          "text": "Enhances basolateral Na+/Ca2+ exchange in DCT",
+          "rationale": "Blocking luminal NCC lowers intracellular Na+ in DCT cells, driving basolateral Na+/Ca2+ exchange and increasing apical calcium reabsorption."
+        },
+        {
+          "text": "Increases urinary citrate excretion directly",
+          "rationale": "Potassium citrate increases urinary citrate; thiazides may actually reduce citrate if hypokalemia develops."
+        },
+        {
+          "text": "Directly chelates calcium in renal pelvis",
+          "rationale": "Thiazides act on DCT ion transport rather than chelating luminal calcium."
+        },
+        {
+          "text": "Inhibits intestinal vitamin D absorption",
+          "rationale": "Thiazides do not inhibit intestinal vitamin D or calcium absorption."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Thiazide Diuretics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D205",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Thiazide Paradox in Nephrogenic Diabetes Insipidus",
+      "stem": "A patient with lithium-induced nephrogenic diabetes insipidus passes 9 liters of dilute urine daily. Hydrochlorothiazide paradoxically reduces urine volume by 40%. What is the mechanism?",
+      "options": [
+        {
+          "text": "Directly activates collecting duct V2 receptors",
+          "rationale": "Desmopressin activates V2 receptors; thiazides have no V2 agonist activity."
+        },
+        {
+          "text": "Mild volume contraction increases PCT reabsorption",
+          "rationale": "Thiazide-induced mild extracellular volume depletion enhances proximal tubular isotonic Na+ and water reabsorption, reducing distal fluid delivery."
+        },
+        {
+          "text": "Stimulates pituitary ADH secretion directly",
+          "rationale": "Nephrogenic DI is resistant to ADH, so increasing ADH would not work."
+        },
+        {
+          "text": "Blocks proximal tubular aquaporin-1 channels",
+          "rationale": "Blocking AQP1 would worsen polyuria rather than decrease urine volume."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Thiazide Indications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D206",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Thiazide Metabolic Adverse Effects",
+      "stem": "A 60-year-old man started on hydrochlorothiazide 50 mg daily presents 2 months later with an acute gout flare and worsened fasting blood glucose. Which metabolic tetrad is classic for thiazides?",
+      "options": [
+        {
+          "text": "Hyperkalemia, metabolic acidosis, hypercalciuria, hypouricemia",
+          "rationale": "Hyperkalemia and metabolic acidosis occur with potassium-sparing diuretics and acetazolamide."
+        },
+        {
+          "text": "Hypocalcemia, hypomagnesemia, metabolic acidosis, hyponatremia",
+          "rationale": "Loop diuretics cause hypocalcemia, and acetazolamide causes metabolic acidosis."
+        },
+        {
+          "text": "Hyperglycemia, hyperlipidemia, hyperuricemia, hypercalcemia",
+          "rationale": "Thiazides cause the 4 'Hypers' (glucose, lipids, uric acid, calcium) along with hypokalemia, hyponatremia, and metabolic alkalosis."
+        },
+        {
+          "text": "Hypoglycemia, hypouricemia, hypocalcemia, hyperkalemia",
+          "rationale": "This is the exact opposite of thiazide metabolic effects."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Adverse Effects of Diuretics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D207",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Acetazolamide in High-Altitude Sickness",
+      "stem": "A mountaineer climbing to 4,800 meters takes oral acetazolamide prophylactically. How does acetazolamide prevent acute mountain sickness?",
+      "options": [
+        {
+          "text": "Increases RBC 2,3-BPG synthesis directly",
+          "rationale": "Acidosis shifts the oxygen dissociation curve rightward, but the main mechanism is ventilatory stimulation."
+        },
+        {
+          "text": "Directly dilates pulmonary arterioles via NO",
+          "rationale": "Sildenafil and nifedipine dilate pulmonary vessels for HAPE, whereas acetazolamide acts via acid-base respiratory stimulation."
+        },
+        {
+          "text": "Blocks cerebral dopamine D2 receptors",
+          "rationale": "Acetazolamide has no dopaminergic activity."
+        },
+        {
+          "text": "Bicarbonaturia causes metabolic acidosis stimulating ventilation",
+          "rationale": "Inhibiting proximal tubular carbonic anhydrase wastes HCO3-, producing a mild non-anion gap metabolic acidosis that stimulates central chemoreceptors and hyperventilation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Carbonic Anhydrase Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D208",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Spironolactone vs Eplerenone Endocrine Effects",
+      "stem": "A 57-year-old man with HFrEF taking spironolactone develops painful bilateral gynecomastia. Switching to eplerenone resolves the pain while maintaining mortality benefit. Why?",
+      "options": [
+        {
+          "text": "Eplerenone has much higher mineralocorticoid selectivity",
+          "rationale": "Eplerenone has minimal affinity for androgen and progesterone receptors, avoiding spironolactone's antiandrogenic gynecomastia and impotence."
+        },
+        {
+          "text": "Eplerenone blocks ENaC without receptor binding",
+          "rationale": "Amiloride blocks ENaC directly; eplerenone is a selective mineralocorticoid receptor antagonist."
+        },
+        {
+          "text": "Eplerenone causes hypokalemia instead of hyperkalemia",
+          "rationale": "Both spironolactone and eplerenone are potassium-sparing and risk hyperkalemia."
+        },
+        {
+          "text": "Eplerenone acts only in the proximal tubule",
+          "rationale": "Both act on cortical collecting duct principal cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Potassium-Sparing Diuretics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D209",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Amiloride in Lithium-Induced NDI",
+      "stem": "Why is amiloride uniquely effective for treating lithium-induced nephrogenic diabetes insipidus?",
+      "options": [
+        {
+          "text": "Directly phosphorylates aquaporin-2 vesicles",
+          "rationale": "Amiloride acts by blocking ENaC uptake of lithium rather than directly phosphorylating AQP2."
+        },
+        {
+          "text": "Blocks ENaC preventing lithium entry into principal cells",
+          "rationale": "Lithium enters collecting duct principal cells via luminal ENaC channels; amiloride blocks ENaC and prevents intracellular lithium accumulation."
+        },
+        {
+          "text": "Inhibits proximal tubular carbonic anhydrase",
+          "rationale": "Acetazolamide inhibits carbonic anhydrase."
+        },
+        {
+          "text": "Chelates serum lithium for biliary excretion",
+          "rationale": "Amiloride does not chelate lithium or shift it to biliary clearance."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "ENaC Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D210",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mannitol Contraindication in Pulmonary Edema",
+      "stem": "A 62-year-old man with traumatic brain injury and acute decompensated heart failure has elevated ICP. Why is IV mannitol contraindicated if he has active pulmonary edema?",
+      "options": [
+        {
+          "text": "Mannitol precipitates severe hyperkalemia immediately",
+          "rationale": "While high-dose osmotic shift can mildly raise K+, acute pulmonary edema from volume expansion is the classic contraindication."
+        },
+        {
+          "text": "Mannitol directly depresses myocardial contractility",
+          "rationale": "Mannitol does not directly depress myocardial inotropy."
+        },
+        {
+          "text": "Intravascular osmotic expansion worsens pulmonary edema",
+          "rationale": "Mannitol initially draws intracellular water into the vascular space, acutely expanding plasma volume and precipitating flash pulmonary edema."
+        },
+        {
+          "text": "Mannitol causes severe pulmonary bronchospasm",
+          "rationale": "Mannitol's hazard in HF is acute intravascular volume overload, not bronchospasm."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Osmotic Diuretics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D211",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tolvaptan in SIADH and ADPKD",
+      "stem": "A 55-year-old man with small cell lung cancer and euvolemic hyponatremia (Na+ 118 mEq/L) from SIADH is started on oral tolvaptan in the hospital. What is its mechanism and major neurological risk?",
+      "options": [
+        {
+          "text": "Dual V1a/V2 agonist; cerebral edema risk",
+          "rationale": "Tolvaptan is an antagonist, not an agonist."
+        },
+        {
+          "text": "Loop NKCC2 inhibitor; ototoxicity risk",
+          "rationale": "Tolvaptan is an aquaretic V2 receptor blocker, not a loop diuretic."
+        },
+        {
+          "text": "ENaC channel blocker; hyperkalemic arrest",
+          "rationale": "Tolvaptan increases free water excretion without blocking ENaC."
+        },
+        {
+          "text": "Selective V2 antagonist; osmotic demyelination risk",
+          "rationale": "Tolvaptan blocks collecting duct V2 receptors to promote aquaresis; overly rapid Na+ correction (>8–10 mEq/L in 24 h) causes osmotic demyelination syndrome."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Vasopressin Receptor Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D212",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Finerenone in Diabetic Kidney Disease",
+      "stem": "A 61-year-old man with type 2 diabetes, albuminuria, and CKD stage 3 is started on finerenone to slow renal progression and reduce CV events. How is finerenone classified?",
+      "options": [
+        {
+          "text": "Non-steroidal selective mineralocorticoid receptor antagonist",
+          "rationale": "Finerenone is a non-steroidal MRA with balanced heart/kidney distribution, anti-inflammatory/antifibrotic effects, and lower hyperkalemia/gynecomastia risk than spironolactone."
+        },
+        {
+          "text": "Direct renin enzyme peptidomimetic blocker",
+          "rationale": "Aliskiren is a direct renin inhibitor."
+        },
+        {
+          "text": "Endothelin-A selective receptor antagonist",
+          "rationale": "Sparsentan and atrasentan target endothelin receptors."
+        },
+        {
+          "text": "Dual SGLT1 and SGLT2 cotransporter blocker",
+          "rationale": "Sotagliflozin is a dual SGLT1/SGLT2 inhibitor."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Non-Steroidal MRAs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D213",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Albuterol Mechanism and Electrolyte Shift",
+      "stem": "A 24-year-old man with status asthmaticus receives continuous nebulized albuterol (salbutamol). Which electrolyte shift occurs, and why is nebulized albuterol also used in acute hyperkalemia?",
+      "options": [
+        {
+          "text": "Hyponatremia via collecting duct ADH release",
+          "rationale": "Albuterol does not cause SIADH."
+        },
+        {
+          "text": "Hypokalemia via beta-2 Na+/K+-ATPase stimulation",
+          "rationale": "Beta-2 agonism increases cAMP, activating skeletal muscle Na+/K+-ATPase to drive K+ intracellularly."
+        },
+        {
+          "text": "Hyperkalemia via cellular potassium efflux",
+          "rationale": "Beta-2 agonists shift potassium INTO cells, lowering serum potassium."
+        },
+        {
+          "text": "Hypercalcemia via parathyroid hormone release",
+          "rationale": "Albuterol does not stimulate PTH secretion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Beta-2 Agonist Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D214",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "LABA Monotherapy Contraindication in Asthma",
+      "stem": "Why is monotherapy with a long-acting beta-2 agonist (salmeterol or formoterol) without an inhaled corticosteroid strictly contraindicated in bronchial asthma?",
+      "options": [
+        {
+          "text": "Causes irreversible pulmonary interstitial fibrosis",
+          "rationale": "LABAs do not cause interstitial fibrosis."
+        },
+        {
+          "text": "Rapidly induces adrenal cortical insufficiency",
+          "rationale": "HPA suppression is a risk of high-dose systemic steroids, not LABAs."
+        },
+        {
+          "text": "Increases risk of severe asthma-related death",
+          "rationale": "LABAs dilate airways without treating underlying eosinophilic inflammation, masking worsening asthma and increasing fatal exacerbations."
+        },
+        {
+          "text": "Triggers severe bradycardia and heart block",
+          "rationale": "Beta-2 agonists cause tachycardia and tremor rather than bradycardia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554612/",
+          "locator": "Asthma Controller Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D215",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Formoterol-ICS MART Regimen Advantage",
+      "stem": "Under GINA asthma guidelines, why is budesonide-formoterol preferred as both maintenance and reliever therapy (MART) over salmeterol-fluticasone?",
+      "options": [
+        {
+          "text": "Budesonide is the only steroid active in airways",
+          "rationale": "Fluticasone, beclomethasone, and mometasone are all active inhaled corticosteroids."
+        },
+        {
+          "text": "Formoterol blocks muscarinic M3 receptors directly",
+          "rationale": "Formoterol is a beta-2 agonist, not an antimuscarinic."
+        },
+        {
+          "text": "Salmeterol has no bronchodilator efficacy",
+          "rationale": "Salmeterol is an effective LABA but has a slow onset (~20–30 min), unsuitable for acute rescue."
+        },
+        {
+          "text": "Formoterol has rapid onset (~3 min) and long duration",
+          "rationale": "Formoterol acts as fast as albuterol while lasting 12 hours, allowing a single inhaler for both daily control and acute relief with anti-inflammatory ICS coverage."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554612/",
+          "locator": "Inhaled Corticosteroids and LABAs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D216",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Inhaled Corticosteroid Local Adverse Effect",
+      "stem": "A 38-year-old woman using high-dose fluticasone dry-powder inhaler develops hoarseness and white removable oral plaques. What simple preventive measure minimizes both adverse effects?",
+      "options": [
+        {
+          "text": "Rinse mouth and gargle with water after inhalation",
+          "rationale": "Oropharyngeal deposition causes dysphonia and oral candidiasis; rinsing/spitting (and using a spacer with MDIs) markedly reduces both."
+        },
+        {
+          "text": "Switch immediately to daily oral prednisone",
+          "rationale": "Oral prednisone causes severe systemic toxicity and is far worse than local ICS effects."
+        },
+        {
+          "text": "Take oral fluconazole daily as prophylaxis",
+          "rationale": "Daily systemic antifungals are unnecessary when proper rinsing prevents thrush."
+        },
+        {
+          "text": "Inhale the steroid only while holding breath for 1 second",
+          "rationale": "Holding breath for 5–10 seconds improves lower airway deposition."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroid Adverse Effects",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531462/",
+          "locator": "Inhaled Corticosteroid Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D217",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tiotropium Mechanism in COPD",
+      "stem": "A 66-year-old smoker with moderate COPD starts once-daily tiotropium inhalation. Why does tiotropium have a 24-hour duration of action despite being a competitive muscarinic antagonist?",
+      "options": [
+        {
+          "text": "Irreversible covalent alkylation of M3 receptors",
+          "rationale": "Tiotropium binds reversibly, not covalently."
+        },
+        {
+          "text": "Slow dissociation from bronchial M3 receptors",
+          "rationale": "Tiotropium dissociates rapidly from presynaptic M2 autoreceptors but very slowly from smooth muscle M3 receptors (kinetic selectivity), providing 24-hour bronchodilation."
+        },
+        {
+          "text": "Depot storage in alveolar surfactant macrophages",
+          "rationale": "Its long duration is due to slow M3 receptor off-rate, not macrophage storage."
+        },
+        {
+          "text": "Hepatic conversion to a 24-hour active metabolite",
+          "rationale": "Tiotropium is active directly in the airways without hepatic activation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Inhaled Antimuscarinics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D218",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Montelukast Mechanism and Neuropsychiatric Warning",
+      "stem": "A 14-year-old boy with exercise-induced asthma and allergic rhinitis starts montelukast and develops vivid nightmares, agitation, and depressive mood. What is montelukast's target?",
+      "options": [
+        {
+          "text": "Phosphodiesterase-4 enzyme in neutrophils",
+          "rationale": "Roflumilast inhibits PDE-4 in severe COPD with chronic bronchitis."
+        },
+        {
+          "text": "Histamine H1 receptor in bronchial epithelium",
+          "rationale": "Antihistamines block H1 receptors and are not primary asthma controllers."
+        },
+        {
+          "text": "Cysteinyl leukotriene receptor-1 (CysLT1)",
+          "rationale": "Montelukast and zafirlukast block CysLT1 receptors (reducing LTD4/LTE4 bronchoconstriction) and carry an FDA boxed warning for neuropsychiatric events."
+        },
+        {
+          "text": "5-Lipoxygenase enzyme in mast cells",
+          "rationale": "Zileuton inhibits 5-lipoxygenase and causes hepatotoxicity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "Leukotriene Modifiers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D219",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Theophylline Toxicity and Narrow Index",
+      "stem": "A 64-year-old man with COPD taking oral theophylline starts ciprofloxacin for a UTI and develops intractable vomiting, multifocal atrial tachycardia, and generalized tonic-clonic seizures. Why?",
+      "options": [
+        {
+          "text": "Ciprofloxacin blocks cardiac beta-1 receptors",
+          "rationale": "Ciprofloxacin does not block beta-1 receptors."
+        },
+        {
+          "text": "Ciprofloxacin chelates theophylline in plasma",
+          "rationale": "Ciprofloxacin chelates divalent cations in the gut, not theophylline in plasma."
+        },
+        {
+          "text": "Theophylline induces renal ciprofloxacin crystal injury",
+          "rationale": "The presentation is classic systemic theophylline toxicity."
+        },
+        {
+          "text": "Ciprofloxacin inhibits CYP1A2 raising theophylline",
+          "rationale": "Theophylline is cleared by CYP1A2; ciprofloxacin inhibits CYP1A2, pushing theophylline into the toxic range (>20 mcg/mL) causing adenosine-receptor-mediated arrhythmias and seizures."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "CYP1A2 Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D220",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Roflumilast in Severe COPD",
+      "stem": "A 70-year-old man with severe COPD (FEV1 <50%), chronic productive bronchitis, and frequent exacerbations despite triple inhaler therapy is started on oral roflumilast. What is its mechanism?",
+      "options": [
+        {
+          "text": "Selective phosphodiesterase-4 (PDE-4) inhibitor",
+          "rationale": "Roflumilast inhibits PDE-4 in inflammatory cells, raising intracellular cAMP and reducing neutrophilic airway inflammation; it is not an acute bronchodilator."
+        },
+        {
+          "text": "Selective phosphodiesterase-3 (PDE-3) inhibitor",
+          "rationale": "Milrinone and cilostazol inhibit PDE-3."
+        },
+        {
+          "text": "Anti-IL-5 monoclonal antibody",
+          "rationale": "Mepolizumab and reslizumab neutralize IL-5 in severe eosinophilic asthma."
+        },
+        {
+          "text": "Mucolytic disulfide bond cleaving agent",
+          "rationale": "N-acetylcysteine cleaves mucin disulfide bonds."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "COPD Anti-Inflammatory Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D221",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mepolizumab and Dupilumab in Severe Asthma",
+      "stem": "A 46-year-old woman with severe eosinophilic asthma (blood eosinophils 650/uL) fails high-dose ICS-LABA and starts subcutaneous mepolizumab. Which cytokine does mepolizumab neutralize?",
+      "options": [
+        {
+          "text": "Tumor necrosis factor-alpha in macrophages",
+          "rationale": "Anti-TNF agents are used in RA/IBD, not eosinophilic asthma."
+        },
+        {
+          "text": "Interleukin-5 driving eosinophil survival",
+          "rationale": "Mepolizumab and reslizumab bind circulating IL-5 (while benralizumab targets IL-5R-alpha), markedly depleting airway eosinophils."
+        },
+        {
+          "text": "Thymic stromal lymphopoietin (TSLP)",
+          "rationale": "Tezepelumab targets TSLP across both eosinophilic and non-eosinophilic severe asthma."
+        },
+        {
+          "text": "Interleukin-17A driving neutrophil chemotaxis",
+          "rationale": "Secukinumab targets IL-17A in psoriasis and spondyloarthritis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Asthma Biologics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D222",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Codeine vs Dextromethorphan Antitussive",
+      "stem": "Why is dextromethorphan preferred over codeine as an over-the-counter antitussive in adults?",
+      "options": [
+        {
+          "text": "Requires CYP2D6 conversion to morphine for cough",
+          "rationale": "Codeine (not dextromethorphan) converts to morphine via CYP2D6."
+        },
+        {
+          "text": "Directly paralyzes bronchial smooth muscle cilia",
+          "rationale": "Dextromethorphan acts centrally in the medulla without paralyzing mucociliary clearance."
+        },
+        {
+          "text": "Suppresses medullary cough center with minimal opioid effects",
+          "rationale": "Dextromethorphan is the d-isomer that acts on sigma-1/NMDA receptors to suppress cough with minimal analgesia, constipation, or respiratory depression at therapeutic doses."
+        },
+        {
+          "text": "Completely lacks serotonin syndrome interaction risk",
+          "rationale": "High-dose dextromethorphan inhibits serotonin reuptake and CAN precipitate serotonin syndrome with MAOIs/SSRIs."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "Antitussive Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D223",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "N-Acetylcysteine Mucolytic Mechanism",
+      "stem": "In a patient with cystic fibrosis or thick tenacious bronchial secretions, how does nebulized N-acetylcysteine liquefy mucus?",
+      "options": [
+        {
+          "text": "Hydrolyzes extracellular neutrophil DNA strands",
+          "rationale": "Dornase alfa (recombinant human DNase) cleaves extracellular DNA in cystic fibrosis sputum."
+        },
+        {
+          "text": "Activates CFTR chloride channels directly",
+          "rationale": "Ivacaftor is a CFTR potentiator that increases chloride channel open probability."
+        },
+        {
+          "text": "Inhibits goblet cell muscarinic M3 receptors",
+          "rationale": "Antimuscarinics reduce secretions rather than cleaving existing mucus polymers."
+        },
+        {
+          "text": "Free sulfhydryl group cleaves mucin disulfide bonds",
+          "rationale": "The free -SH group of NAC reduces disulfide (-S-S-) cross-links in mucoproteins, lowering mucus viscosity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Mucolytic Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D224",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Proton Pump Inhibitor Mechanism and Timing",
+      "stem": "A 50-year-old man with erosive GERD takes omeprazole at bedtime and reports poor heartburn relief. Why should PPIs be taken 30–60 minutes BEFORE breakfast?",
+      "options": [
+        {
+          "text": "Active canalicular proton pumps are required for binding",
+          "rationale": "PPIs are acid-activated prodrugs that covalently bind only actively secreting H+/K+-ATPase pumps stimulated by a meal."
+        },
+        {
+          "text": "Hepatic CYP2C19 is active only in the morning",
+          "rationale": "CYP2C19 does not shut off at night; pump activation physiology dictates pre-meal dosing."
+        },
+        {
+          "text": "Gastric emptying halts completely during sleep",
+          "rationale": "Timing depends on meal-triggered parietal H+/K+-ATPase translocation."
+        },
+        {
+          "text": "Food neutralizes omeprazole enteric coating completely",
+          "rationale": "Taking PPIs before meals aligns peak plasma drug levels with meal-stimulated parietal pump activation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Proton Pump Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557385/",
+          "locator": "Mechanism and Administration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D225",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "PPI Long-Term Adverse Effects",
+      "stem": "A 74-year-old woman taking omeprazole 40 mg daily for 8 years presents with muscle cramps, carpopedal spasm, and a hip fracture. Which metabolic and infectious risks are linked to chronic PPI therapy?",
+      "options": [
+        {
+          "text": "Metabolic alkalosis and nephrocalcinosis",
+          "rationale": "Milk-alkali syndrome occurs with excessive calcium carbonate antacids, not PPIs."
+        },
+        {
+          "text": "Hypomagnesemia, B12/Ca deficiency, and C. difficile",
+          "rationale": "Chronic hypochlorhydria impairs absorption of magnesium, vitamin B12, calcium, and iron, increasing osteoporotic fractures and C. difficile/pneumonia risk."
+        },
+        {
+          "text": "Hypermagnesemia, hypercalcemia, and hyperkalemia",
+          "rationale": "PPIs cause hypomagnesemia and impaired calcium absorption, not hypermagnesemia or hypercalcemia."
+        },
+        {
+          "text": "Severe agranulocytosis and aplastic anemia",
+          "rationale": "Agranulocytosis is not a classic chronic PPI metabolic complication."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Proton Pump Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557385/",
+          "locator": "Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D226",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Omeprazole-Clopidogrel CYP2C19 Interaction",
+      "stem": "A patient with a recent drug-eluting coronary stent on clopidogrel needs a PPI for GI bleeding prophylaxis. Which PPI is preferred to avoid blunting clopidogrel antiplatelet activation?",
+      "options": [
+        {
+          "text": "Omeprazole potent CYP2C19 inhibitor",
+          "rationale": "Omeprazole is specifically avoided with clopidogrel due to CYP2C19 inhibition."
+        },
+        {
+          "text": "Esomeprazole S-isomer of omeprazole",
+          "rationale": "Esomeprazole also inhibits CYP2C19 and is avoided with clopidogrel."
+        },
+        {
+          "text": "Pantoprazole minimal CYP2C19 inhibition",
+          "rationale": "Omeprazole and esomeprazole strongly inhibit CYP2C19, reducing clopidogrel bioactivation; pantoprazole has minimal CYP2C19 inhibition."
+        },
+        {
+          "text": "Cimetidine broad CYP450 H2 inhibitor",
+          "rationale": "Cimetidine inhibits multiple CYP isoforms including CYP2C19 and causes antiandrogenic effects."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pantoprazole",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499945/",
+          "locator": "Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D227",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Vonoprazan Potassium-Competitive Acid Blocker",
+      "stem": "A patient with severe erosive esophagitis fails standard PPIs and is switched to vonoprazan. How does vonoprazan (a P-CAB) differ pharmacologically from omeprazole?",
+      "options": [
+        {
+          "text": "Neutralizes gastric HCl via chemical buffering",
+          "rationale": "Antacids neutralize existing HCl chemically."
+        },
+        {
+          "text": "Stimulates somatostatin release from D cells",
+          "rationale": "Octreotide mimics somatostatin; vonoprazan directly blocks H+/K+-ATPase."
+        },
+        {
+          "text": "Irreversibly blocks parietal histamine H2 receptors",
+          "rationale": "H2 blockers are reversible antagonists of H2 receptors, not proton pumps."
+        },
+        {
+          "text": "Reversibly competes with K+ on active and inactive pumps",
+          "rationale": "Vonoprazan is acid-stable, requires no acid activation or meal timing, and reversibly blocks the K+-binding site of H+/K+-ATPase rapidly."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Proton Pump Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557385/",
+          "locator": "Newer Acid Suppressants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D228",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cimetidine Endocrine and CYP Adverse Effects",
+      "stem": "A 62-year-old man taking an over-the-counter H2 blocker for peptic ulcer disease develops gynecomastia, galactorrhea, and elevated serum warfarin INR. Which H2 blocker is responsible?",
+      "options": [
+        {
+          "text": "Cimetidine antiandrogenic CYP450 inhibitor",
+          "rationale": "Cimetidine blocks androgen receptors, increases prolactin, and potently inhibits hepatic CYP450 enzymes; famotidine avoids these effects."
+        },
+        {
+          "text": "Sucralfate mucosal cytoprotective polymer",
+          "rationale": "Sucralfate acts locally in the stomach without systemic endocrine or CYP450 effects."
+        },
+        {
+          "text": "Famotidine most potent selective H2 blocker",
+          "rationale": "Famotidine does not inhibit CYP450 enzymes or block androgen receptors."
+        },
+        {
+          "text": "Nizatidine selective gastric H2 blocker",
+          "rationale": "Nizatidine lacks significant CYP450 inhibition and antiandrogenic effects."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Proton Pump Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557385/",
+          "locator": "H2 Receptor Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D229",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Sucralfate Acid Requirement and Interactions",
+      "stem": "A patient taking sucralfate for a duodenal ulcer also takes pantoprazole and oral ciprofloxacin simultaneously. Why does this regimen fail?",
+      "options": [
+        {
+          "text": "Sucralfate is destroyed by gastric acid pH <4",
+          "rationale": "Acid activates sucralfate rather than destroying it."
+        },
+        {
+          "text": "Sucralfate needs acidic pH and binds ciprofloxacin",
+          "rationale": "Sucralfate requires pH <4 to polymerize into a viscous ulcer-coating gel (blunted by PPIs/antacids) and chelates fluoroquinolones and phenytoin in the gut."
+        },
+        {
+          "text": "Ciprofloxacin inhibits sucralfate CYP metabolism",
+          "rationale": "Sucralfate is minimally absorbed (<5%) and does not rely on hepatic CYP metabolism."
+        },
+        {
+          "text": "Pantoprazole converts sucralfate into toxic aluminum",
+          "rationale": "While aluminum accumulation occurs in renal failure, the immediate issue is loss of acid polymerization and drug binding."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Proton Pump Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557385/",
+          "locator": "Mucosal Protectants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D230",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bismuth Subsalicylate in H. pylori Quadruple Therapy",
+      "stem": "A patient with penicillin allergy and H. pylori ulcer receives bismuth quadruple therapy (PPI, bismuth subsalicylate, tetracycline, metronidazole). What harmless cosmetic side effect should they be warned about?",
+      "options": [
+        {
+          "text": "Blue-gray slate pigmentation of sun-exposed skin",
+          "rationale": "Blue-gray skin pigmentation occurs with amiodarone and minocycline."
+        },
+        {
+          "text": "Green-yellow discoloration of sclera",
+          "rationale": "Scleral icterus indicates hyperbilirubinemia, not bismuth therapy."
+        },
+        {
+          "text": "Black discoloration of stool and tongue",
+          "rationale": "Bismuth reacts with hydrogen sulfide in the GI tract to form harmless black bismuth sulfide, mimicking melena without occult blood."
+        },
+        {
+          "text": "Orange-red discoloration of urine and tears",
+          "rationale": "Orange-red body fluids are caused by rifampin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Proton Pump Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557385/",
+          "locator": "Helicobacter pylori Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D231",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Antacid Electrolyte Adverse Effects",
+      "stem": "A patient with stage 4 chronic kidney disease self-medicates daily with magnesium hydroxide antacids for dyspepsia. Which toxicity and bowel effect are classic for magnesium antacids vs aluminum antacids?",
+      "options": [
+        {
+          "text": "Both are completely unabsorbed and safe in ESRD",
+          "rationale": "Both Mg2+ and Al3+ have small systemic absorption that causes severe toxicity in renal failure."
+        },
+        {
+          "text": "Magnesium causes constipation; aluminum causes watery diarrhea",
+          "rationale": "This reverses the bowel effects of magnesium and aluminum salts."
+        },
+        {
+          "text": "Both cause severe hyperphosphatemia and diarrhea",
+          "rationale": "Aluminum binds dietary phosphate causing hypophosphatemia, not hyperphosphatemia."
+        },
+        {
+          "text": "Magnesium causes diarrhea/hypermagnesemia; aluminum causes constipation",
+          "rationale": "Magnesium hydroxide is an osmotic laxative that accumulates in renal failure; aluminum hydroxide causes constipation and hypophosphatemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Proton Pump Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557385/",
+          "locator": "Antacids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D232",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Ondansetron Mechanism and QT Risk",
+      "stem": "A patient receiving high-dose cisplatin chemotherapy is given IV ondansetron for acute emesis. Where does ondansetron act, and what ECG toxicity occurs at high IV doses?",
+      "options": [
+        {
+          "text": "Blocks vagal and CTZ 5-HT3; prolongs QTc",
+          "rationale": "Ondansetron blocks 5-HT3 receptors on GI vagal afferents and the area postrema (CTZ); high doses prolong QTc and cause constipation/headache."
+        },
+        {
+          "text": "Blocks medullary D2 receptors; causes dystonia",
+          "rationale": "Metoclopramide and prochlorperazine block D2 receptors and cause extrapyramidal dystonia."
+        },
+        {
+          "text": "Blocks vestibular H1 receptors; causes sedation",
+          "rationale": "Meclizine and dimenhydrinate block H1 receptors in motion sickness."
+        },
+        {
+          "text": "Blocks hypothalamic NK1 receptors; causes CYP induction",
+          "rationale": "Aprepitant blocks NK1 receptors and inhibits CYP3A4."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Antiemetic Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D233",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Aprepitant for Delayed Chemotherapy Emesis",
+      "stem": "A patient undergoing cisplatin chemotherapy experiences delayed nausea and vomiting on days 2–4 despite ondansetron. Adding oral aprepitant prevents this. What is aprepitant's receptor target?",
+      "options": [
+        {
+          "text": "Brainstem cannabinoid CB1 receptor",
+          "rationale": "Dronabinol and nabilone activate CB1 receptors."
+        },
+        {
+          "text": "Central neurokinin-1 (NK1) substance P receptor",
+          "rationale": "Aprepitant and fosaprepitant block substance P binding to central NK1 receptors, making them uniquely effective for delayed CINV."
+        },
+        {
+          "text": "Area postrema dopamine D2 receptor",
+          "rationale": "D2 antagonists treat acute emesis and gastroparesis, not specifically substance P-mediated delayed CINV."
+        },
+        {
+          "text": "Peripheral gastrointestinal 5-HT4 receptor",
+          "rationale": "5-HT4 agonism increases motility rather than blocking delayed CINV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "NK1 Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D234",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Metoclopramide Mechanism and Neurological Toxicity",
+      "stem": "A 26-year-old woman with diabetic gastroparesis takes metoclopramide for 4 months and develops involuntary lip smacking and tongue protrusion (tardive dyskinesia). Which receptor blockade caused this?",
+      "options": [
+        {
+          "text": "Peripheral serotonin 5-HT3 activation",
+          "rationale": "High-dose metoclopramide antagonizes, rather than activates, 5-HT3 receptors."
+        },
+        {
+          "text": "Peripheral enteric muscarinic M3 blockade",
+          "rationale": "Metoclopramide enhances ACh release via 5-HT4 rather than blocking M3 receptors."
+        },
+        {
+          "text": "Central nigrostriatal dopamine D2 blockade",
+          "rationale": "Metoclopramide crosses the BBB to block D2 receptors (causing EPS, tardive dyskinesia, and hyperprolactinemia) while stimulating enteric 5-HT4 receptors."
+        },
+        {
+          "text": "Central GABA-A chloride channel inhibition",
+          "rationale": "Metoclopramide does not inhibit GABA-A channels."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Prokinetic Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D235",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Domperidone vs Metoclopramide CNS Safety",
+      "stem": "Why is domperidone preferred over metoclopramide as an antiemetic in a patient with Parkinson disease taking levodopa?",
+      "options": [
+        {
+          "text": "Directly stimulates striatal dopamine D2 receptors",
+          "rationale": "Domperidone is a D2 antagonist, not an agonist."
+        },
+        {
+          "text": "Inhibits peripheral COMT preserving levodopa",
+          "rationale": "Entacapone inhibits peripheral COMT, not domperidone."
+        },
+        {
+          "text": "Completely devoid of QTc prolongation risk",
+          "rationale": "Domperidone can prolong the QTc interval at high doses and requires caution."
+        },
+        {
+          "text": "Poorly crosses BBB sparing striatal D2 receptors",
+          "rationale": "Domperidone is a peripheral D2 antagonist that blocks the area postrema (outside the BBB) without worsening central parkinsonism."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Peripheral Dopamine Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D236",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Lactulose Mechanism in Hepatic Encephalopathy",
+      "stem": "A cirrhotic patient with asterixis and elevated serum ammonia improves after oral lactulose titrated to 3 soft stools daily. How does lactulose lower blood ammonia?",
+      "options": [
+        {
+          "text": "Colonic fermentation acidifies stool trapping NH4+",
+          "rationale": "Colonic bacteria convert lactulose to lactic and acetic acids, lowering luminal pH so absorbable NH3 converts into non-absorbable ammonium (NH4+) excreted in stool."
+        },
+        {
+          "text": "Chelates plasma ammonia across mesenteric veins",
+          "rationale": "It relies on luminal pH-dependent ion trapping and catharsis, not plasma chelation."
+        },
+        {
+          "text": "Inhibits renal proximal tubular glutaminase",
+          "rationale": "Lactulose has no direct action on renal tubular enzymes."
+        },
+        {
+          "text": "Directly stimulates hepatic urea cycle enzymes",
+          "rationale": "Lactulose acts entirely in the colonic lumen and is not absorbed to act on hepatocytes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Ion Trapping in Hepatic Encephalopathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D237",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Rifaximin Role in Hepatic Encephalopathy",
+      "stem": "A patient with recurrent hepatic encephalopathy despite lactulose is started on oral rifaximin 550 mg twice daily. Why does rifaximin have minimal systemic toxicity?",
+      "options": [
+        {
+          "text": "Acts exclusively on viral hepatitis replication",
+          "rationale": "Rifaximin is an antibacterial agent with no antiviral effect."
+        },
+        {
+          "text": "Virtually unabsorbed (<0.4%) acting locally in gut",
+          "rationale": "Rifaximin is a non-absorbable rifamycin derivative that inhibits gut bacterial RNA polymerase, reducing ammonia-producing flora with minimal systemic absorption."
+        },
+        {
+          "text": "Rapidly inactivated by gastric hydrochloric acid",
+          "rationale": "Rifaximin survives gastric acid to act in the small intestine and colon."
+        },
+        {
+          "text": "Excreted unchanged by lungs within 10 minutes",
+          "rationale": "Rifaximin is excreted almost entirely unchanged in feces."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Non-Absorbable Gut Antibiotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D238",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Methylnaltrexone for Opioid-Induced Constipation",
+      "stem": "A patient with terminal cancer on high-dose morphine develops refractory constipation unresponsive to senna and polyethylene glycol. Subcutaneous methylnaltrexone induces a bowel movement without causing pain or withdrawal. Why?",
+      "options": [
+        {
+          "text": "Acts as a central kappa-opioid receptor agonist",
+          "rationale": "Methylnaltrexone is a peripheral mu antagonist, not a kappa agonist."
+        },
+        {
+          "text": "Directly stimulates colonic chloride CFTR channels",
+          "rationale": "Lubiprostone activates ClC-2 chloride channels."
+        },
+        {
+          "text": "Quaternary charge blocks BBB entry sparing analgesia",
+          "rationale": "Methylnaltrexone is a peripherally acting mu-opioid receptor antagonist (PAMORA) that reverses enteric opioid hypomotility without entering the CNS."
+        },
+        {
+          "text": "Enhances hepatic clearance of morphine-6-glucuronide",
+          "rationale": "It blocks gut mu receptors directly rather than altering morphine metabolism."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "Opioid-Induced Constipation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D239",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Lubiprostone and Linaclotide Secretagogues",
+      "stem": "How do lubiprostone and linaclotide relieve chronic constipation and IBS-C?",
+      "options": [
+        {
+          "text": "Both act as stimulant anthraquinone laxatives",
+          "rationale": "Senna and cascara are anthraquinone stimulants."
+        },
+        {
+          "text": "Both block enteric serotonin 5-HT3 receptors",
+          "rationale": "Alosetron blocks 5-HT3 receptors to treat IBS-D (diarrhea)."
+        },
+        {
+          "text": "Both inhibit colonic mucosal sodium-potassium pumps",
+          "rationale": "Neither acts by inhibiting Na+/K+-ATPase."
+        },
+        {
+          "text": "Lubiprostone activates ClC-2; linaclotide activates GC-C",
+          "rationale": "Lubiprostone (PGE1 derivative) opens ClC-2 chloride channels, while linaclotide activates guanylate cyclase-C to raise cGMP and open CFTR chloride channels."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Intestinal Secretagogues",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D240",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Octreotide in Acute Variceal Bleeding",
+      "stem": "A cirrhotic patient presents with massive hematemesis from esophageal varices and is started on an IV octreotide infusion. How does octreotide control variceal hemorrhage?",
+      "options": [
+        {
+          "text": "Somatostatin analog reducing splanchnic blood flow",
+          "rationale": "Octreotide inhibits vasodilatory gut hormones (glucagon, VIP), causing splanchnic arteriolar vasoconstriction and lowering portal venous pressure."
+        },
+        {
+          "text": "Blocks vascular beta-2 receptors directly",
+          "rationale": "Non-selective beta-blockers (propranolol, carvedilol) are used for variceal prophylaxis, not acute IV octreotide action."
+        },
+        {
+          "text": "Directly activates clotting Factor VIII and vWF",
+          "rationale": "Octreotide reduces portal pressure hemodynamically rather than activating clotting factors."
+        },
+        {
+          "text": "Inhibits gastric H+/K+-ATPase irreversibly",
+          "rationale": "PPIs inhibit H+/K+-ATPase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Somatostatin Analogs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D241",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Loperamide vs Diphenoxylate in Diarrhea",
+      "stem": "Why is a subtherapeutic dose of atropine formulated into diphenoxylate tablets (Lomotil) for acute diarrhea?",
+      "options": [
+        {
+          "text": "Directly kills enterotoxigenic Escherichia coli",
+          "rationale": "Atropine has no antimicrobial activity."
+        },
+        {
+          "text": "Deters intentional high-dose opioid abuse",
+          "rationale": "Diphenoxylate can cross the BBB at high doses; adding atropine produces unpleasant anticholinergic side effects if taken in excess."
+        },
+        {
+          "text": "Prevents loperamide-induced QT prolongation",
+          "rationale": "Atropine is combined with diphenoxylate, not loperamide."
+        },
+        {
+          "text": "Reverses diphenoxylate-induced severe diarrhea",
+          "rationale": "Both diphenoxylate and atropine slow gut motility rather than reversing each other."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "Antidiarrheal Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D242",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mesalamine (5-ASA) in Ulcerative Colitis",
+      "stem": "A 29-year-old woman with mild-to-moderate ulcerative colitis starts oral delayed-release mesalamine. What is its primary local anti-inflammatory mechanism in the colonic mucosa?",
+      "options": [
+        {
+          "text": "Blocks gut-selective alpha-4-beta-7 integrin",
+          "rationale": "Vedolizumab is the monoclonal antibody blocking gut-homing alpha-4-beta-7 integrin."
+        },
+        {
+          "text": "Inhibits systemic calcineurin in T lymphocytes",
+          "rationale": "Cyclosporine and tacrolimus inhibit calcineurin."
+        },
+        {
+          "text": "Inhibits colonic COX, 5-LOX, and NF-kB",
+          "rationale": "Mesalamine acts topically on colonic epithelium to suppress prostaglandin/leukotriene synthesis, scavenge free radicals, and activate PPAR-gamma to inhibit NF-kB."
+        },
+        {
+          "text": "Depletes circulating CD20+ B lymphocytes",
+          "rationale": "Rituximab depletes CD20+ B cells."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "Inflammatory Bowel Disease Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D243",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Vedolizumab Gut-Selective IBD Biologic",
+      "stem": "A 34-year-old man with moderate Crohn disease and prior JC virus seropositivity needs an integrin blocker that avoids the progressive multifocal leukoencephalopathy (PML) risk of natalizumab. Which agent is preferred?",
+      "options": [
+        {
+          "text": "Ustekinumab anti-IL-12/23 p40 antibody",
+          "rationale": "Ustekinumab targets IL-12/23 cytokines rather than integrins."
+        },
+        {
+          "text": "Natalizumab dual alpha-4-beta-1/beta-7 blocker",
+          "rationale": "Natalizumab blocks CNS lymphocyte trafficking and carries significant JC virus PML risk."
+        },
+        {
+          "text": "Infliximab chimeric anti-TNF-alpha antibody",
+          "rationale": "Infliximab targets TNF-alpha, not integrins."
+        },
+        {
+          "text": "Vedolizumab selective alpha-4-beta-7 integrin blocker",
+          "rationale": "Vedolizumab selectively blocks gut-homing alpha-4-beta-7 integrin (binding MAdCAM-1) without blocking CNS alpha-4-beta-1 (VCAM-1), avoiding PML."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Integrin Antagonists in IBD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D244",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ursodeoxycholic Acid in Cholestatic Disease",
+      "stem": "A 51-year-old woman with primary biliary cholangitis and pruritus is started on ursodeoxycholic acid (UDCA). How does UDCA protect cholangiocytes and dissolve cholesterol gallstones?",
+      "options": [
+        {
+          "text": "Replaces toxic hydrophobic bile acids and lowers cholesterol",
+          "rationale": "UDCA is a hydrophilic bile acid that reduces hepatic cholesterol secretion, stabilizes cholangiocyte membranes, and stimulates choleresis."
+        },
+        {
+          "text": "Inhibits intestinal NPC1L1 cholesterol transporter",
+          "rationale": "Ezetimibe inhibits NPC1L1."
+        },
+        {
+          "text": "Blocks hepatic HMG-CoA reductase directly",
+          "rationale": "Statins inhibit HMG-CoA reductase."
+        },
+        {
+          "text": "Destroys pigment bilirubin stones enzymatically",
+          "rationale": "UDCA dissolves only small radiolucent cholesterol stones, not calcified or pigment stones."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Hepatobiliary Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D245",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Eluxadoline Contraindication in Cholecystectomy",
+      "stem": "A patient with diarrhea-predominant IBS (IBS-D) who had a prior cholecystectomy asks for eluxadoline (mixed mu-opioid agonist / delta-opioid antagonist). Why is it contraindicated in patients without a gallbladder?",
+      "options": [
+        {
+          "text": "Cannot be absorbed without gallbladder bile salts",
+          "rationale": "The contraindication is acute pancreatitis from sphincter of Oddi spasm, not malabsorption."
+        },
+        {
+          "text": "High risk of sphincter of Oddi spasm and pancreatitis",
+          "rationale": "Opioid-induced sphincter of Oddi spasm in patients lacking a gallbladder reservoir markedly elevates biliary pressure and triggers acute pancreatitis."
+        },
+        {
+          "text": "Induces fulminant hepatic failure in cholecystectomy",
+          "rationale": "Pancreatitis, not fulminant liver failure, is the specific post-cholecystectomy contraindication."
+        },
+        {
+          "text": "Causes severe ischemic colitis via 5-HT3 blockade",
+          "rationale": "Ischemic colitis is the classic boxed warning of alosetron (5-HT3 antagonist)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "IBS-D Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D246",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Racecadotril Antisecretory Antidiarrheal",
+      "stem": "A pediatrician prescribes racecadotril for a child with acute watery secretory diarrhea. How does racecadotril reduce intestinal fluid loss without slowing gut transit time?",
+      "options": [
+        {
+          "text": "Blocks mucosal muscarinic M3 receptors",
+          "rationale": "Antimuscarinics slow motility rather than selectively inhibiting enkephalinase."
+        },
+        {
+          "text": "Directly blocks Vibrio cholerae enterotoxin",
+          "rationale": "Racecadotril reduces cAMP-mediated secretion physiologically rather than binding toxin directly."
+        },
+        {
+          "text": "Enkephalinase inhibitor raising endogenous enteric enkephalins",
+          "rationale": "Inhibiting neutral endopeptidase (enkephalinase) preserves endogenous enkephalins that activate delta-opioid receptors, lowering cAMP and hypersecretion without constipation."
+        },
+        {
+          "text": "Binds enteric water as a bulk fiber",
+          "rationale": "Bulk fibers (psyllium) absorb water mechanically."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "Antisecretory Antidiarrheals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D247",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Doxylamine-Pyridoxine in Pregnancy Nausea",
+      "stem": "A 27-year-old woman at 9 weeks gestation has persistent nausea and vomiting of pregnancy without dehydration. What is the safest first-line pharmacological combination?",
+      "options": [
+        {
+          "text": "Oral thalidomide immunomodulator",
+          "rationale": "Thalidomide causes severe limb phocomelia and is strictly contraindicated in pregnancy."
+        },
+        {
+          "text": "Intravenous haloperidol antipsychotic",
+          "rationale": "Haloperidol is not a first-line therapy for routine morning sickness."
+        },
+        {
+          "text": "Oral scopolamine transdermal patch",
+          "rationale": "Scopolamine is avoided as first-line therapy in early pregnancy."
+        },
+        {
+          "text": "Pyridoxine (vitamin B6) plus doxylamine",
+          "rationale": "Vitamin B6 with the H1 antihistamine doxylamine has the strongest pregnancy safety data as first-line therapy for nausea and vomiting of pregnancy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antiemetics in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D248",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Omalizumab vs Anti-IL-4R Dupilumab",
+      "stem": "A 32-year-old patient has both severe eosinophilic asthma and moderate-to-severe atopic dermatitis. Which biologic targets the shared IL-4 receptor alpha subunit to block both IL-4 and IL-13 signaling?",
+      "options": [
+        {
+          "text": "Dupilumab anti-IL-4R-alpha monoclonal antibody",
+          "rationale": "Dupilumab blocks IL-4R-alpha, inhibiting both IL-4 and IL-13 Th2 pathways across atopic dermatitis, asthma, and nasal polyposis."
+        },
+        {
+          "text": "Benralizumab anti-IL-5R-alpha antibody",
+          "rationale": "Benralizumab induces NK-cell-mediated eosinophil apoptosis via IL-5R-alpha."
+        },
+        {
+          "text": "Infliximab anti-TNF-alpha antibody",
+          "rationale": "Infliximab blocks TNF-alpha and is not used for asthma or atopic dermatitis."
+        },
+        {
+          "text": "Omalizumab anti-IgE monoclonal antibody",
+          "rationale": "Omalizumab binds free IgE and is not first-line for atopic dermatitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Th2 Cytokine Biologics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D249",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Oral Rehydration Solution Sodium-Glucose Mechanism",
+      "stem": "Why does WHO reduced-osmolarity Oral Rehydration Solution (245 mOsm/L) remain effective in severe cholera despite massive cAMP-driven chloride secretion?",
+      "options": [
+        {
+          "text": "Potassium blocks mucosal adenylate cyclase",
+          "rationale": "Potassium replaces stool losses rather than inhibiting adenylate cyclase."
+        },
+        {
+          "text": "Glucose directly neutralizes cholera toxin A subunit",
+          "rationale": "Glucose enables SGLT1 transport rather than chemically neutralizing toxin."
+        },
+        {
+          "text": "Intact SGLT1 sodium-glucose cotransport drives water uptake",
+          "rationale": "Cholera toxin leaves small intestinal apical SGLT1 cotransporters completely intact, allowing coupled Na+/glucose and osmotic water absorption."
+        },
+        {
+          "text": "Citrate reverses intestinal CFTR channel opening",
+          "rationale": "Citrate corrects metabolic acidosis; SGLT1 drives fluid absorption."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Oral Rehydration Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D250",
+      "unitId": "W5D-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "SGLT2 Inhibitor Diuretic and Renal Mechanism",
+      "stem": "A 59-year-old man with CKD and albuminuria (without diabetes) is started on dapagliflozin. Beyond glycosuria, how does SGLT2 inhibition protect the glomerulus from hyperfiltration injury?",
+      "options": [
+        {
+          "text": "Increases macula densa Na+ restoring tubuloglomerular feedback",
+          "rationale": "Blocking proximal tubular Na+/glucose uptake delivers more NaCl to the macula densa, triggering adenosine-mediated afferent arteriolar constriction and lowering intraglomerular pressure."
+        },
+        {
+          "text": "Dilates the afferent glomerular arteriole directly",
+          "rationale": "Afferent dilation would worsen glomerular hyperfiltration."
+        },
+        {
+          "text": "Blocks collecting duct V2 aquaporin channels",
+          "rationale": "SGLT2 inhibitors act in the S1/S2 proximal tubule, not the collecting duct."
+        },
+        {
+          "text": "Inhibits carbonic anhydrase in distal tubules",
+          "rationale": "SGLT2 inhibitors selectively block sodium-glucose cotransporter-2."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "SGLT2 Inhibitors in Renal Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

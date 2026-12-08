@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-psm-short-part03",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5J101",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "NTEP First-Line Drug-Sensitive TB Regimen",
+      "stem": "A 34-year-old man is newly diagnosed with sputum-positive drug-sensitive pulmonary tuberculosis under India's National TB Elimination Programme (NTEP). What is the standard daily fixed-dose combination regimen?",
+      "options": [
+        {
+          "text": "6 months HRZE continuous intensive phase without de-escalation",
+          "rationale": "Pyrazinamide is stopped after 2 months due to hepatotoxicity and lack of added benefit after early sterilizing phase."
+        },
+        {
+          "text": "2 months HRZE intensive phase followed by 4 months HRE continuation phase",
+          "rationale": "Under NTEP, drug-sensitive TB is treated with daily weight-band FDC: 2HRZE + 4HRE (ethambutol is continued in the continuation phase in India due to high INH resistance)."
+        },
+        {
+          "text": "2 months HRZS intensive phase followed by 4 months HR continuation phase",
+          "rationale": "Streptomycin is no longer part of standard Category I regimens, and ethambutol is retained in continuation."
+        },
+        {
+          "text": "3 months HRZE thrice weekly followed by 3 months HR twice weekly",
+          "rationale": "Intermittent thrice-weekly DOTS was replaced by daily weight-band FDC therapy under NTEP."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Tuberculosis Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "locator": "Epidemiology, diagnosis & treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J102",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Definition of Multidrug-Resistant Tuberculosis (MDR-TB)",
+      "stem": "A patient with recurrent pulmonary tuberculosis undergoes line probe assay (LPA) and liquid culture drug susceptibility testing. Which resistance pattern defines Multidrug-Resistant TB (MDR-TB)?",
+      "options": [
+        {
+          "text": "Resistance to pyrazinamide and ethambutol with rifampicin sensitivity",
+          "rationale": "Resistance to more than one drug other than both H and R together is termed polydrug-resistant TB."
+        },
+        {
+          "text": "Resistance to rifampicin alone with preserved susceptibility to isoniazid",
+          "rationale": "Isolated rifampicin resistance is classified as Rifampicin-Resistant TB (RR-TB), though managed on MDR regimens."
+        },
+        {
+          "text": "Resistance to both isoniazid and rifampicin the two core first-line drugs",
+          "rationale": "MDR-TB is defined by resistance to at least both isoniazid (H) and rifampicin (R)."
+        },
+        {
+          "text": "Resistance to isoniazid, rifampicin, a fluoroquinolone, and bedaquiline",
+          "rationale": "Resistance to H, R, a fluoroquinolone, plus bedaquiline or linezolid defines Extensively Drug-Resistant TB (XDR-TB)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Tuberculosis Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "locator": "Epidemiology, diagnosis & treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J103",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Updated WHO Definition of Pre-XDR and XDR-TB",
+      "stem": "Under the updated 2021 WHO and NTEP definitions, a patient with MDR/RR-TB whose isolate also shows resistance to levofloxacin and moxifloxacin—but remains susceptible to bedaquiline and linezolid—is classified as having which form of TB?",
+      "options": [
+        {
+          "text": "Polydrug-resistant TB because injectable aminoglycoside sensitivity persists",
+          "rationale": "Second-line injectables were removed from the updated XDR-TB definition."
+        },
+        {
+          "text": "XDR-TB because fluoroquinolone resistance alone satisfies updated XDR criteria",
+          "rationale": "Updated XDR-TB requires MDR/RR-TB + fluoroquinolone resistance + resistance to bedaquiline and/or linezolid."
+        },
+        {
+          "text": "Monoresistant TB because only one drug class beyond rifampicin failed",
+          "rationale": "Combined H+R+fluoroquinolone resistance is Pre-XDR-TB, not monoresistance."
+        },
+        {
+          "text": "Pre-XDR-TB combining MDR/RR-TB with any fluoroquinolone resistance",
+          "rationale": "Pre-XDR-TB is MDR/RR-TB plus resistance to any fluoroquinolone; adding resistance to at least one additional Group A drug (bedaquiline or linezolid) defines XDR-TB."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Tuberculosis Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "locator": "Epidemiology, diagnosis & treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J104",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CBNAAT (GeneXpert) Rapid Diagnostic Role in NTEP",
+      "stem": "A 42-year-old HIV-positive woman presents with 3 weeks of cough, fever, and weight loss. Under NTEP guidelines, what is the preferred upfront microbiological test on her sputum specimen?",
+      "options": [
+        {
+          "text": "Tuberculin skin test using 5 TU purified protein derivative intradermally",
+          "rationale": "Mantoux/TST cannot distinguish latent infection from active TB disease and has high false-negative rates in HIV."
+        },
+        {
+          "text": "Ziehl-Neelsen sputum smear microscopy alone before considering molecular testing",
+          "rationale": "Smear microscopy has poor sensitivity in HIV-coinfected paucibacillary patients and cannot detect rifampicin resistance."
+        },
+        {
+          "text": "Lowenstein-Jensen solid culture requiring six to eight weeks for confirmation",
+          "rationale": "Solid culture is far too slow for upfront clinical decision-making in HIV-TB coinfection."
+        },
+        {
+          "text": "CBNAAT or TrueNat molecular assay detecting Mycobacterium tuberculosis and rifampicin resistance",
+          "rationale": "NAAT (CBNAAT/TrueNat) is the preferred upfront diagnostic test for PLHIV, pediatric TB, extrapulmonary TB, and presumptive DR-TB because it simultaneously detects MTB and rpoB rifampicin resistance within 2 hours."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Tuberculosis Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "locator": "Epidemiology, diagnosis & treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J105",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nikshay Poshan Yojana Nutritional Support",
+      "stem": "Under India's NTEP Nikshay Poshan Yojana, every notified tuberculosis patient receives direct benefit transfer (DBT) financial assistance during treatment. What is the primary objective of this scheme?",
+      "options": [
+        {
+          "text": "Loan subsidy for purchasing home oxygen concentrators after TB cure",
+          "rationale": "It is an unconditional nutrition grant via DBT, not an equipment loan."
+        },
+        {
+          "text": "Monthly nutritional support directly into the patient's bank account during therapy",
+          "rationale": "Nikshay Poshan Yojana provides direct bank transfers (originally Rs 500/month, enhanced to Rs 1,000/month) to improve nutritional status and treatment adherence in notified TB patients."
+        },
+        {
+          "text": "Cash compensation paid only after documented cure of XDR tuberculosis",
+          "rationale": "Nikshay Poshan covers all notified TB patients from diagnosis through treatment duration."
+        },
+        {
+          "text": "Reimbursement exclusively to private radiologists for chest X-ray reporting",
+          "rationale": "Diagnostic incentives are separate; Nikshay Poshan specifically supports patient nutrition."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Tuberculosis Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "locator": "Epidemiology, diagnosis & treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J106",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NTEP TB Preventive Treatment (TPT) Regimen",
+      "stem": "A healthy 4-year-old boy shares a bedroom with his father who was just diagnosed with sputum-positive drug-sensitive pulmonary TB. Active TB is ruled out in the child. Which preventive regimen is recommended?",
+      "options": [
+        {
+          "text": "Single booster dose of intradermal BCG vaccine without chemoprophylaxis",
+          "rationale": "Repeat BCG vaccination is not recommended for household TB exposure."
+        },
+        {
+          "text": "Daily ethambutol monotherapy for nine months with monthly visual checks",
+          "rationale": "Ethambutol monotherapy is not a standard TPT regimen for drug-sensitive TB contacts."
+        },
+        {
+          "text": "Full four-drug HRZE therapy for two months followed by observation",
+          "rationale": "Full multidrug therapy is reserved for active TB disease, not asymptomatic preventive treatment."
+        },
+        {
+          "text": "Daily isoniazid for 6 months or weekly isoniazid plus rifapentine (3HP)",
+          "rationale": "After excluding active TB, household contacts under 5 years (and eligible older contacts/PLHIV) receive TPT such as 6H (daily INH for 6 months) or 3HP (weekly INH + rifapentine for 3 months)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Tuberculosis Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "locator": "Epidemiology, diagnosis & treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J107",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NCVBDC Treatment of Uncomplicated P. vivax Malaria",
+      "stem": "A 28-year-old non-pregnant G6PD-normal man in Karnataka tests positive for Plasmodium vivax on rapid diagnostic test. What is the standard national antimalarial regimen?",
+      "options": [
+        {
+          "text": "Chloroquine for 3 days plus single-day primaquine 0.75 mg/kg on day two",
+          "rationale": "Single-dose primaquine 0.75 mg/kg is gametocytocidal for P. falciparum, not radical cure for P. vivax."
+        },
+        {
+          "text": "Artemether-lumefantrine for 3 days without any primaquine therapy",
+          "rationale": "ACT without 14-day primaquine fails to clear P. vivax hypnozoites, leading to relapse."
+        },
+        {
+          "text": "Intravenous artesunate for 7 days followed by oral doxycycline",
+          "rationale": "IV artesunate is reserved for severe/complicated malaria."
+        },
+        {
+          "text": "Chloroquine for 3 days plus primaquine 0.25 mg/kg daily for 14 days",
+          "rationale": "P. vivax is treated with chloroquine (25 mg/kg over 3 days) for blood schizonts plus 14-day primaquine (0.25 mg/kg/day) for radical cure of hepatic hypnozoites."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Malaria Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "locator": "Transmission, diagnosis & antimalarial therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J108",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "NCVBDC Treatment of P. falciparum in Northeastern States",
+      "stem": "A 30-year-old man in Assam tests positive for uncomplicated Plasmodium falciparum malaria. Why does India's national malaria guideline recommend artemether-lumefantrine (ACT-AL) instead of artesunate + sulfadoxine-pyrimethamine (ACT-SP) in Northeastern states?",
+      "options": [
+        {
+          "text": "Widespread sulfadoxine-pyrimethamine resistance in Northeastern India",
+          "rationale": "Because of documented SP resistance in Northeast India, ACT-AL (artemether-lumefantrine) + single-dose primaquine (0.75 mg/kg on day 2) is mandated there, whereas ACT-SP is used in other states."
+        },
+        {
+          "text": "Contraindication to artemisinin derivatives in hilly tropical climates",
+          "rationale": "Both ACT-AL and ACT-SP contain artemisinin derivatives."
+        },
+        {
+          "text": "High prevalence of lumefantrine resistance in peninsular Indian states",
+          "rationale": "ACT-SP is used outside the Northeast for operational simplicity and preserved SP efficacy, not because of lumefantrine resistance."
+        },
+        {
+          "text": "Universal chloroquine sensitivity among Northeastern falciparum strains",
+          "rationale": "P. falciparum is widely chloroquine-resistant across India."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Malaria Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "locator": "Transmission, diagnosis & antimalarial therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J109",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Malaria Surveillance Indicator: Annual Parasite Incidence (API)",
+      "stem": "Under the National Center for Vector Borne Diseases Control (NCVBDC), how is the Annual Parasite Incidence (API) calculated for a district?",
+      "options": [
+        {
+          "text": "Total Plasmodium falciparum cases per 100 confirmed malaria cases",
+          "rationale": "That defines the Plasmodium falciparum percentage (Pf%)."
+        },
+        {
+          "text": "Total blood slides examined in one year per 100 population under surveillance",
+          "rationale": "Slides examined per 100 population defines the Annual Blood Examination Rate (ABER), an index of operational efficiency (target ≥10%)."
+        },
+        {
+          "text": "Confirmed positive slides per 100 total blood slides examined in a year",
+          "rationale": "Positive slides per 100 slides examined defines Slide Positivity Rate (SPR)."
+        },
+        {
+          "text": "Confirmed malaria positive cases in one year per 1,000 population under surveillance",
+          "rationale": "API = (Total slide/RDT confirmed malaria cases in a year / Total population under surveillance) × 1,000."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Malaria Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "locator": "Transmission, diagnosis & antimalarial therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J110",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Malaria Vector Control: Indoor Residual Spraying Trigger",
+      "stem": "In India's malaria control strategy, which operational API threshold historically triggers regular Indoor Residual Spraying (IRS) in rural sub-centers?",
+      "options": [
+        {
+          "text": "Annual Parasite Incidence of 20 or more per 1,000 population",
+          "rationale": "Waiting until API reaches 20 would allow widespread epidemic transmission."
+        },
+        {
+          "text": "Annual Blood Examination Rate below 2 percent annually",
+          "rationale": "ABER measures surveillance adequacy (target ≥10%), not the IRS transmission threshold."
+        },
+        {
+          "text": "Annual Parasite Incidence of 2 or more per 1,000 population",
+          "rationale": "Areas with API ≥2 per 1,000 (or high Pf% / outbreak risk) are prioritized for targeted vector control including IRS and Long-Lasting Insecticidal Nets (LLINs)."
+        },
+        {
+          "text": "Slide Positivity Rate exceeding 50 percent during winter months",
+          "rationale": "IRS is triggered well before SPR reaches 50%."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Malaria Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "locator": "Transmission, diagnosis & antimalarial therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J111",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lymphatic Filariasis Elimination: Triple-Drug MDA (IDA)",
+      "stem": "Under India's Accelerated Plan for Elimination of Lymphatic Filariasis, selected endemic districts have transitioned from two-drug Mass Drug Administration (DEC + albendazole) to the triple-drug IDA regimen. Which third drug was added?",
+      "options": [
+        {
+          "text": "Ivermectin combined with diethylcarbamazine and albendazole",
+          "rationale": "IDA stands for Ivermectin + Diethylcarbamazine (DEC) + Albendazole, achieving faster sustained microfilaria clearance."
+        },
+        {
+          "text": "Doxycycline combined with diethylcarbamazine and albendazole",
+          "rationale": "Doxycycline targets Wolbachia in individual clinical cases (4–6 weeks) and is not used in single-day MDA."
+        },
+        {
+          "text": "Azithromycin combined with diethylcarbamazine and albendazole",
+          "rationale": "Azithromycin MDA is used for trachoma elimination, not lymphatic filariasis."
+        },
+        {
+          "text": "Praziquantel combined with diethylcarbamazine and albendazole",
+          "rationale": "Praziquantel is used for schistosomiasis and cestodes, not lymphatic filariasis MDA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Malaria Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "locator": "Transmission, diagnosis & antimalarial therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J112",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Kala-Azar Elimination First-Line Treatment in India",
+      "stem": "A 22-year-old farmer from Bihar presents with prolonged fever, massive splenomegaly, and a positive rK39 rapid dipstick test for visceral leishmaniasis. What is the first-line treatment under India's Kala-Azar Elimination Programme?",
+      "options": [
+        {
+          "text": "Oral albendazole 400 mg twice daily for three months",
+          "rationale": "Albendazole is an antihelminthic without antileishmanial activity."
+        },
+        {
+          "text": "Single-dose intravenous liposomal amphotericin B at 10 mg/kg",
+          "rationale": "Single-dose liposomal amphotericin B (10 mg/kg IV) is the preferred first-line therapy for visceral leishmaniasis in the Indian subcontinent."
+        },
+        {
+          "text": "Intramuscular sodium stibogluconate daily for twenty-eight days",
+          "rationale": "Pentavalent antimonials are obsolete in Bihar due to >60% resistance."
+        },
+        {
+          "text": "Oral chloroquine for fourteen days plus weekly primaquine",
+          "rationale": "Antimalarials have no efficacy against Leishmania donovani."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Malaria Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "locator": "Transmission, diagnosis & antimalarial therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J113",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "NACP HIV Testing Strategy III for Asymptomatic Diagnosis",
+      "stem": "Under India's National AIDS Control Programme (NACP), an asymptomatic adult volunteers for HIV testing at an Integrated Counselling and Testing Centre (ICTC). How many reactive tests using different antigens/principles are required to declare the person HIV positive?",
+      "options": [
+        {
+          "text": "Two reactive assays only when CD4 count exceeds 500 cells/µL",
+          "rationale": "Strategy II (2 tests) is used for surveillance or symptomatic AIDS-defining illness; asymptomatic ICTC diagnosis requires Strategy III."
+        },
+        {
+          "text": "One single reactive rapid screening assay without confirmatory testing",
+          "rationale": "Strategy I (1 test) is used strictly for blood bank safety screening, never for individual diagnosis."
+        },
+        {
+          "text": "Four reactive assays plus mandatory HIV-1 viral load above 10,000 copies",
+          "rationale": "Viral load is not required for standard adult serological HIV diagnosis under Strategy III."
+        },
+        {
+          "text": "Three consecutive reactive tests using different antigens or assay principles",
+          "rationale": "Strategy III (diagnosis in asymptomatic individuals) requires 3 serially reactive assays (A1, A2, A3) with distinct antigens/principles to maximize specificity and PPV."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — HIV and AIDS Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+          "locator": "Prevention, testing & ART guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J114",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NACP First-Line Antiretroviral Therapy (ART) Regimen",
+      "stem": "A 32-year-old man is newly diagnosed with HIV-1 infection under NACP's 'Test and Treat' policy with a baseline CD4 count of 580 cells/µL. What is the preferred first-line ART regimen?",
+      "options": [
+        {
+          "text": "Zidovudine, stavudine, and nevirapine started after six months of INH",
+          "rationale": "Stavudine is phased out due to severe toxicity, and zidovudine+stavudine are antagonistic."
+        },
+        {
+          "text": "Defer antiretroviral therapy until CD4 count drops below 350 cells/µL",
+          "rationale": "CD4-based deferral is obsolete; immediate ART initiation reduces morbidity, mortality, and transmission."
+        },
+        {
+          "text": "Tenofovir disoproxil fumarate, lamivudine, and dolutegravir (TLD) started immediately",
+          "rationale": "Under Test and Treat, all PLHIV start ART regardless of CD4 count; TDF + 3TC + DTG (TLD) is the preferred first-line single-tablet regimen."
+        },
+        {
+          "text": "Ritonavir-boosted lopinavir monotherapy initiated only if viral load rises",
+          "rationale": "PI monotherapy is not recommended; triple-drug TLD is first-line."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — HIV and AIDS Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+          "locator": "Prevention, testing & ART guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J115",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "HIV Post-Exposure Prophylaxis (PEP) Window and Duration",
+      "stem": "A resident sustains a deep hollow-bore needlestick injury while drawing blood from an HIV-positive patient with detectable viral load. What is the optimal timing and duration of occupational HIV PEP?",
+      "options": [
+        {
+          "text": "Initiate immediately after injury and continue for 90 days total",
+          "rationale": "Standard PEP duration is 28 days (4 weeks), not 90 days."
+        },
+        {
+          "text": "Initiate within 2 hours (maximum 72 hours) and continue for 28 days",
+          "rationale": "HIV PEP (TDF + 3TC + DTG) should be started ideally within 2 hours and no later than 72 hours post-exposure, continued for 28 days."
+        },
+        {
+          "text": "Wait for baseline HIV ELISA result at 6 weeks before starting drugs",
+          "rationale": "Waiting for seroconversion defeats the purpose of post-exposure prophylaxis."
+        },
+        {
+          "text": "Initiate within 7 days of exposure and continue for 14 days",
+          "rationale": "Starting beyond 72 hours is ineffective, and 14 days is inadequate duration."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — HIV and AIDS Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+          "locator": "Prevention, testing & ART guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J116",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "UNAIDS 95-95-95 Targets for HIV",
+      "stem": "The global UNAIDS 95-95-95 targets for ending the AIDS epidemic by 2030 refer to which three sequential cascade benchmarks?",
+      "options": [
+        {
+          "text": "95% CD4 recovery, 95% TB prophylaxis, and 95% survival at ten years",
+          "rationale": "The third 95 specifically denotes viral load suppression, not CD4 or 10-year survival."
+        },
+        {
+          "text": "95% condom usage, 95% male circumcision, and 95% blood screening",
+          "rationale": "Those are prevention metrics, not the 95-95-95 treatment cascade."
+        },
+        {
+          "text": "95% HIV vaccine coverage, 95% PrEP uptake, and 95% partner testing",
+          "rationale": "No effective HIV vaccine currently exists for population coverage."
+        },
+        {
+          "text": "95% diagnosed, 95% of diagnosed on ART, and 95% on ART virally suppressed",
+          "rationale": "The 95-95-95 cascade tracks knowledge of HIV status, sustained ART coverage among diagnosed individuals, and viral load suppression among those on ART."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — HIV and AIDS Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+          "locator": "Prevention, testing & ART guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J117",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "NLEP Multibacillary Leprosy MDT Regimen",
+      "stem": "A 38-year-old man presents with 7 hypopigmented anesthetic skin patches and bilateral thickened ulnar nerves. Under NLEP/WHO guidelines, what is his classification and standard adult MDT regimen?",
+      "options": [
+        {
+          "text": "Paucibacillary leprosy treated with single-dose ROM therapy only",
+          "rationale": "Single-dose ROM is obsolete for routine PB/MB management."
+        },
+        {
+          "text": "Multibacillary leprosy treated with rifampicin, clofazimine, and dapsone for 12 months",
+          "rationale": ">5 skin lesions or >1 nerve trunk (or slit-skin smear positive) defines Multibacillary (MB) leprosy, treated with 12 monthly supervised rifampicin+clofazimine doses plus daily dapsone+clofazimine."
+        },
+        {
+          "text": "Multibacillary leprosy treated with rifampicin and dapsone for 24 months",
+          "rationale": "MB MDT requires clofazimine in addition to rifampicin and dapsone, and standard duration is 12 months."
+        },
+        {
+          "text": "Paucibacillary leprosy treated with rifampicin and dapsone for 6 months",
+          "rationale": "More than 5 skin lesions and bilateral nerve involvement classify him as multibacillary, not paucibacillary."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Leprosy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Hansen disease classification, reactions & MDT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J118",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Universal Immunization Programme (UIP) Birth Doses",
+      "stem": "A term healthy newborn weighing 3.0 kg is delivered at a government hospital in India. Which three vaccines are administered at birth under the Universal Immunization Programme (UIP)?",
+      "options": [
+        {
+          "text": "BCG intradermal, Pentavalent intramuscular, and Rotavirus oral drops",
+          "rationale": "Pentavalent and Rotavirus begin at 6 weeks of age, not at birth."
+        },
+        {
+          "text": "BCG intradermal, OPV zero dose oral, and Hepatitis B birth dose intramuscular",
+          "rationale": "At birth (within 24 hours for Hep B), UIP administers BCG (0.05 mL ID left upper arm), OPV-0 (2 drops oral), and Hepatitis B birth dose (0.5 mL IM anterolateral thigh)."
+        },
+        {
+          "text": "OPV zero dose, Fractional IPV intradermal, and Measles-Rubella subcutaneous",
+          "rationale": "fIPV begins at 6 weeks and MR is given at 9 months."
+        },
+        {
+          "text": "BCG intradermal, Pneumococcal conjugate intramuscular, and DPT booster",
+          "rationale": "PCV starts at 6 weeks and DPT boosters are given at 16–24 months and 5–6 years."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J119",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BCG Vaccine Dose and Diluent",
+      "stem": "When administering BCG vaccine to a 3-day-old neonate under UIP, what is the correct dose, route, and required diluent?",
+      "options": [
+        {
+          "text": "0.05 mL intradermal reconstituted with supplied measles vaccine diluent",
+          "rationale": "Never swap diluents between vaccines; BCG uses normal saline specifically."
+        },
+        {
+          "text": "0.1 mL subcutaneous reconstituted with 5% dextrose solution",
+          "rationale": "BCG is intradermal (not subcutaneous) and uses normal saline, never dextrose."
+        },
+        {
+          "text": "0.05 mL intradermal reconstituted strictly with normal saline",
+          "rationale": "BCG is given intradermally in the left upper arm at 0.05 mL (<1 month; 0.1 mL if >1 month) and MUST be reconstituted with normal saline (sterile water causes irritation)."
+        },
+        {
+          "text": "0.5 mL intramuscular reconstituted with sterile distilled water",
+          "rationale": "0.5 mL IM is wrong for BCG; distilled water causes local tissue irritation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO SEARO — Immunization Handbook (Cold Chain & Logistics)",
+          "url": "https://cdn.who.int/media/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf",
+          "locator": "Unit 4: Cold chain and logistics management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J120",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ice-Lined Refrigerator (ILR) Temperature and Storage Order",
+      "stem": "At a Primary Health Centre (PHC), vaccines are stored in an Ice-Lined Refrigerator (ILR) maintained at +2°C to +8°C. Which vaccines must be placed in the upper basket farthest from the colder bottom floor?",
+      "options": [
+        {
+          "text": "Freeze-sensitive T-series vaccines including DPT, Pentavalent, Hepatitis B, and IPV",
+          "rationale": "The bottom of an ILR is coldest (approaching 0°C); therefore freeze-sensitive vaccines (Hep B, Pentavalent, DPT, Td, PCV, IPV) go in the upper zone, while OPV/BCG/MR go at the bottom."
+        },
+        {
+          "text": "Ice packs undergoing solid freezing prior to outreach vaccine carrier loading",
+          "rationale": "Ice packs are frozen in the Deep Freezer (−15°C to −25°C), never inside the ILR."
+        },
+        {
+          "text": "Heat-sensitive live vaccines including OPV, Measles-Rubella, and BCG",
+          "rationale": "OPV, MR, and BCG tolerate freezing and are stored at the colder bottom of the ILR."
+        },
+        {
+          "text": "Vaccine diluents and sterile auto-disable syringes for immunization sessions",
+          "rationale": "Syringes are stored in dry storage; diluents are chilled 24 hours before use in the upper part, not prioritized above T-series protection."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO SEARO — Immunization Handbook (Cold Chain & Logistics)",
+          "url": "https://cdn.who.int/media/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf",
+          "locator": "Unit 4: Cold chain and logistics management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J121",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most Heat-Sensitive vs Most Freeze-Sensitive UIP Vaccines",
+      "stem": "Which pair correctly identifies the most heat-sensitive vaccine and the most freeze-sensitive vaccine in routine immunization cold chain management?",
+      "options": [
+        {
+          "text": "Measles-Rubella is most freeze-sensitive and IPV is most heat-sensitive",
+          "rationale": "Lyophilized MR is heat-sensitive (not freeze-sensitive), and IPV is freeze-sensitive."
+        },
+        {
+          "text": "Hepatitis B is most heat-sensitive and Oral Polio Vaccine is most freeze-sensitive",
+          "rationale": "This reverses both sensitivities: OPV tolerates freezing well and Hep B is heat-stable but freeze-sensitive."
+        },
+        {
+          "text": "Tetanus toxoid is most heat-sensitive and BCG is most freeze-sensitive",
+          "rationale": "Td is among the most heat-stable (freeze-sensitive) vaccines, and lyophilized BCG tolerates freezing."
+        },
+        {
+          "text": "Oral Polio Vaccine is most heat-sensitive and Hepatitis B is most freeze-sensitive",
+          "rationale": "OPV loses potency fastest on heat exposure, whereas aluminum-adjuvanted Hepatitis B (and Pentavalent/DPT/Td) is irreversibly damaged by freezing."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO SEARO — Immunization Handbook (Cold Chain & Logistics)",
+          "url": "https://cdn.who.int/media/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf",
+          "locator": "Unit 4: Cold chain and logistics management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J122",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vaccine Vial Monitor (VVM) Discard Point",
+      "stem": "Before an outreach immunization session, a cold chain handler inspects the Vaccine Vial Monitor (VVM) on an OPV vial. At which VVM stage must the vaccine vial be discarded?",
+      "options": [
+        {
+          "text": "Whenever the vial has been kept in a conditioned vaccine carrier for two hours",
+          "rationale": "A conditioned vaccine carrier keeps vaccines at +2°C to +8°C for 12–48 hours; VVM status governs heat exposure."
+        },
+        {
+          "text": "Stage IV only when the inner square turns completely black",
+          "rationale": "Stage III is already the discard point—do not wait for Stage IV."
+        },
+        {
+          "text": "Stage II as soon as the inner square shows any faint darkening",
+          "rationale": "Stage II remains usable provided the inner square is still lighter than the reference ring and expiry has not passed."
+        },
+        {
+          "text": "Stage III or IV when the inner square matches or is darker than the outer circle",
+          "rationale": "Stages I and II (inner square lighter than outer circle) are usable; Stage III (same color) and Stage IV (darker than circle) indicate cumulative heat damage and mandate discard."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO SEARO — Immunization Handbook (Cold Chain & Logistics)",
+          "url": "https://cdn.who.int/media/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf",
+          "locator": "Unit 4: Cold chain and logistics management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J123",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Shake Test for Suspected Vaccine Freezing",
+      "stem": "A PHC nurse suspects that a batch of Pentavalent vials was accidentally frozen overnight. She performs the WHO Shake Test against a purposefully frozen-and-thawed control vial. What result confirms the suspect vials are damaged and must be discarded?",
+      "options": [
+        {
+          "text": "Suspect vial changes color from translucent white to bright pink",
+          "rationale": "Color change is not part of the Shake Test."
+        },
+        {
+          "text": "Suspect vial shows vigorous foaming on shaking compared with the control",
+          "rationale": "Foaming is not the diagnostic criterion of the WHO Shake Test."
+        },
+        {
+          "text": "Suspect vial sediments at the same rate or faster than the frozen control vial",
+          "rationale": "Freezing disrupts the aluminum adjuvant into heavy floccules that settle rapidly; if the suspect vial clears as fast as (or faster than) the frozen control, it is freeze-damaged."
+        },
+        {
+          "text": "Suspect vial remains uniformly turbid much longer than the frozen control vial",
+          "rationale": "Slower sedimentation with persistent turbidity indicates intact emulsion, meaning the suspect vial passed and is safe to use."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO SEARO — Immunization Handbook (Cold Chain & Logistics)",
+          "url": "https://cdn.who.int/media/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf",
+          "locator": "Unit 4: Cold chain and logistics management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J124",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Open Vial Policy (OVP) Exclusions in UIP",
+      "stem": "Under India's Open Vial Policy, opened multi-dose vials of certain liquid vaccines can be reused for up to 28 days if cold chain and sterility are maintained. Which group of vaccines is strictly EXCLUDED and must be discarded after 4 hours of reconstitution?",
+      "options": [
+        {
+          "text": "Reconstituted lyophilized vaccines including BCG, Measles-Rubella, and Japanese Encephalitis",
+          "rationale": "BCG, MR, and JE are lyophilized without preservatives (or lose potency rapidly after reconstitution) and must be discarded within 4 hours of reconstitution (6 hours for some JE), never reused under OVP."
+        },
+        {
+          "text": "Liquid preserved vaccines including OPV, Pentavalent, Hepatitis B, and Td",
+          "rationale": "OPV, Pentavalent, Hep B, Td, IPV, and PCV are eligible for the 28-day Open Vial Policy."
+        },
+        {
+          "text": "Oral liquid vaccines including OPV and liquid rotavirus vials",
+          "rationale": "OPV is covered by OVP; rotavirus liquid vial rules vary by formulation, whereas lyophilized BCG/MR/JE are classic 4-hour exclusions."
+        },
+        {
+          "text": "All intramuscular vaccines regardless of preservative or formulation status",
+          "rationale": "Intramuscular liquid vaccines like Pentavalent, Hep B, Td, and IPV are covered by OVP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO SEARO — Immunization Handbook (Cold Chain & Logistics)",
+          "url": "https://cdn.who.int/media/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf",
+          "locator": "Unit 4: Cold chain and logistics management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J125",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Toxic Shock Syndrome After Measles Vaccination",
+      "stem": "Six hours after receiving Measles-Rubella vaccine from a vial reconstituted the previous afternoon, three infants from the same session develop high fever, vomiting, watery diarrhea, and shock. What is the most likely cause?",
+      "options": [
+        {
+          "text": "Staphylococcus aureus contamination of an unpreserved reconstituted vial kept past 4 hours",
+          "rationale": "Reusing reconstituted measles/MR vaccine beyond 4 hours allows rapid proliferation of Staphylococcus aureus and enterotoxin production, causing fatal Toxic Shock Syndrome."
+        },
+        {
+          "text": "IgE-mediated anaphylaxis triggered by trace gelatin stabilizer in the vaccine",
+          "rationale": "Anaphylaxis typically occurs within minutes to 1 hour, rarely affects three consecutive infants simultaneously, and lacks profuse diarrhea."
+        },
+        {
+          "text": "Aluminum adjuvant toxicity due to inadvertent freezing of the MR vial",
+          "rationale": "MR vaccine is a live attenuated lyophilized vaccine without aluminum adjuvant."
+        },
+        {
+          "text": "Vaccine-strain live measles virus replication causing acute viremic shock",
+          "rationale": "Live measles virus takes 7–12 days to replicate and cause fever/rash, not 6 hours."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J126",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Fractional IPV (fIPV) Schedule in India",
+      "stem": "Under India's Universal Immunization Programme, how is Fractional Inactivated Polio Vaccine (fIPV) administered to infants?",
+      "options": [
+        {
+          "text": "0.5 mL intramuscularly in the anterolateral thigh at birth and 10 weeks",
+          "rationale": "0.5 mL IM is full-dose IPV, not fractional IPV, and IPV is not given at birth."
+        },
+        {
+          "text": "0.1 mL intradermally in the right upper arm at 6 weeks, 14 weeks, and 9 months",
+          "rationale": "India uses three intradermal doses of 0.1 mL fIPV (right upper arm) at 6 weeks, 14 weeks, and 9 months (added in 2023) to maximize seroconversion and stretch global IPV supply."
+        },
+        {
+          "text": "0.1 mL subcutaneously in the left deltoid at 9 months and 16 months",
+          "rationale": "fIPV is intradermal in the right upper arm (left is for BCG) starting at 6 weeks."
+        },
+        {
+          "text": "2 oral drops administered concurrently with OPV at 6, 10, and 14 weeks",
+          "rationale": "IPV is injectable, never oral."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J127",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Rabies Category III Exposure Management",
+      "stem": "A 19-year-old student sustains multiple transdermal bleeding dog bites on his hand from a stray dog that cannot be observed. He has never received rabies vaccine. What is the mandatory post-exposure prophylaxis?",
+      "options": [
+        {
+          "text": "Thorough wound washing and cell-culture rabies vaccine without immunoglobulin",
+          "rationale": "Omitting RIG in a previously unvaccinated Category III bite leaves the patient unprotected during the first 7–14 days before active antibodies rise."
+        },
+        {
+          "text": "Immediate tight primary wound suturing followed by oral amoxicillin and vaccine",
+          "rationale": "Primary tight suturing is avoided as it can drive virus into deeper tissues; if hemostasis requires approximation, RIG must be infiltrated first."
+        },
+        {
+          "text": "Immediate soap-water wound wash, rabies immunoglobulin infiltration, and full cell-culture vaccine course",
+          "rationale": "Category III (transdermal bleeding bites, mucous membrane contamination, or licks on broken skin) requires thorough 15-minute soap-water washing, RIG/mAb infiltrated locally around all wounds, and full rabies vaccination."
+        },
+        {
+          "text": "Observe the stray dog for ten days before initiating vaccine or immunoglobulin",
+          "rationale": "Never delay PEP when the animal is stray or unavailable, and never delay Category III PEP even for owned dogs in rabies-endemic India."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J128",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Updated Thai Red Cross Intradermal Rabies Schedule",
+      "stem": "At a government anti-rabies clinic in India using the Updated Thai Red Cross (2-2-2-0-2) intradermal regimen, on which days is 0.1 mL of cell-culture rabies vaccine injected at two deltoid sites?",
+      "options": [
+        {
+          "text": "Days 0, 14, and 28 with a single intradermal site per visit",
+          "rationale": "Skipping Day 3 and Day 7 delays neutralizing antibody induction."
+        },
+        {
+          "text": "Days 0, 3, 7, and 28 with two intradermal sites per visit",
+          "rationale": "The Updated Thai Red Cross regimen administers 0.1 mL ID at 2 sites (both deltoids) on Days 0, 3, 7, and 28 (skipping Day 14; Day 90 was dropped)."
+        },
+        {
+          "text": "Days 0, 3, 7, 14, and 28 with one intramuscular site per visit",
+          "rationale": "0, 3, 7, 14, 28 IM is the 5-dose Essen intramuscular regimen, not the intradermal Thai Red Cross regimen."
+        },
+        {
+          "text": "Days 0, 7, and 21 with two intramuscular sites on day zero",
+          "rationale": "2-1-1 (Days 0, 7, 21) is the Zagreb intramuscular regimen."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J129",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Rabies Re-Exposure in Previously Vaccinated Individual",
+      "stem": "A veterinarian who completed a full documented cell-culture rabies vaccination course 2 years ago suffers a bleeding Category III dog bite on her leg. What post-exposure prophylaxis is required?",
+      "options": [
+        {
+          "text": "Local infiltration of human rabies immunoglobulin alone without vaccine boosters",
+          "rationale": "Passive RIG alone does not trigger the rapid anamnestic B-cell boost."
+        },
+        {
+          "text": "No vaccination required because rabies immunity persists lifelong after one course",
+          "rationale": "Re-exposure always requires Days 0 and 3 boosters (unless re-exposed within 3 months of a completed course per national guidelines)."
+        },
+        {
+          "text": "Full five-dose Essen schedule plus equine rabies immunoglobulin infiltration",
+          "rationale": "RIG is contraindicated/unnecessary in previously fully vaccinated persons and can blunt the anamnestic response."
+        },
+        {
+          "text": "Wound washing plus two booster vaccine doses on Days 0 and 3 without RIG",
+          "rationale": "Previously fully vaccinated individuals mount a rapid anamnestic response and require only wound care plus 2 booster doses on Days 0 and 3; RIG is NOT indicated."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J130",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tetanus Prophylaxis in Dirty Wound",
+      "stem": "A 45-year-old farmer with an unknown tetanus immunization history presents with a deep soil-contaminated laceration from a plow blade. Which prophylaxis is indicated?",
+      "options": [
+        {
+          "text": "Oral metronidazole for five days without either vaccine or immunoglobulin",
+          "rationale": "Antibiotics do not substitute for active/passive tetanus immunoprophylaxis."
+        },
+        {
+          "text": "Single dose of tetanus toxoid (Td) alone without passive immunoglobulin",
+          "rationale": "Td alone applies to clean minor wounds or dirty wounds in fully immunized patients whose last dose was >5 years ago."
+        },
+        {
+          "text": "Human tetanus immunoglobulin alone without starting active Td vaccination",
+          "rationale": "Passive TIG provides only temporary protection and must be paired with active Td."
+        },
+        {
+          "text": "Tetanus toxoid vaccine (Td) plus human tetanus immunoglobulin at separate sites",
+          "rationale": "For a dirty/tetanus-prone wound in a patient with unknown or <3 lifetime doses, BOTH active immunization (Td) and passive immunization (TIG 250–500 IU) are required at different injection sites."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J131",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Yellow Fever Vaccination International Certificate Validity",
+      "stem": "An Indian engineer travels to a yellow fever-endemic country in sub-Saharan Africa and receives the 17D live attenuated yellow fever vaccine. When does the International Certificate of Vaccination become valid and how long does it last?",
+      "options": [
+        {
+          "text": "Becomes valid 7 days after vaccination and expires after three years",
+          "rationale": "10 days onset and lifelong validity is the WHO IHR standard."
+        },
+        {
+          "text": "Becomes valid 21 days after vaccination and requires boosters every five years",
+          "rationale": "Validity begins at 10 days and lasts for life."
+        },
+        {
+          "text": "Becomes valid 10 days after vaccination and remains valid for life",
+          "rationale": "Under amended WHO International Health Regulations (2016), a single dose of 17D yellow fever vaccine confers lifelong immunity; the certificate becomes valid 10 days post-injection."
+        },
+        {
+          "text": "Becomes valid immediately on day zero and expires after ten years",
+          "rationale": "Immunity takes 10 days to develop, and the old 10-year booster rule was abolished in favor of lifelong validity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J132",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Health Sub-Centre and PHC Population Norms in India",
+      "stem": "Under Indian Public Health Standards (IPHS), what are the standard population coverage norms for a Primary Health Centre (PHC) in plain areas versus hilly/tribal areas?",
+      "options": [
+        {
+          "text": "120,000 population in plain areas and 80,000 population in hilly/tribal areas",
+          "rationale": "1,20,000 / 80,000 are the population norms for a Community Health Centre (CHC)."
+        },
+        {
+          "text": "50,000 population in plain areas and 10,000 population in hilly/tribal areas",
+          "rationale": "These do not match IPHS PHC population norms."
+        },
+        {
+          "text": "30,000 population in plain areas and 20,000 population in hilly/tribal areas",
+          "rationale": "Standard Indian norms: Sub-Centre = 5,000 (plain) / 3,000 (hilly/tribal); PHC = 30,000 / 20,000; CHC = 1,20,000 / 80,000."
+        },
+        {
+          "text": "5,000 population in plain areas and 3,000 population in hilly/tribal areas",
+          "rationale": "5,000 / 3,000 are the population norms for a Health Sub-Centre (HSC / Ayushman Arogya Mandir)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J133",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ASHA Worker Population Norm and Selection Criteria",
+      "stem": "Under India's National Health Mission, an Accredited Social Health Activist (ASHA) serves as the community link worker. What is the standard population covered by one ASHA in rural areas?",
+      "options": [
+        {
+          "text": "Approximately 5,000 population per ASHA posted by district transfer",
+          "rationale": "5,000 population is covered by an ANM at a Sub-Centre, not an ASHA."
+        },
+        {
+          "text": "Approximately 30,000 population per ASHA stationed at the block PHC",
+          "rationale": "30,000 is the PHC catchment area; ASHAs work at the village level."
+        },
+        {
+          "text": "Approximately 1,000 population per ASHA chosen from within the same village",
+          "rationale": "One ASHA covers ~1,000 rural population (relaxed in tribal/hilly areas) and is preferably a married/widowed/divorced woman resident of the village aged 25–45 with formal schooling."
+        },
+        {
+          "text": "Approximately 100 population per ASHA serving a single street cluster",
+          "rationale": "100 is far below the 1,000 rural population norm."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J134",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "First Referral Unit (FRU) Essential Services",
+      "stem": "To be designated as a fully functional First Referral Unit (FRU) at the Community Health Centre (CHC) level in India, which three critical services must be available 24×7?",
+      "options": [
+        {
+          "text": "Emergency obstetric care including cesarean section, newborn care, and blood storage",
+          "rationale": "FRU designation requires 24×7 Comprehensive Emergency Obstetric Care (CEmOC with surgical capability), Essential Newborn Care, and 24-hour Blood Storage Facility."
+        },
+        {
+          "text": "Routine outpatient immunization, school dental screening, and sputum microscopy",
+          "rationale": "Those are primary-level PHC/Sub-Centre services."
+        },
+        {
+          "text": "CT scan imaging, hemodialysis unit, and tertiary cardiac catheterization lab",
+          "rationale": "Those are tertiary hospital services, not CHC-level FRU criteria."
+        },
+        {
+          "text": "Psychiatric inpatient ward, radiation oncology bunker, and burn ICU",
+          "rationale": "None of these define an FRU under NHM."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J135",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ayushman Bharat PM-JAY Coverage Limit",
+      "stem": "Under India's Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (PM-JAY), what financial health protection is provided per eligible family per year?",
+      "options": [
+        {
+          "text": "Up to Rs 10 lakh per individual restricted exclusively to central government staff",
+          "rationale": "Central government staff are covered by CGHS; PM-JAY targets vulnerable socio-economic families (and seniors ≥70 years under expansion)."
+        },
+        {
+          "text": "Up to Rs 2 lakh per family capped strictly at three family members",
+          "rationale": "PM-JAY has Rs 5 lakh coverage and intentionally has no cap on family size or age."
+        },
+        {
+          "text": "Up to Rs 5 lakh per family per year for secondary and tertiary hospitalization",
+          "rationale": "PM-JAY provides cashless coverage of Rs 5 lakh per eligible family per year for secondary and tertiary inpatient care across empaneled public and private hospitals with no cap on family size."
+        },
+        {
+          "text": "Up to Rs 50,000 per individual per year strictly for outpatient pharmacy bills",
+          "rationale": "PM-JAY covers inpatient hospitalization up to Rs 5 lakh per family, not routine outpatient drugs."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J136",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Janani Shishu Suraksha Karyakram (JSSK) Entitlements",
+      "stem": "A pregnant woman from a rural village arrives at a government district hospital in labor. Under Janani Shishu Suraksha Karyakram (JSSK), which entitlements apply to her and her newborn?",
+      "options": [
+        {
+          "text": "Cash incentive only after discharge with out-of-pocket payment for cesarean section",
+          "rationale": "Cash incentive is Janani Suraksha Yojana (JSY); JSSK eliminates out-of-pocket expenses including cesarean."
+        },
+        {
+          "text": "Zero-expense delivery including cesarean, free drugs, diet, blood, transport, and sick-infant care",
+          "rationale": "JSSK guarantees completely free cashless services for pregnant women (normal/cesarean delivery, drugs, diagnostics, diet, blood, transport) and sick infants up to 1 year of age."
+        },
+        {
+          "text": "Free normal vaginal delivery only while charging nominal fees for blood transfusion",
+          "rationale": "JSSK explicitly includes free blood transfusion, diagnostics, and cesarean delivery."
+        },
+        {
+          "text": "Free care restricted exclusively to below-poverty-line families with two children",
+          "rationale": "JSSK applies to ALL pregnant women delivering in public health institutions regardless of income or parity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J137",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "NP-NCD Population-Based Screening Age Cutoff",
+      "stem": "Under India's National Programme for Prevention and Control of Non-Communicable Diseases (NP-NCD, formerly NPCDCS), population-based screening for hypertension, diabetes, and oral/breast/cervical cancers targets which age group?",
+      "options": [
+        {
+          "text": "Adolescents aged 15 years and above screened annually in high schools",
+          "rationale": "Adolescents are covered by RKSK, not adult NP-NCD cancer/hypertension screening."
+        },
+        {
+          "text": "Elderly citizens aged 65 years and above screened exclusively by cardiologists",
+          "rationale": "Elderly care is NPHCE; NP-NCD screening begins at age 30."
+        },
+        {
+          "text": "Adults aged 30 years and above screened via Ayushman Arogya Mandirs",
+          "rationale": "Population-based NCD screening under NP-NCD targets all individuals aged ≥30 years using CBAC (Community Based Assessment Checklist) and VIA/CBE/oral visual examination."
+        },
+        {
+          "text": "Adults aged 50 years and above screened strictly at tertiary medical colleges",
+          "rationale": "Screening starts at age 30 at the primary Sub-Centre/PHC level."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J138",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "RBSK 4 'D's Child Health Screening Framework",
+      "stem": "Rashtriya Bal Swasthya Karyakram (RBSK) screens children from birth to 18 years for 30+ health conditions grouped into four 'D's. Which set accurately lists the 4 'D's?",
+      "options": [
+        {
+          "text": "Defects at birth, Deficiencies, Diseases, and Developmental delays including disability",
+          "rationale": "RBSK's 4 D's are Defects at birth, Deficiencies, Diseases, and Developmental delays including disability."
+        },
+        {
+          "text": "Diabetes, Dyslipidemia, Depression, and Drug dependence in adolescents",
+          "rationale": "Those are adult/adolescent NCDs, not RBSK's 4 D's."
+        },
+        {
+          "text": "Diarrhea, Diphtheria, Dengue, and Dental caries in school children",
+          "rationale": "Those are individual infectious/dental conditions, not the 4 D categories."
+        },
+        {
+          "text": "Dehydration, Dysentery, Dermatitis, and Deafness in neonates",
+          "rationale": "Those do not represent the four RBSK pillars."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J139",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anemia Mukt Bharat Prophylactic IFA for Pregnant Women",
+      "stem": "Under India's Anemia Mukt Bharat (AMB) 6×6×6 strategy, what is the standard daily prophylactic iron and folic acid (IFA) tablet composition for a non-anemic pregnant woman starting in the second trimester?",
+      "options": [
+        {
+          "text": "60 mg elemental iron plus 500 mcg folic acid daily for 180 days",
+          "rationale": "AMB provides red tablets containing 60 mg elemental iron + 500 mcg folic acid daily for at least 180 days starting from the 2nd trimester (and 180 days postpartum)."
+        },
+        {
+          "text": "100 mg elemental iron plus 500 mcg folic acid weekly throughout pregnancy",
+          "rationale": "Weekly dosing (WIFS) is for adolescents (60 mg iron + 500 mcg FA weekly), whereas pregnancy requires daily 60 mg iron + 500 mcg FA."
+        },
+        {
+          "text": "20 mg elemental iron plus 100 mcg folic acid twice weekly during pregnancy",
+          "rationale": "20 mg iron + 100 mcg FA biweekly is the pediatric syrup/tablet dose for children 6–59 months."
+        },
+        {
+          "text": "180 mg elemental iron plus 5 mg folic acid daily from conception",
+          "rationale": "High-dose 5 mg folic acid is reserved for women with prior neural tube defect history, and 180 mg iron causes severe GI intolerance."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J140",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "WHO/UNICEF Vitamin A Prophylaxis Schedule in India",
+      "stem": "Under India's National Prophylaxis Programme against Nutritional Blindness, what is the oral Vitamin A dosing schedule for children from 9 months to 5 years?",
+      "options": [
+        {
+          "text": "2 lakh IU at birth followed by 1 lakh IU every 3 months until 2 years",
+          "rationale": "Vitamin A is not started at birth, and the 9-month dose is 1 lakh IU."
+        },
+        {
+          "text": "2 lakh IU single lifetime dose administered alongside BCG at birth",
+          "rationale": "A single dose at birth does not maintain hepatic stores through age 5."
+        },
+        {
+          "text": "50,000 IU monthly from 6 months until 3 years of age",
+          "rationale": "Prophylaxis uses semi-annual megadoses starting at 9 months, not monthly dosing."
+        },
+        {
+          "text": "1 lakh IU at 9 months followed by 2 lakh IU every 6 months up to 5 years",
+          "rationale": "A total of 9 oral doses are given: 1st dose 100,000 IU at 9 months (with MR-1), then 200,000 IU every 6 months from 18 to 60 months (total 17 lakh IU)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J141",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mission Indradhanush Objective",
+      "stem": "What is the primary operational goal of India's Intensified Mission Indradhanush (IMI)?",
+      "options": [
+        {
+          "text": "Eradicate malaria and lymphatic filariasis from seven northeastern states",
+          "rationale": "Vector-borne diseases are covered under NCVBDC, not Mission Indradhanush."
+        },
+        {
+          "text": "Rapidly reach full immunization coverage among unimmunized and partially immunized children and pregnant women",
+          "rationale": "Mission Indradhanush targets low-coverage pockets, urban slums, and migrant populations to close immunization gaps under UIP."
+        },
+        {
+          "text": "Provide free spectacles to school-going children with refractive errors",
+          "rationale": "School eye screening falls under NPCB&VI and RBSK."
+        },
+        {
+          "text": "Replace all oral vaccines with single-dose mRNA vaccines across India",
+          "rationale": "IMI strengthens delivery of existing UIP vaccines rather than switching to mRNA platforms."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J142",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Live Attenuated vs Killed Vaccines Contraindication in Pregnancy",
+      "stem": "A 27-year-old woman at 14 weeks of gestation plans international travel and asks about immunizations. Which vaccine is strictly CONTRAINDICATED during pregnancy?",
+      "options": [
+        {
+          "text": "Measles-Mumps-Rubella (MMR) live attenuated viral vaccine",
+          "rationale": "Live attenuated vaccines such as MMR and varicella are contraindicated in pregnancy due to theoretical risk of fetal congenital infection; Td, Tdap, inactivated influenza, and Hep B are safe."
+        },
+        {
+          "text": "Recombinant Hepatitis B surface antigen vaccine",
+          "rationale": "Recombinant Hep B vaccine is non-infectious and safe in pregnancy."
+        },
+        {
+          "text": "Inactivated quadrivalent seasonal influenza vaccine",
+          "rationale": "Inactivated flu vaccine is strongly recommended in any trimester of pregnancy."
+        },
+        {
+          "text": "Tetanus-diphtheria-acellular pertussis (Tdap) toxoid/subunit vaccine",
+          "rationale": "Tdap/Td is actively recommended during pregnancy to protect both mother and newborn."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J143",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vaccine-Associated Paralytic Poliomyelitis (VAPP) Serotype",
+      "stem": "Before the global 2016 switch from trivalent OPV (tOPV) to bivalent OPV (bOPV), which poliovirus serotype accounted for the vast majority of circulating Vaccine-Derived Poliovirus (cVDPV) outbreaks?",
+      "options": [
+        {
+          "text": "Type 1 poliovirus because wild type 1 was the first serotype eradicated",
+          "rationale": "Wild type 1 remains the last wild serotype circulating in endemic pockets (Pakistan/Afghanistan)."
+        },
+        {
+          "text": "Type 4 poliovirus newly discovered during AFP surveillance in 2015",
+          "rationale": "There are only three human poliovirus serotypes (1, 2, and 3)."
+        },
+        {
+          "text": "Type 2 poliovirus leading to global withdrawal of OPV2 in the 2016 switch",
+          "rationale": "Wild poliovirus type 2 was certified eradicated in 2015, yet OPV2 caused >90% of cVDPV outbreaks, prompting the global switch from tOPV to bOPV (types 1 & 3) plus IPV."
+        },
+        {
+          "text": "Type 3 poliovirus because it was completely absent from trivalent OPV",
+          "rationale": "Type 3 was included in both tOPV and bOPV; type 2 was the major cVDPV driver."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J144",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Flaccid Paralysis (AFP) Surveillance Stool Collection",
+      "stem": "A 3-year-old child presents with sudden-onset asymmetric flaccid paralysis of the right lower limb. Under WHO/India AFP surveillance protocol, what is the mandatory stool sample collection requirement?",
+      "options": [
+        {
+          "text": "Paired acute and convalescent serum IgM titers collected six weeks apart",
+          "rationale": "Stool viral isolation in reverse cold chain—not serology—is the gold standard for AFP surveillance."
+        },
+        {
+          "text": "One single rectal swab collected within 30 days of paralysis onset",
+          "rationale": "Rectal swabs are inadequate; two whole stool specimens within 14 days are mandatory."
+        },
+        {
+          "text": "Two adequate stool specimens collected 24 to 48 hours apart within 14 days of onset",
+          "rationale": "AFP surveillance requires 2 stool samples (≥8 g each) collected 24–48 hours apart within 14 days of paralysis onset, transported in reverse cold chain (+2°C to +8°C)."
+        },
+        {
+          "text": "Three consecutive cerebrospinal fluid samples sent at room temperature",
+          "rationale": "Poliovirus is isolated from stool (not routinely CSF) and requires reverse cold chain."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J145",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Reverse Cold Chain Definition",
+      "stem": "In the polio eradication program, what does the term 'reverse cold chain' specifically describe?",
+      "options": [
+        {
+          "text": "Transporting stool specimens from the field to WHO-accredited laboratories at +2°C to +8°C",
+          "rationale": "Unlike the forward cold chain (manufacturer to child for vaccines), reverse cold chain preserves viral viability in stool samples traveling from field AFP cases back to reference labs."
+        },
+        {
+          "text": "Storing heat-stable oral rehydration packets in deep freezers at −20°C",
+          "rationale": "ORS does not require refrigeration."
+        },
+        {
+          "text": "Warming frozen vaccines to body temperature before intramuscular injection",
+          "rationale": "Conditioning applies to ice packs, not warming vaccines to body temperature."
+        },
+        {
+          "text": "Returning unused expired vaccine vials from PHCs back to the manufacturer",
+          "rationale": "Expired vaccines are discarded locally under BMW rules, not shipped back in cold chain."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO SEARO — Immunization Handbook (Cold Chain & Logistics)",
+          "url": "https://cdn.who.int/media/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf",
+          "locator": "Unit 4: Cold chain and logistics management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J146",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Conditioning of Ice Packs Before Vaccine Carrier Packing",
+      "stem": "Before placing frozen ice packs from a −20°C deep freezer into a vaccine carrier containing Pentavalent vials, the health worker leaves them on a table until water droplets appear and ice sloshes inside. Why is this step essential?",
+      "options": [
+        {
+          "text": "Sterilizes the outer plastic surface of the ice packs by condensation",
+          "rationale": "Conditioning is strictly for thermal equilibrium at 0°C, not sterilization."
+        },
+        {
+          "text": "Raises ice pack temperature to 0°C to prevent accidental freezing of freeze-sensitive vaccines",
+          "rationale": "Ice packs directly from a −20°C freezer will freeze adjacent aluminum-adjuvanted vaccines; conditioning brings them to 0°C."
+        },
+        {
+          "text": "Activates the chemical coolant sealed inside standard UIP ice packs",
+          "rationale": "UIP ice packs contain plain tap water (never salt or chemical gel)."
+        },
+        {
+          "text": "Melts the ice completely into liquid water to keep the carrier lighter",
+          "rationale": "Completely melted water packs cannot maintain +2°C to +8°C cold chain."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO SEARO — Immunization Handbook (Cold Chain & Logistics)",
+          "url": "https://cdn.who.int/media/docs/default-source/searo/india/publications/immunization-handbook-107-198-part2.pdf",
+          "locator": "Unit 4: Cold chain and logistics management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J147",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "NPCB&VI Definition of Blindness in India",
+      "stem": "India revised its definition of blindness under the National Programme for Control of Blindness and Visual Impairment (NPCB&VI) to align with WHO standards. What presenting visual acuity in the better eye defines blindness?",
+      "options": [
+        {
+          "text": "Best-corrected visual acuity worse than 6/12 in the worse eye",
+          "rationale": "Blindness is defined by presenting acuity in the better eye (<3/60)."
+        },
+        {
+          "text": "Presenting visual acuity worse than 6/18 in the better eye",
+          "rationale": "<6/18 defines moderate visual impairment, not blindness."
+        },
+        {
+          "text": "Complete absence of light perception in both eyes simultaneously",
+          "rationale": "No light perception is total/absolute blindness, far stricter than the WHO/NPCB&VI <3/60 threshold."
+        },
+        {
+          "text": "Presenting visual acuity worse than 3/60 in the better eye",
+          "rationale": "India shifted from the older 6/60 cutoff to the WHO definition of presenting visual acuity <3/60 (or visual field <10°) in the better eye."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J148",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Leading Cause of Blindness in India",
+      "stem": "According to India's National Blindness and Visual Impairment Survey, what remains the single most common cause of blindness among adults aged 50 years and older?",
+      "options": [
+        {
+          "text": "Untreated senile cataract accounting for roughly two-thirds of all blindness",
+          "rationale": "Cataract accounts for ~66% of blindness in India, followed by corneal opacity, cataract surgical complications, posterior segment disease, and glaucoma."
+        },
+        {
+          "text": "Primary open-angle glaucoma causing silent peripheral field constriction",
+          "rationale": "Glaucoma accounts for ~5–6% of blindness in India, far behind cataract."
+        },
+        {
+          "text": "Diabetic retinopathy from uncontrolled type 2 diabetes mellitus",
+          "rationale": "Diabetic retinopathy is rising but represents a much smaller proportion than cataract."
+        },
+        {
+          "text": "Active trachomatous trichiasis causing bilateral corneal scarring",
+          "rationale": "India achieved elimination of trachoma as a public health problem (certified by WHO in 2024)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J149",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Integrated Disease Surveillance Programme (IDSP) Forms",
+      "stem": "Under India's Integrated Disease Surveillance Programme (IDSP), weekly surveillance data are reported using S, P, and L forms. Who fills out the 'P' (Presumptive) form?",
+      "options": [
+        {
+          "text": "Multipurpose health workers reporting basic symptom syndromes from villages",
+          "rationale": "Village health workers fill the S (Syndromic) form."
+        },
+        {
+          "text": "Medical doctors at PHCs, CHCs, and hospitals reporting probable clinical diagnoses",
+          "rationale": "In IDSP: S-form (Syndromic) = health workers/paramedics; P-form (Presumptive) = doctors; L-form (Laboratory) = lab technicians."
+        },
+        {
+          "text": "Microbiology laboratory technicians reporting confirmed culture or serology results",
+          "rationale": "Lab staff fill the L (Laboratory) form."
+        },
+        {
+          "text": "District epidemiologists compiling annual vital registration death certificates",
+          "rationale": "IDSP forms are weekly surveillance reports, not annual vital death summaries."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J150",
+      "unitId": "W5J-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO SAFE Strategy for Trachoma Elimination",
+      "stem": "In the WHO 'SAFE' strategy that helped India eliminate trachoma as a public health problem, what do the four letters S, A, F, and E stand for?",
+      "options": [
+        {
+          "text": "Surgery for trichiasis, Antibiotics (azithromycin), Facial cleanliness, and Environmental improvement",
+          "rationale": "SAFE combines tertiary/secondary clinical care (Surgery, Azithromycin) with primary prevention (Facial cleanliness, Environmental water/sanitation improvement)."
+        },
+        {
+          "text": "Sanitation, Albendazole, Fortification, and Education in rural schools",
+          "rationale": "Albendazole is for helminths/filariasis, not trachoma."
+        },
+        {
+          "text": "Steroids, Atropine, Fluoroscopy, and Enucleation for corneal ulcers",
+          "rationale": "Steroids and enucleation are not part of the SAFE public health strategy."
+        },
+        {
+          "text": "Screening, Antivirals, Fly netting, and Eye drops for conjunctivitis",
+          "rationale": "Trachoma is caused by Chlamydia trachomatis (bacteria, treated with azithromycin, not antivirals)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

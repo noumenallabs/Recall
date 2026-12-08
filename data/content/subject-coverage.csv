@@ -1,0 +1,20 @@
+subject_index,product_subject,first_pass_topic_queue,current_evidence,priority
+01,Anatomy,"Regional anatomy; neuroanatomy; histology; embryology; imaging anatomy",Virginia Tech: 632 short-answer locators in 14 gross anatomy chapters; NMC competency mapping pending,1
+02,Physiology,"Cardiovascular; respiratory; renal; endocrine; neurophysiology; blood; exercise; gastrointestinal",Cardiovascular draft overlap only; verify the remaining chapter and competency coverage,1
+03,Biochemistry,"Enzymes; metabolism; vitamins; molecular biology; genetics; acid-base chemistry",Source discovery only; no questions ingested,2
+04,Pathology,"Cell injury; inflammation; hemodynamic disorders; hematopathology; neoplasia; system pathology",Cardiovascular draft overlap only; no standalone coverage assigned,2
+05,Pharmacology,"Pharmacokinetics; pharmacodynamics; autonomic pharmacology; cardiovascular agents; antimicrobials; adverse reactions",Cardiovascular draft overlap; Open RN 2e source shortlisted for foundations,1
+06,Microbiology,"Immunology; clinical bacteriology; virology; mycology; parasitology; diagnostics; infection control",OpenStax source discovery only; no question import,2
+07,Forensic Medicine,"Injury interpretation; identification; medico-legal documentation; trauma categories; toxicology; Indian law",Current India-specific official source and edition mapping pending,3
+08,Community Medicine,"Study design; screening; bias; biostatistics; vaccines; surveillance; Indian programmes",CDC methods sources shortlisted; India programme sources must be separate,1
+09,General Medicine,"Cardiology; pulmonology; nephrology; neurology; endocrine; hematology; rheumatology; gastrointestinal; infectious disease",50 cardiovascular units in private draft; all other systems unmapped,1
+10,General Surgery,"Perioperative basics; surgical anatomy; abdomen; hepatobiliary; breast; endocrine; trauma; urology",Source discovery pending,2
+11,Obstetrics and Gynaecology,"Antenatal; intrapartum; postpartum; reproductive physiology; benign gynaecology; oncology",Source discovery pending; India-versus-international guideline comparison needed,2
+12,Paediatrics,"Growth; development; neonatology; nutrition; vaccination; common systemic presentations",Source discovery pending; India-specific immunization reference needed,2
+13,Orthopaedics,"Fractures; musculoskeletal imaging; joint pathology; spine; bone tumours; paediatric orthopaedics",Regional anatomy link candidates only; clinical question sourcing pending,3
+14,ENT,"Ear and hearing; nose and sinuses; throat; larynx; clinical examination; head-neck lesions",Regional anatomy link candidates only; clinical question sourcing pending,3
+15,Ophthalmology,"Optics; lens; cornea; glaucoma; retina; neuro-ophthalmology; trauma",Regional anatomy link candidates only; clinical question sourcing pending,3
+16,Dermatology,"Lesion morphology; inflammatory conditions; infections; pigment disorders; drug reactions",Source discovery pending; asset rights required for images,3
+17,Psychiatry,"Mental status; mood; anxiety; psychosis; substance use; development; diagnostic systems",Source discovery pending; edition/terminology capture required,3
+18,Anaesthesiology,"Airway; monitoring; perioperative physiology; agents; regional techniques; critical care",Source discovery pending; classification by clinical risk required,3
+19,Radiodiagnosis,"Modality selection; chest; abdomen; trauma; neuroimaging; image interpretation; radiation safety",Source discovery pending; asset rights and modality-specific review required,3

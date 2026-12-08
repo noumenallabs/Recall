@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-medicine-negr-part09",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5G401",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Iron Deficiency Anemia vs Beta-Thalassemia Trait Mentzer Index",
+      "stem": "A 27-year-old asymptomatic Mediterranean man has routine CBC showing Hb 11.8 g/dL, MCV 62 fL, RBC count 6.2 × 10⁶/µL (Mentzer index = 10), normal RDW (12.8%), and normal serum ferritin. What is the confirmatory test?",
+      "options": [
+        {
+          "text": "Hemoglobin electrophoresis/HPLC showing elevated HbA2 (>3.5%)",
+          "rationale": "Correct. Microcytosis with elevated RBC count (Mentzer index MCV/RBC <13), normal RDW, and normal ferritin points to beta-thalassemia minor, confirmed by elevated HbA2 (>3.5%) on HPLC/electrophoresis."
+        },
+        {
+          "text": "Bone marrow biopsy stained with Prussian blue",
+          "rationale": "Incorrect. Bone marrow biopsy is unnecessary and invasive for diagnosing thalassemia minor."
+        },
+        {
+          "text": "Osmotic fragility and eosin-5-maleimide binding test",
+          "rationale": "Incorrect. EMA binding diagnoses hereditary spherocytosis, which has elevated MCHC and spherocytes rather than profound microcytosis."
+        },
+        {
+          "text": "Direct antiglobulin (Coombs) test",
+          "rationale": "Incorrect. Direct Coombs evaluates immune-mediated hemolytic anemia, not thalassemia trait."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Iron Deficiency Anemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G402",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Iron Deficiency Anemia Optimal Oral Dosing Regimen",
+      "stem": "A 34-year-old woman with menorrhagia has iron deficiency anemia (Hb 9.6 g/dL, ferritin 8 ng/mL). Based on hepcidin physiology and modern hematology recommendations, how should oral ferrous sulfate be dosed to maximize fractional absorption and minimize GI side effects?",
+      "options": [
+        {
+          "text": "Three times daily with calcium-rich milk and tea",
+          "rationale": "Incorrect. Multiple daily doses spike hepcidin (blocking absorption), and calcium/tannins in milk/tea chelate iron."
+        },
+        {
+          "text": "Single low dose once daily or every other day on an empty stomach",
+          "rationale": "Correct. An oral iron dose elevates hepcidin for 24–48 hours; single-dose daily or alternate-day dosing (40–65 mg elemental iron) maximizes fractional absorption and markedly reduces GI intolerance."
+        },
+        {
+          "text": "High-dose enteric-coated slow-release tablets with omeprazole",
+          "rationale": "Incorrect. Enteric-coated iron bypasses the duodenum (primary absorption site) and PPIs impair gastric acid-dependent ferric-to-ferrous reduction."
+        },
+        {
+          "text": "Stop oral iron as soon as hemoglobin normalizes",
+          "rationale": "Incorrect. Iron must be continued for 3–6 months AFTER hemoglobin normalizes to replenish bone marrow ferritin stores."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Iron Deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G403",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anemia of Chronic Inflammation Hepcidin Iron Profile",
+      "stem": "A 64-year-old woman with active rheumatoid arthritis has Hb 9.8 g/dL, MCV 84 fL, low serum iron, low TIBC (transferrin), and elevated serum ferritin (320 ng/mL). Which hepatic peptide hormone driven by IL-6 degrades ferroportin to sequester iron in macrophages?",
+      "options": [
+        {
+          "text": "Erythropoietin synthesized by peritubular renal cells",
+          "rationale": "Incorrect. EPO stimulates erythroid precursors and suppresses hepcidin via erythroferrone."
+        },
+        {
+          "text": "Transferrin synthesized by hepatocytes",
+          "rationale": "Incorrect. Transferrin transports plasma iron and is a negative acute-phase reactant (low TIBC in inflammation)."
+        },
+        {
+          "text": "Hepcidin synthesized by hepatocytes in response to IL-6",
+          "rationale": "Correct. IL-6 upregulates hepatic hepcidin, which internalizes and degrades ferroportin on enterocytes and macrophages, trapping iron intracellularly (low serum iron, low TIBC, high ferritin)."
+        },
+        {
+          "text": "Thrombopoietin regulating megakaryocyte maturation",
+          "rationale": "Incorrect. Thrombopoietin regulates platelet production, not iron homeostasis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Iron Deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G404",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sideroblastic Anemia Ringed Sideroblasts and Isoniazid Link",
+      "stem": "A 46-year-old man on isoniazid for pulmonary tuberculosis without vitamin supplementation develops microcytic anemia with dimorphic RBCs, elevated serum iron, elevated ferritin, and bone marrow Prussian blue staining showing iron-laden mitochondria encircling erythroblast nuclei (ringed sideroblasts). What is the curative vitamin therapy?",
+      "options": [
+        {
+          "text": "Oral folic acid 5 mg daily",
+          "rationale": "Incorrect. Folate treats megaloblastic anemia, not heme-synthesis sideroblastic anemia."
+        },
+        {
+          "text": "Oral ascorbic acid 500 mg daily",
+          "rationale": "Incorrect. Vitamin C enhances gut iron absorption, which worsens iron overload in sideroblastic anemia."
+        },
+        {
+          "text": "Intramuscular cyanocobalamin 1,000 µg weekly",
+          "rationale": "Incorrect. Vitamin B12 treats megaloblastic anemia, not ALA synthase cofactor deficiency."
+        },
+        {
+          "text": "Oral pyridoxine (vitamin B6) to restore ALA synthase activity",
+          "rationale": "Correct. Isoniazid depletes pyridoxine (vitamin B6), the obligate cofactor for delta-ALA synthase (rate-limiting heme synthesis enzyme), causing reversible sideroblastic anemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Anemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G405",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sickle Cell Disease Acute Chest Syndrome Management",
+      "stem": "A 22-year-old man with sickle cell disease (HbSS) hospitalized for vaso-occlusive crisis develops fever, chest pain, SpO2 87%, Hb 6.4 g/dL, and a new right lower lobe pulmonary infiltrate. What is the comprehensive emergency management?",
+      "options": [
+        {
+          "text": "Oxygen, broad-spectrum antibiotics (ceftriaxone + azithromycin), analgesia, and RBC transfusion",
+          "rationale": "Correct. Acute chest syndrome is the leading cause of death in SCD; management requires oxygen, empiric ceftriaxone + macrolide (covering atypicals), cautious hydration/analgesia, and simple or exchange RBC transfusion (target HbS <30%)."
+        },
+        {
+          "text": "High-dose intravenous furosemide and fluid restriction alone",
+          "rationale": "Incorrect. Dehydration promotes RBC sickling and worsens pulmonary vaso-occlusion."
+        },
+        {
+          "text": "Oral hydroxyurea loading dose as sole acute rescue",
+          "rationale": "Incorrect. Hydroxyurea prevents future crises by raising HbF over weeks but has no acute rescue effect."
+        },
+        {
+          "text": "Immediate systemic IV alteplase thrombolysis",
+          "rationale": "Incorrect. Acute chest syndrome is driven by sickling, fat embolism, and infection; systemic thrombolysis is contraindicated without massive PE."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Sickle Cell Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G406",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "G6PD Deficiency Peripheral Smear and Testing Pitfall",
+      "stem": "A 24-year-old man develops dark tea-colored urine, jaundice, back pain, and a hemoglobin drop of 4 g/dL 2 days after starting primaquine for vivax malaria. Peripheral smear shows bite cells and Heinz bodies on supravital stain. Why may a quantitative G6PD enzyme assay be falsely normal right now?",
+      "options": [
+        {
+          "text": "Primaquine directly increases G6PD transcription in mature RBCs",
+          "rationale": "Incorrect. Mature RBCs lack nuclei and cannot transcribe new enzymes."
+        },
+        {
+          "text": "Old G6PD-deficient RBCs lysed while young reticulocytes have higher G6PD levels",
+          "rationale": "Correct. During acute hemolysis, the oldest, most enzyme-deficient RBCs are destroyed, leaving young reticulocytes with transiently normal G6PD activity; repeat testing 2–3 months post-crisis."
+        },
+        {
+          "text": "High serum bilirubin interferes with spectrophotometric G6PD assay",
+          "rationale": "Incorrect. Reticulocytosis (not bilirubin interference) is the classic cause of false-negative G6PD assays during acute hemolysis."
+        },
+        {
+          "text": "Autoantibodies mask G6PD deficiency during acute attacks",
+          "rationale": "Incorrect. G6PD deficiency is an intrinsic oxidative hemolytic anemia, not antibody-mediated."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Hemolytic Anemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G407",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hereditary Spherocytosis Diagnostic Test and Classic Lab Clue",
+      "stem": "A 19-year-old woman with splenomegaly, pigmented gallstones, and a family history of anemia has Hb 10.2 g/dL, reticulocytes 9%, negative direct Coombs test, spherocytes on smear, and elevated MCHC of 37.5 g/dL. What is the preferred modern confirmatory diagnostic test?",
+      "options": [
+        {
+          "text": "Flow cytometry for CD55 and CD59 expression",
+          "rationale": "Incorrect. CD55/CD59 flow cytometry (and FLAER) diagnoses paroxysmal nocturnal hemoglobinuria (PNH), not hereditary spherocytosis."
+        },
+        {
+          "text": "Hemoglobin electrophoresis for HbS and HbC",
+          "rationale": "Incorrect. Hemoglobin electrophoresis diagnoses hemoglobinopathies, not RBC membrane cytoskeleton defects."
+        },
+        {
+          "text": "Eosin-5-maleimide (EMA) binding assay by flow cytometry",
+          "rationale": "Correct. EMA binding (assessing band 3/spectrin/ankyrin membrane loss) has higher sensitivity and specificity than classic osmotic fragility testing for hereditary spherocytosis."
+        },
+        {
+          "text": "Bone marrow aspiration for ringed sideroblasts",
+          "rationale": "Incorrect. Bone marrow biopsy is unnecessary for diagnosing hereditary spherocytosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Hemolytic Anemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G408",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Paroxysmal Nocturnal Hemoglobinuria (PNH) Triad and Targeted Therapy",
+      "stem": "A 33-year-old man presents with morning dark cola-colored urine, Coombs-negative intravascular hemolysis, pancytopenia, and hepatic vein thrombosis (Budd-Chiari syndrome). Flow cytometry shows loss of FLAER, CD55, and CD59 on RBCs and granulocytes due to a somatic PIGA mutation. What is the targeted therapy that blocks intravascular hemolysis and thrombosis?",
+      "options": [
+        {
+          "text": "Oral prednisolone 1 mg/kg daily monotherapy",
+          "rationale": "Incorrect. Corticosteroids do not prevent complement-mediated intravascular hemolysis or fatal thrombosis in PNH."
+        },
+        {
+          "text": "Laparoscopic splenectomy to halt extravascular destruction",
+          "rationale": "Incorrect. PNH hemolysis is primarily complement-mediated intravascular hemolysis; splenectomy is ineffective and increases thrombosis."
+        },
+        {
+          "text": "Intravenous rituximab weekly for 4 weeks",
+          "rationale": "Incorrect. PNH is a clonal hematopoietic stem cell GPI-anchor defect, not an autoantibody-driven B-cell disorder."
+        },
+        {
+          "text": "Terminal complement C5 inhibitor (eculizumab/ravulizumab) or proximal C3/B inhibitor",
+          "rationale": "Correct. Eculizumab/ravulizumab (anti-C5, after meningococcal vaccination) or proximal complement inhibitors (pegcetacoplan, iptacopan) halt intravascular hemolysis and dramatically reduce thrombosis in PNH."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Hemolytic Anemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G409",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Warm vs Cold Autoimmune Hemolytic Anemia Management",
+      "stem": "A 66-year-old man develops acrocyanosis of his fingers and ears in cold weather, Hb 8.4 g/dL, elevated LDH/indirect bilirubin, RBC agglutination on smear, and direct Coombs test positive for C3d ONLY (negative IgG) with high-titer cold IgM agglutinins. Unlike warm AIHA, why are corticosteroids and splenectomy generally ineffective?",
+      "options": [
+        {
+          "text": "Cold IgM fixes complement causing hepatic/intravascular hemolysis; use cold avoidance and sutimlimab/rituximab",
+          "rationale": "Correct. Cold agglutinin disease (IgM + C3d) causes complement-mediated hepatic and intravascular destruction rather than splenic IgG clearance; corticosteroids and splenectomy fail, whereas cold avoidance, rituximab/bendamustine, and sutimlimab (anti-C1s) work."
+        },
+        {
+          "text": "Cold agglutinin disease is caused by RBC membrane spectrin deficiency",
+          "rationale": "Incorrect. Spectrin deficiency causes hereditary spherocytosis, not C3d-positive cold agglutinin disease."
+        },
+        {
+          "text": "Cold IgM antibodies are cleared exclusively by bone marrow macrophages",
+          "rationale": "Incorrect. C3b-opsonized RBCs in cold agglutinin disease are cleared mainly by hepatic Kupffer cells."
+        },
+        {
+          "text": "Splenectomy is first-line cure for cold agglutinin disease",
+          "rationale": "Incorrect. Splenectomy helps refractory WARM IgG AIHA, not cold IgM AIHA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Hemolytic Anemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G410",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Thrombotic Thrombocytopenic Purpura (TTP) Emergency Management",
+      "stem": "A 38-year-old woman presents with confusion, petechiae, fever, Hb 7.2 g/dL, platelets 14,000/µL, numerous schistocytes on smear, LDH 1,650 U/L, normal PT/aPTT/fibrinogen, and PLASMIC score of 6. ADAMTS13 activity is pending. What is the immediate life-saving intervention?",
+      "options": [
+        {
+          "text": "Immediate transfusion of 2 units of platelets before plasma exchange",
+          "rationale": "Incorrect. Prophylactic platelet transfusion in TTP fuels microvascular platelet-vWF thrombosis and worsens neurological/cardiac ischemia."
+        },
+        {
+          "text": "Emergent therapeutic plasma exchange, corticosteroids, and caplacizumab/rituximab",
+          "rationale": "Correct. Suspected acquired TTP (PLASMIC score ≥5–6) is a hematologic emergency requiring immediate daily therapeutic plasma exchange + steroids + caplacizumab (anti-vWF nanobody) and rituximab without waiting for ADAMTS13 results."
+        },
+        {
+          "text": "Intravenous unfractionated heparin infusion alone",
+          "rationale": "Incorrect. Heparin does not clear anti-ADAMTS13 autoantibodies or ultra-large vWF multimers."
+        },
+        {
+          "text": "Wait 5 days for ADAMTS13 activity confirmation before starting therapy",
+          "rationale": "Incorrect. Untreated TTP carries ~90% mortality; plasma exchange must begin immediately on clinical suspicion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Thrombotic Thrombocytopenic Purpura",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430721/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G411",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Immune Thrombocytopenia (ITP) First-Line Treatment Threshold",
+      "stem": "A 31-year-old woman with newly diagnosed primary ITP has petechiae on her legs, no active mucosal bleeding, normal Hb/WBC, normal smear except large platelets, and a platelet count of 16,000/µL. Per ASH guidelines, what is the standard first-line therapy?",
+      "options": [
+        {
+          "text": "Urgent laparoscopic splenectomy at diagnosis",
+          "rationale": "Incorrect. Splenectomy is deferred for at least 12 months in ITP because many adults remit or respond to medical therapy."
+        },
+        {
+          "text": "Daily platelet transfusions until platelets exceed 100,000/µL",
+          "rationale": "Incorrect. Transfused platelets are rapidly destroyed by antiplatelet autoantibodies and are reserved only for life-threatening hemorrhage."
+        },
+        {
+          "text": "Short course of oral corticosteroids",
+          "rationale": "Correct. ASH recommends treatment for newly diagnosed ITP with platelets <30,000/µL using a short course of corticosteroids (e.g., dexamethasone 40 mg/day × 4 days or prednisone ≤6 weeks), adding IVIG if rapid rise is needed for active bleeding."
+        },
+        {
+          "text": "Observation alone until platelets fall below 5,000/µL",
+          "rationale": "Incorrect. ASH guidelines recommend initiating treatment when platelets are <30,000/µL in newly diagnosed adult ITP."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Immune Thrombocytopenia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G412",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Heparin-Induced Thrombocytopenia (HIT) 4Ts Score and Anticoagulant Switch",
+      "stem": "A 66-year-old man receiving unfractionated heparin after knee replacement has his platelet count fall from 240,000 to 95,000/µL (>50% drop) on day 7 alongside a new proximal DVT (4Ts score = 7). Anti-PF4/heparin ELISA is pending. What is the immediate mandatory action?",
+      "options": [
+        {
+          "text": "Switch from unfractionated heparin to subcutaneous enoxaparin",
+          "rationale": "Incorrect. LMWH cross-reacts strongly with anti-PF4/heparin antibodies and is strictly contraindicated in HIT."
+        },
+        {
+          "text": "Stop heparin and immediately start oral warfarin alone",
+          "rationale": "Incorrect. Starting warfarin during acute HIT before platelet recovery (>150,000) depletes protein C and causes venous limb gangrene/skin necrosis."
+        },
+        {
+          "text": "Transfuse platelets and observe without anticoagulation",
+          "rationale": "Incorrect. Stopping heparin alone leaves a ~50% 30-day thrombosis risk, and platelet transfusion worsens thrombosis."
+        },
+        {
+          "text": "Stop all heparin immediately and start a non-heparin anticoagulant",
+          "rationale": "Correct. High-probability HIT (4Ts ≥6) mandates immediate cessation of all heparin products (including flushes) and immediate initiation of a therapeutic non-heparin anticoagulant (argatroban, bivalirudin, fondaparinux, or DOAC)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Heparin-Induced Thrombocytopenia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G413",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "von Willebrand Disease Type 1 First-Line Prophylaxis and Treatment",
+      "stem": "A 22-year-old woman with lifelong epistaxis, menorrhagia, and post-dental extraction bleeding has normal platelets, normal PT, mildly prolonged aPTT, low vWF antigen, low ristocetin cofactor activity, and reduced Factor VIII. What is the first-line agent for minor bleeding or dental procedures in Type 1 vWD?",
+      "options": [
+        {
+          "text": "Desmopressin (DDAVP) releasing endogenous vWF from Weibel-Palade bodies",
+          "rationale": "Correct. DDAVP stimulates endothelial Weibel-Palade bodies to release stored vWF and Factor VIII, making it first-line for Type 1 vWD (avoided in Type 2B due to thrombocytopenia and ineffective in Type 3)."
+        },
+        {
+          "text": "Recombinant Factor IX concentrate infusion",
+          "rationale": "Incorrect. Factor IX treats hemophilia B, not vWD."
+        },
+        {
+          "text": "Oral vitamin K 10 mg daily for 3 days",
+          "rationale": "Incorrect. Vitamin K does not increase vWF or Factor VIII."
+        },
+        {
+          "text": "Intravenous protamine sulfate infusion",
+          "rationale": "Incorrect. Protamine reverses unfractionated heparin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "von Willebrand Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G414",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hemophilia A Prophylaxis Bispecific Antibody (Emicizumab)",
+      "stem": "A 14-year-old boy with severe Hemophilia A (Factor VIII <1%) who developed high-titer Factor VIII inhibitors is started on weekly subcutaneous emicizumab prophylaxis. How does emicizumab restore hemostasis despite Factor VIII inhibitors?",
+      "options": [
+        {
+          "text": "Depletes anti-Factor VIII antibody-producing plasma cells",
+          "rationale": "Incorrect. Emicizumab does not deplete B cells or eradicate Factor VIII inhibitors."
+        },
+        {
+          "text": "Bridges activated Factor IXa and Factor X mimicking Factor VIIIa cofactor function",
+          "rationale": "Correct. Emicizumab is a bispecific humanized monoclonal antibody that bridges FIXa and FX to restore tenase complex activity independently of Factor VIII, unaffected by FVIII inhibitors."
+        },
+        {
+          "text": "Directly inhibits antithrombin III in plasma",
+          "rationale": "Incorrect. Antithrombin knockdown via siRNA is the mechanism of fitusiran, not emicizumab."
+        },
+        {
+          "text": "Inhibits tissue factor pathway inhibitor (TFPI)",
+          "rationale": "Incorrect. Anti-TFPI monoclonal antibody is concizumab/marstacimab, not emicizumab."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Hemophilia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G415",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Disseminated Intravascular Coagulation vs Liver Failure Lab Distinction",
+      "stem": "A 57-year-old man with Gram-negative sepsis develops oozing from IV lines, platelets 42,000/µL, PT 22 sec, aPTT 56 sec, fibrinogen 85 mg/dL, and markedly elevated D-dimer. Which coagulation factor is uniquely NORMAL or ELEVATED in liver cirrhosis but CONSUMED (low) in DIC?",
+      "options": [
+        {
+          "text": "Factor VII synthesized exclusively by hepatocytes",
+          "rationale": "Incorrect. Factor VII has the shortest half-life and falls early in BOTH liver failure and DIC."
+        },
+        {
+          "text": "Factor II (prothrombin) synthesized by hepatocytes",
+          "rationale": "Incorrect. Prothrombin is decreased in both liver failure and DIC."
+        },
+        {
+          "text": "Factor VIII synthesized by vascular endothelium",
+          "rationale": "Correct. Factor VIII is produced by endothelial cells (not hepatocytes) and is an acute-phase reactant, so Factor VIII is normal/high in cirrhosis but depleted in DIC."
+        },
+        {
+          "text": "Factor V synthesized by hepatocytes",
+          "rationale": "Incorrect. Factor V is produced by the liver and is low in both liver failure and DIC (distinguishing liver failure from vitamin K deficiency, where Factor V is normal)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Coagulation Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G416",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Direct Oral Anticoagulant Specific Reversal Agents",
+      "stem": "A 70-year-old man taking dabigatran (direct thrombin inhibitor) for atrial fibrillation presents after a motor vehicle crash with life-threatening retroperitoneal hemorrhage. Which specific reversal agent immediately neutralizes dabigatran?",
+      "options": [
+        {
+          "text": "Intravenous protamine sulfate 50 mg",
+          "rationale": "Incorrect. Protamine reverses unfractionated heparin (and partially LMWH), not dabigatran."
+        },
+        {
+          "text": "Intravenous andexanet alfa recombinant Factor Xa",
+          "rationale": "Incorrect. Andexanet alfa reverses Factor Xa inhibitors (apixaban, rivaroxaban), not the direct thrombin inhibitor dabigatran."
+        },
+        {
+          "text": "Intravenous vitamin K 10 mg slow infusion",
+          "rationale": "Incorrect. Vitamin K reverses warfarin, not DOACs."
+        },
+        {
+          "text": "Intravenous idarucizumab monoclonal antibody fragment",
+          "rationale": "Correct. Idarucizumab is a humanized Fab fragment that binds dabigatran with 350× higher affinity than thrombin, reversing its anticoagulant effect within minutes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Venous Thromboembolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G417",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Aplastic Anemia First-Line Therapy Stratified by Age",
+      "stem": "A 24-year-old man presents with severe pancytopenia (ANC 280/µL, platelets 11,000/µL, reticulocytes 0.2%) and a bone marrow biopsy showing <10% cellularity replaced by fat with no dysplasia or blasts. He has an HLA-matched sibling donor. What is the curative first-line treatment?",
+      "options": [
+        {
+          "text": "Allogeneic hematopoietic stem cell transplantation from the HLA-matched sibling",
+          "rationale": "Correct. For young patients (<40 years) with severe aplastic anemia who have an HLA-matched sibling donor, allogeneic HSCT is curative first-line therapy (older patients or those without a matched sibling receive horse ATG + cyclosporine + eltrombopag)."
+        },
+        {
+          "text": "High-dose oral prednisolone monotherapy for 6 months",
+          "rationale": "Incorrect. Corticosteroids alone are ineffective in aplastic anemia and dramatically increase fatal fungal/bacterial infections."
+        },
+        {
+          "text": "Oral folic acid and intramuscular vitamin B12",
+          "rationale": "Incorrect. Nutritional replacement does not restore an empty aplastic bone marrow."
+        },
+        {
+          "text": "Emergency splenectomy to raise peripheral blood counts",
+          "rationale": "Incorrect. Splenectomy has no role in severe aplastic anemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Aplastic Anemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G418",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "TRALI vs TACO Transfusion Reaction Differentiation",
+      "stem": "A 58-year-old man develops acute hypoxemia (SpO2 82%), bilateral pulmonary infiltrates, fever, and hypotension (88/54 mmHg) 2 hours after receiving 2 units of fresh frozen plasma. JVP is flat, BNP is normal (85 pg/mL), and echocardiography shows normal ejection fraction. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Transfusion-associated circulatory overload (TACO)",
+          "rationale": "Incorrect. TACO presents with hypertension, elevated JVP, high BNP (>1,000), and rapid response to diuretics."
+        },
+        {
+          "text": "Transfusion-related acute lung injury (TRALI)",
+          "rationale": "Correct. TRALI is non-cardiogenic pulmonary edema occurring within 6 hours of plasma-containing blood products (mediated by donor anti-HLA/anti-HNA antibodies), presenting with hypoxemia, hypotension, normal BNP, and flat JVP."
+        },
+        {
+          "text": "Acute hemolytic transfusion reaction from ABO mismatch",
+          "rationale": "Incorrect. ABO incompatibility causes fever, flank pain, hemoglobinuria, and DIC within minutes of starting RBCs."
+        },
+        {
+          "text": "Anaphylactic transfusion reaction from IgA deficiency",
+          "rationale": "Incorrect. Anaphylaxis presents within minutes with urticaria, wheezing, angioedema, and shock without bilateral alveolar infiltrates."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Transfusion Medicine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G419",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Transfusion-Associated Graft-Versus-Host Disease Prevention",
+      "stem": "A 42-year-old man receiving fludarabine for CLL requires packed RBC transfusion. Which blood product modification is mandatory to prevent fatal transfusion-associated graft-versus-host disease (TA-GVHD)?",
+      "options": [
+        {
+          "text": "Washed red blood cells to remove plasma IgA",
+          "rationale": "Incorrect. Washing RBCs removes plasma proteins (preventing anaphylaxis in IgA deficiency) but does NOT inactivate donor T lymphocytes."
+        },
+        {
+          "text": "Standard leukoreduction filtration alone without irradiation",
+          "rationale": "Incorrect. Leukoreduction reduces febrile reactions and CMV transmission, but residual viable donor T-cells can still cause fatal TA-GVHD."
+        },
+        {
+          "text": "Gamma or X-ray irradiation of cellular blood products",
+          "rationale": "Correct. Irradiation cross-links donor T-lymphocyte DNA, preventing engraftment and fatal TA-GVHD in high-risk recipients (HSCT, fludarabine/purine analogs, Hodgkin lymphoma, directed donations from relatives)."
+        },
+        {
+          "text": "Premedication with acetaminophen and diphenhydramine",
+          "rationale": "Incorrect. Antipyretics/antihistamines have zero effect on donor T-cell proliferation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Transfusion Medicine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G420",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Bernard-Soulier Syndrome vs Glanzmann Thrombasthenia",
+      "stem": "A 16-year-old girl with lifelong mucocutaneous bleeding has mild thrombocytopenia (65,000/µL) and giant platelets (size of RBCs) on peripheral smear. Platelet aggregation is normal with ADP, collagen, and epinephrine, but ABSENT with ristocetin and does NOT correct when normal plasma is added. Which glycoprotein receptor is deficient?",
+      "options": [
+        {
+          "text": "Glycoprotein IIb/IIIa (fibrinogen aggregation receptor)",
+          "rationale": "Incorrect. GPIIb/IIIa deficiency causes Glanzmann thrombasthenia, which has NORMAL platelet count/size, abnormal aggregation to ADP/collagen/epinephrine, and NORMAL ristocetin agglutination."
+        },
+        {
+          "text": "von Willebrand factor secreted by endothelium",
+          "rationale": "Incorrect. In vWD, abnormal ristocetin aggregation CORRECTS upon adding normal plasma containing vWF, and platelets are normal in size."
+        },
+        {
+          "text": "P2Y12 ADP receptor on platelet membrane",
+          "rationale": "Incorrect. P2Y12 deficiency impairs ADP aggregation, not ristocetin agglutination."
+        },
+        {
+          "text": "Glycoprotein Ib-IX-V (vWF adhesion receptor)",
+          "rationale": "Correct. Bernard-Soulier syndrome is an autosomal recessive defect in platelet GPIb (vWF receptor), causing giant platelets, thrombocytopenia, and ristocetin failure uncorrectable by normal plasma."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Platelet Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G421",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Folate vs Vitamin B12 Deficiency Neurological Pitfall",
+      "stem": "A 63-year-old man with macrocytic anemia (Hb 8.2 g/dL, MCV 118 fL, hypersegmented neutrophils) and lower-limb paresthesias is mistakenly treated with high-dose oral folic acid alone without checking vitamin B12. What is the predictable clinical consequence?",
+      "options": [
+        {
+          "text": "Hematologic anemia improves while spinal cord demyelination progresses irreversibly",
+          "rationale": "Correct. Folic acid bypasses the methyl-folate trap to correct megaloblastic anemia, masking B12 deficiency while allowing subacute combined degeneration of the spinal cord to worsen permanently."
+        },
+        {
+          "text": "Both anemia and neurological deficits resolve completely",
+          "rationale": "Incorrect. Folate cannot substitute for B12 in myelin maintenance (methylmalonyl-CoA mutase pathway)."
+        },
+        {
+          "text": "Acute intravascular hemolysis is precipitated immediately",
+          "rationale": "Incorrect. Folate does not trigger intravascular hemolysis."
+        },
+        {
+          "text": "Severe refractory hyperkalemia develops within 24 hours",
+          "rationale": "Incorrect. Treating megaloblastic anemia actually causes HYPOkalemia due to rapid potassium uptake by newly proliferating marrow cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Megaloblastic Anemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G422",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acquired Hemophilia A Clinical Presentation and Mixing Study",
+      "stem": "A 72-year-old man with no prior bleeding history develops massive spontaneous ecchymoses over his trunk and a large iliopsoas hematoma. Labs show normal platelet count, normal PT, prolonged aPTT (78 sec) that fails to correct on a 1:1 mixing study (especially after 2-hour incubation), and Factor VIII activity <1%. What is the diagnosis and hemostatic therapy?",
+      "options": [
+        {
+          "text": "Lupus anticoagulant treated with oral warfarin",
+          "rationale": "Incorrect. Lupus anticoagulant causes thrombosis, not massive spontaneous soft-tissue bleeding with FVIII <1%."
+        },
+        {
+          "text": "Acquired hemophilia A treated with bypassing agents (rFVIIa/aPCC) and immunosuppression",
+          "rationale": "Correct. Autoantibodies against Factor VIII cause acquired hemophilia A (elderly, postpartum, autoimmune, malignancy), treated with bypassing agents (recombinant FVIIa or FEIBA/aPCC) plus steroids/rituximab/cyclophosphamide."
+        },
+        {
+          "text": "Congenital Hemophilia B treated with Factor IX concentrate",
+          "rationale": "Incorrect. Congenital Hemophilia B presents in childhood and corrects on a 1:1 mixing study."
+        },
+        {
+          "text": "Severe Factor XII deficiency requiring FFP transfusion",
+          "rationale": "Incorrect. Factor XII deficiency prolongs aPTT but causes ZERO clinical bleeding."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Coagulation Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G423",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atypical Hemolytic Uremic Syndrome (aHUS) Complement Therapy",
+      "stem": "A 29-year-old woman without bloody diarrhea develops severe acute kidney injury (creatinine 6.4 mg/dL), microangiopathic hemolytic anemia with schistocytes, thrombocytopenia (38,000/µL), normal ADAMTS13 activity (72%), and negative stool Shiga toxin. What is the targeted first-line therapy?",
+      "options": [
+        {
+          "text": "Oral ciprofloxacin and intravenous fluids alone",
+          "rationale": "Incorrect. Antibiotics do not treat complement-mediated aHUS (and are avoided in Shiga-toxin HUS)."
+        },
+        {
+          "text": "Oral prednisolone monotherapy for 6 weeks",
+          "rationale": "Incorrect. Corticosteroids do not halt alternative complement pathway dysregulation in aHUS."
+        },
+        {
+          "text": "Terminal complement C5 inhibitor",
+          "rationale": "Correct. Complement-mediated TMA (aHUS, often Factor H/I/MCP mutation) has normal ADAMTS13 (>10%) and severe renal failure; anti-C5 therapy (eculizumab/ravulizumab) rapidly halts TMA and preserves renal function."
+        },
+        {
+          "text": "Oral aspirin plus clopidogrel dual therapy",
+          "rationale": "Incorrect. Antiplatelets are ineffective and increase bleeding risk in severe thrombocytopenia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Thrombotic Thrombocytopenic Purpura",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430721/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G424",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Factor V Leiden Most Common Inherited Thrombophilia Mechanism",
+      "stem": "A 32-year-old woman develops an unprovoked proximal DVT; her mother and sister also had VTEs. Genetic testing identifies a heterozygous Factor V Leiden (G1691A) mutation. How does this point mutation cause hypercoagulability?",
+      "options": [
+        {
+          "text": "Increases hepatic synthesis of prothrombin by 30%",
+          "rationale": "Incorrect. Elevated prothrombin levels result from the Prothrombin G20210A 3'-UTR mutation."
+        },
+        {
+          "text": "Causes direct deficiency of antithrombin III",
+          "rationale": "Incorrect. Antithrombin deficiency is a separate, more severe thrombophilia causing heparin resistance."
+        },
+        {
+          "text": "Prevents plasminogen activation by tPA",
+          "rationale": "Incorrect. Factor V Leiden does not directly impair fibrinolysis."
+        },
+        {
+          "text": "Renders Factor Va resistant to cleavage by activated protein C (APC)",
+          "rationale": "Correct. Substituting Arg506Gln eliminates the primary cleavage site on Factor Va, causing activated protein C resistance and sustained thrombin generation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Venous Thromboembolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G425",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pure Red Cell Aplasia Associations",
+      "stem": "A 52-year-old man presents with severe normocytic anemia (Hb 5.8 g/dL), near-zero reticulocytes (0.1%), completely normal WBC and platelet counts, and bone marrow showing selective absence of erythroid precursors with normal granulopoiesis and megakaryocytes. Which mediastinal tumor is classically associated with acquired PRCA?",
+      "options": [
+        {
+          "text": "Anterior mediastinal thymoma",
+          "rationale": "Correct. Acquired pure red cell aplasia is classically associated with thymoma, chronic parvovirus B19 infection (giant pronormoblasts), T-cell large granular lymphocytic leukemia, and anti-EPO antibodies."
+        },
+        {
+          "text": "Posterior mediastinal ganglioneuroma",
+          "rationale": "Incorrect. Neurogenic posterior mediastinal tumors are not linked to PRCA."
+        },
+        {
+          "text": "Middle mediastinal bronchogenic cyst",
+          "rationale": "Incorrect. Bronchogenic cysts are benign congenital anomalies unrelated to PRCA."
+        },
+        {
+          "text": "Posterior mediastinal esophageal leiomyoma",
+          "rationale": "Incorrect. Esophageal leiomyomas do not cause pure red cell aplasia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Anemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G426",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sickle Cell Disease Stroke Prevention in Children (STOP Trial)",
+      "stem": "A 7-year-old boy with HbSS sickle cell disease undergoes annual screening transcranial Doppler (TCD) ultrasound showing a time-averaged mean velocity of 215 cm/s (abnormal ≥200 cm/s) in the right middle cerebral artery. What is the proven primary stroke prevention intervention?",
+      "options": [
+        {
+          "text": "Daily oral aspirin 81 mg monotherapy",
+          "rationale": "Incorrect. Aspirin alone does not prevent vaso-occlusive cerebral vasculopathy stroke in SCD."
+        },
+        {
+          "text": "Chronic monthly packed RBC transfusion program targeting HbS <30%",
+          "rationale": "Correct. Per the STOP trial and ASH guidelines, abnormal TCD velocity (≥200 cm/s) mandates chronic RBC transfusions (reducing first stroke by >90%), with potential transition to hydroxyurea only after stabilization in selected cases (TWiTCH)."
+        },
+        {
+          "text": "Immediate IV alteplase thrombolysis",
+          "rationale": "Incorrect. The child is asymptomatic on screening TCD; thrombolysis is for acute ischemic stroke in adults."
+        },
+        {
+          "text": "Prophylactic splenectomy at age 7",
+          "rationale": "Incorrect. Children with HbSS are already functionally asplenic by age 5; splenectomy does not prevent stroke."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Sickle Cell Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G427",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Methemoglobinemia Saturation Gap and Antidote",
+      "stem": "A 36-year-old woman develops sudden central cyanosis after topical benzocaine spray during transesophageal echocardiography. Pulse oximetry stays fixed at 85% despite 100% non-rebreather oxygen, arterial PaO2 is 290 mmHg, and arterial blood appears dark chocolate-brown. What is the first-line antidote (assuming normal G6PD)?",
+      "options": [
+        {
+          "text": "Intravenous hydroxocobalamin 5 g infusion",
+          "rationale": "Incorrect. Hydroxocobalamin is the antidote for cyanide poisoning, not methemoglobinemia."
+        },
+        {
+          "text": "Hyperbaric 100% oxygen chamber therapy",
+          "rationale": "Incorrect. Hyperbaric oxygen is used for severe carbon monoxide poisoning, not benzocaine-induced methemoglobinemia."
+        },
+        {
+          "text": "Intravenous methylene blue (1 to 2 mg/kg) to reduce Fe3+ to Fe2+",
+          "rationale": "Correct. Methylene blue is converted to leukomethylene blue via NADPH-dependent methemoglobin reductase, rapidly reducing oxidized ferric (Fe3+) heme back to ferrous (Fe2+); high-dose vitamin C is used if G6PD-deficient."
+        },
+        {
+          "text": "Intravenous sodium thiosulfate infusion",
+          "rationale": "Incorrect. Sodium thiosulfate is a cyanide antidote."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Hemoglobinopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G428",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cancer-Associated Venous Thromboembolism Preferred Anticoagulation",
+      "stem": "A 61-year-old man with metastatic pancreatic adenocarcinoma develops an acute proximal DVT. He has no active luminal GI tumor or severe renal impairment (CrCl 72 mL/min). Based on CARAVAGGIO, Hokusai-VTE, and ASH guidelines, which oral anticoagulant is preferred first-line?",
+      "options": [
+        {
+          "text": "Oral warfarin targeting INR 2.0 to 3.0",
+          "rationale": "Incorrect. Warfarin has higher VTE recurrence and drug-interaction variability in active malignancy."
+        },
+        {
+          "text": "Oral aspirin 325 mg daily monotherapy",
+          "rationale": "Incorrect. Aspirin is wholly inadequate for acute cancer-associated VTE."
+        },
+        {
+          "text": "Inferior vena cava filter placement without anticoagulation",
+          "rationale": "Incorrect. IVC filters are reserved only when anticoagulation is strictly contraindicated."
+        },
+        {
+          "text": "Oral Factor Xa inhibitor (apixaban, edoxaban, or rivaroxaban) or LMWH",
+          "rationale": "Correct. ASH guidelines recommend oral Factor Xa inhibitors (apixaban preferred if GI bleeding risk exists, or edoxaban/rivaroxaban) or LMWH over warfarin for cancer-associated VTE (LMWH preferred in intact luminal GI/GU tumors)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Venous Thromboembolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G429",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Factor XIII Deficiency Normal Coagulation Screen Paradox",
+      "stem": "A 19-year-old man with a history of delayed umbilical stump bleeding in infancy develops delayed deep soft-tissue bleeding 24 hours after minor trauma and poor wound healing. His platelet count, PT, aPTT, thrombin time, and vWF studies are ALL completely normal. Which test diagnoses Factor XIII deficiency?",
+      "options": [
+        {
+          "text": "Quantitative Factor XIII activity assay (or 5M urea clot solubility test)",
+          "rationale": "Correct. Factor XIII cross-links fibrin polymers AFTER clot formation, so PT/aPTT/TT are all normal; quantitative FXIII assay confirms deficiency, treated with cryoprecipitate or recombinant FXIII."
+        },
+        {
+          "text": "Dilute Russell viper venom time (dRVVT)",
+          "rationale": "Incorrect. dRVVT detects lupus anticoagulant, not Factor XIII deficiency."
+        },
+        {
+          "text": "Platelet ristocetin aggregation study",
+          "rationale": "Incorrect. Ristocetin tests vWD and Bernard-Soulier syndrome."
+        },
+        {
+          "text": "Serum D-dimer and fibrinogen level",
+          "rationale": "Incorrect. Fibrinogen and D-dimer do not diagnose Factor XIII deficiency."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Coagulation Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G430",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Post-Splenectomy Overwhelming Infection Prophylaxis",
+      "stem": "A 30-year-old man is scheduled for elective splenectomy for refractory hereditary spherocytosis. When should vaccines against encapsulated organisms (Streptococcus pneumoniae, Neisseria meningitidis, Haemophilus influenzae type b) ideally be administered?",
+      "options": [
+        {
+          "text": "On the day of hospital discharge (postoperative day 2)",
+          "rationale": "Incorrect. Immune response is suboptimal immediately post-splenectomy; if missed pre-op, wait ≥14 days post-op."
+        },
+        {
+          "text": "At least 14 days BEFORE elective splenectomy",
+          "rationale": "Correct. Administering PCV20/PCV21, MenACWY + MenB, and Hib vaccines ≥14 days prior to elective splenectomy ensures optimal splenic-assisted antibody priming against OPSI."
+        },
+        {
+          "text": "Six months after splenectomy once Howell-Jolly bodies appear",
+          "rationale": "Incorrect. Waiting 6 months leaves the patient unprotected during the highest early post-splenectomy risk period."
+        },
+        {
+          "text": "Only if the patient develops a febrile illness",
+          "rationale": "Incorrect. OPSI from encapsulated bacteria can be fatal within hours; proactive vaccination is mandatory."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Splenectomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G431",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Beta-Thalassemia Major Iron Overload Chelation Monitoring",
+      "stem": "A 16-year-old boy with transfusion-dependent beta-thalassemia major receiving chronic packed RBCs every 3 weeks has serum ferritin of 2,400 ng/mL. What is the most common cause of premature mortality in inadequately chelated thalassemia major, and which imaging test directly quantifies myocardial iron?",
+      "options": [
+        {
+          "text": "Splenic rupture quantified by abdominal ultrasound",
+          "rationale": "Incorrect. Splenic rupture is not the leading cause of death in transfusion-dependent thalassemia major."
+        },
+        {
+          "text": "Renal failure quantified by renal Doppler",
+          "rationale": "Incorrect. Cardiac iron overload, not renal failure, is the primary cause of mortality."
+        },
+        {
+          "text": "Iron-overload cardiomyopathy quantified by cardiac MRI T2*",
+          "rationale": "Correct. Myocardial siderosis causing heart failure and arrhythmias is the leading cause of death in thalassemia major; cardiac MRI T2* (<20 ms abnormal, <10 ms severe) guides aggressive chelation (deferasirox/deferiprone/deferoxamine)."
+        },
+        {
+          "text": "Pulmonary fibrosis quantified by chest CT",
+          "rationale": "Incorrect. Iron overload primarily damages heart, liver, and endocrine glands rather than causing pulmonary fibrosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Hemoglobinopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G432",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pseudothrombocytopenia EDTA Clumping Artifact",
+      "stem": "An asymptomatic 48-year-old man undergoing preoperative labs has an automated platelet count of 28,000/µL with zero bruising or bleeding. Peripheral blood smear shows large aggregates of clumped platelets. What is the immediate next step?",
+      "options": [
+        {
+          "text": "Transfuse 1 unit of apheresis platelets before surgery",
+          "rationale": "Incorrect. Transfusing platelets for a lab artifact exposes the patient to unnecessary transfusion risks."
+        },
+        {
+          "text": "Start oral dexamethasone 40 mg daily for ITP",
+          "rationale": "Incorrect. Treating EDTA pseudothrombocytopenia with steroids is a classic iatrogenic error."
+        },
+        {
+          "text": "Perform an urgent bone marrow biopsy",
+          "rationale": "Incorrect. Bone marrow biopsy is unwarranted before excluding in-vitro platelet clumping."
+        },
+        {
+          "text": "Recollect the blood sample in a sodium citrate (blue-top) or heparin tube",
+          "rationale": "Correct. EDTA-dependent antiplatelet antibodies cause in-vitro platelet clumping (pseudothrombocytopenia); redrawing in a sodium citrate or heparin tube reveals a normal true platelet count."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Immune Thrombocytopenia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G433",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Evans Syndrome Definition and Autoimmune Workup",
+      "stem": "A 34-year-old woman presents with Coombs-positive warm autoimmune hemolytic anemia (Hb 6.9 g/dL, IgG+ DAT) AND concurrent immune thrombocytopenia (platelets 18,000/µL) with normal ADAMTS13 and absent schistocytes. What is this syndrome called?",
+      "options": [
+        {
+          "text": "Evans syndrome (concomitant or sequential AIHA and ITP)",
+          "rationale": "Correct. Evans syndrome is the combination of Coombs-positive AIHA and ITP (sometimes with autoimmune neutropenia), warranting evaluation for underlying SLE, CVID, ALPS, or lymphoproliferative disorders."
+        },
+        {
+          "text": "Felty syndrome (RA, splenomegaly, neutropenia)",
+          "rationale": "Incorrect. Felty syndrome involves rheumatoid arthritis and neutropenia, not AIHA + ITP."
+        },
+        {
+          "text": "Moschcowitz syndrome (classic TTP)",
+          "rationale": "Incorrect. TTP is Coombs-NEGATIVE microangiopathic hemolysis with schistocytes and low ADAMTS13."
+        },
+        {
+          "text": "Kasabach-Merritt syndrome (vascular tumor consumptive coagulopathy)",
+          "rationale": "Incorrect. Kasabach-Merritt syndrome is DIC/thrombocytopenia caused by a kaposiform hemangioendothelioma in infants."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Immune Thrombocytopenia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G434",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Warfarin-Induced Skin Necrosis Pathophysiology",
+      "stem": "A 44-year-old woman with heterozygous Protein C deficiency is started on high-dose warfarin (10 mg/day) for DVT without heparin bridging. On day 4, she develops painful, sharply demarcated hemorrhagic bullae and necrosis on her breasts and thighs. What mechanism caused this complication?",
+      "options": [
+        {
+          "text": "IgG anti-PF4 antibodies activating platelets",
+          "rationale": "Incorrect. Anti-PF4 antibodies cause heparin-induced thrombocytopenia, not warfarin skin necrosis."
+        },
+        {
+          "text": "Rapid depletion of short-half-life Protein C before prothrombin/Factor X fall",
+          "rationale": "Correct. Protein C has a ~6–8 hour half-life (vs 60–72 hours for prothrombin/FX), creating a transient paradoxical hypercoagulable state with dermal microvascular thrombosis if warfarin is started without heparin bridging."
+        },
+        {
+          "text": "Type I IgE-mediated cutaneous anaphylaxis to warfarin",
+          "rationale": "Incorrect. Warfarin skin necrosis is thrombotic microvascular infarction, not IgE allergy."
+        },
+        {
+          "text": "Direct endothelial toxicity from vitamin K excess",
+          "rationale": "Incorrect. Warfarin inhibits vitamin K epoxide reductase; treatment actually includes stopping warfarin, giving IV vitamin K, protein C concentrate/FFP, and therapeutic heparin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Venous Thromboembolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G435",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Prophylactic Platelet Transfusion Threshold in Chemotherapy",
+      "stem": "A 55-year-old afebrile man receiving induction chemotherapy for AML has no signs of bleeding, normal coagulation studies, and a morning platelet count of 14,000/µL. Per ASH/AABB guidelines, at what platelet threshold is prophylactic platelet transfusion indicated in stable afebrile patients?",
+      "options": [
+        {
+          "text": "Below 50,000/µL for all hospitalized oncology patients",
+          "rationale": "Incorrect. 50,000/µL is the threshold for major surgery or active bleeding, not stable prophylaxis."
+        },
+        {
+          "text": "Below 30,000/µL in asymptomatic chemotherapy patients",
+          "rationale": "Incorrect. Transfusing at 30,000/µL increases alloimmunization and transfusion reactions without lowering major bleeding."
+        },
+        {
+          "text": "Below 10,000/µL (or <20,000/µL with fever/sepsis/mucositis)",
+          "rationale": "Correct. Prophylactic platelet transfusion is indicated at <10,000/µL for stable hypoproliferative thrombocytopenia (<20,000/µL with fever/infection or central line placement)."
+        },
+        {
+          "text": "Never transfuse platelets unless intracranial hemorrhage occurs",
+          "rationale": "Incorrect. Prophylactic transfusion below 10,000/µL significantly reduces spontaneous severe hemorrhage."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Transfusion Medicine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G436",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hemophilia A Factor VIII Target Levels for CNS Hemorrhage",
+      "stem": "A 19-year-old man with severe Hemophilia A falls and hits his head, presenting with severe headache and vomiting. What is the immediate priority BEFORE performing a head CT scan?",
+      "options": [
+        {
+          "text": "Complete CT head and MRI brain first to confirm bleeding",
+          "rationale": "Incorrect. In hemophilia with suspected intracranial hemorrhage, NEVER delay Factor VIII infusion for imaging ('infuse first, image second')."
+        },
+        {
+          "text": "Administer oral desmopressin and observe for 6 hours",
+          "rationale": "Incorrect. DDAVP is ineffective in severe Hemophilia A (<1% FVIII) and inadequate for life-threatening CNS hemorrhage."
+        },
+        {
+          "text": "Transfuse fresh frozen plasma at 10 mL/kg",
+          "rationale": "Incorrect. FFP cannot achieve 100% Factor VIII levels without causing massive volume overload."
+        },
+        {
+          "text": "Immediately infuse Factor VIII concentrate targeting 80–100% activity BEFORE CT",
+          "rationale": "Correct. Suspected intracranial bleeding in hemophilia requires immediate full-dose factor replacement (50 IU/kg FVIII targeting 80–100% activity) PRIOR to head CT."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Hemophilia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G437",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intravenous Iron Formulation Hypophosphatemia Complication",
+      "stem": "A 42-year-old woman with inflammatory bowel disease and iron deficiency anemia receives two doses of intravenous ferric carboxymaltose. Three weeks later she develops profound fatigue, proximal muscle weakness, and serum phosphate of 1.3 mg/dL with elevated FGF23. Which IV iron formulation carries the highest risk of FGF23-mediated hypophosphatemia?",
+      "options": [
+        {
+          "text": "Ferric carboxymaltose (FCM)",
+          "rationale": "Correct. Ferric carboxymaltose uniquely inhibits cleavage of intact FGF23, causing renal phosphate wasting and severe symptomatic hypophosphatemia/osteomalacia much more frequently than iron sucrose or ferric derisomaltose."
+        },
+        {
+          "text": "Low-molecular-weight iron dextran",
+          "rationale": "Incorrect. Iron dextran has a very low incidence of FGF23-mediated hypophosphatemia."
+        },
+        {
+          "text": "Intravenous iron sucrose",
+          "rationale": "Incorrect. Iron sucrose rarely causes significant hypophosphatemia."
+        },
+        {
+          "text": "Intravenous ferumoxytol",
+          "rationale": "Incorrect. Ferumoxytol has a minimal rate of hypophosphatemia compared to ferric carboxymaltose."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Iron Deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G438",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Iron Deficiency Anemia in Older Adults Mandatory GI Workup",
+      "stem": "A 64-year-old man with no GI symptoms is found to have new iron deficiency anemia (Hb 10.2 g/dL, MCV 74 fL, ferritin 11 ng/mL). What is the mandatory next diagnostic step alongside iron replacement?",
+      "options": [
+        {
+          "text": "Empiric oral iron alone with repeat CBC in 1 year",
+          "rationale": "Incorrect. New-onset IDA in men or postmenopausal women is occult GI malignancy until proven otherwise."
+        },
+        {
+          "text": "Bidirectional endoscopy (upper endoscopy and colonoscopy) plus celiac screen",
+          "rationale": "Correct. New IDA in adult men and postmenopausal women mandates both colonoscopy and upper endoscopy (plus celiac serology/H. pylori) to exclude colorectal carcinoma, gastric cancer, or peptic ulceration."
+        },
+        {
+          "text": "Bone marrow aspiration and karyotyping",
+          "rationale": "Incorrect. Bone marrow biopsy is unnecessary when serum ferritin already confirms iron deficiency."
+        },
+        {
+          "text": "Hemoglobin electrophoresis and G6PD assay",
+          "rationale": "Incorrect. Low ferritin confirms iron deficiency rather than thalassemia or G6PD."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Iron Deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G439",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Antithrombin III Deficiency Clinical Clue of Heparin Resistance",
+      "stem": "A 33-year-old man with recurrent unprovoked pulmonary emboli receives escalating infusions of unfractionated heparin (>40,000 units/day), yet his aPTT and anti-Xa levels remain subtherapeutic. Which inherited thrombophilia classically presents with heparin resistance?",
+      "options": [
+        {
+          "text": "Heterozygous Factor V Leiden mutation",
+          "rationale": "Incorrect. Factor V Leiden responds normally to unfractionated heparin."
+        },
+        {
+          "text": "Prothrombin G20210A gene mutation",
+          "rationale": "Incorrect. Prothrombin gene mutation does not cause heparin resistance."
+        },
+        {
+          "text": "Antithrombin (AT III) deficiency",
+          "rationale": "Correct. Unfractionated heparin exerts its anticoagulant effect by binding and potentiating antithrombin 1,000-fold; severe AT deficiency causes heparin resistance (requiring AT concentrate or direct thrombin inhibitors)."
+        },
+        {
+          "text": "Heterozygous Protein S deficiency",
+          "rationale": "Incorrect. Protein S deficiency increases VTE risk but does not impair heparin-mediated antithrombin activation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Venous Thromboembolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G440",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sickle Cell Disease Aplastic Crisis Trigger Organism",
+      "stem": "A 10-year-old boy with HbSS sickle cell disease presents with severe pallor, fatigue, Hb drop from baseline 8.2 to 4.1 g/dL, normal spleen size, and a reticulocyte count of 0.1% (normal baseline 10%). Which viral infection classically precipitates transient aplastic crisis in chronic hemolytic anemias?",
+      "options": [
+        {
+          "text": "Epstein-Barr virus infecting B lymphocytes",
+          "rationale": "Incorrect. EBV causes infectious mononucleosis and lymphoproliferative disease, not selective erythroid aplasia."
+        },
+        {
+          "text": "Cytomegalovirus infecting myeloid progenitors",
+          "rationale": "Incorrect. CMV causes multiorgan disease in immunocompromised hosts, not classic transient SCD aplastic crisis."
+        },
+        {
+          "text": "Hepatitis B virus causing marrow fibrosis",
+          "rationale": "Incorrect. HBV does not selectively lyse erythroid pronormoblasts."
+        },
+        {
+          "text": "Parvovirus B19 infecting erythroid progenitors via P-antigen",
+          "rationale": "Correct. Parvovirus B19 binds the globoside (P-antigen) receptor on erythroid progenitors, halting erythropoiesis for 7–10 days and causing profound reticulocytopenic aplastic crisis in SCD/hereditary spherocytosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Sickle Cell Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G441",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Refractory ITP Second-Line Medical Therapies",
+      "stem": "A 38-year-old woman with chronic primary ITP relapses with platelets 15,000/µL after two courses of corticosteroids and prefers to avoid splenectomy. Which class of oral or subcutaneous agents stimulates megakaryocyte platelet production as an ASH-recommended second-line therapy?",
+      "options": [
+        {
+          "text": "Thrombopoietin receptor agonists",
+          "rationale": "Correct. TPO-RAs (eltrombopag, romiplostim, avatrombopag), rituximab, and fostamatinib (SYK inhibitor) are established ASH second-line therapies for corticosteroid-dependent/refractory ITP."
+        },
+        {
+          "text": "Recombinant erythropoietin alfa subcutaneous injections",
+          "rationale": "Incorrect. Erythropoietin stimulates RBC production, not megakaryocyte platelet synthesis."
+        },
+        {
+          "text": "Oral antifibrinolytic tranexamic acid monotherapy",
+          "rationale": "Incorrect. Tranexamic acid is an antifibrinolytic adjunct for mucosal bleeding and does not raise platelet counts."
+        },
+        {
+          "text": "Oral cytoreductive hydroxyurea daily therapy",
+          "rationale": "Incorrect. Hydroxyurea lowers blood counts (used in essential thrombocythemia) and would dangerously worsen ITP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Immune Thrombocytopenia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G442",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Unprovoked VTE Duration of Anticoagulation",
+      "stem": "A 54-year-old man with low bleeding risk completes 3 months of apixaban for an unprovoked proximal left femoral DVT and submassive pulmonary embolism. Per ASH guidelines, what is the recommended duration of anticoagulation?",
+      "options": [
+        {
+          "text": "Stop anticoagulation completely at 3 months",
+          "rationale": "Incorrect. Unprovoked proximal DVT/PE carries a ~30–40% 5-year recurrence risk if anticoagulation is stopped at 3 months."
+        },
+        {
+          "text": "Indefinite (extended-phase) anticoagulation with periodic reassessment",
+          "rationale": "Correct. For unprovoked proximal DVT or PE in patients with low-to-moderate bleeding risk, ASH recommends indefinite anticoagulation (often reduced-dose apixaban 2.5 mg BID or rivaroxaban 10 mg daily after 6 months)."
+        },
+        {
+          "text": "Switch to oral aspirin 81 mg daily as equivalent to apixaban",
+          "rationale": "Incorrect. The EINSTEIN CHOICE trial proved DOACs are far superior to aspirin for preventing recurrent VTE with similar bleeding rates."
+        },
+        {
+          "text": "Place a permanent IVC filter and stop apixaban",
+          "rationale": "Incorrect. IVC filters increase DVT risk and do not substitute for indefinite anticoagulation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Venous Thromboembolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G443",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lead Poisoning Hematologic Smear and Enzyme Inhibition",
+      "stem": "A 38-year-old battery-factory worker presents with abdominal colic, wrist drop, microcytic anemia, and coarse basophilic stippling on peripheral blood smear. Which two enzymes in the heme synthesis pathway are classically inhibited by lead?",
+      "options": [
+        {
+          "text": "Pyruvate kinase and hexokinase",
+          "rationale": "Incorrect. Pyruvate kinase is a glycolytic enzyme causing hereditary non-spherocytic hemolytic anemia."
+        },
+        {
+          "text": "Glucose-6-phosphate dehydrogenase and glutathione reductase",
+          "rationale": "Incorrect. These enzymes belong to the pentose phosphate pathway, not heme synthesis."
+        },
+        {
+          "text": "Delta-ALA dehydratase and ferrochelatase",
+          "rationale": "Correct. Lead inhibits δ-ALA dehydratase (raising ALA) and ferrochelatase (raising zinc protoporphyrin), while also inhibiting ribonucleotidases (causing coarse basophilic stippling)."
+        },
+        {
+          "text": "Uroporphyrinogen decarboxylase and PBG deaminase",
+          "rationale": "Incorrect. These cause porphyria cutanea tarda and acute intermittent porphyria, respectively."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Anemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G444",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Copper Deficiency Mimicking Myelodysplastic Syndrome",
+      "stem": "A 52-year-old man who underwent Roux-en-Y gastric bypass and uses zinc-containing denture cream develops pancytopenia, ringed sideroblasts with vacuolated myeloid/erythroid precursors on marrow biopsy, and posterior column sensory ataxia despite normal vitamin B12 levels. What is the reversible underlying deficiency?",
+      "options": [
+        {
+          "text": "Vitamin E deficiency from fat malabsorption",
+          "rationale": "Incorrect. Vitamin E deficiency causes ataxia and hemolysis, not ringed sideroblasts and vacuolated marrow precursors."
+        },
+        {
+          "text": "Folate deficiency from bariatric surgery",
+          "rationale": "Incorrect. Folate deficiency does not cause subacute combined degeneration ataxia or vacuolated sideroblasts."
+        },
+        {
+          "text": "Selenium deficiency causing Keshan cardiomyopathy",
+          "rationale": "Incorrect. Selenium deficiency causes cardiomyopathy, not MDS-mimicking pancytopenia with myeloneuropathy."
+        },
+        {
+          "text": "Copper deficiency induced by gastric bypass and excess zinc",
+          "rationale": "Correct. Excess zinc upregulates intestinal metallothionein, trapping dietary copper; copper deficiency classically mimics MDS (cytopenias, vacuolated precursors, ringed sideroblasts) and B12 myeloneuropathy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Anemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G445",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hydroxyurea Mechanism in Sickle Cell Disease",
+      "stem": "A 25-year-old woman with HbSS sickle cell disease experiences 5 painful vaso-occlusive crises per year and is started on daily oral hydroxyurea. By what primary mechanism does hydroxyurea reduce sickling crises and acute chest syndrome?",
+      "options": [
+        {
+          "text": "Induces fetal hemoglobin (HbF) synthesis inhibiting HbS polymerization",
+          "rationale": "Correct. Hydroxyurea increases HbF (α2γ2), which dilutes HbS and directly interrupts deoxy-HbS polymer formation, while also lowering leukocyte/reticulocyte endothelial adhesion and increasing nitric oxide."
+        },
+        {
+          "text": "Directly chelates excess splenic iron stores",
+          "rationale": "Incorrect. Iron chelation is performed by deferasirox or deferoxamine, not hydroxyurea."
+        },
+        {
+          "text": "Acts as a competitive inhibitor of Factor Xa",
+          "rationale": "Incorrect. Hydroxyurea is a ribonucleotide reductase inhibitor, not an anticoagulant."
+        },
+        {
+          "text": "Blocks complement C5 cleavage on RBC membranes",
+          "rationale": "Incorrect. C5 inhibition is the mechanism of eculizumab in PNH and aHUS."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Sickle Cell Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G446",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hemolytic Disease of Newborn and RhD Prophylaxis",
+      "stem": "A 26-year-old RhD-negative pregnant woman with a negative indirect Coombs (antibody screen) is at 28 weeks gestation. What is the standard protocol to prevent maternal anti-D alloimmunization?",
+      "options": [
+        {
+          "text": "Administer Rho(D) immune globulin only after delivery if baby is Rh-negative",
+          "rationale": "Incorrect. If the baby is Rh-negative, postpartum RhoGAM is unnecessary; antenatal dosing at 28 weeks is required for all unsensitized RhD-negative mothers."
+        },
+        {
+          "text": "Administer Rho(D) immune globulin at 28 weeks and within 72 hours of RhD+ delivery",
+          "rationale": "Correct. Anti-D IgG (300 µg) at 28 weeks gestation, after any sensitizing event (bleeding, amniocentesis, trauma), and within 72 hours of delivering an RhD-positive infant prevents maternal sensitization."
+        },
+        {
+          "text": "Administer intravenous immunoglobulin weekly throughout pregnancy",
+          "rationale": "Incorrect. Weekly IVIG is not standard prophylaxis for unsensitized RhD-negative mothers."
+        },
+        {
+          "text": "Perform routine cordocentesis at 28 weeks",
+          "rationale": "Incorrect. Cordocentesis is reserved for severe fetal anemia in already-alloimmunized pregnancies."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Transfusion Medicine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G447",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Hemolytic Transfusion Reaction First Immediate Step",
+      "stem": "Ten minutes into a packed RBC transfusion, a 50-year-old woman develops sudden rigors, fever of 39.6°C, severe flank pain, hypotension, and dark red urine. What is the single most critical first step?",
+      "options": [
+        {
+          "text": "Slow the transfusion rate and give IV diphenhydramine",
+          "rationale": "Incorrect. Continuing an ABO-incompatible transfusion leads to fatal DIC, shock, and renal failure."
+        },
+        {
+          "text": "Administer IV protamine sulfate and finish the unit",
+          "rationale": "Incorrect. Protamine has no role in hemolytic transfusion reactions."
+        },
+        {
+          "text": "Stop the transfusion immediately, keep IV line open with saline, and notify blood bank",
+          "rationale": "Correct. Immediately halting the transfusion, maintaining aggressive IV 0.9% saline for renal perfusion (urine output >100 mL/h), rechecking patient/unit ID, and sending DAT/hemolysis/DIC labs to blood bank is mandatory."
+        },
+        {
+          "text": "Administer IV furosemide before stopping the transfusion",
+          "rationale": "Incorrect. The transfusion must be stopped immediately first."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Transfusion Medicine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G448",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Spur Cell Anemia in Advanced Cirrhosis",
+      "stem": "A 56-year-old man with Child-Pugh C alcoholic cirrhosis develops severe Coombs-negative hemolytic anemia (Hb 7.4 g/dL, high reticulocytes, high indirect bilirubin) with >20% thorny, irregularly spiculated red blood cells (acanthocytes) on peripheral smear. What is the prognosis and only definitive cure?",
+      "options": [
+        {
+          "text": "Benign condition cured by oral vitamin B12",
+          "rationale": "Incorrect. Spur cell anemia carries a dismal prognosis (<1–3 months median survival) and does not respond to B12."
+        },
+        {
+          "text": "Autoimmune hemolysis cured by high-dose prednisone",
+          "rationale": "Incorrect. Spur cell anemia is non-immune (altered RBC membrane cholesterol-to-phospholipid ratio) and steroid-unresponsive."
+        },
+        {
+          "text": "Splenic sequestration cured by routine splenectomy",
+          "rationale": "Incorrect. Splenectomy carries prohibitive surgical mortality in Child-Pugh C cirrhosis."
+        },
+        {
+          "text": "Ominous marker of end-stage liver failure cured only by liver transplantation",
+          "rationale": "Correct. Spur cell anemia (>5% acanthocytes in cirrhosis) reflects severe lipid-bilayer cholesterol remodeling and predicts extremely high short-term mortality unless liver transplantation is performed."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AASLD — Practice Guidelines & Liver Core Series",
+          "url": "https://www.aasld.org/liver-fellow-network/core-series/guidelines",
+          "locator": "Complications of Liver Disease and Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G449",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diamond-Blackfan Anemia vs Fanconi Anemia Distinction",
+      "stem": "A 6-month-old infant presents with severe macrocytic anemia, reticulocytopenia, triphalangeal thumbs, webbed neck, elevated erythrocyte adenosine deaminase (eADA), and normal WBC and platelet counts. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Diamond-Blackfan anemia (congenital pure red cell aplasia)",
+          "rationale": "Correct. Diamond-Blackfan anemia is a ribosomal proteinopathy (RPS19 most common) causing congenital pure red cell aplasia, triphalangeal thumbs/craniofacial anomalies, and elevated eADA."
+        },
+        {
+          "text": "Fanconi anemia (DNA repair defect with pancytopenia)",
+          "rationale": "Incorrect. Fanconi anemia causes progressive PANCYTOPENIA (not isolated PRCA), café-au-lait spots, absent radii/thumbs, and chromosomal breakage on DEB/MMC testing."
+        },
+        {
+          "text": "Shwachman-Diamond syndrome (exocrine pancreas + neutropenia)",
+          "rationale": "Incorrect. Shwachman-Diamond syndrome causes pancreatic insufficiency and neutropenia."
+        },
+        {
+          "text": "Beta-thalassemia major (microcytic anemia)",
+          "rationale": "Incorrect. Beta-thalassemia major causes severe microcytic anemia with erythroid hyperplasia, not macrocytic PRCA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Anemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G450",
+      "unitId": "W5G-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Heparin Monitoring During Pregnancy and Antiphospholipid-Positive Status",
+      "stem": "A 30-year-old pregnant woman with a mechanical mitral valve is switched to therapeutic low-molecular-weight heparin (enoxaparin) during the first trimester. Which laboratory test is used to monitor therapeutic LMWH dosing in pregnancy or obesity/renal impairment?",
+      "options": [
+        {
+          "text": "Activated partial thromboplastin time (aPTT)",
+          "rationale": "Incorrect. LMWH predominantly inhibits Factor Xa and does not reliably prolong aPTT."
+        },
+        {
+          "text": "Peak chromogenic anti-Factor Xa activity at 4 hours",
+          "rationale": "Correct. Peak anti-Xa level drawn 4 hours after subcutaneous LMWH injection is the gold-standard assay when monitoring is required (pregnancy, mechanical valves, severe obesity, CrCl <30)."
+        },
+        {
+          "text": "Prothrombin time (PT) and international normalized ratio",
+          "rationale": "Incorrect. PT/INR monitors warfarin, not LMWH."
+        },
+        {
+          "text": "Thrombin time (TT) and reptilase clotting time",
+          "rationale": "Incorrect. Thrombin time is exquisitely sensitive to unfractionated heparin and dabigatran, not LMWH."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Venous Thromboembolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

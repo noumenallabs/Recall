@@ -1,0 +1,2331 @@
+{
+  "module": "microbiology-deep",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "MC01-N",
+      "unitId": "MC01",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Sterilization, Spaulding Classification & Biological Indicators",
+      "note": "Spaulding classification: Critical items (enter sterile tissue/vascular system: surgical instruments, implants -> STERILIZATION); Semi-critical (contact mucous membranes/non-intact skin: endoscopes, laryngoscopes -> HIGH-LEVEL DISINFECTION, e.g., 2% glutaraldehyde/OPA/peracetic acid); Non-critical (intact skin: BP cuffs, stethoscopes -> low/intermediate disinfection). Autoclave (moist heat under pressure: 121°C, 15 psi, 15 min) kills spores; biological indicator = Geobacillus stearothermophilus (also for plasma/H2O2). Hot air oven (dry heat 160°C x 2h) & Ethylene oxide (heat-sensitive plastics) indicator = Bacillus atrophaeus (subtilis). Ionizing radiation indicator = Bacillus pumilus. Prions resist routine autoclaving (require 134°C prolonged or 1N NaOH).",
+      "reviewTrap": "Trap: Geobacillus stearothermophilus is the biological indicator for moist-heat AUTOCLAVE and H2O2 plasma, whereas Bacillus atrophaeus (formerly B. subtilis) is used for HOT AIR OVEN and ETHYLENE OXIDE.",
+      "anchors": [
+        {
+          "label": "CDC · Spaulding Rational Approach to Disinfection & Sterilization",
+          "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/rational-approach.html",
+          "locator": "Critical vs semi-critical Spaulding",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470356/",
+          "locator": "Autoclave and biological indicators",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC02-N",
+      "unitId": "MC02",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Antimicrobial Resistance: ESBL, NDM-1/MBL, MRSA mecA & VRE vanA",
+      "note": "MRSA: mecA gene on SCCmec encodes altered penicillin-binding protein PBP2a (low affinity for ALL beta-lactams EXCEPT ceftaroline; screen with cefoxitin disc; treat with vancomycin/daptomycin/linezolid). VRE (Enterococcus faecium > faecalis): vanA/vanB genes replace D-Ala-D-Ala with D-Ala-D-Lac (treat with linezolid/daptomycin). ESBL (Ambler Class A — hydrolyze penicillins, 3rd-gen cephalosporins, aztreonam; inhibited by clavulanate; drug of choice = CARBAPENEMS). AmpC (Class C — inducible in SPACE/HECK-Yes organisms; NOT inhibited by clavulanate; use cefepime or carbapenem). Carbapenemases: KPC (Class A — ceftazidime-avibactam active); NDM-1 metallo-beta-lactamase (Class B, zinc-dependent — spares AZTREONAM; treat with ceftazidime-avibactam + aztreonam); OXA-48 (Class D).",
+      "reviewTrap": "Trap: NDM-1 (Ambler Class B metallo-beta-lactamase) hydrolyzes carbapenems and is NOT inhibited by avibactam alone, but it CANNOT hydrolyze AZTREONAM (requiring ceftazidime-avibactam + aztreonam to cover co-produced ESBL/AmpC).",
+      "anchors": [
+        {
+          "label": "StatPearls · Antibiotic Resistance Mechanisms",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551704/",
+          "locator": "ESBL, AmpC, and carbapenemases",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · MRSA & mecA PBP2a",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482221/",
+          "locator": "mecA PBP2a and cefoxitin screen",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Vancomycin-Resistant Enterococci",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513233/",
+          "locator": "vanA D-Ala-D-Lac",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC03-N",
+      "unitId": "MC03",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Gram-Positive Cocci: Staphylococcus & Streptococcus Identification",
+      "note": "Catalase+ = Staph (catalase- = Strep/Enterococcus). Coagulase+ = S. aureus (Protein A binds IgG Fc blocking opsonization; TSST-1 superantigen; exfoliative toxin -> SSSS; preformed enterotoxin -> 1–6h food poisoning; golden beta-hemolytic colonies). Coagulase- Staph: novobiocin-sensitive = S. epidermidis (biofilm on catheters/prosthetic valves); novobiocin-resistant = S. saprophyticus (honeymoon UTI). Beta-hemolytic Strep: Bacitracin-sensitive, PYR+ = Group A S. pyogenes (M protein; rheumatic fever + PSGN); Bacitracin-resistant, CAMP+, Hippurate+ = Group B S. agalactiae (neonatal meningitis/sepsis). Alpha-hemolytic Strep: Optochin-sensitive, bile-soluble = S. pneumoniae (IgA protease, lancet diplococci); Optochin-resistant = Viridans strep (S. mutans, S. sanguinis subacute endocarditis). S. gallolyticus (bovis) bacteremia -> colonoscopy for COLON CANCER!",
+      "reviewTrap": "Trap: S. gallolyticus (formerly S. bovis) bacteremia or endocarditis mandates a colonoscopy to rule out occult colorectal carcinoma.",
+      "anchors": [
+        {
+          "label": "StatPearls · Staphylococcus aureus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441868/",
+          "locator": "Protein A, TSST-1, enterotoxin",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Group A & B Streptococci",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Bacitracin, PYR, CAMP test",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Streptococcus pneumoniae",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470537/",
+          "locator": "Optochin and bile solubility",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC04-N",
+      "unitId": "MC04",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Gram-Positive Rods: Bacillus, Clostridium, Diphtheria & Listeria",
+      "note": "Spore-forming aerobes: Bacillus anthracis (ONLY bacterium with a POLYPEPTIDE capsule — poly-D-glutamate; Medusa-head colonies; painless black eschar; widened mediastinum); B. cereus (reheated fried rice -> emetic cereulide 1–5h). Spore-forming anaerobes: C. tetani (tetanospasmin cleaves synaptobrevin -> blocks GABA/glycine -> spastic paralysis/risus sardonicus); C. botulinum (cleaves SNARE -> blocks ACh -> descending flaccid paralysis; honey -> infant botulism); C. perfringens (alpha-toxin lecithinase -> Nagler reaction, double zone of hemolysis, gas gangrene); C. difficile (toxins A/B -> pseudomembranous colitis). Non-spore-forming: Corynebacterium diphtheriae (ADP-ribosylates EF-2, Albert stain metachromatic granules, Elek gel precipitation test, tellurite agar); Listeria monocytogenes (tumbling motility at 25°C, cold enrichment, actin rockets, neonatal/elderly meningitis -> ampicillin!).",
+      "reviewTrap": "Trap: Bacillus anthracis is the ONLY pathogenic bacterium whose capsule is composed of polypeptide (poly-D-glutamic acid) rather than polysaccharide.",
+      "anchors": [
+        {
+          "label": "StatPearls · Bacillus & Anthrax",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470553/",
+          "locator": "Poly-D-glutamate capsule and eschar",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Clostridium & Diphtheria Toxins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507773/",
+          "locator": "SNARE cleavage and EF-2",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC05-N",
+      "unitId": "MC05",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Gram-Negative Cocci & Coccobacilli: Neisseria, Haemophilus & Bordetella",
+      "note": "Neisseria (Gram-negative kidney-shaped diplococci, oxidase+, Thayer-Martin VPN agar): N. meningitidis ferments Maltose AND Glucose (polysaccharide capsule; Waterhouse-Friderichsen adrenal hemorrhage; C5–C9 MAC deficiency -> recurrent meningococcemia; rifampin/ciprofloxacin/ceftriaxone prophylaxis); N. gonorrhoeae ferments Glucose ONLY (no capsule, pili antigenic variation; Fitz-Hugh-Curtis; ceftriaxone + doxycycline for Chlamydia). Haemophilus influenzae (chocolate agar needing Factor X [hemin] + Factor V [NAD]; satellitism around S. aureus on blood agar; Hib PRP capsule vaccine). H. ducreyi (painful chancroid ulcer, 'school of fish'). Bordetella pertussis (Bordet-Gengou / Regan-Lowe agar; pertussis toxin ADP-ribosylates Gi -> raises cAMP -> profound lymphocytosis + whooping cough -> azithromycin).",
+      "reviewTrap": "Trap: Terminal complement deficiency (C5–C9 membrane attack complex) specifically predisposes patients to recurrent invasive Neisseria meningitidis and N. gonorrhoeae infections.",
+      "anchors": [
+        {
+          "label": "StatPearls · Neisseria meningitidis & gonorrhoeae",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549849/",
+          "locator": "Maltose fermentation and MAC deficiency",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Haemophilus & Bordetella",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558903/",
+          "locator": "Factor X/V satellitism and pertussis Gi",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC06-N",
+      "unitId": "MC06",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Enterobacteriaceae: E. coli Pathotypes, Salmonella, Shigella & Yersinia",
+      "note": "Oxidase-negative, glucose-fermenting Gram-negative rods. Lactose fermenters (pink on MacConkey): E. coli (indole+, green metallic sheen on EMB; ETEC LT/ST travelers diarrhea; EHEC O157:H7 sorbitol-negative, Shiga-like toxin -> HUS, AVOID antibiotics!), Klebsiella (mucoid string test, currant-jelly sputum), Enterobacter. Non-lactose fermenters: Salmonella (motile, H2S+, Vi capsule, acid-labile, Peyer patches -> rose spots/step-ladder fever/relative bradycardia; 1st week BLOOD culture best, 2nd week Widal/stool; sickle cell osteomyelitis) vs Shigella (NON-motile, H2S-, acid-stable, tiny infectious dose ~10 organisms, cell-to-cell spread, bloody dysentery). Proteus (swarming motility, urease+ -> staghorn struvite stones). Yersinia pestis (bipolar 'safety-pin' Wayson stain, Xenopsylla cheopis flea); Y. enterocolitica (pseudoappendicitis, cold enrichment).",
+      "reviewTrap": "Trap: In the FIRST week of enteric (typhoid) fever, BLOOD culture has the highest diagnostic sensitivity (~90%) — NOT the Widal test (which turns positive only in the 2nd week).",
+      "anchors": [
+        {
+          "label": "StatPearls · Enterobacteriaceae & E. coli",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564298/",
+          "locator": "EHEC HUS and lactose fermentation",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "NCBI Bookshelf · Salmonella & Shigella",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK8035/",
+          "locator": "Motility, H2S, and typhoid timeline",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC07-N",
+      "unitId": "MC07",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Non-Fermenters, Vibrios, Campylobacter & Helicobacter pylori",
+      "note": "Pseudomonas aeruginosa: obligate aerobe, oxidase+, non-lactose fermenter, blue-green pyocyanin/pyoverdine pigment, grape-like odor; Exotoxin A ADP-ribosylates EF-2 (same as diphtheria!); ecthyma gangrenosum, malignant otitis externa in diabetics, hot-tub folliculitis, cystic fibrosis pneumonia. Burkholderia pseudomallei (melioidosis — safety-pin bipolar staining, Ashdown medium, intrinsically resistant to colistin/aminoglycosides -> ceftazidime/meropenem). Vibrio cholerae: comma-shaped, darting motility, oxidase+, TCBS yellow colonies, cholera toxin ADP-ribosylates Gs -> permanently activates adenylyl cyclase -> massive cAMP -> rice-water stools. Campylobacter jejuni: curved/gull-wing, 42°C microaerophilic, Skirrow medium, bloody diarrhea -> Guillain-Barre syndrome (anti-GM1). H. pylori: curved, urease+ (urea breath test), oxidase+, catalase+ -> duodenal ulcer & MALToma.",
+      "reviewTrap": "Trap: Both Diphtheria toxin and Pseudomonas Exotoxin A act by ADP-ribosylating Elongation Factor-2 (EF-2), whereas Cholera toxin and ETEC heat-labile toxin ADP-ribosylate Gs.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pseudomonas aeruginosa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Exotoxin A EF-2 and ecthyma gangrenosum",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Vibrio cholerae",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534233/",
+          "locator": "TCBS agar and Gs cAMP toxin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC08-N",
+      "unitId": "MC08",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Mycobacteria: TB Diagnostics (CBNAAT/MGIT), Leprosy & NTM",
+      "note": "Mycobacterium tuberculosis: obligate aerobe, acid-fast (mycolic acids; Ziehl-Neelsen 20% H2SO4 or fluorescent Auramine-Rhodamine), cord factor (trehalose dimycolate -> serpentine cords, inhibits phagolysosome fusion). Culture: Lowenstein-Jensen (solid, 4–8 weeks, rough tough buff) vs MGIT 960 (liquid, 1–2 weeks). Rapid molecular: CBNAAT/GeneXpert MTB/RIF detects M. tb + rpoB rifampicin resistance in <2 hours (India NTEP upfront diagnostic); Truenat is portable Indian NAAT. M. leprae: cannot grow on artificial media (armadillo/mouse footpad), 5% H2SO4 modified ZN (Fite-Faraco); tuberculoid (Th1 high, few bacilli, Mitsuda lepromin+) vs lepromatous (Th2 high, foamy Virchow cells, globi, leonine facies, lepromin-). NTM: M. avium complex (MAC, CD4 <50), M. marinum (fish tank granuloma), M. ulcerans (Buruli ulcer).",
+      "reviewTrap": "Trap: CBNAAT (GeneXpert MTB/RIF) detects rifampicin resistance by identifying mutations in the rpoB gene (which serves as a surrogate marker for MDR-TB in high-burden settings).",
+      "anchors": [
+        {
+          "label": "WHO · Automated Real-Time NAAT (Xpert MTB/RIF) Policy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK254325/",
+          "locator": "rpoB mutation and rapid TB diagnosis",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Leprosy (Hansen Disease)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Tuberculoid vs lepromatous Th1/Th2",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC09-N",
+      "unitId": "MC09",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Spirochetes (Syphilis, Leptospira, Borrelia) & Atypical Intracellulars",
+      "note": "Treponema pallidum: dark-field microscopy; screening VDRL/RPR (non-treponemal, titers fall with treatment; false+ in SLE/APS/pregnancy); confirmatory FTA-ABS/TPHA (stays positive lifelong); benzathine penicillin G (Jarisch-Herxheimer reaction from spirochetal lysis). Leptospira interrogans: floodwater/rodent urine, hook-shaped ends, EMJH medium, Weil disease (jaundice + AKI + conjunctival suffusion + hemorrhage; MAT gold standard). Borrelia burgdorferi (Ixodes tick -> erythema migrans, Bell palsy, AV block). Rickettsia: obligate intracellular, Weil-Felix (OX-K = scrub typhus Orientia tsutsugamushi -> eschar, chigger/Leptotrombidium mite -> doxycycline!). Chlamydia trachomatis: obligate intracellular lacking muramic acid, elementary body (infectious) vs reticulate body (replicative); serovars A–C trachoma, D–K urethritis/PID, L1–L3 LGV. Mycoplasma pneumoniae: NO cell wall (beta-lactam resistant!), fried-egg colonies on Eaton agar, cold agglutinins (IgM anti-I).",
+      "reviewTrap": "Trap: Scrub typhus (Orientia tsutsugamushi, transmitted by chigger/trombiculid mite) shows a classic painless black ESCHAR, positive Weil-Felix OX-K, and responds rapidly to DOXYCYCLINE.",
+      "anchors": [
+        {
+          "label": "StatPearls · Syphilis & Spirochetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "VDRL vs FTA-ABS and Jarisch-Herxheimer",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Scrub Typhus & Rickettsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560808/",
+          "locator": "Eschar, OX-K, and doxycycline",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC10-N",
+      "unitId": "MC10",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Zoonotic Bacteria & Filamentous Rods: Brucella, Actinomyces vs Nocardia",
+      "note": "Brucella (B. melitensis most virulent): unpasteurized milk/dairy, undulant fever, sacroiliitis, Castaneda biphasic blood culture, Rose Bengal screening -> doxycycline + rifampin (or streptomycin). Francisella tularensis (rabbit/tick, ulceroglandular). Pasteurella multocida (cat/dog bite <24h cellulitis -> amoxicillin-clavulanate). Actinomyces israelii vs Nocardia asteroides: BOTH are Gram-positive branching filamentous rods! Actinomyces is ANAEROBIC, NOT acid-fast, normal oral flora -> cervicofacial 'lumpy jaw' with draining yellow SULFUR GRANULES -> PENICILLIN G. Nocardia is AEROBIC, WEAKLY ACID-FAST (1% H2SO4), soil organism -> cavitary pneumonia + brain abscesses in immunocompromised -> TMP-SMX (cotrimoxazole).",
+      "reviewTrap": "Trap: Actinomyces is ANAEROBIC, non-acid-fast, produces sulfur granules, and is treated with PENICILLIN; Nocardia is AEROBIC, weakly acid-fast, and is treated with TMP-SMX.",
+      "anchors": [
+        {
+          "label": "StatPearls · Actinomycosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441831/",
+          "locator": "Anaerobic sulfur granules and penicillin",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Nocardiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482151/",
+          "locator": "Aerobic weakly acid-fast TMP-SMX",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC11-N",
+      "unitId": "MC11",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Herpesviruses: HSV, VZV, EBV, CMV & HHV-8",
+      "note": "Enveloped dsDNA icosahedral viruses establishing lifelong latency. HSV-1 (trigeminal ganglion -> temporal lobe hemorrhagic encephalitis, gingivostomatitis) & HSV-2 (sacral ganglion -> genital ulcers): Tzanck smear shows multinucleated giant cells + Cowdry A inclusions; acyclovir (activated by viral thymidine kinase). VZV (dorsal root ganglia -> chickenpox 'dewdrop on rose petal' in different stages; reactivation -> dermatomal herpes zoster). EBV (B-cell CD21 receptor -> infectious mononucleosis, Downey atypical CD8+ T cells, heterophile Paul-Bunnell/Monospot+, Burkitt lymphoma, nasopharyngeal carcinoma). CMV ('owl-eye' basophilic intranuclear inclusions; congenital periventricular calcifications + SNHL; retinitis in HIV CD4 <50 -> ganciclovir/valganciclovir). HHV-6 (roseola infantum). HHV-8 (Kaposi sarcoma).",
+      "reviewTrap": "Trap: In EBV infectious mononucleosis, the virus infects B cells via CD21, but the atypical Downey lymphocytes seen on the peripheral blood smear are reactive CD8+ cytotoxic T cells.",
+      "anchors": [
+        {
+          "label": "StatPearls · Herpes Simplex & Tzanck",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441824/",
+          "locator": "Multinucleated giant cells and acyclovir",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Cytomegalovirus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556023/",
+          "locator": "Owl-eye inclusions and ganciclovir",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC12-N",
+      "unitId": "MC12",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "DNA Viruses: Parvovirus B19, HPV, HBV, Adenovirus & Poxviruses",
+      "note": "Parvovirus B19: ONLY single-stranded DNA virus (naked); infects erythroid precursors via P-antigen -> erythema infectiosum ('slapped cheek'), aplastic crisis in sickle cell/spherocytosis, hydrops fetalis, adult symmetric polyarthralgia. HPV (naked circular dsDNA): types 6/11 benign condyloma acuminata; 16/18 cervical/oropharyngeal cancer (E6 degrades p53, E7 inactivates Rb). HBV (enveloped partially dsDNA Hepadnavirus using REVERSE TRANSCRIPTASE): HBsAg = active infection; HBeAg = high infectivity; anti-HBc IgM = ONLY marker positive during the WINDOW PERIOD; anti-HBs alone = vaccination. Adenovirus (naked dsDNA): pharyngoconjunctival fever, hemorrhagic cystitis. Poxviruses (largest DNA virus; replicates strictly in CYTOPLASM — Guarnieri bodies; molluscum contagiosum Henderson-Paterson bodies).",
+      "reviewTrap": "Trap: During the Hepatitis B 'window period' (after HBsAg disappears and before anti-HBs appears), IgM anti-HBc is the ONLY serological marker positive for acute infection.",
+      "anchors": [
+        {
+          "label": "StatPearls · Parvovirus B19",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482245/",
+          "locator": "ssDNA and aplastic crisis",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Hepatitis B Serology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Window period IgM anti-HBc",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Poxviruses & Molluscum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448132/",
+          "locator": "Cytoplasmic replication",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Adenovirus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559072/",
+          "locator": "Pharyngoconjunctival fever and cystitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC13-N",
+      "unitId": "MC13",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Respiratory & Exanthem RNA Viruses: Influenza, Measles, Mumps & Rubella",
+      "note": "Influenza (Orthomyxovirus, 8 segmented negative-sense RNA strands, replicates in NUCLEUS): Hemagglutinin (HA) binds sialic acid for entry; Neuraminidase (NA) cleaves sialic acid for viral release (inhibited by oseltamivir). Antigenic DRIFT (point mutations in HA/NA -> seasonal epidemics) vs Antigenic SHIFT (genetic reassortment of segmented RNA -> PANDEMICS, Influenza A only). Paramyxoviruses (non-segmented negative RNA): Measles (3 Cs + Koplik spots on buccal mucosa + Warthin-Finkeldey giant cells + SSPE years later); Mumps (parotitis, orchitis, aseptic meningitis); RSV (bronchiolitis in infants; F protein fusion -> nirsevimab/palivizumab); Parainfluenza (croup 'steeple sign'). Rubella (Togavirus): postauricular/suboccipital lymphadenopathy + congenital triad (cataracts, PDA, sensorineural deafness).",
+      "reviewTrap": "Trap: Antigenic SHIFT (reassortment of segmented RNA causing pandemics) occurs ONLY in Influenza A, whereas Antigenic DRIFT (point mutations causing annual epidemics) occurs in both Influenza A and B.",
+      "anchors": [
+        {
+          "label": "CDC · How Flu Viruses Change (Drift vs Shift)",
+          "url": "https://www.cdc.gov/flu/php/viruses/change.html",
+          "locator": "Antigenic shift vs drift",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "CDC · Types of Influenza Viruses",
+          "url": "https://www.cdc.gov/flu/php/viruses/index.html",
+          "locator": "HA/NA and Influenza A pandemics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC14-N",
+      "unitId": "MC14",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Enteroviruses, Hepatitis A/E & Rabies Post-Exposure Prophylaxis",
+      "note": "Picornaviruses (naked +ssRNA): Poliovirus (anterior horn cell destruction -> asymmetric flaccid paralysis; Salk IPV vs Sabin OPV); Coxsackie A (herpangina, hand-foot-mouth disease); Coxsackie B (myocarditis, Bornholm pleurodynia). HAV (fecal-oral, acute self-limiting) vs HEV (Hepevirus — waterborne epidemics in India, 20–25% fulminant hepatic failure mortality in PREGNANT women!). Rabies (Rhabdovirus, bullet-shaped, binds nicotinic ACh receptor -> retrograde axonal transport via dynein -> eosinophilic NEGRI BODIES in hippocampal pyramidal & cerebellar Purkinje cells). WHO Rabies PEP: Category II (nibbling/minor scratches without bleeding -> wound wash + vaccine); Category III (transdermal bites/scratches, mucous membrane licks -> wound wash + RIG infiltrated IN/AROUND wound + vaccine on Days 0, 3, 7, 14/28).",
+      "reviewTrap": "Trap: For a WHO Category III dog bite in an unvaccinated person, Rabies Immunoglobulin (RIG) must be infiltrated locally INTO AND AROUND the wound (not in the same syringe or site as the vaccine).",
+      "anchors": [
+        {
+          "label": "WHO · Rabies Fact Sheet & PEP Categories",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+          "locator": "Category II vs III and RIG",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Viral Hepatitis (HAV/HEV)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "HEV fulminant mortality in pregnancy",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Rabies & Negri Bodies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK620868/",
+          "locator": "Retrograde transport and Negri bodies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC15-N",
+      "unitId": "MC15",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Arboviruses: Dengue, Chikungunya, Japanese Encephalitis & KFD",
+      "note": "Dengue (Flavivirus, Aedes aegypti day-biter): 4 serotypes; secondary heterotypic infection triggers antibody-dependent enhancement (ADE) -> plasma leakage (rising hematocrit + thrombocytopenia -> DHF/DSS); NS1 antigen positive Days 1–5, IgM after Day 5. Chikungunya (Togavirus, Aedes): sudden high fever + crippling symmetric polyarthralgia/arthritis. Japanese Encephalitis (Flavivirus, Culex tritaeniorhynchus; pigs = amplifying host, water birds = reservoir; humans = dead-end host): bilateral thalamic/basal ganglia hyperintensity on MRI. Kyasanur Forest Disease (KFD, Karnataka/Western Ghats): Flavivirus transmitted by Haemaphysalis spinigera hard tick (monkeys = sentinel host). Yellow fever (Aedes, Councilman bodies in liver, 17D live vaccine).",
+      "reviewTrap": "Trap: In Japanese Encephalitis, pigs are the AMPLIFYING host (high viremia) and Culex tritaeniorhynchus is the vector, whereas humans are dead-end hosts.",
+      "anchors": [
+        {
+          "label": "WHO · Vector-Borne Diseases",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases",
+          "locator": "Aedes vs Culex arboviruses",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Dengue & Arboviruses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560717/",
+          "locator": "NS1 timing and ADE plasma leakage",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC16-N",
+      "unitId": "MC16",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "HIV Structure, Diagnosis & Opportunistic Infection CD4 Thresholds",
+      "note": "HIV-1 (Retrovirus, diploid +ssRNA): gp120 binds CD4 + CCR5 (macrophages/early) or CXCR4 (T cells/late); gp41 mediates fusion; gag encodes p24 capsid; pol encodes reverse transcriptase/integrase/protease. Screening: 4th-gen ELISA detects p24 antigen + HIV-1/2 antibodies (shortens window to ~2–3 weeks); infant <18 months requires HIV DNA/RNA PCR (maternal IgG crosses placenta!). CD4 thresholds: <200 -> Pneumocystis jirovecii pneumonia (TMP-SMX prophylaxis; elevated LDH, ground-glass infiltrates); <100 -> Toxoplasma gondii (multiple ring-enhancing brain lesions -> TMP-SMX) & Cryptococcus neoformans (India ink capsule, latex CrAg -> amphotericin B + flucytosine); <50 -> MAC & CMV retinitis. First-line India NACO ART: TLD (Tenofovir + Lamivudine + Dolutegravir).",
+      "reviewTrap": "Trap: In infants under 18 months born to HIV-positive mothers, HIV antibody tests are unreliable due to transplacental maternal IgG — diagnosis MUST be made by HIV DNA/RNA PCR.",
+      "anchors": [
+        {
+          "label": "StatPearls · HIV & Opportunistic Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "CD4 thresholds and 4th-gen ELISA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC17-N",
+      "unitId": "MC17",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Dimorphic Mycology: Histoplasma, Blastomyces, Coccidioides & Sporothrix",
+      "note": "Thermal dimorphism ('Mold in the Cold [25°C], Yeast in the Heat [37°C]'). Histoplasma capsulatum (bird/bat droppings; ONLY intracellular dimorphic yeast smaller than RBC inside macrophages; palatal ulcers/adrenal insufficiency in AIDS). Blastomyces dermatitidis (broad-based budding yeast, same size as RBC). Coccidioides immitis (desert dust; large thick-walled SPHERULES packed with endospores; erythema nodosum). Paracoccidioides brasiliensis ('mariner/pilot wheel' multiple budding). Talaromyces (Penicillium) marneffei (NE India/SE Asia HIV patients, bamboo rats, red soluble pigment on agar, transverse septum fission yeast). Sporothrix schenckii (rose thorn prick -> cigar-shaped budding yeast -> ascending lymphocutaneous nodules -> itraconazole).",
+      "reviewTrap": "Trap: Talaromyces marneffei (endemic in Northeast India among HIV patients) uniquely divides by binary fission with a central transverse septum (not budding) and produces a diffusible red pigment on Sabouraud agar.",
+      "anchors": [
+        {
+          "label": "StatPearls · Dimorphic Fungi",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "Histoplasma, Sporothrix, and dimorphism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC18-N",
+      "unitId": "MC18",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Opportunistic Mycology: Candida, Aspergillus, Mucor & Cryptococcus",
+      "note": "Candida albicans: pseudohyphae + budding yeasts at 20°C AND germ tube (Reynolds-Braude phenomenon) in serum at 37°C; chlamydospores on cornmeal agar; C. auris is multidrug-resistant nosocomial yeast. Aspergillus fumigatus: narrow SEPTATE hyphae branching at ACUTE 45-degree angles; ABPA (asthma + central bronchiectasis + IgE >1000), aspergilloma (fungus ball in TB cavity), invasive angioinvasive disease (halo sign, serum galactomannan -> VORICONAZOLE). Mucorales (Rhizopus/Mucor): BROAD, NON-SEPTATE (pauciseptate) ribbon-like hyphae branching at RIGHT 90-degree angles; rhino-orbital-cerebral black necrotic eschar in DKA/steroids -> liposomal AMPHOTERICIN B + surgical debridement (voriconazole has ZERO activity!). Cryptococcus neoformans: pigeon droppings, mucicarmine+/India ink thick polysaccharide capsule, urease+.",
+      "reviewTrap": "Trap: Voriconazole is first-line for invasive Aspergillus (septate, 45° branching), but it has ZERO activity against Mucorales (broad non-septate, 90° branching) — always use liposomal amphotericin B + debridement for mucormycosis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Opportunistic Fungal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "Aspergillus 45° vs Mucor 90°",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC19-N",
+      "unitId": "MC19",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Protozoa: Malaria, Leishmania, Entamoeba, Giardia & Cryptosporidium",
+      "note": "Plasmodium falciparum: multiple ring forms/RBC, appliqué/accolé forms, banana-shaped gametocytes, Maurers clefts, cerebral malaria (PfEMP1 cytoadherence) -> IV ARTESUNATE. P. vivax/ovale: Schuffner dots, dormant hepatic HYPNOZOITES -> chloroquine + PRIMAQUINE (check G6PD!). Leishmania donovani (Kala-azar, Phlebotomus argentipes sandfly): fever + massive splenomegaly + pancytopenia + hypergammaglobulinemia; amastigotes (LD bodies with kinetoplast) in splenic/marrow aspirate; rK39 rapid test -> single-dose liposomal AMPHOTERICIN B. Entamoeba histolytica: flask-shaped colonic ulcers, anchovy-sauce liver abscess, trophozoites with ingested RBCs (erythrophagocytosis) -> metronidazole + paromomycin. Giardia lamblia: pear-shaped binucleate 'falling-leaf' trophozoites, fatty foul diarrhea. Cryptosporidium parvum: acid-fast oocysts in HIV watery diarrhea -> nitazoxanide.",
+      "reviewTrap": "Trap: Erythrophagocytosis (ingested red blood cells inside trophozoites) is diagnostic of invasive Entamoeba histolytica and distinguishes it from commensal E. dispar.",
+      "anchors": [
+        {
+          "label": "WHO · Vector-Borne Parasitic Diseases",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases",
+          "locator": "Malaria and Kala-azar vectors",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Protozoal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560717/",
+          "locator": "Falciparum vs vivax and LD bodies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC20-N",
+      "unitId": "MC20",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Helminths: Neurocysticercosis, Echinococcus, Hookworm, Strongyloides & Filaria",
+      "note": "Taenia solium: eating undercooked pork (cysticercus) -> intestinal tapeworm; ingesting T. solium EGGS (fecal-oral) -> NEUROCYSTICERCOSIS (seizures, ring-enhancing lesion with scolex -> albendazole + steroids). Echinococcus granulosus (dog definitive host, sheep intermediate, human accidental dead-end): hepatic hydatid cyst with daughter cysts ('water-lily sign'; NEVER aspirate blindly -> anaphylaxis -> PAIR/surgery + albendazole). Diphyllobothrium latum (raw fish -> vitamin B12 megaloblastic anemia). Hookworm (Ancylostoma/Necator): skin penetration -> microcytic iron-deficiency anemia. Strongyloides stercoralis: rhabditiform larvae in stool (not eggs!), autoinfection -> fatal hyperinfection syndrome after STEROIDS -> IVERMECTIN. Wuchereria bancrofti (Culex quinquefasciatus): nocturnal periodicity, sheathed microfilaria with tail free of nuclei -> DEC.",
+      "reviewTrap": "Trap: Neurocysticercosis is acquired by ingesting Taenia solium EGGS (fecal-oral contamination — even in strict vegetarians!), NOT by eating pork cysticerci (which causes intestinal taeniasis).",
+      "anchors": [
+        {
+          "label": "WHO · Lymphatic Filariasis & Helminths",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases",
+          "locator": "Wuchereria and helminth vectors",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Helminthic Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560717/",
+          "locator": "Neurocysticercosis and Strongyloides",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "MC01-Q1",
+      "unitId": "MC01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Biological indicator for moist-heat steam autoclave",
+      "stem": "A hospital central sterile supply department validates its 121°C steam autoclave cycles weekly using spore strips. Which organism is the standard biological indicator for steam autoclaving?",
+      "options": [
+        {
+          "text": "Bacillus pumilus",
+          "rationale": "Standard biological indicator for ionizing gamma radiation."
+        },
+        {
+          "text": "Clostridium tetani",
+          "rationale": "Pathogenic toxigenic anaerobe never used as a routine indicator."
+        },
+        {
+          "text": "Geobacillus stearothermophilus",
+          "rationale": "Thermophilic spores of Geobacillus stearothermophilus are the gold-standard biological indicator for steam autoclaves and H2O2 plasma."
+        },
+        {
+          "text": "Bacillus atrophaeus (subtilis)",
+          "rationale": "Used for dry-heat hot air ovens and ethylene oxide sterilizers."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470356/",
+          "locator": "Geobacillus stearothermophilus indicator",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC01-Q2",
+      "unitId": "MC01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Spaulding classification of flexible fiberoptic endoscopes",
+      "stem": "Under the Spaulding classification, a flexible gastrointestinal endoscope contacts intact mucous membranes without entering sterile body cavities. What minimum reprocessing level is required?",
+      "options": [
+        {
+          "text": "Low-level disinfection with quaternary ammonium wipes",
+          "rationale": "Sufficient only for non-critical items touching intact skin (BP cuffs)."
+        },
+        {
+          "text": "Hot air oven dry-heat sterilization at 160°C",
+          "rationale": "Dry heat destroys heat-labile fiberoptic endoscopes."
+        },
+        {
+          "text": "High-level disinfection",
+          "rationale": "Endoscopes are semi-critical devices requiring at least high-level disinfection (destroying all vegetative bacteria, mycobacteria, fungi, and viruses)."
+        },
+        {
+          "text": "Simple soap and tap-water rinsing alone",
+          "rationale": "Completely inadequate for semi-critical mucosal instruments."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC · Spaulding Rational Approach to Disinfection & Sterilization",
+          "url": "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/rational-approach.html",
+          "locator": "Semi-critical high-level disinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC01-Q3",
+      "unitId": "MC01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Standard autoclave parameters for surgical packs",
+      "stem": "What are the standard holding temperature, pressure, and duration for routine moist-heat sterilization in a gravity-displacement steam autoclave?",
+      "options": [
+        {
+          "text": "121°C at 15 psi for 15 minutes",
+          "rationale": "Saturated steam at 121°C and 15 psi above atmospheric pressure for 15 minutes reliably destroys bacterial endospores."
+        },
+        {
+          "text": "160°C dry heat for 120 minutes",
+          "rationale": "Parameters for a dry-heat hot air oven, not an autoclave."
+        },
+        {
+          "text": "72°C for 15 seconds",
+          "rationale": "Flash pasteurization of milk, not sterilization."
+        },
+        {
+          "text": "100°C at 0 psi for 10 minutes",
+          "rationale": "Boiling kills vegetative bacteria but does not reliably destroy spores."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Sterilization & Disinfection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470356/",
+          "locator": "Autoclave 121C 15 psi 15 min",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC02-Q1",
+      "unitId": "MC02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Targeted therapy for NDM-1 carbapenemase Klebsiella",
+      "stem": "An ICU patient has bacteremia with Klebsiella pneumoniae producing New Delhi metallo-beta-lactamase-1 (NDM-1, Ambler Class B) plus an ESBL. Which beta-lactam combination provides targeted bactericidal coverage?",
+      "options": [
+        {
+          "text": "Meropenem high-dose monotherapy",
+          "rationale": "NDM-1 efficiently hydrolyzes all carbapenems."
+        },
+        {
+          "text": "Ceftazidime-avibactam plus aztreonam",
+          "rationale": "NDM-1 cannot hydrolyze aztreonam, while avibactam inhibits co-produced ESBL/AmpC enzymes that would otherwise degrade aztreonam."
+        },
+        {
+          "text": "Ceftriaxone plus vancomycin",
+          "rationale": "Neither agent covers NDM-1-producing Gram-negative rods."
+        },
+        {
+          "text": "Piperacillin-tazobactam monotherapy",
+          "rationale": "Completely hydrolyzed by NDM-1 metallo-beta-lactamase."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Antibiotic Resistance Mechanisms",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551704/",
+          "locator": "NDM-1 and aztreonam synergy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC02-Q2",
+      "unitId": "MC02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Molecular mechanism of MRSA beta-lactam resistance",
+      "stem": "Methicillin-resistant Staphylococcus aureus (MRSA) carries the mecA gene on the SCCmec cassette. What protein does mecA encode?",
+      "options": [
+        {
+          "text": "Altered penicillin-binding protein PBP2a",
+          "rationale": "PBP2a has markedly reduced affinity for almost all beta-lactams (except ceftaroline), allowing cell wall synthesis to continue."
+        },
+        {
+          "text": "Altered D-Ala-D-Lac peptidoglycan precursor",
+          "rationale": "Mechanism of vancomycin resistance (vanA) in VRE."
+        },
+        {
+          "text": "Extended-spectrum beta-lactamase enzyme",
+          "rationale": "MRSA resistance is target-site alteration, not beta-lactamase hydrolysis."
+        },
+        {
+          "text": "Multidrug RND efflux pump overexpression",
+          "rationale": "Classic mechanism in Pseudomonas, not mecA MRSA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · MRSA & mecA PBP2a",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482221/",
+          "locator": "mecA PBP2a",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC02-Q3",
+      "unitId": "MC02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Biochemical mechanism of vanA-mediated VRE resistance",
+      "stem": "Vancomycin-resistant Enterococcus faecium carrying the vanA operon resists vancomycin by modifying its cell wall peptidoglycan terminus from D-Ala-D-Ala to which structure?",
+      "options": [
+        {
+          "text": "Methylated 23S ribosomal RNA subunit",
+          "rationale": "Mechanism of macrolide/clindamycin (erm) resistance."
+        },
+        {
+          "text": "Lipopolysaccharide lipid A modification",
+          "rationale": "Mechanism of colistin/polymyxin resistance in Gram-negatives."
+        },
+        {
+          "text": "Poly-D-glutamic acid capsule",
+          "rationale": "Capsule of Bacillus anthracis."
+        },
+        {
+          "text": "D-Ala-D-Lactate",
+          "rationale": "Replacing the terminal D-alanine with D-lactate eliminates a critical hydrogen bond, dropping vancomycin affinity 1,000-fold."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Vancomycin-Resistant Enterococci",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513233/",
+          "locator": "D-Ala-D-Lac substitution",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC03-Q1",
+      "unitId": "MC03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Mandatory workup for Streptococcus gallolyticus bacteremia",
+      "stem": "A 66-year-old man is diagnosed with native-valve infective endocarditis caused by Streptococcus gallolyticus (formerly S. bovis). Besides IV ceftriaxone, which diagnostic procedure is MANDATORY?",
+      "options": [
+        {
+          "text": "Bone marrow biopsy for hairy cell leukemia",
+          "rationale": "Not associated with S. gallolyticus."
+        },
+        {
+          "text": "Full colonoscopy to screen for colorectal carcinoma",
+          "rationale": "S. gallolyticus bacteremia/endocarditis has a strong association with occult colonic adenomas and colorectal adenocarcinoma."
+        },
+        {
+          "text": "Serum anti-streptolysin O (ASO) titer",
+          "rationale": "Used for post-streptococcal Group A (S. pyogenes) sequelae."
+        },
+        {
+          "text": "High-resolution CT chest for pulmonary alveolar proteinosis",
+          "rationale": "PAP is linked to Nocardia, not S. gallolyticus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Group A & B Streptococci",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "S. gallolyticus colorectal cancer link",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC03-Q2",
+      "unitId": "MC03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Distinguishing S. pneumoniae from Viridans streptococci",
+      "stem": "Two alpha-hemolytic, catalase-negative Gram-positive cocci are isolated from sputum and blood. Which laboratory profile identifies Streptococcus pneumoniae over Viridans streptococci?",
+      "options": [
+        {
+          "text": "Novobiocin-resistant and urease-positive",
+          "rationale": "Identifies coagulase-negative Staphylococcus saprophyticus."
+        },
+        {
+          "text": "CAMP-positive and hippurate hydrolysis-positive",
+          "rationale": "Identifies Group B Streptococcus agalactiae."
+        },
+        {
+          "text": "Optochin-sensitive and bile-soluble",
+          "rationale": "S. pneumoniae is inhibited by optochin (P-disc) and lyses in bile salts (sodium deoxycholate), whereas Viridans strep are optochin-resistant and bile-insoluble."
+        },
+        {
+          "text": "Bacitracin-sensitive and PYR-positive",
+          "rationale": "Identifies beta-hemolytic Group A Streptococcus pyogenes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Streptococcus pneumoniae",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470537/",
+          "locator": "Optochin and bile solubility",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC03-Q3",
+      "unitId": "MC03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Immune evasion mechanism of Staphylococcus aureus Protein A",
+      "stem": "How does cell-wall Protein A of Staphylococcus aureus prevent phagocytosis by host neutrophils and macrophages?",
+      "options": [
+        {
+          "text": "Binds the Fc region of IgG to block opsonization and complement",
+          "rationale": "Binding IgG backwards via its Fc fragment prevents Fc-receptor recognition by phagocytes and blocks classical complement activation."
+        },
+        {
+          "text": "Cross-links MHC-II and TCR non-specifically as a superantigen",
+          "rationale": "Mechanism of TSST-1, not Protein A."
+        },
+        {
+          "text": "Directly lyses neutrophil membranes via lecithinase",
+          "rationale": "Mechanism of Clostridium perfringens alpha-toxin."
+        },
+        {
+          "text": "Cleaves secretory IgA at its hinge region on mucosal surfaces",
+          "rationale": "Mechanism of IgA protease (S. pneumoniae, H. influenzae, Neisseria)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Staphylococcus aureus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441868/",
+          "locator": "Protein A IgG Fc binding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC04-Q1",
+      "unitId": "MC04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Unique polypeptide capsule of Bacillus anthracis",
+      "stem": "A wool-sorter develops a painless black necrotic eschar surrounded by brawny edema on his forearm; biopsy shows Gram-positive boxcar-shaped rods. What is unique about this organism's antiphagocytic capsule?",
+      "options": [
+        {
+          "text": "Composed of polyribosylribitol phosphate (PRP)",
+          "rationale": "Describes Haemophilus influenzae type b capsule."
+        },
+        {
+          "text": "Composed of polypeptide (poly-D-glutamic acid)",
+          "rationale": "Bacillus anthracis is the sole pathogenic bacterium with a protein/polypeptide capsule rather than a polysaccharide capsule."
+        },
+        {
+          "text": "Composed of hyaluronic acid identical to host connective tissue",
+          "rationale": "Describes Streptococcus pyogenes capsule."
+        },
+        {
+          "text": "Composed of mycolic acid arabinogalactan",
+          "rationale": "Describes the Mycobacterial cell wall."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Bacillus & Anthrax",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470553/",
+          "locator": "Poly-D-glutamate capsule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC04-Q2",
+      "unitId": "MC04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Tetanospasmin vs botulinum toxin clinical contrast",
+      "stem": "An unvaccinated farmer steps on a rusty nail and develops trismus (lockjaw) and opisthotonos 8 days later. Both tetanospasmin and botulinum toxin cleave SNARE proteins — why does tetanus cause SPASTIC rather than flaccid paralysis?",
+      "options": [
+        {
+          "text": "Stimulates excessive ACh release at skeletal muscle endplates",
+          "rationale": "Tetanospasmin acts centrally by blocking inhibitory neurotransmitters, not by enhancing peripheral ACh release."
+        },
+        {
+          "text": "Directly activates skeletal muscle ryanodine receptors",
+          "rationale": "Mechanism of malignant hyperthermia, not tetanus."
+        },
+        {
+          "text": "Travels retrogradely to spinal Renshaw cells to block GABA/glycine",
+          "rationale": "Tetanospasmin inhibits inhibitory interneurons in the CNS (unopposed alpha motor firing = spasticity), whereas botulinum acts peripherally at the NMJ blocking ACh."
+        },
+        {
+          "text": "Inhibits acetylcholinesterase in the neuromuscular cleft",
+          "rationale": "Mechanism of organophosphate poisoning."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Clostridium & Diphtheria Toxins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507773/",
+          "locator": "Tetanospasmin GABA/glycine blockade",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC04-Q3",
+      "unitId": "MC04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Empiric antibiotic coverage for Listeria meningitis",
+      "stem": "A 72-year-old man on chronic prednisolone presents with fever, neck stiffness, and CSF showing Gram-positive rods exhibiting tumbling motility at 25°C. Which antibiotic MUST be added to ceftriaxone + vancomycin?",
+      "options": [
+        {
+          "text": "IV metronidazole",
+          "rationale": "Covers anaerobes, not aerobic Listeria."
+        },
+        {
+          "text": "IV cefepime",
+          "rationale": "All cephalosporins lack reliable activity against Listeria."
+        },
+        {
+          "text": "IV aztreonam",
+          "rationale": "Active only against aerobic Gram-negative rods."
+        },
+        {
+          "text": "IV ampicillin",
+          "rationale": "Listeria monocytogenes is intrinsically resistant to ALL cephalosporins (including ceftriaxone); IV ampicillin (often plus gentamicin) is first-line."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Clostridium & Diphtheria Toxins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507773/",
+          "locator": "Listeria ampicillin coverage",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC05-Q1",
+      "unitId": "MC05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Complement deficiency predisposing to recurrent meningococcemia",
+      "stem": "A 19-year-old college student experiences his third episode of invasive Neisseria meningitidis bacteremia. Total hemolytic complement (CH50) is undetectable. Deficiency of which complement components is most likely?",
+      "options": [
+        {
+          "text": "Classical C1q component alone",
+          "rationale": "Early classical defects (C1q/C2/C4) primarily predispose to SLE and immune-complex disease."
+        },
+        {
+          "text": "C1 esterase inhibitor (C1-INH)",
+          "rationale": "Causes hereditary angioedema, not recurrent Neisseria infection."
+        },
+        {
+          "text": "Decay-accelerating factor (CD55)",
+          "rationale": "Deficiency causes paroxysmal nocturnal hemoglobinuria."
+        },
+        {
+          "text": "Terminal membrane attack complex (C5–C9)",
+          "rationale": "Bactericidal lysis of Neisseria species critically depends on the C5b–C9 membrane attack complex."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Neisseria meningitidis & gonorrhoeae",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549849/",
+          "locator": "C5-C9 MAC deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC05-Q2",
+      "unitId": "MC05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Sugar fermentation differentiating Neisseria species",
+      "stem": "Both Neisseria meningitidis and Neisseria gonorrhoeae are oxidase-positive Gram-negative diplococci growing on Thayer-Martin agar. Which sugar fermentation test distinguishes them?",
+      "options": [
+        {
+          "text": "N. gonorrhoeae ferments maltose and glucose; N. meningitidis ferments glucose only",
+          "rationale": "Neisseria meningitidis ferments both maltose and glucose, whereas N. gonorrhoeae ferments glucose only."
+        },
+        {
+          "text": "N. gonorrhoeae ferments lactose; N. meningitidis ferments sucrose",
+          "rationale": "Neither pathogenic Neisseria ferments lactose or sucrose."
+        },
+        {
+          "text": "N. meningitidis ferments maltose and glucose; N. gonorrhoeae ferments glucose only",
+          "rationale": "Mnemonic: Meningitidis = Maltose + Glucose; Gonorrhoeae = Glucose only."
+        },
+        {
+          "text": "Neither organism ferments glucose; both ferment mannitol",
+          "rationale": "Both ferment glucose; mannitol fermentation is for S. aureus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Neisseria meningitidis & gonorrhoeae",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549849/",
+          "locator": "Maltose vs glucose fermentation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC05-Q3",
+      "unitId": "MC05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Pertussis toxin mechanism causing extreme lymphocytosis",
+      "stem": "An unvaccinated 4-month-old infant has paroxysmal coughing spells with an inspiratory whoop and a WBC count of 48,000/mm3 (82% mature lymphocytes). How does pertussis toxin act intracellularly?",
+      "options": [
+        {
+          "text": "Inactivates host 60S ribosomal subunit directly",
+          "rationale": "Mechanism of Shiga toxin."
+        },
+        {
+          "text": "Cleaves host synaptobrevin SNARE proteins",
+          "rationale": "Mechanism of tetanus and botulinum toxins."
+        },
+        {
+          "text": "ADP-ribosylates stimulatory Gs protein directly",
+          "rationale": "Mechanism of cholera toxin and ETEC heat-labile toxin."
+        },
+        {
+          "text": "ADP-ribosylates inhibitory Gi protein, increasing intracellular cAMP",
+          "rationale": "Disabling Gi removes inhibition of adenylyl cyclase -> high cAMP impairs chemokine-driven lymphocyte migration out of blood, causing striking lymphocytosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Haemophilus & Bordetella",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558903/",
+          "locator": "Pertussis toxin Gi inhibition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC06-Q1",
+      "unitId": "MC06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Best diagnostic test in the first week of typhoid fever",
+      "stem": "A 22-year-old man from Bengaluru presents on Day 4 of step-ladder fever (39.5°C), relative bradycardia (pulse 76/min), and abdominal discomfort. Which test has the HIGHEST diagnostic yield on Day 4?",
+      "options": [
+        {
+          "text": "Widal agglutination titer",
+          "rationale": "Low sensitivity in Week 1 before anti-O/H antibodies develop."
+        },
+        {
+          "text": "Routine urine culture",
+          "rationale": "Positive mainly in Week 3–4 (low sensitivity)."
+        },
+        {
+          "text": "Stool microscopy for ova and cysts",
+          "rationale": "Does not diagnose bacterial Salmonella enterica serovar Typhi."
+        },
+        {
+          "text": "Blood culture",
+          "rationale": "Bacteremia peaks during Week 1 of enteric fever (blood culture sensitivity ~80–90%), whereas Widal antibodies and stool cultures rise in Weeks 2–3."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf · Salmonella & Shigella",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK8035/",
+          "locator": "Week 1 blood culture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC06-Q2",
+      "unitId": "MC06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Why antibiotics are contraindicated in EHEC O157:H7",
+      "stem": "A 5-year-old boy develops afebrile bloody diarrhea after eating an undercooked burger; stool culture on sorbitol-MacConkey agar yields colorless (sorbitol-negative) colonies of E. coli O157:H7. Why are antibiotics AVOIDED?",
+      "options": [
+        {
+          "text": "Shiga toxin inactivates beta-lactam and macrolide rings",
+          "rationale": "Shiga toxin inhibits 60S ribosomes, not antibiotics."
+        },
+        {
+          "text": "EHEC O157:H7 is pan-resistant to all oral and IV antibiotics",
+          "rationale": "It is usually susceptible, but killing it worsens toxin-mediated HUS."
+        },
+        {
+          "text": "Antibiotics trigger Shiga toxin release and increase HUS risk",
+          "rationale": "Bacterial lysis/SOS phage induction releases massive Shiga-like toxin, precipitating hemolytic uremic syndrome (MAHA, thrombocytopenia, AKI)."
+        },
+        {
+          "text": "Antibiotics cause permanent toxic megacolon via Cl- channels",
+          "rationale": "HUS precipitation from Shiga toxin surge is the specific contraindication."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Enterobacteriaceae & E. coli",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK564298/",
+          "locator": "EHEC O157:H7 and HUS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC06-Q3",
+      "unitId": "MC06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Microbiologic contrast between Salmonella and Shigella",
+      "stem": "Both Salmonella and Shigella are non-lactose fermenting Enterobacteriaceae. Which pair of laboratory properties distinguishes Salmonella from Shigella?",
+      "options": [
+        {
+          "text": "Salmonella requires 10 organisms to infect; Shigella requires >10^5",
+          "rationale": "Reversed: Shigella is acid-stable (tiny ID50 ~10–100); Salmonella is acid-labile (high ID50)."
+        },
+        {
+          "text": "Salmonella is oxidase-positive; Shigella is oxidase-negative",
+          "rationale": "All Enterobacteriaceae are oxidase-negative."
+        },
+        {
+          "text": "Salmonella is urease-positive; Shigella swarms on blood agar",
+          "rationale": "Both describe Proteus mirabilis."
+        },
+        {
+          "text": "Salmonella is motile and produces H2S; Shigella is non-motile and H2S-negative",
+          "rationale": "Salmonella forms black H2S colonies on XLD/HE agar and is flagellated; Shigella is non-motile and H2S-negative."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf · Salmonella & Shigella",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK8035/",
+          "locator": "Motility and H2S production",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC07-Q1",
+      "unitId": "MC07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Pseudomonas Exotoxin A shared mechanism with diphtheria",
+      "stem": "A neutropenic leukemia patient develops rapidly necrotic black skin ulcers (ecthyma gangrenosum) with blood cultures growing oxidase-positive, pyocyanin-producing rods. Its Exotoxin A shares the exact molecular mechanism of which other bacterial toxin?",
+      "options": [
+        {
+          "text": "Diphtheria toxin (ADP-ribosylation of EF-2)",
+          "rationale": "Both Pseudomonas Exotoxin A and Corynebacterium diphtheriae toxin inactivate Elongation Factor-2, halting host protein synthesis."
+        },
+        {
+          "text": "Pertussis toxin (ADP-ribosylation of Gi)",
+          "rationale": "Pertussis toxin disables Gi."
+        },
+        {
+          "text": "Cholera toxin (ADP-ribosylation of Gs)",
+          "rationale": "Cholera toxin activates Gs/cAMP."
+        },
+        {
+          "text": "Clostridium perfringens alpha-toxin (lecithinase)",
+          "rationale": "Degrades cell-membrane phospholipids."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Pseudomonas aeruginosa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Exotoxin A EF-2 inactivation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC07-Q2",
+      "unitId": "MC07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Vibrio cholerae selective medium and toxin mechanism",
+      "stem": "A patient from a flood-affected district presents with effortless profuse 'rice-water' diarrhea and severe dehydration. Stool plated on TCBS agar grows yellow sucrose-fermenting colonies. How does cholera toxin cause secretory diarrhea?",
+      "options": [
+        {
+          "text": "Directly invades and ulcerates colonic mucosal crypts",
+          "rationale": "Vibrio cholerae is strictly noninvasive (zero mucosal inflammation or fecal WBCs)."
+        },
+        {
+          "text": "ADP-ribosylates Gs, permanently activating adenylyl cyclase and CFTR Cl- efflux",
+          "rationale": "Elevated intracellular cAMP opens apical CFTR Cl- channels and blocks NaCl absorption, pulling massive water into the gut lumen."
+        },
+        {
+          "text": "Activates guanylyl cyclase to increase intracellular cGMP",
+          "rationale": "Mechanism of ETEC heat-stable (ST) toxin."
+        },
+        {
+          "text": "Blocks Na+/K+-ATPase pumps on the basolateral membrane",
+          "rationale": "Cholera acts via Gs-cAMP-CFTR, not Na+/K+-ATPase blockade."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Vibrio cholerae",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534233/",
+          "locator": "Cholera toxin Gs-cAMP",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC07-Q3",
+      "unitId": "MC07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Campylobacter jejuni link to Guillain-Barre syndrome",
+      "stem": "Ten days after recovering from fever and bloody diarrhea triggered by undercooked poultry, a 28-year-old man develops ascending symmetric lower-limb weakness and areflexia. Which organism is the most common antecedent trigger?",
+      "options": [
+        {
+          "text": "Vibrio cholerae (O1 El Tor biotype)",
+          "rationale": "Causes noninvasive rice-water diarrhea without GBS association."
+        },
+        {
+          "text": "Campylobacter jejuni (molecular mimicry with GM1 ganglioside)",
+          "rationale": "Curved, 42°C-growing C. jejuni lipooligosaccharides mimic peripheral nerve GM1 gangliosides, triggering GBS."
+        },
+        {
+          "text": "Helicobacter pylori (CagA+ strain)",
+          "rationale": "Associated with PUD, gastric adenocarcinoma, and MALT lymphoma."
+        },
+        {
+          "text": "Bacillus cereus (emetic toxin)",
+          "rationale": "Causes brief self-limited vomiting from reheated rice."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Vibrio cholerae",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534233/",
+          "locator": "Curved Gram-negative enteric pathogens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC08-Q1",
+      "unitId": "MC08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Target gene of CBNAAT (GeneXpert MTB/RIF)",
+      "stem": "Under India's NTEP guidelines, a patient with suspected pulmonary tuberculosis undergoes upfront sputum CBNAAT (GeneXpert MTB/RIF). Mutation in which mycobacterial gene detects rifampicin resistance?",
+      "options": [
+        {
+          "text": "pncA gene (pyrazinamidase)",
+          "rationale": "Confers pyrazinamide resistance."
+        },
+        {
+          "text": "gyrA gene (DNA gyrase)",
+          "rationale": "Confers fluoroquinolone resistance (pre-XDR/XDR-TB)."
+        },
+        {
+          "text": "katG gene (catalase-peroxidase)",
+          "rationale": "Mutation in katG (or inhA) confers ISONIAZID resistance, not rifampicin."
+        },
+        {
+          "text": "rpoB gene (RNA polymerase beta-subunit)",
+          "rationale": "Over 95% of rifampicin resistance maps to the 81-bp RRDR of rpoB, detected rapidly by CBNAAT."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO · Automated Real-Time NAAT (Xpert MTB/RIF) Policy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK254325/",
+          "locator": "rpoB rifampicin resistance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC08-Q2",
+      "unitId": "MC08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Immunologic polarization of tuberculoid vs lepromatous leprosy",
+      "stem": "A patient with Hansen disease presents with diffuse symmetric skin thickening, leonine facies, madarosis, abundant acid-fast bacilli in foamy Virchow cells, and a NEGATIVE lepromin skin test. Which T-helper cytokine profile dominates?",
+      "options": [
+        {
+          "text": "Th2 response (IL-4, IL-10) with weak cell-mediated immunity",
+          "rationale": "Lepromatous (multibacillary) leprosy has a poor Th1 / dominant Th2 humoral response, permitting unchecked bacillary proliferation."
+        },
+        {
+          "text": "Complete absence of B lymphocytes and immunoglobulins",
+          "rationale": "Lepromatous leprosy actually has hypergammaglobulinemia (ineffective antibodies)."
+        },
+        {
+          "text": "IgE-mediated mast cell degranulation alone",
+          "rationale": "Not the mechanism of lepromatous polar leprosy."
+        },
+        {
+          "text": "Strong Th1 response (IFN-gamma, IL-2) with granulomas",
+          "rationale": "Characterizes tuberculoid (paucibacillary) leprosy with positive lepromin test."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Leprosy (Hansen Disease)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Lepromatous Th2 polarization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC08-Q3",
+      "unitId": "MC08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Decolorizer concentration in ZN staining of M. leprae vs M. tuberculosis",
+      "stem": "Why does modified Ziehl-Neelsen (Fite-Faraco) staining for Mycobacterium leprae use 5% sulfuric acid rather than the 20% sulfuric acid used for M. tuberculosis?",
+      "options": [
+        {
+          "text": "M. leprae lacks any cell-wall mycolic acids",
+          "rationale": "M. leprae possesses mycolic acids, just less tightly retained under harsh acid."
+        },
+        {
+          "text": "M. leprae is strictly a Gram-negative coccobacillus",
+          "rationale": "M. leprae is an acid-fast mycobacterium."
+        },
+        {
+          "text": "M. leprae is less strongly acid-fast and decolorizes with 20% acid",
+          "rationale": "M. leprae retains carbol fuchsin with 5% H2SO4 (and Nocardia with 1% H2SO4), whereas M. tuberculosis withstands 20% H2SO4."
+        },
+        {
+          "text": "20% acid dissolves the glass slide during slit-skin smear",
+          "rationale": "Unrelated to glass slide integrity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Leprosy (Hansen Disease)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "5% H2SO4 modified ZN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC09-Q1",
+      "unitId": "MC09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Diagnosis and treatment of scrub typhus in India",
+      "stem": "A 34-year-old agricultural worker from Tamil Nadu presents with 7 days of high fever, hepatosplenomegaly, thrombocytopenia, and a painless necrotic black eschar in the axilla; Weil-Felix test is strongly positive for OX-K. What is the causative agent and drug of choice?",
+      "options": [
+        {
+          "text": "Bacillus anthracis; oral fluconazole",
+          "rationale": "Fluconazole is an antifungal; anthrax eschar is OX-K negative."
+        },
+        {
+          "text": "Orientia tsutsugamushi; oral or IV doxycycline",
+          "rationale": "Scrub typhus (chigger mite vector, painless eschar, Weil-Felix OX-K+) responds dramatically to doxycycline (azithromycin in pregnancy)."
+        },
+        {
+          "text": "Leptospira interrogans; oral metronidazole",
+          "rationale": "Leptospirosis lacks an eschar and OX-K positivity."
+        },
+        {
+          "text": "Rickettsia prowazekii; IV ceftriaxone",
+          "rationale": "Epidemic louse-borne typhus is OX-19 positive and beta-lactams are ineffective."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Scrub Typhus & Rickettsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560808/",
+          "locator": "Orientia tsutsugamushi doxycycline",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC09-Q2",
+      "unitId": "MC09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Monitoring syphilis treatment response: VDRL vs FTA-ABS",
+      "stem": "A 29-year-old man treated with benzathine penicillin G for secondary syphilis returns 6 months later for follow-up. Which serological test is used to confirm cure (4-fold drop in titer)?",
+      "options": [
+        {
+          "text": "Non-treponemal quantitative VDRL or RPR titer",
+          "rationale": "VDRL/RPR titers correlate with disease activity and fall >=4-fold after cure, whereas treponemal tests (FTA-ABS/TPHA) remain positive lifelong."
+        },
+        {
+          "text": "Treponemal FTA-ABS IgG test",
+          "rationale": "Remains reactive for life even after successful cure."
+        },
+        {
+          "text": "Dark-field microscopy of healed skin",
+          "rationale": "Useful only on moist active primary chancre or condyloma lata exudate."
+        },
+        {
+          "text": "Treponema pallidum hemagglutination (TPHA)",
+          "rationale": "Treponemal test that does not revert to negative after cure."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Syphilis & Spirochetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "VDRL/RPR treatment monitoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC09-Q3",
+      "unitId": "MC09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Jarisch-Herxheimer reaction after penicillin for syphilis",
+      "stem": "Four hours after receiving IM benzathine penicillin G for secondary syphilis, a patient develops fever (39°C), rigors, myalgias, and temporary intensification of his rash without urticaria or wheezing. What is the mechanism and management?",
+      "options": [
+        {
+          "text": "Immune-complex serum sickness requiring IV steroids",
+          "rationale": "Serum sickness occurs 7–14 days later, not within 4 hours."
+        },
+        {
+          "text": "IgE-mediated anaphylaxis; lifelong penicillin avoidance",
+          "rationale": "Lacks urticaria, angioedema, or bronchospasm."
+        },
+        {
+          "text": "Spirochetal lysis cytokine release; supportive antipyretics",
+          "rationale": "Jarisch-Herxheimer reaction is a self-limiting inflammatory surge from rapid treponemal lysis; do not mislabel as penicillin allergy."
+        },
+        {
+          "text": "Treatment failure from penicillin-resistant Treponema",
+          "rationale": "T. pallidum remains universally susceptible to penicillin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Syphilis & Spirochetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Jarisch-Herxheimer reaction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC10-Q1",
+      "unitId": "MC10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Actinomyces vs Nocardia microbiology and therapy",
+      "stem": "Two months after a molar extraction, a 42-year-old man develops a painless indurated jaw mass with sinus tracts discharging yellow granules; Gram stain shows anaerobic, non-acid-fast branching Gram-positive filaments. What is the organism and drug of choice?",
+      "options": [
+        {
+          "text": "Mycobacterium tuberculosis; RIPE therapy",
+          "rationale": "Strongly acid-fast, non-branching, no sulfur granules."
+        },
+        {
+          "text": "Aspergillus fumigatus; oral voriconazole",
+          "rationale": "Eukaryotic fungus with wider septate 45° hyphae, not bacterial filaments."
+        },
+        {
+          "text": "Actinomyces israelii; high-dose penicillin G",
+          "rationale": "Cervicofacial 'lumpy jaw' with yellow sulfur granules from anaerobic, non-acid-fast branching filaments is classic Actinomyces."
+        },
+        {
+          "text": "Nocardia asteroides; trimethoprim-sulfamethoxazole",
+          "rationale": "Nocardia is AEROBIC, weakly acid-fast (1% H2SO4), and causes cavitary lung/brain abscesses."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Actinomycosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441831/",
+          "locator": "Lumpy jaw sulfur granules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC10-Q2",
+      "unitId": "MC10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Nocardia cavitary pneumonia and brain abscess in transplant recipient",
+      "stem": "A renal transplant recipient on tacrolimus develops cavitary pneumonia and a ring-enhancing frontal brain abscess; sputum shows aerobic, beaded, branching Gram-positive rods that stain positive with 1% sulfuric acid modified ZN. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Oral penicillin V monotherapy",
+          "rationale": "Penicillin treats Actinomyces, not Nocardia."
+        },
+        {
+          "text": "Trimethoprim-sulfamethoxazole (TMP-SMX)",
+          "rationale": "TMP-SMX is the cornerstone first-line agent for Nocardia (often combined with imipenem/amikacin in CNS disease)."
+        },
+        {
+          "text": "Liposomal amphotericin B",
+          "rationale": "Antifungal agent with zero activity against bacterial Nocardia."
+        },
+        {
+          "text": "Oral metronidazole",
+          "rationale": "Ineffective against strict aerobe Nocardia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Nocardiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482151/",
+          "locator": "Nocardia TMP-SMX first-line",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC10-Q3",
+      "unitId": "MC10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Castaneda biphasic medium for Brucella",
+      "stem": "A veterinarian drinking unpasteurized goat milk develops undulating fever, night sweats, and sacroiliitis. Which specialized blood culture system is classically used to isolate Brucella species?",
+      "options": [
+        {
+          "text": "Potassium tellurite blood agar",
+          "rationale": "Selective medium for Corynebacterium diphtheriae."
+        },
+        {
+          "text": "Castaneda biphasic medium (solid slant + liquid broth)",
+          "rationale": "Castaneda biphasic medium minimizes subculturing and laboratory aerosol exposure when isolating slow-growing Brucella."
+        },
+        {
+          "text": "Lowenstein-Jensen egg-based medium",
+          "rationale": "Medium for Mycobacterium tuberculosis."
+        },
+        {
+          "text": "Thiosulfate-citrate-bile salts-sucrose (TCBS) agar",
+          "rationale": "Selective medium for Vibrio species."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Actinomycosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441831/",
+          "locator": "Fastidious bacterial isolation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC11-Q1",
+      "unitId": "MC11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Identity of atypical Downey lymphocytes in EBV mononucleosis",
+      "stem": "A 20-year-old student has exudative pharyngitis, posterior cervical lymphadenopathy, splenomegaly, and a positive heterophile antibody test. What cell population comprises the abundant atypical (Downey) lymphocytes on peripheral smear?",
+      "options": [
+        {
+          "text": "Activated natural killer basophils",
+          "rationale": "Incorrect lineage."
+        },
+        {
+          "text": "Reactive CD8+ cytotoxic T lymphocytes",
+          "rationale": "EBV infects B cells via CD21, triggering massive expansion of reactive CD8+ cytotoxic T cells (Downey cells) that attack infected B cells."
+        },
+        {
+          "text": "Multinucleated Langerhans giant cells",
+          "rationale": "Seen in granulomatous inflammation, not peripheral blood in EBV."
+        },
+        {
+          "text": "EBV-infected neoplastic B lymphoblasts",
+          "rationale": "Downey cells are benign reactive CD8+ T cells, not malignant B blasts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cytomegalovirus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556023/",
+          "locator": "Mononucleosis atypical CD8+ T cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC11-Q2",
+      "unitId": "MC11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cytomegalovirus owl-eye inclusions and congenital sequelae",
+      "stem": "A newborn with microcephaly, petechiae, hepatosplenomegaly, and periventricular intracranial calcifications on cranial ultrasound has a urine PCR positive for CMV. What characteristic histopathologic inclusion does CMV produce?",
+      "options": [
+        {
+          "text": "Extracellular amorphous eosinophilic Councilman bodies",
+          "rationale": "Apoptotic hepatocytes seen in yellow fever and viral hepatitis."
+        },
+        {
+          "text": "Large basophilic intranuclear 'owl-eye' inclusions",
+          "rationale": "CMV induces cytomegaly with prominent basophilic intranuclear inclusions surrounded by a clear halo ('owl-eye')."
+        },
+        {
+          "text": "Intracytoplasmic Guarnieri bodies",
+          "rationale": "Seen in smallpox/vaccinia poxviruses."
+        },
+        {
+          "text": "Eosinophilic intracytoplasmic Negri bodies",
+          "rationale": "Pathognomonic for rabies virus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cytomegalovirus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556023/",
+          "locator": "Owl-eye inclusions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC12-Q1",
+      "unitId": "MC12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B window period serological marker",
+      "stem": "A 32-year-old man recovering from acute hepatitis B has negative HBsAg, negative anti-HBs, and negative HBeAg. Which single serological marker confirms recent acute HBV infection during this 'window period'?",
+      "options": [
+        {
+          "text": "IgG anti-HBs",
+          "rationale": "Not yet detectable during the window period."
+        },
+        {
+          "text": "Isolated HBsAg mutant screen",
+          "rationale": "IgM anti-HBc is the standard window-period test."
+        },
+        {
+          "text": "IgG anti-HBe alone",
+          "rationale": "Not the diagnostic marker of acute window-period infection."
+        },
+        {
+          "text": "IgM anti-HBc",
+          "rationale": "During the window period between HBsAg clearance and anti-HBs appearance, IgM anti-HBc is the sole positive marker of acute HBV."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Hepatitis B Serology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Window period IgM anti-HBc",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC12-Q2",
+      "unitId": "MC12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Parvovirus B19 aplastic crisis in sickle cell disease",
+      "stem": "An 8-year-old child with sickle cell disease presents with severe pallor, hemoglobin 4.6 g/dL, and a reticulocyte count of 0.1% (normal WBC and platelets). Which single-stranded DNA virus is the most likely cause?",
+      "options": [
+        {
+          "text": "Parvovirus B19",
+          "rationale": "Parvovirus B19 (only ssDNA virus) selectively infects and lyses bone marrow erythroid precursors via the globoside P-antigen, causing transient aplastic crisis."
+        },
+        {
+          "text": "Adenovirus type 11",
+          "rationale": "Causes hemorrhagic cystitis, not erythroid aplasia."
+        },
+        {
+          "text": "Epstein-Barr virus",
+          "rationale": "Double-stranded DNA herpesvirus; does not classically cause pure red-cell aplastic crisis."
+        },
+        {
+          "text": "Molluscum contagiosum virus",
+          "rationale": "Causes umbilicated cutaneous papules."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Parvovirus B19",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482245/",
+          "locator": "Aplastic crisis in hemolytic anemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC13-Q1",
+      "unitId": "MC13",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Antigenic shift vs antigenic drift in Influenza A",
+      "stem": "Which genetic mechanism enables Influenza A (and NOT Influenza B) to cause sudden global pandemics?",
+      "options": [
+        {
+          "text": "Integration of proviral DNA into host alveolar chromosomes",
+          "rationale": "Influenza is an RNA orthomyxovirus without reverse transcriptase."
+        },
+        {
+          "text": "Deletion of viral neuraminidase completely",
+          "rationale": "Neuraminidase is essential for progeny virion release."
+        },
+        {
+          "text": "Antigenic drift via single-base point mutations in HA",
+          "rationale": "Drift causes minor seasonal epidemics in both Influenza A and B."
+        },
+        {
+          "text": "Antigenic shift via reassortment of segmented RNA genomes",
+          "rationale": "Co-infection of a host (e.g., swine) with avian and human Influenza A strains reassorts the 8 RNA segments, creating novel HA/NA subtypes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC · How Flu Viruses Change (Drift vs Shift)",
+          "url": "https://www.cdc.gov/flu/php/viruses/change.html",
+          "locator": "Reassortment antigenic shift",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC13-Q2",
+      "unitId": "MC13",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Oseltamivir target in the influenza replication cycle",
+      "stem": "How does oral oseltamivir shorten the duration of Influenza A and B illness when started within 48 hours of symptom onset?",
+      "options": [
+        {
+          "text": "Inhibits host RNA polymerase II directly",
+          "rationale": "Oseltamivir does not inhibit host polymerase."
+        },
+        {
+          "text": "Blocks M2 ion channel uncoating in Influenza A and B",
+          "rationale": "Amantadine/rimantadine block M2 (Influenza A only, now resistant)."
+        },
+        {
+          "text": "Blocks hemagglutinin binding to CD4 receptors",
+          "rationale": "Influenza HA binds sialic acid, not CD4."
+        },
+        {
+          "text": "Inhibits viral neuraminidase, preventing release of progeny virions",
+          "rationale": "Neuraminidase cleaves host cell sialic acid to release budding virions; blocking it traps newly formed viruses on the cell surface."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC · Types of Influenza Viruses",
+          "url": "https://www.cdc.gov/flu/php/viruses/index.html",
+          "locator": "Neuraminidase function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC14-Q1",
+      "unitId": "MC14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "WHO Category III rabies post-exposure prophylaxis",
+      "stem": "An unvaccinated 10-year-old boy suffers a deep bleeding stray-dog bite on his calf (WHO Category III exposure). After thorough 15-minute soap-and-water washing, what is the mandatory PEP protocol?",
+      "options": [
+        {
+          "text": "Observe the stray dog for 10 days before starting vaccine",
+          "rationale": "Never delay PEP after a stray/unobservable dog bite."
+        },
+        {
+          "text": "Rabies vaccine alone; RIG is reserved for head/neck bites",
+          "rationale": "ALL Category III bites anywhere on the body require RIG in unvaccinated individuals."
+        },
+        {
+          "text": "Rabies immunoglobulin infiltrated into/around wound + rabies vaccine series",
+          "rationale": "Category III exposures require BOTH passive immunity (RIG locally in/around the bite) and active immunization (vaccine at a distant site)."
+        },
+        {
+          "text": "Primary suturing of the bite wound plus oral acyclovir",
+          "rationale": "Avoid tight primary closure and acyclovir has zero rabies activity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO · Rabies Fact Sheet & PEP Categories",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/rabies",
+          "locator": "Category III RIG + vaccine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC14-Q2",
+      "unitId": "MC14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis E fulminant hepatic failure in pregnancy",
+      "stem": "During a monsoon waterborne jaundice outbreak in North India, a 27-year-old woman in her third trimester develops acute jaundice, INR 3.4, and grade 3 hepatic encephalopathy. Which enteric virus carries a ~20–25% case-fatality rate in pregnancy?",
+      "options": [
+        {
+          "text": "Norovirus (Caliciviridae)",
+          "rationale": "Causes acute vomiting/diarrhea, not fulminant hepatitis."
+        },
+        {
+          "text": "Hepatitis E virus (HEV)",
+          "rationale": "Fecal-oral HEV (genotype 1 in India) uniquely causes high rates of fulminant hepatic failure in third-trimester pregnant women."
+        },
+        {
+          "text": "Hepatitis C virus (HCV)",
+          "rationale": "Parenteral transmission; rarely causes acute fulminant failure."
+        },
+        {
+          "text": "Hepatitis A virus (HAV)",
+          "rationale": "Usually self-limiting with <1% fulminant risk in pregnancy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Viral Hepatitis (HAV/HEV)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "HEV pregnancy mortality",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC15-Q1",
+      "unitId": "MC15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dengue NS1 antigen vs IgM diagnostic window",
+      "stem": "A 24-year-old man in Bengaluru presents on Day 2 of high fever (40°C), retro-orbital pain, myalgias, and platelet count 110,000/mm3. Which rapid diagnostic test is MOST sensitive on Day 2 of dengue?",
+      "options": [
+        {
+          "text": "Dengue IgM MAC-ELISA on Day 2",
+          "rationale": "Frequently false-negative before Day 5 of illness."
+        },
+        {
+          "text": "Serum Dengue NS1 antigen ELISA/rapid test",
+          "rationale": "NS1 viral antigen peaks during the acute viremic phase (Days 1–5), whereas IgM MAC-ELISA typically turns positive after Day 5."
+        },
+        {
+          "text": "Peripheral thick blood smear for schizonts",
+          "rationale": "Diagnostic test for malaria, not viral dengue."
+        },
+        {
+          "text": "Dengue IgG antibody titer alone",
+          "rationale": "Cannot confirm acute primary infection on Day 2."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Dengue & Arboviruses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560717/",
+          "locator": "NS1 Days 1-5 window",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC15-Q2",
+      "unitId": "MC15",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Vector and amplifying host of Japanese Encephalitis",
+      "stem": "In rural paddy-field outbreaks of Japanese Encephalitis in India, which mosquito vector and vertebrate amplifying host sustain transmission?",
+      "options": [
+        {
+          "text": "Anopheles culicifacies vector; cattle as amplifying host",
+          "rationale": "Anopheles transmits malaria, not JE."
+        },
+        {
+          "text": "Haemaphysalis spinigera tick; monkeys as amplifying host",
+          "rationale": "Transmission cycle of Kyasanur Forest Disease (KFD)."
+        },
+        {
+          "text": "Aedes aegypti vector; humans as primary amplifying host",
+          "rationale": "Transmission cycle of dengue and chikungunya."
+        },
+        {
+          "text": "Culex tritaeniorhynchus vector; pigs as amplifying host",
+          "rationale": "Culex tritaeniorhynchus breeds in flooded rice fields; pigs amplify viremia without illness, while humans are dead-end hosts."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO · Vector-Borne Diseases",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases",
+          "locator": "Japanese Encephalitis Culex and pigs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC16-Q1",
+      "unitId": "MC16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Diagnostic test for HIV in infants under 18 months",
+      "stem": "A 6-week-old infant born to an HIV-positive mother is brought for early infant diagnosis (EID). Why is HIV DNA/RNA PCR required instead of standard HIV ELISA antibody testing?",
+      "options": [
+        {
+          "text": "HIV-1 lacks the gp120 envelope protein in neonatal infections",
+          "rationale": "Viral structure is identical in infants and adults."
+        },
+        {
+          "text": "Newborns cannot synthesize IgG antibodies until age 5 years",
+          "rationale": "Maternal IgG interference — not lack of neonatal IgG — is the reason."
+        },
+        {
+          "text": "PCR simultaneously treats vertical HIV transmission",
+          "rationale": "PCR is purely diagnostic."
+        },
+        {
+          "text": "Maternal anti-HIV IgG crosses the placenta and persists up to 18 months",
+          "rationale": "Antibody tests produce false positives in uninfected HIV-exposed infants until maternal IgG clears around 18 months; virologic DNA/RNA PCR is mandatory."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · HIV & Opportunistic Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "Infant HIV DNA PCR <18 mo",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC16-Q2",
+      "unitId": "MC16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "CD4 threshold and prophylaxis for Pneumocystis jirovecii",
+      "stem": "A newly diagnosed HIV patient has a CD4 count of 140 cells/mm3 and is asymptomatic. Prophylaxis with daily oral TMP-SMX (cotrimoxazole) is initiated primarily to prevent which opportunistic infection?",
+      "options": [
+        {
+          "text": "Disseminated Mycobacterium avium complex",
+          "rationale": "Occurs at CD4 <50; covered by azithromycin if not on ART."
+        },
+        {
+          "text": "Cytomegalovirus retinitis",
+          "rationale": "Occurs at CD4 <50; treated with valganciclovir."
+        },
+        {
+          "text": "Pneumocystis jirovecii pneumonia (PCP)",
+          "rationale": "TMP-SMX primary prophylaxis is indicated at CD4 <200 for PCP (and also covers Toxoplasma when CD4 <100)."
+        },
+        {
+          "text": "Kaposi sarcoma (HHV-8)",
+          "rationale": "Prevented/treated by effective ART, not TMP-SMX."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · HIV & Opportunistic Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "CD4 <200 PCP prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC17-Q1",
+      "unitId": "MC17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Talaromyces marneffei in Northeast India HIV patients",
+      "stem": "An HIV-positive patient from Manipur presents with fever, hepatosplenomegaly, and umbilicated molluscum-like facial papules; skin biopsy shows intracellular yeasts dividing by binary fission with a central transverse septum, and culture produces a red diffusible pigment. What is the organism?",
+      "options": [
+        {
+          "text": "Talaromyces (Penicillium) marneffei",
+          "rationale": "Endemic to NE India/SE Asia; uniquely divides by transverse-septum fission (not budding) and secretes red pigment at 25°C."
+        },
+        {
+          "text": "Blastomyces dermatitidis",
+          "rationale": "Large broad-based budding yeast."
+        },
+        {
+          "text": "Sporothrix schenckii",
+          "rationale": "Cigar-shaped budding yeasts causing ascending lymphocutaneous nodules."
+        },
+        {
+          "text": "Histoplasma capsulatum",
+          "rationale": "Small budding yeasts inside macrophages; no transverse septum or red pigment."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Dimorphic Fungi",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "Talaromyces marneffei",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC17-Q2",
+      "unitId": "MC17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Sporothrix schenckii rose-gardener lymphocutaneous spread",
+      "stem": "A rose gardener pricks his right thumb on a thorn and 3 weeks later develops a painless nodule on the thumb followed by a linear chain of subcutaneous nodules ascending up his forearm. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Coccidioides immitis; IV amphotericin B",
+          "rationale": "Inhaled desert spherules causing valley fever, not rose-thorn lymphangitis."
+        },
+        {
+          "text": "Cryptococcus neoformans; oral penicillin",
+          "rationale": "Acquired by inhalation from pigeon droppings."
+        },
+        {
+          "text": "Sporothrix schenckii; oral itraconazole",
+          "rationale": "Dimorphic Sporothrix (cigar-shaped budding yeast) spreads along draining lymphatics; oral itraconazole is first-line."
+        },
+        {
+          "text": "Candida albicans; oral terbinafine",
+          "rationale": "Does not produce ascending sporotrichoid lymphocutaneous nodules."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Dimorphic Fungi",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "Sporothrix itraconazole",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC18-Q1",
+      "unitId": "MC18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mucorales vs Aspergillus hyphae and antifungal selection",
+      "stem": "A patient with uncontrolled DKA develops black necrotic nasal turbinate eschar and orbital proptosis; KOH mount shows broad, ribbon-like, NON-SEPTATE hyphae branching at 90-degree angles. What is the immediate antifungal of choice?",
+      "options": [
+        {
+          "text": "IV liposomal amphotericin B plus debridement",
+          "rationale": "Mucorales (broad, aseptate, 90° hyphae) is treated with liposomal amphotericin B + radical debridement; voriconazole has ZERO activity."
+        },
+        {
+          "text": "IV caspofungin monotherapy",
+          "rationale": "Echinocandins lack intrinsic activity against Mucorales."
+        },
+        {
+          "text": "IV voriconazole monotherapy",
+          "rationale": "Drug of choice for invasive Aspergillus (septate, 45° hyphae), completely inactive against Mucor."
+        },
+        {
+          "text": "Oral fluconazole monotherapy",
+          "rationale": "No activity against molds (neither Aspergillus nor Mucor)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Opportunistic Fungal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "Mucor 90° liposomal amphotericin B",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC18-Q2",
+      "unitId": "MC18",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Germ tube test for Candida albicans",
+      "stem": "A yeast isolated from blood culture is incubated in human serum at 37°C for 2 hours and produces short tubular outgrowths without constriction at the base (Reynolds-Braude phenomenon). Which Candida species is identified?",
+      "options": [
+        {
+          "text": "Candida albicans",
+          "rationale": "Positive germ tube test in serum at 37°C rapidly identifies C. albicans (and closely related C. dubliniensis)."
+        },
+        {
+          "text": "Cryptococcus neoformans",
+          "rationale": "Encapsulated urease-positive yeast; germ-tube negative."
+        },
+        {
+          "text": "Candida glabrata",
+          "rationale": "Germ-tube negative and does not form pseudohyphae."
+        },
+        {
+          "text": "Candida krusei",
+          "rationale": "Germ-tube negative and intrinsically fluconazole-resistant."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Opportunistic Fungal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544306/",
+          "locator": "Candida germ tube test",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC19-Q1",
+      "unitId": "MC19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Visceral leishmaniasis (Kala-azar) vector and first-line therapy",
+      "stem": "A 26-year-old man from Bihar has 2 months of fever, massive splenomegaly, dark hyperpigmented skin, pancytopenia, and a positive rK39 rapid dipstick; marrow aspirate shows intracellular amastigotes with kinetoplasts. What is the vector and India first-line therapy?",
+      "options": [
+        {
+          "text": "Culex quinquefasciatus mosquito; oral diethylcarbamazine",
+          "rationale": "Vector and treatment for Wuchereria bancrofti filariasis."
+        },
+        {
+          "text": "Anopheles stephensi mosquito; IV artesunate",
+          "rationale": "Vector and treatment for severe Plasmodium falciparum malaria."
+        },
+        {
+          "text": "Phlebotomus argentipes sandfly; single-dose liposomal amphotericin B",
+          "rationale": "Indian Kala-azar (L. donovani) is transmitted by P. argentipes sandflies and treated first-line with single-dose IV liposomal amphotericin B."
+        },
+        {
+          "text": "Triatomine reduviid bug; oral benznidazole",
+          "rationale": "Vector and treatment for Trypanosoma cruzi (Chagas disease)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO · Vector-Borne Parasitic Diseases",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases",
+          "locator": "Kala-azar sandfly and amphotericin B",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC19-Q2",
+      "unitId": "MC19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Microscopic proof of invasive Entamoeba histolytica",
+      "stem": "A patient with bloody mucoid stools has a wet mount showing motile amoebic trophozoites. Which single microscopic finding definitively confirms invasive Entamoeba histolytica rather than non-pathogenic E. dispar?",
+      "options": [
+        {
+          "text": "Ingested red blood cells inside trophozoites",
+          "rationale": "Erythrophagocytosis is pathognomonic of invasive E. histolytica (E. dispar is morphologically identical except it does not ingest RBCs)."
+        },
+        {
+          "text": "Presence of four nuclei inside mature cysts",
+          "rationale": "Both E. histolytica and E. dispar form quadrinucleate cysts."
+        },
+        {
+          "text": "Acid-fast 5-micron oocysts on modified Kinyoun stain",
+          "rationale": "Describes Cryptosporidium parvum."
+        },
+        {
+          "text": "Pear-shaped binucleate trophozoite with falling-leaf motility",
+          "rationale": "Describes Giardia lamblia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Protozoal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560717/",
+          "locator": "Erythrophagocytosis in E. histolytica",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC20-Q1",
+      "unitId": "MC20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mode of acquisition of neurocysticercosis",
+      "stem": "A lifelong strict vegetarian 21-year-old student presents with new-onset focal seizures; brain MRI shows a single ring-enhancing cystic lesion with an eccentric scolex (neurocysticercosis). How did she acquire this infection?",
+      "options": [
+        {
+          "text": "Fecal-oral ingestion of Taenia solium EGGS on contaminated produce",
+          "rationale": "Ingesting T. solium eggs (not pork meat!) causes larval encystment in brain/muscle (cysticercosis); eating undercooked pork causes intestinal tapeworm."
+        },
+        {
+          "text": "Skin penetration by filariform larvae in wet soil",
+          "rationale": "Mode of entry for hookworm and Strongyloides."
+        },
+        {
+          "text": "Bite of an infected Culex mosquito",
+          "rationale": "Mosquitoes do not transmit Taenia solium."
+        },
+        {
+          "text": "Inadvertent ingestion of undercooked pork cysticerci",
+          "rationale": "Eating pork cysticerci causes intestinal taeniasis, not directly neurocysticercosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Helminthic Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560717/",
+          "locator": "T. solium egg ingestion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MC20-Q2",
+      "unitId": "MC20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Strongyloides hyperinfection triggered by corticosteroids",
+      "stem": "A 54-year-old farmer started on high-dose prednisolone for nephrotic syndrome develops severe enteritis, diffuse alveolar hemorrhage, and Gram-negative polymicrobial meningitis; sputum shows filariform larvae. What is the causative parasite and drug of choice?",
+      "options": [
+        {
+          "text": "Wuchereria bancrofti; oral diethylcarbamazine",
+          "rationale": "Causes lymphatic filariasis, not gut-to-lung larval hyperinfection."
+        },
+        {
+          "text": "Strongyloides stercoralis; oral ivermectin",
+          "rationale": "Steroids impair Th2/eosinophil control of Strongyloides autoinfection, unleashing disseminated hyperinfection carrying gut bacteria; ivermectin is first-line."
+        },
+        {
+          "text": "Enterobius vermicularis; oral mebendazole",
+          "rationale": "Pinworm causes perianal pruritus, never steroid-induced hyperinfection."
+        },
+        {
+          "text": "Taenia saginata; oral praziquantel",
+          "rationale": "Beef tapeworm does not cause autoinfection or hyperinfection."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Helminthic Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560717/",
+          "locator": "Strongyloides hyperinfection ivermectin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

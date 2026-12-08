@@ -1,0 +1,134 @@
+import 'server-only';
+import { betterAuth } from 'better-auth';
+import { emailOTP } from 'better-auth/plugins';
+import { nextCookies } from 'better-auth/next-js';
+import { Pool } from 'pg';
+import { createTransport } from 'nodemailer';
+import { createHmac } from 'node:crypto';
+import { headers } from 'next/headers';
+
+const local=(u:URL)=>['localhost','127.0.0.1','[::1]'].includes(u.hostname);
+const postgres=(raw:string)=>{
+ const u=new URL(raw);
+ if(!['postgres:','postgresql:'].includes(u.protocol))throw Error('PostgreSQL connection URL required.');
+ if(!local(u)&&u.searchParams.get('sslmode')!=='verify-full')throw Error('Use verified TLS for remote PostgreSQL connections.');
+ return u.toString();
+};
+export function authConfig(){
+ const {DATABASE_AUTH_URL,DATABASE_REVIEW_URL,BETTER_AUTH_URL,BETTER_AUTH_SECRET,SMTP_URL,SMTP_FROM}=process.env;
+ if(!DATABASE_AUTH_URL||!DATABASE_REVIEW_URL||!BETTER_AUTH_URL||!BETTER_AUTH_SECRET||!SMTP_URL||!SMTP_FROM)return null;
+ const origin=new URL(BETTER_AUTH_URL);
+ if(!['http:','https:'].includes(origin.protocol)||origin.username||origin.password||origin.pathname!=='/'||origin.search||origin.hash||(!local(origin)&&origin.protocol!=='https:'))throw Error('Set the exact trusted app origin; require HTTPS outside loopback.');
+ if(BETTER_AUTH_SECRET.length<32)throw Error('Authentication secret requires at least 32 characters.');
+ const mail=new URL(SMTP_URL);
+ if(!['smtp:','smtps:'].includes(mail.protocol)||mail.search||mail.hash||!['','/'].includes(mail.pathname))throw Error('SMTP transport URL required.');
+ const authDb=postgres(DATABASE_AUTH_URL),reviewDb=postgres(DATABASE_REVIEW_URL);
+ if(new URL(authDb).username===new URL(reviewDb).username)throw Error('Use separate auth and review database login roles.');
+ return {authDb,reviewDb,origin:origin.origin,secret:BETTER_AUTH_SECRET,smtp:mail.toString(),from:SMTP_FROM,localMail:local(mail)};
+}
+function build(){
+ const cfg=authConfig();
+ if(!cfg)throw Error('Private staging is not configured.');
+ const authDb=new Pool({connectionString:cfg.authDb,max:4});
+ const reviewDb=new Pool({connectionString:cfg.reviewDb,max:4});
+ const endpoint=new URL(cfg.smtp);
+ const secure=endpoint.protocol==='smtps:';
+ const mail=createTransport({
+  host:endpoint.hostname,port:Number(endpoint.port|| (secure?465:587)),secure,
+  auth:endpoint.username?{user:decodeURIComponent(endpoint.username),pass:decodeURIComponent(endpoint.password)}:undefined,
+  requireTLS:!secure&&!cfg.localMail,tls:{rejectUnauthorized:true},
+  connectionTimeout:5000,greetingTimeout:5000,socketTimeout:10000
+ });
+ const auth=betterAuth({
+  database:authDb,baseURL:cfg.origin,secret:cfg.secret,trustedOrigins:[cfg.origin],
+  advanced:{database:{generateId:'uuid'},useSecureCookies:cfg.origin.startsWith('https:')},
+  session:{expiresIn:8*60*60,disableSessionRefresh:true,cookieCache:{enabled:false}},
+  plugins:[emailOTP({
+   disableSignUp:true,otpLength:6,expiresIn:300,allowedAttempts:3,storeOTP:'hashed',
+   async sendVerificationOTP({email,otp,type}){
+    if(type!=='sign-in')return;
+    await mail.sendMail({from:cfg.from,to:email,subject:'Your Recall reviewer code',text:`Your sign-in code is ${otp}. It expires in five minutes. If you did not request it, ignore this message.`});
+   }
+  }),nextCookies()]
+ });
+ return {cfg,authDb,reviewDb,auth};
+}
+let runtime:ReturnType<typeof build>|undefined;
+const provider=()=>runtime??=build();
+
+export async function verifiedUser(){
+ const result=await provider().auth.api.getSession({headers:await headers()});
+ if(!result?.user.emailVerified)return null;
+ const active=await provider().authDb.query('select id from recall_auth."user" where id=$1 and "disabledAt" is null',[result.user.id]);
+ return active.rowCount?result.user:null;
+}
+export async function otpRequest(email:string){
+ const p=provider();
+ // Scope durable limits to pre-invited accounts so random addresses cannot grow the table.
+ const invited=await p.authDb.query('select id from recall_auth."user" where email=$1 and "disabledAt" is null',[email]);
+ if(!invited.rowCount||!await budget(email,'send',3))return;
+ await p.auth.api.sendVerificationOTP({body:{email,type:'sign-in'},headers:await headers()});
+}
+export async function otpVerify(email:string,otp:string){
+ const invited=await provider().authDb.query('select id from recall_auth."user" where email=$1 and "disabledAt" is null',[email]);
+ if(!invited.rowCount||!await budget(email,'verify',9))return false;
+ const r=await provider().auth.api.signInEmailOTP({body:{email,otp},headers:await headers()});
+ return Boolean(r.user.emailVerified);
+}
+export async function endSession(){
+ await provider().auth.api.signOut({headers:await headers()});
+}
+async function budget(email:string,kind:string,limit:number){
+ const p=provider();
+ const bucket=createHmac('sha256',p.cfg.secret).update(kind+'\0'+email).digest('hex');
+ const found=await p.authDb.query(`insert into recall_auth.otp_budget as b(bucket,window_base,used)
+  values($1,date_bin(interval '15 minutes',now(),timestamptz '2020-01-01T00:00Z'),1)
+  on conflict(bucket,window_base) do update set used=b.used+1 where b.used<$2 returning used`,[bucket,limit]);
+ return Boolean(found.rowCount);
+}
+
+export function errorCode(error:unknown){
+ return typeof error==='object'&&error&&'code' in error&&typeof error.code==='string'?error.code:undefined;
+}
+async function asVerified<T>(query:(c:import('pg').PoolClient)=>Promise<T>){
+ const user=await verifiedUser();
+ if(!user)return null;
+ const c=await provider().reviewDb.connect();
+ let broken=false;
+ try{
+  await c.query('begin');
+  // Identity comes from a live server-side session, not a browser field or JWT claim.
+  await c.query("select set_config('request.jwt.claims',json_build_object('sub',$1::uuid)::text,true)",[user.id]);
+  const result=await query(c);
+  await c.query('commit');
+  return result;
+ }catch(error){
+  try{await c.query('rollback');}catch{broken=true;}
+  throw error;
+ }finally{c.release(broken);}
+}
+export async function entries(tier:string|null,unit:string|null,anchor:string|null,back:boolean){
+ return asVerified(async c=>{
+  const size=25;
+  const {rows}=await c.query('select * from study_api.review_queue_window($1::int,$2::text,$3::text,$4::uuid,$5::boolean)',[size,tier,unit,anchor,back]);
+  const window=rows.slice(0,size);
+  if(back)window.reverse();
+  const hasEarlier=back?rows.length>size:!!anchor;
+  const hasLater=back?!!anchor:rows.length>size;
+  return {rows:window,before:hasEarlier?window[0]?.version_id??null:null,after:hasLater?window.at(-1)?.version_id??null:null};
+ });
+}
+export async function review(input:{versionId:string;decision:'approve'|'reject';rationale:string;checklist:boolean[];seconds:number}){
+ return asVerified(async c=>{
+  await c.query('select study_api.submit_review($1::uuid,$2,$3,$4::boolean[],$5::integer)',[input.versionId,input.decision,input.rationale.trim(),input.checklist,input.seconds]);
+  return true;
+ });
+}
+
+export type ReleaseReadiness={notes:number;questions:number;in_review:number;rejected:number;approved:number;missing_rights:number;eligible:number;released:number;verified_reviewers:number};
+export async function canViewReadiness(){
+ return asVerified(async c=>Boolean((await c.query('select study_api.can_view_readiness() as allowed')).rows[0]?.allowed));
+}
+export async function releaseReadiness(){
+ return asVerified(async c=>(await c.query<ReleaseReadiness>('select * from study_api.release_readiness()')).rows[0]);
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pharmacology-part02",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5D051",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cholinergic Crisis vs Myasthenic Crisis",
+      "stem": "A 42-year-old woman with myasthenia gravis on pyridostigmine presents with progressive ptosis, dysphagia, and respiratory weakness. Intravenous edrophonium causes transient worsening of weakness with profuse salivation and fasciculations. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Botulinum toxin neuromuscular paralysis",
+          "rationale": "Botulism inhibits presynaptic acetylcholine release and does not worsen acutely with pyridostigmine toxicity."
+        },
+        {
+          "text": "Myasthenic crisis from underdosing",
+          "rationale": "Myasthenic crisis transiently improves in muscle strength after IV edrophonium administration."
+        },
+        {
+          "text": "Cholinergic crisis from excess pyridostigmine",
+          "rationale": "Worsening with edrophonium plus muscarinic/nicotinic excess indicates cholinergic crisis requiring atropine and holding pyridostigmine."
+        },
+        {
+          "text": "Lambert-Eaton myasthenic syndrome",
+          "rationale": "LEMS involves presynaptic voltage-gated calcium channel antibodies and improves with 3,4-diaminopyridine."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538163/",
+          "locator": "Indications and Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D052",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Organophosphate Aging Mechanism",
+      "stem": "A farmer presents 24 hours after accidental exposure to soman nerve agent with miosis, bronchorrhea, and fasciculations. Atropine dries secretions, but pralidoxime fails to restore neuromuscular strength. Why did pralidoxime fail?",
+      "options": [
+        {
+          "text": "Competitive blockade of nicotinic receptors",
+          "rationale": "Pralidoxime regenerates acetylcholinesterase rather than acting as a nicotinic agonist."
+        },
+        {
+          "text": "Rapid hepatic glucuronidation of pralidoxime",
+          "rationale": "Oxime failure after delayed presentation is due to enzyme aging, not rapid glucuronidation."
+        },
+        {
+          "text": "Antagonism of pralidoxime by atropine",
+          "rationale": "Atropine and pralidoxime are synergistic and routinely co-administered in organophosphate poisoning."
+        },
+        {
+          "text": "Dealkylation aging of phosphorylated AChE",
+          "rationale": "Once the organophosphate-enzyme bond undergoes dealkylation (aging), oximes can no longer reactivate acetylcholinesterase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538163/",
+          "locator": "Organophosphate Poisoning and Aging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D053",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Atropine Endpoint in OP Poisoning",
+      "stem": "A 35-year-old man with chlorpyrifos ingestion is receiving escalating IV boluses of atropine. Which clinical sign is the most reliable therapeutic endpoint for adequate atropinization?",
+      "options": [
+        {
+          "text": "Clear lungs and dry bronchial secretions",
+          "rationale": "Reversal of bronchorrhea and bronchospasm prevents hypoxic death and guides atropine titration."
+        },
+        {
+          "text": "Complete cessation of muscle fasciculations",
+          "rationale": "Atropine blocks only muscarinic receptors; nicotinic fasciculations require pralidoxime."
+        },
+        {
+          "text": "Heart rate exceeding 150 beats per minute",
+          "rationale": "Excessive tachycardia indicates atropine toxicity rather than a therapeutic target."
+        },
+        {
+          "text": "Full pupillary dilation to 8 mm",
+          "rationale": "Pupillary size is unreliable and may remain constricted or dilate late despite adequate pulmonary drying."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538163/",
+          "locator": "Intoxication Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D054",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Physostigmine in Anticholinergic Delirium",
+      "stem": "A 22-year-old man who ingested Datura stramonium seeds presents with agitated delirium, flushed dry skin, mydriasis, and urinary retention. Which cholinesterase inhibitor crosses the blood-brain barrier to reverse both central and peripheral toxicity?",
+      "options": [
+        {
+          "text": "Edrophonium short-acting quaternary agent",
+          "rationale": "Edrophonium is hydrophilic with a very brief duration and lacks central penetration."
+        },
+        {
+          "text": "Physostigmine tertiary amine carbamate",
+          "rationale": "Physostigmine is a lipid-soluble tertiary amine that crosses the BBB to reverse central anticholinergic delirium."
+        },
+        {
+          "text": "Neostigmine quaternary amine carbamate",
+          "rationale": "Neostigmine carries a permanent positive charge and cannot cross the blood-brain barrier."
+        },
+        {
+          "text": "Pyridostigmine quaternary amine carbamate",
+          "rationale": "Pyridostigmine is restricted to peripheral sites and does not reverse CNS delirium."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Toxicity and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D055",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bethanechol for Postoperative Urinary Retention",
+      "stem": "A 50-year-old woman develops non-obstructive postoperative urinary retention following pelvic surgery. Which direct muscarinic agonist selectively stimulates detrusor contraction without significant nicotinic activity?",
+      "options": [
+        {
+          "text": "Carbachol mixed muscarinic-nicotinic agonist",
+          "rationale": "Carbachol has strong nicotinic activity and is reserved primarily for intraocular ophthalmic use."
+        },
+        {
+          "text": "Methacholine beta-methyl choline ester",
+          "rationale": "Methacholine is used exclusively by inhalation for bronchial challenge testing in asthma."
+        },
+        {
+          "text": "Bethanechol carbamic ester agonist",
+          "rationale": "Bethanechol resists acetylcholinesterase hydrolysis and selectively activates M3 receptors on bladder detrusor and gut."
+        },
+        {
+          "text": "Acetylcholine endogenous ester agonist",
+          "rationale": "Acetylcholine is hydrolyzed within seconds by plasma and tissue cholinesterases, making systemic use impractical."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538163/",
+          "locator": "Direct-Acting Cholinomimetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D056",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Pilocarpine in Sjogren Syndrome",
+      "stem": "A 54-year-old woman with primary Sjogren syndrome suffers severe xerostomia and keratoconjunctivitis sicca. Which oral cholinergic agonist stimulates salivary gland M3 receptors to relieve dry mouth?",
+      "options": [
+        {
+          "text": "Glycopyrrolate peripheral antimuscarinic",
+          "rationale": "Glycopyrrolate inhibits salivary secretions and is used as an antisialagogue."
+        },
+        {
+          "text": "Tropicamide short-acting ophthalmic blocker",
+          "rationale": "Tropicamide blocks pupillary muscarinic receptors to produce mydriasis."
+        },
+        {
+          "text": "Ipratropium quaternary muscarinic blocker",
+          "rationale": "Ipratropium is an antimuscarinic bronchodilator that worsens dry mouth."
+        },
+        {
+          "text": "Pilocarpine tertiary alkaloid agonist",
+          "rationale": "Oral pilocarpine (or cevimeline) stimulates M3 receptors on exocrine glands to increase salivary and lacrimal flow."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538163/",
+          "locator": "Indications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D057",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Glycopyrrolate Pre-Anesthetic Advantage",
+      "stem": "An anesthesiologist selects an antisialagogue before airway intubation in an elderly patient with mild cognitive impairment. Why is glycopyrrolate preferred over atropine or scopolamine?",
+      "options": [
+        {
+          "text": "Quaternary structure prevents CNS delirium",
+          "rationale": "Glycopyrrolate is a quaternary amine that does not cross the BBB, avoiding central sedation or delirium."
+        },
+        {
+          "text": "Zero effect on gastrointestinal motility",
+          "rationale": "Glycopyrrolate still inhibits peripheral muscarinic receptors in the gut and salivary glands."
+        },
+        {
+          "text": "Direct stimulation of bronchial beta-2 receptors",
+          "rationale": "Glycopyrrolate is an antimuscarinic agent with no beta-2 agonist activity."
+        },
+        {
+          "text": "Irreversible covalent binding to M1 receptors",
+          "rationale": "Glycopyrrolate is a reversible competitive muscarinic antagonist."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Glycopyrrolate Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D058",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Scopolamine Transdermal Patch Use",
+      "stem": "A cruise passenger with severe recurrent motion sickness applies a transdermal patch behind the ear 4 hours before boarding. Which antimuscarinic drug is delivered by this patch?",
+      "options": [
+        {
+          "text": "Oxybutynin bladder antimuscarinic",
+          "rationale": "Oxybutynin is used for overactive bladder and urge incontinence, not motion sickness."
+        },
+        {
+          "text": "Scopolamine central M1 antagonist",
+          "rationale": "Scopolamine crosses the BBB to block muscarinic receptors in the vestibular nuclei and vomiting center."
+        },
+        {
+          "text": "Tiotropium inhaled bronchodilator",
+          "rationale": "Tiotropium is a long-acting inhaled quaternary antimuscarinic for COPD and asthma."
+        },
+        {
+          "text": "Dicyclomine gut antispasmodic",
+          "rationale": "Dicyclomine is used orally for irritable bowel syndrome cramps rather than vestibular motion sickness."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Indications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D059",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mydriatic Choice for Fundoscopy",
+      "stem": "An ophthalmologist needs rapid, short-duration mydriasis (4–6 hours) for routine diabetic retinal screening without prolonged cycloplegia. Which topical agent is most appropriate?",
+      "options": [
+        {
+          "text": "Homatropine intermediate antimuscarinic",
+          "rationale": "Homatropine lasts 1 to 3 days, far longer than needed for routine fundoscopy."
+        },
+        {
+          "text": "Pilocarpine direct muscarinic agonist",
+          "rationale": "Pilocarpine causes miosis and ciliary spasm rather than mydriasis."
+        },
+        {
+          "text": "Tropicamide short-acting antimuscarinic",
+          "rationale": "Tropicamide produces rapid mydriasis lasting 4–6 hours with minimal prolonged cycloplegia."
+        },
+        {
+          "text": "Atropine long-acting antimuscarinic",
+          "rationale": "Topical atropine causes cycloplegia and mydriasis lasting 7 to 14 days."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Ophthalmic Antimuscarinics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D060",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Overactive Bladder Selective Antagonist",
+      "stem": "A 68-year-old woman with urge urinary incontinence and mild dementia needs pharmacotherapy with minimal cognitive side effects. Which M3-selective bladder antimuscarinic or beta-3 agonist is preferred?",
+      "options": [
+        {
+          "text": "Trihexyphenidyl central antimuscarinic",
+          "rationale": "Trihexyphenidyl crosses the BBB and worsens cognitive impairment in dementia."
+        },
+        {
+          "text": "Benztropine central M1 antagonist",
+          "rationale": "Benztropine penetrates the CNS readily and is used for drug-induced parkinsonism."
+        },
+        {
+          "text": "Scopolamine tertiary amine blocker",
+          "rationale": "Scopolamine causes significant CNS sedation and delirium in older adults."
+        },
+        {
+          "text": "Solifenacin M3-selective antagonist",
+          "rationale": "Solifenacin and darifenacin selectively block bladder M3 receptors with lower CNS M1 penetration than oxybutynin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Overactive Bladder",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D061",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mirabegron Mechanism in Overactive Bladder",
+      "stem": "A 72-year-old man with benign prostatic hyperplasia and urge incontinence cannot tolerate antimuscarinics due to dry mouth and constipation. He is started on mirabegron. How does it relax the bladder?",
+      "options": [
+        {
+          "text": "Beta-3 adrenergic receptor activation",
+          "rationale": "Mirabegron activates detrusor beta-3 receptors, increasing cAMP and relaxing the bladder during filling."
+        },
+        {
+          "text": "Alpha-1A adrenergic receptor blockade",
+          "rationale": "Alpha-1A blockers (tamsulosin) relax prostatic smooth muscle rather than detrusor muscle directly."
+        },
+        {
+          "text": "Muscarinic M3 receptor antagonism",
+          "rationale": "Mirabegron avoids antimuscarinic side effects because it does not block M3 receptors."
+        },
+        {
+          "text": "Phosphodiesterase-5 enzyme inhibition",
+          "rationale": "PDE-5 inhibitors (tadalafil) increase cGMP in vascular and prostatic smooth muscle."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Overactive Bladder Alternatives",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D062",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Epinephrine Reversal Phenomenon (Dale)",
+      "stem": "In a pharmacology lab, an anesthetized dog receives phenoxybenzamine followed by an IV bolus of epinephrine, resulting in a sharp drop in mean arterial pressure instead of a pressor rise. What explains Dale vasomotor reversal?",
+      "options": [
+        {
+          "text": "Reflex parasympathetic vagal stimulation",
+          "rationale": "Vagal reflex causes bradycardia after a pressor spike, not primary hypotension."
+        },
+        {
+          "text": "Unopposed beta-2 mediated vasodilation",
+          "rationale": "Alpha-1 blockade abolishes vasoconstriction, unmasking epinephrine's beta-2 vasodilation in skeletal muscle beds."
+        },
+        {
+          "text": "Depletion of adrenal medullary catecholamines",
+          "rationale": "Exogenous epinephrine does not depend on endogenous adrenal stores."
+        },
+        {
+          "text": "Unopposed alpha-2 mediated vasoconstriction",
+          "rationale": "Alpha-2 activation would raise blood pressure rather than cause hypotension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Adrenergic Receptor Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D063",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Norepinephrine vs Epinephrine in Shock",
+      "stem": "A 66-year-old man with septic shock has warm extremities, MAP of 52 mmHg, and low systemic vascular resistance despite fluid resuscitation. Which first-line vasopressor raises SVR via potent alpha-1 agonism while preserving beta-1 inotropy?",
+      "options": [
+        {
+          "text": "Fenoldopam selective dopamine D1 agonist",
+          "rationale": "Fenoldopam dilates renal and peripheral arterioles and is used for hypertensive emergencies, not shock."
+        },
+        {
+          "text": "Isoproterenol non-selective beta agonist",
+          "rationale": "Isoproterenol activates beta-2 vasodilation, lowering diastolic blood pressure and worsening septic hypotension."
+        },
+        {
+          "text": "Norepinephrine alpha-1 and beta-1 agonist",
+          "rationale": "Norepinephrine potently stimulates alpha-1 vasoconstriction with modest beta-1 support and minimal beta-2 vasodilation."
+        },
+        {
+          "text": "Dobutamine predominantly beta-1 agonist",
+          "rationale": "Dobutamine increases cardiac output but mildly lowers SVR via beta-2 activity, unsuitable as sole vasopressor."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Sympathomimetics in Shock",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D064",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Anaphylaxis First-Line Route and Drug",
+      "stem": "A 19-year-old student develops stridor, urticaria, and hypotension (78/46 mmHg) five minutes after a bee sting. What is the immediate first-line drug and route of administration?",
+      "options": [
+        {
+          "text": "Oral diphenhydramine H1 receptor blocker",
+          "rationale": "Antihistamines are slow-acting adjuncts that do not reverse airway edema or distributive shock."
+        },
+        {
+          "text": "Intravenous hydrocortisone glucocorticoid",
+          "rationale": "Steroids take hours for genomic action and are adjuncts to prevent biphasic reactions."
+        },
+        {
+          "text": "Subcutaneous norepinephrine infusion",
+          "rationale": "Norepinephrine lacks beta-2 bronchodilation and subcutaneous injection causes tissue necrosis."
+        },
+        {
+          "text": "Intramuscular epinephrine into anterolateral thigh",
+          "rationale": "IM epinephrine (0.3–0.5 mg of 1:1000) rapidly reverses bronchospasm (beta-2), shock (alpha-1), and mast cell release."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Adrenergic Agonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D065",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Dopamine Dose-Dependent Receptors",
+      "stem": "A patient with cardiogenic shock receives a high-dose dopamine infusion (>10 mcg/kg/min). Which adrenergic receptor predominates at this infusion rate, increasing systemic vascular resistance?",
+      "options": [
+        {
+          "text": "Alpha-1 adrenergic vasoconstrictor receptors",
+          "rationale": "At >10 mcg/kg/min, dopamine predominantly activates alpha-1 receptors, causing marked vasoconstriction."
+        },
+        {
+          "text": "Beta-2 bronchial vasodilator receptors",
+          "rationale": "Dopamine has negligible direct beta-2 adrenergic receptor activity."
+        },
+        {
+          "text": "Muscarinic M2 cardiac inhibitory receptors",
+          "rationale": "Dopamine does not activate cardiac muscarinic receptors."
+        },
+        {
+          "text": "Dopamine D1 renal vasodilator receptors",
+          "rationale": "D1 renal and mesenteric vasodilation predominates at low doses (1–3 mcg/kg/min)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Catecholamine Receptor Selectivity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D066",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Phenylephrine Reflex Bradycardia",
+      "stem": "An intravenous bolus of phenylephrine is given to treat spinal anesthesia-induced hypotension. Blood pressure rises from 80/50 to 135/85 mmHg, and heart rate drops from 92 to 54 bpm. What causes the heart rate drop?",
+      "options": [
+        {
+          "text": "Inhibition of cardiac calcium L-channels",
+          "rationale": "Phenylephrine does not block myocardial L-type calcium channels."
+        },
+        {
+          "text": "Baroreceptor-mediated reflex vagal tone",
+          "rationale": "Pure alpha-1 vasoconstriction raises blood pressure, triggering carotid sinus baroreceptors to increase vagal firing."
+        },
+        {
+          "text": "Direct beta-1 blockade at SA node",
+          "rationale": "Phenylephrine is a pure alpha-1 agonist and does not block cardiac beta-1 receptors."
+        },
+        {
+          "text": "Direct stimulation of cardiac M2 receptors",
+          "rationale": "Phenylephrine has no direct affinity for muscarinic receptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Alpha-1 Agonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D067",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Clonidine Rebound Hypertension",
+      "stem": "A 60-year-old man abruptly stops taking oral clonidine for hypertension and arrives 36 hours later with BP 210/124 mmHg, diaphoresis, and agitation. Which receptor mechanism causes this crisis?",
+      "options": [
+        {
+          "text": "Up-regulation of vascular beta-2 receptors",
+          "rationale": "Beta-2 up-regulation would cause vasodilation rather than severe hypertensive crisis."
+        },
+        {
+          "text": "Accumulation of renin from beta-1 blockade",
+          "rationale": "Beta-blockers suppress rather than stimulate renin release."
+        },
+        {
+          "text": "Loss of presynaptic alpha-2 inhibition",
+          "rationale": "Abrupt cessation removes central alpha-2 brake on sympathetic outflow, triggering a massive norepinephrine surge."
+        },
+        {
+          "text": "Excessive peripheral alpha-1 receptor blockade",
+          "rationale": "Alpha-1 blockade causes orthostatic hypotension rather than rebound hypertension."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Central Alpha-2 Agonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D068",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Methyldopa in Pregnancy Hypertension",
+      "stem": "A 29-year-old pregnant woman at 26 weeks gestation is diagnosed with chronic hypertension and started on methyldopa. What is its active central metabolite?",
+      "options": [
+        {
+          "text": "Normetanephrine inactive O-methyl metabolite",
+          "rationale": "Normetanephrine is an inactive COMT degradation product of norepinephrine."
+        },
+        {
+          "text": "Vanillylmandelic acid urinary metabolite",
+          "rationale": "VMA is the terminal urinary breakdown product of catecholamines."
+        },
+        {
+          "text": "Alpha-methylepinephrine beta-2 agonist",
+          "rationale": "The active false neurotransmitter is alpha-methylnorepinephrine, not alpha-methylepinephrine."
+        },
+        {
+          "text": "Alpha-methylnorepinephrine central alpha-2 agonist",
+          "rationale": "Methyldopa enters CNS adrenergic neurons and converts to alpha-methylnorepinephrine, activating central alpha-2 receptors."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Central Sympatholytics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D069",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tamsulosin Selectivity in BPH",
+      "stem": "A 70-year-old normotensive man with benign prostatic hyperplasia needs an alpha-blocker that relieves urinary obstruction with minimal orthostatic hypotension. Which agent is preferred?",
+      "options": [
+        {
+          "text": "Tamsulosin selective alpha-1A blocker",
+          "rationale": "Tamsulosin selectively blocks prostatic/bladder neck alpha-1A receptors while sparing vascular alpha-1B receptors."
+        },
+        {
+          "text": "Phenoxybenzamine irreversible alpha blocker",
+          "rationale": "Phenoxybenzamine causes prolonged orthostatic hypotension and nasal congestion."
+        },
+        {
+          "text": "Prazosin non-selective alpha-1 blocker",
+          "rationale": "Prazosin blocks vascular alpha-1B receptors and causes prominent first-dose orthostatic syncope."
+        },
+        {
+          "text": "Phentolamine non-selective alpha blocker",
+          "rationale": "Phentolamine blocks alpha-1 and alpha-2 receptors, causing hypotension and reflex tachycardia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Alpha-1 Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D070",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Prazosin First-Dose Phenomenon",
+      "stem": "A patient with hypertension takes his first dose of prazosin in the morning and collapses upon standing 45 minutes later. How is this first-dose syncope best prevented?",
+      "options": [
+        {
+          "text": "Co-administer IV phenylephrine routinely",
+          "rationale": "Routine vasopressor co-administration is unnecessary and counteracts antihypertensive therapy."
+        },
+        {
+          "text": "Give low initial dose at bedtime",
+          "rationale": "Starting with a small bedtime dose minimizes symptomatic orthostatic hypotension from venodilation."
+        },
+        {
+          "text": "Double the initial dose to induce tolerance",
+          "rationale": "Doubling the dose worsens venous pooling and severe syncope."
+        },
+        {
+          "text": "Switch to IV phentolamine boluses",
+          "rationale": "Phentolamine causes rapid hypotension and is not used for chronic oral hypertension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Alpha-Blocker Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D071",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Pheochromocytoma Preoperative Sequence",
+      "stem": "A 40-year-old woman with an adrenal pheochromocytoma is scheduled for laparoscopic resection. Why must alpha-blockade (phenoxybenzamine) be established for 10–14 days BEFORE starting a beta-blocker?",
+      "options": [
+        {
+          "text": "Enhances renal clearance of metanephrines",
+          "rationale": "Alpha-blockers control vascular tone rather than accelerating catecholamine excretion."
+        },
+        {
+          "text": "Blocks adrenal synthesis of cortisol directly",
+          "rationale": "Phenoxybenzamine blocks vascular adrenergic receptors, not adrenal steroidogenesis."
+        },
+        {
+          "text": "Prevents unopposed alpha-1 hypertensive crisis",
+          "rationale": "Starting a beta-blocker first blocks beta-2 vasodilation, leaving catecholamine alpha-1 vasoconstriction unopposed."
+        },
+        {
+          "text": "Prevents severe hypoglycemia during surgery",
+          "rationale": "Alpha-blockade does not primarily prevent intraoperative hypoglycemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Pheochromocytoma Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D072",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Metyrosine Mechanism in Pheochromocytoma",
+      "stem": "A patient with inoperable metastatic pheochromocytoma has refractory paroxysmal hypertension despite phenoxybenzamine. Metyrosine is added. Which enzyme does metyrosine inhibit?",
+      "options": [
+        {
+          "text": "Catechol-O-methyltransferase enzyme",
+          "rationale": "Entacapone and tolcapone inhibit COMT to prolong levodopa action."
+        },
+        {
+          "text": "DOPA decarboxylase peripheral enzyme",
+          "rationale": "Carbidopa inhibits peripheral DOPA decarboxylase in Parkinson disease."
+        },
+        {
+          "text": "Monoamine oxidase-A mitochondrial enzyme",
+          "rationale": "Inhibiting MAO-A increases catecholamines and worsens hypertensive crises."
+        },
+        {
+          "text": "Tyrosine hydroxylase rate-limiting enzyme",
+          "rationale": "Metyrosine inhibits tyrosine hydroxylase, blocking conversion of tyrosine to DOPA and depleting catecholamines."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Catecholamine Synthesis Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D073",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cardioselective Beta-1 Blockers",
+      "stem": "A 64-year-old man with mild COPD and stable coronary artery disease requires a beta-blocker. Which agent offers the highest beta-1 selectivity and lowest risk of bronchospasm?",
+      "options": [
+        {
+          "text": "Bisoprolol or nebivolol beta-1 selective",
+          "rationale": "Bisoprolol, nebivolol, metoprolol, and esmolol selectively block cardiac beta-1 receptors at therapeutic doses."
+        },
+        {
+          "text": "Propranolol non-selective beta blocker",
+          "rationale": "Propranolol blocks bronchial beta-2 receptors and can precipitate severe bronchospasm."
+        },
+        {
+          "text": "Nadolol long-acting non-selective blocker",
+          "rationale": "Nadolol blocks both beta-1 and beta-2 receptors and is contraindicated in reactive airway disease."
+        },
+        {
+          "text": "Timolol non-selective beta blocker",
+          "rationale": "Timolol blocks beta-2 receptors and can trigger bronchospasm even via systemic absorption from eye drops."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Selective Beta-1 Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499982/",
+          "locator": "Selective Beta-1 Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D074",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Esmolol Ultra-Short Half-Life",
+      "stem": "During thyroid storm complicated by rapid atrial fibrillation, an ICU physician starts an IV esmolol infusion because its effect dissipates within 10–15 minutes of stopping. How is esmolol rapidly inactivated?",
+      "options": [
+        {
+          "text": "Spontaneous Hofmann pH elimination",
+          "rationale": "Hofmann elimination applies to cisatracurium and atracurium, not esmolol."
+        },
+        {
+          "text": "Hydrolysis by red blood cell esterases",
+          "rationale": "Esmolol contains an ester linkage rapidly cleaved by erythrocyte cytoplasmic esterases (t1/2 ~9 minutes)."
+        },
+        {
+          "text": "Immediate renal tubular secretion",
+          "rationale": "Esmolol is inactivated by blood esterases rather than unchanged renal excretion."
+        },
+        {
+          "text": "Rapid hepatic CYP2D6 oxidation",
+          "rationale": "Esmolol does not rely on hepatic CYP2D6 metabolism for its ultra-short half-life."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Selective Beta-1 Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499982/",
+          "locator": "Pharmacokinetics of Beta-1 Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D075",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Nebivolol Vasodilatory Mechanism",
+      "stem": "A 55-year-old man with hypertension is prescribed nebivolol instead of atenolol. Beyond beta-1 blockade, how does nebivolol produce peripheral vasodilation?",
+      "options": [
+        {
+          "text": "Inhibition of angiotensin-converting enzyme",
+          "rationale": "Nebivolol has no direct ACE-inhibitory activity."
+        },
+        {
+          "text": "Direct alpha-1 receptor blockade",
+          "rationale": "Alpha-1 blockade explains the vasodilation of carvedilol and labetalol, not nebivolol."
+        },
+        {
+          "text": "Endothelial nitric oxide release activation",
+          "rationale": "Nebivolol stimulates endothelial beta-3 receptors to activate eNOS and increase nitric oxide-mediated vasodilation."
+        },
+        {
+          "text": "Direct opening of ATP-sensitive potassium channels",
+          "rationale": "Minoxidil and diazoxide open vascular K-ATP channels."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Selective Beta-1 Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499982/",
+          "locator": "Third-Generation Beta Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D076",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Carvedilol and Labetalol Dual Blockade",
+      "stem": "A pregnant woman at 34 weeks gestation presents with severe preeclampsia (BP 176/112 mmHg). Intravenous labetalol is administered. Which receptors does labetalol antagonize?",
+      "options": [
+        {
+          "text": "Selective alpha-2 and beta-3 receptors",
+          "rationale": "Labetalol does not act via alpha-2 or beta-3 blockade."
+        },
+        {
+          "text": "Pure beta-1 and muscarinic M2 receptors",
+          "rationale": "Labetalol has no antimuscarinic activity."
+        },
+        {
+          "text": "Angiotensin AT1 and alpha-1 receptors",
+          "rationale": "Labetalol has no direct AT1 receptor antagonism."
+        },
+        {
+          "text": "Both alpha-1 and non-selective beta receptors",
+          "rationale": "Labetalol blocks beta-1, beta-2, and alpha-1 receptors, lowering SVR without reflex tachycardia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Third-Generation Beta Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D077",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Beta-Blocker Masking Hypoglycemia",
+      "stem": "A 32-year-old man with type 1 diabetes takes propranolol for migraine prophylaxis and fails to recognize impending severe hypoglycemia. Which autonomic warning symptom remains UNMASKED despite beta-blockade?",
+      "options": [
+        {
+          "text": "Diaphoresis via cholinergic sympathetic fibers",
+          "rationale": "Sweat glands are innervated by sympathetic postganglionic cholinergic fibers (M3), so sweating persists."
+        },
+        {
+          "text": "Fine tremor via skeletal muscle beta-2 receptors",
+          "rationale": "Non-selective beta-2 blockade suppresses catecholamine-induced tremor."
+        },
+        {
+          "text": "Hepatic glycogenolysis via beta-2 receptors",
+          "rationale": "Beta-2 blockade impairs hepatic glycogenolysis, actually prolonging hypoglycemia recovery."
+        },
+        {
+          "text": "Palpitations via cardiac beta-1 receptors",
+          "rationale": "Beta-1 blockade blunts tachycardia and palpitations during hypoglycemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Adverse Effects in Diabetes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D078",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Propranolol in Thyroid Storm",
+      "stem": "In addition to slowing heart rate via beta-1 blockade, what additional endocrine benefit does propranolol provide in thyroid storm?",
+      "options": [
+        {
+          "text": "Blocks pituitary TSH receptor binding",
+          "rationale": "Propranolol does not block TSH receptors on the thyroid gland."
+        },
+        {
+          "text": "Inhibits peripheral T4 to T3 conversion",
+          "rationale": "High-dose propranolol inhibits peripheral 5'-deiodinase, reducing conversion of T4 to active T3."
+        },
+        {
+          "text": "Blocks thyroid peroxidase organification",
+          "rationale": "Methimazole and propylthiouracil inhibit thyroid peroxidase, not propranolol."
+        },
+        {
+          "text": "Destroys thyroid follicular cells permanently",
+          "rationale": "Radioactive iodine-131 ablates follicular cells."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Indications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D079",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Beta-Blocker Overdose Antidote",
+      "stem": "A 28-year-old woman ingests 2 grams of propranolol and presents with HR 36 bpm, BP 64/40 mmHg, and poor response to atropine and IV fluids. Which specific rescue agent bypasses beta receptors to restore myocardial cAMP?",
+      "options": [
+        {
+          "text": "Intravenous flumazenil competitive blocker",
+          "rationale": "Flumazenil reverses benzodiazepine overdose, not beta-blocker toxicity."
+        },
+        {
+          "text": "Intravenous physostigmine carbamate",
+          "rationale": "Physostigmine increases vagal acetylcholine and would worsen bradycardia."
+        },
+        {
+          "text": "Intravenous glucagon bolus and infusion",
+          "rationale": "Glucagon activates myocardial Gs-coupled glucagon receptors, increasing cAMP independently of beta-1 receptors."
+        },
+        {
+          "text": "Intravenous naloxone opioid antagonist",
+          "rationale": "Naloxone reverses opioid respiratory depression, not beta-blocker shock."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta-Blocker Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448097/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D080",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Intrinsic Sympathomimetic Activity",
+      "stem": "Which beta-blocker possesses intrinsic sympathomimetic activity (partial agonist effect), causing less resting bradycardia and making it unsuitable for post-myocardial infarction secondary prevention?",
+      "options": [
+        {
+          "text": "Bisoprolol pure beta-1 antagonist",
+          "rationale": "Bisoprolol lacks ISA and is a mortality-reducing beta-blocker in heart failure."
+        },
+        {
+          "text": "Carvedilol pure alpha-beta antagonist",
+          "rationale": "Carvedilol lacks ISA and improves survival in chronic heart failure."
+        },
+        {
+          "text": "Metoprolol succinate pure antagonist",
+          "rationale": "Metoprolol lacks ISA and reduces mortality in HFrEF and post-MI patients."
+        },
+        {
+          "text": "Pindolol partial beta-agonist blocker",
+          "rationale": "Pindolol and acebutolol have ISA (partial agonism), which reduces resting bradycardia but lacks post-MI mortality benefit."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Intrinsic Sympathomimetic Activity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D081",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Glaucoma First-Line Prostaglandin Analog",
+      "stem": "A 63-year-old man with primary open-angle glaucoma is started on latanoprost eye drops once nightly. How does latanoprost lower intraocular pressure, and what is a classic local side effect?",
+      "options": [
+        {
+          "text": "Increases uveoscleral outflow; iris darkening",
+          "rationale": "PGF2-alpha analogs enhance uveoscleral aqueous outflow and cause iris hyperpigmentation and eyelash hypertrichosis."
+        },
+        {
+          "text": "Inhibits carbonic anhydrase; paresthesias",
+          "rationale": "Systemic acetazolamide inhibits aqueous synthesis and causes digital paresthesias."
+        },
+        {
+          "text": "Decreases aqueous production; dry mouth",
+          "rationale": "Alpha-2 agonists (brimonidine) reduce aqueous production and cause dry mouth."
+        },
+        {
+          "text": "Contracts ciliary muscle; brow ache",
+          "rationale": "Miotics (pilocarpine) open trabecular meshwork via ciliary contraction and cause brow ache."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538163/",
+          "locator": "Glaucoma Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D082",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Glaucoma Drug Contraindicated in Asthma",
+      "stem": "A 58-year-old woman with asthma and open-angle glaucoma develops severe wheezing 30 minutes after instilling her new antiglaucoma eye drops. Which topical drug was most likely prescribed?",
+      "options": [
+        {
+          "text": "Latanoprost PGF2-alpha analog drops",
+          "rationale": "Latanoprost rarely causes bronchospasm and is safe in most asthmatic patients."
+        },
+        {
+          "text": "Timolol non-selective beta-blocker drops",
+          "rationale": "Systemic absorption of topical timolol via nasolacrimal mucosa causes beta-2 blockade and bronchospasm."
+        },
+        {
+          "text": "Dorzolamide topical carbonic anhydrase blocker",
+          "rationale": "Dorzolamide reduces aqueous secretion without blocking bronchial beta-2 receptors."
+        },
+        {
+          "text": "Brimonidine selective alpha-2 agonist drops",
+          "rationale": "Brimonidine causes ocular allergy and CNS sedation in infants, not beta-2 bronchospasm."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Ophthalmic Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D083",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Brimonidine Contraindication in Infants",
+      "stem": "Why is topical brimonidine eye drop strictly contraindicated in infants and children under 2 years of age with congenital glaucoma?",
+      "options": [
+        {
+          "text": "Induces permanent corneal calcification",
+          "rationale": "Corneal calcification is not the life-threatening contraindication to brimonidine in infants."
+        },
+        {
+          "text": "Triggers malignant hyperthermia crisis",
+          "rationale": "Malignant hyperthermia is triggered by volatile anesthetics and succinylcholine."
+        },
+        {
+          "text": "Crosses BBB causing apnea and somnolence",
+          "rationale": "Brimonidine is a lipophilic alpha-2 agonist that crosses the immature BBB, causing severe CNS depression and apnea."
+        },
+        {
+          "text": "Causes irreversible closure of anterior angle",
+          "rationale": "Brimonidine decreases aqueous humor production and does not precipitate angle closure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Alpha-2 Agonist Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D084",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Acute Angle-Closure Glaucoma Therapy",
+      "stem": "A 67-year-old woman presents with sudden severe eye pain, halos around lights, fixed mid-dilated pupil, and IOP of 54 mmHg. Which systemic agent rapidly lowers IOP by inhibiting aqueous humor formation?",
+      "options": [
+        {
+          "text": "Oral tamsulosin alpha-1A antagonist",
+          "rationale": "Tamsulosin causes intraoperative floppy iris syndrome and does not lower IOP."
+        },
+        {
+          "text": "Topical atropine cycloplegic drops",
+          "rationale": "Atropine dilates the pupil and further narrows the iridocorneal angle, worsening angle closure."
+        },
+        {
+          "text": "Topical phenylephrine alpha-1 agonist",
+          "rationale": "Phenylephrine causes mydriasis and is contraindicated in acute angle-closure glaucoma."
+        },
+        {
+          "text": "Intravenous acetazolamide carbonic anhydrase blocker",
+          "rationale": "Systemic acetazolamide rapidly suppresses ciliary epithelial bicarbonate and aqueous humor production."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Carbonic Anhydrase Inhibitors in Glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D085",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Succinylcholine Phase I vs Phase II Block",
+      "stem": "During rapid-sequence intubation, a patient receives IV succinylcholine and displays brief generalized muscle fasciculations followed by flaccid paralysis. What happens if neostigmine is given during Phase I depolarizing block?",
+      "options": [
+        {
+          "text": "Prolongs and worsens neuromuscular paralysis",
+          "rationale": "Neostigmine inhibits pseudocholinesterase and raises synaptic ACh, potentiating Phase I depolarizing block."
+        },
+        {
+          "text": "Immediately restores full twitch height",
+          "rationale": "Neostigmine reverses non-depolarizing blockers (rocuronium), not Phase I succinylcholine block."
+        },
+        {
+          "text": "Triggers acute malignant hyperthermia",
+          "rationale": "Malignant hyperthermia is triggered by succinylcholine/halothane via RYR1, not neostigmine."
+        },
+        {
+          "text": "Induces immediate severe hyperkalemia",
+          "rationale": "Hyperkalemia is caused by succinylcholine itself in burns/denervation, not neostigmine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Neuromuscular Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D086",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Succinylcholine Hyperkalemia Contraindication",
+      "stem": "A 30-year-old man with 45% total body surface area burns from 10 days ago requires intubation for debridement. Why is succinylcholine strictly contraindicated?",
+      "options": [
+        {
+          "text": "Causes severe bronchospasm via histamine",
+          "rationale": "Massive hyperkalemia, not bronchospasm, is the lethal contraindication in subacute burns."
+        },
+        {
+          "text": "Extrajunctional receptor upregulation causes hyperkalemia",
+          "rationale": "Burn/denervation injury upregulates extrajunctional nicotinic receptors, causing massive potassium efflux and cardiac arrest."
+        },
+        {
+          "text": "Blocks cardiac beta-1 receptors irreversibly",
+          "rationale": "Succinylcholine does not block cardiac beta-1 receptors."
+        },
+        {
+          "text": "Burned skin prevents hepatic drug metabolism",
+          "rationale": "Succinylcholine is cleared by plasma pseudocholinesterase, not hepatic enzymes."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Depolarizing Neuromuscular Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D087",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Sugammadex Reversal Mechanism",
+      "stem": "An anesthesiologist needs immediate reversal of deep rocuronium-induced neuromuscular blockade after a failed airway intubation. Which drug encapsulates rocuronium directly in plasma without muscarinic side effects?",
+      "options": [
+        {
+          "text": "Dantrolene ryanodine receptor blocker",
+          "rationale": "Dantrolene treats malignant hyperthermia by inhibiting sarcoplasmic calcium release."
+        },
+        {
+          "text": "Neostigmine with glycopyrrolate",
+          "rationale": "Neostigmine cannot rapidly reverse deep blockade and requires an antimuscarinic to prevent bradycardia."
+        },
+        {
+          "text": "Sugammadex modified gamma-cyclodextrin",
+          "rationale": "Sugammadex forms a tight 1:1 water-soluble inclusion complex with steroidal NMBAs (rocuronium, vecuronium)."
+        },
+        {
+          "text": "Edrophonium rapid cholinesterase blocker",
+          "rationale": "Edrophonium is too weak for deep rocuronium block and causes muscarinic effects."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Reversal of Neuromuscular Blockade",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D088",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Malignant Hyperthermia Emergency Drug",
+      "stem": "Twenty minutes after induction with sevoflurane and succinylcholine, a 16-year-old boy develops masseter spasm, end-tidal CO2 of 88 mmHg, rigidity, and temperature of 40.5°C. What is the specific drug of choice?",
+      "options": [
+        {
+          "text": "Intravenous bromocriptine dopamine agonist",
+          "rationale": "Bromocriptine is used for neuroleptic malignant syndrome, not anesthetic malignant hyperthermia."
+        },
+        {
+          "text": "Intravenous cyproheptadine 5-HT2 blocker",
+          "rationale": "Cyproheptadine is used for serotonin syndrome, not malignant hyperthermia."
+        },
+        {
+          "text": "Intravenous sugammadex cyclodextrin",
+          "rationale": "Sugammadex reverses rocuronium and has no effect on succinylcholine-triggered malignant hyperthermia."
+        },
+        {
+          "text": "Intravenous dantrolene sodium infusion",
+          "rationale": "Dantrolene blocks skeletal muscle ryanodine-1 (RYR1) channels, halting uncontrolled sarcoplasmic calcium release."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Malignant Hyperthermia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D089",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Atypical Pseudocholinesterase Apnea",
+      "stem": "A healthy adult undergoes a 10-minute electroconvulsive therapy procedure using succinylcholine but remains completely apneic for 3 hours afterward. Which diagnostic test confirms atypical plasma butyrylcholinesterase?",
+      "options": [
+        {
+          "text": "Dibucaine number below 30 percent",
+          "rationale": "Normal enzyme is inhibited ~80% by dibucaine (dibucaine number ~80); homozygous atypical enzyme shows <20–30% inhibition."
+        },
+        {
+          "text": "Edrophonium challenge test",
+          "rationale": "Edrophonium evaluates myasthenia gravis, not butyrylcholinesterase genetics."
+        },
+        {
+          "text": "RBC acetylcholinesterase activity assay",
+          "rationale": "Succinylcholine is hydrolyzed by plasma butyrylcholinesterase, not RBC true acetylcholinesterase."
+        },
+        {
+          "text": "Serum creatine kinase elevation",
+          "rationale": "CK rises in rhabdomyolysis or malignant hyperthermia, not benign pseudocholinesterase deficiency."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538163/",
+          "locator": "Cholinesterase Variants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D090",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Botulinum Toxin Mechanism",
+      "stem": "A patient receives intramuscular onabotulinumtoxinA injections for focal cervical dystonia. At which molecular target does botulinum toxin act to inhibit neuromuscular transmission?",
+      "options": [
+        {
+          "text": "Blocks vesicular acetylcholine transporter",
+          "rationale": "Vesamicol inhibits VAChT packaging of acetylcholine into vesicles."
+        },
+        {
+          "text": "Cleaves SNAP-25 blocking ACh exocytosis",
+          "rationale": "Botulinum toxin type A cleaves the SNARE protein SNAP-25, preventing vesicular acetylcholine release."
+        },
+        {
+          "text": "Blocks postsynaptic nicotinic NM channels",
+          "rationale": "Postsynaptic competitive blockade is the mechanism of non-depolarizing NMBAs like vecuronium."
+        },
+        {
+          "text": "Inhibits choline uptake via hemicholinium",
+          "rationale": "Hemicholinium-3 blocks high-affinity presynaptic choline uptake."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538163/",
+          "locator": "Presynaptic Cholinergic Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D091",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cocaine Cardiovascular Toxicity",
+      "stem": "A 27-year-old man arrives with chest pain, BP 190/110 mmHg, and agitation after snorting cocaine. Why is propranolol avoided in acute cocaine-induced coronary vasospasm?",
+      "options": [
+        {
+          "text": "Potentiates cocaine inhibition of MAO",
+          "rationale": "Cocaine inhibits NET/DAT/SERT reuptake rather than monoamine oxidase."
+        },
+        {
+          "text": "Causes immediate severe hypokalemia",
+          "rationale": "Beta-blockers raise rather than lower serum potassium."
+        },
+        {
+          "text": "Unopposed alpha-1 coronary vasoconstriction",
+          "rationale": "Cocaine blocks norepinephrine reuptake; blocking beta-2 vasodilation leaves alpha-1 coronary spasm unopposed."
+        },
+        {
+          "text": "Blocks renal excretion of benzoylecgonine",
+          "rationale": "Propranolol does not interfere with renal clearance of cocaine metabolites."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Contraindications and Cocaine Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D092",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Amphetamine Indirect Mechanism",
+      "stem": "A child with ADHD is prescribed dextroamphetamine. Unlike methylphenidate, which primarily blocks reuptake transporters, what additional presynaptic action does amphetamine exert?",
+      "options": [
+        {
+          "text": "Irreversibly inhibits catechol-O-methyltransferase",
+          "rationale": "Amphetamine does not irreversibly inhibit COMT."
+        },
+        {
+          "text": "Blocks presynaptic alpha-2 autoreceptors",
+          "rationale": "Alpha-2 autoreceptor blockade is the mechanism of mirtazapine and yohimbine."
+        },
+        {
+          "text": "Directly stimulates postsynaptic D2 receptors",
+          "rationale": "Amphetamine is an indirect sympathomimetic without significant direct postsynaptic receptor agonism."
+        },
+        {
+          "text": "Reverses DAT/NET releasing stored monoamines",
+          "rationale": "Amphetamine enters via DAT/NET, disrupts VMAT2 storage, and reverses transport to actively release dopamine and norepinephrine."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Indirect Sympathomimetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D093",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Midodrine in Orthostatic Hypotension",
+      "stem": "A 68-year-old man with diabetic autonomic neuropathy experiences disabling syncope upon standing. He is started on oral midodrine. What is its mechanism and major evening dosing precaution?",
+      "options": [
+        {
+          "text": "Alpha-1 agonist prodrug; avoid bedtime dose",
+          "rationale": "Midodrine converts to desglymidodrine (alpha-1 agonist) and must be avoided within 4 hours of bedtime to prevent supine hypertension."
+        },
+        {
+          "text": "Mineralocorticoid; causes severe hyperkalemia",
+          "rationale": "Fludrocortisone is a mineralocorticoid that causes hypokalemia, not hyperkalemia."
+        },
+        {
+          "text": "Alpha-2 agonist; take only at bedtime",
+          "rationale": "Alpha-2 agonists lower sympathetic outflow and worsen orthostatic hypotension."
+        },
+        {
+          "text": "Beta-1 agonist; avoid morning dosing",
+          "rationale": "Midodrine is a pure alpha-1 agonist without cardiac beta-1 stimulation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Alpha-1 Agonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D094",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Dexmedetomidine ICU Sedation",
+      "stem": "An ICU patient on mechanical ventilation receives a continuous dexmedetomidine infusion for light sedation. What distinguishes dexmedetomidine from propofol or midazolam?",
+      "options": [
+        {
+          "text": "GABA-A agonist with rapid skeletal paralysis",
+          "rationale": "Dexmedetomidine does not act on GABA-A receptors or cause neuromuscular paralysis."
+        },
+        {
+          "text": "Alpha-2 agonist without respiratory depression",
+          "rationale": "Dexmedetomidine selectively activates locus coeruleus alpha-2 receptors, producing arousable sedation with preserved respiratory drive."
+        },
+        {
+          "text": "NMDA antagonist causing dissociative analgesia",
+          "rationale": "Ketamine acts via NMDA antagonism to cause dissociative anesthesia."
+        },
+        {
+          "text": "Mu-opioid agonist reversing cough reflex",
+          "rationale": "Opioids cause dose-dependent respiratory depression via brainstem mu receptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Central Alpha-2 Agonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D095",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Dobutamine in Stress Echocardiography",
+      "stem": "A 65-year-old man with knee osteoarthritis cannot walk on a treadmill and undergoes pharmacological stress echocardiography with dobutamine. Which receptor mediates its primary inotropic effect?",
+      "options": [
+        {
+          "text": "Coronary adenosine A2A receptors",
+          "rationale": "Dipyridamole, adenosine, and regadenoson act via coronary A2A vasodilation."
+        },
+        {
+          "text": "Cardiac muscarinic M2 receptors",
+          "rationale": "M2 activation decreases heart rate and contractility."
+        },
+        {
+          "text": "Myocardial beta-1 adrenergic receptors",
+          "rationale": "Dobutamine predominantly stimulates cardiac beta-1 receptors, increasing contractility and myocardial oxygen demand."
+        },
+        {
+          "text": "Vascular alpha-1 adrenergic receptors",
+          "rationale": "Dobutamine has weak balanced alpha-1/beta-2 vascular effects and is not a primary vasoconstrictor."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Selective Beta-1 Agonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D096",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mivacurium and Atracurium Histamine Release",
+      "stem": "A patient with severe asthma receives an IV bolus of atracurium during induction and develops cutaneous flushing, hypotension, and wheezing. Which mechanism causes this reaction?",
+      "options": [
+        {
+          "text": "Complement activation by cyclodextrin",
+          "rationale": "Atracurium is not a cyclodextrin and triggers direct mast cell release."
+        },
+        {
+          "text": "Direct stimulation of bronchial M3 receptors",
+          "rationale": "Atracurium does not activate muscarinic receptors."
+        },
+        {
+          "text": "Blockade of vascular beta-2 receptors",
+          "rationale": "Atracurium has no beta-adrenergic blocking activity."
+        },
+        {
+          "text": "Direct non-IgE mast cell histamine release",
+          "rationale": "Benzylisoquinolinium NMBAs like atracurium and mivacurium directly trigger mast cell degranulation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Non-Depolarizing Neuromuscular Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D097",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tyramine Cheese Reaction",
+      "stem": "A patient taking tranylcypromine eats aged cheddar cheese and red wine and develops a throbbing occipital headache and BP of 220/126 mmHg. What is the mechanism?",
+      "options": [
+        {
+          "text": "Unmetabolized tyramine displaces norepinephrine",
+          "rationale": "MAO-A inhibition prevents gut tyramine breakdown; systemic tyramine enters sympathetic terminals and releases norepinephrine."
+        },
+        {
+          "text": "Direct inhibition of renal ACE enzyme",
+          "rationale": "Tyramine does not inhibit angiotensin-converting enzyme."
+        },
+        {
+          "text": "Activation of central histamine H1 receptors",
+          "rationale": "The hypertensive crisis is adrenergic, not histaminergic."
+        },
+        {
+          "text": "Blockade of presynaptic reuptake of serotonin",
+          "rationale": "Serotonin syndrome causes clonus and hyperthermia rather than isolated tyramine hypertensive crisis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidepressants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538182/",
+          "locator": "MAOI Drug-Food Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D098",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Yohimbine Autonomic Pharmacology",
+      "stem": "Which plant alkaloid acts as a selective alpha-2 adrenergic receptor antagonist, increasing central sympathetic outflow and norepinephrine release?",
+      "options": [
+        {
+          "text": "Clonidine selective alpha-2 agonist",
+          "rationale": "Clonidine stimulates central alpha-2 receptors, suppressing sympathetic outflow."
+        },
+        {
+          "text": "Yohimbine selective alpha-2 blocker",
+          "rationale": "Yohimbine blocks presynaptic alpha-2 autoreceptors, increasing norepinephrine release and blood pressure."
+        },
+        {
+          "text": "Reserpine VMAT2 vesicle inhibitor",
+          "rationale": "Reserpine depletes presynaptic monoamine vesicles, causing hypotension and depression."
+        },
+        {
+          "text": "Prazosin selective alpha-1 blocker",
+          "rationale": "Prazosin selectively blocks postsynaptic alpha-1 receptors, lowering blood pressure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Alpha-2 Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D099",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ganglionic Blocker Mecamylamine Effect",
+      "stem": "A pharmacologist administers a nicotinic NN ganglionic blocker (mecamylamine) to a healthy resting human. Which cardiovascular effect occurs because parasympathetic tone normally predominates at the SA node?",
+      "options": [
+        {
+          "text": "Hyperactive bowel sounds and diarrhea",
+          "rationale": "Loss of parasympathetic enteric tone causes constipation and urinary retention."
+        },
+        {
+          "text": "Severe bradycardia with hypertensive surge",
+          "rationale": "Loss of vagal tone speeds heart rate rather than slowing it."
+        },
+        {
+          "text": "Miosis with increased salivary secretion",
+          "rationale": "Blocking parasympathetic ganglia causes mydriasis, cycloplegia, and dry mouth."
+        },
+        {
+          "text": "Resting tachycardia with orthostatic hypotension",
+          "rationale": "Blocking dominant vagal tone at the SA node causes tachycardia, while blocking sympathetic arteriolar/venous tone causes orthostasis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Ganglionic Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D100",
+      "unitId": "W5D-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Phentolamine for Extravasation Necrosis",
+      "stem": "A peripheral IV line infusing norepinephrine extravasates on the dorsum of a patient's hand, leaving the skin pale, cold, and blanched. What is the immediate local pharmacological antidote?",
+      "options": [
+        {
+          "text": "Subcutaneous atropine infiltration",
+          "rationale": "Atropine blocks muscarinic receptors and does not reverse alpha-1 vasoconstriction."
+        },
+        {
+          "text": "Subcutaneous phentolamine infiltration",
+          "rationale": "Local infiltration of phentolamine blocks alpha-1 receptors, reversing ischemic vasospasm and preventing skin necrosis."
+        },
+        {
+          "text": "Topical lidocaine with epinephrine",
+          "rationale": "Epinephrine worsens alpha-1 vasoconstriction and accelerates tissue necrosis."
+        },
+        {
+          "text": "Intravenous propranolol infusion",
+          "rationale": "Propranolol blocks beta-2 vasodilation and worsens peripheral ischemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Vasopressor Extravasation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

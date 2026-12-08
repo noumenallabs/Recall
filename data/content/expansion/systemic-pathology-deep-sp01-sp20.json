@@ -1,0 +1,2307 @@
+{
+  "module": "systemic-pathology-deep",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "SP01-N",
+      "unitId": "SP01",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Hemolytic Anemia Pathology: HS, G6PD, Sickle Cell & Thalassemia",
+      "note": "Hereditary spherocytosis (AD, ankyrin #1 / spectrin / band 3): spherical RBCs with loss of central pallor, ELEVATED MCHC (>36 g/dL), increased osmotic fragility, EMA binding flow cytometry gold standard, extravascular splenic hemolysis -> pigment gallstones; splenectomy cures anemia (Howell-Jolly bodies appear!). G6PD deficiency (X-linked recessive): episodic oxidative intravascular hemolysis (fava beans, primaquine, dapsone, sulfonamides) -> HEINZ BODIES (denatured Hb on crystal violet stain) & BITE CELLS. Sickle cell (beta-globin Glu6Val): HbS polymerizes on deoxygenation -> autosplenectomy by age 5 (encapsulated sepsis), Salmonella osteomyelitis. Beta-thalassemia major: ineffective erythropoiesis -> 'crew-cut' skull X-ray, target cells, elevated HbF & HbA2 (>3.5% in trait; Mentzer index MCV/RBC <13).",
+      "reviewTrap": "Trap: Hereditary spherocytosis is the ONLY common anemia with an ELEVATED MCHC (>36 g/dL), and EMA (eosin-5-maleimide) flow cytometry is now the preferred confirmatory test over osmotic fragility.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hereditary Spherocytosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539797/",
+          "locator": "Ankyrin, high MCHC, EMA binding",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · G6PD Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537232/",
+          "locator": "Heinz bodies and bite cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP02-N",
+      "unitId": "SP02",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Acute Leukemias: AML (Auer Rods, APL t(15;17)) vs ALL",
+      "note": "Acute leukemia requires >=20% blasts in marrow/blood (EXCEPT AML-defining genetics like t(15;17), t(8;21), inv(16) which diagnose AML at ANY blast count!). AML: older adults, myeloperoxidase (MPO)+, Sudan Black B+, AUER RODS (fused azurophilic granules). Acute Promyelocytic Leukemia (APL, M3): t(15;17) PML-RARA, faggot cells (bundles of Auer rods), severe DIC -> ATRA (all-trans retinoic acid) + arsenic trioxide (differentiation therapy -> watch for differentiation syndrome!). M5 monocytic: gingival hyperplasia, nonspecific esterase+. ALL: children peak 2–5y, TdT+ (CALLA/CD10+, CD19+ in B-ALL; CD3+ + anterior mediastinal mass in T-ALL); t(12;21) ETV6-RUNX1 = GOOD prognosis; t(9;22) BCR-ABL = POOR prognosis.",
+      "reviewTrap": "Trap: Acute Promyelocytic Leukemia (t(15;17) PML-RARA) presents with life-threatening DIC and bundles of Auer rods ('faggot cells') — start ATRA immediately on morphologic suspicion without waiting for FISH.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Auer rods, MPO, and t(15;17) APL",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Acute Lymphoblastic Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560490/",
+          "locator": "TdT+, B-ALL vs T-ALL, t(12;21)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP03-N",
+      "unitId": "SP03",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Myeloproliferative Neoplasms (CML, PV, ET, PMF) & MDS",
+      "note": "CML: t(9;22) Philadelphia chromosome (BCR-ABL1 constitutive tyrosine kinase -> imatinib/dasatinib); massive splenomegaly, myeloid bulge (neutrophils + metamyelocytes + basophilia), LOW Leukocyte Alkaline Phosphatase (LAP) score (distinguishes from leukemoid reaction which has HIGH LAP!). Polycythemia Vera (PV): JAK2 V617F (~95%), LOW EPO (distinguishes from secondary polycythemia!), aquagenic pruritus, erythromelalgia, thrombosis -> phlebotomy + aspirin + hydroxyurea. Primary Myelofibrosis (PMF): JAK2/CALR/MPL, marrow reticulin fibrosis -> 'dry tap' aspirate, TEARDROP cells (dacrocytes), leukoerythroblastic smear. Essential Thrombocythemia (ET): platelets >450k, JAK2/CALR. MDS: ineffective hematopoiesis, ringed sideroblasts (Prussian blue), pseudo-Pelger-Huet neutrophils, 5q- syndrome (responds to LENALIDOMIDE).",
+      "reviewTrap": "Trap: CML has a LOW Leukocyte Alkaline Phosphatase (LAP) score and basophilia with t(9;22), whereas a reactive leukemoid reaction has a HIGH LAP score, toxic granulation, and Dohle bodies.",
+      "anchors": [
+        {
+          "label": "StatPearls · Chronic Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531464/",
+          "locator": "t(9;22) BCR-ABL and low LAP",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Polycythemia Vera & MPNs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557660/",
+          "locator": "JAK2 V617F, low EPO, teardrop cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP04-N",
+      "unitId": "SP04",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Hodgkin Lymphoma & Non-Hodgkin Lymphoma Translocations",
+      "note": "Hodgkin Lymphoma (HL): bimodal age, contiguous nodal spread, B symptoms, alcohol-induced nodal pain; classic Reed-Sternberg (owl-eye) cells are CD15+, CD30+ (CD20-/CD45-). Subtypes: Nodular Sclerosis (#1 overall, young women, anterior mediastinal mass, lacunar cells, collagen bands); Lymphocyte-Rich (best classic prognosis); Mixed Cellularity (EBV+, eosinophils); Lymphocyte-Depleted (worst); NLPHL (CD20+, 'popcorn' cells). NHL signature translocations: Follicular lymphoma = t(14;18) BCL2 (anti-apoptotic, tingible-body macrophages absent); Mantle cell = t(11;14) Cyclin D1 (CD5+, CD23-); Burkitt = t(8;14) c-MYC ('starry-sky' macrophages, Ki-67 ~100%); DLBCL (#1 adult NHL, CD20+); MALToma = t(11;18) (gastric H. pylori -> regresses with antibiotics!). CLL/SLL = CD5+, CD23+, smudge cells. Hairy cell leukemia = BRAF V600E, TRAP+, dry tap -> cladribine.",
+      "reviewTrap": "Trap: Both CLL and Mantle Cell Lymphoma are CD5+, but CLL is CD23+ (smudge cells) whereas Mantle Cell Lymphoma is CD23- and Cyclin D1+ via t(11;14).",
+      "anchors": [
+        {
+          "label": "StatPearls · Hodgkin Lymphoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499969/",
+          "locator": "CD15+/CD30+ Reed-Sternberg and subtypes",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Burkitt & Non-Hodgkin Lymphomas",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559328/",
+          "locator": "t(8;14) starry-sky and t(14;18)",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Mantle Cell Lymphoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538206/",
+          "locator": "t(11;14) Cyclin D1 CD5+/CD23-",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP05-N",
+      "unitId": "SP05",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Plasma Cell Disorders (Multiple Myeloma, Waldenstrom) & Amyloidosis",
+      "note": "Multiple Myeloma (CRAB: hyperCalcemia, Renal failure [cast nephropathy], Anemia, lytic 'punched-out' Bone lesions): >=10% clonal marrow plasma cells (clock-face chromatin, Russell bodies [cytoplasmic Ig], Dutcher bodies [intranuclear]), rouleaux formation on smear, IgG (#1) or IgA M-spike, urine Bence-Jones light chains. Note: bone scans are often COLD because osteoblastic activity is suppressed (normal ALP!). MGUS: <10% plasma cells, M-protein <3 g/dL, NO CRAB. Waldenstrom macroglobulinemia: IgM M-spike, MYD88 L265P, HYPERVISCOSITY syndrome (retinal 'box-car' sausage veins, bleeding, neuropathy) -> plasmapheresis, NO lytic lesions! Amyloidosis (Congo red APPLE-GREEN BIREFRINGENCE under polarized light; beta-pleated sheets): AL (primary light chain — myeloma), AA (secondary SAA — RA/TB/FMF), ATTR (senile wild-type or familial transthyretin).",
+      "reviewTrap": "Trap: Multiple myeloma produces pure osteolytic 'punched-out' lesions with NORMAL serum alkaline phosphatase and COLD Technetium-99m bone scans — use low-dose whole-body CT or skeletal survey instead.",
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "CRAB, rouleaux, normal ALP",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Congo red apple-green birefringence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP06-N",
+      "unitId": "SP06",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Platelet & Coagulation Pathology: vWD, Bernard-Soulier, Glanzmann & Hemophilia",
+      "note": "Primary hemostasis (mucocutaneous bleeding: petechiae, epistaxis, menorrhagia; prolonged Bleeding Time): Bernard-Soulier syndrome = GP Ib deficiency (adhesion defect, GIANT platelets, abnormal ristocetin test NOT corrected by vWF); Glanzmann thrombasthenia = GP IIb/IIIa deficiency (aggregation defect, normal platelet size, normal ristocetin, no aggregation with ADP/collagen/epinephrine). von Willebrand disease (#1 inherited bleeding disorder, AD): prolonged BT AND prolonged aPTT (vWF carries Factor VIII!), abnormal ristocetin test CORRECTED by normal plasma/vWF -> desmopressin (DDAVP, except Type 2B/3). Secondary hemostasis (deep tissue/hemarthroses): Hemophilia A (Factor VIII, XLR) & B (Factor IX, XLR) -> isolated prolonged aPTT that CORRECTS on 1:1 mixing study (if it does NOT correct -> Factor VIII inhibitor!).",
+      "reviewTrap": "Trap: Both Bernard-Soulier (GP Ib) and vWD have an abnormal ristocetin aggregation test, but adding normal plasma/vWF CORRECTS vWD and FAILS to correct Bernard-Soulier.",
+      "anchors": [
+        {
+          "label": "StatPearls · von Willebrand Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459222/",
+          "locator": "Prolonged BT/aPTT and ristocetin",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Inherited Platelet Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557671/",
+          "locator": "GP Ib vs GP IIb/IIIa",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP07-N",
+      "unitId": "SP07",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Esophageal & Gastric Pathology: Barrett, Gastric Carcinoma & GIST",
+      "note": "Barrett esophagus: intestinal metaplasia of distal esophagus (stratified squamous -> non-ciliated columnar epithelium with GOBLET CELLS) from chronic GERD -> 30–40x risk of esophageal ADENOCARCINOMA (lower 1/3). Esophageal squamous cell carcinoma (middle 1/3): smoking, alcohol, achalasia, lye strictures, Plummer-Vinson. Gastric carcinoma (Lauren): Intestinal type (gland-forming, lesser curvature/antrum, linked to H. pylori, nitrosamines, chronic atrophic gastritis) vs Diffuse type (SIGNET-RING cells, CDH1 E-cadherin loss, linitis plastica 'leather-bottle' stomach, Virchow left supraclavicular node, Krukenberg bilateral ovarian mets). GIST (Gastrointestinal Stromal Tumor): arises from interstitial cells of Cajal, c-KIT (CD117)+ / DOG1+ -> IMATINIB. Autoimmune gastritis (body/fundus): anti-parietal/IF antibodies -> pernicious anemia + ECL carcinoid.",
+      "reviewTrap": "Trap: Diffuse-type gastric carcinoma (signet-ring cells, linitis plastica) is driven by loss of E-cadherin (CDH1 gene mutation), whereas GIST arises from interstitial cells of Cajal and expresses CD117 (c-KIT).",
+      "anchors": [
+        {
+          "label": "StatPearls · Barrett Esophagus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430979/",
+          "locator": "Goblet cell intestinal metaplasia",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Gastric Cancer Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459142/",
+          "locator": "Signet-ring CDH1 and Virchow/Krukenberg",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Gastrointestinal Stromal Tumor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544250/",
+          "locator": "c-KIT CD117 and imatinib",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP08-N",
+      "unitId": "SP08",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Intestinal Pathology: Celiac, Crohn vs UC & Colorectal Carcinogenesis",
+      "note": "Celiac disease (HLA-DQ2/DQ8, anti-tTG IgA): duodenal biopsy shows villous blunting/atrophy, crypt hyperplasia, and increased intraepithelial lymphocytes; linked to dermatitis herpetiformis (IgA at dermal papillae) and EATL lymphoma. Crohn vs Ulcerative Colitis: Crohn = transmural inflammation, skip lesions, non-caseating granulomas, creeping fat, cobblestone mucosa, fistulas/strictures, terminal ileum (#1), smoking WORSENS; UC = mucosal/submucosal ONLY, continuous from rectum proximally, crypt abscesses, pseudopolyps, lead-pipe colon, p-ANCA+, PSC link, smoking PROTECTS. Colorectal carcinoma: APC/beta-catenin (FAP: >100 polyps, chr 5q21, 100% cancer risk -> APC -> KRAS -> p53 Vogelstein sequence) vs Lynch/HNPCC (AD DNA mismatch repair MLH1/MSH2/MSH6/PMS2 -> microsatellite instability, right-sided CRC + endometrial/ovarian cancer).",
+      "reviewTrap": "Trap: Cigarette smoking WORSENS Crohn disease (more flares and strictures) but paradoxically PROTECTS against Ulcerative Colitis (flares often begin after smoking cessation).",
+      "anchors": [
+        {
+          "label": "StatPearls · Celiac Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441900/",
+          "locator": "Villous atrophy and crypt hyperplasia",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Inflammatory Bowel Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Crohn transmural vs UC mucosal",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Colorectal Cancer & Lynch/FAP",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470380/",
+          "locator": "APC-KRAS-p53 and MMR Lynch",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP09-N",
+      "unitId": "SP09",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Hepatobiliary Pathology: Viral Hepatitis, Alcoholic Liver, Wilson, Hemochromatosis & HCC",
+      "note": "Chronic HBV biopsy: 'ground-glass' hepatocytes (HBsAg in ER) & 'sanded' nuclei; HCV: lymphoid aggregates in portal tracts + macrovesicular steatosis. Alcoholic hepatitis: ballooning degeneration, Mallory-Denk hyaline bodies (damaged cytokeratin filaments), neutrophilic satellitosis, chicken-wire perivenular fibrosis (Zone 3). Hereditary hemochromatosis (HFE C282Y, AR): Prussian blue hemosiderin in hepatocytes -> micronodular cirrhosis, 'bronze diabetes', dilated cardiomyopathy, HCC risk. Wilson disease (ATP7B, chr 13, AR): impaired biliary copper excretion -> low ceruloplasmin, Kayser-Fleischer rings, basal ganglia degeneration, rhodanine copper stain. Alpha-1 antitrypsin deficiency: PAS-positive diastase-resistant eosinophilic globules in periportal hepatocytes (+ panacinar emphysema). HCC: cirrhosis (HBV/HCV/alcohol/MASLD), aflatoxin B1 (TP53 codon 249), AFP marker, portal vein invasion.",
+      "reviewTrap": "Trap: Alpha-1 antitrypsin deficiency shows PAS-POSITIVE, DIASTASE-RESISTANT pink globules inside hepatocytes (misfolded PiZZ protein trapped in the rough ER).",
+      "anchors": [
+        {
+          "label": "StatPearls · Viral Hepatitis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "Ground-glass hepatocytes HBV",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Cirrhosis & Liver Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Mallory-Denk, Prussian blue, PAS+ globules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP10-N",
+      "unitId": "SP10",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Pancreatic Pathology: Acute/Chronic Pancreatitis & Ductal Adenocarcinoma",
+      "note": "Acute pancreatitis: premature intra-acinar trypsinogen activation -> enzymatic fat necrosis (chalky white saponification binding Ca2+ -> HYPOCALCEMIA!), liquefactive hemorrhage, pseudocyst (lacks epithelial lining — granulation/fibrous wall). Chronic pancreatitis: irreversible fibrosis, dystrophic calcifications ('chain of lakes' ductal dilation), steatorrhea & diabetes. Pancreatic ductal adenocarcinoma (PDAC): ~70% in head -> painless obstructive jaundice + palpable non-tender gallbladder (Courvoisier sign), Trousseau migratory superficial thrombophlebitis, dense desmoplastic stroma, perineural invasion; mutations in KRAS (>90%), CDKN2A (p16), TP53, SMAD4 (DPC4); serum marker CA 19-9. Cystic lesions: Serous cystadenoma (benign, glycogen-rich, central scar) vs Mucinous cystic neoplasm / IPMN (premalignant, KRAS/GNAS).",
+      "reviewTrap": "Trap: A pancreatic pseudocyst is lined by fibrous and granulation tissue with NO true epithelial lining, distinguishing it histologically from true neoplastic pancreatic cysts.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Enzymatic fat necrosis and pseudocyst",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Pancreatic Adenocarcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518996/",
+          "locator": "KRAS, SMAD4, CA 19-9, Trousseau",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP11-N",
+      "unitId": "SP11",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Bone Tumors: Osteosarcoma, Ewing Sarcoma, Giant Cell Tumor & Osteochondroma",
+      "note": "Osteochondroma (exostosis): #1 benign bone tumor; metaphyseal bony stalk with hyaline cartilage cap continuous with marrow space. Osteoid osteoma (<2 cm, cortex, nocturnal pain relieved by NSAIDs/aspirin, radiolucent nidus) vs Osteoblastoma (>2 cm, posterior spine, NOT relieved by aspirin). Giant Cell Tumor (osteoclastoma): 20–40y, EPIPHYSIS around knee, 'soap-bubble' multilocular lytic X-ray, multinucleated osteoclast-like giant cells (RANKL overexpression -> denosumab). Osteosarcoma: #1 primary malignant bone tumor (bimodal: teens + Paget/RB1/Li-Fraumeni), METAPHYSIS of distal femur/proximal tibia, Codman triangle + 'sunburst' periosteal reaction, malignant osteoid production. Ewing sarcoma: children/teens (<20y), DIAPHYSIS of long bones/pelvis, 'onion-skin' periosteal reaction, small round blue cells (CD99+, PAS+ glycogen), t(11;22) EWSR1-FLI1.",
+      "reviewTrap": "Trap: Localize by bone zone: EPIPHYSIS = Giant Cell Tumor / Chondroblastoma; METAPHYSIS = Osteosarcoma / Osteochondroma; DIAPHYSIS = Ewing Sarcoma ('onion-skin', t(11;22), CD99+).",
+      "anchors": [
+        {
+          "label": "StatPearls · Osteosarcoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Metaphysis, Codman triangle, osteoid",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Ewing Sarcoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559183/",
+          "locator": "Diaphysis, onion-skin, t(11;22) CD99+",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP12-N",
+      "unitId": "SP12",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Soft Tissue Sarcomas & Crystal/Inflammatory Joint Pathology",
+      "note": "Soft tissue tumors: Liposarcoma (lipoblasts with scalloped nuclei; MDM2 amplification in well-differentiated/dedifferentiated); Rhabdomyosarcoma (#1 pediatric soft tissue sarcoma; Desmin+/MyoD1+, strap cells; sarcoma botryoides 'grape-like' vaginal mass in infant girls); Synovial sarcoma (t(X;18) SS18-SSX, biphasic spindle + epithelial cells near knee); Schwannoma (S-100+, Antoni A hypercellular with Verocay bodies + Antoni B hypocellular). Crystal arthropathies: Gout = NEEDLE-SHAPED, STRONGLY NEGATIVELY BIREFRINGENT monosodium urate crystals (YELLOW when parallel to slow axis); Pseudogout (CPPD) = RHOMBOID, WEAKLY POSITIVELY BIREFRINGENT calcium pyrophosphate crystals (BLUE when parallel to slow axis, chondrocalcinosis of knee meniscus/wrist TFCC). Rheumatoid arthritis: synovial pannus, fibrinoid necrosis, anti-CCP+.",
+      "reviewTrap": "Trap: Gout monosodium urate crystals are needle-shaped and NEGATIVELY birefringent (YELLOW when parallel to the compensator axis), while Pseudogout CPPD crystals are rhomboid and POSITIVELY birefringent (BLUE when parallel).",
+      "anchors": [
+        {
+          "label": "StatPearls · Crystal Arthropathies (Gout vs CPPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507721/",
+          "locator": "Negatively vs positively birefringent",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Soft Tissue Sarcomas",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK587366/",
+          "locator": "Rhabdomyosarcoma and t(X;18) synovial",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP13-N",
+      "unitId": "SP13",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Male Genital Pathology: BPH vs Prostate Cancer (Gleason) & Testicular Tumors",
+      "note": "BPH: DHT-driven hyperplasia of TRANSITIONAL (periurethral) zone -> urinary obstruction, nodular enlargement, NO cancer risk. Prostate adenocarcinoma: >70% arise in POSTERIOR PERIPHERAL zone (palpable on DRE); histology = crowded small glands lined by a SINGLE layer of cells with ABSENCE OF BASAL CELL LAYER (p63-/HMWCK-) and prominent nucleoli; Gleason score sums primary + secondary architectural patterns (ISUP Grade Groups 1–5); osteoblastic bone metastases (high ALP). Testicular germ cell tumors (95% malignant; NEVER biopsy transscrotally -> radical inguinal orchiectomy!): Seminoma (#1, fried-egg cells with clear glycogen, fibrous septa with lymphocytes, PLAP+/OCT3/4+, radiosensitive); Yolk sac (#1 in children <3y, AFP+, Schiller-Duval bodies); Choriocarcinoma (high beta-hCG, early hematogenous hemorrhage); Embryonal carcinoma (painful hemorrhagic necrotic mass).",
+      "reviewTrap": "Trap: Complete ABSENCE of the basal myoepithelial cell layer (negative p63/34betaE12) around infiltrative small glands is the key histologic proof of prostatic adenocarcinoma.",
+      "anchors": [
+        {
+          "label": "StatPearls · Prostate Cancer & Gleason Grading",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563159/",
+          "locator": "Peripheral zone and absent basal cells",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Benign Prostatic Hyperplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448137/",
+          "locator": "Transitional zone DHT hyperplasia",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Testicular Germ Cell Tumors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553178/",
+          "locator": "Seminoma vs yolk sac vs choriocarcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP14-N",
+      "unitId": "SP14",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Breast Pathology: Fibroadenoma, Phyllodes, Invasive Ductal vs Lobular & Molecular Subtypes",
+      "note": "Fibroadenoma: #1 benign breast mass in women <30y, mobile 'breast mouse', estrogen-sensitive, no cancer risk. Phyllodes tumor: older women (40–50y), rapid growth, 'leaf-like' stromal hypercellularity (can recur locally or metastasize hematogenously). Invasive Ductal Carcinoma (IDC, ~75–80%): rock-hard stellate mass, desmoplastic stroma, linear microcalcifications. Invasive Lobular Carcinoma (ILC): loss of E-cadherin -> single-file ('Indian-file') cells, often bilateral/multicentric. Inflammatory breast cancer: dermal lymphatic tumor emboli -> peau d'orange (poor prognosis). Paget disease of nipple: intraepidermal malignant Paget cells (underlying DCIS/IDC). Molecular subtypes: Luminal A (ER+/PR+/HER2-, low Ki-67 — best prognosis); HER2-enriched (trastuzumab); Triple-negative/Basal-like (ER-/PR-/HER2-, BRCA1, worst prognosis).",
+      "reviewTrap": "Trap: Invasive Lobular Carcinoma loses E-cadherin expression, causing discohesive tumor cells to infiltrate stroma in classic 'single-file' (Indian-file) cords.",
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "IDC vs ILC E-cadherin and subtypes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP15-N",
+      "unitId": "SP15",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Endocrine Pathology: Thyroid Carcinomas, MEN Syndromes & Adrenal Tumors",
+      "note": "Papillary thyroid carcinoma (#1, ~85%, radiation history, BRAF V600E/RET-PTC, lymphatic spread, excellent prognosis): 'Orphan Annie eye' optically clear nuclei, nuclear grooves, intranuclear pseudoinclusions, PSAMMOMA BODIES. Follicular carcinoma: hematogenous spread (bone/lung); FNA CANNOT distinguish follicular adenoma from carcinoma — requires histopathologic CAPSULAR or VASCULAR invasion! Medullary thyroid carcinoma: parafollicular C cells, CALCITONIN in AMYLOID stroma (Congo red+), RET mutation (MEN 2A: MTC + Pheo + PHPT; MEN 2B: MTC + Pheo + marfanoid habitus + mucosal neuromas). Anaplastic carcinoma: elderly, rapid neck mass, TP53, dismal prognosis. MEN 1 (MEN1 menin): 3 Ps (Pituitary, Parathyroid, Pancreatic neuroendocrine). Pheochromocytoma: chromaffin cells ('Zellballen' nests, chromogranin+).",
+      "reviewTrap": "Trap: Fine-needle aspiration (FNA) CANNOT differentiate follicular thyroid adenoma from follicular carcinoma — surgical excision to demonstrate capsular or vascular invasion is mandatory.",
+      "anchors": [
+        {
+          "label": "StatPearls · Thyroid Carcinoma Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541138/",
+          "locator": "Orphan Annie nuclei, psammoma, follicular invasion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP16-N",
+      "unitId": "SP16",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Renal Pathology: Nephrotic/Nephritic Biopsies & Renal Cell Carcinoma",
+      "note": "Nephrotic biopsies: Minimal change (children, normal LM, podocyte foot-process effacement on EM); FSGS (adults/HIV/heroin, segmental sclerosis); Membranous nephropathy (adults, PLA2R+, 'spike-and-dome' subepithelial deposits on silver/EM); Diabetic nephropathy (Kimmelstiel-Wilson nodular glomerulosclerosis). Nephritic biopsies: PSGN (lumpy-bumpy subepithelial humps, low C3); IgA nephropathy (mesangial IgA); Goodpasture (linear IgG); RPGN (epithelial crescents in Bowman space — fibrin + macrophages). Clear cell RCC (#1, 70–80%, VHL gene chr 3p deletion -> HIF-1alpha -> VEGF/EPO -> polycythemia): golden-yellow lipid/glycogen-rich clear cells, invades renal vein/IVC (left-sided varicocele!). Papillary RCC (trisomy 7/17, MET). Wilms tumor (children 2–5y, WT1 chr 11p13, triphasic blastema + tubules + stroma, WAGR/Denys-Drash/Beckwith-Wiedemann).",
+      "reviewTrap": "Trap: Clear cell renal cell carcinoma is driven by VHL tumor suppressor loss on chromosome 3p (causing constitutive HIF-1alpha/VEGF/EPO activation) and tends to invade the renal vein.",
+      "anchors": [
+        {
+          "label": "StatPearls · Glomerulonephritis & RCC Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Crescents, spike-and-dome, and VHL 3p",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP17-N",
+      "unitId": "SP17",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Pulmonary Pathology: Emphysema Subtypes, ARDS & Lung Cancer Histotypes",
+      "note": "Emphysema: Centriacinar (smoking, UPPER lobes, respiratory bronchioles) vs Panacinar (alpha-1 antitrypsin deficiency, LOWER lobes, entire acinus). ARDS (diffuse alveolar damage): pink proteinaceous HYALINE MEMBRANES lining alveolar ducts. Lung cancers: Adenocarcinoma (#1 overall and in non-smokers/women, PERIPHERAL, TTF-1+/Napsin A+, EGFR/ALK/KRAS); Squamous cell carcinoma (smokers, CENTRAL, cavitation, keratin pearls & intercellular bridges, p40+/p63+, PTHrP -> hypercalcemia); Small cell carcinoma (smokers, CENTRAL, neuroendocrine Kulchitsky cells -> Chromogranin+/Synaptophysin+, Azzopardi effect, SIADH/ACTH/Lambert-Eaton, unresectable -> chemo-radiation); Carcinoid tumor (central polypoid, 'salt-and-pepper' chromatin, excellent prognosis).",
+      "reviewTrap": "Trap: Centriacinar emphysema affects the UPPER lobes in smokers, whereas panacinar emphysema affects the LOWER lobes in alpha-1 antitrypsin deficiency.",
+      "anchors": [
+        {
+          "label": "StatPearls · Lung Carcinoma Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557430/",
+          "locator": "TTF-1 adenocarcinoma vs p40 squamous vs SCLC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP18-N",
+      "unitId": "SP18",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Cardiovascular Pathology: MI Histology Timeline, Rheumatic Heart & Vasculitides",
+      "note": "Myocardial infarction histology timeline: 0–4h = no gross/LM change (wavy fibers); 4–24h = coagulative necrosis, contraction bands (reperfusion), early neutrophils; 1–3 days = dense NEUTROPHIL infiltrate (acute fibrinous pericarditis); 3–7 days = MACROPHAGES clearing necrotic debris (PEAK RISK of free-wall rupture/tamponade, VSD, papillary muscle rupture!); 1–2 weeks = granulation tissue (red-gray depressed border); >2 weeks–2 months = dense white collagen SCAR (Dressler syndrome, LV aneurysm). Rheumatic heart disease: Aschoff bodies (fibrinoid necrosis + Anitschkow 'caterpillar' macrophages), MacCallum plaques in left atrium, fish-mouth mitral stenosis. Vasculitis hallmarks: Giant cell arteritis (granulomatous internal elastic lamina fragmentation); Polyarteritis nodosa (transmural fibrinoid necrosis, HBV, spares lungs); GPA (necrotizing granulomas + c-ANCA PR3).",
+      "reviewTrap": "Trap: Days 3–7 post-MI (when macrophages soften necrotic myocardium before collagen deposition) represent the peak window for catastrophic mechanical rupture (free wall, septum, or papillary muscle).",
+      "anchors": [
+        {
+          "label": "StatPearls · Myocardial Infarction Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482357/",
+          "locator": "MI histology timeline and rupture window",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP19-N",
+      "unitId": "SP19",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "CNS Tumor Pathology: Glioblastoma, Meningioma, Pilocytic Astrocytoma & Medulloblastoma",
+      "note": "Adult primary brain tumors (supratentorial): Glioblastoma (WHO Grade 4 astrocytoma, IDH-wildtype, GFAP+): crosses corpus callosum ('butterfly glioma'), PSEUDOPALISADING NECROSIS + microvascular proliferation. Oligodendroglioma (frontal lobe, seizures, calcifications, 1p/19q codeletion, IDH-mutant): 'fried-egg' cells + 'chicken-wire' capillaries. Meningioma (arachnoid cap cells, dural tail, NF2): concentric WHORLS + PSAMMOMA BODIES. Pediatric primary brain tumors (infratentorial/posterior fossa): Pilocytic astrocytoma (cerebellar cyst + mural nodule, BRAF fusion, GFAP+): ROSENTHAL FIBERS (eosinophilic corkscrew fibers) & eosinophilic granular bodies; Medulloblastoma (cerebellar vermis, primitive neuroectodermal, drops mets to spine): HOMER-WRIGHT ROSETTES; Ependymoma (4th ventricle, hydrocephalus): perivascular PSEUDOROSETTES; Craniopharyngioma (Rathke pouch, suprasellar calcifications, 'motor-oil' fluid, wet keratin).",
+      "reviewTrap": "Trap: Match the CNS histology instantly: Glioblastoma = pseudopalisading necrosis; Oligodendroglioma = fried-egg cells + 1p/19q codeletion; Pilocytic astrocytoma = Rosenthal fibers; Medulloblastoma = Homer-Wright rosettes; Meningioma = whorls + psammoma bodies.",
+      "anchors": [
+        {
+          "label": "StatPearls · CNS Tumor Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470003/",
+          "locator": "Glioblastoma, meningioma, Rosenthal fibers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP20-N",
+      "unitId": "SP20",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Dermatopathology: Pemphigus vs Bullous Pemphigoid, Psoriasis & Melanoma",
+      "note": "Pemphigus vulgaris: IgG against DESMOGLEIN 1/3 (desmosomes) -> intraepidermal suprabasal acantholysis ('row of tombstones'), flaccid bullae, oral mucosal lesions, Nikolsky+, NET-LIKE (fishnet) intercellular IgG on DIF. Bullous pemphigoid: IgG against BP180/BP230 hemidesmosomes -> subepidermal tense bullae, spares oral mucosa, Nikolsky-, LINEAR basement membrane IgG/C3 on DIF. Dermatitis herpetiformis (celiac): granular IgA at dermal papillae tips. Psoriasis: parakeratosis, acanthosis with regular rete ridge elongation, absent granular layer, MUNRO MICROABSCESSES (neutrophils in stratum corneum), Auspitz sign. Basal cell carcinoma (#1 skin cancer, upper lip/face): peripheral palisading basaloid nests + stromal retraction clefts. Melanoma (S-100+, HMB-45+, Melan-A+, BRAF V600E): BRESLOW DEPTH (vertical thickness in mm) is the single most important prognostic factor.",
+      "reviewTrap": "Trap: In cutaneous melanoma, BRESLOW DEPTH (vertical invasion thickness in millimeters) — not diameter or ulceration alone — is the single strongest predictor of metastasis and survival.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pemphigus Vulgaris vs Bullous Pemphigoid",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Desmoglein fishnet vs hemidesmosome linear",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Psoriasis Histopathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Munro microabscesses and parakeratosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "SP01-Q1",
+      "unitId": "SP01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "High MCHC and EMA binding in hereditary spherocytosis",
+      "stem": "A 14-year-old boy with episodic jaundice, splenomegaly, and pigmented gallstones has Hb 9.8 g/dL, reticulocytes 9%, MCHC 38.2 g/dL, negative direct Coombs test, and spherocytes on smear. Which diagnostic test is the current gold standard?",
+      "options": [
+        {
+          "text": "Eosin-5-maleimide (EMA) binding flow cytometry",
+          "rationale": "EMA binds band 3 and related membrane proteins; reduced fluorescence has higher sensitivity/specificity for hereditary spherocytosis than osmotic fragility."
+        },
+        {
+          "text": "Hemoglobin electrophoresis for HbA2",
+          "rationale": "Diagnoses thalassemia trait (low MCV, normal MCHC)."
+        },
+        {
+          "text": "Serum vitamin B12 and methylmalonic acid",
+          "rationale": "Evaluates megaloblastic macrocytic anemia."
+        },
+        {
+          "text": "Ham acidified serum lysis test",
+          "rationale": "Historical test for paroxysmal nocturnal hemoglobinuria (replaced by CD55/CD59 FLAER)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Hereditary Spherocytosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539797/",
+          "locator": "High MCHC and EMA cytometry",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP01-Q2",
+      "unitId": "SP01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Heinz bodies and bite cells in G6PD deficiency",
+      "stem": "Two days after starting primaquine for Plasmodium vivax radical cure, a 25-year-old man develops dark tea-colored urine and hemoglobin drop from 14 to 8.5 g/dL. Supravital crystal violet stain shows precipitated hemoglobin inclusions along RBC membranes, with 'bite cells' on Wright stain. What is the defective enzyme?",
+      "options": [
+        {
+          "text": "Spectrin/ankyrin membrane cytoskeleton",
+          "rationale": "Causes hereditary spherocytosis."
+        },
+        {
+          "text": "Pyruvate kinase (glycolytic enzyme)",
+          "rationale": "Causes chronic extravascular hemolysis with burr cells, not Heinz bodies/bite cells."
+        },
+        {
+          "text": "Glucose-6-phosphate dehydrogenase (G6PD)",
+          "rationale": "G6PD deficiency impairs NADPH and reduced glutathione regeneration, causing oxidative hemoglobin denaturation (Heinz bodies) bitten out by splenic macrophages."
+        },
+        {
+          "text": "Ferrochelatase in heme synthesis",
+          "rationale": "Deficiency causes erythropoietic protoporphyria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · G6PD Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537232/",
+          "locator": "Heinz bodies and bite cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP01-Q3",
+      "unitId": "SP01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Howell-Jolly bodies after autosplenectomy",
+      "stem": "Peripheral blood smear of a 12-year-old child with sickle cell disease shows basophilic nuclear remnants inside mature erythrocytes (Howell-Jolly bodies). What do these inclusions signify?",
+      "options": [
+        {
+          "text": "Oxidative precipitation of denatured globin chains",
+          "rationale": "Produces Heinz bodies (seen only on supravital stain)."
+        },
+        {
+          "text": "Acute lead poisoning interfering with RNA degradation",
+          "rationale": "Lead causes diffuse basophilic stippling, not single round Howell-Jolly bodies."
+        },
+        {
+          "text": "Severe iron-overload sideroblastic anemia",
+          "rationale": "Produces Pappenheimer iron granules (Prussian blue positive)."
+        },
+        {
+          "text": "Functional hyposplenism or autosplenectomy",
+          "rationale": "The spleen normally pits nuclear remnants (Howell-Jolly bodies) from circulating RBCs; their presence indicates absent splenic function."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Hereditary Spherocytosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539797/",
+          "locator": "Post-splenectomy Howell-Jolly bodies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP02-Q1",
+      "unitId": "SP02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Immediate therapy for Acute Promyelocytic Leukemia (APL)",
+      "stem": "A 34-year-old woman presents with gingival bleeding, oozing from venipuncture sites, fibrinogen 75 mg/dL, D-dimer >10,000, and peripheral smear showing hypergranular promyelocytes packed with bundles of Auer rods ('faggot cells'). What is the immediate targeted therapy?",
+      "options": [
+        {
+          "text": "Rituximab plus cyclophosphamide (R-CHOP)",
+          "rationale": "Regimen for CD20+ B-cell lymphomas (DLBCL)."
+        },
+        {
+          "text": "All-trans retinoic acid (ATRA) plus arsenic trioxide",
+          "rationale": "APL (t(15;17) PML-RARA) causes fatal DIC; ATRA forces differentiation of leukemic promyelocytes into mature neutrophils and rapidly halts coagulopathy."
+        },
+        {
+          "text": "Delay therapy 1 week for full karyotype confirmation",
+          "rationale": "Delaying ATRA risks fatal intracranial hemorrhage from DIC."
+        },
+        {
+          "text": "Oral imatinib mesylate monotherapy",
+          "rationale": "Targets BCR-ABL1 in CML, not PML-RARA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "APL t(15;17) faggot cells and ATRA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP02-Q2",
+      "unitId": "SP02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Immunophenotype and presentation of T-cell ALL",
+      "stem": "A 15-year-old boy presents with dyspnea, superior vena cava syndrome, a large anterior mediastinal mass on CT, and 60% TdT-positive, MPO-negative lymphoblasts in marrow. Which surface marker confirms the specific lineage?",
+      "options": [
+        {
+          "text": "CD15 and CD30 — Hodgkin lymphoma",
+          "rationale": "Markers of classic Reed-Sternberg cells, not TdT+ lymphoblasts."
+        },
+        {
+          "text": "CD19 and CD20 — B-cell ALL",
+          "rationale": "B-ALL occurs mostly in younger children without a thymic mass."
+        },
+        {
+          "text": "CD3 (and CD7) — T-cell ALL",
+          "rationale": "Adolescent males with an anterior mediastinal (thymic) mass and TdT+ blasts classically have T-ALL (CD3+)."
+        },
+        {
+          "text": "Myeloperoxidase (MPO) and CD33 — AML",
+          "rationale": "MPO is negative in ALL."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Lymphoblastic Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560490/",
+          "locator": "T-ALL mediastinal mass CD3+",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP02-Q3",
+      "unitId": "SP02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Favorable vs unfavorable cytogenetics in pediatric B-ALL",
+      "stem": "Which chromosomal translocation in childhood B-cell Acute Lymphoblastic Leukemia is associated with a FAVORABLE prognosis?",
+      "options": [
+        {
+          "text": "t(9;22) BCR-ABL1 Philadelphia chromosome",
+          "rationale": "High-risk/unfavorable cytogenetic marker in ALL."
+        },
+        {
+          "text": "KMT2A (MLL) 11q23 rearrangement in infants",
+          "rationale": "Associated with aggressive infant ALL and poor prognosis."
+        },
+        {
+          "text": "Hypodiploidy (<44 chromosomes)",
+          "rationale": "Strongly adverse prognostic feature in ALL."
+        },
+        {
+          "text": "t(12;21) ETV6-RUNX1 (and hyperdiploidy >50 chromosomes)",
+          "rationale": "t(12;21) and high hyperdiploidy predict >90% cure rates in pediatric B-ALL, whereas t(9;22) BCR-ABL and KMT2A (11q23) predict poor prognosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Lymphoblastic Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560490/",
+          "locator": "t(12;21) favorable prognosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP03-Q1",
+      "unitId": "SP03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Differentiating CML from a reactive leukemoid reaction",
+      "stem": "A 52-year-old man has WBC 82,000/mm3 with neutrophils, bands, myelocytes, 8% basophils, and a spleen palpable 10 cm below the costal margin. Which laboratory finding distinguishes CML from a severe infection-induced leukemoid reaction?",
+      "options": [
+        {
+          "text": "Positive heterophile Paul-Bunnell antibody",
+          "rationale": "Seen in EBV infectious mononucleosis."
+        },
+        {
+          "text": "Elevated serum erythropoietin (>100 mIU/mL)",
+          "rationale": "Seen in secondary hypoxic polycythemia, not CML."
+        },
+        {
+          "text": "Markedly LOW Leukocyte Alkaline Phosphatase (LAP) score and BCR-ABL1+",
+          "rationale": "Neoplastic CML neutrophils have low LAP scores (plus basophilia and t(9;22)), whereas reactive leukemoid neutrophils have high LAP scores and toxic granulation."
+        },
+        {
+          "text": "Markedly HIGH LAP score with Dohle bodies",
+          "rationale": "Characterizes a benign reactive leukemoid reaction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Chronic Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531464/",
+          "locator": "Low LAP vs leukemoid reaction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP03-Q2",
+      "unitId": "SP03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Polycythemia vera vs secondary polycythemia (EPO & JAK2)",
+      "stem": "A 61-year-old man has burning red palms (erythromelalgia), intense itching after hot showers, Hb 19.6 g/dL, Hct 59%, platelets 620,000/mm3, and splenomegaly. Which laboratory profile confirms Polycythemia Vera?",
+      "options": [
+        {
+          "text": "BCR-ABL1 positive with low platelet count",
+          "rationale": "BCR-ABL1 defines CML."
+        },
+        {
+          "text": "JAK2 V617F mutation positive with LOW serum erythropoietin",
+          "rationale": "Autonomous JAK2-driven erythropoiesis suppresses endogenous renal EPO, separating PV from secondary hypoxic/tumor polycythemia (high EPO)."
+        },
+        {
+          "text": "JAK2 negative with markedly ELEVATED serum erythropoietin",
+          "rationale": "Profile of secondary polycythemia (COPD, high altitude, RCC)."
+        },
+        {
+          "text": "Isolated 5q deletion with macrocytic anemia",
+          "rationale": "Defines 5q- myelodysplastic syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Polycythemia Vera & MPNs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557660/",
+          "locator": "JAK2 V617F and suppressed EPO",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP03-Q3",
+      "unitId": "SP03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Dry tap and teardrop cells in primary myelofibrosis",
+      "stem": "A 67-year-old man has massive splenomegaly, anemia, nucleated RBCs and immature myeloid precursors on smear alongside abundant TEARDROP erythrocytes (dacrocytes); bone marrow aspiration yields a 'dry tap'. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Aplastic anemia",
+          "rationale": "Hypocellular fatty marrow without splenomegaly or fibrosis."
+        },
+        {
+          "text": "Immune thrombocytopenia (ITP)",
+          "rationale": "Shows normal/increased megakaryocytes without marrow fibrosis or teardrop cells."
+        },
+        {
+          "text": "Hereditary elliptocytosis",
+          "rationale": "Produces cigar-shaped elliptocytes without dry tap or leukoerythroblastic smear."
+        },
+        {
+          "text": "Primary myelofibrosis",
+          "rationale": "Extensive marrow reticulin/collagen fibrosis (driven by megakaryocyte PDGF/TGF-beta) forces extramedullary hematopoiesis and squeezes RBCs into teardrop dacrocytes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Polycythemia Vera & MPNs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557660/",
+          "locator": "Myelofibrosis dry tap and dacrocytes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP04-Q1",
+      "unitId": "SP04",
+      "format": "match",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Signature chromosomal translocations of Non-Hodgkin lymphomas",
+      "stem": "Match the Non-Hodgkin lymphoma to its defining chromosomal translocation and oncogene:\n1. Burkitt lymphoma — (a) t(8;14) c-MYC\n2. Follicular lymphoma — (b) t(14;18) BCL2\n3. Mantle cell lymphoma — (c) t(11;14) Cyclin D1\n4. Gastric MALT lymphoma — (d) t(11;18) API2-MALT1",
+      "options": [
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps Burkitt and follicular lymphoma."
+        },
+        {
+          "text": "1-a, 2-b, 3-d, 4-c",
+          "rationale": "Swaps mantle cell and MALT lymphoma."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps follicular and mantle cell lymphoma."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four hallmark NHL translocations and oncogenes match accurately."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Burkitt & Non-Hodgkin Lymphomas",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559328/",
+          "locator": "NHL signature translocations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP04-Q2",
+      "unitId": "SP04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Classic Reed-Sternberg immunophenotype in Nodular Sclerosis HL",
+      "stem": "A 24-year-old woman presents with a painless supraclavicular node and an anterior mediastinal mass; lymph node biopsy shows broad collagen bands dividing nodules containing 'lacunar' Reed-Sternberg cells. Which immunophenotype confirms Classic Hodgkin Lymphoma?",
+      "options": [
+        {
+          "text": "CD10 positive and BCL2 positive",
+          "rationale": "Defines follicular lymphoma."
+        },
+        {
+          "text": "CD15 positive and CD30 positive (CD45 negative)",
+          "rationale": "Classic Reed-Sternberg cells are germinal-center B-cell derived yet express CD15 and CD30 while losing pan-leukocyte CD45 and CD20."
+        },
+        {
+          "text": "CD20 positive and CD45 positive (CD15/CD30 negative)",
+          "rationale": "Immunophenotype of Nodular Lymphocyte-Predominant HL ('popcorn' cells)."
+        },
+        {
+          "text": "CD5 positive and Cyclin D1 positive",
+          "rationale": "Defines mantle cell lymphoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hodgkin Lymphoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499969/",
+          "locator": "CD15+/CD30+ lacunar cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP04-Q3",
+      "unitId": "SP04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Distinguishing Mantle Cell Lymphoma from CLL/SLL",
+      "stem": "Two small-B-cell lymphomas both express CD5 on flow cytometry. Which marker combination reliably differentiates Mantle Cell Lymphoma from Chronic Lymphocytic Leukemia (CLL/SLL)?",
+      "options": [
+        {
+          "text": "Mantle cell shows smudge cells; CLL shows starry-sky macrophages",
+          "rationale": "Smudge cells are classic in CLL; starry-sky is Burkitt."
+        },
+        {
+          "text": "Mantle cell is CD23-positive; CLL is CD15-positive",
+          "rationale": "Reversed CD23; CD15 is Hodgkin."
+        },
+        {
+          "text": "Mantle cell is CD23-negative and Cyclin D1-positive; CLL is CD23-positive",
+          "rationale": "CD5+/CD23-/Cyclin D1+ (t(11;14)) confirms aggressive mantle cell lymphoma vs CD5+/CD23+ CLL."
+        },
+        {
+          "text": "Mantle cell is TdT-positive; CLL is MPO-positive",
+          "rationale": "Both are mature B-cell neoplasms (TdT-/MPO-)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Mantle Cell Lymphoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538206/",
+          "locator": "CD5+/CD23- Cyclin D1+",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP05-Q1",
+      "unitId": "SP05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Why serum alkaline phosphatase is normal in multiple myeloma",
+      "stem": "A 68-year-old man has back pain, hypercalcemia (12.4 mg/dL), Cr 2.6 mg/dL, IgG kappa M-spike, and multiple 'punched-out' skull lytic lesions, yet his serum alkaline phosphatase is completely NORMAL (65 U/L). Why?",
+      "options": [
+        {
+          "text": "Lytic bone lesions are caused solely by vitamin D deficiency",
+          "rationale": "Driven by myeloma-secreted RANKL/IL-6 and osteoblast inhibition."
+        },
+        {
+          "text": "Myeloma stimulates osteoclasts (RANKL) while suppressing osteoblasts (DKK1)",
+          "rationale": "Pure osteolytic destruction without reactive osteoblastic new bone formation keeps ALP normal and renders Tc-99m bone scans falsely negative."
+        },
+        {
+          "text": "Myeloma cells directly degrade circulating alkaline phosphatase",
+          "rationale": "Low/normal ALP reflects absent osteoblastic activity, not enzyme degradation."
+        },
+        {
+          "text": "Renal cast nephropathy excretes all serum alkaline phosphatase",
+          "rationale": "ALP is not cleared by renal light-chain casts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Normal ALP and pure osteolysis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP05-Q2",
+      "unitId": "SP05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Waldenstrom macroglobulinemia vs Multiple Myeloma",
+      "stem": "A 70-year-old man presents with blurred vision, epistaxis, headache, dilated 'sausage-link' retinal veins, serum IgM M-spike 5.2 g/dL, MYD88 L265P mutation, and NO lytic bone lesions. What is the diagnosis and emergent therapy for hyperviscosity?",
+      "options": [
+        {
+          "text": "Secondary AA amyloidosis; oral colchicine",
+          "rationale": "Not an IgM hyperviscosity syndrome."
+        },
+        {
+          "text": "IgG multiple myeloma; IV zoledronic acid alone",
+          "rationale": "Myeloma has IgG/IgA and lytic lesions; zoledronate does not treat hyperviscosity."
+        },
+        {
+          "text": "Waldenstrom macroglobulinemia; urgent plasmapheresis",
+          "rationale": "Pentameric IgM from lymphoplasmacytic lymphoma causes hyperviscosity without CRAB lytic lesions; plasmapheresis rapidly clears intravascular IgM."
+        },
+        {
+          "text": "Monoclonal gammopathy of undetermined significance; observation",
+          "rationale": "Symptomatic hyperviscosity requires immediate intervention."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Waldenstrom IgM hyperviscosity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP05-Q3",
+      "unitId": "SP05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Histochemical hallmark of amyloidosis",
+      "stem": "An abdominal fat-pad aspirate from a patient with restrictive cardiomyopathy, macroglossia, and nephrotic syndrome is stained with Congo red. What optical appearance under polarized light confirms amyloidosis?",
+      "options": [
+        {
+          "text": "Bright Prussian blue intracellular granules",
+          "rationale": "Identifies iron/hemosiderin."
+        },
+        {
+          "text": "Apple-green birefringence",
+          "rationale": "Misfolded beta-pleated amyloid fibrils bind Congo red in parallel arrays, producing characteristic apple-green birefringence under polarized light."
+        },
+        {
+          "text": "PAS-positive diastase-resistant round globules",
+          "rationale": "Identifies hepatic alpha-1 antitrypsin inclusions."
+        },
+        {
+          "text": "Acid-fast crimson rods against blue background",
+          "rationale": "Ziehl-Neelsen stain for mycobacteria."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Congo red apple-green birefringence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP06-Q1",
+      "unitId": "SP06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Bernard-Soulier syndrome vs Glanzmann thrombasthenia",
+      "stem": "A 6-year-old boy with lifelong epistaxis and easy bruising has platelet count 95,000/mm3 with GIANT platelets on smear, normal aggregation to ADP/collagen, and ABSENT aggregation to ristocetin that does NOT correct upon adding normal plasma. What is the defective platelet receptor?",
+      "options": [
+        {
+          "text": "Glycoprotein Ib (Bernard-Soulier syndrome)",
+          "rationale": "GP Ib mediates platelet adhesion to vWF; loss causes giant platelets and uncorrectable ristocetin failure."
+        },
+        {
+          "text": "Coagulation Factor VIII (Hemophilia A)",
+          "rationale": "Normal platelets and bleeding time; isolated prolonged aPTT."
+        },
+        {
+          "text": "Plasma von Willebrand factor (vWD)",
+          "rationale": "Ristocetin defect in vWD CORRECTS when normal plasma/vWF is added."
+        },
+        {
+          "text": "Glycoprotein IIb/IIIa (Glanzmann thrombasthenia)",
+          "rationale": "Normal platelet size, normal ristocetin, but absent aggregation to ADP/collagen/epinephrine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Inherited Platelet Disorders",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557671/",
+          "locator": "Bernard-Soulier GP Ib giant platelets",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP06-Q2",
+      "unitId": "SP06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Why von Willebrand disease prolongs BOTH bleeding time and aPTT",
+      "stem": "A 19-year-old woman with heavy menorrhagia and epistaxis since menarche has a normal PT, normal platelet count, prolonged Bleeding Time, AND mildly prolonged aPTT. Why is the aPTT prolonged in vWD?",
+      "options": [
+        {
+          "text": "vWF deficiency triggers autoimmune anti-thrombin antibodies",
+          "rationale": "Not an autoimmune inhibitor mechanism."
+        },
+        {
+          "text": "vWF directly activates Factor VII in the extrinsic pathway",
+          "rationale": "Extrinsic PT is normal in vWD."
+        },
+        {
+          "text": "vWF is required for hepatic synthesis of Factor IX",
+          "rationale": "vWF protects Factor VIII in plasma, not Factor IX synthesis."
+        },
+        {
+          "text": "vWF stabilizes circulating Factor VIII against rapid proteolytic degradation",
+          "rationale": "Without vWF carrier protection, Factor VIII half-life drops sharply, prolonging the intrinsic pathway aPTT alongside primary hemostasis BT."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · von Willebrand Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459222/",
+          "locator": "vWF Factor VIII stabilization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP06-Q3",
+      "unitId": "SP06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Interpreting 1:1 mixing study for prolonged aPTT",
+      "stem": "A postpartum woman develops severe retroperitoneal bleeding with isolated prolonged aPTT (84 sec) and normal PT. A 1:1 mixing study with normal pooled plasma FAILS to normalize the aPTT (stays 78 sec). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Congenital Hemophilia B (Factor IX deficiency)",
+          "rationale": "Corrects on a 1:1 mixing study."
+        },
+        {
+          "text": "Acquired coagulation factor inhibitor (anti-Factor VIII)",
+          "rationale": "True factor deficiencies correct completely on a 1:1 mix (50% factor level suffices); failure to correct proves an inhibitor (antibody or lupus anticoagulant)."
+        },
+        {
+          "text": "Congenital Hemophilia A (Factor VIII deficiency)",
+          "rationale": "Factor deficiency corrects immediately on a 1:1 mixing study."
+        },
+        {
+          "text": "Glanzmann thrombasthenia (GPIIb/IIIa)",
+          "rationale": "Platelet aggregation disorder with normal aPTT."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · von Willebrand Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459222/",
+          "locator": "Mixing study factor vs inhibitor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP07-Q1",
+      "unitId": "SP07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Histologic hallmark of Barrett esophagus",
+      "stem": "A 56-year-old man with 15 years of GERD undergoes upper endoscopy showing salmon-pink tongues extending 4 cm above the GE junction. Which histologic finding is REQUIRED to diagnose Barrett esophagus?",
+      "options": [
+        {
+          "text": "Intestinal metaplasia with mucin-filled columnar goblet cells",
+          "rationale": "Replacement of normal stratified squamous epithelium by specialized intestinal-type columnar epithelium containing goblet cells defines Barrett esophagus."
+        },
+        {
+          "text": "Loss of myenteric Auerbach ganglion cells",
+          "rationale": "Defines esophageal achalasia."
+        },
+        {
+          "text": "Keratinizing squamous pearls invading submucosa",
+          "rationale": "Defines invasive esophageal squamous cell carcinoma."
+        },
+        {
+          "text": "Dense intraepithelial eosinophils (>15 per HPF)",
+          "rationale": "Defines eosinophilic esophagitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Barrett Esophagus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430979/",
+          "locator": "Columnar goblet cell metaplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP07-Q2",
+      "unitId": "SP07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "CDH1 E-cadherin loss in diffuse signet-ring gastric carcinoma",
+      "stem": "A 46-year-old woman with early satiety and weight loss has a thickened, rigid, non-distensible stomach ('linitis plastica') and bilateral ovarian masses; biopsy shows mucin-filled signet-ring cells infiltrating diffusely. Loss of which adhesion molecule drives this tumor?",
+      "options": [
+        {
+          "text": "c-KIT tyrosine kinase (CD117)",
+          "rationale": "Activating mutation in GIST, not signet-ring gastric adenocarcinoma."
+        },
+        {
+          "text": "VHL hypoxia-inducible regulator",
+          "rationale": "Drives clear cell renal cell carcinoma."
+        },
+        {
+          "text": "E-cadherin (CDH1 gene mutation)",
+          "rationale": "Loss of E-cadherin eliminates cell-to-cell cohesion, producing diffuse signet-ring infiltration, linitis plastica, and Krukenberg ovarian metastases."
+        },
+        {
+          "text": "APC tumor suppressor (chr 5q)",
+          "rationale": "Drives familial adenomatous polyposis (colorectal carcinoma)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Gastric Cancer Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459142/",
+          "locator": "CDH1 signet-ring linitis plastica",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP07-Q3",
+      "unitId": "SP07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Cell of origin and marker of GIST",
+      "stem": "A 60-year-old man has a well-circumscribed submucosal gastric mass with spindle cells staining strongly positive for CD117 (c-KIT) and DOG1. From which normal GI cell does this neoplasm arise, and what targeted drug treats metastatic disease?",
+      "options": [
+        {
+          "text": "Enterochromaffin-like cells; octreotide",
+          "rationale": "Origin of gastric neuroendocrine/carcinoid tumors."
+        },
+        {
+          "text": "Interstitial cells of Cajal; oral imatinib",
+          "rationale": "GISTs originate from pacemaker interstitial cells of Cajal, harbor activating c-KIT (or PDGFRA) mutations, and respond dramatically to imatinib."
+        },
+        {
+          "text": "Gastric parietal cells; IV trastuzumab",
+          "rationale": "Trastuzumab targets HER2+ adenocarcinoma."
+        },
+        {
+          "text": "Brunner gland cells; rituximab",
+          "rationale": "Not the cell of origin of GIST."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Gastrointestinal Stromal Tumor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544250/",
+          "locator": "Interstitial cells of Cajal and imatinib",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP08-Q1",
+      "unitId": "SP08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Crohn disease vs Ulcerative Colitis histopathology",
+      "stem": "A 27-year-old smoker undergoes ileocecal resection for stricturing disease; gross exam shows fat wrapping around the serosa ('creeping fat') and cobblestone mucosa, while histology reveals transmural lymphoid aggregates and non-caseating granulomas. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Celiac sprue",
+          "rationale": "Proximal small bowel villous blunting and crypt hyperplasia without granulomas."
+        },
+        {
+          "text": "Pseudomembranous colitis",
+          "rationale": "Volcano-like fibrinopurulent exudates from C. difficile."
+        },
+        {
+          "text": "Ulcerative colitis",
+          "rationale": "Continuous mucosal/submucosal inflammation limited to colon starting at rectum; no granulomas or creeping fat."
+        },
+        {
+          "text": "Crohn disease",
+          "rationale": "Transmural inflammation, creeping fat, skip lesions, cobblestone mucosa, strictures, and non-caseating granulomas are hallmarks of Crohn disease."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Inflammatory Bowel Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Crohn transmural granulomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP08-Q2",
+      "unitId": "SP08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Genetic defect in Lynch syndrome (HNPCC)",
+      "stem": "A 42-year-old woman develops right-sided colon adenocarcinoma; her sister had endometrial cancer at 45 and her father had colon cancer at 48. Tumor testing shows high microsatellite instability (MSI-H). Which pathway is mutated in Lynch syndrome?",
+      "options": [
+        {
+          "text": "DNA mismatch repair genes (MLH1, MSH2, MSH6, PMS2)",
+          "rationale": "Autosomal dominant MMR deficiency causes microsatellite instability and high lifetime risks of proximal colon, endometrial, and ovarian cancers."
+        },
+        {
+          "text": "STK11 (LKB1) serine-threonine kinase",
+          "rationale": "Causes Peutz-Jeghers syndrome (hamartomatous polyps + mucocutaneous pigmentation)."
+        },
+        {
+          "text": "RET proto-oncogene on chromosome 10",
+          "rationale": "Causes MEN 2A/2B and Hirschsprung disease."
+        },
+        {
+          "text": "APC tumor suppressor on chromosome 5q21",
+          "rationale": "Causes Familial Adenomatous Polyposis (>100 colonic polyps)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Colorectal Cancer & Lynch/FAP",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470380/",
+          "locator": "Lynch MMR and MSI-H",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP08-Q3",
+      "unitId": "SP08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Duodenal biopsy triad in Celiac disease",
+      "stem": "A 29-year-old woman with iron-deficiency anemia, chronic diarrhea, and itchy vesicular elbow lesions (dermatitis herpetiformis) has positive anti-tTG IgA. Which duodenal biopsy triad confirms Celiac disease?",
+      "options": [
+        {
+          "text": "Lipid-laden vacuolated enterocytes with normal villi",
+          "rationale": "Hallmark of abetalipoproteinemia (MTTP mutation)."
+        },
+        {
+          "text": "Transmural non-caseating granulomas with fissures",
+          "rationale": "Hallmark of Crohn disease."
+        },
+        {
+          "text": "PAS-positive foamy macrophages packing the lamina propria",
+          "rationale": "Hallmark of Whipple disease (Tropheryma whipplei)."
+        },
+        {
+          "text": "Villous blunting/atrophy, crypt hyperplasia, and intraepithelial lymphocytosis",
+          "rationale": "Gluten-triggered T-cell injury flattens duodenal villi, elongates crypts, and floods the epithelium with CD8+ lymphocytes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Celiac Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441900/",
+          "locator": "Duodenal villous atrophy triad",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP09-Q1",
+      "unitId": "SP09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "PAS-positive diastase-resistant globules in AAT deficiency",
+      "stem": "A 38-year-old non-smoker with early-onset lower-lobe panacinar emphysema and cirrhosis undergoes liver biopsy showing eosinophilic round cytoplasmic globules in periportal hepatocytes that stain PAS-POSITIVE and DIASTASE-RESISTANT. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Chronic Hepatitis B infection",
+          "rationale": "Shows 'ground-glass' hepatocytes (HBsAg), not PAS+ diastase-resistant globules."
+        },
+        {
+          "text": "Alcoholic steatohepatitis",
+          "rationale": "Shows Mallory-Denk cytokeratin bodies and Zone 3 neutrophils."
+        },
+        {
+          "text": "Hereditary hemochromatosis",
+          "rationale": "Shows Prussian blue hemosiderin granules."
+        },
+        {
+          "text": "Alpha-1 antitrypsin (AAT) deficiency",
+          "rationale": "Misfolded PiZZ alpha-1 antitrypsin polymerizes inside hepatocyte ER as PAS+ diastase-resistant globules while failing to protect lung alveoli from neutrophil elastase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Cirrhosis & Liver Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "AAT PAS+ diastase-resistant globules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP09-Q2",
+      "unitId": "SP09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Composition of Mallory-Denk bodies in alcoholic hepatitis",
+      "stem": "Liver biopsy from a patient with acute alcoholic hepatitis reveals twisted eosinophilic rope-like intracytoplasmic inclusions (Mallory-Denk bodies) surrounded by neutrophils. What protein makes up Mallory-Denk bodies?",
+      "options": [
+        {
+          "text": "Precipitated copper-metallothionein complexes",
+          "rationale": "Seen in Wilson disease (rhodanine stain)."
+        },
+        {
+          "text": "Hepatitis B surface antigen particles",
+          "rationale": "Produces ground-glass hepatocytes."
+        },
+        {
+          "text": "Beta-pleated immunoglobulin light chains",
+          "rationale": "Forms extracellular AL amyloid."
+        },
+        {
+          "text": "Damaged ubiquitinated cytokeratin intermediate filaments",
+          "rationale": "Mallory-Denk bodies consist of aggregated, misfolded cytokeratin 8/18 filaments tagged with ubiquitin and p62."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Cirrhosis & Liver Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Mallory-Denk cytokeratin filaments",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP09-Q3",
+      "unitId": "SP09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Ground-glass hepatocytes in chronic Hepatitis B",
+      "stem": "A 45-year-old man with chronic viral hepatitis undergoes liver biopsy showing hepatocytes with finely granular, pale eosinophilic 'ground-glass' cytoplasm. Which viral antigen accumulates inside the endoplasmic reticulum to create this appearance?",
+      "options": [
+        {
+          "text": "Hepatitis B surface antigen (HBsAg)",
+          "rationale": "Abundant HBsAg packed in smooth ER gives chronic HBV hepatocytes their classic ground-glass look (Orcein/Shikata stain positive)."
+        },
+        {
+          "text": "Cytomegalovirus early antigen",
+          "rationale": "CMV produces basophilic intranuclear 'owl-eye' inclusions."
+        },
+        {
+          "text": "Hepatitis A capsid protein",
+          "rationale": "HAV never causes chronic hepatitis."
+        },
+        {
+          "text": "Hepatitis C NS5A protein",
+          "rationale": "Chronic HCV shows portal lymphoid aggregates and steatosis, not ground-glass cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Viral Hepatitis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "Ground-glass hepatocytes HBsAg",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP10-Q1",
+      "unitId": "SP10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Mechanism of hypocalcemia in severe acute pancreatitis",
+      "stem": "A 48-year-old man with gallstone-induced necrotizing pancreatitis develops serum calcium 6.9 mg/dL and chalky-white peripancreatic fat deposits at laparotomy. What biochemical process lowers serum calcium?",
+      "options": [
+        {
+          "text": "Excessive calcitonin secretion from pancreatic islet cells",
+          "rationale": "Not the mechanism of hypocalcemia in pancreatitis."
+        },
+        {
+          "text": "Direct enzymatic destruction of the parathyroid glands",
+          "rationale": "Parathyroid glands are intact; PTH rises reactively."
+        },
+        {
+          "text": "Massive urinary excretion of calcium-amylase complexes",
+          "rationale": "Peripancreatic saponification sequesters calcium in tissue."
+        },
+        {
+          "text": "Saponification of free fatty acids with calcium after lipase fat necrosis",
+          "rationale": "Activated pancreatic lipase hydrolyzes peripancreatic triglycerides into free fatty acids, which chelate serum Ca2+ into insoluble calcium soaps."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Enzymatic fat necrosis saponification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP10-Q2",
+      "unitId": "SP10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Histologic definition of a pancreatic pseudocyst",
+      "stem": "Six weeks after severe acute pancreatitis, a 7-cm amylase-rich fluid collection persists in the lesser sac. What microscopic feature defines it as a PSEUDOCYST rather than a true pancreatic cyst?",
+      "options": [
+        {
+          "text": "Presence of malignant signet-ring cells in the wall",
+          "rationale": "Pseudocysts are benign inflammatory collections."
+        },
+        {
+          "text": "Wall lined by glycogen-rich cuboidal serous epithelium",
+          "rationale": "Describes benign serous cystadenoma."
+        },
+        {
+          "text": "Wall lined by ovarian-type stroma and mucinous epithelium",
+          "rationale": "Describes premalignant mucinous cystic neoplasm."
+        },
+        {
+          "text": "Wall composed of fibrous and granulation tissue with NO epithelial lining",
+          "rationale": "Lack of a true epithelial lining separates inflammatory pseudocysts from neoplastic/congenital true cysts."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Pseudocyst absent epithelium",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP10-Q3",
+      "unitId": "SP10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Driver mutation and serum marker of pancreatic adenocarcinoma",
+      "stem": "A 66-year-old smoker presents with painless jaundice, a palpable non-tender gallbladder (Courvoisier sign), and recurrent superficial migratory thrombophlebitis (Trousseau sign). Which oncogene is mutated in >90% of pancreatic ductal adenocarcinomas, and what is the primary serum marker?",
+      "options": [
+        {
+          "text": "BRAF V600E mutation; serum calcitonin",
+          "rationale": "BRAF is papillary thyroid/melanoma; calcitonin is medullary thyroid cancer."
+        },
+        {
+          "text": "MYCN amplification; urinary VMA",
+          "rationale": "Hallmarks of pediatric neuroblastoma."
+        },
+        {
+          "text": "KRAS mutation; CA 19-9",
+          "rationale": "Activating KRAS mutations occur in >90% of PDAC (alongside CDKN2A, TP53, SMAD4), and CA 19-9 tracks disease burden."
+        },
+        {
+          "text": "BCR-ABL1 translocation; serum AFP",
+          "rationale": "CML and hepatocellular carcinoma/yolk sac markers."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pancreatic Adenocarcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518996/",
+          "locator": "KRAS >90% and CA 19-9",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP11-Q1",
+      "unitId": "SP11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ewing sarcoma diaphyseal onion-skinning and t(11;22)",
+      "stem": "A 12-year-old boy presents with fever, elevated ESR, and a painful mid-femoral DIAPHYSEAL mass showing concentric 'onion-skin' periosteal layering on X-ray; biopsy reveals sheets of small round blue cells positive for CD99. Which translocation confirms the diagnosis?",
+      "options": [
+        {
+          "text": "t(11;22) EWSR1-FLI1",
+          "rationale": "Ewing sarcoma arises in the diaphysis of long bones/pelvis, mimics osteomyelitis, stains CD99+/PAS+, and carries t(11;22)."
+        },
+        {
+          "text": "t(8;14) c-MYC",
+          "rationale": "Defines Burkitt lymphoma."
+        },
+        {
+          "text": "t(X;18) SS18-SSX",
+          "rationale": "Defines synovial sarcoma."
+        },
+        {
+          "text": "RB1 deletion on 13q14 alone",
+          "rationale": "Predisposes to retinoblastoma and osteosarcoma (metaphyseal)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Ewing Sarcoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559183/",
+          "locator": "t(11;22) CD99+ onion-skin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP11-Q2",
+      "unitId": "SP11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Osteosarcoma metaphyseal Codman triangle and sunburst pattern",
+      "stem": "A 16-year-old boy develops progressive distal thigh pain; X-ray shows a destructive METAPHYSEAL distal femur lesion with a Codman triangle and 'sunburst' spiculated periosteal reaction. What histologic finding defines osteosarcoma?",
+      "options": [
+        {
+          "text": "Pleomorphic malignant cells directly producing lace-like osteoid",
+          "rationale": "Direct osteoid/woven bone matrix deposition by malignant mesenchymal cells is pathognomonic of osteosarcoma."
+        },
+        {
+          "text": "Multinucleated osteoclast giant cells in an epiphyseal soap-bubble lesion",
+          "rationale": "Defines giant cell tumor (osteoclastoma) in the epiphysis."
+        },
+        {
+          "text": "Small round blue cells with Homer-Wright rosettes",
+          "rationale": "Seen in Ewing sarcoma/PNET and medulloblastoma."
+        },
+        {
+          "text": "Benign hyaline cartilage cap over a bony metaphyseal stalk",
+          "rationale": "Defines benign osteochondroma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Osteosarcoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Malignant osteoid and Codman triangle",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP12-Q1",
+      "unitId": "SP12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Polarized microscopy of gout vs pseudogout crystals",
+      "stem": "Synovial fluid aspirated from a hot, swollen knee in a 68-year-old woman with meniscal chondrocalcinosis shows intracellular RHOMBOID crystals that appear BLUE when aligned parallel to the slow axis of the red compensator. What are these crystals?",
+      "options": [
+        {
+          "text": "Calcium pyrophosphate dihydrate (CPPD — weakly positively birefringent)",
+          "rationale": "Pseudogout features rhomboid, weakly positively birefringent CPPD crystals (blue parallel); gout has needle-shaped, negatively birefringent urate crystals (yellow parallel)."
+        },
+        {
+          "text": "Calcium oxalate bipyramidal envelopes",
+          "rationale": "Seen in ethylene glycol toxicity and nephrolithiasis."
+        },
+        {
+          "text": "Cholesterol notched rectangular plates",
+          "rationale": "Seen in chronic rheumatoid effusions, not acute chondrocalcinosis."
+        },
+        {
+          "text": "Monosodium urate (MSU — strongly negatively birefringent)",
+          "rationale": "Needle-shaped and YELLOW when parallel to the slow axis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Crystal Arthropathies (Gout vs CPPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507721/",
+          "locator": "CPPD rhomboid positively birefringent",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP12-Q2",
+      "unitId": "SP12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Sarcoma botryoides (embryonal rhabdomyosarcoma) markers",
+      "stem": "A 3-year-old girl presents with a grape-like polypoid mass protruding from the vagina; biopsy shows subepithelial cambium layer with strap-shaped rhabdomyoblasts. Which immunohistochemical stain confirms the diagnosis?",
+      "options": [
+        {
+          "text": "Desmin and MyoD1 (rhabdomyosarcoma)",
+          "rationale": "Embryonal rhabdomyosarcoma (sarcoma botryoides) is the #1 pediatric soft-tissue sarcoma and stains strongly for skeletal muscle markers desmin and MyoD1."
+        },
+        {
+          "text": "S-100 and HMB-45 (melanoma)",
+          "rationale": "Melanocytic markers."
+        },
+        {
+          "text": "CD117 and DOG1 (GIST)",
+          "rationale": "Gastrointestinal stromal tumor markers."
+        },
+        {
+          "text": "Cytokeratin and EMA alone (squamous carcinoma)",
+          "rationale": "Epithelial markers."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Soft Tissue Sarcomas",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK587366/",
+          "locator": "Rhabdomyosarcoma desmin MyoD1",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP13-Q1",
+      "unitId": "SP13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Histologic hallmark distinguishing prostate adenocarcinoma from BPH",
+      "stem": "A 69-year-old man with a firm posterior peripheral-zone prostate nodule undergoes needle biopsy. Which microscopic finding definitively confirms invasive prostatic adenocarcinoma over benign nodular hyperplasia (BPH)?",
+      "options": [
+        {
+          "text": "Abundant fibromuscular stromal nodules",
+          "rationale": "Classic feature of benign prostatic hyperplasia."
+        },
+        {
+          "text": "Presence of corpora amylacea inside large dilated glands",
+          "rationale": "Common benign finding in BPH."
+        },
+        {
+          "text": "Crowded small glands with COMPLETE ABSENCE of the basal cell layer (p63-)",
+          "rationale": "Benign prostatic glands always retain a dual layer (luminal + p63+/HMWCK+ basal cells); invasive carcinoma loses the basal layer."
+        },
+        {
+          "text": "Hyperplasia confined strictly to the periurethral transitional zone",
+          "rationale": "Characteristic of BPH; carcinoma arises predominantly in the peripheral zone."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Prostate Cancer & Gleason Grading",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563159/",
+          "locator": "Absent p63 basal cell layer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP13-Q2",
+      "unitId": "SP13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Histology of testicular seminoma",
+      "stem": "A 31-year-old man undergoes radical inguinal orchiectomy for a painless testicular mass; histology shows uniform large cells with clear glycogen-rich cytoplasm ('fried-egg' appearance) divided by fibrous septa infiltrated with lymphocytes. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Classic testicular seminoma",
+          "rationale": "Most common testicular germ cell tumor; PLAP+/OCT3/4+, normal AFP, exquisitely radiosensitive."
+        },
+        {
+          "text": "Yolk sac tumor (endodermal sinus)",
+          "rationale": "Shows Schiller-Duval bodies and markedly elevated AFP (most common in boys <3y)."
+        },
+        {
+          "text": "Leydig cell tumor",
+          "rationale": "Eosinophilic sex-cord cells with Reinke crystals causing precocious puberty or gynecomastia."
+        },
+        {
+          "text": "Testicular choriocarcinoma",
+          "rationale": "Hemorrhagic syncytiotrophoblasts + cytotrophoblasts with markedly elevated beta-hCG."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Testicular Germ Cell Tumors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553178/",
+          "locator": "Seminoma fried-egg cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP14-Q1",
+      "unitId": "SP14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Single-file infiltration and E-cadherin loss in Invasive Lobular Carcinoma",
+      "stem": "A 58-year-old woman's breast biopsy shows uniform discohesive malignant cells infiltrating fibrous stroma in parallel 'single-file' (Indian-file) rows, with negative E-cadherin immunohistochemistry. What is the histologic type?",
+      "options": [
+        {
+          "text": "Invasive lobular carcinoma (ILC)",
+          "rationale": "Loss of E-cadherin produces non-cohesive single-file stromal infiltration and higher rates of bilateral/multicentric breast involvement."
+        },
+        {
+          "text": "Invasive ductal carcinoma (IDC)",
+          "rationale": "Retains E-cadherin and forms cohesive nests/tubules."
+        },
+        {
+          "text": "Phyllodes tumor",
+          "rationale": "Biphasic fibroepithelial tumor with leaf-like stromal projections."
+        },
+        {
+          "text": "Medullary breast carcinoma",
+          "rationale": "Syncytial sheets of high-grade cells with dense lymphoplasmacytic infiltrate."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "ILC single-file E-cadherin loss",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP14-Q2",
+      "unitId": "SP14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pathologic basis of peau d'orange in inflammatory breast cancer",
+      "stem": "A 49-year-old woman presents with rapid erythema, warmth, and dimpled orange-peel skin ('peau d'orange') over her right breast without a discrete mass. What microscopic finding explains this appearance?",
+      "options": [
+        {
+          "text": "Staphylococcus aureus abscess in lactiferous ducts",
+          "rationale": "Acute mastitis responds to antibiotics; non-resolving 'mastitis' demands punch biopsy to exclude inflammatory carcinoma."
+        },
+        {
+          "text": "Intraepidermal Paget cells confined to nipple skin",
+          "rationale": "Causes eczematous nipple crusting, not diffuse peau d'orange."
+        },
+        {
+          "text": "Tumor emboli obstructing dermal lymphatic channels",
+          "rationale": "Dermal lymphatic invasion blocks lymph drainage, causing cutaneous edema tethered by hair follicles (peau d'orange) — Stage IIIB/T4d inflammatory breast cancer."
+        },
+        {
+          "text": "Benign fat necrosis after blunt breast trauma",
+          "rationale": "Produces foamy macrophages and calcified oil cysts, not dermal lymphatic emboli."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "Dermal lymphatic emboli peau d'orange",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP15-Q1",
+      "unitId": "SP15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Why FNA cannot diagnose follicular thyroid carcinoma",
+      "stem": "A 45-year-old woman has a solitary 3-cm thyroid nodule; FNA cytology shows uniform microfollicles ('follicular neoplasm', Bethesda IV). Why is surgical lobectomy required to distinguish follicular adenoma from follicular carcinoma?",
+      "options": [
+        {
+          "text": "FNA needles cannot penetrate benign follicular adenomas",
+          "rationale": "Sampling architecture, not needle penetration, is the limitation."
+        },
+        {
+          "text": "Follicular carcinoma shows Orphan Annie nuclei only on frozen section",
+          "rationale": "Orphan Annie eye nuclei and psammoma bodies define PAPILLARY carcinoma (easily diagnosed on FNA)."
+        },
+        {
+          "text": "Follicular carcinoma always produces calcitonin and amyloid",
+          "rationale": "Describes medullary thyroid carcinoma (C cells)."
+        },
+        {
+          "text": "Malignancy is defined strictly by capsular or vascular invasion on excision",
+          "rationale": "Individual follicular cells look identical in adenoma and carcinoma; FNA cannot sample the intact tumor capsule or blood vessels."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Thyroid Carcinoma Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541138/",
+          "locator": "Follicular capsular/vascular invasion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP15-Q2",
+      "unitId": "SP15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Medullary thyroid carcinoma amyloid stroma and RET mutation",
+      "stem": "A 34-year-old man with a thyroid mass and episodic hypertension (pheochromocytoma) undergoes thyroidectomy; histology shows sheets of neuroendocrine cells embedded in Congo red-positive AMYLOID stroma. Which gene is mutated?",
+      "options": [
+        {
+          "text": "MEN1 (menin) tumor suppressor",
+          "rationale": "Causes MEN 1 (pituitary, parathyroid, pancreatic tumors) — not MTC or pheochromocytoma."
+        },
+        {
+          "text": "VHL tumor suppressor",
+          "rationale": "Causes von Hippel-Lindau syndrome (RCC, hemangioblastoma, pheo) without MTC."
+        },
+        {
+          "text": "RET proto-oncogene (MEN 2A/2B)",
+          "rationale": "Medullary thyroid carcinoma arises from parafollicular C cells secreting calcitonin (which misfolds into amyloid) and is driven by activating RET mutations."
+        },
+        {
+          "text": "BRAF V600E kinase",
+          "rationale": "Classic driver of sporadic papillary thyroid carcinoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Thyroid Carcinoma Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541138/",
+          "locator": "Medullary calcitonin amyloid RET",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP16-Q1",
+      "unitId": "SP16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Clear cell RCC VHL 3p deletion and left varicocele",
+      "stem": "A 61-year-old smoker presents with painless hematuria, hemoglobin 18.2 g/dL, and a new non-collapsing LEFT-sided varicocele. Biopsy of a golden-yellow renal mass shows glycogen/lipid-rich clear cells. Which tumor suppressor loss drives this cancer?",
+      "options": [
+        {
+          "text": "NF1 loss on chromosome 17q",
+          "rationale": "Causes neurofibromatosis type 1."
+        },
+        {
+          "text": "VHL gene deletion on chromosome 3p",
+          "rationale": "VHL loss stabilizes HIF-1alpha -> excessive VEGF and EPO (polycythemia); tumor thrombus in the left renal vein blocks the left gonadal vein causing a varicocele."
+        },
+        {
+          "text": "WT1 deletion on chromosome 11p13",
+          "rationale": "Drives pediatric Wilms tumor (nephroblastoma)."
+        },
+        {
+          "text": "APC mutation on chromosome 5q21",
+          "rationale": "Drives colorectal adenomatous polyposis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Glomerulonephritis & RCC Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Clear cell RCC VHL 3p",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP16-Q2",
+      "unitId": "SP16",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Membranous nephropathy spike-and-dome and PLA2R",
+      "stem": "A 54-year-old man with nephrotic syndrome (proteinuria 7.5 g/day) has a renal biopsy showing diffuse capillary wall thickening, 'spike-and-dome' projections on Jones silver stain, and positive anti-PLA2R antibodies. Where are the immune complexes located?",
+      "options": [
+        {
+          "text": "Intramembranous dense ribbon deposits",
+          "rationale": "Characteristic of dense deposit disease (C3 glomerulopathy)."
+        },
+        {
+          "text": "Subepithelial (between podocytes and glomerular basement membrane)",
+          "rationale": "Subepithelial IgG/C3 deposits ('domes') provoke intervening GBM matrix extensions ('spikes') in membranous nephropathy."
+        },
+        {
+          "text": "Strictly mesangial IgA deposits",
+          "rationale": "Characteristic of IgA nephropathy (Berger disease)."
+        },
+        {
+          "text": "Subendothelial ('wire-loop' thickening)",
+          "rationale": "Characteristic of Class IV diffuse proliferative lupus nephritis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Glomerulonephritis & RCC Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Membranous subepithelial spike-and-dome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP17-Q1",
+      "unitId": "SP17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Immunohistochemistry distinguishing lung adenocarcinoma vs squamous cell carcinoma",
+      "stem": "A 55-year-old never-smoking woman has a peripheral spiculated right upper lobe lung nodule. Biopsy confirms invasive gland-forming lung adenocarcinoma. Which immunohistochemistry panel is classically POSITIVE?",
+      "options": [
+        {
+          "text": "p40 and p63 (keratin pearls)",
+          "rationale": "Classic markers of squamous cell carcinoma."
+        },
+        {
+          "text": "TTF-1 and Napsin A",
+          "rationale": "Lung adenocarcinoma is TTF-1+/Napsin A+ (peripheral, EGFR/ALK testing); squamous cell carcinoma is p40+/p63+ (central, keratin pearls)."
+        },
+        {
+          "text": "Chromogranin and synaptophysin",
+          "rationale": "Neuroendocrine markers of small cell carcinoma and carcinoid."
+        },
+        {
+          "text": "Calretinin and WT1",
+          "rationale": "Markers of malignant pleural mesothelioma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Lung Carcinoma Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557430/",
+          "locator": "TTF-1 Napsin A lung adenocarcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP17-Q2",
+      "unitId": "SP17",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lobar distribution of centriacinar vs panacinar emphysema",
+      "stem": "How do smoking-related centriacinar emphysema and alpha-1 antitrypsin deficiency panacinar emphysema differ in anatomic distribution?",
+      "options": [
+        {
+          "text": "Both strictly spare the alveoli and affect only mainstem bronchi",
+          "rationale": "Emphysema is defined by permanent enlargement of airspaces distal to terminal bronchioles."
+        },
+        {
+          "text": "Centriacinar predominates in UPPER lobes; panacinar predominates in LOWER lobes",
+          "rationale": "Smoking-induced centriacinar emphysema affects respiratory bronchioles in upper lobes; AAT deficiency panacinar emphysema destroys whole acini in lower lobes."
+        },
+        {
+          "text": "Panacinar emphysema affects only subpleural apical bullae",
+          "rationale": "Subpleural apical bullae describe distal acinar (paraseptal) emphysema."
+        },
+        {
+          "text": "Centriacinar predominates in LOWER lobes; panacinar predominates in UPPER lobes",
+          "rationale": "Centriacinar emphysema (smoking-related) predominates in the upper lobes, whereas panacinar emphysema (alpha-1 antitrypsin deficiency) predominates in the lower lobes."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Lung Carcinoma Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557430/",
+          "locator": "Centriacinar upper vs panacinar lower",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP18-Q1",
+      "unitId": "SP18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Post-MI timing of macrophage softening and free-wall rupture",
+      "stem": "Five days after an untreated anterior STEMI, a 64-year-old man collapses with sudden pulseless electrical activity and hemopericardium (LV free-wall rupture). Which inflammatory cell dominates the infarct zone at Day 5, causing maximal wall softening?",
+      "options": [
+        {
+          "text": "Intact viable myocytes with zero cellular infiltrate",
+          "rationale": "Occurs in the first 0–4 hours."
+        },
+        {
+          "text": "Anitschkow caterpillar cells in Aschoff bodies",
+          "rationale": "Pathognomonic of acute rheumatic pancarditis, not MI."
+        },
+        {
+          "text": "Dense mature Type I collagen fibroblasts",
+          "rationale": "Collagen scar predominates after 2–8 weeks (strengthens wall; predisposes to aneurysm, not rupture)."
+        },
+        {
+          "text": "Macrophages phagocytosing necrotic myocytes",
+          "rationale": "Days 3–7 feature peak macrophage clearance of dead myocardium before collagen scar strengthens the wall — creating the highest risk window for rupture."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Myocardial Infarction Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482357/",
+          "locator": "Days 3-7 macrophages and rupture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP18-Q2",
+      "unitId": "SP18",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pathognomonic histologic lesion of acute rheumatic heart disease",
+      "stem": "Myocardial biopsy from a child who died of acute rheumatic pancarditis reveals perivascular foci of fibrinoid necrosis surrounded by lymphocytes and large macrophages with central wavy ribbon-like chromatin ('caterpillar' nuclei). What are these lesions called?",
+      "options": [
+        {
+          "text": "Libman-Sacks verrucous vegetations",
+          "rationale": "Sterile valvular vegetations on both sides of valve leaflets in SLE."
+        },
+        {
+          "text": "Aschoff bodies containing Anitschkow cells",
+          "rationale": "Aschoff bodies (with Anitschkow 'caterpillar' macrophages) are pathognomonic of acute rheumatic myocarditis."
+        },
+        {
+          "text": "Eosinophilic granulomatosis with polyangiitis",
+          "rationale": "Churg-Strauss vasculitis, not rheumatic fever."
+        },
+        {
+          "text": "Contraction band necrosis",
+          "rationale": "Sign of myocardial reperfusion injury after acute MI."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Myocardial Infarction Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482357/",
+          "locator": "Aschoff bodies and Anitschkow cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP19-Q1",
+      "unitId": "SP19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pilocytic astrocytoma Rosenthal fibers in pediatric cerebellum",
+      "stem": "A 7-year-old boy has progressive ataxia and headache; MRI shows a well-circumscribed cystic cerebellar mass with an enhancing mural nodule. Histology reveals GFAP-positive bipolar astrocytes with thick eosinophilic corkscrew-like Rosenthal fibers. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Pilocytic astrocytoma (WHO Grade 1)",
+          "rationale": "Benign cerebellar tumor (cyst + mural nodule, Rosenthal fibers, BRAF fusion) with >90% surgical cure rate."
+        },
+        {
+          "text": "Oligodendroglioma",
+          "rationale": "Adult frontal lobe calcified tumor with fried-egg cells and 1p/19q codeletion."
+        },
+        {
+          "text": "Medulloblastoma (WHO Grade 4)",
+          "rationale": "Solid midline vermis tumor with small round blue cells and Homer-Wright rosettes."
+        },
+        {
+          "text": "Glioblastoma (WHO Grade 4)",
+          "rationale": "Adult supratentorial butterfly tumor with pseudopalisading necrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · CNS Tumor Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470003/",
+          "locator": "Pilocytic astrocytoma Rosenthal fibers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP19-Q2",
+      "unitId": "SP19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Glioblastoma pseudopalisading necrosis",
+      "stem": "A 62-year-old man presents with new seizures and a ring-enhancing frontal mass crossing the corpus callosum ('butterfly lesion'). Biopsy shows pleomorphic GFAP-positive astrocytes aligned in rings around serpiginous zones of necrosis ('pseudopalisading necrosis'). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Glioblastoma (WHO Grade 4)",
+          "rationale": "Most common and aggressive adult primary brain tumor; defined by pseudopalisading necrosis and microvascular glomeruloid proliferation."
+        },
+        {
+          "text": "Craniopharyngioma",
+          "rationale": "Calcified suprasellar Rathke-pouch tumor with cholesterol crystals and wet keratin."
+        },
+        {
+          "text": "Meningioma (WHO Grade 1)",
+          "rationale": "Extra-axial dural-based mass with concentric whorls and psammoma bodies."
+        },
+        {
+          "text": "Intracranial ependymoma",
+          "rationale": "4th-ventricle tumor showing perivascular pseudorosettes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · CNS Tumor Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470003/",
+          "locator": "Glioblastoma pseudopalisading necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP20-Q1",
+      "unitId": "SP20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Direct immunofluorescence of Pemphigus vulgaris vs Bullous pemphigoid",
+      "stem": "A 52-year-old man develops painful oral erosions and flaccid skin blisters that shear off easily with gentle lateral pressure (positive Nikolsky sign); skin biopsy shows suprabasal acantholysis ('row of tombstones'). What direct immunofluorescence pattern is expected?",
+      "options": [
+        {
+          "text": "Complete absence of immunoglobulin deposition",
+          "rationale": "Autoimmune bullous diseases show strong diagnostic DIF patterns."
+        },
+        {
+          "text": "Granular IgA clustered at the tips of dermal papillae",
+          "rationale": "Classic DIF pattern of dermatitis herpetiformis (celiac disease)."
+        },
+        {
+          "text": "Net-like (fishnet) intercellular IgG throughout the epidermis",
+          "rationale": "Autoantibodies against desmoglein 1/3 outline epidermal cell borders in a fishnet pattern in pemphigus vulgaris."
+        },
+        {
+          "text": "Linear IgG and C3 along the dermoepidermal basement membrane",
+          "rationale": "Classic DIF pattern of bullous pemphigoid (tense bullae, Nikolsky negative, spares mouth)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pemphigus Vulgaris vs Bullous Pemphigoid",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Fishnet intercellular IgG",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SP20-Q2",
+      "unitId": "SP20",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Single strongest prognostic factor in cutaneous melanoma",
+      "stem": "Following wide local excision of a primary cutaneous melanoma on the back, which single histopathological parameter is the MOST IMPORTANT predictor of lymph node metastasis and 5-year survival?",
+      "options": [
+        {
+          "text": "Intensity of melanin pigmentation on H&E",
+          "rationale": "Pigment density does not dictate prognosis (amelanotic melanomas can be lethal)."
+        },
+        {
+          "text": "Horizontal surface diameter in centimeters",
+          "rationale": "Surface width correlates poorly compared to vertical invasion depth."
+        },
+        {
+          "text": "Breslow depth (vertical tumor thickness in millimeters)",
+          "rationale": "Vertical Breslow thickness (from granular layer to deepest invading melanoma cell) is the #1 prognostic determinant and guides sentinel lymph node biopsy."
+        },
+        {
+          "text": "Presence of adjacent solar elastosis",
+          "rationale": "Indicates chronic sun damage, not tumor staging."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Psoriasis Histopathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Melanoma Breslow thickness",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-anatomy-biochem-part03",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5A101",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Transverse Pericardial Sinus Surgical Landmark",
+      "stem": "During cardiopulmonary bypass, a cardiac surgeon passes a finger through the transverse pericardial sinus to clamp the arterial outflow tracts. Which two vessels lie immediately anterior to the surgeon's finger?",
+      "options": [
+        {
+          "text": "Ascending aorta and pulmonary trunk",
+          "rationale": "Correct. The transverse pericardial sinus separates the arterial pole (ascending aorta and pulmonary trunk anteriorly) from the venous pole (SVC and pulmonary veins posteriorly)."
+        },
+        {
+          "text": "Superior vena cava and pulmonary veins",
+          "rationale": "Incorrect. The SVC and pulmonary veins lie posterior to the transverse pericardial sinus."
+        },
+        {
+          "text": "Inferior vena cava and coronary sinus",
+          "rationale": "Incorrect. The oblique pericardial sinus is bounded by the IVC and pulmonary veins behind the left atrium."
+        },
+        {
+          "text": "Descending thoracic aorta and azygos",
+          "rationale": "Incorrect. Both descending aorta and azygos vein lie in the posterior mediastinum outside the pericardium."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A102",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Thoracic Duct Course and Chylothorax Laterality",
+      "stem": "A 56-year-old man undergoes esophagectomy and sustains an injury to the thoracic duct at the level of the T3 vertebra, causing a milky pleural effusion. On which side will the chylothorax preferentially accumulate?",
+      "options": [
+        {
+          "text": "Right pleural cavity exclusively",
+          "rationale": "Incorrect. Injuries below T5 cause right chylothorax because the duct ascends on the right side of the vertebral column below T5."
+        },
+        {
+          "text": "Left pleural cavity predominantly",
+          "rationale": "Correct. The thoracic duct crosses from right to left at the T5 vertebral level; injury above T5 (such as T3) produces a left-sided chylothorax."
+        },
+        {
+          "text": "Anterior mediastinal pericardial sac",
+          "rationale": "Incorrect. The thoracic duct runs in the posterior mediastinum, not inside the pericardium."
+        },
+        {
+          "text": "Bilateral equal subpulmonic spaces",
+          "rationale": "Incorrect. Unilateral injury above T5 classically causes left chylothorax rather than equal bilateral effusions."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A103",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Diaphragmatic Openings and Vertebral Levels",
+      "stem": "A 45-year-old woman with a sliding hiatal hernia undergoes CT imaging. At which vertebral level does the esophagus traverse the muscular right crus of the diaphragm, and which nerves accompany it?",
+      "options": [
+        {
+          "text": "T8 level with right phrenic nerve",
+          "rationale": "Incorrect. T8 is the caval opening in the central tendon transmitting the IVC and right phrenic nerve."
+        },
+        {
+          "text": "T12 level with thoracic duct and azygos",
+          "rationale": "Incorrect. T12 is the aortic hiatus behind the median arcuate ligament transmitting aorta, thoracic duct, and azygos vein."
+        },
+        {
+          "text": "T10 level with anterior and posterior vagal trunks",
+          "rationale": "Correct. The esophageal hiatus lies at T10 in the right crus of the diaphragm and transmits the esophagus, vagal trunks, and esophageal branches of the left gastric vessels."
+        },
+        {
+          "text": "L1 level with greater splanchnic nerves",
+          "rationale": "Incorrect. Greater splanchnic nerves pierce the crura separately and are not at the esophageal hiatus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A104",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Intercostal Neurovascular Bundle Safe Thoracocentesis",
+      "stem": "During tube thoracostomy in the 5th intercostal space at the midaxillary line, the clinician advances the trocar immediately superior to the 6th rib to avoid injuring the intercostal neurovascular bundle. From superior to inferior, what is the arrangement in the costal groove?",
+      "options": [
+        {
+          "text": "Artery, vein, then intercostal nerve",
+          "rationale": "Incorrect. The vein is the highest structure nestled deepest in the costal groove."
+        },
+        {
+          "text": "Nerve, artery, then intercostal vein",
+          "rationale": "Incorrect. The nerve is the lowest and most exposed structure in the bundle."
+        },
+        {
+          "text": "Vein, nerve, then intercostal artery",
+          "rationale": "Incorrect. The artery lies between the vein above and the nerve below."
+        },
+        {
+          "text": "Vein, artery, then intercostal nerve",
+          "rationale": "Correct. From superior to inferior in the costal groove, the neurovascular bundle follows VAN (Vein, Artery, Nerve), running between the internal and innermost intercostal muscles."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A105",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Ortner Syndrome Left Recurrent Laryngeal Nerve",
+      "stem": "A 48-year-old woman with severe rheumatic mitral stenosis and massive left atrial enlargement develops hoarseness of voice. Compression of which nerve between the enlarged left atrium/pulmonary artery and the aortic arch causes this finding?",
+      "options": [
+        {
+          "text": "Left recurrent laryngeal nerve",
+          "rationale": "Correct. The left recurrent laryngeal nerve loops beneath the ligamentum arteriosum and aortic arch, making it susceptible to compression in Ortner (cardiovocal) syndrome."
+        },
+        {
+          "text": "Right recurrent laryngeal nerve",
+          "rationale": "Incorrect. The right recurrent laryngeal nerve loops around the right subclavian artery in the root of the neck, far from the left atrium."
+        },
+        {
+          "text": "Left phrenic nerve over pericardium",
+          "rationale": "Incorrect. Left phrenic nerve injury causes hemidiaphragmatic elevation, not vocal cord paralysis."
+        },
+        {
+          "text": "Left superior laryngeal external branch",
+          "rationale": "Incorrect. The superior laryngeal nerve remains in the neck and does not descend into the thorax."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A106",
+      "unitId": "W5A-U03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Sternal Angle (Angle of Louis) Anatomical Landmarks",
+      "stem": "The horizontal plane passing through the sternal angle (manubriosternal joint) and the T4–T5 intervertebral disc marks multiple critical thoracic landmarks. Which structure does NOT occur at this plane?",
+      "options": [
+        {
+          "text": "Bifurcation of trachea into main bronchi",
+          "rationale": "Incorrect. The carina (tracheal bifurcation) lies at the T4–T5 sternal angle plane."
+        },
+        {
+          "text": "Entry of inferior vena cava through diaphragm",
+          "rationale": "Correct. The IVC pierces the central tendon of the diaphragm at the T8 vertebral level, well below the T4–T5 sternal angle."
+        },
+        {
+          "text": "Arch of azygos vein entering SVC",
+          "rationale": "Incorrect. The azygos vein arches over the right lung root to join the SVC at the T4–T5 level."
+        },
+        {
+          "text": "Articulation of second costal cartilage",
+          "rationale": "Incorrect. The second costal cartilage articulates precisely with the sternal angle, aiding rib counting."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A107",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Coronary Dominance Definition",
+      "stem": "Coronary angiography in a 62-year-old man with inferior wall myocardial infarction demonstrates a 'right-dominant' coronary circulation. What defines coronary dominance?",
+      "options": [
+        {
+          "text": "Artery supplying sinoatrial nodal branch",
+          "rationale": "Incorrect. SA nodal origin does not define dominance, although it arises from the RCA in ~60% of hearts."
+        },
+        {
+          "text": "Artery supplying anterior interventricular septum",
+          "rationale": "Incorrect. The anterior two-thirds of the interventricular septum is supplied by the LAD regardless of dominance."
+        },
+        {
+          "text": "Artery giving rise to posterior descending artery",
+          "rationale": "Correct. Coronary dominance (right ~80–85%, left ~8–10%, codominant ~7–10%) is strictly defined by which coronary artery gives off the posterior interventricular (PDA) artery."
+        },
+        {
+          "text": "Artery having larger proximal luminal diameter",
+          "rationale": "Incorrect. Luminal diameter is not the anatomical criterion for coronary dominance."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A108",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Triangle of Koch and AV Node Localization",
+      "stem": "During radiofrequency catheter ablation for AV nodal reentrant tachycardia, the electrophysiologist locates the AV node within the triangle of Koch in the right atrium. Which three boundaries form the triangle of Koch?",
+      "options": [
+        {
+          "text": "Crista terminalis, SVC ostium, and fossa ovalis",
+          "rationale": "Incorrect. The SA node lies near the superior crista terminalis and SVC junction, not inside the triangle of Koch."
+        },
+        {
+          "text": "Tricuspid septal leaflet, IVC valve, and crista",
+          "rationale": "Incorrect. The IVC valve (Eustachian) continues as the tendon of Todaro, not the crista terminalis."
+        },
+        {
+          "text": "Moderator band, coronary sinus, and limbus",
+          "rationale": "Incorrect. The moderator band lies inside the right ventricle, not the right atrium."
+        },
+        {
+          "text": "Tendon of Todaro, septal tricuspid leaflet, coronary sinus",
+          "rationale": "Correct. The triangle of Koch is bounded by the tendon of Todaro, the septal leaflet of the tricuspid valve, and the ostium of the coronary sinus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A109",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Direct vs Indirect Inguinal Hernia Epigastric Landmark",
+      "stem": "During laparoscopic repair of a groin hernia, the surgeon observes the hernial sac protruding through Hesselbach triangle medial to the inferior epigastric vessels. What type of hernia is present?",
+      "options": [
+        {
+          "text": "Direct inguinal hernia through posterior wall",
+          "rationale": "Correct. Direct inguinal hernias protrude through Hesselbach triangle medial to the inferior epigastric vessels, bounded by rectus abdominis medially and inguinal ligament inferiorly."
+        },
+        {
+          "text": "Indirect inguinal hernia via deep ring",
+          "rationale": "Incorrect. Indirect inguinal hernias enter the deep inguinal ring lateral to the inferior epigastric vessels."
+        },
+        {
+          "text": "Femoral hernia below inguinal ligament",
+          "rationale": "Incorrect. Femoral hernias pass inferior to the inguinal ligament through the femoral ring."
+        },
+        {
+          "text": "Spigelian hernia along semilunar line",
+          "rationale": "Incorrect. Spigelian hernias occur along the lateral border of the rectus sheath at the arcuate line."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A110",
+      "unitId": "W5A-U03",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Spermatic Cord Coverings and Abdominal Wall Layers",
+      "stem": "As the testis descends through the inguinal canal, it acquires three fascial coverings. Which anterior abdominal wall layer gives rise to the internal spermatic fascia?",
+      "options": [
+        {
+          "text": "External oblique aponeurosis at superficial ring",
+          "rationale": "Incorrect. External oblique aponeurosis gives rise to the external spermatic fascia."
+        },
+        {
+          "text": "Transversalis fascia at deep inguinal ring",
+          "rationale": "Correct. The internal spermatic fascia is an evagination of the transversalis fascia starting at the deep inguinal ring."
+        },
+        {
+          "text": "Internal oblique muscle lower fibers",
+          "rationale": "Incorrect. Internal oblique and transversus abdominis contribute to the cremasteric muscle and fascia."
+        },
+        {
+          "text": "Scarpa membranous superficial fascia",
+          "rationale": "Incorrect. Scarpa fascia continues into the scrotum as dartos fascia and Colles fascia, not internal spermatic fascia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Muscles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A111",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pringle Maneuver at Epiploic Foramen of Winslow",
+      "stem": "To control massive hepatic bleeding after blunt liver trauma, the surgeon inserts a finger into the epiploic foramen (of Winslow) and compresses the free edge of the lesser omentum (hepatoduodenal ligament). Which three structures are compressed?",
+      "options": [
+        {
+          "text": "Celiac trunk, splenic vein, and pancreatic duct",
+          "rationale": "Incorrect. Those structures lie retroperitoneally along the superior border of the pancreas."
+        },
+        {
+          "text": "Superior mesenteric vessels and uncinate process",
+          "rationale": "Incorrect. SMA and SMV cross anterior to the third part of the duodenum, not inside the hepatoduodenal ligament."
+        },
+        {
+          "text": "Portal vein, hepatic artery proper, common bile duct",
+          "rationale": "Correct. The hepatoduodenal ligament forms the anterior boundary of the epiploic foramen and houses the portal triad (portal vein posteriorly, hepatic artery proper anteromedially, CBD anterolaterally)."
+        },
+        {
+          "text": "Inferior vena cava, right renal vein, right ureter",
+          "rationale": "Incorrect. The IVC forms the posterior boundary of the epiploic foramen and is not compressed by the Pringle maneuver."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A112",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Posterior Duodenal Ulcer Life-Threatening Hemorrhage",
+      "stem": "A 54-year-old man with chronic NSAID use presents with massive hematemesis and shock. Endoscopy reveals a deep ulcer eroding through the posterior wall of the first part of the duodenum. Which artery is most likely eroded?",
+      "options": [
+        {
+          "text": "Left gastric artery on lesser curvature",
+          "rationale": "Incorrect. Left gastric artery is classically eroded by ulcers on the lesser curvature of the stomach."
+        },
+        {
+          "text": "Splenic artery along posterior stomach",
+          "rationale": "Incorrect. Splenic artery lies posterior to the body of the stomach, not the first part of the duodenum."
+        },
+        {
+          "text": "Inferior pancreaticoduodenal artery",
+          "rationale": "Incorrect. Inferior pancreaticoduodenal artery supplies the distal duodenum near the head of the pancreas."
+        },
+        {
+          "text": "Gastroduodenal artery behind first part",
+          "rationale": "Correct. The gastroduodenal artery (branch of common hepatic artery) descends directly posterior to the first part of the duodenum."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A113",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Median Arcuate Ligament Syndrome (Dunbar Syndrome)",
+      "stem": "A 29-year-old thin woman experiences postprandial epigastric pain, weight loss, and an epigastric bruit that worsens on expiration. CT angiography shows a classic hook-shaped stenosis of a major ventral aortic branch at T12. Which vessel is compressed?",
+      "options": [
+        {
+          "text": "Celiac trunk beneath diaphragmatic crura",
+          "rationale": "Correct. A low-lying median arcuate ligament compresses the celiac trunk at T12, causing hook-shaped superior indentation on CT angiography (Dunbar syndrome)."
+        },
+        {
+          "text": "Superior mesenteric artery at L1",
+          "rationale": "Incorrect. Compression of the third part of duodenum between SMA and aorta causes SMA syndrome, not median arcuate ligament syndrome."
+        },
+        {
+          "text": "Inferior mesenteric artery at L3",
+          "rationale": "Incorrect. The IMA arises at L3 far below the diaphragm."
+        },
+        {
+          "text": "Left renal vein at L1–L2",
+          "rationale": "Incorrect. Compression of the left renal vein between SMA and aorta causes Nutcracker syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A114",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Calot Triangle (Hepatocystic Triangle) Surgical Contents",
+      "stem": "During laparoscopic cholecystectomy, achieving the Critical View of Safety requires clearing the hepatocystic triangle (triangle of Calot). Which artery is normally found traversing this triangle?",
+      "options": [
+        {
+          "text": "Left hepatic artery from celiac",
+          "rationale": "Incorrect. The left hepatic artery courses medially toward the left lobe of the liver."
+        },
+        {
+          "text": "Cystic artery from right hepatic",
+          "rationale": "Correct. The hepatocystic triangle (bounded by cystic duct, common hepatic duct, and inferior liver edge) contains the cystic artery and Lund lymph node."
+        },
+        {
+          "text": "Gastroduodenal artery behind duodenum",
+          "rationale": "Incorrect. The gastroduodenal artery runs inferiorly behind the duodenum, outside Calot triangle."
+        },
+        {
+          "text": "Right gastric artery on lesser omentum",
+          "rationale": "Incorrect. Right gastric artery runs along the lesser curvature of the stomach."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A115",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Nutcracker Syndrome Vascular Anatomy",
+      "stem": "A 22-year-old tall, asthenic man presents with gross hematuria, left flank pain, and a left-sided varicocele that fails to empty when supine. CT shows compression of a vein between the abdominal aorta and the superior mesenteric artery. Which vein is trapped?",
+      "options": [
+        {
+          "text": "Right renal vein entering IVC",
+          "rationale": "Incorrect. The right renal vein is short and enters the IVC directly on the right without crossing the midline."
+        },
+        {
+          "text": "Splenic vein behind pancreas",
+          "rationale": "Incorrect. The splenic vein runs posterior to the pancreas and joins SMV to form the portal vein."
+        },
+        {
+          "text": "Left renal vein crossing aorta",
+          "rationale": "Correct. The left renal vein crosses anterior to the aorta just beneath the origin of the SMA; entrapment causes left renal venous hypertension, hematuria, and left varicocele."
+        },
+        {
+          "text": "Inferior mesenteric vein to splenic",
+          "rationale": "Incorrect. IMV ascends on the left to drain into the splenic vein without crossing the SMA-aorta angle."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A116",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Watershed Area of Colon (Griffith Point)",
+      "stem": "An elderly patient with acute hypotensive shock develops ischemic colitis localized to the splenic flexure of the colon. Which two arterial territories meet at this watershed zone?",
+      "options": [
+        {
+          "text": "Celiac trunk and superior mesenteric",
+          "rationale": "Incorrect. Celiac and SMA anastomose around the pancreaticoduodenal arcades in the foregut-midgut junction."
+        },
+        {
+          "text": "Inferior mesenteric and internal iliac",
+          "rationale": "Incorrect. IMA and internal iliac meet at the rectosigmoid junction (Sudeck critical point)."
+        },
+        {
+          "text": "Ileocolic and right colic arteries",
+          "rationale": "Incorrect. Both ileocolic and right colic are branches of the SMA supplying the cecum and ascending colon."
+        },
+        {
+          "text": "Superior mesenteric and inferior mesenteric",
+          "rationale": "Correct. Griffith point at the splenic flexure is the watershed boundary between the SMA (middle colic) and IMA (left colic) via the marginal artery of Drummond."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A117",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Portocaval Anastomoses in Portal Hypertension",
+      "stem": "A 55-year-old man with alcoholic cirrhosis develops bleeding esophageal varices. Which portal and systemic veins form this portocaval anastomosis at the lower esophagus?",
+      "options": [
+        {
+          "text": "Left gastric vein and azygos tributaries",
+          "rationale": "Correct. Esophageal branches of the left gastric vein (portal) anastomose with esophageal tributaries of the azygos/hemiazygos system (systemic)."
+        },
+        {
+          "text": "Superior rectal and middle rectal veins",
+          "rationale": "Incorrect. Superior rectal (portal) and middle/inferior rectal (systemic) veins form anorectal varices."
+        },
+        {
+          "text": "Paraumbilical and superficial epigastric veins",
+          "rationale": "Incorrect. Paraumbilical (portal) and epigastric (systemic) veins produce caput medusae around the umbilicus."
+        },
+        {
+          "text": "Splenic vein and left renal vein",
+          "rationale": "Incorrect. Splenorenal shunts occur retroperitoneally and do not cause esophageal varices."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A118",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Morison Pouch (Hepatorenal Recess) Fluid Collection",
+      "stem": "A trauma patient undergoes a supine FAST ultrasound exam after blunt abdominal injury. Where is the most dependent intraperitoneal recess in the upper abdomen where free blood first accumulates?",
+      "options": [
+        {
+          "text": "Rectovesical pouch behind bladder",
+          "rationale": "Incorrect. The rectovesical pouch (or pouch of Douglas) is the most dependent site in the pelvis when upright, whereas Morison pouch is the most dependent supine upper abdominal recess."
+        },
+        {
+          "text": "Hepatorenal recess",
+          "rationale": "Correct. In the supine position, the hepatorenal recess (Morison pouch) between the liver and right kidney is the lowest point of the supracolic peritoneal cavity."
+        },
+        {
+          "text": "Lesser sac behind stomach body",
+          "rationale": "Incorrect. Fluid enters the lesser sac only through the narrow epiploic foramen or from pancreatic/posterior gastric injury."
+        },
+        {
+          "text": "Left subphrenic space above spleen",
+          "rationale": "Incorrect. The phrenicocolic ligament partially impedes fluid flow into the left subphrenic space."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A119",
+      "unitId": "W5A-U03",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Rectus Sheath Composition Below Arcuate Line",
+      "stem": "During a Pfannenstiel incision below the arcuate line (midway between umbilicus and pubic symphysis), which layer directly lines the posterior surface of the rectus abdominis muscle?",
+      "options": [
+        {
+          "text": "Posterior lamina of internal oblique",
+          "rationale": "Incorrect. Below the arcuate line, all three flat muscle aponeuroses pass anterior to the rectus abdominis."
+        },
+        {
+          "text": "Aponeurosis of transversus abdominis",
+          "rationale": "Incorrect. Transversus abdominis aponeurosis shifts anteriorly below the arcuate line."
+        },
+        {
+          "text": "Transversalis fascia and peritoneum",
+          "rationale": "Correct. Below the arcuate line, no aponeurotic posterior rectus sheath exists; the rectus rests directly on transversalis fascia, extraperitoneal fat, and parietal peritoneum."
+        },
+        {
+          "text": "External oblique aponeurotic fibers",
+          "rationale": "Incorrect. External oblique aponeurosis always passes anterior to rectus abdominis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Muscles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A120",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Water Under the Bridge: Ureter and Uterine Artery",
+      "stem": "During a total abdominal hysterectomy, the gynecologist carefully identifies the ureter ~1.5–2 cm lateral to the cervix before ligating the uterine artery. What is the exact anatomical relationship between the two structures?",
+      "options": [
+        {
+          "text": "Ureter passes superior to uterine artery",
+          "rationale": "Incorrect. Passing superiorly would place the ureter over the artery, the opposite of the true relationship."
+        },
+        {
+          "text": "Ureter runs parallel behind internal iliac",
+          "rationale": "Incorrect. Although the ureter descends near the internal iliac proximally, at the cervix it crosses directly beneath the uterine artery."
+        },
+        {
+          "text": "Ureter pierces the cardinal ligament anteriorly",
+          "rationale": "Incorrect. Both travel in the base of the broad/cardinal ligament, with the artery crossing anteriorly and superiorly."
+        },
+        {
+          "text": "Ureter passes inferior to uterine artery",
+          "rationale": "Correct. 'Water (ureter) passes under the bridge (uterine artery)' at the level of the lateral vaginal fornix/cervix (and under the vas deferens in males)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A121",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pectinate (Dentate) Line Clinical Transitions",
+      "stem": "A 45-year-old man presents with painless bright red rectal bleeding from internal hemorrhoids located superior to the pectinate line. Which combination accurately describes the epithelium, innervation, and lymphatic drainage above the pectinate line?",
+      "options": [
+        {
+          "text": "Columnar, visceral autonomic, internal iliac nodes",
+          "rationale": "Correct. Above the pectinate line (endodermal hindgut), the anal canal has columnar epithelium, painless visceral innervation, superior rectal vessels, and internal iliac lymph drainage."
+        },
+        {
+          "text": "Stratified squamous, somatic pudendal, inguinal nodes",
+          "rationale": "Incorrect. Stratified squamous epithelium, painful somatic pudendal innervation, and superficial inguinal lymph drainage occur below the pectinate line."
+        },
+        {
+          "text": "Columnar, somatic pudendal, superficial inguinal nodes",
+          "rationale": "Incorrect. Columnar mucosa above the line is viscerally innervated and drains to pelvic nodes."
+        },
+        {
+          "text": "Stratified squamous, visceral autonomic, para-aortic nodes",
+          "rationale": "Incorrect. Below the line is somatic, and para-aortic nodes drain gonads/kidneys."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A122",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Testicular vs Scrotal Lymphatic Drainage",
+      "stem": "A 26-year-old man presents with a painless right testicular seminoma. Staging CT should focus primarily on which lymph node basin?",
+      "options": [
+        {
+          "text": "Superficial inguinal lymph nodes",
+          "rationale": "Incorrect. Superficial inguinal nodes drain the scrotal skin and penile skin, not the testis itself."
+        },
+        {
+          "text": "Para-aortic lumbar lymph nodes",
+          "rationale": "Correct. Because the testes descend from the posterior abdominal wall (T10–L2), their lymphatics ascend along the gonadal vessels directly to the para-aortic (lumbar) nodes."
+        },
+        {
+          "text": "Internal iliac pelvic lymph nodes",
+          "rationale": "Incorrect. Internal iliac nodes drain pelvic viscera such as the prostate and bladder."
+        },
+        {
+          "text": "Deep inguinal Cloquet lymph node",
+          "rationale": "Incorrect. Deep inguinal nodes drain the glans penis/clitoris and lower limb, not the testis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A123",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Bulbar Urethral Rupture Extravasation Plane",
+      "stem": "A 33-year-old cyclist falls astride a crossbar and sustains a straddle injury rupturing the spongy (bulbar) urethra below the perineal membrane. Urine extravasates into the scrotum, penis, and anterior abdominal wall, but does NOT spread into the thighs. Which fascial attachment blocks spread into the thighs?",
+      "options": [
+        {
+          "text": "Buck fascia around corpora cavernosa",
+          "rationale": "Incorrect. If Buck fascia remains intact, urine stays confined to the penis; once torn, spread is bounded by Colles/Scarpa fascia."
+        },
+        {
+          "text": "Transversalis fascia at inguinal ring",
+          "rationale": "Incorrect. Transversalis fascia lies deep to the abdominal musculature, not in the subcutaneous plane."
+        },
+        {
+          "text": "Scarpa fascia fusion with fascia lata",
+          "rationale": "Correct. Colles fascia is continuous with dartos and Scarpa fascia; Scarpa fascia fuses with the fascia lata ~1 fingerbreadth below the inguinal ligament (Holden line), preventing thigh extension."
+        },
+        {
+          "text": "Perineal body attachment posteriorly",
+          "rationale": "Incorrect. The perineal body prevents posterior spread into the ischioanal fossa, not inferior spread into the thighs."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A124",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pudendal Nerve Block Bony Landmark",
+      "stem": "During the second stage of labor, an obstetrician performs a transvaginal pudendal nerve block to anesthetize the perineum for an episiotomy. Which bony landmark is palpated through the lateral vaginal wall to guide the needle?",
+      "options": [
+        {
+          "text": "Ischial tuberosity inferiorly",
+          "rationale": "Incorrect. The ischial tuberosity is the landmark for the transperineal approach, whereas the ischial spine is palpated transvaginally."
+        },
+        {
+          "text": "Pubic tubercle anteriorly",
+          "rationale": "Incorrect. The pubic tubercle is an anterior groin landmark for the superficial inguinal ring."
+        },
+        {
+          "text": "Sacral promontory posteriorly",
+          "rationale": "Incorrect. The sacral promontory lies at the pelvic brim far above the pudendal nerve."
+        },
+        {
+          "text": "Ischial spine and sacrospinous ligament",
+          "rationale": "Correct. The pudendal nerve (S2–S4) crosses the posterior aspect of the ischial spine and sacrospinous ligament just before entering the pudendal (Alcock) canal."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A125",
+      "unitId": "W5A-U03",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Left vs Right Main Bronchus Aspiration Anatomy",
+      "stem": "A 2-year-old child aspirates a peanut while upright. On bronchoscopy, the foreign body is most likely lodged in the right main bronchus because compared to the left main bronchus, the right main bronchus is:",
+      "options": [
+        {
+          "text": "Wider, shorter, and more vertical",
+          "rationale": "Correct. The right main bronchus is wider, shorter (~2.5 cm), and more vertically aligned with the trachea, directing aspirated objects preferentially to the right lower lobe."
+        },
+        {
+          "text": "Narrower, longer, and more horizontal",
+          "rationale": "Incorrect. That describes the left main bronchus, which passes beneath the aortic arch."
+        },
+        {
+          "text": "Supplied by two bronchial arteries",
+          "rationale": "Incorrect. Usually there are two left bronchial arteries and one right bronchial artery."
+        },
+        {
+          "text": "Located entirely anterior to pulmonary artery",
+          "rationale": "Incorrect. The right eparterial bronchus lies superior and posterior to the right pulmonary artery."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A126",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Superior Mediastinum Anterior-to-Posterior Order",
+      "stem": "A chest CT at the T3 vertebral level through the superior mediastinum reveals a mass immediately posterior to the manubrium and anterior to the great veins. Which structure occupies this most anterior position in the superior mediastinum?",
+      "options": [
+        {
+          "text": "Arch of aorta and branches",
+          "rationale": "Incorrect. The aortic arch lies posterior to the brachiocephalic veins and thymus."
+        },
+        {
+          "text": "Thymus gland or its remnant",
+          "rationale": "Correct. From anterior to posterior in the superior mediastinum, structures are ordered: Thymus, Great Veins (brachiocephalic/SVC), Great Arteries (aortic arch), Trachea, Esophagus, Thoracic duct."
+        },
+        {
+          "text": "Left brachiocephalic venous trunk",
+          "rationale": "Incorrect. The brachiocephalic veins lie just posterior to the thymus."
+        },
+        {
+          "text": "Trachea and recurrent laryngeal nerve",
+          "rationale": "Incorrect. The trachea lies posterior to the aortic arch in the visceral plane."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A127",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Phrenic Nerve Referred Pain Dermatome",
+      "stem": "A 46-year-old woman with acute cholecystitis and subdiaphragmatic peritoneal irritation complains of sharp pain over the tip of her right shoulder (Kehr/Boas-type diaphragmatic referral). Which spinal segments mediate this referred pain?",
+      "options": [
+        {
+          "text": "T7 to T9 intercostal nerves",
+          "rationale": "Incorrect. Lower intercostal nerves supply the peripheral diaphragm and refer pain to the abdominal wall."
+        },
+        {
+          "text": "T1 to T4 sympathetic chain",
+          "rationale": "Incorrect. T1–T4 cardiac sympathetics refer pain to the chest and medial arm."
+        },
+        {
+          "text": "C3 to C5 phrenic and supraclavicular",
+          "rationale": "Correct. Central diaphragmatic peritoneum is innervated by the phrenic nerve (C3–C5), sharing spinal cord segments with the supraclavicular nerves (C3–C4) over the shoulder tip."
+        },
+        {
+          "text": "C6 to C8 brachial plexus roots",
+          "rationale": "Incorrect. C6–C8 supply the forearm and hand, not the shoulder tip."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A128",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Coronary Sinus Tributary Paired with LAD",
+      "stem": "A cardiac vein ascends alongside the anterior interventricular (LAD) artery in the anterior interventricular sulcus before turning posteriorly in the left atrioventricular groove to enter the coronary sinus. Which vein is this?",
+      "options": [
+        {
+          "text": "Middle cardiac vein posteriorly",
+          "rationale": "Incorrect. The middle cardiac vein accompanies the posterior descending artery (PDA)."
+        },
+        {
+          "text": "Small cardiac vein along right margin",
+          "rationale": "Incorrect. The small cardiac vein accompanies the right marginal artery and RCA."
+        },
+        {
+          "text": "Anterior cardiac veins to right atrium",
+          "rationale": "Incorrect. Anterior cardiac veins drain the anterior right ventricle directly into the right atrium, bypassing the coronary sinus."
+        },
+        {
+          "text": "Great cardiac vein accompanying LAD",
+          "rationale": "Correct. The great cardiac vein runs alongside the LAD and circumflex arteries to become the main tributary of the coronary sinus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A129",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Couinaud Functional Liver Segmentation",
+      "stem": "During hepatobiliary surgery, a tumor is localized to the caudate lobe of the liver, which receives portal and arterial supply from both right and left branches and drains directly into the IVC via short hepatic veins. Which Couinaud segment is the caudate lobe?",
+      "options": [
+        {
+          "text": "Segment I (autonomous caudate lobe)",
+          "rationale": "Correct. Couinaud Segment I is the caudate lobe; its direct venous drainage into the IVC explains why it hypertrophies in Budd-Chiari syndrome."
+        },
+        {
+          "text": "Segment IVb (quadrate lobe area)",
+          "rationale": "Incorrect. Segment IVb corresponds to the quadrate lobe on the inferior surface."
+        },
+        {
+          "text": "Segment II (left lateral superior)",
+          "rationale": "Incorrect. Segment II is the superior lateral portion of the anatomical left lobe."
+        },
+        {
+          "text": "Segment VIII (right anterior superior)",
+          "rationale": "Incorrect. Segment VIII lies high in the right hepatic dome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A130",
+      "unitId": "W5A-U03",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Secondary Retroperitoneal Abdominal Organs",
+      "stem": "During embryonic gut rotation, several originally intraperitoneal organs fuse with the posterior abdominal wall and become secondarily retroperitoneal. Which list contains ONLY retroperitoneal structures?",
+      "options": [
+        {
+          "text": "Stomach, jejunum, and transverse colon",
+          "rationale": "Incorrect. Stomach, jejunum, and transverse colon are intraperitoneal organs suspended by mesenteries."
+        },
+        {
+          "text": "Ascending colon, descending colon, pancreas",
+          "rationale": "Correct. Ascending colon, descending colon, most of the duodenum (2nd–4th parts), and pancreas (except tail) are classic secondarily retroperitoneal structures."
+        },
+        {
+          "text": "Spleen, cecum, and sigmoid colon",
+          "rationale": "Incorrect. Spleen, cecum, and sigmoid colon are intraperitoneal."
+        },
+        {
+          "text": "Liver, gallbladder, and pancreatic tail",
+          "rationale": "Incorrect. Liver, gallbladder, and the tail of the pancreas (in the splenorenal ligament) are intraperitoneal."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A131",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Transpyloric Plane of Addison (L1) Structures",
+      "stem": "On an axial abdominal CT slice passing through the L1 vertebral body (transpyloric plane), the radiologist identifies the origin of the superior mesenteric artery and the neck of the pancreas. Which additional structure lies precisely at L1?",
+      "options": [
+        {
+          "text": "Bifurcation of abdominal aorta",
+          "rationale": "Incorrect. The abdominal aorta bifurcates into the common iliac arteries at the L4 level."
+        },
+        {
+          "text": "Origin of inferior mesenteric artery",
+          "rationale": "Incorrect. The IMA arises from the aorta at the L3 vertebral level."
+        },
+        {
+          "text": "Hilum of kidneys and fundus of gallbladder",
+          "rationale": "Correct. The transpyloric plane (L1) passes through the pylorus, duodenal-jejunal flexure, pancreatic neck, SMA origin, renal hila, gallbladder fundus, and conus medullaris."
+        },
+        {
+          "text": "Confluence of common iliac veins",
+          "rationale": "Incorrect. The IVC is formed by the confluence of common iliac veins at L5."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A132",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Ilioinguinal Nerve Entrapment After Herniorrhaphy",
+      "stem": "Two months after open Lichtenstein inguinal hernia repair, a 45-year-old man experiences sharp, burning pain radiating to the upper medial thigh and anterior scrotum. Which nerve traversing the inguinal canal was entrapped in a suture?",
+      "options": [
+        {
+          "text": "Iliohypogastric nerve above canal",
+          "rationale": "Incorrect. The iliohypogastric nerve pierces above the superficial ring and supplies suprapubic skin, not the scrotum."
+        },
+        {
+          "text": "Lateral femoral cutaneous nerve",
+          "rationale": "Incorrect. Lateral femoral cutaneous nerve supplies the anterolateral thigh and does not enter the inguinal canal."
+        },
+        {
+          "text": "Obturator nerve in obturator canal",
+          "rationale": "Incorrect. The obturator nerve lies deep in the pelvis and does not enter the inguinal canal."
+        },
+        {
+          "text": "Ilioinguinal nerve (L1 branch)",
+          "rationale": "Correct. The ilioinguinal nerve (L1) enters the inguinal canal through the internal oblique, exits the superficial ring, and supplies the anterior scrotum/labia majora and upper medial thigh."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Nerves",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A133",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Cremasteric Reflex Afferent and Efferent Nerves",
+      "stem": "When stroking the superomedial thigh of a 14-year-old boy with acute scrotal pain, ipsilateral testicular elevation is absent. Which nerve mediates both the primary afferent and efferent limbs (or efferent specifically) of the cremasteric reflex (L1–L2)?",
+      "options": [
+        {
+          "text": "Genitofemoral nerve (L1–L2 spinal)",
+          "rationale": "Correct. The femoral branch (and ilioinguinal nerve) carries the sensory afferent limb, while the genital branch of the genitofemoral nerve provides the motor efferent limb to the cremaster muscle."
+        },
+        {
+          "text": "Pudendal nerve (S2–S4 spinal)",
+          "rationale": "Incorrect. The pudendal nerve mediates the bulbocavernosus and anal wink reflexes (S2–S4)."
+        },
+        {
+          "text": "Iliohypogastric nerve (T12–L1)",
+          "rationale": "Incorrect. Iliohypogastric supplies suprapubic skin and abdominal wall muscles, not the cremaster."
+        },
+        {
+          "text": "Pelvic splanchnic nerves (S2–S4)",
+          "rationale": "Incorrect. Pelvic splanchnics are parasympathetic autonomic nerves for erection and micturition."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Nerves",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A134",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Three Physiological Sites of Ureteric Constriction",
+      "stem": "A 38-year-old man presents with acute left flank pain radiating to the groin from a 5 mm calcium oxalate stone. At which three anatomical sites are ureteric calculi most likely to impact?",
+      "options": [
+        {
+          "text": "Renal calyx, renal pelvis, and trigone",
+          "rationale": "Incorrect. Stones impact at the ureteropelvic junction, pelvic brim, and ureterovesical junction."
+        },
+        {
+          "text": "UPJ, pelvic brim (iliac crossing), and UVJ",
+          "rationale": "Correct. The three narrowest sites of the ureter are the ureteropelvic junction (UPJ), crossing of the common/external iliac vessels at the pelvic brim, and the intramural ureterovesical junction (UVJ)."
+        },
+        {
+          "text": "UPJ, psoas major crossing, and prostate",
+          "rationale": "Incorrect. The ureter crosses psoas major smoothly without narrowing and does not traverse the prostate."
+        },
+        {
+          "text": "Renal hilum, inferior mesenteric, and bladder neck",
+          "rationale": "Incorrect. The bladder neck is the internal urethral orifice, not a ureteric constriction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A135",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Left Varicocele Anatomical Predisposition",
+      "stem": "Over 85% of idiopathic varicoceles occur on the left side. Which anatomical feature of the left testicular vein explains this strong left-sided predominance?",
+      "options": [
+        {
+          "text": "Drains obliquely into inferior vena cava",
+          "rationale": "Incorrect. The right testicular vein drains at an acute oblique angle directly into the IVC."
+        },
+        {
+          "text": "Passes posterior to abdominal aorta",
+          "rationale": "Incorrect. The left renal vein passes anterior to the aorta; retroaortic left renal vein is an uncommon variant."
+        },
+        {
+          "text": "Drains at 90 degrees into left renal vein",
+          "rationale": "Correct. The left testicular vein enters the left renal vein at a perpendicular 90-degree angle (higher resistance, longer course, and potential Nutcracker compression)."
+        },
+        {
+          "text": "Lacks any pampiniform venous plexus",
+          "rationale": "Incorrect. Both testes possess a pampiniform plexus for countercurrent heat exchange."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A136",
+      "unitId": "W5A-U03",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Internal Iliac Artery Posterior Division Branches",
+      "stem": "During pelvic trauma embolization, the interventional radiologist selectively catheterizes the posterior division of the internal iliac artery. Which three arteries classically arise from the posterior division?",
+      "options": [
+        {
+          "text": "Obturator, uterine, and internal pudendal",
+          "rationale": "Incorrect. Obturator, uterine, and internal pudendal arteries arise from the anterior division."
+        },
+        {
+          "text": "Inferior gluteal, middle rectal, and vaginal",
+          "rationale": "Incorrect. All three are branches of the anterior division of the internal iliac artery."
+        },
+        {
+          "text": "Superior vesical, umbilical, and obturator",
+          "rationale": "Incorrect. These are visceral/parietal branches of the anterior division."
+        },
+        {
+          "text": "Iliolumbar, lateral sacral, superior gluteal",
+          "rationale": "Correct. The posterior division of the internal iliac artery gives rise to three parietal branches: iliolumbar, lateral sacral, and superior gluteal ('I Love Going places in my Very Own Underwear' — ILS)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A137",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pelvic Diaphragm Primary Support Muscle",
+      "stem": "A 62-year-old multiparous woman presents with stage III uterine prolapse and stress urinary incontinence. Which muscular sheet forms the bulk of the pelvic diaphragm supporting the pelvic viscera?",
+      "options": [
+        {
+          "text": "Levator ani (puborectalis, pubococcygeus, iliococcygeus)",
+          "rationale": "Correct. Levator ani (along with coccygeus) forms the pelvic floor/diaphragm; puborectalis forms the crucial anorectal sling for fecal continence."
+        },
+        {
+          "text": "Superficial transverse perineal muscle",
+          "rationale": "Incorrect. Superficial transverse perineal lies in the superficial perineal pouch and does not form the pelvic diaphragm."
+        },
+        {
+          "text": "Obturator internus and piriformis",
+          "rationale": "Incorrect. Obturator internus and piriformis line the lateral and posterior pelvic walls, not the floor."
+        },
+        {
+          "text": "Bulbospongiosus and ischiocavernosus",
+          "rationale": "Incorrect. These superficial perineal muscles assist erectile function and micturition/ejaculation, not major visceral support."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A138",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Autonomic Control of Male Erection vs Ejaculation",
+      "stem": "After a radical prostatectomy, a 61-year-old man experiences erectile dysfunction due to neuropraxia of the cavernous nerves traveling in the posterolateral neurovascular bundles. Which spinal segments and autonomic division mediate penile erection?",
+      "options": [
+        {
+          "text": "Thoracolumbar T11–L2 sympathetic fibers",
+          "rationale": "Incorrect. T11–L2 sympathetic fibers (hypogastric nerve) mediate emission/ejaculation ('Shoot'), not erection."
+        },
+        {
+          "text": "Sacral S2–S4 parasympathetic splanchnics",
+          "rationale": "Correct. Pelvic splanchnic nerves (nervi erigentes, S2–S4 parasympathetic) release nitric oxide via cavernous nerves to produce erection ('Point')."
+        },
+        {
+          "text": "Sacral S2–S4 somatic pudendal fibers",
+          "rationale": "Incorrect. Somatic pudendal nerve mediates rhythmic expulsion of semen via bulbospongiosus and perineal sensation."
+        },
+        {
+          "text": "Lumbar L1–L2 genitofemoral motor fibers",
+          "rationale": "Incorrect. Genitofemoral nerve innervates the cremaster muscle."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A139",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "McBurney Point and Appendicular Artery Origin",
+      "stem": "During an appendectomy, the surgeon ligates the appendicular artery inside the mesoappendix. This end-artery is a branch of which vessel?",
+      "options": [
+        {
+          "text": "Right colic artery from SMA",
+          "rationale": "Incorrect. The right colic artery supplies the ascending colon."
+        },
+        {
+          "text": "Middle colic artery from SMA",
+          "rationale": "Incorrect. The middle colic artery supplies the transverse colon."
+        },
+        {
+          "text": "Ileocolic artery from SMA",
+          "rationale": "Correct. The appendicular artery arises from the inferior division (or posterior cecal branch) of the ileocolic artery, a terminal branch of the SMA."
+        },
+        {
+          "text": "Internal iliac anterior division",
+          "rationale": "Incorrect. The appendix is a midgut derivative supplied by the SMA, not the internal iliac artery."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A140",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Splenic Pedicle Ligaments and Pancreatic Tail",
+      "stem": "During an emergency splenectomy for blunt trauma, clamping the hilum too medially risks injuring the tail of the pancreas and causing a pancreatic fistula. Within which peritoneal ligament do the splenic vessels and tail of the pancreas reside?",
+      "options": [
+        {
+          "text": "Gastrosplenic ligament with short gastrics",
+          "rationale": "Incorrect. The gastrosplenic ligament contains the short gastric and left gastroepiploic vessels, not the pancreatic tail."
+        },
+        {
+          "text": "Hepatoduodenal ligament with portal triad",
+          "rationale": "Incorrect. The hepatoduodenal ligament connects the liver to the duodenum."
+        },
+        {
+          "text": "Phrenicocolic ligament under left colon",
+          "rationale": "Incorrect. The phrenicocolic ligament supports the inferior pole of the spleen (sustentaculum lienis) and contains no major vessels."
+        },
+        {
+          "text": "Splenorenal (lienorenal) peritoneal ligament",
+          "rationale": "Correct. The splenorenal ligament extends from the left kidney to the splenic hilum and encloses the splenic artery, splenic vein, and tail of the pancreas."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A141",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Bochdalek vs Morgagni Congenital Diaphragmatic Hernia",
+      "stem": "A newborn presents with severe respiratory distress, scaphoid abdomen, and bowel sounds audible in the left hemithorax. Chest radiograph confirms a posterolateral diaphragmatic hernia. Which embryological defect caused this?",
+      "options": [
+        {
+          "text": "Failure of pleuroperitoneal membrane closure",
+          "rationale": "Correct. A Bochdalek hernia is a posterolateral defect (usually left-sided, 85–90%) caused by failure of the pleuroperitoneal membrane to close the pleuroperitoneal canal."
+        },
+        {
+          "text": "Failure of septum transversum anterior fusion",
+          "rationale": "Incorrect. Anterior retrosternal defect between costal and sternal origins produces a Morgagni hernia (usually right-sided)."
+        },
+        {
+          "text": "Laxity of right crus esophageal hiatus",
+          "rationale": "Incorrect. Hiatal hernias occur through the esophageal hiatus, not posterolaterally."
+        },
+        {
+          "text": "Persistent omphalomesenteric vitelline duct",
+          "rationale": "Incorrect. Persistent vitelline duct causes Meckel diverticulum, not a diaphragmatic hernia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A142",
+      "unitId": "W5A-U03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Internal Thoracic Artery Termination",
+      "stem": "The left internal thoracic (internal mammary) artery is the gold-standard conduit for LAD coronary bypass grafting. At the level of the 6th intercostal space, it terminates by bifurcating into which two arteries?",
+      "options": [
+        {
+          "text": "Inferior epigastric and deep circumflex",
+          "rationale": "Incorrect. Inferior epigastric and deep circumflex iliac arteries are branches of the external iliac artery."
+        },
+        {
+          "text": "Superior epigastric and musculophrenic",
+          "rationale": "Correct. The internal thoracic artery bifurcates at the 6th intercostal space into the superior epigastric artery (entering rectus sheath) and musculophrenic artery (along costal margin)."
+        },
+        {
+          "text": "Lateral thoracic and thoracoacromial",
+          "rationale": "Incorrect. Lateral thoracic and thoracoacromial arteries arise from the second part of the axillary artery."
+        },
+        {
+          "text": "Pericardiacophrenic and supreme intercostal",
+          "rationale": "Incorrect. Pericardiacophrenic is an early branch accompanying the phrenic nerve, and supreme intercostal arises from the costocervical trunk."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A143",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Azygos Vein Collateral Role in IVC Obstruction",
+      "stem": "In a patient with chronic inferior vena cava obstruction below the renal veins, venous return from the lower body bypasses the occlusion via the lumbar veins into the azygos system. Where does the azygos vein normally terminate?",
+      "options": [
+        {
+          "text": "Left brachiocephalic vein anteriorly",
+          "rationale": "Incorrect. The left superior intercostal vein drains into the left brachiocephalic vein, not the azygos vein."
+        },
+        {
+          "text": "Right atrium directly near crista",
+          "rationale": "Incorrect. The azygos vein empties into the posterior aspect of the SVC before the SVC enters the right atrium."
+        },
+        {
+          "text": "Superior vena cava arching over right hilum",
+          "rationale": "Correct. The azygos vein arches over the root of the right lung at T4 to drain into the posterior wall of the superior vena cava."
+        },
+        {
+          "text": "Coronary sinus behind left atrium",
+          "rationale": "Incorrect. The coronary sinus receives cardiac venous blood, not the azygos vein."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A144",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Pouch of Douglas (Rectouterine Pouch) Culdocentesis",
+      "stem": "A 29-year-old woman with suspected ruptured ectopic pregnancy undergoes transvaginal ultrasound showing free blood in the rectouterine pouch (pouch of Douglas). Through which part of the vagina is this pouch directly accessed?",
+      "options": [
+        {
+          "text": "Anterior vaginal fornix below bladder",
+          "rationale": "Incorrect. The anterior vaginal fornix relates to the urinary bladder and vesicouterine pouch."
+        },
+        {
+          "text": "Lateral vaginal fornix near ureter",
+          "rationale": "Incorrect. The lateral fornix is closely related to the uterine artery and ureter."
+        },
+        {
+          "text": "Anterior vaginal wall near urethra",
+          "rationale": "Incorrect. The anterior wall relates directly to the urethra and trigone."
+        },
+        {
+          "text": "Posterior vaginal fornix directly",
+          "rationale": "Correct. Only the posterior vaginal fornix is directly covered by peritoneum forming the floor of the rectouterine pouch of Douglas."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A145",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Meckel Diverticulum Embryology and Rule of Twos",
+      "stem": "A 4-year-old boy presents with painless dark-red lower gastrointestinal bleeding. Technetium-99m pertechnetate scan highlights ectopic gastric mucosa on the antimesenteric border of the ileum ~60 cm proximal to the ileocecal valve. Which embryonic structure failed to obliterate?",
+      "options": [
+        {
+          "text": "Omphalomesenteric (vitelline) duct",
+          "rationale": "Correct. Incomplete obliteration of the proximal vitelline (omphalomesenteric) duct yields a true diverticulum containing all intestinal layers (Meckel diverticulum)."
+        },
+        {
+          "text": "Allantois forming median umbilical ligament",
+          "rationale": "Incorrect. Persistence of the allantois produces a urachal fistula, sinus, or cyst."
+        },
+        {
+          "text": "Gubernaculum testis fibrous cord",
+          "rationale": "Incorrect. The gubernaculum guides testicular descent and becomes the scrotal ligament."
+        },
+        {
+          "text": "Left umbilical vein obliteration remnant",
+          "rationale": "Incorrect. The left umbilical vein obliterates to form the ligamentum teres hepatis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Embryology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A146",
+      "unitId": "W5A-U03",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Fetal Umbilical Derivatives in Adult Abdomen",
+      "stem": "Which pairing of fetal structure and adult abdominal ligament/remnant is anatomically correct?",
+      "options": [
+        {
+          "text": "Ductus venosus to ligamentum teres hepatis",
+          "rationale": "Incorrect. Ductus venosus becomes ligamentum venosum; left umbilical vein becomes ligamentum teres hepatis."
+        },
+        {
+          "text": "Umbilical arteries to medial umbilical ligaments",
+          "rationale": "Correct. The distal obliterated umbilical arteries form the paired medial umbilical ligaments (folds), whereas the urachus forms the single median umbilical ligament."
+        },
+        {
+          "text": "Urachus to lateral umbilical folds",
+          "rationale": "Incorrect. The lateral umbilical folds contain the patent inferior epigastric vessels; urachus forms the median umbilical ligament."
+        },
+        {
+          "text": "Left umbilical vein to ligamentum venosum",
+          "rationale": "Incorrect. Left umbilical vein forms the ligamentum teres (round ligament of the liver)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A147",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pleural Reflection vs Lung Lower Border Midaxillary Line",
+      "stem": "When performing a diagnostic thoracocentesis in the midaxillary line, the clinician must insert the needle above the inferior reflection of the parietal pleura to avoid piercing the diaphragm and liver/spleen. At which ribs do the lung border and pleural reflection lie in the midaxillary line?",
+      "options": [
+        {
+          "text": "Lung at 6th rib, pleura at 8th rib",
+          "rationale": "Incorrect. 6th and 8th ribs are the landmarks in the midclavicular line."
+        },
+        {
+          "text": "Lung at 10th rib, pleura at 12th rib",
+          "rationale": "Incorrect. 10th and 12th ribs are the landmarks in the scapular/paravertebral line posteriorly."
+        },
+        {
+          "text": "Lung at 8th rib, pleura at 10th rib",
+          "rationale": "Correct. Remembering '6-8-10 for lungs, 8-10-12 for pleura' (midclavicular, midaxillary, scapular), the midaxillary lung border is at the 8th rib and pleura at the 10th rib."
+        },
+        {
+          "text": "Lung at 4th rib, pleura at 6th rib",
+          "rationale": "Incorrect. The 4th rib marks the horizontal fissure of the right lung anteriorly."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A148",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Ovarian Vessels in Suspensory Ligament of Ovary",
+      "stem": "During a salpingo-oophorectomy, the surgeon clamps the suspensory (infundibulopelvic) ligament of the ovary to control the primary ovarian blood supply. Which retroperitoneal structure crosses immediately posterior to this ligament at the pelvic brim and must be visualized first?",
+      "options": [
+        {
+          "text": "Obturator nerve and vessels",
+          "rationale": "Incorrect. The obturator nerve lies deeper along the lateral pelvic wall inside the obturator fossa."
+        },
+        {
+          "text": "Round ligament of the uterus",
+          "rationale": "Incorrect. The round ligament runs anteriorly toward the deep inguinal ring."
+        },
+        {
+          "text": "Inferior epigastric vessels",
+          "rationale": "Incorrect. Inferior epigastric vessels ascend along the anterior abdominal wall."
+        },
+        {
+          "text": "Ureter crossing iliac bifurcation",
+          "rationale": "Correct. The ureter crosses the bifurcation of the common iliac artery directly beneath the infundibulopelvic ligament, making it a classic site of iatrogenic injury."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A149",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Portal Vein Formation Behind Pancreatic Neck",
+      "stem": "An abdominal contrast CT shows a pancreatic head adenocarcinoma invading the venous confluence directly posterior to the neck of the pancreas at the L1–L2 level. Which two veins unite here to form the hepatic portal vein?",
+      "options": [
+        {
+          "text": "Superior mesenteric vein and splenic vein",
+          "rationale": "Correct. The hepatic portal vein is formed behind the neck of the pancreas by the union of the superior mesenteric vein (SMV) and splenic vein."
+        },
+        {
+          "text": "Inferior mesenteric vein and left gastric",
+          "rationale": "Incorrect. The IMV typically drains into the splenic vein, and the left gastric drains directly into the portal vein."
+        },
+        {
+          "text": "Right hepatic vein and left hepatic vein",
+          "rationale": "Incorrect. Hepatic veins drain the liver superiorly into the IVC."
+        },
+        {
+          "text": "Superior mesenteric and inferior mesenteric",
+          "rationale": "Incorrect. Usually IMV joins the splenic vein rather than directly uniting with SMV alone to form the portal vein."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Celiac Trunk",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459241/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A150",
+      "unitId": "W5A-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Prostate Zone Anatomy and BPH vs Carcinoma",
+      "stem": "A 68-year-old man presents with hesitancy, weak urinary stream, and nocturia from benign prostatic hyperplasia (BPH), whereas his brother has a hard nodule palpated on digital rectal exam caused by prostatic adenocarcinoma. Which McNeal anatomical zones correspond to BPH and adenocarcinoma respectively?",
+      "options": [
+        {
+          "text": "Peripheral zone for BPH; transition zone for cancer",
+          "rationale": "Incorrect. This reverses the classic zonal predilection of BPH and prostate cancer."
+        },
+        {
+          "text": "Transition zone for BPH; peripheral zone for cancer",
+          "rationale": "Correct. BPH arises predominantly in the periurethral transition zone (causing early obstructive LUTS), whereas ~70–75% of prostate adenocarcinomas arise in the posterior peripheral zone (palpable on DRE)."
+        },
+        {
+          "text": "Central zone for BPH; anterior fibromuscular for cancer",
+          "rationale": "Incorrect. The central zone surrounds the ejaculatory ducts and rarely develops BPH or cancer."
+        },
+        {
+          "text": "Anterior fibromuscular for BPH; central zone for cancer",
+          "rationale": "Incorrect. The anterior fibromuscular stroma contains no glandular tissue."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

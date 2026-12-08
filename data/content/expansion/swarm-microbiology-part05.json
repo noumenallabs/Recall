@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-microbiology-part05",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5E201",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Pseudomonas aeruginosa Exotoxin A",
+      "stem": "A burn ICU patient develops blue-green purulent wound exudate and rapidly fatal sepsis with ecthyma gangrenosum. Pseudomonas aeruginosa secretes Exotoxin A, which shares an identical molecular mechanism with which other bacterial toxin?",
+      "options": [
+        {
+          "text": "Vibrio cholerae enterotoxin (Gs-alpha activation)",
+          "rationale": "Cholera toxin ADP-ribosylates Gs-alpha to elevate cAMP rather than inhibiting EF-2."
+        },
+        {
+          "text": "Corynebacterium diphtheriae exotoxin (EF-2 ADP-ribosylation)",
+          "rationale": "Pseudomonas Exotoxin A catalyzes ADP-ribosylation of eukaryotic elongation factor-2 (EF-2), halting host protein synthesis—the exact same intracellular mechanism as diphtheria toxin."
+        },
+        {
+          "text": "Shigella dysenteriae toxin (28S rRNA cleavage)",
+          "rationale": "Shiga toxin cleaves 28S rRNA of the 60S ribosomal subunit rather than ADP-ribosylating EF-2."
+        },
+        {
+          "text": "Clostridium tetani toxin (synaptobrevin cleavage)",
+          "rationale": "Tetanospasmin cleaves synaptobrevin in spinal inhibitory interneurons."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Pseudomonas (Medical Microbiology)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK8326/",
+          "locator": "Pathogenesis and Exotoxin A",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E202",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Malignant Otitis Externa in Diabetes",
+      "stem": "A 68-year-old man with poorly controlled diabetes mellitus presents with severe nocturnal otalgia, purulent otorrhea, facial nerve (CN VII) palsy, and granulation tissue at the bony-cartilaginous junction of the external auditory canal. What is the causative pathogen?",
+      "options": [
+        {
+          "text": "Streptococcus pneumoniae",
+          "rationale": "S. pneumoniae causes acute otitis media in children, not diabetic skull-base malignant otitis externa."
+        },
+        {
+          "text": "Haemophilus influenzae",
+          "rationale": "Nontypeable H. influenzae causes otitis media and sinusitis, not granulation-filled malignant otitis externa."
+        },
+        {
+          "text": "Pseudomonas aeruginosa",
+          "rationale": "Necrotizing (malignant) otitis externa is a skull-base osteomyelitis occurring predominantly in elderly diabetics, caused in >95% of cases by Pseudomonas aeruginosa; treat with IV antipseudomonal beta-lactam or ciprofloxacin."
+        },
+        {
+          "text": "Moraxella catarrhalis",
+          "rationale": "M. catarrhalis is a respiratory commensal causing otitis media and COPD exacerbations."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pseudomonas aeruginosa Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Clinical Presentations and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E203",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ecthyma Gangrenosum Pathophysiology",
+      "stem": "A 52-year-old man with acute myeloid leukemia and severe chemotherapy-induced neutropenia (ANC 100/mm³) develops painless erythematous macules on his buttocks that rapidly ulcerate into black necrotic eschars surrounded by an erythematous halo. What is the histologic mechanism?",
+      "options": [
+        {
+          "text": "Immune complex deposition in dermal capillaries",
+          "rationale": "Type III immune complex vasculitis causes palpable purpura, not black escharotic ecthyma gangrenosum."
+        },
+        {
+          "text": "Superantigen-induced epidermal desmoglein cleavage",
+          "rationale": "Desmoglein-1 cleavage causes staphylococcal scalded skin syndrome with sterile bullae."
+        },
+        {
+          "text": "IgE-mediated mast cell degranulation and edema",
+          "rationale": "IgE-mediated reactions produce pruritic urticaria and angioedema without black necrosis."
+        },
+        {
+          "text": "Perivascular bacterial invasion causing necrotizing vasculitis",
+          "rationale": "Ecthyma gangrenosum is a pathognomonic cutaneous manifestation of Pseudomonas aeruginosa bacteremia in neutropenic hosts, caused by direct perivascular bacterial invasion of small venules leading to ischemic necrosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pseudomonas aeruginosa Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Clinical Presentations and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E204",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pseudomonas Sneaker Puncture Osteomyelitis",
+      "stem": "A 12-year-old boy steps on a rusty nail through his rubber-soled running shoe and develops progressive foot swelling, pain, and calcaneal osteomyelitis 10 days later. Which selective agar best isolates the responsible oxidase-positive non-fermenter?",
+      "options": [
+        {
+          "text": "Cetrimide agar yielding blue-green pyocyanin colonies",
+          "rationale": "Puncture wounds through foam/rubber sneaker soles classically inoculate Pseudomonas aeruginosa; cetrimide agar selectively isolates P. aeruginosa and enhances pyocyanin (blue-green) and pyoverdin (fluorescent) pigment production."
+        },
+        {
+          "text": "Sorbitol-MacConkey agar yielding colorless colonies",
+          "rationale": "Sorbitol-MacConkey agar selectively screens for E. coli O157:H7."
+        },
+        {
+          "text": "Bordet-Gengou agar yielding mercury-drop colonies",
+          "rationale": "Bordet-Gengou agar isolates Bordetella pertussis."
+        },
+        {
+          "text": "Mannitol salt agar yielding golden-yellow colonies",
+          "rationale": "Mannitol salt agar selectively isolates halotolerant Staphylococcus aureus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pseudomonas aeruginosa Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Clinical Presentations and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E205",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Burkholderia pseudomallei (Melioidosis)",
+      "stem": "A rice farmer from coastal South India with diabetes presents during monsoon season with cavitating pneumonia, multiple splenic abscesses, and sepsis. Blood culture grows an oxidase-positive Gram-negative rod with bipolar safety-pin staining and wrinkled colonies on Ashdown agar. What is the organism and intensive-phase drug?",
+      "options": [
+        {
+          "text": "Yersinia pestis; intramuscular streptomycin",
+          "rationale": "Y. pestis is oxidase-negative and flea-borne, whereas B. pseudomallei is oxidase-positive, soil-borne, and intrinsically aminoglycoside-resistant."
+        },
+        {
+          "text": "Burkholderia pseudomallei; IV ceftazidime or meropenem",
+          "rationale": "Melioidosis (Burkholderia pseudomallei) is acquired from wet soil/paddy water in South/Southeast Asia, shows bipolar staining and intrinsic resistance to aminoglycosides/colistin; treat intensively with IV ceftazidime or meropenem followed by oral TMP-SMX eradication."
+        },
+        {
+          "text": "Burkholderia mallei; oral doxycycline alone",
+          "rationale": "B. mallei is non-motile and causes equine glanders, not monsoon paddy-field melioidosis."
+        },
+        {
+          "text": "Acinetobacter baumannii; IV colistin monotherapy",
+          "rationale": "A. baumannii is oxidase-negative and non-motile, whereas B. pseudomallei is intrinsically colistin-resistant."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pseudomonas aeruginosa Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Clinical Presentations and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E206",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Burkholderia cepacia Complex in Cystic Fibrosis",
+      "stem": "A 19-year-old patient with cystic fibrosis experiences rapid, fatal pulmonary decline with necrotizing pneumonia and septicemia ('cepacia syndrome'). Which strict infection-control pathogen is intrinsically resistant to polymyxins/colistin and aminoglycosides?",
+      "options": [
+        {
+          "text": "Haemophilus influenzae nontypeable",
+          "rationale": "Nontypeable H. influenzae causes mild exacerbations in CF, not fatal cepacia syndrome."
+        },
+        {
+          "text": "Staphylococcus aureus MSSA",
+          "rationale": "S. aureus colonizes CF airways early in childhood but does not cause colistin-resistant cepacia syndrome."
+        },
+        {
+          "text": "Burkholderia cepacia complex",
+          "rationale": "Burkholderia cepacia complex causes fulminant 'cepacia syndrome' in cystic fibrosis and chronic granulomatous disease patients, requiring strict patient segregation; it is intrinsically resistant to colistin and aminoglycosides (treat with TMP-SMX or meropenem)."
+        },
+        {
+          "text": "Moraxella catarrhalis",
+          "rationale": "M. catarrhalis is a respiratory tract colonizer not associated with necrotizing cepacia syndrome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pseudomonas aeruginosa Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Clinical Presentations and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E207",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Acinetobacter baumannii ICU VAP",
+      "stem": "An intubated trauma ICU patient develops ventilator-associated pneumonia. Endotracheal aspirate grows plump Gram-negative coccobacilli that are strictly aerobic, non-motile, catalase-positive, and OXIDASE-NEGATIVE, resistant to carbapenems. What is the pathogen?",
+      "options": [
+        {
+          "text": "Pseudomonas aeruginosa",
+          "rationale": "P. aeruginosa is motile (polar flagellum) and strongly oxidase-positive."
+        },
+        {
+          "text": "Stenotrophomonas maltophilia",
+          "rationale": "S. maltophilia is motile and intrinsically carbapenem-resistant (L1 metallo-beta-lactamase), treated with TMP-SMX."
+        },
+        {
+          "text": "Alcaligenes faecalis",
+          "rationale": "Alcaligenes is motile and oxidase-positive, rarely causing carbapenem-resistant ICU VAP."
+        },
+        {
+          "text": "Acinetobacter baumannii",
+          "rationale": "Acinetobacter baumannii is a major multidrug-resistant ICU pathogen (VAP, CLABSI, war wounds) distinguished from Pseudomonas by being strictly non-motile and oxidase-negative."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pseudomonas aeruginosa Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Clinical Presentations and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E208",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Stenotrophomonas maltophilia Drug of Choice",
+      "stem": "A neutropenic leukemia patient receiving prolonged meropenem develops breakthrough bacteremia with a motile, oxidase-negative, maltose-oxidizing Gram-negative non-fermenter. Because it produces an intrinsic L1 zinc carbapenemase, what is the first-line treatment?",
+      "options": [
+        {
+          "text": "Trimethoprim-sulfamethoxazole (TMP-SMX)",
+          "rationale": "Stenotrophomonas maltophilia is intrinsically resistant to all carbapenems (chromosomal L1 metallo-beta-lactamase) and aminoglycosides; high-dose TMP-SMX (or minocycline/levofloxacin) is the drug of choice."
+        },
+        {
+          "text": "High-dose intravenous meropenem",
+          "rationale": "S. maltophilia carries intrinsic L1 carbapenemase and breaks through carbapenem therapy."
+        },
+        {
+          "text": "Intravenous imipenem-cilastatin",
+          "rationale": "Imipenem is completely hydrolyzed by the intrinsic L1 metallo-beta-lactamase of S. maltophilia."
+        },
+        {
+          "text": "Intravenous gentamicin monotherapy",
+          "rationale": "S. maltophilia exhibits intrinsic resistance to aminoglycosides via acetyltransferases and efflux pumps."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pseudomonas aeruginosa Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Clinical Presentations and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E209",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Haemophilus influenzae X and V Factors",
+      "stem": "Cerebrospinal fluid from an unvaccinated 18-month-old child with meningitis grows small pleomorphic Gram-negative coccobacilli on chocolate agar, but fails to grow on sheep blood agar except as tiny satellite colonies surrounding a streak of Staphylococcus aureus. Why?",
+      "options": [
+        {
+          "text": "Requires only Factor V (NAD) without hemin",
+          "rationale": "Requiring Factor V alone (no Factor X) identifies Haemophilus parainfluenzae."
+        },
+        {
+          "text": "Requires hemin (Factor X) and NAD (Factor V)",
+          "rationale": "Haemophilus influenzae requires both Factor X (hemin, released from lysed RBCs in chocolate agar) and Factor V (NAD, secreted by S. aureus hemolysis, creating the satellitism phenomenon)."
+        },
+        {
+          "text": "Requires only Factor X (hemin) without NAD",
+          "rationale": "Requiring Factor X alone (no Factor V) identifies Haemophilus ducreyi."
+        },
+        {
+          "text": "Requires pyridoxal (vitamin B6) and cysteine",
+          "rationale": "Pyridoxal/cysteine satellitism is seen in nutritionally variant Gram-positive streptococci (Abiotrophia)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E210",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Haemophilus influenzae Type b Epiglottitis",
+      "stem": "An unvaccinated 3-year-old boy presents with sudden high fever, drooling, muffled voice, stridor, and sitting upright in a tripod position. Lateral neck X-ray shows a 'thumbprint sign'. Which virulence factor mediates invasive Hib disease?",
+      "options": [
+        {
+          "text": "Poly-D-glutamic acid polypeptide capsule",
+          "rationale": "Poly-D-glutamic acid is the unique polypeptide capsule of Bacillus anthracis."
+        },
+        {
+          "text": "M-protein antiphagocytic surface fibril",
+          "rationale": "M-protein is the major virulence factor of Group A Streptococcus."
+        },
+        {
+          "text": "Polyribosylribitol phosphate (PRP) polysaccharide capsule",
+          "rationale": "Encapsulated Haemophilus influenzae type b carries a PRP capsule that prevents phagocytosis and causes invasive epiglottitis, meningitis, and septic arthritis; the Hib conjugate vaccine targets PRP."
+        },
+        {
+          "text": "Panton-Valentine bicomponent leukocidin",
+          "rationale": "PVL is produced by community-associated MRSA, not H. influenzae."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E211",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Haemophilus ducreyi Chancroid",
+      "stem": "A 27-year-old man presents with two deep, ragged, exquisitely painful genital ulcers with a gray necrotic base and a tender, fluctuant unilateral inguinal bubo. Gram stain of ulcer exudate shows Gram-negative coccobacilli in 'school of fish' parallel chains. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Primary syphilis caused by Treponema pallidum",
+          "rationale": "Primary syphilitic chancre is painless, indurated, clean-based, with non-tender rubbery lymphadenopathy."
+        },
+        {
+          "text": "Donovanosis caused by Klebsiella granulomatis",
+          "rationale": "Donovanosis causes painless beefy-red ulcers without lymphadenopathy and shows intracellular Donovan bodies."
+        },
+        {
+          "text": "Lymphogranuloma venereum caused by Chlamydia",
+          "rationale": "LGV starts with a transient painless papule/ulcer followed by painful matted inguinal buboes with groove sign."
+        },
+        {
+          "text": "Chancroid caused by Haemophilus ducreyi",
+          "rationale": "Haemophilus ducreyi causes chancroid—a painful, soft, non-indurated genital ulcer with painful suppurative inguinal lymphadenitis ('you DO CRY with ducreyi'); treat with single-dose oral azithromycin or IM ceftriaxone."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E212",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bordetella pertussis Toxin Mechanism",
+      "stem": "An unvaccinated 4-month-old infant has paroxysmal coughing spells followed by an inspiratory 'whoop' and post-tussive vomiting. Complete blood count reveals an extreme leukocytosis of 42,000/mm³ with 82% mature lymphocytes. How does pertussis toxin cause this lymphocytosis?",
+      "options": [
+        {
+          "text": "ADP-ribosylates Gi-alpha inhibiting lymphocyte chemokine homing",
+          "rationale": "Pertussis toxin ADP-ribosylates the inhibitory Gi-alpha G-protein, raising intracellular cAMP and blocking chemokine receptor signaling needed for lymphocytes to enter lymph nodes—trapping mature lymphocytes in peripheral blood."
+        },
+        {
+          "text": "ADP-ribosylates Gs-alpha stimulating bone marrow",
+          "rationale": "Gs-alpha ADP-ribosylation is the mechanism of cholera toxin, not pertussis toxin."
+        },
+        {
+          "text": "Induces polyclonal EBV-like B-cell transformation",
+          "rationale": "Pertussis causes mature T- and B-cell recirculation blockade, not viral B-cell immortalization."
+        },
+        {
+          "text": "Directly destroys neutrophils via leukocidin pores",
+          "rationale": "Neutrophil lysis is caused by staphylococcal PVL, not pertussis toxin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E213",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bordetella pertussis Culture & Media",
+      "stem": "A nasopharyngeal Dacron swab from a child in the catarrhal phase of whooping cough is plated onto specialized media to recover Bordetella pertussis. Which medium yields glistening 'bisected pearl' or 'mercury drop' colonies?",
+      "options": [
+        {
+          "text": "Buffered charcoal yeast extract (BCYE) agar",
+          "rationale": "BCYE agar supplemented with L-cysteine and iron is specific for Legionella pneumophila."
+        },
+        {
+          "text": "Bordet-Gengou potato-blood-glycerol or Regan-Lowe agar",
+          "rationale": "Bordetella pertussis is inhibited by fatty acids in cotton swabs and routine agar; Regan-Lowe charcoal-horse blood-cephalexin agar or Bordet-Gengou agar neutralizes toxins and grows bisected-pearl colonies."
+        },
+        {
+          "text": "Lowenstein-Jensen malachite green egg agar",
+          "rationale": "Lowenstein-Jensen agar is used for slow-growing Mycobacterium tuberculosis."
+        },
+        {
+          "text": "Thiosulfate-citrate-bile-sucrose (TCBS) agar",
+          "rationale": "TCBS agar is selective for Vibrio species."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E214",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Brucellosis Undulant Fever & Lab",
+      "stem": "A veterinarian who consumed unpasteurized goat cheese develops undulating evening fevers, drenching night sweats, sacroiliitis, and hepatosplenomegaly. Blood culture grows slow-growing Gram-negative coccobacilli that are oxidase-, catalase-, and rapidly urease-positive. What is the preferred adult regimen?",
+      "options": [
+        {
+          "text": "Single-dose oral azithromycin monotherapy",
+          "rationale": "Single-dose therapy fails completely against intracellular Brucella; 6-week dual therapy is required."
+        },
+        {
+          "text": "Intravenous penicillin G for 10 days",
+          "rationale": "Penicillins have poor intracellular efficacy against Brucella species."
+        },
+        {
+          "text": "Oral doxycycline for 6 weeks plus gentamicin/rifampin",
+          "rationale": "Brucella melitensis (most virulent, from goats/sheep) is an intracellular zoonosis requiring prolonged combination therapy (doxycycline 6 weeks + gentamicin 7–14 days or rifampin 6 weeks) to prevent relapse."
+        },
+        {
+          "text": "Oral ciprofloxacin for 3 days alone",
+          "rationale": "Short-course fluoroquinolone monotherapy carries unacceptably high relapse rates in brucellosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Brucellosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441831/",
+          "locator": "Microbiology and Clinical Features",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E215",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Brucella Standard Agglutination & Castaneda",
+      "stem": "Which biphasic blood culture bottle containing both an agar slant and liquid broth minimizes laboratory-acquired aerosol exposure when isolating slow-growing Brucella species?",
+      "options": [
+        {
+          "text": "Robertson cooked meat anaerobic broth",
+          "rationale": "Robertson cooked meat medium is used to cultivate anaerobic Clostridium species."
+        },
+        {
+          "text": "Selenite F liquid enrichment broth",
+          "rationale": "Selenite F broth enriches Salmonella and Shigella from stool specimens."
+        },
+        {
+          "text": "Fletcher semi-solid rabbit serum medium",
+          "rationale": "Fletcher's and EMJH media are used to culture Leptospira spirochetes."
+        },
+        {
+          "text": "Castaneda biphasic blood culture medium",
+          "rationale": "Castaneda's biphasic medium (liquid broth + solid agar slant in one sealed bottle) allows periodic tilting to subculture without opening the bottle, protecting lab workers from Brucella aerosols (one of the commonest lab-acquired infections)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Brucellosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441831/",
+          "locator": "Microbiology and Clinical Features",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E216",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Legionella pneumophila Clinical Triad",
+      "stem": "Five days after staying at a hotel with a malfunctioning cooling tower, a 62-year-old smoker develops lobar pneumonia with high fever (40 °C), relative bradycardia, watery diarrhea, confusion, and serum sodium of 126 mEq/L. What is the fastest diagnostic test?",
+      "options": [
+        {
+          "text": "Urinary Legionella pneumophila serogroup 1 antigen",
+          "rationale": "Legionnaires' disease presents with atypical pneumonia + GI symptoms (diarrhea) + CNS confusion + hyponatremia + elevated transaminases; the rapid urinary antigen test detects L. pneumophila serogroup 1 (causing >80% of cases) with high specificity."
+        },
+        {
+          "text": "Routine sputum Gram stain and blood agar",
+          "rationale": "Legionella stains poorly on Gram stain (requires silver/DFA stain) and will NOT grow on routine blood agar."
+        },
+        {
+          "text": "Serum cold agglutinin titration at 4 °C",
+          "rationale": "Cold agglutinins are associated with Mycoplasma pneumoniae, not Legionella."
+        },
+        {
+          "text": "Stool modified acid-fast Ziehl-Neelsen stain",
+          "rationale": "Modified acid-fast stool staining detects Cryptosporidium, Cyclospora, and Cystoisospora."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Legionnaires' Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430807/",
+          "locator": "Diagnosis and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E217",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Legionella Selective Culture Medium",
+      "stem": "A bronchoalveolar lavage specimen from an immunocompromised patient with severe pneumonia fails to grow on blood, chocolate, or MacConkey agar, but yields cut-glass colonies on Buffered Charcoal Yeast Extract (BCYE) agar. Which two essential nutrients in BCYE permit Legionella growth?",
+      "options": [
+        {
+          "text": "Hemin (Factor X) and NAD (Factor V)",
+          "rationale": "Factors X and V are required by Haemophilus influenzae, not Legionella."
+        },
+        {
+          "text": "L-cysteine and ferric iron salts",
+          "rationale": "Legionella pneumophila strictly requires L-cysteine and ferric pyrophosphate (iron) for growth, with activated charcoal in BCYE detoxifying free radicals and fatty acids; treat with respiratory fluoroquinolones (levofloxacin) or azithromycin."
+        },
+        {
+          "text": "Cholesterol and horse serum sterols",
+          "rationale": "Sterols/cholesterol are required for cell membrane synthesis by Mycoplasma species."
+        },
+        {
+          "text": "Potassium tellurite and sheep serum",
+          "rationale": "Potassium tellurite is selective for Corynebacterium diphtheriae."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Legionnaires' Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430807/",
+          "locator": "Diagnosis and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E218",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pontiac Fever vs Legionnaires' Disease",
+      "stem": "Twenty office workers exposed to a contaminated decorative fountain develop self-limited fever, headache, and myalgia within 36 hours, resolving in 3 days with completely normal chest radiographs. What is this syndrome?",
+      "options": [
+        {
+          "text": "Q fever acute granulomatous hepatitis",
+          "rationale": "Q fever is caused by Coxiella burnetii from livestock parturition aerosols, not decorative water fountains."
+        },
+        {
+          "text": "Ornithosis atypical interstitial pneumonia",
+          "rationale": "Ornithosis (psittacosis) is caused by Chlamydia psittaci from infected birds."
+        },
+        {
+          "text": "Pontiac fever (non-pneumonic legionellosis)",
+          "rationale": "Pontiac fever is an acute, self-limited, influenza-like febrile illness caused by Legionella exposure without pneumonia; it has a short incubation (24–48 hours), high attack rate, and requires only supportive care without antibiotics."
+        },
+        {
+          "text": "Tularemia typhoidal febrile syndrome",
+          "rationale": "Tularemia is caused by Francisella tularensis from rabbits, deerflies, or ticks."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Legionnaires' Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430807/",
+          "locator": "Diagnosis and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E219",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Francisella tularensis (Ulceroglandular)",
+      "stem": "After skinning a wild rabbit, a hunter develops a punched-out necrotic ulcer on his thumb accompanied by painful epitrochlear and axillary lymphadenopathy. Biosafety Level 3 precautions are required because of its tiny infectious dose. What is the pathogen and treatment?",
+      "options": [
+        {
+          "text": "Pasteurella multocida; oral penicillin V",
+          "rationale": "Pasteurella causes rapid cellulitis within 24 hours of a cat/dog bite, not a subacute rabbit-skinning ulceroglandular syndrome."
+        },
+        {
+          "text": "Bartonella henselae; oral azithromycin",
+          "rationale": "Bartonella henselae causes cat-scratch disease following kitten scratches/bites."
+        },
+        {
+          "text": "Sporothrix schenckii; oral itraconazole",
+          "rationale": "Sporothrix is a dimorphic fungus causing ascending lymphocutaneous nodules after rose-thorn/sphagnum moss injury."
+        },
+        {
+          "text": "Francisella tularensis; gentamicin or streptomycin",
+          "rationale": "Francisella tularensis (BSL-3 select agent, infectious dose ~10 organisms) causes ulceroglandular tularemia via Dermacentor ticks, deerflies, or wild rabbits; aminoglycosides (gentamicin/streptomycin) are first-line for severe disease."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Brucellosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441831/",
+          "locator": "Microbiology and Clinical Features",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E220",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pasteurella multocida Cat Bite Cellulitis",
+      "stem": "Twelve hours after a deep cat bite on the dorsum of the hand, a 40-year-old woman develops intense throbbing pain, erythema, warmth, and purulent drainage. Culture grows bipolar-staining, oxidase-positive, indole-positive Gram-negative coccobacilli that do not grow on MacConkey agar. What is the first-line oral antibiotic?",
+      "options": [
+        {
+          "text": "Amoxicillin-clavulanate",
+          "rationale": "Pasteurella multocida causes rapid-onset (<24 hours) cellulitis and tenosynovitis after cat/dog bites; amoxicillin-clavulanate covers Pasteurella as well as oral anaerobes and beta-lactamase-producing staphylococci."
+        },
+        {
+          "text": "Oral cephalexin monotherapy",
+          "rationale": "First-generation cephalosporins (cephalexin) and clindamycin have poor activity against Pasteurella multocida."
+        },
+        {
+          "text": "Oral clindamycin monotherapy",
+          "rationale": "Clindamycin lacks reliable activity against Pasteurella multocida."
+        },
+        {
+          "text": "Oral vancomycin monotherapy",
+          "rationale": "Vancomycin has zero Gram-negative activity and is not absorbed orally."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E221",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Capnocytophaga canimorsus Asplenic Sepsis",
+      "stem": "A 55-year-old splenectomized man is licked on an open shin abrasion by his pet dog and presents 3 days later in fulminant septic shock with DIC and symmetrical peripheral gangrene. Blood smear shows fusiform Gram-negative rods inside neutrophils. What is the pathogen?",
+      "options": [
+        {
+          "text": "Pasteurella multocida",
+          "rationale": "Pasteurella causes rapid local wound cellulitis rather than fusiform intracellular rods causing asplenic purpura fulminans."
+        },
+        {
+          "text": "Capnocytophaga canimorsus",
+          "rationale": "Capnocytophaga canimorsus is a slow-growing, gliding fusiform Gram-negative rod in canine/feline oral flora that causes fulminant bacteremia, DIC, and purpura fulminans specifically in asplenic or cirrhotic patients."
+        },
+        {
+          "text": "Eikenella corrodens",
+          "rationale": "Eikenella corrodens is associated with human 'clenched-fist' fight bites and HACEK endocarditis."
+        },
+        {
+          "text": "Streptobacillus moniliformis",
+          "rationale": "S. moniliformis causes rat-bite fever with migratory polyarthralgia and petechial rash."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E222",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bartonella henselae Bacillary Angiomatosis",
+      "stem": "An HIV-positive man with a CD4 count of 40/mm³ presents with multiple friable, bright red, vascular papulonodular skin lesions resembling Kaposi sarcoma. Biopsy shows lobular capillary proliferation with neutrophilic infiltrate and clumps of bacteria on Warthin-Starry silver stain. What is the pathogen?",
+      "options": [
+        {
+          "text": "Human herpesvirus 8 (HHV-8)",
+          "rationale": "HHV-8 causes Kaposi sarcoma, which displays spindle cells and lymphocytes without Warthin-Starry bacterial clumps."
+        },
+        {
+          "text": "Mycobacterium avium complex",
+          "rationale": "MAC causes disseminated visceral infection with acid-fast bacilli, not vascular angiomatosis."
+        },
+        {
+          "text": "Bartonella henselae (or B. quintana)",
+          "rationale": "Bacillary angiomatosis is an angioproliferative disorder caused by Bartonella henselae (cat-associated) or B. quintana (louse-borne) in AIDS; unlike Kaposi sarcoma (HHV-8, lymphocytic), biopsy shows neutrophils and Warthin-Starry-positive bacilli, responding to doxycycline/erythromycin."
+        },
+        {
+          "text": "Talaromyces marneffei dimorphic fungus",
+          "rationale": "T. marneffei causes umbilicated molluscum-like papules with intracellular transverse-septate yeasts."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E223",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Orientia tsutsugamushi (Scrub Typhus)",
+      "stem": "A 30-year-old farmer from Tamil Nadu presents in November with 8 days of high fever, headache, regional lymphadenopathy, thrombocytopenia, and a painless black crusted eschar in the axilla. Weil-Felix test is positive for OX-K (1:320). What is the vector and drug of choice?",
+      "options": [
+        {
+          "text": "Pediculus humanus body louse; chloramphenicol",
+          "rationale": "Body lice transmit Rickettsia prowazekii (epidemic typhus, OX-19 positive, no eschar)."
+        },
+        {
+          "text": "Dermacentor wood tick; intravenous ceftriaxone",
+          "rationale": "Dermacentor ticks transmit Rickettsia rickettsii (RMSF, OX-19/OX-2 positive), and beta-lactams are ineffective against rickettsiae."
+        },
+        {
+          "text": "Xenopsylla cheopis rat flea; oral ciprofloxacin",
+          "rationale": "Rat fleas transmit Rickettsia typhi (endemic typhus, OX-19 positive) and Yersinia pestis."
+        },
+        {
+          "text": "Leptotrombidium chigger mite; oral doxycycline",
+          "rationale": "Scrub typhus (Orientia tsutsugamushi) is transmitted by larval trombiculid mites (chiggers), classically forms an inoculation eschar, shows Weil-Felix OX-K positivity (confirmed by IgM ELISA/PCR), and responds rapidly to doxycycline (azithromycin in pregnancy)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E224",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Rickettsia rickettsii (RMSF) Rash Pattern",
+      "stem": "A 14-year-old camper develops fever, severe headache, and a maculopapular rash that begins on the wrists and ankles and spreads centripetally to the trunk, prominently involving the palms and soles before becoming petechial. Which endothelial pathogen is responsible?",
+      "options": [
+        {
+          "text": "Rickettsia rickettsii (Rocky Mountain spotted fever)",
+          "rationale": "Rickettsia rickettsii (transmitted by Dermacentor ticks) invades vascular endothelial cells causing vasculitis and a centripetal rash starting on wrists/ankles and involving palms/soles; treat empirically with doxycycline even in children."
+        },
+        {
+          "text": "Rickettsia prowazekii (epidemic typhus)",
+          "rationale": "Epidemic typhus produces a centrifugal rash starting on the trunk and SPARING the palms, soles, and face."
+        },
+        {
+          "text": "Coxiella burnetii (Q fever)",
+          "rationale": "Q fever causes atypical pneumonia, hepatitis, and culture-negative endocarditis WITHOUT a rash."
+        },
+        {
+          "text": "Ehrlichia chaffeensis (monocytic ehrlichiosis)",
+          "rationale": "Ehrlichiosis presents with fever, leukopenia, thrombocytopenia, and morulae inside monocytes, usually without a palm-sole rash."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E225",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Weil-Felix Heterophile Cross-Reactions",
+      "stem": "Although replaced by IFA and IgM ELISA where available, the Weil-Felix test remains high-yield in exams. Which rickettsial disease uniquely produces a negative Weil-Felix reaction against all Proteus strains (OX-19, OX-2, and OX-K)?",
+      "options": [
+        {
+          "text": "Scrub typhus (Orientia tsutsugamushi)",
+          "rationale": "Scrub typhus is classically positive for Proteus OX-K."
+        },
+        {
+          "text": "Q fever (Coxiella burnetii) and Rickettsialpox",
+          "rationale": "Coxiella burnetii (Q fever), Rickettsia akari (rickettsialpox), and Bartonella quintana (trench fever) are Weil-Felix negative; Epidemic/Endemic typhus = OX-19 (+), Spotted fevers = OX-19/OX-2 (+), Scrub typhus = OX-K (+)."
+        },
+        {
+          "text": "Epidemic typhus (Rickettsia prowazekii)",
+          "rationale": "Epidemic typhus is strongly positive for Proteus OX-19."
+        },
+        {
+          "text": "Indian tick typhus (Rickettsia conorii)",
+          "rationale": "Spotted fever group rickettsiae (R. conorii, R. rickettsii) are positive for OX-19 and OX-2."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E226",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Coxiella burnetii (Q Fever) Transmission",
+      "stem": "A sheep shearer who assisted in lambing develops fever, retro-orbital headache, atypical pneumonia, and elevated liver enzymes without any skin rash or arthropod bite history. Six months later he develops culture-negative prosthetic valve endocarditis. What is the organism?",
+      "options": [
+        {
+          "text": "Rickettsia prowazekii (body louse feces)",
+          "rationale": "R. prowazekii is louse-borne, causes a truncal rash, and reactivates as Brill-Zinsser disease rather than sheep-placenta endocarditis."
+        },
+        {
+          "text": "Brucella abortus (unpasteurized cattle milk)",
+          "rationale": "Brucella causes undulant fever and grows in blood cultures (not an obligate intracellular phase I/II pathogen)."
+        },
+        {
+          "text": "Coxiella burnetii (inhaled spore-like aerosols)",
+          "rationale": "Coxiella burnetii is NOT arthropod-borne; it forms environmentally stable spore-like small cell variants shed in high concentrations in placenta/amniotic fluid of cattle, sheep, and goats, inhaled as aerosols; chronic Q fever causes culture-negative endocarditis (Phase I IgG >=1:800)."
+        },
+        {
+          "text": "Anaplasma phagocytophilum (Ixodes tick)",
+          "rationale": "Anaplasma is tick-borne and forms morulae inside granulocytes, not chronic culture-negative endocarditis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E227",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ehrlichia vs Anaplasma Morulae",
+      "stem": "A hiker bitten by a Lone Star tick (Amblyomma americanum) develops fever, myalgia, leukopenia, thrombocytopenia, and elevated transaminases without a rash. Peripheral blood smear shows intracytoplasmic mulberry-like inclusions (morulae) inside MONOCYTES. What is the pathogen?",
+      "options": [
+        {
+          "text": "Anaplasma phagocytophilum (granulocytic)",
+          "rationale": "Anaplasma infects neutrophils (granulocytes) and is transmitted by Ixodes ticks."
+        },
+        {
+          "text": "Babesia microti (intraerythrocytic)",
+          "rationale": "Babesia is an intraerythrocytic protozoan forming Maltese-cross tetrads inside RBCs."
+        },
+        {
+          "text": "Rickettsia akari (mite-borne)",
+          "rationale": "R. akari causes vesicular rickettsialpox via house mouse mites, without leukocyte morulae."
+        },
+        {
+          "text": "Ehrlichia chaffeensis (human monocytic ehrlichiosis)",
+          "rationale": "Ehrlichia chaffeensis is transmitted by Amblyomma americanum and forms morulae inside monocytes/macrophages, whereas Anaplasma phagocytophilum (Ixodes tick) forms morulae inside neutrophils (granulocytes). Both are treated with doxycycline."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E228",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chlamydia Biphasic Developmental Cycle",
+      "stem": "Chlamydia trachomatis is an obligate intracellular bacterium that lacks muramic acid in its cell wall and cannot synthesize its own ATP. Which morphological form is metabolically inert, extracellular, and infectious?",
+      "options": [
+        {
+          "text": "Elementary body (EB)",
+          "rationale": "The Elementary Body (EB) is small, dense, metabolically inactive, and infectious—entering host cells via endocytosis; inside the phagosome it differentiates into the larger, metabolically active, replicating Reticulate Body (RB)."
+        },
+        {
+          "text": "Reticulate body (RB)",
+          "rationale": "The Reticulate Body is the intracellular, metabolically active, non-infectious dividing form."
+        },
+        {
+          "text": "Spore-like small cell variant",
+          "rationale": "Small cell variants are the environmentally resistant form of Coxiella burnetii."
+        },
+        {
+          "text": "L-form cell wall-deficient spheroplast",
+          "rationale": "L-forms are antibiotic-induced wall-deficient variants of conventional bacteria, not Chlamydia's developmental stage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E229",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Chlamydia trachomatis Serovar Syndromes",
+      "stem": "A 26-year-old man presents with a small painless penile ulcer that heals spontaneously, followed 3 weeks later by tender, matted inguinal and femoral lymphadenopathy separated by the inguinal ligament ('groove sign'). Which Chlamydia trachomatis serovars cause this?",
+      "options": [
+        {
+          "text": "Serovars A, B, Ba, and C",
+          "rationale": "Serovars A–C cause endemic blinding trachoma via hand-to-eye and fly transmission."
+        },
+        {
+          "text": "Serovars L1, L2, and L3 (LGV)",
+          "rationale": "Chlamydia trachomatis serovars: A–C = Trachoma (chronic keratoconjunctivitis/blindness), D–K = Urethritis, cervicitis, PID, neonatal inclusion conjunctivitis/pneumonia, and L1–L3 = Lymphogranuloma venereum (LGV, treated with 21 days of doxycycline)."
+        },
+        {
+          "text": "Serovars D through K exclusively",
+          "rationale": "Serovars D–K cause urogenital urethritis/cervicitis, reactive arthritis, and neonatal staccato pneumonia, not LGV buboes."
+        },
+        {
+          "text": "Chlamydia psittaci avian serovars",
+          "rationale": "C. psittaci causes atypical pneumonia (psittacosis) from bird droppings."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E230",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Neonatal Chlamydia Staccato Pneumonia",
+      "stem": "A 6-week-old infant born vaginally to a mother with untreated cervicitis develops a harsh, repetitive 'staccato' cough without fever, bilateral interstitial infiltrates on CXR, and peripheral eosinophilia. What is the pathogen and treatment?",
+      "options": [
+        {
+          "text": "Bordetella pertussis; IV ceftriaxone",
+          "rationale": "Pertussis causes lymphocytosis (not eosinophilia) with paroxysmal whooping cough and is treated with macrolides, not ceftriaxone."
+        },
+        {
+          "text": "Respiratory syncytial virus; oral oseltamivir",
+          "rationale": "RSV causes bronchiolitis with wheezing and does not respond to oseltamivir."
+        },
+        {
+          "text": "Chlamydia trachomatis (D–K); oral erythromycin or azithromycin",
+          "rationale": "Vertical transmission of C. trachomatis causes neonatal inclusion conjunctivitis (days 5–14) and afebrile staccato pneumonia (weeks 4–12) with eosinophilia; treat with oral azithromycin or erythromycin (macrolides)."
+        },
+        {
+          "text": "Streptococcus agalactiae; IV ampicillin",
+          "rationale": "GBS causes febrile early-onset sepsis/pneumonia in the first week of life, not afebrile eosinophilic staccato cough at 6 weeks."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E231",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycoplasma pneumoniae Cell Wall & Therapy",
+      "stem": "A 20-year-old military recruit presents with 2 weeks of dry cough, low-grade fever, bullous myringitis, and diffuse bilateral interstitial infiltrates on CXR despite minimal auscultatory findings ('walking pneumonia'). Why is amoxicillin completely ineffective?",
+      "options": [
+        {
+          "text": "Produces chromosomal AmpC beta-lactamase",
+          "rationale": "Mycoplasma lacks cell wall targets entirely rather than hydrolyzing amoxicillin via AmpC."
+        },
+        {
+          "text": "Expresses altered PBP2a via mecA gene",
+          "rationale": "Mycoplasma has no penicillin-binding proteins or peptidoglycan at all."
+        },
+        {
+          "text": "Resides strictly inside alveolar macrophage nuclei",
+          "rationale": "Mycoplasma is an extracellular mucosal pathogen attaching to respiratory cilia via P1 adhesin."
+        },
+        {
+          "text": "Mycoplasma completely lacks a peptidoglycan cell wall",
+          "rationale": "Mycoplasma pneumoniae is the smallest free-living bacterium and has NO peptidoglycan cell wall (its plasma membrane contains sterols/cholesterol instead), rendering all beta-lactams and glycopeptides useless; treat with macrolides (azithromycin), doxycycline, or fluoroquinolones."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Mycoplasma pneumoniae Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430780/",
+          "locator": "Pathogenesis and Extrapulmonary Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E232",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycoplasma pneumoniae Extrapulmonary Syndromes",
+      "stem": "A 16-year-old boy with Mycoplasma pneumoniae pneumonia develops painful hemorrhagic crusting of the lips, severe oral mucositis, conjunctivitis, and sparse targetoid skin lesions. What is this classic extrapulmonary immune-mediated complication?",
+      "options": [
+        {
+          "text": "Mycoplasma-induced rash and mucositis (MIRM / SJS)",
+          "rationale": "Mycoplasma pneumoniae induces immune-mediated extrapulmonary syndromes including cold agglutinin hemolysis (anti-I IgM), erythema multiforme/Stevens-Johnson syndrome/MIRM, and bullous myringitis."
+        },
+        {
+          "text": "Staphylococcal scalded skin syndrome",
+          "rationale": "SSSS is toxin-mediated (exfoliative toxin) and strictly spares mucous membranes."
+        },
+        {
+          "text": "Ecthyma gangrenosum necrotic vasculitis",
+          "rationale": "Ecthyma gangrenosum is caused by Pseudomonas aeruginosa bacteremia in neutropenic patients."
+        },
+        {
+          "text": "Erythema chronicum migrans target lesion",
+          "rationale": "Erythema migrans is the expanding bull's-eye rash of early Lyme disease (Borrelia burgdorferi)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Mycoplasma pneumoniae Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430780/",
+          "locator": "Pathogenesis and Extrapulmonary Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E233",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycoplasma Culture Morphology",
+      "stem": "When Mycoplasma pneumoniae is cultured on specialized Eaton's (PPLO) agar enriched with horse serum (cholesterol) and yeast extract, what characteristic microscopic colony appearance develops after 1–2 weeks?",
+      "options": [
+        {
+          "text": "Rough buff-colored breadcrumb colonies",
+          "rationale": "Rough, tough, buff breadcrumb colonies on Lowenstein-Jensen agar are classic for Mycobacterium tuberculosis."
+        },
+        {
+          "text": "Mulberry or fried-egg shaped microcolonies",
+          "rationale": "Mycoplasma colonies grow downward into the agar at the center with a flat translucent peripheral zone, creating the classic 'fried-egg' (or mulberry for M. pneumoniae) appearance under low-power microscopy."
+        },
+        {
+          "text": "Large mucoid pink glistening colonies",
+          "rationale": "Large mucoid pink colonies on MacConkey agar characterize Klebsiella pneumoniae."
+        },
+        {
+          "text": "Wrinkled violet-pigmented metallic colonies",
+          "rationale": "Wrinkled colonies on Ashdown agar characterize Burkholderia pseudomallei."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Mycoplasma pneumoniae Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430780/",
+          "locator": "Pathogenesis and Extrapulmonary Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E234",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ureaplasma urealyticum Urethritis",
+      "stem": "A 25-year-old man has persistent non-gonococcal urethritis with negative NAAT for Neisseria gonorrhoeae and Chlamydia trachomatis. Special broth culture turns alkaline red due to urea hydrolysis. Which wall-less organism is implicated?",
+      "options": [
+        {
+          "text": "Proteus mirabilis (urease-positive enterobacteria)",
+          "rationale": "Proteus causes UTIs and struvite stones, not non-gonococcal urethritis by a wall-less organism."
+        },
+        {
+          "text": "Trichomonas vaginalis (motile flagellate)",
+          "rationale": "Trichomonas is a pear-shaped flagellated protozoan diagnosed on wet mount/NAAT, not urea-hydrolyzing mycoplasma broth."
+        },
+        {
+          "text": "Ureaplasma urealyticum (urease-positive mycoplasma)",
+          "rationale": "Ureaplasma urealyticum (and Mycoplasma genitalium) causes non-gonococcal urethritis and chorioamnionitis; Ureaplasma uniquely hydrolyzes urea (unlike M. pneumoniae/M. hominis) and is treated with doxycycline or azithromycin."
+        },
+        {
+          "text": "Gardnerella vaginalis (clue cell rod)",
+          "rationale": "Gardnerella causes bacterial vaginosis with fishy whiff test and clue cells in women."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Mycoplasma pneumoniae Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430780/",
+          "locator": "Pathogenesis and Extrapulmonary Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E235",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Gardnerella vaginalis Bacterial Vaginosis",
+      "stem": "A 28-year-old woman presents with thin, homogeneous, gray-white malodorous vaginal discharge with pH 5.5. Addition of 10% KOH releases a strong fishy amine odor, and wet mount shows epithelial cells studded with coccobacilli. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Vulvovaginal candidiasis; single-dose oral fluconazole",
+          "rationale": "Candidiasis produces thick curdy white discharge, normal pH (<4.5), negative whiff test, and pseudohyphae on KOH."
+        },
+        {
+          "text": "Trichomoniasis; single-dose intramuscular ceftriaxone",
+          "rationale": "Trichomoniasis causes frothy yellow-green discharge with strawberry cervix and motile flagellates (treated with metronidazole, not ceftriaxone)."
+        },
+        {
+          "text": "Gonococcal cervicitis; topical clotrimazole cream",
+          "rationale": "Gonorrhea causes mucopurulent cervicitis with intracellular Gram-negative diplococci."
+        },
+        {
+          "text": "Bacterial vaginosis (clue cells); oral or topical metronidazole",
+          "rationale": "Amsel criteria (>=3 of 4: thin gray discharge, pH >4.5, positive KOH whiff test, >20% clue cells) diagnose bacterial vaginosis (Gardnerella vaginalis + anaerobes replacing lactobacilli); treat with metronidazole or clindamycin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E236",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HACEK Group Infective Endocarditis",
+      "stem": "A 52-year-old man with a bicuspid aortic valve develops subacute infective endocarditis with large friable vegetations and systemic arterial emboli. Blood cultures grow a slow-growing, capnophilic Gram-negative coccobacillus after 5 days. Which organisms comprise the HACEK group?",
+      "options": [
+        {
+          "text": "Haemophilus, Aggregatibacter, Cardiobacterium, Eikenella, Kingella",
+          "rationale": "The HACEK group (Haemophilus parainfluenzae, Aggregatibacter actinomycetemcomitans/aphrophilus, Cardiobacterium hominis, Eikenella corrodens, Kingella kingae) are fastidious oral Gram-negative rods causing ~3% of subacute endocarditis, treated with IV ceftriaxone."
+        },
+        {
+          "text": "Helicobacter, Acinetobacter, Campylobacter, Escherichia, Klebsiella",
+          "rationale": "None of these enteric or nosocomial Gram-negative rods belong to the oral HACEK endocarditis group."
+        },
+        {
+          "text": "Haemophilus, Actinomyces, Clostridium, Enterococcus, Klebsiella",
+          "rationale": "Actinomyces, Clostridium, and Enterococcus are Gram-positive organisms, not Gram-negative HACEK rods."
+        },
+        {
+          "text": "Histoplasma, Aspergillus, Candida, Echinococcus, Kinetoplastida",
+          "rationale": "These are fungi and parasites, not HACEK bacteria."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E237",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fusobacterium necrophorum (Lemierre Syndrome)",
+      "stem": "A healthy 19-year-old college student with recent exudative pharyngitis develops high spiking fevers, tender unilateral neck swelling along the sternocleidomastoid, and bilateral cavitating pulmonary nodules. Blood culture grows an anaerobic pleomorphic Gram-negative rod. What is the syndrome?",
+      "options": [
+        {
+          "text": "Ludwig angina (submandibular floor cellulitis)",
+          "rationale": "Ludwig angina is bilateral polymicrobial cellulitis of the submandibular/sublingual spaces threatening airway obstruction."
+        },
+        {
+          "text": "Lemierre syndrome (jugular septic thrombophlebitis)",
+          "rationale": "Lemierre syndrome is septic thrombophlebitis of the internal jugular vein with septic pulmonary emboli following pharyngitis, most commonly caused by the anaerobic Gram-negative bacillus Fusobacterium necrophorum."
+        },
+        {
+          "text": "Vincent angina (trench mouth gingivitis)",
+          "rationale": "Vincent angina is acute necrotizing ulcerative gingivitis caused by Fusobacterium and Borrelia vincentii without IJV thrombosis."
+        },
+        {
+          "text": "Kawasaki disease (coronary arteritis)",
+          "rationale": "Kawasaki disease is a childhood medium-vessel vasculitis causing strawberry tongue and coronary aneurysms."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E238",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bacteroides fragilis Intra-Abdominal Abscess",
+      "stem": "Five days after perforated appendicitis surgery, a patient develops a foul-smelling pelvic abscess. Anaerobic culture grows bile-resistant Gram-negative rods. Which virulence factor uniquely promotes abscess formation, and what is its antibiotic profile?",
+      "options": [
+        {
+          "text": "Endospore formation; fully penicillin-susceptible",
+          "rationale": "Bacteroides is a non-spore-forming Gram-negative rod and is uniformly resistant to plain penicillin G."
+        },
+        {
+          "text": "Exotoxin A secretion; treat with aminoglycosides",
+          "rationale": "Aminoglycosides require oxygen-dependent uptake and are completely inactive against strict anaerobes."
+        },
+        {
+          "text": "Polysaccharide capsule; beta-lactamase positive (use metronidazole)",
+          "rationale": "Bacteroides fragilis is the most common anaerobic pathogen below the diaphragm; its polysaccharide capsule directly induces abscess formation, its modified LPS has low endotoxicity, and it produces beta-lactamase (treat with metronidazole, piperacillin-tazobactam, or carbapenems)."
+        },
+        {
+          "text": "Mycolic acid wall; treat with vancomycin",
+          "rationale": "Vancomycin has zero activity against Gram-negative Bacteroides species."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E239",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chlamydia psittaci (Psittacosis)",
+      "stem": "A pet shop worker who cleans parrot cages develops sudden high fever, severe headache, relative bradycardia, splenomegaly, and patchy bilateral interstitial pneumonia. What is the diagnosis and treatment of choice?",
+      "options": [
+        {
+          "text": "Histoplasmosis; intravenous amphotericin B",
+          "rationale": "Histoplasmosis is linked to bat/bird guano caves in endemic river valleys and causes granulomatous pulmonary nodules, not acute parrot-handler splenomegalic fever."
+        },
+        {
+          "text": "Cryptococcosis; oral fluconazole",
+          "rationale": "Cryptococcus neoformans is linked to pigeon droppings and causes meningitis in immunocompromised hosts."
+        },
+        {
+          "text": "Legionellosis; intravenous cefepime",
+          "rationale": "Legionella comes from aerosolized water systems and does not respond to beta-lactams like cefepime."
+        },
+        {
+          "text": "Psittacosis (Chlamydia psittaci); oral doxycycline",
+          "rationale": "Chlamydia psittaci is transmitted via inhaled dried feces/respiratory secretions of psittacine birds (parrots, parakeets, pigeons), causing atypical pneumonia with headache and splenomegaly; doxycycline is first-line."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E240",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Rickettsia prowazekii (Brill-Zinsser Disease)",
+      "stem": "A 78-year-old survivor of a wartime refugee camp who had epidemic typhus 50 years ago develops a milder recrudescent febrile illness with headache and truncal rash despite having zero louse exposure. What is this entity?",
+      "options": [
+        {
+          "text": "Brill-Zinsser disease (latent R. prowazekii reactivation)",
+          "rationale": "Rickettsia prowazekii can remain latent in endothelial/reticuloendothelial cells for decades after primary epidemic typhus and reactivate during stress or waning immunity as milder Brill-Zinsser disease (anamnestic IgG response)."
+        },
+        {
+          "text": "Endemic murine typhus (Rickettsia typhi)",
+          "rationale": "R. typhi is newly acquired via rat fleas and does not represent decades-later latent reactivation."
+        },
+        {
+          "text": "Relapsing fever (Borrelia recurrentis)",
+          "rationale": "Louse-borne relapsing fever causes short-term antigenic-variation febrile relapses over weeks, not 50-year latency."
+        },
+        {
+          "text": "Trench fever (Bartonella quintana)",
+          "rationale": "Bartonella quintana causes 5-day shin-bone fever in homeless/louse-infested individuals."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E241",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Streptobacillus moniliformis (Rat-Bite Fever)",
+      "stem": "Seven days after being bitten by a laboratory rat, a technician develops relapsing fever, migratory asymmetric polyarthralgia, and a maculopapular/petechial rash involving the palms and soles. Blood culture grows pleomorphic Gram-negative rods inhibited by SPS anticoagulant. What is the organism?",
+      "options": [
+        {
+          "text": "Spirillum minus (Sodoku fever)",
+          "rationale": "Spirillum minus causes Asian rat-bite fever (Sodoku) with wound ulceration and regional lymphadenopathy, usually without polyarthritis."
+        },
+        {
+          "text": "Streptobacillus moniliformis",
+          "rationale": "Streptobacillus moniliformis (North American rat-bite fever / Haverhill fever from contaminated milk) causes fever, polyarthralgia, and palm-sole rash; it is inhibited by SPS in blood culture media and treated with penicillin G or ceftriaxone."
+        },
+        {
+          "text": "Yersinia pestis (bubonic plague)",
+          "rationale": "Y. pestis is transmitted by rat fleas (not rat bites) and causes painful suppurative buboes."
+        },
+        {
+          "text": "Leptospira interrogans (Weil disease)",
+          "rationale": "Leptospira is acquired via rodent-urine-contaminated water and causes conjunctival suffusion, jaundice, and renal failure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E242",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pseudomonas aeruginosa Cystic Fibrosis Mucoid Shift",
+      "stem": "Sputum cultures from a 16-year-old with cystic fibrosis transition from non-mucoid to heavily mucoid Pseudomonas aeruginosa colonies that become impossible to eradicate. Which exopolysaccharide mediates this chronic biofilm conversion?",
+      "options": [
+        {
+          "text": "Dextran sucrose-derived glucan",
+          "rationale": "Dextran glucans are synthesized by oral viridans streptococci (S. mutans, S. sanguinis)."
+        },
+        {
+          "text": "Hyaluronic acid capsule polymer",
+          "rationale": "Hyaluronic acid capsules are produced by Streptococcus pyogenes."
+        },
+        {
+          "text": "Alginate exopolysaccharide slime layer",
+          "rationale": "Mutations in mucA cause constitutive overproduction of alginate exopolysaccharide in CF lungs, forming dense mucoid biofilms that resist opsonophagocytosis and antibiotic penetration."
+        },
+        {
+          "text": "Trehalose dimycolate cord factor",
+          "rationale": "Cord factor is a glycolipid virulence factor of Mycobacterium tuberculosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pseudomonas aeruginosa Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Clinical Presentations and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E243",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pseudomonas Hot-Tub Folliculitis",
+      "stem": "Forty-eight hours after using a poorly chlorinated hotel whirlpool spa, several guests develop pruritic erythematous papules and pustules predominantly over areas covered by their swimsuits. What is the causative agent and typical management?",
+      "options": [
+        {
+          "text": "Staphylococcus aureus; IV vancomycin immediately",
+          "rationale": "S. aureus folliculitis is not classically linked to spa outbreaks under swimsuits and does not require IV vancomycin."
+        },
+        {
+          "text": "Malassezia furfur; oral amphotericin B",
+          "rationale": "Malassezia causes pityriasis versicolor hypopigmented/hyperpigmented scaly macules, not acute spa pustules."
+        },
+        {
+          "text": "Schistosoma cercariae; oral praziquantel",
+          "rationale": "Avian schistosome cercariae cause freshwater 'swimmer's itch' (cercarial dermatitis), not chlorinated hot-tub pustules."
+        },
+        {
+          "text": "Pseudomonas aeruginosa; self-limited supportive care",
+          "rationale": "Pseudomonas folliculitis (hot-tub folliculitis) occurs 8–48 hours after contaminated spa/pool exposure, classically sparing the head/neck and clustering under bathing suits; it is self-limited in immunocompetent hosts and resolves without systemic antibiotics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pseudomonas aeruginosa Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Clinical Presentations and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E244",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Antipseudomonal Beta-Lactam Selection",
+      "stem": "A neutropenic cancer patient develops febrile neutropenia with suspected Pseudomonas aeruginosa bacteremia. Which beta-lactam antibiotic lacks reliable antipseudomonal activity and must NOT be selected as monotherapy?",
+      "options": [
+        {
+          "text": "Ertapenem (or ceftriaxone)",
+          "rationale": "Ertapenem is the one carbapenem that LACKS activity against Pseudomonas aeruginosa and Acinetobacter (just as ceftriaxone lacks antipseudomonal activity); cefepime, ceftazidime, piperacillin-tazobactam, and meropenem all cover P. aeruginosa."
+        },
+        {
+          "text": "Cefepime fourth-generation cephalosporin",
+          "rationale": "Cefepime has potent antipseudomonal activity and is first-line for febrile neutropenia."
+        },
+        {
+          "text": "Piperacillin-tazobactam extended penicillin",
+          "rationale": "Piperacillin-tazobactam is a mainstay empiric antipseudomonal beta-lactam."
+        },
+        {
+          "text": "Meropenem broad-spectrum carbapenem",
+          "rationale": "Meropenem (and imipenem) have excellent antipseudomonal activity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pseudomonas aeruginosa Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557831/",
+          "locator": "Clinical Presentations and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E245",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Kingella kingae Pediatric Septic Arthritis",
+      "stem": "A 20-month-old toddler presents with a mild limp, low-grade fever, and knee effusion. Synovial fluid Gram stain is negative, and routine solid agar plates show no growth, but inoculating synovial fluid directly into an aerobic blood culture bottle grows a fastidious HACEK Gram-negative rod. What is the organism?",
+      "options": [
+        {
+          "text": "Staphylococcus aureus",
+          "rationale": "S. aureus grows readily on routine blood agar plates and presents with high fever and marked toxicity."
+        },
+        {
+          "text": "Kingella kingae",
+          "rationale": "Kingella kingae is now recognized as the leading cause of osteoarticular infections (septic arthritis/osteomyelitis) in children aged 6–36 months; inoculating joint fluid into blood culture bottles or PCR dramatically increases recovery."
+        },
+        {
+          "text": "Neisseria gonorrhoeae",
+          "rationale": "Gonococcal arthritis occurs in sexually active adolescents/adults, not 20-month-old toddlers."
+        },
+        {
+          "text": "Mycobacterium tuberculosis",
+          "rationale": "Tuberculous arthritis is chronic, indolent, and requires mycobacterial culture/GeneXpert rather than routine aerobic blood culture bottles."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E246",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Eikenella corrodens Human Bite Infection",
+      "stem": "Three days after punching another person in the mouth ('fight bite'), a 23-year-old man develops a septic metacarpophalangeal joint. Culture grows a fastidious Gram-negative rod that pits (corrodes) the agar surface and emits a distinct bleach-like odor. What is the organism?",
+      "options": [
+        {
+          "text": "Pasteurella multocida",
+          "rationale": "Pasteurella is associated with cat and dog bites rather than human fight bites."
+        },
+        {
+          "text": "Capnocytophaga canimorsus",
+          "rationale": "Capnocytophaga canimorsus is canine/feline oral flora causing fulminant sepsis in asplenic hosts."
+        },
+        {
+          "text": "Eikenella corrodens",
+          "rationale": "Eikenella corrodens is a normal human oral HACEK flora rod that pits agar, smells like bleach (hypochlorite), is resistant to clindamycin, and classically infects human clenched-fist bite wounds; treat with amoxicillin-clavulanate or ampicillin-sulbactam."
+        },
+        {
+          "text": "Pseudomonas aeruginosa",
+          "rationale": "P. aeruginosa emits a sweet grape-like odor (aminoacetophenone), not bleach, and does not pit agar."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E247",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Haemophilus influenzae Chemoprophylaxis",
+      "stem": "A 14-month-old unvaccinated infant is hospitalized with Haemophilus influenzae type b meningitis. There is an unvaccinated 2-year-old sibling living in the same household. What chemoprophylaxis is recommended for household contacts?",
+      "options": [
+        {
+          "text": "Single-dose oral ciprofloxacin",
+          "rationale": "Single-dose ciprofloxacin is used for adult Neisseria meningitidis prophylaxis, not pediatric Hib households."
+        },
+        {
+          "text": "Oral amoxicillin for 10 days",
+          "rationale": "Amoxicillin does not reliably eradicate nasopharyngeal Hib carriage."
+        },
+        {
+          "text": "Oral azithromycin for 5 days",
+          "rationale": "Azithromycin is used for Bordetella pertussis post-exposure prophylaxis, not Hib."
+        },
+        {
+          "text": "Oral rifampin once daily for 4 days",
+          "rationale": "Oral rifampin (20 mg/kg/day, max 600 mg, for 4 days) eradicates pharyngeal Hib carriage and is indicated for all household contacts when there is an unimmunized/underimmunized child <4 years old or an immunocompromised child in the home."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E248",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bordetella pertussis Prophylaxis & Treatment",
+      "stem": "A 2-week-old newborn is exposed to an older sibling with PCR-confirmed Bordetella pertussis. Which antimicrobial class is first-line for both treatment and post-exposure prophylaxis of pertussis?",
+      "options": [
+        {
+          "text": "Macrolide (azithromycin preferred in neonates)",
+          "rationale": "Azithromycin (5 days) is the preferred macrolide for pertussis treatment and prophylaxis across all ages, especially in neonates <1 month where erythromycin carries a higher risk of infantile hypertrophic pyloric stenosis."
+        },
+        {
+          "text": "Beta-lactam (amoxicillin-clavulanate)",
+          "rationale": "Penicillins and cephalosporins are clinically ineffective against Bordetella pertussis."
+        },
+        {
+          "text": "Fluoroquinolone (ciprofloxacin)",
+          "rationale": "Fluoroquinolones are contraindicated in neonates and not first-line for pertussis."
+        },
+        {
+          "text": "Aminoglycoside (gentamicin)",
+          "rationale": "Aminoglycosides are not used for pertussis therapy or household prophylaxis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E249",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Chlamydia trachomatis Diagnostic Gold Standard",
+      "stem": "A 21-year-old sexually active woman undergoes routine screening for urogenital Chlamydia trachomatis. Which laboratory method is the current CDC-recommended gold standard with the highest sensitivity and specificity?",
+      "options": [
+        {
+          "text": "Gram stain of endocervical discharge",
+          "rationale": "Chlamydia is too small and lacks a peptidoglycan wall, so it is invisible on routine Gram stain."
+        },
+        {
+          "text": "Nucleic acid amplification test (NAAT) on swab/urine",
+          "rationale": "NAAT (PCR/TMA) on first-catch urine or vaginal/endocervical swabs is the gold standard for diagnosing Chlamydia trachomatis and Neisseria gonorrhoeae, far surpassing cell culture (McCoy cells) or Giemsa inclusion staining."
+        },
+        {
+          "text": "Culture on modified Thayer-Martin agar",
+          "rationale": "Chlamydia is an obligate intracellular bacterium and cannot grow on cell-free agar plates."
+        },
+        {
+          "text": "Serum IgG ELISA antibody titer",
+          "rationale": "Serology cannot distinguish past from active uncomplicated urogenital Chlamydia infection."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Atypical Bacterial Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532239/",
+          "locator": "Pathogens and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E250",
+      "unitId": "W5E-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycoplasma hominis & Clindamycin vs Macrolides",
+      "stem": "Unlike Mycoplasma pneumoniae and Ureaplasma urealyticum, which are susceptible to macrolides like erythromycin, how does Mycoplasma hominis (a cause of postpartum fever and pyelonephritis) uniquely differ in antimicrobial susceptibility?",
+      "options": [
+        {
+          "text": "Intrinsically resistant to macrolides; susceptible to clindamycin",
+          "rationale": "Mycoplasma hominis is intrinsically resistant to erythromycin/azithromycin (23S rRNA difference) and all beta-lactams, but uniquely susceptible to clindamycin, doxycycline, and fluoroquinolones."
+        },
+        {
+          "text": "Fully susceptible to amoxicillin and cefazolin",
+          "rationale": "All Mycoplasma species lack a cell wall and are uniformly resistant to beta-lactams."
+        },
+        {
+          "text": "Susceptible to vancomycin and teicoplanin",
+          "rationale": "Glycopeptides target peptidoglycan precursors, which Mycoplasma species lack."
+        },
+        {
+          "text": "Susceptible only to oral erythromycin",
+          "rationale": "M. hominis is specifically resistant to erythromycin and macrolides."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Mycoplasma pneumoniae Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430780/",
+          "locator": "Pathogenesis and Extrapulmonary Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

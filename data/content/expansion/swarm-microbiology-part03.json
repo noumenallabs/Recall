@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-microbiology-part03",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5E101",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Staphylococcus aureus Protein A",
+      "stem": "Staphylococcus aureus evades opsonophagocytosis in the bloodstream by expressing a surface cell-wall virulence factor that binds the Fc portion of human IgG upside down. Which virulence factor mediates this?",
+      "options": [
+        {
+          "text": "Surface M-protein fibril",
+          "rationale": "M-protein is the major antiphagocytic virulence factor of Streptococcus pyogenes, not Staphylococcus aureus."
+        },
+        {
+          "text": "Poly-D-glutamic acid capsule",
+          "rationale": "A polypeptide (poly-D-glutamic acid) capsule is unique to Bacillus anthracis."
+        },
+        {
+          "text": "Panton-Valentine leukocidin pore",
+          "rationale": "PVL is a bicomponent pore-forming cytotoxin causing necrotizing pneumonia and furunculosis, not IgG Fc binding."
+        },
+        {
+          "text": "Cell wall Protein A",
+          "rationale": "Protein A binds the Fc region of IgG1, IgG2, and IgG4, preventing complement fixation and blocking Fc-receptor-mediated opsonization by phagocytes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Staphylococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559152/",
+          "locator": "Clinical Features and Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E102",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "MRSA Resistance Mechanism (mecA)",
+      "stem": "A wound swab from a hospitalized surgical patient grows cefoxitin-resistant Staphylococcus aureus (MRSA). Which chromosomal gene cassette confers resistance to nearly all beta-lactam antibiotics?",
+      "options": [
+        {
+          "text": "mecA gene encoding altered PBP2a",
+          "rationale": "The mecA gene on the staphylococcal cassette chromosome (SCCmec) encodes penicillin-binding protein 2a (PBP2a), which has very low affinity for methicillin, nafcillin, cefoxitin, and most beta-lactams (except ceftaroline)."
+        },
+        {
+          "text": "blaZ gene encoding penicillinase enzyme",
+          "rationale": "blaZ encodes beta-lactamase conferring penicillin resistance, which is overcome by methicillin/oxacillin."
+        },
+        {
+          "text": "vanA gene altering D-Ala-D-Ala terminus",
+          "rationale": "vanA mediates high-level vancomycin resistance (VRSA/VRE) by substituting D-Ala-D-Lac."
+        },
+        {
+          "text": "ermB gene methylating 23S ribosomal RNA",
+          "rationale": "erm genes confer macrolide-lincosamide-streptogramin B (MLSB) inducible clindamycin resistance."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Staphylococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559152/",
+          "locator": "Clinical Features and Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E103",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Inducible Clindamycin Resistance (D-Test)",
+      "stem": "An MRSA skin abscess isolate tests erythromycin-resistant and clindamycin-susceptible by routine Kirby-Bauer disk diffusion. When erythromycin and clindamycin disks are placed 15 mm apart, flattening of the clindamycin zone forms a 'D' shape. What does this signify?",
+      "options": [
+        {
+          "text": "Efflux pump msrA conferring pure macrolide resistance",
+          "rationale": "msrA efflux confers erythromycin resistance without inducing clindamycin resistance (negative D-test)."
+        },
+        {
+          "text": "Inducible erm-mediated clindamycin resistance",
+          "rationale": "A positive D-test indicates inducible MLSB resistance (ermA/ermC); erythromycin induces 23S rRNA methylase expression, meaning clinical clindamycin therapy risks treatment failure and should be avoided."
+        },
+        {
+          "text": "Synergistic bactericidal activity of both drugs",
+          "rationale": "Zone flattening reflects antagonism/inducible resistance, not therapeutic synergy."
+        },
+        {
+          "text": "Extended-spectrum beta-lactamase co-production",
+          "rationale": "ESBLs occur in Gram-negative Enterobacterales and do not affect macrolides or lincosamides."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Staphylococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559152/",
+          "locator": "Clinical Features and Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E104",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Staphylococcal Food Poisoning Onset",
+      "stem": "Three hours after eating creamy potato salad at a wedding buffet, 18 guests develop abrupt severe nausea, forceful vomiting, and abdominal cramps without fever. What explains this rapid incubation period?",
+      "options": [
+        {
+          "text": "Mucosal invasion of distal ileal Peyer patches",
+          "rationale": "Invasive mucosal replication (e.g., Salmonella, Shigella) requires 12–72 hours and causes fever/inflammatory diarrhea."
+        },
+        {
+          "text": "In vivo spore germination in small intestine",
+          "rationale": "In vivo spore germination releasing enterotoxin occurs in Clostridium perfringens diarrhea (8–16 hours)."
+        },
+        {
+          "text": "Ingestion of preformed heat-stable enterotoxin",
+          "rationale": "Staphylococcus aureus produces heat-stable enterotoxins (types A–E) directly in improperly refrigerated foods; because the toxin is preformed and stimulates the vagus nerve/emetic center, vomiting begins in 1–6 hours."
+        },
+        {
+          "text": "Endotoxin-induced septicemia from portal vein",
+          "rationale": "Gram-positive S. aureus lacks LPS endotoxin and does not cause food poisoning via bacteremia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Staphylococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559152/",
+          "locator": "Clinical Features and Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E105",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Staphylococcal Scalded Skin Syndrome",
+      "stem": "A 10-month-old infant develops diffuse tender erythema followed by fragile superficial flaccid bullae and positive Nikolsky sign. Fluid aspirated from an intact blister is sterile. Which toxin cleaves desmoglein-1?",
+      "options": [
+        {
+          "text": "Toxic shock syndrome toxin-1 (TSST-1)",
+          "rationale": "TSST-1 is a superantigen causing fever, hypotension, diffuse erythroderma, and multiorgan failure without Nikolsky bullae."
+        },
+        {
+          "text": "Panton-Valentine leukocidin (PVL) toxin",
+          "rationale": "PVL lyses neutrophils and causes deep necrotizing skin abscesses and necrotizing pneumonia."
+        },
+        {
+          "text": "Alpha-hemolysin heptameric pore toxin",
+          "rationale": "Alpha-toxin causes cellular lysis and platelet damage, not selective desmoglein-1 cleavage."
+        },
+        {
+          "text": "Exfoliative toxin A or B (epidermolysin)",
+          "rationale": "Staphylococcus aureus exfoliative toxins (ETA/ETB) are serine proteases that cleave desmoglein-1 in the stratum granulosum, causing intraepidermal splitting; bullae are sterile because toxin spreads hematogenously."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Staphylococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559152/",
+          "locator": "Clinical Features and Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E106",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Post-Influenza Staphylococcal Pneumonia",
+      "stem": "Five days after recovering from seasonal influenza A, a 32-year-old healthy man presents with high fever, hemoptysis, leukopenia, and bilateral cavitary pulmonary infiltrates with pneumatoceles. Which pathogen is classically implicated?",
+      "options": [
+        {
+          "text": "PVL-positive community-associated MRSA",
+          "rationale": "Influenza damages respiratory epithelium and predisposes to severe secondary necrotizing pneumonia caused by S. aureus (especially PVL-producing CA-MRSA), marked by hemoptysis, leukopenia, and pneumatoceles."
+        },
+        {
+          "text": "Mycoplasma pneumoniae atypical pathogen",
+          "rationale": "Mycoplasma causes mild walking pneumonia with interstitial infiltrates, not acute cavitary necrotizing pneumonia."
+        },
+        {
+          "text": "Chlamydia psittaci avian pathogen",
+          "rationale": "C. psittaci causes psittacosis after bird exposure, not classic post-influenza necrotizing pneumatoceles."
+        },
+        {
+          "text": "Streptococcus agalactiae group B",
+          "rationale": "Group B Streptococcus primarily causes neonatal sepsis/meningitis and obstetric infections."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Staphylococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559152/",
+          "locator": "Clinical Features and Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E107",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Staphylococcus saprophyticus UTI",
+      "stem": "A 22-year-old sexually active woman presents with dysuria and urinary frequency. Urine culture grows >10^5 CFU/mL of catalase-positive, coagulase-negative, Gram-positive cocci in clusters. Which disk test confirms the species?",
+      "options": [
+        {
+          "text": "Optochin disk susceptibility",
+          "rationale": "Optochin susceptibility distinguishes Streptococcus pneumoniae (sensitive) from viridans streptococci (resistant)."
+        },
+        {
+          "text": "Novobiocin disk resistance",
+          "rationale": "Staphylococcus saprophyticus is the second most common cause of uncomplicated UTI in young sexually active women and is uniquely novobiocin-resistant, whereas S. epidermidis is novobiocin-sensitive."
+        },
+        {
+          "text": "Bacitracin disk susceptibility",
+          "rationale": "Bacitracin sensitivity (Maxted test) identifies Group A Streptococcus (S. pyogenes)."
+        },
+        {
+          "text": "Polymyxin B disk resistance",
+          "rationale": "Polymyxin B resistance helps differentiate Vibrio cholerae El Tor biotype from the Classical biotype."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Staphylococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559152/",
+          "locator": "Clinical Features and Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E108",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Staphylococcus epidermidis Prosthetic Infection",
+      "stem": "Six weeks after prosthetic aortic valve replacement, a patient develops low-grade fever and a new regurgitant murmur. Three blood cultures grow catalase-positive, coagulase-negative, novobiocin-sensitive cocci. What virulence factor enables prosthetic colonization?",
+      "options": [
+        {
+          "text": "Hyaluronic acid antiphagocytic capsule",
+          "rationale": "A non-immunogenic hyaluronic acid capsule is characteristic of Streptococcus pyogenes."
+        },
+        {
+          "text": "Secreted IgA1 mucosal protease",
+          "rationale": "IgA1 protease is secreted by S. pneumoniae, H. influenzae, and Neisseria species."
+        },
+        {
+          "text": "Polysaccharide intercellular adhesin biofilm",
+          "rationale": "Staphylococcus epidermidis produces a thick slime/biofilm (polysaccharide intercellular adhesin) that adheres avidly to prosthetic valves, catheters, and joint implants, shielding bacteria from antibiotics and phagocytes."
+        },
+        {
+          "text": "Heat-labile adenylate cyclase exotoxin",
+          "rationale": "Adenylate cyclase toxin is produced by Bordetella pertussis and Bacillus anthracis (edema factor)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Staphylococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559152/",
+          "locator": "Clinical Features and Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E109",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Group A Streptococcus Identification",
+      "stem": "A throat swab from a 9-year-old girl with exudative pharyngitis and tender anterior cervical lymphadenopathy grows beta-hemolytic, catalase-negative Gram-positive cocci in chains. Which pair of tests confirms Streptococcus pyogenes?",
+      "options": [
+        {
+          "text": "Bacitracin-resistant and CAMP-positive",
+          "rationale": "Bacitracin resistance with a positive CAMP test and hippurate hydrolysis identifies Group B Streptococcus (S. agalactiae)."
+        },
+        {
+          "text": "Optochin-sensitive and bile-soluble",
+          "rationale": "Optochin sensitivity and bile solubility identify alpha-hemolytic Streptococcus pneumoniae."
+        },
+        {
+          "text": "Growth in 6.5% NaCl and bile-esculin positive",
+          "rationale": "Growth in 6.5% NaCl and bile-esculin hydrolysis identify Enterococcus species."
+        },
+        {
+          "text": "Bacitracin-sensitive and PYR-positive",
+          "rationale": "Streptococcus pyogenes (Group A Streptococcus) is beta-hemolytic, catalase-negative, bacitracin-sensitive (0.04 U disk), and pyrrolidonyl arylamidase (PYR)-positive."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E110",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Acute Rheumatic Fever Pathogenesis",
+      "stem": "Three weeks after untreated exudative streptococcal pharyngitis, an 11-year-old boy develops migratory polyarthritis, pericardial friction rub, and subcutaneous nodules. Why does this sequela follow pharyngitis but not impetigo?",
+      "options": [
+        {
+          "text": "Molecular mimicry by rheumatogenic M-protein serotypes",
+          "rationale": "Specific pharyngeal M-protein serotypes of S. pyogenes elicit cross-reactive antibodies (Type II hypersensitivity) against cardiac myosin and valvular endothelium; skin impetigo strains trigger PSGN, not rheumatic fever."
+        },
+        {
+          "text": "Direct bacterial invasion of mitral valve leaflets",
+          "rationale": "Acute rheumatic fever is a sterile post-infectious autoimmune reaction; blood and valve cultures are negative."
+        },
+        {
+          "text": "Erythrogenic exotoxin A myocardial necrosis",
+          "rationale": "Streptococcal pyrogenic exotoxins (SpeA/C) cause scarlet fever and STSS, not Jones-criteria rheumatic fever."
+        },
+        {
+          "text": "Subepithelial IgG-C3 immune complex humps",
+          "rationale": "Subepithelial immune complex humps (Type III hypersensitivity) cause post-streptococcal glomerulonephritis (PSGN)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E111",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "PSGN Serology After Skin Impetigo",
+      "stem": "A 7-year-old boy develops periorbital edema, smoky brown urine, and hypertension 2 weeks after honey-crusted impetigo lesions on his legs. ASO titer is normal. Which streptococcal antibody test is most reliable following pyoderma?",
+      "options": [
+        {
+          "text": "Antistreptolysin O (ASO) latex titer",
+          "rationale": "ASO is sensitive after GAS pharyngitis but frequently remains normal after cutaneous impetigo."
+        },
+        {
+          "text": "Anti-DNase B antibody titer",
+          "rationale": "Skin lipids (cholesterol) inhibit Streptolysin O, causing weak ASO responses after streptococcal pyoderma; anti-DNase B (and anti-hyaluronidase) remain reliably elevated after both skin and throat infections."
+        },
+        {
+          "text": "Paul-Bunnell heterophile agglutinin titer",
+          "rationale": "Paul-Bunnell detects Epstein-Barr virus infectious mononucleosis, not streptococcal sequelae."
+        },
+        {
+          "text": "Cold agglutinin anti-I IgM titer",
+          "rationale": "Cold agglutinins are associated with Mycoplasma pneumoniae infection."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E112",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Scarlet Fever Rash & Exotoxin",
+      "stem": "A 6-year-old boy with streptococcal pharyngitis develops a fine blanching sandpaper-like rash on the trunk, circumoral pallor, strawberry tongue, and Pastia lines in the antecubital fossae. Which bacteriophage-encoded toxin causes this?",
+      "options": [
+        {
+          "text": "Streptolysin S oxygen-stable hemolysin",
+          "rationale": "Streptolysin S causes surface beta-hemolysis on blood agar and is non-antigenic."
+        },
+        {
+          "text": "Streptokinase plasminogen activator enzyme",
+          "rationale": "Streptokinase lyses fibrin clots to facilitate tissue spread, not the scarlet fever exanthem."
+        },
+        {
+          "text": "Streptococcal pyrogenic exotoxin (SpeA/SpeC)",
+          "rationale": "Scarlet fever is caused by lysogenic phage-encoded streptococcal pyrogenic (erythrogenic) exotoxins (SpeA, SpeB, SpeC) acting as superantigens."
+        },
+        {
+          "text": "Staphylococcal exfoliative toxin A",
+          "rationale": "Exfoliative toxin A causes staphylococcal scalded skin syndrome with flaccid bullae."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E113",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Group B Streptococcus CAMP Test",
+      "stem": "A 3-day-old neonate develops respiratory distress, apnea, and meningitis. CSF grows beta-hemolytic, catalase-negative, bacitracin-resistant Gram-positive cocci that form an arrowhead zone of enhanced hemolysis next to Staphylococcus aureus on blood agar. What is the organism?",
+      "options": [
+        {
+          "text": "Streptococcus pyogenes (Group A)",
+          "rationale": "S. pyogenes is bacitracin-sensitive and CAMP-negative."
+        },
+        {
+          "text": "Enterococcus faecalis (Group D)",
+          "rationale": "Enterococci are usually gamma-hemolytic, PYR-positive, and grow in 6.5% NaCl, not CAMP-positive."
+        },
+        {
+          "text": "Listeria monocytogenes motile bacillus",
+          "rationale": "Listeria is a Gram-positive rod (not coccus) that shows weak beta-hemolysis and tumbling motility."
+        },
+        {
+          "text": "Streptococcus agalactiae (Group B)",
+          "rationale": "Streptococcus agalactiae produces CAMP factor, which synergizes with S. aureus beta-lysin to produce a classic arrowhead-shaped zone of enhanced hemolysis; it is the leading cause of early-onset neonatal sepsis and meningitis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E114",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Streptococcus pneumoniae Lab Identification",
+      "stem": "Sputum from a 65-year-old smoker with rusty sputum and right lower lobe consolidation shows Gram-positive lancet-shaped diplococci. Culture grows alpha-hemolytic draughtsman (carrom-coin) colonies. Which tests confirm the identity?",
+      "options": [
+        {
+          "text": "Optochin-sensitive and bile-soluble",
+          "rationale": "Streptococcus pneumoniae is uniquely inhibited by optochin (ethylhydrocupreine) and rapidly lysed by 10% sodium deoxycholate (bile-soluble) due to activation of its autolysin (LytA), distinguishing it from viridans streptococci."
+        },
+        {
+          "text": "Optochin-resistant and bile-insoluble",
+          "rationale": "Optochin resistance and bile insolubility characterize viridans streptococci (e.g., S. mitis, S. sanguinis)."
+        },
+        {
+          "text": "Catalase-positive and coagulase-positive",
+          "rationale": "Catalase and coagulase positivity define Staphylococcus aureus."
+        },
+        {
+          "text": "Bacitracin-sensitive and hippurate-positive",
+          "rationale": "Bacitracin sensitivity is seen in S. pyogenes; hippurate hydrolysis is positive in S. agalactiae."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E115",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Streptococcus gallolyticus (bovis) & Colon Cancer",
+      "stem": "A 68-year-old man is diagnosed with native-valve infective endocarditis caused by bile-esculin positive, PYR-negative streptococci that fail to grow in 6.5% NaCl (Streptococcus gallolyticus subsp. gallolyticus). What mandatory diagnostic procedure must follow?",
+      "options": [
+        {
+          "text": "Bone marrow biopsy for hairy cell leukemia",
+          "rationale": "Hairy cell leukemia is associated with atypical mycobacterial infections, not S. gallolyticus."
+        },
+        {
+          "text": "Diagnostic colonoscopy to exclude colorectal carcinoma",
+          "rationale": "Bacteremia or endocarditis with S. gallolyticus (formerly S. bovis biotype I) has a strong association with colonic adenocarcinoma and premalignant polyps, mandating colonoscopy."
+        },
+        {
+          "text": "Transesophageal biopsy for atrial myxoma",
+          "rationale": "Atrial myxoma is not the classic neoplastic association of S. gallolyticus bacteremia."
+        },
+        {
+          "text": "Abdominal ultrasound for hydatid liver cyst",
+          "rationale": "Hydatid cysts are caused by Echinococcus granulosus, unrelated to Group D streptococci."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E116",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Viridans Streptococci Endocarditis",
+      "stem": "Three weeks after a dental extraction without prophylaxis, a 45-year-old man with rheumatic mitral regurgitation develops low-grade fever, Osler nodes, and splinter hemorrhages. Blood cultures grow alpha-hemolytic, optochin-resistant cocci. What mediates valve adherence?",
+      "options": [
+        {
+          "text": "Capsular polyribosylribitol phosphate",
+          "rationale": "PRP capsule is the virulence factor of Haemophilus influenzae type b."
+        },
+        {
+          "text": "P-fimbriae binding uroepithelial glycolipids",
+          "rationale": "P-fimbriae mediate renal adherence in uropathogenic Escherichia coli."
+        },
+        {
+          "text": "Extracellular dextran glycocalyx synthesis",
+          "rationale": "Viridans streptococci (e.g., S. sanguinis, S. mutans) synthesize insoluble dextrans from sucrose, enabling adherence to fibrin-platelet vegetations on damaged heart valves (subacute bacterial endocarditis)."
+        },
+        {
+          "text": "Cell wall mycolic acid cord factor",
+          "rationale": "Cord factor (trehalose dimycolate) is a virulence factor of Mycobacterium tuberculosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E117",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Enterococcus Intrinsic Antibiotic Resistance",
+      "stem": "A hospitalized elderly man with a urinary catheter develops Enterococcus faecalis bacteremia. Which class of beta-lactam antibiotics is intrinsically ineffective against all Enterococcus species and must never be used?",
+      "options": [
+        {
+          "text": "Aminopenicillins such as ampicillin",
+          "rationale": "Ampicillin is the drug of choice for susceptible Enterococcus faecalis infections."
+        },
+        {
+          "text": "Glycopeptides such as vancomycin",
+          "rationale": "Vancomycin is active against non-VRE enterococcal isolates."
+        },
+        {
+          "text": "Oxazolidinones such as linezolid",
+          "rationale": "Linezolid retains excellent activity even against vancomycin-resistant Enterococcus (VRE)."
+        },
+        {
+          "text": "All cephalosporins",
+          "rationale": "Enterococci possess low-affinity PBPs (especially PBP5) rendering them intrinsically resistant to all cephalosporins, clindamycin, and trimethoprim-sulfamethoxazole; ampicillin (or vancomycin) is preferred."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E118",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Vancomycin-Resistant Enterococcus (VRE)",
+      "stem": "An ICU patient develops line sepsis with Enterococcus faecium resistant to both ampicillin and vancomycin (VRE). What molecular alteration in the peptidoglycan precursor confers high-level vanA-mediated vancomycin resistance?",
+      "options": [
+        {
+          "text": "D-Ala-D-Ala replaced by D-Ala-D-Lactate",
+          "rationale": "The vanA/vanB operons replace the terminal D-alanyl-D-alanine of peptidoglycan pentapeptide precursors with D-alanyl-D-lactate, eliminating a critical hydrogen bond and reducing vancomycin affinity 1000-fold."
+        },
+        {
+          "text": "Beta-lactamase hydrolysis of glycopeptide ring",
+          "rationale": "Vancomycin is a glycopeptide, not a beta-lactam, and is not hydrolyzed by beta-lactamases."
+        },
+        {
+          "text": "Point mutation in DNA gyrase gyrA subunit",
+          "rationale": "gyrA mutations confer fluoroquinolone resistance, not vancomycin resistance."
+        },
+        {
+          "text": "Methylation of 50S ribosomal subunit RNA",
+          "rationale": "23S rRNA methylation confers macrolide/clindamycin resistance (erm gene)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E119",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cutaneous Anthrax Eschar & Capsule",
+      "stem": "A wool sorter develops a painless papule on his forearm that progresses to a vesicle surrounded by massive brawny edema and a central black necrotic eschar. Gram stain shows large bamboo-stick Gram-positive rods. What is unique about its capsule?",
+      "options": [
+        {
+          "text": "Hyaluronic acid mimicking host tissue",
+          "rationale": "Hyaluronic acid capsules are produced by Streptococcus pyogenes and Pasteurella multocida."
+        },
+        {
+          "text": "Polypeptide composed of poly-D-glutamic acid",
+          "rationale": "Unlike all other medically important encapsulated bacteria (which have polysaccharide capsules), Bacillus anthracis has an antiphagocytic polypeptide capsule made of poly-D-glutamic acid encoded on plasmid pXO2."
+        },
+        {
+          "text": "Sialic acid homopolymer inhibiting C3b",
+          "rationale": "Sialic acid capsules are found in E. coli K1 and Neisseria meningitidis group B."
+        },
+        {
+          "text": "Polyribosylribitol phosphate polymer",
+          "rationale": "PRP capsules are characteristic of Haemophilus influenzae type b."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E120",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Anthrax Edema Factor Mechanism",
+      "stem": "In inhalational anthrax (Woolsorter's disease), mediastinal widening and hemorrhagic mediastinitis occur rapidly. Bacillus anthracis secretes protective antigen, lethal factor, and edema factor. How does edema factor act inside host cells?",
+      "options": [
+        {
+          "text": "ADP-ribosylation of Gs-alpha subunit",
+          "rationale": "ADP-ribosylation of Gs-alpha is the mechanism of cholera toxin and E. coli heat-labile toxin."
+        },
+        {
+          "text": "Inactivation of 60S ribosomal 28S rRNA",
+          "rationale": "Cleavage of 28S rRNA inhibiting protein synthesis is the mechanism of Shiga toxin and EHEC."
+        },
+        {
+          "text": "Calmodulin-dependent adenylate cyclase raising cAMP",
+          "rationale": "Protective antigen (PA) mediates entry of edema factor (EF)—a calmodulin-dependent adenylate cyclase that dramatically elevates intracellular cAMP—and lethal factor (LF), a zinc metalloprotease that cleaves MAPK kinase."
+        },
+        {
+          "text": "Proteolytic cleavage of synaptobrevin SNARE",
+          "rationale": "Synaptobrevin cleavage is the mechanism of tetanus toxin (tetanospasmin) and botulinum toxin B."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E121",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Anthrax Colony Morphology & Diagnostics",
+      "stem": "A wound swab from a malignant pustule is plated on blood agar and gelatin stab culture. Which classic macroscopic morphology is pathognomonic for Bacillus anthracis?",
+      "options": [
+        {
+          "text": "Beta-hemolytic swarming waves on blood agar",
+          "rationale": "Swarming motility on blood agar is classic for Proteus mirabilis and Clostridium tetani."
+        },
+        {
+          "text": "Mucoid lactose-fermenting colonies on MacConkey",
+          "rationale": "Large mucoid pink colonies on MacConkey agar are characteristic of Klebsiella pneumoniae."
+        },
+        {
+          "text": "Fried-egg translucent microcolonies on PPLO",
+          "rationale": "Fried-egg colonies are classic for Mycoplasma species on Eaton/PPLO agar."
+        },
+        {
+          "text": "Medusa-head colonies and inverted fir-tree gelatin",
+          "rationale": "Bacillus anthracis is non-motile, non-hemolytic, forms frosted-glass 'Medusa-head' colonies on nutrient/blood agar, 'string of pearls' with penicillin, and an 'inverted fir-tree' growth pattern in gelatin stab."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E122",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Bacillus cereus Emetic Food Poisoning",
+      "stem": "Two hours after eating reheated fried rice left at room temperature in a restaurant, a 25-year-old man develops profuse vomiting and nausea. Which toxin and organism are responsible?",
+      "options": [
+        {
+          "text": "Cereulide heat-stable emetic toxin of B. cereus",
+          "rationale": "Bacillus cereus spores survive cooking, germinate in warm rice, and produce cereulide—a preformed, heat-stable emetic peptide toxin causing vomiting within 1–6 hours (resembling S. aureus)."
+        },
+        {
+          "text": "Heat-labile enterotoxin of Clostridium perfringens",
+          "rationale": "C. perfringens causes watery diarrhea (not rapid vomiting) 8–16 hours after eating reheated meat/gravy."
+        },
+        {
+          "text": "Neurotoxin A of Clostridium botulinum",
+          "rationale": "Botulinum toxin causes descending flaccid paralysis with diplopia and dysphagia after canned food/honey."
+        },
+        {
+          "text": "Shiga-like verotoxin of E. coli O157:H7",
+          "rationale": "EHEC causes bloody diarrhea and HUS 3–4 days after undercooked beef."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E123",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Clostridium tetani Neurotoxin Mechanism",
+      "stem": "An unvaccinated farmer steps on a rusty nail and 10 days later develops trismus (lockjaw), risus sardonicus, and opisthotonus. How does tetanospasmin cause spastic paralysis?",
+      "options": [
+        {
+          "text": "Blocks acetylcholine release at neuromuscular junction",
+          "rationale": "Blocking presynaptic acetylcholine release at the NMJ is the mechanism of botulinum toxin, causing flaccid paralysis."
+        },
+        {
+          "text": "Cleaves synaptobrevin blocking GABA and glycine release",
+          "rationale": "Tetanospasmin travels via retrograde axonal transport to spinal inhibitory interneurons (Renshaw cells), where its zinc endopeptidase cleaves synaptobrevin (VAMP), preventing vesicular release of inhibitory GABA and glycine."
+        },
+        {
+          "text": "Antagonizes postsynaptic nicotinic ACh receptors",
+          "rationale": "Postsynaptic nicotinic receptor blockade occurs in myasthenia gravis and curare poisoning."
+        },
+        {
+          "text": "Destroys anterior horn motor neurons directly",
+          "rationale": "Direct destruction of anterior horn cells occurs in poliomyelitis, causing asymmetric flaccid paralysis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Clostridioides difficile Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E124",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Infant Botulism & Honey Exposure",
+      "stem": "A 5-month-old infant fed raw honey presents with constipation, weak cry, bilateral ptosis, poor head control, and generalized hypotonia ('floppy baby'). What is the pathogenesis of infant botulism?",
+      "options": [
+        {
+          "text": "Ingestion of preformed heat-stable neurotoxin",
+          "rationale": "Botulinum neurotoxin is heat-labile, and infant botulism results from ingested spores germinating in vivo."
+        },
+        {
+          "text": "Retrograde blockade of spinal Renshaw cells",
+          "rationale": "Blockade of inhibitory Renshaw cells causes spastic tetanus, not flaccid botulism."
+        },
+        {
+          "text": "In vivo spore germination and toxin production",
+          "rationale": "Unlike adult foodborne botulism (preformed toxin), infants lack mature gut flora; ingested Clostridium botulinum spores (e.g., from honey or dust) germinate and produce botulinum toxin in vivo in the gut."
+        },
+        {
+          "text": "Autoimmune demyelination of peripheral nerves",
+          "rationale": "Peripheral demyelination characterizes Guillain-Barre syndrome (ascending paralysis), not descending botulism."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Clostridioides difficile Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E125",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Clostridium perfringens Gas Gangrene",
+      "stem": "Thirty-six hours after an open femur fracture contaminated with soil, a patient develops excruciating wound pain, subcutaneous crepitus, foul serosanguinous discharge, and rapid shock. Which virulence factor is essential for myonecrosis?",
+      "options": [
+        {
+          "text": "Theta-toxin oxygen-labile hemolysin alone",
+          "rationale": "While perfringolysin O (theta toxin) contributes to tissue damage, alpha-toxin (lecithinase) is the essential lethal myonecrotic toxin."
+        },
+        {
+          "text": "Enterotoxin CPE causing watery diarrhea",
+          "rationale": "CPE enterotoxin causes self-limited food poisoning from reheated meats, not gas gangrene."
+        },
+        {
+          "text": "Spasmodic neurotoxin blocking glycine release",
+          "rationale": "Neurotoxin blocking glycine release is tetanospasmin of C. tetani."
+        },
+        {
+          "text": "Alpha-toxin (lecithinase / phospholipase C)",
+          "rationale": "Clostridium perfringens alpha-toxin is a lecithinase (phospholipase C) that hydrolyzes cell membrane phospholipids (lecithin/sphingomyelin), causing myonecrosis, hemolysis, platelet aggregation, and a positive Nagler reaction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Clostridioides difficile Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E126",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Clostridium perfringens Lab Features",
+      "stem": "A tissue exudate from a patient with myonecrosis grows large, boxcar-shaped, non-motile Gram-positive rods with a double zone of hemolysis on blood agar. Which pair of classic laboratory reactions confirms Clostridium perfringens?",
+      "options": [
+        {
+          "text": "Nagler reaction and stormy fermentation in litmus milk",
+          "rationale": "C. perfringens shows opalescence on egg-yolk agar neutralized by anti-alpha-toxin (Nagler reaction), stormy clot fermentation in litmus milk, and a positive reverse CAMP test with Group B Streptococcus."
+        },
+        {
+          "text": "Drumstick terminal spores and swarming growth",
+          "rationale": "Drumstick terminal spores and swarming motility are characteristic of Clostridium tetani."
+        },
+        {
+          "text": "Elek gel precipitation and Albert granules",
+          "rationale": "Elek's test and Albert metachromatic granules identify Corynebacterium diphtheriae."
+        },
+        {
+          "text": "Tumbling motility at 25 °C and cold enrichment",
+          "rationale": "Tumbling motility at 25 °C and cold enrichment at 4 °C identify Listeria monocytogenes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Clostridioides difficile Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E127",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Clostridioides difficile Pathogenesis",
+      "stem": "Ten days after completing clindamycin therapy for dental cellulitis, a 62-year-old woman develops profuse watery diarrhea, leukocytosis (24,000/mm³), and yellow-white colonic plaques on sigmoidoscopy. How do toxins A and B injure enterocytes?",
+      "options": [
+        {
+          "text": "ADP-ribosylation of EF-2 halting protein synthesis",
+          "rationale": "EF-2 ADP-ribosylation is the mechanism of diphtheria toxin and Pseudomonas exotoxin A."
+        },
+        {
+          "text": "Glucosylation of Rho GTPases disrupting actin cytoskeleton",
+          "rationale": "C. difficile Toxin A (enterotoxin) and Toxin B (cytotoxin) are glucosyltransferases that inactivate Rho-family GTPases, causing actin cytoskeleton depolymerization, tight junction breakdown, and epithelial apoptosis."
+        },
+        {
+          "text": "Activation of guanylate cyclase raising cGMP",
+          "rationale": "Guanylate cyclase activation raising cGMP is the mechanism of ETEC heat-stable toxin (ST)."
+        },
+        {
+          "text": "Direct lysis of colonic mucosa via lecithinase",
+          "rationale": "Lecithinase lysis is the mechanism of C. perfringens alpha-toxin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Clostridioides difficile Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E128",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Clostridioides difficile First-Line Treatment",
+      "stem": "A hospitalized patient develops an initial episode of non-fulminant Clostridioides difficile infection confirmed by GDH antigen and stool toxin EIA. According to updated IDSA/SHEA guidelines, what is the preferred oral first-line therapy?",
+      "options": [
+        {
+          "text": "Intravenous vancomycin infusion alone",
+          "rationale": "Intravenous vancomycin does not achieve therapeutic luminal concentrations in the colon and is ineffective for CDI."
+        },
+        {
+          "text": "Oral ciprofloxacin plus amoxicillin",
+          "rationale": "Fluoroquinolones and broad-spectrum beta-lactams are major triggers of C. difficile infection."
+        },
+        {
+          "text": "Oral fidaxomicin or oral vancomycin",
+          "rationale": "Updated IDSA guidelines recommend oral fidaxomicin (preferred to reduce recurrence) or oral vancomycin for initial C. difficile infection; oral metronidazole is no longer first-line except when neither is available."
+        },
+        {
+          "text": "Oral clindamycin for 14 days",
+          "rationale": "Clindamycin disrupts anaerobic colonic flora and is a classic precipitant of pseudomembranous colitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Clostridioides difficile Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E129",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Diphtheria Toxin Mechanism & Genetics",
+      "stem": "A 7-year-old unvaccinated boy develops sore throat, bull-neck cervical adenopathy, and a gray pharyngeal pseudomembrane that bleeds when scraped. How does diphtheria exotoxin cause myocarditis and peripheral neuropathy?",
+      "options": [
+        {
+          "text": "Cleaves 60S ribosomal RNA stopping translation",
+          "rationale": "Cleavage of 28S rRNA in the 60S subunit is the mechanism of Shiga toxin."
+        },
+        {
+          "text": "Elevates intracellular cAMP via Gs-alpha",
+          "rationale": "cAMP elevation via Gs-alpha ADP-ribosylation is the mechanism of cholera toxin."
+        },
+        {
+          "text": "Cross-links MHC-II and TCR beta chains",
+          "rationale": "MHC-II/TCR cross-linking is the superantigen mechanism of TSST-1 and SpeA."
+        },
+        {
+          "text": "ADP-ribosylates elongation factor-2 halting protein synthesis",
+          "rationale": "Diphtheria toxin (encoded by lysogenic beta-corynephage) has an A-B structure: Fragment B binds HB-EGF receptor, and Fragment A ADP-ribosylates eukaryotic elongation factor-2 (EF-2), halting protein synthesis and causing cell death."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Diphtheria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560911/",
+          "locator": "Etiology and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E130",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Diphtheria Selective Culture Media",
+      "stem": "A throat swab from a suspected case of respiratory diphtheria is sent to the microbiology lab for rapid isolation and toxigenicity confirmation. Which combination of enriched and selective media is standard?",
+      "options": [
+        {
+          "text": "Loeffler serum slope and potassium tellurite agar",
+          "rationale": "Loeffler's serum slope supports rapid growth (6–8 hours) and prominent metachromatic granules, while potassium tellurite blood agar (McLeod/Hoyle) inhibits commensals and yields gray-black colonies of C. diphtheriae."
+        },
+        {
+          "text": "Thayer-Martin agar and chocolate agar",
+          "rationale": "Thayer-Martin agar (with VCN antibiotics) is selective for Neisseria gonorrhoeae and N. meningitidis."
+        },
+        {
+          "text": "TCBS agar and alkaline peptone water",
+          "rationale": "TCBS and alkaline peptone water are used for Vibrio cholerae."
+        },
+        {
+          "text": "Bordet-Gengou agar and Regan-Lowe charcoal",
+          "rationale": "Bordet-Gengou and Regan-Lowe media are used to isolate Bordetella pertussis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Diphtheria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560911/",
+          "locator": "Etiology and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E131",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Diphtheria Emergency Management",
+      "stem": "A 5-year-old boy presents with stridor, bull-neck swelling, and a tough grayish-white tonsillar pseudomembrane. Throat swab microscopy shows pleomorphic bacilli with polar granules. What is the most urgent specific treatment?",
+      "options": [
+        {
+          "text": "Immediate DTaP toxoid vaccination alone",
+          "rationale": "Active vaccination takes weeks to generate protective antibody titers and does not treat acute diphtheria."
+        },
+        {
+          "text": "Immediate equine diphtheria antitoxin plus erythromycin",
+          "rationale": "Antitoxin neutralizes only free circulating toxin (not already cell-bound toxin) and must be given immediately on clinical suspicion without waiting for culture; antibiotics (erythromycin or penicillin) eradicate the organism to stop further toxin synthesis."
+        },
+        {
+          "text": "Surgical stripping of pseudomembrane first",
+          "rationale": "Forcible removal of the adherent pseudomembrane causes severe hemorrhage and increased toxin absorption."
+        },
+        {
+          "text": "Oral vancomycin monotherapy for 10 days",
+          "rationale": "Vancomycin does not neutralize circulating exotoxin and is not first-line for respiratory diphtheria."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Diphtheria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560911/",
+          "locator": "Etiology and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E132",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Listeria monocytogenes Neonatal Meningitis",
+      "stem": "A 6-day-old neonate whose mother ate unpasteurized soft cheese during pregnancy develops fever and seizures. CSF shows Gram-positive short rods exhibiting tumbling motility at 25 °C and narrow beta-hemolysis. What is the empiric treatment of choice?",
+      "options": [
+        {
+          "text": "Intravenous ceftriaxone monotherapy",
+          "rationale": "Listeria has natural resistance to all cephalosporins due to low-affinity PBPs; ceftriaxone alone will fail."
+        },
+        {
+          "text": "Intravenous vancomycin plus aztreonam",
+          "rationale": "Aztreonam has zero Gram-positive activity, and vancomycin is inferior to ampicillin for Listeria meningitis."
+        },
+        {
+          "text": "Intravenous ampicillin plus gentamicin",
+          "rationale": "Listeria monocytogenes is intrinsically resistant to all cephalosporins (including ceftriaxone/cefotaxime); intravenous ampicillin (often combined with gentamicin for synergy) is the drug of choice for neonatal and CNS listeriosis."
+        },
+        {
+          "text": "Oral azithromycin plus metronidazole",
+          "rationale": "Neither azithromycin nor metronidazole is appropriate empiric therapy for neonatal bacterial meningitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E133",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Listeria Intracellular Actin Rockets",
+      "stem": "Listeria monocytogenes spreads directly from one infected macrophage or enterocyte to an adjacent host cell without ever entering the extracellular space, evading humoral antibodies. Which virulence factor mediates actin-based motility?",
+      "options": [
+        {
+          "text": "Peritrichous flagella active at 37 °C",
+          "rationale": "Listeria downregulates flagella at 37 °C (motile at 25 °C, non-motile at 37 °C) and uses actin rockets in vivo."
+        },
+        {
+          "text": "Type III secretion needle injecting Yops",
+          "rationale": "Type III Yop injection is a virulence mechanism of Yersinia species."
+        },
+        {
+          "text": "IgA1 protease cleaving mucosal dimers",
+          "rationale": "Listeria does not rely on IgA1 protease for cell-to-cell intracellular spread."
+        },
+        {
+          "text": "ActA surface protein polymerizing host actin",
+          "rationale": "After escaping the phagolysosome using listeriolysin O (LLO), Listeria uses surface protein ActA to nucleate host actin filaments into 'actin rockets' (comet tails) that propel bacteria into neighboring cells."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E134",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Actinomyces israelii Cervicofacial Sinus",
+      "stem": "Three months after a molar extraction, a 48-year-old man develops a firm, painless submandibular mass with multiple draining sinus tracts discharging yellow 'sulfur granules'. Microscopy shows Gram-positive, non-acid-fast branching filaments. What is the pathogen and treatment?",
+      "options": [
+        {
+          "text": "Actinomyces israelii treated with high-dose penicillin",
+          "rationale": "Actinomyces israelii is an anaerobic, Gram-positive, non-acid-fast filamentous bacterium causing cervicofacial ('lumpy jaw'), thoracic, or pelvic (IUD-associated) actinomycosis with sulfur granules; prolonged high-dose penicillin G/amoxicillin is first-line."
+        },
+        {
+          "text": "Nocardia asteroides treated with cotrimoxazole",
+          "rationale": "Nocardia is strictly aerobic, partially (weakly) acid-fast, and does not classically form anaerobic oral sulfur granules."
+        },
+        {
+          "text": "Mycobacterium scrofulaceum treated with RIPE",
+          "rationale": "Mycobacteria are strongly acid-fast bacilli, not anaerobic branching filaments forming sulfur granules."
+        },
+        {
+          "text": "Sporothrix schenckii treated with itraconazole",
+          "rationale": "Sporothrix is a dimorphic fungus causing lymphocutaneous nodules after rose-thorn trauma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E135",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Nocardia Brain Abscess in Immunocompromised",
+      "stem": "A 54-year-old renal transplant recipient on tacrolimus and prednisone presents with cavitary pulmonary nodules and a ring-enhancing frontal lobe abscess. Sputum shows aerobic, beaded, branching Gram-positive filaments that stain pink on modified 1% sulfuric acid Ziehl-Neelsen stain. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "High-dose intravenous penicillin G alone",
+          "rationale": "Penicillin G is first-line for anaerobic Actinomyces, whereas Nocardia is generally resistant to penicillin."
+        },
+        {
+          "text": "Trimethoprim-sulfamethoxazole (TMP-SMX)",
+          "rationale": "Nocardia species are aerobic, weakly (partially) acid-fast, branching Gram-positive rods causing pulmonary and CNS abscesses in immunocompromised hosts; high-dose TMP-SMX (often with imipenem or amikacin in CNS disease) is first-line."
+        },
+        {
+          "text": "Liposomal amphotericin B infusion",
+          "rationale": "Amphotericin B is an antifungal; Nocardia is a filamentous bacterium, not a fungus."
+        },
+        {
+          "text": "Oral fluconazole plus flucytosine",
+          "rationale": "Antifungal azoles have zero activity against bacterial Nocardia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E136",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cutibacterium (Propionibacterium) acnes",
+      "stem": "Six months after shoulder arthroplasty, a 64-year-old man develops persistent deep shoulder pain without fever. Prolonged anaerobic joint fluid cultures (held 14 days) grow catalase-positive, indole-positive, anaerobic Gram-positive diphtheroid rods. What is the pathogen?",
+      "options": [
+        {
+          "text": "Corynebacterium jeikeium aerobic rod",
+          "rationale": "C. jeikeium is a multidrug-resistant aerobic diphtheroid causing catheter sepsis in neutropenic patients."
+        },
+        {
+          "text": "Lactobacillus acidophilus vaginal flora",
+          "rationale": "Lactobacilli are catalase-negative commensals of the vagina and GI tract."
+        },
+        {
+          "text": "Cutibacterium acnes",
+          "rationale": "Cutibacterium acnes is a slow-growing anaerobic Gram-positive skin commensal enriched in sebaceous follicles around the shoulder, notoriously causing indolent prosthetic shoulder joint infections requiring extended 14-day anaerobic cultures."
+        },
+        {
+          "text": "Erysipelothrix rhusiopathiae H2S rod",
+          "rationale": "Erysipelothrix causes violaceous erysipeloid hand lesions in fishermen and butchers."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E137",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Erysipelothrix rhusiopathiae (Erysipeloid)",
+      "stem": "A fishmonger sustains a minor puncture wound from a crab shell on his index finger and 3 days later develops a sharply demarcated, painful, violaceous-purple raised plaque without suppuration. Biopsy grows H2S-producing, catalase-negative Gram-positive rods. What is the organism?",
+      "options": [
+        {
+          "text": "Mycobacterium marinum aquatic bacillus",
+          "rationale": "M. marinum causes chronic granulomatous fish-tank nodules and is acid-fast, not an H2S-positive Gram-positive rod."
+        },
+        {
+          "text": "Vibrio vulnificus halophilic bacillus",
+          "rationale": "V. vulnificus is a Gram-negative curved rod causing rapidly progressive hemorrhagic bullae and sepsis in cirrhotics."
+        },
+        {
+          "text": "Streptococcus pyogenes erysipelas coccus",
+          "rationale": "S. pyogenes is a Gram-positive coccus causing bright red facial/leg erysipelas, not H2S-positive rods."
+        },
+        {
+          "text": "Erysipelothrix rhusiopathiae",
+          "rationale": "Erysipelothrix rhusiopathiae is the only catalase-negative, H2S-producing Gram-positive bacillus; it causes localized violaceous erysipeloid ('seal finger') in fish/meat handlers and is intrinsically vancomycin-resistant (treat with penicillin/amoxicillin)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E138",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Clostridium septicum & Occult Malignancy",
+      "stem": "A 71-year-old man with no history of trauma presents with sudden severe spontaneous thigh myonecrosis and gas in the fascial planes. Blood cultures grow a motile anaerobic Gram-positive spore-forming bacillus. What underlying condition must be investigated?",
+      "options": [
+        {
+          "text": "Occult colonic adenocarcinoma or hematologic malignancy",
+          "rationale": "Clostridium septicum is the leading cause of spontaneous (non-traumatic) gas gangrene and is strongly associated with occult colorectal cancer, neutropenic enterocolitis, and hematologic malignancies."
+        },
+        {
+          "text": "Asymptomatic cholelithiasis with gallstones",
+          "rationale": "Gallstones are associated with chronic Salmonella Typhi carriage, not spontaneous C. septicum myonecrosis."
+        },
+        {
+          "text": "Uncontrolled diabetic ketoacidosis alone",
+          "rationale": "DKA predisposes to rhinocerebral mucormycosis, not spontaneous C. septicum gas gangrene."
+        },
+        {
+          "text": "Chronic hepatic cirrhosis with ascites",
+          "rationale": "Cirrhosis predisposes to spontaneous bacterial peritonitis (E. coli/Klebsiella) and Vibrio vulnificus sepsis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Clostridioides difficile Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E139",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Streptococcus mutans Dental Caries",
+      "stem": "Which oral viridans streptococcus metabolizes dietary sucrose via glucosyltransferase into sticky extracellular glucans (mutans) and lactic acid, serving as the primary initiator of human dental caries?",
+      "options": [
+        {
+          "text": "Streptococcus pneumoniae",
+          "rationale": "S. pneumoniae is a nasopharyngeal colonizer causing pneumonia, otitis media, and meningitis, not dental caries."
+        },
+        {
+          "text": "Streptococcus mutans",
+          "rationale": "Streptococcus mutans adheres to tooth enamel by converting sucrose into insoluble glucan biofilm (plaque) and ferments sugars to lactic acid that demineralizes enamel."
+        },
+        {
+          "text": "Streptococcus agalactiae",
+          "rationale": "S. agalactiae colonizes the maternal GI and genital tracts and causes neonatal sepsis."
+        },
+        {
+          "text": "Streptococcus dysgalactiae",
+          "rationale": "S. dysgalactiae (Group C/G) causes pharyngitis and cellulitis, not primary dental caries."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E140",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Staphylococcus lugdunensis Endocarditis",
+      "stem": "A 58-year-old man with a native mitral valve develops acute destructive infective endocarditis with perivalvular abscess. Blood cultures grow a catalase-positive, slide coagulase-positive (clumping factor), tube coagulase-negative, PYR-positive staphylococcus. Which species is this?",
+      "options": [
+        {
+          "text": "Staphylococcus epidermidis",
+          "rationale": "S. epidermidis is PYR-negative, ornithine-negative, and typically causes subacute prosthetic device infections."
+        },
+        {
+          "text": "Staphylococcus saprophyticus",
+          "rationale": "S. saprophyticus is novobiocin-resistant and causes uncomplicated cystitis in young women."
+        },
+        {
+          "text": "Staphylococcus lugdunensis",
+          "rationale": "Staphylococcus lugdunensis is a uniquely virulent coagulase-negative staphylococcus (tube coagulase-negative, ornithine decarboxylase- and PYR-positive) that behaves clinically like S. aureus, causing aggressive native-valve endocarditis."
+        },
+        {
+          "text": "Staphylococcus hominis",
+          "rationale": "S. hominis is a low-virulence skin commensal and frequent blood culture contaminant."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Staphylococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559152/",
+          "locator": "Clinical Features and Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E141",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Streptococcal Toxic Shock Syndrome Adjunct",
+      "stem": "A 40-year-old man presents with rapidly spreading leg necrotizing fasciitis, hypotension, and renal failure caused by Group A Streptococcus. In addition to surgical debridement and IV penicillin G, why is IV clindamycin added?",
+      "options": [
+        {
+          "text": "Cleaves bacterial DNA via topoisomerase IV",
+          "rationale": "Topoisomerase inhibition is the mechanism of fluoroquinolones, not clindamycin."
+        },
+        {
+          "text": "Neutralizes circulating LPS endotoxin directly",
+          "rationale": "GAS is Gram-positive and lacks LPS endotoxin; clindamycin suppresses protein exotoxin synthesis."
+        },
+        {
+          "text": "Prevents penicillin-induced nephrotoxicity",
+          "rationale": "Clindamycin has no nephroprotective effect and is added strictly for antitoxin and post-antibiotic effects."
+        },
+        {
+          "text": "Inhibits 50S ribosomal exotoxin synthesis",
+          "rationale": "In high-inoculum GAS infections, bacteria enter stationary phase where penicillin loses efficacy (Eagle effect); clindamycin inhibits 50S protein synthesis regardless of growth phase, halting SpeA/M-protein toxin production."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E142",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Tetanus Post-Exposure Prophylaxis",
+      "stem": "A 38-year-old man with an unknown tetanus vaccination history presents with a deep, soil-contaminated crush wound on his calf. What is the correct tetanus prophylaxis?",
+      "options": [
+        {
+          "text": "Both tetanus toxoid vaccine and TIG",
+          "rationale": "For a dirty/tetanus-prone wound in a patient with unknown or <3 prior tetanus doses, BOTH tetanus toxoid vaccine (Tdap/Td) AND human tetanus immune globulin (TIG) must be given at separate injection sites."
+        },
+        {
+          "text": "Tetanus toxoid booster vaccine alone",
+          "rationale": "Vaccine alone is sufficient only if the patient has completed >=3 lifetime doses and the last dose was within 5–10 years."
+        },
+        {
+          "text": "Human tetanus immune globulin alone",
+          "rationale": "TIG provides only temporary passive immunity; toxoid vaccine must also be started to build active immunity."
+        },
+        {
+          "text": "Oral metronidazole prophylaxis without vaccine",
+          "rationale": "Antibiotics do not replace active-passive immunoprophylaxis for contaminated wounds."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Clostridioides difficile Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E143",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bacillus anthracis Inhalational Chest X-Ray",
+      "stem": "A postal worker exposed to white powder develops fever, nonproductive cough, severe dyspnea, and rapid hemodynamic collapse. What is the pathognomonic chest radiograph finding of inhalational anthrax?",
+      "options": [
+        {
+          "text": "Upper-lobe Ghon complex with calcification",
+          "rationale": "A calcified Ghon complex is the hallmark of healed primary Mycobacterium tuberculosis."
+        },
+        {
+          "text": "Widened mediastinum from hemorrhagic lymphadenitis",
+          "rationale": "Inhaled B. anthracis spores are carried by alveolar macrophages to hilar and mediastinal lymph nodes, where they germinate and cause necrotizing hemorrhagic mediastinitis seen as classic mediastinal widening on CXR."
+        },
+        {
+          "text": "Bilateral diffuse alveolar pneumatoceles",
+          "rationale": "Pneumatoceles are classic for post-influenza Staphylococcus aureus pneumonia."
+        },
+        {
+          "text": "Air-crescent sign within preexisting cavity",
+          "rationale": "The air-crescent sign (Monod sign) is characteristic of an Aspergillus mycetoma (fungus ball)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E144",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Whipple Disease (Tropheryma whipplei)",
+      "stem": "A 55-year-old farmer presents with chronic malabsorptive diarrhea, weight loss, migratory arthralgias, hyperpigmentation, and oculomasticatory myorhythmia. Duodenal biopsy shows foamy macrophages filled with PAS-positive, diastase-resistant rods. What is the pathogen?",
+      "options": [
+        {
+          "text": "Mycobacterium avium complex (acid-fast)",
+          "rationale": "MAC also causes foamy duodenal macrophages in AIDS, but MAC bacilli are strongly acid-fast (Ziehl-Neelsen positive)."
+        },
+        {
+          "text": "Giardia duodenalis flagellated trophozoite",
+          "rationale": "Giardia causes malabsorption with pear-shaped binucleate trophozoites on the brush border, not PAS-positive macrophages."
+        },
+        {
+          "text": "Tropheryma whipplei (Gram-positive actinomycete)",
+          "rationale": "Whipple disease is a systemic infection by the Gram-positive actinomycete Tropheryma whipplei; duodenal biopsy shows PAS-positive, Ziehl-Neelsen-negative foamy macrophages in the lamina propria, treated with IV ceftriaxone followed by prolonged TMP-SMX."
+        },
+        {
+          "text": "Cryptosporidium parvum oocyst sporozoite",
+          "rationale": "Cryptosporidium causes watery AIDS diarrhea with modified acid-fast oocysts, not Whipple arthralgia/PAS macrophages."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gram Staining",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562156/",
+          "locator": "Gram-Positive Organisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E145",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Nutritionally Variant Streptococci (Abiotrophia)",
+      "stem": "A patient with subacute infective endocarditis has Gram-positive cocci seen on blood culture broth smear, but subculture onto standard sheep blood agar fails to grow unless streaked next to Staphylococcus aureus or supplemented with pyridoxal (vitamin B6). What is this organism?",
+      "options": [
+        {
+          "text": "Haemophilus influenzae requiring X and V",
+          "rationale": "H. influenzae also exhibits satellitism around S. aureus, but it is a Gram-negative coccobacillus, not Gram-positive cocci."
+        },
+        {
+          "text": "Streptococcus pneumoniae needing optochin",
+          "rationale": "S. pneumoniae is inhibited by optochin and grows readily on standard sheep blood agar."
+        },
+        {
+          "text": "Enterococcus faecium requiring bile salts",
+          "rationale": "Enterococci are hardy organisms that grow easily on standard agar and in 6.5% NaCl."
+        },
+        {
+          "text": "Abiotrophia or Granulicatella",
+          "rationale": "Nutritionally variant streptococci (Abiotrophia defectiva, Granulicatella species) require pyridoxal or L-cysteine for growth, displaying satellitism around S. aureus colonies on blood agar and causing culture-negative endocarditis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E146",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pneumococcal Vaccine: PCV vs PPSV23",
+      "stem": "A 66-year-old man with no prior pneumococcal vaccination presents for routine preventive care. Which virulence factor of Streptococcus pneumoniae is targeted by both conjugate (PCV) and polysaccharide (PPSV23) vaccines?",
+      "options": [
+        {
+          "text": "Serotype-specific capsular polysaccharides",
+          "rationale": "The polysaccharide capsule is the principal antiphagocytic virulence factor of S. pneumoniae (>100 serotypes); anticapsular IgG antibodies elicited by PCV and PPSV23 opsonize bacteria for splenic phagocytosis."
+        },
+        {
+          "text": "Pneumolysin cholesterol-dependent cytolysin",
+          "rationale": "Pneumolysin is an intracellular cytolysin released on autolysis, not the antigen in current licensed vaccines."
+        },
+        {
+          "text": "Surface IgA1 mucosal protease",
+          "rationale": "IgA1 protease aids mucosal colonization but is not the component of PCV or PPSV23."
+        },
+        {
+          "text": "Teichoic acid C-polysaccharide wall",
+          "rationale": "C-polysaccharide is detected by the pneumococcal urinary antigen test and binds CRP, not the vaccine target."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Group A Streptococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559240/",
+          "locator": "Pathogenesis and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E147",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Clostridium difficile Recurrent Disease Therapy",
+      "stem": "A 70-year-old woman suffers her third recurrence of Clostridioides difficile colitis despite tapered oral vancomycin and fidaxomicin. Which intervention restores colonic microbiome colonization resistance with the highest cure rate?",
+      "options": [
+        {
+          "text": "Prolonged oral metronidazole monotherapy",
+          "rationale": "Metronidazole has high failure and recurrence rates and risks cumulative peripheral neuropathy."
+        },
+        {
+          "text": "Fecal microbiota transplantation (FMT)",
+          "rationale": "Fecal microbiota transplantation (or FDA-approved live biotherapeutic microbiota products) restores normal Bacteroidetes/Firmicutes gut flora and secondary bile acid metabolism, achieving ~85–90% cure in multiply recurrent CDI."
+        },
+        {
+          "text": "Intravenous piperacillin-tazobactam course",
+          "rationale": "Broad-spectrum beta-lactams worsen dysbiosis and precipitate further C. difficile relapse."
+        },
+        {
+          "text": "High-dose loperamide antimotility agent",
+          "rationale": "Antimotility agents promote toxin retention and precipitate toxic megacolon."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Clostridioides difficile Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431054/",
+          "locator": "Microbiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E148",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Staphylococcus aureus Right-Sided Endocarditis",
+      "stem": "A 29-year-old man with a history of intravenous heroin use presents with fever, pleuritic chest pain, a holosystolic murmur increasing on inspiration, and multiple bilateral cavitating septic pulmonary emboli. Which valve and pathogen are most likely?",
+      "options": [
+        {
+          "text": "Mitral valve infected by viridans streptococci",
+          "rationale": "Viridans streptococci cause subacute left-sided endocarditis on structurally damaged valves after dental procedures."
+        },
+        {
+          "text": "Aortic valve infected by Enterococcus faecalis",
+          "rationale": "Enterococcal endocarditis typically affects elderly men with damaged left-sided valves after GU/GI procedures."
+        },
+        {
+          "text": "Tricuspid valve infected by Staphylococcus aureus",
+          "rationale": "Injection drug use classically causes acute right-sided (tricuspid) infective endocarditis with S. aureus, producing Carvallo's sign (holosystolic murmur louder on inspiration) and septic pulmonary emboli."
+        },
+        {
+          "text": "Pulmonic valve infected by Streptococcus pyogenes",
+          "rationale": "S. pyogenes is a rare cause of endocarditis and is not the classic IVDU tricuspid pathogen."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Staphylococcal Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559152/",
+          "locator": "Clinical Features and Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E149",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Corynebacterium diphtheriae Elek Test",
+      "stem": "A clinical isolate of Corynebacterium diphtheriae is recovered from a patient's throat. Because non-toxigenic strains exist, how does the laboratory confirm exotoxin production in vitro?",
+      "options": [
+        {
+          "text": "Elek gel immunodiffusion precipitation lines",
+          "rationale": "In the Elek test, a filter paper strip soaked in diphtheria antitoxin is embedded in agar and test strains are streaked perpendicularly; toxigenic strains produce visible lines of precipitation (arrowheads) at 45°."
+        },
+        {
+          "text": "Nagler egg-yolk lecithinase opalescence",
+          "rationale": "The Nagler reaction confirms alpha-toxin of Clostridium perfringens."
+        },
+        {
+          "text": "CAMP arrowhead hemolysis next to S. aureus",
+          "rationale": "The CAMP test identifies Group B Streptococcus (S. agalactiae)."
+        },
+        {
+          "text": "String test mucoviscosity with wire loop",
+          "rationale": "The string test identifies hypermucoviscous Klebsiella pneumoniae or Vibrio cholerae (with 0.5% deoxycholate)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Diphtheria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560911/",
+          "locator": "Etiology and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E150",
+      "unitId": "W5E-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Arcanobacterium haemolyticum Pharyngitis",
+      "stem": "A 17-year-old adolescent presents with exudative pharyngitis and a scarlatiniform rash mimicking Group A Streptococcus, but rapid GAS antigen test is negative. Throat culture grows small beta-hemolytic Gram-positive coryneform rods that show a reverse CAMP reaction. What is the organism?",
+      "options": [
+        {
+          "text": "Corynebacterium ulcerans",
+          "rationale": "C. ulcerans can produce diphtheria-like toxin and pseudomembranes after raw milk/animal contact, not adolescent scarlatiniform reverse-CAMP pharyngitis."
+        },
+        {
+          "text": "Arcanobacterium haemolyticum",
+          "rationale": "Arcanobacterium haemolyticum is a beta-hemolytic Gram-positive rod causing exudative pharyngitis with a scarlatiniform rash in adolescents/young adults; it inhibits S. aureus beta-hemolysis (reverse CAMP positive) and is treated with macrolides (penicillin failure occurs)."
+        },
+        {
+          "text": "Streptococcus pyogenes",
+          "rationale": "S. pyogenes is a Gram-positive coccus (not rod) and would be rapid GAS antigen positive."
+        },
+        {
+          "text": "Fusobacterium necrophorum",
+          "rationale": "F. necrophorum is an anaerobic Gram-negative rod causing Lemierre syndrome (internal jugular thrombophlebitis)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Diphtheria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560911/",
+          "locator": "Etiology and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

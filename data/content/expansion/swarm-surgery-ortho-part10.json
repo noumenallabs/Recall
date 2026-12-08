@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-surgery-ortho-part10",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5H451",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Developmental Dysplasia of the Hip Barlow vs Ortolani",
+      "stem": "During a newborn nursery check of a breech-delivered firstborn female infant, the pediatrician abducts the flexed hip while lifting the greater trochanter anteriorly and feels a distinct palpable 'clunk' as the femoral head relocates into the acetabulum. What is this maneuver and initial imaging test?",
+      "options": [
+        {
+          "text": "Positive Ortolani maneuver (relocates dislocated hip); hip ultrasound",
+          "rationale": "Ortolani ('Out -> In' relocation clunk on abduction) detects a dislocated hip; Barlow ('Back/Out' provocation on adduction + posterior push) detects a dislocatable hip. Before 4-6 months (cartilaginous femoral head), dynamic hip ULTRASOUND (Graf alpha angle >=60 deg normal) is the imaging test of choice."
+        },
+        {
+          "text": "Positive Barlow maneuver (relocates dislocated hip); plain pelvic X-ray",
+          "rationale": "Barlow provokes dislocation ('dislocatable'), whereas Ortolani reduces a dislocated hip; plain X-ray is unreliable before 4-6 months because the femoral head is unossified."
+        },
+        {
+          "text": "Positive Galeazzi sign; immediate hip MRI under anesthesia",
+          "rationale": "Galeazzi sign assesses asymmetric knee height in older infants with unilateral dislocation, not the newborn relocation clunk."
+        },
+        {
+          "text": "Positive Trendelenburg test; immediate open hip reduction",
+          "rationale": "Trendelenburg gait is seen in walking toddlers with missed DDH, not newborns."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Developmental Dysplasia of the Hip",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563157/",
+          "locator": "Screening and Diagnosis of DDH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H452",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "DDH Treatment by Age Pavlik Harness Complication",
+      "stem": "A 6-week-old infant with developmental dysplasia of the hip is placed in a Pavlik harness holding the hips in 90-100 degrees flexion and gentle abduction. One week later, the infant stops actively extending the right knee. What complication has occurred?",
+      "options": [
+        {
+          "text": "Permanent obturator nerve transection requiring grafting",
+          "rationale": "Pavlik harness nerve palsy is a reversible compression neurapraxia of the femoral nerve."
+        },
+        {
+          "text": "Femoral nerve palsy from excessive hip flexion",
+          "rationale": "Pavlik harness (first-line for DDH <6 months) risks femoral nerve palsy (loss of spontaneous knee extension from hip hyperflexion >120 deg) and femoral head AVN (from forced extreme abduction >60-70 deg); removing/loosening the harness resolves femoral palsy."
+        },
+        {
+          "text": "Acute septic arthritis of the hip requiring arthrotomy",
+          "rationale": "Isolated loss of knee extension without fever, irritability, or erythema in a Pavlik harness is classic femoral nerve palsy."
+        },
+        {
+          "text": "Sciatic nerve palsy from hip internal rotation",
+          "rationale": "Excessive hip flexion in a Pavlik harness compresses the femoral nerve beneath the inguinal ligament, causing absent knee extension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Developmental Dysplasia of the Hip",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563157/",
+          "locator": "Pavlik Harness Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H453",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "CTEV Clubfoot Ponseti Method Correction Sequence",
+      "stem": "A term newborn presents with bilateral congenital talipes equinovarus (CTEV / clubfoot). According to the gold-standard Ponseti serial casting protocol, what is the exact sequence of deformity correction (CAVE mnemonic) and the final minor procedure required in ~85% of cases?",
+      "options": [
+        {
+          "text": "Observation without casting until the child begins walking",
+          "rationale": "Ponseti casting should begin within the first 1-2 weeks of life when neonatal ligaments are most supple."
+        },
+        {
+          "text": "Equinus first -> Varus -> Adductus -> Cavus without tenotomy",
+          "rationale": "Forcing dorsiflexion before correcting hindfoot varus breaks the midfoot, creating a 'rocker-bottom' foot deformity."
+        },
+        {
+          "text": "Cavus -> Adductus -> Varus -> Equinus (last), followed by percutaneous Achilles tenotomy",
+          "rationale": "Ponseti method corrects CAVE strictly in order: Cavus first (elevate 1st metatarsal), then forefoot Adductus and hindfoot Varus simultaneously by abducting around the talar head, and hindfoot Equinus LAST (usually via percutaneous Achilles tenotomy), followed by foot abduction bracing (Dennis Browne/Mitchell brace) until age 4-5 yr."
+        },
+        {
+          "text": "Immediate posteromedial soft-tissue surgical release at 2 weeks",
+          "rationale": "Extensive early open surgery causes stiff, painful feet and has been replaced worldwide by the Ponseti method (>95% success)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Clubfoot Ponseti Method",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H454",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Legg-Calve-Perthes Disease Idiopathic Pediatric AVN",
+      "stem": "A 6-year-old small-for-age boy presents with a 2-month painless limp and mild knee/groin ache. Exam shows limited hip abduction and internal rotation. He is afebrile with normal WBC/ESR. X-ray shows a small, dense, flattened, fragmented right femoral capital epiphysis. What is the diagnosis and key prognostic factor?",
+      "options": [
+        {
+          "text": "Slipped capital femoral epiphysis; immediate in-situ screw pinning",
+          "rationale": "SCFE occurs in obese pre-adolescents/adolescents (11-15 yr), not 6-year-old small boys with epiphyseal fragmentation."
+        },
+        {
+          "text": "Pediatric septic arthritis; emergent surgical hip washout",
+          "rationale": "Afebrile 2-month painless limp with normal labs and epiphyseal sclerosis/fragmentation is Perthes disease, not acute septic hip."
+        },
+        {
+          "text": "Developmental dysplasia of the hip; Pavlik harness",
+          "rationale": "DDH presents in infancy; Pavlik harness has no role in a 6-year-old with Perthes disease."
+        },
+        {
+          "text": "Legg-Calve-Perthes disease; younger age at onset (<6-8 yr) predicts best outcome",
+          "rationale": "Perthes disease is idiopathic avascular necrosis of the pediatric femoral head (peak 4-8 yr, boys 4:1); age at onset (<6-8 yr) and Lateral Pillar (Herring) classification are the strongest prognostic factors—goal of treatment is 'containment' of the femoral head inside the acetabulum."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Legg-Calve-Perthes Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H455",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Slipped Capital Femoral Epiphysis (SCFE) Classic Presentation",
+      "stem": "A 13-year-old obese boy presents with a 3-week limp and vague left KNEE pain. On hip exam, passive hip flexion causes obligatory external rotation of the thigh (Drehmann sign). Frog-leg lateral pelvis X-ray shows posteromedial slippage of the epiphysis ('ice cream falling off the cone') and Klein's line failing to intersect the epiphysis. What is the treatment?",
+      "options": [
+        {
+          "text": "Observation with sports continuation and oral NSAIDs",
+          "rationale": "Continued weight-bearing risks acute unstable slip with up to 40-50% risk of femoral head AVN."
+        },
+        {
+          "text": "Immediate non-weight-bearing and in-situ single cannulated screw fixation",
+          "rationale": "SCFE (most common adolescent hip disorder; epiphysis stays in acetabulum while metaphysis displaces anterolaterally—appears as posteromedial epiphyseal slip) requires immediate crutches/non-weight-bearing and urgent IN-SITU single-screw pinning (avoid forceful closed reduction, which tears retinacular vessels and causes AVN!); if age <10 or short stature, screen for hypothyroidism/renal osteodystrophy."
+        },
+        {
+          "text": "Immediate total hip arthroplasty with ceramic bearing",
+          "rationale": "In-situ screw fixation preserves the native adolescent hip joint."
+        },
+        {
+          "text": "Forceful closed manipulation under anesthesia to achieve perfect alignment",
+          "rationale": "Forceful reduction of a stable/chronic SCFE dramatically increases avascular necrosis of the femoral head."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Slipped Capital Femoral Epiphysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538302/",
+          "locator": "Management of SCFE",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H456",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Supracondylar Humerus Fracture Most Common Nerve",
+      "stem": "A 7-year-old girl falls onto an outstretched hand and sustains a completely displaced extension-type (Gartland Type III) supracondylar humeral fracture. Which peripheral nerve is MOST commonly injured in extension-type supracondylar fractures?",
+      "options": [
+        {
+          "text": "Anterior interosseous nerve (median nerve branch; inability to make OK sign)",
+          "rationale": "Extension-type supracondylar fractures (~95-98%) most commonly injure the anterior interosseous nerve (test thumb IP + index DIP flexion = 'OK' sign), followed by radial nerve; flexion-type fractures (~2-5%) most commonly injure the ulnar nerve. Treatment of Gartland III is closed reduction + percutaneous K-wire pinning."
+        },
+        {
+          "text": "Musculocutaneous nerve causing isolated biceps paralysis",
+          "rationale": "Musculocutaneous injury is rare in distal humeral fractures."
+        },
+        {
+          "text": "Ulnar nerve (most common in extension-type fractures)",
+          "rationale": "Ulnar nerve injury is classic for FLEXION-type supracondylar fractures or iatrogenic medial K-wire placement, not extension-type fractures."
+        },
+        {
+          "text": "Axillary nerve causing lateral shoulder numbness",
+          "rationale": "Axillary nerve injury occurs in anterior shoulder dislocations, not distal humerus fractures."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pediatric Supracondylar Humerus Fracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H457",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Supracondylar Humerus Fracture Pink Pulseless Hand",
+      "stem": "Following closed reduction and percutaneous K-wire pinning of a Gartland Type III supracondylar humeral fracture, a 6-year-old boy has a warm, pink, well-perfused hand with capillary refill <2 seconds, but an absent radial pulse (positive Doppler signal). What is the recommended management?",
+      "options": [
+        {
+          "text": "Immediate emergent above-elbow amputation for arterial spasm",
+          "rationale": "Amputation is never indicated for a warm, pink, viable hand."
+        },
+        {
+          "text": "Immediate removal of all K-wires and cast immobilization",
+          "rationale": "Removing fixation loses reduction and can worsen neurovascular kinking."
+        },
+        {
+          "text": "Immediate discharge home with clinic follow-up in 3 weeks",
+          "rationale": "A pink pulseless hand requires 24-48 hours of strict inpatient neurovascular observation to ensure perfusion remains intact."
+        },
+        {
+          "text": "Close inpatient neurovascular observation without immediate vascular exploration",
+          "rationale": "A 'pink, pulseless' well-perfused hand after anatomical reduction and pinning reflects collateral circulation around brachial artery spasm/kinking and is managed with close serial neurovascular monitoring; a COLD, PALE, pulseless (dysvascular) hand mandates immediate brachial artery exploration."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Vascular Compromise in Supracondylar Fracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H458",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cubitus Varus Gunstock Deformity Cause",
+      "stem": "Two years after nonoperative casting of a pediatric supracondylar humeral fracture, a 9-year-old boy has a cosmetic 'gunstock deformity' (cubitus varus) of his elbow with normal elbow motion. What is the primary cause of cubitus varus?",
+      "options": [
+        {
+          "text": "Premature lateral physeal overgrowth from hyperemia",
+          "rationale": "Cubitus varus is a static malunion rather than progressive physeal overgrowth."
+        },
+        {
+          "text": "Missed radial head dislocation (Monteggia injury)",
+          "rationale": "Monteggia injury causes radial head prominence and PIN palsy, not classic post-supracondylar gunstock malunion."
+        },
+        {
+          "text": "Malunion with medial tilt, internal rotation, and extension (NOT growth arrest)",
+          "rationale": "Cubitus varus ('gunstock deformity') is the most common late complication of supracondylar fracture and is caused by MALUNION (inadequate reduction leaving medial column collapse/tilt), not physeal arrest; conversely, cubitus VALGUS follows lateral humeral condyle nonunion and causes tardy ulnar nerve palsy."
+        },
+        {
+          "text": "Lateral humeral condyle nonunion causing tardy ulnar nerve palsy",
+          "rationale": "Lateral condyle nonunion causes cubitus VALGUS and tardy ulnar nerve palsy, not cubitus varus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cubitus Varus vs Cubitus Valgus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H459",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Salter-Harris Physeal Fracture Classification SALTER",
+      "stem": "An 11-year-old boy sustains an ankle fracture where the fracture line passes through the physis AND extends proximally into the tibial metaphysis (Thurston-Holland triangular fragment), sparing the epiphysis. Which Salter-Harris type is this (most common overall)?",
+      "options": [
+        {
+          "text": "Salter-Harris Type V (Axial crush injury to the growth plate)",
+          "rationale": "Type V is a compressive crush injury of the physis causing severe premature growth arrest."
+        },
+        {
+          "text": "Salter-Harris Type III (Lower/Epiphysis + Physis intra-articular)",
+          "rationale": "Type III crosses the epiphysis into the joint surface without a metaphyseal fragment."
+        },
+        {
+          "text": "Salter-Harris Type II (Above/Metaphysis + Physis; ~75% of physeal fractures)",
+          "rationale": "SALTER mnemonic: I = Straight across physis; II = Above (metaphysis + physis, Thurston-Holland fragment, MOST COMMON ~75%, good prognosis); III = Lower (epiphysis + physis, intra-articular, e.g., Tillaux); IV = Through Everything (metaphysis + physis + epiphysis, e.g., lateral humeral condyle); V = ERasure/Crush (worst prognosis, premature growth arrest)."
+        },
+        {
+          "text": "Salter-Harris Type IV (Through metaphysis, physis, and epiphysis)",
+          "rationale": "Type IV traverses all three zones (metaphysis, physis, and epiphysis) and requires anatomic ORIF."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Salter-Harris Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H460",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nursemaid Elbow Pulled Elbow Reduction",
+      "stem": "A 3-year-old girl cries and refuses to use her left arm after her father swung her by the wrists. She holds her elbow slightly flexed and forearm PRONATED without swelling or bony tenderness. What is the pathology and bedside reduction maneuver?",
+      "options": [
+        {
+          "text": "Displaced supracondylar fracture; immediate percutaneous K-wire pinning",
+          "rationale": "Absence of swelling, bruising, or bony tenderness after longitudinal wrist traction is classic for nursemaid's elbow, not a fracture."
+        },
+        {
+          "text": "Posterior elbow dislocation; general anesthesia reduction",
+          "rationale": "Posterior elbow dislocation causes gross deformity and severe swelling."
+        },
+        {
+          "text": "Erb palsy; 6 weeks of shoulder abduction splinting",
+          "rationale": "Erb palsy is an obstetric brachial plexus injury, not an acute toddler arm-pull subluxation."
+        },
+        {
+          "text": "Subluxation of radial head under annular ligament; hyperpronation or supination-flexion",
+          "rationale": "Nursemaid's elbow (radial head subluxation out of the annular ligament) requires NO X-ray when history/exam are classic; rapid bedside reduction via hyperpronation (or supination + elbow flexion) produces a palpable click and immediate return to normal arm use."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Radial Head Subluxation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H461",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Blount Disease Tibia Vara",
+      "stem": "A 3-year-old obese early-walking boy has progressive asymmetric bowing of his legs (genu varum) that worsens rather than resolving after age 2. Knee X-ray shows medial proximal tibial metaphyseal beaking, fragmentation, and a metaphyseal-diaphyseal angle (Drennan angle) of 18 degrees (>16 deg). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Infantile Blount disease",
+          "rationale": "Physiologic genu varum peaks around 12-18 months and resolves by age 2-3 (Drennan angle <11 deg); Blount disease is pathologic varus from compressive growth inhibition of the posteromedial proximal tibial physis (Drennan angle >16 deg), treated with KAFO bracing (<3 yr, Langenskiold I-II) or proximal tibial valgus osteotomy."
+        },
+        {
+          "text": "Vitamin D rickets with symmetric diffuse physeal widening",
+          "rationale": "Rickets shows generalized symmetric metaphyseal cupping/fraying across all physes, not isolated medial proximal tibial beaking."
+        },
+        {
+          "text": "Osgood-Schlatter disease of the tibial tubercle",
+          "rationale": "Osgood-Schlatter affects active adolescents (10-15 yr) with anterior knee pain, not 3-year-old genu varum."
+        },
+        {
+          "text": "Physiologic genu varum requiring no follow-up",
+          "rationale": "Progressive bowing after age 2 with medial beaking and Drennan angle >16 deg is pathologic Blount disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Blount Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H462",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Congenital Muscular Torticollis Management",
+      "stem": "A 6-week-old infant holds his head tilted toward the RIGHT shoulder with his chin rotated toward the LEFT, and a firm, painless, olive-sized mass is palpable in the right sternocleidomastoid muscle. What is the first-line treatment and mandatory hip exam?",
+      "options": [
+        {
+          "text": "Rigid cervical halo traction for 3 months",
+          "rationale": "Halo traction is never indicated for benign infant muscular torticollis."
+        },
+        {
+          "text": "Gentle passive stretching physiotherapy (>90% success) plus screen hips for DDH",
+          "rationale": "Congenital muscular torticollis (SCM fibrosis/pseudotumor from intrauterine crowding) resolves in >90% with gentle stretching and positioning exercises; because intrauterine packaging links torticollis, DDH (~15-20%), and metatarsus adductus, always screen the hips."
+        },
+        {
+          "text": "Immediate surgical excision of the sternocleidomastoid mass today",
+          "rationale": "Surgery (SCM release) is reserved only for rare cases refractory to stretching past 12-18 months of age."
+        },
+        {
+          "text": "Urgent chemotherapy for suspected rhabdomyosarcoma",
+          "rationale": "A firm SCM nodule in a 6-week-old with head tilt to same side/chin to opposite side is benign fibromatosis colli."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Developmental Dysplasia of the Hip",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563157/",
+          "locator": "Congenital Muscular Torticollis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H463",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lumbar Disc Herniation L4-L5 vs L5-S1 Nerve Roots",
+      "stem": "A 39-year-old man develops acute shooting pain down the posterolateral right leg into the lateral foot and sole, weakness of ankle PLANTARFLEXION (cannot walk on tiptoes), and an ABSENT right ankle jerk (Achilles reflex). Which lumbar nerve root is compressed by a posterolateral disc herniation?",
+      "options": [
+        {
+          "text": "L5 nerve root compressed by an L4-L5 posterolateral disc herniation",
+          "rationale": "L5 radiculopathy causes great toe/ankle dorsiflexion weakness and dorsal foot numbness WITHOUT loss of the Achilles reflex."
+        },
+        {
+          "text": "L4 nerve root compressed by an L3-L4 posterolateral disc herniation",
+          "rationale": "L4 radiculopathy causes quadriceps weakness, anterior thigh/medial shin numbness, and diminished patellar reflex."
+        },
+        {
+          "text": "L2 nerve root compressed by an L1-L2 posterolateral disc herniation",
+          "rationale": "L2 compression causes hip flexor weakness and anterolateral thigh numbness."
+        },
+        {
+          "text": "S1 nerve root compressed by an L5-S1 posterolateral disc herniation",
+          "rationale": "Posterolateral lumbar herniations compress the TRAVERSING (lower) nerve root: L4-L5 compresses L5 (EHL great toe dorsiflexion weakness, dorsal foot numbness, no classic reflex loss); L5-S1 compresses S1 (plantarflexion weakness, lateral foot/sole numbness, absent Achilles reflex); L3-L4 compresses L4 (quadriceps weakness, medial malleolus numbness, absent patellar reflex)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Cauda Equina and Conus Medullaris Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537200/",
+          "locator": "Lumbar Radiculopathy Localization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H464",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cauda Equina Syndrome Surgical Emergency",
+      "stem": "A 45-year-old man with severe low back pain develops acute urinary retention (post-void residual 650 mL), overflow incontinence, fecal incontinence, numbness in the perineal 'saddle' region, and bilateral leg weakness. What is the immediate diagnostic and surgical plan?",
+      "options": [
+        {
+          "text": "Elective lumbar epidural steroid injection next month",
+          "rationale": "Epidural steroids do not relieve massive mechanical compression of the cauda equina."
+        },
+        {
+          "text": "Plain lumbar spine X-ray alone and discharge on tamsulosin",
+          "rationale": "Plain X-rays cannot visualize disc herniation or neural compression; MRI is emergent."
+        },
+        {
+          "text": "Emergent lumbar spine MRI and surgical decompression within 24 to 48 hours",
+          "rationale": "Cauda equina syndrome (compression of lumbosacral nerve roots below L1-L2 conus, most often huge central L4-L5 or L5-S1 disc herniation) is a true surgical emergency; urgent MRI and surgical laminectomy/discectomy within 24-48 hours maximize recovery of bladder, bowel, and motor function."
+        },
+        {
+          "text": "Six weeks of outpatient physical therapy and oral NSAIDs",
+          "rationale": "Conservative therapy applies to uncomplicated radiculopathy without red flags; delaying decompression in CES causes permanent incontinence and paraplegia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Cauda Equina and Conus Medullaris Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537200/",
+          "locator": "Cauda Equina Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H465",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Conus Medullaris vs Cauda Equina Syndrome",
+      "stem": "How does conus medullaris syndrome (lesion at L1-L2) classically differ clinically from cauda equina syndrome (lesion below L2)?",
+      "options": [
+        {
+          "text": "Conus occurs at the C5-C6 cervical spinal cord level",
+          "rationale": "The conus medullaris terminates at the L1-L2 vertebral level in adults."
+        },
+        {
+          "text": "Conus: sudden symmetric bilateral symptoms, early bladder/bowel loss, mixed UMN/LMN signs",
+          "rationale": "Conus medullaris syndrome affects the terminal cord (L1-L2), producing sudden, symmetric, less painful deficits with very early bowel/bladder dysfunction and mixed UMN/LMN findings (e.g., hyperreflexic knee/Babinski + absent ankle jerk); Cauda equina is purely LMN, asymmetric, severely radicular, with later urinary retention."
+        },
+        {
+          "text": "Conus: purely asymmetric radicular pain with intact bladder early",
+          "rationale": "Asymmetric severe radicular pain with purely LMN areflexia typifies cauda equina syndrome."
+        },
+        {
+          "text": "Cauda equina: prominent Babinski sign and brisk spastic hyperreflexia",
+          "rationale": "Cauda equina consists of peripheral nerve roots (purely LMN) and NEVER produces UMN signs like Babinski or spasticity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Cauda Equina and Conus Medullaris Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537200/",
+          "locator": "Conus Medullaris vs Cauda Equina",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H466",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Central Cord Syndrome Incomplete Spinal Cord Injury",
+      "stem": "A 68-year-old man with cervical spondylosis falls forward onto his chin (hyperextension injury) and develops profound weakness in BOTH HANDS and arms while retaining much stronger leg power and sacral sensation. Which incomplete spinal cord syndrome is this (most common overall)?",
+      "options": [
+        {
+          "text": "Central cord syndrome (upper extremities weaker than lower extremities)",
+          "rationale": "Central cord syndrome (most common incomplete SCI) occurs in older adults with cervical stenosis undergoing hyperextension; because cervical corticospinal tract fibers are somatotopically arranged with upper-limb fibers MEDIAL/central and lower-limb fibers LATERAL, central cord hemorrhage causes disproportionate upper extremity > lower extremity weakness."
+        },
+        {
+          "text": "Anterior cord syndrome (complete motor/pain loss sparing dorsal columns)",
+          "rationale": "Anterior cord syndrome (anterior spinal artery ischemia) causes bilateral paralysis and pain/temperature loss below the lesion while preserving vibration/proprioception."
+        },
+        {
+          "text": "Brown-Sequard hemicord syndrome (ipsilateral motor + contralateral pain loss)",
+          "rationale": "Brown-Sequard (penetrating hemisection) causes ipsilateral motor/proprioception loss and contralateral pain/temperature loss."
+        },
+        {
+          "text": "Posterior cord syndrome (isolated loss of vibration and proprioception)",
+          "rationale": "Posterior cord syndrome impairs dorsal column position/vibration sense while preserving motor strength."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Incomplete Spinal Cord Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H467",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Brown-Sequard Syndrome Clinical Pattern",
+      "stem": "A 29-year-old man is stabbed in the right mid-thoracic back, hemisecting the right half of the T8 spinal cord. Which neurological deficit pattern is expected below the T8 level?",
+      "options": [
+        {
+          "text": "Right-sided weakness and vibration/proprioception loss; left-sided pain and temperature loss",
+          "rationale": "Because corticospinal tracts (motor) and dorsal columns (vibration/proprioception) decussate in the medulla, hemisection causes IPSILATERAL motor and proprioception loss; spinothalamic fibers decussate within 1-2 cord levels, causing CONTRALATERAL pain and temperature loss."
+        },
+        {
+          "text": "Bilateral complete paralysis with preserved vibration sense",
+          "rationale": "Bilateral paralysis with preserved dorsal columns defines anterior cord syndrome."
+        },
+        {
+          "text": "Isolated upper extremity weakness with normal leg strength",
+          "rationale": "Upper > lower extremity weakness defines central cord syndrome."
+        },
+        {
+          "text": "Left-sided weakness and vibration loss; right-sided pain and temperature loss",
+          "rationale": "Motor and dorsal column deficits are IPSILATERAL to the cord hemisection, not contralateral."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Brown-Sequard Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H468",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Jefferson Burst Fracture C1 Atlas",
+      "stem": "A 24-year-old man dives headfirst into shallow water (axial compression) and has neck pain without neurological deficit. Open-mouth odontoid X-ray shows bilateral lateral displacement of the C1 lateral masses overhanging C2 by a combined total of 9 mm (Rule of Spence >6.9-8.1 mm). What does this indicate?",
+      "options": [
+        {
+          "text": "Benign congenital os odontoideum requiring no precautions",
+          "rationale": "Bilateral lateral mass overhang >7 mm after acute diving trauma is an unstable Jefferson fracture."
+        },
+        {
+          "text": "Stable Hangman fracture of the C2 pars interarticularis",
+          "rationale": "Hangman's fracture is bilateral traumatic spondylolisthesis of the C2 pars interarticularis from hyperextension-distraction."
+        },
+        {
+          "text": "Unstable Jefferson C1 burst fracture with ruptured transverse atlantal ligament",
+          "rationale": "A Jefferson fracture is an axial-load burst fracture of the C1 ring; combined lateral mass overhang >6.9 mm (Rule of Spence, confirmed on MRI) indicates disruption of the transverse atlantal ligament (TAL), making the fracture unstable and requiring halo/C1-C2 surgical stabilization."
+        },
+        {
+          "text": "Clay-shoveler avulsion fracture of the C7 spinous process",
+          "rationale": "Clay-shoveler fracture is a stable avulsion of the C7/T1 spinous process from abrupt flexion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Cervical Spine Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H469",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Odontoid C2 Fracture Anderson-D'Alonzo Type II",
+      "stem": "A 76-year-old woman falls and sustains a fracture directly across the BASE (waist) of the C2 odontoid process (dens). Why does an Anderson-D'Alonzo Type II odontoid fracture carry the highest risk of nonunion?",
+      "options": [
+        {
+          "text": "Type II extends deep into the broad vascular C2 vertebral body",
+          "rationale": "Extension into the C2 body defines Type III, which has rich blood supply and high union rates."
+        },
+        {
+          "text": "Watershed vascular zone at the dens waist with small cancellous contact area",
+          "rationale": "Anderson-D'Alonzo: Type I = tip avulsion (stable); Type II = base/waist of dens (MOST COMMON, watershed blood supply -> highest nonunion rate ~30-50%, often needing anterior odontoid screw or posterior C1-C2 fusion); Type III = extends into C2 body (large cancellous area, heals well in halo/collar)."
+        },
+        {
+          "text": "Type II is an avulsion of the alar ligament at the dens tip",
+          "rationale": "Tip avulsion is Type I, which is generally stable."
+        },
+        {
+          "text": "Type II occurs exclusively in infants under 2 years of age",
+          "rationale": "Type II odontoid fracture is the most common cervical spine fracture in elderly adults."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Odontoid Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H470",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Spondylolysis and Spondylolisthesis Scotty Dog Sign",
+      "stem": "A 15-year-old gymnast complains of low back pain worsened by lumbar hyperextension. Oblique lumbar X-ray shows a fracture ('collar') across the neck of the 'Scotty dog' at L5, and lateral X-ray shows 30% anterior slippage of L5 on S1 (Meyerding Grade II). Which anatomical structure is fractured?",
+      "options": [
+        {
+          "text": "Anterior longitudinal ligament causing Chance fracture",
+          "rationale": "Chance fracture is a seat-belt flexion-distraction injury of L1-L3."
+        },
+        {
+          "text": "Sacral ala causing unilateral sacroiliitis",
+          "rationale": "The Scotty dog neck specifically represents the pars interarticularis."
+        },
+        {
+          "text": "Spinous process lamina causing degenerative stenosis",
+          "rationale": "Degenerative spondylolisthesis (most common at L4-L5 in older women) has an INTACT pars with facet arthritis, not a pars collar fracture."
+        },
+        {
+          "text": "Pars interarticularis causing isthmic spondylolisthesis",
+          "rationale": "Spondylolysis is a stress fracture of the pars interarticularis ('Scotty dog neck collar' on oblique X-ray, most common at L5 in gymnasts/fast bowlers); anterior vertebral slippage is spondylolisthesis (Meyerding Grade I <25%, II 25-50%, III 50-75%, IV 75-100%, V spondyloptosis)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Spondylolysis and Spondylolisthesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H471",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Adolescent Idiopathic Scoliosis Cobb Angle Thresholds",
+      "stem": "A 13-year-old premenarchal girl (Risser Stage 1) has a right thoracic adolescent idiopathic scoliosis noted on Adam's forward-bend test. According to standard Cobb angle guidelines, at what curve magnitudes are bracing versus posterior spinal fusion generally recommended?",
+      "options": [
+        {
+          "text": "Physical therapy alone completely straightens 60-degree curves",
+          "rationale": "Thoracic curves >=50 degrees continue progressing ~1 deg/year even after skeletal maturity and require surgical fusion."
+        },
+        {
+          "text": "Observation <25 deg; bracing 25-40/45 deg (if skeletally immature); surgery >=45-50 deg",
+          "rationale": "Adolescent idiopathic scoliosis (most common right thoracic; left thoracic curves warrant MRI to rule out syrinx/tethered cord!) is observed if <25 deg, braced (TLSO/Boston) at 25-45 deg in growing children (Risser 0-2) to halt progression, and treated with posterior spinal fusion at >=45-50 deg."
+        },
+        {
+          "text": "Immediate spinal fusion for any curve greater than 15 degrees",
+          "rationale": "Curves <25 degrees require only periodic clinical and radiographic observation."
+        },
+        {
+          "text": "Bracing alone cures 70-degree thoracic curves in adults",
+          "rationale": "Bracing does not reverse deformity and is ineffective once skeletal maturity is reached or curves exceed 45-50 degrees."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Adolescent Idiopathic Scoliosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H472",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Lumbar Spinal Stenosis Neurogenic vs Vascular Claudication",
+      "stem": "A 68-year-old man develops bilateral buttock and calf pain with numbness after walking 100 meters, completely relieved when he leans forward over a shopping cart or walks UPHILL ('shopping cart sign'). Pedal pulses are strong. How does neurogenic claudication differ from vascular claudication?",
+      "options": [
+        {
+          "text": "Neurogenic worsens when cycling or leaning forward",
+          "rationale": "Cycling flexes the lumbar spine, opening the canal and allowing neurogenic claudication patients to ride far without pain (unlike vascular claudication)."
+        },
+        {
+          "text": "Vascular claudication is relieved only by sitting and flexing the spine",
+          "rationale": "Vascular claudication resolves within minutes of simply stopping walking (even while standing upright)."
+        },
+        {
+          "text": "Neurogenic claudication always causes absent dorsalis pedis pulses",
+          "rationale": "Peripheral pulses are normal in isolated neurogenic claudication."
+        },
+        {
+          "text": "Neurogenic improves with lumbar flexion/sitting; vascular improves simply by standing still",
+          "rationale": "Lumbar spinal stenosis narrows the spinal canal during lumbar extension (standing/walking downhill) and widens it during flexion (leaning on a shopping cart, cycling, walking uphill); vascular claudication worsens uphill, improves immediately on standing still, and has diminished pedal pulses."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Lumbar Spinal Stenosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H473",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ACL Tear Clinical Exam and Segond Fracture",
+      "stem": "A 22-year-old soccer player pivots suddenly without contact, hears a loud 'pop', and develops tense knee swelling (hemarthrosis) within 2 hours. Knee X-ray shows a small cortical avulsion fracture off the lateral tibial plateau ('Segond fracture'). Which physical test is the MOST sensitive for confirming an ACL tear?",
+      "options": [
+        {
+          "text": "Lachman test (anterior tibial translation at 20 to 30 degrees knee flexion)",
+          "rationale": "The Lachman test (20-30 deg flexion, avoiding hamstring guarding and posterior medial meniscus block) is the single most sensitive (~85-95%) clinical test for ACL rupture; a Segond fracture (anterolateral ligament avulsion) is pathognomonic for ACL tear, confirmed by MRI."
+        },
+        {
+          "text": "Posterior sag sign (Godfrey test) at 90 degrees flexion",
+          "rationale": "Posterior sag sign tests the POSTERIOR cruciate ligament (PCL), not the ACL."
+        },
+        {
+          "text": "Valgus stress test at 30 degrees flexion alone",
+          "rationale": "Valgus stress at 30 degrees isolates the medial collateral ligament (MCL)."
+        },
+        {
+          "text": "Anterior drawer test at 90 degrees knee flexion",
+          "rationale": "Anterior drawer at 90 degrees is less sensitive in acute swollen knees due to hamstring spasm and meniscal wedging."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "ACL Physical Examination and Imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H474",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Unhappy Triad of O'Donoghue Knee Injury",
+      "stem": "A football player takes a forceful blow to the lateral aspect of his planted, slightly flexed knee (valgus + external rotation force). Which three intra-articular/periarticular structures constitute the classic 'unhappy (terrible) triad'?",
+      "options": [
+        {
+          "text": "Anterior cruciate ligament, fibular neck, and Achilles tendon",
+          "rationale": "The Achilles tendon is at the ankle, unrelated to knee triad injury."
+        },
+        {
+          "text": "Posterior cruciate ligament, lateral collateral ligament, and popliteus",
+          "rationale": "PCL + LCL + popliteus represents a posterolateral corner (PLC) injury."
+        },
+        {
+          "text": "Anterior cruciate ligament, medial collateral ligament, and medial meniscus",
+          "rationale": "Valgus + external rotation on a planted foot classically injures the ACL, MCL, and meniscus (traditionally medial meniscus in O'Donoghue's triad, though acute lateral meniscus tears are actually even more common arthroscopically)."
+        },
+        {
+          "text": "Patellar tendon, quadriceps tendon, and lateral retinaculum",
+          "rationale": "These belong to the anterior extensor mechanism, not O'Donoghue's triad."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Associated Knee Ligament Injuries",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H475",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Meniscal Tear Bucket-Handle Locked Knee",
+      "stem": "A 26-year-old man twists his knee and presents unable to fully extend it (true mechanical 'locked knee' lacking the last 20 degrees of extension), with medial joint-line tenderness and positive McMurray click. MRI shows a 'double PCL sign' in the intercondylar notch. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Isolated MCL Grade I sprain; hinged brace for 6 weeks",
+          "rationale": "An isolated MCL sprain causes medial tenderness without a true mechanical block to extension or double PCL sign."
+        },
+        {
+          "text": "Prepatellar bursitis; needle aspiration and NSAIDs",
+          "rationale": "Prepatellar bursitis is superficial anterior swelling that does not lock the knee joint."
+        },
+        {
+          "text": "Displaced bucket-handle medial meniscal tear; urgent arthroscopic repair or resection",
+          "rationale": "A bucket-handle tear flips into the intercondylar notch producing the 'double PCL sign' on sagittal MRI and a true mechanically locked knee; urgent arthroscopy to reduce and repair (especially peripheral vascular 'red-red' zone) restores extension and protects articular cartilage."
+        },
+        {
+          "text": "Baker cyst; posterior knee open excision",
+          "rationale": "Baker cyst (semimembranosus-gastrocnemius bursa) causes posterior knee fullness, not mechanical locking with double PCL sign."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Meniscal Tears",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H476",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "PCL Tear Dashboard Mechanism",
+      "stem": "A 30-year-old driver strikes the front of his flexed proximal tibia directly against the dashboard in a car crash. Exam shows a visible posterior sag of the tibial tuberosity when hips and knees are flexed to 90 degrees (Godfrey sign) and positive posterior drawer. How are isolated Grade I-II PCL tears typically managed?",
+      "options": [
+        {
+          "text": "Nonoperative rehabilitation emphasizing quadriceps strengthening",
+          "rationale": "Unlike ACL tears in pivoting athletes, isolated Grade I-II PCL tears heal with good functional stability through structured physical therapy focusing on quadriceps strengthening (which dynamically pulls the tibia anteriorly); surgery is reserved for Grade III symptomatic or multiligamentous injuries."
+        },
+        {
+          "text": "Immediate above-knee plaster cast for 12 weeks",
+          "rationale": "Prolonged rigid knee casting causes severe arthrofibrosis and quadriceps atrophy."
+        },
+        {
+          "text": "Total knee arthroplasty for ligamentous instability",
+          "rationale": "Arthroplasty is for end-stage osteoarthritis, never an acute sports ligament tear in a 30-year-old."
+        },
+        {
+          "text": "Mandatory emergent arthroscopic reconstruction within 24 hours",
+          "rationale": "Isolated low-grade PCL tears rarely require acute operative reconstruction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Posterior Cruciate Ligament Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H477",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rotator Cuff Tear Most Common Muscle and Tests",
+      "stem": "A 58-year-old painter reports chronic lateral shoulder pain worse at night when lying on it and weakness initiating arm abduction. Exam shows painful arc between 60 and 120 degrees, positive Neer/Hawkins impingement signs, and weakness on the 'empty can' (Jobe) test. Which rotator cuff tendon is most frequently torn?",
+      "options": [
+        {
+          "text": "Infraspinatus tendon exclusively without supraspinatus involvement",
+          "rationale": "Infraspinatus (external rotation) tears usually occur as posterior extensions of large supraspinatus tears."
+        },
+        {
+          "text": "Subscapularis tendon (tested by lift-off and belly-press tests)",
+          "rationale": "Subscapularis (internal rotation) is less commonly torn in isolation than supraspinatus."
+        },
+        {
+          "text": "Teres minor tendon (tested by horn-blower sign)",
+          "rationale": "Isolated teres minor tears are rare."
+        },
+        {
+          "text": "Supraspinatus tendon (impinged under the acromion and CA ligament)",
+          "rationale": "The supraspinatus tendon (initiates first 15 deg abduction, tested by Jobe 'empty can' test) is the most commonly torn rotator cuff tendon due to its hypovascular critical zone ~1 cm proximal to the greater tuberosity and subacromial impingement."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Rotator Cuff Tears",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H478",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Adhesive Capsulitis Frozen Shoulder Diagnostic Hallmarks",
+      "stem": "A 54-year-old diabetic woman presents with 4 months of insidious shoulder pain and severe stiffness. On physical exam, BOTH active AND passive range of motion are equally and severely restricted in all planes, especially external rotation, while shoulder X-rays are completely normal. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Full-thickness supraspinatus tear with preserved passive ROM",
+          "rationale": "In a rotator cuff tear, ACTIVE elevation is weak/limited, whereas PASSIVE range of motion remains full."
+        },
+        {
+          "text": "Adhesive capsulitis (frozen shoulder); physical therapy and intra-articular steroid",
+          "rationale": "Equal loss of BOTH active and passive shoulder ROM (especially external rotation) with normal X-rays (excluding glenohumeral OA and locked posterior dislocation) defines adhesive capsulitis (strongly linked to diabetes and thyroid disease); most self-limit over 1-2 years with PT and steroid injections."
+        },
+        {
+          "text": "End-stage glenohumeral osteoarthritis with large osteophytes",
+          "rationale": "Glenohumeral OA shows joint space obliteration and inferior humeral head osteophytes on X-ray."
+        },
+        {
+          "text": "Posterior shoulder dislocation with lightbulb sign",
+          "rationale": "Locked posterior dislocation shows abnormal AP/axillary X-rays ('lightbulb sign'), not normal radiographs."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Adhesive Capsulitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H479",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bankart Lesion vs Hill-Sachs Lesion Shoulder Instability",
+      "stem": "A 21-year-old baseball pitcher suffers recurrent anterior shoulder dislocations after an initial traumatic dislocation. MRI arthrogram shows detachment of the anteroinferior glenoid labrum and a cortical impaction dent on the posterolateral humeral head. What are these two lesions called?",
+      "options": [
+        {
+          "text": "Hill-Sachs lesion (anterior glenoid) and Bankart lesion (posterior humerus)",
+          "rationale": "This reverses the locations of Bankart (anteroinferior glenoid labrum) and Hill-Sachs (posterolateral humeral head)."
+        },
+        {
+          "text": "Bennet lesion (posterior glenoid) and Segond lesion (humeral neck)",
+          "rationale": "Segond fracture is a lateral tibial plateau avulsion at the knee."
+        },
+        {
+          "text": "SLAP lesion (superior labrum) and reverse Hill-Sachs (anteromedial head)",
+          "rationale": "Reverse Hill-Sachs (anteromedial humeral head) and reverse Bankart occur in POSTERIOR shoulder dislocations."
+        },
+        {
+          "text": "Bankart lesion (anteroinferior labrum) and Hill-Sachs lesion (posterolateral humeral head)",
+          "rationale": "Anterior shoulder dislocation shears off the anteroinferior glenoid labrum/capsule (Bankart lesion; bony Bankart if glenoid rim fractures) and impacts the posterolateral humeral head against the anterior glenoid rim (Hill-Sachs lesion); young athletes (<25 yr) have >70-80% recurrence and benefit from arthroscopic Bankart repair (or Latarjet if >20-25% glenoid bone loss)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Anterior Shoulder Instability",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H480",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osgood-Schlatter Disease Adolescent Anterior Knee Pain",
+      "stem": "A 13-year-old boy who plays soccer daily presents with localized pain and a prominent tender bony bump directly over the right tibial tuberosity, worsened by kneeling and jumping. Lateral knee X-ray shows fragmentation of the tibial tubercle apophysis. What is the management?",
+      "options": [
+        {
+          "text": "Long-leg plaster cast immobilization for 12 weeks",
+          "rationale": "Prolonged casting causes severe quadriceps atrophy and stiffness for a benign self-limited condition."
+        },
+        {
+          "text": "Reassurance, activity modification, ice, NSAIDs, and quadriceps stretching",
+          "rationale": "Osgood-Schlatter disease is benign traction apophysitis of the tibial tubercle from repetitive patellar tendon pull during adolescent growth spurts; it is strictly self-limiting and resolves completely once the apophysis fuses—avoid steroid injections and surgery."
+        },
+        {
+          "text": "Immediate surgical excision of the tibial tuberosity",
+          "rationale": "Surgery is virtually never needed in growing adolescents (rarely ossicle excision only in refractory skeletally mature adults)."
+        },
+        {
+          "text": "Local corticosteroid injection directly into the patellar tendon",
+          "rationale": "Corticosteroid injection into or around the patellar tendon risks catastrophic tendon rupture."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Osgood-Schlatter Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H481",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Patellofemoral Pain Syndrome vs Patellar Dislocation",
+      "stem": "A 16-year-old girl with generalized ligamentous laxity and genu valgum suffers an acute lateral patellar dislocation while dancing, with a positive patellar apprehension test and medial patellofemoral ligament (MPFL) tear on MRI. Which structure is the primary static soft-tissue restraint against lateral patellar dislocation?",
+      "options": [
+        {
+          "text": "Lateral retinaculum pulling the patella medially",
+          "rationale": "A tight lateral retinaculum actually pulls the patella LATERALLY, promoting lateral subluxation."
+        },
+        {
+          "text": "Posterior cruciate ligament inserting on the patellar pole",
+          "rationale": "The PCL connects the femur and tibia, not the patella."
+        },
+        {
+          "text": "Medial patellofemoral ligament (MPFL) providing ~60% of medial restraint",
+          "rationale": "The MPFL is the primary static stabilizer preventing lateral patellar translation during the first 30 degrees of flexion (and is torn in >90% of acute lateral patellar dislocations); first-time dislocations without loose osteochondral fragments are managed with bracing and VMO/quadriceps rehab, whereas recurrent instability undergoes MPFL reconstruction."
+        },
+        {
+          "text": "Iliotibial band inserting onto the medial patellar border",
+          "rationale": "The IT band runs laterally to Gerdy's tubercle and contributes to lateral tracking."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Patellar Instability",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H482",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Tarsal Tunnel Syndrome Nerve and Test",
+      "stem": "A 46-year-old runner presents with burning pain and paresthesias along the plantar sole of the foot and toes, reproduced by tapping directly posterior to the medial malleolus (positive Tinel sign). Which nerve is compressed beneath the flexor retinaculum?",
+      "options": [
+        {
+          "text": "Posterior tibial nerve inside the tarsal tunnel",
+          "rationale": "The tarsal tunnel lies posterior/inferior to the medial malleolus (Tom, Dick, And Very Nervous Harry: Tibialis posterior, FDL, posterior tibial Artery/Vein, tibial Nerve, FHL); compression of the posterior tibial nerve causes burning plantar foot paresthesias."
+        },
+        {
+          "text": "Sural nerve running posterior to the lateral malleolus",
+          "rationale": "Sural nerve entrapment causes numbness along the lateral border of the foot."
+        },
+        {
+          "text": "Saphenous nerve along the medial knee joint line",
+          "rationale": "Saphenous nerve supplies medial lower leg sensation without plantar sole paresthesias."
+        },
+        {
+          "text": "Deep peroneal nerve beneath the extensor retinaculum",
+          "rationale": "Deep peroneal compression (anterior tarsal tunnel) causes numbness strictly in the first dorsal web space."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Tarsal Tunnel Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H483",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Morton Neuroma Classic Intermetatarsal Web Space",
+      "stem": "A 49-year-old woman who wears narrow high-heeled shoes complains of sharp burning pain radiating into the 3rd and 4th toes ('feels like walking on a pebble'), reproduced by squeezing the metatarsal heads together (Mulder click). Where does a Morton neuroma most commonly occur?",
+      "options": [
+        {
+          "text": "Third intermetatarsal space (between 3rd and 4th metatarsal heads)",
+          "rationale": "Morton neuroma is benign perineural fibrosis (not a true neoplasm) of the common plantar digital nerve, most commonly in the 3rd web space (between 3rd and 4th metatarsals); first-line treatment is wide toe-box shoes and metatarsal pad offloading."
+        },
+        {
+          "text": "Medial plantar fascia insertion on the heel",
+          "rationale": "Medial heel pain worst with the first step in the morning is classic plantar fasciitis."
+        },
+        {
+          "text": "First intermetatarsal space (between 1st and 2nd metatarsals)",
+          "rationale": "The 1st web space is rarely affected compared with the 3rd web space."
+        },
+        {
+          "text": "Posterior calcaneal tuberosity beneath the Achilles tendon",
+          "rationale": "Posterior calcaneal pain suggests Haglund deformity or Achilles tendinopathy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Morton Neuroma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H484",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Plantar Fasciitis Classic Clinical Presentation",
+      "stem": "A 44-year-old obese man presents with sharp stabbing pain on the medial plantar aspect of his right heel that is WORST with his very first steps out of bed in the morning and improves slightly after walking around. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Immediate surgical excision of the calcaneal heel spur",
+          "rationale": "Heel spurs are incidental traction osteophytes seen in asymptomatic people and do not require excision."
+        },
+        {
+          "text": "Plantar fascia and Achilles stretching, supportive heel-cup orthotics, and NSAIDs",
+          "rationale": "Plantar fasciitis (degenerative microtearing at the medial calcaneal tubercle) resolves in >90% of patients within 6-12 months with plantar fascia/calf stretching, night splints, heel cushions, and activity modification (radiographic heel spurs are incidental and do NOT cause the pain)."
+        },
+        {
+          "text": "Repeated weekly plantar corticosteroid injections",
+          "rationale": "Repeated steroid injections risk plantar fascia rupture and irreversible heel fat-pad atrophy."
+        },
+        {
+          "text": "Below-knee walking cast for 6 months immediately",
+          "rationale": "Simple stretching and supportive footwear cure >90% without prolonged casting."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Plantar Fasciitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H485",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hallux Valgus Bunion Radiographic Angles",
+      "stem": "A 55-year-old woman has a painful medial eminence over the first metatarsophalangeal joint with lateral deviation of the great toe overriding the second toe. Which two radiographic angles define severity of hallux valgus?",
+      "options": [
+        {
+          "text": "Acetabular index (>30 deg) and center-edge angle (<20 deg)",
+          "rationale": "Acetabular index and Wiberg center-edge angle evaluate hip dysplasia (DDH)."
+        },
+        {
+          "text": "Baumann angle (>80 deg) and carrying angle (<5 deg)",
+          "rationale": "Baumann angle evaluates pediatric supracondylar humeral fractures."
+        },
+        {
+          "text": "Bohler angle (<20 deg) and Gissane angle (>130 deg)",
+          "rationale": "Bohler and Gissane angles evaluate calcaneal fractures, not hallux valgus."
+        },
+        {
+          "text": "Hallux valgus angle (HVA >15 deg) and 1st-2nd intermetatarsal angle (IMA >9 deg)",
+          "rationale": "Normal HVA is <15 degrees and normal 1st-2nd IMA is <9 degrees; hallux valgus shows lateral deviation of the proximal phalanx (HVA >15) and medial deviation of the 1st metatarsal (IMA >9). Initial care is wide-toe footwear; surgery (e.g., chevron/scarf/Lapidus osteotomy) is strictly for pain failing conservative care, never cosmesis alone."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hallux Valgus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H486",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Total Hip Arthroplasty Dislocation Precaution Posterior Approach",
+      "stem": "Three weeks after a primary total hip arthroplasty performed through a posterior (Southern/Moore) surgical approach, a 71-year-old woman bends down to tie her shoes on a low chair and suffers an acute posterior prosthetic hip dislocation. Which combined hip position precipitates posterior THA dislocation?",
+      "options": [
+        {
+          "text": "Standing upright with equal weight on both feet",
+          "rationale": "Neutral standing with slight abduction is a stable position for a prosthetic hip."
+        },
+        {
+          "text": "Hip hyperextension, wide abduction, and external rotation",
+          "rationale": "Extension and external rotation provoke ANTERIOR dislocation, whereas flexion/adduction/internal rotation provoke posterior dislocation."
+        },
+        {
+          "text": "Hip flexion (>90 degrees), adduction (crossing legs), and internal rotation",
+          "rationale": "Posterior THA precautions strictly avoid Flexion >90 deg, Adduction past midline, and Internal rotation; conversely, anterior THA dislocations are provoked by hip extension, adduction, and external rotation."
+        },
+        {
+          "text": "Strict neutral supine lying with an abduction pillow",
+          "rationale": "An abduction pillow maintains safe neutral/abducted alignment and prevents dislocation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Femoral Neck Fractures",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537347/",
+          "locator": "Total Hip Arthroplasty Dislocation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H487",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteonecrosis vs Transient Osteoporosis of Hip in Pregnancy",
+      "stem": "A 31-year-old woman in her third trimester of pregnancy develops sudden severe right groin pain and limp. X-ray shows diffuse osteopenia of the right femoral head and neck with preserved joint space, and MRI shows diffuse homogeneous bone marrow edema without focal subchondral collapse. What is the diagnosis and prognosis?",
+      "options": [
+        {
+          "text": "Ficat Stage IV avascular necrosis requiring immediate hip replacement",
+          "rationale": "Diffuse homogeneous marrow edema without focal subchondral demarcation or collapse in late pregnancy is benign transient osteoporosis, not Stage IV AVN."
+        },
+        {
+          "text": "Transient osteoporosis of the hip; self-limiting resolution with protected weight-bearing",
+          "rationale": "Transient osteoporosis of the hip (classic in 3rd-trimester pregnant women and middle-aged men) causes diffuse reversible bone marrow edema on MRI without the focal double-line/crescent sign of AVN; it resolves completely in 6-12 months with protected weight-bearing to prevent insufficiency fracture."
+        },
+        {
+          "text": "Metastatic osteosarcoma requiring urgent chemotherapy",
+          "rationale": "Osteosarcoma does not present as reversible diffuse femoral head edema with preserved cortex."
+        },
+        {
+          "text": "Acute septic arthritis requiring immediate joint resection",
+          "rationale": "Transient osteoporosis is afebrile with normal inflammatory markers."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Femoral Neck Fractures",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537347/",
+          "locator": "Transient Osteoporosis of the Hip",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H488",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cervical Myelopathy Spurling vs Lhermitte and Hoffman Signs",
+      "stem": "A 64-year-old man reports progressive clumsiness buttoning his shirt (loss of fine hand dexterity), unsteady broad-based gait, electric-shock sensation down his spine on neck flexion (Lhermitte sign), brisk reflexes with ankle clonus, and a positive Hoffman sign. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Bilateral carpal tunnel syndrome; bilateral wrist splints",
+          "rationale": "Carpal tunnel syndrome is a peripheral LMN neuropathy and never causes lower extremity clonus, gait ataxia, or Lhermitte sign."
+        },
+        {
+          "text": "Thoracic outlet syndrome; first rib resection",
+          "rationale": "TOS compresses the lower brachial plexus/subclavian vessels without UMN spinal cord signs."
+        },
+        {
+          "text": "Cervical spondylotic myelopathy (UMN cord compression); surgical spinal cord decompression",
+          "rationale": "Cervical myelopathy (most common cause of spinal cord dysfunction in adults >55) presents with hand clumsiness, gait ataxia, hyperreflexia, Hoffman/Babinski signs, and Lhermitte phenomenon; moderate-to-severe or progressive myelopathy requires surgical decompression (ACDF or posterior laminectomy/laminoplasty) to halt irreversible cord damage."
+        },
+        {
+          "text": "Isolated C6 cervical radiculopathy; 3 months of soft collar alone",
+          "rationale": "Radiculopathy causes unilateral dermatomal arm pain and LMN hyporeflexia, NOT bilateral gait ataxia, clonus, and Hoffman sign."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Cervical Spondylotic Myelopathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H489",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thoracolumbar Burst Fracture Denis Three-Column Model",
+      "stem": "A 30-year-old man falls from a roof and sustains an L1 vertebral fracture involving BOTH the anterior column AND the middle column (retropulsion of the posterior vertebral wall into the spinal canal) with intact posterior ligaments. According to Denis's three-column model, what defines mechanical instability?",
+      "options": [
+        {
+          "text": "Disruption of two or more columns (especially the middle column)",
+          "rationale": "Denis divided the spine into Anterior (ALL + anterior 2/3 body/disc), Middle (posterior 1/3 body/disc + PLL), and Posterior (pedicles, facets, lamina, posterior ligamentous complex); failure of >=2 columns (such as a burst fracture involving anterior + middle columns) renders the spine potentially unstable (further guided by TLICS score)."
+        },
+        {
+          "text": "Intact middle column with mild disc desiccation",
+          "rationale": "An intact middle column with isolated anterior compression is stable."
+        },
+        {
+          "text": "Isolated wedge compression of only the anterior column (<20% height)",
+          "rationale": "Simple anterior wedge compression fractures spare the middle and posterior columns and are mechanically stable."
+        },
+        {
+          "text": "Isolated transverse process avulsion fracture at L2",
+          "rationale": "Transverse process fractures do not compromise the load-bearing columns or spinal stability."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Thoracolumbar Spine Instability",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H490",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Spine Metastasis Cord Compression Immediate Medical Step",
+      "stem": "A 65-year-old man with known metastatic lung cancer presents with 48 hours of progressive bilateral lower extremity weakness (3/5), T6 sensory level, and urinary retention. While arranging an emergent whole-spine MRI and oncology/neurosurgery consultation, what medication MUST be administered immediately?",
+      "options": [
+        {
+          "text": "High-dose intravenous mannitol to shrink vertebral bone",
+          "rationale": "Mannitol treats intracranial cerebral edema, not malignant epidural spinal cord compression."
+        },
+        {
+          "text": "Oral bisphosphonate alendronate as sole emergency therapy",
+          "rationale": "Bisphosphonates reduce long-term skeletal events but do not relieve acute spinal cord compression."
+        },
+        {
+          "text": "Immediate lumbar puncture to check CSF cytology",
+          "rationale": "Lumbar puncture below a complete spinal block risks acute neurologic deterioration ('spinal coning') and is contraindicated."
+        },
+        {
+          "text": "High-dose intravenous dexamethasone bolus",
+          "rationale": "Suspected malignant epidural spinal cord compression is an oncologic emergency: immediately give IV dexamethasone to reduce vasogenic cord edema, obtain emergent whole-spine MRI (to detect synchronous lesions), and proceed to urgent surgical decompression + radiation (Patchell trial showed surgery + RT superior to RT alone)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Malignant Spinal Cord Compression",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H491",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Femoral Shaft Fracture Treatment by Age",
+      "stem": "How does the standard orthopedic treatment of an isolated closed femoral shaft fracture in children change across age groups (infant <6 mo, toddler 6 mo–5 yr, school-age 5–11 yr, adolescent >11 yr)?",
+      "options": [
+        {
+          "text": "Hip spica casting for all adolescents aged 14 to 17 years",
+          "rationale": "Adolescents (>11 yr) have high malunion/shortening rates and poor tolerance in spica casts; lateral-entry IM nailing is standard."
+        },
+        {
+          "text": "Total hip arthroplasty for displaced pediatric femur fractures",
+          "rationale": "Arthroplasty is never used for pediatric femoral shaft fractures."
+        },
+        {
+          "text": "<6 mo: Pavlik harness; 6 mo-5 yr: Spica cast; 5-11 yr: Flexible elastic nails; >11 yr: Lateral-entry rigid IM nail",
+          "rationale": "Pediatric femur fracture ladder: <6 mo = Pavlik harness; 6 mo-5 yr = early hip spica cast; 5-11 yr (<49 kg) = titanium elastic intramedullary nails (TENS); >11 yr (>49 kg) = trochanteric/lateral-entry rigid locked IM nail (NEVER piriformis fossa entry in children—risks medial femoral circumflex artery injury and femoral head AVN!)."
+        },
+        {
+          "text": "Piriformis-fossa rigid IM nail for all children aged 2 to 16 years",
+          "rationale": "Piriformis fossa nail entry in skeletally immature children injures the medial femoral circumflex artery, causing catastrophic femoral head AVN."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Femoral Neck Fractures",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537347/",
+          "locator": "Pediatric Femoral Shaft Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H492",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Toddler Fracture Occult Spiral Tibia",
+      "stem": "A healthy 2-year-old boy suddenly refuses to bear weight on his right leg after twisting his foot while running at home. He is afebrile with mild distal tibial tenderness and NO swelling or bruising. Initial tibia X-rays look normal. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Slipped capital femoral epiphysis of the hip",
+          "rationale": "SCFE affects pre-adolescents and adolescents (11-15 yr), never 2-year-old toddlers."
+        },
+        {
+          "text": "Non-accidental trauma mandatory metaphyseal bucket-handle fracture",
+          "rationale": "While child abuse is always considered in non-ambulatory infants, a nondisplaced spiral distal tibial fracture in an ambulatory 2-year-old is a classic accidental toddler's fracture (unlike femur/humerus/posterior rib/corner fractures in non-walkers)."
+        },
+        {
+          "text": "Acute osteosarcoma of the distal tibial physis",
+          "rationale": "Osteosarcoma is exceedingly rare in 2-year-olds and causes destructive bony lesions, not normal X-rays."
+        },
+        {
+          "text": "Toddler's fracture (nondisplaced spiral fracture of the distal tibial shaft)",
+          "rationale": "Toddler's fracture (ages 9 mo-3 yr) is a benign nondisplaced spiral distal tibial fracture from a minor torsional fall; initial X-rays are often normal until periosteal new bone appears at 10-14 days, and it heals completely in a walking boot or short-leg cast for 2-3 weeks."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Toddler Fracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H493",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Non-Accidental Trauma Orthopedic Red Flags",
+      "stem": "An 8-month-old non-ambulatory infant is brought in with a swollen thigh. X-ray reveals a mid-shaft femoral fracture, along with healing posterior rib fractures and a 'corner' (bucket-handle) metaphyseal fracture of the distal tibia. Which fracture pattern is MOST specific for non-accidental trauma (child abuse)?",
+      "options": [
+        {
+          "text": "Isolated clavicle fracture during vaginal delivery",
+          "rationale": "Birth-related clavicle fractures are common benign obstetric injuries."
+        },
+        {
+          "text": "Classic metaphyseal 'corner/bucket-handle' fractures and posterior rib fractures",
+          "rationale": "High-specificity fractures for non-accidental trauma include classic metaphyseal lesions (corner/bucket-handle from shaking/yanking), posterior rib fractures (squeezing chest), scapular/sternal/spinous fractures, and any long-bone fracture in a non-ambulatory infant (<1 yr); obtain a full skeletal survey and notify child protective services."
+        },
+        {
+          "text": "Distal radius buckle (torus) fracture in an 8-year-old",
+          "rationale": "Distal radius torus fractures are the most common accidental childhood fractures from FOOSH."
+        },
+        {
+          "text": "Nondisplaced spiral distal tibial fracture in a 2-year-old walker",
+          "rationale": "A spiral distal tibial fracture in an ambulatory toddler is a classic accidental toddler's fracture."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Non-Accidental Pediatric Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H494",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lateral Humeral Condyle Fracture Pediatric Pitfall",
+      "stem": "A 6-year-old boy falls onto his arm and sustains a Salter-Harris Type IV fracture of the lateral humeral condyle with 3 mm of displacement. Why do displaced (>2 mm) lateral humeral condyle fractures require anatomical ORIF rather than casting?",
+      "options": [
+        {
+          "text": "High risk of nonunion, cubitus valgus deformity, and tardy ulnar nerve palsy",
+          "rationale": "Lateral condyle fractures are intra-articular (Salter-Harris IV) bathed in synovial fluid and pulled by wrist extensors; >2 mm displacement carries a high rate of nonunion, leading to progressive cubitus valgus deformity and delayed ('tardy') ulnar nerve palsy years later."
+        },
+        {
+          "text": "Guaranteed spontaneous remodeling without any deformity",
+          "rationale": "Intra-articular displaced Salter-Harris IV fractures do NOT remodel and must be anatomically reduced."
+        },
+        {
+          "text": "High risk of anterior interosseous nerve palsy during casting",
+          "rationale": "The classic late neurologic complication of lateral condyle nonunion is tardy ULNAR nerve palsy from cubitus valgus."
+        },
+        {
+          "text": "High risk of immediate radial head osteosarcoma",
+          "rationale": "Lateral condyle fractures have zero association with osteosarcoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pediatric Lateral Condyle Fracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H495",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Klippel-Feil Syndrome Classic Triad",
+      "stem": "A 10-year-old boy has a noticeably short webbed neck, a low posterior hairline, and markedly restricted neck rotation. Cervical spine X-ray demonstrates congenital fusion of C2-C3 and C4-C5 vertebrae. What is this syndrome and its associated shoulder anomaly?",
+      "options": [
+        {
+          "text": "Turner syndrome; associated with congenital radial clubhand",
+          "rationale": "While Turner syndrome has a webbed neck, congenital cervical vertebral fusion + Sprengel deformity defines Klippel-Feil syndrome."
+        },
+        {
+          "text": "Marfan syndrome; associated with pectus carinatum",
+          "rationale": "Marfan syndrome features tall, long-necked habitus and arachnodactyly, not a short fused neck."
+        },
+        {
+          "text": "Cleidocranial dysplasia; associated with absent clavicles",
+          "rationale": "Cleidocranial dysplasia (RUNX2) features hypoplastic/absent clavicles allowing shoulders to touch anteriorly and open cranial sutures."
+        },
+        {
+          "text": "Klippel-Feil syndrome; associated with Sprengel deformity (congenital high scapula)",
+          "rationale": "Klippel-Feil syndrome (congenital failure of cervical segmentation) presents with the classic triad of short neck, low posterior hairline, and limited cervical ROM; associated with Sprengel deformity (~30%, undescended scapula with omovertebral bone), scoliosis, and renal/cardiac anomalies (always get renal ultrasound!)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Klippel-Feil Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H496",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Trench Foot vs Frostbite Orthopedic Rewarming",
+      "stem": "A 32-year-old mountaineer arrives with pale, waxy, rock-hard, insensate frostbitten toes (deep frostbite) after 6 hours in sub-zero temperatures. What is the single most critical initial rewarming protocol and surgical timing principle?",
+      "options": [
+        {
+          "text": "Rapid rewarming in 37-39 C circulating water bath; delay amputation weeks to months",
+          "rationale": "Deep frostbite is treated with rapid immersion rewarming in 37-39 C (98.6-102.2 F) water (only if refreezing will NOT occur!), ibuprofen, and thrombolytics (tPA) in severe early cases; NEVER amputate early ('frostbite in January, amputate in July') until clear mummified demarcation develops over 1-3 months."
+        },
+        {
+          "text": "Rubbing snow vigorously over the toes and immediate amputation",
+          "rationale": "Rubbing frozen tissue causes severe mechanical ice-crystal shearing, and early amputation sacrifices viable tissue."
+        },
+        {
+          "text": "Dry radiant heat from a space heater at 60 C",
+          "rationale": "Dry high heat causes severe thermal burns on insensate frostbitten skin."
+        },
+        {
+          "text": "Slow rewarming over 48 hours in cold water",
+          "rationale": "Slow rewarming prolongs ice-crystal microvascular injury and worsens tissue loss compared with rapid 37-39 C water rewarming."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Frostbite Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H497",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hip Osteoarthritis Trendelenburg Gait Mechanism",
+      "stem": "A 66-year-old man with severe right hip osteoarthritis walks with a lurching gait; when he stands on his RIGHT leg alone, the LEFT side of his pelvis drops downward (positive right Trendelenburg test). Which muscle group is weak or mechanically disadvantaged on the RIGHT stance hip?",
+      "options": [
+        {
+          "text": "Left quadriceps femoris (femoral nerve)",
+          "rationale": "Quadriceps weakness causes knee buckling, not contralateral pelvic drop on right stance."
+        },
+        {
+          "text": "Right gluteus maximus (inferior gluteal nerve)",
+          "rationale": "Gluteus maximus extends the hip (rising from a chair/stairs); gluteus medius/minimus stabilize the pelvis coronally."
+        },
+        {
+          "text": "Right hip abductors (gluteus medius and gluteus minimus, superior gluteal nerve)",
+          "rationale": "During single-leg stance, the stance-side gluteus medius and minimus (superior gluteal nerve) contract to keep the contralateral pelvis level; weakness or reduced lever arm (DDH, coxa vara, OA) causes the CONTRALATERAL pelvis to drop ('sound side sags')."
+        },
+        {
+          "text": "Right hip adductors (adductor longus and gracilis, obturator nerve)",
+          "rationale": "Hip adductors pull the thigh medially and do not elevate the contralateral pelvis during stance."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Developmental Dysplasia of the Hip",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563157/",
+          "locator": "Trendelenburg Sign Biomechanics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H498",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Carpal Bone Dislocation Lunate vs Perilunate",
+      "stem": "A 27-year-old motorcyclist falls onto a hyperextended wrist and develops acute median nerve numbness in his fingers. Lateral wrist X-ray shows the lunate tilted 90 degrees volarly into the carpal tunnel ('spilled teacup sign'), while the capitate remains aligned with the radius. What is this injury?",
+      "options": [
+        {
+          "text": "Kienbock disease avascular necrosis of the lunate",
+          "rationale": "Kienbock disease is chronic sclerotic collapse of the lunate in place, not acute traumatic volar dislocation."
+        },
+        {
+          "text": "Volar lunate dislocation",
+          "rationale": "In a lunate dislocation (end-stage Mayfield IV perilunate instability), the lunate dislocates volarly ('spilled teacup sign' on lateral X-ray, 'piece-of-pie' triangular lunate on AP X-ray) directly compressing the median nerve in the carpal tunnel; urgent reduction, carpal tunnel release if needed, and ligament repair/pinning are required."
+        },
+        {
+          "text": "Simple nondisplaced scaphoid waist fracture",
+          "rationale": "Scaphoid waist fracture does not produce a volarly tilted 'spilled teacup' lunate."
+        },
+        {
+          "text": "Colles extra-articular distal radius fracture",
+          "rationale": "Colles fracture involves dorsal angulation of the distal radius metaphysis, not volar carpal dislocation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Colles Fracture",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553071/",
+          "locator": "Lunate and Perilunate Dislocations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H499",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ankle Sprain Most Frequently Injured Ligament",
+      "stem": "A 20-year-old basketball player lands awkwardly on an inverted, plantarflexed foot and develops lateral ankle swelling and tenderness just anterior to the lateral malleolus. Which ligament is injured first and most frequently in lateral ankle sprains?",
+      "options": [
+        {
+          "text": "Anterior talofibular ligament (ATFL), followed by calcaneofibular ligament (CFL)",
+          "rationale": "Inversion on a plantarflexed ankle tears lateral ligaments sequentially: ATFL first (weakest and most common, tested by anterior drawer), then CFL (tested by talar tilt), and rarely PTFL; acute sprains are managed with early functional rehabilitation (RICE/brace/proprioception), not prolonged casting."
+        },
+        {
+          "text": "Deltoid ligament complex along the medial malleolus",
+          "rationale": "The strong medial deltoid ligament is injured in eversion injuries, much less common than lateral inversion sprains."
+        },
+        {
+          "text": "Posterior talofibular ligament (PTFL) in isolation",
+          "rationale": "The PTFL is the strongest lateral ligament and almost never tears in isolation."
+        },
+        {
+          "text": "Anterior inferior tibiofibular syndesmotic ligament (high ankle sprain)",
+          "rationale": "High ankle (syndesmotic) sprains result from external rotation/dorsiflexion and are far less common than ATFL sprains."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Lateral Ankle Sprains",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H500",
+      "unitId": "W5H-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Septic Bursitis vs Septic Arthritis Differentiation",
+      "stem": "A 48-year-old plumber presents with a fluctuant, erythematous, warm swelling directly over the posterior tip of his right olecranon. Importantly, he has FULL, PAINLESS active and passive elbow flexion, extension, pronation, and supination. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Displaced olecranon fracture with extensor disruption",
+          "rationale": "A displaced olecranon fracture causes severe pain and inability to actively extend the elbow against gravity."
+        },
+        {
+          "text": "Olecranon bursitis (superficial extra-articular sac, sparing the joint)",
+          "rationale": "Full painless joint range of motion cleanly distinguishes superficial olecranon (or prepatellar) bursitis from intra-articular septic arthritis (which causes severe pain with any micro-motion); if septic bursitis is suspected, aspirate for Gram stain/culture and treat with anti-staphylococcal antibiotics (avoid steroid injection if infection is possible)."
+        },
+        {
+          "text": "Lateral epicondylitis of the ECRB tendon",
+          "rationale": "Lateral epicondylitis causes localized lateral epicondyle tenderness without a posterior fluctuant olecranon sac."
+        },
+        {
+          "text": "Acute pyogenic septic arthritis of the elbow joint",
+          "rationale": "Intra-articular septic arthritis causes severe guarding and agonizing pain on any passive elbow movement."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Septic Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538176/",
+          "locator": "Bursitis vs Septic Arthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

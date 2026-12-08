@@ -1,0 +1,2307 @@
+{
+  "module": "biochemistry-genetics",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "BC01-N",
+      "unitId": "BC01",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Enzyme Kinetics, Michaelis-Menten & Lineweaver-Burk Inhibition",
+      "note": "Km is the substrate concentration at half-maximal velocity (1/2 Vmax) and inversely reflects enzyme affinity (lower Km = higher affinity). Competitive inhibitors bind the active site, INCREASING apparent Km without changing Vmax (lines intersect on the y-axis of a Lineweaver-Burk plot; overcome by high substrate). Noncompetitive inhibitors bind an allosteric site, DECREASING Vmax without changing Km (lines intersect on the x-axis). Uncompetitive inhibitors bind only the ES complex, decreasing BOTH Km and Vmax equally (parallel lines).",
+      "reviewTrap": "Trap: Competitive inhibition increases apparent Km with unchanged Vmax (y-axis intercept unchanged); noncompetitive inhibition lowers Vmax with unchanged Km (x-axis intercept unchanged).",
+      "anchors": [
+        {
+          "label": "StatPearls · Enzyme Kinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545242/",
+          "locator": "Competitive vs noncompetitive",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "NCBI Bookshelf · Michaelis-Menten",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK92007/",
+          "locator": "Km and Vmax",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC02-N",
+      "unitId": "BC02",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Glycolysis Rate-Limiting Enzymes, PDH Complex & Rapoport-Luebering Shunt",
+      "note": "PFK-1 is the committed, rate-limiting enzyme of glycolysis: activated by AMP and fructose-2,6-bisphosphate (raised by insulin via PFK-2), inhibited by ATP and citrate. Glucokinase (liver/pancreatic beta cells) has high Km, high Vmax, is induced by insulin, and is NOT inhibited by G6P, whereas hexokinase has low Km and is inhibited by G6P. In RBCs, the Rapoport-Luebering shunt generates 2,3-BPG (bypassing PGK -> net 0 ATP) to shift the Hb-O2 curve right. Pyruvate dehydrogenase (PDH) requires 5 cofactors (TLCFN: Thiamine/B1, Lipoic acid, CoA/B5, FAD/B2, NAD+/B3); deficiency causes congenital lactic acidosis treated with a ketogenic diet.",
+      "reviewTrap": "Trap: Arsenic inhibits lipoic acid in PDH and alpha-ketoglutarate dehydrogenase; giving glucose before thiamine in malnourished alcoholics precipitates Wernicke encephalopathy.",
+      "anchors": [
+        {
+          "label": "StatPearls · Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "PFK-1 and glucokinase",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Pyruvate Dehydrogenase",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470170/",
+          "locator": "PDH cofactors and deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC03-N",
+      "unitId": "BC03",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "TCA Cycle Regulation, Electron Transport Chain Inhibitors & Uncouplers",
+      "note": "Isocitrate dehydrogenase is the rate-limiting enzyme of the TCA cycle (activated by ADP/Ca2+, inhibited by ATP/NADH); succinate dehydrogenase (Complex II) is the only TCA enzyme embedded in the inner mitochondrial membrane. ETC inhibitors: Complex I (rotenone, barbiturates), Complex III (antimycin A), Complex IV (cyanide, CO, H2S, azide), and Complex V ATP synthase (oligomycin). Uncouplers (2,4-DNP, aspirin overdose, thermogenin/UCP-1 in brown fat) increase inner membrane H+ permeability, decreasing ATP synthesis while INCREASING O2 consumption and heat generation.",
+      "reviewTrap": "Trap: Uncouplers increase O2 consumption and heat production (hyperthermia) while dropping ATP, whereas ETC blockers halt both O2 consumption and ATP synthesis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Electron Transport Chain",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526105/",
+          "locator": "Complexes I-V and uncouplers",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Rate-limiting regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC04-N",
+      "unitId": "BC04",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Glycogen Storage Diseases: Von Gierke, Pompe, Cori & McArdle",
+      "note": "Type I (Von Gierke, glucose-6-phosphatase): severe fasting hypoglycemia, lactic acidosis, hyperuricemia (gout), hyperlipidemia, and massive hepatomegaly; blood glucose does NOT rise after glucagon. Type II (Pompe, lysosomal acid alpha-1,4-glucosidase): 'Pompe trashes the pump' -> infantile hypertrophic cardiomyopathy, macroglossia, hypotonia, normal blood glucose. Type III (Cori, debranching enzyme alpha-1,6-glucosidase): milder fasting hypoglycemia with NORMAL blood lactate (gluconeogenesis intact). Type V (McArdle, myophosphorylase): painful muscle cramps on exercise, myoglobinuria, flat venous lactate curve, and 'second-wind' phenomenon.",
+      "reviewTrap": "Trap: Von Gierke (Type I) has severe lactic acidosis and fails to respond to glucagon, whereas Cori (Type III) has normal lactate because gluconeogenesis remains intact.",
+      "anchors": [
+        {
+          "label": "StatPearls · Glycogen Storage Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534196/",
+          "locator": "Types I-V comparison",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Von Gierke Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459277/",
+          "locator": "Glucose-6-phosphatase deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC05-N",
+      "unitId": "BC05",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "HMP Shunt, G6PD Deficiency, Classic Galactosemia & Hereditary Fructose Intolerance",
+      "note": "The cytosolic HMP shunt (rate-limiting: G6PD) produces NADPH (for reduced glutathione, fatty acid/steroid synthesis, and respiratory burst) and ribose-5-phosphate (nucleotides). X-linked G6PD deficiency causes oxidative hemolytic anemia (fava beans, primaquine, dapsone, sulfonamides) with Heinz bodies and bite cells. Classic galactosemia (GALT deficiency) presents after milk feeding with vomiting, jaundice, hepatomegaly, bilateral cataracts (galactitol), and E. coli neonatal sepsis. Hereditary fructose intolerance (aldolase B deficiency) causes severe post-prandial hypoglycemia and vomiting after fruit/sucrose introduction because accumulated F1P traps intracellular phosphate.",
+      "reviewTrap": "Trap: Classic galactosemia (GALT) presents with E. coli neonatal sepsis and liver failure on breast milk, whereas galactokinase deficiency causes isolated infantile cataracts without liver injury.",
+      "anchors": [
+        {
+          "label": "StatPearls · G6PD Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470315/",
+          "locator": "NADPH and Heinz bodies",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Galactosemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551687/",
+          "locator": "GALT and E. coli sepsis",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Hereditary Fructose Intolerance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559102/",
+          "locator": "Aldolase B deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC06-N",
+      "unitId": "BC06",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Fatty Acid Oxidation, Ketogenesis & Lipoprotein Metabolism",
+      "note": "Long-chain fatty acids require the carnitine shuttle (CPT-I, inhibited by malonyl-CoA) to enter mitochondria for beta-oxidation; MCAD deficiency causes hypoketotic hypoglycemia with dicarboxylic aciduria during fasting. The liver synthesizes ketone bodies (HMG-CoA synthase rate-limiting) but CANNOT utilize them because it lacks succinyl-CoA:acetoacetate CoA transferase (thiophorase). Key apolipoproteins: ApoB-48 (chylomicron assembly), ApoB-100 (VLDL/LDL receptor ligand), ApoC-II (LPL cofactor — deficiency causes Type I hyperchylomicronemia/pancreatitis), ApoA-I (activates LCAT on HDL), and ApoE (chylomicron/VLDL remnant clearance).",
+      "reviewTrap": "Trap: The liver produces ketone bodies during prolonged fasting but cannot oxidize them because hepatocytes lack thiophorase (succinyl-CoA transferase).",
+      "anchors": [
+        {
+          "label": "StatPearls · Ketogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493179/",
+          "locator": "HMG-CoA synthase and thiophorase",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Lipoproteins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560564/",
+          "locator": "Apolipoproteins and Fredrickson types",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Fatty Acid Oxidation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560795/",
+          "locator": "Carnitine shuttle and MCAD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC07-N",
+      "unitId": "BC07",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Urea Cycle, OTC Deficiency, Phenylketonuria & Alkaptonuria",
+      "note": "The urea cycle (CPS-I rate-limiting, activated by N-acetylglutamate) detoxifies ammonia across mitochondria and cytosol. Ornithine transcarbamylase (OTC) deficiency is the ONLY X-linked urea cycle disorder: carbamoyl phosphate spills into pyrimidine synthesis causing hyperammonemia + elevated urinary OROTIC ACID without megaloblastic anemia (distinguishing it from orotic aciduria). Classic PKU (phenylalanine hydroxylase or BH4 deficiency) causes intellectual disability, fair skin, eczema, and musty odor (tyrosine becomes essential). Alkaptonuria (homogentisate oxidase deficiency) causes dark-turning urine on air exposure, blue-black ochronosis of sclera/cartilage, and debilitating early osteoarthritis.",
+      "reviewTrap": "Trap: Both OTC deficiency and hereditary orotic aciduria elevate urinary orotic acid, but OTC deficiency has hyperammonemia without megaloblastic anemia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482363/",
+          "locator": "CPS-I and OTC deficiency",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Phenylketonuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "PAH and BH4",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Alkaptonuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560571/",
+          "locator": "Homogentisate oxidase",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC08-N",
+      "unitId": "BC08",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Heme Synthesis, Porphyrias (AIP vs PCT) & Unconjugated/Conjugated Hyperbilirubinemia",
+      "note": "Heme synthesis starts in mitochondria with ALA synthase (rate-limiting, requires vitamin B6, repressed by heme/glucose); lead inhibits ALA dehydratase and ferrochelatase (microcytic anemia, basophilic stippling, ringed sideroblasts). Acute intermittent porphyria (PBG deaminase deficiency) causes '5 Ps' (painful abdomen, port-wine urine, polyneuropathy, psychiatric symptoms, precipitated by CYP450 inducers) WITHOUT photosensitivity, treated with IV hemin and glucose. Porphyria cutanea tarda (uroporphyrinogen decarboxylase; linked to HCV, alcohol, iron overload) causes blistering photosensitivity and tea-colored urine. Bilirubin disorders: Gilbert (mild UGT1A1), Crigler-Najjar Type I (absent UGT1A1 -> kernicterus), Dubin-Johnson (MRP2 -> black liver), Rotor (OATP1B1/1B3 -> normal liver).",
+      "reviewTrap": "Trap: Acute intermittent porphyria has NO skin photosensitivity (unlike PCT) and improves with IV hemin and glucose, which downregulate hepatic ALA synthase.",
+      "anchors": [
+        {
+          "label": "StatPearls · Heme Synthesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537329/",
+          "locator": "ALA synthase and lead",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "AIP vs PCT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC09-N",
+      "unitId": "BC09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Water-Soluble Vitamins: B1, B3, B6, B9, B12 & Vitamin C Deficiencies",
+      "note": "Thiamine (B1, TPP): cofactor for PDH, alpha-KGDH, transketolase (RBC transketolase assay), and BCKDH; deficiency causes Wernicke-Korsakoff (mammillary body necrosis) and dry/wet beriberi. Niacin (B3, derived from tryptophan via B6): deficiency causes pellagra (3 Ds: Casal necklace dermatitis, diarrhea, dementia; seen in Hartnup disease and carcinoid). Pyridoxine (B6, PLP): transamination, ALA synthase, GABA/serotonin synthesis; deficiency (isoniazid) causes peripheral neuropathy and sideroblastic anemia. Folate (B9) raises homocysteine with NORMAL methylmalonic acid (MMA), whereas B12 deficiency raises BOTH homocysteine and MMA and causes subacute combined degeneration of dorsal columns/lateral CST. Vitamin C hydroxylates proline/lysine in collagen; deficiency causes scurvy (perifollicular hemorrhage, corkscrew hairs, bleeding gums).",
+      "reviewTrap": "Trap: Both B12 and folate deficiencies cause megaloblastic anemia and elevated homocysteine, but ONLY B12 deficiency elevates methylmalonic acid and causes neurologic degeneration.",
+      "anchors": [
+        {
+          "label": "StatPearls · Thiamine Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537204/",
+          "locator": "Wernicke and transketolase",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Vitamin B12 Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441923/",
+          "locator": "MMA vs homocysteine",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Pellagra",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557728/",
+          "locator": "Niacin and Hartnup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC10-N",
+      "unitId": "BC10",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "DNA Replication, Transcription, Post-Transcriptional Processing & DNA Repair",
+      "note": "DNA synthesis proceeds 5'->3' (leading strand continuous, lagging strand Okazaki fragments); in prokaryotes, DNA Pol III elongates and proofreads (3'->5' exonuclease), while DNA Pol I removes RNA primers (5'->3' exonuclease). Eukaryotic RNA Pol I makes rRNA, Pol II makes mRNA (inhibited by alpha-amanitin), and Pol III makes tRNA; pre-mRNA gains a 5' 7-methylguanosine cap, 3' poly-A tail, and spliceosome-mediated intron removal (anti-snRNP/anti-Smith antibodies target spliceosome). DNA repair syndromes: Nucleotide Excision Repair (bulky UV pyrimidine dimers -> Xeroderma Pigmentosum), Base Excision Repair (spontaneous deamination), Mismatch Repair (MLH1/MSH2 -> Lynch syndrome/HNPCC), and NHEJ/Homologous Recombination (dsDNA breaks -> Ataxia-Telangiectasia, BRCA1/2).",
+      "reviewTrap": "Trap: Xeroderma pigmentosum is a defect in NUCLEOTIDE excision repair (UV thymidine dimers), whereas Lynch syndrome (HNPCC) is a defect in DNA MISMATCH repair.",
+      "anchors": [
+        {
+          "label": "StatPearls · DNA Replication",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482125/",
+          "locator": "Polymerases and proofreading",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "NER, BER, MMR, NHEJ",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC11-N",
+      "unitId": "BC11",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Gluconeogenesis Bypass Enzymes & Cori/Cahill Cycles",
+      "note": "Gluconeogenesis occurs primarily in the liver (and renal cortex during starvation) using 4 irreversible bypass enzymes ('Pathway Produces Fresh Glucose'): Pyruvate carboxylase (mitochondrial, requires biotin, activated by acetyl-CoA), PEPCK, Fructose-1,6-bisphosphatase (rate-limiting, inhibited by F-2,6-BP and AMP), and Glucose-6-phosphatase (ER). Even-chain fatty acids yield only acetyl-CoA and CANNOT produce net glucose, whereas odd-chain fatty acids yield propionyl-CoA -> methylmalonyl-CoA -> succinyl-CoA (glucogenic). Acute ethanol metabolism raises NADH/NAD+, driving pyruvate -> lactate and oxaloacetate -> malate, causing fasting hypoglycemia and lactic acidosis.",
+      "reviewTrap": "Trap: Even-chain fatty acids cannot be converted to net glucose in humans; only odd-chain fatty acids (via propionyl-CoA) and glycerol are glucogenic.",
+      "anchors": [
+        {
+          "label": "StatPearls · Gluconeogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541119/",
+          "locator": "Four bypass enzymes",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Biochemistry, Gluconeogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544346/",
+          "locator": "Alcohol hypoglycemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC12-N",
+      "unitId": "BC12",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Cholesterol Synthesis, Bile Acids & Lipid-Lowering Targets",
+      "note": "De novo cholesterol synthesis occurs in the cytosol/ER with HMG-CoA reductase as the rate-limiting enzyme (activated by insulin/thyroxine, inhibited by glucagon, cholesterol, and statins). Bile acid synthesis converts cholesterol to primary bile acids (cholic and chenodeoxycholic acid) via rate-limiting 7-alpha-hydroxylase (CYP7A1, requires vitamin C), conjugated with glycine or taurine to increase solubility. Over 95% of bile salts are reabsorbed in the terminal ileum via enterohepatic circulation. Ezetimibe blocks intestinal NPC1L1, bile acid resins interrupt enterohepatic recycling, and PCSK9 inhibitors prevent hepatic LDL receptor degradation.",
+      "reviewTrap": "Trap: HMG-CoA reductase is rate-limiting for cholesterol synthesis, whereas 7-alpha-hydroxylase (CYP7A1) is rate-limiting for bile acid synthesis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cholesterol Synthesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513326/",
+          "locator": "HMG-CoA reductase",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Bile Acids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519561/",
+          "locator": "7-alpha-hydroxylase",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC13-N",
+      "unitId": "BC13",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Lysosomal Storage Disorders: Tay-Sachs, Niemann-Pick, Gaucher, Fabry & Krabbe",
+      "note": "Tay-Sachs (hexosaminidase A -> GM2 ganglioside): neurodegeneration, cherry-red macula, onion-skin lysosomes, NO hepatosplenomegaly. Niemann-Pick (sphingomyelinase -> sphingomyelin): neurodegeneration, cherry-red macula, foam cells, PLUS hepatosplenomegaly. Gaucher (most common; glucocerebrosidase): hepatosplenomegaly, pancytopenia, Erlenmeyer flask femur, crumpled-tissue-paper macrophages. Fabry (ONLY X-linked recessive sphingolipidosis; alpha-galactosidase A -> ceramide trihexoside): episodic acroparesthesias, angiokeratomas, hypohidrosis, renal/cardiac failure. Krabbe (galactocerebrosidase): optic atrophy, peripheral neuropathy, globoid cells. Metachromatic leukodystrophy: arylsulfatase A.",
+      "reviewTrap": "Trap: Both Tay-Sachs and Niemann-Pick have a cherry-red macula, but Niemann-Pick has hepatosplenomegaly whereas Tay-Sachs does NOT.",
+      "anchors": [
+        {
+          "label": "StatPearls · Lysosomal Storage Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563270/",
+          "locator": "Sphingolipidoses comparison",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Gaucher Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556129/",
+          "locator": "Glucocerebrosidase",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC14-N",
+      "unitId": "BC14",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Aminoacidopathies: MSUD, Homocystinuria & Cystinuria",
+      "note": "Maple syrup urine disease (MSUD; branched-chain alpha-ketoacid dehydrogenase deficiency) blocks degradation of isoleucine, leucine, and valine ('I Love Vermont'), causing neonatal ketoacidosis, dystonia, and burnt-sugar/maple-syrup urine odor. Classic homocystinuria (cystathionine beta-synthase deficiency -> cysteine becomes essential) causes Marfanoid habitus, DOWNWARD/inward lens subluxation (vs upward in Marfan), intellectual disability, and premature thromboembolism; many respond to high-dose pyridoxine (B6). Cystinuria is an autosomal recessive defect in the proximal tubular dibasic amino acid transporter (COLA: Cystine, Ornithine, Lysine, Arginine), forming hexagonal cystine kidney stones with positive cyanide-nitroprusside test.",
+      "reviewTrap": "Trap: Marfan syndrome causes UPWARD-and-outward lens subluxation with normal intellect, whereas homocystinuria causes DOWNWARD-and-inward lens subluxation with thrombosis and intellectual disability.",
+      "anchors": [
+        {
+          "label": "StatPearls · Maple Syrup Urine Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557773/",
+          "locator": "BCKDH and branched-chain amino acids",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "NCBI GeneReviews · Homocystinuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1524/",
+          "locator": "CBS deficiency and lens dislocation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC15-N",
+      "unitId": "BC15",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Purine & Pyrimidine Metabolism: Lesch-Nyhan, ADA-SCID & Orotic Aciduria",
+      "note": "De novo purine synthesis (PRPP amidotransferase rate-limiting) builds the ring directly on PRPP using glycine, aspartate, glutamine, and THF; pyrimidine synthesis (CPS-II rate-limiting in cytosol) builds the ring first (orotate) then attaches PRPP. Lesch-Nyhan syndrome (X-linked recessive HGPRT deficiency) blocks purine salvage, causing hyperuricemia/gout, choreoathetosis, intellectual disability, and compulsive self-mutilation (lip/finger biting). Adenosine deaminase (ADA) deficiency accumulates toxic dATP, inhibiting ribonucleotide reductase and causing autosomal recessive SCID. Hereditary orotic aciduria (UMP synthase deficiency) causes megaloblastic anemia refractory to B12/folate, treated with oral uridine.",
+      "reviewTrap": "Trap: Hereditary orotic aciduria causes megaloblastic anemia that fails B12 and folate but responds dramatically to oral uridine monophosphate.",
+      "anchors": [
+        {
+          "label": "StatPearls · Gout & Purine Metabolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "HGPRT and uric acid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC16-N",
+      "unitId": "BC16",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Fat-Soluble Vitamins: A, D, E & K Physiology and Toxicity",
+      "note": "Vitamin A (retinol/retinoic acid) maintains rhodopsin vision and epithelial differentiation (ATRA treats M3 APL); deficiency causes nyctalopia, Bitot spots, and keratomalacia, while excess causes pseudotumor cerebri and teratogenicity. Vitamin D is activated by hepatic 25-hydroxylase and renal 1-alpha-hydroxylase (stimulated by PTH); deficiency causes rickets (children) or osteomalacia (adults). Vitamin E (alpha-tocopherol) is a membrane antioxidant; deficiency causes hemolytic anemia and dorsal column/spinocerebellar ataxia mimicking B12 deficiency WITHOUT megaloblastic anemia. Vitamin K activates epoxide reductase for gamma-carboxylation of factors II, VII, IX, X, Protein C, and Protein S; neonates receive IM vitamin K at birth to prevent hemorrhagic disease.",
+      "reviewTrap": "Trap: Vitamin E deficiency mimics B12 neurologic ataxia (dorsal columns + spinocerebellar tract) but lacks megaloblastic anemia and hypersegmented neutrophils.",
+      "anchors": [
+        {
+          "label": "StatPearls · Vitamin K & Coagulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538430/",
+          "locator": "Gamma-carboxylation of II, VII, IX, X",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC17-N",
+      "unitId": "BC17",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Collagen Synthesis & Disorders: Osteogenesis Imperfecta, Ehlers-Danlos & Menkes",
+      "note": "Collagen (Gly-X-Y repeats) undergoes intracellular hydroxylation (vitamin C) and glycosylation, triple-helix assembly, extracellular cleavage of propeptides, and covalent cross-linking by copper-dependent lysyl oxidase. Type I collagen (bone, skin, tendon, dentin, cornea) is defective in osteogenesis imperfecta (AD COL1A1/COL1A2: brittle bones, blue sclerae, conductive hearing loss, dentinogenesis imperfecta). Type III collagen (blood vessels, hollow organs) is defective in vascular Ehlers-Danlos syndrome (aortic/organ rupture); classical EDS involves Type V collagen. Menkes disease (X-linked ATP7A copper transport defect) impairs lysyl oxidase, causing kinky brittle hair, hypotonia, and arterial tortuosity.",
+      "reviewTrap": "Trap: Menkes disease (ATP7A) causes defective intestinal copper absorption and impaired lysyl oxidase (kinky hair), whereas Wilson disease (ATP7B) causes hepatic copper overload.",
+      "anchors": [
+        {
+          "label": "StatPearls · Wound Healing & Collagen",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470598/",
+          "locator": "Collagen types I and III",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC18-N",
+      "unitId": "BC18",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Molecular Diagnostics: PCR, Blotting, FISH, Microarray & CRISPR-Cas9",
+      "note": "Blotting matches SNoW DRoP: Southern detects DNA, Northern detects RNA, Western detects Protein (and Southwestern detects DNA-binding proteins). PCR exponentially amplifies DNA through denaturation (95°C), annealing (~55°C), and Taq polymerase extension (72°C); RT-PCR first converts RNA to cDNA using reverse transcriptase (used for viral RNA load and BCR-ABL). FISH uses fluorescent DNA probes to detect microdeletions (22q11.2, Williams 7q11.23) or translocations (t(9;22)). CRISPR-Cas9 uses a single-guide RNA (sgRNA) to direct Cas9 endonuclease to a specific DNA sequence adjacent to a PAM motif, creating a double-strand break for targeted editing.",
+      "reviewTrap": "Trap: RT-PCR quantifies mRNA/viral RNA via reverse transcriptase to cDNA, whereas standard PCR amplifies genomic DNA directly.",
+      "anchors": [
+        {
+          "label": "StatPearls · DNA Replication",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482125/",
+          "locator": "PCR amplification principles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC19-N",
+      "unitId": "BC19",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Genomic Imprinting, Trinucleotide Repeats & Hardy-Weinberg Equilibrium",
+      "note": "Prader-Willi syndrome results from loss of PATERNAL 15q11-q13 (deletion or maternal uniparental disomy): neonatal hypotonia, hyperphagia, obesity, hypogonadism. Angelman syndrome results from loss of MATERNAL 15q11-q13 (UBE3A): severe intellectual disability, seizures, ataxia, happy puppet laughter. Trinucleotide repeat disorders show anticipation (earlier/worse in successive generations): Huntington (CAG, chr 4), Myotonic dystrophy (CTG, chr 19), Fragile X (CGG, FMR1 methylation, X-linked), Friedreich ataxia (GAA, frataxin, AR — only autosomal recessive major repeat disorder). Hardy-Weinberg: p + q = 1 and p^2 + 2pq + q^2 = 1; carrier frequency for rare AR disease is ~2q.",
+      "reviewTrap": "Trap: For an autosomal recessive disease with incidence q^2 = 1/10,000, the allele frequency q is 1/100 and the carrier frequency 2pq is approximately 2/100 (1 in 50).",
+      "anchors": [
+        {
+          "label": "StatPearls · DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Trinucleotide repeat expansion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC20-N",
+      "unitId": "BC20",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Mitochondrial Inheritance, Heteroplasmy & MELAS/MERRF/LHON",
+      "note": "Mitochondrial DNA is circular, intronless, and inherited exclusively from the MOTHER: an affected mother transmits the mutation to ALL children (variable severity due to heteroplasmy), whereas an affected father transmits to NONE. Classic mitochondrial syndromes: MELAS (Mitochondrial Encephalomyopathy, Lactic Acidosis, Stroke-like episodes), MERRF (Myoclonic Epilepsy with Ragged-Red Fibers on Gomori trichrome muscle biopsy), and Leber Hereditary Optic Neuropathy (LHON: subacute painless bilateral central vision loss in young men).",
+      "reviewTrap": "Trap: Variable phenotypic severity among siblings born to a mother with a mitochondrial disorder is explained by HETEROPLASMY (varying proportions of mutant vs normal mtDNA per tissue).",
+      "anchors": [
+        {
+          "label": "StatPearls · Electron Transport Chain",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526105/",
+          "locator": "Mitochondrial genetics and MELAS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "BC01-Q1",
+      "unitId": "BC01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Competitive vs noncompetitive Lineweaver-Burk kinetics",
+      "stem": "Adding a drug to an enzyme assay shifts the x-intercept of the Lineweaver-Burk plot closer to zero while leaving the y-intercept completely unchanged. What type of inhibition is occurring?",
+      "options": [
+        {
+          "text": "Competitive inhibition",
+          "rationale": "Unchanged y-intercept (1/Vmax) with smaller negative x-intercept (-1/Km closer to 0 -> higher Km) defines competitive inhibition."
+        },
+        {
+          "text": "Noncompetitive inhibition",
+          "rationale": "Noncompetitive inhibition keeps the x-intercept constant and raises the y-intercept (lower Vmax)."
+        },
+        {
+          "text": "Uncompetitive inhibition",
+          "rationale": "Produces parallel lines shifting both intercepts equally."
+        },
+        {
+          "text": "Irreversible covalent inactivation",
+          "rationale": "Reduces functional enzyme concentration, lowering Vmax like noncompetitive inhibition."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Enzyme Kinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545242/",
+          "locator": "Lineweaver-Burk plots",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC01-Q2",
+      "unitId": "BC01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Uncompetitive inhibition kinetic signature",
+      "stem": "An inhibitor binds exclusively to the enzyme-substrate (ES) complex and produces parallel lines on a double-reciprocal plot. How does it alter apparent Km and Vmax?",
+      "options": [
+        {
+          "text": "Increases Km; Vmax unchanged",
+          "rationale": "Describes competitive inhibition."
+        },
+        {
+          "text": "Decreases both Km and Vmax",
+          "rationale": "Uncompetitive inhibitors lock the ES complex, lowering both apparent Km and Vmax by the same factor."
+        },
+        {
+          "text": "Km unchanged; decreases Vmax",
+          "rationale": "Describes pure noncompetitive inhibition."
+        },
+        {
+          "text": "Increases both Km and Vmax",
+          "rationale": "No classical inhibitor increases Vmax."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Enzyme Kinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545242/",
+          "locator": "Uncompetitive inhibition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC01-Q3",
+      "unitId": "BC01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Enzyme affinity and Km comparison",
+      "stem": "Hepatic glucokinase has a Km of ~10 mM for glucose, whereas skeletal muscle hexokinase has a Km of ~0.1 mM. Which statement accurately compares them?",
+      "options": [
+        {
+          "text": "Glucokinase has higher glucose affinity",
+          "rationale": "Higher Km indicates LOWER substrate affinity."
+        },
+        {
+          "text": "Hexokinase acts mainly after heavy meals",
+          "rationale": "Glucokinase acts as a high-capacity postprandial glucose sensor."
+        },
+        {
+          "text": "Hexokinase has higher glucose affinity",
+          "rationale": "Lower Km (0.1 mM) means hexokinase saturates rapidly and has much higher affinity for glucose."
+        },
+        {
+          "text": "Glucokinase is inhibited by glucose-6-phosphate",
+          "rationale": "Hexokinase is feedback-inhibited by G6P; glucokinase is NOT."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf · Michaelis-Menten",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK92007/",
+          "locator": "Km affinity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC02-Q1",
+      "unitId": "BC02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Fructose-2,6-bisphosphate regulation of glycolysis",
+      "stem": "After a carbohydrate-rich meal, insulin activates hepatic PFK-2 to raise fructose-2,6-bisphosphate levels. What is the direct metabolic effect of fructose-2,6-bisphosphate?",
+      "options": [
+        {
+          "text": "Inhibits hepatic glucokinase nuclear export",
+          "rationale": "Fructose-6-phosphate sequesters glucokinase; F-2,6-BP regulates PFK-1."
+        },
+        {
+          "text": "Inhibits PFK-1 and activates gluconeogenesis",
+          "rationale": "Low F-2,6-BP (under glucagon) favors gluconeogenesis."
+        },
+        {
+          "text": "Directly activates pyruvate carboxylase",
+          "rationale": "Acetyl-CoA activates pyruvate carboxylase."
+        },
+        {
+          "text": "Activates PFK-1 and inhibits F-1,6-BPase",
+          "rationale": "F-2,6-BP is the most potent allosteric activator of PFK-1 (glycolysis) and inhibitor of F-1,6-BPase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "PFK-1 regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC02-Q2",
+      "unitId": "BC02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "PDH deficiency dietary management",
+      "stem": "An infant with congenital pyruvate dehydrogenase (PDH) deficiency presents with severe lactic acidosis and neurologic deficits. Which dietary strategy bypasses the blocked enzyme?",
+      "options": [
+        {
+          "text": "High-carbohydrate, low-fat diet",
+          "rationale": "Carbohydrates worsen pyruvate accumulation and lactic acidosis."
+        },
+        {
+          "text": "High-alanine, low-lipid diet",
+          "rationale": "Alanine transaminates to pyruvate, worsening lactic acidosis."
+        },
+        {
+          "text": "Ketogenic diet rich in lysine and leucine",
+          "rationale": "Ketogenic amino acids (lysine, leucine) and fats form acetyl-CoA directly, bypassing PDH."
+        },
+        {
+          "text": "Strictly galactose-free formula",
+          "rationale": "Treatment for classic galactosemia, not PDH deficiency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pyruvate Dehydrogenase",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470170/",
+          "locator": "Ketogenic therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC02-Q3",
+      "unitId": "BC02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Rapoport-Luebering shunt ATP yield",
+      "stem": "In mature erythrocytes, diverting 1,3-bisphosphoglycerate through the Rapoport-Luebering shunt to synthesize 2,3-BPG bypasses phosphoglycerate kinase. What is the net ATP yield per glucose molecule via this shunt?",
+      "options": [
+        {
+          "text": "2 net ATP",
+          "rationale": "2 net ATP is the yield of standard anaerobic glycolysis without the 2,3-BPG bypass."
+        },
+        {
+          "text": "0 net ATP",
+          "rationale": "Bypassing the two PGK steps sacrifices 2 ATP, reducing glycolysis net yield from 2 ATP to 0 ATP."
+        },
+        {
+          "text": "4 net ATP",
+          "rationale": "4 ATP is gross production before subtracting the 2 ATP investment."
+        },
+        {
+          "text": "32 net ATP",
+          "rationale": "Mature RBCs lack mitochondria and cannot perform oxidative phosphorylation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "2,3-BPG shunt",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC03-Q1",
+      "unitId": "BC03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "ETC uncoupler metabolic profile",
+      "stem": "A bodybuilder ingests illicit 2,4-dinitrophenol for weight loss and arrives hyperthermic (41.2°C), diaphoretic, and tachypneic. How does this agent alter mitochondrial oxygen consumption and ATP synthesis?",
+      "options": [
+        {
+          "text": "Increased O2 consumption; decreased ATP",
+          "rationale": "Uncouplers collapse the H+ gradient, accelerating ETC oxygen consumption while dissipating energy as heat instead of ATP."
+        },
+        {
+          "text": "Unchanged O2 consumption; increased ATP",
+          "rationale": "Uncouplers markedly accelerate oxygen consumption and drop ATP."
+        },
+        {
+          "text": "Decreased O2 consumption; decreased ATP",
+          "rationale": "Pattern of direct ETC inhibitors such as cyanide or carbon monoxide."
+        },
+        {
+          "text": "Increased O2 consumption; increased ATP",
+          "rationale": "ATP synthesis falls because the proton-motive force is dissipated."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Electron Transport Chain",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526105/",
+          "locator": "Uncouplers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC03-Q2",
+      "unitId": "BC03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Complex IV cyanide poisoning",
+      "stem": "A smoke-inhalation victim has severe lactic acidosis, bright red venous blood (elevated SvO2), and a bitter almond odor. Which mitochondrial complex is directly inhibited by cyanide?",
+      "options": [
+        {
+          "text": "Complex II (succinate dehydrogenase)",
+          "rationale": "Not the primary target of cyanide."
+        },
+        {
+          "text": "Complex IV (cytochrome c oxidase)",
+          "rationale": "Cyanide binds ferric (Fe3+) heme a3 in Complex IV, halting cellular O2 utilization."
+        },
+        {
+          "text": "Complex III (cytochrome bc1)",
+          "rationale": "Inhibited by antimycin A."
+        },
+        {
+          "text": "Complex I (NADH dehydrogenase)",
+          "rationale": "Inhibited by rotenone and barbiturates."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Electron Transport Chain",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526105/",
+          "locator": "Complex IV inhibition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC03-Q3",
+      "unitId": "BC03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Rate-limiting enzyme of TCA cycle",
+      "stem": "Which TCA cycle enzyme is the primary allosteric rate-limiting step activated by ADP and Ca2+ and inhibited by ATP and NADH?",
+      "options": [
+        {
+          "text": "Isocitrate dehydrogenase",
+          "rationale": "Isocitrate dehydrogenase is the key committed rate-limiting step of the TCA cycle."
+        },
+        {
+          "text": "Succinate dehydrogenase",
+          "rationale": "Embedded in the inner membrane (Complex II), not the primary rate-limiting step."
+        },
+        {
+          "text": "Malate dehydrogenase",
+          "rationale": "Equilibrium enzyme regenerating oxaloacetate."
+        },
+        {
+          "text": "Fumarate hydratase (fumarase)",
+          "rationale": "Reversible hydration enzyme without primary rate-limiting control."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Isocitrate dehydrogenase",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC04-Q1",
+      "unitId": "BC04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Von Gierke vs Cori disease differentiation",
+      "stem": "A 6-month-old infant presents with doll-like facies, massive hepatomegaly, severe fasting hypoglycemia, hypertriglyceridemia, hyperuricemia, and severe lactic acidosis. Glucagon fails to raise blood glucose. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Lysosomal acid alpha-1,4-glucosidase",
+          "rationale": "Pompe disease (Type II) causes hypertrophic cardiomyopathy with normal blood glucose."
+        },
+        {
+          "text": "Glucose-6-phosphatase",
+          "rationale": "Von Gierke (Type I GSD) blocks the final step of both glycogenolysis and gluconeogenesis, causing severe lactic acidosis and no glucagon response."
+        },
+        {
+          "text": "Debranching enzyme (alpha-1,6-glucosidase)",
+          "rationale": "Cori disease (Type III) spares gluconeogenesis, resulting in normal blood lactate."
+        },
+        {
+          "text": "Muscle glycogen phosphorylase",
+          "rationale": "McArdle disease (Type V) affects skeletal muscle without hepatomegaly or hypoglycemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Von Gierke Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459277/",
+          "locator": "Clinical presentation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC04-Q2",
+      "unitId": "BC04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "McArdle disease second-wind phenomenon",
+      "stem": "A 19-year-old experiences painful calf cramps and burgundy-colored urine after sprinting, improves after resting briefly ('second wind'), and shows a flat venous lactate curve on forearm ischemic testing. What is the defective enzyme?",
+      "options": [
+        {
+          "text": "Branching enzyme",
+          "rationale": "Andersen disease (Type IV) causes infantile cirrhosis."
+        },
+        {
+          "text": "Glucose-6-phosphatase",
+          "rationale": "Causes fasting hypoglycemia and high lactate, not exercise rhabdomyolysis."
+        },
+        {
+          "text": "Skeletal muscle phosphorylase",
+          "rationale": "McArdle disease (Type V) prevents muscle glycogenolysis -> cramps, myoglobinuria, flat lactate, and second wind."
+        },
+        {
+          "text": "Hepatic glycogen phosphorylase",
+          "rationale": "Hers disease (Type VI) causes mild hepatomegaly without muscle cramps."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Glycogen Storage Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534196/",
+          "locator": "McArdle disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC04-Q3",
+      "unitId": "BC04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Pompe disease infantile cardiomyopathy",
+      "stem": "A 4-month-old floppy infant has macroglossia, marked cardiomegaly on chest X-ray, short PR interval with giant QRS complexes, and normal fasting blood glucose. Which organelle accumulates glycogen?",
+      "options": [
+        {
+          "text": "Smooth endoplasmic reticulum",
+          "rationale": "Site of glucose-6-phosphatase, not acid maltase."
+        },
+        {
+          "text": "Peroxisomal matrix",
+          "rationale": "Involved in VLCFA oxidation, not glycogen breakdown."
+        },
+        {
+          "text": "Lysosomal lumen",
+          "rationale": "Pompe disease (Type II) is the only glycogenosis caused by a lysosomal enzyme defect (acid alpha-1,4-glucosidase)."
+        },
+        {
+          "text": "Mitochondrial matrix",
+          "rationale": "Glycogen does not accumulate inside mitochondria in Pompe disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Glycogen Storage Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534196/",
+          "locator": "Pompe disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC05-Q1",
+      "unitId": "BC05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Classic galactosemia and E. coli sepsis",
+      "stem": "A 9-day-old breastfed neonate develops jaundice, vomiting, hepatomegaly, bilateral oil-drop cataracts, reducing substances in urine (negative glucose oxidase), and E. coli sepsis. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Hepatic galactokinase",
+          "rationale": "Causes isolated cataracts without hepatic failure or E. coli sepsis."
+        },
+        {
+          "text": "Hepatic aldolase B",
+          "rationale": "Presents later upon fruit/sucrose introduction, not on lactose breast milk."
+        },
+        {
+          "text": "Galactose-1-P uridyltransferase",
+          "rationale": "GALT deficiency accumulates toxic galactose-1-phosphate (liver/brain/kidney injury) and galactitol (cataracts)."
+        },
+        {
+          "text": "Hepatic fructokinase",
+          "rationale": "Causes benign essential fructosuria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Galactosemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551687/",
+          "locator": "Classic GALT deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC05-Q2",
+      "unitId": "BC05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hereditary fructose intolerance mechanism",
+      "stem": "A 7-month-old infant develops severe sweating, vomiting, and hypoglycemia (34 mg/dL) each time fruit puree is introduced. Deficiency of aldolase B causes hypoglycemia primarily by which mechanism?",
+      "options": [
+        {
+          "text": "Destruction of hepatic glucokinase",
+          "rationale": "ATP/Pi depletion impairs glycogen phosphorylase and gluconeogenesis."
+        },
+        {
+          "text": "Depletion of free intracellular phosphate",
+          "rationale": "Accumulated fructose-1-phosphate traps inorganic phosphate, halting glycogenolysis and gluconeogenesis."
+        },
+        {
+          "text": "Excessive insulin secretion from islets",
+          "rationale": "Hypoglycemia is not hyperinsulinemic."
+        },
+        {
+          "text": "Inhibition of intestinal SGLT-1 uptake",
+          "rationale": "Fructose is absorbed via GLUT5, and the defect is hepatic."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hereditary Fructose Intolerance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559102/",
+          "locator": "Phosphate trapping",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC05-Q3",
+      "unitId": "BC05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "G6PD deficiency peripheral smear findings",
+      "stem": "Three days after starting primaquine for Plasmodium vivax, a 28-year-old man develops dark urine, jaundice, and hemoglobin drop to 7.4 g/dL. Which pair of peripheral blood findings is classic?",
+      "options": [
+        {
+          "text": "Target cells and basophilic stippling",
+          "rationale": "Classic for thalassemia and lead poisoning."
+        },
+        {
+          "text": "Schistocytes and helmet cells",
+          "rationale": "Hallmark of microangiopathic hemolytic anemia (TTP/HUS/DIC)."
+        },
+        {
+          "text": "Heinz bodies and bite cells",
+          "rationale": "Oxidized hemoglobin precipitates as Heinz bodies, which splenic macrophages pluck out leaving bite cells."
+        },
+        {
+          "text": "Spherocytes and polychromasia only",
+          "rationale": "Characteristic of hereditary spherocytosis or warm AIHA."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · G6PD Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470315/",
+          "locator": "Heinz bodies and bite cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC06-Q1",
+      "unitId": "BC06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "MCAD deficiency fasting presentation",
+      "stem": "An 11-month-old infant becomes lethargic and seizes after an overnight fast during viral gastroenteritis; labs show glucose 28 mg/dL, absent urine ketones, and elevated C8-acylcarnitine. Which pathway is impaired?",
+      "options": [
+        {
+          "text": "Mitochondrial beta-oxidation",
+          "rationale": "MCAD deficiency blocks medium-chain fatty acid oxidation, causing hypoketotic hypoglycemia and dicarboxylic aciduria."
+        },
+        {
+          "text": "Pentose phosphate pathway",
+          "rationale": "Causes oxidative hemolysis, not hypoketotic hypoglycemia."
+        },
+        {
+          "text": "Hepatic glycogenolysis",
+          "rationale": "Glycogenolysis defects still allow ketone production during fasting."
+        },
+        {
+          "text": "De novo lipogenesis",
+          "rationale": "Lipogenesis operates in the fed state, not fasting."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Fatty Acid Oxidation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560795/",
+          "locator": "MCAD deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC06-Q2",
+      "unitId": "BC06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Why liver cannot utilize ketone bodies",
+      "stem": "During prolonged starvation, the liver generates large amounts of acetoacetate and beta-hydroxybutyrate but cannot oxidize them for its own ATP. Which enzyme is absent in hepatocytes?",
+      "options": [
+        {
+          "text": "HMG-CoA synthase",
+          "rationale": "Present in liver mitochondria; rate-limiting for ketogenesis."
+        },
+        {
+          "text": "Carnitine palmitoyltransferase I",
+          "rationale": "Active in liver for fatty acid transport."
+        },
+        {
+          "text": "Beta-hydroxybutyrate dehydrogenase",
+          "rationale": "Present in liver to interconvert acetoacetate and beta-hydroxybutyrate."
+        },
+        {
+          "text": "Thiophorase (succinyl-CoA transferase)",
+          "rationale": "Liver lacks thiophorase, ensuring ketones are spared for brain, heart, and muscle."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Ketogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493179/",
+          "locator": "Thiophorase absence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC06-Q3",
+      "unitId": "BC06",
+      "format": "match",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Apolipoprotein function match",
+      "stem": "Match the apolipoprotein with its primary metabolic role:\n1. ApoC-II — (a) Activates lipoprotein lipase (LPL)\n2. ApoA-I — (b) Activates LCAT on HDL\n3. ApoB-100 — (c) Mediates LDL receptor binding\n4. ApoE — (d) Mediates remnant uptake by liver",
+      "options": [
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four apolipoproteins match their exact biochemical functions."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps ApoA-I and ApoB-100."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps ApoC-II and ApoA-I."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps ApoC-II and ApoE."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Lipoproteins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560564/",
+          "locator": "Apolipoprotein roles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC07-Q1",
+      "unitId": "BC07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "OTC deficiency vs CPS-I deficiency",
+      "stem": "A 3-day-old male neonate develops lethargy, vomiting, respiratory alkalosis, severe hyperammonemia, low citrulline, and markedly elevated urinary orotic acid. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Hepatic arginase I",
+          "rationale": "Causes mild hyperammonemia with elevated arginine and spastic diplegia."
+        },
+        {
+          "text": "Carbamoyl phosphate synthetase I",
+          "rationale": "CPS-I deficiency causes hyperammonemia WITHOUT elevated orotic acid."
+        },
+        {
+          "text": "Ornithine transcarbamylase",
+          "rationale": "X-linked OTC deficiency shunts excess carbamoyl phosphate into pyrimidine synthesis, raising urinary orotic acid."
+        },
+        {
+          "text": "Orotate UMP synthase",
+          "rationale": "Causes orotic aciduria with megaloblastic anemia and NORMAL blood ammonia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482363/",
+          "locator": "OTC deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC07-Q2",
+      "unitId": "BC07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Alkaptonuria enzyme and clinical sign",
+      "stem": "A 46-year-old man has dark blue-black pigmentation of his ear cartilage and sclerae, severe lumbar disc calcification, and urine that turns black after standing in air. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Phenylalanine hydroxylase",
+          "rationale": "Causes PKU with musty odor and intellectual disability."
+        },
+        {
+          "text": "Melanocyte tyrosinase",
+          "rationale": "Causes oculocutaneous albinism."
+        },
+        {
+          "text": "Fumarylacetoacetate hydrolase",
+          "rationale": "Causes hereditary tyrosinemia type I with cabbage-like odor and liver failure."
+        },
+        {
+          "text": "Homogentisate 1,2-dioxygenase",
+          "rationale": "Alkaptonuria accumulates homogentisic acid, which oxidizes to dark ochronotic pigment in cartilage and urine."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Alkaptonuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560571/",
+          "locator": "Ochronosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC07-Q3",
+      "unitId": "BC07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Conditionally essential amino acid in PKU",
+      "stem": "In classic phenylketonuria (phenylalanine hydroxylase deficiency), dietary phenylalanine is restricted and which amino acid becomes strictly essential?",
+      "options": [
+        {
+          "text": "Arginine",
+          "rationale": "Becomes essential in urea cycle defects."
+        },
+        {
+          "text": "Cysteine",
+          "rationale": "Becomes essential in homocystinuria (CBS deficiency)."
+        },
+        {
+          "text": "Tryptophan",
+          "rationale": "Always essential regardless of PAH status."
+        },
+        {
+          "text": "Tyrosine",
+          "rationale": "Normally synthesized from phenylalanine by PAH; must be supplemented in PKU."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Phenylketonuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Tyrosine supplementation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC08-Q1",
+      "unitId": "BC08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Acute intermittent porphyria management",
+      "stem": "A 26-year-old woman started on phenobarbital develops severe colicky abdominal pain, hyponatremia, peripheral neuropathy, psychosis, and urine that darkens on standing, with no skin lesions. What is the definitive therapy?",
+      "options": [
+        {
+          "text": "Oral penicillamine chelation",
+          "rationale": "Used in Wilson disease, not AIP."
+        },
+        {
+          "text": "High-dose IV phenytoin",
+          "rationale": "CYP450 inducers like phenytoin catastrophically worsen AIP attacks."
+        },
+        {
+          "text": "Therapeutic phlebotomy and hydroxychloroquine",
+          "rationale": "Treatment for porphyria cutanea tarda (PCT), not acute intermittent porphyria."
+        },
+        {
+          "text": "IV hemin and glucose infusion",
+          "rationale": "Hemin and glucose feedback-inhibit hepatic ALA synthase, halting toxic ALA and PBG accumulation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "AIP treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC08-Q2",
+      "unitId": "BC08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Porphyria cutanea tarda enzyme and trigger",
+      "stem": "A 50-year-old man with chronic hepatitis C and heavy alcohol use develops painful fluid-filled blisters and hypertrichosis on the dorsum of his sun-exposed hands. Which heme synthesis enzyme is deficient?",
+      "options": [
+        {
+          "text": "Uroporphyrinogen decarboxylase",
+          "rationale": "PCT is the most common porphyria, causing photosensitive blisters and tea-colored urine."
+        },
+        {
+          "text": "Ferrochelatase",
+          "rationale": "Causes erythropoietic protoporphyria (painful non-blistering photosensitivity in childhood)."
+        },
+        {
+          "text": "Porphobilinogen deaminase",
+          "rationale": "Deficient in AIP, which lacks cutaneous photosensitivity."
+        },
+        {
+          "text": "ALA synthase",
+          "rationale": "X-linked ALA synthase 2 deficiency causes sideroblastic anemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "PCT enzyme",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC08-Q3",
+      "unitId": "BC08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Lead poisoning heme enzymes",
+      "stem": "Lead toxicity causes microcytic hypochromic anemia with basophilic stippling and ringed sideroblasts by directly inhibiting which pair of heme-synthesis enzymes?",
+      "options": [
+        {
+          "text": "Heme oxygenase and biliverdin reductase",
+          "rationale": "These catalyze heme degradation, not synthesis."
+        },
+        {
+          "text": "UGT1A1 and MRP2 transporter",
+          "rationale": "Involved in bilirubin conjugation and excretion."
+        },
+        {
+          "text": "ALA synthase and PBG deaminase",
+          "rationale": "ALA synthase is not directly inhibited by lead."
+        },
+        {
+          "text": "ALA dehydratase and ferrochelatase",
+          "rationale": "Lead inhibits cytosolic ALA dehydratase and mitochondrial ferrochelatase, elevating ALA and free erythrocyte protoporphyrin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Heme Synthesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537329/",
+          "locator": "Lead toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC09-Q1",
+      "unitId": "BC09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vitamin B12 vs Folate biomarker differentiation",
+      "stem": "A 64-year-old strict vegan presents with macrocytic anemia (MCV 114 fL), hypersegmented neutrophils, and loss of vibration sense in both feet. Which laboratory profile confirms vitamin B12 deficiency over isolated folate deficiency?",
+      "options": [
+        {
+          "text": "Elevated homocysteine; elevated MMA",
+          "rationale": "B12 is required for both methionine synthase (homocysteine) and methylmalonyl-CoA mutase (MMA)."
+        },
+        {
+          "text": "Normal homocysteine; elevated MMA",
+          "rationale": "Both homocysteine and MMA rise in B12 deficiency."
+        },
+        {
+          "text": "Elevated homocysteine; normal MMA",
+          "rationale": "This pattern indicates isolated folate (B9) deficiency."
+        },
+        {
+          "text": "Normal homocysteine; normal MMA",
+          "rationale": "Excludes functionally significant B12 or folate deficiency."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Vitamin B12 Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441923/",
+          "locator": "MMA and homocysteine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC09-Q2",
+      "unitId": "BC09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Wernicke encephalopathy prevention and assay",
+      "stem": "A malnourished patient with alcohol use disorder arrives confused with ophthalmoplegia and ataxia. Before infusing dextrose, IV thiamine is given. Which RBC enzyme assay best assesses functional thiamine status?",
+      "options": [
+        {
+          "text": "RBC transketolase activity",
+          "rationale": "Transketolase in the HMP shunt requires thiamine pyrophosphate (TPP); activity rises after adding TPP."
+        },
+        {
+          "text": "RBC glutathione reductase",
+          "rationale": "Assesses riboflavin (vitamin B2) status."
+        },
+        {
+          "text": "RBC glucose-6-phosphate dehydrogenase",
+          "rationale": "Screens for X-linked G6PD deficiency."
+        },
+        {
+          "text": "RBC aminolevulinate dehydratase",
+          "rationale": "Inhibited in lead poisoning, not thiamine deficiency."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Thiamine Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537204/",
+          "locator": "RBC transketolase",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC09-Q3",
+      "unitId": "BC09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hartnup disease and pellagra",
+      "stem": "A child with a defective neutral amino acid transporter in the intestine and renal tubules develops a photosensitive Casal necklace rash, diarrhea, and ataxia. Deficiency of which amino acid and vitamin drives this?",
+      "options": [
+        {
+          "text": "Methionine and cobalamin (B12)",
+          "rationale": "Causes megaloblastic anemia, not Casal necklace dermatitis."
+        },
+        {
+          "text": "Phenylalanine and folate (B9)",
+          "rationale": "Causes PKU, not pellagra."
+        },
+        {
+          "text": "Tryptophan and niacin (B3)",
+          "rationale": "Hartnup disease causes tryptophan malabsorption, impairing endogenous niacin synthesis and producing pellagra."
+        },
+        {
+          "text": "Lysine and pyridoxine (B6)",
+          "rationale": "Lysine is a dibasic amino acid (affected in cystinuria)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pellagra",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557728/",
+          "locator": "Hartnup disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC10-Q1",
+      "unitId": "BC10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Xeroderma pigmentosum DNA repair defect",
+      "stem": "A 7-year-old boy develops severe blistering sunburns after minimal sunlight, freckling, and multiple early squamous cell carcinomas. Which DNA repair pathway is defective?",
+      "options": [
+        {
+          "text": "DNA mismatch repair (MMR)",
+          "rationale": "Defective in Lynch syndrome (HNPCC), causing colon and endometrial cancer."
+        },
+        {
+          "text": "Non-homologous end joining (NHEJ)",
+          "rationale": "Fixes double-strand DNA breaks; defective in ataxia-telangiectasia."
+        },
+        {
+          "text": "Nucleotide excision repair (NER)",
+          "rationale": "NER excises bulky UV-induced pyrimidine (thymidine) dimers; defects cause xeroderma pigmentosum."
+        },
+        {
+          "text": "Base excision repair (BER)",
+          "rationale": "Fixes single-base spontaneous deamination/oxidation lesions."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "NER and xeroderma pigmentosum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC10-Q2",
+      "unitId": "BC10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Prokaryotic DNA polymerase primer removal",
+      "stem": "During prokaryotic lagging-strand replication, which enzyme removes RNA primers using 5'-to-3' exonuclease activity and fills the gap with DNA?",
+      "options": [
+        {
+          "text": "DNA ligase",
+          "rationale": "Seals the final phosphodiester nick after primer replacement."
+        },
+        {
+          "text": "DNA helicase",
+          "rationale": "Unwinds double-stranded DNA at the replication fork."
+        },
+        {
+          "text": "DNA polymerase III",
+          "rationale": "Performs rapid elongation and 3'->5' proofreading only."
+        },
+        {
+          "text": "DNA polymerase I",
+          "rationale": "DNA Pol I uniquely possesses 5'->3' exonuclease activity to excise RNA primers and replace them with DNA."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · DNA Replication",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482125/",
+          "locator": "DNA Pol I vs III",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC10-Q3",
+      "unitId": "BC10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Amanita phalloides RNA polymerase inhibition",
+      "stem": "A hiker develops fulminant hepatic failure 24 hours after eating wild Amanita phalloides mushrooms. Alpha-amanitin directly inhibits which eukaryotic enzyme?",
+      "options": [
+        {
+          "text": "Telomerase reverse transcriptase",
+          "rationale": "Maintains chromosomal ends and is not the target of alpha-amanitin."
+        },
+        {
+          "text": "RNA polymerase II",
+          "rationale": "Alpha-amanitin potently inhibits RNA Pol II, halting mRNA synthesis and causing hepatocyte necrosis."
+        },
+        {
+          "text": "RNA polymerase I",
+          "rationale": "Synthesizes rRNA and is resistant to alpha-amanitin."
+        },
+        {
+          "text": "RNA polymerase III",
+          "rationale": "Synthesizes tRNA and is only weakly affected at very high doses."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · DNA Replication",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482125/",
+          "locator": "RNA polymerase II",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC11-Q1",
+      "unitId": "BC11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Alcohol-induced fasting hypoglycemia mechanism",
+      "stem": "A chronic drinker who has not eaten for 36 hours arrives comatose with blood glucose 32 mg/dL and elevated lactate. How does ethanol metabolism directly block hepatic gluconeogenesis?",
+      "options": [
+        {
+          "text": "High NADH/NAD+ shunts pyruvate to lactate",
+          "rationale": "Alcohol and aldehyde dehydrogenases flood hepatocytes with NADH, pushing pyruvate -> lactate and OAA -> malate."
+        },
+        {
+          "text": "Ethanol stimulates massive pancreatic insulin release",
+          "rationale": "Insulin levels are appropriately suppressed during alcohol hypoglycemia."
+        },
+        {
+          "text": "Ethanol irreversibly inhibits glucose-6-phosphatase",
+          "rationale": "The block is driven by redox (NADH/NAD+) substrate depletion, not direct G6Pase inhibition."
+        },
+        {
+          "text": "Acetaldehyde blocks intestinal GLUT2 absorption",
+          "rationale": "The patient is fasting; the failure is hepatic gluconeogenesis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Biochemistry, Gluconeogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544346/",
+          "locator": "Ethanol and NADH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC11-Q2",
+      "unitId": "BC11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pyruvate carboxylase cofactor and activator",
+      "stem": "Which vitamin cofactor and allosteric activator are strictly required by mitochondrial pyruvate carboxylase in the first step of gluconeogenesis?",
+      "options": [
+        {
+          "text": "Biotin and acetyl-CoA",
+          "rationale": "All carboxylases require biotin; acetyl-CoA is the obligate allosteric activator of pyruvate carboxylase."
+        },
+        {
+          "text": "Thiamine and citrate",
+          "rationale": "Thiamine is a cofactor for PDH, not carboxylation."
+        },
+        {
+          "text": "Pyridoxine and AMP",
+          "rationale": "AMP inhibits gluconeogenesis and stimulates glycolysis."
+        },
+        {
+          "text": "Riboflavin and fructose-2,6-BP",
+          "rationale": "F-2,6-BP inhibits gluconeogenesis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Gluconeogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541119/",
+          "locator": "Pyruvate carboxylase",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC12-Q1",
+      "unitId": "BC12",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Rate-limiting enzyme of bile acid synthesis",
+      "stem": "Cholestyramine lowers plasma LDL cholesterol by binding intestinal bile acids and upregulating hepatic conversion of cholesterol to bile acids. Which enzyme is rate-limiting for bile acid synthesis?",
+      "options": [
+        {
+          "text": "7-alpha-hydroxylase (CYP7A1)",
+          "rationale": "CYP7A1 catalyzes the committed, rate-limiting step of primary bile acid synthesis."
+        },
+        {
+          "text": "HMG-CoA reductase",
+          "rationale": "Rate-limiting for cholesterol synthesis, not bile acid conversion."
+        },
+        {
+          "text": "LCAT (lecithin-cholesterol acyltransferase)",
+          "rationale": "Esterifies cholesterol on circulating HDL."
+        },
+        {
+          "text": "ACAT (acyl-CoA cholesterol acyltransferase)",
+          "rationale": "Esterifies intracellular cholesterol for storage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Bile Acids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519561/",
+          "locator": "CYP7A1 regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC12-Q2",
+      "unitId": "BC12",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "PCSK9 inhibitor mechanism on LDL clearance",
+      "stem": "How does evolocumab (a monoclonal antibody against PCSK9) markedly reduce serum LDL cholesterol levels?",
+      "options": [
+        {
+          "text": "Prevents hepatic LDL receptor degradation",
+          "rationale": "Blocking PCSK9 increases recycling of hepatocyte LDL receptors to the cell surface."
+        },
+        {
+          "text": "Activates adipose lipoprotein lipase",
+          "rationale": "Mechanism of fibrates via PPAR-alpha."
+        },
+        {
+          "text": "Inhibits hepatic HMG-CoA reductase",
+          "rationale": "Mechanism of statins."
+        },
+        {
+          "text": "Inhibits intestinal NPC1L1 uptake",
+          "rationale": "Mechanism of ezetimibe."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cholesterol Synthesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513326/",
+          "locator": "LDL receptor recycling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC13-Q1",
+      "unitId": "BC13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tay-Sachs vs Niemann-Pick differentiation",
+      "stem": "An 8-month-old infant presents with developmental regression, exaggerated startle response, a cherry-red spot on the macula, and NO hepatosplenomegaly. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Hexosaminidase A",
+          "rationale": "Tay-Sachs accumulates GM2 ganglioside causing neurodegeneration and cherry-red macula without organomegaly."
+        },
+        {
+          "text": "Glucocerebrosidase",
+          "rationale": "Gaucher disease causes hepatosplenomegaly and bone crises without a cherry-red spot."
+        },
+        {
+          "text": "Sphingomyelinase",
+          "rationale": "Niemann-Pick disease presents with cherry-red spot PLUS prominent hepatosplenomegaly."
+        },
+        {
+          "text": "Alpha-galactosidase A",
+          "rationale": "Fabry disease presents with acroparesthesias and angiokeratomas."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Lysosomal Storage Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563270/",
+          "locator": "Tay-Sachs vs Niemann-Pick",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC13-Q2",
+      "unitId": "BC13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Gaucher disease hallmark findings",
+      "stem": "A 16-year-old has massive splenomegaly, thrombocytopenia, aseptic necrosis of the femoral head with an Erlenmeyer flask distal femur, and bone marrow macrophages resembling crumpled tissue paper. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Galactocerebrosidase",
+          "rationale": "Causes Krabbe disease with globoid cells and optic atrophy."
+        },
+        {
+          "text": "Alpha-L-iduronidase",
+          "rationale": "Causes Hurler syndrome (MPS I) with gargoylism and corneal clouding."
+        },
+        {
+          "text": "Arylsulfatase A",
+          "rationale": "Causes metachromatic leukodystrophy."
+        },
+        {
+          "text": "Glucocerebrosidase",
+          "rationale": "Gaucher disease is the most common lysosomal storage disorder, treated with recombinant enzyme replacement."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Gaucher Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556129/",
+          "locator": "Erlenmeyer flask and macrophages",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC14-Q1",
+      "unitId": "BC14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Maple syrup urine disease amino acids",
+      "stem": "A 6-day-old neonate develops poor feeding, opisthotonus, severe ketoacidosis, and sweet burnt-sugar-smelling urine. Degradation of which amino acids is blocked?",
+      "options": [
+        {
+          "text": "Cystine, ornithine, lysine, arginine",
+          "rationale": "COLA dibasic amino acids are wasted in cystinuria."
+        },
+        {
+          "text": "Methionine and homocysteine",
+          "rationale": "Elevated in cystathionine beta-synthase deficiency."
+        },
+        {
+          "text": "Isoleucine, leucine, and valine",
+          "rationale": "MSUD results from BCKDH deficiency blocking catabolism of branched-chain amino acids."
+        },
+        {
+          "text": "Phenylalanine and tyrosine",
+          "rationale": "Impaired in PKU and tyrosinemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Maple Syrup Urine Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557773/",
+          "locator": "Branched-chain amino acids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC14-Q2",
+      "unitId": "BC14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Homocystinuria vs Marfan syndrome",
+      "stem": "A tall, thin 14-year-old boy with arachnodactyly, mild intellectual disability, and a recent DVT is found to have downward and inward lens subluxation. High-dose supplementation of which vitamin is tried first?",
+      "options": [
+        {
+          "text": "Vitamin C (ascorbic acid)",
+          "rationale": "Cofactor for collagen hydroxylation, not CBS."
+        },
+        {
+          "text": "Vitamin B1 (thiamine)",
+          "rationale": "Cofactor for BCKDH in MSUD, not CBS."
+        },
+        {
+          "text": "Vitamin B6 (pyridoxine)",
+          "rationale": "Pyridoxine is the cofactor for cystathionine beta-synthase; ~50% of homocystinuria patients are B6-responsive."
+        },
+        {
+          "text": "Vitamin D (cholecalciferol)",
+          "rationale": "Regulates calcium homeostasis, not homocysteine."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI GeneReviews · Homocystinuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK1524/",
+          "locator": "Pyridoxine responsiveness",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC15-Q1",
+      "unitId": "BC15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lesch-Nyhan syndrome purine salvage defect",
+      "stem": "A 3-year-old boy has orange sandy crystals in his diaper, choreoathetosis, hyperuricemia, and severe lip-biting self-mutilation. Which purine salvage enzyme is deficient?",
+      "options": [
+        {
+          "text": "PRPP amidotransferase",
+          "rationale": "Rate-limiting enzyme of de novo purine synthesis (overactive in Lesch-Nyhan)."
+        },
+        {
+          "text": "Salvage enzyme HGPRT",
+          "rationale": "X-linked HGPRT deficiency prevents salvage of hypoxanthine and guanine, raising PRPP and uric acid."
+        },
+        {
+          "text": "Xanthine oxidase",
+          "rationale": "Converts hypoxanthine/xanthine to uric acid; deficiency lowers uric acid."
+        },
+        {
+          "text": "Adenosine deaminase",
+          "rationale": "Causes autosomal recessive SCID via dATP accumulation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Gout & Purine Metabolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Lesch-Nyhan HGPRT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC15-Q2",
+      "unitId": "BC15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "ADA deficiency SCID mechanism",
+      "stem": "An infant with autosomal recessive SCID has profound T- and B-cell lymphopenia due to adenosine deaminase deficiency. Accumulated dATP kills developing lymphocytes by inhibiting which enzyme?",
+      "options": [
+        {
+          "text": "Ribonucleotide reductase",
+          "rationale": "Excess dATP feedback-inhibits ribonucleotide reductase, starving proliferating lymphocytes of dNTPs."
+        },
+        {
+          "text": "Dihydrofolate reductase",
+          "rationale": "Target of methotrexate and trimethoprim."
+        },
+        {
+          "text": "Thymidylate synthase",
+          "rationale": "Target of 5-fluorouracil, not dATP."
+        },
+        {
+          "text": "Carbamoyl phosphate synthetase II",
+          "rationale": "Rate-limiting enzyme of de novo pyrimidine synthesis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Gout & Purine Metabolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "ADA-SCID",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC16-Q1",
+      "unitId": "BC16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vitamin E deficiency neurologic mimic",
+      "stem": "A patient with abetalipoproteinemia develops hemolytic anemia, spinocerebellar ataxia, and loss of proprioception, with a normal MCV (88 fL) and normal serum B12. Deficiency of which vitamin explains this?",
+      "options": [
+        {
+          "text": "Vitamin E",
+          "rationale": "Vitamin E deficiency causes hemolysis and dorsal column/spinocerebellar degeneration without megaloblastosis."
+        },
+        {
+          "text": "Vitamin K",
+          "rationale": "Causes coagulopathy with prolonged PT/INR."
+        },
+        {
+          "text": "Vitamin D",
+          "rationale": "Causes osteomalacia and hypocalcemia."
+        },
+        {
+          "text": "Vitamin A",
+          "rationale": "Causes night blindness and xerophthalmia, not ataxia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Vitamin K & Coagulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538430/",
+          "locator": "Fat-soluble vitamins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC16-Q2",
+      "unitId": "BC16",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vitamin K post-translational modification",
+      "stem": "Vitamin K is required as a cofactor for which post-translational modification of clotting factors II, VII, IX, X, Protein C, and Protein S?",
+      "options": [
+        {
+          "text": "Phosphorylation of serine residues",
+          "rationale": "Mediated by protein kinases, not vitamin K."
+        },
+        {
+          "text": "N-linked glycosylation of asparagine",
+          "rationale": "Occurs in the ER/Golgi independently of vitamin K."
+        },
+        {
+          "text": "Hydroxylation of proline residues",
+          "rationale": "Requires vitamin C during collagen synthesis."
+        },
+        {
+          "text": "Gamma-carboxylation of glutamate residues",
+          "rationale": "Gamma-carboxyglutamate enables Ca2+-dependent binding of clotting factors to phospholipid membranes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Vitamin K & Coagulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538430/",
+          "locator": "Gamma-carboxylation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC17-Q1",
+      "unitId": "BC17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Menkes disease copper-dependent enzyme",
+      "stem": "A 5-month-old boy presents with sparse, steely kinky hair, hypotonia, seizures, and low serum copper and ceruloplasmin due to an ATP7A mutation. Which collagen cross-linking enzyme is impaired?",
+      "options": [
+        {
+          "text": "Glucosyltransferase",
+          "rationale": "Glycosylates hydroxylysine residues inside the ER."
+        },
+        {
+          "text": "Lysyl oxidase",
+          "rationale": "Copper-dependent lysyl oxidase forms covalent collagen and elastin cross-links."
+        },
+        {
+          "text": "Prolyl hydroxylase",
+          "rationale": "Requires vitamin C and Fe2+, not copper."
+        },
+        {
+          "text": "Procollagen peptidase",
+          "rationale": "Cleaves N/C propeptides; defective in dermatosparaxis EDS."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Wound Healing & Collagen",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470598/",
+          "locator": "Lysyl oxidase cross-linking",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC17-Q2",
+      "unitId": "BC17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Vascular Ehlers-Danlos collagen type",
+      "stem": "A 29-year-old man with thin translucent skin suffers spontaneous splenic artery rupture and colonic perforation. A mutation in which collagen gene underlies vascular Ehlers-Danlos syndrome?",
+      "options": [
+        {
+          "text": "Type IV collagen (COL4A5)",
+          "rationale": "Defective in Alport syndrome basement membranes."
+        },
+        {
+          "text": "Type II collagen (COL2A1)",
+          "rationale": "Found in hyaline cartilage and vitreous humor."
+        },
+        {
+          "text": "Type I collagen (COL1A1)",
+          "rationale": "Defective in osteogenesis imperfecta."
+        },
+        {
+          "text": "Type III collagen (COL3A1)",
+          "rationale": "Type III collagen provides tensile strength to blood vessels and hollow viscera."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Wound Healing & Collagen",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470598/",
+          "locator": "Type III collagen",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC18-Q1",
+      "unitId": "BC18",
+      "format": "match",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Molecular blotting techniques match",
+      "stem": "Match the blotting technique with its target molecule:\n1. Southern blot — (a) DNA\n2. Northern blot — (b) RNA\n3. Western blot — (c) Protein\n4. Southwestern blot — (d) DNA-binding proteins",
+      "options": [
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "Follows the SNoW DRoP mnemonic for DNA, RNA, Protein, and DNA-binding proteins."
+        },
+        {
+          "text": "1-c, 2-b, 3-a, 4-d",
+          "rationale": "Swaps Southern and Western blots."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps Southern and Northern blots."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps Northern and Western blots."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · DNA Replication",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482125/",
+          "locator": "Molecular techniques",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC18-Q2",
+      "unitId": "BC18",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "CRISPR-Cas9 targeting requirement",
+      "stem": "In CRISPR-Cas9 genome editing, what guides the Cas9 endonuclease to create a double-strand DNA break at a precise genomic locus?",
+      "options": [
+        {
+          "text": "Zinc-finger peptide repeats alone",
+          "rationale": "Mechanism of zinc-finger nucleases (ZFNs), not CRISPR."
+        },
+        {
+          "text": "Restriction enzyme palindrome site",
+          "rationale": "Used by classic bacterial restriction endonucleases, not Cas9."
+        },
+        {
+          "text": "Taq DNA polymerase thermal cycling",
+          "rationale": "Mechanism of PCR amplification."
+        },
+        {
+          "text": "Single-guide RNA and PAM sequence",
+          "rationale": "The sgRNA hybridizes to the target DNA adjacent to a protospacer adjacent motif (PAM) so Cas9 cuts."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · DNA Replication",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482125/",
+          "locator": "CRISPR-Cas9",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC19-Q1",
+      "unitId": "BC19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Prader-Willi vs Angelman imprinting",
+      "stem": "A 6-year-old boy with neonatal hypotonia now has uncontrollable hyperphagia, severe obesity, almond-shaped eyes, and hypogonadism. Which genetic mechanism causes this syndrome?",
+      "options": [
+        {
+          "text": "CGG repeat expansion on Xq27",
+          "rationale": "Causes Fragile X syndrome."
+        },
+        {
+          "text": "Paternal uniparental disomy of 15",
+          "rationale": "Paternal UPD 15 lacks maternal UBE3A, causing Angelman syndrome."
+        },
+        {
+          "text": "Deletion of maternal 15q11-q13",
+          "rationale": "Maternal 15q11-q13 loss (UBE3A) causes Angelman syndrome."
+        },
+        {
+          "text": "Deletion of paternal 15q11-q13",
+          "rationale": "Loss of paternally expressed 15q11-q13 genes (or maternal UPD) causes Prader-Willi syndrome."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Genomic imprinting",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC19-Q2",
+      "unitId": "BC19",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hardy-Weinberg carrier frequency calculation",
+      "stem": "An autosomal recessive metabolic disorder affects 1 in 10,000 newborns in a population at Hardy-Weinberg equilibrium. What is the approximate carrier frequency?",
+      "options": [
+        {
+          "text": "1 in 200",
+          "rationale": "Underestimates 2pq by fourfold."
+        },
+        {
+          "text": "1 in 5,000",
+          "rationale": "Confuses q^2 with 2pq."
+        },
+        {
+          "text": "1 in 50",
+          "rationale": "q = sqrt(1/10,000) = 1/100; carrier frequency 2pq ≈ 2(1)(1/100) = 2/100 = 1 in 50."
+        },
+        {
+          "text": "1 in 100",
+          "rationale": "1/100 is the mutant allele frequency (q), not carrier frequency (2pq)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Hardy-Weinberg equilibrium",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC20-Q1",
+      "unitId": "BC20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mitochondrial inheritance and heteroplasmy",
+      "stem": "A woman with MERRF (myoclonic epilepsy with ragged-red fibers) has three children: one severely affected, one mildly affected, and one asymptomatic carrier, while her affected brother's children are all unaffected. Which concept explains the variable severity among her children?",
+      "options": [
+        {
+          "text": "Heteroplasmy",
+          "rationale": "Random partitioning of mutant vs normal mitochondria during oogenesis and mitosis yields variable tissue severity."
+        },
+        {
+          "text": "Locus heterogeneity",
+          "rationale": "Refers to mutations in different genes causing the same phenotype."
+        },
+        {
+          "text": "Paternal genomic imprinting",
+          "rationale": "Fathers do not transmit mitochondrial DNA."
+        },
+        {
+          "text": "X-chromosome inactivation",
+          "rationale": "Applies to X-linked nuclear genes, not mtDNA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Electron Transport Chain",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526105/",
+          "locator": "Heteroplasmy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "BC20-Q2",
+      "unitId": "BC20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Muscle biopsy signature of MERRF",
+      "stem": "A 22-year-old with myoclonus, sensorineural deafness, and lactic acidosis undergoes a skeletal muscle biopsy stained with modified Gomori trichrome. Which histologic finding is characteristic?",
+      "options": [
+        {
+          "text": "Perifascicular lymphocytic atrophy",
+          "rationale": "Pathognomonic for dermatomyositis."
+        },
+        {
+          "text": "Central nuclei with target fibers",
+          "rationale": "Seen in denervation/reinnervation myopathies."
+        },
+        {
+          "text": "Ragged-red muscle fibers",
+          "rationale": "Subsarcolemmal proliferation of abnormal mitochondria stains bright red on Gomori trichrome."
+        },
+        {
+          "text": "Rimmed basophilic vacuoles",
+          "rationale": "Characteristic of inclusion body myositis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Electron Transport Chain",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526105/",
+          "locator": "Ragged-red fibers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

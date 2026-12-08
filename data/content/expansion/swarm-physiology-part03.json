@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-physiology-part03",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5B101",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "SA Node Pacemaker Funny Current (If)",
+      "stem": "Ivabradine selectively reduces heart rate in chronic heart failure without decreasing myocardial contractility. Which ionic current during phase 4 spontaneous depolarization of SA nodal cells does ivabradine inhibit?",
+      "options": [
+        {
+          "text": "Hyperpolarization-activated inward Na+ funny current (If)",
+          "rationale": "HCN channels open upon repolarization to -60 mV, conducting slow inward Na+ (If) that drives phase 4 diastolic depolarization."
+        },
+        {
+          "text": "Fast voltage-gated Na+ current (INa) responsible for phase 0",
+          "rationale": "SA nodal cells lack functional fast Nav1.5 channels; their phase 0 upstroke is mediated by L-type Ca2+ influx."
+        },
+        {
+          "text": "Transient outward K+ current (Ito) responsible for phase 1",
+          "rationale": "Ito produces the phase 1 notch in ventricular myocytes, not SA nodal pacemaker slope."
+        },
+        {
+          "text": "Inward rectifier K+ current (IK1) maintaining resting potential",
+          "rationale": "SA nodal cells lack prominent IK1 channels, which is why they have no stable resting potential."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B102",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Ventricular Action Potential Plateau (Phase 2)",
+      "stem": "During phase 2 (plateau) of the ventricular cardiomyocyte action potential, membrane voltage remains near 0 mV for ~200 ms. Which balanced pair of ionic currents maintains this plateau?",
+      "options": [
+        {
+          "text": "Inward L-type Ca2+ current balanced by outward K+ efflux",
+          "rationale": "Sustained Ca2+ entry through L-type (CaV1.2) channels opposes delayed rectifier K+ efflux (IKr/IKs), holding voltage flat."
+        },
+        {
+          "text": "Inward fast Na+ current balanced by inward Cl- influx",
+          "rationale": "Fast Na+ channels inactivate within 1–2 ms after phase 0."
+        },
+        {
+          "text": "Inward T-type Ca2+ current balanced by outward Na+ efflux",
+          "rationale": "T-type Ca2+ channels contribute to SA nodal phase 4, not the ventricular plateau."
+        },
+        {
+          "text": "Outward Na+/K+-ATPase current balanced by inward funny current",
+          "rationale": "Ventricular myocytes do not rely on If, and pump current is far smaller than L-type Ca2+ and Kv currents."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B103",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Conduction Velocity Hierarchy in the Heart",
+      "stem": "Which cardiac tissue exhibits the fastest electrical conduction velocity and which exhibits the slowest conduction velocity to ensure coordinated ventricular filling?",
+      "options": [
+        {
+          "text": "Fastest in bundle of His (~4 m/s); slowest in SA node (~0.05 m/s)",
+          "rationale": "Purkinje fibers conduct faster than the bundle of His, and the AV node is the slowest conducting region."
+        },
+        {
+          "text": "Fastest in ventricular myocardium; slowest in internodal tracts",
+          "rationale": "Ventricular muscle conducts at ~0.5–1 m/s, slower than Purkinje fibers."
+        },
+        {
+          "text": "Fastest in Purkinje fibers (~4 m/s); slowest in AV node (~0.05 m/s)",
+          "rationale": "Purkinje fibers rapidly synchronize ventricular depolarization, while AV nodal delay (~100 ms) allows complete atrial emptying."
+        },
+        {
+          "text": "Fastest in atrial myocardium; slowest in Purkinje network",
+          "rationale": "Purkinje fibers have the largest diameter and highest gap junction density, making them the fastest."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B104",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Wiggers Diagram: Isovolumetric Contraction Phase",
+      "stem": "On a Wiggers diagram of the left ventricle, which combination of valve positions, heart sound, and ECG wave marks the onset of isovolumetric ventricular contraction?",
+      "options": [
+        {
+          "text": "Aortic valve closes (S2); mitral valve closed; end of T wave",
+          "rationale": "Aortic closure (S2) at the end of the T wave marks the onset of isovolumetric RELAXATION."
+        },
+        {
+          "text": "Mitral valve closes (S1); aortic valve closed; just after QRS",
+          "rationale": "Ventricular pressure exceeds atrial pressure to close the mitral valve (S1), while remaining below aortic pressure so volume stays constant."
+        },
+        {
+          "text": "Mitral valve opens; aortic valve closed; peak of P wave",
+          "rationale": "Mitral valve opening initiates rapid ventricular filling in early diastole, not systole."
+        },
+        {
+          "text": "Aortic valve opens; mitral valve closed; midpoint of ST segment",
+          "rationale": "Aortic valve opening ends isovolumetric contraction and begins rapid ejection."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B105",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Dicrotic Notch (Incisura) on Aortic Pressure Curve",
+      "stem": "On an arterial pressure tracing recorded from the ascending aorta, what physiological event produces the sharp downward deflection called the dicrotic notch (incisura)?",
+      "options": [
+        {
+          "text": "Opening of the mitral valve at the start of rapid filling",
+          "rationale": "Mitral valve opening occurs later at the end of isovolumetric relaxation and does not notch the aortic tracing."
+        },
+        {
+          "text": "Brief retrograde blood flow and closure of the aortic valve",
+          "rationale": "At end-systole, falling LV pressure causes momentary backflow that snaps the aortic valve shut, followed by elastic rebound."
+        },
+        {
+          "text": "Peak acceleration of blood during rapid ventricular ejection",
+          "rationale": "Peak ejection forms the systolic pressure summit, not the dicrotic notch."
+        },
+        {
+          "text": "Atrial contraction pushing final 20% of volume into ventricle",
+          "rationale": "Atrial kick occurs in late diastole and produces the 'a' wave on the JVP, not the aortic incisura."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B106",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Jugular Venous Pressure (JVP) Waves: Absent 'a' Wave",
+      "stem": "A 72-year-old man with an irregularly irregular pulse has a jugular venous pulse tracing showing complete absence of the 'a' wave. Which cardiac rhythm explains this finding?",
+      "options": [
+        {
+          "text": "Complete (third-degree) AV block",
+          "rationale": "Complete heart block produces intermittent giant 'cannon a' waves when the atrium contracts against a closed tricuspid valve."
+        },
+        {
+          "text": "Severe tricuspid regurgitation",
+          "rationale": "Tricuspid regurgitation produces a tall fused c-v wave during ventricular systole."
+        },
+        {
+          "text": "Cardiac tamponade",
+          "rationale": "Tamponade characteristically blunts or abolishes the 'y' descent while preserving the 'x' descent."
+        },
+        {
+          "text": "Atrial fibrillation",
+          "rationale": "The 'a' wave reflects right atrial contraction; in atrial fibrillation, disorganized atrial electrical activity eliminates coordinated atrial contraction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B107",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "JVP 'c' Wave and 'v' Wave Physiology",
+      "stem": "On a normal jugular venous pressure waveform, what mechanical events generate the 'c' wave and the 'x' descent?",
+      "options": [
+        {
+          "text": "Pulmonary valve closure ('c'); atrial systole ('x')",
+          "rationale": "Pulmonary valve closure has no direct JVP wave; atrial systole produces the 'a' wave."
+        },
+        {
+          "text": "Right atrial contraction ('c'); passive venous filling against closed valve ('x')",
+          "rationale": "Right atrial contraction generates the 'a' wave, and venous filling against a closed tricuspid valve generates the 'v' wave."
+        },
+        {
+          "text": "Tricuspid valve opening ('c'); rapid ventricular emptying ('x')",
+          "rationale": "Tricuspid valve opening initiates the 'y' descent, not the 'c' wave."
+        },
+        {
+          "text": "Tricuspid valve bulging into RA ('c'); atrial relaxation and downward AV ring pull ('x')",
+          "rationale": "During isovolumetric contraction, the closed tricuspid valve bulges upward ('c'); subsequent downward descent of the tricuspid annulus drops RA pressure ('x')."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B108",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Physiological Splitting of S2 During Inspiration",
+      "stem": "During deep inspiration in a healthy young adult, the second heart sound (S2) splits audibly into A2 followed by P2. What hemodynamic mechanism widens the A2–P2 interval?",
+      "options": [
+        {
+          "text": "Increased venous return to left heart delays aortic valve closure",
+          "rationale": "Inspiration pools blood in pulmonary capacitance vessels, slightly reducing LV preload and advancing A2."
+        },
+        {
+          "text": "Inspiratory vagal stimulation slows RV depolarization directly",
+          "rationale": "Respiratory sinus arrhythmia increases heart rate during inspiration via reduced vagal tone, not slowed RV conduction."
+        },
+        {
+          "text": "Elevated pulmonary vascular resistance closes pulmonic valve early",
+          "rationale": "Higher PVR would close P2 earlier, narrowing rather than widening S2 splitting."
+        },
+        {
+          "text": "Increased venous return to right heart delays pulmonic valve closure",
+          "rationale": "Negative intrathoracic pressure draws more blood into the RV, prolonging RV ejection and delaying P2 (while pulmonary pooling slightly advances A2)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B109",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Third (S3) vs Fourth (S4) Heart Sound Mechanisms",
+      "stem": "A 68-year-old man with long-standing uncontrolled hypertension and concentric left ventricular hypertrophy has a low-pitched presystolic sound best heard at the apex in left lateral decubitus. What causes this S4 gallop?",
+      "options": [
+        {
+          "text": "Sudden tensing of mitral chordae tendineae during systole",
+          "rationale": "Mid-systolic chordal tensing produces a systolic click (mitral valve prolapse), not S4."
+        },
+        {
+          "text": "Rapid early diastolic filling into a dilated volume-overloaded ventricle",
+          "rationale": "Rapid passive filling in early diastole produces S3, common in systolic heart failure or mitral regurgitation."
+        },
+        {
+          "text": "High-velocity opening of a calcified rheumatic mitral leaflet",
+          "rationale": "An opening snap occurs in early diastole right after S2 in mitral stenosis."
+        },
+        {
+          "text": "Forceful atrial contraction into a stiff, noncompliant ventricle",
+          "rationale": "S4 occurs in late diastole during atrial kick against a hypertrophied or fibrotic ventricle with reduced compliance."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B110",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Left Ventricular Pressure-Volume Loop: Increased Afterload",
+      "stem": "When phenylephrine (pure alpha-1 agonist) acutely increases systemic vascular resistance without altering contractility or preload, how does the left ventricular pressure-volume loop change?",
+      "options": [
+        {
+          "text": "Shifted leftward with steeper end-systolic pressure-volume slope",
+          "rationale": "Steeper ESPVR slope indicates increased contractility (positive inotropy), not pure afterload elevation."
+        },
+        {
+          "text": "Unchanged height with markedly increased end-diastolic volume only",
+          "rationale": "Pure preload increase widens the loop to the right at EDV rather than elevating peak systolic pressure alone."
+        },
+        {
+          "text": "Taller and narrower loop with higher ESV and lower stroke volume",
+          "rationale": "Higher afterload requires greater peak systolic pressure, terminates ejection earlier at higher ESV, and reduces loop width (stroke volume)."
+        },
+        {
+          "text": "Shorter and wider loop with lower ESV and higher stroke volume",
+          "rationale": "Lower afterload (e.g., vasodilator) produces a shorter, wider loop with larger stroke volume."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B111",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Pressure-Volume Loop: Ejection Fraction Calculation",
+      "stem": "A patient's left ventricular pressure-volume loop shows an end-diastolic volume (EDV) of 140 mL and an end-systolic volume (ESV) of 56 mL at a heart rate of 75 bpm. What are the ejection fraction and cardiac output?",
+      "options": [
+        {
+          "text": "Ejection fraction 40%; cardiac output 4.2 L/min",
+          "rationale": "56 / 140 = 40% is the residual end-systolic fraction, not the ejected fraction."
+        },
+        {
+          "text": "Ejection fraction 60%; cardiac output 10.5 L/min",
+          "rationale": "Multiplying EDV (140 mL) instead of SV (84 mL) by HR overestimates cardiac output."
+        },
+        {
+          "text": "Ejection fraction 70%; cardiac output 7.4 L/min",
+          "rationale": "84 / 140 equals exactly 60%, not 70%."
+        },
+        {
+          "text": "Ejection fraction 60%; cardiac output 6.3 L/min",
+          "rationale": "SV = 140 - 56 = 84 mL; EF = 84 / 140 = 60%; CO = 84 mL × 75/min = 6,300 mL/min = 6.3 L/min."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B112",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Frank-Starling Law Cellular Basis (Length-Dependent Activation)",
+      "stem": "Increasing ventricular end-diastolic volume stretches cardiomyocytes and enhances stroke volume. Beyond optimal filament overlap, what key cellular mechanism explains this Frank-Starling effect?",
+      "options": [
+        {
+          "text": "Increased troponin C affinity for Ca2+ at longer sarcomere lengths",
+          "rationale": "Stretching cardiac sarcomeres reduces interfilament lattice spacing, increasing troponin C Ca2+ sensitivity without changing peak Ca2+ transient."
+        },
+        {
+          "text": "Doubling of L-type Ca2+ channel density in the T-tubule membrane",
+          "rationale": "Preload stretch acts on the very next beat, far too fast for new channel synthesis."
+        },
+        {
+          "text": "Increased sympathetic norepinephrine release from intracardiac nerves",
+          "rationale": "The Frank-Starling law is an intrinsic heterometric mechanism that operates even in a denervated transplanted heart."
+        },
+        {
+          "text": "Elimination of passive titin tension during ventricular systole",
+          "rationale": "Titin contributes to length-dependent activation rather than disappearing in systole."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Frank Starling Law",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470295/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B113",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Guyton Venous Return and Cardiac Function Curves: Hemorrhage",
+      "stem": "Immediately after acute loss of 1.5 L of blood (prior to baroreceptor compensation), how does the Guyton vascular function (venous return) curve shift?",
+      "options": [
+        {
+          "text": "Clockwise rotation around unchanged Pmsf with flatter slope",
+          "rationale": "Decreased slope around constant Pmsf reflects increased total peripheral resistance (arteriolar vasoconstriction)."
+        },
+        {
+          "text": "Upward shift of the cardiac function curve with unchanged venous curve",
+          "rationale": "An upward shift of the cardiac curve reflects positive inotropy, not acute blood loss."
+        },
+        {
+          "text": "Parallel leftward shift with lower mean systemic filling pressure",
+          "rationale": "Decreased blood volume lowers Pmsf (x-intercept) without immediately changing venous resistance (slope), reducing CO and RAP."
+        },
+        {
+          "text": "Parallel rightward shift with elevated mean systemic filling pressure",
+          "rationale": "A rightward shift occurs with fluid transfusion or venoconstriction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Frank Starling Law",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470295/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B114",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Mean Arterial Pressure (MAP) Calculation",
+      "stem": "A resting adult has a brachial blood pressure of 138/78 mmHg at a heart rate of 68 bpm. What is the estimated mean arterial pressure (MAP)?",
+      "options": [
+        {
+          "text": "98 mmHg",
+          "rationale": "MAP ≈ DBP + 1/3(SBP - DBP) = 78 + 1/3(60) = 78 + 20 = 98 mmHg, reflecting longer diastole (~2/3 of cardiac cycle)."
+        },
+        {
+          "text": "118 mmHg",
+          "rationale": "Weighting systole by 2/3 instead of diastole overestimates MAP."
+        },
+        {
+          "text": "88 mmHg",
+          "rationale": "Adding only 1/6 of pulse pressure underestimates MAP."
+        },
+        {
+          "text": "108 mmHg",
+          "rationale": "Taking the simple arithmetic average (138 + 78)/2 ignores that diastole occupies roughly two-thirds of the cardiac cycle at rest."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B115",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Poiseuille's Law and Arteriolar Resistance",
+      "stem": "During local metabolic vasodilation in exercising skeletal muscle, the radius of a resistance arteriole increases by 2-fold while perfusion pressure and blood viscosity remain constant. How does blood flow change?",
+      "options": [
+        {
+          "text": "Increases 2-fold",
+          "rationale": "Doubling radius reduces resistance far more dramatically than a 2-fold linear change."
+        },
+        {
+          "text": "Increases 4-fold",
+          "rationale": "Cross-sectional area scales with r^2 (4-fold), but laminar volumetric flow scales with r^4."
+        },
+        {
+          "text": "Increases 16-fold",
+          "rationale": "By Poiseuille's law (Q ∝ r^4), doubling radius reduces resistance to 1/16th and increases flow by 2^4 = 16-fold."
+        },
+        {
+          "text": "Increases 8-fold",
+          "rationale": "Flow scales with the fourth power of radius, not the third power."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B116",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Reynolds Number and Turbulent Blood Flow",
+      "stem": "A 24-year-old woman with severe iron-deficiency anemia (Hb 6.2 g/dL) has a soft systolic flow murmur over the pulmonic area. Why does severe anemia predispose to turbulent blood flow?",
+      "options": [
+        {
+          "text": "Decreased blood density accelerates turbulent eddy formation",
+          "rationale": "Decreased density would lower Reynolds number, whereas lower viscosity and higher velocity dominate."
+        },
+        {
+          "text": "Higher blood viscosity increases laminar shear stress across valves",
+          "rationale": "Polycythemia, not anemia, raises blood viscosity and lowers Reynolds number."
+        },
+        {
+          "text": "Lower blood viscosity and higher flow velocity raise Reynolds number",
+          "rationale": "Re = (ρ·v·D)/η; anemia reduces hematocrit (lowering viscosity η) and increases cardiac output (raising velocity v), pushing Re above 2,000."
+        },
+        {
+          "text": "Narrowing of the pulmonic valve annulus creates structural stenosis",
+          "rationale": "Anemic flow murmurs are functional hemic murmurs across structurally normal valves."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B117",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Series vs Parallel Vascular Resistance Circuits",
+      "stem": "Systemic organ beds (brain, kidneys, gut, muscle) are arranged in parallel from the aorta. If one parallel vascular bed is surgically removed (e.g., nephrectomy), how does total peripheral resistance (TPR) change?",
+      "options": [
+        {
+          "text": "TPR remains completely unchanged because aorta diameter is constant",
+          "rationale": "Aortic diameter is a minor component of TPR compared to the parallel arteriolar beds."
+        },
+        {
+          "text": "TPR decreases because fewer vessels oppose systemic blood flow",
+          "rationale": "Removing a resistor decreases total resistance only in a SERIES circuit, not a parallel circuit."
+        },
+        {
+          "text": "TPR decreases transiently and then falls further as renin drops",
+          "rationale": "Loss of a parallel renal circuit raises TPR directly."
+        },
+        {
+          "text": "TPR increases because removing a parallel pathway reduces total conductance",
+          "rationale": "For parallel resistors, 1/R_total = Σ(1/R_i); removing a branch decreases total conductance, increasing R_total."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B118",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Site of Greatest Pressure Drop and Greatest Cross-Sectional Area",
+      "stem": "Tracing blood from the aorta to the vena cava, where do the largest drop in mean blood pressure and the lowest linear velocity of blood flow occur respectively?",
+      "options": [
+        {
+          "text": "Largest pressure drop in venules; lowest velocity in arterioles",
+          "rationale": "Blood flows much faster through arterioles than through capillaries."
+        },
+        {
+          "text": "Largest pressure drop in capillaries; lowest velocity in venules",
+          "rationale": "Capillaries have lower total resistance than arterioles because billions operate in parallel."
+        },
+        {
+          "text": "Largest pressure drop in aorta; lowest velocity in vena cava",
+          "rationale": "The aorta is a low-resistance conduit with minimal mean pressure drop; venae cavae have smaller total area than capillaries."
+        },
+        {
+          "text": "Largest pressure drop in arterioles; lowest velocity in capillaries",
+          "rationale": "Arterioles are the primary resistance vessels (steepest pressure drop); capillaries have the largest total cross-sectional area, giving the slowest velocity (v = Q/A)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B119",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Fick Principle Calculation of Cardiac Output",
+      "stem": "A patient has a resting oxygen consumption (VO2) of 250 mL/min, arterial O2 content (CaO2) of 200 mL/L, and mixed venous O2 content (CvO2) from the pulmonary artery of 150 mL/L. What is the cardiac output?",
+      "options": [
+        {
+          "text": "1.25 L/min",
+          "rationale": "Dividing VO2 by CaO2 alone ignores venous return O2 content."
+        },
+        {
+          "text": "5.0 L/min",
+          "rationale": "By the Fick principle, CO = VO2 / (CaO2 - CvO2) = 250 / (200 - 150) = 250 / 50 = 5.0 L/min."
+        },
+        {
+          "text": "3.5 L/min",
+          "rationale": "The ratio 250 / 50 equals exactly 5.0 L/min."
+        },
+        {
+          "text": "10.0 L/min",
+          "rationale": "Using an arteriovenous O2 difference of 25 mL/L instead of 50 mL/L doubles the true CO."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B120",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Windkessel Effect and Isolated Systolic Hypertension",
+      "stem": "A 76-year-old man has blood pressure 164/72 mmHg (pulse pressure 92 mmHg). Which age-related vascular change best explains this widened pulse pressure?",
+      "options": [
+        {
+          "text": "Enhanced nitric oxide vasodilation of coronary arterioles",
+          "rationale": "Coronary vasodilation does not widen systemic arterial pulse pressure."
+        },
+        {
+          "text": "Decreased compliance (stiffening) of the aorta and large elastic arteries",
+          "rationale": "Loss of elastin impairs the Windkessel buffering effect, raising systolic pressure during ejection and lowering diastolic runoff pressure."
+        },
+        {
+          "text": "Increased compliance of systemic veins expanding venous pooling",
+          "rationale": "Venous compliance changes affect preload rather than creating isolated systolic hypertension."
+        },
+        {
+          "text": "Markedly decreased stroke volume with resting bradycardia",
+          "rationale": "Reduced stroke volume narrows rather than widens pulse pressure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B121",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Law of Laplace in Ventricular Hypertrophy",
+      "stem": "According to the Law of Laplace (wall stress T = P·r / 2h), why does chronic aortic stenosis induce concentric left ventricular hypertrophy (increased wall thickness h)?",
+      "options": [
+        {
+          "text": "Increased wall thickness normalizes peak systolic wall stress",
+          "rationale": "When systolic pressure P rises, thickening wall h keeps wall stress (afterload per sarcomere) normal and limits O2 demand."
+        },
+        {
+          "text": "Increased wall thickness maximizes left ventricular cavity radius",
+          "rationale": "Concentric hypertrophy adds sarcomeres in parallel, keeping radius r small or normal rather than dilated."
+        },
+        {
+          "text": "Increased wall thickness eliminates diastolic coronary perfusion",
+          "rationale": "Hypertrophy is an adaptive response to reduce wall stress, though severe hypertrophy can impair subendocardial reserve."
+        },
+        {
+          "text": "Increased wall thickness lowers intraventricular systolic pressure",
+          "rationale": "LV systolic pressure must remain high to eject blood across the stenotic aortic valve."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B122",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Arterial Baroreceptor Reflex Pathway",
+      "stem": "A sudden rise in arterial blood pressure stretches carotid sinus baroreceptors. Which afferent nerve, brainstem nucleus, and efferent autonomic change restore blood pressure?",
+      "options": [
+        {
+          "text": "CN IX to NTS; increases vagal output and inhibits RVLM sympathetics",
+          "rationale": "Carotid sinus (Hering's nerve -> CN IX) excites NTS, which stimulates nucleus ambiguus (vagal bradycardia) and inhibits RVLM via CVLM (vasodilation)."
+        },
+        {
+          "text": "CN X to RVLM directly; increases sympathetic and vagal outflow",
+          "rationale": "Aortic arch travels via CN X (not carotid sinus), and baroreceptors inhibit RVLM via NTS and CVLM."
+        },
+        {
+          "text": "CN V to nucleus ambiguus; decreases vagal tone to raise HR",
+          "rationale": "Trigeminal nerve does not carry carotid sinus baroreceptor afferents."
+        },
+        {
+          "text": "CN IX to CVLM; stimulates RVLM to constrict arterioles",
+          "rationale": "High blood pressure inhibits RVLM sympathetic tone rather than stimulating it."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B123",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Bainbridge Reflex vs Baroreceptor Reflex",
+      "stem": "Rapid intravenous infusion of isotonic saline into a patient with a slow resting heart rate stretches right atrial low-pressure receptors and paradoxically INCREASES heart rate. What is this reflex?",
+      "options": [
+        {
+          "text": "Cushing reflex mediated by medullary ischemia from high ICP",
+          "rationale": "Cushing reflex produces hypertension with reflex bradycardia and irregular breathing."
+        },
+        {
+          "text": "Bainbridge reflex mediated by atrial stretch receptors via vagus",
+          "rationale": "Right atrial volume loading activates atrial stretch receptors, inhibiting cardiac vagal tone and increasing sympathetic drive to the SA node."
+        },
+        {
+          "text": "Bezold-Jarisch reflex mediated by ventricular chemoreceptors",
+          "rationale": "Bezold-Jarisch reflex causes the triad of bradycardia, hypotension, and apnea."
+        },
+        {
+          "text": "Marey's law of inverse heart rate-blood pressure coupling",
+          "rationale": "Marey's law describes baroreceptor-mediated bradycardia when arterial pressure rises."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B124",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Coronary Blood Flow Timing Across Cardiac Cycle",
+      "stem": "Why does left ventricular subendocardial coronary blood flow occur predominantly (~80%) during diastole, making the subendocardium most vulnerable to ischemia during tachycardia?",
+      "options": [
+        {
+          "text": "Systolic myocardial contraction compresses intramyocardial vessels",
+          "rationale": "During systole, LV wall tension exceeds aortic pressure in the subendocardium; tachycardia selectively shortens diastole, limiting perfusion."
+        },
+        {
+          "text": "Right atrial pressure exceeds aortic root pressure during systole",
+          "rationale": "Right atrial pressure (~4 mmHg) is always far below aortic systolic pressure (~120 mmHg)."
+        },
+        {
+          "text": "Aortic valve cusps mechanically occlude coronary ostia during systole",
+          "rationale": "The aortic cusps do not cover the coronary ostia; extravascular systolic compression is the primary barrier."
+        },
+        {
+          "text": "Sympathetic alpha-1 constriction closes coronaries solely in systole",
+          "rationale": "Coronary tone is dominated by local metabolic vasodilators (adenosine, NO) rather than phasic systolic alpha-1 constriction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coronary Circulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B125",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Coronary Circulation: Primary Metabolic Vasodilator",
+      "stem": "Myocardial oxygen extraction at rest is already ~70–75% (coronary sinus PO2 ~20 mmHg). Therefore, increased myocardial O2 demand must be met by increasing coronary blood flow via which primary local mediator?",
+      "options": [
+        {
+          "text": "Increased oxygen extraction from 75% up to 99% at constant flow",
+          "rationale": "Because resting extraction is near maximal, further extraction alone cannot meet increased myocardial demand."
+        },
+        {
+          "text": "Endothelin-1 released from ischemic vascular endothelium",
+          "rationale": "Endothelin-1 is a potent vasoconstrictor, not a metabolic vasodilator."
+        },
+        {
+          "text": "Circulating angiotensin II binding coronary AT1 receptors",
+          "rationale": "Angiotensin II induces vasoconstriction rather than metabolic hyperemia."
+        },
+        {
+          "text": "Adenosine (along with NO, H+, K+, and CO2) causing vasodilation",
+          "rationale": "Increased ATP breakdown in cardiomyocytes releases adenosine, which binds A2A receptors on coronary arterioles to dilate them."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coronary Circulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B126",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cerebral Blood Flow Autoregulation and PaCO2",
+      "stem": "A neurosurgical patient with traumatic brain injury and elevated intracranial pressure is briefly hyperventilated to lower PaCO2 from 40 to 30 mmHg. How does this reduce intracranial pressure?",
+      "options": [
+        {
+          "text": "CSF alkalosis constricts cerebral arterioles, reducing cerebral blood volume",
+          "rationale": "CO2 crosses the blood-brain barrier freely; hypocapnia lowers CSF [H+], inducing cerebral vasoconstriction and lowering ICP."
+        },
+        {
+          "text": "Sympathetic alpha-1 activation constricts pial resistance vessels",
+          "rationale": "Cerebral circulation is governed predominantly by local PaCO2/pH and myogenic autoregulation, not sympathetic tone."
+        },
+        {
+          "text": "Increased CSF reabsorption across arachnoid granulations",
+          "rationale": "Hyperventilation lowers ICP rapidly by reducing cerebral blood volume, not by speeding CSF drainage."
+        },
+        {
+          "text": "Direct hypoxic vasoconstriction shrinks brain parenchymal water",
+          "rationale": "Hypoxia causes cerebral VASODILATION, not vasoconstriction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B127",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Cushing Reflex in Raised Intracranial Pressure",
+      "stem": "A patient with an expanding epidural hematoma develops blood pressure 195/110 mmHg, heart rate 46 bpm, and irregular respirations. What physiological sequence produces this Cushing triad?",
+      "options": [
+        {
+          "text": "Cerebral hyperemia triggers renin release from the hypothalamus",
+          "rationale": "The pressor response is neurogenic (medullary ischemic reflex), not hypothalamic renin."
+        },
+        {
+          "text": "Medullary ischemia triggers massive sympathetic surge then vagal bradycardia",
+          "rationale": "High ICP compresses medullary vessels; ischemic RVLM drives severe vasoconstriction/hypertension, which activates carotid baroreceptors to slow HR."
+        },
+        {
+          "text": "Direct vagal nerve compression causes hypotension and tachycardia",
+          "rationale": "Cushing triad features severe hypertension and bradycardia, not hypotension and tachycardia."
+        },
+        {
+          "text": "Carotid body hypoxia suppresses sympathetic tone and elevates vagal tone",
+          "rationale": "Sympathetic outflow is maximally activated, not suppressed, during the Cushing response."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B128",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Orthostatic Standing Response (Baroreceptor Compensation)",
+      "stem": "Upon abruptly standing from a supine position, ~500 mL of blood pools in lower-extremity veins. Which immediate compensatory profile maintains cerebral perfusion in a healthy person?",
+      "options": [
+        {
+          "text": "Decreased HR, decreased TPR, venodilation, lower DBP",
+          "rationale": "This describes parasympathetic overactivity (vasovagal syncope), not normal orthostatic compensation."
+        },
+        {
+          "text": "Increased stroke volume with markedly lowered heart rate",
+          "rationale": "Stroke volume decreases on standing due to reduced preload; HR rises to defend cardiac output."
+        },
+        {
+          "text": "Increased HR, increased TPR, venoconstriction, slightly higher DBP",
+          "rationale": "Reduced venous return lowers SV and pulse pressure; unloaded baroreceptors increase sympathetic tone to raise HR, TPR, and DBP."
+        },
+        {
+          "text": "Immediate doubling of renal blood flow and glomerular filtration",
+          "rationale": "Sympathetic activation slightly reduces renal blood flow rather than doubling it."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B129",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Valsalva Maneuver Hemodynamic Phases",
+      "stem": "During Phase II (sustained straining against a closed glottis) and Phase IV (release of strain) of the Valsalva maneuver, how do arterial blood pressure and heart rate respond?",
+      "options": [
+        {
+          "text": "Phase II: BP stays flat; Phase IV: HR accelerates persistently",
+          "rationale": "Loss of Phase IV overshoot/bradycardia indicates autonomic neuropathy, not normal physiology."
+        },
+        {
+          "text": "Phase II: BP falls with reflex tachycardia; Phase IV: BP overshoots with bradycardia",
+          "rationale": "High intrathoracic pressure impedes venous return in Phase II (falling BP -> tachycardia); release surges venous return against constricted vessels in Phase IV (overshoot -> bradycardia)."
+        },
+        {
+          "text": "Phase II: BP and HR both fall; Phase IV: BP and HR both rise",
+          "rationale": "Baroreceptors cause opposite directional changes in BP and HR during Phases II and IV."
+        },
+        {
+          "text": "Phase II: BP rises with bradycardia; Phase IV: BP plunges with tachycardia",
+          "rationale": "BP rises briefly only in Phase I (aortic compression) and Phase IV (overshoot), not Phase II."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B130",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "ECG Lead Axis and Einthoven's Law",
+      "stem": "On a standard 12-lead ECG, the R-wave amplitude in Lead I is +6 mm and in Lead III is +8 mm. According to Einthoven's law, what must the R-wave amplitude be in Lead II?",
+      "options": [
+        {
+          "text": "-14 mm",
+          "rationale": "Positive deflections in both Lead I and Lead III sum to a positive deflection in Lead II."
+        },
+        {
+          "text": "+2 mm",
+          "rationale": "Subtracting Lead I from Lead III violates Einthoven's triangle vector sum."
+        },
+        {
+          "text": "+7 mm",
+          "rationale": "Lead II is the sum, not the arithmetic average, of Leads I and III."
+        },
+        {
+          "text": "+14 mm",
+          "rationale": "Einthoven's law states that Lead II = Lead I + Lead III at any instant; +6 + (+8) = +14 mm."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B131",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "ECG Intervals: PR Interval and QT Interval",
+      "stem": "A patient taking a macrolide antibiotic develops a prolonged QTc interval of 540 ms and polymorphic ventricular tachycardia (torsades de pointes). Which ionic current blockade most commonly causes acquired long QT syndrome?",
+      "options": [
+        {
+          "text": "L-type Ca2+ channel (ICa-L) shortening the ST segment",
+          "rationale": "L-type Ca2+ blockade shortens plateau duration and slows AV nodal conduction (prolonging PR)."
+        },
+        {
+          "text": "Fast voltage-gated Na+ channel (INa) prolonging QRS complex",
+          "rationale": "Nav blockade widens the QRS complex (Class IC effect) rather than isolated QT prolongation."
+        },
+        {
+          "text": "SA nodal funny current (If) prolonging the PR interval",
+          "rationale": "If inhibition slows sinus rate without directly prolonging ventricular repolarization."
+        },
+        {
+          "text": "Delayed rectifier K+ channel (IKr / hERG) prolonging phase 3",
+          "rationale": "Blocking IKr delays ventricular repolarization, lengthening the QT interval and predisposing to early afterdepolarizations (EADs)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B132",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Early vs Delayed Afterdepolarizations (EAD vs DAD)",
+      "stem": "A patient with digoxin toxicity develops bidirectional ventricular tachycardia. Which arrhythmogenic mechanism explains digoxin-induced triggered activity?",
+      "options": [
+        {
+          "text": "Early afterdepolarizations (EADs) from phase 2 K+ channel opening",
+          "rationale": "EADs arise during prolonged phase 2/3 repolarization (long QT), not classic digitalis Ca2+ overload."
+        },
+        {
+          "text": "Delayed afterdepolarizations (DADs) from intracellular Ca2+ overload",
+          "rationale": "Digoxin inhibits Na+/K+-ATPase -> raises [Na+]i -> reduces NCX efflux -> SR Ca2+ overload -> spontaneous Ca2+ waves driving inward NCX current in phase 4 (DADs)."
+        },
+        {
+          "text": "Anatomical reentry around an ischemic subendocardial scar",
+          "rationale": "Scar-related reentry is the classic mechanism of post-MI monomorphic VT, not digoxin toxicity."
+        },
+        {
+          "text": "Enhanced funny current (If) within ventricular Purkinje fibers",
+          "rationale": "Digoxin toxicity triggers Ca2+-dependent DADs rather than HCN funny current."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B133",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Starling Forces and Edema Mechanisms",
+      "stem": "A 52-year-old man with decompensated cirrhosis has serum albumin of 1.9 g/dL, ascites, and bilateral pitting pedal edema. Which Starling force alteration primarily drives his peripheral edema?",
+      "options": [
+        {
+          "text": "Increased interstitial hydrostatic pressure (Pif)",
+          "rationale": "Higher Pif opposes capillary filtration and acts as an edema safety factor."
+        },
+        {
+          "text": "Decreased capillary hydrostatic pressure (Pc)",
+          "rationale": "Lower Pc would oppose filtration and promote reabsorption."
+        },
+        {
+          "text": "Increased capillary reflection coefficient (sigma) to albumin",
+          "rationale": "Higher sigma retains albumin intravascularly and prevents edema."
+        },
+        {
+          "text": "Decreased plasma colloid osmotic (oncotic) pressure (πc)",
+          "rationale": "Hypoalbuminemia reduces inward plasma oncotic pull (πc), tipping net Starling forces toward interstitial filtration."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B134",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Lymphatic Safety Factors Against Edema",
+      "stem": "Capillary hydrostatic pressure must rise by ~15–20 mmHg before clinically overt pitting edema develops. Which three physiological safety factors buffer against interstitial fluid accumulation?",
+      "options": [
+        {
+          "text": "Arteriolar vasodilation, venous constriction, and albumin leakage",
+          "rationale": "Arteriolar dilation and venous constriction both raise Pc, worsening filtration."
+        },
+        {
+          "text": "Low tissue compliance, increased lymph flow, and interstitial protein washout",
+          "rationale": "Negative interstitial pressure resists fluid entry, lymphatics pump up to 10–50× faster, and washed-out interstitial proteins lower πif."
+        },
+        {
+          "text": "Increased capillary permeability, lower plasma albumin, and low Pif",
+          "rationale": "All three favor outward fluid extravasation into tissues."
+        },
+        {
+          "text": "High tissue compliance, reduced lymph flow, and higher interstitial protein",
+          "rationale": "All three of these changes would promote rather than prevent edema."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B135",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Myogenic Autoregulation (Bayliss Effect)",
+      "stem": "When perfusion pressure to an isolated, denervated renal or cerebral arteriole is suddenly increased, the vessel constricts within seconds to keep blood flow constant. What initiates this Bayliss myogenic response?",
+      "options": [
+        {
+          "text": "Activation of local sympathetic varicosities releasing norepinephrine",
+          "rationale": "The Bayliss effect persists in completely denervated vessels."
+        },
+        {
+          "text": "Stretch-activated cation channels depolarizing vascular smooth muscle",
+          "rationale": "Transmural stretch opens mechanosensitive channels -> smooth muscle depolarization -> L-type Ca2+ influx -> vasoconstriction."
+        },
+        {
+          "text": "Accumulation of interstitial adenosine from stretched myocytes",
+          "rationale": "Adenosine is a vasodilator, not a vasoconstrictor."
+        },
+        {
+          "text": "Release of endothelial nitric oxide in response to wall tension",
+          "rationale": "Nitric oxide causes vasodilation, not myogenic vasoconstriction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B136",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Reactive Hyperemia vs Active Hyperemia",
+      "stem": "After a blood pressure cuff occludes brachial artery flow for 3 minutes and is released, forearm blood flow surges to 4 times baseline before returning to normal. What is this phenomenon called and what drives it?",
+      "options": [
+        {
+          "text": "Myogenic autoregulation driven by elevated downstream venous pressure",
+          "rationale": "Low downstream pressure during occlusion relaxes myogenic tone, but the post-release surge is termed reactive hyperemia."
+        },
+        {
+          "text": "Axon reflex mediated by substance P from unmyelinated C fibers",
+          "rationale": "The axon reflex produces the cutaneous flare of Lewis's triple response to skin injury."
+        },
+        {
+          "text": "Reactive hyperemia driven by accumulated local vasodilator metabolites",
+          "rationale": "Ischemia accumulates adenosine, H+, K+, CO2, and lowers PO2, maximally dilating arterioles until washout restores tone."
+        },
+        {
+          "text": "Active hyperemia driven by sympathetic cholinergic vasodilation",
+          "rationale": "Active hyperemia matches increased metabolic demand during organ activity (e.g., exercise), not post-occlusion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B137",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Lewis Triple Response in Cutaneous Circulation",
+      "stem": "Firmly stroking the forearm skin with a blunt stylus produces a red line, a surrounding bright red flare, and a raised wheal. What mediates the spreading flare component?",
+      "options": [
+        {
+          "text": "Histamine-induced increase in venular endothelial permeability",
+          "rationale": "Histamine-mediated capillary permeability produces the raised wheal (localized edema)."
+        },
+        {
+          "text": "Central sympathetic spinal reflex through the lateral horn",
+          "rationale": "The flare persists after proximal dorsal root section as long as peripheral C-fiber axons remain intact."
+        },
+        {
+          "text": "Local axon reflex releasing substance P and CGRP from C-fiber collaterals",
+          "rationale": "Antidromic impulses along sensory C-fiber collaterals release vasodilatory neuropeptides (CGRP/substance P) dilating surrounding arterioles."
+        },
+        {
+          "text": "Direct mechanical capillary dilation independent of nerves",
+          "rationale": "Direct capillary dilation produces the initial red line, whereas the flare is abolished by local nerve degeneration."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B138",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Fetal Circulation: Ductus Venosus and Foramen Ovale",
+      "stem": "In the fetal circulation, oxygen-rich blood returning from the placenta via the umbilical vein bypasses the hepatic sinusoids and enters the inferior vena cava through which shunt?",
+      "options": [
+        {
+          "text": "Ductus arteriosus",
+          "rationale": "The ductus arteriosus shunts blood from the pulmonary artery to the descending aorta, bypassing the high-resistance fetal lungs."
+        },
+        {
+          "text": "Ligamentum arteriosum",
+          "rationale": "The ligamentum arteriosum is the postnatal fibrous remnant of the closed ductus arteriosus."
+        },
+        {
+          "text": "Ductus venosus",
+          "rationale": "The ductus venosus shunts oxygenated umbilical venous blood past the liver into the IVC, where the crista dividens directs it across the foramen ovale to the LA."
+        },
+        {
+          "text": "Foramen ovale",
+          "rationale": "The foramen ovale shunts blood from the right atrium directly into the left atrium."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B139",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Postnatal Closure of Ductus Arteriosus",
+      "stem": "Within hours after birth in a full-term neonate, the ductus arteriosus undergoes functional muscular constriction. Which two physiological changes trigger its closure?",
+      "options": [
+        {
+          "text": "Rise in fetal hemoglobin affinity and systemic venous pressure",
+          "rationale": "HbF affinity does not trigger ductal smooth muscle constriction."
+        },
+        {
+          "text": "Increase in pulmonary vascular resistance and right atrial pressure",
+          "rationale": "PVR drops dramatically at birth with lung expansion and oxygenation."
+        },
+        {
+          "text": "Fall in arterial PaO2 and surge in maternal prostacyclin",
+          "rationale": "Hypoxia and prostaglandins keep the ductus arteriosus patent (used therapeutically in duct-dependent lesions)."
+        },
+        {
+          "text": "Rise in arterial PaO2 and fall in circulating prostaglandin E2",
+          "rationale": "First breaths raise PaO2 (constricting ductal smooth muscle) while placental removal and pulmonary metabolism lower vasodilatory PGE2."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B140",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cardiac Output Distribution at Rest",
+      "stem": "Which organ receives the highest percentage of total cardiac output at rest, and which organ has the highest blood flow per 100 grams of tissue weight?",
+      "options": [
+        {
+          "text": "Highest % CO: Skin (~25%); highest flow per 100 g: Brain",
+          "rationale": "Resting skin receives only ~5–8% of CO in a thermoneutral environment."
+        },
+        {
+          "text": "Highest % CO: Liver/GI (~25%); highest flow per 100 g: Kidneys (~420 mL/min/100g)",
+          "rationale": "Splanchnic circulation takes ~25–27% of resting CO (kidneys ~20–22%), while the tiny kidneys (~300 g) have the highest perfusion per unit mass (carotid body is highest among micro-organs)."
+        },
+        {
+          "text": "Highest % CO: Heart (~20%); highest flow per 100 g: Liver",
+          "rationale": "Heart receives ~4–5% of resting CO (~70–80 mL/min/100g)."
+        },
+        {
+          "text": "Highest % CO: Brain (~30%); highest flow per 100 g: Skeletal muscle",
+          "rationale": "Brain takes ~14–15% of resting CO (~50 mL/min/100g), and resting skeletal muscle has low flow per 100g."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B141",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Anrep Effect vs Bowditch (Treppe) Effect in Heart",
+      "stem": "In an isolated heart, an abrupt increase in aortic afterload initially reduces stroke volume, but over the next few minutes contractility increases intrinsically to restore stroke volume. What is this homeometric autoregulation called?",
+      "options": [
+        {
+          "text": "Frank-Starling heterometric law",
+          "rationale": "Frank-Starling responds immediately to increased preload (sarcomere stretch), not homeometric afterload adaptation."
+        },
+        {
+          "text": "Bainbridge atrial stretch reflex",
+          "rationale": "Bainbridge reflex increases heart rate in response to right atrial volume loading."
+        },
+        {
+          "text": "Anrep afterload autoregulation",
+          "rationale": "The Anrep effect is the slow intrinsic increase in myocardial contractility following an abrupt rise in afterload."
+        },
+        {
+          "text": "Bowditch (frequency-force) effect",
+          "rationale": "The Bowditch effect is the increase in myocardial contractility triggered by an increase in heart rate (faster Ca2+ loading)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Frank Starling Law",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470295/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B142",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Beta-1 Adrenergic Lusitropy via Phospholamban",
+      "stem": "Sympathetic beta-1 stimulation not only increases cardiac contractility (inotropy) but also accelerates ventricular relaxation (positive lusitropy) to preserve diastolic filling at high heart rates. What is the molecular target?",
+      "options": [
+        {
+          "text": "PKA inhibits troponin I phosphorylation to prolong Ca2+ binding",
+          "rationale": "PKA phosphorylates troponin I to DECREASE Ca2+ affinity, also speeding relaxation."
+        },
+        {
+          "text": "PKA activates Na+/K+-ATPase to extrude Ca2+ directly",
+          "rationale": "Na+/K+-ATPase transports Na+ and K+, not Ca2+."
+        },
+        {
+          "text": "PKA phosphorylates phospholamban, disinhibiting SERCA2a Ca2+ uptake",
+          "rationale": "Unphosphorylated phospholamban inhibits SERCA2a; PKA phosphorylation relieves this inhibition, accelerating diastolic Ca2+ sequestration."
+        },
+        {
+          "text": "PKA blocks L-type Ca2+ channels to reduce systolic Ca2+ load",
+          "rationale": "PKA phosphorylates L-type Ca2+ channels to INCREASE Ca2+ influx for positive inotropy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B143",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Aortic Regurgitation Pressure-Volume Loop",
+      "stem": "A 58-year-old man has chronic severe aortic regurgitation with a wide pulse pressure (160/45 mmHg) and bounding water-hammer pulses. Which pressure-volume loop abnormality is classic?",
+      "options": [
+        {
+          "text": "Small shrunken loop shifted leftward with low EDV",
+          "rationale": "A small leftward-shifted loop occurs in mitral stenosis due to impaired LV filling."
+        },
+        {
+          "text": "Loss of true isovolumetric relaxation and huge total stroke volume",
+          "rationale": "Regurgitant flow from aorta into LV starts immediately after systole, eliminating the vertical isovolumetric relaxation line and expanding EDV."
+        },
+        {
+          "text": "Markedly narrowed loop with elevated LV peak systolic pressure",
+          "rationale": "High peak systolic pressure with narrow loop characterizes severe aortic stenosis."
+        },
+        {
+          "text": "Loss of true isovolumetric contraction with normal EDV",
+          "rationale": "Loss of isovolumetric contraction occurs in mitral regurgitation as blood leaks backward into the low-pressure LA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B144",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Arteriovenous Fistula Hemodynamics",
+      "stem": "A patient with a large traumatic femoral arteriovenous (AV) fistula develops high-output heart failure. When the physician manually compresses the fistula (Branham/Nicoladoni sign), what happens immediately?",
+      "options": [
+        {
+          "text": "Cardiac output doubles as arterial resistance disappears",
+          "rationale": "Closing the shunt decreases venous return and normalizes elevated cardiac output."
+        },
+        {
+          "text": "Pulse pressure widens dramatically due to aortic runoff",
+          "rationale": "Aortic runoff into the venous system widens pulse pressure when the fistula is OPEN; compression narrows pulse pressure."
+        },
+        {
+          "text": "TPR and MAP rise; heart rate drops abruptly via baroreceptors",
+          "rationale": "Compressing the low-resistance AV shunt raises TPR and arterial pressure while reducing excess venous return, causing immediate reflex bradycardia."
+        },
+        {
+          "text": "TPR and MAP fall; heart rate accelerates via baroreceptors",
+          "rationale": "Opening—not closing—an AV shunt lowers TPR and triggers reflex tachycardia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Frank Starling Law",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470295/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B145",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Determinants of Myocardial Oxygen Consumption (MVO2)",
+      "stem": "Among cardiac mechanical variables, why does pressure work (e.g., aortic stenosis or hypertension) increase myocardial oxygen consumption (MVO2) far more than an equal amount of volume work (e.g., high stroke volume)?",
+      "options": [
+        {
+          "text": "High systolic wall tension requires intense ATP cycling without shortening",
+          "rationale": "MVO2 correlates closely with heart rate, contractility, and systolic wall stress (rate-pressure product); generating high pressure is energetically costly."
+        },
+        {
+          "text": "Volume work bypasses aerobic metabolism via anaerobic glycolysis",
+          "rationale": "Healthy myocardium is strictly aerobic for both pressure and volume work."
+        },
+        {
+          "text": "High stroke volume decreases coronary perfusion pressure directly",
+          "rationale": "Higher stroke volume increases aortic pressure and systolic/diastolic coronary flow."
+        },
+        {
+          "text": "Pressure work inhibits mitochondrial oxidative phosphorylation",
+          "rationale": "Pressure work increases—rather than inhibits—mitochondrial O2 consumption."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coronary Circulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B146",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Pulsus Paradoxus Mechanism in Cardiac Tamponade",
+      "stem": "A patient with pericardial effusion has a 22 mmHg inspiratory drop in systolic blood pressure (pulsus paradoxus). What ventricular interaction drives this exaggerated inspiratory fall?",
+      "options": [
+        {
+          "text": "Increased RV filling bows the interventricular septum into the LV",
+          "rationale": "Inside a rigid fluid-filled pericardium, inspiratory RV expansion shifts the septum leftward, impairing LV filling and slashing LV stroke volume."
+        },
+        {
+          "text": "Reflex vagal stimulation during inspiration halts SA nodal firing",
+          "rationale": "Heart rate actually rises slightly during inspiration and tamponade causes compensatory sinus tachycardia."
+        },
+        {
+          "text": "Inspiratory collapse of the superior vena cava halts RV filling",
+          "rationale": "Inspiration increases venous return to the right heart; it does not collapse the SVC to halt RV filling."
+        },
+        {
+          "text": "Negative intrathoracic pressure directly dilates the aortic root",
+          "rationale": "Aortic root dilation does not cause a 22 mmHg inspiratory drop in systolic pressure."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B147",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Skeletal Muscle Pump and Venous Valves",
+      "stem": "During walking, contraction of calf muscles compresses deep leg veins equipped with one-way valves. How does this skeletal muscle pump affect venous return and capillary hydrostatic pressure in the foot?",
+      "options": [
+        {
+          "text": "Increases venous return without altering foot capillary pressure",
+          "rationale": "Lowering venous pressure directly reduces upstream capillary hydrostatic pressure."
+        },
+        {
+          "text": "Shunts arterial blood directly into superficial saphenous veins",
+          "rationale": "Muscle contraction propels venous blood proximally toward the heart, not arterially."
+        },
+        {
+          "text": "Decreases venous return and raises foot capillary hydrostatic pressure",
+          "rationale": "Competent venous valves prevent retrograde flow and actively lower dependent venous pressure."
+        },
+        {
+          "text": "Increases venous return and lowers foot capillary hydrostatic pressure",
+          "rationale": "Milking blood upward against gravity lowers local venous pressure from ~90 mmHg to ~25 mmHg, preventing dependent edema while boosting cardiac preload."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Frank Starling Law",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470295/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B148",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Vascular Smooth Muscle Endothelial Mediators",
+      "stem": "Increased shear stress of blood flowing across healthy vascular endothelium stimulates endothelial nitric oxide synthase (eNOS). Which substrate and co-product are involved in NO synthesis?",
+      "options": [
+        {
+          "text": "L-arginine is converted to L-citrulline plus nitric oxide",
+          "rationale": "eNOS oxidizes the guanidino nitrogen of L-arginine (using O2, NADPH, BH4) to generate NO and L-citrulline."
+        },
+        {
+          "text": "Arachidonic acid is converted to prostacyclin plus nitric oxide",
+          "rationale": "COX and prostacyclin synthase generate PGI2 from arachidonic acid, not NO."
+        },
+        {
+          "text": "L-tyrosine is converted to L-DOPA plus nitric oxide",
+          "rationale": "Tyrosine hydroxylase converts L-tyrosine to L-DOPA in catecholamine synthesis."
+        },
+        {
+          "text": "L-glutamate is converted to GABA plus nitric oxide",
+          "rationale": "Glutamate decarboxylase converts glutamate to GABA in inhibitory neurons."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coronary Circulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482413/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B149",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Capillary Exchange: Continuous vs Fenestrated vs Sinusoidal",
+      "stem": "Which pairing correctly matches capillary endothelial ultrastructure with its physiological organ location?",
+      "options": [
+        {
+          "text": "Fenestrated in brain; continuous in liver; sinusoidal in skeletal muscle",
+          "rationale": "Brain capillaries are the tightest continuous capillaries (BBB), whereas liver has discontinuous sinusoids."
+        },
+        {
+          "text": "Continuous in bone marrow; fenestrated in muscle; sinusoidal in endocrine glands",
+          "rationale": "Bone marrow has discontinuous sinusoids for mature blood cell egress; endocrine glands have fenestrated capillaries."
+        },
+        {
+          "text": "Continuous in brain/muscle; fenestrated in kidney/gut; sinusoidal in liver/spleen",
+          "rationale": "Continuous capillaries restrict proteins (tightest in BBB); fenestrated capillaries permit high fluid/solute flux; discontinuous sinusoids pass large proteins/cells."
+        },
+        {
+          "text": "Sinusoidal in kidney glomerulus; continuous in spleen; fenestrated in lung",
+          "rationale": "Glomerular capillaries are fenestrated without diaphragms; lung alveolar capillaries are continuous."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B150",
+      "unitId": "W5B-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Natriuretic Peptides (ANP and BNP) Cardiovascular Actions",
+      "stem": "Ventricular wall stretch in volume-overloaded heart failure triggers B-type natriuretic peptide (BNP) release. Which combined renal and vascular actions help offload the failing heart?",
+      "options": [
+        {
+          "text": "Dilates afferent arteriole, inhibits renin/aldosterone, causes vasodilation",
+          "rationale": "ANP/BNP raise cGMP to dilate afferent arterioles (increasing GFR), constrict efferent arterioles slightly, inhibit Na+ reabsorption and RAAS, and dilate vessels."
+        },
+        {
+          "text": "Increases ADH secretion from posterior pituitary to conserve water",
+          "rationale": "Natriuretic peptides inhibit ADH release and blunt its collecting duct action."
+        },
+        {
+          "text": "Activates collecting duct ENaC channels to retain sodium and water",
+          "rationale": "ANP/BNP inhibit collecting duct ENaC channels to promote natriuresis and diuresis."
+        },
+        {
+          "text": "Constricts afferent arteriole, stimulates renin/aldosterone, raises TPR",
+          "rationale": "Those are effects of sympathetic activation and angiotensin II, directly opposed by natriuretic peptides."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cardiac",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526089/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

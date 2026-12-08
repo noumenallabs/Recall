@@ -1,0 +1,1955 @@
+{
+  "module": "swarm-medicine-crr-part03",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5F101",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Four Pillars of HFrEF GDMT",
+      "stem": "A 62-year-old man has newly diagnosed HFrEF (LVEF 28%, NYHA class II) with BP 128/76 mmHg, HR 78/min, eGFR 64 mL/min, and K 4.2 mEq/L. Which four-drug foundation provides maximal mortality reduction?",
+      "options": [
+        {
+          "text": "ACE inhibitor, thiazide, statin, and aspirin",
+          "rationale": "Thiazides, statins, and aspirin do not form the mortality-reducing HFrEF quadruple regimen."
+        },
+        {
+          "text": "ARNI, diltiazem, furosemide, and ivabradine",
+          "rationale": "Non-dihydropyridine CCBs like diltiazem are contraindicated in HFrEF due to negative inotropy."
+        },
+        {
+          "text": "Digoxin, furosemide, amlodipine, and nitrate",
+          "rationale": "None of these four agents reduce all-cause mortality in chronic HFrEF."
+        },
+        {
+          "text": "ARNI, beta-blocker, MRA, and SGLT2 inhibitor",
+          "rationale": "Quadruple guideline-directed medical therapy (ARNI/ACEi, evidence-based beta-blocker, MRA, and SGLT2i) yields the greatest reduction in all-cause mortality and HF hospitalizations."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F102",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ACE Inhibitor to ARNI Washout Period",
+      "stem": "A 66-year-old woman with HFrEF (LVEF 30%) taking enalapril 10 mg twice daily is being transitioned to sacubitril-valsartan. What mandatory washout period is required before starting sacubitril-valsartan?",
+      "options": [
+        {
+          "text": "Exactly 6 hours after last ACEi dose",
+          "rationale": "Six hours is insufficient to clear ACE inhibition and avoid angioedema."
+        },
+        {
+          "text": "At least 36 hours after last ACEi dose",
+          "rationale": "Co-administration of neprilysin inhibition and ACE inhibition causes excessive bradykinin accumulation and life-threatening angioedema, requiring a 36-hour washout."
+        },
+        {
+          "text": "No washout period is required at all",
+          "rationale": "No washout is needed when switching from an ARB, but ACE inhibitors strictly require 36 hours."
+        },
+        {
+          "text": "At least 7 full days after last ACEi",
+          "rationale": "A 7-day washout is unnecessarily long and risks clinical decompensation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F103",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Evidence-Based Beta-Blockers in HFrEF",
+      "stem": "A 59-year-old man with euvolemic HFrEF (LVEF 32%) needs initiation of a beta-blocker proven to reduce mortality. Which of the following agents has randomized mortality benefit in HFrEF?",
+      "options": [
+        {
+          "text": "Esmolol, labetalol, or pindolol daily",
+          "rationale": "Agents with intrinsic sympathomimetic activity (pindolol) can worsen HFrEF outcomes."
+        },
+        {
+          "text": "Bisoprolol, carvedilol, or metoprolol succinate",
+          "rationale": "Only bisoprolol, carvedilol, and sustained-release metoprolol succinate have proven survival benefit in HFrEF."
+        },
+        {
+          "text": "Sotalol, timolol, or acebutolol daily",
+          "rationale": "Sotalol is proarrhythmic in HFrEF and lacks mortality benefit."
+        },
+        {
+          "text": "Atenolol, propranolol, or metoprolol tartrate",
+          "rationale": "Immediate-release metoprolol tartrate, atenolol, and propranolol lack proven HFrEF survival benefit."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F104",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SGLT2 Inhibitor Benefit in HFpEF",
+      "stem": "A 74-year-old woman without diabetes has HFpEF (LVEF 60%, NYHA class III, elevated NT-proBNP) and eGFR 52 mL/min. Based on EMPEROR-Preserved and DELIVER trials, which medication class reduces HF hospitalizations and cardiovascular death?",
+      "options": [
+        {
+          "text": "Oral sildenafil three times daily",
+          "rationale": "Sildenafil failed to improve exercise capacity or clinical status in the RELAX HFpEF trial."
+        },
+        {
+          "text": "Oral digoxin 0.125 mg once daily",
+          "rationale": "Digoxin has no mortality or hospitalization reduction benefit in HFpEF."
+        },
+        {
+          "text": "Oral isosorbide mononitrate daily",
+          "rationale": "Long-acting nitrates reduced daily activity levels without benefit in the NEAT-HFpEF trial."
+        },
+        {
+          "text": "SGLT2 inhibitors empagliflozin or dapagliflozin",
+          "rationale": "Empagliflozin and dapagliflozin significantly reduce composite cardiovascular death and HF hospitalizations in HFpEF regardless of diabetic status."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F105",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ivabradine Eligibility Criteria in HFrEF",
+      "stem": "A 61-year-old man with HFrEF (LVEF 30%, NYHA class II) is on maximally tolerated carvedilol, sacubitril-valsartan, spironolactone, and dapagliflozin. He is in normal sinus rhythm with resting HR 78/min. When is ivabradine indicated?",
+      "options": [
+        {
+          "text": "Sinus rhythm with resting HR >= 70 bpm",
+          "rationale": "Per SHIFT trial guidelines, ivabradine reduces HF hospitalizations in symptomatic HFrEF (LVEF <= 35%) in sinus rhythm with HR >= 70 bpm on maximally tolerated beta-blocker."
+        },
+        {
+          "text": "Asymptomatic HFpEF with LVEF 58%",
+          "rationale": "Ivabradine is not indicated for heart failure with preserved ejection fraction."
+        },
+        {
+          "text": "Permanent atrial fibrillation with HR 95",
+          "rationale": "Ivabradine acts on the sinoatrial node and is completely ineffective in atrial fibrillation."
+        },
+        {
+          "text": "Sinus rhythm with resting HR 58 bpm",
+          "rationale": "Resting heart rate must be >= 70 bpm; giving ivabradine at HR 58 causes symptomatic bradycardia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F106",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hydralazine-Isosorbide Dinitrate in HFrEF",
+      "stem": "A 58-year-old self-identified Black man with HFrEF (LVEF 25%) remains NYHA class III despite optimal ARNI, carvedilol, spironolactone, and empagliflozin. BP is 126/78 mmHg. Based on A-HeFT, which addition improves survival?",
+      "options": [
+        {
+          "text": "Oral diltiazem 180 mg once daily",
+          "rationale": "Non-dihydropyridine calcium channel blockers worsen systolic heart failure."
+        },
+        {
+          "text": "Fixed-dose hydralazine and isosorbide dinitrate",
+          "rationale": "Adding hydralazine plus isosorbide dinitrate significantly reduces mortality and hospitalizations in persistently symptomatic Black patients with HFrEF (and in patients intolerant of ACEi/ARB/ARNI)."
+        },
+        {
+          "text": "Oral clonidine 0.1 mg twice daily",
+          "rationale": "Central alpha-agonists like moxonidine/clonidine do not improve HFrEF survival."
+        },
+        {
+          "text": "Oral amlodipine 10 mg once daily",
+          "rationale": "Amlodipine is neutral for survival in HFrEF and does not reduce mortality."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F107",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CRT-D Strongest Indication (Class I)",
+      "stem": "A 65-year-old woman with non-ischemic cardiomyopathy has LVEF 26% and NYHA class III symptoms despite 6 months of optimal GDMT. ECG shows sinus rhythm with LBBB and QRS duration of 162 ms. What device therapy is Class I indicated?",
+      "options": [
+        {
+          "text": "Single-chamber ventricular pacemaker only",
+          "rationale": "Right ventricular apical pacing alone worsens interventricular dyssynchrony and heart failure."
+        },
+        {
+          "text": "No device until LVEF falls below 20%",
+          "rationale": "CRT-D threshold is LVEF <= 35%, not < 20%."
+        },
+        {
+          "text": "Single-chamber ICD without CRT lead",
+          "rationale": "Omitting the left ventricular coronary sinus lead forfeits major reverse remodeling and mortality benefits."
+        },
+        {
+          "text": "Cardiac resynchronization therapy with defibrillator",
+          "rationale": "CRT-D is Class I recommended for symptomatic HFrEF (LVEF <= 35%) in sinus rhythm with LBBB and QRS >= 150 ms."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F108",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Forrester Hemodynamic Profile: Cold & Wet",
+      "stem": "A 70-year-old man with ADHF presents with cool mottled extremities, oliguria, elevated JVP, and bibasilar rales. Swan-Ganz catheter shows cardiac index 1.6 L/min/m2 and PCWP 26 mmHg. How is this profile classified and managed?",
+      "options": [
+        {
+          "text": "Warm and wet: aggressive IV diuretics only",
+          "rationale": "Warm and wet patients have preserved perfusion (CI >= 2.2) and do not require inotropes."
+        },
+        {
+          "text": "Cold and dry: rapid IV crystalloid boluses",
+          "rationale": "Cold and dry denotes hypovolemia (PCWP < 18); fluids would worsen pulmonary edema here."
+        },
+        {
+          "text": "Warm and dry: oral maintenance therapy",
+          "rationale": "Warm and dry denotes normal perfusion (CI >= 2.2) and no congestion (PCWP <= 18)."
+        },
+        {
+          "text": "Cold and wet: inotropes plus diuretics",
+          "rationale": "CI < 2.2 (cold/hypoperfused) and PCWP > 18 mmHg (wet/congested) define Forrester Profile IV, requiring inotropic support (e.g., dobutamine/milrinone) and careful decongestion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F109",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BNP vs NT-proBNP on Sacubitril-Valsartan",
+      "stem": "A 64-year-old man with HFrEF starts sacubitril-valsartan and feels markedly better after 4 weeks. Which natriuretic peptide assay accurately tracks his myocardial wall stress without drug interference?",
+      "options": [
+        {
+          "text": "Serum NT-proBNP concentration",
+          "rationale": "Neprilysin degrades BNP (causing BNP levels to rise artificially on sacubitril), whereas NT-proBNP is not a neprilysin substrate and reliably reflects HF status."
+        },
+        {
+          "text": "Serum C-type natriuretic peptide",
+          "rationale": "CNP is degraded by neprilysin and is not used clinically to track HF severity."
+        },
+        {
+          "text": "Serum atrial natriuretic peptide",
+          "rationale": "ANP is also a neprilysin substrate and rises directly due to drug effect."
+        },
+        {
+          "text": "Serum active BNP concentration",
+          "rationale": "Sacubitril inhibits neprilysin-mediated degradation of BNP, artificially elevating BNP levels."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F110",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Severe Aortic Stenosis Hemodynamic Criteria",
+      "stem": "A 76-year-old man with exertional syncope has a harsh crescendo-decrescendo systolic murmur radiating to the carotids with a soft S2 and pulsus parvus et tardus. Which echocardiographic values define severe aortic stenosis?",
+      "options": [
+        {
+          "text": "Valve area < 2.0 cm2, mean gradient >= 20 mmHg",
+          "rationale": "AVA 1.5–2.0 cm2 and mean gradient < 20 mmHg correspond to mild aortic stenosis."
+        },
+        {
+          "text": "Valve area < 1.5 cm2, mean gradient >= 25 mmHg",
+          "rationale": "AVA 1.0–1.5 cm2 and mean gradient 20–39 mmHg define moderate aortic stenosis."
+        },
+        {
+          "text": "Valve area < 0.5 cm2, mean gradient >= 80 mmHg",
+          "rationale": "These values are far more extreme than the standard threshold for severe AS."
+        },
+        {
+          "text": "Valve area < 1.0 cm2, mean gradient >= 40 mmHg",
+          "rationale": "Severe AS is defined by aortic valve area < 1.0 cm2, peak jet velocity >= 4.0 m/s, and mean transvalvular pressure gradient >= 40 mmHg."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F111",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Heyde Syndrome Pathophysiology",
+      "stem": "A 78-year-old woman with severe calcific aortic stenosis develops recurrent iron-deficiency anemia and melena. Colonoscopy reveals right-sided colonic angiodysplasia. What is the hematologic mechanism of her bleeding?",
+      "options": [
+        {
+          "text": "Autoimmune destruction of platelet GPIIb/IIIa",
+          "rationale": "Immune thrombocytopenia does not result from calcific aortic stenosis."
+        },
+        {
+          "text": "Hepatic underproduction of vitamin K factors",
+          "rationale": "Coagulation factor deficiency is not the mechanism of Heyde syndrome."
+        },
+        {
+          "text": "Bone marrow suppression by calcific emboli",
+          "rationale": "Calcific emboli do not cause marrow failure or selective colonic angiodysplasia bleeding."
+        },
+        {
+          "text": "Shear-induced acquired von Willebrand syndrome",
+          "rationale": "High shear stress across a stenotic aortic valve unfolds high-molecular-weight vWF multimers, accelerating ADAMTS13 cleavage (acquired type 2A vWD); AVR resolves bleeding."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F112",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Aortic Stenosis Prognosis & AVR Indication",
+      "stem": "A 72-year-old man with severe aortic stenosis (AVA 0.7 cm2, mean gradient 52 mmHg, LVEF 58%) develops new exertional dyspnea and one episode of syncope. What is the definitive management?",
+      "options": [
+        {
+          "text": "High-dose oral ACE inhibitor and furosemide",
+          "rationale": "Medical therapy does not alter the natural history of severe symptomatic aortic stenosis."
+        },
+        {
+          "text": "Prompt aortic valve replacement (SAVR/TAVR)",
+          "rationale": "Once symptoms (angina, syncope, or heart failure) appear in severe AS, median survival is 2–5 years without valve replacement; medical therapy cannot substitute for AVR."
+        },
+        {
+          "text": "Annual echocardiographic surveillance only",
+          "rationale": "Watchful waiting is reserved strictly for asymptomatic severe AS with preserved LVEF."
+        },
+        {
+          "text": "Balloon aortic valvuloplasty as definitive cure",
+          "rationale": "Balloon valvuloplasty has high restenosis rates within months and is only a temporary bridge."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F113",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Low-Flow Low-Gradient AS Evaluation",
+      "stem": "A 74-year-old man has LVEF 30%, aortic valve area 0.8 cm2, and mean aortic gradient 26 mmHg. What test differentiates true severe aortic stenosis from pseudo-severe aortic stenosis?",
+      "options": [
+        {
+          "text": "Low-dose dobutamine stress echocardiography",
+          "rationale": "Dobutamine increases stroke volume: in true severe AS, AVA remains <= 1.0 cm2 while mean gradient rises >= 40 mmHg; in pseudo-severe AS, AVA increases > 1.0 cm2."
+        },
+        {
+          "text": "Exercise treadmill electrocardiography",
+          "rationale": "Exercise testing is contraindicated in symptomatic severe AS with reduced LVEF."
+        },
+        {
+          "text": "Transesophageal echocardiography alone",
+          "rationale": "Resting TEE cannot assess contractile reserve or flow-dependent valve opening."
+        },
+        {
+          "text": "Adenosine cardiac magnetic resonance",
+          "rationale": "Vasodilator stress does not recruit contractile reserve to differentiate true from pseudo-severe AS."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F114",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gallavardin Phenomenon in Aortic Stenosis",
+      "stem": "An 80-year-old man with severe calcific aortic stenosis has a harsh systolic murmur at the right upper sternal border, plus a distinct high-pitched musical systolic murmur heard at the cardiac apex. Echocardiography shows trivial mitral regurgitation. What explains the apical murmur?",
+      "options": [
+        {
+          "text": "Carey Coombs acute rheumatic valvulitis",
+          "rationale": "Carey Coombs is a transient mid-diastolic murmur of acute rheumatic carditis."
+        },
+        {
+          "text": "Austin Flint functional mitral stenosis",
+          "rationale": "Austin Flint murmur is a mid-diastolic rumble caused by severe aortic regurgitation."
+        },
+        {
+          "text": "Gallavardin phenomenon radiation of AS",
+          "rationale": "High-frequency musical components of calcific aortic stenosis radiate to the apex, mimicking mitral regurgitation (Gallavardin phenomenon)."
+        },
+        {
+          "text": "Graham Steell pulmonary regurgitation",
+          "rationale": "Graham Steell is an early diastolic murmur at the left sternal border due to pulmonary hypertension."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F115",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Chronic Aortic Regurgitation Physical Signs",
+      "stem": "A 54-year-old man with a bicuspid aortic valve has a wide pulse pressure (156/48 mmHg), water-hammer pulse, head bobbing (de Musset sign), and a high-pitched early diastolic decrescendo murmur best heard leaning forward at the left sternal border during held expiration. What additional apical diastolic murmur can occur in severe AR?",
+      "options": [
+        {
+          "text": "Austin Flint low-pitched diastolic rumble",
+          "rationale": "Severe AR regurgitant jet impinges on the anterior mitral leaflet, restricting its opening and creating a functional mitral stenosis rumble (Austin Flint murmur)."
+        },
+        {
+          "text": "Still vibratory innocent systolic murmur",
+          "rationale": "Still murmur is a benign systolic murmur in children."
+        },
+        {
+          "text": "Graham Steell high-pitched diastolic murmur",
+          "rationale": "Graham Steell is a pulmonic regurgitation murmur caused by severe pulmonary hypertension."
+        },
+        {
+          "text": "Gibson continuous machinery-like murmur",
+          "rationale": "A continuous machinery murmur is characteristic of patent ductus arteriosus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F116",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Severe Aortic Regurgitation Emergency",
+      "stem": "A 42-year-old man with infective endocarditis develops sudden cardiogenic shock, pulmonary edema, BP 82/52 mmHg, and a very short soft early diastolic murmur with premature mitral valve closure on echo. What is the immediate contraindicated device?",
+      "options": [
+        {
+          "text": "Emergent surgical aortic valve replacement",
+          "rationale": "Emergent surgery is the definitive life-saving intervention in acute severe AR with shock."
+        },
+        {
+          "text": "Intravenous nitroprusside afterload reduction",
+          "rationale": "Careful vasodilator therapy (with inotropes) helps reduce regurgitant fraction as a bridge to surgery."
+        },
+        {
+          "text": "Intravenous dobutamine inotropic infusion",
+          "rationale": "Inotropes support forward cardiac output while preparing for urgent surgery."
+        },
+        {
+          "text": "Intra-aortic balloon pump counterpulsation",
+          "rationale": "Diastolic balloon inflation worsens aortic regurgitation into the left ventricle and is strictly contraindicated; emergent surgical AVR is required."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F117",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rheumatic Mitral Stenosis Auscultation",
+      "stem": "A 38-year-old woman from India presents with progressive exertional dyspnea and hemoptysis. Exam reveals a loud S1, an early diastolic opening snap, and a low-pitched rumbling mid-diastolic murmur with presystolic accentuation at the apex. How does the A2-to-opening snap interval change as stenosis worsens?",
+      "options": [
+        {
+          "text": "A2-OS interval becomes progressively longer",
+          "rationale": "A longer A2-OS interval (> 100 ms) indicates milder mitral stenosis with lower LA pressure."
+        },
+        {
+          "text": "Opening snap disappears in mild stenosis",
+          "rationale": "The opening snap disappears when the valve becomes heavily calcified and immobile, not in mild disease."
+        },
+        {
+          "text": "A2-OS interval becomes progressively shorter",
+          "rationale": "Higher left atrial pressure in severe mitral stenosis forces the mitral valve open earlier in diastole, shortening the A2-to-opening snap interval (< 60 ms)."
+        },
+        {
+          "text": "A2-OS interval remains completely fixed",
+          "rationale": "The A2-OS interval inversely tracks left atrial pressure and severity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F118",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mitral Stenosis Percutaneous Balloon Commissurotomy",
+      "stem": "A 34-year-old woman with symptomatic severe rheumatic mitral stenosis (MVA 0.9 cm2) has a Wilkins echo score of 6, no left atrial thrombus on TEE, and no mitral regurgitation. What is the intervention of choice?",
+      "options": [
+        {
+          "text": "Percutaneous mitral balloon commissurotomy",
+          "rationale": "PMBC is first-line therapy for symptomatic severe rheumatic MS with favorable valve morphology (Wilkins score <= 8), no LA thrombus, and less than moderate MR."
+        },
+        {
+          "text": "Transcatheter edge-to-edge mitral repair",
+          "rationale": "MitraClip (TEER) treats mitral regurgitation, not mitral stenosis."
+        },
+        {
+          "text": "Mechanical mitral valve replacement surgery",
+          "rationale": "Valve replacement is reserved for heavily calcified valves (Wilkins > 8), LA thrombus, or concomitant moderate-severe MR."
+        },
+        {
+          "text": "Oral apixaban and watchful waiting",
+          "rationale": "DOACs are contraindicated in moderate-to-severe MS, and symptomatic severe MS requires mechanical relief."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F119",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ortner Syndrome in Mitral Stenosis",
+      "stem": "A 45-year-old woman with longstanding severe rheumatic mitral stenosis develops progressive hoarseness of voice without smoking history. Laryngoscopy shows left vocal cord paralysis. What is the anatomic cause?",
+      "options": [
+        {
+          "text": "Left recurrent laryngeal nerve compression",
+          "rationale": "An enlarged left atrium (and dilated pulmonary artery) compresses the left recurrent laryngeal nerve beneath the aortic arch (Ortner cardiovocal syndrome)."
+        },
+        {
+          "text": "Bilateral superior laryngeal nerve palsy",
+          "rationale": "Superior laryngeal nerve palsy impairs cricothyroid pitch tension, not vocal cord abduction."
+        },
+        {
+          "text": "Right phrenic nerve traction injury",
+          "rationale": "Phrenic nerve injury causes hemidiaphragmatic paralysis, not hoarseness."
+        },
+        {
+          "text": "Left vagus nerve esophageal impingement",
+          "rationale": "Dysphagia from esophageal compression occurs in LA enlargement, whereas hoarseness is recurrent laryngeal compression."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F120",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Mitral Valve Prolapse Dynamic Auscultation",
+      "stem": "A 27-year-old woman has a midsystolic click followed by a late systolic murmur at the apex. When she stands abruptly from a squatting position, how do the click and murmur change?",
+      "options": [
+        {
+          "text": "Click moves earlier and murmur lengthens",
+          "rationale": "Standing decreases venous return and LV volume, causing earlier leaflet prolapse (click moves closer to S1) and a longer systolic murmur."
+        },
+        {
+          "text": "Click moves later and murmur shortens",
+          "rationale": "Squatting or passive leg raise increases LV volume, delaying the click and shortening the murmur."
+        },
+        {
+          "text": "Both click and murmur completely vanish",
+          "rationale": "Decreased preload accentuates rather than abolishes mitral valve prolapse."
+        },
+        {
+          "text": "Murmur radiates loudly to the right carotid",
+          "rationale": "Carotid radiation characterizes aortic stenosis, not mitral valve prolapse."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F121",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Primary MR Surgical Threshold",
+      "stem": "A 60-year-old asymptomatic man has chronic severe primary degenerative mitral regurgitation. Serial echocardiograms show LVEF dropping from 65% to 58% and LV end-systolic diameter increasing to 42 mm. What is the management?",
+      "options": [
+        {
+          "text": "Perform percutaneous balloon valvuloplasty",
+          "rationale": "Balloon valvuloplasty is for mitral stenosis and would catastrophically worsen regurgitation."
+        },
+        {
+          "text": "Refer for mitral valve repair surgery",
+          "rationale": "In severe primary MR, LVEF <= 60% or LVESD >= 40 mm signals early LV systolic dysfunction and is a Class I indication for mitral valve repair even if asymptomatic."
+        },
+        {
+          "text": "Start oral digoxin and defer surgery",
+          "rationale": "Medical therapy does not halt progressive LV remodeling in severe primary MR."
+        },
+        {
+          "text": "Continue observation until LVEF < 35%",
+          "rationale": "Waiting until LVEF drops below 50–60% in severe MR leads to irreversible postoperative LV dysfunction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F122",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Secondary (Functional) MR TEER Indication",
+      "stem": "A 67-year-old man with HFrEF (LVEF 30%) has persistent NYHA class III dyspnea and severe secondary mitral regurgitation despite maximally tolerated quadruple GDMT and CRT. Based on the COAPT trial, what intervention improves survival?",
+      "options": [
+        {
+          "text": "Balloon mitral commissurotomy procedure",
+          "rationale": "Commissurotomy treats rheumatic stenosis, not functional regurgitation."
+        },
+        {
+          "text": "Isolated mechanical mitral valve replacement",
+          "rationale": "Surgical MVR carries high operative risk and no proven survival advantage over GDMT + TEER in isolated secondary MR."
+        },
+        {
+          "text": "Discontinue beta-blocker to raise LVEF",
+          "rationale": "Stopping GDMT beta-blockers worsens heart failure mortality."
+        },
+        {
+          "text": "Transcatheter edge-to-edge mitral repair",
+          "rationale": "In patients with proportionate-to-disproportionate severe secondary MR who remain symptomatic despite optimal GDMT (COAPT criteria), TEER reduces hospitalizations and mortality."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F123",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tricuspid Regurgitation Physical Examination",
+      "stem": "A 52-year-old man with severe pulmonary hypertension has a holosystolic murmur at the left lower sternal border, pulsatile hepatomegaly, and prominent systolic waves in the jugular venous pulse. Which bedside maneuver increases the murmur intensity?",
+      "options": [
+        {
+          "text": "Deep inspiration",
+          "rationale": "Inspiration increases venous return to the right heart, augmenting right-sided murmurs like tricuspid regurgitation (Carvallo sign); giant c-v waves appear in the JVP."
+        },
+        {
+          "text": "Rapid standing from supine position",
+          "rationale": "Standing reduces preload and softens right-sided regurgitant murmurs."
+        },
+        {
+          "text": "Valsalva strain phase maneuver",
+          "rationale": "Valsalva decreases venous return and softens tricuspid regurgitation."
+        },
+        {
+          "text": "Sustained handgrip isometric exercise",
+          "rationale": "Handgrip increases systemic afterload, augmenting left-sided MR and AR rather than TR."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F124",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Carcinoid Heart Disease Valve Involvement",
+      "stem": "A 61-year-old man with metastatic midgut neuroendocrine tumor has flushing, diarrhea, and peripheral edema. Echocardiography shows thickened, retracted, immobile tricuspid and pulmonic valve leaflets with severe regurgitation. Why are left-sided valves usually spared?",
+      "options": [
+        {
+          "text": "Systemic arterial pressure prevents plaques",
+          "rationale": "High pressure does not prevent fibrous plaques when serotonin reaches the left circulation."
+        },
+        {
+          "text": "Left-sided valves lack serotonin receptors",
+          "rationale": "Left-sided valves can be affected if a PFO/right-to-left shunt or bronchial carcinoid bypasses the lungs."
+        },
+        {
+          "text": "Pulmonary monoamine oxidase clears serotonin",
+          "rationale": "Vasoactive serotonin released by hepatic metastases reaches the right heart directly but is inactivated by pulmonary endothelial monoamine oxidase before reaching the left heart."
+        },
+        {
+          "text": "Hepatic metastases drain into pulmonary veins",
+          "rationale": "Hepatic veins drain into the IVC and right atrium, not the pulmonary veins."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F125",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Modified Duke Criteria Major Elements",
+      "stem": "A 48-year-old man with a prosthetic aortic valve presents with 10 days of fever. Two separate blood cultures grow Streptococcus gallolyticus (bovis), and TEE reveals a 9 mm mobile aortic valve vegetation. What additional workup is mandatory after starting antibiotics?",
+      "options": [
+        {
+          "text": "Complete colonoscopy to exclude colon cancer",
+          "rationale": "Streptococcus gallolyticus (formerly S. bovis) bacteremia and endocarditis have a strong association with underlying colorectal carcinoma or adenomas."
+        },
+        {
+          "text": "Bone marrow biopsy for multiple myeloma",
+          "rationale": "Multiple myeloma is not specifically linked to S. gallolyticus endocarditis."
+        },
+        {
+          "text": "Renal angiography for fibromuscular dysplasia",
+          "rationale": "Renal vascular imaging is unrelated to S. gallolyticus endocarditis."
+        },
+        {
+          "text": "Bronchoscopy for occult lung adenocarcinoma",
+          "rationale": "Colonic pathology, not bronchogenic carcinoma, is the classic source of S. gallolyticus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F126",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Early Prosthetic Valve Endocarditis Pathogen",
+      "stem": "A 66-year-old man develops fever, new paravalvular aortic regurgitation, and first-degree AV block 6 weeks after mechanical aortic valve replacement. Which organism is the most common cause of early (< 2 months) prosthetic valve endocarditis?",
+      "options": [
+        {
+          "text": "Coagulase-negative Staphylococcus epidermidis",
+          "rationale": "Staphylococcus epidermidis and Staphylococcus aureus are the predominant pathogens in early prosthetic valve endocarditis due to perioperative contamination."
+        },
+        {
+          "text": "Enterococcus faecalis from urinary tract",
+          "rationale": "Enterococci typically cause late or subacute endocarditis in older men with GU/GI procedures."
+        },
+        {
+          "text": "HACEK gram-negative fastidious bacilli",
+          "rationale": "HACEK organisms cause subacute late native or prosthetic valve endocarditis."
+        },
+        {
+          "text": "Viridans group streptococci species",
+          "rationale": "Viridans streptococci are classic causes of late (> 12 months) prosthetic and native valve endocarditis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F127",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Endocarditis Urgent Surgery Indication",
+      "stem": "A 55-year-old man with native aortic valve Staphylococcus aureus endocarditis is on IV vancomycin and gentamicin. On day 4, his ECG shows a new complete heart block and TEE reveals a 14 mm vegetation with aortic root abscess. What is the management?",
+      "options": [
+        {
+          "text": "Insert permanent pacemaker and observe",
+          "rationale": "Placing hardware into an active bacteremic root abscess without surgical debridement is contraindicated."
+        },
+        {
+          "text": "Urgent cardiac surgical valve replacement",
+          "rationale": "Perivalvular extension (aortic root abscess causing conduction block), acute severe HF, uncontrolled infection, or large mobile vegetations with emboli mandate urgent surgery."
+        },
+        {
+          "text": "Add oral rifampin and defer surgery",
+          "rationale": "Rifampin does not obviate the need for urgent surgical debridement of an aortic root abscess."
+        },
+        {
+          "text": "Continue intravenous antibiotics for 6 weeks",
+          "rationale": "Antibiotics alone cannot sterilize a perivalvular abscess or reverse destructive root extension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F128",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "IE Antibiotic Prophylaxis Eligibility",
+      "stem": "Which patient undergoing a dental extraction with gingival manipulation requires single-dose amoxicillin 2 g orally 30–60 minutes prior for infective endocarditis prophylaxis?",
+      "options": [
+        {
+          "text": "Patient with repaired ASD 5 years ago",
+          "rationale": "Completely repaired congenital defects > 6 months post-procedure without residual shunt do not need prophylaxis."
+        },
+        {
+          "text": "Patient with prosthetic mechanical mitral valve",
+          "rationale": "AHA guidelines restrict IE prophylaxis to highest-risk conditions: prosthetic valves/material, prior IE, unrepaired cyanotic CHD, and cardiac transplant valvulopathy."
+        },
+        {
+          "text": "Patient with isolated mitral valve prolapse",
+          "rationale": "MVP with or without regurgitation no longer requires routine IE antibiotic prophylaxis."
+        },
+        {
+          "text": "Patient with calcific bicuspid aortic stenosis",
+          "rationale": "Native bicuspid aortic stenosis without prior IE does not qualify for prophylaxis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F129",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mechanical Valve INR Targets",
+      "stem": "A 52-year-old man receives a bileaflet mechanical mitral valve replacement. What is the target INR range on lifelong warfarin therapy?",
+      "options": [
+        {
+          "text": "Target INR between 2.5 and 3.5",
+          "rationale": "Mechanical mitral valves have lower flow velocities and higher thrombogenicity than bileaflet aortic valves (INR 2.0–3.0), requiring a higher target INR of 2.5–3.5."
+        },
+        {
+          "text": "Target INR between 2.0 and 2.5",
+          "rationale": "INR 2.0–3.0 is used for low-risk bileaflet mechanical aortic valves without extra risk factors."
+        },
+        {
+          "text": "Switch to apixaban 5 mg twice daily",
+          "rationale": "DOACs are strictly contraindicated in all mechanical prosthetic heart valves (RE-ALIGN trial)."
+        },
+        {
+          "text": "Target INR between 1.5 and 2.0",
+          "rationale": "An INR < 2.0 carries unacceptable risk of catastrophic mechanical valve thrombosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F130",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diuretic Resistance Management in ADHF",
+      "stem": "A 71-year-old man hospitalized with ADHF and eGFR 38 mL/min remains fluid-overloaded despite IV furosemide 160 mg twice daily. Adding which oral medication 30 minutes before loop diuretic dosing provides sequential nephron blockade?",
+      "options": [
+        {
+          "text": "Oral amiloride 5 mg once daily",
+          "rationale": "Potassium-sparing ENaC blockers provide minimal natriuretic potency for severe loop resistance."
+        },
+        {
+          "text": "Oral metolazone 2.5 to 5 mg",
+          "rationale": "Thiazide-like diuretics (metolazone) block distal convoluted tubule sodium reabsorption, overcoming compensatory hypertrophy and loop diuretic resistance."
+        },
+        {
+          "text": "Oral acetazolamide 250 mg at bedtime",
+          "rationale": "While IV acetazolamide (ADVOR) helps early decongestion, metolazone is the classic oral sequential nephron blocker for loop resistance."
+        },
+        {
+          "text": "Oral tolvaptan 15 mg once daily",
+          "rationale": "V2 receptor antagonists induce free-water aquaresis rather than sequential sodium blockade."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F131",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "High-Output Heart Failure Causes",
+      "stem": "A 44-year-old man with severe cirrhosis and a large post-traumatic femoral arteriovenous fistula presents with dyspnea, warm extremities, bounding pulses, wide pulse pressure, and LVEF 72% with cardiac index 5.2 L/min/m2. What is the unifying hemodynamic driver?",
+      "options": [
+        {
+          "text": "Severe intrinsic left ventricular systolic failure",
+          "rationale": "Systolic function is hyperdynamic (LVEF 72%) with elevated cardiac output."
+        },
+        {
+          "text": "Markedly reduced systemic vascular resistance",
+          "rationale": "High-output HF (AV fistula, severe anemia, thyrotoxicosis, wet beriberi, Paget disease) is driven by profound peripheral vasodilation and low SVR triggering compensatory salt/water retention."
+        },
+        {
+          "text": "Impaired passive diastolic ventricular compliance",
+          "rationale": "HFpEF has normal/low cardiac output and high SVR, unlike high-output HF."
+        },
+        {
+          "text": "Fixed left ventricular outflow tract obstruction",
+          "rationale": "LVOT obstruction lowers cardiac output and causes narrow pulse pressure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F132",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Iron Deficiency Treatment in HFrEF",
+      "stem": "A 65-year-old man with HFrEF (LVEF 32%, NYHA class III) has hemoglobin 12.6 g/dL, serum ferritin 68 ng/mL, and transferrin saturation 16%. Based on AFFIRM-AHF and IRONMAN, what is the preferred iron replacement?",
+      "options": [
+        {
+          "text": "Subcutaneous darbepoetin alfa weekly",
+          "rationale": "Erythropoiesis-stimulating agents increased thromboembolism without benefit in RED-HF."
+        },
+        {
+          "text": "Packed red blood cell transfusion now",
+          "rationale": "Transfusion is not indicated at hemoglobin 12.6 g/dL and risks volume overload."
+        },
+        {
+          "text": "Intravenous ferric carboxymaltose or derisomaltose",
+          "rationale": "In HFrEF with ferritin < 100 ng/mL (or 100–299 with TSAT < 20%), IV iron improves exercise capacity and reduces HF hospitalizations, whereas oral iron is poorly absorbed (IRONOUT HF)."
+        },
+        {
+          "text": "Oral ferrous sulfate 325 mg daily",
+          "rationale": "Oral iron fails to replete stores or improve peak VO2 in HFrEF due to hepcidin-mediated gut malabsorption."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F133",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cardiac Cachexia & Prognosis",
+      "stem": "A 73-year-old man with NYHA class IV HFrEF experiences > 6% unintentional non-edematous weight loss over 6 months with elevated TNF-alpha and cortisol levels. What is the clinical significance of cardiac cachexia?",
+      "options": [
+        {
+          "text": "Sign of successful aggressive loop diuresis",
+          "rationale": "True cachexia represents lean muscle and fat wasting, not simple fluid removal."
+        },
+        {
+          "text": "Indication to discontinue beta-blockers",
+          "rationale": "GDMT including beta-blockers and ACEi/ARNI helps attenuate catabolic neurohormonal activation."
+        },
+        {
+          "text": "Independent predictor of markedly increased mortality",
+          "rationale": "Cardiac cachexia reflects chronic neurohormonal and inflammatory catabolism and independently predicts ~50% 18-month mortality in advanced heart failure."
+        },
+        {
+          "text": "Absolute contraindication to nutritional support",
+          "rationale": "Targeted caloric/protein optimization and resistance rehab are supportive measures."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F134",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Heart Failure Medications to Avoid",
+      "stem": "A 68-year-old man with HFrEF (LVEF 30%) and type 2 diabetes mellitus needs an additional oral hypoglycemic agent. Which drug class is contraindicated because it causes fluid retention and precipitates heart failure decompensation?",
+      "options": [
+        {
+          "text": "GLP-1 receptor agonists such as semaglutide",
+          "rationale": "GLP-1 agonists do not cause fluid retention and benefit obese HFpEF patients."
+        },
+        {
+          "text": "SGLT2 inhibitors such as empagliflozin",
+          "rationale": "SGLT2 inhibitors are Class I foundational therapy for HFrEF."
+        },
+        {
+          "text": "Thiazolidinediones such as pioglitazone",
+          "rationale": "PPAR-gamma agonists (pioglitazone, rosiglitazone) increase renal sodium reabsorption and plasma volume, causing edema and worsening heart failure."
+        },
+        {
+          "text": "Biguanides such as metformin hydrochloride",
+          "rationale": "Metformin is safe in stable heart failure with eGFR >= 30 mL/min."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F135",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NSAID Mechanism of HF Decompensation",
+      "stem": "A 70-year-old woman with stable HFrEF takes ibuprofen 600 mg three times daily for knee pain and presents 1 week later with acute pulmonary edema and rising creatinine. How do NSAIDs precipitate HF exacerbation?",
+      "options": [
+        {
+          "text": "Direct irreversible myocardial beta-1 blockade",
+          "rationale": "NSAIDs do not block cardiac beta-adrenergic receptors."
+        },
+        {
+          "text": "Selective stimulation of aldosterone synthase",
+          "rationale": "NSAIDs impair natriuresis via renal prostaglandin inhibition rather than direct aldosterone synthesis."
+        },
+        {
+          "text": "Acute coronary plaque rupture induction",
+          "rationale": "While NSAIDs carry long-term thrombotic risk, acute 1-week pulmonary edema with rising creatinine is renal hemodynamic."
+        },
+        {
+          "text": "Inhibition of renal vasodilatory prostaglandins",
+          "rationale": "Blocking COX-mediated renal prostaglandins causes afferent arteriolar vasoconstriction, reduced GFR, sodium/water retention, and blunted loop diuretic efficacy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F136",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Milrinone vs Dobutamine in Beta-Blocked Patient",
+      "stem": "A 63-year-old man with chronic HFrEF taking carvedilol 25 mg twice daily is admitted in cold-and-wet cardiogenic shock with BP 94/62 mmHg. Which inotrope retains full efficacy despite beta-receptor blockade?",
+      "options": [
+        {
+          "text": "Intravenous dobutamine beta-1 agonist",
+          "rationale": "Dobutamine relies on beta-1 receptor stimulation, which is competitively blunted by chronic carvedilol."
+        },
+        {
+          "text": "Intravenous milrinone phosphodiesterase-3 inhibitor",
+          "rationale": "Milrinone inhibits PDE-3 downstream of beta-receptors to increase cAMP directly, maintaining inotropic efficacy in patients on chronic carvedilol."
+        },
+        {
+          "text": "Intravenous isoproterenol beta agonist",
+          "rationale": "Isoproterenol is also antagonized by beta-blockers and causes severe tachycardia/arrhythmias."
+        },
+        {
+          "text": "Intravenous phenylephrine alpha-1 agonist",
+          "rationale": "Phenylephrine is a pure vasoconstrictor that increases afterload and reduces cardiac output."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F137",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "S3 Gallop vs Pericardial Knock Timing",
+      "stem": "A 59-year-old man with HFrEF (LVEF 24%) has a low-pitched early diastolic sound heard best at the apex with the bell in the left lateral decubitus position. What hemodynamic event generates this S3 gallop?",
+      "options": [
+        {
+          "text": "Sudden deceleration of rapid LV filling",
+          "rationale": "S3 occurs in early diastole during rapid ventricular filling into a dilated, volume-overloaded LV with elevated filling pressure."
+        },
+        {
+          "text": "Sudden halt of filling by rigid pericardium",
+          "rationale": "An early, higher-pitched 'pericardial knock' is heard in constrictive pericarditis rather than dilated HFrEF."
+        },
+        {
+          "text": "Late diastolic atrial kick into stiff LV",
+          "rationale": "Atrial contraction into a stiff ventricle produces an S4 gallop in presystole."
+        },
+        {
+          "text": "Incomplete closure of calcified aortic cusps",
+          "rationale": "Aortic regurgitation produces an early diastolic decrescendo murmur, not a discrete low-pitched S3."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Constrictive Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+          "locator": "Pathophysiology and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F138",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Right-Sided Endocarditis in IV Drug Use",
+      "stem": "A 29-year-old man with intravenous drug use presents with fever, pleuritic chest pain, and multiple bilateral cavitating pulmonary nodules on chest CT. Blood cultures grow MRSA. Which cardiac valve is most likely infected?",
+      "options": [
+        {
+          "text": "Congenital bicuspid aortic valve",
+          "rationale": "Bicuspid aortic valve predisposes to left-sided endocarditis, not septic pulmonary emboli."
+        },
+        {
+          "text": "Native mitral valve anterior leaflet",
+          "rationale": "Left-sided endocarditis causes systemic arterial emboli (brain, spleen, kidneys), not cavitating pulmonary nodules."
+        },
+        {
+          "text": "Native aortic valve non-coronary cusp",
+          "rationale": "Aortic valve endocarditis causes systemic emboli and aortic regurgitation."
+        },
+        {
+          "text": "Native tricuspid valve",
+          "rationale": "Injection drug use classically causes right-sided S. aureus tricuspid valve endocarditis, showering septic pulmonary emboli that cavitate on CT."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F139",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Culture-Negative Endocarditis Classic Causes",
+      "stem": "A 46-year-old sheep farmer with a bioprosthetic aortic valve presents with 3 months of low-grade fever, hepatosplenomegaly, and a 7 mm aortic vegetation. Three sets of blood cultures are negative at 5 days without prior antibiotics. Which serologic test is highest yield?",
+      "options": [
+        {
+          "text": "Serum beta-D-glucan fungal assay",
+          "rationale": "While fungal IE can be culture-negative, livestock exposure specifically points to Coxiella burnetii."
+        },
+        {
+          "text": "Antistreptolysin O antibody titer",
+          "rationale": "ASO titers diagnose post-streptococcal rheumatic fever, not culture-negative prosthetic endocarditis."
+        },
+        {
+          "text": "Rapid plasma reagin syphilis screen",
+          "rationale": "Syphilis causes aortitis and aortic root dilation, not vegetative endocarditis."
+        },
+        {
+          "text": "Coxiella burnetii phase I IgG serology",
+          "rationale": "Q fever (Coxiella burnetii) is a leading cause of true blood-culture-negative prosthetic valve endocarditis in livestock contacts, diagnosed by phase I IgG titers >= 1:800."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F140",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Libman-Sacks Nonbacterial Endocarditis",
+      "stem": "A 31-year-old woman with systemic lupus erythematosus and antiphospholipid syndrome has a transient ischemic attack. TEE shows small, verrucous, sterile vegetations on both surfaces of the mitral valve. Blood cultures are repeatedly negative. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Subacute viridans streptococcal endocarditis",
+          "rationale": "Infective endocarditis causes fever, bacteremia, and destructive vegetations."
+        },
+        {
+          "text": "Papillary fibroelastoma of mitral valve",
+          "rationale": "Fibroelastoma is a solitary sea-anemone-like benign tumor, not bilateral SLE verrucae."
+        },
+        {
+          "text": "Libman-Sacks marantic endocarditis",
+          "rationale": "SLE and antiphospholipid syndrome cause sterile fibrin-platelet vegetations (Libman-Sacks endocarditis) on both ventricular and atrial valve surfaces, predisposing to embolic stroke."
+        },
+        {
+          "text": "Acute rheumatic fever valvulitis",
+          "rationale": "Rheumatic verrucae form along the lines of leaflet closure during acute carditis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F141",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Bioprosthetic vs Mechanical Valve Choice",
+      "stem": "A 72-year-old man with severe calcific aortic stenosis and a history of recurrent GI bleeding requires surgical aortic valve replacement. Which valve type is preferred?",
+      "options": [
+        {
+          "text": "Bileaflet mechanical aortic valve",
+          "rationale": "Mechanical valves mandate lifelong warfarin anticoagulation, which is dangerous with recurrent GI bleeding."
+        },
+        {
+          "text": "Mechanical valve with apixaban therapy",
+          "rationale": "DOACs are contraindicated in mechanical heart valves."
+        },
+        {
+          "text": "Bioprosthetic (tissue) aortic valve",
+          "rationale": "Bioprosthetic valves are preferred in patients > 65–70 years or those with bleeding contraindications to lifelong warfarin, as structural degeneration is slower in older adults."
+        },
+        {
+          "text": "Tilting-disc mechanical valve with aspirin",
+          "rationale": "Aspirin alone is completely inadequate for any mechanical heart valve."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F142",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Prosthetic Valve Thrombosis Presentation",
+      "stem": "A 54-year-old woman with a mechanical mitral valve stops warfarin for 2 weeks and presents with acute pulmonary edema and muffled mechanical valve clicks. Cinefluoroscopy shows one immobile leaflet. What is the emergency management option?",
+      "options": [
+        {
+          "text": "Restart oral warfarin and observe 1 week",
+          "rationale": "Oral warfarin takes days to act and cannot dissolve an obstructive thrombus in acute pulmonary edema."
+        },
+        {
+          "text": "Discharge with subcutaneous enoxaparin",
+          "rationale": "Obstructive mechanical valve thrombosis with pulmonary edema is immediately life-threatening."
+        },
+        {
+          "text": "Urgent surgery or slow-infusion thrombolysis",
+          "rationale": "Obstructive mechanical valve thrombosis requires emergent valve surgery or ultraslow low-dose fibrinolytic therapy (tPA) depending on surgical risk and clot burden."
+        },
+        {
+          "text": "Oral clopidogrel loading dose 600 mg",
+          "rationale": "Antiplatelet therapy does not lyse an acute obstructive prosthetic valve thrombus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F143",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bicuspid Aortic Valve Associated Aortopathy",
+      "stem": "A 38-year-old man is diagnosed with a congenital bicuspid aortic valve with mild stenosis. Which vascular complication requires serial imaging surveillance even if valve stenosis remains mild?",
+      "options": [
+        {
+          "text": "Inferior vena cava web obstruction",
+          "rationale": "IVC obstruction has no association with bicuspid aortic valve."
+        },
+        {
+          "text": "Infrarenal abdominal aortic aneurysm",
+          "rationale": "Bicuspid valve aortopathy predominantly involves the aortic root and ascending thoracic aorta."
+        },
+        {
+          "text": "Ascending thoracic aortic aneurysm",
+          "rationale": "Bicuspid aortic valve is linked to intrinsic medial degeneration causing ascending aortic dilation/aneurysm and dissection; regular TTE/CT/MRI surveillance is mandatory."
+        },
+        {
+          "text": "Bilateral renal artery fibromuscular dysplasia",
+          "rationale": "FMD is not the classic vascular association of bicuspid aortic valve."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F144",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mitral Regurgitation vs VSD Auscultation",
+      "stem": "A 64-year-old man has a loud holosystolic murmur best heard at the apex radiating into the left axilla, with a diminished S1. How does sustained isometric handgrip affect this murmur?",
+      "options": [
+        {
+          "text": "Decreases murmur intensity via lower preload",
+          "rationale": "Handgrip increases afterload and accentuates MR; Valsalva decreases preload."
+        },
+        {
+          "text": "Abolishes the murmur completely on inspiration",
+          "rationale": "Inspiration primarily augments right-sided murmurs rather than abolishing MR."
+        },
+        {
+          "text": "Increases murmur intensity via higher afterload",
+          "rationale": "Handgrip increases systemic vascular resistance, driving a larger regurgitant fraction backward into the left atrium and intensifying mitral regurgitation."
+        },
+        {
+          "text": "Converts it into an early diastolic rumble",
+          "rationale": "Afterload augmentation does not convert systolic MR into a diastolic murmur."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F145",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pulmonary Edema Immediate Non-Invasive Support",
+      "stem": "A 74-year-old woman presents with acute cardiogenic pulmonary edema: BP 178/102 mmHg, HR 116/min, RR 32/min, SpO2 84% on room air, diffuse crackles. Along with IV nitroglycerin and furosemide, which respiratory modality rapidly reduces intubation rates?",
+      "options": [
+        {
+          "text": "Low-flow nasal cannula at 2 L/min",
+          "rationale": "Low-flow oxygen neither reduces preload/afterload nor relieves severe work of breathing."
+        },
+        {
+          "text": "Non-invasive positive pressure ventilation",
+          "rationale": "CPAP or BiPAP reduces venous return (preload), decreases LV transmural afterload, recruits alveoli, and reduces intubation and mortality in acute cardiogenic pulmonary edema."
+        },
+        {
+          "text": "Immediate elective endotracheal intubation",
+          "rationale": "A trial of NIPPV avoids intubation complications in alert patients with cardiogenic pulmonary edema."
+        },
+        {
+          "text": "Nebulized ipratropium bromide monotherapy",
+          "rationale": "Anticholinergic bronchodilators do not address alveolar flooding or elevated LV filling pressures."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F146",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cardiorenal Syndrome Type 1 Pathophysiology",
+      "stem": "A 69-year-old man admitted with ADHF has JVP 18 cm H2O, BP 118/72 mmHg, and serum creatinine rising from 1.2 to 1.9 mg/dL. What is the dominant hemodynamic driver of worsening renal function in congested ADHF?",
+      "options": [
+        {
+          "text": "Excessive glomerular hyperfiltration injury",
+          "rationale": "Hyperfiltration occurs in early diabetic nephropathy, not acute congested cardiorenal syndrome."
+        },
+        {
+          "text": "Immune complex deposition in glomeruli",
+          "rationale": "Cardiorenal syndrome type 1 is hemodynamic rather than immune-mediated."
+        },
+        {
+          "text": "Elevated central venous and renal venous pressure",
+          "rationale": "Renal venous congestion raises renal interstitial pressure and lowers transglomerular filtration gradient, making elevated CVP the strongest hemodynamic predictor of worsening renal function in ADHF."
+        },
+        {
+          "text": "Acute bilateral ureteral stone obstruction",
+          "rationale": "Postrenal obstruction is excluded by the hemodynamic congestion profile."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F147",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Permissive Creatinine Rise During Decongestion",
+      "stem": "A 68-year-old man with ADHF receives IV furosemide and loses 4.5 kg over 3 days with dramatic improvement in dyspnea and JVP. His serum creatinine rises modestly from 1.3 to 1.6 mg/dL while urine output remains brisk. What is the best approach?",
+      "options": [
+        {
+          "text": "Permanently discontinue ACEi and SGLT2i",
+          "rationale": "Mild functional creatinine rises should not prompt permanent cessation of life-saving GDMT."
+        },
+        {
+          "text": "Continue decongestion as hemoconcentration",
+          "rationale": "A mild transient creatinine rise (<= 0.3–0.5 mg/dL) accompanied by robust clinical decongestion reflects hemoconcentration/intraglomerular pressure adjustment and predicts better long-term outcomes than stopping diuretics."
+        },
+        {
+          "text": "Stop all diuretics and give IV saline",
+          "rationale": "Halting diuretics prematurely leaves residual congestion, which strongly predicts readmission and mortality."
+        },
+        {
+          "text": "Initiate emergent hemodialysis immediately",
+          "rationale": "A mild creatinine rise to 1.6 mg/dL with brisk urine output is never a dialysis indication."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F148",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Heart Transplant Listing Threshold (Peak VO2)",
+      "stem": "A 51-year-old man with refractory NYHA class IV HFrEF (LVEF 18%) on optimal GDMT and CRT undergoes cardiopulmonary exercise testing (CPET) while taking beta-blockers. Which peak oxygen consumption (VO2) threshold supports heart transplant listing?",
+      "options": [
+        {
+          "text": "Peak VO2 >= 25 mL/kg/min on beta-blocker",
+          "rationale": "Peak VO2 >= 25 mL/kg/min indicates preserved functional capacity and favorable prognosis."
+        },
+        {
+          "text": "Peak VO2 <= 12 mL/kg/min on beta-blocker",
+          "rationale": "ISHLT guidelines define peak VO2 <= 12 mL/kg/min (on beta-blocker) or <= 14 mL/kg/min (off beta-blocker) as a key objective criterion for heart transplantation."
+        },
+        {
+          "text": "Peak VO2 is unrelated to transplant need",
+          "rationale": "CPET peak VO2 is the gold-standard objective functional metric for advanced HF transplant evaluation."
+        },
+        {
+          "text": "Peak VO2 between 18 and 22 mL/kg/min",
+          "rationale": "Values > 14–16 mL/kg/min generally indicate sufficient reserve for continued medical management."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F149",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "LVAD Destination Therapy Unique Complication",
+      "stem": "A 64-year-old man with a continuous-flow left ventricular assist device (LVAD) presents with dark stools, hemoglobin 7.1 g/dL, and absent palpable radial pulse. Why do continuous-flow LVAD patients experience frequent GI mucosal bleeding?",
+      "options": [
+        {
+          "text": "Ischemic colitis from high pulse pressure",
+          "rationale": "Continuous-flow LVADs produce very narrow or absent pulse pressure, not high pulse pressure."
+        },
+        {
+          "text": "Severe thrombocytopenia from heparin",
+          "rationale": "While anticoagulation contributes, the classic LVAD-specific mechanism is acquired vWD plus mucosal AVMs."
+        },
+        {
+          "text": "Autoimmune gastritis from titanium impeller",
+          "rationale": "LVAD materials do not induce autoimmune gastritis."
+        },
+        {
+          "text": "Acquired vWF loss and low pulsatility",
+          "rationale": "High impeller shear stress degrades high-molecular-weight vWF multimers while diminished pulse pressure promotes gastrointestinal arteriovenous malformations."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F150",
+      "unitId": "W5F-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "HFrEF vs HFmrEF vs HFpEF Cutoff",
+      "stem": "A 66-year-old man with dyspnea, elevated BNP, and concentric LV hypertrophy has an echocardiogram showing LVEF of 45%. According to the Universal Definition of Heart Failure, how is this classified?",
+      "options": [
+        {
+          "text": "Heart failure with mildly reduced EF (HFmrEF)",
+          "rationale": "Universal HF categories: HFrEF <= 40%, HFmrEF 41%–49%, HFpEF >= 50%, and HFimpEF (baseline <= 40% improving by >= 10 points to > 40%)."
+        },
+        {
+          "text": "Heart failure with improved EF (HFimpEF)",
+          "rationale": "HFimpEF requires a documented prior LVEF <= 40% that subsequently increased by >= 10 points to > 40%."
+        },
+        {
+          "text": "Heart failure with reduced EF (HFrEF)",
+          "rationale": "HFrEF is strictly defined as LVEF <= 40%."
+        },
+        {
+          "text": "Heart failure with preserved EF (HFpEF)",
+          "rationale": "HFpEF requires LVEF >= 50%."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

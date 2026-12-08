@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-psm-short-part06",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5J251",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Angle-Closure Glaucoma Presentation and First-Line Drug",
+      "stem": "A 62-year-old hypermetropic woman enters a dark movie theater and develops severe unilateral ocular pain, colored halos around lights, vomiting, a stony-hard globe (IOP 56 mmHg), corneal edema, and a mid-dilated vertically oval non-reactive pupil. What is the immediate medical priority?",
+      "options": [
+        {
+          "text": "Topical atropine 1% drops to relax ciliary spasm and deepen the anterior chamber",
+          "rationale": "Atropine/mydriatics are strictly CONTRAINDICATED because pupillary dilation worsens pupillary block and angle closure."
+        },
+        {
+          "text": "Intravenous acetazolamide (or mannitol) and topical beta-blocker/alpha-agonist to lower IOP rapidly",
+          "rationale": "In acute angle-closure glaucoma, rapid IOP reduction via IV acetazolamide/mannitol + topical timolol/brimonidine relieves sphincter ischemia so pilocarpine can later constrict the pupil, followed by definitive bilateral Nd:YAG laser peripheral iridotomy."
+        },
+        {
+          "text": "Oral ibuprofen and dark-room rest until the corneal haze clears spontaneously",
+          "rationale": "Darkness dilates the pupil and worsens angle closure, risking irreversible optic nerve infarction."
+        },
+        {
+          "text": "Immediate topical prostaglandin analog monotherapy and review in two weeks",
+          "rationale": "Prostaglandin analogs act too slowly (hours) and are insufficient as standalone rescue in an acute IOP crisis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538217/",
+          "locator": "Open-angle, angle-closure & secondary glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J252",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Open-Angle Glaucoma: Earliest Visual Field Defect",
+      "stem": "A 64-year-old man with Primary Open-Angle Glaucoma (POAG) undergoes automated Humphrey perimetry. Which visual field defect represents the classic earliest specific glaucomatous change?",
+      "options": [
+        {
+          "text": "Dense bitemporal hemianopia respecting the vertical midline strictly",
+          "rationale": "Bitemporal hemianopia indicates an optic chiasmal lesion (pituitary adenoma), not glaucoma."
+        },
+        {
+          "text": "Isopter contraction and isolated paracentral scotomas in Bjerrum area (10°–20° from fixation)",
+          "rationale": "Early POAG defects include baring of the blind spot, small paracentral scotomas in Bjerrum's area (10°–20°), and Seidel's sickle-shaped scotoma, later coalescing into an arcuate Bjerrum scotoma and Roenne nasal step."
+        },
+        {
+          "text": "Centrocecal scotoma involving central visual acuity from onset",
+          "rationale": "Central vision is classically spared until end-stage glaucoma ('tubular vision'); centrocecal scotoma suggests toxic/nutritional optic neuropathy."
+        },
+        {
+          "text": "Homonymous superior quadrantanopia ('pie in the sky' defect)",
+          "rationale": "Homonymous superior quadrantanopia indicates a contralateral temporal lobe (Meyer loop) lesion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538217/",
+          "locator": "Open-angle, angle-closure & secondary glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J253",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prostaglandin Analogs (Latanoprost) Mechanism and Side Effects",
+      "stem": "Latanoprost is prescribed as first-line monotherapy for Primary Open-Angle Glaucoma. How does it lower intraocular pressure, and what is its classic ocular side effect?",
+      "options": [
+        {
+          "text": "Inhibits carbonic anhydrase in ciliary epithelium; causes metabolic acidosis",
+          "rationale": "That describes carbonic anhydrase inhibitors (acetazolamide, dorzolamide)."
+        },
+        {
+          "text": "Constricts the ciliary muscle to open trabecular meshwork; causes brow ache and miosis",
+          "rationale": "That describes parasympathomimetic miotics (pilocarpine)."
+        },
+        {
+          "text": "Increases uveoscleral aqueous outflow; causes iris hyperpigmentation and eyelash hypertrichosis",
+          "rationale": "PGF2α analogs (latanoprost, travoprost, bimatoprost) increase uveoscleral outflow, lower IOP by 25–33%, and cause iris darkening, eyelash lengthening, and risk of cystoid macular edema in aphakia/uveitis."
+        },
+        {
+          "text": "Decreases ciliary aqueous production; causes systemic bronchospasm and bradycardia",
+          "rationale": "That describes topical beta-blockers (timolol), not prostaglandin analogs."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538217/",
+          "locator": "Open-angle, angle-closure & secondary glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J254",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Congenital Glaucoma (Buphthalmos) Classic Triad",
+      "stem": "A 4-month-old infant is brought with watery eyes, extreme sensitivity to light, and tight eyelid squeezing. Examination shows enlarged hazy corneas (diameter 13.5 mm) with horizontal breaks in Descemet membrane. Name the membrane breaks and definitive treatment.",
+      "options": [
+        {
+          "text": "Krukenberg spindle treated with topical pilocarpine monotherapy",
+          "rationale": "Krukenberg spindle is vertical corneal endothelial pigment deposition in pigment dispersion syndrome."
+        },
+        {
+          "text": "Vogt striae treated with corneal collagen cross-linking and rigid lenses",
+          "rationale": "Vogt striae are vertical stromal lines seen in keratoconus, not congenital glaucoma."
+        },
+        {
+          "text": "Arlt line treated with single-dose oral azithromycin therapy",
+          "rationale": "Arlt line is a linear conjunctival scar of chronic trachoma."
+        },
+        {
+          "text": "Haab striae treated surgically with goniotomy or trabeculotomy",
+          "rationale": "Primary congenital glaucoma presents with the triad of epiphora, photophobia, and blepharospasm plus buphthalmos and horizontal/curvilinear Haab striae; definitive treatment is surgical (goniotomy if cornea clear, trabeculotomy if hazy)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538217/",
+          "locator": "Open-angle, angle-closure & secondary glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J255",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Anterior Uveitis (Iridocyclitis) Slit-Lamp Findings",
+      "stem": "A 29-year-old HLA-B27-positive man with ankylosing spondylitis develops acute unilateral eye pain, photophobia, circumcorneal ciliary congestion, aqueous cells/flare, keratic precipitates, and a small irregular pupil. What is the cornerstone of initial therapy?",
+      "options": [
+        {
+          "text": "Topical acyclovir ointment alone without steroids or cycloplegics",
+          "rationale": "HLA-B27 uveitis is immune-mediated, not herpetic epithelial keratitis."
+        },
+        {
+          "text": "Topical corticosteroids plus cycloplegic drops (homatropine/atropine) to break posterior synechiae",
+          "rationale": "Anterior uveitis causes ciliary spasm and miosis; topical steroids suppress inflammation while cycloplegics relieve pain and dilate the pupil to prevent/break posterior synechiae and ring seclusio pupillae."
+        },
+        {
+          "text": "Topical latanoprost monotherapy to prevent inflammatory glaucoma",
+          "rationale": "Prostaglandin analogs exacerbate blood-aqueous barrier breakdown and cystoid macular edema in active uveitis."
+        },
+        {
+          "text": "Topical pilocarpine 2% four times daily to keep the pupil tightly constricted",
+          "rationale": "Miotics worsen ciliary spasm and promote permanent posterior synechiae (iris-lens adhesions)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J256",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Granulomatous vs Non-Granulomatous Uveitis Keratic Precipitates",
+      "stem": "On slit-lamp examination of a patient with suspected ocular sarcoidosis or tuberculosis, large, greasy, yellowish-white 'mutton-fat' keratic precipitates are arranged in Arlt's triangle on the inferior corneal endothelium, alongside iris nodules at the pupillary margin. Name these nodules.",
+      "options": [
+        {
+          "text": "Lisch nodules on the iris surface diagnostic of neurofibromatosis type 1",
+          "rationale": "Lisch nodules are pigmented melanocytic hamartomas in NF1, not mutton-fat uveitis."
+        },
+        {
+          "text": "Koeppe nodules at the pupillary margin (with Busacca nodules on iris stroma) in granulomatous uveitis",
+          "rationale": "Granulomatous uveitis (TB, sarcoidosis, syphilis, leprosy, VKH, sympathetic ophthalmia) shows mutton-fat KPs (epithelioid macrophages), Koeppe nodules (pupillary margin), and Busacca nodules (iris surface)."
+        },
+        {
+          "text": "Brushfield spots at the iris periphery diagnostic of Down syndrome",
+          "rationale": "Brushfield spots are normal stromal hyperplasia rings in trisomy 21, not inflammatory uveitis nodules."
+        },
+        {
+          "text": "Kayser-Fleischer rings in Descemet membrane diagnostic of Wilson disease",
+          "rationale": "KF rings are copper deposits in peripheral Descemet membrane."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J257",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sympathetic Ophthalmia Pathogenesis",
+      "stem": "Six weeks after a penetrating injury to the ciliary body of his left eye, a 32-year-old man develops photophobia, loss of accommodation, and bilateral granulomatous panuveitis with Dalen-Fuchs nodules in his uninjured right eye. What is this condition?",
+      "options": [
+        {
+          "text": "Sympathetic ophthalmia driven by T-cell autoimmunity against exposed uveal antigens",
+          "rationale": "Penetrating trauma involving the uveal tract (especially ciliary body) exposes sequestered retinal/uveal antigens, provoking bilateral granulomatous panuveitis (Dalen-Fuchs nodules); enucleation of a blind injured eye within 14 days prevents it."
+        },
+        {
+          "text": "Acute bacterial endophthalmitis spreading across the optic chiasm",
+          "rationale": "Bacterial endophthalmitis occurs within days of trauma and remains unilateral."
+        },
+        {
+          "text": "Vogt-Koyanagi-Harada syndrome occurring without any history of ocular trauma",
+          "rationale": "VKH shares Dalen-Fuchs nodules and systemic vitiligo/meningismus, but occurs strictly WITHOUT prior penetrating ocular trauma."
+        },
+        {
+          "text": "Phacoanaphylactic endophthalmitis limited strictly to the injured left eye",
+          "rationale": "Lens-induced uveitis involves lens protein hypersensitivity and does not classically cause bilateral Dalen-Fuchs panuveitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J258",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Diabetic Retinopathy: Earliest Fundus Sign and Proliferative Treatment",
+      "stem": "A 54-year-old man with 14 years of type 2 diabetes undergoes fundus examination. What is the earliest ophthalmoscopically detectable lesion of diabetic retinopathy, and what defines progression to Proliferative Diabetic Retinopathy (PDR)?",
+      "options": [
+        {
+          "text": "Cotton-wool spots are earliest; hard exudates around the fovea define PDR",
+          "rationale": "Cotton-wool spots are nerve fiber layer infarcts and hard exudates are lipid leaks—both occur in NPDR/DME without defining PDR."
+        },
+        {
+          "text": "Arteriovenous nicking is earliest; copper-wiring of arterioles defines PDR",
+          "rationale": "AV nicking and copper-wiring are hallmarks of hypertensive retinopathy, not diabetic retinopathy."
+        },
+        {
+          "text": "Microaneurysms in inner nuclear layer are earliest; neovascularization (NVD/NVE) defines PDR",
+          "rationale": "Microaneurysms (pericyte loss) are the earliest clinical sign of NPDR; neovascularization of the disc (NVD) or elsewhere (NVE) defines PDR, treated with panretinal photocoagulation (PRP) and/or anti-VEGF."
+        },
+        {
+          "text": "Vitreous hemorrhage is earliest; dot-and-blot hemorrhages define PDR",
+          "rationale": "Vitreous hemorrhage is a late complication of PDR, whereas dot-blot hemorrhages are NPDR."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "Retinal vascular disease & macular pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J259",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diabetic Macular Edema (DME): First-Line Treatment",
+      "stem": "A 58-year-old diabetic woman experiences blurred central vision. Optical Coherence Tomography (OCT) reveals central-involving Diabetic Macular Edema (DME) with cystoid spaces and foveal thickening. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Intravitreal anti-VEGF injections",
+          "rationale": "Intravitreal anti-VEGF therapy is the first-line treatment for center-involving DME, superior to focal/grid laser photocoagulation in visual acuity gain."
+        },
+        {
+          "text": "Panretinal photocoagulation applied aggressively across the foveal center",
+          "rationale": "PRP treats peripheral retinal ischemia in PDR and can actually WORSEN macular edema; laser must never hit the fovea."
+        },
+        {
+          "text": "Topical nepafenac eye drops alone without intraocular therapy",
+          "rationale": "Topical NSAIDs are ineffective for center-involving diabetic macular edema."
+        },
+        {
+          "text": "Immediate pars plana vitrectomy with silicone oil tamponade as first step",
+          "rationale": "Vitrectomy is reserved for tractional macular edema or non-clearing vitreous hemorrhage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "Retinal vascular disease & macular pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J260",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Central Retinal Artery Occlusion (CRAO) Classic Fundus",
+      "stem": "A 68-year-old man with carotid atherosclerosis experiences sudden, painless, profound vision loss in his right eye (hand motions) with a strong relative afferent pupillary defect (RAPD). Fundoscopy reveals a pale milky-white ischemic retina with a bright 'cherry-red spot' at the fovea. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Rhegmatogenous retinal detachment producing a corrugated gray billowing membrane",
+          "rationale": "RRD shows an elevated translucent gray detached retina with a horseshoe tear, not a cherry-red spot."
+        },
+        {
+          "text": "Central retinal artery occlusion (CRAO) with preserved choroidal flush visible at thin fovea",
+          "rationale": "In CRAO, the inner retina turns opaque white except at the foveola (which lacks inner retinal layers), revealing the intact reddish choroidal circulation underneath as a cherry-red spot; cattle-trucking of blood columns is also seen."
+        },
+        {
+          "text": "Non-arteritic anterior ischemic optic neuropathy producing isolated altitudinal disc edema",
+          "rationale": "NAION causes sectoral optic disc swelling and altitudinal field loss without diffuse retinal whitening."
+        },
+        {
+          "text": "Central retinal vein occlusion (CRVO) producing a 'blood and thunder' fundus",
+          "rationale": "CRVO shows diffuse four-quadrant flame hemorrhages, tortuous dilated veins, and disc edema ('blood and thunder'), not a pale retina with cherry-red spot."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "Retinal vascular disease & macular pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J261",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Central Retinal Vein Occlusion (CRVO) Complication",
+      "stem": "Three months after experiencing an ischemic Central Retinal Vein Occlusion (CRVO) with a 'blood and thunder' fundus, a 66-year-old man returns with severe eye pain, IOP of 48 mmHg, and fine abnormal blood vessels growing across the iris margin. What is this classic complication?",
+      "options": [
+        {
+          "text": "Neovascular glaucoma ('90-day glaucoma') triggered by ischemic retinal VEGF release",
+          "rationale": "Ischemic CRVO triggers massive VEGF surge causing rubeosis iridis (iris neovascularization) and fibrovascular closure of the trabecular angle around 90 days ('100-day glaucoma')."
+        },
+        {
+          "text": "Phacomorphic glaucoma caused by intumescent swelling of a mature cataract",
+          "rationale": "Phacomorphic glaucoma is lens-induced, not caused by ischemic CRVO or rubeosis iridis."
+        },
+        {
+          "text": "Posner-Schlossman syndrome causing benign recurrent glaucomatocyclitic crises",
+          "rationale": "Posner-Schlossman occurs in young adults with minimal inflammation and no iris neovascularization."
+        },
+        {
+          "text": "Pseudoexfoliation glaucoma showing dandruff-like material on the lens capsule",
+          "rationale": "Pseudoexfoliation is an open-angle fibrillopathy without rubeosis iridis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538217/",
+          "locator": "Open-angle, angle-closure & secondary glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J262",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Rhegmatogenous Retinal Detachment (RRD) Symptoms and Sign",
+      "stem": "A 55-year-old high myope notices a sudden shower of floaters and flashes of light (photopsia), followed 2 days later by a dark curtain descending across his visual field. Slit-lamp examination shows pigment granules in the anterior vitreous ('tobacco dust'). Name this sign and etiology.",
+      "options": [
+        {
+          "text": "Shafer sign indicating a full-thickness retinal break causing rhegmatogenous detachment",
+          "rationale": "Shafer's sign ('tobacco dust' = RPE cells in anterior vitreous) is pathognomonic for a retinal tear/rhegmatogenous RD, most commonly in high myopia or after posterior vitreous detachment."
+        },
+        {
+          "text": "Munson sign indicating V-shaped lower lid bulging on downgaze in keratoconus",
+          "rationale": "Munson sign is seen in advanced keratoconus."
+        },
+        {
+          "text": "Dalrymple sign indicating upper eyelid retraction in Graves thyroid orbitopathy",
+          "rationale": "Dalrymple sign is lid retraction in thyroid eye disease."
+        },
+        {
+          "text": "Foster Kennedy sign indicating ipsilateral optic atrophy and contralateral papilledema",
+          "rationale": "Foster Kennedy syndrome occurs with frontal lobe/olfactory groove meningiomas."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Retinal Detachment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551502/",
+          "locator": "Retinal breaks, vitreous traction & ocular surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J263",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Exudative Retinal Detachment: Shifting Fluid Sign",
+      "stem": "A pregnant woman with severe pre-eclampsia develops bilateral painless visual loss. Fundoscopy shows smooth, convex retinal elevations with NO retinal tear, and the subretinal fluid shifts toward the inferior retina when she sits upright. What type of retinal detachment is this?",
+      "options": [
+        {
+          "text": "Retinoschisis caused by splitting of the outer plexiform layer in hyperopes",
+          "rationale": "Degenerative retinoschisis is immobile, asymptomatic, and shows no shifting fluid."
+        },
+        {
+          "text": "Tractional retinal detachment caused by fibrovascular membranes in diabetes",
+          "rationale": "Tractional RD has a concave immobile surface pulled by vitreoretinal bands."
+        },
+        {
+          "text": "Exudative (serous) retinal detachment characterized by the shifting fluid sign",
+          "rationale": "Exudative RD (caused by choroidal tumors, VKH, severe pre-eclampsia/malignant hypertension, CSCR) has a smooth dome without retinal breaks and demonstrates shifting subretinal fluid with head posture."
+        },
+        {
+          "text": "Rhegmatogenous retinal detachment caused by a horseshoe retinal tear",
+          "rationale": "RRD has a full-thickness tear, corrugated surface, and lacks rapid gravity-dependent shifting fluid."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Retinal Detachment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551502/",
+          "locator": "Retinal breaks, vitreous traction & ocular surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J264",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Optic Neuritis: Typical Features and ONTT Management",
+      "stem": "A 27-year-old woman presents with subacute unilateral vision loss over 3 days, pain worsened by eye movement, marked red-green dyschromatopsia, a right RAPD, and a normal-appearing optic disc ('patient sees nothing, doctor sees nothing'). Based on the Optic Neuritis Treatment Trial (ONTT), what is the recommended treatment?",
+      "options": [
+        {
+          "text": "Low-dose oral prednisolone monotherapy for 14 days without IV pulse",
+          "rationale": "ONTT definitively showed oral prednisolone alone doubles the risk of recurrent optic neuritis."
+        },
+        {
+          "text": "Intravenous methylprednisolone for 3 days followed by oral prednisolone taper",
+          "rationale": "Retrobulbar optic neuritis (strongly associated with MS) is treated with high-dose IV methylprednisolone (1 g/day × 3 days) followed by oral taper to speed recovery; oral prednisolone ALONE is contraindicated because ONTT showed it increases recurrence risk."
+        },
+        {
+          "text": "Intravitreal anti-VEGF injection repeated monthly for six months",
+          "rationale": "Anti-VEGF is for retinal neovascularization/DME, not optic neuritis."
+        },
+        {
+          "text": "Intravenous mannitol and laser peripheral iridotomy within two hours",
+          "rationale": "That is the treatment for acute angle-closure glaucoma, not demyelinating optic neuritis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J265",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Papilledema vs Optic Neuritis Differentiation",
+      "stem": "A 28-year-old obese woman presents with morning headaches and transient visual obscurations lasting seconds. Visual acuity is 6/6 bilaterally, color vision is normal, pupillary reflexes are brisk with no RAPD, and fundoscopy shows bilateral blurred swollen optic discs with hyperemia and absent venous pulsations. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Anterior ischemic optic neuropathy from giant cell arteritis",
+          "rationale": "Arteritic AION occurs in elderly patients (>60 years) with sudden severe vision loss and pale ('chalky white') disc edema."
+        },
+        {
+          "text": "Papilledema (bilateral disc swelling from raised intracranial pressure) with preserved early acuity",
+          "rationale": "Papilledema is typically bilateral with preserved early visual acuity, normal color vision, no RAPD, and enlarged blind spot on perimetry—distinguishing it from papillitis (unilateral, severe early vision loss, RAPD, dyschromatopsia)."
+        },
+        {
+          "text": "Optic disc drusen causing unilateral pseudopapilledema with normal vessels",
+          "rationale": "Disc drusen show lumpy calcified refractile bodies on B-scan USG without hyperemia or morning ICP headaches."
+        },
+        {
+          "text": "Bilateral acute optic papillitis from demyelinating multiple sclerosis",
+          "rationale": "Optic neuritis causes rapid severe vision loss, dyschromatopsia, and pain on eye movement."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J266",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Argyll Robertson Pupil vs Adie Tonic Pupil",
+      "stem": "A 55-year-old man with tertiary neurosyphilis has bilateral small, irregular pupils that fail to constrict to bright light but constrict briskly when focusing on a near object ('light-near dissociation'). What is this pupillary sign?",
+      "options": [
+        {
+          "text": "Marcus Gunn pupil indicating unilateral optic nerve conduction defect",
+          "rationale": "Marcus Gunn pupil (RAPD) is demonstrated by paradoxical dilation on the swinging flashlight test."
+        },
+        {
+          "text": "Horner pupil showing unilateral miosis, ptosis, and ipsilateral facial anhidrosis",
+          "rationale": "Horner pupil reacts briskly to both light and near stimuli."
+        },
+        {
+          "text": "Argyll Robertson pupil ('accommodates but does not react') from dorsal midbrain pretectal lesion",
+          "rationale": "Argyll Robertson pupils are small, irregular, bilateral, show light-near dissociation, and dilate poorly with atropine, classic for neurosyphilis (dorsal midbrain lesion sparing ventral Edinger-Westphal near fibers)."
+        },
+        {
+          "text": "Adie tonic pupil caused by ciliary ganglion denervation supersensitive to 0.1% pilocarpine",
+          "rationale": "Adie pupil is typically unilateral, LARGE (mydriatic), reacts sluggishly to near, and constricts with dilute 0.125% pilocarpine."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J267",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Visual Pathway Lesion: Bitemporal Hemianopia",
+      "stem": "A 42-year-old man complains of bumping into doorways on both sides. Visual field testing reveals loss of both temporal visual fields respecting the vertical midline. Where is the lesion located?",
+      "options": [
+        {
+          "text": "Right optic nerve anterior to the chiasm causing monocular blindness",
+          "rationale": "Pre-chiasmal optic nerve lesions cause unilateral visual loss in the ipsilateral eye only."
+        },
+        {
+          "text": "Right occipital cortex sparing the macular tip via dual vascular supply",
+          "rationale": "Occipital lesions produce contralateral congruous homonymous hemianopia with macular sparing."
+        },
+        {
+          "text": "Optic chiasm compressing the decussating nasal retinal fibers",
+          "rationale": "Nasal retinal fibers (which view the temporal visual fields) decussate at the optic chiasm; pituitary macroadenomas compress from below (superior bitemporal first) and craniopharyngiomas from above (inferior bitemporal first)."
+        },
+        {
+          "text": "Left optic tract posterior to the chiasm causing incongruous homonymous hemianopia",
+          "rationale": "Optic tract lesions produce contralateral homonymous hemianopia, not bitemporal loss."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J268",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Herpes Simplex Viral Epithelial Keratitis: Dendritic Ulcer",
+      "stem": "A 34-year-old man develops a painful red eye with reduced corneal sensation. Fluorescein staining shows a branching ulcer with terminal bulbs, while Rose Bengal stains the swollen epithelial cells along the ulcer margins. What medication is strictly CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Topical corticosteroids which trigger rapid progression to a geographic corneal ulcer",
+          "rationale": "HSV epithelial keratitis (dendritic ulcer with terminal bulbs + corneal hypesthesia) is treated with topical acyclovir 3% ointment or oral acyclovir/valacyclovir; topical steroids cause catastrophic viral replication and geographic ulceration."
+        },
+        {
+          "text": "Gentle corneal epithelial debridement with a sterile cotton-tipped applicator",
+          "rationale": "Gentle wiping debridement reduces viral load and is an acceptable adjunct."
+        },
+        {
+          "text": "Topical acyclovir 3% ophthalmic ointment applied five times daily",
+          "rationale": "Topical acyclovir (or ganciclovir gel / oral acyclovir) is the first-line treatment."
+        },
+        {
+          "text": "Oral valacyclovir 500 mg three times daily for seven to ten days",
+          "rationale": "Oral antivirals are effective and safe alternatives for HSV epithelial keratitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J269",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fungal Corneal Ulcer (Mycotic Keratitis) Classic Features",
+      "stem": "Four days after a sugarcane leaf scratched his eye, a farmer develops a dry-looking grayish-white corneal ulcer with feathery hyphate margins, satellite lesions, and a thick immobile hypopyon, with symptoms disproportionately milder than clinical signs. What is the first-line topical drug?",
+      "options": [
+        {
+          "text": "Topical prednisolone acetate 1% hourly to clear the corneal hypopyon",
+          "rationale": "Steroids are strictly contraindicated in fungal keratitis and precipitate corneal perforation."
+        },
+        {
+          "text": "Topical natamycin 5% suspension for filamentous fungi such as Fusarium and Aspergillus",
+          "rationale": "Vegetative trauma + dry feathery ulcer + satellite lesions + thick hypopyon + mild pain = fungal keratitis; topical natamycin 5% is first-line for filamentous fungi (voriconazole/amphotericin B for Candida)."
+        },
+        {
+          "text": "Topical moxifloxacin 0.5% monotherapy for presumptive pneumococcal ulcer",
+          "rationale": "Antibiotics are ineffective against fungal keratitis."
+        },
+        {
+          "text": "Topical acyclovir 3% ointment for dendritic viral epithelial keratitis",
+          "rationale": "Antivirals have no activity against Fusarium or Aspergillus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J270",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acanthamoeba Keratitis in Contact Lens Wearers",
+      "stem": "A 23-year-old soft contact lens wearer who swims in a pond develops excruciating ocular pain vastly out of proportion to mild corneal findings, followed by radial keratoneuritis and a central ring-shaped stromal infiltrate. What organism and drugs are indicated?",
+      "options": [
+        {
+          "text": "Chlamydia trachomatis treated with single-dose oral azithromycin",
+          "rationale": "Chlamydia causes follicular conjunctivitis, not painful ring-infiltrate keratitis."
+        },
+        {
+          "text": "Pseudomonas aeruginosa treated solely with topical erythromycin ointment",
+          "rationale": "Pseudomonas causes rapid melting purulent ulcers with greenish discharge, not chronic radial keratoneuritis."
+        },
+        {
+          "text": "Acanthamoeba treated with polyhexamethylene biguanide (PHMB) or chlorhexidine plus propamidine",
+          "rationale": "Acanthamoeba keratitis is classic in contact lens wearers exposed to tap/pond water; severe pain out of proportion to signs, perineural infiltrates, and ring infiltrate are treated with biguanides (PHMB 0.02%/chlorhexidine) + diamidines (propamidine)."
+        },
+        {
+          "text": "Varicella-zoster virus treated with topical atropine and prednisolone",
+          "rationale": "Zoster produces pseudodendrites without terminal bulbs and dermatomal vesicles."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J271",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Keratoconus Classic Clinical Signs",
+      "stem": "A 19-year-old atopic man who rubs his eyes frequently develops rapidly progressive myopic astigmatism that cannot be fully corrected by spectacles. Examination shows a conical cornea, scissor reflex on retinoscopy, Fleischer iron ring, Vogt striae, and bulging of the lower lid on downgaze. Name the lower-lid sign and progression-halting procedure.",
+      "options": [
+        {
+          "text": "Shafer sign; panretinal photocoagulation to stabilize corneal astigmatism",
+          "rationale": "Shafer sign is vitreous pigment in retinal detachment."
+        },
+        {
+          "text": "Von Graefe sign; immediate laser-assisted in situ keratomileusis (LASIK)",
+          "rationale": "Von Graefe sign is lid lag in Graves disease, and LASIK is strictly CONTRAINDICATED in keratoconus (worsens ectasia)."
+        },
+        {
+          "text": "Munson sign; corneal collagen cross-linking (C3R) with riboflavin and UV-A light",
+          "rationale": "Keratoconus shows Munson sign (V-shaped lower lid indentation on downgaze), Rizutti sign, Fleischer epithelial iron ring, Vogt stromal striae, and oil-droplet reflex; C3R halts ectatic progression."
+        },
+        {
+          "text": "Arlt sign; topical prostaglandin drops to thin the central cornea",
+          "rationale": "Arlt line is trachomatous scarring, and keratoconus already has pathological corneal thinning."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538217/",
+          "locator": "Open-angle, angle-closure & secondary glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J272",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cataract: Intumescent vs Morgagnian Hypermature Cataract",
+      "stem": "A 72-year-old man with a long-neglected white cataract presents with a milky-white liquefied cortex and a dense brown nucleus sunk to the bottom of the capsular bag. What type of cataract is this, and what secondary glaucoma can leaking lens proteins cause?",
+      "options": [
+        {
+          "text": "Intumescent cortical cataract predisposing exclusively to pigmentary glaucoma",
+          "rationale": "Swollen intumescent cataract causes phacomorphic angle-closure glaucoma, not Morgagnian sunken nucleus."
+        },
+        {
+          "text": "Morgagnian hypermature cataract predisposing to phacolytic open-angle glaucoma",
+          "rationale": "In Morgagnian cataract, liquefied cortical proteins leak through an intact capsule and are engulfed by macrophages that clog the open trabecular meshwork (phacolytic glaucoma)."
+        },
+        {
+          "text": "Posterior subcapsular cataract causing painless improvement in near vision",
+          "rationale": "Second sight (myopic shift) occurs in nuclear sclerotic cataract; PSC causes glare in bright light."
+        },
+        {
+          "text": "Sunflower cataract pathognomonic for systemic Wilson copper deposition",
+          "rationale": "Sunflower cataract (chalcosis/Wilson) has petal-like anterior subcapsular deposits, not a sunken nucleus in milky cortex."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538217/",
+          "locator": "Open-angle, angle-closure & secondary glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J273",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cataract Associations: Systemic Diseases and Drugs",
+      "stem": "Which pairing of systemic condition or medication with its characteristic cataract morphology is accurately matched?",
+      "options": [
+        {
+          "text": "Radiation exposure: anterior polar cataract; Chlorpromazine: oil-droplet; Trauma: sunflower",
+          "rationale": "Chlorpromazine causes stellate anterior capsular deposits, and radiation causes PSC."
+        },
+        {
+          "text": "Galactosemia: sunflower cataract; Blunt trauma: oil-droplet cataract; Steroids: nuclear sclerosis",
+          "rationale": "Galactosemia causes oil-droplet cataract, blunt trauma causes rosette cataract, and steroids cause PSC."
+        },
+        {
+          "text": "Diabetes mellitus: snowflake cataract; Myotonic dystrophy: Christmas-tree cataract; Steroids: posterior subcapsular",
+          "rationale": "Classic pairings: Diabetes = snowflake; Myotonic dystrophy = Christmas tree; Wilson/chalcosis = sunflower; Blunt trauma = rosette; Steroids/radiation = posterior subcapsular; Galactosemia = oil-droplet."
+        },
+        {
+          "text": "Wilson disease: rosette cataract; Atopic dermatitis: snowflake cataract; Diabetes: Christmas-tree",
+          "rationale": "Atopic dermatitis causes shield-like anterior subcapsular cataract, and Wilson causes sunflower cataract."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538217/",
+          "locator": "Open-angle, angle-closure & secondary glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J274",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ectopia Lentis Direction: Marfan vs Homocystinuria",
+      "stem": "A tall, thin 14-year-old boy with arachnodactyly and an aortic root murmur has bilateral subluxated crystalline lenses displaced superotemporally. How does the direction of lens subluxation differ in homocystinuria?",
+      "options": [
+        {
+          "text": "Both Marfan syndrome and homocystinuria subluxate directly into the vitreous",
+          "rationale": "Posterior dislocation occurs more often in Weill-Marchesani (microspherophakia) or trauma, while Marfan and homocystinuria have opposite classic directions."
+        },
+        {
+          "text": "Homocystinuria causes isolated microspherophakia without any zonular weakness",
+          "rationale": "Microspherophakia (small spherical lens causing inverse glaucoma) is classic for Weill-Marchesani syndrome."
+        },
+        {
+          "text": "Marfan syndrome subluxates inferonasally whereas homocystinuria subluxates superotemporally",
+          "rationale": "This reverses the two classic directions."
+        },
+        {
+          "text": "Marfan syndrome subluxates superotemporally whereas homocystinuria subluxates inferonasally",
+          "rationale": "Classic mnemonic: Marfan = Up and Out (superotemporal, intact zonules, preserved accommodation); Homocystinuria = Down and In (inferonasal, broken zonules, intellectual disability/thrombosis)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538217/",
+          "locator": "Open-angle, angle-closure & secondary glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J275",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most Common Late Complication of Cataract Surgery (PCO)",
+      "stem": "Eighteen months after uneventful phacoemulsification with posterior chamber intraocular lens (PCIOL) implantation, a 68-year-old woman notices gradual return of blurry vision and glare. Slit-lamp exam shows Elschnig pearls opacifying the posterior capsule. What is the definitive outpatient treatment?",
+      "options": [
+        {
+          "text": "Topical prednisolone acetate drops for three months to dissolve Elschnig pearls",
+          "rationale": "Steroids do not dissolve proliferated lens epithelial pearls."
+        },
+        {
+          "text": "Surgical IOL explantation and replacement with an anterior chamber IOL",
+          "rationale": "Replacing the IOL is unnecessary and invasive; outpatient Nd:YAG capsulotomy takes minutes."
+        },
+        {
+          "text": "Argon laser panretinal photocoagulation to burn the lens epithelial cells",
+          "rationale": "Argon laser relies on thermal photocoagulation of pigmented tissue and cannot cut a clear posterior capsule."
+        },
+        {
+          "text": "Nd:YAG laser posterior capsulotomy creating a clear central visual axis",
+          "rationale": "Posterior capsular opacification ('after-cataract', caused by proliferation of residual lens epithelial cells forming Elschnig pearls/Soemmerring ring) is the #1 late complication of cataract surgery and is definitively cleared by Nd:YAG laser (1064 nm, photodisruption)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538217/",
+          "locator": "Open-angle, angle-closure & secondary glaucoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J276",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Postoperative Endophthalmitis: Causative Organism and Therapy",
+      "stem": "Three days after cataract surgery, a 70-year-old man presents with sudden severe eye pain, drop in vision to light perception, marked lid edema, chemosis, corneal haze, and a 2 mm hypopyon. What is the most common causative organism and immediate management?",
+      "options": [
+        {
+          "text": "Aspergillus fumigatus treated with oral fluconazole for two weeks",
+          "rationale": "Acute day-3 postoperative endophthalmitis is overwhelmingly bacterial, and fluconazole has no activity against Aspergillus."
+        },
+        {
+          "text": "Propionibacterium acnes treated with topical ciprofloxacin drops alone",
+          "rationale": "P. acnes causes delayed indolent endophthalmitis months later, and topical drops cannot penetrate the vitreous cavity adequately."
+        },
+        {
+          "text": "Staphylococcus epidermidis treated with vitreous tap and intravitreal vancomycin plus ceftazidime",
+          "rationale": "Acute post-cataract endophthalmitis (within 1–6 weeks) is most commonly caused by coagulase-negative Staphylococcus epidermidis (delayed chronic form = Propionibacterium acnes); urgent vitreous tap + intravitreal vancomycin (1 mg) + ceftazidime (2.25 mg) is mandatory (pars plana vitrectomy if vision is light perception only per EVS)."
+        },
+        {
+          "text": "Pseudomonas aeruginosa treated with immediate enucleation of the globe",
+          "rationale": "Immediate enucleation is reserved for panophthalmitis with no light perception or painful blind eye, not initial acute endophthalmitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J277",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Retinoblastoma: Most Common Presentation and Pathology",
+      "stem": "An 18-month-old infant is brought because her parents noticed a white pupillary reflex (leukocoria) in flash photographs. B-scan ultrasound shows an intraocular mass with dense intralesional calcification. What histopathologic structures are pathognomonic for retinoblastoma?",
+      "options": [
+        {
+          "text": "Flexner-Wintersteiner rosettes and fleurettes reflecting photoreceptor differentiation",
+          "rationale": "Retinoblastoma (RB1 tumor suppressor on 13q14; most common primary intraocular malignancy in children) presents with leukocoria (#1) and strabismus (#2); Flexner-Wintersteiner rosettes (true lumen) and fleurettes are specific, while Homer-Wright rosettes are also seen in neuroblastoma/medulloblastoma."
+        },
+        {
+          "text": "Birbeck granules and Verocay bodies reflecting Schwann cell origin",
+          "rationale": "Birbeck granules occur in Langerhans cell histiocytosis and Verocay bodies in schwannoma."
+        },
+        {
+          "text": "Call-Exner bodies and Schiller-Duval bodies reflecting germ-cell lineage",
+          "rationale": "Call-Exner bodies occur in ovarian granulosa cell tumors and Schiller-Duval bodies in yolk sac tumors."
+        },
+        {
+          "text": "Dalen-Fuchs nodules and mutton-fat precipitates reflecting uveal inflammation",
+          "rationale": "Dalen-Fuchs nodules occur in sympathetic ophthalmia and VKH syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Retinal Detachment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551502/",
+          "locator": "Retinal breaks, vitreous traction & ocular surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J278",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Retinopathy of Prematurity (ROP) Screening and Pathogenesis",
+      "stem": "A premature infant born at 29 weeks gestation weighing 1,250 grams received prolonged supplemental oxygen in the NICU. When should the first dilated fundus ROP screening exam be performed, and what is the primary driver of neovascularization?",
+      "options": [
+        {
+          "text": "Within 24 hours of birth; congenital absence of the central retinal artery",
+          "rationale": "At 24 hours, abnormal neovascularization has not yet developed."
+        },
+        {
+          "text": "At 1 year of age; hypercapnia directly lysing the internal limiting membrane",
+          "rationale": "ROP must be screened in the first month of life."
+        },
+        {
+          "text": "At 6 months of age; excessive choroidal blood flow causing exudative detachment",
+          "rationale": "Waiting until 6 months misses the critical treatment window and leads to irreversible Stage 5 total retinal detachment."
+        },
+        {
+          "text": "Within 30 days of birth (by 4 weeks); VEGF surge from avascular peripheral retina",
+          "rationale": "Indian/RBSK ROP guidelines follow the 'Day 30' rule (screen infants <34 weeks or <2,000 g by 4 weeks of life, earlier at 2–3 weeks if <28 wk/<1,200 g); Phase 1 hyperoxia arrests vessel growth, and Phase 2 hypoxia triggers VEGF-driven neovascularization."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "Retinal vascular disease & macular pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J279",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Retinitis Pigmentosa Classic Fundus Triad",
+      "stem": "A 22-year-old man complains of progressive night blindness (nyctalopia) since adolescence and worsening tunnel vision. What classic triad is seen on dilated fundus examination?",
+      "options": [
+        {
+          "text": "Waxy disc pallor, arteriolar attenuation, and mid-peripheral bone-spicule pigmentation",
+          "rationale": "Retinitis pigmentosa (rod-cone dystrophy) shows waxy yellow optic disc pallor, severe retinal arteriolar attenuation, and bone-spicule pigmentary clumps, with ring scotoma and extinguished scotopic ERG."
+        },
+        {
+          "text": "Flame-shaped hemorrhages, cotton-wool spots, and macular star exudates",
+          "rationale": "That triad describes malignant hypertensive retinopathy (Grade IV)."
+        },
+        {
+          "text": "Drusen in the macula, subretinal hemorrhage, and disciform macular scar",
+          "rationale": "That describes age-related macular degeneration (AMD)."
+        },
+        {
+          "text": "Cherry-red macular spot, pale milky retina, and box-carring of arterioles",
+          "rationale": "That triad describes central retinal artery occlusion (CRAO)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "Retinal vascular disease & macular pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J280",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Age-Related Macular Degeneration (Wet vs Dry AMD)",
+      "stem": "A 74-year-old smoker notices sudden distortion of straight lines (metamorphopsia) on an Amsler grid in his right eye. OCT reveals subretinal fluid and choroidal neovascularization (CNV). What is the diagnosis and standard treatment?",
+      "options": [
+        {
+          "text": "Central serous chorioretinopathy treated with systemic high-dose prednisolone",
+          "rationale": "Steroids are a major TRIGGER of CSCR and must be stopped, never prescribed."
+        },
+        {
+          "text": "Stargardt disease treated with immediate panretinal laser photocoagulation",
+          "rationale": "Stargardt disease is an autosomal recessive juvenile macular dystrophy ('beaten bronze' macula), not an elderly CNV presentation."
+        },
+        {
+          "text": "Dry (atrophic) AMD treated immediately with AREDS2 vitamins alone",
+          "rationale": "Subretinal fluid and CNV with acute metamorphopsia define wet AMD requiring anti-VEGF."
+        },
+        {
+          "text": "Wet (neovascular) AMD treated with intravitreal anti-VEGF injections",
+          "rationale": "Wet AMD (10–15% of AMD cases, 90% of severe vision loss) is driven by choroidal neovascularization and treated with intravitreal anti-VEGF (aflibercept/ranibizumab/faricimab/bevacizumab); dry AMD shows drusen and geographic atrophy managed with AREDS2 supplements."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "Retinal vascular disease & macular pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J281",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Central Serous Chorioretinopathy (CSCR) Angiography Sign",
+      "stem": "A 36-year-old stressed male executive taking oral corticosteroids for asthma notices sudden blurred central vision with micropsia and a hyperopic shift. Fundus fluorescein angiography shows a pinpoint hyperfluorescent leak expanding vertically like a chimney. Name this classic FFA sign.",
+      "options": [
+        {
+          "text": "Smokestack (or inkblot) leak pattern classic for central serous chorioretinopathy",
+          "rationale": "CSCR occurs in young/middle-aged men (Type A personality, steroid use), showing serous neurosensory detachment of the macula and a classic 'smokestack' or 'inkblot' FFA pattern; first step is stopping steroids and observation (resolves spontaneously in 3–4 months)."
+        },
+        {
+          "text": "Double circulation sign classic for choroidal malignant melanoma",
+          "rationale": "Double circulation (intrinsic tumor vessels + overlying retinal vessels) is seen in choroidal melanoma."
+        },
+        {
+          "text": "Dark silent choroid classic for juvenile Stargardt macular dystrophy",
+          "rationale": "Silent/dark choroid on FFA is classic for Stargardt disease (lipofuscin accumulation in RPE)."
+        },
+        {
+          "text": "Petaloid (flower-petal) hyperfluorescence classic for cystoid macular edema",
+          "rationale": "Petaloid pooling around the fovea is pathognomonic for cystoid macular edema (Irvine-Gass syndrome, DME, uveitis)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "Retinal vascular disease & macular pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J282",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Extraocular Muscles: Superior Oblique Action and Nerve",
+      "stem": "A patient with head trauma complains of vertical diplopia worsened when walking downstairs or reading, and adopts a compensatory head tilt to the opposite (left) shoulder. Which muscle and cranial nerve are paralyzed?",
+      "options": [
+        {
+          "text": "Right superior rectus muscle supplied by the superior division of CN III",
+          "rationale": "Superior rectus elevates in abduction; palsy causes hypotropia worse on upgaze."
+        },
+        {
+          "text": "Right superior oblique muscle supplied by the trochlear nerve (CN IV)",
+          "rationale": "Superior oblique (CN IV) intorts, depresses (especially in adduction), and abducts the eye; palsy causes hypertropia of the affected eye, diplopia on downgaze/reading, and contralateral head tilt (positive Parks-Bielschowsky 3-step test)."
+        },
+        {
+          "text": "Right inferior oblique muscle supplied by the oculomotor nerve (CN III)",
+          "rationale": "Inferior oblique elevates in adduction and extorts; isolated palsy is rare and causes hypotropia."
+        },
+        {
+          "text": "Right lateral rectus muscle supplied by the abducens nerve (CN VI)",
+          "rationale": "CN VI palsy causes horizontal diplopia worse at distance and face turn toward the affected side, not vertical diplopia on stairs."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J283",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Oculomotor Nerve (CN III) Palsy: Surgical vs Medical Cause",
+      "stem": "A 56-year-old man presents with acute right complete ptosis, a 'down and out' right eye, and a fixed dilated right pupil (6 mm). Why does pupillary involvement mandate urgent CT/MR angiography?",
+      "options": [
+        {
+          "text": "Diabetic microvascular ischemia preferentially destroys superficial pupillomotor fibers first",
+          "rationale": "Diabetic CN III palsy classically SPARES the pupil because vasa nervorum ischemia hits the central somatic core."
+        },
+        {
+          "text": "Horner syndrome causes a fixed dilated pupil with a down-and-out gaze",
+          "rationale": "Horner syndrome causes miosis (constricted pupil) and mild ptosis with normal extraocular movements."
+        },
+        {
+          "text": "Myasthenia gravis routinely presents with a fixed dilated unreactive pupil",
+          "rationale": "Myasthenia gravis NEVER affects the pupil (purely skeletal muscle neuromuscular junction)."
+        },
+        {
+          "text": "Compressive lesion such as posterior communicating artery aneurysm damages superficial parasympathetic fibers",
+          "rationale": "Pupillomotor parasympathetic fibers run superficially on the dorsomedial aspect of CN III—making them vulnerable to external compression (PCom aneurysm, uncal herniation), whereas microvascular diabetic ischemia affects the central core and spares the pupil."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J284",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Amblyopia Treatment Principle in Children",
+      "stem": "A 5-year-old boy has uncorrected right hypermetropia (+5.0 D) and normal left eye (emmetropic), resulting in 6/36 best-corrected acuity in the structurally normal right eye (anisometropic amblyopia). What is the mainstay of treatment?",
+      "options": [
+        {
+          "text": "Patching of the weaker right eye continuously to rest its foveal cones",
+          "rationale": "Patching the amblyopic eye worsens stimulus deprivation and deepens amblyopia."
+        },
+        {
+          "text": "Deferring spectacles until age 12 when orbital growth is fully complete",
+          "rationale": "Delaying past the critical period (~8–9 years) results in permanent irreversible amblyopia."
+        },
+        {
+          "text": "Immediate bilateral strabismus muscle surgery before checking refraction",
+          "rationale": "Optical correction and occlusion therapy always precede cosmetic alignment surgery."
+        },
+        {
+          "text": "Full optical refractive correction plus occlusion (patching) of the stronger left eye",
+          "rationale": "Amblyopia ('lazy eye') must be treated during the critical visual plasticity period (<7–8 years) by giving full refractive correction and patching/penalizing (atropine) the sound eye to force cortical stimulation of the amblyopic eye."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J285",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hirschberg Corneal Light Reflex Test for Strabismus",
+      "stem": "During a Hirschberg corneal light reflex test in a child with esotropia, the light reflex falls directly on the temporal pupillary margin of the deviating eye (roughly 2 mm from the center). Approximately how many degrees of squint does this indicate?",
+      "options": [
+        {
+          "text": "45 degrees (approximately 90 prism diopters) of esotropia",
+          "rationale": "45° corresponds to the light reflex landing at the outer corneal limbus."
+        },
+        {
+          "text": "30 degrees (approximately 60 prism diopters) of esotropia",
+          "rationale": "30° corresponds to the light reflex landing midway between pupillary margin and limbus."
+        },
+        {
+          "text": "5 degrees (approximately 10 prism diopters) of esotropia",
+          "rationale": "5° is a tiny decentration barely off the corneal center."
+        },
+        {
+          "text": "15 degrees (approximately 30 prism diopters) of esotropia",
+          "rationale": "Hirschberg rule: 1 mm decentration ≈ 7° (15 prism diopters); pupillary margin ≈ 15° (30 PD), mid-iris ≈ 30° (60 PD), limbus ≈ 45° (90 PD)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J286",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Congenital Nasolacrimal Duct Obstruction (CNLDO)",
+      "stem": "A 3-month-old infant presents with persistent watery discharge and mucoid crusting in the right eye since 2 weeks of age, with regurgitation of mucopus on pressing over the lacrimal sac. What is the initial management?",
+      "options": [
+        {
+          "text": "Immediate external dacryocystorhinostomy (DCR) surgery at three months of age",
+          "rationale": "DCR is reserved for older children (>3–4 years) or adults with failed probing/intubation."
+        },
+        {
+          "text": "Hydrostatic lacrimal sac massage (Crigler massage) and topical antibiotics as 90% resolve by age one",
+          "rationale": "CNLDO (membranous obstruction at the valve of Hasner) resolves spontaneously in >90% by 12 months with Crigler downward sac massage; probing is performed only if persistent beyond 12 months."
+        },
+        {
+          "text": "Emergency lacrimal duct probing under general anesthesia at first clinic visit",
+          "rationale": "Probing is deferred until 12 months of age because of the high spontaneous resolution rate."
+        },
+        {
+          "text": "Systemic intravenous vancomycin for presumed orbital cellulitis",
+          "rationale": "Regurgitation on sac pressure without proptosis/ophthalmoplegia indicates simple CNLDO, not orbital cellulitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J287",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Orbital Cellulitis vs Preseptal Cellulitis",
+      "stem": "A 9-year-old boy with ethmoid sinusitis develops fever, tense erythematous eyelid swelling, axial proptosis, painful restriction of ocular motility, and decreased visual acuity. Which feature definitively distinguishes orbital cellulitis from preseptal cellulitis?",
+      "options": [
+        {
+          "text": "Presence of erythematous swollen upper and lower eyelids alone",
+          "rationale": "Eyelid edema and erythema occur in both preseptal and orbital cellulitis."
+        },
+        {
+          "text": "Ipsilateral mucopurulent nasal discharge from acute sinusitis",
+          "rationale": "Sinusitis can precede both preseptal and orbital cellulitis."
+        },
+        {
+          "text": "Proptosis, ophthalmoplegia, and visual acuity or pupillary impairment",
+          "rationale": "Preseptal (periorbital) cellulitis is limited anterior to the orbital septum (lid swelling only, normal vision/motility/no proptosis); orbital cellulitis is posterior to the septum and causes proptosis, painful ophthalmoplegia, chemosis, and optic nerve risk."
+        },
+        {
+          "text": "Presence of low-grade fever and mild leukocytosis on blood count",
+          "rationale": "Fever and leukocytosis can occur in either condition."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J288",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chalazion vs Internal Hordeolum (Stye)",
+      "stem": "A 28-year-old woman has a painless, firm, well-defined, non-tender nodule in the upper eyelid tarsal plate present for 6 weeks, situated away from the lid margin. What is the underlying pathology and treatment?",
+      "options": [
+        {
+          "text": "Chronic lipogranulomatous inflammation of a blocked Meibomian gland treated with vertical incision and curettage",
+          "rationale": "Chalazion is a sterile chronic lipogranuloma of a Meibomian gland; if persistent after warm compresses, it is incised VERTICALLY from the conjunctival surface (to spare adjacent Meibomian ducts) and curetted."
+        },
+        {
+          "text": "Sebaceous gland carcinoma requiring horizontal skin incision and observation",
+          "rationale": "Recurrent chalazion in elderly patients warrants biopsy to rule out sebaceous carcinoma, not a routine young-adult chalazion."
+        },
+        {
+          "text": "Acute staphylococcal abscess of Zeis gland at the lash root treated with epilation",
+          "rationale": "Acute suppurative infection of Zeis/Moll gland at the lash follicle is an external hordeolum (stye), which is tender and red."
+        },
+        {
+          "text": "Viral molluscum contagiosum nodule treated with topical acyclovir drops",
+          "rationale": "Molluscum presents as umbilicated pearly lid-margin papules causing follicular conjunctivitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J289",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vernal Keratoconjunctivitis (Spring Catarrh) Signs",
+      "stem": "A 10-year-old boy develops intense ocular itching, ropy mucoid discharge, and photophobia every summer. Eversion of the upper lid shows giant 'cobblestone' papillae, and white chalky dots are visible along the superior limbus. Name the limbal dots and corneal complication.",
+      "options": [
+        {
+          "text": "Busacca nodules (iris stroma granulomas) with risk of band keratopathy",
+          "rationale": "Busacca nodules occur in granulomatous anterior uveitis."
+        },
+        {
+          "text": "Bitot spots (foamy keratinized conjunctiva) with risk of keratomalacia",
+          "rationale": "Bitot spots are pathognomonic for vitamin A deficiency (xerophthalmia)."
+        },
+        {
+          "text": "Horner-Trantas dots (eosinophil collections) with risk of superior shield corneal ulcer",
+          "rationale": "Vernal keratoconjunctivitis (VKC, IgE + Th2 mediated) classically shows giant cobblestone papillae on the upper tarsus, Horner-Trantas limbal dots, Maxwell-Lyon sign (ropy stringy discharge), and superior shield ulcers."
+        },
+        {
+          "text": "Herbert pits (healed limbal follicles) with risk of trachomatous entropion",
+          "rationale": "Herbert pits and Arlt line are pathognomonic for chronic trachoma (Chlamydia), not VKC."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J290",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "WHO Classification of Xerophthalmia (Vitamin A Deficiency)",
+      "stem": "A 3-year-old malnourished child has triangular, foamy, silvery-white patches on the temporal bulbar conjunctiva of both eyes alongside night blindness. According to the WHO Xerophthalmia Classification, which stage are these patches?",
+      "options": [
+        {
+          "text": "Stage X1B (Bitot spots) indicating conjunctival xerosis with keratinized debris",
+          "rationale": "WHO Xerophthalmia stages: XN = Night blindness (earliest symptom); X1A = Conjunctival xerosis; X1B = Bitot spots; X2 = Corneal xerosis; X3A = Corneal ulcer <1/3; X3B = Keratomalacia ≥1/3; XS = Corneal scar; XF = Xerophthalmic fundus."
+        },
+        {
+          "text": "Stage X2 representing dry hazy corneal xerosis without ulceration",
+          "rationale": "X2 involves the cornea, whereas Bitot spots (X1B) are conjunctival."
+        },
+        {
+          "text": "Stage XF representing yellow-white retinal dots on fundoscopy",
+          "rationale": "XF is xerophthalmic fundus."
+        },
+        {
+          "text": "Stage XN representing the earliest clinical sign of corneal melting",
+          "rationale": "XN is night blindness (earliest symptom, no visible spots); keratomalacia is X3B."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J291",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Alkali vs Acid Chemical Ocular Burn",
+      "stem": "A construction worker gets wet lime (calcium hydroxide) splashed into his right eye. Why are ocular alkali burns generally much more devastating than acid burns, and what is the immediate first step?",
+      "options": [
+        {
+          "text": "Acid penetrates deeper than alkali; wait for ophthalmology slit-lamp exam before flushing",
+          "rationale": "Waiting for slit-lamp exam before irrigation causes irreversible corneal melting and blindness."
+        },
+        {
+          "text": "Alkali selectively spares limbal stem cells; apply tight pressure patch before hospital transfer",
+          "rationale": "Alkali destroys limbal stem cells causing limbal ischemia (Roper-Hall/Dua grading); never patch before irrigating."
+        },
+        {
+          "text": "Alkali causes coagulative necrosis limited to epithelium; neutralize immediately with weak vinegar",
+          "rationale": "Never attempt chemical neutralization (exothermic heat worsens burns); copious neutral irrigation is mandatory."
+        },
+        {
+          "text": "Alkali causes liquefactive necrosis penetrating deep into the anterior chamber; irrigate immediately with copious saline/water",
+          "rationale": "Alkalis saponify cell membrane lipids causing liquefactive necrosis and deep intraocular penetration (whereas acids coagulate surface proteins forming a barrier); immediate copious irrigation for ≥30 minutes until neutral pH is the single most important step."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J292",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Blowout Fracture of the Orbit: Classic Mechanism and Signs",
+      "stem": "After being struck directly in the eye by a cricket ball, a 24-year-old man develops enophthalmos, infraorbital cheek numbness, and severe restriction of upward gaze with positive forced duction test. Which orbital wall fractured and what muscle is entrapped?",
+      "options": [
+        {
+          "text": "Lateral orbital wall (zygomatic) fracture with entrapment of the superior oblique",
+          "rationale": "The lateral wall is the thickest orbital wall and rarely suffers isolated blowout fracture."
+        },
+        {
+          "text": "Orbital floor (maxillary roof) fracture with entrapment of the inferior rectus muscle",
+          "rationale": "Orbital floor (weakest posteromedial to the infraorbital groove) fractures downward into the maxillary sinus ('teardrop sign' on CT), entrapping the inferior rectus (restricted upgaze, positive forced duction) and injuring the infraorbital nerve."
+        },
+        {
+          "text": "Orbital roof (frontal bone) fracture with entrapment of the lateral rectus",
+          "rationale": "Roof fractures are rare in adults and involve the superior rectus/levator, not lateral rectus."
+        },
+        {
+          "text": "Medial wall (ethmoid) fracture with entrapment of the inferior oblique causing numbness",
+          "rationale": "Medial wall (lamina papyracea) is thinnest and causes subcutaneous emphysema/medial rectus entrapment, but infraorbital numbness + vertical restriction is classic floor blowout."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J293",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Optics: Sturm's Conoid and Circle of Least Diffusion",
+      "stem": "In regular astigmatism, light rays refracted through two perpendicular principal meridians of unequal curvature focus at two separate focal lines forming Sturm's conoid. Where does the clearest possible retinal image form?",
+      "options": [
+        {
+          "text": "Circle of least diffusion located dioptrically midway between the two focal lines",
+          "rationale": "In Sturm's conoid, the cross-section transitions from horizontal ellipse → line → circle of least diffusion (spherical equivalent) → vertical line; corrected using cylindrical or spherocylindrical lenses."
+        },
+        {
+          "text": "Nodal point located directly behind the posterior pole of the crystalline lens",
+          "rationale": "The nodal point is an optical reference point for undeviated rays, not the clearest astigmatic image plane."
+        },
+        {
+          "text": "Anterior focal line formed exclusively by the flattest corneal meridian",
+          "rationale": "The flatter meridian has less power and forms the posterior focal line, not a circular image."
+        },
+        {
+          "text": "Posterior focal line formed exclusively by the steepest corneal meridian",
+          "rationale": "The steeper meridian has greater power and focuses anteriorly, creating a distorted linear blur."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J294",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Myopia Correction and Pathological Myopia Fundus Signs",
+      "stem": "A 30-year-old man has −10.0 D high axial myopia. Which spectacle lens corrects myopia, and which fundus finding specifically results from breaks in Bruch's membrane in pathological myopia?",
+      "options": [
+        {
+          "text": "Cylindrical lens alone; Angioid streaks exclusive to high axial myopia",
+          "rationale": "Angioid streaks are seen in pseudoxanthoma elasticum/Paget/sickle cell ('PEPSI'), whereas lacquer cracks are classic in high myopia."
+        },
+        {
+          "text": "Convex (plus) converging lens; Elschnig spots from choroidal arteriolar spasm",
+          "rationale": "Convex lenses correct hypermetropia/presbyopia, and Elschnig spots occur in malignant hypertension."
+        },
+        {
+          "text": "Concave (minus) diverging lens; lacquer cracks predisposing to Fuchs spot",
+          "rationale": "Myopia focuses parallel rays in front of the retina (corrected with concave/minus lenses); pathological myopia (> −6 D, axial length >26 mm) shows temporal myopic crescent, lacquer cracks (Bruch membrane breaks), Foster-Fuchs spot (macular CNV scar), and posterior staphyloma."
+        },
+        {
+          "text": "Prism lens alone; Dalen-Fuchs nodules along the posterior staphyloma",
+          "rationale": "Dalen-Fuchs nodules occur in sympathetic ophthalmia/VKH, not myopia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Retinal Detachment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551502/",
+          "locator": "Retinal breaks, vitreous traction & ocular surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J295",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Retinoscopy Neutralization at 1 Meter Working Distance",
+      "stem": "During static retinoscopy performed at a working distance of 1 meter without cycloplegia, neutralization of the 'with' reflex is achieved using a +4.00 D spherical lens. What is the patient's true refractive error?",
+      "options": [
+        {
+          "text": "+5.00 D hypermetropia after adding the +1.00 D working distance correction",
+          "rationale": "Working distance power (+1/d) is subtracted, not added."
+        },
+        {
+          "text": "+4.00 D hypermetropia because no working distance correction is needed at 1 meter",
+          "rationale": "At 1 meter, the working distance deduction is exactly 1/1 = 1.00 D."
+        },
+        {
+          "text": "−3.00 D myopia because a 'with' movement always indicates high myopia",
+          "rationale": "With a plane mirror at 1 m, 'with' movement indicates emmetropia, hypermetropia, or myopia <1 D; +3.00 D is hypermetropia."
+        },
+        {
+          "text": "+3.00 D hypermetropia after subtracting the +1.00 D working distance deduction",
+          "rationale": "Net refraction = Gross retinoscopy lens − (1 / working distance in meters) = +4.00 D − 1.00 D = +3.00 D (if atropine cycloplegia is used, an additional −1.00 D tonus allowance is subtracted)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J296",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Presbyopia Pathophysiology and Lens",
+      "stem": "A 45-year-old emmetropic accountant begins holding newspapers at arm's length to read small print while distant vision remains crisp at 6/6. What causes presbyopia and what lens corrects it?",
+      "options": [
+        {
+          "text": "Bilateral optic nerve atrophy corrected by high-power base-in prisms",
+          "rationale": "Presbyopia is a normal physiological lens aging change, not optic neuropathy."
+        },
+        {
+          "text": "Irregular corneal steepening corrected by rigid gas-permeable contact lenses",
+          "rationale": "Irregular steepening is keratoconus."
+        },
+        {
+          "text": "Age-related loss of crystalline lens elasticity and accommodation corrected by convex (plus) reading lenses",
+          "rationale": "Presbyopia is physiological decline in accommodative amplitude beginning around age 40 due to hardening/sclerosis of the lens nucleus; corrected with convex (+1.0 D to +3.0 D) near-add lenses."
+        },
+        {
+          "text": "Progressive axial elongation of the eyeball corrected by concave (minus) lenses",
+          "rationale": "Axial elongation causes myopia (blurry distance vision), not presbyopia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J297",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Corneal Layer Responsible for Corneal Deturgescence (Transparency)",
+      "stem": "Which single cellular layer of the cornea maintains stromal dehydration (deturgescence) via active Na+/K+-ATPase pumps and does NOT regenerate after surgical or traumatic loss?",
+      "options": [
+        {
+          "text": "Corneal endothelium (single hexagonal monolayer) whose failure causes bullous keratopathy",
+          "rationale": "Endothelial cells (~2,500–3,000/mm² in youth) pump fluid out of the stroma and cannot divide; when density drops below ~500 cells/mm², irreversible stromal edema and pseudophakic bullous keratopathy ensue."
+        },
+        {
+          "text": "Bowman membrane which actively pumps aqueous humor into the tear film",
+          "rationale": "Bowman layer is an acellular collagen sheet with no metabolic pumps."
+        },
+        {
+          "text": "Descemet membrane which consists of stratified squamous dividing cells",
+          "rationale": "Descemet membrane is an acellular basement membrane secreted by the endothelium."
+        },
+        {
+          "text": "Corneal epithelium which never regenerates after superficial abrasion",
+          "rationale": "Corneal epithelium regenerates rapidly from limbal stem cells within 24–72 hours."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J298",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Corneal Storage Medium: MK Medium vs Optisol-GS",
+      "stem": "An eye bank harvests donor corneas within 6 hours of death for keratoplasty. How long can a donor cornea be preserved in McCarey-Kaufman (MK) medium versus Optisol-GS at 4°C?",
+      "options": [
+        {
+          "text": "Up to 14 days in MK medium and up to 4 days in Optisol-GS",
+          "rationale": "This reverses the two durations: Optisol-GS (containing chondroitin sulfate) lasts 14 days vs MK's 4 days."
+        },
+        {
+          "text": "Up to 30 days in MK medium and up to 1 year in Optisol-GS",
+          "rationale": "1 year applies only to deep cryopreservation, not Optisol-GS at 4°C."
+        },
+        {
+          "text": "Up to 24 hours in MK medium and up to 4 days in Optisol-GS",
+          "rationale": "24–48 hours is a moist chamber; MK lasts 4 days and Optisol-GS lasts 14 days."
+        },
+        {
+          "text": "Up to 4 days in MK medium and up to 14 days in Optisol-GS",
+          "rationale": "Short-term storage: Moist chamber = 24–48 hrs; MK medium = 4 days (96 hrs); Intermediate-term: Optisol-GS / Cornisol = 14 days; Long-term organ culture = 28–35 days."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J299",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Malignant Hypertensive Retinopathy (Keith-Wagener-Barker Grade IV)",
+      "stem": "A 48-year-old man with BP 230/130 mmHg undergoes fundus examination showing diffuse arteriolar narrowing, flame-shaped hemorrhages, cotton-wool spots, a macular star, and bilateral optic disc edema. Which Keith-Wagener-Barker grade is this?",
+      "options": [
+        {
+          "text": "Grade II hypertensive retinopathy defined by arteriovenous crossing changes",
+          "rationale": "Grade II lacks hemorrhages, exudates, and disc edema."
+        },
+        {
+          "text": "Grade I hypertensive retinopathy defined by isolated silver-wiring of arterioles",
+          "rationale": "Grade I shows only mild generalized arteriolar attenuation."
+        },
+        {
+          "text": "Grade III hypertensive retinopathy defined by macular star without disc swelling",
+          "rationale": "The presence of optic disc edema upgrades the retinopathy from Grade III to Grade IV."
+        },
+        {
+          "text": "Grade IV hypertensive retinopathy defined by the addition of optic disc edema",
+          "rationale": "KWB grading: Grade I = mild arteriolar attenuation; Grade II = AV nicking (Salus/Gunn/Bonnet signs); Grade III = retinal hemorrhages, cotton-wool spots, hard exudates (macular star); Grade IV = Grade III + optic disc swelling (papilledema)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Diabetic Retinopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560805/",
+          "locator": "Retinal vascular disease & macular pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J300",
+      "unitId": "W5J-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thyroid Eye Disease (Graves Orbitopathy): Muscle Involvement Sequence",
+      "stem": "A 38-year-old woman with Graves hyperthyroidism develops bilateral axial proptosis, lid retraction, and vertical diplopia on upgaze. Orbital CT shows spindle-shaped enlargement of extraocular muscle bellies with sparing of tendinous insertions. Which extraocular muscle is most commonly involved first?",
+      "options": [
+        {
+          "text": "Superior rectus muscle always involved strictly unilaterally without lid signs",
+          "rationale": "Inferior rectus is #1, and Graves is the #1 cause of both unilateral and bilateral proptosis in adults."
+        },
+        {
+          "text": "Inferior rectus muscle followed by medial, superior, and lateral rectus (I'M SLOw)",
+          "rationale": "Graves orbitopathy classically spares the tendons (unlike orbital pseudotumor) and involves muscles in the 'I'M SLOw' sequence: Inferior rectus (#1, restricting upgaze) → Medial rectus → Superior rectus → Lateral rectus → Obliques."
+        },
+        {
+          "text": "Superior oblique muscle with prominent enlargement of its tendinous insertion",
+          "rationale": "Tendon enlargement characterizes idiopathic orbital inflammatory pseudotumor, not Graves orbitopathy."
+        },
+        {
+          "text": "Lateral rectus muscle followed by superior oblique and levator palpebrae",
+          "rationale": "Lateral rectus is among the least/last involved recti in thyroid orbitopathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Optic Neuritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557853/",
+          "locator": "Neuro-ophthalmology & visual pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

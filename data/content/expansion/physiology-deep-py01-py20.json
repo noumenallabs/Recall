@@ -1,0 +1,2319 @@
+{
+  "module": "physiology-deep",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "PY01-N",
+      "unitId": "PY01",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Membrane Potential, Nernst & Goldman-Hodgkin-Katz (GHK) Equations",
+      "note": "Resting membrane potential (~ -70 mV neurons, -90 mV skeletal/cardiac muscle) is closest to E_K (-90 mV) because resting K+ permeability (P_K) dominates. Nernst equation for a single ion at 37°C: E_ion = (-61/z) * log10([in]/[out]) (E_Na ~ +60 mV, E_Ca ~ +120 mV, E_Cl ~ -70 mV). GHK equation weights each ion by its membrane permeability. Na+/K+-ATPase (3 Na+ out, 2 K+ in) is electrogenic (~ -4 mV directly) and maintains concentration gradients. Action potential upstroke = rapid voltage-gated Na+ channel opening; absolute refractory period = Na+ channel inactivation gate closed (cannot fire regardless of stimulus strength); relative refractory period = K+ efflux hyperpolarization (needs suprathreshold stimulus). Hypocalcemia lowers threshold (tetany/Chvostek/Trousseau) by reducing extracellular Ca2+ screening of Na+ channels.",
+      "reviewTrap": "Trap: Hypocalcemia INCREASES neuronal excitability (tetany) because lower extracellular Ca2+ shifts Na+ channel activation threshold closer to resting potential — NOT because Ca2+ enters during depolarization.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Refractory periods and Na+ gates",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Resting Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Nernst and GHK equation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY02-N",
+      "unitId": "PY02",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "NMJ Transmission & Skeletal vs Smooth Muscle Excitation-Contraction",
+      "note": "NMJ: motor axon action potential opens presynaptic P/Q-type voltage-gated Ca2+ channels (blocked in Lambert-Eaton myasthenic syndrome) -> ACh vesicle exocytosis via SNARE proteins (cleaved by botulinum toxin) -> binds postsynaptic nicotinic Nm receptors (blocked in myasthenia gravis; Na+ influx > K+ efflux = EPP). Skeletal muscle E-C coupling: T-tubule DHPR mechanically opens SR ryanodine receptor (RyR1) -> Ca2+ binds troponin C -> moves tropomyosin -> actin-myosin cross-bridge cycling; ATP binding detaches myosin head (no ATP -> rigor mortis); SERCA pumps Ca2+ back into SR. Smooth muscle lacks troponin and sarcomeres: Ca2+ binds CALMODULIN -> activates myosin light-chain kinase (MLCK) -> phosphorylates myosin light chain; nitric oxide/cGMP activates MLCP -> relaxation.",
+      "reviewTrap": "Trap: Smooth muscle has NO troponin; Ca2+ binds calmodulin to activate MLCK, whereas skeletal and cardiac muscle use Ca2+-troponin C.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Neuromuscular Junction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470413/",
+          "locator": "Presynaptic Ca2+ and nicotinic receptor",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Smooth Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526125/",
+          "locator": "Calmodulin-MLCK mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY03-N",
+      "unitId": "PY03",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Autonomic Nervous System, Baroreceptor & Chemoreceptor Reflexes",
+      "note": "All preganglionic ANS fibers (sympathetic + parasympathetic) and all postganglionic parasympathetic fibers release ACh. Postganglionic sympathetic fibers release norepinephrine EXCEPT eccrine sweat glands (muscarinic M3 ACh) and adrenal medulla (chromaffin cells = modified postganglionic neurons secreting 80% epinephrine, 20% NE). High-pressure baroreceptors: carotid sinus (CN IX, glossopharyngeal — responds to both rise and fall in BP) and aortic arch (CN X, vagus — responds mainly to rise) -> nucleus tractus solitarius (NTS) -> increased parasympathetic tone (nucleus ambiguus) and decreased sympathetic RVLM outflow -> lowers HR and TPR. Cushing reflex (high ICP): hypertension + bradycardia + irregular respiration. Peripheral chemoreceptors (carotid/aortic bodies) respond primarily to PaO2 <60 mmHg.",
+      "reviewTrap": "Trap: Carotid sinus baroreceptor afferents travel via CN IX (glossopharyngeal), while aortic arch baroreceptor afferents travel via CN X (vagus).",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Baroreceptors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538172/",
+          "locator": "Carotid sinus CN IX and NTS",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Autonomic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539845/",
+          "locator": "Sympathetic cholinergic sweat glands",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY04-N",
+      "unitId": "PY04",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Cardiac Cycle, Wiggers Diagram, JVP Waves & Pressure-Volume Loops",
+      "note": "S1 = mitral/tricuspid closure (onset of isovolumetric contraction); S2 = aortic/pulmonic closure (onset of isovolumetric relaxation; physiologic splitting widens on inspiration due to delayed P2). S3 = rapid passive ventricular filling (volume overload/HFrEF); S4 = atrial kick against stiff noncompliant ventricle (LVH/AS; absent in AF). JVP waves: a = atrial contraction (absent in AF; cannon a in complete heart block); c = tricuspid bulging during isovolumetric contraction; x descent = atrial relaxation; v = passive atrial filling against closed tricuspid valve (giant v in TR); y descent = rapid ventricular filling (steep y in constrictive pericarditis; blunted y in tamponade). PV loop: width = stroke volume (EDV - ESV); area = stroke work; ESPVR slope = contractility (Ees).",
+      "reviewTrap": "Trap: In cardiac tamponade, the JVP shows a prominent x descent with an ABSENT/BLUNTED y descent (ventricular filling is impeded), whereas constrictive pericarditis shows a steep rapid y descent.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Wiggers diagram and heart sounds",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Left Ventricular Function",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470295/",
+          "locator": "Pressure-volume loop and ESPVR",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY05-N",
+      "unitId": "PY05",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Microcirculation, Starling Forces, Poiseuille Law & Autoregulation",
+      "note": "Poiseuille law: R = 8*eta*L / (pi * r^4) — halving arteriolar radius increases resistance 16-fold! Arterioles are the major resistance vessels; veins are capacitance vessels (~65% of blood volume). Total cross-sectional area is maximal in capillaries -> lowest linear blood velocity (maximizes exchange). Starling net filtration pressure = Kf * [(Pc - Pi) - sigma*(pi_c - pi_i)]. Edema causes: increased Pc (heart failure/DVT), decreased pi_c (nephrotic/cirrhosis), increased Kf (histamine/inflammation), lymphatic obstruction (filariasis/post-mastectomy). Local metabolic autoregulation dominates in heart (adenosine, O2), brain (CO2/H+ — hyperventilation causes cerebral vasoconstriction!), and skeletal muscle (lactate, K+, adenosine).",
+      "reviewTrap": "Trap: Cerebral blood flow is regulated primarily by PaCO2 (hypercapnia -> vasodilation; hypocapnia -> vasoconstriction), whereas coronary blood flow is regulated primarily by local myocardial O2 demand and adenosine.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Vascular Resistance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537065/",
+          "locator": "Poiseuille radius fourth power",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Capillary Exchange",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538308/",
+          "locator": "Starling forces and edema",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY06-N",
+      "unitId": "PY06",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Respiratory Mechanics, Surfactant, Compliance & Bohr Dead Space",
+      "note": "At Functional Residual Capacity (FRC = ERV + RV), inward elastic recoil of the lungs exactly equals outward recoil of the chest wall (intrapleural pressure ~ -5 cmH2O). Compliance = deltaV / deltaP (INCREASED in emphysema/aging; DECREASED in fibrosis, ARDS, pulmonary edema). Type II pneumocytes synthesize surfactant (dipalmitoylphosphatidylcholine, DPPC; begins ~20w, mature L:S ratio >=2:1 after 35w), which lowers alveolar surface tension (Laplace law P = 2T/r) to prevent smaller alveoli from collapsing into larger ones. Physiologic dead space (VD = anatomic + alveolar) is measured by Bohr equation: VD/VT = (PaCO2 - PeCO2) / PaCO2. Alveolar ventilation VA = (VT - VD) * RR (shallow rapid breathing reduces VA).",
+      "reviewTrap": "Trap: Residual volume (RV), Functional Residual Capacity (FRC), and Total Lung Capacity (TLC) CANNOT be measured by simple spirometry — they require helium dilution, nitrogen washout, or body plethysmography.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Lung Compliance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482501/",
+          "locator": "FRC recoil equilibrium and emphysema",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Pulmonary Surfactant",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546600/",
+          "locator": "DPPC and Laplace law",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Dead Space",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Bohr equation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY07-N",
+      "unitId": "PY07",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Oxygen-Hemoglobin Dissociation, Control of Breathing, HPV & High Altitude",
+      "note": "Right shift of O2-Hb curve (higher P50, easier O2 unloading to tissues): CADET face RIGHT = increased CO2, Acidosis (low pH — Bohr effect), 2,3-BPG, Exercise, Temperature. Left shift (higher O2 affinity): HbF (does not bind 2,3-BPG), CO poisoning (decreases O2 content + left shift), methemoglobinemia, alkalosis, hypothermia. Haldane effect: deoxygenated Hb carries more CO2 as carbaminohemoglobin and H+ buffer. Central chemoreceptors (ventral medulla) respond to CSF H+ derived from arterial CO2 (NOT arterial H+ directly — BBB is impermeable to H+). Hypoxic pulmonary vasoconstriction (HPV) diverts blood away from poorly ventilated alveoli (opposite of systemic vasodilation). High altitude acclimatization: hyperventilation -> respiratory alkalosis -> renal HCO3- excretion -> increased 2,3-BPG + EPO/polycythemia.",
+      "reviewTrap": "Trap: Carbon monoxide poisoning produces a NORMAL PaO2 (dissolved O2) and often misleadingly normal standard pulse oximetry while severely reducing O2 saturation/content and shifting the O2-Hb curve LEFT.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Oxygen Transport",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499962/",
+          "locator": "Bohr, Haldane, and 2,3-BPG shifts",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Respiratory Drive",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442011/",
+          "locator": "Central vs peripheral chemoreceptors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY08-N",
+      "unitId": "PY08",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Renal Clearance, Countercurrent Multiplier, ADH & Free Water Clearance",
+      "note": "GFR = inulin clearance (freely filtered, neither reabsorbed nor secreted; creatinine slightly overestimates GFR due to tubular secretion). RPF = PAH clearance (filtered + completely secreted at low plasma concentrations). Filtration fraction = GFR/RPF (~20%). Countercurrent multiplier: thick ascending limb (NKCC2 — impermeable to water, diluting segment) actively pumps NaCl into medullary interstitium while thin descending limb is water-permeable; vasa recta acts as countercurrent exchanger preserving the 1,200 mOsm/kg medullary gradient; urea recycling via UT-A1 in inner medullary collecting duct accounts for ~50% of inner medullary hypertonicity. ADH (V2 receptor -> Gs -> cAMP -> aquaporin-2 insertion in principal cells) concentrates urine -> NEGATIVE free water clearance (CH2O = V - Cosm).",
+      "reviewTrap": "Trap: The thick ascending limb of the loop of Henle is IMPERMEABLE to water and actively reabsorbs NaCl via NKCC2, making it the primary diluting segment (blocked by loop diuretics).",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Renal Countercurrent",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554411/",
+          "locator": "NKCC2 multiplier and vasa recta",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Vasopressin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526069/",
+          "locator": "V2 receptor and AQP2 insertion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY09-N",
+      "unitId": "PY09",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "Renal Acid-Base Handling, Nephron Segment Transport & K+ Regulation",
+      "note": "PCT reabsorbs 100% of glucose/amino acids (SGLT2/SGLT1 — Tm ~375 mg/min, renal threshold ~180–200 mg/dL), 85% of HCO3- (via NHE3 + luminal carbonic anhydrase IV), and 65% of Na+/water. Early DCT reabsorbs NaCl via NCC (thiazide site) and Ca2+ (stimulated by PTH). Late DCT & collecting duct: principal cells reabsorb Na+ (ENaC) and secrete K+ under aldosterone; alpha-intercalated cells secrete H+ (H+-ATPase, H+/K+-ATPase) and generate new HCO3- (defect -> Type 1 distal RTA, urine pH >5.5, nephrocalcinosis). Major urinary buffers: titratable acid (HPO4^2- -> H2PO4-) and NH3/NH4+ (ammoniagenesis from glutamine in PCT is the main adaptive response in chronic metabolic acidosis). K+ shift into cells: insulin, beta-2 agonists, alkalosis.",
+      "reviewTrap": "Trap: In chronic metabolic acidosis, increased renal ammoniagenesis (NH4+ excretion from PCT glutamine) — NOT phosphate titratable acid — provides the largest adaptive increase in net acid excretion.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Acid-Base Regulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "PCT HCO3- and ammoniagenesis",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Potassium",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519044/",
+          "locator": "Principal cells and intracellular shift",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY10-N",
+      "unitId": "PY10",
+      "subject": "Physiology",
+      "tier": "A",
+      "title": "GI Motility: BER, Interstitial Cells of Cajal, MMC & Defecation Reflex",
+      "note": "Basic electrical rhythm (BER / slow waves) originates in interstitial cells of Cajal (pacemakers: stomach 3/min, duodenum 12/min, ileum 8–9/min); slow waves determine maximum contraction FREQUENCY while spike potentials (Ca2+ influx) trigger actual contraction. Enteric nervous system: myenteric (Auerbach) plexus controls motility; submucosal (Meissner) plexus controls secretions and blood flow. Receptive relaxation of gastric fundus is mediated by vagal VIP and NO. Migrating Motor Complex (MMC) sweeps the fasting gut every 90–120 min and is triggered by MOTILIN (erythromycin is a motilin agonist used in gastroparesis). Rectoanal inhibitory reflex: rectal distension relaxes the internal anal sphincter (smooth muscle, VIP/NO) — ABSENT in Hirschsprung disease.",
+      "reviewTrap": "Trap: Erythromycin acts as a MOTILIN receptor agonist to stimulate Phase III migrating motor complexes in diabetic gastroparesis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Gastrointestinal Motility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545309/",
+          "locator": "Interstitial cells of Cajal and BER",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Migrating Motor Complex",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541071/",
+          "locator": "Motilin and fasting housekeeping",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Defecation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539732/",
+          "locator": "Rectoanal inhibitory reflex",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY11-N",
+      "unitId": "PY11",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "GI Secretions: Parietal HCl, Gastrin, CCK, Secretin & Somatostatin",
+      "note": "Gastric parietal cells secrete HCl (H+/K+-ATPase) and intrinsic factor, stimulated by ACh (M3 -> IP3/Ca2+), gastrin (CCK-B -> IP3/Ca2+ + ECL histamine release), and histamine (H2 -> Gs -> cAMP); inhibited by somatostatin (D cells) and PGE2 (Gi -> decreased cAMP). Gastrin (antral G cells) is stimulated by peptides/amino acids, vagal GRP, and gastric distension; inhibited by luminal pH <3 (somatostatin). CCK (duodenal/jejunal I cells, triggered by fatty acids & amino acids) stimulates pancreatic enzyme secretion, gallbladder contraction, sphincter of Oddi relaxation, and slows gastric emptying. Secretin (duodenal S cells, triggered by acid pH <4.5) stimulates pancreatic ductal HCO3- secretion (via cAMP) and inhibits gastric acid. Somatostatin inhibits virtually all GI hormones and secretions.",
+      "reviewTrap": "Trap: Vagally mediated gastrin release from antral G cells uses Gastrin-Releasing Peptide (GRP / bombesin) — NOT acetylcholine — which is why atropine does NOT block vagal gastrin secretion.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Gastric Acid Secretion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Parietal cell pathways and GRP",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Cholecystokinin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537116/",
+          "locator": "I cells, enzymes, gallbladder",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Secretin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538327/",
+          "locator": "S cells and pancreatic HCO3-",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY12-N",
+      "unitId": "PY12",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "GI Absorption: SGLT1/GLUT5, PepT1, Iron, Folate, B12 & Bile Salts",
+      "note": "Carbohydrates: only monosaccharides are absorbed — glucose & galactose via apical Na+-dependent SGLT1 (basis of ORS!), fructose via facilitated diffusion GLUT5; all three exit basolaterally via GLUT2. Proteins: di-/tripeptides absorbed via H+-coupled PepT1. Iron: absorbed predominantly in DUODENUM as Fe2+ via DMT1 (hepcidin degrades basolateral ferroportin -> traps iron in enterocytes). Folate: absorbed in JEJUNUM. Vitamin B12 (bound to intrinsic factor) and conjugated bile salts (ASBT) are absorbed selectively in TERMINAL ILEUM (ileal resection/Crohn disease -> megaloblastic anemia + steatorrhea + oxalate kidney stones!). Lipids: long-chain fatty acids form chylomicrons -> lacteals (lymphatics); medium-chain triglycerides enter portal blood directly.",
+      "reviewTrap": "Trap: Remember absorption sites top-to-bottom as 'Iron First (Duodenum), Folate in the Middle (Jejunum), B12 & Bile salts Last (Terminal Ileum)'.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Carbohydrate Digestion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK597379/",
+          "locator": "SGLT1, GLUT5, and GLUT2",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Iron Absorption",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546655/",
+          "locator": "Duodenal DMT1 and hepcidin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY13-N",
+      "unitId": "PY13",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Hypothalamic-Pituitary Axis, Growth Hormone & Prolactin Regulation",
+      "note": "Anterior pituitary derives from Rathke pouch (oral ectoderm); posterior pituitary from neuroectoderm (stores ADH from supraoptic nucleus and oxytocin from paraventricular nucleus). Flat-PiG hormones: FSH, LH, ACTH, TSH (glycoproteins sharing alpha-subunit with hCG), Prolactin, GH. GH (pulsatile, peaks during slow-wave Stage N3 sleep, stimulated by GHRH/ghrelin/hypoglycemia/exercise; inhibited by somatostatin/hyperglycemia) has direct diabetogenic/lipolytic effects and indirect linear growth effects via hepatic IGF-1. Prolactin is the ONLY anterior pituitary hormone under tonic hypothalamic INHIBITION (dopamine via D2 receptors in tuberoinfundibular pathway; stalk compression or D2 blockers -> hyperprolactinemia -> suppresses GnRH -> amenorrhea/galactorrhea); TRH stimulates prolactin.",
+      "reviewTrap": "Trap: Primary hypothyroidism elevates TRH, which stimulates BOTH TSH and PROLACTIN — always check serum TSH in any patient presenting with hyperprolactinemia and galactorrhea.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Anterior Pituitary",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557556/",
+          "locator": "GH, IGF-1, and alpha-subunit",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Prolactin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507829/",
+          "locator": "Tonic dopamine inhibition and TRH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY14-N",
+      "unitId": "PY14",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Thyroid Hormone Synthesis, Cortisol & Insulin-Glucagon Dynamics",
+      "note": "Thyroid synthesis: iodide trapped via basolateral NIS -> oxidized, organified onto thyroglobulin tyrosines (MIT/DIT), and coupled (T3/T4) by thyroid peroxidase (TPO; inhibited by PTU/methimazole). Peripheral 5'-deiodinase converts T4 to active T3 (inhibited by PTU, propranolol, glucocorticoids, amiodarone). Wolff-Chaikoff effect: acute excess iodide transiently inhibits TPO organification. Cortisol (zona fasciculata, diurnal peak ~8 AM) induces gluconeogenesis, lipolysis, proteolysis, permissive alpha-1 vascular sensitivity (maintains BP), and neutrophilia (demargination) with eosinopenia/lymphopenia. Insulin (beta cells: GLUT2 -> ATP -> closes K_ATP channel -> Ca2+ influx -> exocytosis) is the ONLY hormone inserting GLUT4 in skeletal muscle and adipose tissue.",
+      "reviewTrap": "Trap: Cortisol causes apparent NEUTROPHILIA by demarginating neutrophils from vessel walls (blocking adhesion molecules), while causing eosinopenia and lymphopenia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "NIS, TPO, and Wolff-Chaikoff",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Permissive pressor and leukocyte effects",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Insulin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537082/",
+          "locator": "Beta-cell K_ATP and GLUT4",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY15-N",
+      "unitId": "PY15",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Reproductive Cycle, Two-Cell Theory & Maternal Pregnancy Physiology",
+      "note": "Two-cell ovarian steroidogenesis: LH acts on theca interna cells (cholesterol -> androstenedione); FSH acts on granulosa cells (aromatase converts androgens -> 17beta-estradiol). Sustained high estradiol (>200 pg/mL for 48h) switches from negative to POSITIVE feedback on pituitary -> LH surge -> ovulation 24–36h later. Luteal phase is fixed at ~14 days (corpus luteum progesterone raises basal body temperature by ~0.5°C). Male: Sertoli cells (FSH; blood-testis barrier, inhibin B, androgen-binding protein, AMH); Leydig cells (LH; testosterone). Maternal pregnancy changes: plasma volume +45% > RBC mass +20% (physiologic dilutional anemia), CO +40–50%, SVR decreases (progesterone), GFR +50% (lower BUN/Cr), progesterone-driven hyperventilation -> mild compensated respiratory alkalosis (PaCO2 ~30 mmHg).",
+      "reviewTrap": "Trap: Normal pregnancy causes a mild COMPENSATED RESPIRATORY ALKALOSIS (PaCO2 ~28–32 mmHg) due to progesterone stimulating central respiratory drive — a 'normal' PaCO2 of 42 mmHg in an asthmatic pregnant woman signals impending respiratory failure.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Two-cell theory and LH surge",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553142/",
+          "locator": "Cardiovascular and respiratory adaptations",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Physiology, Spermatogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Sertoli vs Leydig cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY16-N",
+      "unitId": "PY16",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Somatosensory Receptors, Muscle Spindles & Golgi Tendon Organ",
+      "note": "Cutaneous mechanoreceptors: Meissner corpuscles (rapidly adapting, light touch/low-freq vibration in glabrous skin), Pacinian corpuscles (rapidly adapting, deep pressure/high-freq vibration), Merkel discs (slowly adapting, sustained touch/edges), Ruffini endings (slowly adapting, skin stretch). Pain/temperature: A-delta (myelinated, fast sharp localized pain) vs C fibers (unmyelinated, slow dull aching pain). Muscle spindle (intrafusal fibers in PARALLEL with extrafusal): Ia afferents detect stretch rate/length -> monosynaptic stretch reflex (gamma motor neurons maintain spindle sensitivity during contraction). Golgi tendon organ (in SERIES in tendon): Ib afferents detect muscle TENSION -> disynaptic inverse myotatic (clasp-knife) reflex inhibiting agonist alpha motor neuron.",
+      "reviewTrap": "Trap: Muscle spindles sit IN PARALLEL (Ia afferents, detect stretch/length), whereas Golgi tendon organs sit IN SERIES (Ib afferents, detect tension and mediate the inverse myotatic reflex).",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Muscle Receptors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555915/",
+          "locator": "Spindle Ia vs GTO Ib",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY17-N",
+      "unitId": "PY17",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Basal Ganglia Direct vs Indirect Pathways & Cerebellar Circuits",
+      "note": "Basal ganglia modulate motor cortex via thalamus: Direct pathway (D1 excitatory -> striatum inhibits GPi/SNr -> disinhibits thalamus -> PROMOTES movement); Indirect pathway (D2 inhibitory -> striatum inhibits GPe -> disinhibits STN -> excites GPi/SNr -> inhibits thalamus -> SUPPRESSES movement). Substantia nigra pars compacta dopamine excites D1 (direct) and inhibits D2 (indirect), net promoting movement (lost in Parkinson disease). Hemiballismus = contralateral subthalamic nucleus (STN) lesion. Cerebellum: Purkinje cells are the ONLY output of cerebellar cortex and are strictly INHIBITORY (GABAergic) onto deep cerebellar nuclei; climbing fibers (inferior olive) and mossy fibers are excitatory; lesions cause IPSILATERAL ataxia, dysdiadochokinesia, and intention tremor.",
+      "reviewTrap": "Trap: Purkinje cells are the sole output neurons of the cerebellar cortex and are purely INHIBITORY (GABA) onto the deep cerebellar nuclei.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Direct D1 vs indirect D2 pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY18-N",
+      "unitId": "PY18",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Sleep Architecture, EEG Rhythms & Circadian Pacemaker",
+      "note": "EEG waveforms: Beta (>13 Hz, awake eyes open, alert); Alpha (8–13 Hz, awake eyes closed, occipital); Theta (4–7 Hz, Stage N1 sleep); Sleep spindles (12–14 Hz) & K-complexes (Stage N2 — longest sleep stage, ~45–55% of night, bruxism); Delta (<4 Hz, high amplitude, Stage N3 slow-wave sleep — deepest sleep, GH surge, sleepwalking/night terrors/enuresis). REM sleep (~25% of night, cycles q90 min, lengthens toward morning): sawtooth beta-like waves, rapid eye movements, muscle atonia (pontine PGO waves + glycinergic spinal inhibition; lost in REM sleep behavior disorder), dreaming, penile/clitoral tumescence. Circadian pacemaker = suprachiasmatic nucleus (SCN) of anterior hypothalamus (retinohypothalamic tract -> pineal melatonin).",
+      "reviewTrap": "Trap: Sleepwalking (somnambulism), night terrors, and nocturnal enuresis occur during Stage N3 (delta slow-wave) sleep, whereas nightmares occur during REM sleep.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Sleep Stages",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526112/",
+          "locator": "EEG waves, N2 spindles, N3 delta, REM",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY19-N",
+      "unitId": "PY19",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Visual Phototransduction & Dark-Current Physiology",
+      "note": "Photoreceptors (rods = scotopic/dim light, rhodopsin, high sensitivity, periphery; cones = photopic/color/high acuity, fovea) are UNIQUE because they are DEPOLARIZED in the DARK (Na+ 'dark current' through open cGMP-gated channels -> continuous glutamate release) and HYPERPOLARIZE in LIGHT! Light converts 11-cis-retinal to all-trans-retinal -> activates rhodopsin -> activates transducin (Gt) -> activates cGMP phosphodiesterase (PDE) -> lowers intracellular cGMP -> closes Na+ channels -> hyperpolarization -> DECREASED glutamate release onto bipolar cells. Rhodopsin regeneration in the dark requires vitamin A (deficiency -> nyctalopia/night blindness).",
+      "reviewTrap": "Trap: Light causes photoreceptors to HYPERPOLARIZE (by activating PDE, lowering cGMP, and closing Na+ channels) and DECREASE glutamate release — the opposite of most sensory receptors.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Phototransduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Dark current, transducin, cGMP-PDE",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY20-N",
+      "unitId": "PY20",
+      "subject": "Physiology",
+      "tier": "B",
+      "title": "Auditory Transduction, Tonotopy & Vestibulo-Ocular Reflex (COWS)",
+      "note": "Middle ear ossicles match acoustic impedance (~20-fold pressure amplification via large tympanic membrane-to-oval window area ratio + lever action). Basilar membrane tonotopy: BASE (narrow, stiff) resonates to HIGH frequencies; APEX/helicotrema (wide, floppy) resonates to LOW frequencies. Scala media endolymph (secreted by stria vascularis) is uniquely HIGH in K+ (+80 mV endocochlear potential); bending stereocilia toward the kinocilium opens mechanically gated K+ channels -> K+ INFLUX depolarizes hair cells! Vestibular: semicircular canals detect angular acceleration; utricle (horizontal) and saccule (vertical) detect linear acceleration/gravity. Caloric testing ('COWS' — Cold Opposite, Warm Same) refers to the FAST corrective cortical nystagmus phase.",
+      "reviewTrap": "Trap: Cochlear hair cells depolarize via K+ INFLUX (not Na+ influx) because endolymph in scala media has an extraordinarily high K+ concentration (~150 mEq/L) and +80 mV potential.",
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Auditory Transduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538135/",
+          "locator": "Endolymph K+ influx and tonotopy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "PY01-Q1",
+      "unitId": "PY01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Electrophysiological mechanism of hypocalcemic tetany",
+      "stem": "Two days after total thyroidectomy, a 38-year-old woman develops carpopedal spasm and a positive Trousseau sign with serum ionized calcium 0.72 mmol/L. How does hypocalcemia increase peripheral nerve excitability?",
+      "options": [
+        {
+          "text": "Directly blocks the electrogenic Na+/K+-ATPase pump",
+          "rationale": "Hypocalcemia does not inhibit Na+/K+-ATPase."
+        },
+        {
+          "text": "Shifts Na+ channel activation threshold closer to resting potential",
+          "rationale": "Lower extracellular Ca2+ reduces surface charge screening on voltage-gated Na+ channels, making them open at less depolarized potentials (lower threshold)."
+        },
+        {
+          "text": "Increases resting K+ conductance and hyperpolarizes the axon",
+          "rationale": "Hyperpolarization would decrease, not increase, excitability."
+        },
+        {
+          "text": "Prevents voltage-gated K+ channel opening during repolarization",
+          "rationale": "The primary mechanism is lowered Na+ channel activation threshold."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Extracellular Ca2+ threshold effect",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY01-Q2",
+      "unitId": "PY01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Ionic basis of the absolute refractory period",
+      "stem": "During the absolute refractory period of a neuronal action potential, no stimulus — regardless of intensity — can trigger a second action potential. Which channel state is directly responsible?",
+      "options": [
+        {
+          "text": "Closure of voltage-gated Na+ channel inactivation (h) gates",
+          "rationale": "Once inactivated, Na+ channels cannot reopen until the membrane repolarizes and resets the inactivation gate."
+        },
+        {
+          "text": "Complete depletion of extracellular sodium ions",
+          "rationale": "Extracellular Na+ concentration changes negligibly during a single spike."
+        },
+        {
+          "text": "Opening of ligand-gated chloride channels at the soma",
+          "rationale": "Not the cause of the axonal absolute refractory period."
+        },
+        {
+          "text": "Persistent closure of delayed rectifier K+ channels",
+          "rationale": "K+ channels are open during repolarization and contribute to the relative refractory period."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Absolute refractory period",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY01-Q3",
+      "unitId": "PY01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Nernst potential calculation for potassium",
+      "stem": "A skeletal muscle cell has an intracellular K+ concentration of 150 mEq/L and an extracellular K+ concentration of 1.5 mEq/L at 37°C. Using the Nernst equation (-61 log10([in]/[out])), what is the equilibrium potential for K+?",
+      "options": [
+        {
+          "text": "+122 mV",
+          "rationale": "Wrong sign; K+ efflux makes the interior negative."
+        },
+        {
+          "text": "+61 mV",
+          "rationale": "Wrong sign and magnitude."
+        },
+        {
+          "text": "-61 mV",
+          "rationale": "That corresponds to a 10-fold ratio (log10(10) = 1), not a 100-fold ratio."
+        },
+        {
+          "text": "-122 mV",
+          "rationale": "log10(150 / 1.5) = log10(100) = 2; -61 * 2 = -122 mV."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Resting Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546639/",
+          "locator": "Nernst equation at 37C",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY02-Q1",
+      "unitId": "PY02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Calcium-binding protein in vascular smooth muscle",
+      "stem": "Unlike skeletal and cardiac muscle, vascular smooth muscle lacks troponin. Which intracellular protein binds Ca2+ to initiate smooth muscle contraction?",
+      "options": [
+        {
+          "text": "Calmodulin activating myosin light-chain kinase",
+          "rationale": "Ca2+-calmodulin activates MLCK, which phosphorylates myosin light chains to enable cross-bridge cycling."
+        },
+        {
+          "text": "Titin phosphorylating actin thin filaments",
+          "rationale": "Titin is a sarcomeric elastic spring in striated muscle."
+        },
+        {
+          "text": "Calsequestrin activating tropomyosin directly",
+          "rationale": "Calsequestrin stores Ca2+ inside the sarcoplasmic reticulum."
+        },
+        {
+          "text": "Dystrophin activating sarcoplasmic SERCA pumps",
+          "rationale": "Dystrophin is a structural cytoskeletal protein; SERCA causes relaxation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Smooth Muscle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526125/",
+          "locator": "Calmodulin and MLCK",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY02-Q2",
+      "unitId": "PY02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Presynaptic target in Lambert-Eaton myasthenic syndrome",
+      "stem": "A 62-year-old smoker with small-cell lung cancer has proximal leg weakness and dry mouth that IMPROVES with repeated handgrip; nerve stimulation shows incremental compound muscle action potentials. Which NMJ target is attacked by autoantibodies?",
+      "options": [
+        {
+          "text": "Skeletal muscle T-tubule dihydropyridine receptor",
+          "rationale": "Not the target of LEMS antibodies."
+        },
+        {
+          "text": "Postsynaptic nicotinic ACh receptor alpha-subunit",
+          "rationale": "Targeted in myasthenia gravis (fatigable weakness, decremental response)."
+        },
+        {
+          "text": "Synaptic cleft acetylcholinesterase enzyme",
+          "rationale": "Inhibited by organophosphates and neostigmine, not LEMS."
+        },
+        {
+          "text": "Presynaptic P/Q-type voltage-gated Ca2+ channels",
+          "rationale": "LEMS autoantibodies block presynaptic P/Q-type Ca2+ channels, impairing ACh release; repetitive firing accumulates Ca2+ and improves strength."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Neuromuscular Junction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470413/",
+          "locator": "Presynaptic P/Q Ca2+ channels",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY02-Q3",
+      "unitId": "PY02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Role of ATP binding in cross-bridge detachment",
+      "stem": "In skeletal muscle cross-bridge cycling, what specific mechanical step requires a NEW molecule of ATP to bind the myosin head (and fails during rigor mortis)?",
+      "options": [
+        {
+          "text": "Detachment of the myosin head from the actin filament",
+          "rationale": "Binding of fresh ATP decreases myosin affinity for actin, releasing the cross-bridge; without ATP after death, rigor mortis locks actin and myosin together."
+        },
+        {
+          "text": "Binding of Ca2+ to troponin C on the thin filament",
+          "rationale": "Ca2+-troponin binding does not directly consume ATP."
+        },
+        {
+          "text": "Release of Ca2+ from sarcoplasmic reticulum RyR1 channels",
+          "rationale": "Passive diffusion down concentration gradient triggered by mechanical DHPR-RyR1 coupling."
+        },
+        {
+          "text": "Generation of the power stroke via Pi release",
+          "rationale": "The power stroke is coupled to inorganic phosphate release after prior ATP hydrolysis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Neuromuscular Junction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470413/",
+          "locator": "Cross-bridge detachment and rigor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY03-Q1",
+      "unitId": "PY03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Afferent cranial nerves of arterial baroreceptors",
+      "stem": "When arterial blood pressure rises abruptly, stretch signals from the carotid sinus and aortic arch travel to the nucleus tractus solitarius via which respective cranial nerves?",
+      "options": [
+        {
+          "text": "Carotid sinus via CN X; aortic arch via CN IX",
+          "rationale": "Reversed cranial nerve assignments."
+        },
+        {
+          "text": "Carotid sinus via CN VII; aortic arch via CN X",
+          "rationale": "Facial nerve does not carry carotid sinus baroreceptor afferents."
+        },
+        {
+          "text": "Carotid sinus via CN IX; aortic arch via CN XI",
+          "rationale": "Spinal accessory nerve is purely motor."
+        },
+        {
+          "text": "Carotid sinus via CN IX; aortic arch via CN X",
+          "rationale": "Glossopharyngeal (Hering nerve) carries carotid sinus afferents; vagus nerve carries aortic arch afferents."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Baroreceptors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538172/",
+          "locator": "CN IX and CN X baroreceptor pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY03-Q2",
+      "unitId": "PY03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Postganglionic sympathetic cholinergic exception",
+      "stem": "Which target organ is innervated by postganglionic SYMPATHETIC fibers that release acetylcholine onto muscarinic M3 receptors rather than norepinephrine?",
+      "options": [
+        {
+          "text": "Bronchial smooth muscle walls",
+          "rationale": "Bronchodilation is mediated by circulating epinephrine on beta-2 receptors."
+        },
+        {
+          "text": "Eccrine thermoregulatory sweat glands",
+          "rationale": "Eccrine sweat glands are the classic postganglionic sympathetic cholinergic exception (blocked by atropine, causing anhidrosis)."
+        },
+        {
+          "text": "Sinoatrial node pacemaker cells",
+          "rationale": "Sympathetic cardiac fibers release norepinephrine onto beta-1 receptors."
+        },
+        {
+          "text": "Pupillary dilator radial muscle",
+          "rationale": "Sympathetic dilator fibers release norepinephrine onto alpha-1 receptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Autonomic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539845/",
+          "locator": "Sympathetic cholinergic fibers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY03-Q3",
+      "unitId": "PY03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Baroreceptor reflex response to acute phenylephrine infusion",
+      "stem": "A healthy volunteer receives an IV bolus of phenylephrine (pure alpha-1 agonist). Mean arterial pressure rises from 90 to 125 mmHg. What happens to carotid sinus firing rate and heart rate?",
+      "options": [
+        {
+          "text": "Carotid sinus firing increases; heart rate increases",
+          "rationale": "Increased baroreceptor firing suppresses heart rate via vagal outflow."
+        },
+        {
+          "text": "Carotid sinus firing decreases; heart rate decreases",
+          "rationale": "Hypertension increases, not decreases, baroreceptor discharge."
+        },
+        {
+          "text": "Carotid sinus firing increases; heart rate decreases",
+          "rationale": "Elevated BP stretches the carotid sinus -> higher CN IX firing -> NTS increases vagal tone -> reflex bradycardia."
+        },
+        {
+          "text": "Carotid sinus firing decreases; heart rate increases",
+          "rationale": "Occurs in hypotension/hemorrhage, not hypertension."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Baroreceptors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538172/",
+          "locator": "Reflex bradycardia to alpha-1 agonist",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY04-Q1",
+      "unitId": "PY04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "JVP waveform difference between tamponade and constrictive pericarditis",
+      "stem": "A 45-year-old man with malignant pericardial effusion develops hypotension, muffled heart sounds, and elevated JVP. Which jugular venous pressure tracing pattern characterizes cardiac tamponade?",
+      "options": [
+        {
+          "text": "Prominent x descent with absent or blunted y descent",
+          "rationale": "High intrapericardial pressure prevents rapid early diastolic filling when the tricuspid valve opens, blunting the y descent while preserving the systolic x descent."
+        },
+        {
+          "text": "Absent x descent with steep rapid y descent",
+          "rationale": "Steep y descent ('dip-and-plateau') characterizes constrictive pericarditis."
+        },
+        {
+          "text": "Giant v waves merging with c waves in systole",
+          "rationale": "Giant c-v waves signify severe tricuspid regurgitation."
+        },
+        {
+          "text": "Cannon a waves with regular wide-complex rhythm",
+          "rationale": "Cannon a waves signify AV dissociation (e.g., complete heart block)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "JVP x and y descents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY04-Q2",
+      "unitId": "PY04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Pressure-volume loop representation of myocardial contractility",
+      "stem": "On a left ventricular pressure-volume (PV) loop, administering IV dobutamine increases myocardial contractility. Which geometric feature of the PV loop directly reflects this increased contractility?",
+      "options": [
+        {
+          "text": "Prolongation of the isovolumetric relaxation vertical segment",
+          "rationale": "Not the primary index of contractility."
+        },
+        {
+          "text": "Increased slope of the end-systolic pressure-volume relation (ESPVR)",
+          "rationale": "Steeper upward/leftward ESPVR slope (higher Ees) reduces ESV and increases stroke volume for a given preload/afterload."
+        },
+        {
+          "text": "Markedly increased end-systolic volume with narrowed loop width",
+          "rationale": "Describes decreased contractility (systolic failure) or high afterload."
+        },
+        {
+          "text": "Rightward shift of the end-diastolic pressure-volume relation",
+          "rationale": "EDPVR reflects passive ventricular compliance/diastolic stiffness, not contractility."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Left Ventricular Function",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470295/",
+          "locator": "ESPVR slope and inotropy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY04-Q3",
+      "unitId": "PY04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Physiologic mechanism of inspiratory S2 splitting",
+      "stem": "Why does the second heart sound (S2) split physiologically into A2 followed by P2 during normal deep inspiration?",
+      "options": [
+        {
+          "text": "Negative intrathoracic pressure increases RV venous return and delays P2",
+          "rationale": "Inspiration draws more blood into the right heart, prolonging RV ejection and delaying pulmonic valve closure (P2) while slightly advancing A2."
+        },
+        {
+          "text": "Inspiration causes premature closure of the tricuspid valve",
+          "rationale": "Tricuspid closure contributes to S1, not S2."
+        },
+        {
+          "text": "Inspiration increases LV preload and markedly delays A2",
+          "rationale": "LV venous return slightly drops during inspiration due to pulmonary venous pooling."
+        },
+        {
+          "text": "Vagal slowing during inspiration prolongs isometric contraction",
+          "rationale": "Inspiration actually accelerates heart rate (respiratory sinus arrhythmia)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Cardiac Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459327/",
+          "locator": "Physiologic S2 splitting",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY05-Q1",
+      "unitId": "PY05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Poiseuille law effect of halving arteriolar radius",
+      "stem": "If sympathetic vasoconstriction decreases the radius of a resistance arteriole by 50% (to half its original radius) while blood viscosity and vessel length remain constant, by what factor does vascular resistance increase?",
+      "options": [
+        {
+          "text": "8-fold increase",
+          "rationale": "8 is 2^3, not 2^4."
+        },
+        {
+          "text": "4-fold increase",
+          "rationale": "Underestimates the fourth-power exponent."
+        },
+        {
+          "text": "16-fold increase",
+          "rationale": "By Poiseuille law (R proportional to 1/r^4), (1/0.5)^4 = 2^4 = 16-fold increase in resistance."
+        },
+        {
+          "text": "2-fold increase",
+          "rationale": "Resistance varies inversely with radius to the fourth power, not linearly."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Vascular Resistance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537065/",
+          "locator": "Poiseuille r^4 law",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY05-Q2",
+      "unitId": "PY05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Primary regulator of cerebral blood flow",
+      "stem": "A neurosurgical patient with acute traumatic brain injury and elevated intracranial pressure is briefly hyperventilated to PaCO2 30 mmHg. Why does this rapidly reduce intracranial blood volume?",
+      "options": [
+        {
+          "text": "Hyperventilation directly blocks cerebral adenosine receptors",
+          "rationale": "Adenosine regulates coronary more than cerebral reactivity to ventilation."
+        },
+        {
+          "text": "Hypocapnia induces cerebral arteriolar vasoconstriction",
+          "rationale": "Cerebral vessels are exquisitely sensitive to PaCO2/CSF H+; lowering PaCO2 raises perivascular pH and constricts cerebral arterioles."
+        },
+        {
+          "text": "Alkalosis directly inhibits choroid plexus Na+/K+-ATPase",
+          "rationale": "Rapid ICP drop is mediated by arteriolar vasoconstriction, not CSF production halt."
+        },
+        {
+          "text": "Increased PaO2 causes profound cerebral vasodilation",
+          "rationale": "PaO2 has minimal effect on cerebral flow unless PaO2 falls below 50 mmHg."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Vascular Resistance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537065/",
+          "locator": "Cerebral CO2 autoregulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY05-Q3",
+      "unitId": "PY05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Starling force alteration in nephrotic syndrome edema",
+      "stem": "A child with minimal change nephrotic syndrome develops generalized anasarca with serum albumin 1.6 g/dL. Which Starling force change primarily drives transcapillary fluid filtration?",
+      "options": [
+        {
+          "text": "Marked decrease in plasma capillary oncotic pressure (pi_c)",
+          "rationale": "Severe hypoalbuminemia lowers plasma oncotic pressure, reducing the inward absorptive force and promoting interstitial edema."
+        },
+        {
+          "text": "Increase in capillary reflection coefficient (sigma) above 1.0",
+          "rationale": "Reflection coefficient ranges from 0 to 1."
+        },
+        {
+          "text": "Complete mechanical obstruction of thoracic duct lymphatics",
+          "rationale": "Describes lymphedema (e.g., filariasis), not nephrotic anasarca."
+        },
+        {
+          "text": "Massive rise in systemic arterial systolic pressure",
+          "rationale": "Minimal change disease typically has normal blood pressure."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Capillary Exchange",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538308/",
+          "locator": "Oncotic pressure and edema",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY06-Q1",
+      "unitId": "PY06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Lung volumes not measurable by simple spirometry",
+      "stem": "Which lung volume or capacity CANNOT be measured directly by standard office spirometry and requires helium dilution or body plethysmography?",
+      "options": [
+        {
+          "text": "Functional residual capacity (FRC)",
+          "rationale": "FRC (= ERV + RV) contains residual volume, which cannot be exhaled into a spirometer."
+        },
+        {
+          "text": "Inspiratory reserve volume (IRV)",
+          "rationale": "Directly measurable by spirometry."
+        },
+        {
+          "text": "Expiratory reserve volume (ERV)",
+          "rationale": "Directly measurable by spirometry."
+        },
+        {
+          "text": "Forced vital capacity (FVC)",
+          "rationale": "Directly measurable by spirometry."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Lung Compliance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482501/",
+          "locator": "FRC and spirometry limits",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY06-Q2",
+      "unitId": "PY06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Bohr equation calculation of physiologic dead space",
+      "stem": "A mechanically ventilated patient has tidal volume (VT) 500 mL, arterial PaCO2 40 mmHg, and mixed expired PeCO2 28 mmHg. Using the Bohr equation, what is the physiologic dead space (VD)?",
+      "options": [
+        {
+          "text": "100 mL",
+          "rationale": "Underestimates VD/VT = 12/40 = 0.30."
+        },
+        {
+          "text": "200 mL",
+          "rationale": "Corresponds to VD/VT of 0.40."
+        },
+        {
+          "text": "150 mL",
+          "rationale": "VD/VT = (40 - 28) / 40 = 12/40 = 0.30; VD = 0.30 * 500 mL = 150 mL."
+        },
+        {
+          "text": "350 mL",
+          "rationale": "350 mL is the effective alveolar tidal volume (VT - VD), not dead space."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Dead Space",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Bohr equation calculation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY06-Q3",
+      "unitId": "PY06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Biophysical role of pulmonary surfactant (Laplace law)",
+      "stem": "A 29-week preterm neonate develops grunting, retractions, and ground-glass lungs on chest X-ray due to surfactant deficiency. By Laplace law (P = 2T/r), how does surfactant normally stabilize alveoli of different sizes?",
+      "options": [
+        {
+          "text": "Increases surface tension in large alveoli to stiffen the lung",
+          "rationale": "Surfactant lowers surface tension and increases lung compliance."
+        },
+        {
+          "text": "Eliminates negative intrapleural pressure during inspiration",
+          "rationale": "Intrapleural pressure remains negative during normal breathing."
+        },
+        {
+          "text": "Lowers surface tension more in smaller alveoli to equalize collapsing pressure",
+          "rationale": "DPPC concentrates more densely in smaller alveoli, reducing T proportionally to r so smaller alveoli do not empty into larger ones."
+        },
+        {
+          "text": "Directly stimulates diaphragmatic phrenic motor neurons",
+          "rationale": "Surfactant acts purely at the alveolar air-liquid interface."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Pulmonary Surfactant",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546600/",
+          "locator": "Laplace law stabilization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY07-Q1",
+      "unitId": "PY07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Carbon monoxide poisoning effect on O2-Hb curve and PaO2",
+      "stem": "A family rescued from a winter charcoal-heater room has headache, confusion, and carboxyhemoglobin 34%. How does carbon monoxide alter dissolved arterial PaO2 and the O2-hemoglobin dissociation curve?",
+      "options": [
+        {
+          "text": "Normal PaO2 with RIGHT shift of the O2-Hb curve",
+          "rationale": "CO locks Hb in the R-state, causing a left shift (higher affinity, impaired unloading)."
+        },
+        {
+          "text": "Normal PaO2 with LEFT shift of the O2-Hb curve",
+          "rationale": "CO binds Hb with ~200x affinity (lowering O2 content and shifting the curve LEFT so remaining O2 cannot unload) while dissolved PaO2 stays normal."
+        },
+        {
+          "text": "Elevated PaO2 with abolished 2,3-BPG synthesis",
+          "rationale": "PaO2 is normal on room air, not elevated."
+        },
+        {
+          "text": "Severely low PaO2 with RIGHT shift of the O2-Hb curve",
+          "rationale": "PaO2 reflects dissolved O2 (normal in CO poisoning), and CO shifts the curve left, not right."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Oxygen Transport",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499962/",
+          "locator": "CO poisoning left shift",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY07-Q2",
+      "unitId": "PY07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Primary stimulus for central medullary chemoreceptors",
+      "stem": "Which immediate chemical stimulus directly activates the central chemoreceptors on the ventral surface of the medulla to drive ventilation?",
+      "options": [
+        {
+          "text": "Direct crossing of arterial lactate and H+ across the BBB",
+          "rationale": "The blood-brain barrier is impermeable to H+ ions."
+        },
+        {
+          "text": "Decreased CSF pH (increased H+) generated from diffusing arterial CO2",
+          "rationale": "Arterial CO2 crosses the blood-brain barrier freely and hydrates to H+ + HCO3-, stimulating central chemoreceptors (arterial H+ itself cannot cross the BBB)."
+        },
+        {
+          "text": "Direct arterial hypoxemia (PaO2 below 60 mmHg)",
+          "rationale": "Hypoxemia is sensed exclusively by peripheral carotid/aortic body chemoreceptors."
+        },
+        {
+          "text": "Pulmonary capillary J-receptor stretch signals",
+          "rationale": "J-receptors are vagal lung parenchymal receptors, not central chemoreceptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Respiratory Drive",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442011/",
+          "locator": "Central chemoreceptor CSF H+",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY07-Q3",
+      "unitId": "PY07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Acid-base and hematologic acclimatization to high altitude",
+      "stem": "A mountaineer ascends rapidly to 4,200 m in Ladakh and remains there for 10 days. Which sequence of physiologic changes occurs during high-altitude acclimatization?",
+      "options": [
+        {
+          "text": "Systemic pulmonary vasodilation -> decreased pulmonary artery pressure",
+          "rationale": "Alveolar hypoxia causes hypoxic pulmonary VASOCONSTRICTION and pulmonary hypertension."
+        },
+        {
+          "text": "Decreased 2,3-BPG -> left shift of O2-Hb curve -> reduced P50",
+          "rationale": "2,3-BPG increases at altitude to facilitate tissue O2 unloading."
+        },
+        {
+          "text": "Hypoventilation -> respiratory acidosis -> renal HCO3- retention -> decreased EPO",
+          "rationale": "High altitude stimulates hyperventilation and EPO production."
+        },
+        {
+          "text": "Hypoxic hyperventilation -> respiratory alkalosis -> renal HCO3- excretion -> increased 2,3-BPG",
+          "rationale": "Peripheral chemoreceptors trigger hyperventilation (alkalosis); kidneys excrete HCO3- to normalize pH so ventilation can stay high, while 2,3-BPG and EPO rise."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Oxygen Transport",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499962/",
+          "locator": "High altitude acclimatization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY08-Q1",
+      "unitId": "PY08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Primary diluting segment of the nephron",
+      "stem": "Which nephron segment actively reabsorbs Na+, K+, and 2Cl- via the NKCC2 cotransporter while remaining completely IMPERMEABLE to water, thereby generating dilute tubular fluid and the medullary osmotic gradient?",
+      "options": [
+        {
+          "text": "Proximal convoluted tubule (S1 segment)",
+          "rationale": "Reabsorbs NaCl and water isosmotically."
+        },
+        {
+          "text": "Inner medullary collecting duct under high ADH",
+          "rationale": "Becomes water-permeable under ADH to concentrate urine."
+        },
+        {
+          "text": "Thin descending limb of the loop of Henle",
+          "rationale": "Freely permeable to water and impermeable to NaCl (concentrating segment)."
+        },
+        {
+          "text": "Thick ascending limb of the loop of Henle",
+          "rationale": "The thick ascending limb (furosemide site) pumps NaCl into the interstitium without water, driving countercurrent multiplication."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Renal Countercurrent",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554411/",
+          "locator": "Thick ascending limb NKCC2",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY08-Q2",
+      "unitId": "PY08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "ADH signaling pathway in collecting duct principal cells",
+      "stem": "When plasma osmolality rises above 290 mOsm/kg, arginine vasopressin (ADH) binds basolateral receptors on collecting duct principal cells. Which receptor and second-messenger cascade inserts aquaporin-2 into the apical membrane?",
+      "options": [
+        {
+          "text": "Mineralocorticoid receptor -> nuclear transcription of AQP1",
+          "rationale": "Aldosterone acts via nuclear receptors on ENaC/Na+-K+-ATPase; AQP1 is constitutive in PCT."
+        },
+        {
+          "text": "V2 receptor -> Gi -> reduced cAMP -> ENaC closure",
+          "rationale": "V2 couples to Gs (stimulatory), increasing cAMP."
+        },
+        {
+          "text": "V2 receptor -> Gs -> adenylyl cyclase -> cAMP -> PKA",
+          "rationale": "V2-Gs-cAMP-PKA triggers fusion of aquaporin-2 vesicles into the apical membrane."
+        },
+        {
+          "text": "V1 receptor -> Gq -> IP3/DAG -> Ca2+ release",
+          "rationale": "V1 receptors mediate vascular smooth muscle vasoconstriction, not renal water reabsorption."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Vasopressin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526069/",
+          "locator": "V2-Gs-cAMP-AQP2",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY08-Q3",
+      "unitId": "PY08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Free water clearance in SIADH vs diabetes insipidus",
+      "stem": "A patient with SIADH excretes maximally concentrated urine (U_osm 900 mOsm/kg; P_osm 270 mOsm/kg). What is the sign of their free water clearance (CH2O = V - Cosm)?",
+      "options": [
+        {
+          "text": "Equal to inulin clearance (GFR)",
+          "rationale": "CH2O is a small fraction of V, never equal to GFR."
+        },
+        {
+          "text": "Positive (net free water excretion)",
+          "rationale": "Positive CH2O occurs in water diuresis or diabetes insipidus (U_osm < P_osm)."
+        },
+        {
+          "text": "Exactly zero (isosthenuria)",
+          "rationale": "CH2O = 0 only when U_osm equals P_osm."
+        },
+        {
+          "text": "Negative (net free water reabsorption)",
+          "rationale": "Because U_osm > P_osm, Cosm exceeds urine flow rate V, making CH2O negative (the kidney is conserving free water)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Vasopressin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526069/",
+          "locator": "Free water clearance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY09-Q1",
+      "unitId": "PY09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Primary renal adaptation in chronic metabolic acidosis",
+      "stem": "During prolonged metabolic acidosis (e.g., chronic diarrhea), which urinary acid-excretion mechanism expands the MOST to generate new plasma bicarbonate?",
+      "options": [
+        {
+          "text": "Free unbuffered H+ ion excretion in urine",
+          "rationale": "Minimal urine pH (~4.5) allows negligible free H+ excretion (<0.1 mEq/day)."
+        },
+        {
+          "text": "Secretion of bicarbonate by beta-intercalated cells",
+          "rationale": "Beta-intercalated cells secrete HCO3- in metabolic alkalosis, not acidosis."
+        },
+        {
+          "text": "Filtration of plasma carbonic anhydrase into Bowman space",
+          "rationale": "Carbonic anhydrase is membrane-bound/intracellular, not a urinary buffer."
+        },
+        {
+          "text": "Ammoniagenesis (NH4+ excretion from PCT glutamine)",
+          "rationale": "Phosphate titratable acid is limited by filtered load, whereas PCT glutamine metabolism can upregulate NH4+ excretion several-fold."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Acid-Base Regulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "Ammoniagenesis in chronic acidosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY09-Q2",
+      "unitId": "PY09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Transcellular potassium shift mechanisms",
+      "stem": "A patient with CKD presents with serum K+ 6.8 mEq/L and peaked T waves. After IV calcium gluconate, IV regular insulin (with dextrose) and nebulized salbutamol are given. How do both drugs rapidly lower serum K+?",
+      "options": [
+        {
+          "text": "Directly block thick ascending limb NKCC2 cotransporters",
+          "rationale": "Mechanism of loop diuretics (furosemide)."
+        },
+        {
+          "text": "Activate cell-membrane Na+/K+-ATPase to shift K+ intracellularly",
+          "rationale": "Both insulin and beta-2 adrenergic agonists stimulate Na+/K+-ATPase activity in skeletal muscle and liver, driving K+ into cells within minutes."
+        },
+        {
+          "text": "Chelate extracellular potassium in plasma albumin",
+          "rationale": "Neither insulin nor salbutamol chelates potassium."
+        },
+        {
+          "text": "Increase colonic potassium secretion via ENaC channels",
+          "rationale": "Colonic binders act over hours, not insulin/salbutamol."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Potassium",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519044/",
+          "locator": "Insulin and beta-2 K+ shift",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY09-Q3",
+      "unitId": "PY09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Site of maximal filtered bicarbonate reabsorption",
+      "stem": "Under normal physiological conditions, approximately 85% of filtered bicarbonate (HCO3-) is reabsorbed in which nephron segment?",
+      "options": [
+        {
+          "text": "Inner medullary collecting duct",
+          "rationale": "Reabsorbs only the final ~3–5% of filtered HCO3-."
+        },
+        {
+          "text": "Early distal convoluted tubule",
+          "rationale": "Primary site of NaCl and PTH-regulated Ca2+ reabsorption."
+        },
+        {
+          "text": "Proximal convoluted tubule (PCT)",
+          "rationale": "PCT reabsorbs ~85% of filtered HCO3- via apical NHE3 H+ secretion and luminal carbonic anhydrase IV (inhibited by acetazolamide)."
+        },
+        {
+          "text": "Thin descending limb of Henle",
+          "rationale": "Minimal solute/bicarbonate transport occurs here."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Acid-Base Regulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507807/",
+          "locator": "PCT bicarbonate reabsorption",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY10-Q1",
+      "unitId": "PY10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Hormone triggering the fasting migrating motor complex",
+      "stem": "A 55-year-old woman with long-standing diabetic gastroparesis receives low-dose oral erythromycin to accelerate gastric emptying. Which endogenous GI hormone receptor does erythromycin activate?",
+      "options": [
+        {
+          "text": "Secretin receptor on antral smooth muscle",
+          "rationale": "Secretin slows gastric emptying and inhibits acid."
+        },
+        {
+          "text": "Motilin receptor triggering Phase III MMC contractions",
+          "rationale": "Motilin initiates fasting housekeeping Phase III migrating motor complexes every 90–120 minutes; macrolides like erythromycin act as motilin agonists."
+        },
+        {
+          "text": "Cholecystokinin (CCK-A) receptor",
+          "rationale": "CCK actually SLOWS gastric emptying."
+        },
+        {
+          "text": "Somatostatin receptor (SSTR2)",
+          "rationale": "Somatostatin inhibits GI motility and emptying."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Migrating Motor Complex",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541071/",
+          "locator": "Motilin and erythromycin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY10-Q2",
+      "unitId": "PY10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Pacemaker cells of GI slow waves (BER)",
+      "stem": "Which specialized cells located between the circular and longitudinal smooth muscle layers generate the spontaneous GI basic electrical rhythm (slow waves)?",
+      "options": [
+        {
+          "text": "Interstitial cells of Cajal",
+          "rationale": "Interstitial cells of Cajal are the electrical pacemakers of the GI tract (3/min in stomach, 12/min in duodenum)."
+        },
+        {
+          "text": "Brunner gland mucous cells",
+          "rationale": "Secrete alkaline mucus in the duodenal submucosa."
+        },
+        {
+          "text": "Paneth cells of Lieberkuhn crypts",
+          "rationale": "Secrete antimicrobial defensins and lysozyme."
+        },
+        {
+          "text": "Enterochromaffin-like (ECL) cells",
+          "rationale": "Secrete histamine in the gastric fundus/body."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Gastrointestinal Motility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545309/",
+          "locator": "Interstitial cells of Cajal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY10-Q3",
+      "unitId": "PY10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Rectoanal inhibitory reflex in Hirschsprung disease",
+      "stem": "During anorectal manometry in a newborn with delayed meconium passage, inflating a balloon in the rectum FAILS to relax the internal anal sphincter. Absence of which enteric reflex confirms aganglionosis?",
+      "options": [
+        {
+          "text": "Enterogastric inhibitory reflex",
+          "rationale": "Slows gastric emptying in response to duodenal acid/fat."
+        },
+        {
+          "text": "Pudendal somatic guarding reflex",
+          "rationale": "Controls the striated external anal sphincter, not internal sphincter relaxation."
+        },
+        {
+          "text": "Rectoanal inhibitory reflex",
+          "rationale": "Normal rectal distension triggers enteric myenteric VIP/NO release to relax the internal anal sphincter; it is absent in Hirschsprung disease."
+        },
+        {
+          "text": "Gastrocolic mass-movement reflex",
+          "rationale": "Triggered by food entering the stomach, not rectal balloon inflation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Defecation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539732/",
+          "locator": "Rectoanal inhibitory reflex",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY11-Q1",
+      "unitId": "PY11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Vagal neurotransmitter stimulating antral G-cell gastrin release",
+      "stem": "During the cephalic phase of gastric secretion, vagal postganglionic fibers stimulate antral G cells to release gastrin — an effect that is NOT blocked by atropine. Which neurotransmitter mediates this step?",
+      "options": [
+        {
+          "text": "Gastrin-releasing peptide (GRP / bombesin)",
+          "rationale": "Vagal stimulation of G cells uses GRP rather than ACh, explaining why muscarinic blockade with atropine does not abolish vagal gastrin release."
+        },
+        {
+          "text": "Norepinephrine acting on beta-2 receptors",
+          "rationale": "Sympathetic stimulation generally inhibits GI secretions."
+        },
+        {
+          "text": "Somatostatin from antral D cells",
+          "rationale": "Somatostatin strongly inhibits gastrin secretion."
+        },
+        {
+          "text": "Vasoactive intestinal peptide (VIP)",
+          "rationale": "VIP mediates smooth muscle relaxation (receptive relaxation), not gastrin release."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Gastric Acid Secretion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "GRP vagal gastrin release",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY11-Q2",
+      "unitId": "PY11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Secretin vs CCK stimulation of pancreatic secretions",
+      "stem": "Acidic chyme (pH 3.0) enters the duodenum and stimulates S cells to release secretin. What is the primary pancreatic effect of secretin?",
+      "options": [
+        {
+          "text": "Stimulates ductal cells to secrete bicarbonate-rich alkaline fluid",
+          "rationale": "Secretin acts via cAMP on pancreatic ductal cells (CFTR/Cl--HCO3- exchanger) to neutralize duodenal acid."
+        },
+        {
+          "text": "Stimulates parietal cells to secrete intrinsic factor and HCl",
+          "rationale": "Secretin inhibits gastric acid secretion."
+        },
+        {
+          "text": "Stimulates acinar cells to secrete zymogen granules",
+          "rationale": "Pancreatic enzyme secretion is driven primarily by CCK and vagal ACh."
+        },
+        {
+          "text": "Strongly contracts the gallbladder and relaxes sphincter of Oddi",
+          "rationale": "Classic actions of cholecystokinin (CCK), not secretin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Secretin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538327/",
+          "locator": "Ductal HCO3- secretion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY12-Q1",
+      "unitId": "PY12",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Apical intestinal transporter exploited by oral rehydration solution",
+      "stem": "WHO low-osmolarity oral rehydration solution (ORS) successfully rehydrates cholera patients despite ongoing cAMP-mediated Cl- secretion because it exploits which intact apical enterocyte transporter?",
+      "options": [
+        {
+          "text": "Divalent metal transporter 1 (DMT1)",
+          "rationale": "Absorbs duodenal ferrous iron (Fe2+), not glucose/sodium."
+        },
+        {
+          "text": "Facilitated fructose transporter (GLUT5)",
+          "rationale": "GLUT5 is sodium-independent and does not drive Na+ absorption."
+        },
+        {
+          "text": "Apical sodium-dependent bile acid transporter (ASBT)",
+          "rationale": "Restricted to terminal ileum for conjugated bile salts."
+        },
+        {
+          "text": "Sodium-glucose cotransporter 1 (SGLT1)",
+          "rationale": "Apical SGLT1 couples 2 Na+ with 1 glucose (or galactose), driving osmotic water absorption even during active cholera toxin secretion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Carbohydrate Digestion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK597379/",
+          "locator": "SGLT1 and ORS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY12-Q2",
+      "unitId": "PY12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Hepcidin regulation of intestinal iron absorption",
+      "stem": "A patient with rheumatoid arthritis develops anemia of chronic disease with high serum ferritin and low serum iron. Elevated IL-6 induces hepatic hepcidin, which blocks iron absorption by degrading which enterocyte protein?",
+      "options": [
+        {
+          "text": "Basolateral GLUT2 monosaccharide channel",
+          "rationale": "Exports glucose/galactose/fructose, not iron."
+        },
+        {
+          "text": "Basolateral ferroportin iron exporter",
+          "rationale": "Hepcidin binds and induces internalization/degradation of ferroportin on enterocytes and macrophages, trapping iron inside cells."
+        },
+        {
+          "text": "Luminal pancreatic lipase enzyme",
+          "rationale": "Digests dietary triglycerides, unrelated to iron."
+        },
+        {
+          "text": "Apical intrinsic factor-cubilin complex",
+          "rationale": "Absorbs vitamin B12 in the terminal ileum."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Iron Absorption",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546655/",
+          "locator": "Hepcidin and ferroportin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY13-Q1",
+      "unitId": "PY13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pituitary stalk compression effect on prolactin",
+      "stem": "A 36-year-old woman with a non-functioning pituitary macroadenoma compressing the infundibular stalk has low FSH/LH/TSH/GH but ELEVATED serum prolactin (68 ng/mL). Why does stalk compression raise prolactin?",
+      "options": [
+        {
+          "text": "Directly stimulates oxytocin secretion into the anterior lobe",
+          "rationale": "Oxytocin does not cause stalk-effect hyperprolactinemia."
+        },
+        {
+          "text": "Triggers excessive GHRH release from the posterior pituitary",
+          "rationale": "GHRH is hypothalamic and stimulates GH, not prolactin."
+        },
+        {
+          "text": "Increases somatostatin delivery to lactotroph cells",
+          "rationale": "Somatostatin inhibits GH and TSH, not stalk-effect prolactin rise."
+        },
+        {
+          "text": "Interrupts tonic hypothalamic dopamine inhibition via portal vessels",
+          "rationale": "Prolactin is uniquely under tonic dopamine (D2) inhibition; stalk compression ('stalk effect') removes this brake while reducing all other anterior pituitary hormones."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Prolactin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507829/",
+          "locator": "Tonic dopamine inhibition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY13-Q2",
+      "unitId": "PY13",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Shared alpha-subunit among glycoprotein hormones",
+      "stem": "Which set of four glycoprotein hormones shares an identical alpha-subunit (with biological specificity determined solely by their unique beta-subunit)?",
+      "options": [
+        {
+          "text": "Insulin, Glucagon, Somatostatin, and Leptin",
+          "rationale": "Metabolic peptide hormones with distinct structures."
+        },
+        {
+          "text": "TSH, FSH, LH, and hCG",
+          "rationale": "TSH, FSH, LH, and placental hCG share the same alpha-subunit — explaining why very high hCG (e.g., molar pregnancy) can cause hyperthyroidism."
+        },
+        {
+          "text": "GH, Prolactin, ACTH, and ADH",
+          "rationale": "Single-chain peptides without alpha/beta glycoprotein dimers."
+        },
+        {
+          "text": "TSH, ACTH, Prolactin, and Oxytocin",
+          "rationale": "ACTH, prolactin, and oxytocin do not share the glycoprotein alpha-subunit."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Anterior Pituitary",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557556/",
+          "locator": "Glycoprotein alpha-subunit",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY14-Q1",
+      "unitId": "PY14",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Beta-cell glucose-stimulated insulin secretion pathway",
+      "stem": "When blood glucose rises after a meal, glucose enters pancreatic beta cells via GLUT2 and raises intracellular ATP. What is the immediate next ionic event leading to insulin exocytosis?",
+      "options": [
+        {
+          "text": "Translocation of GLUT4 vesicles into the beta-cell membrane",
+          "rationale": "Beta cells express constitutive GLUT2; GLUT4 is in muscle and adipose."
+        },
+        {
+          "text": "Opening of ATP-sensitive K+ channels causing hyperpolarization",
+          "rationale": "Opening K_ATP channels (e.g., diazoxide) inhibits insulin release."
+        },
+        {
+          "text": "Closure of ATP-sensitive K+ channels causing depolarization and Ca2+ influx",
+          "rationale": "High ATP/ADP closes K_ATP channels -> membrane depolarization -> voltage-gated Ca2+ channels open -> Ca2+-dependent insulin granule exocytosis."
+        },
+        {
+          "text": "Activation of nuclear peroxisome proliferator receptors",
+          "rationale": "Mechanism of thiazolidinediones in peripheral tissues, not acute secretion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Insulin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537082/",
+          "locator": "K_ATP channel closure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY14-Q2",
+      "unitId": "PY14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Mechanism of corticosteroid-induced leukocytosis",
+      "stem": "A patient started on high-dose IV methylprednisolone for an asthma flare develops a WBC count of 17,500/mm3 with 90% neutrophils and 0% eosinophils, without fever or infection. What explains the neutrophilia?",
+      "options": [
+        {
+          "text": "Rapid clonal proliferation of myeloblasts in bone marrow",
+          "rationale": "Occurs too rapidly (within hours) to be marrow proliferation alone."
+        },
+        {
+          "text": "Complete blockade of splenic neutrophil sequestration",
+          "rationale": "Demargination from microvascular walls is the classic mechanism."
+        },
+        {
+          "text": "Demargination of neutrophils from vascular endothelium into circulating blood",
+          "rationale": "Glucocorticoids downregulate endothelial adhesion molecules, releasing marginated neutrophils into the bloodstream while causing eosinopenia and lymphopenia."
+        },
+        {
+          "text": "Direct conversion of circulating eosinophils into neutrophils",
+          "rationale": "Mature granulocytes do not transdifferentiate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Neutrophil demargination",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY15-Q1",
+      "unitId": "PY15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Normal arterial blood gas in third-trimester pregnancy",
+      "stem": "A healthy 30-year-old woman at 32 weeks gestation has an arterial blood gas drawn. Which acid-base profile represents normal physiological adaptation to pregnancy?",
+      "options": [
+        {
+          "text": "Primary metabolic alkalosis with compensatory hypoventilation",
+          "rationale": "Pregnancy drives primary hyperventilation, not hypoventilation."
+        },
+        {
+          "text": "Mild compensated respiratory alkalosis (PaCO2 ~30 mmHg, HCO3- ~20 mEq/L)",
+          "rationale": "Progesterone stimulates central respiratory drive, lowering PaCO2 to ~28–32 mmHg with renal bicarbonate excretion maintaining pH ~7.42–7.44."
+        },
+        {
+          "text": "Uncompensated respiratory acidosis (PaCO2 ~50 mmHg, pH 7.30)",
+          "rationale": "Hypercapnia in pregnancy is abnormal and signals respiratory failure."
+        },
+        {
+          "text": "High anion-gap metabolic acidosis from fetal lactate",
+          "rationale": "Not a normal finding in healthy pregnancy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553142/",
+          "locator": "Progesterone respiratory alkalosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY15-Q2",
+      "unitId": "PY15",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Two-cell model of ovarian estradiol synthesis",
+      "stem": "In the growing ovarian follicle, which cell type expresses aromatase under FSH stimulation to convert theca-derived androstenedione into 17beta-estradiol?",
+      "options": [
+        {
+          "text": "Ovarian surface epithelial cells",
+          "rationale": "Do not participate in follicular steroidogenesis."
+        },
+        {
+          "text": "Theca interna cells",
+          "rationale": "Theca cells respond to LH and produce androgens, lacking aromatase."
+        },
+        {
+          "text": "Granulosa cells",
+          "rationale": "Theca interna cells (LH) produce androgens, which diffuse to granulosa cells (FSH-induced aromatase) for conversion to estradiol."
+        },
+        {
+          "text": "Syncytiotrophoblast cells",
+          "rationale": "Placental cells present only in pregnancy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Granulosa aromatase two-cell model",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY16-Q1",
+      "unitId": "PY16",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Golgi tendon organ vs muscle spindle afferents",
+      "stem": "When a spastic limb is forcefully flexed, sudden relaxation occurs ('clasp-knife phenomenon'). Which receptor and afferent fiber mediate this inverse myotatic reflex in response to excessive muscle tension?",
+      "options": [
+        {
+          "text": "Free nerve endings via unmyelinated C fibers",
+          "rationale": "Mediate slow dull pain and temperature."
+        },
+        {
+          "text": "Nuclear bag muscle spindle via Ia afferent fibers",
+          "rationale": "Muscle spindles lie in parallel and mediate the excitatory stretch reflex."
+        },
+        {
+          "text": "Pacinian corpuscle via A-beta afferent fibers",
+          "rationale": "Detects cutaneous vibration and deep pressure."
+        },
+        {
+          "text": "Golgi tendon organ via Ib afferent fibers",
+          "rationale": "GTOs lie in series within tendons, sense tension via Ib afferents, and disynaptically inhibit the agonist alpha motor neuron."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Muscle Receptors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555915/",
+          "locator": "GTO Ib inverse myotatic reflex",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY16-Q2",
+      "unitId": "PY16",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Role of gamma motor neurons during active muscle contraction",
+      "stem": "During voluntary shortening of a skeletal muscle (alpha-gamma coactivation), why do gamma motor neurons contract the polar ends of intrafusal muscle spindle fibers?",
+      "options": [
+        {
+          "text": "Keep the central sensory region taut to preserve stretch sensitivity",
+          "rationale": "Without gamma coactivation, intrafusal fibers would go slack during muscle shortening and stop firing Ia feedback."
+        },
+        {
+          "text": "Inhibit Golgi tendon organ firing during heavy lifting",
+          "rationale": "Gamma neurons innervate only intrafusal spindle fibers, not GTOs."
+        },
+        {
+          "text": "Directly relax the antagonistic muscle group",
+          "rationale": "Reciprocal inhibition is mediated by Ia inhibitory interneurons."
+        },
+        {
+          "text": "Generate the majority of gross contractile force in the limb",
+          "rationale": "Extrafusal fibers (alpha motor neurons) generate gross force."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Muscle Receptors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555915/",
+          "locator": "Alpha-gamma coactivation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY17-Q1",
+      "unitId": "PY17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Basal ganglia lesion causing acute hemiballismus",
+      "stem": "A 68-year-old hypertensive man develops sudden violent, involuntary flinging movements of his right arm and leg. A lacunar stroke in which basal ganglia structure accounts for this presentation?",
+      "options": [
+        {
+          "text": "Left ventral posterolateral thalamic nucleus",
+          "rationale": "Causes contralateral hemisensory loss / thalamic pain syndrome."
+        },
+        {
+          "text": "Left (contralateral) subthalamic nucleus",
+          "rationale": "Loss of excitatory STN input to GPi reduces thalamic inhibition, producing wild contralateral hemiballismus."
+        },
+        {
+          "text": "Bilateral substantia nigra pars compacta",
+          "rationale": "Causes hypokinetic parkinsonism (bradykinesia/rigidity)."
+        },
+        {
+          "text": "Right (ipsilateral) cerebellar hemisphere",
+          "rationale": "Causes ipsilateral ataxia and intention tremor, not hemiballismus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Subthalamic nucleus hemiballismus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY17-Q2",
+      "unitId": "PY17",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Neurotransmitter of cerebellar Purkinje output neurons",
+      "stem": "Purkinje cells form the sole efferent output of the cerebellar cortex to the deep cerebellar nuclei. What is their neurotransmitter and synaptic effect?",
+      "options": [
+        {
+          "text": "Dopamine (modulatory via D1/D2)",
+          "rationale": "Dopamine is the nigrostriatal basal ganglia transmitter."
+        },
+        {
+          "text": "GABA (strictly inhibitory)",
+          "rationale": "All cerebellar Purkinje cells are GABAergic and inhibit the deep cerebellar nuclei (dentate, interposed, fastigial)."
+        },
+        {
+          "text": "Acetylcholine (excitatory via nicotinic receptors)",
+          "rationale": "Not the cerebellar Purkinje output transmitter."
+        },
+        {
+          "text": "Glutamate (strictly excitatory)",
+          "rationale": "Climbing, mossy, and granule parallel fibers are glutamatergic, not Purkinje cells."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Basal Ganglia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537141/",
+          "locator": "Motor control inhibitory outputs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY18-Q1",
+      "unitId": "PY18",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "EEG hallmarks of Stage N2 vs Stage N3 sleep",
+      "stem": "During polysomnography, which EEG waveforms uniquely identify Stage N2 sleep (which makes up the largest proportion of adult sleep time)?",
+      "options": [
+        {
+          "text": "Occipital alpha rhythm (8–13 Hz)",
+          "rationale": "Seen in relaxed wakefulness with eyes closed."
+        },
+        {
+          "text": "Low-voltage sawtooth waves with chin EMG atonia",
+          "rationale": "Hallmark of REM sleep."
+        },
+        {
+          "text": "High-amplitude slow delta waves (<4 Hz)",
+          "rationale": "Hallmark of Stage N3 slow-wave sleep."
+        },
+        {
+          "text": "Sleep spindles (12–14 Hz) and K-complexes",
+          "rationale": "Stage N2 is defined by sleep spindles and K-complexes; Stage N3 is defined by high-amplitude slow delta waves."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Sleep Stages",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526112/",
+          "locator": "Stage N2 spindles and K-complexes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY18-Q2",
+      "unitId": "PY18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Sleep stage of pediatric night terrors and sleepwalking",
+      "stem": "A 6-year-old boy sits up screaming 90 minutes after falling asleep, is inconsolable with tachycardia and sweating, and has zero memory of the event the next morning. In which sleep stage do night terrors occur?",
+      "options": [
+        {
+          "text": "REM sleep during early morning hours",
+          "rationale": "Nightmares (with vivid recall) occur in REM sleep, not night terrors."
+        },
+        {
+          "text": "Stage N1 light transitional sleep",
+          "rationale": "Hypnic jerks occur in N1, not night terrors."
+        },
+        {
+          "text": "Stage N3 slow-wave (delta) sleep",
+          "rationale": "Night terrors, sleepwalking, and nocturnal enuresis are NREM Stage N3 arousal parasomnias occurring in the first third of the night."
+        },
+        {
+          "text": "Relaxed alpha wakefulness",
+          "rationale": "Child is deeply asleep in slow-wave sleep."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Sleep Stages",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526112/",
+          "locator": "N3 parasomnias vs REM nightmares",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY19-Q1",
+      "unitId": "PY19",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Retinal photoreceptor response to light",
+      "stem": "When a photon strikes rhodopsin in a retinal rod cell, what intracellular cascade occurs and how does it change membrane potential?",
+      "options": [
+        {
+          "text": "Transducin activates PDE -> lowers cGMP -> closes Na+ channels -> hyperpolarization",
+          "rationale": "Light terminates the cGMP-dependent Na+ dark current, hyperpolarizing the photoreceptor and decreasing tonic glutamate release."
+        },
+        {
+          "text": "All-trans-retinal opens K+ channels -> rapid action potential firing in rods",
+          "rationale": "Photoreceptors produce graded hyperpolarizations, not action potentials."
+        },
+        {
+          "text": "Transducin activates guanylyl cyclase -> raises cGMP -> opens Na+ channels -> depolarization",
+          "rationale": "Photoreceptors depolarize in the DARK and hyperpolarize in LIGHT."
+        },
+        {
+          "text": "Rhodopsin directly opens voltage-gated Ca2+ channels -> massive glutamate surge",
+          "rationale": "Light decreases, not increases, glutamate release."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Phototransduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Phototransduction hyperpolarization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY19-Q2",
+      "unitId": "PY19",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Vitamin A derivative isomerized during phototransduction",
+      "stem": "Photon absorption by rhodopsin in retinal rods directly triggers isomerization of which vitamin A-derived chromophore?",
+      "options": [
+        {
+          "text": "Beta-carotene directly to calcitriol",
+          "rationale": "Calcitriol is active vitamin D, unrelated to vision."
+        },
+        {
+          "text": "All-trans-retinal to 11-cis-retinal in light",
+          "rationale": "Re-isomerization back to 11-cis-retinal occurs enzymatically in the dark (RPE visual cycle)."
+        },
+        {
+          "text": "All-trans-retinoic acid to 9-cis-retinol",
+          "rationale": "Retinoic acid acts on nuclear transcription, not visual phototransduction."
+        },
+        {
+          "text": "11-cis-retinal to all-trans-retinal",
+          "rationale": "Light isomerizes 11-cis-retinal to all-trans-retinal, initiating the conformational change in opsin that activates transducin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Phototransduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "11-cis-retinal isomerization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY20-Q1",
+      "unitId": "PY20",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Ionic mechanism of cochlear hair cell depolarization",
+      "stem": "When sound waves deflect inner hair cell stereocilia toward the tallest stereocilium/kinocilium, which ion flows INTO the hair cell from scala media endolymph to cause depolarization?",
+      "options": [
+        {
+          "text": "Potassium (K+) influx driven by the +80 mV endocochlear potential",
+          "rationale": "Endolymph secreted by the stria vascularis is uniquely K+-rich (~150 mEq/L) and +80 mV, creating a massive inward driving force for K+."
+        },
+        {
+          "text": "Sodium (Na+) influx from high-Na+ endolymph",
+          "rationale": "Endolymph is low-Na+ / high-K+ (perilymph is high-Na+)."
+        },
+        {
+          "text": "Magnesium (Mg2+) influx through NMDA channels",
+          "rationale": "Not the cochlear mechanotransduction ion."
+        },
+        {
+          "text": "Chloride (Cl-) efflux via basolateral channels",
+          "rationale": "Mechanotransduction relies on apical K+ influx."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Auditory Transduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538135/",
+          "locator": "Endolymph K+ influx",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PY20-Q2",
+      "unitId": "PY20",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Tonotopic organization of the cochlear basilar membrane",
+      "stem": "A factory worker develops noise-induced hearing loss predominantly at 4,000 Hz (high frequency). Which region of the cochlear basilar membrane is primarily damaged?",
+      "options": [
+        {
+          "text": "Utricular macula in the vestibule",
+          "rationale": "Detects horizontal linear acceleration, not sound frequency."
+        },
+        {
+          "text": "Wide, flexible APEX near the helicotrema",
+          "rationale": "The apex encodes low-frequency sounds."
+        },
+        {
+          "text": "Narrow, stiff BASE near the oval window",
+          "rationale": "High frequencies resonate near the stiff, narrow base; low frequencies travel to the wide, flexible apex (helicotrema)."
+        },
+        {
+          "text": "Posterior semicircular canal ampulla",
+          "rationale": "Detects angular head rotation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Auditory Transduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538135/",
+          "locator": "Basilar membrane tonotopy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "state": "UNAPPROVED PRIVATE REVIEW MATERIAL",
+  "checkedOn": "2026-12-07",
+  "count": 15,
+  "pairs": [
+    {
+      "id": "CP01",
+      "unitIds": ["CV44"],
+      "title": "Mobitz Type I (Wenckebach) vs Mobitz Type II AV Block",
+      "left": "Mobitz I: AV nodal block; progressive PR prolongation before dropped QRS; narrow QRS; improves with atropine/exercise.",
+      "right": "Mobitz II: Infranodal (His–Purkinje) block; constant PR interval before abrupt dropped QRS; often wide QRS; high risk of complete heart block -> permanent pacemaker.",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK526089/"
+    },
+    {
+      "id": "CP02",
+      "unitIds": ["CV46", "CV29", "CV28"],
+      "title": "Cardiac Tamponade vs Constrictive Pericarditis vs Restrictive Cardiomyopathy",
+      "left": "Tamponade: Pulsus paradoxus, blunted/absent y descent, Beck triad, electrical alternans; pericardiocentesis.",
+      "right": "Constriction: Kussmaul sign, pericardial knock, prominent x & y descents, ventricular interdependence (discordant LV/RV systolic pressures) vs RCM (concordant pressures, biatrial enlargement).",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK431090/"
+    },
+    {
+      "id": "CP03",
+      "unitIds": ["CV41", "CV26"],
+      "title": "Austin Flint vs Carey Coombs vs Mitral Stenosis Murmur",
+      "left": "Austin Flint: Mid-diastolic rumble in severe AR (no opening snap, normal/soft S1, improves with amyl nitrite).",
+      "right": "Mitral Stenosis: Loud S1 + opening snap + mid-diastolic rumble (worsens with amyl nitrite); Carey Coombs is transient mid-diastolic murmur of acute rheumatic valvulitis without OS.",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK534806/"
+    },
+    {
+      "id": "CP04",
+      "unitIds": ["CV35"],
+      "title": "Vaughan Williams Class IA vs IB vs IC Antiarrhythmics",
+      "left": "Class IA (quinidine, procainamide): Prolongs APD/QT (torsades risk). Class IB (lidocaine, mexiletine): Shortens APD; prefers ischemic/depolarized tissue.",
+      "right": "Class IC (flecainide, propafenone): Markedly slows conduction (widens QRS) with minimal APD change; contraindicated in structural/ischemic heart disease (CAST trial).",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK482322/"
+    },
+    {
+      "id": "CP05",
+      "unitIds": ["CV43", "CV45"],
+      "title": "Pre-Excited Atrial Fibrillation in WPW vs Regular SVT",
+      "left": "Pre-excited AF in WPW (irregularly irregular wide-complex tachycardia): AVOID AV nodal blockers (adenosine, verapamil, diltiazem, digoxin, amiodarone) -> risk of VF; use cardioversion or IV procainamide.",
+      "right": "Regular narrow-complex orthodromic AVRT: Vagal maneuvers -> IV adenosine is safe and first-line.",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK554437/"
+    },
+    {
+      "id": "CP06",
+      "unitIds": ["CV24"],
+      "title": "Myocardial Infarction Histopathology Timeline",
+      "left": "0–4h: No gross/LM change (wavy fibers early). 4–24h: Coagulative necrosis begins. 1–3d: Dense neutrophil infiltrate (fibrinous pericarditis). 3–7d: Macrophage phagocytosis (highest free-wall/septal/papillary rupture risk).",
+      "right": "7–14d: Granulation tissue (neovascularization + fibroblasts). >2 weeks to 2 months: Dense collagenous scar (ventricular aneurysm risk).",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK537076/"
+    },
+    {
+      "id": "CP07",
+      "unitIds": ["CV24", "CV29"],
+      "title": "Early Post-MI Fibrinous Pericarditis vs Dressler Syndrome",
+      "left": "Early peri-infarction pericarditis: 1–3 days post-transmural MI; direct epicardial necrosis/inflammation; friction rub.",
+      "right": "Dressler syndrome: 2–10 weeks post-MI; autoimmune/delayed hypersensitivity (fever, leukocytosis, pleuropericarditis); treat with high-dose aspirin + colchicine (avoid steroids/non-aspirin NSAIDs early post-MI).",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK441988/"
+    },
+    {
+      "id": "CP08",
+      "unitIds": ["CV38", "CV12"],
+      "title": "Inferior Wall MI with RV Involvement (Nitrate Trap)",
+      "left": "Inferior STEMI (ST elevation II, III, aVF; ST III > II + V4R elevation) with hypotension + clear lungs + elevated JVP = Right Ventricular MI (preload-dependent).",
+      "right": "NEVER give nitrates or aggressive diuretics/morphine (precipitates catastrophic hypotension); give cautious IV normal saline boluses + urgent PCI.",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK532281/"
+    },
+    {
+      "id": "CP09",
+      "unitIds": ["CV27"],
+      "title": "Infective Endocarditis vs NBTE (Marantic) vs Libman-Sacks",
+      "left": "Infective Endocarditis: Large, friable, destructive vegetations on valve closure lines; positive cultures/organisms.",
+      "right": "NBTE (malignancy/hypercoagulable): Small sterile fibrin-platelet thrombi along closure lines (embolize without valve destruction). Libman-Sacks (SLE): Sterile warty vegetations on BOTH sides of the valve.",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK557641/"
+    },
+    {
+      "id": "CP10",
+      "unitIds": ["CV32", "CV39"],
+      "title": "ACE Inhibitor vs ARNI (Sacubitril/Valsartan) 36-Hour Washout",
+      "left": "Switching ACEi -> ARNI requires a mandatory 36-hour washout period because dual bradykinin degradation blockade (ACE + neprilysin) causes severe angioedema.",
+      "right": "Switching ARB -> ARNI requires NO washout period because ARBs do not inhibit ACE-mediated bradykinin breakdown.",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK507904/"
+    },
+    {
+      "id": "CP11",
+      "unitIds": ["CV50"],
+      "title": "Aortic Dissection: Stable CTA vs Unstable TEE",
+      "left": "Hemodynamically stable suspected dissection: CT angiography (CTA) of chest/abdomen/pelvis is the gold-standard rapid test.",
+      "right": "Hemodynamically unstable patient: Bedside transesophageal echocardiography (TEE) avoids transport risk; control HR (<60) with IV beta-blocker (esmolol/labetalol) BEFORE vasodilators to reduce shear stress (dP/dt).",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK441963/"
+    },
+    {
+      "id": "CP12",
+      "unitIds": ["CV49", "CV46"],
+      "title": "JVP Waveforms: Cannon a, Giant v, Steep y vs Absent y",
+      "left": "Cannon a waves: AV dissociation (complete heart block, VT). Giant a waves: TS, pulmonary HTN, RVH. Absent a wave: Atrial fibrillation.",
+      "right": "Giant cv wave: Tricuspid regurgitation. Steep y descent (Friedreich sign): Constrictive pericarditis / severe TR. Blunted/absent y descent: Cardiac tamponade.",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK537141/"
+    },
+    {
+      "id": "CP13",
+      "unitIds": ["CV41", "CV28"],
+      "title": "HCM vs Valvular Aortic Stenosis Bedside Maneuvers",
+      "left": "HCM (dynamic LVOT obstruction): Murmur LOUDER with Valsalva/standing (decreased preload brings septum & anterior mitral leaflet closer); SOFTER with squatting/handgrip.",
+      "right": "Valvular Aortic Stenosis: Murmur SOFTER with Valsalva/standing/handgrip (decreased stroke volume/transvalvular flow); LOUDER with squatting/leg raise; radiates to carotids with pulsus parvus et tardus.",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK430788/"
+    },
+    {
+      "id": "CP14",
+      "unitIds": ["CV29", "CV38"],
+      "title": "Acute Pericarditis vs STEMI ECG",
+      "left": "Acute Pericarditis: Diffuse concave-upward ST elevation across non-anatomical territories + PR depression (PR elevation in aVR) + Spodick sign (downsloping TP); no reciprocal ST depression (except aVR/V1).",
+      "right": "STEMI: Convex/tombstone ST elevation localized to a coronary territory + reciprocal ST depression + evolving pathologic Q waves.",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK431080/"
+    },
+    {
+      "id": "CP15",
+      "unitIds": ["CV45", "CV35"],
+      "title": "Torsades de Pointes vs Monomorphic Ischemic VT",
+      "left": "Torsades de Pointes (polymorphic VT with prolonged QT): First-line IV magnesium sulfate (even if serum Mg is normal), overdrive pacing/isoproterenol; avoid amiodarone/Class IA/III.",
+      "right": "Monomorphic VT (structural/ischemic scar reentry): Unstable -> synchronized cardioversion; stable -> IV procainamide or amiodarone.",
+      "anchor": "https://www.ncbi.nlm.nih.gov/books/NBK459388/"
+    }
+  ]
+}

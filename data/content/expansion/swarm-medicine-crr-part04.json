@@ -1,0 +1,1919 @@
+{
+  "module": "swarm-medicine-crr-part04",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5F151",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypertrophic Cardiomyopathy Dynamic Auscultation",
+      "stem": "A 21-year-old male basketball player has exertional presyncope and a harsh crescendo-decrescendo systolic murmur at the left lower sternal border that does not radiate to the carotids. Which bedside maneuver increases the intensity of this murmur?",
+      "options": [
+        {
+          "text": "Passive elevation of both legs",
+          "rationale": "Passive leg raise increases preload, expanding the LV cavity and diminishing outflow obstruction."
+        },
+        {
+          "text": "Squatting down from standing position",
+          "rationale": "Squatting increases venous return and afterload, expanding LV volume and softening the HCM murmur."
+        },
+        {
+          "text": "Valsalva strain phase or standing up",
+          "rationale": "Decreasing venous return reduces LV cavity volume, bringing the anterior mitral leaflet closer to the hypertrophied septum and worsening dynamic LVOT obstruction."
+        },
+        {
+          "text": "Sustained isometric handgrip exercise",
+          "rationale": "Handgrip increases systemic afterload, which distends the LVOT and softens the HCM murmur."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Hypertrophic Cardiomyopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430788/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F152",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "HCM First-Line Medical & Targeted Therapy",
+      "stem": "A 39-year-old woman with symptomatic obstructive hypertrophic cardiomyopathy (LVOT gradient 65 mmHg) has exertional dyspnea and angina despite beta-blockers. Which first-in-class cardiac myosin inhibitor directly reduces hypercontractility and LVOT gradient?",
+      "options": [
+        {
+          "text": "Oral digoxin inotropic glycoside",
+          "rationale": "Positive inotropes like digoxin worsen dynamic LVOT obstruction and are contraindicated in obstructive HCM."
+        },
+        {
+          "text": "Oral nifedipine dihydropyridine CCB",
+          "rationale": "Arterial vasodilators reduce afterload and markedly worsen dynamic outflow obstruction in HCM."
+        },
+        {
+          "text": "Oral hydralazine arterial vasodilator",
+          "rationale": "Afterload reduction worsens systolic anterior motion and increases the LVOT gradient."
+        },
+        {
+          "text": "Oral mavacamten myosin ATPase inhibitor",
+          "rationale": "Mavacamten selectively inhibits cardiac beta-myosin ATPase, reducing actin-myosin cross-bridge formation, lowering LVOT gradient, and improving symptoms in obstructive HCM."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Hypertrophic Cardiomyopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430788/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F153",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "HCM Sudden Cardiac Death Risk Factors",
+      "stem": "A 26-year-old man with HCM is evaluated for primary prevention ICD placement. Echocardiography reveals maximal left ventricular wall thickness of 33 mm and apical aneurysm. What is the management recommendation?",
+      "options": [
+        {
+          "text": "High-dose furosemide daily therapy",
+          "rationale": "Aggressive preload reduction worsens dynamic obstruction and does not protect against ventricular fibrillation."
+        },
+        {
+          "text": "Implantable cardioverter-defibrillator placement",
+          "rationale": "Major SCD risk markers in HCM include maximal LV wall thickness >= 30 mm, unexplained syncope, family history of HCM-related SCD, LV apical aneurysm, LVEF < 50%, or extensive LGE on CMR."
+        },
+        {
+          "text": "Annual treadmill test without ICD",
+          "rationale": "Extreme LV hypertrophy (>= 30 mm) and apical aneurysm confer high SCD risk warranting ICD."
+        },
+        {
+          "text": "Prophylactic oral flecainide therapy",
+          "rationale": "Class IC antiarrhythmics are contraindicated in structural heart disease and do not prevent SCD."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Hypertrophic Cardiomyopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430788/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F154",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "HCM Most Common Genetic Mutation",
+      "stem": "A 30-year-old man with asymmetric septal hypertrophy and myofibrillar disarray undergoes genetic testing. Mutations in which two sarcomeric genes account for approximately 70% of genotype-positive HCM?",
+      "options": [
+        {
+          "text": "FBN1 and TGFBR1 connective genes",
+          "rationale": "Fibrillin-1 and TGF-beta receptor mutations cause Marfan and Loeys-Dietz syndromes."
+        },
+        {
+          "text": "MYH7 and MYBPC3 sarcomeric genes",
+          "rationale": "Beta-myosin heavy chain (MYH7) and myosin-binding protein C (MYBPC3) account for the majority of autosomal-dominant familial HCM cases."
+        },
+        {
+          "text": "SCN5A and KCNQ1 ion channels",
+          "rationale": "SCN5A and KCNQ1 mutations cause Brugada syndrome and Long QT syndrome, not HCM."
+        },
+        {
+          "text": "PKP2 and DSP desmosomal genes",
+          "rationale": "Desmosomal mutations (plakophilin-2, desmoplakin) cause arrhythmogenic right ventricular cardiomyopathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Hypertrophic Cardiomyopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430788/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F155",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Arrhythmogenic Right Ventricular Cardiomyopathy",
+      "stem": "A 24-year-old competitive runner has syncope during training. ECG shows T-wave inversions in V1–V3 and a distinct notch at the end of the QRS complex in V1 (epsilon wave). Cardiac MRI shows RV dilation with fibrofatty replacement. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Arrhythmogenic right ventricular cardiomyopathy",
+          "rationale": "ARVC is an autosomal-dominant desmosomal cardiomyopathy characterized by fibrofatty RV replacement, epsilon waves, V1–V3 T-wave inversions, and LBBB-morphology VT."
+        },
+        {
+          "text": "Hypertrophic obstructive cardiomyopathy",
+          "rationale": "HCM features asymmetric LV septal hypertrophy and deep lateral Q waves rather than RV fibrofatty replacement."
+        },
+        {
+          "text": "Brugada syndrome channelopathy",
+          "rationale": "Brugada causes coved ST elevation in V1–V2 in a structurally normal heart without epsilon waves."
+        },
+        {
+          "text": "Takotsubo stress cardiomyopathy",
+          "rationale": "Takotsubo causes transient LV apical ballooning after acute stress, not RV fibrofatty replacement."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Hypertrophic Cardiomyopathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430788/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F156",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cardiac Amyloidosis Classic Discordance",
+      "stem": "A 72-year-old man with bilateral carpal tunnel syndrome and lumbar spinal stenosis presents with HFpEF. Echocardiogram shows severely thickened LV walls (17 mm) with 'apical sparing' cherry-on-top longitudinal strain, while ECG shows low QRS voltage in limb leads. Which noninvasive scan confirms ATTR amyloidosis once AL is excluded?",
+      "options": [
+        {
+          "text": "Exercise treadmill thallium stress test",
+          "rationale": "Nuclear perfusion stress testing detects coronary ischemia rather than amyloid deposition."
+        },
+        {
+          "text": "Routine chest CT without contrast",
+          "rationale": "Non-contrast chest CT cannot distinguish ATTR from AL amyloidosis or hypertensive LVH."
+        },
+        {
+          "text": "Coronary artery calcium Agatston score",
+          "rationale": "Calcium scoring evaluates coronary atherosclerosis and has no role in diagnosing ATTR amyloidosis."
+        },
+        {
+          "text": "Technetium-99m pyrophosphate (PYP) scintigraphy",
+          "rationale": "Once monoclonal gammopathy (SPEP/UPEP/serum free light chains) is excluded to rule out AL amyloidosis, Grade 2–3 myocardial uptake on 99mTc-PYP scan noninvasively confirms ATTR cardiac amyloidosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F157",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tafamidis Mechanism in ATTR Amyloidosis",
+      "stem": "A 75-year-old man with confirmed wild-type transthyretin (ATTRwt) cardiac amyloidosis and NYHA class II heart failure is started on tafamidis. What is its mechanism of action?",
+      "options": [
+        {
+          "text": "Stabilizes transthyretin tetramer dissociation",
+          "rationale": "Tafamidis binds the thyroxine-binding sites of transthyretin, preventing tetramer dissociation into amyloidogenic monomers and reducing mortality and CV hospitalizations (ATTR-ACT trial)."
+        },
+        {
+          "text": "Inhibits plasma cell light-chain synthesis",
+          "rationale": "Plasma cell chemotherapy (bortezomib/daratumumab) treats AL amyloidosis, not ATTR."
+        },
+        {
+          "text": "Cleaves preformed myocardial amyloid fibrils",
+          "rationale": "Tafamidis slows new fibril formation by tetramer stabilization rather than directly lysing existing fibrils."
+        },
+        {
+          "text": "Blocks cardiac beta-myosin ATPase activity",
+          "rationale": "Beta-myosin ATPase inhibition is the mechanism of mavacamten in hypertrophic cardiomyopathy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F158",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Takotsubo Stress Cardiomyopathy",
+      "stem": "A 67-year-old woman presents with acute substernal chest pain and ST elevation in V2–V5 hours after learning of her husband's sudden death. Coronary angiography shows normal coronaries, and left ventriculography reveals apical akinesis with hypercontractile basal segments. What is the expected prognosis?",
+      "options": [
+        {
+          "text": "Mandatory lifelong dual antiplatelet therapy",
+          "rationale": "In the absence of coronary atherosclerosis or stents, lifelong DAPT is not indicated."
+        },
+        {
+          "text": "Progression to constrictive pericarditis",
+          "rationale": "Takotsubo involves transient myocardial stunning rather than pericardial fibrosis."
+        },
+        {
+          "text": "Full LVEF recovery within weeks",
+          "rationale": "Takotsubo (stress) cardiomyopathy is driven by catecholamine-induced microvascular/myocardial stunning and typically recovers normal systolic function within 1–4 weeks with supportive therapy."
+        },
+        {
+          "text": "Irreversible transmural apical necrosis",
+          "rationale": "Unlike anterior STEMI, Takotsubo lacks late gadolinium enhancement (scar) on cardiac MRI."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F159",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Peripartum Cardiomyopathy Timing & Drug",
+      "stem": "A 31-year-old woman develops dyspnea, orthopnea, and LVEF 28% 3 weeks after an uncomplicated vaginal delivery. Which HFrEF medication must be avoided while she is breastfeeding?",
+      "options": [
+        {
+          "text": "Oral hydralazine after delivery",
+          "rationale": "Hydralazine is safe during both pregnancy and breastfeeding."
+        },
+        {
+          "text": "Oral metoprolol succinate postpartum",
+          "rationale": "Metoprolol is compatible with breastfeeding and a cornerstone of peripartum cardiomyopathy therapy."
+        },
+        {
+          "text": "Angiotensin receptor-neprilysin inhibitor (ARNI)",
+          "rationale": "ARNI (and ARBs/MRAs like spironolactone, though enalapril/captopril and metoprolol are compatible with breastfeeding) lack safety data or are avoided in pregnancy/lactation; ACEi (enalapril) and beta-blockers are preferred postpartum."
+        },
+        {
+          "text": "Oral enalapril after delivery",
+          "rationale": "Enalapril has minimal breast milk transfer and is safe during lactation (though strictly contraindicated during pregnancy)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F160",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Doxorubicin Cardiotoxicity Prevention",
+      "stem": "A 48-year-old woman receiving cumulative doxorubicin (450 mg/m2) for breast cancer develops progressive decline in LVEF from 62% to 40%. What is the primary mechanism of anthracycline cardiotoxicity?",
+      "options": [
+        {
+          "text": "Reversible HER2 receptor downregulation",
+          "rationale": "Reversible non-dose-dependent cardiotoxicity is characteristic of trastuzumab (Type II), not doxorubicin (Type I)."
+        },
+        {
+          "text": "Topoisomerase-2-beta free radical injury",
+          "rationale": "Doxorubicin binds myocardial topoisomerase 2-beta and generates iron-dependent reactive oxygen species causing irreversible myocyte apoptosis; dexrazoxane chelates iron to mitigate this."
+        },
+        {
+          "text": "Autoimmune checkpoint-inhibitor myocarditis",
+          "rationale": "Fulminant T-cell myocarditis is caused by anti-PD-1/CTLA-4 immune checkpoint inhibitors."
+        },
+        {
+          "text": "Acute coronary vasospasm via endothelin",
+          "rationale": "Coronary vasospasm is classically caused by 5-fluorouracil and capecitabine."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F161",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Giant Cell Myocarditis Recognition",
+      "stem": "A 44-year-old man with ulcerative colitis develops fulminant cardiogenic shock, refractory ventricular tachycardia, and complete heart block over 5 days. Endomyocardial biopsy shows extensive myocyte necrosis with multinucleated giant cells and eosinophils. What is the required therapy?",
+      "options": [
+        {
+          "text": "Intravenous acyclovir for 14 days",
+          "rationale": "Giant cell myocarditis is T-cell-mediated autoimmune destruction, not herpes simplex infection."
+        },
+        {
+          "text": "High-dose oral NSAIDs and colchicine",
+          "rationale": "NSAIDs worsen viral/autoimmune myocarditis and are completely inadequate for giant cell myocarditis."
+        },
+        {
+          "text": "Aggressive multi-agent immunosuppression",
+          "rationale": "Giant cell myocarditis is rapidly fatal without intensive combined immunosuppression (high-dose steroids, cyclosporine/tacrolimus, mycophenolate) and often mechanical support/transplant."
+        },
+        {
+          "text": "Outpatient observation with beta-blockers",
+          "rationale": "Untreated giant cell myocarditis carries > 80% mortality or transplant need within months."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F162",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Pericarditis Diagnostic Criteria",
+      "stem": "A 34-year-old man presents 1 week after a viral URI with sharp pleuritic chest pain that improves when sitting upright and leaning forward. Exam reveals a triphasic scratchy rub. ECG shows diffuse concave ST elevation with PR depression and PR elevation in aVR. What is the first-line pharmacologic regimen?",
+      "options": [
+        {
+          "text": "Oral prednisone 60 mg daily monotherapy",
+          "rationale": "Systemic corticosteroids increase recurrence rates and are reserved for NSAID/colchicine failure or autoimmune causes."
+        },
+        {
+          "text": "High-dose NSAID plus oral colchicine",
+          "rationale": "First-line therapy for acute idiopathic/viral pericarditis is an NSAID (ibuprofen or aspirin) for 1–2 weeks combined with colchicine for 3 months to halve recurrence rates."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate for 14 days",
+          "rationale": "Bacterial purulent pericarditis is rare and toxic-appearing; antibiotics are not used in viral pericarditis."
+        },
+        {
+          "text": "Intravenous heparin and aspirin loading",
+          "rationale": "Anticoagulation increases risk of hemopericardium and cardiac tamponade in acute pericarditis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F163",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cardiac Tamponade Beck Triad & Pulsus Paradoxus",
+      "stem": "A 56-year-old man with lung adenocarcinoma presents with BP 80/54 mmHg, HR 124/min, JVP 16 cm H2O, muffled heart sounds, and a 22 mmHg drop in systolic blood pressure during inspiration. ECG shows low voltage and electrical alternans. What is the immediate life-saving procedure?",
+      "options": [
+        {
+          "text": "Intravenous furosemide 80 mg bolus",
+          "rationale": "Diuretics reduce preload and precipitate rapid cardiovascular collapse in cardiac tamponade."
+        },
+        {
+          "text": "Start oral colchicine and ibuprofen",
+          "rationale": "Anti-inflammatory medications do not relieve acute obstructive hemodynamic collapse."
+        },
+        {
+          "text": "Urgent ultrasound-guided pericardiocentesis",
+          "rationale": "Beck triad (hypotension, elevated JVP, muffled heart sounds), pulsus paradoxus (> 10 mmHg), and electrical alternans confirm cardiac tamponade requiring immediate pericardiocentesis."
+        },
+        {
+          "text": "Immediate endotracheal intubation with PEEP",
+          "rationale": "Positive pressure ventilation further impedes venous return and can trigger cardiac arrest in tamponade."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F164",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tamponade Jugular Venous Waveform",
+      "stem": "In a patient with severe cardiac tamponade, right atrial pressure tracing demonstrates a prominent systolic x descent and what characteristic alteration of the diastolic y descent?",
+      "options": [
+        {
+          "text": "Deep, rapid, steep y descent (W sign)",
+          "rationale": "A deep, steep y descent ('Friedreich sign') is classic for constrictive pericarditis, not cardiac tamponade."
+        },
+        {
+          "text": "Giant systolic c-v fusion waves",
+          "rationale": "Giant c-v waves obliterating the x descent characterize severe tricuspid regurgitation."
+        },
+        {
+          "text": "Cannon a waves on every cardiac cycle",
+          "rationale": "Cannon a waves reflect atrial contraction against a closed tricuspid valve (AV dissociation)."
+        },
+        {
+          "text": "Blunted or completely absent y descent",
+          "rationale": "In cardiac tamponade, high intrapericardial pressure throughout diastole prevents rapid passive ventricular filling when the tricuspid valve opens, obliterating the y descent."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Constrictive Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+          "locator": "Pathophysiology and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F165",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Constrictive Pericarditis vs Restrictive Cardiomyopathy",
+      "stem": "A 58-year-old man with prior tuberculous pericarditis has ascites, peripheral edema, elevated JVP that rises on inspiration (Kussmaul sign), and an early diastolic pericardial knock. Which hemodynamic catheterization finding specifically confirms constrictive pericarditis over restrictive cardiomyopathy?",
+      "options": [
+        {
+          "text": "Severe pulmonary artery systolic > 60 mmHg",
+          "rationale": "Severe pulmonary hypertension (> 50–60 mmHg) favors restrictive cardiomyopathy over constrictive pericarditis."
+        },
+        {
+          "text": "Equalization of diastolic pressures alone",
+          "rationale": "Diastolic pressure equalization ('dip-and-plateau' square-root sign) can be seen in both constriction and restriction."
+        },
+        {
+          "text": "Markedly elevated serum BNP > 1500 pg/mL",
+          "rationale": "BNP is typically markedly elevated in restrictive cardiomyopathy (myocardial stretch) but near-normal or mildly elevated in constriction."
+        },
+        {
+          "text": "Ventricular interdependence",
+          "rationale": "During inspiration in constrictive pericarditis, RV systolic pressure rises while LV systolic pressure falls (ventricular discordance), whereas both move concordantly in restrictive cardiomyopathy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Constrictive Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+          "locator": "Pathophysiology and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F166",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Constrictive Pericarditis Tissue Doppler Sign",
+      "stem": "On echocardiography of a patient with chronic constrictive pericarditis, septal mitral annular early diastolic velocity (e') is 12 cm/s while lateral e' is 8 cm/s (medial e' > lateral e'). What is this specific sign called?",
+      "options": [
+        {
+          "text": "SAM sign of anterior mitral leaflet",
+          "rationale": "Systolic anterior motion of the mitral valve occurs in obstructive hypertrophic cardiomyopathy."
+        },
+        {
+          "text": "Annulus reversus of constrictive pericarditis",
+          "rationale": "In constrictive pericarditis, tethering of the lateral pericardium restricts lateral annular motion while septal motion is preserved/exaggerated, reversing the normal lateral > medial e' ratio (annulus reversus)."
+        },
+        {
+          "text": "D-shaped septum of pulmonary hypertension",
+          "rationale": "Systolic septal flattening reflects RV pressure overload rather than annulus reversus."
+        },
+        {
+          "text": "McConnell sign of right ventricle",
+          "rationale": "McConnell sign is RV free-wall akinesis with apical sparing seen in acute pulmonary embolism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Constrictive Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+          "locator": "Pathophysiology and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F167",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Uremic Pericarditis Management",
+      "stem": "A 54-year-old man with CKD stage 5 (BUN 118 mg/dL, creatinine 9.4 mg/dL) not yet on dialysis develops pleuritic chest pain and a loud pericardial friction rub, without typical diffuse ST elevation on ECG. What is the definitive treatment?",
+      "options": [
+        {
+          "text": "High-dose ibuprofen and oral colchicine",
+          "rationale": "NSAIDs worsen residual renal function and are ineffective without uremic toxin clearance; colchicine accumulates in ESRD."
+        },
+        {
+          "text": "Initiate intensive heparin-free hemodialysis",
+          "rationale": "Uremic pericarditis is an absolute indication to start or intensify hemodialysis; heparin is avoided during dialysis to prevent hemorrhagic tamponade."
+        },
+        {
+          "text": "Immediate surgical pericardiectomy",
+          "rationale": "Most uremic pericarditis resolves with dialysis; surgery is reserved for refractory tamponade or constriction."
+        },
+        {
+          "text": "Oral prednisone 60 mg daily for 4 weeks",
+          "rationale": "Corticosteroids do not clear uremic toxins and are not first-line for uremic pericarditis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Uremic Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536920/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F168",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tuberculous Pericarditis Adjunctive Therapy",
+      "stem": "A 36-year-old man in India presents with subacute dyspnea, fever, weight loss, and a large lymphocytic exudative pericardial effusion with ADA 68 U/L. Standard 4-drug RIPE antitubercular therapy is started. Which adjunctive therapy reduces progression to constrictive pericarditis in HIV-negative patients?",
+      "options": [
+        {
+          "text": "Adjunctive oral prednisolone taper",
+          "rationale": "In tuberculous pericarditis, adding systemic corticosteroids to RIPE therapy reduces the incidence of constrictive pericarditis (though used cautiously in HIV-positive patients due to malignancy risk)."
+        },
+        {
+          "text": "Lifelong oral warfarin anticoagulation",
+          "rationale": "Anticoagulation carries high risk of hemorrhagic tamponade and does not prevent constriction."
+        },
+        {
+          "text": "Oral amiodarone prophylaxis daily",
+          "rationale": "Antiarrhythmics have no effect on tuberculous pericardial fibrosis."
+        },
+        {
+          "text": "Intravenous vancomycin for 6 weeks",
+          "rationale": "Vancomycin has no activity against Mycobacterium tuberculosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Constrictive Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+          "locator": "Pathophysiology and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F169",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Aldosteronism Screening Test",
+      "stem": "A 46-year-old woman has resistant hypertension (BP 168/102 mmHg on three drugs including a diuretic) and spontaneous hypokalemia (K 3.0 mEq/L). What is the recommended initial screening test?",
+      "options": [
+        {
+          "text": "24-hour urine vanillylmandelic acid",
+          "rationale": "Urine/plasma metanephrines screen for pheochromocytoma, not primary aldosteronism."
+        },
+        {
+          "text": "Plasma aldosterone-to-renin ratio (ARR)",
+          "rationale": "An elevated morning plasma aldosterone concentration (> 15 ng/dL) with suppressed plasma renin activity (ARR > 20–30) is the standard screening test for primary aldosteronism."
+        },
+        {
+          "text": "Immediate bilateral adrenalectomy",
+          "rationale": "Surgery requires biochemical confirmation and adrenal vein sampling to distinguish unilateral adenoma from bilateral hyperplasia."
+        },
+        {
+          "text": "Serum midnight salivary cortisol",
+          "rationale": "Late-night salivary cortisol screens for Cushing syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F170",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Aldosteronism Localization Step",
+      "stem": "A 52-year-old man with biochemically confirmed primary aldosteronism (failed saline suppression test) has a 1.1 cm left adrenal nodule on CT. Before proceeding to unilateral laparoscopic adrenalectomy, what procedure is generally recommended in patients > 35 years?",
+      "options": [
+        {
+          "text": "Empirical right-sided adrenalectomy",
+          "rationale": "Operating without confirming lateralization risks removing the wrong gland or operating on bilateral hyperplasia."
+        },
+        {
+          "text": "FDG-PET whole-body imaging scan",
+          "rationale": "FDG-PET evaluates malignancy rather than functional aldosterone lateralization."
+        },
+        {
+          "text": "CT-guided core needle adrenal biopsy",
+          "rationale": "Adrenal biopsy cannot differentiate an aldosterone-producing adenoma from a benign non-functioning adenoma and risks bleeding."
+        },
+        {
+          "text": "Bilateral adrenal venous sampling (AVS)",
+          "rationale": "Non-functioning adrenal incidentalomas are common after age 35; AVS confirms true unilateral aldosterone lateralization versus bilateral adrenal hyperplasia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F171",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pheochromocytoma Preoperative Blockade Sequence",
+      "stem": "A 41-year-old man with episodic headaches, diaphoresis, palpitations, and BP 210/118 mmHg has markedly elevated plasma free metanephrines and a 4 cm right adrenal mass. What is the mandatory preoperative pharmacologic sequence?",
+      "options": [
+        {
+          "text": "Intravenous furosemide volume depletion",
+          "rationale": "Pheochromocytoma patients are chronically volume-contracted and need high-salt/fluid expansion preoperatively."
+        },
+        {
+          "text": "High-dose beta-blocker monotherapy only",
+          "rationale": "Beta-blocker monotherapy is strictly contraindicated in pheochromocytoma."
+        },
+        {
+          "text": "Beta-blockade first, then alpha-blockade",
+          "rationale": "Starting beta-blockers before alpha-blockade precipitates catastrophic unopposed alpha-vasoconstriction and pulmonary edema."
+        },
+        {
+          "text": "Alpha-blockade first, then beta-blockade",
+          "rationale": "Alpha-adrenergic blockade (phenoxybenzamine or doxazosin) plus volume expansion must be established 7–14 days before adding a beta-blocker; giving beta-blockers first causes unopposed alpha-mediated hypertensive crisis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F172",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fibromuscular Dysplasia Renovascular HTN",
+      "stem": "A 31-year-old woman without cardiovascular risk factors develops sudden-onset severe hypertension (178/106 mmHg). Abdominal auscultation reveals a high-pitched systolic-diastolic epigastric bruit. Renal CT angiography shows a 'string-of-beads' appearance in the mid-to-distal right renal artery. What is the treatment of choice?",
+      "options": [
+        {
+          "text": "Percutaneous transluminal renal angioplasty",
+          "rationale": "Medial fibroplasia (FMD) in young women responds excellently to balloon angioplasty alone (usually without stenting), often curing or markedly improving hypertension."
+        },
+        {
+          "text": "High-dose systemic corticosteroids",
+          "rationale": "FMD is a non-inflammatory, non-atherosclerotic arteriopathy, unlike Takayasu arteritis."
+        },
+        {
+          "text": "Bilateral nephrectomy and hemodialysis",
+          "rationale": "Nephrectomy is never indicated for treatable unilateral FMD."
+        },
+        {
+          "text": "Atherosclerotic stenting with dual antiplatelets",
+          "rationale": "Routine stenting is avoided in FMD unless dissection or refractory elastic recoil occurs."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F173",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bilateral Renal Artery Stenosis ACEi Effect",
+      "stem": "A 71-year-old smoker with peripheral artery disease and flash pulmonary edema starts lisinopril 10 mg daily for hypertension. Five days later, his serum creatinine jumps from 1.2 to 2.9 mg/dL. What is the underlying mechanism?",
+      "options": [
+        {
+          "text": "Afferent arteriolar spasm from bradykinin",
+          "rationale": "ACE inhibitors dilate the efferent arteriole rather than constricting the afferent arteriole."
+        },
+        {
+          "text": "Direct proximal tubular cell necrosis",
+          "rationale": "Lisinopril is not directly nephrotoxic to tubular epithelium."
+        },
+        {
+          "text": "Acute allergic interstitial nephritis",
+          "rationale": "AIN presents with rash, eosinophilia, and pyuria over 1–3 weeks rather than acute hemodynamic GFR drop in RAS."
+        },
+        {
+          "text": "Efferent arteriolar dilation dropping GFR",
+          "rationale": "In bilateral renal artery stenosis, glomerular filtration depends on angiotensin II-mediated efferent arteriolar constriction; ACE inhibitors dilate the efferent arteriole and acutely drop filtration pressure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F174",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hypertensive Emergency Target Reduction",
+      "stem": "A 60-year-old man presents with BP 228/134 mmHg, severe headache, confusion, papilledema, and acute kidney injury (hypertensive encephalopathy). No aortic dissection is present. What is the safe BP reduction target in the first hour?",
+      "options": [
+        {
+          "text": "Reduce mean arterial pressure by 20–25%",
+          "rationale": "In hypertensive emergencies (except aortic dissection), lowering MAP by no more than 20–25% in the first hour prevents cerebral and renal watershed hypoperfusion."
+        },
+        {
+          "text": "Normalize blood pressure to 120/80 immediately",
+          "rationale": "Rapid normalization overwhelms shifted cerebral autoregulation and precipitates ischemic stroke."
+        },
+        {
+          "text": "Avoid all IV agents for 24 hours",
+          "rationale": "Hypertensive encephalopathy requires immediate controlled IV titratable therapy (nicardipine, labetalol, or clevidipine)."
+        },
+        {
+          "text": "Give sublingual nifedipine 10 mg capsule",
+          "rationale": "Sublingual nifedipine causes unpredictable precipitous BP drops and ischemic complications and is contraindicated."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F175",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Aortic Dissection Hemodynamic Target",
+      "stem": "A 64-year-old man presents with sudden tearing chest pain radiating to the back and BP 204/112 mmHg, HR 108/min. CTA confirms Stanford Type B aortic dissection. What is the first-line immediate medical therapy and target?",
+      "options": [
+        {
+          "text": "IV hydralazine bolus every 2 hours",
+          "rationale": "Hydralazine causes unpredictable BP drops and marked reflex tachycardia, worsening dissection."
+        },
+        {
+          "text": "Lower BP slowly by 15% over 24 hours",
+          "rationale": "Aortic dissection is the key exception requiring rapid SBP reduction to 100–120 mmHg within 20 minutes."
+        },
+        {
+          "text": "IV beta-blocker targeting HR < 60, SBP 100–120",
+          "rationale": "Anti-impulse therapy starts with an IV beta-blocker (esmolol or labetalol) to reduce dP/dt (HR < 60 bpm) BEFORE adding vasodilators (nicardipine) to reach SBP 100–120 mmHg."
+        },
+        {
+          "text": "IV nitroprusside monotherapy before beta-blocker",
+          "rationale": "Vasodilators alone trigger reflex tachycardia that increases aortic wall shear stress (dP/dt) and propagates dissection."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F176",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Coarctation of the Aorta Adult Presentation",
+      "stem": "A 26-year-old man with hypertension has upper-extremity BP 174/96 mmHg, lower-extremity BP 112/68 mmHg, radiofemoral pulse delay, and bilateral inferior rib notching on chest X-ray (ribs 3–8). Which congenital valve anomaly most frequently coexists?",
+      "options": [
+        {
+          "text": "Congenital bicuspid aortic valve",
+          "rationale": "Bicuspid aortic valve occurs in 50–80% of patients with aortic coarctation; collateral intercostal arteries cause inferior rib notching."
+        },
+        {
+          "text": "Isolated congenital pulmonary atresia",
+          "rationale": "Pulmonary atresia is a cyanotic neonatal lesion unrelated to adult coarctation."
+        },
+        {
+          "text": "Congenital Ebstein tricuspid anomaly",
+          "rationale": "Ebstein anomaly is associated with maternal lithium exposure and WPW, not coarctation."
+        },
+        {
+          "text": "Parachute mitral valve anomaly alone",
+          "rationale": "While Shone complex combines multiple left-sided lesions, isolated bicuspid aortic valve is by far the most common association."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557628/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F177",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypertension in Pregnancy Safe Agents",
+      "stem": "A 29-year-old woman at 22 weeks gestation has chronic hypertension with BP 156/98 mmHg. Which antihypertensive agent is first-line and safe during pregnancy?",
+      "options": [
+        {
+          "text": "Oral spironolactone 25 mg once daily",
+          "rationale": "Spironolactone has anti-androgenic effects that can feminize a male fetus."
+        },
+        {
+          "text": "Oral losartan 50 mg once daily",
+          "rationale": "ARBs share the exact same fetotoxic contraindications as ACE inhibitors."
+        },
+        {
+          "text": "Oral labetalol, nifedipine, or methyldopa",
+          "rationale": "Labetalol, extended-release nifedipine, and methyldopa are safe first-line oral antihypertensives in pregnancy."
+        },
+        {
+          "text": "Oral lisinopril 10 mg once daily",
+          "rationale": "ACE inhibitors cause fetal renal dysplasia, oligohydramnios, and skull hypoplasia (teratogenic)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F178",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Nitroprusside Cyanide Toxicity Risk",
+      "stem": "A 62-year-old man with CKD stage 4 receives high-dose intravenous sodium nitroprusside (> 4 mcg/kg/min) for 48 hours for refractory hypertensive emergency. He develops lactic acidosis, confusion, and rising venous oxygen saturation. What is the diagnosis and antidote?",
+      "options": [
+        {
+          "text": "Cyanide toxicity treated with hydroxocobalamin",
+          "rationale": "Prolonged/high-dose nitroprusside releases cyanide ions that poison cytochrome c oxidase, causing lactic acidosis and 'arterialized' venous blood; hydroxocobalamin (or sodium thiosulfate) is the antidote."
+        },
+        {
+          "text": "Salicylate toxicity treated with bicarbonate",
+          "rationale": "Salicylate toxicity causes mixed respiratory alkalosis and metabolic acidosis, unrelated to nitroprusside."
+        },
+        {
+          "text": "Hyperkalemia treated with calcium gluconate",
+          "rationale": "Cyanide blocks cellular oxygen utilization causing lactic acidosis rather than isolated hyperkalemia."
+        },
+        {
+          "text": "Methemoglobinemia treated with methylene blue",
+          "rationale": "Methemoglobinemia presents with chocolate-brown blood and low SpO2 (~85%), not high venous O2 with nitroprusside."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F179",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Resistant Hypertension Fourth-Line Drug",
+      "stem": "A 64-year-old man has BP 152/90 mmHg despite adherence to full-dose amlodipine, valsartan, and chlorthalidone. His eGFR is 62 mL/min and serum potassium is 4.0 mEq/L. Based on the PATHWAY-2 trial, what is the most effective fourth-line agent?",
+      "options": [
+        {
+          "text": "Oral clonidine 0.1 mg twice daily",
+          "rationale": "Clonidine causes sedation and severe rebound hypertension on missed doses and is inferior to spironolactone."
+        },
+        {
+          "text": "Oral minoxidil 5 mg once daily",
+          "rationale": "Minoxidil causes severe fluid retention, hirsutism, and pericardial effusion and is last-line."
+        },
+        {
+          "text": "Oral spironolactone 25 mg once daily",
+          "rationale": "PATHWAY-2 demonstrated that spironolactone is significantly more effective than bisoprolol or doxazosin as fourth-line therapy in resistant hypertension."
+        },
+        {
+          "text": "Oral hydralazine 25 mg twice daily",
+          "rationale": "Hydralazine causes reflex tachycardia and drug-induced lupus and is not fourth-line ahead of spironolactone."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F180",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "White-Coat vs Masked Hypertension",
+      "stem": "A 49-year-old man has office BP readings averaging 126/78 mmHg, but 24-hour ambulatory blood pressure monitoring reveals a daytime average of 146/92 mmHg and left ventricular hypertrophy on ECG. What is this condition and its risk?",
+      "options": [
+        {
+          "text": "Pseudohypertension from calcified arteries",
+          "rationale": "Pseudohypertension (Osler sign) causes falsely high cuff BP in elderly patients with rigid arteries."
+        },
+        {
+          "text": "Orthostatic hypotension on standing",
+          "rationale": "Orthostatic hypotension is a >= 20/10 mmHg BP drop on standing."
+        },
+        {
+          "text": "Masked hypertension with high CV risk",
+          "rationale": "Masked hypertension (normal office BP, elevated out-of-office BP) carries cardiovascular and target-organ damage risk approaching sustained hypertension."
+        },
+        {
+          "text": "White-coat hypertension with benign course",
+          "rationale": "White-coat hypertension is the opposite: elevated office BP with normal out-of-office readings."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F181",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ACC/AHA Stage 1 Hypertension Definition",
+      "stem": "A 45-year-old man has average home and office blood pressure readings of 134/84 mmHg on multiple visits. Under ACC/AHA hypertension guidelines, how is his blood pressure categorized?",
+      "options": [
+        {
+          "text": "Stage 2 hypertension category",
+          "rationale": "Stage 2 HTN starts at >= 140 mmHg systolic or >= 90 mmHg diastolic."
+        },
+        {
+          "text": "Stage 1 hypertension",
+          "rationale": "ACC/AHA defines Normal < 120/80, Elevated 120–129/< 80, Stage 1 HTN 130–139 or 80–89, and Stage 2 HTN >= 140 or >= 90 mmHg."
+        },
+        {
+          "text": "Normal blood pressure category",
+          "rationale": "Normal blood pressure requires < 120 mmHg systolic AND < 80 mmHg diastolic."
+        },
+        {
+          "text": "Elevated blood pressure category",
+          "rationale": "Elevated BP requires systolic 120–129 mmHg AND diastolic < 80 mmHg."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F182",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "First-Line HTN Drug in Diabetic Albuminuria",
+      "stem": "A 56-year-old man with type 2 diabetes mellitus, BP 148/92 mmHg, and urine albumin-to-creatinine ratio of 180 mg/g needs initial antihypertensive therapy. Which class is specifically preferred for renoprotection?",
+      "options": [
+        {
+          "text": "Alpha-1 blocker oral prazosin",
+          "rationale": "Alpha-blockers increased heart failure risk in ALLHAT and lack renoprotective benefits."
+        },
+        {
+          "text": "Nonselective beta-blocker propranolol",
+          "rationale": "Beta-blockers are not first-line for uncomplicated HTN and can mask hypoglycemia symptoms."
+        },
+        {
+          "text": "Direct vasodilator oral hydralazine",
+          "rationale": "Hydralazine does not reduce intraglomerular hypertension or proteinuria."
+        },
+        {
+          "text": "ACE inhibitor or angiotensin receptor blocker",
+          "rationale": "ACE inhibitors or ARBs preferentially dilate the efferent glomerular arteriole, lowering intraglomerular pressure, reducing albuminuria, and slowing diabetic CKD progression."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535404/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F183",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thiazide-Induced Metabolic Side Effects",
+      "stem": "A 62-year-old man started on chlorthalidone 25 mg daily for hypertension presents 4 weeks later with an acute painful swollen right first metatarsophalangeal joint. Which electrolyte and metabolic profile is characteristic of thiazides?",
+      "options": [
+        {
+          "text": "Hypokalemia, hypernatremia, hypocalcemia, acidosis",
+          "rationale": "Loop diuretics cause hypocalcemia, whereas thiazides uniquely cause hypercalcemia and contraction alkalosis."
+        },
+        {
+          "text": "Hyperkalemia, hypernatremia, hypouricemia, hypocalcemia",
+          "rationale": "This profile is the exact opposite of thiazide diuretic physiology."
+        },
+        {
+          "text": "Hypokalemia, hyponatremia, hyperuricemia, hypercalcemia",
+          "rationale": "Thiazides inhibit NCC in the DCT, causing K+ and Na+ wasting, impaired uric acid excretion (precipitating gout), and enhanced proximal Ca2+ reabsorption (hypercalcemia)."
+        },
+        {
+          "text": "Hyperkalemia, hyponatremia, metabolic acidosis",
+          "rationale": "Hyperkalemia with metabolic acidosis is characteristic of aldosterone antagonists (spironolactone) or Type 4 RTA."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Evaluation and Correction",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F184",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Loeffler Endomyocardial Fibrosis",
+      "stem": "A 47-year-old man with hypereosinophilic syndrome (absolute eosinophil count 6,200/uL) develops biventricular heart failure with normal LV wall thickness, biatrial enlargement, and apical endocardial thrombus on cardiac MRI. What is the cardiomyopathy subtype?",
+      "options": [
+        {
+          "text": "Hypertrophic obstructive cardiomyopathy",
+          "rationale": "HCM involves sarcomeric septal hypertrophy without eosinophilic apical thrombus."
+        },
+        {
+          "text": "Restrictive cardiomyopathy",
+          "rationale": "Eosinophilic granule proteins damage endocardium, causing necrosis, mural thrombosis, and endomyocardial fibrosis resulting in restrictive physiology."
+        },
+        {
+          "text": "Peripartum dilated cardiomyopathy",
+          "rationale": "Dilated cardiomyopathy features enlarged thin-walled chambers with low LVEF."
+        },
+        {
+          "text": "Arrhythmogenic right ventricular dysplasia",
+          "rationale": "ARVC involves desmosomal fibrofatty replacement of the RV free wall."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F185",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chagas Cardiomyopathy Classic Findings",
+      "stem": "A 53-year-old man originally from rural Bolivia presents with progressive heart failure, dysphagia, and constipation. ECG shows right bundle branch block with left anterior fascicular block, and echo shows a left ventricular apical aneurysm. What is the etiology?",
+      "options": [
+        {
+          "text": "Chronic Trypanosoma cruzi (Chagas) infection",
+          "rationale": "Chagas cardiomyopathy classically presents with RBBB + LAFB, ventricular arrhythmias, LV apical aneurysm, and coexisting megaesophagus/megacolon."
+        },
+        {
+          "text": "Chronic Coxsackie B viral myocarditis",
+          "rationale": "Enteroviral myocarditis causes dilated cardiomyopathy without achalasia-like megaesophagus."
+        },
+        {
+          "text": "Chronic Borrelia burgdorferi Lyme carditis",
+          "rationale": "Lyme carditis typically causes acute reversible AV block rather than chronic LV apical aneurysm and megacolon."
+        },
+        {
+          "text": "Chronic Whipple Tropheryma whipplei",
+          "rationale": "Whipple disease causes malabsorption, arthralgias, and culture-negative endocarditis, not apical aneurysm."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F186",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sarcoidosis Cardiac Involvement Screening",
+      "stem": "A 42-year-old woman with pulmonary sarcoidosis develops unexplained second-degree Mobitz type II AV block and nonsustained ventricular tachycardia. Echocardiogram shows basal interventricular septal thinning. What imaging best detects active myocardial inflammation?",
+      "options": [
+        {
+          "text": "Exercise treadmill ECG stress test",
+          "rationale": "Stress ECG is unsafe in Mobitz II block and nondiagnostic for cardiac sarcoidosis."
+        },
+        {
+          "text": "Coronary artery CT angiography alone",
+          "rationale": "CTA excludes CAD but cannot visualize myocardial granulomatous inflammation."
+        },
+        {
+          "text": "Transesophageal echocardiogram alone",
+          "rationale": "TEE evaluates valves and left atrial appendage rather than myocardial granulomatous inflammation."
+        },
+        {
+          "text": "Cardiac FDG-PET and cardiac MRI",
+          "rationale": "Cardiac MRI detects patchy non-ischemic basal septal LGE, while FDG-PET (after carbohydrate-fasting prep) detects active granulomatous inflammation to guide corticosteroid therapy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F187",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hemochromatosis Restrictive-to-Dilated Heart",
+      "stem": "A 55-year-old man with bronze skin hyperpigmentation, diabetes mellitus, and elevated ferritin (2,400 ng/mL) with transferrin saturation 88% develops progressive biventricular heart failure. What is the disease-modifying therapy that can reverse cardiac dysfunction?",
+      "options": [
+        {
+          "text": "Oral colchicine and high-dose aspirin",
+          "rationale": "Anti-inflammatory pericarditis therapy does not remove myocardial iron."
+        },
+        {
+          "text": "Oral tafamidis tetramer stabilizer",
+          "rationale": "Tafamidis treats transthyretin amyloidosis, not iron overload."
+        },
+        {
+          "text": "High-dose intravenous methylprednisolone",
+          "rationale": "Steroids have no role in iron-overload cardiomyopathy."
+        },
+        {
+          "text": "Therapeutic phlebotomy or iron chelation",
+          "rationale": "Hereditary hemochromatosis (HFE C282Y) causes iron-overload cardiomyopathy; serial phlebotomy (or deferoxamine/deferasirox if anemic) removes myocardial iron and can reverse HF."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F188",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Alcoholic Cardiomyopathy Key Therapeutic Factor",
+      "stem": "A 49-year-old man with a 15-year history of drinking 10 beers daily presents with LVEF 25%, global LV dilation, and normal coronary arteries. Beyond GDMT, what intervention most strongly predicts LVEF recovery?",
+      "options": [
+        {
+          "text": "Complete and permanent alcohol abstinence",
+          "rationale": "Sustained abstinence from alcohol allows dramatic LVEF normalization in a large proportion of patients with alcoholic dilated cardiomyopathy."
+        },
+        {
+          "text": "Prophylactic surgical ventricular restoration",
+          "rationale": "Surgical remodeling is not indicated; abstinence plus GDMT is primary."
+        },
+        {
+          "text": "High-dose oral vitamin D supplementation",
+          "rationale": "Vitamin D does not reverse ethanol-induced myofibrillar toxicity."
+        },
+        {
+          "text": "Switching from beer to red wine",
+          "rationale": "Continued ethanol intake of any type prevents recovery and worsens mortality."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F189",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pulsus Paradoxus Mechanism in Tamponade",
+      "stem": "During inspiration in cardiac tamponade, why does systemic systolic blood pressure fall by more than 10 mmHg (pulsus paradoxus)?",
+      "options": [
+        {
+          "text": "RV filling pushes septum into constrained LV",
+          "rationale": "Negative intrathoracic pressure augments RV venous return; because the rigid pericardial fluid prevents outward RV expansion, the interventricular septum bows leftward, impairing LV filling and stroke volume."
+        },
+        {
+          "text": "Inspiration directly compresses the thoracic aorta",
+          "rationale": "Aortic compression is not the hemodynamic cause of pulsus paradoxus."
+        },
+        {
+          "text": "Left atrial contraction stops during inspiration",
+          "rationale": "Atrial mechanical standstill does not occur with normal inspiration."
+        },
+        {
+          "text": "Vagal reflex causes transient sinus arrest",
+          "rationale": "Heart rate actually increases compensatorily during tamponade; pulsus paradoxus is a stroke-volume phenomenon."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F190",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Kussmaul Sign Classic Etiologies",
+      "stem": "A 55-year-old man's jugular venous pressure rises paradoxically during deep inspiration (Kussmaul sign). Which set of conditions classically produces Kussmaul sign?",
+      "options": [
+        {
+          "text": "Constrictive pericarditis, RCM, RV infarction",
+          "rationale": "Conditions that severely restrict right ventricular diastolic filling (constrictive pericarditis, restrictive cardiomyopathy, RV MI, severe TR) prevent inspiratory venous return from entering the RV, raising JVP."
+        },
+        {
+          "text": "Uncomplicated aortic stenosis and PDA",
+          "rationale": "Isolated left-sided lesions without RV failure do not cause Kussmaul sign."
+        },
+        {
+          "text": "Cardiac tamponade and mitral valve prolapse",
+          "rationale": "Notably, Kussmaul sign is classically ABSENT in pure cardiac tamponade because the septum can still shift to accept inspiratory RV inflow."
+        },
+        {
+          "text": "Essential hypertension and WPW syndrome",
+          "rationale": "Neither condition impairs right ventricular diastolic compliance."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Constrictive Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+          "locator": "Pathophysiology and Evaluation",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F191",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Recurrent Pericarditis IL-1 Antagonist",
+      "stem": "A 40-year-old woman has her fourth recurrence of idiopathic pericarditis with CRP 85 mg/L despite optimal NSAIDs, colchicine, and a slow prednisone taper (colchicine-resistant, steroid-dependent). Which biologic therapy is FDA-approved to prevent further recurrences?",
+      "options": [
+        {
+          "text": "Eculizumab anti-C5 complement inhibitor",
+          "rationale": "Complement C5 blockade treats PNH and aHUS, not idiopathic recurrent pericarditis."
+        },
+        {
+          "text": "Rilonacept or anakinra",
+          "rationale": "Recurrent inflammatory pericarditis is driven by NLRP3 inflammasome/IL-1 activation; rilonacept (RHAPSODY trial) and anakinra rapidly resolve flares and prevent relapses."
+        },
+        {
+          "text": "Omalizumab anti-IgE monoclonal antibody",
+          "rationale": "Omalizumab treats severe allergic asthma and chronic urticaria, not pericarditis."
+        },
+        {
+          "text": "Rituximab anti-CD20 monoclonal antibody",
+          "rationale": "B-cell depletion is not the targeted biologic for autoinflammatory recurrent pericarditis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F192",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pericardial Effusion Electrical Alternans",
+      "stem": "A 60-year-old woman with metastatic breast cancer has tachycardia and an ECG showing beat-to-beat alternation in QRS amplitude and axis across all leads. What physical phenomenon causes electrical alternans?",
+      "options": [
+        {
+          "text": "Swinging of heart inside large fluid sac",
+          "rationale": "In a large pericardial effusion/tamponade, the heart swings pendulum-like within the fluid-filled pericardium at half the heart rate, altering the electrical axis relative to surface electrodes."
+        },
+        {
+          "text": "Beat-to-beat variation in preload volume",
+          "rationale": "Pulsus alternans (mechanical alternation in severe LV failure) alters pulse pressure, not swinging ECG axis."
+        },
+        {
+          "text": "Alternating right and left bundle block",
+          "rationale": "Alternating bundle branch block changes QRS duration and morphology, not uniform swinging amplitude."
+        },
+        {
+          "text": "Intermittent WPW accessory conduction",
+          "rationale": "Intermittent pre-excitation alters PR interval and delta waves rather than global electrical alternans."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F193",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Amlodipine Peripheral Edema Mechanism",
+      "stem": "A 58-year-old man on amlodipine 10 mg daily for hypertension develops bilateral pitting ankle edema with clear lungs, normal JVP, and normal BNP. What is the mechanism and best management?",
+      "options": [
+        {
+          "text": "Nephrotic proteinuria; stop all BP drugs",
+          "rationale": "Amlodipine does not cause nephrotic syndrome."
+        },
+        {
+          "text": "Precapillary arteriolar dilation; add ACEi/ARB",
+          "rationale": "Dihydropyridine CCBs dilate precapillary arterioles more than postcapillary venules, raising capillary hydrostatic pressure; adding an ACEi/ARB dilates venules and relieves edema (diuretics are poorly effective)."
+        },
+        {
+          "text": "Deep vein thrombosis; start apixaban",
+          "rationale": "Symmetric dependent edema on amlodipine is a classic drug adverse effect, not bilateral DVT."
+        },
+        {
+          "text": "Renal sodium retention; add furosemide",
+          "rationale": "Amlodipine edema is microvascular transudation rather than systemic volume overload, so loop diuretics are often ineffective."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F194",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ACE Inhibitor Cough & Angioedema Mediator",
+      "stem": "A 61-year-old woman develops a persistent dry hacking cough 3 weeks after starting ramipril. Which accumulated vasoactive peptide mediates both ACEi-induced cough and angioedema?",
+      "options": [
+        {
+          "text": "Elevated plasma aldosterone concentration",
+          "rationale": "ACE inhibitors lower aldosterone secretion."
+        },
+        {
+          "text": "Mast cell histamine degranulation",
+          "rationale": "ACEi angioedema is non-histaminergic (bradykinin-mediated) and responds poorly to antihistamines."
+        },
+        {
+          "text": "Accumulated bradykinin and substance P",
+          "rationale": "ACE (kininase II) normally degrades bradykinin; inhibiting ACE elevates bradykinin and substance P, causing dry cough and bradykinin-mediated angioedema (switch to an ARB)."
+        },
+        {
+          "text": "Elevated circulating angiotensin II levels",
+          "rationale": "ACE inhibitors decrease rather than increase angiotensin II levels."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F195",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Liddle Syndrome Mimicking Hyperaldosteronism",
+      "stem": "A 20-year-old man has severe hypertension (172/104 mmHg), hypokalemia (2.9 mEq/L), and metabolic alkalosis. Labs show BOTH suppressed plasma renin AND suppressed plasma aldosterone. What is the diagnosis and specific treatment?",
+      "options": [
+        {
+          "text": "Liddle syndrome treated with amiloride",
+          "rationale": "Liddle syndrome is an autosomal-dominant gain-of-function mutation in collecting duct ENaC channels causing constitutive Na+ reabsorption; ENaC blockers (amiloride or triamterene) are specific therapy, whereas spironolactone fails."
+        },
+        {
+          "text": "Conn adenoma treated with spironolactone",
+          "rationale": "Conn syndrome has elevated plasma aldosterone, not suppressed aldosterone."
+        },
+        {
+          "text": "Bartter syndrome treated with furosemide",
+          "rationale": "Bartter syndrome presents with normotension/hypotension and hypercalciuria."
+        },
+        {
+          "text": "Gitelman syndrome treated with thiazides",
+          "rationale": "Gitelman syndrome causes normotension/hypotension with hypokalemia and hypomagnesemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F196",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Apparent Mineralocorticoid Excess (Licorice)",
+      "stem": "A 50-year-old man who eats large amounts of black licorice daily develops hypertension, hypokalemia, metabolic alkalosis, and low renin with low aldosterone. Which enzyme is inhibited by glycyrrhizic acid?",
+      "options": [
+        {
+          "text": "Renal angiotensin-converting enzyme",
+          "rationale": "ACE inhibition causes hypotension and hyperkalemia, not hypertension and hypokalemia."
+        },
+        {
+          "text": "21-hydroxylase in zona fasciculata",
+          "rationale": "21-hydroxylase deficiency causes salt-wasting hypotension and hyperkalemia."
+        },
+        {
+          "text": "11-beta-hydroxysteroid dehydrogenase type 2",
+          "rationale": "Inhibiting 11-beta-HSD2 prevents conversion of cortisol to inactive cortisone in renal collecting tubules, allowing cortisol to inappropriately activate mineralocorticoid receptors."
+        },
+        {
+          "text": "17-alpha-hydroxylase in adrenal cortex",
+          "rationale": "17-alpha-hydroxylase deficiency is a congenital adrenal hyperplasia causing ambiguous genitalia/delayed puberty."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F197",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypertensive Retinopathy Keith-Wagener Grade IV",
+      "stem": "A 59-year-old man with BP 220/130 mmHg undergoes fundoscopy showing arteriovenous nicking, flame hemorrhages, cotton-wool spots, and bilateral optic disc swelling (papilledema). What Keith-Wagener-Barker grade is this?",
+      "options": [
+        {
+          "text": "Grade II arteriovenous nicking only",
+          "rationale": "Grade II shows focal narrowing and AV nicking without hemorrhages or papilledema."
+        },
+        {
+          "text": "Grade III hemorrhages without papilledema",
+          "rationale": "The presence of optic disc edema upgrades the retinopathy from Grade III to Grade IV."
+        },
+        {
+          "text": "Grade I mild arteriolar narrowing",
+          "rationale": "Grade I shows only mild generalized retinal arteriolar narrowing."
+        },
+        {
+          "text": "Grade IV malignant hypertensive retinopathy",
+          "rationale": "KWB grading: I = arteriolar narrowing, II = AV nicking, III = flame hemorrhages/cotton-wool spots/hard exudates, IV = Grade III plus papilledema (malignant HTN)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F198",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Myopericarditis vs Pure Pericarditis",
+      "stem": "A 29-year-old man with typical pleuritic pericardial chest pain and diffuse ST elevation has a markedly elevated high-sensitivity troponin I (1,800 ng/L) with preserved LVEF 58%. What key management modification applies compared to uncomplicated pericarditis?",
+      "options": [
+        {
+          "text": "Immediate initiation of dual antiplatelets",
+          "rationale": "DAPT is not indicated for viral myopericarditis without coronary disease."
+        },
+        {
+          "text": "Outpatient discharge with marathon clearance",
+          "rationale": "Strenuous exercise during myocardial inflammation dramatically increases sudden arrhythmic death risk."
+        },
+        {
+          "text": "Immediate systemic thrombolytic therapy",
+          "rationale": "Fibrinolysis is contraindicated and risks catastrophic hemopericardium."
+        },
+        {
+          "text": "Hospital admission and exercise restriction",
+          "rationale": "Troponin elevation (myopericarditis) is a poor-prognosis/inflammatory marker requiring hospitalization for arrhythmia monitoring, lower-dose NSAIDs, and strict exercise restriction for 3–6 months."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431080/",
+          "locator": "Clinical Features and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F199",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Constrictive Pericarditis Definitive Treatment",
+      "stem": "A 62-year-old man with 2 years of chronic calcific constrictive pericarditis (dense pericardial egg-shell calcification on chest CT) has refractory ascites and NYHA class III symptoms despite diuretics. What is the only definitive curative therapy?",
+      "options": [
+        {
+          "text": "Repeated weekly therapeutic pericardiocentesis",
+          "rationale": "Constrictive pericarditis is caused by a rigid scarred pericardium rather than drainable fluid."
+        },
+        {
+          "text": "Surgical total pericardiectomy",
+          "rationale": "Once chronic fibrotic/calcific constriction is established, anti-inflammatory drugs are ineffective and surgical pericardiectomy is the only definitive cure."
+        },
+        {
+          "text": "High-dose oral colchicine for 6 months",
+          "rationale": "Colchicine and NSAIDs only work in transient subacute inflammatory constriction, not chronic calcific disease."
+        },
+        {
+          "text": "Transcatheter balloon pericardial dilation",
+          "rationale": "Balloon pericardiotomy treats recurrent malignant effusions, not calcific constrictive pericarditis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Constrictive Pericarditis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459314/",
+          "locator": "Pathophysiology and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F200",
+      "unitId": "W5F-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SPRINT Trial Intensive BP Control Benefit",
+      "stem": "In the SPRINT trial of non-diabetic hypertensive adults at high cardiovascular risk (without prior stroke), targeting a systolic blood pressure < 120 mmHg versus < 140 mmHg significantly reduced cardiovascular events and all-cause mortality, at the cost of increased rates of which adverse events?",
+      "options": [
+        {
+          "text": "Intracranial hemorrhage and ischemic stroke",
+          "rationale": "Lower blood pressure reduces rather than increases stroke incidence."
+        },
+        {
+          "text": "Hypotension, syncope, and acute kidney injury",
+          "rationale": "Intensive SBP lowering (< 120 mmHg) in SPRINT significantly reduced CV events and mortality but increased hypotension, syncope, electrolyte abnormalities, and acute kidney injury."
+        },
+        {
+          "text": "Severe hypercalcemia and nephrolithiasis",
+          "rationale": "Hypercalcemia and kidney stones were not the primary safety trade-offs in SPRINT."
+        },
+        {
+          "text": "New-onset atrial fibrillation and flutter",
+          "rationale": "Intensive BP control lowers atrial remodeling and AF risk."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

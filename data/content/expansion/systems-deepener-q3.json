@@ -1,0 +1,1858 @@
+{
+  "module": "systems-deepener-q3",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [],
+  "questions": [
+    {
+      "id": "RE01-Q3",
+      "unitId": "RE01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Loop vs thiazide diuretic effect on urinary calcium",
+      "stem": "A patient with recurrent calcium oxalate nephrolithiasis and mild hypertension requires a diuretic. Why is hydrochlorothiazide preferred over furosemide?",
+      "options": [
+        {
+          "text": "Furosemide causes severe hypercalcemia",
+          "rationale": "Loop diuretics inhibit paracellular Ca2+ reabsorption ('loops lose calcium'), causing hypercalciuria."
+        },
+        {
+          "text": "Thiazides enhance distal Ca2+ reabsorption",
+          "rationale": "Thiazides inhibit NCC in the DCT, lowering intracellular Na+ and driving basolateral Na+/Ca2+ exchange to retain calcium; loops waste Ca2+."
+        },
+        {
+          "text": "Furosemide selectively blocks collecting duct ENaC",
+          "rationale": "Amiloride blocks ENaC; furosemide blocks TAL NKCC2."
+        },
+        {
+          "text": "Thiazides alkalinize urine via carbonic anhydrase inhibition",
+          "rationale": "Acetazolamide inhibits carbonic anhydrase and promotes calcium phosphate stones."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Diuretics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546656/",
+          "locator": "Ca2+ handling loops vs thiazides",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE02-Q3",
+      "unitId": "RE02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Filtration fraction response to efferent arteriolar constriction",
+      "stem": "When angiotensin II preferentially constricts the EFFERENT glomerular arteriole, how do renal plasma flow (RPF), GFR, and filtration fraction (FF = GFR/RPF) change?",
+      "options": [
+        {
+          "text": "Both RPF and GFR fall equally; FF unchanged",
+          "rationale": "Afferent constriction lowers both RPF and GFR, keeping FF roughly constant."
+        },
+        {
+          "text": "RPF decreases, GFR increases/maintained, FF increases",
+          "rationale": "Efferent constriction raises glomerular capillary hydrostatic pressure (maintaining/raising GFR) while lowering total RPF, thus raising FF."
+        },
+        {
+          "text": "Both RPF and GFR increase; FF unchanged",
+          "rationale": "Occurs with afferent arteriolar dilation."
+        },
+        {
+          "text": "RPF increases, GFR decreases, FF decreases",
+          "rationale": "Opposite of efferent vasoconstriction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Physiology, Glomerular Filtration Rate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500032/",
+          "locator": "Efferent arteriolar constriction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE03-Q3",
+      "unitId": "RE03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Delta-delta ratio revealing hidden metabolic alkalosis in DKA",
+      "stem": "A 24-year-old with DKA and severe vomiting has Na+ 138, Cl- 90, HCO3- 18 (AG = 30, delta AG = 18, delta HCO3- = 6; delta/delta ratio = 3.0). What mixed acid-base disorder is present?",
+      "options": [
+        {
+          "text": "High-anion-gap plus non-anion-gap metabolic acidosis",
+          "rationale": "Combined HAGMA + NAGMA yields a delta/delta ratio <1."
+        },
+        {
+          "text": "Pure high-anion-gap metabolic acidosis",
+          "rationale": "Pure HAGMA has a delta/delta ratio between 1 and 2."
+        },
+        {
+          "text": "Pure acute respiratory alkalosis",
+          "rationale": "Anion gap of 30 proves HAGMA."
+        },
+        {
+          "text": "High-anion-gap metabolic acidosis plus concurrent metabolic alkalosis",
+          "rationale": "Delta/delta >2 indicates HCO3- is higher than expected for the anion gap rise due to concurrent vomiting-induced metabolic alkalosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Anion Gap Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Delta-delta ratio >2",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE04-Q3",
+      "unitId": "RE04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Distal Type 1 RTA nephrolithiasis mechanism",
+      "stem": "A 34-year-old woman with Sjogren syndrome has non-anion-gap metabolic acidosis, serum K+ 2.9 mEq/L, urine pH 6.5, and recurrent calcium phosphate kidney stones. What is the underlying tubular defect?",
+      "options": [
+        {
+          "text": "Inherited defect in loop NKCC2 cotransporter",
+          "rationale": "Bartter syndrome causes metabolic alkalosis, not acidosis."
+        },
+        {
+          "text": "Impaired proximal tubular HCO3- reabsorption (Type 2 RTA)",
+          "rationale": "Type 2 RTA allows distal acidification (urine pH <5.5 once below threshold) and rarely causes stones."
+        },
+        {
+          "text": "Aldosterone resistance causing hyperkalemia (Type 4 RTA)",
+          "rationale": "Type 4 RTA presents with HYPERkalemia, not K+ 2.9."
+        },
+        {
+          "text": "Impaired H+ secretion by alpha-intercalated cells (Type 1 RTA)",
+          "rationale": "Distal Type 1 RTA prevents urine acidification (urine pH >5.5), depletes urinary citrate, and precipitates calcium phosphate stones."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Tubular Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519044/",
+          "locator": "Type 1 distal RTA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE05-Q3",
+      "unitId": "RE05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "IgA nephropathy vs PSGN timing and complement",
+      "stem": "A 19-year-old man develops painless gross tea-colored hematuria 2 days after the onset of a viral pharyngitis; serum C3 and C4 are completely NORMAL. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Lupus nephritis Class IV",
+          "rationale": "Shows low C3 and low C4 with positive dsDNA."
+        },
+        {
+          "text": "IgA nephropathy",
+          "rationale": "Synpharyngitic hematuria (1–3 days after URI) with normal C3 is classic IgA nephropathy (vs PSGN: 1–3 weeks post-strep with LOW C3)."
+        },
+        {
+          "text": "Post-streptococcal glomerulonephritis",
+          "rationale": "Occurs 1–3 weeks after GAS infection and shows markedly LOW C3."
+        },
+        {
+          "text": "Membranoproliferative glomerulonephritis",
+          "rationale": "Classically shows persistently low C3 (C3 nephritic factor)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Glomerulonephritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557430/",
+          "locator": "Synpharyngitic IgA vs PSGN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE06-Q3",
+      "unitId": "RE06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Primary membranous nephropathy autoantibody",
+      "stem": "A 55-year-old man has nephrotic-range proteinuria (7.2 g/day); renal biopsy shows diffuse glomerular basement membrane thickening with 'spike-and-dome' subepithelial deposits on silver stain. Which serum autoantibody confirms primary idiopathic disease?",
+      "options": [
+        {
+          "text": "Anti-phospholipase A2 receptor (anti-PLA2R)",
+          "rationale": "Anti-PLA2R antibodies are present in ~70–80% of primary membranous nephropathy (always also screen for occult solid malignancy/HBV)."
+        },
+        {
+          "text": "Anti-glomerular basement membrane (anti-GBM)",
+          "rationale": "Causes linear IgG Goodpasture RPGN."
+        },
+        {
+          "text": "Perinuclear ANCA (anti-MPO)",
+          "rationale": "Causes pauci-immune crescentic glomerulonephritis."
+        },
+        {
+          "text": "Anti-streptolysin O (ASO)",
+          "rationale": "Marker of recent GAS infection in PSGN."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Anti-PLA2R membranous",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE07-Q3",
+      "unitId": "RE07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "KDIGO first-line renoprotection in diabetic CKD",
+      "stem": "A 60-year-old man with type 2 diabetes, eGFR 42 mL/min/1.73m2, and urine albumin-to-creatinine ratio 480 mg/g is already on maximally tolerated losartan. Which additional drug class provides KDIGO Level 1A slowing of CKD progression and CV death?",
+      "options": [
+        {
+          "text": "Oral glibenclamide (sulfonylurea)",
+          "rationale": "No renoprotective benefit and high hypoglycemia risk in CKD."
+        },
+        {
+          "text": "Adding lisinopril to losartan",
+          "rationale": "Dual ACEi + ARB blockade increases hyperkalemia and AKI without benefit."
+        },
+        {
+          "text": "SGLT2 inhibitor (dapagliflozin or empagliflozin)",
+          "rationale": "SGLT2 inhibitors reduce intraglomerular hyperfiltration via tubuloglomerular feedback and are KDIGO 1A standard down to eGFR >=20."
+        },
+        {
+          "text": "Chronic oral NSAID therapy",
+          "rationale": "Worsens renal perfusion and accelerates CKD."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "KDIGO · CKD Evaluation & Management",
+          "url": "https://kdigo.org/guidelines/ckd-evaluation-and-management/",
+          "locator": "SGLT2i in CKD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE08-Q3",
+      "unitId": "RE08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Distinguishing prerenal AKI from ischemic ATN",
+      "stem": "A 68-year-old man with septic shock develops oliguric AKI; urinalysis shows muddy brown granular casts, FENa is 3.4%, urine Na+ is 52 mEq/L, and urine osmolality is 300 mOsm/kg. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Acute allergic interstitial nephritis",
+          "rationale": "Shows WBC casts, eosinophilia, rash, and fever after beta-lactam/PPI/NSAID."
+        },
+        {
+          "text": "Acute tubular necrosis (ATN)",
+          "rationale": "Muddy brown casts + FENa >2% + urine Na+ >40 + isosthenuria confirm intrinsic tubular epithelial necrosis (ATN)."
+        },
+        {
+          "text": "Prerenal azotemia",
+          "rationale": "Shows FENa <1%, urine Na+ <20, urine osmolality >500, and hyaline casts."
+        },
+        {
+          "text": "Postrenal obstructive uropathy",
+          "rationale": "Diagnosed by bilateral hydronephrosis on renal USG."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "ATN muddy brown casts",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE09-Q3",
+      "unitId": "RE09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Safe sodium correction ceiling in chronic hyponatremia",
+      "stem": "A 62-year-old woman with chronic SIADH is admitted with serum Na+ 114 mEq/L and mild confusion. What is the maximum safe increase in serum sodium over the first 24 hours to avoid osmotic demyelination syndrome (ODS)?",
+      "options": [
+        {
+          "text": "18–20 mEq/L in 24 hours",
+          "rationale": "Carries extreme risk of irreversible osmotic demyelination."
+        },
+        {
+          "text": "Zero change; never correct below 120 mEq/L",
+          "rationale": "Gradual controlled correction is needed."
+        },
+        {
+          "text": "No more than 8 mEq/L in 24 hours",
+          "rationale": "Overly rapid correction (>8–10 mEq/L in 24h) causes pontine/extrapontine osmotic demyelination (locked-in syndrome)."
+        },
+        {
+          "text": "Immediate normalization to 135 mEq/L in 6 hours",
+          "rationale": "Catastrophic ODS risk in chronic hyponatremia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Hyperkalemia & Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ODS sodium limit",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE10-Q3",
+      "unitId": "RE10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Extrarenal lethal complication of ADPKD",
+      "stem": "A 42-year-old man with autosomal dominant polycystic kidney disease (PKD1 mutation) and hypertension presents with a sudden 'worst headache of life'. Which extrarenal manifestation of ADPKD explains this?",
+      "options": [
+        {
+          "text": "Ruptured cerebral berry aneurysm",
+          "rationale": "ADPKD is strongly associated with intracranial saccular berry aneurysms (~10%), hepatic cysts, and mitral valve prolapse."
+        },
+        {
+          "text": "Cerebellar hemangioblastoma",
+          "rationale": "Classic for VHL syndrome, not ADPKD."
+        },
+        {
+          "text": "Cavernous sinus meningioma",
+          "rationale": "Not the classic ADPKD acute headache."
+        },
+        {
+          "text": "Cortical tuber calcification",
+          "rationale": "Classic for tuberous sclerosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Polycystic Kidney Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532934/",
+          "locator": "ADPKD berry aneurysm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE11-Q3",
+      "unitId": "RE11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Urinary crystal morphology in cystinuria",
+      "stem": "A 16-year-old boy with recurrent kidney stones has a positive urinary cyanide-nitroprusside test. Which crystal shape is pathognomonic on urine microscopy?",
+      "options": [
+        {
+          "text": "Flat hexagonal crystals",
+          "rationale": "Hexagonal crystals + positive sodium cyanide-nitroprusside test confirm cystinuria (COLA amino acid transport defect)."
+        },
+        {
+          "text": "Envelope-shaped octahedral crystals",
+          "rationale": "Calcium oxalate dihydrate crystals."
+        },
+        {
+          "text": "Coffin-lid rectangular prisms",
+          "rationale": "Struvite (magnesium ammonium phosphate) stones."
+        },
+        {
+          "text": "Rhomboid/rosette crystals",
+          "rationale": "Uric acid crystals."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442014/",
+          "locator": "Hexagonal cystine crystals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE12-Q3",
+      "unitId": "RE12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Stauffer syndrome paraneoplastic presentation of RCC",
+      "stem": "A 63-year-old man with a 6-cm right renal cell carcinoma has elevated alkaline phosphatase, elevated GGT, and prolonged PT, yet liver imaging and biopsy show NO hepatic metastases. What is this paraneoplastic phenomenon?",
+      "options": [
+        {
+          "text": "Dubin-Johnson syndrome",
+          "rationale": "Inherited conjugated hyperbilirubinemia with black liver."
+        },
+        {
+          "text": "Budd-Chiari syndrome",
+          "rationale": "Hepatic vein thrombosis causing painful hepatomegaly and ascites."
+        },
+        {
+          "text": "Stauffer paraneoplastic syndrome",
+          "rationale": "IL-6-mediated reversible cholestatic liver dysfunction in RCC that resolves completely after nephrectomy."
+        },
+        {
+          "text": "Mirizzi syndrome",
+          "rationale": "Gallstone compressing common hepatic duct."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Stauffer syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE13-Q3",
+      "unitId": "RE13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fibromuscular dysplasia angiographic sign and management",
+      "stem": "A 32-year-old non-smoking woman has refractory hypertension (172/106 mmHg) and an abdominal bruit; renal angiography shows a 'string-of-beads' appearance of the distal right renal artery. What is the preferred treatment?",
+      "options": [
+        {
+          "text": "Immediate radical right nephrectomy",
+          "rationale": "Unnecessary loss of a salvageable kidney."
+        },
+        {
+          "text": "Lifelong oral warfarin",
+          "rationale": "Not indicated for FMD."
+        },
+        {
+          "text": "Percutaneous transluminal renal angioplasty",
+          "rationale": "FMD responds remarkably well to balloon angioplasty alone (often curing hypertension), unlike atherosclerotic RAS where medical therapy is preferred."
+        },
+        {
+          "text": "High-dose IV cyclophosphamide",
+          "rationale": "FMD is non-inflammatory/non-atherosclerotic, not vasculitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Renovascular Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551587/",
+          "locator": "FMD string of beads",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE14-Q3",
+      "unitId": "RE14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Evidence-based prophylaxis for contrast-associated AKI",
+      "stem": "A 70-year-old diabetic man with eGFR 34 mL/min/1.73m2 requires coronary angiography with iodinated contrast. Which single intervention has the strongest evidence to prevent contrast-associated AKI?",
+      "options": [
+        {
+          "text": "Prophylactic IV furosemide before contrast",
+          "rationale": "Diuresis worsens volume depletion and increases contrast AKI."
+        },
+        {
+          "text": "IV isotonic 0.9% normal saline volume expansion",
+          "rationale": "Pre- and post-procedure isotonic crystalloid hydration + minimizing iso-osmolar contrast volume is the proven cornerstone (N-acetylcysteine failed in PRESERVE)."
+        },
+        {
+          "text": "Low-dose dopamine infusion",
+          "rationale": "Ineffective for renal protection."
+        },
+        {
+          "text": "High-dose oral N-acetylcysteine alone",
+          "rationale": "Large RCTs (PRESERVE) showed no benefit over isotonic saline."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Contrast Nephropathy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448066/",
+          "locator": "Isotonic saline prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RE15-Q3",
+      "unitId": "RE15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hyperacute renal transplant rejection mechanism",
+      "stem": "Within 30 minutes of vascular unclamping during a kidney transplant, the allograft turns mottled, cyanotic, and flaccid with zero urine output. What immunologic mechanism is responsible?",
+      "options": [
+        {
+          "text": "BK polyomavirus nephropathy",
+          "rationale": "Occurs months after transplantation."
+        },
+        {
+          "text": "Calcineurin inhibitor afferent vasoconstriction",
+          "rationale": "Causes subacute/chronic nephrotoxicity, not immediate cyanotic graft thrombosis."
+        },
+        {
+          "text": "Preformed recipient anti-HLA/ABO antibodies (Type II hypersensitivity)",
+          "rationale": "Hyperacute rejection occurs within minutes via preformed antibodies triggering complement activation and widespread microvascular thrombosis."
+        },
+        {
+          "text": "CD8+ cytotoxic T-cell tubulitis (Type IV hypersensitivity)",
+          "rationale": "Mediates acute cellular rejection (weeks to months)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Transplant Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563296/",
+          "locator": "Hyperacute rejection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS01-Q3",
+      "unitId": "RS01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Flow-volume loop in fixed upper airway obstruction",
+      "stem": "A patient with post-intubation tracheal stenosis undergoes spirometry. Which flow-volume loop pattern is diagnostic of a FIXED upper airway obstruction?",
+      "options": [
+        {
+          "text": "Tall narrow witch-hat loop",
+          "rationale": "Characteristic of restrictive lung disease."
+        },
+        {
+          "text": "Flattening (box-like plateau) of BOTH inspiratory and expiratory loops",
+          "rationale": "Fixed stenosis limits flow equally during inspiration and expiration (variable extrathoracic flattens inspiration only; variable intrathoracic flattens expiration only)."
+        },
+        {
+          "text": "Flattening of the inspiratory limb only",
+          "rationale": "Characteristic of variable EXTRATHORACIC obstruction (vocal cord paralysis)."
+        },
+        {
+          "text": "Scooped-out concave expiratory curve only",
+          "rationale": "Classic for small-airway obstructive disease (COPD/asthma)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pulmonary Function Tests",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560526/",
+          "locator": "Fixed upper airway loop",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS02-Q3",
+      "unitId": "RS02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Hypoxemia unresponsive to 100% inspired oxygen",
+      "stem": "A patient in the ICU has PaO2 54 mmHg on room air; after administering 100% FiO2 via non-rebreather, PaO2 rises only to 58 mmHg. Which physiological mechanism of hypoxemia is present?",
+      "options": [
+        {
+          "text": "Mild V/Q mismatch (e.g., asthma)",
+          "rationale": "V/Q mismatch responds well to supplemental oxygen."
+        },
+        {
+          "text": "Right-to-left anatomic or intrapulmonary shunt (V/Q = 0)",
+          "rationale": "Shunted blood bypasses ventilated alveoli entirely, making shunt the ONLY cause of hypoxemia poorly responsive to 100% O2."
+        },
+        {
+          "text": "High altitude low inspired PO2",
+          "rationale": "Corrects immediately with supplemental O2."
+        },
+        {
+          "text": "Pure alveolar hypoventilation",
+          "rationale": "Corrects rapidly with supplemental O2 (normal A-a gradient)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Oxygen-Hemoglobin & V/Q",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499818/",
+          "locator": "Right-to-left shunt",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS03-Q3",
+      "unitId": "RS03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "GINA Track 1 preferred reliever for mild asthma",
+      "stem": "A 24-year-old woman with newly diagnosed mild intermittent asthma (symptoms twice monthly) asks for an inhaler. Per GINA Track 1 guidelines, what is the preferred reliever strategy?",
+      "options": [
+        {
+          "text": "As-needed low-dose ICS-formoterol (anti-inflammatory reliever)",
+          "rationale": "GINA no longer recommends SABA-only therapy because as-needed ICS-formoterol cuts severe exacerbations by >60%."
+        },
+        {
+          "text": "Daily oral prednisolone 10 mg",
+          "rationale": "Systemic steroids are reserved for severe exacerbations or refractory Step 5 disease."
+        },
+        {
+          "text": "Inhaled salmeterol monotherapy without ICS",
+          "rationale": "LABA monotherapy increases asthma mortality."
+        },
+        {
+          "text": "As-needed albuterol (SABA) monotherapy alone",
+          "rationale": "SABA-only therapy is explicitly discouraged by GINA due to airway inflammation and exacerbation risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "GINA · 2026 Strategy Report",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Track 1 ICS-formoterol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS04-Q3",
+      "unitId": "RS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "GOLD COPD indication for adding ICS to LABA+LAMA",
+      "stem": "A 66-year-old man with GOLD Group E COPD (2 exacerbations last year) is on LABA + LAMA dual bronchodilation. Which blood biomarker threshold strongly favors escalating to triple therapy (LABA + LAMA + ICS)?",
+      "options": [
+        {
+          "text": "Blood eosinophils >= 300 cells/uL",
+          "rationale": "GOLD recommends adding ICS (triple therapy) in Group E patients with blood eosinophils >=300 cells/uL (avoid ICS if <100 cells/uL due to pneumonia risk)."
+        },
+        {
+          "text": "Blood eosinophils < 50 cells/uL",
+          "rationale": "Low eosinophils predict poor ICS benefit and higher pneumonia risk."
+        },
+        {
+          "text": "Serum hematocrit > 52%",
+          "rationale": "Indicates chronic hypoxemia, not ICS responsiveness."
+        },
+        {
+          "text": "Serum IgA > 400 mg/dL",
+          "rationale": "Not a GOLD ICS biomarker."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "GOLD · 2026 COPD Report",
+          "url": "https://goldcopd.org/2026-gold-report-and-pocket-guide/",
+          "locator": "Group E eosinophil >=300",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS05-Q3",
+      "unitId": "RS05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "India NTEP 6-month all-oral MDR/RR-TB regimen",
+      "stem": "Under India's updated NTEP Drug-Resistant TB guidelines, what is the preferred 6-month all-oral regimen for fluoroquinolone-susceptible MDR/RR-TB in eligible patients aged >=14 years?",
+      "options": [
+        {
+          "text": "BPaLM (Bedaquiline, Pretomanid, Linezolid, Moxifloxacin)",
+          "rationale": "The 6-month all-oral BPaLM regimen (or BPaL if fluoroquinolone-resistant) replaces older 18–20 month injectable regimens."
+        },
+        {
+          "text": "Rifampicin monotherapy for 9 months",
+          "rationale": "Contraindicated in RR-TB and breeds resistance."
+        },
+        {
+          "text": "Kanamycin + ethionamide + cycloserine for 24 months",
+          "rationale": "Obsolete toxic injectable regimen."
+        },
+        {
+          "text": "2HRZE + 4HRE standard DS-TB regimen",
+          "rationale": "Ineffective against rifampicin/isoniazid-resistant MDR-TB."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NTEP · National DR-TB Guidelines",
+          "url": "https://tbcindia.mohfw.gov.in/wp-content/uploads/2025/01/National-Guidelines-for-Management-of-DR-TB_Final.pdf",
+          "locator": "BPaLM 6-month regimen",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS06-Q3",
+      "unitId": "RS06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Legionella pneumophila classic triad and empiric coverage",
+      "stem": "A 58-year-old smoker returning from a hotel conference develops lobar pneumonia with high fever, relative bradycardia, watery diarrhea, confusion, and serum Na+ 126 mEq/L. Which diagnostic test and antibiotic are best?",
+      "options": [
+        {
+          "text": "Sputum acid-fast stain; IV ceftriaxone alone",
+          "rationale": "Beta-lactams have zero activity against intracellular Legionella."
+        },
+        {
+          "text": "Serum galactomannan; IV vancomycin",
+          "rationale": "Galactomannan screens Aspergillus; vancomycin misses Gram-negative Legionella."
+        },
+        {
+          "text": "Cold agglutinin titer; oral amoxicillin",
+          "rationale": "Cold agglutinins suggest Mycoplasma, and amoxicillin fails atypical pathogens."
+        },
+        {
+          "text": "Urine Legionella antigen; azithromycin or levofloxacin",
+          "rationale": "Pneumonia + GI diarrhea + hyponatremia + neuro symptoms = Legionella; intracellular pathogen requires macrolide or respiratory fluoroquinolone (beta-lactams fail)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Community-Acquired Pneumonia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430749/",
+          "locator": "Legionella features",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS07-Q3",
+      "unitId": "RS07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Indication for chest tube drainage in parapneumonic effusion",
+      "stem": "Thoracentesis of a right parapneumonic pleural effusion reveals turbid fluid with pH 7.12, glucose 38 mg/dL, and LDH 1,400 U/L. What is the mandatory next step alongside IV antibiotics?",
+      "options": [
+        {
+          "text": "Pleurodesis with talc immediately",
+          "rationale": "Talc pleurodesis is for recurrent malignant effusions, never active infection."
+        },
+        {
+          "text": "High-dose IV furosemide",
+          "rationale": "Diuretics do not clear an infected exudative empyema."
+        },
+        {
+          "text": "Oral antibiotics and repeat CXR in 2 weeks",
+          "rationale": "Undrained complicated effusion progresses to loculated empyema and fibrothorax."
+        },
+        {
+          "text": "Tube thoracostomy (chest tube) drainage",
+          "rationale": "Complicated parapneumonic effusion (pH <7.20, glucose <60, positive Gram stain, or frank pus/empyema) requires urgent chest tube drainage."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Pleural Effusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448189/",
+          "locator": "pH <7.20 chest tube",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS08-Q3",
+      "unitId": "RS08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Massive pulmonary embolism with shock management",
+      "stem": "A 60-year-old post-hip arthroplasty patient suddenly collapses with BP 74/46 mmHg, SpO2 82%, distended neck veins, and bedside echo showing severe RV dilation and McConnell sign (akinetic RV free wall with apical sparing). What is the definitive life-saving therapy?",
+      "options": [
+        {
+          "text": "Aggressive 4-liter normal saline bolus",
+          "rationale": "Excessive fluid overdistends the failing RV, bowing the septum into the LV and worsening shock."
+        },
+        {
+          "text": "Outpatient rivaroxaban",
+          "rationale": "Completely inappropriate for hemodynamically unstable PE."
+        },
+        {
+          "text": "Systemic thrombolysis or thrombectomy",
+          "rationale": "Massive (high-risk) PE with sustained hypotension/shock requires immediate reperfusion (systemic thrombolysis if no contraindication, or catheter/surgical embolectomy)."
+        },
+        {
+          "text": "Oral warfarin monotherapy",
+          "rationale": "Far too slow for obstructive cardiogenic shock."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Massive PE reperfusion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS09-Q3",
+      "unitId": "RS09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Mortality-reducing ventilation strategy in severe ARDS",
+      "stem": "A 50-year-old man with sepsis-induced severe ARDS (PaO2/FiO2 = 88 mmHg) is intubated. Which two interventions have proven mortality benefit in severe ARDS?",
+      "options": [
+        {
+          "text": "Low tidal volume (6 mL/kg PBW, Pplat <=30) and prone positioning",
+          "rationale": "ARDSNet lung-protective ventilation (6 mL/kg predicted body weight) + early prone positioning (>=16h/day when P/F <150) reduce mortality."
+        },
+        {
+          "text": "Routine aggressive positive fluid balance",
+          "rationale": "Conservative fluid management shortens ventilator days."
+        },
+        {
+          "text": "Routine inhaled nitric oxide and high-frequency oscillation",
+          "rationale": "Neither improves survival in adult ARDS."
+        },
+        {
+          "text": "High tidal volume (12 mL/kg actual weight) and zero PEEP",
+          "rationale": "Causes volutrauma, atelectrauma, and higher mortality."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Global Definition of ARDS",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10870872/",
+          "locator": "Lung-protective ventilation & proning",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS10-Q3",
+      "unitId": "RS10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sarcoidosis hypercalcemia mechanism",
+      "stem": "A 34-year-old woman with bilateral hilar lymphadenopathy, erythema nodosum, and non-caseating granulomas has serum calcium 11.8 mg/dL and suppressed PTH. What drives hypercalcemia in sarcoidosis?",
+      "options": [
+        {
+          "text": "Parathyroid hormone-related peptide (PTHrP) secretion",
+          "rationale": "Classic for squamous cell lung carcinoma, not sarcoidosis."
+        },
+        {
+          "text": "Direct osteolytic bone marrow invasion",
+          "rationale": "Classic for multiple myeloma."
+        },
+        {
+          "text": "Primary parathyroid adenoma",
+          "rationale": "Would present with elevated, not suppressed, PTH."
+        },
+        {
+          "text": "Macrophage 1-alpha-hydroxylase converting 25-(OH)D to active calcitriol",
+          "rationale": "Epithelioid macrophages in granulomas express unregulated 1-alpha-hydroxylase, elevating 1,25-(OH)2-vitamin D and gut Ca2+ absorption."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Interstitial Lung Disease & Sarcoidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Granuloma calcitriol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS11-Q3",
+      "unitId": "RS11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Silicosis classic infection risk and radiographic sign",
+      "stem": "A sandblaster develops upper-lobe fibrotic nodules and 'eggshell' calcification of hilar lymph nodes on chest X-ray. Because silica impairs alveolar macrophage phagolysosomes, he is at markedly increased risk of which infection?",
+      "options": [
+        {
+          "text": "Histoplasma capsulatum",
+          "rationale": "Endemic to river valley bird/bat droppings."
+        },
+        {
+          "text": "Mycobacterium tuberculosis",
+          "rationale": "Silica-damaged macrophages cannot contain M. tuberculosis, dramatically raising TB reactivation risk."
+        },
+        {
+          "text": "Bordetella pertussis",
+          "rationale": "Unrelated to silicosis."
+        },
+        {
+          "text": "Pneumocystis jirovecii",
+          "rationale": "Associated with CD4 <200 in HIV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pneumoconioses",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Silicosis eggshell and TB",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS12-Q3",
+      "unitId": "RS12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Targeted therapy for EGFR-mutant lung adenocarcinoma",
+      "stem": "A 54-year-old non-smoking woman is diagnosed with Stage IV peripheral lung adenocarcinoma harboring an activating EGFR exon 19 deletion. What is the preferred first-line systemic therapy?",
+      "options": [
+        {
+          "text": "Cisplatin plus etoposide",
+          "rationale": "Standard regimen for small cell lung cancer."
+        },
+        {
+          "text": "Crizotinib alone",
+          "rationale": "Targets ALK or ROS1 rearrangements, not EGFR mutations."
+        },
+        {
+          "text": "Immediate surgical lobectomy",
+          "rationale": "Not curative in Stage IV metastatic disease."
+        },
+        {
+          "text": "Osimertinib",
+          "rationale": "Osimertinib targets activating EGFR mutations (and T790M) with strong CNS penetration and superior survival over chemotherapy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Lung Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482357/",
+          "locator": "EGFR osimertinib",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS13-Q3",
+      "unitId": "RS13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kartagener syndrome triad and ultrastructural defect",
+      "stem": "A 22-year-old man with chronic sinusitis, daily purulent sputum, HRCT showing 'signet-ring' bronchiectasis, dextrocardia, and infertility has a defect in which ciliary protein?",
+      "options": [
+        {
+          "text": "Dynein arm",
+          "rationale": "Missing dynein arms abolish ciliary and sperm flagellar motility, causing Kartagener triad (situs inversus, chronic sinusitis, bronchiectasis)."
+        },
+        {
+          "text": "Surfactant protein B",
+          "rationale": "Causes fatal neonatal respiratory distress."
+        },
+        {
+          "text": "Alpha-1 antitrypsin",
+          "rationale": "Causes panacinar lower-lobe emphysema and cirrhosis."
+        },
+        {
+          "text": "CFTR chloride channel",
+          "rationale": "Causes cystic fibrosis (absent vas deferens, normal situs)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Bronchiectasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430810/",
+          "locator": "Kartagener dynein defect",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS14-Q3",
+      "unitId": "RS14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Immediate bedside treatment of tension pneumothorax",
+      "stem": "A 28-year-old stab-wound victim has BP 72/44 mmHg, HR 138/min, distended neck veins, tracheal deviation to the left, and absent right breath sounds with hyperresonance. What is the IMMEDIATE life-saving action?",
+      "options": [
+        {
+          "text": "Immediate needle or finger thoracostomy decompression before CXR",
+          "rationale": "Tension pneumothorax is a clinical diagnosis; immediate decompression (4th–5th ICS anterior/mid-axillary line or 2nd ICS MCL) followed by chest tube saves life — NEVER wait for CXR."
+        },
+        {
+          "text": "Intubate and apply high PEEP immediately",
+          "rationale": "Positive-pressure ventilation before decompression fatally worsens tension pneumothorax."
+        },
+        {
+          "text": "Perform urgent pericardiocentesis",
+          "rationale": "Tamponade has equal bilateral breath sounds, not unilateral hyperresonance."
+        },
+        {
+          "text": "Obtain stat portable chest X-ray first",
+          "rationale": "Waiting for imaging causes cardiac arrest."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Pneumothorax",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559090/",
+          "locator": "Tension pneumothorax decompression",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "RS15-Q3",
+      "unitId": "RS15",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hemodynamic definition of pulmonary hypertension",
+      "stem": "On right heart catheterization, which hemodynamic threshold defines precapillary pulmonary arterial hypertension (WHO Group 1 PAH)?",
+      "options": [
+        {
+          "text": "Normal mPAP with right atrial pressure > 25 mmHg",
+          "rationale": "Does not define PAH."
+        },
+        {
+          "text": "mPAP < 15 mmHg with elevated cardiac output",
+          "rationale": "Normal pulmonary arterial pressure."
+        },
+        {
+          "text": "mPAP > 20 mmHg, PCWP <= 15 mmHg, and PVR > 2 Wood units",
+          "rationale": "Updated ESC/ERS criteria define pulmonary hypertension as mPAP >20 mmHg, with precapillary PAH requiring normal PCWP (<=15) and PVR >2 WU."
+        },
+        {
+          "text": "mPAP > 20 mmHg and PCWP > 22 mmHg",
+          "rationale": "Elevated PCWP (>15 mmHg) defines postcapillary PH (WHO Group 2 left heart disease)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pulmonary Hypertension & OSA",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482461/",
+          "locator": "Precapillary PAH criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN01-Q3",
+      "unitId": "EN01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line screening and treatment for acromegaly",
+      "stem": "A 45-year-old man has coarse facial features, enlarging shoe/ring size, macroglossia, and carpal tunnel syndrome. What is the single best initial screening lab test?",
+      "options": [
+        {
+          "text": "Serum prolactin level",
+          "rationale": "Screens for prolactinoma."
+        },
+        {
+          "text": "Serum IGF-1 (insulin-like growth factor 1)",
+          "rationale": "GH is pulsatile so random GH is unreliable; serum IGF-1 reflects integrated GH secretion (confirmed by failure of GH suppression on 75g OGTT)."
+        },
+        {
+          "text": "Random morning serum growth hormone",
+          "rationale": "Pulsatile secretion causes high false-positive/negative rates."
+        },
+        {
+          "text": "24-hour urinary free cortisol",
+          "rationale": "Screens for Cushing syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pituitary Adenomas",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459347/",
+          "locator": "IGF-1 screening acromegaly",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN02-Q3",
+      "unitId": "EN02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Water deprivation and desmopressin test in AVP deficiency",
+      "stem": "A 38-year-old man with polyuria (6 L/day) and urine osmolality 120 mOsm/kg undergoes a water deprivation test; urine osmolality remains 130 mOsm/kg, then jumps to 420 mOsm/kg (>50% rise) after intranasal desmopressin (DDAVP). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Syndrome of inappropriate ADH",
+          "rationale": "Causes inappropriately concentrated urine and hyponatremia."
+        },
+        {
+          "text": "Primary polydipsia",
+          "rationale": "Urine concentrates appropriately (>600 mOsm/kg) during water deprivation alone."
+        },
+        {
+          "text": "Central AVP deficiency (central DI)",
+          "rationale": "Failure to concentrate with water deprivation followed by >50% urine osmolality jump after DDAVP confirms central ADH deficiency."
+        },
+        {
+          "text": "Nephrogenic AVP resistance",
+          "rationale": "Kidneys fail to respond to DDAVP (<10% urine osmolality rise)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetes Insipidus & SIADH",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470458/",
+          "locator": "Water deprivation + DDAVP",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN03-Q3",
+      "unitId": "EN03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Critical first step alongside levothyroxine in myxedema coma",
+      "stem": "A 74-year-old woman with severe hypothyroidism is admitted stuporous with temperature 33.4°C, HR 44/min, hypoventilation, and Na+ 122 mEq/L. Alongside IV levothyroxine, which hormone MUST be administered empirically?",
+      "options": [
+        {
+          "text": "IV propylthiouracil",
+          "rationale": "Antithyroid drug for thyroid storm, not myxedema coma."
+        },
+        {
+          "text": "IV somatostatin",
+          "rationale": "Not indicated in myxedema coma."
+        },
+        {
+          "text": "IV stress-dose hydrocortisone",
+          "rationale": "Coexisting adrenal insufficiency is common and levothyroxine accelerates cortisol clearance — giving T4 without hydrocortisone can precipitate fatal adrenal crisis."
+        },
+        {
+          "text": "IV insulin drip",
+          "rationale": "Myxedema coma causes hypoglycemia, not DKA."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Hypothyroidism & Myxedema",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519536/",
+          "locator": "Hydrocortisone in myxedema coma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN04-Q3",
+      "unitId": "EN04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Antithyroid drug selection in first trimester of pregnancy",
+      "stem": "A 28-year-old woman with Graves disease is at 7 weeks gestation with overt hyperthyroidism. Which antithyroid drug is preferred specifically during the FIRST trimester, and why?",
+      "options": [
+        {
+          "text": "Methimazole in trimester 1, then PTU in trimester 3",
+          "rationale": "Propylthiouracil (PTU) is preferred in the first trimester to avoid methimazole embryopathy, then switched to methimazole in the second and third trimesters to reduce maternal hepatotoxicity."
+        },
+        {
+          "text": "High-dose potassium iodide throughout pregnancy",
+          "rationale": "Causes fetal goiter and hypothyroidism."
+        },
+        {
+          "text": "Propylthiouracil (PTU); avoids methimazole embryopathy",
+          "rationale": "Methimazole causes aplasia cutis/choanal atresia in trimester 1 -> use PTU in trimester 1, then switch to methimazole in trimesters 2–3 to avoid PTU hepatotoxicity."
+        },
+        {
+          "text": "Radioactive iodine (I-131)",
+          "rationale": "Strictly contraindicated in pregnancy (destroys fetal thyroid)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Graves Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448195/",
+          "locator": "PTU trimester 1",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN05-Q3",
+      "unitId": "EN05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Histologic hallmark of papillary thyroid carcinoma",
+      "stem": "Fine-needle aspiration of a 2-cm thyroid nodule reveals optically clear 'Orphan Annie eye' nuclei, intranuclear pseudoinclusions, nuclear grooves, and concentric calcified psammoma bodies. Which thyroid cancer is this?",
+      "options": [
+        {
+          "text": "Papillary thyroid carcinoma",
+          "rationale": "Most common (~80%) thyroid malignancy, BRAF V600E/RET-PTC, spreads via lymphatics, excellent prognosis."
+        },
+        {
+          "text": "Medullary thyroid carcinoma",
+          "rationale": "Parafollicular C-cells in Congo-red positive amyloid stroma; secretes calcitonin."
+        },
+        {
+          "text": "Anaplastic thyroid carcinoma",
+          "rationale": "Undifferentiated pleomorphic giant/spindle cells in elderly with rapid airway invasion."
+        },
+        {
+          "text": "Follicular thyroid carcinoma",
+          "rationale": "Requires capsular/vascular invasion on surgical pathology (cannot diagnose on FNAC); spreads hematogenously."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Thyroid Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Papillary Orphan Annie nuclei",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN06-Q3",
+      "unitId": "EN06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Differentiating primary hyperparathyroidism from FHH",
+      "stem": "An asymptomatic 35-year-old woman has mild hypercalcemia (10.8 mg/dL), mildly elevated PTH, and a family history of asymptomatic hypercalcemia. Her 24-hour urine calcium-to-creatinine clearance ratio (CCCR) is 0.006 (<0.01). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Vitamin D intoxication",
+          "rationale": "Suppresses PTH and causes marked hypercalciuria."
+        },
+        {
+          "text": "Familial hypocalciuric hypercalcemia",
+          "rationale": "Inactivating CaSR mutation causes lifelong benign hypercalcemia with hypocalciuria (CCCR <0.01); parathyroidectomy is CONTRAINDICATED."
+        },
+        {
+          "text": "Humoral hypercalcemia of malignancy",
+          "rationale": "PTH is suppressed (<20 pg/mL) while PTHrP is high."
+        },
+        {
+          "text": "Single parathyroid adenoma",
+          "rationale": "Primary HPT typically has CCCR >0.02 (normal/high urinary calcium)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "FHH CCCR <0.01",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN07-Q3",
+      "unitId": "EN07",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Paget disease of bone laboratory profile and first-line therapy",
+      "stem": "A 68-year-old man notes increasing hat size, conductive hearing loss, and bowing of the tibia; labs show normal serum calcium, normal phosphate, normal PTH, and isolated alkaline phosphatase of 680 U/L. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "High-dose vitamin D alone",
+          "rationale": "Treats osteomalacia, not Paget osteoclastic remodeling."
+        },
+        {
+          "text": "IV zoledronic acid (or oral bisphosphonate)",
+          "rationale": "Bisphosphonates potently inhibit hyperactive osteoclasts in Paget disease, relieving bone pain and normalizing alkaline phosphatase."
+        },
+        {
+          "text": "Parathyroidectomy",
+          "rationale": "PTH and calcium are normal in Paget disease."
+        },
+        {
+          "text": "Daily teriparatide (PTH analog)",
+          "rationale": "Contraindicated in Paget disease due to osteosarcoma risk."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Metabolic Bone Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441901/",
+          "locator": "Paget bisphosphonates",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN08-Q3",
+      "unitId": "EN08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Interpreting ACTH and high-dose dexamethasone in Cushing syndrome",
+      "stem": "A woman with confirmed endogenous hypercortisolism has an ELEVATED plasma ACTH (95 pg/mL), and her cortisol suppresses by >50% on a high-dose (8 mg) dexamethasone suppression test. What is the source?",
+      "options": [
+        {
+          "text": "Exogenous prednisone use",
+          "rationale": "Suppresses endogenous ACTH."
+        },
+        {
+          "text": "Pituitary ACTH-secreting microadenoma",
+          "rationale": "Pituitary corticotroph adenomas retain partial glucocorticoid feedback, suppressing on high-dose dexamethasone (unlike ectopic ACTH)."
+        },
+        {
+          "text": "Ectopic ACTH from small cell lung cancer",
+          "rationale": "Fails to suppress on high-dose dexamethasone."
+        },
+        {
+          "text": "Primary cortisol-secreting adrenal adenoma",
+          "rationale": "Suppresses plasma ACTH (<5 pg/mL)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cushing Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470218/",
+          "locator": "High-dose dex suppression",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN09-Q3",
+      "unitId": "EN09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary aldosteronism initial screening ratio",
+      "stem": "A 44-year-old man with resistant hypertension on 3 drugs has serum K+ 3.1 mEq/L and mild metabolic alkalosis. What is the recommended initial screening test for primary aldosteronism?",
+      "options": [
+        {
+          "text": "24-hour urine metanephrines",
+          "rationale": "Screens for pheochromocytoma."
+        },
+        {
+          "text": "Low-dose dexamethasone suppression test",
+          "rationale": "Screens for Cushing syndrome."
+        },
+        {
+          "text": "Adrenal CT scan before biochemical testing",
+          "rationale": "Always confirm biochemically first; adrenal incidentalomas are common."
+        },
+        {
+          "text": "Morning plasma aldosterone-to-renin ratio (ARR)",
+          "rationale": "Elevated aldosterone with suppressed plasma renin activity/concentration (high ARR) is the universal first-line screen for primary aldosteronism."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Endocrine Society · 2025 Primary Aldosteronism",
+          "url": "https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism-2",
+          "locator": "ARR screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN10-Q3",
+      "unitId": "EN10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Distinguishing primary vs secondary adrenal insufficiency",
+      "stem": "A 38-year-old woman presents with fatigue, orthostatic hypotension, weight loss, serum Na+ 128 mEq/L, K+ 5.8 mEq/L, and bronze hyperpigmentation of palmar creases and buccal mucosa. Why do hyperkalemia and hyperpigmentation occur?",
+      "options": [
+        {
+          "text": "Abrupt steroid withdrawal",
+          "rationale": "Causes secondary HPA suppression without hyperkalemia or hyperpigmentation."
+        },
+        {
+          "text": "Pheochromocytoma crisis",
+          "rationale": "Causes episodic hypertension and sweating."
+        },
+        {
+          "text": "Secondary pituitary ACTH deficiency",
+          "rationale": "Spares RAAS-driven aldosterone (no hyperkalemia) and has low ACTH (no hyperpigmentation)."
+        },
+        {
+          "text": "Primary adrenal failure: aldosterone loss + high POMC/ACTH/MSH",
+          "rationale": "Only PRIMARY adrenal insufficiency (Addison) causes mineralocorticoid deficiency (hyperkalemia) and elevated POMC-derived MSH (hyperpigmentation)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Adrenal Insufficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441832/",
+          "locator": "Primary vs secondary AI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN11-Q3",
+      "unitId": "EN11",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Mandatory preoperative blockade sequence in pheochromocytoma",
+      "stem": "A 42-year-old man with episodic headaches, diaphoresis, palpitations, and markedly elevated plasma free metanephrines has a 4-cm right adrenal pheochromocytoma. Why must alpha-blockade (phenoxybenzamine/doxazosin) ALWAYS precede beta-blockade?",
+      "options": [
+        {
+          "text": "Alpha-blockers directly shrink the adrenal tumor",
+          "rationale": "They control BP and restore intravascular volume preoperatively."
+        },
+        {
+          "text": "Beta-blockers destroy phenoxybenzamine in the liver",
+          "rationale": "The danger is unopposed alpha-mediated vasoconstriction, not metabolic interaction."
+        },
+        {
+          "text": "Beta-blockade first leaves unopposed alpha-1 vasoconstriction -> crisis",
+          "rationale": "Blocking beta-2 vasodilation before alpha-1 receptors triggers catastrophic hypertensive crisis and pulmonary edema."
+        },
+        {
+          "text": "Beta-blockers cause severe rebound hypoglycemia",
+          "rationale": "Unopposed alpha crisis is the lethal rule."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Alpha before beta blockade",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN12-Q3",
+      "unitId": "EN12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Prophylactic thyroidectomy in MEN 2A/2B RET carriers",
+      "stem": "A 4-year-old child tests positive for a germline RET proto-oncogene mutation (MEN 2A) after his father was treated for pheochromocytoma and medullary thyroid carcinoma. What life-saving preventive surgery is indicated?",
+      "options": [
+        {
+          "text": "Prophylactic Whipple pancreaticoduodenectomy",
+          "rationale": "Pancreatic NETs occur in MEN 1 (MEN1 gene), not MEN 2."
+        },
+        {
+          "text": "Prophylactic bilateral adrenalectomy at age 4",
+          "rationale": "Screen annually with metanephrines; operate only if pheochromocytoma develops."
+        },
+        {
+          "text": "Observation until serum calcitonin exceeds 500 pg/mL",
+          "rationale": "Waiting for overt calcitonin elevation means metastatic MTC has already occurred."
+        },
+        {
+          "text": "Prophylactic total thyroidectomy in early childhood",
+          "rationale": "Medullary thyroid carcinoma has nearly 100% penetrance in MEN 2A/2B; early prophylactic total thyroidectomy prevents fatal MTC."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Endocrine Neoplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536980/",
+          "locator": "RET prophylactic thyroidectomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN13-Q3",
+      "unitId": "EN13",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Euglycemic diabetic ketoacidosis from SGLT2 inhibitors",
+      "stem": "A 56-year-old man with type 2 diabetes taking empagliflozin undergoes laparoscopic surgery while fasting and develops nausea, Kussmaul breathing, pH 7.18, anion gap 24, positive beta-hydroxybutyrate, and blood glucose 168 mg/dL. What is this syndrome?",
+      "options": [
+        {
+          "text": "Sulfonylurea overdose",
+          "rationale": "Causes severe hypoglycemia without ketoacidosis."
+        },
+        {
+          "text": "SGLT2 inhibitor-associated euglycemic DKA",
+          "rationale": "Glycosuria keeps glucose <250 mg/dL while insulinopenia/glucagon surge drives ketogenesis -> hold SGLT2i 3–4 days before surgery and treat with IV insulin + dextrose."
+        },
+        {
+          "text": "Hyperosmolar hyperglycemic state (HHS)",
+          "rationale": "Requires glucose >600 mg/dL without significant ketoacidosis."
+        },
+        {
+          "text": "Metformin-associated lactic acidosis",
+          "rationale": "Presents with elevated lactate, not marked beta-hydroxybutyrate ketonemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetes Pharmacotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513253/",
+          "locator": "SGLT2i euglycemic DKA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN14-Q3",
+      "unitId": "EN14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Potassium safety threshold before starting IV insulin in DKA",
+      "stem": "A 22-year-old with DKA has pH 7.08, glucose 540 mg/dL, and initial serum potassium of 2.9 mEq/L. What must be done BEFORE starting the continuous IV regular insulin infusion?",
+      "options": [
+        {
+          "text": "Administer IV sodium bicarbonate immediately",
+          "rationale": "Bicarbonate shifts even more K+ intracellularly (and is reserved for pH <6.9)."
+        },
+        {
+          "text": "Start IV insulin bolus immediately and recheck K+ in 4 hours",
+          "rationale": "Risks lethal cardiac arrest."
+        },
+        {
+          "text": "Hold insulin and replete IV potassium until K+ >= 3.3 mEq/L",
+          "rationale": "Insulin drives K+ intracellularly; starting insulin when K+ <3.3 mEq/L precipitates fatal hypokalemic ventricular arrhythmias."
+        },
+        {
+          "text": "Give IV furosemide to clear ketones",
+          "rationale": "Worsens both dehydration and hypokalemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetic Ketoacidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+          "locator": "Hold insulin if K+ <3.3",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "EN15-Q3",
+      "unitId": "EN15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Differentiating 21-hydroxylase from 11-beta-hydroxylase CAH",
+      "stem": "A 46,XX newborn has ambiguous virilized genitalia (clitoromegaly), elevated 17-hydroxyprogesterone, HYPERTENSION (BP 108/70 mmHg), and HYPOKALEMIA. Which adrenal enzyme is deficient?",
+      "options": [
+        {
+          "text": "21-hydroxylase deficiency",
+          "rationale": "Causes salt-wasting hypotension, hyponatremia, and hyperkalemia."
+        },
+        {
+          "text": "17-alpha-hydroxylase deficiency",
+          "rationale": "Causes HTN + hypokalemia WITHOUT virilization (low androgens -> 46,XY undervirilized, 46,XX absent puberty)."
+        },
+        {
+          "text": "5-alpha-reductase deficiency",
+          "rationale": "Causes ambiguous genitalia in 46,XY males without adrenal crisis or HTN."
+        },
+        {
+          "text": "11-beta-hydroxylase deficiency",
+          "rationale": "11-beta-hydroxylase deficiency virilizes females AND causes HTN + hypokalemia via mineralocorticoid-active 11-DOC (whereas 21-OH deficiency causes salt-wasting hypotension + hyperkalemia)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Congenital Adrenal Hyperplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448098/",
+          "locator": "11-beta-OH vs 21-OH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "NE01-Q3",
+      "unitId": "NE01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Anterior cerebral artery stroke clinical localization",
+      "stem": "A 66-year-old man suddenly develops weakness and sensory loss predominantly in his RIGHT LEG and foot (sparing face and arm), along with urinary incontinence and abulia. Which cerebral artery is occluded?",
+      "options": [
+        {
+          "text": "Left anterior cerebral artery (ACA)",
+          "rationale": "ACA supplies the medial frontal/parietal cortex (paracentral lobule = contralateral leg motor/sensory + micturition center)."
+        },
+        {
+          "text": "Basilar artery",
+          "rationale": "Causes bilateral quadriplegia/locked-in syndrome and cranial nerve palsies."
+        },
+        {
+          "text": "Left posterior cerebral artery (PCA)",
+          "rationale": "Causes contralateral homonymous hemianopia with macular sparing."
+        },
+        {
+          "text": "Left middle cerebral artery (MCA)",
+          "rationale": "Affects contralateral face and arm more than leg, plus aphasia (dominant)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Circle of Willis & Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534861/",
+          "locator": "ACA leg weakness",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "NE02-Q3",
+      "unitId": "NE02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Lateral medullary (Wallenberg) syndrome unique hallmark",
+      "stem": "A 59-year-old man develops acute vertigo, ipsilateral Horner syndrome, loss of pain/temperature on the left face and right body, ataxia, AND severe dysphagia with hoarseness (absent gag reflex). Occlusion of which artery causes this?",
+      "options": [
+        {
+          "text": "Superior cerebellar artery (SCA)",
+          "rationale": "Causes severe cerebellar ataxia without medullary dysphagia."
+        },
+        {
+          "text": "Left posterior inferior cerebellar artery (PICA)",
+          "rationale": "Wallenberg lateral medullary syndrome (PICA) uniquely damages nucleus ambiguus (CN IX/X -> dysphagia/hoarseness) distinguishing it from AICA (CN VII/VIII)."
+        },
+        {
+          "text": "Left anterior inferior cerebellar artery (AICA)",
+          "rationale": "Causes ipsilateral facial paralysis (CN VII) and deafness (CN VIII), sparing nucleus ambiguus."
+        },
+        {
+          "text": "Anterior spinal artery (ASA)",
+          "rationale": "Causes medial medullary syndrome (contralateral hemiparesis + ipsilateral CN XII tongue deviation)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Brainstem Stroke Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551670/",
+          "locator": "PICA Wallenberg nucleus ambiguus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "NE03-Q3",
+      "unitId": "NE03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute ischemic stroke BP threshold before IV thrombolysis",
+      "stem": "A 64-year-old man arrives 90 minutes after acute right-sided hemiparesis and aphasia; non-contrast head CT shows no hemorrhage, and BP is 196/114 mmHg. What BP target must be achieved BEFORE giving IV tenecteplase/alteplase?",
+      "options": [
+        {
+          "text": "Lower BP safely to < 185/110 mmHg",
+          "rationale": "AHA/ASA guidelines mandate BP <185/110 mmHg before IV thrombolysis (using IV labetalol/nicardipine) to prevent symptomatic intracerebral hemorrhage."
+        },
+        {
+          "text": "Permissive hypertension up to 220/120 mmHg during thrombolysis",
+          "rationale": "220/120 applies ONLY when thrombolysis is NOT given."
+        },
+        {
+          "text": "BP does not affect IV thrombolysis eligibility",
+          "rationale": "Uncontrolled BP >185/110 is a strict thrombolysis contraindication until lowered."
+        },
+        {
+          "text": "Lower BP immediately to < 120/80 mmHg",
+          "rationale": "Aggressive lowering compromises ischemic penumbra perfusion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AHA/ASA · 2026 Acute Ischemic Stroke Guideline",
+          "url": "https://professional.heart.org/en/science-news/2026-guideline-for-the-early-management-of-patients-with-acute-ischemic-stroke/top-things-to-know",
+          "locator": "Pre-thrombolysis BP <185/110",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "NE04-Q3",
+      "unitId": "NE04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pupil-involving vs pupil-sparing CN III palsy",
+      "stem": "A 55-year-old diabetic woman develops sudden right ptosis, a 'down-and-out' eye, AND a fixed 7-mm dilated right pupil. Why is urgent CTA/MRA mandatory rather than attributing this to diabetic microvascular ischemia?",
+      "options": [
+        {
+          "text": "A dilated pupil confirms myasthenia gravis",
+          "rationale": "Myasthenia gravis NEVER involves the pupil."
+        },
+        {
+          "text": "A dilated pupil confirms Horner syndrome",
+          "rationale": "Horner syndrome causes miosis (constricted pupil), not mydriasis."
+        },
+        {
+          "text": "Diabetic CN III palsy always dilates the pupil first",
+          "rationale": "Diabetic microvascular ischemia classically SPARES the pupil."
+        },
+        {
+          "text": "Superficial parasympathetic pupillary fibers are compressed by PComm aneurysm",
+          "rationale": "Parasympathetic fibers run on the OUTER surface of CN III — external compression (posterior communicating artery aneurysm) dilates the pupil, whereas diabetic ischemia spares the pupil."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Cranial Nerve Localization",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526112/",
+          "locator": "Pupil-involving CN III PComm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "NE05-Q3",
+      "unitId": "NE05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Syringomyelia cape-like sensory loss mechanism",
+      "stem": "A 32-year-old man with a Chiari I malformation suffers painless burns on both hands and shoulders; exam shows bilateral loss of pain and temperature in a 'cape-like' C4–T2 distribution with completely intact vibration and proprioception. Which tract is damaged?",
+      "options": [
+        {
+          "text": "Dorsal root ganglia bilaterally",
+          "rationale": "Causes sensory ataxia and global sensory loss."
+        },
+        {
+          "text": "Lateral corticospinal tract exclusively",
+          "rationale": "Causes UMN spastic weakness, not pure dissociated pain/temp loss."
+        },
+        {
+          "text": "Decussating spinothalamic fibers in the anterior white commissure",
+          "rationale": "An expanding central syrinx first compresses crossing lateral spinothalamic fibers in the anterior white commissure, sparing dorsal columns."
+        },
+        {
+          "text": "Dorsal columns (fasciculus gracilis and cuneatus)",
+          "rationale": "Dorsal columns carry vibration/proprioception, which are spared early."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Spinal Cord Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538135/",
+          "locator": "Syringomyelia anterior white commissure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

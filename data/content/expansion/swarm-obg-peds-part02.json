@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-obg-peds-part02",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5I051",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Preeclampsia Without Severe Features Diagnosis",
+      "stem": "A 26-year-old primigravida at 34 weeks of gestation has BP 148/94 mmHg on two readings 4 hours apart and a urine protein-to-creatinine ratio of 0.4 mg/mg, with normal platelets, creatinine, and liver enzymes. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Preeclampsia with severe features",
+          "rationale": "Severe features require BP >=160/110, platelets <100k, creatinine >1.1, transaminases >=2x ULN, pulmonary edema, or cerebral/visual symptoms."
+        },
+        {
+          "text": "Gestational hypertension alone",
+          "rationale": "Gestational hypertension requires the absence of both proteinuria and severe end-organ features."
+        },
+        {
+          "text": "Preeclampsia without severe features",
+          "rationale": "New-onset hypertension (>=140/90 mmHg) after 20 weeks with proteinuria (UPCR >=0.3 or >=300 mg/24h) and no end-organ dysfunction defines preeclampsia without severe features."
+        },
+        {
+          "text": "Chronic hypertension in pregnancy",
+          "rationale": "Chronic hypertension is diagnosed before pregnancy or prior to 20 weeks of gestation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Diagnostic Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I052",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Preeclampsia Severe Feature Without Proteinuria",
+      "stem": "A 30-year-old G1P0 at 32 weeks has BP 152/98 mmHg, urine dipstick negative for protein, platelets 78,000/uL, and AST 112 U/L. How is this condition classified?",
+      "options": [
+        {
+          "text": "Gestational hypertension with ITP",
+          "rationale": "Concurrent hypertension, thrombocytopenia, and elevated transaminases indicate severe preeclampsia/HELLP rather than incidental ITP."
+        },
+        {
+          "text": "Benign gestational thrombocytopenia",
+          "rationale": "Gestational thrombocytopenia is mild (>100,000/uL) and does not cause hypertension or transaminitis."
+        },
+        {
+          "text": "Uncomplicated chronic hypertension",
+          "rationale": "End-organ involvement with platelets <100,000/uL and elevated AST defines severe preeclampsia."
+        },
+        {
+          "text": "Preeclampsia with severe features",
+          "rationale": "Under ACOG criteria, proteinuria is not mandatory if new-onset hypertension after 20 weeks is accompanied by thrombocytopenia (<100,000/uL) or transaminases >=2x normal."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Diagnostic Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I053",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-Line Acute Antihypertensive in Pregnancy",
+      "stem": "A 28-year-old woman at 35 weeks with preeclampsia develops persistent BP 172/114 mmHg with headache. Which intravenous antihypertensive is first-line for acute severe hypertension in pregnancy?",
+      "options": [
+        {
+          "text": "Intravenous labetalol bolus dosing",
+          "rationale": "IV labetalol, IV hydralazine, or oral immediate-release nifedipine are first-line agents for acute severe hypertension (>=160/110 mmHg) in pregnancy."
+        },
+        {
+          "text": "Intravenous sodium nitroprusside",
+          "rationale": "Sodium nitroprusside is avoided except in extreme refractory emergencies due to fetal cyanide toxicity."
+        },
+        {
+          "text": "Oral losartan fifty milligrams",
+          "rationale": "Angiotensin receptor blockers are teratogenic and fetotoxic throughout pregnancy."
+        },
+        {
+          "text": "Intravenous enalaprilat infusion",
+          "rationale": "ACE inhibitors are strictly contraindicated in pregnancy due to fetal renal dysplasia, oligohydramnios, and skull hypoplasia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Antihypertensive Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I054",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Low-Dose Aspirin for Preeclampsia Prevention",
+      "stem": "A 33-year-old G2P1 woman with a history of severe preeclampsia at 31 weeks in her first pregnancy presents at 10 weeks of gestation. What prophylactic intervention reduces her risk of recurrent preeclampsia?",
+      "options": [
+        {
+          "text": "Strict dietary sodium restriction",
+          "rationale": "Sodium restriction does not prevent preeclampsia and can worsen intravascular volume depletion."
+        },
+        {
+          "text": "Low-dose aspirin starting 12-16 weeks",
+          "rationale": "ACOG/USPSTF recommend low-dose aspirin (81–150 mg daily) started between 12 and 16 weeks (optimally before 16 weeks) until delivery in high-risk women."
+        },
+        {
+          "text": "High-dose vitamin C and E daily",
+          "rationale": "Randomized trials showed vitamins C and E do not prevent preeclampsia and may increase adverse outcomes."
+        },
+        {
+          "text": "Prophylactic unfractionated heparin",
+          "rationale": "Routine heparin is not recommended for preeclampsia prevention unless antiphospholipid syndrome is present."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I055",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Eclampsia Drug of Choice",
+      "stem": "A 24-year-old primigravida at 36 weeks with BP 168/112 mmHg develops a generalized tonic-clonic seizure in the triage bay. What is the first-line anticonvulsant to prevent recurrent seizures?",
+      "options": [
+        {
+          "text": "Phenytoin IV loading infusion",
+          "rationale": "The Magpie and Eclampsia Collaborative Trials proved magnesium sulfate is far more effective than phenytoin."
+        },
+        {
+          "text": "Diazepam IV continuous infusion",
+          "rationale": "Diazepam causes more recurrent seizures and neonatal respiratory depression than magnesium sulfate."
+        },
+        {
+          "text": "Magnesium sulfate IV loading dose",
+          "rationale": "Magnesium sulfate (4–6 g IV over 15–20 min followed by 1–2 g/h infusion, or Pritchard IM regimen) is superior to phenytoin and diazepam for eclampsia."
+        },
+        {
+          "text": "Levetiracetam oral loading dose",
+          "rationale": "Levetiracetam is not first-line for eclampsia and oral administration is unsafe during/after active seizures."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Antiseizure Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I056",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Magnesium Sulfate Toxicity Earliest Sign",
+      "stem": "A 29-year-old woman receiving IV magnesium sulfate for severe preeclampsia is monitored hourly. What is the earliest clinical sign of magnesium toxicity?",
+      "options": [
+        {
+          "text": "Ventricular fibrillation arrest",
+          "rationale": "Cardiac conduction block and arrest are late, life-threatening manifestations of extreme hypermagnesemia."
+        },
+        {
+          "text": "Sudden onset of hyperreflexia",
+          "rationale": "Hyperreflexia reflects worsening preeclampsia CNS irritability, whereas magnesium toxicity causes hyporeflexia/areflexia."
+        },
+        {
+          "text": "Respiratory rate below 10 per min",
+          "rationale": "Respiratory depression occurs at higher serum magnesium levels after deep tendon reflexes are already lost."
+        },
+        {
+          "text": "Loss of deep tendon reflexes",
+          "rationale": "Patellar/deep tendon reflexes disappear first (at serum Mg ~8–10 mEq/L), preceding respiratory depression (~12–15 mEq/L) and cardiac arrest (>25 mEq/L)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Magnesium Sulfate Monitoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I057",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Magnesium Toxicity Antidote",
+      "stem": "A woman on Pritchard regimen magnesium sulfate develops absent patellar reflexes, respiratory rate 8/min, and urine output 15 mL/hour. After stopping magnesium sulfate, what is the specific antidote?",
+      "options": [
+        {
+          "text": "IV calcium gluconate 10% 10 mL",
+          "rationale": "1 g (10 mL of 10%) IV calcium gluconate given slowly over 3–5 minutes directly antagonizes magnesium at neuromuscular and cardiac membranes."
+        },
+        {
+          "text": "IV flumazenil 0.2 mg bolus",
+          "rationale": "Flumazenil reverses benzodiazepines, not magnesium sulfate."
+        },
+        {
+          "text": "IV potassium chloride 20 mEq",
+          "rationale": "Potassium does not antagonize magnesium toxicity and risks fatal arrhythmias in oliguric patients."
+        },
+        {
+          "text": "IV sodium bicarbonate 50 mEq",
+          "rationale": "Sodium bicarbonate is not the specific physiological antagonist for hypermagnesemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Magnesium Sulfate Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I058",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pritchard Regimen Dosing",
+      "stem": "In a resource-limited obstetric unit without infusion pumps, a 25-year-old eclamptic woman is started on the Pritchard regimen of magnesium sulfate. What is the standard loading dose?",
+      "options": [
+        {
+          "text": "2 g IV plus 4 g IM single buttock",
+          "rationale": "This underdoses the standard 14 g total Pritchard loading regimen."
+        },
+        {
+          "text": "4 g IV plus 10 g IM",
+          "rationale": "The Pritchard loading regimen consists of 4 g IV (20% solution over 3–5 min) plus 10 g deep IM (5 g of 50% solution into each buttock), followed by 5 g IM q4h."
+        },
+        {
+          "text": "6 g IV followed by 2 g IV hourly",
+          "rationale": "6 g IV loading plus 2 g/h IV maintenance is the Zuspan/Sibai continuous IV regimen, not Pritchard IM."
+        },
+        {
+          "text": "10 g IV bolus over two minutes",
+          "rationale": "A rapid 10 g IV bolus of magnesium sulfate causes immediate respiratory and cardiac arrest."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Antiseizure Regimens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I059",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Delivery Timing in Preeclampsia Without Severe Features",
+      "stem": "A 29-year-old woman diagnosed with preeclampsia without severe features at 34 weeks remains stable with controlled BP and reassuring fetal testing. At what gestational age is delivery recommended?",
+      "options": [
+        {
+          "text": "At 40+0 weeks of gestation",
+          "rationale": "Expectant management beyond 37+0 weeks increases maternal progression to severe disease and abruption without fetal benefit."
+        },
+        {
+          "text": "Immediately upon initial diagnosis",
+          "rationale": "Immediate delivery at 34 weeks without severe features causes avoidable prematurity."
+        },
+        {
+          "text": "At 37+0 weeks of gestation",
+          "rationale": "ACOG recommends expectant management with close surveillance until 37+0 weeks for preeclampsia without severe features, then delivery."
+        },
+        {
+          "text": "At 34+0 weeks of gestation",
+          "rationale": "34+0 weeks is the delivery threshold for preeclampsia WITH severe features, not without severe features."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Delivery Timing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I060",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "HELLP Syndrome Diagnostic Triad",
+      "stem": "A 31-year-old woman at 33 weeks with right upper quadrant pain has Hb 8.9 g/dL, schistocytes on smear, LDH 820 U/L, AST 160 U/L, and platelets 62,000/uL. What is the definitive treatment once stabilized?",
+      "options": [
+        {
+          "text": "Urgent splenectomy for platelets",
+          "rationale": "Thrombocytopenia in HELLP is consumptive microangiopathy, not splenic sequestration."
+        },
+        {
+          "text": "High-dose oral prednisolone course",
+          "rationale": "Corticosteroids do not cure HELLP syndrome or replace the need for timely delivery."
+        },
+        {
+          "text": "Expectant management until 37 weeks",
+          "rationale": "Expectant management in HELLP syndrome carries high risks of hepatic rupture, DIC, and maternal death."
+        },
+        {
+          "text": "Prompt delivery after stabilization",
+          "rationale": "HELLP syndrome (Hemolysis, Elevated Liver enzymes, Low Platelets) is a severe variant of preeclampsia whose definitive cure is delivery of the placenta."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "HELLP Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I061",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Fatty Liver of Pregnancy vs HELLP",
+      "stem": "A 28-year-old primigravida at 36 weeks presents with nausea, vomiting, jaundice, profound hypoglycemia (glucose 42 mg/dL), elevated ammonia, and coagulopathy (INR 2.4). Which diagnosis is most likely over HELLP syndrome?",
+      "options": [
+        {
+          "text": "Acute fatty liver of pregnancy",
+          "rationale": "AFLP characteristically causes severe synthetic hepatic failure—hypoglycemia, hyperammonemia, coagulopathy, and hyperbilirubinemia—which are uncommon in classic HELLP."
+        },
+        {
+          "text": "Intrahepatic cholestasis of pregnancy",
+          "rationale": "ICP presents with intense palmar-plantar pruritus and elevated bile acids without hypoglycemia or coagulopathy."
+        },
+        {
+          "text": "Uncomplicated viral hepatitis A",
+          "rationale": "Viral hepatitis A shows markedly elevated transaminases (>1000 U/L) and rarely causes severe third-trimester hypoglycemia and coagulopathy."
+        },
+        {
+          "text": "Hyperemesis gravidarum relapse",
+          "rationale": "Hyperemesis gravidarum occurs in the first trimester and does not cause hepatic failure or coagulopathy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I062",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Placenta Previa Classic Presentation",
+      "stem": "A 32-year-old G3P2 with two prior cesarean deliveries presents at 31 weeks with sudden painless, bright red vaginal bleeding. Her abdomen is soft and non-tender, and fetal heart tones are 140 bpm. What is the single contraindicated examination?",
+      "options": [
+        {
+          "text": "Careful transvaginal ultrasonography",
+          "rationale": "Transvaginal ultrasound (inserted gently without touching the cervix) is the gold standard for measuring placental-os distance."
+        },
+        {
+          "text": "Digital vaginal cervical examination",
+          "rationale": "Digital vaginal exam in suspected placenta previa can disrupt placental sinuses and trigger catastrophic hemorrhage; perform transvaginal/transabdominal ultrasound first."
+        },
+        {
+          "text": "Continuous fetal cardiotocography",
+          "rationale": "External fetal monitoring is safe and necessary to assess fetal well-being."
+        },
+        {
+          "text": "Transabdominal obstetric ultrasound",
+          "rationale": "Transabdominal ultrasound is safe and essential to localize the placenta."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Evaluation and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I063",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Placenta Previa Ultrasound Classification",
+      "stem": "On transvaginal ultrasonography at 32 weeks, the placental edge does not cover the internal cervical os but lies 12 mm away from it. How is this currently classified?",
+      "options": [
+        {
+          "text": "Velamentous cord insertion previa",
+          "rationale": "Vasa previa involves unprotected fetal vessels crossing the os, not the placental edge itself."
+        },
+        {
+          "text": "Complete central placenta previa",
+          "rationale": "Placenta previa requires placental tissue partially or completely overlying the internal cervical os."
+        },
+        {
+          "text": "Low-lying placenta implantation",
+          "rationale": "Current classification defines placenta previa as tissue covering the internal os, and low-lying placenta when the placental edge is within 20 mm of the os without covering it."
+        },
+        {
+          "text": "Normal fundal placental location",
+          "rationale": "A placental edge <=20 mm from the internal os is abnormal and carries increased intrapartum bleeding risk."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Pathophysiology and Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I064",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Placenta Accreta Spectrum Risk Factor",
+      "stem": "A 34-year-old woman at 28 weeks has an anterior placenta previa with multiple placental lacunae and loss of the retroplacental clear zone on ultrasound. What is her strongest risk factor for placenta accreta spectrum?",
+      "options": [
+        {
+          "text": "Nulliparity with maternal age 34",
+          "rationale": "Nulliparous women without prior uterine surgery have a very low risk of placenta accreta."
+        },
+        {
+          "text": "History of gestational hypertension",
+          "rationale": "Hypertensive disorders are associated with placental abruption, not morbidly adherent placenta."
+        },
+        {
+          "text": "Maternal iron deficiency anemia",
+          "rationale": "Anemia worsens tolerance to hemorrhage but does not cause abnormal trophoblastic invasion."
+        },
+        {
+          "text": "Prior cesarean with current previa",
+          "rationale": "The combination of placenta previa overlying a prior cesarean scar is the single strongest risk factor for placenta accreta spectrum (risk rises sharply with each prior CS)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Placenta Accreta Spectrum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I065",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Placenta Accreta Spectrum Planned Management",
+      "stem": "A 35-year-old G4P3 with suspected placenta percreta on MRI is stable at 34 weeks. What is the recommended definitive delivery plan at a tertiary center?",
+      "options": [
+        {
+          "text": "Cesarean hysterectomy at 34-36 weeks",
+          "rationale": "Planned cesarean hysterectomy at 34+0 to 35+6 weeks leaving the placenta undisturbed in situ avoids catastrophic hemorrhage from attempted placental separation."
+        },
+        {
+          "text": "Induce vaginal labor at 38 weeks",
+          "rationale": "Vaginal delivery is contraindicated in placenta previa and suspected placenta accreta spectrum."
+        },
+        {
+          "text": "Expectant management until 40 weeks",
+          "rationale": "Waiting until 40 weeks increases the risk of unscheduled emergency hemorrhage and labor."
+        },
+        {
+          "text": "Attempt manual placental removal first",
+          "rationale": "Attempting to peel an accreta/percreta placenta off the myometrium triggers massive, often fatal hemorrhage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Management of PAS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I066",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Placental Abruption Classic Triad",
+      "stem": "A 30-year-old smoker with chronic hypertension at 34 weeks presents with sudden severe abdominal pain, dark red vaginal bleeding, a board-like tender uterus, and fetal bradycardia. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Preterm Braxton-Hicks contractions",
+          "rationale": "Braxton-Hicks contractions are irregular, painless, and do not cause bleeding or fetal bradycardia."
+        },
+        {
+          "text": "Acute placental abruption",
+          "rationale": "Placental abruption classically presents with painful dark bleeding, uterine tenderness, hypertonic (woody) contractions, and nonreassuring FHR, strongly linked to hypertension and smoking."
+        },
+        {
+          "text": "Uncomplicated placenta previa",
+          "rationale": "Placenta previa classically causes painless bright red bleeding with a soft, non-tender uterus."
+        },
+        {
+          "text": "Ruptured vasa previa vessels",
+          "rationale": "Vasa previa causes painless bleeding immediately after membrane rupture with a soft uterus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I067",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Couvelaire Uterus Complication",
+      "stem": "During an emergency cesarean section for concealed placental abruption with fetal demise, the uterine serosa appears mottled bluish-purple from blood extravasation into the myometrium. What is the primary risk and initial management?",
+      "options": [
+        {
+          "text": "Mandatory immediate hysterectomy",
+          "rationale": "Couvelaire uterus is not itself an indication for hysterectomy unless hemorrhage is refractory to conservative measures."
+        },
+        {
+          "text": "Immediate uterine artery ligation only",
+          "rationale": "First-line management is uterotonics and correction of coagulopathy before surgical devascularization."
+        },
+        {
+          "text": "Uterine atony; manage with uterotonics",
+          "rationale": "Couvelaire uterus (uteroplacental apoplexy) predisposes to uterine atony and DIC, but usually responds to uterotonics and does NOT automatically require hysterectomy."
+        },
+        {
+          "text": "Leave abdomen open with gauze packs",
+          "rationale": "Abdominal packing is reserved for refractory coagulopathic ooze after hysterectomy, not routine Couvelaire uterus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Abruption Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I068",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vasa Previa Clinical Presentation",
+      "stem": "A 29-year-old woman at 38 weeks undergoes artificial rupture of membranes. Immediately afterward, bright red vaginal bleeding begins and the fetal heart rate drops abruptly to 70 bpm while the uterus remains soft. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Cervical polyp bleeding in labor",
+          "rationale": "Cervical polyp bleeding is maternal, minor, and does not cause abrupt severe fetal bradycardia."
+        },
+        {
+          "text": "Normal bloody show of labor",
+          "rationale": "Bloody show is scant mucoid maternal blood and never precipitates acute fetal bradycardia."
+        },
+        {
+          "text": "Concealed placental abruption",
+          "rationale": "Abruption causes uterine hypertonicity, pain, and maternal hemorrhage rather than isolated fetal exsanguination after AROM."
+        },
+        {
+          "text": "Ruptured vasa previa hemorrhage",
+          "rationale": "Vasa previa involves unprotected fetal vessels crossing the internal os; rupture of membranes lacerates fetal vessels causing rapid fetal exsanguination and bradycardia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I069",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Apt Test for Fetal Hemoglobin",
+      "stem": "In a stable patient with suspected vasa previa and light vaginal bleeding before fetal compromise, adding 1% sodium hydroxide to the blood sample leaves the supernatant pink rather than turning yellow-brown. What does this indicate?",
+      "options": [
+        {
+          "text": "Blood is of fetal origin",
+          "rationale": "Fetal hemoglobin (HbF) is alkali-resistant and remains pink in the Apt test, confirming fetal bleeding (vasa previa), whereas maternal HbA denatures to yellow-brown."
+        },
+        {
+          "text": "Patient has maternal sickle cell trait",
+          "rationale": "Adult sickle hemoglobin (HbS) is not alkali-resistant like HbF."
+        },
+        {
+          "text": "Blood is of maternal origin",
+          "rationale": "Maternal hemoglobin (HbA) denatures in alkali and turns yellow-brown in the Apt test."
+        },
+        {
+          "text": "Sample is contaminated with meconium",
+          "rationale": "Meconium does not produce an alkali-resistant pink supernatant."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Vasa Previa Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I070",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary Postpartum Hemorrhage Definition",
+      "stem": "A 27-year-old woman delivers a 4.1 kg infant vaginally. Within 2 hours, quantitative blood loss reaches 1,100 mL with maternal tachycardia of 116 bpm. Under ACOG reVITALize criteria, how is this defined?",
+      "options": [
+        {
+          "text": "Secondary postpartum hemorrhage",
+          "rationale": "Secondary PPH occurs between 24 hours and 12 weeks postpartum, not within the first 24 hours."
+        },
+        {
+          "text": "Primary postpartum hemorrhage",
+          "rationale": "ACOG defines PPH as cumulative blood loss >=1,000 mL (or blood loss with signs/symptoms of hypovolemia) within 24 hours of delivery regardless of route."
+        },
+        {
+          "text": "Normal physiological delivery loss",
+          "rationale": "Blood loss >=1,000 mL with tachycardia is pathological PPH requiring immediate resuscitation."
+        },
+        {
+          "text": "Retained lochia rubra syndrome",
+          "rationale": "There is no such entity; active hemorrhage >=1,000 mL within 24 hours is primary PPH."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Definition and Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I071",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Most Common Cause of Primary PPH",
+      "stem": "A 31-year-old grand multipara develops heavy vaginal bleeding 20 minutes after delivering twins. On abdominal palpation, the uterine fundus is soft, boggy, and above the umbilicus. What is the most common cause of primary PPH?",
+      "options": [
+        {
+          "text": "Inherited von Willebrand disease",
+          "rationale": "Coagulopathy accounts for <1% of primary PPH cases."
+        },
+        {
+          "text": "Retained succenturiate placental lobe",
+          "rationale": "Retained tissue is the second/third cause (~10%), whereas atony is by far the leading cause."
+        },
+        {
+          "text": "Uterine atony of the myometrium",
+          "rationale": "Uterine atony accounts for 70–80% of primary PPH cases, classically associated with uterine overdistension (twins, polyhydramnios, macrosomia) and multiparity."
+        },
+        {
+          "text": "Genital tract cervical laceration",
+          "rationale": "Lacerations cause brisk bleeding in the presence of a firm, well-contracted uterus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Etiology (4 Ts)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I072",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Methylergonovine Contraindication in PPH",
+      "stem": "A 29-year-old woman with severe preeclampsia develops uterine atony after vaginal delivery despite oxytocin infusion. Which uterotonic agent is contraindicated in her?",
+      "options": [
+        {
+          "text": "Intravenous tranexamic acid 1 g",
+          "rationale": "Tranexamic acid is an antifibrinolytic safe in preeclampsia and recommended within 3 hours of PPH onset."
+        },
+        {
+          "text": "Rectal misoprostol 800 micrograms",
+          "rationale": "Misoprostol (PGE1 analog) is safe in hypertensive patients and is not contraindicated in preeclampsia."
+        },
+        {
+          "text": "Intramuscular carboprost 250 mcg",
+          "rationale": "Carboprost (15-methyl PGF2-alpha) is contraindicated in asthma, not hypertension."
+        },
+        {
+          "text": "Intramuscular methylergonovine",
+          "rationale": "Methylergonovine (ergometrine) causes potent systemic vasoconstriction and is contraindicated in hypertension and preeclampsia due to risk of stroke and hypertensive crisis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Uterotonic Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I073",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Carboprost Contraindication in PPH",
+      "stem": "A 26-year-old woman with moderate persistent bronchial asthma has persistent uterine atony after oxytocin. Which second-line uterotonic must be avoided?",
+      "options": [
+        {
+          "text": "Carboprost tromethamine (PGF2-alpha)",
+          "rationale": "Carboprost (15-methyl PGF2-alpha) causes severe bronchospasm and ventilation-perfusion mismatch and is contraindicated in asthma."
+        },
+        {
+          "text": "Sublingual misoprostol 800 mcg",
+          "rationale": "Misoprostol (PGE1) is a mild bronchodilator and is safe in asthmatic patients."
+        },
+        {
+          "text": "Intramuscular methylergonovine 0.2 mg",
+          "rationale": "Methylergonovine is contraindicated in hypertension/coronary disease, not bronchial asthma."
+        },
+        {
+          "text": "High-dose intravenous oxytocin drip",
+          "rationale": "Oxytocin does not cause bronchospasm and remains safe in asthma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Uterotonic Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I074",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tranexamic Acid Timing in PPH",
+      "stem": "Based on the WOMAN trial and WHO PPH guidelines, within what time window after birth should intravenous tranexamic acid (1 g) be administered to reduce death from bleeding in PPH?",
+      "options": [
+        {
+          "text": "Only after hysterectomy fails",
+          "rationale": "TXA should be given early alongside uterotonics as soon as PPH is diagnosed, not as a last resort."
+        },
+        {
+          "text": "Within three hours of birth",
+          "rationale": "The WOMAN trial showed IV tranexamic acid 1 g significantly reduces death from bleeding when given within 3 hours of birth, with no benefit after 3 hours."
+        },
+        {
+          "text": "Routinely before fetal delivery",
+          "rationale": "Standard WHO/WOMAN guidance is therapeutic administration promptly after PPH diagnosis within 3 hours of delivery."
+        },
+        {
+          "text": "Between six and twelve hours",
+          "rationale": "Administration beyond 3 hours after birth shows no survival benefit in the WOMAN trial."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Antifibrinolytic Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I075",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Bakri Balloon Tamponade Indication",
+      "stem": "A 30-year-old woman continues to bleed from uterine atony after bimanual massage, oxytocin, methylergonovine, and carboprost, while hemodynamically stable. What is the most appropriate next uterus-sparing step?",
+      "options": [
+        {
+          "text": "Administer intravenous magnesium sulfate",
+          "rationale": "Magnesium sulfate relaxes the myometrium and worsens uterine atony."
+        },
+        {
+          "text": "Immediate peripartum hysterectomy",
+          "rationale": "Hysterectomy is reserved for life-threatening hemorrhage refractory to balloon tamponade and surgical conservation."
+        },
+        {
+          "text": "Intrauterine Bakri balloon tamponade",
+          "rationale": "Intrauterine balloon tamponade (filled with 250–500 mL saline) controls refractory atonic PPH rapidly before escalating to laparotomy or hysterectomy."
+        },
+        {
+          "text": "Oral iron and observation overnight",
+          "rationale": "Active refractory PPH requires immediate mechanical or surgical hemostasis, never passive observation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I076",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "B-Lynch Compression Suture Indication",
+      "stem": "During laparotomy for refractory atonic PPH after cesarean section, bimanual compression of the uterus visibly arrests bleeding. Which surgical uterus-preserving procedure directly mimics this effect?",
+      "options": [
+        {
+          "text": "McDonald cervical purse-string suture",
+          "rationale": "McDonald cerclage treats cervical insufficiency during pregnancy, not postpartum hemorrhage."
+        },
+        {
+          "text": "Bilateral oophorectomy procedure",
+          "rationale": "Removing the ovaries does not stop uterine atony and causes premature surgical menopause."
+        },
+        {
+          "text": "Anterior colporrhaphy repair",
+          "rationale": "Anterior colporrhaphy repairs cystocele, not postpartum hemorrhage."
+        },
+        {
+          "text": "B-Lynch brace compression suture",
+          "rationale": "The B-Lynch vertical brace suture compresses the anterior and posterior uterine walls together, effectively controlling atonic PPH (~90% success) when bimanual compression works."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Surgical Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I077",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Stepwise Uterine Devascularization",
+      "stem": "When uterotonics and compression sutures fail during laparotomy for severe PPH, surgical devascularization is performed. Ligation of which division of the internal iliac artery preserves gluteal blood supply?",
+      "options": [
+        {
+          "text": "Anterior division of internal iliac",
+          "rationale": "Bilateral ligation of the anterior division of the internal iliac (hypogastric) artery (distal to the posterior division) reduces pulse pressure while preserving superior gluteal perfusion."
+        },
+        {
+          "text": "Common iliac artery bifurcation",
+          "rationale": "Common iliac ligation causes catastrophic lower limb ischemia and is never performed for PPH."
+        },
+        {
+          "text": "External iliac artery trunk",
+          "rationale": "The external iliac supplies the lower extremity, not the uterus."
+        },
+        {
+          "text": "Posterior division of internal iliac",
+          "rationale": "Ligating the posterior division risks gluteal necrosis without reducing uterine arterial pulse pressure."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Surgical Devascularization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I078",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Traumatic PPH Clues",
+      "stem": "A 25-year-old primipara has brisk, continuous bright red vaginal bleeding immediately after a precipitous delivery of a 3.9 kg infant. The uterine fundus is firm, midline, and well-contracted below the umbilicus. What is the most likely source?",
+      "options": [
+        {
+          "text": "Secondary retained placental tissue",
+          "rationale": "Retained placental fragments typically impair uterine contraction and present with a boggy uterus."
+        },
+        {
+          "text": "Cervical or vaginal laceration",
+          "rationale": "Brisk bright red bleeding in the presence of a firm, contracted uterus and complete placenta strongly indicates genital tract trauma (cervical/vaginal tear)."
+        },
+        {
+          "text": "Refractory uterine myometrial atony",
+          "rationale": "Uterine atony presents with a soft, boggy, enlarged uterus above the umbilicus."
+        },
+        {
+          "text": "Postpartum Sheehan pituitary necrosis",
+          "rationale": "Sheehan syndrome is a late consequence of severe PPH shock, not a primary cause of acute bleeding."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Genital Tract Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I079",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Uterine Inversion Management",
+      "stem": "Immediately after excessive umbilical cord traction during the third stage of labor, a beefy red mass protrudes from the vagina, the uterine fundus is absent on abdominal palpation, and the patient is hypotensive with BP 78/46 mmHg. What is the immediate priority besides resuscitation?",
+      "options": [
+        {
+          "text": "Remove the placenta before replacement",
+          "rationale": "Removing the placenta before replacing the inverted uterus causes massive, potentially fatal hemorrhage."
+        },
+        {
+          "text": "Give oxytocin before replacement",
+          "rationale": "Oxytocin contracts the cervical ring and traps the inverted fundus; give uterotonics only AFTER successful replacement."
+        },
+        {
+          "text": "Manual replacement via Johnson maneuver",
+          "rationale": "Acute uterine inversion requires immediate manual replacement (Johnson maneuver) BEFORE removing an attached placenta, using uterine relaxants (nitroglycerin/terbutaline) if needed."
+        },
+        {
+          "text": "Pack vagina and observe six hours",
+          "rationale": "Delaying replacement worsens neurogenic and hemorrhagic shock and edema of the cervical ring."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Uterine Inversion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I080",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sheehan Syndrome Pathophysiology",
+      "stem": "A 30-year-old woman who survived severe postpartum hemorrhage requiring 6 units of packed RBCs fails to lactate postpartum and develops amenorrhea over the next 6 months. What is the underlying mechanism?",
+      "options": [
+        {
+          "text": "Posterior pituitary vasopressin excess",
+          "rationale": "Sheehan syndrome affects the anterior pituitary (prolactin, gonadotropins, TSH, ACTH); posterior pituitary diabetes insipidus is rare."
+        },
+        {
+          "text": "Bilateral adrenal cortical hemorrhage",
+          "rationale": "Adrenal hemorrhage causes acute adrenal crisis (Waterhouse-Friderichsen), not isolated agalactia and amenorrhea."
+        },
+        {
+          "text": "Autoimmune thyroid gland destruction",
+          "rationale": "Postpartum thyroiditis causes transient thyroid dysfunction, not failure of lactation with panhypopituitarism."
+        },
+        {
+          "text": "Ischemic anterior pituitary necrosis",
+          "rationale": "Sheehan syndrome results from ischemic infarction of the physiologically hypertrophied anterior pituitary during severe PPH-induced hypotension."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I081",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Secondary Postpartum Hemorrhage Cause",
+      "stem": "A 28-year-old woman returns to the emergency room on postpartum day 12 with sudden heavy vaginal bleeding, low-grade fever, and a subinvoluted, tender uterus. What is the most common cause?",
+      "options": [
+        {
+          "text": "Retained products and endometritis",
+          "rationale": "Secondary PPH (24 hours to 12 weeks postpartum) is most commonly caused by retained placental tissue, subinvolution of the placental site, and endometritis."
+        },
+        {
+          "text": "Vasa previa vessel rupture",
+          "rationale": "Vasa previa is an intrapartum antepartum hemorrhage occurring before fetal delivery."
+        },
+        {
+          "text": "Acute cervical canal laceration",
+          "rationale": "Cervical lacerations present immediately after delivery as primary PPH, not on day 12."
+        },
+        {
+          "text": "Uterine inversion of the fundus",
+          "rationale": "Uterine inversion occurs acutely during the third stage of labor."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Secondary PPH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I082",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Amniotic Fluid Embolism Presentation",
+      "stem": "During active labor at 39 weeks immediately after membrane rupture, a 34-year-old multipara develops sudden dyspnea, cyanosis, severe hypotension, cardiac arrest, followed rapidly by profuse oozing from IV sites (DIC). What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Mild gestational pulmonary edema",
+          "rationale": "Pulmonary edema does not cause instantaneous fulminant DIC and sudden cardiovascular collapse."
+        },
+        {
+          "text": "Amniotic fluid embolism syndrome",
+          "rationale": "AFE classically presents during labor or delivery with the abrupt triad of hypoxia, cardiovascular collapse, and fulminant consumptive coagulopathy (DIC)."
+        },
+        {
+          "text": "Uncomplicated eclampsia seizure",
+          "rationale": "Eclampsia causes tonic-clonic seizures in hypertensive patients without instantaneous DIC and cardiopulmonary collapse."
+        },
+        {
+          "text": "Spontaneous pneumothorax in labor",
+          "rationale": "Pneumothorax causes unilateral absent breath sounds and hypoxia but does not trigger fulminant DIC."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Obstetric Emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I083",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Perimortem Cesarean Delivery Timing",
+      "stem": "A 31-year-old woman at 34 weeks suffers sudden maternal cardiac arrest in the labor ward. CPR with left uterine displacement is started immediately. If ROSC is not achieved, when should perimortem cesarean delivery be initiated?",
+      "options": [
+        {
+          "text": "Only after moving to operating room",
+          "rationale": "Transporting the patient wastes critical minutes; perimortem cesarean is performed at the bedside."
+        },
+        {
+          "text": "Never during active maternal CPR",
+          "rationale": "Emptying the uterus >=20 weeks improves maternal venous return and CPR efficacy."
+        },
+        {
+          "text": "At four minutes of maternal arrest",
+          "rationale": "The 4-minute rule recommends initiating resuscitative hysterotomy at 4 minutes (delivering by 5 minutes) to relieve aortocaval compression and improve maternal and neonatal survival."
+        },
+        {
+          "text": "After twenty minutes of failed CPR",
+          "rationale": "Waiting 20 minutes results in irreversible maternal and fetal anoxic brain injury."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Maternal Cardiac Arrest",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I084",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Massive Transfusion Ratio in Obstetric Hemorrhage",
+      "stem": "A 33-year-old woman with placenta percreta loses 2,500 mL of blood intraoperatively with ongoing bleeding. What transfusion ratio of packed RBCs, fresh frozen plasma, and platelets is recommended in obstetric massive transfusion protocols?",
+      "options": [
+        {
+          "text": "Platelets only without red cells",
+          "rationale": "Platelets alone do not restore oxygen-carrying capacity or clotting factors."
+        },
+        {
+          "text": "Six units PRBC before any plasma",
+          "rationale": "Giving 6 units of PRBC without plasma causes severe dilutional coagulopathy and hypofibrinogenemia."
+        },
+        {
+          "text": "Crystalloids alone until Hb <5 g/dL",
+          "rationale": "Excessive crystalloid worsens hypothermia, acidosis, and coagulopathy (lethal triad)."
+        },
+        {
+          "text": "Balanced 1:1:1 blood product ratio",
+          "rationale": "Obstetric massive transfusion protocols use a balanced 1:1:1 ratio of PRBC:FFP:platelets (with cryoprecipitate if fibrinogen <200 mg/dL) to prevent dilutional coagulopathy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Massive Transfusion Protocol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I085",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Fibrinogen Threshold in Obstetric DIC",
+      "stem": "In a pregnant patient at term with placental abruption and active hemorrhage, a plasma fibrinogen level of 160 mg/dL is reported. How should this value be interpreted?",
+      "options": [
+        {
+          "text": "Critically low; give cryoprecipitate",
+          "rationale": "Normal term pregnancy fibrinogen is 400–600 mg/dL; a level <200 mg/dL in PPH strongly predicts severe hemorrhage/DIC and warrants cryoprecipitate or fibrinogen concentrate."
+        },
+        {
+          "text": "Normal physiologic pregnancy value",
+          "rationale": "While 160 mg/dL may be borderline in nonpregnant adults, it is dangerously low in term pregnancy."
+        },
+        {
+          "text": "Elevated acute-phase reactant level",
+          "rationale": "Elevated fibrinogen in pregnancy exceeds 600 mg/dL; 160 mg/dL indicates severe consumption."
+        },
+        {
+          "text": "Artifact from heparinized IV line",
+          "rationale": "In active abruption with hemorrhage, low fibrinogen reflects true consumptive coagulopathy requiring urgent replacement."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Coagulopathy in PPH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I086",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vulval Hematoma Management",
+      "stem": "Two hours after an uncomplicated vaginal delivery with episiotomy, a 24-year-old woman complains of excruciating perineal pressure and inability to void. Exam reveals a 9 cm tense, expanding purplish vulval swelling with tachycardia. What is the management?",
+      "options": [
+        {
+          "text": "Administer intramuscular oxytocin",
+          "rationale": "Oxytocin contracts the uterus and has no effect on a bleeding pudendal vessel in the vulva."
+        },
+        {
+          "text": "Incision, evacuation, and ligation",
+          "rationale": "Large (>5 cm) or rapidly expanding vulval hematomas require surgical incision, clot evacuation, ligation of bleeding vessels, and tight closure/packing."
+        },
+        {
+          "text": "Needle aspiration at the bedside",
+          "rationale": "Needle aspiration cannot evacuate organized clot and risks re-accumulation and infection."
+        },
+        {
+          "text": "Ice pack and oral ibuprofen only",
+          "rationale": "Conservative ice/analgesia is appropriate only for small (<3–5 cm), non-expanding, hemodynamically stable hematomas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Genital Tract Hematomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I087",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Hypertension Target BP in Pregnancy",
+      "stem": "Based on the CHAP trial and updated ACOG guidelines, at what blood pressure threshold should antihypertensive therapy be initiated in pregnant women with mild chronic hypertension?",
+      "options": [
+        {
+          "text": "BP >=180/120 mmHg threshold",
+          "rationale": "Waiting until 180/120 mmHg exposes the mother to severe stroke and abruption risk."
+        },
+        {
+          "text": "BP >=160/110 mmHg threshold",
+          "rationale": "The older 160/110 mmHg threshold for chronic hypertension was superseded by the CHAP trial >=140/90 mmHg recommendation."
+        },
+        {
+          "text": "BP >=140/90 mmHg threshold",
+          "rationale": "The CHAP trial demonstrated that treating chronic hypertension in pregnancy to a target <140/90 mmHg reduces preeclampsia and preterm birth without increasing SGA."
+        },
+        {
+          "text": "BP >=120/80 mmHg threshold",
+          "rationale": "Treating mild BP of 120/80 mmHg risks maternal hypotension and uteroplacental hypoperfusion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Chronic Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I088",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Methyldopa Mechanism in Pregnancy Hypertension",
+      "stem": "A 30-year-old woman with chronic hypertension in pregnancy is maintained on oral methyldopa. What is its primary mechanism of action?",
+      "options": [
+        {
+          "text": "Peripheral beta-1 receptor blocker",
+          "rationale": "Atenolol is a beta-1 blocker (avoided in pregnancy due to FGR), not methyldopa."
+        },
+        {
+          "text": "Direct arteriolar smooth muscle relaxant",
+          "rationale": "Hydralazine is a direct arteriolar vasodilator, not methyldopa."
+        },
+        {
+          "text": "L-type calcium channel antagonist",
+          "rationale": "Nifedipine is a dihydropyridine calcium channel blocker, not methyldopa."
+        },
+        {
+          "text": "Central alpha-2 adrenergic agonist",
+          "rationale": "Methyldopa is converted to alpha-methylnorepinephrine in the CNS, stimulating central alpha-2 receptors to reduce sympathetic outflow."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Antihypertensive Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I089",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atenolol Risk in Pregnancy",
+      "stem": "A 29-year-old woman with chronic hypertension was taking atenolol prior to conception. Why is switching from atenolol to labetalol or nifedipine recommended during pregnancy?",
+      "options": [
+        {
+          "text": "Associated with fetal growth restriction",
+          "rationale": "Atenolol (a selective beta-1 blocker) is linked to impaired uteroplacental perfusion and fetal growth restriction (SGA infants), whereas labetalol is preferred."
+        },
+        {
+          "text": "Induces premature uterine contractions",
+          "rationale": "Beta-blockers are not avoided because of preterm labor induction; FGR is the main concern with atenolol."
+        },
+        {
+          "text": "Produces fetal neural tube defects",
+          "rationale": "Atenolol is not a first-trimester neural tube teratogen like valproate."
+        },
+        {
+          "text": "Causes severe maternal hyperkalemia",
+          "rationale": "Atenolol does not cause severe maternal hyperkalemia as its primary obstetric contraindication."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Antihypertensive Safety",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I090",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Postpartum Preeclampsia Peak Window",
+      "stem": "A 28-year-old woman discharged 2 days after an uncomplicated term vaginal delivery returns on postpartum day 6 with severe throbbing headache, scotomata, and BP 168/108 mmHg. What is the diagnosis and priority treatment?",
+      "options": [
+        {
+          "text": "Benign postpartum fluid shift; diuretics",
+          "rationale": "Visual symptoms with severe hypertension require immediate magnesium sulfate and antihypertensives, not diuretics alone."
+        },
+        {
+          "text": "Postpartum preeclampsia; IV MgSO4",
+          "rationale": "De novo postpartum preeclampsia most commonly presents within 48 hours to 6 weeks (peak days 3–6) and requires acute antihypertensives plus magnesium sulfate for seizure prophylaxis."
+        },
+        {
+          "text": "Post-dural puncture headache; caffeine",
+          "rationale": "PDPH is positional (worse upright) and does not cause severe hypertension of 168/108 mmHg."
+        },
+        {
+          "text": "Migraine headache; oral sumatriptan",
+          "rationale": "Sumatriptan is vasoconstrictive and dangerous in severe hypertension; new severe BP with visual symptoms is severe preeclampsia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Postpartum Preeclampsia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I091",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kleihauer-Betke Test in Abruption",
+      "stem": "A 27-year-old Rh-negative woman at 32 weeks sustains blunt abdominal trauma in a motor vehicle collision with mild placental abruption. Why is a Kleihauer-Betke test ordered?",
+      "options": [
+        {
+          "text": "Diagnose maternal iron deficiency",
+          "rationale": "Iron deficiency is diagnosed by ferritin and CBC, not the Kleihauer-Betke test."
+        },
+        {
+          "text": "Confirm fetal lung surfactant maturity",
+          "rationale": "Fetal lung maturity is assessed by lamellar body count or L/S ratio on amniotic fluid, not maternal blood."
+        },
+        {
+          "text": "Quantify fetomaternal hemorrhage for RhIG",
+          "rationale": "The Kleihauer-Betke acid-elution test quantifies fetal RBCs in maternal circulation to calculate additional RhIG vials needed (1 vial of 300 mcg per 30 mL fetal whole blood)."
+        },
+        {
+          "text": "Measure maternal serum fibrinogen",
+          "rationale": "Fibrinogen is measured via Clauss coagulation assay, not acid-elution microscopy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Trauma and Abruption",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I092",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Shock Index in Obstetric Hemorrhage",
+      "stem": "A 29-year-old postpartum woman has a heart rate of 120 bpm and systolic blood pressure of 80 mmHg following vaginal delivery. What is her Shock Index and clinical significance?",
+      "options": [
+        {
+          "text": "1.5; indicates normal postpartum state",
+          "rationale": "An SI of 1.5 reflects severe hemodynamic decompensation, never normal postpartum physiology."
+        },
+        {
+          "text": "2.0; indicates isolated bradycardia",
+          "rationale": "HR 120 / SBP 80 equals 1.5, not 2.0, and represents tachycardia with hypotension."
+        },
+        {
+          "text": "0.67; indicates normal physiology",
+          "rationale": "0.67 is inverted (SBP/HR); Shock Index is HR divided by SBP."
+        },
+        {
+          "text": "1.5; indicates severe hemorrhagic shock",
+          "rationale": "Shock Index = HR / SBP = 120 / 80 = 1.5. Normal obstetric SI is 0.7–0.9; SI >=0.9 signals significant bleeding and SI >=1.4–1.5 indicates severe shock needing urgent transfusion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Hemodynamic Assessment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I093",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Placenta Previa Delivery Timing",
+      "stem": "A 32-year-old woman with uncomplicated, asymptomatic complete placenta previa (no accreta) has an otherwise normal pregnancy. At what gestational age is scheduled cesarean delivery recommended?",
+      "options": [
+        {
+          "text": "At 36+0 to 37+6 weeks gestation",
+          "rationale": "ACOG recommends scheduled cesarean delivery at 36+0 to 37+6 weeks for uncomplicated placenta previa to minimize emergency labor hemorrhage while avoiding early prematurity."
+        },
+        {
+          "text": "Induction of labor at 38 weeks",
+          "rationale": "Vaginal delivery is strictly contraindicated when the placenta covers the internal cervical os."
+        },
+        {
+          "text": "At 32+0 to 33+6 weeks gestation",
+          "rationale": "Delivering asymptomatic previa at 32–33 weeks causes avoidable neonatal RDS and NICU morbidity."
+        },
+        {
+          "text": "At 40+0 weeks after labor starts",
+          "rationale": "Waiting until 40 weeks or onset of labor risks catastrophic maternal and fetal hemorrhage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Delivery Timing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I094",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Uterine Artery Pulsatility Index Screening",
+      "stem": "Which first-trimester Doppler parameter reflects impaired trophoblastic invasion of maternal spiral arteries and helps predict early-onset preeclampsia?",
+      "options": [
+        {
+          "text": "Absent umbilical vein pulsations",
+          "rationale": "Absence of umbilical vein pulsations is normal; pulsations appear only in severe late fetal cardiac compromise."
+        },
+        {
+          "text": "Elevated uterine artery pulsatility index",
+          "rationale": "Failed spiral artery remodeling leaves high resistance in the uteroplacental bed, producing an elevated uterine artery pulsatility index (UtA-PI) and diastolic notching."
+        },
+        {
+          "text": "Elevated fetal middle cerebral PI",
+          "rationale": "Fetal hypoxia causes brain-sparing vasodilation, which LOWERS—not raises—middle cerebral artery PI."
+        },
+        {
+          "text": "Decreased maternal renal artery RI",
+          "rationale": "Maternal renal artery resistance index is not a standard first-trimester preeclampsia predictor."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I095",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "sFlt-1 to PlGF Ratio in Preeclampsia",
+      "stem": "An angiogenic biomarker assay is performed in a 30-year-old woman at 31 weeks with suspected preeclampsia. Which serum angiogenic profile characterizes the pathogenesis of preeclampsia?",
+      "options": [
+        {
+          "text": "Elevated VEGF and reduced endoglin",
+          "rationale": "In preeclampsia, free VEGF is reduced and anti-angiogenic soluble endoglin is elevated."
+        },
+        {
+          "text": "Normal sFlt-1 and elevated relaxin",
+          "rationale": "Preeclampsia is driven by marked anti-angiogenic imbalance (high sFlt-1, low PlGF)."
+        },
+        {
+          "text": "Elevated sFlt-1 and reduced PlGF",
+          "rationale": "Ischemic placenta overproduces anti-angiogenic soluble fms-like tyrosine kinase-1 (sFlt-1), which binds and depletes pro-angiogenic placental growth factor (PlGF) and VEGF."
+        },
+        {
+          "text": "Reduced sFlt-1 and elevated PlGF",
+          "rationale": "A low sFlt-1/PlGF ratio (<38) has a high negative predictive value ruling out preeclampsia in the short term."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I096",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Retained Placenta Time Cutoff",
+      "stem": "A 28-year-old woman delivers a healthy term infant vaginally. Despite active management of the third stage with oxytocin and gentle controlled cord traction, the placenta has not separated. After how many minutes is retained placenta diagnosed?",
+      "options": [
+        {
+          "text": "Two hours after fetal delivery",
+          "rationale": "Waiting 2 hours dramatically increases the risk of severe postpartum hemorrhage."
+        },
+        {
+          "text": "Five minutes after fetal delivery",
+          "rationale": "Five minutes is well within the normal physiological duration of the third stage of labor."
+        },
+        {
+          "text": "Ten minutes after fetal delivery",
+          "rationale": "Ten minutes is still normal; premature aggressive traction risks uterine inversion."
+        },
+        {
+          "text": "Thirty minutes after fetal delivery",
+          "rationale": "Failure of placental delivery within 30 minutes of birth (with active management) defines retained placenta and warrants manual removal under anesthesia with prophylactic antibiotics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Retained Placenta",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I097",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Placental Abruption Fetal Demise Mode of Delivery",
+      "stem": "A 31-year-old G3P2 at 35 weeks presents with severe placental abruption, intrauterine fetal demise, cervical dilation of 5 cm, and stable maternal hemodynamics with mild coagulopathy being corrected. What is the preferred mode of delivery?",
+      "options": [
+        {
+          "text": "Vaginal delivery with amniotomy",
+          "rationale": "When the fetus is dead and the mother is hemodynamically stable, vaginal delivery (amniotomy + oxytocin if needed) is preferred to avoid surgical bleeding from a cesarean incision in DIC."
+        },
+        {
+          "text": "Immediate classical cesarean section",
+          "rationale": "Cesarean delivery in a coagulopathic patient with fetal demise increases maternal hemorrhage and surgical morbidity."
+        },
+        {
+          "text": "Expectant management for one week",
+          "rationale": "Delaying delivery in abruption worsens DIC and maternal hemorrhage."
+        },
+        {
+          "text": "Elective cesarean after 48 hours",
+          "rationale": "Prompt delivery—preferably vaginal—is required to halt ongoing thromboplastin release and DIC."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Placenta Previa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539818/",
+          "locator": "Abruption Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I098",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Non-Pneumatic Anti-Shock Garment Role",
+      "stem": "In a primary health center managing a woman with severe PPH and hypovolemic shock awaiting ambulance transfer to a tertiary hospital, what is the primary mechanism of the Non-Pneumatic Anti-Shock Garment (NASG)?",
+      "options": [
+        {
+          "text": "Replaces need for IV blood transfusion",
+          "rationale": "The NASG is a temporizing stabilization bridge during transfer and does not replace definitive resuscitation."
+        },
+        {
+          "text": "Shunts blood to vital core organs",
+          "rationale": "The NASG applies circumferential lower-body and pelvic compression, decreasing pelvic blood flow and autotransfusing blood from the lower extremities to the heart, lungs, and brain."
+        },
+        {
+          "text": "Induces systemic vasoconstriction via drugs",
+          "rationale": "The NASG is a purely mechanical neoprene compression garment with no pharmacological agents."
+        },
+        {
+          "text": "Directly contracts uterine myometrium",
+          "rationale": "The NASG provides external vascular compression rather than direct myometrial pharmacological contraction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Emergency Stabilization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I099",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Uterine Compression Suture Complication",
+      "stem": "A 30-year-old woman who required a B-Lynch uterine compression suture for severe PPH returns 9 months later with secondary amenorrhea and cyclic pelvic pain. Which late complication should be suspected?",
+      "options": [
+        {
+          "text": "Pelvic organ prolapse stage III",
+          "rationale": "Uterine compression sutures do not weaken uterosacral or cardinal ligament support."
+        },
+        {
+          "text": "Primary ovarian insufficiency",
+          "rationale": "B-Lynch sutures compress the uterine body and do not destroy ovarian follicular reserve."
+        },
+        {
+          "text": "Intrauterine synechiae (Asherman)",
+          "rationale": "Uterine compression sutures can occasionally cause focal uterine ischemia, necrosis, or intrauterine synechiae (Asherman syndrome) obstructing menstrual outflow."
+        },
+        {
+          "text": "Cervical carcinoma in situ",
+          "rationale": "Compression sutures have no oncogenic link to cervical dysplasia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I100",
+      "unitId": "W5I-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Preeclampsia Pulmonary Edema Fluid Management",
+      "stem": "A 33-year-old woman with severe preeclampsia develops acute dyspnea, bibasilar crackles, and SpO2 88% after receiving 3 liters of IV crystalloid during labor. What is the immediate medical management?",
+      "options": [
+        {
+          "text": "Rapid infusion of another 2 L saline",
+          "rationale": "Additional crystalloid worsens alveolar flooding and respiratory failure."
+        },
+        {
+          "text": "High-dose intravenous terbutaline",
+          "rationale": "Beta-agonists like terbutaline worsen tachycardia and precipitate severe pulmonary edema."
+        },
+        {
+          "text": "Immediate intramuscular ergometrine",
+          "rationale": "Ergometrine causes severe systemic and pulmonary vasoconstriction, worsening pulmonary edema."
+        },
+        {
+          "text": "Oxygen, upright posture, IV furosemide",
+          "rationale": "Pulmonary edema in preeclampsia results from capillary leak and fluid overload; management includes oxygen, fluid restriction, upright positioning, IV furosemide, and BP control."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Complications Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

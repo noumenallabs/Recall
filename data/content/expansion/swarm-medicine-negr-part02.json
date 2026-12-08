@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-medicine-negr-part02",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5G051",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Guillain-Barré Syndrome CSF and Treatment",
+      "stem": "A 32-year-old man develops progressive symmetric ascending lower-limb weakness and areflexia 2 weeks after Campylobacter jejuni gastroenteritis. CSF analysis shows protein 145 mg/dL and 2 WBCs/µL. What is the first-line disease-modifying treatment?",
+      "options": [
+        {
+          "text": "Intravenous immunoglobulin or therapeutic plasma exchange",
+          "rationale": "Correct. IVIG (0.4 g/kg/day for 5 days) and plasma exchange are equally effective first-line therapies for GBS; combining them offers no extra benefit."
+        },
+        {
+          "text": "High-dose intravenous methylprednisolone for 5 days",
+          "rationale": "Incorrect. Corticosteroids alone are ineffective in GBS and are not recommended."
+        },
+        {
+          "text": "Oral pyridostigmine 60 mg four times daily",
+          "rationale": "Incorrect. Pyridostigmine treats neuromuscular junction dysfunction in myasthenia gravis, not demyelinating polyradiculoneuropathy."
+        },
+        {
+          "text": "Oral azithromycin for 5 days plus supportive care",
+          "rationale": "Incorrect. By the time post-infectious autoimmune GBS develops, antibiotic eradication does not reverse nerve demyelination."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Guillain-Barre Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G052",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Miller Fisher Variant of GBS Antibody",
+      "stem": "A 41-year-old man presents with acute external ophthalmoplegia, severe gait ataxia, and generalized areflexia following an upper respiratory infection. Which serum autoantibody is most strongly associated with this syndrome?",
+      "options": [
+        {
+          "text": "Anti-GM1 ganglioside IgG antibody",
+          "rationale": "Incorrect. Anti-GM1 antibodies are associated with acute motor axonal neuropathy (AMAN) and multifocal motor neuropathy."
+        },
+        {
+          "text": "Anti-GQ1b ganglioside IgG antibody",
+          "rationale": "Correct. Miller Fisher syndrome (ophthalmoplegia, ataxia, areflexia) is strongly associated (>90%) with anti-GQ1b antibodies."
+        },
+        {
+          "text": "Anti-aquaporin-4 IgG channel antibody",
+          "rationale": "Incorrect. Anti-AQP4 antibodies are diagnostic of neuromyelitis optica spectrum disorder (NMOSD)."
+        },
+        {
+          "text": "Anti-MuSK receptor tyrosine kinase antibody",
+          "rationale": "Incorrect. Anti-MuSK antibodies occur in a seronegative subset of myasthenia gravis with prominent bulbar weakness."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Guillain-Barre Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
+          "locator": "Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G053",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "GBS Respiratory Monitoring Threshold",
+      "stem": "A 45-year-old woman with Guillain-Barré syndrome is admitted to the step-down unit. Which bedside spirometric parameter is the most reliable trigger for elective endotracheal intubation?",
+      "options": [
+        {
+          "text": "Pulse oximetry oxygen saturation falling below 92%",
+          "rationale": "Incorrect. Hypoxemia is a dangerously late sign of neuromuscular ventilatory failure."
+        },
+        {
+          "text": "Arterial PaCO2 rising above 55 mmHg on room air",
+          "rationale": "Incorrect. Hypercapnia occurs late after severe diaphragmatic fatigue; waiting for it risks respiratory arrest."
+        },
+        {
+          "text": "Forced vital capacity falling below 20 mL/kg",
+          "rationale": "Correct. The 20/30/40 rule (FVC <20 mL/kg, MIP <30 cm H2O, MEP <40 cm H2O) guides early elective intubation in GBS."
+        },
+        {
+          "text": "Peak expiratory flow falling below 350 L/min",
+          "rationale": "Incorrect. Peak expiratory flow assesses airway obstruction in asthma rather than diaphragmatic strength in GBS."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Guillain-Barre Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G054",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Myasthenia Gravis vs Lambert-Eaton Myasthenic Syndrome",
+      "stem": "A 62-year-old heavy smoker presents with proximal leg weakness, dry mouth, and depressed knee reflexes that transiently improve after 10 seconds of sustained quadriceps contraction. Repetitive nerve stimulation at 50 Hz shows a 200% incremental response. Which antibody is responsible?",
+      "options": [
+        {
+          "text": "Postsynaptic nicotinic acetylcholine receptor antibody",
+          "rationale": "Incorrect. Anti-AChR antibodies cause myasthenia gravis, which shows a decremental response and worsens with exercise."
+        },
+        {
+          "text": "Postsynaptic muscle-specific kinase antibody",
+          "rationale": "Incorrect. Anti-MuSK causes bulbar-predominant myasthenia gravis without autonomic dry mouth or incremental EMG response."
+        },
+        {
+          "text": "Presynaptic voltage-gated potassium channel antibody",
+          "rationale": "Incorrect. VGKC-complex antibodies (CASPR2/LGI1) cause neuromyotonia or limbic encephalitis, not LEMS."
+        },
+        {
+          "text": "Presynaptic P/Q-type voltage-gated calcium channel antibody",
+          "rationale": "Correct. Lambert-Eaton myasthenic syndrome (often paraneoplastic from SCLC) is caused by antibodies against presynaptic P/Q-type VGCCs."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Neuromuscular Junction Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G055",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Myasthenic Crisis Acute Management",
+      "stem": "A 34-year-old woman with acetylcholine receptor-positive myasthenia gravis develops severe dysphagia, weak cough, and FVC of 14 mL/kg after starting ciprofloxacin for a UTI. After securing the airway, what is the most appropriate immediate immunomodulatory therapy?",
+      "options": [
+        {
+          "text": "Therapeutic plasma exchange or intravenous immunoglobulin",
+          "rationale": "Correct. Rapid-acting rescue therapy with plasmapheresis or IVIG is first-line in myasthenic crisis, alongside discontinuing the offending fluoroquinolone."
+        },
+        {
+          "text": "High-dose intravenous methylprednisolone bolus alone",
+          "rationale": "Incorrect. High-dose steroids alone can cause transient paradoxical worsening of myasthenic weakness and act too slowly for acute crisis."
+        },
+        {
+          "text": "Tripling oral pyridostigmine dose through nasogastric tube",
+          "rationale": "Incorrect. Excessive anticholinesterase increases bronchial secretions and risks cholinergic crisis; pyridostigmine is typically held while intubated."
+        },
+        {
+          "text": "Oral mycophenolate mofetil started as sole therapy",
+          "rationale": "Incorrect. Steroid-sparing immunosuppressants take months to work and have no role in acute crisis rescue."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Myasthenia Gravis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G056",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Drugs Precipitating Myasthenia Gravis Exacerbation",
+      "stem": "A 50-year-old woman with stable ocular and generalized myasthenia gravis is admitted for community-acquired pneumonia. Which antibiotic should be strictly avoided because it impairs neuromuscular transmission?",
+      "options": [
+        {
+          "text": "Intravenous ceftriaxone 2 g once daily",
+          "rationale": "Incorrect. Cephalosporins do not impair neuromuscular junction transmission and are safe in myasthenia gravis."
+        },
+        {
+          "text": "Intravenous gentamicin or azithromycin",
+          "rationale": "Correct. Aminoglycosides (gentamicin), macrolides (azithromycin), and fluoroquinolones impair presynaptic ACh release or postsynaptic receptors and can precipitate myasthenic crisis."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate twice daily",
+          "rationale": "Incorrect. Penicillins are generally safe and preferred in patients with myasthenia gravis."
+        },
+        {
+          "text": "Oral cephalexin 500 mg four times daily",
+          "rationale": "Incorrect. First-generation cephalosporins do not exacerbate myasthenia gravis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Myasthenia Gravis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G057",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Multiple Sclerosis Acute Relapse Therapy",
+      "stem": "A 28-year-old woman with relapsing-remitting multiple sclerosis develops acute painful monocular vision loss with a relative afferent pupillary defect and red desaturation in her left eye. What is the standard acute therapy?",
+      "options": [
+        {
+          "text": "Oral low-dose prednisone 1 mg/kg daily alone",
+          "rationale": "Incorrect. Per the Optic Neuritis Treatment Trial, oral low-dose prednisone alone increases the risk of recurrent optic neuritis."
+        },
+        {
+          "text": "Subcutaneous interferon beta-1a immediately",
+          "rationale": "Incorrect. Interferon beta is a long-term disease-modifying therapy and does not hasten recovery from an acute relapse."
+        },
+        {
+          "text": "High-dose intravenous methylprednisolone for 3 to 5 days",
+          "rationale": "Correct. High-dose IV methylprednisolone (1 g/day for 3–5 days) accelerates visual and neurological recovery in acute MS relapses."
+        },
+        {
+          "text": "Oral fingolimod loading dose in the clinic",
+          "rationale": "Incorrect. Fingolimod is a chronic DMT, not an acute relapse therapy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Multiple Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G058",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Neuromyelitis Optica Spectrum Disorder (NMOSD) Differentiation from MS",
+      "stem": "A 36-year-old woman presents with intractable hiccups and vomiting for 10 days followed by severe bilateral optic neuritis and a longitudinally extensive transverse myelitis spanning C2 to C7 on MRI. Serum anti-AQP4 IgG is positive. Which MS drug can paradoxically worsen this disorder?",
+      "options": [
+        {
+          "text": "Intravenous rituximab B-cell depletion therapy",
+          "rationale": "Incorrect. Rituximab is an effective first-line preventive therapy in NMOSD."
+        },
+        {
+          "text": "Subcutaneous satralizumab anti-IL-6 receptor therapy",
+          "rationale": "Incorrect. Satralizumab is an FDA-approved preventive therapy for AQP4-positive NMOSD."
+        },
+        {
+          "text": "Intravenous eculizumab anti-C5 complement therapy",
+          "rationale": "Incorrect. Eculizumab strongly reduces relapses in AQP4-positive NMOSD."
+        },
+        {
+          "text": "Interferon beta or natalizumab therapy",
+          "rationale": "Correct. MS therapies such as interferon-beta, fingolimod, and natalizumab can trigger severe exacerbations in NMOSD and are contraindicated."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Demyelinating Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G059",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Progressive Multifocal Leukoencephalopathy (PML) Risk in MS",
+      "stem": "A 39-year-old woman with relapsing-remitting MS treated with natalizumab for 30 months develops subacute left hemiparesis, visual field loss, and personality changes. MRI shows asymmetric subcortical white matter T2 lesions without mass effect or contrast enhancement. Which virus is responsible?",
+      "options": [
+        {
+          "text": "JC polyomavirus infecting oligodendrocytes",
+          "rationale": "Correct. Natalizumab (anti-α4-integrin) impairs CNS immune surveillance and carries a high risk of PML caused by JC virus reactivation in JCV-seropositive patients."
+        },
+        {
+          "text": "Herpes simplex virus type 1 infecting temporal cortex",
+          "rationale": "Incorrect. HSV-1 causes acute hemorrhagic necrotizing encephalitis of the medial temporal lobes."
+        },
+        {
+          "text": "Epstein-Barr virus causing primary CNS lymphoma",
+          "rationale": "Incorrect. EBV-associated primary CNS lymphoma typically shows ring or homogeneous contrast enhancement with mass effect."
+        },
+        {
+          "text": "Varicella-zoster virus causing cerebral vasculopathy",
+          "rationale": "Incorrect. VZV vasculopathy causes ischemic strokes and vessel beading on angiography rather than non-enhancing PML plaques."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Multiple Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G060",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parkinson Disease Cardinal Motor Features and First-Line Drug",
+      "stem": "A 69-year-old man presents with an asymmetric 4–6 Hz pill-rolling resting tremor of the right hand, cogwheel rigidity, bradykinesia, and stooped shuffling gait that significantly limits daily activities. Which medication is the most effective first-line therapy for motor symptom control?",
+      "options": [
+        {
+          "text": "Oral trihexyphenidyl anticholinergic therapy",
+          "rationale": "Incorrect. Anticholinergics cause significant delirium, urinary retention, and cognitive decline in older adults."
+        },
+        {
+          "text": "Oral carbidopa-levodopa combination therapy",
+          "rationale": "Correct. Carbidopa-levodopa provides the greatest symptomatic motor efficacy and is first-line for older adults with functionally disabling Parkinson disease."
+        },
+        {
+          "text": "Oral propranolol beta-blocker therapy",
+          "rationale": "Incorrect. Propranolol treats essential action tremor, not parkinsonian resting tremor or bradykinesia."
+        },
+        {
+          "text": "Oral haloperidol dopamine antagonist therapy",
+          "rationale": "Incorrect. Dopamine receptor blockers severely worsen parkinsonism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Parkinson's Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G061",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Progressive Supranuclear Palsy (PSP) Hallmarks",
+      "stem": "A 68-year-old man presents with frequent backward falls early in his illness, axial neck rigidity, pseudobulbar palsy, poor response to levodopa, and impaired vertical downward gaze. Midbrain MRI shows the 'hummingbird sign'. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Multiple system atrophy with cerebellar ataxia",
+          "rationale": "Incorrect. MSA features severe early autonomic failure (orthostasis, impotence) and the pontine 'hot cross bun' sign rather than vertical gaze palsy."
+        },
+        {
+          "text": "Corticobasal degeneration with alien limb syndrome",
+          "rationale": "Incorrect. Corticobasal degeneration causes markedly asymmetric apraxia, dystonia, and alien limb phenomenon."
+        },
+        {
+          "text": "Progressive supranuclear palsy with midbrain atrophy",
+          "rationale": "Correct. PSP (a 4R-tauopathy) classically causes early backward falls, vertical supranuclear gaze palsy (downward first), and midbrain atrophy ('hummingbird' or 'penguin' sign)."
+        },
+        {
+          "text": "Idiopathic Parkinson disease with freezing gait",
+          "rationale": "Incorrect. Idiopathic PD responds robustly to levodopa and does not cause early vertical gaze palsy or midbrain atrophy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Movement Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G062",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Wilson Disease Neurologic Presentation and Initial Screening",
+      "stem": "A 19-year-old college student develops wing-beating tremor, dysarthria, behavioral decline, and mild transaminitis. Slit-lamp exam reveals golden-brown corneal rings. Which combination of laboratory results confirms the diagnosis?",
+      "options": [
+        {
+          "text": "Elevated serum ceruloplasmin and low urinary copper",
+          "rationale": "Incorrect. Ceruloplasmin is reduced (<20 mg/dL) and 24-hour urinary copper excretion is markedly elevated in Wilson disease."
+        },
+        {
+          "text": "Elevated serum ferritin and high transferrin saturation",
+          "rationale": "Incorrect. Elevated ferritin and transferrin saturation indicate hereditary hemochromatosis, not copper overload."
+        },
+        {
+          "text": "Low serum copper with normal 24-hour urinary copper",
+          "rationale": "Incorrect. Although total serum copper is low due to low ceruloplasmin, free non-ceruloplasmin copper and 24-hour urinary copper (>100 µg/day) are high."
+        },
+        {
+          "text": "Low serum ceruloplasmin and elevated 24-hour urinary copper",
+          "rationale": "Correct. ATP7B mutation impairs biliary copper excretion and ceruloplasmin incorporation, yielding low ceruloplasmin, Kayser-Fleischer rings, and elevated 24-hour urinary copper."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Hepatolenticular Degeneration: Wilson's Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G063",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Huntington Disease Genetics and Caudate Atrophy",
+      "stem": "A 42-year-old man whose father died of a movement disorder develops progressive chorea, depression, and executive dysfunction. Brain MRI shows marked bilateral caudate nucleus atrophy with 'boxcar' frontal horns. Which molecular abnormality underlies this disease?",
+      "options": [
+        {
+          "text": "Autosomal dominant CAG trinucleotide repeat expansion on chromosome 4",
+          "rationale": "Correct. Huntington disease is caused by an autosomal dominant CAG expansion in the HTT gene on chromosome 4p, showing paternal anticipation."
+        },
+        {
+          "text": "Autosomal recessive GAA repeat expansion on chromosome 9",
+          "rationale": "Incorrect. GAA expansion in the FXN gene on chromosome 9 causes Friedreich ataxia."
+        },
+        {
+          "text": "Autosomal dominant CTG repeat expansion on chromosome 19",
+          "rationale": "Incorrect. CTG expansion in the DMPK gene on chromosome 19 causes myotonic dystrophy type 1."
+        },
+        {
+          "text": "X-linked CGG repeat expansion on X chromosome",
+          "rationale": "Incorrect. CGG expansion in FMR1 causes Fragile X syndrome and FXTAS."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Movement Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G064",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Essential Tremor First-Line Therapy",
+      "stem": "A 56-year-old man has a 5-year history of bilateral 8 Hz postural and kinetic hand tremor that interferes with writing and drinking soup, transiently improves after one glass of wine, and is present in his mother. What is the first-line pharmacotherapy?",
+      "options": [
+        {
+          "text": "Oral carbidopa-levodopa three times daily",
+          "rationale": "Incorrect. Levodopa treats Parkinson disease and has no efficacy in essential tremor."
+        },
+        {
+          "text": "Oral propranolol or primidone therapy",
+          "rationale": "Correct. Propranolol (nonselective beta-blocker) and primidone are the two established first-line agents for essential tremor."
+        },
+        {
+          "text": "Oral tetrabenazine twice daily",
+          "rationale": "Incorrect. Tetrabenazine (VMAT2 inhibitor) is used for Huntington chorea and tardive dyskinesia, not essential tremor."
+        },
+        {
+          "text": "Oral benztropine 2 mg daily",
+          "rationale": "Incorrect. Anticholinergics are ineffective for essential tremor and carry cognitive side effects."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Movement Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G065",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Amyotrophic Lateral Sclerosis Clinical Hallmark and Therapy",
+      "stem": "A 59-year-old man presents with progressive asymmetric hand weakness, tongue fasciculations, brisk knee reflexes with extensor plantars, and completely normal sensory examination and bowel/bladder function. Which drug modestly prolongs tracheostomy-free survival by reducing glutamate excitotoxicity?",
+      "options": [
+        {
+          "text": "Oral pyridostigmine 60 mg every 6 hours",
+          "rationale": "Incorrect. Pyridostigmine is used in myasthenia gravis and does not alter ALS progression."
+        },
+        {
+          "text": "Intravenous immunoglobulin monthly infusions",
+          "rationale": "Incorrect. IVIG treats autoimmune neuropathies like CIDP and MMN, not neurodegenerative ALS."
+        },
+        {
+          "text": "Oral riluzole 50 mg twice daily",
+          "rationale": "Correct. Riluzole inhibits presynaptic glutamate release and blocks NMDA/sodium channels, extending survival in ALS by ~2–3 months."
+        },
+        {
+          "text": "Oral pramipexole titrated over 4 weeks",
+          "rationale": "Incorrect. Pramipexole is a dopamine agonist for Parkinson disease and restless legs syndrome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Amyotrophic Lateral Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G066",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Restless Legs Syndrome Iron Assessment and Treatment",
+      "stem": "A 47-year-old woman reports an irresistible urge to move her legs every evening when resting, relieved temporarily by walking. Before initiating pharmacotherapy, which laboratory test is essential to check and replete if low?",
+      "options": [
+        {
+          "text": "Serum ceruloplasmin and 24-hour copper",
+          "rationale": "Incorrect. Copper studies evaluate Wilson disease, not restless legs syndrome."
+        },
+        {
+          "text": "Serum creatine kinase and aldolase",
+          "rationale": "Incorrect. Muscle enzymes assess myopathy rather than sensory-motor RLS."
+        },
+        {
+          "text": "Serum acetylcholine receptor antibodies",
+          "rationale": "Incorrect. AChR antibodies diagnose myasthenia gravis."
+        },
+        {
+          "text": "Serum ferritin and transferrin saturation",
+          "rationale": "Correct. Iron deficiency (ferritin <75 ng/mL or TSAT <20%) impairs CNS dopamine synthesis and is a major reversible driver of RLS; alpha-2-delta ligands (gabapentin/pregabalin) are now preferred over dopamine agonists to avoid augmentation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Movement Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G067",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Empiric Bacterial Meningitis Regimen in Older Adults",
+      "stem": "A 64-year-old man presents with fever, nuchal rigidity, and confusion. CSF shows 1,800 neutrophils/µL, glucose 22 mg/dL, and protein 240 mg/dL. Which empiric antimicrobial plus adjunctive regimen is recommended before culture results return?",
+      "options": [
+        {
+          "text": "Vancomycin, ceftriaxone, ampicillin, and intravenous dexamethasone",
+          "rationale": "Correct. Adults >50 years require coverage for S. pneumoniae, N. meningitidis, and Listeria monocytogenes (ampicillin), plus early IV dexamethasone for pneumococcal meningitis."
+        },
+        {
+          "text": "Ceftriaxone monotherapy without corticosteroids or ampicillin",
+          "rationale": "Incorrect. Ceftriaxone misses penicillin-resistant S. pneumoniae (needs vancomycin) and Listeria monocytogenes (needs ampicillin)."
+        },
+        {
+          "text": "Oral doxycycline plus intravenous acyclovir alone",
+          "rationale": "Incorrect. This regimen fails to cover pyogenic bacterial meningitis pathogens."
+        },
+        {
+          "text": "Vancomycin plus metronidazole without a cephalosporin",
+          "rationale": "Incorrect. Metronidazole treats anaerobic brain abscesses, not community-acquired bacterial meningitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G068",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Herpes Simplex Encephalitis Classic MRI and Treatment",
+      "stem": "A 38-year-old man presents with 3 days of fever, bizarre behavior, olfactory hallucinations, and a focal seizure. CSF shows 85 lymphocytes/µL, 40 RBCs/µL, and normal glucose. MRI FLAIR shows asymmetric hyperintensity in the left medial temporal lobe and insular cortex. What is the immediate treatment?",
+      "options": [
+        {
+          "text": "Oral valacyclovir 1 g three times daily",
+          "rationale": "Incorrect. Oral valacyclovir does not achieve adequate immediate CSF levels for life-threatening HSV encephalitis."
+        },
+        {
+          "text": "Intravenous acyclovir 10 mg/kg every 8 hours",
+          "rationale": "Correct. High-dose IV acyclovir (10 mg/kg q8h for 14–21 days) must be started immediately upon suspicion of HSV-1 encephalitis while awaiting CSF PCR."
+        },
+        {
+          "text": "Intravenous ganciclovir 5 mg/kg every 12 hours",
+          "rationale": "Incorrect. Ganciclovir is reserved for CMV encephalitis in severely immunocompromised hosts."
+        },
+        {
+          "text": "Intravenous amphotericin B plus flucytosine",
+          "rationale": "Incorrect. Amphotericin B plus flucytosine is induction therapy for cryptococcal meningitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G069",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tuberculous Meningitis CSF Profile and Adjunctive Steroids",
+      "stem": "A 31-year-old man from India presents with 3 weeks of low-grade fever, headache, and right abducens nerve palsy. CSF shows 220 lymphocytes/µL, protein 310 mg/dL, glucose 24 mg/dL, and elevated ADA. Brain MRI reveals basal meningeal enhancement and hydrocephalus. Alongside 4-drug ATT, what adjunctive therapy reduces mortality?",
+      "options": [
+        {
+          "text": "Oral acetazolamide monotherapy for 2 weeks",
+          "rationale": "Incorrect. Acetazolamide does not reduce TBM mortality or basal exudate-mediated vasculitis."
+        },
+        {
+          "text": "Intravenous mannitol infusions every 6 hours",
+          "rationale": "Incorrect. Mannitol is a temporary osmotic measure and does not replace anti-inflammatory mortality-reducing therapy."
+        },
+        {
+          "text": "Tapering systemic dexamethasone or prednisolone for 6 to 8 weeks",
+          "rationale": "Correct. Adjunctive corticosteroids (dexamethasone or prednisolone tapered over 6–8 weeks) significantly reduce mortality in tuberculous meningitis."
+        },
+        {
+          "text": "Intrathecal amphotericin B twice weekly",
+          "rationale": "Incorrect. Amphotericin B is an antifungal agent with no activity against Mycobacterium tuberculosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G070",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Neurocysticercosis Viable Parenchymal Cyst Management",
+      "stem": "A 24-year-old man presents with a first focal-to-bilateral tonic-clonic seizure. Contrast MRI brain shows two 1 cm thin-walled parenchymal cysts with eccentric scolices and surrounding edema. Fundoscopy rules out ocular cysticercosis. Alongside an antiseizure medication, what is the optimal medical regimen?",
+      "options": [
+        {
+          "text": "Albendazole alone without corticosteroids",
+          "rationale": "Incorrect. Cysticidal therapy without steroids provokes severe pericystic inflammation, cerebral edema, and status epilepticus."
+        },
+        {
+          "text": "High-dose intravenous ceftriaxone for 4 weeks",
+          "rationale": "Incorrect. Ceftriaxone treats bacterial brain abscesses, not Taenia solium larvae."
+        },
+        {
+          "text": "Immediate craniotomy for cyst excision",
+          "rationale": "Incorrect. Uncomplicated parenchymal cysts are managed medically; surgery is reserved for intraventricular cysts causing hydrocephalus."
+        },
+        {
+          "text": "Albendazole plus systemic corticosteroids",
+          "rationale": "Correct. Albendazole (often with praziquantel if >2 cysts) combined with dexamethasone or prednisolone before and during therapy prevents inflammatory seizures."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G071",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Sporadic Creutzfeldt-Jakob Disease Diagnostic Markers",
+      "stem": "A 66-year-old woman develops rapidly progressive dementia over 3 months accompanied by startle myoclonus and cerebellar ataxia. EEG shows periodic sharp wave complexes at 1 Hz, and MRI DWI shows cortical ribboning and pulvinar/striatal hyperintensity. Which CSF test has the highest diagnostic specificity?",
+      "options": [
+        {
+          "text": "CSF real-time quaking-induced conversion (RT-QuIC) assay",
+          "rationale": "Correct. CSF RT-QuIC detects misfolded prion protein (PrPSc) with >98% specificity and >90% sensitivity, outperforming 14-3-3 protein."
+        },
+        {
+          "text": "CSF oligoclonal bands and elevated IgG index",
+          "rationale": "Incorrect. Oligoclonal bands indicate intrathecal IgG synthesis in multiple sclerosis and inflammatory CNS disorders."
+        },
+        {
+          "text": "CSF cryptococcal antigen lateral flow assay",
+          "rationale": "Incorrect. CrAg diagnoses Cryptococcus neoformans meningitis."
+        },
+        {
+          "text": "CSF angiotensin-converting enzyme level",
+          "rationale": "Incorrect. CSF ACE is occasionally checked for neurosarcoidosis, not prion disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G072",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cryptococcal Meningitis Induction Therapy in HIV",
+      "stem": "A 35-year-old man with untreated HIV (CD4 count 28 cells/µL) presents with 2 weeks of severe headache and diplopia. CSF opening pressure is 36 cm H2O, and CSF cryptococcal antigen is strongly positive. What is the preferred induction antifungal regimen?",
+      "options": [
+        {
+          "text": "Oral fluconazole 200 mg once daily monotherapy",
+          "rationale": "Incorrect. Low-dose fluconazole monotherapy has high early mortality and is reserved only for maintenance after induction."
+        },
+        {
+          "text": "Liposomal amphotericin B plus flucytosine with serial LP",
+          "rationale": "Correct. Induction with liposomal amphotericin B plus flucytosine, combined with therapeutic lumbar punctures for elevated ICP, is the gold standard."
+        },
+        {
+          "text": "Oral voriconazole 200 mg twice daily alone",
+          "rationale": "Incorrect. Voriconazole is first-line for invasive aspergillosis, not cryptococcal meningitis."
+        },
+        {
+          "text": "Intravenous caspofungin 50 mg once daily",
+          "rationale": "Incorrect. Echinocandins have no intrinsic activity against Cryptococcus species."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G073",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CNS Toxoplasmosis vs Primary CNS Lymphoma in HIV",
+      "stem": "A 38-year-old man with HIV (CD4 42 cells/µL) presents with right hemiparesis and seizures. MRI brain shows three ring-enhancing lesions in the basal ganglia with surrounding edema, and serum Toxoplasma IgG is positive. What is the appropriate initial step?",
+      "options": [
+        {
+          "text": "Immediate stereotactic brain biopsy before medical therapy",
+          "rationale": "Incorrect. Brain biopsy is reserved for patients who fail to respond clinically and radiologically after 10–14 days of empiric anti-Toxoplasma therapy."
+        },
+        {
+          "text": "Whole-brain radiation therapy and methotrexate",
+          "rationale": "Incorrect. Lymphoma therapy is not initiated without histologic confirmation."
+        },
+        {
+          "text": "Empiric pyrimethamine, sulfadiazine, and leucovorin trial",
+          "rationale": "Correct. Multiple ring-enhancing basal ganglia lesions in a Toxoplasma-seropositive AIDS patient warrant an empiric 2-week trial of pyrimethamine plus sulfadiazine (or TMP-SMX) with leucovorin."
+        },
+        {
+          "text": "Intravenous acyclovir and dexamethasone for 21 days",
+          "rationale": "Incorrect. Acyclovir treats HSV encephalitis, not ring-enhancing toxoplasmosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G074",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Anti-NMDA Receptor Autoimmune Encephalitis",
+      "stem": "A 22-year-old woman develops acute psychosis, orofacial dyskinesias, catatonia, hypoventilation, and autonomic instability over 2 weeks. CSF shows mild lymphocytic pleocytosis and anti-NMDA receptor IgG antibodies. Which underlying neoplasm must be urgently screened for?",
+      "options": [
+        {
+          "text": "Small cell lung carcinoma in the mediastinum",
+          "rationale": "Incorrect. SCLC is classically associated with anti-Hu, anti-CRMP5, and LEMS (anti-VGCC), not ovarian anti-NMDA encephalitis."
+        },
+        {
+          "text": "Thymoma in the anterior mediastinum",
+          "rationale": "Incorrect. Thymoma is associated with myasthenia gravis and Morvan syndrome."
+        },
+        {
+          "text": "Renal cell carcinoma in the retroperitoneum",
+          "rationale": "Incorrect. Renal cell carcinoma is not characteristically linked to anti-NMDA receptor encephalitis."
+        },
+        {
+          "text": "Ovarian mature or immature teratoma",
+          "rationale": "Correct. Up to 40–50% of young women with anti-NMDA receptor encephalitis harbor an ovarian teratoma; early tumor resection plus immunotherapy improves recovery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Autoimmune Encephalitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G075",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CIDP vs GBS Differentiation and Corticosteroid Response",
+      "stem": "A 54-year-old man develops slowly progressive symmetric proximal and distal limb weakness, stocking-glove sensory loss, and areflexia over 12 weeks. Nerve conduction studies show multifocal conduction block and prolonged distal latencies, and CSF protein is 160 mg/dL with 1 WBC/µL. How does first-line therapy differ from GBS?",
+      "options": [
+        {
+          "text": "Systemic corticosteroids are effective first-line therapy alongside IVIG",
+          "rationale": "Correct. Unlike acute GBS (nadir <4 weeks) where steroids fail, CIDP (progression >8 weeks) responds well to corticosteroids, IVIG, or plasma exchange."
+        },
+        {
+          "text": "Oral pyridostigmine is the sole recommended first-line drug",
+          "rationale": "Incorrect. Pyridostigmine is ineffective for chronic demyelinating polyneuropathy."
+        },
+        {
+          "text": "Plasma exchange is strictly contraindicated in chronic neuropathy",
+          "rationale": "Incorrect. Plasma exchange is an effective first-line therapy in CIDP."
+        },
+        {
+          "text": "No immunotherapy is indicated because CIDP resolves spontaneously",
+          "rationale": "Incorrect. Untreated CIDP causes progressive axonal loss and permanent disability."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Guillain-Barre Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532254/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G076",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Botulism Descending Paralysis and Antitoxin",
+      "stem": "A 46-year-old man presents 24 hours after eating home-canned beans with blurred vision, dilated unreactive pupils, ptosis, dysarthria, and symmetric descending flaccid weakness while remaining afebrile and fully alert. What is the mechanism of toxin action?",
+      "options": [
+        {
+          "text": "Competitive blockade of postsynaptic nicotinic receptors",
+          "rationale": "Incorrect. Postsynaptic AChR blockade occurs in myasthenia gravis and curare/cobra venom poisoning."
+        },
+        {
+          "text": "Cleavage of SNARE proteins preventing presynaptic ACh release",
+          "rationale": "Correct. Botulinum toxin cleaves presynaptic SNARE proteins (SNAP-25, synaptobrevin, syntaxin), blocking acetylcholine exocytosis at neuromuscular and autonomic synapses."
+        },
+        {
+          "text": "Inhibition of acetylcholinesterase in the synaptic cleft",
+          "rationale": "Incorrect. Acetylcholinesterase inhibition causes cholinergic excess (organophosphate poisoning), not dry descending paralysis."
+        },
+        {
+          "text": "Destruction of myelin sheath by anti-ganglioside antibodies",
+          "rationale": "Incorrect. Autoimmune demyelination describes Guillain-Barré syndrome, which typically ascends."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Neuromuscular Transmission",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G077",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Myotonic Dystrophy Type 1 Systemic Manifestations",
+      "stem": "A 29-year-old man presents with hatchet-shaped facial wasting, frontal balding, inability to relax his hand grip after shaking hands, bilateral iridescent cataracts, and first-degree AV block on ECG. What is the most common cause of premature mortality in this condition?",
+      "options": [
+        {
+          "text": "Ruptured intracranial berry aneurysm hemorrhage",
+          "rationale": "Incorrect. Berry aneurysms are associated with ADPKD, not myotonic dystrophy."
+        },
+        {
+          "text": "Fulminant hepatic failure from copper overload",
+          "rationale": "Incorrect. Hepatic failure from copper accumulation occurs in Wilson disease."
+        },
+        {
+          "text": "Respiratory failure and malignant cardiac conduction arrhythmias",
+          "rationale": "Correct. Respiratory muscle weakness/pneumonia and cardiac conduction defects/arrhythmias are the leading causes of death in DM1."
+        },
+        {
+          "text": "End-stage renal failure from immune glomerulonephritis",
+          "rationale": "Incorrect. Glomerulonephritis is not a feature of myotonic dystrophy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Myopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G078",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Duchenne vs Becker Muscular Dystrophy Pathophysiology",
+      "stem": "A 5-year-old boy has progressive proximal hip weakness, calf pseudohypertrophy, Gowers sign, and serum creatine kinase of 18,000 U/L. Genetic testing reveals an out-of-frame deletion in the dystrophin gene. Which molecular difference explains the milder phenotype of Becker muscular dystrophy?",
+      "options": [
+        {
+          "text": "Autosomal dominant inheritance instead of X-linked recessive",
+          "rationale": "Incorrect. Both Duchenne and Becker muscular dystrophies are X-linked recessive disorders of the DMD gene."
+        },
+        {
+          "text": "Trinucleotide CAG repeat expansion in the androgen receptor",
+          "rationale": "Incorrect. CAG expansion in the androgen receptor causes Kennedy disease (spinal and bulbar muscular atrophy)."
+        },
+        {
+          "text": "Mitochondrial DNA point mutation affecting oxidative phosphorylation",
+          "rationale": "Incorrect. Mitochondrial mutations cause MELAS, MERRF, or Kearns-Sayre syndrome."
+        },
+        {
+          "text": "In-frame deletion producing truncated partially functional dystrophin",
+          "rationale": "Correct. Out-of-frame deletions abolish dystrophin completely (Duchenne), whereas in-frame deletions yield partially functional dystrophin (Becker)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Myopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G079",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Friedreich Ataxia Cardiomyopathy and Scoliosis",
+      "stem": "A 14-year-old boy presents with progressive gait ataxia, loss of vibration and proprioception, absent ankle reflexes, extensor plantar responses, pes cavus, and kyphoscoliosis. Which cardiac complication is the leading cause of death in this disorder?",
+      "options": [
+        {
+          "text": "Hypertrophic cardiomyopathy progressing to heart failure",
+          "rationale": "Correct. Friedreich ataxia (frataxin deficiency from GAA expansion) frequently causes concentric hypertrophic cardiomyopathy and arrhythmias, the leading cause of mortality."
+        },
+        {
+          "text": "Ascending thoracic aortic dissection from cystic medial necrosis",
+          "rationale": "Incorrect. Aortic root dissection is characteristic of Marfan syndrome and Loeys-Dietz syndrome."
+        },
+        {
+          "text": "Calcific bicuspid aortic valve stenosis in adolescence",
+          "rationale": "Incorrect. Bicuspid aortic valve is associated with Turner syndrome and coarctation, not Friedreich ataxia."
+        },
+        {
+          "text": "Libman-Sacks nonbacterial thrombotic endocarditis",
+          "rationale": "Incorrect. Libman-Sacks endocarditis occurs in systemic lupus erythematosus and antiphospholipid syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Ataxias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G080",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Subacute Combined Degeneration of Spinal Cord",
+      "stem": "A 58-year-old strict vegan presents with symmetric paresthesias in the feet, positive Romberg sign, loss of vibration sense at the ankles, spastic lower limbs, and brisk knee reflexes with absent ankle jerks. MRI cervical spine shows an 'inverted V' T2 hyperintensity in the dorsal columns. What is the most sensitive confirmatory test?",
+      "options": [
+        {
+          "text": "Serum folate and red blood cell folate levels",
+          "rationale": "Incorrect. Folate deficiency causes megaloblastic anemia but does NOT cause subacute combined degeneration of the spinal cord."
+        },
+        {
+          "text": "Serum methylmalonic acid and homocysteine levels",
+          "rationale": "Correct. Vitamin B12 deficiency elevates both methylmalonic acid (MMA) and homocysteine; MMA is especially sensitive when serum B12 is borderline."
+        },
+        {
+          "text": "Serum anti-aquaporin-4 IgG antibody assay",
+          "rationale": "Incorrect. AQP4 antibodies diagnose NMOSD, which causes longitudinally extensive myelitis rather than dorsal column inverted-V sign."
+        },
+        {
+          "text": "Serum creatine kinase and electromyography",
+          "rationale": "Incorrect. CK and EMG evaluate myopathy or anterior horn disease rather than B12 myeloneuropathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Metabolic Encephalopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G081",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Neuroleptic Malignant Syndrome vs Serotonin Syndrome",
+      "stem": "A 33-year-old man recently started on haloperidol develops fever of 40.2°C, diffuse lead-pipe rigidity, autonomic instability, mutism, and creatine kinase of 24,000 U/L. Unlike serotonin syndrome, which examination finding favors neuroleptic malignant syndrome?",
+      "options": [
+        {
+          "text": "Spontaneous inducible ankle clonus and hyperreflexia",
+          "rationale": "Incorrect. Hyperreflexia and inducible/spontaneous clonus are hallmarks of serotonin syndrome, not NMS."
+        },
+        {
+          "text": "Hyperactive bowel sounds with profuse watery diarrhea",
+          "rationale": "Incorrect. Gastrointestinal hyperactivity and diarrhea are prominent in serotonin syndrome."
+        },
+        {
+          "text": "Bradyreflexia with diffuse lead-pipe rigidity over days",
+          "rationale": "Correct. NMS develops more gradually (days) with lead-pipe rigidity and hyporeflexia/bradyreflexia, whereas serotonin syndrome develops rapidly (<24h) with clonus and hyperreflexia."
+        },
+        {
+          "text": "Rapid onset within 2 hours of starting an SSRI",
+          "rationale": "Incorrect. Rapid onset after serotonergic agents points to serotonin syndrome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Drug- Or Toxin-Induced Movement Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G082",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Dystonic Reaction Immediate Treatment",
+      "stem": "A 22-year-old man receives IV metoclopramide for gastroenteritis and 3 hours later develops painful involuntary upward deviation of both eyes (oculogyric crisis) and torticollis. What is the immediate treatment of choice?",
+      "options": [
+        {
+          "text": "Intravenous dantrolene 2.5 mg/kg bolus",
+          "rationale": "Incorrect. Dantrolene is used for malignant hyperthermia and severe neuroleptic malignant syndrome."
+        },
+        {
+          "text": "Oral propranolol 40 mg single dose",
+          "rationale": "Incorrect. Propranolol is first-line for antipsychotic-induced akathisia, not acute dystonia."
+        },
+        {
+          "text": "Oral valbenazine 40 mg once daily",
+          "rationale": "Incorrect. Valbenazine (VMAT2 inhibitor) treats chronic tardive dyskinesia, not acute dystonia."
+        },
+        {
+          "text": "Intravenous diphenhydramine or benztropine",
+          "rationale": "Correct. Parenteral anticholinergics (benztropine or diphenhydramine) rapidly reverse acute dopamine-blocker-induced dystonia within minutes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Drug- Or Toxin-Induced Movement Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G083",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Multiple System Atrophy (MSA) MRI Hallmark",
+      "stem": "A 61-year-old man presents with symmetric parkinsonism poorly responsive to levodopa, severe orthostatic hypotension, erectile dysfunction, and cerebellar ataxia. T2-weighted axial MRI of the pons shows a cruciform hyperintensity. What is this radiologic sign called?",
+      "options": [
+        {
+          "text": "Hot cross bun sign of pontocerebellar degeneration",
+          "rationale": "Correct. Selective degeneration of transverse pontocerebellar fibers and pontine neurons in MSA-C produces the classic 'hot cross bun' sign."
+        },
+        {
+          "text": "Eye of the tiger sign of globus pallidus",
+          "rationale": "Incorrect. The 'eye of the tiger' sign in the globus pallidus characterizes pantothenate kinase-associated neurodegeneration (PKAN)."
+        },
+        {
+          "text": "Face of the giant panda sign in midbrain",
+          "rationale": "Incorrect. The 'face of the giant panda' sign in the midbrain is classic for Wilson disease."
+        },
+        {
+          "text": "Pulvinar hockey-stick sign in posterior thalamus",
+          "rationale": "Incorrect. The pulvinar/hockey-stick sign is classic for variant Creutzfeldt-Jakob disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Movement Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G084",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Charcot-Marie-Tooth Disease Type 1A Genetics",
+      "stem": "A 20-year-old man presents with distal leg wasting ('inverted champagne bottle' legs), high-arched feet (pes cavus), hammer toes, and uniformly slowed nerve conduction velocities (<38 m/s). Which genetic alteration causes the most common form of this neuropathy?",
+      "options": [
+        {
+          "text": "Deletion of SMN1 gene on chromosome 5q",
+          "rationale": "Incorrect. SMN1 deletion causes spinal muscular atrophy, a pure motor anterior horn cell disease."
+        },
+        {
+          "text": "Duplication of PMP22 gene on chromosome 17p11.2",
+          "rationale": "Correct. CMT1A (70% of demyelinating CMT) is caused by an autosomal dominant duplication of the peripheral myelin protein 22 (PMP22) gene."
+        },
+        {
+          "text": "Mutation of SOD1 gene on chromosome 21q",
+          "rationale": "Incorrect. SOD1 mutations cause familial amyotrophic lateral sclerosis."
+        },
+        {
+          "text": "Deletion of PMP22 gene causing HNPP",
+          "rationale": "Incorrect. PMP22 deletion causes hereditary neuropathy with liability to pressure palsies (HNPP), whereas duplication causes CMT1A."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Peripheral Neuropathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G085",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "McArdle Disease Second-Wind Phenomenon",
+      "stem": "A 23-year-old man experiences painful muscle cramps and dark red urine within 2 minutes of vigorous sprinting, but can resume exercise comfortably after resting briefly ('second-wind' phenomenon). Forearm ischemic exercise test shows a flat lactate curve with rising ammonia. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Acid alpha-glucosidase in lysosomes",
+          "rationale": "Incorrect. Lysosomal acid maltase deficiency causes Pompe disease (glycogen storage disease type II)."
+        },
+        {
+          "text": "Carnitine palmitoyltransferase II in mitochondria",
+          "rationale": "Incorrect. CPT-II deficiency causes myoglobinuria after prolonged fasting or endurance exercise without a second-wind phenomenon."
+        },
+        {
+          "text": "Myophosphorylase in skeletal muscle",
+          "rationale": "Correct. McArdle disease (GSD type V) is myophosphorylase deficiency, preventing muscle glycogenolysis and producing the classic second-wind phenomenon as free fatty acid oxidation kicks in."
+        },
+        {
+          "text": "Glucose-6-phosphatase in hepatocytes",
+          "rationale": "Incorrect. Glucose-6-phosphatase deficiency causes von Gierke disease (GSD type I) with severe fasting hypoglycemia and lactic acidosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Myopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G086",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MELAS Mitochondrial Encephalomyopathy Presentation",
+      "stem": "A 17-year-old girl with sensorineural hearing loss and short stature develops migraine headaches, seizures, and acute right homonymous hemianopia. MRI shows a left parieto-occipital cortical lesion that crosses vascular territory boundaries, and muscle biopsy shows ragged red fibers. What is the diagnosis?",
+      "options": [
+        {
+          "text": "CADASIL cerebral autosomal dominant arteriopathy",
+          "rationale": "Incorrect. CADASIL (NOTCH3 mutation) causes subcortical lacunar strokes and anterior temporal white matter lesions, not ragged red fibers."
+        },
+        {
+          "text": "Moyamoya disease with basal collateral vessels",
+          "rationale": "Incorrect. Moyamoya causes ischemic strokes in ICA/MCA territories with a 'puff of smoke' angiogram, not mitochondrial myopathy."
+        },
+        {
+          "text": "Fabry disease alpha-galactosidase deficiency",
+          "rationale": "Incorrect. Fabry disease causes angiokeratomas, acroparesthesias, and posterior circulation strokes without ragged red fibers."
+        },
+        {
+          "text": "MELAS syndrome with stroke-like episodes",
+          "rationale": "Correct. Mitochondrial encephalomyopathy, lactic acidosis, and stroke-like episodes (MELAS) classically causes non-vascular-territory parieto-occipital lesions and ragged red fibers."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Mitochondrial Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G087",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Disseminated Encephalomyelitis (ADEM) vs MS",
+      "stem": "A 9-year-old boy develops fever, encephalopathy, multifocal weakness, and ataxia 10 days after a viral exanthem. MRI brain shows large, poorly demarcated bilateral asymmetric white matter and deep gray matter lesions of similar age. Which feature best distinguishes ADEM from a first MS attack?",
+      "options": [
+        {
+          "text": "Prominent encephalopathy with monophasic multifocal lesions",
+          "rationale": "Correct. Encephalopathy (altered consciousness/behavior) is a mandatory diagnostic criterion for ADEM, which is typically monophasic and post-infectious."
+        },
+        {
+          "text": "Presence of Dawson fingers perpendicular to ventricles",
+          "rationale": "Incorrect. Periventricular ovoid Dawson fingers and lesions of differing ages are characteristic of multiple sclerosis."
+        },
+        {
+          "text": "Persistent CSF oligoclonal bands in over 90% of cases",
+          "rationale": "Incorrect. Persistent oligoclonal bands are typical of MS (>85%) and uncommon (<20%) in ADEM."
+        },
+        {
+          "text": "Exclusive involvement of the cervical spinal cord",
+          "rationale": "Incorrect. ADEM classically involves multifocal cerebral white matter, thalami, and basal ganglia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Demyelinating Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G088",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Brain Abscess Empiric Antimicrobial Regimen",
+      "stem": "A 44-year-old man with chronic maxillary sinusitis presents with fever, headache, and right arm weakness. Contrast MRI shows a 2.5 cm left frontal ring-enhancing lesion with central restricted diffusion on DWI. What is the standard empiric antibiotic regimen?",
+      "options": [
+        {
+          "text": "Intravenous ampicillin plus gentamicin",
+          "rationale": "Incorrect. Aminoglycosides penetrate the blood-brain barrier poorly and lack anaerobic coverage."
+        },
+        {
+          "text": "Intravenous ceftriaxone, metronidazole, and vancomycin",
+          "rationale": "Correct. Community-acquired brain abscess from contiguous sinusitis requires coverage for streptococci (ceftriaxone), anaerobes (metronidazole), and MRSA (vancomycin)."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate plus doxycycline",
+          "rationale": "Incorrect. Oral agents are wholly inadequate for an intracranial parenchymal abscess."
+        },
+        {
+          "text": "Intravenous acyclovir plus oral pyrimethamine",
+          "rationale": "Incorrect. This targets viral encephalitis and toxoplasmosis rather than pyogenic bacterial abscess."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G089",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Neurosyphilis Tabes Dorsalis Argyll Robertson Pupil",
+      "stem": "A 57-year-old man presents with lightning-like shooting leg pains, sensory ataxia with a stomping gait, and small irregular pupils that constrict on near accommodation but fail to react to bright light. Which CSF test is most specific for confirming neurosyphilis?",
+      "options": [
+        {
+          "text": "CSF Gram stain and bacterial culture",
+          "rationale": "Incorrect. Treponema pallidum cannot be seen on routine Gram stain or cultured on standard media."
+        },
+        {
+          "text": "CSF myelin basic protein assay",
+          "rationale": "Incorrect. Myelin basic protein is a nonspecific marker of demyelination."
+        },
+        {
+          "text": "CSF Venereal Disease Research Laboratory (VDRL) test",
+          "rationale": "Correct. A reactive CSF VDRL is highly specific (~99%) and diagnostic for neurosyphilis, treated with IV aqueous crystalline penicillin G."
+        },
+        {
+          "text": "CSF adenosine deaminase enzyme level",
+          "rationale": "Incorrect. Elevated CSF ADA supports tuberculous meningitis, not neurosyphilis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G090",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thymectomy Indication in Myasthenia Gravis",
+      "stem": "A 29-year-old woman with generalized AChR-antibody-positive myasthenia gravis has a chest CT showing thymic hyperplasia without thymoma. Based on the MGTX trial, what is the role of thymectomy?",
+      "options": [
+        {
+          "text": "Contraindicated unless malignant thymoma is confirmed",
+          "rationale": "Incorrect. MGTX proved that thymectomy benefits non-thymomatous generalized AChR-positive MG patients."
+        },
+        {
+          "text": "Recommended only for anti-MuSK positive myasthenia",
+          "rationale": "Incorrect. Thymectomy is NOT recommended for MuSK-positive MG, which lacks thymic pathology."
+        },
+        {
+          "text": "Performed emergently during acute myasthenic crisis",
+          "rationale": "Incorrect. Surgery during crisis carries high perioperative morbidity; the patient should be stabilized first."
+        },
+        {
+          "text": "Recommended electively to improve weakness and lower steroid dose",
+          "rationale": "Correct. Elective thymectomy in non-thymomatous generalized AChR-positive MG (especially ages 18–50) improves clinical outcomes and reduces prednisone requirements."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Myasthenia Gravis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G091",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parkinson Disease Psychosis Preferred Antipsychotic",
+      "stem": "A 74-year-old man with advanced Parkinson disease on carbidopa-levodopa develops distressing visual hallucinations and paranoid delusions despite simplifying adjunct medications. Which antipsychotic is preferred because it does not worsen motor parkinsonism?",
+      "options": [
+        {
+          "text": "Pimavanserin or low-dose quetiapine/clozapine",
+          "rationale": "Correct. Pimavanserin (selective 5-HT2A inverse agonist), clozapine, and quetiapine have minimal D2 antagonism and are preferred for PD psychosis."
+        },
+        {
+          "text": "Risperidone 2 mg twice daily orally",
+          "rationale": "Incorrect. Risperidone has strong D2 receptor blockade and severely exacerbates parkinsonism."
+        },
+        {
+          "text": "Haloperidol 5 mg intramuscularly as needed",
+          "rationale": "Incorrect. Typical antipsychotics like haloperidol are strictly contraindicated in Parkinson disease."
+        },
+        {
+          "text": "Olanzapine 10 mg daily at bedtime",
+          "rationale": "Incorrect. Olanzapine significantly worsens motor symptoms in Parkinson disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Parkinson's Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G092",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Uhthoff Phenomenon in Multiple Sclerosis",
+      "stem": "A 30-year-old woman with a prior history of optic neuritis notices transient blurring of vision in her right eye every time she takes a hot shower or exercises in warm weather, resolving within 30 minutes of cooling down. What is the mechanism?",
+      "options": [
+        {
+          "text": "Acute inflammatory demyelinating relapse requiring steroids",
+          "rationale": "Incorrect. Uhthoff phenomenon is a transient pseudo-relapse without new inflammation and does not require corticosteroids."
+        },
+        {
+          "text": "Heat-induced conduction block across demyelinated axons",
+          "rationale": "Correct. Elevated core body temperature slows sodium channel kinetics and triggers reversible conduction block in previously demyelinated nerve fibers."
+        },
+        {
+          "text": "Vasospasm of the central retinal artery",
+          "rationale": "Incorrect. Retinal vasospasm causes amaurosis fugax unrelated to previous demyelination and body heating."
+        },
+        {
+          "text": "Acute angle-closure glaucoma precipitated by heat",
+          "rationale": "Incorrect. Angle-closure glaucoma causes severe eye pain, halos, and a fixed mid-dilated pupil."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Multiple Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G093",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tetanus Pathophysiology and Immediate Management",
+      "stem": "A 55-year-old unvaccinated farmer develops trismus (lockjaw), risus sardonicus, and opisthotonus 10 days after a deep soil-contaminated foot puncture. Which neurotransmitter release is blocked by tetanospasmin in the spinal cord?",
+      "options": [
+        {
+          "text": "Acetylcholine at the peripheral neuromuscular junction",
+          "rationale": "Incorrect. Presynaptic ACh blockade at the NMJ is the mechanism of botulinum toxin, causing flaccid paralysis."
+        },
+        {
+          "text": "Dopamine in the nigrostriatal pathway",
+          "rationale": "Incorrect. Nigrostriatal dopamine depletion causes parkinsonism, not tetanic spasms."
+        },
+        {
+          "text": "GABA and glycine from inhibitory Renshaw interneurons",
+          "rationale": "Correct. Tetanospasmin travels retrogradely to the spinal cord and cleaves synaptobrevin, blocking inhibitory GABA and glycine release and causing unopposed alpha-motor neuron firing."
+        },
+        {
+          "text": "Glutamate at cortical NMDA receptors",
+          "rationale": "Incorrect. Blocking excitatory glutamate would decrease, not increase, muscle tone."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Inhibitory Neurotransmission",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G094",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Rabies Encephalitis Classic Clinical Feature",
+      "stem": "A 30-year-old man bitten by a stray dog 6 weeks ago without post-exposure prophylaxis presents with agitation, hypersalivation, and painful laryngopharyngeal spasms triggered by attempting to drink water or feeling a breeze. Which pathologic hallmark is seen on brain histopathology?",
+      "options": [
+        {
+          "text": "Cowdry type A intranuclear inclusions in temporal neurons",
+          "rationale": "Incorrect. Cowdry A intranuclear inclusions are characteristic of herpes simplex and CMV infections."
+        },
+        {
+          "text": "Lewy bodies containing alpha-synuclein in substantia nigra",
+          "rationale": "Incorrect. Lewy bodies are the hallmark of Parkinson disease and dementia with Lewy bodies."
+        },
+        {
+          "text": "Spongiform vacuolation with PrPSc amyloid plaques",
+          "rationale": "Incorrect. Spongiform change defines Creutzfeldt-Jakob prion disease."
+        },
+        {
+          "text": "Negri eosinophilic cytoplasmic inclusions in Purkinje cells",
+          "rationale": "Correct. Negri bodies are pathognomonic intracytoplasmic viral inclusion bodies found in hippocampal pyramidal cells and cerebellar Purkinje cells in rabies."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G095",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sydenham Chorea Etiology and Management",
+      "stem": "An 11-year-old girl presents with subacute involuntary purposeless writhing movements of the hands, facial grimacing, milkmaid grip, and emotional lability 3 months after an untreated sore throat. Anti-streptolysin O titer is elevated. What is an essential long-term intervention?",
+      "options": [
+        {
+          "text": "Secondary antibiotic prophylaxis with benzathine penicillin G",
+          "rationale": "Correct. Sydenham chorea is a major Jones criterion for acute rheumatic fever; secondary penicillin prophylaxis is mandatory to prevent recurrent rheumatic heart disease."
+        },
+        {
+          "text": "Lifelong oral levodopa-carbidopa combination therapy",
+          "rationale": "Incorrect. Levodopa worsens choreiform movements."
+        },
+        {
+          "text": "Deep brain stimulation of subthalamic nucleus",
+          "rationale": "Incorrect. Sydenham chorea is self-limiting and responds to symptomatic agents (valproate/carbamazepine) if severe."
+        },
+        {
+          "text": "Chelation therapy with oral D-penicillamine",
+          "rationale": "Incorrect. D-penicillamine is used for Wilson disease, not post-streptococcal chorea."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Movement Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G096",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hemiballismus Vascular Localization",
+      "stem": "A 70-year-old diabetic man suddenly develops violent, wild, flinging involuntary movements restricted to his left arm and left leg. Where is the acute lacunar infarction localized?",
+      "options": [
+        {
+          "text": "Left caudate nucleus head",
+          "rationale": "Incorrect. Caudate degeneration causes bilateral chorea in Huntington disease, not sudden contralateral hemiballismus."
+        },
+        {
+          "text": "Right subthalamic nucleus",
+          "rationale": "Correct. Contralateral subthalamic nucleus infarction is the classic anatomic lesion causing acute hemiballismus."
+        },
+        {
+          "text": "Right cerebellar hemisphere",
+          "rationale": "Incorrect. Cerebellar infarction causes ipsilateral limb ataxia and dysmetria."
+        },
+        {
+          "text": "Left substantia nigra pars compacta",
+          "rationale": "Incorrect. Substantia nigra degeneration causes bradykinesia and resting tremor (parkinsonism)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G097",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Inclusion Body Myositis Clinical Pattern",
+      "stem": "A 68-year-old man presents with a 3-year insidious history of difficulty climbing stairs, frequent knee buckling, and inability to grip jars or button shirts. Exam shows asymmetric atrophy of the quadriceps and deep finger flexors with normal sensation; CK is mildly elevated (480 U/L) and corticosteroids failed. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Dermatomyositis with perimysial inflammation",
+          "rationale": "Incorrect. Dermatomyositis causes symmetric proximal weakness, characteristic skin rashes, and typically responds to corticosteroids."
+        },
+        {
+          "text": "Immune-mediated necrotizing myopathy from statins",
+          "rationale": "Incorrect. Statin-induced anti-HMGCR myopathy causes acute severe symmetric proximal weakness with very high CK (>5,000 U/L)."
+        },
+        {
+          "text": "Sporadic inclusion body myositis with rimmed vacuoles",
+          "rationale": "Correct. IBM is the most common acquired myopathy after age 50, characterized by asymmetric quadriceps and deep finger flexor weakness, rimmed vacuoles on biopsy, and steroid resistance."
+        },
+        {
+          "text": "Polymyalgia rheumatica with normal muscle strength",
+          "rationale": "Incorrect. PMR causes shoulder/hip girdle pain and stiffness with normal CK and no true muscle atrophy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Myopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G098",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Saturday Night Palsy Nerve Localization",
+      "stem": "A 34-year-old man falls asleep with his right arm draped over the back of a wooden chair after heavy alcohol intake and wakes with wrist drop, inability to extend his fingers at the MCP joints, and numbness over the first dorsal web space, while triceps extension is spared. Where is the nerve compressed?",
+      "options": [
+        {
+          "text": "Axilla compressing proximal radial nerve",
+          "rationale": "Incorrect. Axillary compression (crutch palsy) also paralyzes the triceps muscle and abolishes the triceps reflex."
+        },
+        {
+          "text": "Cubital tunnel compressing ulnar nerve",
+          "rationale": "Incorrect. Ulnar nerve compression causes claw hand and numbness of the fourth and fifth digits."
+        },
+        {
+          "text": "Carpal tunnel compressing median nerve",
+          "rationale": "Incorrect. Median nerve compression causes thenar atrophy and palmar numbness of the lateral 3.5 digits."
+        },
+        {
+          "text": "Spiral groove of humerus compressing radial nerve",
+          "rationale": "Correct. Compression at the humeral spiral groove occurs distal to the triceps branches, sparing elbow extension while causing wrist drop and dorsal first web space sensory loss."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Peripheral Neuropathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G099",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Common Peroneal Nerve Palsy vs L5 Radiculopathy",
+      "stem": "A 48-year-old man presents with acute right foot drop and sensory loss over the dorsum of the foot after prolonged squatting. Which motor finding best distinguishes a common peroneal nerve palsy at the fibular neck from an L5 radiculopathy?",
+      "options": [
+        {
+          "text": "Preserved foot inversion mediated by tibialis posterior",
+          "rationale": "Correct. Tibialis posterior (foot inversion) is L5-innervated via the tibial nerve, so inversion is spared in common peroneal palsy but weak in L5 radiculopathy."
+        },
+        {
+          "text": "Weakness of great toe dorsiflexion",
+          "rationale": "Incorrect. Extensor hallucis longus is weak in both L5 radiculopathy and common peroneal nerve palsy."
+        },
+        {
+          "text": "Weakness of ankle dorsiflexion",
+          "rationale": "Incorrect. Tibialis anterior is impaired in both conditions."
+        },
+        {
+          "text": "Absent ankle jerk reflex",
+          "rationale": "Incorrect. The Achilles reflex is mediated by S1 and is typically normal in both L5 radiculopathy and common peroneal palsy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Peripheral Neuropathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G100",
+      "unitId": "W5G-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Dexamethasone Timing in Acute Pneumococcal Meningitis",
+      "stem": "A 52-year-old man presents with fever, stiff neck, and purulent CSF showing Gram-positive lancet-shaped diplococci. When must intravenous dexamethasone be administered to maximize its mortality and neurological benefit?",
+      "options": [
+        {
+          "text": "24 hours after starting ceftriaxone once fever subsides",
+          "rationale": "Incorrect. Delaying steroids beyond the first antibiotic dose eliminates their ability to blunt bacteriolysis-induced CSF inflammation."
+        },
+        {
+          "text": "Just before or simultaneously with the first antibiotic dose",
+          "rationale": "Correct. IV dexamethasone (0.15 mg/kg q6h for 4 days) must be given 15–20 minutes prior to or with the first antibiotic dose to blunt subarachnoid inflammation from bacterial lysis."
+        },
+        {
+          "text": "Only after blood and CSF cultures confirm penicillin resistance",
+          "rationale": "Incorrect. Waiting 48 hours for culture sensitivities forfeits the therapeutic window for dexamethasone."
+        },
+        {
+          "text": "Only if the patient develops focal seizures on hospital day 3",
+          "rationale": "Incorrect. Steroids are given prophylactically at initiation of therapy in suspected S. pneumoniae meningitis, not only after complications develop."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

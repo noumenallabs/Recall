@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-physiology-part10",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5B451",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Primary Hemostasis: Platelet Adhesion vs Aggregation Receptors",
+      "stem": "A patient with Bernard-Soulier syndrome has giant platelets and impaired ristocetin-induced agglutination, whereas a patient with Glanzmann thrombasthenia has normal ristocetin response but impaired ADP/collagen aggregation. Which platelet glycoprotein pair is defective in these two disorders?",
+      "options": [
+        {
+          "text": "Bernard-Soulier: GpIb-IX-V (binds vWF); Glanzmann: GpIIb/IIIa (binds fibrinogen)",
+          "rationale": "Platelet ADHESION to subendothelial collagen requires vWF bridging to platelet GpIb; platelet AGGREGATION requires fibrinogen bridging adjacent activated GpIIb/IIIa integrins."
+        },
+        {
+          "text": "Bernard-Soulier: Factor VIII; Glanzmann: Factor XIII transglutaminase",
+          "rationale": "Factors VIII and XIII belong to secondary coagulation, not primary platelet receptors."
+        },
+        {
+          "text": "Bernard-Soulier: P2Y12 ADP receptor; Glanzmann: cyclooxygenase-1",
+          "rationale": "P2Y12 is the target of clopidogrel, and COX-1 is the target of aspirin."
+        },
+        {
+          "text": "Bernard-Soulier: GpIIb/IIIa (binds fibrinogen); Glanzmann: GpIb (binds vWF)",
+          "rationale": "This reverses the classic glycoprotein defects of Bernard-Soulier (adhesion) and Glanzmann (aggregation)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545263/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B452",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Secondary Hemostasis: Extrinsic, Intrinsic, and Common Pathways",
+      "stem": "A patient taking warfarin has an isolated prolonged Prothrombin Time (PT/INR) with normal aPTT initially. Which clotting factor has the SHORTEST plasma half-life (~4–6 hours) and explains why PT prolongs first?",
+      "options": [
+        {
+          "text": "Factor XIII (fibrin-stabilizing transglutaminase, half-life ~10 days)",
+          "rationale": "Factor XIII deficiency has BOTH normal PT and normal aPTT (detected by urea clot solubility test)."
+        },
+        {
+          "text": "Factor II / prothrombin (common pathway, half-life ~60–72 hours)",
+          "rationale": "Prothrombin has the LONGEST half-life (~60–72 h) among vitamin K-dependent factors."
+        },
+        {
+          "text": "Factor VIII (intrinsic pathway, synthesized by endothelial cells)",
+          "rationale": "Factor VIII is NOT vitamin K-dependent and is measured by aPTT, not PT."
+        },
+        {
+          "text": "Factor VII (extrinsic pathway, vitamin K-dependent)",
+          "rationale": "Factor VII has the shortest half-life (~4–6 h) of the vitamin K-dependent factors (II, VII, IX, X, Protein C, Protein S); PT specifically tests the extrinsic (VII) and common (X, V, II, I) pathways."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545263/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B453",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Factor XIII Fibrin Cross-Linking and Urea Clot Solubility",
+      "stem": "A neonate bleeds persistently from the umbilical stump despite completely normal platelet count, bleeding time, PT, aPTT, and thrombin time. Deficiency of which coagulation factor explains this presentation?",
+      "options": [
+        {
+          "text": "Factor I (fibrinogen)",
+          "rationale": "Afibrinogenemia prolongs PT, aPTT, AND thrombin time."
+        },
+        {
+          "text": "Factor XIII (fibrin-stabilizing factor)",
+          "rationale": "Thrombin activates Factor XIII to XIIIa, which forms covalent lysine-glutamine isopeptide cross-links stabilizing the fibrin polymer; routine PT/aPTT stop at fibrin polymerization and miss FXIII deficiency."
+        },
+        {
+          "text": "Factor XII (Hageman contact activation factor)",
+          "rationale": "Factor XII deficiency markedly prolongs aPTT in vitro yet causes ZERO clinical bleeding in vivo."
+        },
+        {
+          "text": "Factor IX (Christmas factor, Hemophilia B)",
+          "rationale": "Factor IX deficiency causes a markedly prolonged aPTT."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545263/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B454",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Endogenous Anticoagulant Systems: Protein C/S and Antithrombin",
+      "stem": "How does thrombin paradoxically initiate its own negative-feedback anticoagulant brake on intact healthy vascular endothelium?",
+      "options": [
+        {
+          "text": "Binds platelet P2Y12 -> releases thromboxane A2 -> dilates arterioles",
+          "rationale": "Thromboxane A2 is a potent vasoconstrictor and platelet aggregator."
+        },
+        {
+          "text": "Binds tissue factor -> activates Factor VIIa -> inhibits antithrombin III",
+          "rationale": "Tissue factor + VIIa initiates the extrinsic procoagulant cascade."
+        },
+        {
+          "text": "Binds endothelial thrombomodulin -> activates Protein C (with Protein S) -> inactivates Va and VIIIa",
+          "rationale": "Intact endothelium expresses thrombomodulin; thrombin-thrombomodulin loses procoagulant activity and activates Protein C, which with cofactor Protein S proteolytically destroys cofactors Va and VIIIa."
+        },
+        {
+          "text": "Binds endothelial vWF -> activates Factor XII -> degrades fibrinogen directly",
+          "rationale": "vWF promotes platelet adhesion and carries Factor VIII; it does not trigger anticoagulant fibrinolysis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545263/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B455",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Factor V Leiden Thrombophilia Mechanism",
+      "stem": "A 29-year-old woman develops unprovoked deep vein thrombosis and pulmonary embolism. Genetic testing reveals a point mutation (Arg506Gln) in Factor V (Factor V Leiden). Why does this mutation cause hypercoagulability?",
+      "options": [
+        {
+          "text": "Mutated Factor Va resists proteolytic inactivation by Activated Protein C (APC)",
+          "rationale": "Replacing Arg506 eliminates the primary APC cleavage site on Factor Va, causing persistent prothrombinase activity and increased venous thrombosis risk."
+        },
+        {
+          "text": "Mutated Factor V directly activates plasminogen into excess plasmin",
+          "rationale": "Excess plasmin causes fibrinolytic bleeding, not thrombosis."
+        },
+        {
+          "text": "Mutated Factor V prevents platelet GpIb binding to von Willebrand factor",
+          "rationale": "Blocking GpIb-vWF causes mucocutaneous bleeding, not venous thrombosis."
+        },
+        {
+          "text": "Mutated Factor V blocks hepatic synthesis of antithrombin III",
+          "rationale": "Factor V Leiden alters the Factor Va cleavage site without affecting antithrombin synthesis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545263/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B456",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Fibrinolysis: Plasminogen Activation and D-Dimer Specificity",
+      "stem": "Why does an elevated plasma D-dimer specifically confirm degradation of a CROSS-LINKED fibrin clot (as in DVT/PE or DIC) rather than primary breakdown of un-clotted fibrinogen?",
+      "options": [
+        {
+          "text": "D-dimer contains covalent D-domain cross-links created ONLY by Factor XIIIa on fibrin",
+          "rationale": "Plasmin cleaves both fibrinogen and fibrin, but the D-D neoepitope exists only after thrombin forms fibrin and Factor XIIIa covalently cross-links adjacent D domains."
+        },
+        {
+          "text": "D-dimer is secreted directly by activated platelets during primary adhesion",
+          "rationale": "D-dimer is a plasmin cleavage product of cross-linked fibrin, not a platelet granule protein."
+        },
+        {
+          "text": "Plasmin can only degrade fibrin and has zero enzymatic action on fibrinogen",
+          "rationale": "Plasmin degrades BOTH fibrinogen and fibrin, generating fibrin(ogen) degradation products (FDPs), whereas D-dimer is specific to cross-linked fibrin."
+        },
+        {
+          "text": "Tissue plasminogen activator (tPA) directly splits fibrinogen into D-dimers",
+          "rationale": "tPA converts plasminogen to plasmin; plasmin performs the actual fibrin proteolysis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545263/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B457",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Developmental Sites of Hematopoiesis (Yolk Sac -> Liver -> Marrow)",
+      "stem": "During human fetal development and adult life, what is the sequential order of primary anatomical sites of erythropoiesis from week 3 of gestation through adulthood?",
+      "options": [
+        {
+          "text": "Kidney cortex (3–8 wk) -> Spleen (2nd trimester) -> Distal tibial shafts",
+          "rationale": "Kidneys produce erythropoietin (hormone), not red blood cells themselves."
+        },
+        {
+          "text": "Bone marrow (3–8 wk) -> Yolk sac (2nd trimester) -> Adult spleen",
+          "rationale": "Yolk sac is first (mesoblastic phase), liver/spleen second (hepatic phase), and bone marrow third (myeloid phase)."
+        },
+        {
+          "text": "Yolk sac (3–8 wk) -> Liver & spleen (2nd trimester) -> Bone marrow (3rd trimester & adult)",
+          "rationale": "After age 20, active red marrow retreats from long bone shafts to the axial skeleton (vertebrae, sternum, ribs, pelvis, proximal femur/humerus)."
+        },
+        {
+          "text": "Thymus (3–8 wk) -> Lymph nodes (2nd trimester) -> Adult liver",
+          "rationale": "Thymus matures T lymphocytes; red cell hematopoiesis follows yolk sac -> liver/spleen -> bone marrow."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B458",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "ABO Blood Group Antigens and Natural Isoagglutinins",
+      "stem": "A patient with Bombay phenotype (hh genotype) lacks functional fucosyltransferase-1 (FUT1) needed to synthesize the H antigen precursor. Which ABO blood type can a Bombay phenotype patient safely receive in an emergency transfusion?",
+      "options": [
+        {
+          "text": "ONLY another Bombay (hh) donor, because they carry potent anti-H antibodies",
+          "rationale": "Even Group O red cells express abundant unmodified H antigen on their surface; Bombay individuals have naturally occurring anti-A, anti-B, AND anti-H IgM that rapidly hemolyzes Group O blood."
+        },
+        {
+          "text": "Standard Group O negative ('universal donor') packed red blood cells",
+          "rationale": "Group O RBCs carry the highest surface density of H antigen and cause fatal hemolytic transfusion reactions in Bombay patients."
+        },
+        {
+          "text": "Group AB positive red blood cells because H antigen is completely masked",
+          "rationale": "Group AB RBCs still carry residual H antigen plus A and B antigens."
+        },
+        {
+          "text": "Group A or Group B blood after warming to 37°C",
+          "rationale": "Anti-H in Bombay phenotype is active at 37°C and fixes complement vigorously."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B459",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Rh Incompatibility (Erythroblastosis Fetalis) Immunophysiology",
+      "stem": "Why does hemolytic disease of the newborn from Rh(D) incompatibility typically spare the FIRST Rh-positive pregnancy of an Rh-negative mother and affect subsequent pregnancies unless Rho(D) immune globulin (RhoGAM) is given?",
+      "options": [
+        {
+          "text": "Initial maternal sensitization at delivery produces IgG anti-D that crosses the placenta in future pregnancies",
+          "rationale": "Anti-D antibodies are NOT naturally occurring (unlike ABO IgM); fetomaternal hemorrhage during delivery sensitizes the mother to generate IgG anti-D (which crosses placental FcRn in later pregnancies)."
+        },
+        {
+          "text": "RhoGAM destroys fetal Rh-positive red blood cells inside the maternal uterus",
+          "rationale": "RhoGAM coats escaped fetal Rh+ RBCs in MATERNAL circulation so maternal splenic macrophages clear them before maternal B-cell sensitization occurs."
+        },
+        {
+          "text": "First-born fetuses do not express the Rh(D) antigen on their erythrocytes",
+          "rationale": "Fetal RBCs express Rh(D) antigen as early as 6 weeks gestation regardless of birth order."
+        },
+        {
+          "text": "Rh-negative mothers have natural IgM anti-D that crosses the placenta only after age 25",
+          "rationale": "IgM cannot cross the placenta, and anti-D requires prior Rh-positive RBC exposure."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B460",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Erythrocyte Metabolism: Embden-Meyerhof vs Hexose Monophosphate Shunt",
+      "stem": "Mature human red blood cells lack nuclei and mitochondria. Which two biochemical pathways provide their ATP (for Na+/K+-ATPase and shape) and their NADPH (to protect hemoglobin from oxidative Heinz body injury)?",
+      "options": [
+        {
+          "text": "Anaerobic glycolysis (ATP + 2,3-BPG via Rapoport-Luebering); HMP shunt / G6PD (NADPH)",
+          "rationale": "RBCs generate ATP exclusively via anaerobic glycolysis (yielding 2,3-BPG via BPG mutase) and regenerate reduced glutathione via G6PD/HMP shunt NADPH to neutralize reactive oxygen species."
+        },
+        {
+          "text": "Cori cycle gluconeogenesis (ATP); cytochrome P450 reduction (NADPH)",
+          "rationale": "Gluconeogenesis occurs in liver and renal cortex, not inside red blood cells."
+        },
+        {
+          "text": "Tricarboxylic acid (Krebs) cycle (ATP); mitochondrial beta-oxidation (NADPH)",
+          "rationale": "Mature erythrocytes have ZERO mitochondria and cannot run the TCA cycle or beta-oxidation."
+        },
+        {
+          "text": "Urea cycle (ATP); glycogenolysis (NADPH)",
+          "rationale": "Erythrocytes lack urea cycle enzymes and significant glycogen stores."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B461",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Autonomic Neurotransmitters: Sympathetic Cholinergic Exceptions",
+      "stem": "All preganglionic autonomic fibers (both sympathetic and parasympathetic) release acetylcholine onto nicotinic (NN) receptors. Which sympathetic POSTGANGLIONIC target is the classic exception that releases acetylcholine onto MUSCARINIC (M3) receptors?",
+      "options": [
+        {
+          "text": "Adrenal medullary chromaffin cells",
+          "rationale": "Adrenal medulla is innervated by PREganglionic sympathetic fibers releasing ACh onto NICOTINIC (NN) receptors, not postganglionic muscarinic fibers."
+        },
+        {
+          "text": "Sinoatrial node and ventricular myocardium",
+          "rationale": "Cardiac sympathetic postganglionic fibers release norepinephrine onto beta-1 adrenergic receptors."
+        },
+        {
+          "text": "Cutaneous arteriolar vascular smooth muscle",
+          "rationale": "Skin arterioles are constricted by sympathetic postganglionic norepinephrine acting on alpha-1 adrenergic receptors."
+        },
+        {
+          "text": "Eccrine sweat glands",
+          "rationale": "Sympathetic postganglionic fibers to eccrine sweat glands (and certain skeletal muscle vasodilator beds) are cholinergic acting via M3 receptors—hence atropine causes anhidrosis ('dry as a bone')."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Autonomic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538516/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B462",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Autonomic Receptor Second Messengers (Alpha-1, Alpha-2, Beta-1/2, M1/M2/M3)",
+      "stem": "Which grouping accurately separates Gq-coupled (IP3/DAG/Ca2+), Gs-coupled (high cAMP), and Gi-coupled (low cAMP) autonomic receptors?",
+      "options": [
+        {
+          "text": "Gq: β1, β2, M2; Gs: α1, α2, M1; Gi: M3 only",
+          "rationale": "Beta receptors are Gs-coupled and M2 is Gi-coupled."
+        },
+        {
+          "text": "Gq: α1, M1, M3; Gs: β1, β2, β3; Gi: α2, M2",
+          "rationale": "Mnemonic 'QISS & QIQ': α1=Gq, α2=Gi, β1=Gs, β2=Gs; M1=Gq, M2=Gi, M3=Gq."
+        },
+        {
+          "text": "Gq: α2, M2; Gs: α1, M3; Gi: β1, β2",
+          "rationale": "This completely scrambles the G-protein coupling of adrenergic and muscarinic receptors."
+        },
+        {
+          "text": "All adrenergic receptors use Gs; all muscarinic receptors use Gq",
+          "rationale": "α1 uses Gq, α2 uses Gi, and M2 uses Gi (slowing SA/AV nodes)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Autonomic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538516/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B463",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Presynaptic Alpha-2 Adrenergic Autoreceptors",
+      "stem": "Clonidine is a central and peripheral alpha-2 adrenergic agonist used for hypertension and withdrawal syndromes. How does activating presynaptic alpha-2 autoreceptors on sympathetic nerve terminals reduce blood pressure?",
+      "options": [
+        {
+          "text": "Activates Gi to inhibit adenylyl cyclase and Ca2+ entry, decreasing norepinephrine release",
+          "rationale": "Presynaptic alpha-2 receptors act as negative-feedback brakes on sympathetic varicosities (and in the brainstem NTS/RVLM) to reduce norepinephrine exocytosis and sympathetic outflow."
+        },
+        {
+          "text": "Stimulates renal juxtaglomerular beta-1 receptors to raise renin",
+          "rationale": "Clonidine suppresses sympathetic tone and LOWERS renin release."
+        },
+        {
+          "text": "Activates Gq to double synaptic norepinephrine vesicle fusion",
+          "rationale": "Alpha-2 is Gi-coupled and INHIBITS rather than stimulates neurotransmitter release."
+        },
+        {
+          "text": "Directly blocks vascular beta-2 receptors to cause vasoconstriction",
+          "rationale": "Blocking beta-2 would oppose vasodilation; clonidine reduces central and peripheral sympathetic drive."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Sympathetic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542195/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B464",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Dual Autonomic Innervation: Parasympathetic Dominance at Rest",
+      "stem": "Complete pharmacological ganglionic blockade (hexamethonium) simultaneously abolishes BOTH sympathetic and parasympathetic tone. How do resting heart rate and resting arteriolar blood pressure respond to ganglionic blockade?",
+      "options": [
+        {
+          "text": "Both heart rate and arterial blood pressure double immediately",
+          "rationale": "Removing resting sympathetic vasoconstrictor tone causes marked vasodilation and orthostatic hypotension."
+        },
+        {
+          "text": "Heart rate INCREASES (to ~100–110 bpm); arteriolar BP DECREASES (vasodilation)",
+          "rationale": "At rest, the SA node is dominated by parasympathetic vagal tone (blocking it raises HR to intrinsic rate ~105), whereas resistance arterioles are dominated by sympathetic alpha-1 tone (blocking it causes hypotension)."
+        },
+        {
+          "text": "Heart rate DECREASES (to ~40 bpm); arteriolar BP INCREASES sharply",
+          "rationale": "This reverses the resting autonomic dominance of the SA node (vagal) and resistance vessels (sympathetic)."
+        },
+        {
+          "text": "Both heart rate and arterial blood pressure plunge dramatically",
+          "rationale": "Removing resting vagal tone on the SA node causes tachycardia, not bradycardia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Autonomic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538516/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B465",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Horner Syndrome Physiological Triad",
+      "stem": "A 62-year-old smoker with a right apical lung tumor (Pancoast tumor) compressing the right stellate/superior cervical sympathetic chain develops right-sided Horner syndrome. What is the classic clinical triad and why does ptosis stay mild?",
+      "options": [
+        {
+          "text": "Bilateral dilated fixed pupils with loss of corneal blink reflex",
+          "rationale": "Horner syndrome is unilateral miosis with intact pupillary light reflex and intact corneal reflex."
+        },
+        {
+          "text": "Miosis, partial ptosis (Müller muscle), facial anhidrosis; levator palpebrae (CN III) stays intact",
+          "rationale": "Loss of sympathetic innervation paralyzes radial iris dilator (miosis), superior tarsal Müller muscle (mild 1–2 mm ptosis while CN III levator stays intact), and facial eccrine sweat glands (anhidrosis)."
+        },
+        {
+          "text": "Miosis, exophthalmos, excessive facial sweating (hyperhidrosis)",
+          "rationale": "Sympathetic loss causes ANhidrosis (dry skin) and apparent enophthalmos, not hyperhidrosis."
+        },
+        {
+          "text": "Mydriasis, complete severe ptosis, eye 'down and out'",
+          "rationale": "Mydriasis, severe ptosis, and down-and-out gaze reflect CN III (oculomotor) palsy, not Horner syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Sympathetic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542195/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B466",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Epinephrine Reversal (Dale's Vasomotor Reversal)",
+      "stem": "In a classic physiology experiment, intravenous epinephrine raises systolic BP and MAP in an untreated animal. However, after pre-treatment with phentolamine (alpha-blocker), the same dose of epinephrine causes a DROP in blood pressure. Why?",
+      "options": [
+        {
+          "text": "Alpha-1 blockade unmasks unopposed beta-2 mediated skeletal muscle vasodilation",
+          "rationale": "Epinephrine activates alpha-1 (vasoconstriction) AND beta-2 (vasodilation); blocking alpha-1 leaves pure beta-2 arteriolar vasodilation, lowering TPR and MAP (norepinephrine lacks strong beta-2 action, so it shows no reversal)."
+        },
+        {
+          "text": "Alpha-1 blockade causes complete cardiac arrest via M2 activation",
+          "rationale": "Beta-1 cardiac stimulation remains fully intact after phentolamine, increasing heart rate."
+        },
+        {
+          "text": "Epinephrine loses all affinity for beta-1 and beta-2 receptors after alpha blockade",
+          "rationale": "Unopposed beta-2 affinity is precisely what causes the blood pressure fall."
+        },
+        {
+          "text": "Phentolamine converts epinephrine chemically into acetylcholine",
+          "rationale": "Phentolamine blocks alpha receptors pharmacologically without chemically modifying epinephrine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Sympathetic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542195/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B467",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cardiovascular Response to Dynamic Aerobic Exercise",
+      "stem": "During vigorous dynamic aerobic exercise (e.g., running at 80% VO2max), cardiac output rises from 5 L/min to 25 L/min. How do systolic BP, diastolic BP, pulse pressure, and total peripheral resistance (TPR) change?",
+      "options": [
+        {
+          "text": "Cardiac output rises solely by increasing stroke volume without changing heart rate",
+          "rationale": "HR rises ~2.5–3× (from 70 to ~190 bpm) and SV rises ~1.5× (from 70 to ~120 mL) to multiply CO 4–5×."
+        },
+        {
+          "text": "Both SBP and DBP rise by +50 mmHg while TPR doubles",
+          "rationale": "Marked rises in BOTH DBP and TPR occur during static ISOMETRIC exercise (heavy weightlifting), not dynamic aerobic running."
+        },
+        {
+          "text": "SBP falls sharply while DBP rises, narrowing pulse pressure",
+          "rationale": "Large stroke volume widens pulse pressure dramatically during aerobic exercise."
+        },
+        {
+          "text": "SBP rises markedly, DBP stays flat or falls slightly, pulse pressure widens, TPR FALLS",
+          "rationale": "Massive metabolic vasodilation (adenosine, K+, H+, NO) in active skeletal muscles overrides sympathetic splanchnic/renal constriction, sharply dropping net TPR so DBP stays ~constant while huge SV spikes SBP."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physiological Responses to Exercise in the Heat",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK236240/",
+          "locator": "Core Temperature Responses to Exercise",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B468",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Isometric (Static) vs Isotonic (Dynamic) Exercise Hemodynamics",
+      "stem": "Why is heavy static isometric straining (e.g., sustained maximal handgrip or heavy deadlift) avoided in patients with uncontrolled hypertension or thoracic aortic aneurysm compared with moderate walking?",
+      "options": [
+        {
+          "text": "Isometric exercise causes severe vasovagal hypotension and syncope",
+          "rationale": "Isometric contraction causes a pronounced PRESSOR (hypertensive) response, not hypotension."
+        },
+        {
+          "text": "Isometric exercise halves heart rate via carotid sinus compression",
+          "rationale": "Heart rate increases during isometric exercise due to central command and metaboreflexes."
+        },
+        {
+          "text": "Mechanical intramuscular vessel compression raises TPR, sharply spiking BOTH SBP and DBP",
+          "rationale": "Sustained isometric muscle contraction mechanically crushes intramuscular arterioles while activating the exercise pressor reflex, elevating TPR and diastolic/mean blood pressure far more than aerobic exercise."
+        },
+        {
+          "text": "Isometric exercise drops total peripheral resistance to half of resting values",
+          "rationale": "Dynamic aerobic exercise drops TPR; static isometric exercise INCREASES TPR."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physiological Responses to Exercise in the Heat",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK236240/",
+          "locator": "Core Temperature Responses to Exercise",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B469",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "VO2max and Endurance Training Adaptations",
+      "stem": "After 6 months of structured endurance marathon training, an athlete's VO2max rises by 25%. Which cardiovascular adaptation is the PRIMARY driver of higher maximal cardiac output and VO2max?",
+      "options": [
+        {
+          "text": "Doubling of resting arterial hemoglobin concentration to 24 g/dL",
+          "rationale": "Endurance athletes often have slightly lower hematocrit ('sports anemia') due to disproportionate plasma volume expansion."
+        },
+        {
+          "text": "Increased maximal stroke volume (eccentric LV remodeling + higher blood volume), with unchanged max HR",
+          "rationale": "Maximal heart rate (~220 - age) does NOT increase with training; endurance training expands plasma volume and LV cavity size (higher SV, lower resting HR ~45 bpm) and increases muscle capillary/mitochondrial density (wider a-v O2 difference)."
+        },
+        {
+          "text": "Increased maximal heart rate from 190 bpm up to 240 bpm",
+          "rationale": "Endurance training lowers resting HR (higher vagal tone) and leaves maximal HR unchanged or slightly lower."
+        },
+        {
+          "text": "Concentric thickening of the LV wall with shrinking end-diastolic volume",
+          "rationale": "Endurance training causes ECCENTRIC physiological hypertrophy (larger EDV and SV); concentric hypertrophy occurs with heavy resistance/pressure overload."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physiological Responses to Exercise in the Heat",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK236240/",
+          "locator": "Core Temperature Responses to Exercise",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B470",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Muscle Energy Systems Across Exercise Durations",
+      "stem": "Which metabolic energy system predominantly powers a 6-second 60-meter sprint, a 45-second 400-meter dash, and a 2-hour marathon respectively?",
+      "options": [
+        {
+          "text": "All three durations rely 90% on immediate skeletal muscle protein catabolism",
+          "rationale": "Amino acids contribute <5–10% of exercise fuel; carbohydrates and fats predominate."
+        },
+        {
+          "text": "6 s: hepatic ketogenesis; 45 s: aerobic phosphorylation; 2 hr: ATP-PCr",
+          "rationale": "ATP-PCr stores deplete within ~8–10 seconds of maximal effort."
+        },
+        {
+          "text": "6 s: fatty acid beta-oxidation; 45 s: ATP-PCr; 2 hr: anaerobic glycolysis",
+          "rationale": "Beta-oxidation is far too slow for a 6-second sprint, and anaerobic glycolysis cannot sustain a 2-hour marathon."
+        },
+        {
+          "text": "6 s: ATP-phosphocreatine; 45 s: anaerobic glycolysis; 2 hr: aerobic oxidative phosphorylation",
+          "rationale": "Phosphagen (ATP-PCr) dominates maximal bursts <10 s; anaerobic glycolysis peaks from ~15–90 s; aerobic oxidation of glycogen and fatty acids dominates prolonged endurance >2–3 min."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physiological Responses to Exercise in the Heat",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK236240/",
+          "locator": "Core Temperature Responses to Exercise",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B471",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Thermoregulation: Four Modes of Heat Loss",
+      "stem": "At rest in a comfortable indoor room (22°C), which physical mechanism accounts for the largest share (~60%) of body heat loss, and which mechanism becomes the ONLY effective route of heat loss when ambient air temperature exceeds skin temperature (>37°C)?",
+      "options": [
+        {
+          "text": "Room temp: Evaporation (~60%); Ambient >37°C: Convection",
+          "rationale": "At 22°C rest, insensible evaporation is ~22%; convection heats the body when air is hotter than skin."
+        },
+        {
+          "text": "Room temp: Radiation (~60%); Ambient >37°C: Evaporation of sweat (only effective route)",
+          "rationale": "When ambient temperature exceeds skin temperature, radiation, conduction, and convection actually GAIN heat from the environment, leaving sweat evaporation (0.58 kcal/g water) as the sole cooling mechanism (impaired by high humidity)."
+        },
+        {
+          "text": "Room temp: Conduction (~60%); Ambient >37°C: Radiation",
+          "rationale": "Direct conduction to solid objects accounts for only ~3% of resting heat loss, and radiation reverses direction above skin temperature."
+        },
+        {
+          "text": "Room temp: Convection (~60%); Ambient >37°C: Piloerection",
+          "rationale": "Piloerection traps insulating air for heat conservation, not heat dissipation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Temperature Regulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507838/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B472",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Brown Adipose Tissue (BAT) Non-Shivering Thermogenesis",
+      "stem": "Newborn infants lack effective shivering and defend against cold via non-shivering thermogenesis in interscapular brown adipose tissue. Which sympathetic receptor and inner mitochondrial protein mediate BAT heat generation?",
+      "options": [
+        {
+          "text": "Beta-3 adrenergic receptor activating UCP-1 (thermogenin) to uncouple oxidative phosphorylation",
+          "rationale": "Sympathetic NE binds beta-3 receptors -> lipolysis -> free fatty acids activate Uncoupling Protein-1 (thermogenin), collapsing the proton gradient directly into heat instead of ATP."
+        },
+        {
+          "text": "Alpha-1 adrenergic receptor activating ATP synthase to triple ATP storage",
+          "rationale": "Thermogenesis requires UNCOUPLING proton flow from ATP synthase so chemical energy dissipates as heat."
+        },
+        {
+          "text": "Thyroid TSH receptor activating brown adipocyte glycolysis anaerobically",
+          "rationale": "BAT is packed with mitochondria and generates heat aerobically via fatty acid oxidation and UCP-1."
+        },
+        {
+          "text": "Muscarinic M3 receptor activating skeletal muscle ryanodine receptors",
+          "rationale": "Shivering is somatic motor (nicotinic), whereas non-shivering BAT thermogenesis is sympathetic beta-3/UCP-1."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Temperature Regulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507838/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B473",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Fever vs Hyperthermia (Heat Stroke) Set-Point Distinction",
+      "stem": "Why do NSAIDs (ibuprofen/acetaminophen) lower core temperature in bacterial fever, yet are completely INEFFECTIVE in exertional heat stroke?",
+      "options": [
+        {
+          "text": "Heat stroke raises the hypothalamic set-point via histamine; fever has a normal set-point",
+          "rationale": "This reverses the fundamental hypothalamic set-point distinction between fever and hyperthermia."
+        },
+        {
+          "text": "Fever raises the hypothalamic set-point via PGE2; heat stroke overwhelms dissipation at a NORMAL set-point",
+          "rationale": "Pyrogenic cytokines (IL-1, IL-6, TNF-α) induce COX-2 PGE2 in the OVLT/preoptic hypothalamus to elevate the set-point (blocked by NSAIDs); heat stroke is failure of thermoregulation with a normal set-point requiring immediate external cooling."
+        },
+        {
+          "text": "Fever occurs without any shivering or cutaneous vasoconstriction",
+          "rationale": "During the rising chill phase of fever, the body actively shivers and vasoconstricts to reach its new higher set-point."
+        },
+        {
+          "text": "NSAIDs directly cool blood by endothermic hydrolysis in skin capillaries",
+          "rationale": "Antipyretics work centrally by inhibiting hypothalamic prostaglandin E2 synthesis, not by chemical cooling."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Heat Illness",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553117/",
+          "locator": "Pearls and Other Issues",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B474",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Heat Acclimatization Adaptations Over 10–14 Days",
+      "stem": "An athlete moves from a cool climate to train in humid 38°C heat for 2 weeks. Which physiological adaptations characterize full heat acclimatization?",
+      "options": [
+        {
+          "text": "Cutaneous vasoconstriction to block radiant heat absorption",
+          "rationale": "Acclimatization enhances cutaneous vasodilation and sweat evaporation."
+        },
+        {
+          "text": "Marked reduction in plasma volume to lower cardiovascular workload",
+          "rationale": "Heat acclimatization EXPANDS plasma volume by ~10–15% to preserve stroke volume and skin perfusion."
+        },
+        {
+          "text": "Earlier onset and higher volume of more DILUTE (low-Na+) sweat, plus expanded plasma volume",
+          "rationale": "Aldosterone-driven sweat duct Na+ reabsorption drops sweat [Na+] (conserving salt), maximal sweat rate doubles, sweating begins at a lower core temperature, and expanded plasma volume lowers exercising heart rate."
+        },
+        {
+          "text": "Reduced sweat volume with markedly saltier (hypertonic) sweat to shed sodium",
+          "rationale": "Sweat is always hypotonic, and acclimatization makes it MORE dilute while INCREASING sweat rate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physiological Responses to Exercise in the Heat",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK236240/",
+          "locator": "Core Temperature Responses to Exercise",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B475",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "High Altitude: Acute Hypoxic Ventilatory Response and Respiratory Alkalosis",
+      "stem": "A mountaineer rapidly ascends from sea level to 4,300 m (barometric pressure ~445 mmHg, inspired PIO2 ~83 mmHg). Within hours, what is the primary acute compensatory response, and what initially limits its magnitude?",
+      "options": [
+        {
+          "text": "Profound pulmonary vasodilation lowering pulmonary artery pressure to 5 mmHg",
+          "rationale": "Global alveolar hypoxia causes Hypoxic Pulmonary Vasoconstriction (HPV), RAISING pulmonary artery pressure (risking HAPE)."
+        },
+        {
+          "text": "Immediate doubling of erythrocyte count within 2 hours of ascent",
+          "rationale": "EPO rises within hours, but new red blood cell production takes 5–7+ days to raise hemoglobin meaningfully."
+        },
+        {
+          "text": "Carotid body-driven hyperventilation; initially blunted by CSF respiratory alkalosis",
+          "rationale": "Low PaO2 (<60 mmHg) stimulates carotid bodies to increase ventilation; resulting hypocapnia alkalinizes CSF, braking central chemoreceptors until choroid plexus/kidneys excrete HCO3- over 2–4 days."
+        },
+        {
+          "text": "Central medullary chemoreceptor activation by low PaO2 directly",
+          "rationale": "Central chemoreceptors do NOT respond directly to low PaO2; peripheral carotid bodies mediate the hypoxic ventilatory response."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physical Performance at High Altitudes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK232877/",
+          "locator": "Adaptations and Limits",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B476",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Acetazolamide Mechanism in Acute Mountain Sickness (AMS)",
+      "stem": "Why does prophylactic acetazolamide (a carbonic anhydrase inhibitor) accelerate high-altitude acclimatization and prevent acute mountain sickness?",
+      "options": [
+        {
+          "text": "Directly stimulates renal erythropoietin release within 30 minutes",
+          "rationale": "Acetazolamide works via renal bicarbonate excretion and metabolic acidosis, not acute EPO stimulation."
+        },
+        {
+          "text": "Induces renal HCO3- excretion (mild metabolic acidosis), stimulating ventilation and preventing periodic breathing",
+          "rationale": "By promoting bicarbonaturia, acetazolamide rapidly corrects the altitude-induced respiratory alkalosis that normally brakes the medullary respiratory center, boosting nocturnal ventilation and arterial PaO2."
+        },
+        {
+          "text": "Shifts the oxyhemoglobin dissociation curve sharply to the right via 2,3-BPG",
+          "rationale": "Its primary clinical mechanism in AMS is inducing mild hyperchloremic metabolic acidosis to drive ventilatory acclimatization."
+        },
+        {
+          "text": "Potently dilates systemic cerebral arterioles to raise intracranial pressure",
+          "rationale": "Acetazolamide actually lowers CSF production and prevents hypoxemia-driven cerebral vasodilation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physical Performance at High Altitudes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK232877/",
+          "locator": "Adaptations and Limits",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B477",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Chronic High-Altitude Acclimatization Adaptations",
+      "stem": "After living at 4,500 meters for 4 weeks, which quartet of physiological adaptations improves tissue oxygen delivery in an acclimatized resident?",
+      "options": [
+        {
+          "text": "Permanent fall in pulmonary artery pressure with left ventricular atrophy",
+          "rationale": "Chronic HPV raises pulmonary arterial pressure and can induce RIGHT ventricular hypertrophy."
+        },
+        {
+          "text": "Complete replacement of adult HbA with fetal HbF within 4 weeks",
+          "rationale": "Adult erythroid marrow produces HbA, not HbF, during high-altitude erythropoiesis."
+        },
+        {
+          "text": "Hypoventilation, decreased RBC count, zero 2,3-BPG, and systemic bradycardia",
+          "rationale": "All four of these would severely worsen altitude hypoxia."
+        },
+        {
+          "text": "Sustained hyperventilation, EPO-driven polycythemia, higher RBC 2,3-BPG, increased tissue capillarity",
+          "rationale": "Renal HCO3- excretion permits sustained hyperventilation; HIF-1α/2α drives EPO (higher Hb), angiogenesis, and mitochondrial enzymes; elevated 2,3-BPG shifts ODC right at moderate altitude (though at extreme Everest altitude, extreme respiratory alkalosis shifts ODC left to aid pulmonary loading)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physical Performance at High Altitudes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK232877/",
+          "locator": "Adaptations and Limits",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B478",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "High-Altitude Pulmonary Edema (HAPE) Pathophysiology",
+      "stem": "A climber who rapidly ascended to 4,200 m develops dyspnea at rest, pink frothy sputum, crackles, and severe hypoxemia. What is the primary hemodynamic cause of High-Altitude Pulmonary Edema (HAPE)?",
+      "options": [
+        {
+          "text": "Exaggerated uneven hypoxic pulmonary vasoconstriction causing high-pressure capillary stress failure",
+          "rationale": "Patchy severe arteriolar HPV shunts excessive flow and pressure into remaining open capillaries, causing non-cardiogenic high-pressure hydrostatic edema (normal PCWP) treated with descent, O2, and nifedipine."
+        },
+        {
+          "text": "Acute left ventricular systolic failure with pulmonary capillary wedge pressure >30 mmHg",
+          "rationale": "HAPE is NON-cardiogenic pulmonary edema with normal left atrial/wedge pressure."
+        },
+        {
+          "text": "Severe hypoalbuminemia dropping plasma oncotic pressure below 10 mmHg",
+          "rationale": "Plasma albumin remains normal in HAPE."
+        },
+        {
+          "text": "Nitrogen bubble embolization during rapid ascent from sea level",
+          "rationale": "Nitrogen gas embolization causes decompression sickness in divers, not HAPE in mountaineers."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physical Performance at High Altitudes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK232877/",
+          "locator": "Adaptations and Limits",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B479",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "SCUBA Diving Physics: Boyle's Law and Pulmonary Barotrauma",
+      "stem": "A SCUBA diver breathing compressed air at 30 meters depth (4 atmospheres absolute pressure) panics and ascends rapidly to the surface while holding his breath. Which gas law explains why his lungs risk alveolar rupture and arterial gas embolism?",
+      "options": [
+        {
+          "text": "Henry's Law: dissolved nitrogen comes out of solution inside alveoli",
+          "rationale": "Henry's law governs dissolved gas solubility in blood/tissues (decompression sickness 'bends' and nitrogen narcosis), whereas Boyle's law governs lung/middle-ear/sinus barotrauma."
+        },
+        {
+          "text": "Charles's Law: rising ocean surface temperature doubles alveolar volume",
+          "rationale": "Temperature changes in diving are minor compared to the 4-fold hydrostatic pressure drop."
+        },
+        {
+          "text": "Boyle's Law (P1·V1 = P2·V2): trapped lung gas expands 4-fold as ambient pressure falls from 4 to 1 ATA",
+          "rationale": "At constant temperature, gas volume is inversely proportional to pressure; holding breath during ascent expands compressed alveolar air 4-fold, tearing alveoli into pulmonary veins."
+        },
+        {
+          "text": "Dalton's Law: fractional concentration of oxygen rises from 21% to 84%",
+          "rationale": "Fractional O2 stays 21% in compressed air; partial pressure (Dalton's law) rises at depth, not on ascent."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B480",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Decompression Sickness ('The Bends') and Henry's Law",
+      "stem": "After a prolonged deep dive breathing compressed air, rapid ascent without decompression stops causes joint pain, neurological deficits, and livedo reticularis. Which gas and physical law explain decompression sickness?",
+      "options": [
+        {
+          "text": "Carbon dioxide precipitating into solid dry ice in cerebral veins",
+          "rationale": "CO2 is highly soluble and buffered as bicarbonate; N2 is the culprit gas in decompression sickness."
+        },
+        {
+          "text": "Helium narcosis paralyzing the medullary respiratory center",
+          "rationale": "Helium has LOWER lipid solubility and LESS narcotic potency than nitrogen, which is why heliox replaces N2 in ultra-deep saturation dives."
+        },
+        {
+          "text": "Oxygen gas forming insoluble crystals inside articular cartilage per Boyle's Law",
+          "rationale": "Oxygen is rapidly metabolized by tissues and does not form decompression bubbles."
+        },
+        {
+          "text": "Inert nitrogen (N2) supersaturating and forming bubbles out of tissues per Henry's Law",
+          "rationale": "At high depth pressure, large quantities of lipid-soluble N2 dissolve in blood and tissues (Henry's law); rapid decompression drops ambient pressure faster than N2 can be exhaled, nucleating intravascular/tissue N2 bubbles (treated with hyperbaric 100% O2)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B481",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Mammalian Diving Reflex Physiology",
+      "stem": "When a swimmer submerges their face in cold water while breath-holding, heart rate drops abruptly (bradycardia) and peripheral arterioles constrict intensely to conserve O2 for brain and heart. Which afferent and efferent nerves mediate this diving reflex?",
+      "options": [
+        {
+          "text": "Afferent: glossopharyngeal carotid body; Efferent: somatic phrenic stimulation",
+          "rationale": "The diving reflex suppresses breathing (apnea) and is triggered immediately by facial cold receptors (CN V)."
+        },
+        {
+          "text": "Afferent: olfactory nerve (CN I); Efferent: sympathetic beta-1 tachycardia",
+          "rationale": "The diving reflex produces profound BRADYCARDIA, not tachycardia."
+        },
+        {
+          "text": "Afferent: vestibulocochlear nerve (CN VIII); Efferent: parasympathetic vasodilation",
+          "rationale": "Peripheral vessels undergo intense sympathetic VASOCONSTRICTION during the diving reflex."
+        },
+        {
+          "text": "Afferent: trigeminal nerve (CN V) facial cold receptors; Efferent: vagus (CN X) bradycardia + sympathetic vasoconstriction",
+          "rationale": "Cold facial stimulation (CN V) triggers simultaneous parasympathetic vagal bradycardia and sympathetic alpha-1 peripheral vasoconstriction (preserving MAP and cerebral/coronary O2)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Autonomic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538516/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B482",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Spaceflight Microgravity Physiological Adaptations",
+      "stem": "Within the first 24–72 hours of entering orbital microgravity (0 G), astronauts experience facial puffiness, nasal congestion, 'bird legs,' and diuresis reducing plasma volume by ~10–15%. What drives this acute fluid loss?",
+      "options": [
+        {
+          "text": "Zero-gravity bone formation pulling calcium and water out of plasma",
+          "rationale": "Microgravity causes rapid osteoclastic bone RESORPTION (~1–2% per month), hypercalciuria, and skeletal muscle atrophy (Type I postural fibers)."
+        },
+        {
+          "text": "Direct radiation damage to renal collecting duct aquaporin-2 channels",
+          "rationale": "Spaceflight diuresis is a normal neurohormonal baroreceptor response to cephalad fluid shift."
+        },
+        {
+          "text": "Cephalad fluid shift stretches central/atrial baroreceptors -> high ANP, low ADH/RAAS -> diuresis",
+          "rationale": "Loss of hydrostatic gravity shifts ~1.5–2 L of blood from the legs into the thorax, fooling cardiac volume receptors into sensing hypervolemia and excreting salt/water (causing orthostatic intolerance upon return to Earth)."
+        },
+        {
+          "text": "Massive gravitational pooling in lower extremity veins triggering maximal ADH",
+          "rationale": "Microgravity eliminates gravitational leg pooling, shifting fluid UPWARD toward the chest and head."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B483",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Positive Gz (+Gz) Acceleration in Fighter Pilots",
+      "stem": "During a high-speed pull-up maneuver generating +5 Gz (head-to-foot inertia), blood pools violently into the lower body, dropping eye-level arterial pressure. What is the classic sequential progression of visual symptoms before G-LOC (loss of consciousness)?",
+      "options": [
+        {
+          "text": "Instantaneous G-LOC without any preceding visual warning",
+          "rationale": "Retinal ischemia due to IOP provides a consistent ~1 G visual warning window before cerebral G-LOC."
+        },
+        {
+          "text": "Complete bilateral deafness followed by euphoric hyperventilation",
+          "rationale": "Retinal visual loss precedes cerebral ischemia during +Gz acceleration."
+        },
+        {
+          "text": "Redout -> Diplopia -> Hyperacusis -> G-LOC",
+          "rationale": "Redout occurs during NEGATIVE Gz (-Gz, foot-to-head inertia) when blood surges into the head and lower eyelid engorges over the pupil."
+        },
+        {
+          "text": "Tunnel vision (peripheral loss) -> Greyout -> Blackout (retinal ischemia) -> G-LOC",
+          "rationale": "Because intraocular pressure (~15–20 mmHg) opposes retinal arterial perfusion pressure, retinal blood flow fails ~1 G BEFORE cerebral blood flow fails (tunnel vision -> greyout -> blackout -> consciousness loss); anti-G suits and Valsalva/straining defend MAP."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B484",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Hemorrhagic Shock Stages and Compensatory Mechanisms",
+      "stem": "A trauma patient loses 1,200 mL of blood (~25% blood volume, Class II–III hemorrhage) and has HR 118 bpm, narrow pulse pressure (102/82 mmHg), cool clammy skin, and oliguria. Which capillary Starling mechanism shifts ~500 mL of interstitial fluid INTO the vasculature ('autotransfusion')?",
+      "options": [
+        {
+          "text": "Sympathetic arteriolar constriction lowers capillary hydrostatic pressure (Pc) below plasma oncotic pressure",
+          "rationale": "Raising the pre-to-postcapillary resistance ratio drops Pc inside systemic capillaries, tipping Starling forces toward inward absorption of protein-free interstitial fluid (lowering hematocrit over hours)."
+        },
+        {
+          "text": "Arteriolar vasodilation doubles capillary hydrostatic pressure to push fluid in",
+          "rationale": "Higher Pc drives fluid OUT of capillaries into tissues (edema), not inward."
+        },
+        {
+          "text": "Lymphatic valves reverse direction to pump plasma into interstitial spaces",
+          "rationale": "Lymphatics always drain inward toward the thoracic duct and subclavian veins."
+        },
+        {
+          "text": "Immediate hepatic synthesis triples plasma albumin within 10 minutes",
+          "rationale": "Hepatic albumin synthesis takes days; inward autotransfusion is driven immediately by falling Pc."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Sympathetic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542195/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B485",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Basal Metabolic Rate (BMR) Scaling and Key Determinants",
+      "stem": "Which physiological variable correlates MOST closely with Basal Metabolic Rate (BMR) across humans of different sizes, and which hormone is the single most potent physiological regulator of BMR?",
+      "options": [
+        {
+          "text": "Total adipose fat mass; regulated most potently by aldosterone",
+          "rationale": "White adipose tissue has very low resting metabolic rate, and aldosterone regulates electrolytes rather than BMR."
+        },
+        {
+          "text": "Total skeletal bone mineral density; regulated most potently by calcitonin",
+          "rationale": "Bone mineral density does not drive BMR, and calcitonin regulates osteoclasts."
+        },
+        {
+          "text": "Plasma hemoglobin mass; regulated most potently by erythropoietin",
+          "rationale": "Lean body mass / BSA and thyroid hormone are the primary determinants of BMR."
+        },
+        {
+          "text": "Lean body mass (and body surface area, ~40 kcal/m^2/hr); regulated most potently by thyroid hormone (T3)",
+          "rationale": "Metabolically active lean tissue (liver, brain, heart, kidneys, muscle) dictates BMR, expressed traditionally per m^2 BSA; T3 raises BMR by up to +60–100% in hyperthyroidism and lowers it by -40% in myxedema."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Temperature Regulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507838/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B486",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Specific Dynamic Action (Thermic Effect of Food)",
+      "stem": "After ingesting a mixed meal, whole-body oxygen consumption and heat production rise for several hours (Specific Dynamic Action / diet-induced thermogenesis). Which macronutrient elicits the HIGHEST Specific Dynamic Action (~20–30% of its caloric content)?",
+      "options": [
+        {
+          "text": "Simple refined glucose (~40%, vs ~5% for protein)",
+          "rationale": "Carbohydrates elicit a moderate SDA of ~5–10%."
+        },
+        {
+          "text": "Pure dietary water (~25% due to osmotic work)",
+          "rationale": "Water contains zero calories and does not produce nutrient-assimilation SDA."
+        },
+        {
+          "text": "Dietary triglyceride fat (~30%, vs ~2% for protein)",
+          "rationale": "Dietary fat is stored with minimal metabolic processing cost (~0–3% SDA)."
+        },
+        {
+          "text": "Dietary protein (~20–30%, vs ~5–10% for carbohydrate and ~0–3% for fat)",
+          "rationale": "Amino acid deamination, hepatic urea synthesis, and protein turnover are energetically expensive, giving protein the highest thermic effect of food."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Temperature Regulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507838/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B487",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Starvation Metabolism: Brain Fuel Shift to Ketone Bodies",
+      "stem": "During the first 24 hours of fasting, hepatic glycogenolysis maintains blood glucose; by Day 2–3, hepatic gluconeogenesis from muscle amino acids peaks. Why does urinary nitrogen excretion (muscle proteolysis) decline sharply after 1–2 weeks of prolonged starvation?",
+      "options": [
+        {
+          "text": "The brain switches exclusively to oxidizing long-chain free fatty acids",
+          "rationale": "Long-chain fatty acids cross the blood-brain barrier poorly and are not a major cerebral fuel; water-soluble ketone bodies cross via MCT1."
+        },
+        {
+          "text": "Skeletal muscle converts stored free fatty acids directly into new glucose",
+          "rationale": "Mammals cannot convert even-chain fatty acid acetyl-CoA into net glucose."
+        },
+        {
+          "text": "The brain adapts to derive ~60–70% of its ATP from hepatic ketone bodies, sparing muscle protein",
+          "rationale": "Once plasma beta-hydroxybutyrate and acetoacetate rise, the brain oxidizes ketones, slashing its glucose demand from ~120 g/day to ~40 g/day so skeletal muscle protein breakdown slows dramatically."
+        },
+        {
+          "text": "Hepatic glycogen stores regenerate spontaneously after Day 10 of fasting",
+          "rationale": "Hepatic glycogen (~80–100 g) is exhausted within 18–24 hours of fasting and stays depleted until refeeding."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B488",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Reticulocyte Index and Bone Marrow Erythropoietic Response",
+      "stem": "A 30-year-old woman with acute autoimmune hemolytic anemia has hematocrit 22.5% (normal 45%), uncorrected reticulocyte count 10%, and a maturation time factor of 2.0 (polychromatophilic shift cells). What is her Reticulocyte Production Index (RPI)?",
+      "options": [
+        {
+          "text": "RPI = 5.0 (failing to divide by maturation shift factor)",
+          "rationale": "5.0% is the hematocrit-corrected reticulocyte count before dividing by the marrow shift factor (2.0)."
+        },
+        {
+          "text": "RPI = 2.5 (appropriate brisk marrow erythropoietic response to hemolysis)",
+          "rationale": "Corrected retic = 10% × (22.5 / 45) = 5.0%; RPI = 5.0% / 2.0 = 2.5 (>2.0 confirms appropriate marrow compensation; <2.0 indicates hypoproliferative marrow)."
+        },
+        {
+          "text": "RPI = 10.0 (uncorrected raw reticulocyte percentage)",
+          "rationale": "Raw reticulocyte percentage overestimates production in severe anemia because mature RBC denominator is shrunk and immature retics circulate longer."
+        },
+        {
+          "text": "RPI = 0.5 (indicating aplastic bone marrow failure)",
+          "rationale": "10 × 0.5 / 2.0 equals 2.5, indicating robust marrow regeneration."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B489",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Erythrocyte Sedimentation Rate (ESR) Biophysical Basis",
+      "stem": "Why do acute-phase proteins like fibrinogen and immunoglobulins accelerate the Erythrocyte Sedimentation Rate (ESR), whereas sickle cells or spherocytes artificially LOWER the ESR?",
+      "options": [
+        {
+          "text": "Polycythemia accelerates ESR by crowding red blood cells downward",
+          "rationale": "Polycythemia LOWERS ESR because high RBC crowding impedes upward plasma displacement."
+        },
+        {
+          "text": "Fibrinogen decreases plasma viscosity while sickle cells double rouleaux formation",
+          "rationale": "Fibrinogen actually raises plasma viscosity slightly, yet its pro-rouleaux effect overwhelms viscosity; sickle cells cannot form rouleaux."
+        },
+        {
+          "text": "Fibrinogen neutralizes RBC sialic acid zeta potential, promoting rouleaux stacking; abnormal shapes prevent rouleaux",
+          "rationale": "Negatively charged RBC surfaces normally repel each other; asymmetric cationic/polar fibrinogen bridges RBCs into heavy rouleaux stacks that sink rapidly (Stokes' law), whereas poikilocytes cannot stack neatly."
+        },
+        {
+          "text": "Immunoglobulins shrink RBC volume by 50% to make them sink faster",
+          "rationale": "Smaller spheres fall SLOWER by Stokes' law (v ∝ r^2); rouleaux stacks increase effective radius."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B490",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Splenic Functions: Culling, Pitting, and Howell-Jolly Bodies",
+      "stem": "Two months after an emergency splenectomy following trauma, a patient's peripheral blood smear shows basophilic nuclear DNA remnants inside mature erythrocytes (Howell-Jolly bodies). Which normal splenic function has been lost?",
+      "options": [
+        {
+          "text": "Splenic production of Factor VIII and von Willebrand factor",
+          "rationale": "Vascular endothelial cells and hepatic sinusoidal endothelium produce vWF and Factor VIII."
+        },
+        {
+          "text": "Splenic erythropoiesis (adult synthesis of mature reticulocytes)",
+          "rationale": "Normal adult spleens do not perform erythropoiesis (extramedullary hematopoiesis occurs only in marrow failure/thalassemia)."
+        },
+        {
+          "text": "Splenic pitting (macrophage removal of intracellular inclusions without destroying the RBC)",
+          "rationale": "Splenic red-pulp macrophages remove nuclear remnants (Howell-Jolly bodies), Heinz bodies, and siderotic granules as RBCs squeeze through splenic slits ('pitting'), and destroy senescent 120-day RBCs ('culling')."
+        },
+        {
+          "text": "Splenic synthesis of intrinsic factor for vitamin B12 absorption",
+          "rationale": "Gastric parietal cells synthesize intrinsic factor, not the spleen."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B491",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Neutrophil Diapedesis Cascade: Rolling, Activation, Adhesion, Migration",
+      "stem": "A neonate with delayed umbilical cord separation, recurrent bacterial infections without pus formation, and marked leukocytosis has Leukocyte Adhesion Deficiency Type 1 (LAD-1). Which specific step and integrin molecule fail in LAD-1?",
+      "options": [
+        {
+          "text": "Phagolysosome fusion due to mutated LYST trafficking protein",
+          "rationale": "LYST mutation causes Chédiak-Higashi syndrome with giant granules and partial albinism."
+        },
+        {
+          "text": "Oxidative respiratory burst due to defective NADPH oxidase",
+          "rationale": "NADPH oxidase deficiency causes Chronic Granulomatous Disease (CGD), not LAD-1."
+        },
+        {
+          "text": "Initial endothelial rolling due to absent P-selectin on platelets",
+          "rationale": "Rolling is mediated by selectins and sialyl-Lewis X (mutated in LAD-2)."
+        },
+        {
+          "text": "Tight adhesion to endothelial ICAM-1 due to defective CD18",
+          "rationale": "Selectins (P/E/L-selectin + sialyl-Lewis X) mediate ROLLING (defective in LAD-2); beta-2 integrins (CD18/CD11a,b) binding endothelial ICAM-1 mediate FIRM ADHESION (defective in LAD-1); PECAM-1 (CD31) mediates transmigration."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B492",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Platelet Dense Granules vs Alpha Granules Contents",
+      "stem": "Upon adhesion to exposed subendothelial collagen, activated platelets degranulate to recruit additional platelets and amplify coagulation. Which contents distinguish platelet ALPHA granules from DENSE (delta) granules?",
+      "options": [
+        {
+          "text": "Alpha granules: tissue factor only; Dense granules: Factor XIII only",
+          "rationale": "Tissue factor is expressed on subendothelial fibroblasts/smooth muscle cells, not platelet alpha granules."
+        },
+        {
+          "text": "Alpha granules: ADP and Ca2+; Dense granules: vWF, fibrinogen, and PDGF",
+          "rationale": "This reverses the contents of alpha and dense granules."
+        },
+        {
+          "text": "Alpha granules: vWF, fibrinogen, Factor V, PDGF, PF4; Dense granules: ADP, ATP, Ca2+, serotonin",
+          "rationale": "Mnemonic: Dense granules carry small non-protein mediators (ADP, Ca2+, serotonin, histamine), while Alpha granules carry large proteins (vWF, fibrinogen, PDGF, P-selectin, PF4)."
+        },
+        {
+          "text": "Alpha granules: plasmin and heparin; Dense granules: hemoglobin and EPO",
+          "rationale": "Platelets do not store plasmin, heparin, hemoglobin, or EPO."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545263/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B493",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Aspirin Irreversible COX-1 Inhibition in Platelets vs Endothelium",
+      "stem": "Why does low-dose daily aspirin (75–81 mg) selectively inhibit pro-aggregatory platelet Thromboxane A2 (TXA2) while largely sparing anti-aggregatory endothelial Prostacyclin (PGI2)?",
+      "options": [
+        {
+          "text": "Aspirin activates endothelial PGI2 synthase directly via Gs receptors",
+          "rationale": "Aspirin inhibits COX enzymes rather than acting as a GPCR agonist."
+        },
+        {
+          "text": "Anucleate platelets cannot resynthesize acetylated COX-1 for ~7–10 days; nucleated endothelium rapidly makes new COX",
+          "rationale": "Aspirin irreversibly acetylates COX-1 in portal circulation; platelets lack nuclei/DNA to replace COX-1 for their entire lifespan, whereas vascular endothelial cells rapidly transcribe fresh COX enzyme."
+        },
+        {
+          "text": "Endothelial cells completely lack cyclooxygenase enzymes",
+          "rationale": "Endothelial cells express both COX-1 and COX-2 to produce vasodilatory/anti-platelet PGI2."
+        },
+        {
+          "text": "Platelets metabolize aspirin into clopidogrel to block P2Y12 permanently",
+          "rationale": "Aspirin inhibits COX-1 (TXA2), completely distinct from P2Y12 antagonists."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545263/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B494",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Autonomic Neurotransmitters: Sympathetic Ganglion vs Parasympathetic Ganglion",
+      "stem": "Compare the anatomical length of preganglionic vs postganglionic fibers and the ganglionic location of the sympathetic (thoracolumbar T1–L2) versus parasympathetic (craniosacral CN III, VII, IX, X, S2–S4) nervous systems.",
+      "options": [
+        {
+          "text": "Both divisions originate exclusively from cervical spinal cord C1–C8",
+          "rationale": "Sympathetic outflow is thoracolumbar (T1–L2); parasympathetic outflow is craniosacral (CN III, VII, IX, X + S2–S4)."
+        },
+        {
+          "text": "Sympathetic: short preganglionic, long postganglionic (paravertebral/prevertebral); Parasympathetic: long pre, short post",
+          "rationale": "Short preganglionic sympathetic fibers synapse in chain/prevertebral ganglia with high divergence (diffuse fight-or-flight), whereas long preganglionic parasympathetic fibers synapse in/near target organs (discrete localized control)."
+        },
+        {
+          "text": "Sympathetic: long preganglionic, short postganglionic; Parasympathetic: short pre, long post",
+          "rationale": "This reverses the classic anatomical fiber lengths of the two autonomic divisions."
+        },
+        {
+          "text": "Parasympathetic preganglionic fibers release norepinephrine onto alpha-1 ganglionic receptors",
+          "rationale": "ALL preganglionic autonomic fibers (both sympathetic and parasympathetic) release acetylcholine onto nicotinic (NN) receptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Autonomic Nervous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538516/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B495",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Exercise-Induced Redistribution of Cardiac Output",
+      "stem": "During maximal aerobic exercise (CO = 25 L/min), skeletal muscle receives ~80–85% of total cardiac output (~21 L/min). Which vital organ maintains virtually CONSTANT absolute blood flow (~750 mL/min) from rest to maximal exercise?",
+      "options": [
+        {
+          "text": "Brain (~750 mL/min stays remarkably constant despite 5× rise in CO)",
+          "rationale": "Cerebral autoregulation holds absolute brain perfusion constant (~750 mL/min, though its % share drops from 15% to 3%); coronary flow rises 4–5×, skin rises for cooling, and splanchnic/renal flows fall sharply."
+        },
+        {
+          "text": "Gastrointestinal tract (absolute splanchnic flow doubles during sprinting)",
+          "rationale": "Splanchnic blood flow drops sharply during strenuous exercise to divert blood to working muscle."
+        },
+        {
+          "text": "Coronary circulation (absolute coronary flow stays fixed at 250 mL/min)",
+          "rationale": "Coronary flow increases 4- to 5-fold (up to ~1,000+ mL/min) to match soaring myocardial O2 demand."
+        },
+        {
+          "text": "Kidneys (absolute renal blood flow rises 5-fold to 6 L/min)",
+          "rationale": "Sympathetic alpha-1 vasoconstriction REDUCES absolute renal and splanchnic blood flow during heavy exercise."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physiological Responses to Exercise in the Heat",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK236240/",
+          "locator": "Core Temperature Responses to Exercise",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B496",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Anaerobic (Lactate) Threshold and Respiratory Compensation Point",
+      "stem": "During a graded cardiopulmonary exercise test on a treadmill, an athlete's ventilation (VE) and CO2 output (VCO2) suddenly steepen disproportionately relative to O2 uptake (VO2) around 65% VO2max. What causes this excess non-metabolic CO2?",
+      "options": [
+        {
+          "text": "Acute hypoventilation triggered by beta-2 bronchodilation",
+          "rationale": "Ventilation accelerates steeply (hyperventilation) above the lactate threshold."
+        },
+        {
+          "text": "Bicarbonate buffering of rising lactic acid",
+          "rationale": "Above the anaerobic threshold, glycolytic lactic acid is buffered by plasma HCO3-, generating extra CO2 that boosts VCO2 and stimulates chemoreceptor hyperventilation (RQ exceeds 1.0)."
+        },
+        {
+          "text": "Sudden failure of pulmonary surfactant causing CO2 trapping",
+          "rationale": "Pulmonary surfactant remains normal during graded exercise."
+        },
+        {
+          "text": "Shift from carbohydrate oxidation to pure fatty acid beta-oxidation",
+          "rationale": "Fatty acid oxidation has a LOWER respiratory quotient (0.7) and emits LESS CO2 per O2."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Physiological Responses to Exercise in the Heat",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK236240/",
+          "locator": "Core Temperature Responses to Exercise",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B497",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cutaneous Cold vs Warm Thermoreceptors and Shivering Center",
+      "stem": "When core body temperature drops during cold water immersion, peripheral cutaneous cold receptors (A-delta fibers) and hypothalamic neurons trigger shivering thermogenesis. Which hypothalamic region houses the primary motor center for shivering?",
+      "options": [
+        {
+          "text": "Preoptic anterior hypothalamus (heat-dissipating center)",
+          "rationale": "Stimulating the preoptic anterior hypothalamus triggers sweating and cutaneous vasodilation (cooling), whereas lesioning it causes hyperthermia."
+        },
+        {
+          "text": "Suprachiasmatic nucleus of the anterior hypothalamus",
+          "rationale": "The SCN generates 24-hour circadian rhythms, not cold-induced shivering."
+        },
+        {
+          "text": "Dorsomedial posterior hypothalamus",
+          "rationale": "The anterior/preoptic hypothalamus integrates thermal inputs and normally inhibits the posterior hypothalamic shivering center; cold removes this inhibition, activating rhythmic asynchronous alpha/gamma motor neuron oscillation (shivering, raising heat production 4–5×)."
+        },
+        {
+          "text": "Ventromedial nucleus of the tuberal hypothalamus",
+          "rationale": "VMH is the satiety center, not the shivering center."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Temperature Regulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507838/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B498",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Nitrogen Narcosis ('Rapture of the Deep') Mechanism",
+      "stem": "A recreational diver descends to 45 meters breathing standard compressed air (79% N2) and develops euphoria, impaired judgment, and slowed motor coordination resembling alcohol intoxication. What causes nitrogen narcosis?",
+      "options": [
+        {
+          "text": "Direct irreversible inhibition of acetylcholinesterase by molecular nitrogen",
+          "rationale": "Nitrogen narcosis reverses completely and immediately upon ascending to shallower depths."
+        },
+        {
+          "text": "Severe arterial hypoxemia because inspired PO2 drops at 45 meters",
+          "rationale": "Inspired PO2 actually INCREASES 5.5-fold at 45 meters (posing a risk of CNS O2 toxicity, not hypoxia)."
+        },
+        {
+          "text": "Nitrogen gas bubbles embolizing the middle cerebral artery at 45 meters depth",
+          "rationale": "Bubbles form during ASCENT (decompression sickness), whereas nitrogen narcosis occurs AT DEPTH while N2 is dissolved."
+        },
+        {
+          "text": "High partial pressure drives lipid-soluble N2 into CNS neuronal membranes, impairing synaptic transmission",
+          "rationale": "By Dalton's and Henry's laws, elevated PN2 (>4 ATA) dissolves inert nitrogen into lipid bilayers (Meyer-Overton anesthetic-like effect); substituting helium (heliox) prevents narcosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B499",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Central Nervous System Oxygen Toxicity (Paul Bert Effect) vs Lorrain Smith Effect",
+      "stem": "Breathing 100% O2 at hyperbaric pressures (>2–3 ATA) causes generalized tonic-clonic seizures within minutes (Paul Bert effect), whereas breathing >60% O2 at 1 ATA for >24–48 hours causes tracheobronchitis, ARDS, and absorption atelectasis (Lorrain Smith effect). What is the common cellular injury mechanism?",
+      "options": [
+        {
+          "text": "Severe metabolic alkalosis from excessive bicarbonate generation",
+          "rationale": "Oxygen toxicity does not act by generating metabolic alkalosis."
+        },
+        {
+          "text": "Excessive reactive oxygen species (superoxide, H2O2, OH•) overwhelming antioxidant defenses",
+          "rationale": "Hyperoxia generates abundant mitochondrial ROS that peroxidize neuronal and alveolar membrane lipids and oxidize surfactant/enzymes (plus washout of inert N2 causes absorption atelectasis)."
+        },
+        {
+          "text": "Acute depletion of intracellular ATP from anaerobic glycolysis blockade",
+          "rationale": "Hyperoxia injures tissues via free-radical oxidative stress, not anaerobic hypoxia."
+        },
+        {
+          "text": "Autoimmune destruction of hemoglobin alpha chains by dissolved O2",
+          "rationale": "Dissolved O2 does not trigger autoimmune hemoglobin destruction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B500",
+      "unitId": "W5B-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Physiological Aging Changes Across Organ Systems",
+      "stem": "Which combination of physiological changes occurs during normal healthy human aging from age 25 to age 75 in the absence of overt disease?",
+      "options": [
+        {
+          "text": "Complete loss of resting cardiac output with hematocrit dropping to 20%",
+          "rationale": "Healthy older adults maintain normal resting cardiac output (via Frank-Starling SV) and normal resting hemoglobin/hematocrit."
+        },
+        {
+          "text": "Increased GFR, increased maximal heart rate, markedly narrowed pulse pressure, lower RV",
+          "rationale": "All four directions are the exact opposite of normal physiological senescence."
+        },
+        {
+          "text": "Decreased GFR (~1 mL/min/yr after 40), decreased lung elastic recoil (higher RV/FRC), stiffened aorta (wider pulse pressure), lower max HR",
+          "rationale": "Normal aging lowers nephron mass/GFR, loses pulmonary elastin (raising RV and closing volume), stiffens large arteries (raising SBP and pulse pressure), and reduces maximal heart rate (~220 - age) while preserving resting CO and normal resting hematocrit."
+        },
+        {
+          "text": "Increased lung elastic recoil with doubled FEV1 and halved residual volume",
+          "rationale": "Aging reduces elastic recoil and FEV1 while INCREASING residual volume."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Integrative Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

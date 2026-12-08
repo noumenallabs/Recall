@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-obg-peds-part03",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5I101",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "IADPSG Gestational Diabetes Cutoffs",
+      "stem": "A 29-year-old woman at 26 weeks undergoes a one-step 75-g oral glucose tolerance test. Her values are fasting 94 mg/dL, 1-hour 172 mg/dL, and 2-hour 148 mg/dL. Under IADPSG/WHO criteria, what is the interpretation?",
+      "options": [
+        {
+          "text": "Normal glucose tolerance test",
+          "rationale": "A fasting plasma glucose of 94 mg/dL exceeds the IADPSG cutoff of >=92 mg/dL."
+        },
+        {
+          "text": "Overt pregestational diabetes",
+          "rationale": "Overt diabetes requires fasting >=126 mg/dL, 2-hour >=200 mg/dL, or HbA1c >=6.5%."
+        },
+        {
+          "text": "Borderline impaired fasting state",
+          "rationale": "In pregnancy under IADPSG criteria, >=92 mg/dL fasting is diagnostic of GDM rather than a borderline category."
+        },
+        {
+          "text": "Gestational diabetes mellitus",
+          "rationale": "IADPSG requires only ONE abnormal value on a 75-g OGTT: fasting >=92 mg/dL, 1-hour >=180 mg/dL, or 2-hour >=153 mg/dL; fasting 94 mg/dL confirms GDM."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gestational Diabetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545196/",
+          "locator": "Screening and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I102",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "DIPSI Single-Step GDM Screening",
+      "stem": "In India's national DIPSI guidelines for universal GDM screening, a pregnant woman is given 75 g oral glucose irrespective of fasting status. What 2-hour plasma glucose value diagnoses GDM?",
+      "options": [
+        {
+          "text": "Plasma glucose >=140 mg/dL",
+          "rationale": "DIPSI (Diabetes in Pregnancy Study Group India) diagnoses GDM with a single non-fasting 75-g oral glucose load when the 2-hour plasma glucose is >=140 mg/dL."
+        },
+        {
+          "text": "Plasma glucose >=180 mg/dL",
+          "rationale": "180 mg/dL is the 1-hour IADPSG cutoff, not the 2-hour DIPSI diagnostic threshold."
+        },
+        {
+          "text": "Plasma glucose >=200 mg/dL",
+          "rationale": "200 mg/dL at 2 hours diagnoses overt diabetes mellitus rather than the lower DIPSI GDM threshold."
+        },
+        {
+          "text": "Plasma glucose >=120 mg/dL",
+          "rationale": "120 mg/dL is the 2-hour postprandial therapeutic target for glycemic control, not the DIPSI diagnostic threshold."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Gestational Diabetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545196/",
+          "locator": "Screening Guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I103",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "GDM First-Line Pharmacotherapy",
+      "stem": "A 31-year-old woman with GDM at 28 weeks continues to have fasting capillary glucose of 106–114 mg/dL despite 2 weeks of medical nutrition therapy and exercise. What is the ACOG first-line pharmacologic agent?",
+      "options": [
+        {
+          "text": "Subcutaneous semaglutide weekly",
+          "rationale": "GLP-1 receptor agonists are contraindicated in pregnancy due to animal teratogenicity and weight-loss concerns."
+        },
+        {
+          "text": "Subcutaneous insulin therapy",
+          "rationale": "Insulin does not cross the placenta and is ACOG's recommended first-line pharmacologic therapy when lifestyle measures fail to meet glycemic targets (fasting <95, 1h <140, 2h <120 mg/dL)."
+        },
+        {
+          "text": "Oral glibenclamide monotherapy",
+          "rationale": "Glyburide crosses the placenta and is associated with higher neonatal hypoglycemia and macrosomia than insulin."
+        },
+        {
+          "text": "Oral empagliflozin daily dose",
+          "rationale": "SGLT2 inhibitors are contraindicated in pregnancy due to fetal renal toxicity and euglycemic DKA risk."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gestational Diabetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545196/",
+          "locator": "Management of GDM",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I104",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pregestational Diabetes Most Specific Anomaly",
+      "stem": "A 30-year-old woman with poorly controlled type 1 diabetes (first-trimester HbA1c 10.4%) undergoes a 20-week anomaly scan. Which congenital malformation is the most specific (pathognomonic) for diabetic embryopathy?",
+      "options": [
+        {
+          "text": "Ventricular septal defect alone",
+          "rationale": "Congenital heart defects (VSD, TGA, truncus) are the most COMMON anomalies in maternal diabetes, not the most specific."
+        },
+        {
+          "text": "Isolated cleft lip deformity",
+          "rationale": "Cleft lip is common in the general population and not pathognomonic for diabetic embryopathy."
+        },
+        {
+          "text": "Caudal regression syndrome",
+          "rationale": "Caudal regression syndrome (sacral agenesis) is the most specific anomaly of diabetic embryopathy (~200x higher risk), whereas congenital heart defects are the most common."
+        },
+        {
+          "text": "Congenital diaphragmatic hernia",
+          "rationale": "Diaphragmatic hernia is not the pathognomonic malformation of maternal hyperglycemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gestational Diabetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545196/",
+          "locator": "Fetal Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I105",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Postpartum Follow-Up After GDM",
+      "stem": "A 28-year-old woman who had insulin-requiring GDM delivers a healthy 3.4 kg neonate. When and how should she be screened postpartum for persistent type 2 diabetes?",
+      "options": [
+        {
+          "text": "Hemoglobin A1c at 2 weeks postpartum",
+          "rationale": "HbA1c at 2 weeks is unreliable because it reflects third-trimester glycemia and pregnancy hemodilution/blood loss."
+        },
+        {
+          "text": "No screening needed for ten years",
+          "rationale": "Women with GDM have up to a 50% lifetime risk of type 2 diabetes and require 4–12 week screening plus lifelong periodic testing."
+        },
+        {
+          "text": "Fasting glucose at 24 hours postpartum",
+          "rationale": "Immediate postpartum glucose checks detect acute overt hyperglycemia but do not replace the formal 4–12 week 75-g OGTT."
+        },
+        {
+          "text": "75-g OGTT at 4 to 12 weeks postpartum",
+          "rationale": "ACOG recommends a 2-hour 75-g OGTT at 4–12 weeks postpartum (preferred over HbA1c due to peripartum RBC turnover) and every 1–3 years thereafter."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gestational Diabetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545196/",
+          "locator": "Postpartum Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I106",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Anemia Threshold in Pregnancy",
+      "stem": "A 24-year-old primigravida at 22 weeks of gestation has a hemoglobin of 10.2 g/dL, MCV 72 fL, and serum ferritin 9 ng/mL. Under WHO/ICMR criteria, what hemoglobin cutoff defines anemia in the first and third trimesters (and second trimester)?",
+      "options": [
+        {
+          "text": "<11.0 g/dL (and <10.5 g/dL in 2nd)",
+          "rationale": "WHO defines anemia in pregnancy as Hb <11.0 g/dL in the 1st and 3rd trimesters and <10.5 g/dL in the 2nd trimester (peak hemodilution)."
+        },
+        {
+          "text": "<8.0 g/dL across all trimesters",
+          "rationale": "Hb <7.0 g/dL defines severe anemia in pregnancy under WHO criteria."
+        },
+        {
+          "text": "<12.0 g/dL across all trimesters",
+          "rationale": "12.0 g/dL is the WHO threshold for non-pregnant reproductive-age women, not pregnant women."
+        },
+        {
+          "text": "<9.5 g/dL across all trimesters",
+          "rationale": "Hb <9.5 g/dL represents moderate anemia; mild anemia begins below 11.0 g/dL (10.5 g/dL in 2nd trimester)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Anemia in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I107",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intravenous Iron Indication in Pregnancy",
+      "stem": "A 26-year-old woman at 31 weeks of gestation has iron deficiency anemia with Hb 8.2 g/dL and severe intolerance to oral iron despite switching formulations. What is the preferred next step?",
+      "options": [
+        {
+          "text": "Immediate two-unit PRBC transfusion",
+          "rationale": "Blood transfusion in stable pregnancy anemia is generally reserved for Hb <7 g/dL, symptomatic decompensation, or active hemorrhage near delivery."
+        },
+        {
+          "text": "Intravenous ferric carboxymaltose",
+          "rationale": "Parenteral iron (e.g., IV ferric carboxymaltose or iron sucrose) is indicated in the 2nd/3rd trimester for oral iron intolerance, non-compliance, malabsorption, or rapid Hb restoration near term."
+        },
+        {
+          "text": "Double the oral ferrous sulfate dose",
+          "rationale": "Increasing oral iron dose worsens GI side effects and raises hepcidin, reducing fractional absorption."
+        },
+        {
+          "text": "Subcutaneous erythropoietin alone",
+          "rationale": "Erythropoietin is ineffective without iron substrate and is reserved for renal anemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Iron Deficiency Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I108",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pregnancy Heart Disease Highest Mortality",
+      "stem": "A 28-year-old woman with known structural heart disease seeks preconceptional counseling. Which cardiac condition carries the highest maternal mortality (WHO Class IV — pregnancy contraindicated)?",
+      "options": [
+        {
+          "text": "Small repaired atrial septal defect",
+          "rationale": "Repaired uncomplicated ASD without pulmonary hypertension is WHO Class I with near-normal pregnancy risk."
+        },
+        {
+          "text": "Mild isolated pulmonic stenosis",
+          "rationale": "Mild pulmonic stenosis is WHO Class I and rarely causes maternal decompensation."
+        },
+        {
+          "text": "Severe pulmonary arterial hypertension",
+          "rationale": "Eisenmenger syndrome and severe pulmonary arterial hypertension carry a 30–50% maternal mortality risk and are WHO Class IV contraindications to pregnancy."
+        },
+        {
+          "text": "Uncomplicated mitral valve prolapse",
+          "rationale": "Mild mitral valve prolapse without severe regurgitation is WHO Class I and generally well tolerated in pregnancy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Cardiac Disease in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I109",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mitral Stenosis Peak Decompensation Timing",
+      "stem": "A 27-year-old woman with rheumatic severe mitral stenosis becomes pregnant. Besides 28–32 weeks (peak blood volume), when is her highest risk of acute pulmonary edema?",
+      "options": [
+        {
+          "text": "At six weeks postpartum follow-up",
+          "rationale": "By 6 weeks postpartum, maternal blood volume and cardiac output have returned to pre-pregnancy baseline."
+        },
+        {
+          "text": "At six weeks of early gestation",
+          "rationale": "Hemodynamic volume expansion is minimal at 6 weeks compared with 28–32 weeks and immediate postpartum."
+        },
+        {
+          "text": "At sixteen weeks of mid-gestation",
+          "rationale": "Cardiac output is rising at 16 weeks, but peak decompensation occurs at 28–32 weeks, during labor, and immediately postpartum."
+        },
+        {
+          "text": "Immediately after third stage delivery",
+          "rationale": "Immediately postpartum, relief of caval compression and uterine autotransfusion surge preload by ~500 mL into a fixed stenotic mitral valve, precipitating flash pulmonary edema."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Rheumatic Heart Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I110",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Peripartum Cardiomyopathy Diagnostic Window",
+      "stem": "A 32-year-old woman with no prior cardiac history presents 3 weeks postpartum with orthopnea, bilateral crackles, and an echocardiogram showing LVEF 34% with LV dilation. What defines the classic timing window of peripartum cardiomyopathy?",
+      "options": [
+        {
+          "text": "Last month of pregnancy to 5 months PP",
+          "rationale": "Peripartum cardiomyopathy is defined as idiopathic heart failure with LVEF <45% presenting in the last month of pregnancy or within 5 months postpartum."
+        },
+        {
+          "text": "First trimester to twenty weeks only",
+          "rationale": "Heart failure in early pregnancy typically reflects pre-existing structural or dilated cardiomyopathy rather than PPCM."
+        },
+        {
+          "text": "Between six and twelve months PP",
+          "rationale": "Presentation beyond 5–6 months postpartum is classified as non-peripartum dilated cardiomyopathy."
+        },
+        {
+          "text": "Exclusively during active labor",
+          "rationale": "PPCM most commonly presents in the first 1–4 weeks postpartum rather than solely during labor."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Peripartum Cardiomyopathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I111",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hyperthyroidism First-Trimester Drug of Choice",
+      "stem": "A 29-year-old woman at 8 weeks of gestation is newly diagnosed with overt Graves hyperthyroidism (suppressed TSH, elevated free T4, TRAb positive). Which antithyroid drug is preferred in the first trimester?",
+      "options": [
+        {
+          "text": "Radioactive iodine-131 ablation",
+          "rationale": "Radioactive iodine is strictly contraindicated in pregnancy because it ablates the fetal thyroid gland."
+        },
+        {
+          "text": "Oral propylthiouracil (PTU)",
+          "rationale": "PTU is preferred during the first trimester because methimazole/carbimazole carries a risk of aplasia cutis congenita and choanal/esophageal atresia; switch to methimazole in the 2nd trimester to reduce PTU hepatotoxicity."
+        },
+        {
+          "text": "High-dose potassium iodide drops",
+          "rationale": "Chronic high-dose iodine causes fetal goiter and hypothyroidism (Wolff-Chaikoff effect)."
+        },
+        {
+          "text": "Oral methimazole daily dosing",
+          "rationale": "Methimazole is avoided in the first trimester due to methimazole embryopathy (aplasia cutis, choanal/esophageal atresia)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Thyroid Disorders in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I112",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypothyroidism Levothyroxine Dose Adjustment",
+      "stem": "A 31-year-old woman with known Hashimoto hypothyroidism well controlled on levothyroxine 75 mcg daily has a positive home pregnancy test at 5 weeks. What adjustment is typically required immediately?",
+      "options": [
+        {
+          "text": "Switch levothyroxine to liothyronine",
+          "rationale": "T3 (liothyronine) does not adequately cross the blood-brain barrier of the fetus; maternal T4 is essential."
+        },
+        {
+          "text": "Decrease levothyroxine dose by half",
+          "rationale": "Reducing levothyroxine causes maternal and fetal hypothyroidism, risking neurodevelopmental impairment."
+        },
+        {
+          "text": "Increase levothyroxine dose by 25-30%",
+          "rationale": "Estrogen-induced TBG elevation and placental deiodinase increase levothyroxine requirements by 25–30% (often adding 2 extra tablets per week) as soon as pregnancy is confirmed."
+        },
+        {
+          "text": "Discontinue levothyroxine until 20 weeks",
+          "rationale": "The fetus depends entirely on maternal T4 during the first trimester before fetal thyroid function begins at 12 weeks."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Hypothyroidism in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I113",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rh Isoimmunization Routine Prophylaxis Timing",
+      "stem": "A 26-year-old G1P0 Rh-negative woman has an Rh-positive partner and a negative indirect Coombs test (ICT) at her first visit. When should routine antenatal anti-D immunoglobulin (300 mcg) be administered?",
+      "options": [
+        {
+          "text": "At 12 weeks and again at 20 weeks",
+          "rationale": "Routine antenatal prophylaxis is given at 28 weeks (when spontaneous fetomaternal bleed risk rises), not 12 and 20 weeks."
+        },
+        {
+          "text": "Only if indirect Coombs turns positive",
+          "rationale": "Once ICT is positive (alloimmunized), anti-D Ig is ineffective and no longer indicated."
+        },
+        {
+          "text": "Only after a cesarean delivery",
+          "rationale": "Anti-D Ig is required after both vaginal and cesarean deliveries of an Rh-positive baby (and after sensitizing events)."
+        },
+        {
+          "text": "At 28 weeks and within 72h postpartum",
+          "rationale": "Unsensitized Rh-negative women receive 300 mcg anti-D Ig at 28 weeks gestation and a second 300 mcg dose within 72 hours of delivering an Rh-positive infant."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Rh Alloimmunization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I114",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fetal Anemia Non-Invasive Monitoring",
+      "stem": "A 30-year-old Rh-negative woman with anti-D titer of 1:32 at 26 weeks requires surveillance for fetal hemolytic anemia. What is the gold-standard non-invasive test to detect moderate-to-severe fetal anemia?",
+      "options": [
+        {
+          "text": "Middle cerebral artery peak systolic velocity",
+          "rationale": "Fetal MCA-PSV >1.5 MoM on Doppler ultrasound is the gold-standard non-invasive predictor of moderate-to-severe fetal anemia, replacing serial amniocentesis (Liley curve)."
+        },
+        {
+          "text": "Amniotic fluid bilirubin delta-OD450",
+          "rationale": "Liley/Queenan amniocentesis has been largely replaced by non-invasive MCA-PSV Doppler."
+        },
+        {
+          "text": "Weekly biophysical profile scoring",
+          "rationale": "BPP detects late decompensated hypoxia/hydrops, whereas MCA-PSV detects anemia early before hydrops develops."
+        },
+        {
+          "text": "Serial maternal indirect Coombs titers",
+          "rationale": "Once the critical titer (>=1:16) is reached, maternal antibody titers do not reliably reflect fetal hemoglobin levels."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Fetal Anemia Surveillance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I115",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intrahepatic Cholestasis of Pregnancy Management",
+      "stem": "A 29-year-old woman at 33 weeks presents with severe generalized pruritus worse on the palms and soles at night, no rash, and serum total bile acids of 52 umol/L. What is the first-line medication to relieve symptoms and improve outcomes?",
+      "options": [
+        {
+          "text": "Oral hydroxyzine antihistamine alone",
+          "rationale": "Antihistamines provide minimal relief and do not lower hepatotoxic serum bile acids."
+        },
+        {
+          "text": "Oral ursodeoxycholic acid (UDCA)",
+          "rationale": "Ursodeoxycholic acid (UDCA 10–15 mg/kg/day) is first-line therapy for ICP, reducing maternal pruritus, serum bile acids, and spontaneous preterm birth risk."
+        },
+        {
+          "text": "Oral cholestyramine monotherapy",
+          "rationale": "Cholestyramine is less effective than UDCA and causes fat-soluble vitamin K malabsorption, worsening bleeding risk."
+        },
+        {
+          "text": "Topical high-potency clobetasol",
+          "rationale": "Topical steroids do not address systemic bile acid toxicity or fetal stillbirth risk."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Hepatic Disorders in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I116",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ICP Stillbirth Risk Bile Acid Threshold",
+      "stem": "In intrahepatic cholestasis of pregnancy, which maternal serum total bile acid level is associated with a significantly elevated risk of sudden intrauterine fetal demise, prompting delivery at 36+0 weeks?",
+      "options": [
+        {
+          "text": "Total bile acids >=15 micromol/L",
+          "rationale": "10–15 umol/L is the lower diagnostic cutoff for mild ICP, where stillbirth risk is close to baseline."
+        },
+        {
+          "text": "Total bile acids >=25 micromol/L",
+          "rationale": "25 umol/L confirms ICP but falls in the lower-risk range (<40 umol/L) managed to 37–39 weeks."
+        },
+        {
+          "text": "Total bile acids >=100 micromol/L",
+          "rationale": "SMFM/ACOG guidelines identify peak total bile acids >=100 umol/L as the threshold with markedly increased stillbirth risk, recommending delivery at 36+0 weeks (vs 36–39 weeks for <100 umol/L)."
+        },
+        {
+          "text": "Total bile acids >=500 micromol/L",
+          "rationale": "Waiting until 500 umol/L is dangerously high; significant stillbirth risk rises sharply at >=100 umol/L."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "ICP Delivery Timing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I117",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Asymptomatic Bacteriuria in Pregnancy",
+      "stem": "A 25-year-old primigravida at 14 weeks has a routine urine culture growing >10^5 CFU/mL of E. coli without dysuria or fever. Why must asymptomatic bacteriuria be treated in pregnancy?",
+      "options": [
+        {
+          "text": "Prevents placenta previa implantation",
+          "rationale": "Urinary tract colonization does not influence placental implantation site."
+        },
+        {
+          "text": "Prevents fetal chromosomal aneuploidy",
+          "rationale": "Maternal bacteriuria does not cause fetal chromosomal nondisjunction."
+        },
+        {
+          "text": "Prevents gestational diabetes mellitus",
+          "rationale": "Bacteriuria has no causal relationship with gestational insulin resistance."
+        },
+        {
+          "text": "Prevents acute pyelonephritis and preterm birth",
+          "rationale": "Untreated asymptomatic bacteriuria progresses to acute pyelonephritis in 20–40% of pregnant women and increases preterm birth and low birth weight."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "UTI in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I118",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Pyelonephritis in Pregnancy Management",
+      "stem": "A 24-year-old woman at 26 weeks presents with fever 39.2°C, rigors, nausea, and right costovertebral angle tenderness with pyuria. What is the appropriate initial management?",
+      "options": [
+        {
+          "text": "Hospital admission and IV ceftriaxone",
+          "rationale": "Acute pyelonephritis in pregnancy requires inpatient admission, IV hydration, and parenteral beta-lactam therapy (e.g., IV ceftriaxone) until afebrile for 48 hours due to sepsis and ARDS risk."
+        },
+        {
+          "text": "Outpatient single-dose fosfomycin",
+          "rationale": "Fosfomycin is indicated only for uncomplicated lower cystitis, not upper tract pyelonephritis."
+        },
+        {
+          "text": "Outpatient oral nitrofurantoin 5 days",
+          "rationale": "Nitrofurantoin does not achieve therapeutic renal parenchymal concentrations and is contraindicated for pyelonephritis."
+        },
+        {
+          "text": "Outpatient oral ciprofloxacin 7 days",
+          "rationale": "Fluoroquinolones are generally avoided in pregnancy and pyelonephritis requires inpatient IV therapy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Pyelonephritis in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I119",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "HIV Vertical Transmission Cesarean Threshold",
+      "stem": "A 30-year-old woman living with HIV on antiretroviral therapy is at 36 weeks of gestation. Above what maternal HIV RNA viral load near delivery is scheduled cesarean delivery at 38 weeks recommended to reduce mother-to-child transmission?",
+      "options": [
+        {
+          "text": "Viral load >50 copies/mL",
+          "rationale": "Women with viral loads between 50 and 1,000 copies/mL on ART do not require scheduled cesarean solely for HIV."
+        },
+        {
+          "text": "Viral load >1,000 copies/mL",
+          "rationale": "When maternal HIV RNA is >1,000 copies/mL near delivery (or unknown), scheduled cesarean at 38 weeks plus intrapartum IV zidovudine is recommended; if <=1,000 copies/mL on ART, vaginal delivery is safe."
+        },
+        {
+          "text": "Viral load >100,000 copies/mL",
+          "rationale": "The threshold for scheduled cesarean is >1,000 copies/mL, well below 100,000 copies/mL."
+        },
+        {
+          "text": "All HIV-positive women regardless of load",
+          "rationale": "Women virally suppressed (<=1,000 copies/mL) on ART have <1% transmission risk and can deliver vaginally."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "HIV in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I120",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatitis B Neonatal Immunoprophylaxis",
+      "stem": "A 27-year-old HBsAg-positive, HBeAg-positive woman delivers a term newborn. Which neonatal intervention within 12 hours of birth prevents >90% of vertical HBV transmission?",
+      "options": [
+        {
+          "text": "Oral tenofovir to the newborn daily",
+          "rationale": "Tenofovir is given to mothers with high HBV DNA (>200,000 IU/mL) starting at 28–32 weeks, not to the newborn."
+        },
+        {
+          "text": "Avoid breastfeeding permanently",
+          "rationale": "HBsAg positivity is NOT a contraindication to breastfeeding once the newborn receives HBIG and birth-dose HBV vaccine."
+        },
+        {
+          "text": "HBIG plus first HBV vaccine dose",
+          "rationale": "Administering both Hepatitis B immune globulin (HBIG 0.5 mL IM) and the first recombinant HBV vaccine dose at separate IM sites within 12 hours of birth prevents >90% of perinatal infection."
+        },
+        {
+          "text": "HBV vaccine alone at six weeks",
+          "rationale": "Delaying vaccination to 6 weeks without birth-dose HBIG leads to high rates of chronic neonatal HBV."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Perinatal HBV Prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I121",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Syphilis in Pregnancy Treatment",
+      "stem": "A 25-year-old woman at 22 weeks tests positive on VDRL (1:32) and confirmatory TPHA, with no prior treatment. She reports a history of penicillin anaphylaxis. What is the mandatory management?",
+      "options": [
+        {
+          "text": "Intravenous vancomycin for ten days",
+          "rationale": "Vancomycin is not an established regimen for maternal or congenital syphilis."
+        },
+        {
+          "text": "Oral doxycycline for fourteen days",
+          "rationale": "Doxycycline is contraindicated in pregnancy (fetal bone/tooth effects) and not proven for congenital syphilis."
+        },
+        {
+          "text": "Oral azithromycin two grams once",
+          "rationale": "Azithromycin has high resistance rates and fails to reliably cross the placenta to treat the fetus."
+        },
+        {
+          "text": "Penicillin desensitization then benzathine PCN",
+          "rationale": "Benzathine penicillin G is the ONLY proven effective treatment for preventing congenital syphilis; penicillin-allergic pregnant women must undergo desensitization followed by penicillin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Syphilis in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I122",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Active Genital HSV at Term Delivery",
+      "stem": "A 28-year-old woman at 39 weeks presents in early labor with painful vesicular vulvar lesions and a history of recurrent HSV-2. What is the recommended mode of delivery?",
+      "options": [
+        {
+          "text": "Cesarean delivery before prolonged ROM",
+          "rationale": "Active genital HSV lesions or prodromal symptoms at the onset of labor warrant cesarean delivery to prevent devastating neonatal HSV infection."
+        },
+        {
+          "text": "Vaginal delivery with IV acyclovir",
+          "rationale": "Intrapartum maternal acyclovir does not prevent neonatal transmission during vaginal delivery through active lesions."
+        },
+        {
+          "text": "Vaginal delivery using forceps quickly",
+          "rationale": "Operative vaginal delivery increases fetal scalp abrasions and markedly raises neonatal HSV transmission risk."
+        },
+        {
+          "text": "Expectant waiting for lesions to heal",
+          "rationale": "Once in labor at term, waiting for lesions to heal is not feasible; prompt cesarean delivery is indicated."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "HSV in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I123",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Twin Pregnancy Chorionicity Ultrasound Sign",
+      "stem": "A 29-year-old woman with twin gestation undergoes first-trimester ultrasound at 11 weeks. A triangular projection of placental tissue is seen extending into the base of a thick intertwin membrane (lambda/twin peak sign). What does this confirm?",
+      "options": [
+        {
+          "text": "Monochorionic monoamniotic twin gestation",
+          "rationale": "MCMA twins have no intertwin dividing membrane at all."
+        },
+        {
+          "text": "Dichorionic diamniotic twin gestation",
+          "rationale": "The lambda (twin peak) sign with a thick (>2 mm) intertwin membrane at 10–14 weeks is diagnostic of dichorionic diamniotic (DCDA) twins."
+        },
+        {
+          "text": "Conjoined monochorionic twin gestation",
+          "rationale": "Conjoined twins share a single amniotic sac with fused fetal anatomy and no dividing membrane."
+        },
+        {
+          "text": "Monochorionic diamniotic twin gestation",
+          "rationale": "MCDA twins display a thin (<2 mm) membrane meeting the placenta at a 90-degree angle (T-sign), not a lambda sign."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Multiple Gestation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I124",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Twin-to-Twin Transfusion Syndrome Pathophysiology",
+      "stem": "A 27-year-old woman with monochorionic diamniotic twins at 21 weeks has one twin with deepest vertical pocket (DVP) 1.2 cm and absent bladder, while the co-twin has DVP 10.5 cm and cardiomegaly. What is the gold-standard treatment for Quintero Stage II–IV TTTS?",
+      "options": [
+        {
+          "text": "Prophylactic cervical McDonald cerclage",
+          "rationale": "Cerclage does not treat placental vascular anastomoses or TTTS."
+        },
+        {
+          "text": "Serial maternal oral digoxin therapy",
+          "rationale": "Maternal digoxin does not correct the underlying unbalanced placental arteriovenous shunting."
+        },
+        {
+          "text": "Fetoscopic laser photocoagulation",
+          "rationale": "Fetoscopic laser photocoagulation of placental arteriovenous anastomoses is the definitive first-line treatment for Stage II–IV TTTS between 16 and 26 weeks."
+        },
+        {
+          "text": "Immediate delivery at twenty-one weeks",
+          "rationale": "Delivery at 21 weeks is previable and results in neonatal demise."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Monochorionic Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I125",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ectopic Pregnancy Most Common Site",
+      "stem": "A 28-year-old woman with prior pelvic inflammatory disease presents with 7 weeks of amenorrhea, right iliac fossa pain, and spotting. Where do the majority of ectopic pregnancies implant?",
+      "options": [
+        {
+          "text": "Interstitial cornual tubal segment",
+          "rationale": "Interstitial (cornual) ectopics account for only 2–3% of cases, though they rupture later with severe hemorrhage."
+        },
+        {
+          "text": "Cervical endocervical canal",
+          "rationale": "Cervical ectopic pregnancy is rare (<1% of all ectopic pregnancies)."
+        },
+        {
+          "text": "Ovarian cortical surface tissue",
+          "rationale": "Primary ovarian ectopic pregnancy accounts for <3% of ectopic implantations."
+        },
+        {
+          "text": "Ampulla of the fallopian tube",
+          "rationale": "Over 95% of ectopic pregnancies are tubal, and the ampulla is the most common site (~70–80%), followed by the isthmus (~12%) and fimbria (~11%)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Ectopic Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I126",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Beta-hCG Discriminatory Zone Interpretation",
+      "stem": "A 26-year-old stable woman with 6 weeks of amenorrhea has a serum beta-hCG of 4,200 mIU/mL. Transvaginal ultrasound shows an empty uterine cavity with a 2.5 cm right adnexal ring mass and minimal free fluid. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Unruptured tubal ectopic pregnancy",
+          "rationale": "An empty uterine cavity at beta-hCG above the discriminatory zone (3,500 mIU/mL per ACOG) with an adnexal mass confirms an ectopic pregnancy."
+        },
+        {
+          "text": "Complete spontaneous miscarriage",
+          "rationale": "Complete miscarriage would show falling beta-hCG and no adnexal ring mass."
+        },
+        {
+          "text": "Complete hydatidiform molar gestation",
+          "rationale": "Complete mole shows a classic intrauterine 'snowstorm' vesicular mass with very high beta-hCG (>100,000 mIU/mL)."
+        },
+        {
+          "text": "Normal early intrauterine pregnancy",
+          "rationale": "A normal intrauterine gestational sac is consistently visible on TVS above 3,500 mIU/mL."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Ectopic Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I127",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Methotrexate Contraindication in Ectopic Pregnancy",
+      "stem": "A 30-year-old woman has a confirmed 2.8 cm unruptured tubal ectopic pregnancy with beta-hCG 2,400 mIU/mL and no fetal cardiac activity. Which finding is an absolute contraindication to single-dose systemic methotrexate?",
+      "options": [
+        {
+          "text": "History of one prior cesarean section",
+          "rationale": "Prior cesarean delivery is not a contraindication to systemic methotrexate."
+        },
+        {
+          "text": "Hemodynamic instability or rupture",
+          "rationale": "Hemodynamic instability, suspected rupture, immunodeficiency, active hepatic/renal disease, breastfeeding, or intrauterine pregnancy are absolute contraindications to methotrexate."
+        },
+        {
+          "text": "Serum beta-hCG of 2,400 mIU/mL",
+          "rationale": "Beta-hCG <5,000 mIU/mL is an ideal candidate range for high-success medical methotrexate therapy."
+        },
+        {
+          "text": "Adnexal mass diameter of 2.8 cm",
+          "rationale": "An adnexal mass <3.5–4.0 cm without cardiac activity is suitable for methotrexate."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Ectopic Medical Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I128",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Methotrexate Single-Dose Follow-Up Rule",
+      "stem": "A 29-year-old woman receives single-dose IM methotrexate (50 mg/m2) for an unruptured ectopic pregnancy. What serum beta-hCG change between Day 4 and Day 7 indicates a successful treatment response?",
+      "options": [
+        {
+          "text": "At least 50% decline Day 1 to Day 4",
+          "rationale": "Beta-hCG frequently rises between Day 1 and Day 4 due to trophoblast lysis; failure is judged from Day 4 to Day 7."
+        },
+        {
+          "text": "Zero detectable hCG by Day 7",
+          "rationale": "Complete resolution to undetectable levels typically takes 3–6 weeks, not 7 days."
+        },
+        {
+          "text": "At least 15% decline Day 4 to Day 7",
+          "rationale": "Under the single-dose methotrexate protocol, a >=15% decrease in beta-hCG between Day 4 and Day 7 confirms response (note: hCG may initially rise from Day 1 to Day 4)."
+        },
+        {
+          "text": "Any decline of 5% by Day 14",
+          "rationale": "Less than 15% decline between Day 4 and Day 7 warrants a second dose of methotrexate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Ectopic Follow-Up",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I129",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Complete Hydatidiform Mole Genetics",
+      "stem": "A 23-year-old woman at 11 weeks presents with heavy vaginal bleeding, passage of grape-like vesicles, uterine size of 18 weeks, and serum beta-hCG of 240,000 mIU/mL. What is the most common karyotype of a complete hydatidiform mole?",
+      "options": [
+        {
+          "text": "45,X monosomy maternal origin",
+          "rationale": "45,X is Turner syndrome, a common cause of first-trimester miscarriage, not complete mole."
+        },
+        {
+          "text": "47,XY+21 trisomy paternal origin",
+          "rationale": "Trisomy 21 is Down syndrome, not molar pregnancy."
+        },
+        {
+          "text": "69,XXY triploid biparental origin",
+          "rationale": "69,XXY (or 69,XXX) triploidy is characteristic of a PARTIAL hydatidiform mole, which contains fetal parts."
+        },
+        {
+          "text": "46,XX entirely paternal origin",
+          "rationale": "Most complete moles (~90%) are 46,XX resulting from fertilization of an empty ovum by a single haploid sperm that duplicates (androgenetic diploidy); no fetal tissue is present."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Gestational Trophoblastic Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I130",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Molar Pregnancy Primary Management and Follow-Up",
+      "stem": "After ultrasound confirms a complete hydatidiform mole in a 25-year-old nulliparous woman who desires future fertility, what is the primary treatment and mandatory post-evacuation surveillance?",
+      "options": [
+        {
+          "text": "Suction curettage and serial beta-hCG",
+          "rationale": "Suction dilation and curettage under ultrasound guidance followed by weekly beta-hCG until 3 consecutive normal values, then monthly for 6 months with reliable contraception, is standard."
+        },
+        {
+          "text": "Immediate single-agent methotrexate",
+          "rationale": "Prophylactic chemotherapy is not routine in reliable patients who can adhere to serial beta-hCG surveillance."
+        },
+        {
+          "text": "Medical misoprostol evacuation alone",
+          "rationale": "Medical induction/prostaglandins increase trophoblastic embolization and persistent GTN risk compared with suction evacuation."
+        },
+        {
+          "text": "Total abdominal hysterectomy today",
+          "rationale": "Hysterectomy is reserved for women who have completed childbearing and wish to reduce GTN risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Molar Pregnancy Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I131",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Theca Lutein Cysts in Molar Pregnancy",
+      "stem": "A 24-year-old woman undergoing suction evacuation for a complete hydatidiform mole has bilateral 9 cm multilocular ovarian cysts on ultrasound without torsion. How should these cysts be managed?",
+      "options": [
+        {
+          "text": "Bilateral oophorectomy immediately",
+          "rationale": "Oophorectomy is completely unnecessary and causes permanent surgical menopause in a young woman."
+        },
+        {
+          "text": "Expectant observation until regression",
+          "rationale": "Theca lutein cysts are benign functional cysts driven by extreme hCG stimulation and spontaneously regress over 2–4 months as beta-hCG falls; surgery is needed only for torsion or rupture."
+        },
+        {
+          "text": "Laparoscopic cystectomy next week",
+          "rationale": "Surgical resection is avoided unless acute torsion, rupture, or hemorrhage occurs."
+        },
+        {
+          "text": "High-dose GnRH agonist injections",
+          "rationale": "Evacuation of the mole removes the hCG stimulus; GnRH agonists are unnecessary."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Ovarian Cystadenoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536950/",
+          "locator": "Theca Lutein Cysts",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I132",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Recurrent Pregnancy Loss Antiphospholipid Syndrome",
+      "stem": "A 31-year-old woman has a history of three consecutive first-trimester miscarriages and persistently positive lupus anticoagulant and anti-cardiolipin IgG antibodies 12 weeks apart. What treatment improves live birth rates in her next pregnancy?",
+      "options": [
+        {
+          "text": "High-dose oral prednisolone alone",
+          "rationale": "Corticosteroids do not improve live birth rates over heparin + aspirin and increase gestational diabetes and preterm birth."
+        },
+        {
+          "text": "Intravenous immunoglobulin monthly",
+          "rationale": "IVIG is not first-line therapy for obstetric antiphospholipid syndrome."
+        },
+        {
+          "text": "Low-dose aspirin plus prophylactic LMWH",
+          "rationale": "Combined low-dose aspirin plus prophylactic low-molecular-weight heparin (or UFH) significantly improves live birth rates in obstetric antiphospholipid syndrome."
+        },
+        {
+          "text": "Oral warfarin throughout pregnancy",
+          "rationale": "Warfarin is teratogenic (nasal hypoplasia, stippled epiphyses) in weeks 6–12 and causes fetal hemorrhage."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Recurrent Pregnancy Loss",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I133",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hyperemesis Gravidarum Wernicke Prevention",
+      "stem": "A 24-year-old primigravida at 10 weeks with intractable vomiting for 3 weeks and 8% weight loss is admitted for IV hydration. Which vitamin MUST be administered before starting IV dextrose infusion?",
+      "options": [
+        {
+          "text": "Intramuscular phytonadione (vitamin K)",
+          "rationale": "Vitamin K corrects coagulopathy from prolonged malnutrition but does not prevent Wernicke encephalopathy."
+        },
+        {
+          "text": "Intravenous cyanocobalamin (B12)",
+          "rationale": "Vitamin B12 deficiency does not cause acute dextrose-precipitated Wernicke encephalopathy."
+        },
+        {
+          "text": "Intravenous ascorbic acid (vitamin C)",
+          "rationale": "Vitamin C does not prevent Wernicke encephalopathy."
+        },
+        {
+          "text": "Intravenous thiamine (vitamin B1)",
+          "rationale": "Giving IV dextrose without prior thiamine in thiamine-depleted hyperemesis patients can precipitate acute Wernicke encephalopathy (ataxia, ophthalmoplegia, confusion)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Hyperemesis Gravidarum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I134",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pregnancy Venous Thromboembolism Drug of Choice",
+      "stem": "A 30-year-old woman at 24 weeks of gestation develops acute left calf swelling and pain; duplex ultrasound confirms proximal deep vein thrombosis. What is the anticoagulant of choice during pregnancy?",
+      "options": [
+        {
+          "text": "Therapeutic low-molecular-weight heparin",
+          "rationale": "LMWH (enoxaparin) does not cross the placenta, has predictable pharmacokinetics, and has lower risks of HIT and osteoporosis than UFH."
+        },
+        {
+          "text": "Oral rivaroxaban 15 mg twice daily",
+          "rationale": "Direct oral anticoagulants (DOACs) cross the placenta and are contraindicated in pregnancy due to reproductive toxicity."
+        },
+        {
+          "text": "Oral warfarin targeted to INR 2.5",
+          "rationale": "Warfarin crosses the placenta, causing embryopathy in the 1st trimester and fetal intracranial hemorrhage later."
+        },
+        {
+          "text": "Oral clopidogrel 75 mg daily",
+          "rationale": "Antiplatelet agents are ineffective for treating acute venous thromboembolism."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "VTE in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I135",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Appendicitis in Pregnancy Presentation Shift",
+      "stem": "A 27-year-old woman at 32 weeks presents with fever, nausea, leukocytosis, and right upper-to-mid quadrant abdominal tenderness. Why does acute appendicitis present atypically in the third trimester?",
+      "options": [
+        {
+          "text": "Appendix migrates into the left pelvis",
+          "rationale": "The appendix is displaced upward and laterally on the right side, not to the left pelvis."
+        },
+        {
+          "text": "Gravid uterus displaces appendix upward",
+          "rationale": "The enlarging uterus pushes the cecum and appendix superiorly and laterally toward the right upper quadrant, while lifting the abdominal wall away to blunt rebound tenderness."
+        },
+        {
+          "text": "Pregnancy prevents appendiceal perforation",
+          "rationale": "Delayed diagnosis and omental displacement actually INCREASE perforation and peritonitis rates in pregnancy."
+        },
+        {
+          "text": "Progesterone shrinks the appendiceal lumen",
+          "rationale": "Appendiceal obstruction by fecalith or lymphoid hyperplasia still occurs; anatomic displacement causes the atypical exam."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Surgical Disorders in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I136",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Red Degeneration of Fibroid in Pregnancy",
+      "stem": "A 33-year-old woman at 22 weeks with a known 8 cm intramural uterine leiomyoma presents with acute localized severe uterine pain, low-grade fever, and focal tenderness over the fibroid. Ultrasound shows central cystic/heterogeneous change. What is the management?",
+      "options": [
+        {
+          "text": "High-dose GnRH agonist therapy",
+          "rationale": "GnRH agonists are contraindicated in pregnancy and do not relieve acute red degeneration."
+        },
+        {
+          "text": "Emergency antepartum myomectomy",
+          "rationale": "Antepartum myomectomy carries a high risk of intractable hemorrhage and pregnancy loss and is avoided."
+        },
+        {
+          "text": "Conservative analgesia and hydration",
+          "rationale": "Red (carneous) degeneration of a fibroid in pregnancy is managed conservatively with bed rest, hydration, and analgesics (acetaminophen/short-course NSAIDs <32 weeks); myomectomy is avoided due to hemorrhage risk."
+        },
+        {
+          "text": "Immediate uterine artery embolization",
+          "rationale": "Uterine artery embolization is strictly contraindicated during pregnancy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Fibroids in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I137",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Epilepsy in Pregnancy Safest Anticonvulsants",
+      "stem": "A 26-year-old woman with juvenile myoclonic epilepsy currently taking sodium valproate wishes to conceive. Which antiepileptic drugs carry the lowest major congenital malformation risk in pregnancy?",
+      "options": [
+        {
+          "text": "Sodium valproate plus topiramate",
+          "rationale": "Valproate has the highest teratogenic and cognitive risk, and polytherapy further increases fetal malformations."
+        },
+        {
+          "text": "Phenobarbital plus phenytoin",
+          "rationale": "Both phenobarbital and phenytoin carry elevated risks of cardiac, facial cleft, and fetal hydantoin anomalies."
+        },
+        {
+          "text": "Carbamazepine high-dose polytherapy",
+          "rationale": "Carbamazepine carries higher NTD risk than lamotrigine/levetiracetam, and polytherapy should always be avoided."
+        },
+        {
+          "text": "Lamotrigine or levetiracetam monotherapy",
+          "rationale": "Lamotrigine and levetiracetam have the lowest teratogenic risk (~2–3%), whereas valproate carries a ~10% malformation risk (neural tube defects) and neurodevelopmental delay."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Neurologic Disorders in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I138",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Systemic Lupus Erythematosus Neonatal Risk",
+      "stem": "A 29-year-old woman with SLE who is positive for anti-Ro (SSA) and anti-La (SSB) antibodies is at 18 weeks of gestation. Which serious fetal complication requires serial fetal echocardiography from 16 to 26 weeks?",
+      "options": [
+        {
+          "text": "Congenital complete heart block",
+          "rationale": "Transplacental maternal anti-Ro/SSA and anti-La/SSB IgG can cause immune-mediated fibrosis of the fetal AV node, resulting in irreversible congenital complete heart block."
+        },
+        {
+          "text": "Fetal duodenal atresia obstruction",
+          "rationale": "Duodenal atresia is associated with trisomy 21, not maternal SLE autoantibodies."
+        },
+        {
+          "text": "Fetal bilateral renal agenesis",
+          "rationale": "Renal agenesis (Potter sequence) is not caused by anti-Ro/La autoantibodies."
+        },
+        {
+          "text": "Fetal transposition of great arteries",
+          "rationale": "TGA is a structural conotruncal anomaly not caused by maternal anti-Ro/anti-La antibodies."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Autoimmune Disease in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I139",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parvovirus B19 Fetal Complication",
+      "stem": "A 28-year-old kindergarten teacher at 18 weeks develops a mild rash and arthralgias; IgM confirms acute Parvovirus B19 infection. What is the primary mechanism by which Parvovirus B19 causes fetal hydrops?",
+      "options": [
+        {
+          "text": "Immune destruction of fetal platelets",
+          "rationale": "Severe red cell aplasia—not isolated thrombocytopenia—drives high-output failure and hydrops."
+        },
+        {
+          "text": "Erythroid precursor arrest causing anemia",
+          "rationale": "Parvovirus B19 infects fetal erythroid progenitor cells (P antigen), causing aplastic crisis, profound fetal anemia, high-output cardiac failure, and non-immune hydrops fetalis."
+        },
+        {
+          "text": "Direct destruction of fetal hepatocytes",
+          "rationale": "Although mild hepatitis can occur, non-immune hydrops is driven primarily by severe aplastic fetal anemia."
+        },
+        {
+          "text": "Obstructive fetal uropathy and ascites",
+          "rationale": "Parvovirus B19 does not cause structural urinary tract obstruction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Perinatal Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I140",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Zika Virus Primary Fetal Teratogenicity",
+      "stem": "A 27-year-old pregnant woman returning from an endemic region tests positive for Zika virus in the first trimester. Which fetal ultrasound abnormality is the hallmark of congenital Zika syndrome?",
+      "options": [
+        {
+          "text": "Isolated fetal polydactyly hands",
+          "rationale": "Polydactyly is not a hallmark feature of congenital Zika infection."
+        },
+        {
+          "text": "Fetal esophageal atresia fistula",
+          "rationale": "Esophageal atresia is part of the VACTERL association, not congenital Zika syndrome."
+        },
+        {
+          "text": "Severe microcephaly with calcifications",
+          "rationale": "Congenital Zika syndrome is characterized by severe microcephaly, subcortical/cortical brain calcifications, ventriculomegaly, macular scarring, and arthrogryposis."
+        },
+        {
+          "text": "Isolated fetal macrosomia >4.5 kg",
+          "rationale": "Zika causes neurotropism and growth restriction/microcephaly, not macrosomia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Perinatal Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I141",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Toxoplasmosis Maternal Spiramycin Role",
+      "stem": "A 26-year-old woman at 14 weeks seroconverts to acute Toxoplasma gondii infection (IgM positive, low IgG avidity). Before amniocentesis at 18 weeks confirms fetal status, what drug is started immediately to reduce vertical transmission?",
+      "options": [
+        {
+          "text": "Intravenous acyclovir three times daily",
+          "rationale": "Acyclovir treats herpesviruses, not the protozoan Toxoplasma gondii."
+        },
+        {
+          "text": "Oral albendazole single dose",
+          "rationale": "Albendazole is an antihelminthic contraindicated in early pregnancy and ineffective for toxoplasmosis."
+        },
+        {
+          "text": "Oral metronidazole for ten days",
+          "rationale": "Metronidazole has no clinical efficacy against Toxoplasma gondii."
+        },
+        {
+          "text": "Oral spiramycin until amniocentesis",
+          "rationale": "Spiramycin concentrates in the placenta to reduce vertical transmission (~60% reduction); if amniotic fluid PCR confirms fetal infection, switch to pyrimethamine + sulfadiazine + folinic acid."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "TORCH Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I142",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Septic Abortion Management Priority",
+      "stem": "A 24-year-old woman presents 4 days after an unsafe termination with fever 39.4°C, BP 82/50 mmHg, foul-smelling cervical discharge, and retained products on ultrasound. What is the immediate management sequence?",
+      "options": [
+        {
+          "text": "IV fluids, broad antibiotics, then evacuation",
+          "rationale": "Septic abortion requires immediate resuscitation and broad-spectrum IV antibiotics (covering anaerobes/Gram-negatives/Gram-positives) followed promptly by uterine evacuation of infected retained tissue."
+        },
+        {
+          "text": "Expectant management with misoprostol",
+          "rationale": "Retained infected products in septic shock require prompt surgical suction evacuation once resuscitation/antibiotics begin."
+        },
+        {
+          "text": "Immediate curettage before any antibiotics",
+          "rationale": "Instrumentation before initiating IV antibiotics risks massive bacteremia and refractory septic shock."
+        },
+        {
+          "text": "Oral antibiotics and discharge home",
+          "rationale": "Hypotension and fever indicate septic shock requiring ICU-level inpatient IV therapy and evacuation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Septic Abortion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I143",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Incomplete vs Inevitable Abortion",
+      "stem": "A 27-year-old woman at 10 weeks presents with cramping and vaginal bleeding. On speculum exam, the internal cervical os is open and products of conception are visible protruding through the cervix, with retained tissue on ultrasound. How is this classified?",
+      "options": [
+        {
+          "text": "Threatened spontaneous abortion",
+          "rationale": "Threatened abortion has vaginal bleeding before 20 weeks with a CLOSED cervical os and viable fetus."
+        },
+        {
+          "text": "Incomplete spontaneous abortion",
+          "rationale": "An open internal cervical os with partial passage of products of conception and residual intrauterine tissue defines incomplete abortion (inevitable has open os with NO tissue passed yet)."
+        },
+        {
+          "text": "Missed spontaneous abortion",
+          "rationale": "Missed abortion has a nonviable embryo/fetus retained inside the uterus with a CLOSED cervical os."
+        },
+        {
+          "text": "Complete spontaneous abortion",
+          "rationale": "Complete abortion has an empty endometrial cavity on ultrasound and a closed cervical os after full passage."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Early Pregnancy Loss",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I144",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Monochorionic Monoamniotic Twin Delivery Timing",
+      "stem": "A 28-year-old woman has uncomplicated monochorionic monoamniotic (MCMA) twins. Because of the high risk of umbilical cord entanglement and sudden demise, what is the recommended delivery timing and mode?",
+      "options": [
+        {
+          "text": "Cesarean delivery at 37 to 38 weeks",
+          "rationale": "36–37 weeks is for uncomplicated MCDA twins; MCMA twins are delivered earlier at 32–34 weeks."
+        },
+        {
+          "text": "Vaginal induction at 36 weeks",
+          "rationale": "MCMA twins require cesarean delivery at 32–34 weeks, never vaginal induction."
+        },
+        {
+          "text": "Cesarean delivery at 32 to 34 weeks",
+          "rationale": "ACOG recommends inpatient surveillance starting ~24–28 weeks, corticosteroids, and scheduled cesarean delivery at 32+0 to 34+0 weeks for MCMA twins."
+        },
+        {
+          "text": "Vaginal delivery at 38 to 39 weeks",
+          "rationale": "Vaginal delivery is contraindicated in MCMA twins due to cord entanglement, and waiting to 38 weeks carries high stillbirth risk."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Multiple Gestation Delivery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I145",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Polyhydramnios Most Common Identifiable Cause",
+      "stem": "A 31-year-old woman at 32 weeks has a fundal height of 38 cm and an amniotic fluid index (AFI) of 29 cm (deepest vertical pocket 10 cm). Excluding idiopathic cases, what is the most common maternal cause of polyhydramnios?",
+      "options": [
+        {
+          "text": "Maternal subclinical hypothyroidism",
+          "rationale": "Subclinical hypothyroidism is not a primary cause of polyhydramnios."
+        },
+        {
+          "text": "Maternal chronic hypertension",
+          "rationale": "Hypertension and placental insufficiency cause oligohydramnios rather than polyhydramnios."
+        },
+        {
+          "text": "Maternal iron deficiency anemia",
+          "rationale": "Iron deficiency anemia does not cause excessive amniotic fluid accumulation."
+        },
+        {
+          "text": "Uncontrolled maternal diabetes mellitus",
+          "rationale": "Maternal hyperglycemia causes fetal hyperglycemia and osmotic diuresis (polyuria), making diabetes the leading maternal cause of polyhydramnios (fetal GI/CNS swallowing anomalies are leading fetal causes)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Gestational Diabetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545196/",
+          "locator": "Amniotic Fluid Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I146",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Oligohydramnios Diagnostic Criteria",
+      "stem": "A 29-year-old woman at 37 weeks has an ultrasound showing a deepest vertical pocket (DVP) of 1.4 cm and an amniotic fluid index (AFI) of 3.8 cm with intact membranes. Which cutoff defines oligohydramnios?",
+      "options": [
+        {
+          "text": "AFI <5 cm or DVP <2 cm",
+          "rationale": "Oligohydramnios is defined by AFI <5 cm or single deepest vertical pocket (DVP) <2 cm; DVP <2 cm is preferred as it reduces unnecessary inductions."
+        },
+        {
+          "text": "AFI <10 cm or DVP <4 cm",
+          "rationale": "An AFI of 5–24 cm and DVP of 2–8 cm are within the normal amniotic fluid range."
+        },
+        {
+          "text": "AFI >24 cm or DVP >8 cm",
+          "rationale": "AFI >24 cm or DVP >8 cm defines polyhydramnios, the exact opposite of oligohydramnios."
+        },
+        {
+          "text": "AFI <15 cm or DVP <6 cm",
+          "rationale": "These cutoffs fall well within normal amniotic fluid volume."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Amniotic Fluid Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I147",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Heterotopic Pregnancy High-Risk Context",
+      "stem": "A 33-year-old woman who conceived via in vitro fertilization (IVF) presents at 7 weeks with severe right lower quadrant pain and free pelvic fluid despite a confirmed intrauterine gestational sac with cardiac activity. What diagnosis must not be missed?",
+      "options": [
+        {
+          "text": "Complete hydatidiform molar gestation",
+          "rationale": "A viable intrauterine fetus with empty snowstorm absence rules out complete mole."
+        },
+        {
+          "text": "Coexisting heterotopic ectopic pregnancy",
+          "rationale": "Heterotopic pregnancy (simultaneous intrauterine + ectopic) is rare spontaneously (1:30,000) but rises to ~1:100 in ART/IVF; management is laparoscopic salpingectomy (methotrexate is contraindicated)."
+        },
+        {
+          "text": "Uterine fibroid red degeneration",
+          "rationale": "Red degeneration causes focal uterine tenderness without hemoperitoneum."
+        },
+        {
+          "text": "Normal corpus luteum cyst alone",
+          "rationale": "Although corpus luteum cysts cause mild pain, significant free fluid with severe pain after IVF mandates ruling out ruptured heterotopic pregnancy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "ART Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I148",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Malaria in Pregnancy First-Trimester Treatment",
+      "stem": "A 26-year-old pregnant woman at 10 weeks in an endemic Indian district is diagnosed with uncomplicated Plasmodium falciparum malaria. Under WHO/NVBDCP guidelines, which regimen is recommended in the first trimester?",
+      "options": [
+        {
+          "text": "Oral mefloquine plus primaquine",
+          "rationale": "Primaquine is contraindicated in pregnancy."
+        },
+        {
+          "text": "Oral primaquine for fourteen days",
+          "rationale": "Primaquine is strictly contraindicated in pregnancy due to risk of severe hemolysis in a G6PD-deficient fetus."
+        },
+        {
+          "text": "Artemether-lumefantrine",
+          "rationale": "WHO updated guidelines recommend artemether-lumefantrine (ACT) as preferred first-line even in the 1st trimester (with quinine + clindamycin as alternative; primaquine is contraindicated throughout pregnancy)."
+        },
+        {
+          "text": "Oral doxycycline plus chloroquine",
+          "rationale": "Doxycycline is contraindicated in pregnancy, and P. falciparum is widely chloroquine-resistant."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Malaria in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I149",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Gestational Thrombocytopenia Characteristics",
+      "stem": "A healthy 27-year-old primigravida at 37 weeks has a routine platelet count of 112,000/uL with normal BP, normal liver enzymes, normal peripheral smear, and no bleeding history. What is the diagnosis and management?",
+      "options": [
+        {
+          "text": "Immune thrombocytopenia; start steroids",
+          "rationale": "Steroids are unnecessary for asymptomatic platelet counts >100,000/uL; neuraxial anesthesia is safe above 70,000–80,000/uL."
+        },
+        {
+          "text": "HELLP syndrome; emergency cesarean",
+          "rationale": "Normal BP, normal LFTs, and absence of hemolysis rule out HELLP syndrome."
+        },
+        {
+          "text": "Thrombotic thrombocytopenic purpura",
+          "rationale": "TTP causes severe thrombocytopenia, microangiopathic hemolytic anemia, and neurologic/renal dysfunction."
+        },
+        {
+          "text": "Gestational thrombocytopenia; observe",
+          "rationale": "Benign gestational thrombocytopenia occurs in 5–10% of pregnancies (typically >100,000/uL, rarely <70,000/uL), causes no fetal thrombocytopenia, requires no treatment, and resolves postpartum."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Hematologic Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I150",
+      "unitId": "W5I-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Dengue in Pregnancy Warning Sign Management",
+      "stem": "A 28-year-old woman at 34 weeks with NS1-positive dengue fever develops persistent vomiting, hematocrit rise of 22%, and platelets of 42,000/uL without active bleeding. What is the key management principle?",
+      "options": [
+        {
+          "text": "Careful isotonic IV fluid titration",
+          "rationale": "Dengue with warning signs requires inpatient monitoring and carefully titrated isotonic crystalloid resuscitation (avoiding NSAIDs/aspirin and avoiding unnecessary prophylactic platelet transfusion or induction during critical phase)."
+        },
+        {
+          "text": "Prophylactic aspirin for thrombosis",
+          "rationale": "Aspirin and NSAIDs are strictly contraindicated in dengue due to severe bleeding risk."
+        },
+        {
+          "text": "Routine platelet transfusion at 42k",
+          "rationale": "Prophylactic platelet transfusion is generally reserved for active bleeding, <10,000–20,000/uL, or imminent delivery/surgery."
+        },
+        {
+          "text": "Immediate emergency cesarean delivery",
+          "rationale": "Operating during the critical thrombocytopenic plasma-leak phase risks catastrophic maternal hemorrhage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Infections in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

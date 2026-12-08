@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-psm-short-part07",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5J301",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Psoriasis: Auspitz Sign and Histopathology",
+      "stem": "A 35-year-old man presents with well-demarcated erythematous plaques topped by silvery-white micaceous scales on his elbows and knees. Gentle scraping with a glass slide reveals pinpoint bleeding spots (Auspitz sign). What microscopic finding explains this bleeding?",
+      "options": [
+        {
+          "text": "Basal layer vacuolar degeneration with band-like lymphocytic infiltrate",
+          "rationale": "Saw-tooth rete ridges and band-like dermal lymphocytes with Civatte bodies characterize lichen planus."
+        },
+        {
+          "text": "Suprapapillary epidermal thinning over dilated tortuous dermal papillary capillaries",
+          "rationale": "Psoriasis shows parakeratosis, Munro microabscesses (neutrophils in stratum corneum), spongiform pustules of Kogoj, regular acanthosis (test-tube rete ridges), absent granular layer, and suprapapillary thinning causing Auspitz bleeding."
+        },
+        {
+          "text": "Subepidermal bullous cleavage along the lamina lucida with eosinophils",
+          "rationale": "Subepidermal cleavage with eosinophils characterizes bullous pemphigoid, not psoriasis."
+        },
+        {
+          "text": "Suprabasal acantholysis leaving a single row of tombstone basal cells",
+          "rationale": "Suprabasal acantholysis ('row of tombstones') characterizes pemphigus vulgaris."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J302",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Psoriasis: Nail Changes and Drug Triggers",
+      "stem": "Which nail finding is the most common nail abnormality in psoriasis, and which systemic medication is famously known to precipitate severe generalized pustular psoriasis upon abrupt withdrawal?",
+      "options": [
+        {
+          "text": "Dorsal pterygium with longitudinal nail splitting; topical calcipotriol withdrawal",
+          "rationale": "Dorsal pterygium (wing-like scarring) is pathognomonic for nail lichen planus, not psoriasis."
+        },
+        {
+          "text": "Koilonychia (spoon-shaped nails); abrupt cessation of oral methotrexate",
+          "rationale": "Koilonychia indicates iron-deficiency anemia, and methotrexate is a first-line systemic therapy for psoriasis."
+        },
+        {
+          "text": "Coarse irregular nail pitting (thimble nails); abrupt withdrawal of systemic corticosteroids",
+          "rationale": "Nail pitting is the commonest psoriatic nail sign (oil-drop/salmon patch is most specific); systemic steroids (on tapering/stopping), lithium, beta-blockers, and antimalarials exacerbate psoriasis."
+        },
+        {
+          "text": "Mees transverse white lines across all nails; topical coal tar withdrawal",
+          "rationale": "Mees lines occur in arsenic/thallium poisoning, not psoriasis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J303",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lichen Planus: 6 P's and Wickham Striae",
+      "stem": "A 42-year-old woman develops intensely itchy, flat-topped, polygonal, violaceous papules on the flexor surfaces of her wrists and ankles, crossed by fine white lacy lines (Wickham striae). What histopathologic finding produces Wickham striae?",
+      "options": [
+        {
+          "text": "Complete absence of the granular layer with confluent parakeratosis",
+          "rationale": "Absent granular layer and parakeratosis characterize psoriasis, not lichen planus."
+        },
+        {
+          "text": "Microscopic burrows containing female mites in the stratum corneum",
+          "rationale": "Stratum corneum burrows characterize scabies."
+        },
+        {
+          "text": "Subcorneal splitting mediated by anti-desmoglein-1 IgG autoantibodies",
+          "rationale": "Subcorneal acantholysis characterizes pemphigus foliaceus."
+        },
+        {
+          "text": "Wedge-shaped hypergranulosis in the stratum granulosum",
+          "rationale": "Lichen planus (6 P's: Purple, Polygonal, Pruritic, Planar, Papules, Plaques) displays Wickham striae due to focal wedge-shaped hypergranulosis, saw-tooth rete ridges, Max-Joseph clefts, and Civatte/colloid apoptotic bodies."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J304",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pityriasis Rosea: Herald Patch and Christmas-Tree Pattern",
+      "stem": "A 21-year-old college student notices a single 4 cm oval pink scaly plaque with a trailing collarette of scale on her chest, followed 10 days later by numerous smaller oval plaques aligned along Langer cleavage lines on her back ('Christmas-tree pattern'). Which virus is implicated and what is the management?",
+      "options": [
+        {
+          "text": "Treponema pallidum; mandatory single intramuscular dose of benzathine penicillin",
+          "rationale": "Secondary syphilis mimics pityriasis rosea but involves palms/soles and lacks a classic solitary herald patch."
+        },
+        {
+          "text": "Parvovirus B19; high-dose intravenous immunoglobulin infusion",
+          "rationale": "Parvovirus B19 causes slapped-cheek erythema infectiosum, not pityriasis rosea."
+        },
+        {
+          "text": "Human herpesvirus 6 and 7 (HHV-6/7); reassurance as it self-resolves within 6 to 8 weeks",
+          "rationale": "Pityriasis rosea starts with a herald (mother) patch with trailing collarette scale, spares palms/soles (always rule out secondary syphilis if palms/soles involved), and resolves spontaneously in 6–8 weeks."
+        },
+        {
+          "text": "Trichophyton rubrum; six weeks of systemic oral terbinafine therapy",
+          "rationale": "Tinea corporis shows active advancing border with central clearing and KOH-positive hyphae, not a Christmas-tree eruption."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J305",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pemphigus Vulgaris: Target Antigen and Direct Immunofluorescence",
+      "stem": "A 48-year-old man presents with painful, persistent oral mucosal erosions followed by flaccid cutaneous bullae that rupture easily, with positive Nikolsky and Asboe-Hansen signs. What is the target antigen and direct immunofluorescence (DIF) pattern?",
+      "options": [
+        {
+          "text": "Epidermal transglutaminase-3; granular IgA deposits at tips of dermal papillae",
+          "rationale": "Granular IgA at dermal papillae tips characterizes dermatitis herpetiformis (celiac-associated)."
+        },
+        {
+          "text": "Type VII collagen anchoring fibrils; linear IgG along the dermal floor of salt-split skin",
+          "rationale": "Anti-collagen VII antibodies cause epidermolysis bullosa acquisita."
+        },
+        {
+          "text": "Desmoglein 3 (and Desmoglein 1); intercellular 'fish-net' IgG deposition in epidermis",
+          "rationale": "Pemphigus vulgaris targets desmoglein 3 (mucosal-dominant) and Dsg 1 (mucocutaneous), causing suprabasal acantholysis ('row of tombstones'), positive Nikolsky sign, and intercellular net-like IgG/C3 on DIF."
+        },
+        {
+          "text": "BP180 (collagen XVII) and BP230; linear IgG and C3 along the basement membrane zone",
+          "rationale": "Hemidesmosomal BP180/BP230 and linear BMZ fluorescence characterize bullous pemphigoid (tense bullae, negative Nikolsky, elderly patients)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Vesiculobullous & autoimmune blistering diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J306",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Bullous Pemphigoid vs Pemphigus Vulgaris",
+      "stem": "A 76-year-old woman develops intensely pruritic urticarial plaques evolving into large, tense, fluid-filled bullae on her flexural thighs and abdomen, with sparing of the oral mucosa and a negative Nikolsky sign. What is the diagnosis and biopsy finding?",
+      "options": [
+        {
+          "text": "Dermatitis herpetiformis showing grouped microvesicles strictly on elbows and buttocks",
+          "rationale": "Dermatitis herpetiformis presents in younger adults with grouped intensely itchy papulovesicles on extensors and neutrophilic microabscesses."
+        },
+        {
+          "text": "Pemphigus foliaceus showing subcorneal leafy crusted erosions without intact bullae",
+          "rationale": "Pemphigus foliaceus targets Dsg 1, causing superficial 'cornflake' crusts without tense bullae."
+        },
+        {
+          "text": "Pemphigus vulgaris showing suprabasal acantholytic bullae with fish-net IgG",
+          "rationale": "Pemphigus vulgaris produces flaccid blisters, prominent oral erosions, and positive Nikolsky sign."
+        },
+        {
+          "text": "Bullous pemphigoid showing subepidermal blister rich in eosinophils with linear BMZ IgG",
+          "rationale": "Bullous pemphigoid affects elderly patients, produces tense blisters (intact epidermis roof), rarely involves oral mucosa, has negative Nikolsky sign, and shows subepidermal cleavage with eosinophils and linear BMZ IgG/C3."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Vesiculobullous & autoimmune blistering diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J307",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dermatitis Herpetiformis: Gluten Association and Treatment",
+      "stem": "A 31-year-old man presents with symmetric, intensely pruritic, grouped excoriated vesicles over his elbows, knees, and buttocks. Biopsy reveals neutrophilic microabscesses at the tips of dermal papillae and granular IgA on DIF. Which drug gives dramatic 48-hour symptomatic relief?",
+      "options": [
+        {
+          "text": "Oral rituximab infusion as sole therapy without any dietary modification",
+          "rationale": "Rituximab is first-line for pemphigus vulgaris, not dermatitis herpetiformis."
+        },
+        {
+          "text": "Oral dapsone for rapid symptom control paired with a strict lifelong gluten-free diet",
+          "rationale": "Dermatitis herpetiformis is the cutaneous manifestation of celiac disease (anti-epidermal transglutaminase/tTG); dapsone relieves itching within 24–48 hours (check G6PD first), while a gluten-free diet treats the root cause."
+        },
+        {
+          "text": "Oral acyclovir 800 mg five times daily because it is caused by herpes simplex virus",
+          "rationale": "Despite the name 'herpetiformis' (grouped like herpes), it is autoimmune gluten-sensitive, not viral."
+        },
+        {
+          "text": "Topical permethrin 5% cream applied overnight to the entire body",
+          "rationale": "Permethrin treats scabies, not granular IgA dermatitis herpetiformis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Vesiculobullous & autoimmune blistering diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J308",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Stevens-Johnson Syndrome (SJS) vs Toxic Epidermal Necrolysis (TEN)",
+      "stem": "Two weeks after starting carbamazepine, a 30-year-old man develops fever, hemorrhagic crusting of the lips, bilateral conjunctivitis, and painful dusky atypical targetoid macules with epidermal detachment involving 38% of his body surface area (BSA). How is this classified?",
+      "options": [
+        {
+          "text": "Toxic Epidermal Necrolysis (TEN) defined by epidermal detachment exceeding 30% BSA",
+          "rationale": "Classification by epidermal detachment BSA: SJS = <10% BSA; SJS-TEN overlap = 10%–30% BSA; TEN = >30% BSA. HLA-B*1502 strongly predisposes Han Chinese/South Asians to carbamazepine-induced SJS/TEN."
+        },
+        {
+          "text": "Erythema multiforme minor caused by HSV with typical three-zone target lesions",
+          "rationale": "EM minor has typical raised 3-zone targets on acral surfaces, minimal/no mucosal involvement, and <10% BSA without widespread sheets of necrosis."
+        },
+        {
+          "text": "SJS-TEN overlap syndrome defined by detachment between 10% and 30% BSA",
+          "rationale": "38% exceeds the 30% upper boundary of SJS-TEN overlap."
+        },
+        {
+          "text": "Stevens-Johnson Syndrome (SJS) defined by detachment under 10% BSA",
+          "rationale": "38% BSA detachment far exceeds the <10% SJS limit."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Stevens-Johnson Syndrome and TEN",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459323/",
+          "locator": "Severe cutaneous adverse drug reactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J309",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SCORTEN Prognostic Score in SJS/TEN",
+      "stem": "Which seven clinical and laboratory parameters are included in the SCORTEN severity-of-illness score used on Day 1 and Day 3 to predict mortality in Toxic Epidermal Necrolysis?",
+      "options": [
+        {
+          "text": "Age >40, malignancy, HR >120, BSA >10%, BUN >28 mg/dL, glucose >252 mg/dL, bicarbonate <20 mEq/L",
+          "rationale": "SCORTEN scores 1 point each for Age >40, Malignancy, Tachycardia >120/min, Initial detachment >10% BSA, Serum urea/BUN >28 mg/dL, Serum glucose >252 mg/dL, and Serum bicarbonate <20 mEq/L."
+        },
+        {
+          "text": "Age >65, eosinophilia >1,500, elevated ALT, facial edema, and lymphadenopathy",
+          "rationale": "Eosinophilia, facial edema, lymphadenopathy, and transaminitis define RegiSCAR criteria for DRESS syndrome, not SCORTEN."
+        },
+        {
+          "text": "Fever >40°C, leukopenia <2,000, creatinine >4 mg/dL, and arterial pH <7.1",
+          "rationale": "SCORTEN uses BUN, bicarbonate, and glucose rather than creatinine or leukopenia."
+        },
+        {
+          "text": "Platelet count <50,000, INR >2.0, total bilirubin >5 mg/dL, and serum sodium <125",
+          "rationale": "Coagulopathy and bilirubin are not part of the 7-item SCORTEN score."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Stevens-Johnson Syndrome and TEN",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459323/",
+          "locator": "Severe cutaneous adverse drug reactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J310",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "DRESS Syndrome (Drug Reaction with Eosinophilia and Systemic Symptoms)",
+      "stem": "Five weeks after starting allopurinol, a 52-year-old man develops fever, marked facial edema, generalized morbilliform rash, cervical lymphadenopathy, absolute eosinophil count of 2,400/µL, atypical lymphocytes, and transaminitis (ALT 620 U/L). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Fixed drug eruption recurring as a solitary violaceous plaque at the exact same site",
+          "rationale": "FDE produces 1 or few well-demarcated dusky plaques recurring at identical sites with residual hyperpigmentation."
+        },
+        {
+          "text": "Acute generalized exanthematous pustulosis (AGEP) showing sterile non-follicular pustules within 48 hours",
+          "rationale": "AGEP starts rapidly (24–48 hours, often from beta-lactams) with pinpoint sterile pustules and neutrophilia, not eosinophilic hepatitis at 5 weeks."
+        },
+        {
+          "text": "Toxic epidermal necrolysis presenting with >30% epidermal sloughing and negative eosinophils",
+          "rationale": "Marked facial edema, lymphadenopathy, eosinophilia, and hepatitis without >30% epidermal detachment define DRESS."
+        },
+        {
+          "text": "DRESS syndrome (DIHS) characterized by delayed onset, eosinophilia, and internal organ injury",
+          "rationale": "DRESS typically starts 2–8 weeks after aromatic anticonvulsants (phenytoin, carbamazepine), allopurinol, dapsone, or sulfonamides, often accompanied by HHV-6 reactivation; treated by immediate drug withdrawal and systemic corticosteroids."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Stevens-Johnson Syndrome and TEN",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459323/",
+          "locator": "Severe cutaneous adverse drug reactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J311",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Leprosy: Tuberculoid (TT) vs Lepromatous (LL) Immunology",
+      "stem": "A 40-year-old man presents with symmetric infiltrated shiny skin, madarosis (loss of outer eyebrows), leonine facies, glove-and-stocking anesthesia, and a slit-skin smear showing globi of acid-fast bacilli (BI 6+). Which T-helper cytokine profile and lepromin test result characterize his pole?",
+      "options": [
+        {
+          "text": "Th1-dominant response (IFN-γ, IL-2) with a strongly positive lepromin test",
+          "rationale": "Strong Th1 immunity and positive lepromin test characterize the paucibacillary Tuberculoid (TT) pole."
+        },
+        {
+          "text": "Th2-dominant response (IL-4, IL-10) with a negative Mitsuda lepromin skin test",
+          "rationale": "Lepromatous leprosy (LL) reflects poor cell-mediated immunity (Th2 cytokines IL-4/IL-5/IL-10, negative lepromin test, abundant bacilli/Virchow foamy cells, intact humoral antibodies); Tuberculoid (TT) has strong Th1 (IFN-γ, IL-2) and positive lepromin test."
+        },
+        {
+          "text": "Complete absence of humoral B-cell antibodies with isolated ulnar neuritis",
+          "rationale": "LL actually exhibits hypergammaglobulinemia and high anti-PGL-1 antibodies (which drive Type 2 ENL immune-complex reactions)."
+        },
+        {
+          "text": "Th17-dominant neutrophil response with negative slit-skin smear globally",
+          "rationale": "LL is massively multibacillary (BI 5+ to 6+) with Th2 anergy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Leprosy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Hansen disease classification, reactions & MDT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J312",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Type 1 (Reversal) vs Type 2 (ENL) Lepra Reactions",
+      "stem": "Four months after starting multibacillary MDT for lepromatous leprosy (LL), a patient develops sudden high fever, tender erythematous subcutaneous nodules on his limbs, iridocyclitis, orchitis, and neutrophilic leukocytosis. Which hypersensitivity type and first-line drug apply?",
+      "options": [
+        {
+          "text": "Type I IgE-mediated anaphylaxis to rifampicin requiring immediate epinephrine",
+          "rationale": "ENL is a Type III immune-complex reaction, not IgE anaphylaxis."
+        },
+        {
+          "text": "Lucio phenomenon treated solely by stopping dapsone and starting acyclovir",
+          "rationale": "Lucio phenomenon is necrotizing cutaneous infarction in diffuse non-nodular lepromatous leprosy."
+        },
+        {
+          "text": "Type III immune-complex hypersensitivity (Erythema Nodosum Leprosum) treated with corticosteroids or thalidomide while continuing MDT",
+          "rationale": "Type 2 reaction (ENL) occurs in BL/LL leprosy (Type III Arthus/immune-complex vasculitis) with systemic fever, tender evanescent nodules, uveitis, neuritis, and orchitis; MDT is NEVER stopped—treat with systemic steroids (or thalidomide in non-pregnant/male refractory cases, plus high-dose clofazimine)."
+        },
+        {
+          "text": "Type IV delayed hypersensitivity (reversal reaction) requiring permanent discontinuation of MDT",
+          "rationale": "Type 1 reversal reaction (Type IV CMI upgrade) occurs in borderline (BT/BB/BL) leprosy with inflamed existing plaques and acute neuritis; MDT is never stopped in either reaction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Leprosy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Hansen disease classification, reactions & MDT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J313",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most Common Nerve Involved in Leprosy",
+      "stem": "During neurological examination of a patient with suspected Hansen disease, which peripheral nerve trunk is the most commonly thickened/involved overall, and which cranial nerve is most commonly affected?",
+      "options": [
+        {
+          "text": "Femoral nerve is the most common peripheral nerve; hypoglossal nerve is commonest cranial nerve",
+          "rationale": "Femoral and hypoglossal nerves are rarely affected."
+        },
+        {
+          "text": "Ulnar nerve is the most common peripheral nerve; facial nerve (CN VII) and trigeminal (CN V) are commonest cranial nerves",
+          "rationale": "Ulnar nerve (at the elbow, causing claw hand) is the #1 peripheral nerve overall, followed by common peroneal (foot drop) and posterior tibial; great auricular is most commonly visible/palpable in the neck; CN VII (lagophthalmos) and CN V (corneal anesthesia) are the commonest cranial nerves."
+        },
+        {
+          "text": "Radial nerve is the most common peripheral nerve; vestibulocochlear nerve is commonest cranial nerve",
+          "rationale": "Ulnar nerve far outranks radial nerve in leprosy."
+        },
+        {
+          "text": "Sciatic nerve is the most common peripheral nerve; optic nerve is the commonest cranial nerve",
+          "rationale": "Mycobacterium leprae prefers cooler superficial nerves, sparing deep warm nerves like the sciatic and optic."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Leprosy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Hansen disease classification, reactions & MDT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J314",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary vs Secondary Syphilis Clinical Presentation",
+      "stem": "A 26-year-old man presents with a solitary, painless, clean-based, indurated (button-like) ulcer on the glans penis with bilateral non-tender rubbery inguinal lymphadenopathy. Dark-field microscopy shows corkscrew spirochetes. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Single oral dose of azithromycin 1 gram because chancres are caused by Haemophilus ducreyi",
+          "rationale": "Chancroid (H. ducreyi) causes PAINFUL, soft, dirty-based bleeding ulcers with tender suppurative buboes."
+        },
+        {
+          "text": "Three weekly intramuscular doses of ceftriaxone 250 mg",
+          "rationale": "Benzathine penicillin G 2.4 MU single IM dose is the undisputed drug of choice for primary syphilis."
+        },
+        {
+          "text": "Single intramuscular injection of benzathine penicillin G 2.4 million units",
+          "rationale": "Primary syphilis (hard chancre) and secondary/early latent syphilis are treated with a single IM dose of benzathine penicillin G 2.4 MU (late latent/tertiary = 3 weekly doses; neurosyphilis = IV aqueous crystalline penicillin G for 10–14 days)."
+        },
+        {
+          "text": "Oral acyclovir 400 mg three times daily for seven days",
+          "rationale": "HSV causes multiple painful grouped vesicles/shallow ulcers, not a solitary painless indurated chancre."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Sexually transmitted infections & staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J315",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Jarisch-Herxheimer Reaction After Syphilis Treatment",
+      "stem": "Six hours after receiving intramuscular benzathine penicillin G for secondary syphilis, a 28-year-old man develops sudden fever (39°C), rigors, myalgia, tachycardia, and transient intensification of his skin rash. What is the diagnosis and management?",
+      "options": [
+        {
+          "text": "Jarisch-Herxheimer reaction due to endotoxin/lipoprotein release from lysed spirochetes; give supportive antipyretics",
+          "rationale": "Jarisch-Herxheimer occurs within 2–24 hours of penicillin therapy due to massive spirochete lysis; it is NOT penicillin allergy and resolves within 24 hours with reassurance and NSAIDs/acetaminophen."
+        },
+        {
+          "text": "Treatment failure due to penicillin-resistant Treponema pallidum requiring doxycycline",
+          "rationale": "T. pallidum has no documented clinical resistance to penicillin."
+        },
+        {
+          "text": "Type I IgE-mediated penicillin anaphylaxis requiring lifelong beta-lactam avoidance",
+          "rationale": "Absence of urticaria, wheezing, angioedema, or stridor plus classic fever/rash flare at 6 hours distinguishes Jarisch-Herxheimer from anaphylaxis."
+        },
+        {
+          "text": "Acute penicillin-induced Stevens-Johnson syndrome requiring ICU burn care",
+          "rationale": "SJS presents days to weeks later with painful mucosal erosions and epidermal detachment."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Sexually transmitted infections & staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J316",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Genital Ulcer Differentiation: Chancroid vs Donovanosis vs LGV",
+      "stem": "A 30-year-old man presents with a large, painless, beefy-red, velvety genital ulcer that bleeds easily on touch, without significant regional lymphadenopathy ('pseudobuboes'). Giemsa-stained tissue crush smear reveals macrophages packed with bipolar 'safety-pin' intracellular bodies. Identify the organism.",
+      "options": [
+        {
+          "text": "Haemophilus ducreyi ('school of fish') causing painful soft chancroid ulcers",
+          "rationale": "Chancroid is extremely painful with tender unilateral suppurative buboes and Gram-negative 'school of fish' / 'railroad track' coccobacilli."
+        },
+        {
+          "text": "Herpes simplex virus type 2 showing multinucleated giant cells on Tzanck smear",
+          "rationale": "HSV-2 causes painful grouped vesicles/ulcers and Tzanck giant cells, not beefy-red granulomatous ulcers."
+        },
+        {
+          "text": "Klebsiella granulomatis (Donovan bodies) causing donovanosis (granuloma inguinale)",
+          "rationale": "Donovanosis produces painless beefy-red friable ulcers, subcutaneous pseudobuboes, and Donovan bodies (safety-pin bacilli inside macrophages); treated with oral azithromycin (1 g weekly for ≥3 weeks) or doxycycline."
+        },
+        {
+          "text": "Chlamydia trachomatis serovars L1–L3 causing groove sign in lymphogranuloma venereum",
+          "rationale": "LGV features a transient painless papule followed by massive tender inguinal/femoral lymphadenopathy separated by the inguinal ligament ('groove sign')."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Sexually transmitted infections & staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J317",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NACO Syndromic STI Management Color-Coded Kits",
+      "stem": "Under India's NACO Syndromic Management of STIs/RTIs, a man presents with urethral discharge (presumed gonorrhea plus chlamydia). Which color-coded kit is dispensed, and what drugs does it contain?",
+      "options": [
+        {
+          "text": "Kit 3 (White kit) containing benzathine penicillin plus oral azithromycin",
+          "rationale": "Kit 3 (White) is for non-herpetic genital ulcer disease (syphilis + chancroid), not urethral discharge."
+        },
+        {
+          "text": "Kit 1 (Grey kit) containing single-dose oral cefixime 400 mg plus azithromycin 1 g",
+          "rationale": "NACO STI Kits: Kit 1 Grey (urethral/cervical discharge) = Cefixime 400 mg + Azithromycin 1 g; Kit 2 Green (vaginitis) = Secnidazole + Fluconazole; Kit 3 White (non-herpetic GUD) = Benzathine penicillin + Azithromycin; Kit 5 Red (herpetic GUD) = Acyclovir; Kit 6 Yellow (LAP/PID) = Cefixime + Metronidazole + Doxycycline; Kit 7 Black (inguinal bubo) = Doxycycline + Azithromycin."
+        },
+        {
+          "text": "Kit 5 (Red kit) containing oral acyclovir 400 mg three times daily for 7 days",
+          "rationale": "Kit 5 (Red) is for herpetic genital ulcer disease."
+        },
+        {
+          "text": "Kit 2 (Green kit) containing oral secnidazole 2 g plus fluconazole 150 mg",
+          "rationale": "Kit 2 (Green) is for vaginal discharge/vaginitis (trichomoniasis, BV, candidiasis)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Sexually transmitted infections & staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J318",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Scabies: Pathognomonic Lesion and First-Line Treatment",
+      "stem": "A 10-year-old boy from a hostel develops severe nocturnal itching with linear grayish burrows in the finger web spaces, flexor wrists, and periumbilical area, sparing the face. Several roommates have identical itching. What is the first-line topical therapy?",
+      "options": [
+        {
+          "text": "Topical permethrin 1% shampoo applied strictly to the scalp for ten minutes",
+          "rationale": "Permethrin 1% is for pediculosis capitis (head lice), whereas scabies requires 5% cream neck-down."
+        },
+        {
+          "text": "Topical permethrin 5% cream applied neck-down overnight for 8 to 14 hours, repeated in 1 week",
+          "rationale": "Permethrin 5% is the drug of choice for scabies (safe in pregnancy and infants ≥2 months); treat all close contacts simultaneously and wash bedding in hot water (oral ivermectin 200 mcg/kg is first-line for crusted/Norwegian scabies or outbreaks)."
+        },
+        {
+          "text": "Oral griseofulvin daily for six weeks without treating hostel roommates",
+          "rationale": "Griseofulvin is an antifungal with zero activity against scabies mites."
+        },
+        {
+          "text": "Topical clobetasol 0.05% ointment applied twice daily for two weeks",
+          "rationale": "Potent topical steroids mask inflammation and cause 'scabies incognito' without killing Sarcoptes scabiei."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J319",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Norwegian (Crusted) Scabies Characteristics",
+      "stem": "A 52-year-old patient with advanced HIV (CD4 35 cells/µL) presents with thick, hyperkeratotic, psoriasiform crusts over his palms, soles, scalp, and elbows with remarkably minimal itching. Skin scraping reveals thousands of mites per field. What is this variant?",
+      "options": [
+        {
+          "text": "Tinea incognito caused by Trichophyton mentagrophytes and topical steroids",
+          "rationale": "Tinea incognito shows fungal hyphae on KOH, not mites."
+        },
+        {
+          "text": "Crusted (Norwegian) scabies requiring combined oral ivermectin and topical permethrin",
+          "rationale": "Crusted scabies occurs in immunocompromised or sensory-impaired hosts, harbors millions of mites (highly contagious), often shows minimal pruritus, and requires multi-dose oral ivermectin + repeated topical permethrin + keratolytics."
+        },
+        {
+          "text": "Psoriatic erythroderma triggered by antiretroviral therapy initiation",
+          "rationale": "Microscopy showing thousands of Sarcoptes mites confirms crusted scabies, not psoriasis."
+        },
+        {
+          "text": "Animal scabies caused by Sarcoptes scabiei var. canis which self-resolves",
+          "rationale": "Canine scabies cannot complete its life cycle in humans and causes transient itchy papules without massive hyperkeratotic crusts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J320",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pityriasis Versicolor: Wood's Lamp and Microscopy",
+      "stem": "A 22-year-old athlete presents with multiple hypopigmented and fawn-colored finely scaly macules over his upper chest and back that become more prominent in summer. What do KOH microscopy and Wood's lamp examination classically demonstrate?",
+      "options": [
+        {
+          "text": "Bright blue-white fluorescence on Wood's lamp with complete absence of scales",
+          "rationale": "Chalky bright ivory/blue-white accentuation without scale characterizes vitiligo."
+        },
+        {
+          "text": "Coral-red fluorescence on Wood's lamp caused by Corynebacterium minutissimum",
+          "rationale": "Coral-red fluorescence (coproporphyrin III) is diagnostic of erythrasma in intertriginous folds."
+        },
+        {
+          "text": "'Spaghetti and meatballs' hyphae-yeast pattern on KOH and yellow-green fluorescence on Wood's lamp",
+          "rationale": "Malassezia furfur/globosa causes pityriasis versicolor (azelaic acid inhibits tyrosinase causing hypopigmentation), showing short hyphae + round spores ('spaghetti and meatballs') on KOH and pale yellow/apple-green Wood's lamp fluorescence."
+        },
+        {
+          "text": "Long branching septate hyphae without spores and bright green hair fluorescence",
+          "rationale": "Long septate hyphae describe dermatophytes (tinea corporis), and bright green hair fluorescence describes Microsporum tinea capitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J321",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tinea Capitis: Kerion and Drug of Choice",
+      "stem": "A 7-year-old boy presents with a boggy, tender, pus-oozing inflammatory scalp swelling with easily pluckable broken hairs and posterior cervical lymphadenopathy. What is this lesion and the appropriate systemic therapy?",
+      "options": [
+        {
+          "text": "Kerion (inflammatory tinea capitis) treated with oral griseofulvin or terbinafine",
+          "rationale": "Kerion is a vigorous host T-cell hypersensitivity response to zoophilic/geophilic dermatophytes; NEVER incise and drain it like a bacterial abscess—treat with systemic antifungals (griseofulvin/terbinafine) ± short course oral steroids to prevent scarring alopecia."
+        },
+        {
+          "text": "Favus caused by Trichophyton schoenleinii treated with topical ketoconazole cream alone",
+          "rationale": "Favus shows cup-shaped yellow scutula with mousy odor; tinea capitis ALWAYS requires systemic antifungals because topicals cannot penetrate hair shafts."
+        },
+        {
+          "text": "Alopecia areata showing exclamation-mark hairs treated with intralesional steroids",
+          "rationale": "Alopecia areata is non-inflammatory, non-scarring, smooth hair loss without boggy suppuration."
+        },
+        {
+          "text": "Bacterial scalp carbuncle requiring urgent cruciate surgical incision and drainage",
+          "rationale": "Incising a kerion worsens scarring and fails to eradicate the underlying dermatophyte."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J322",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Erythrasma: Organism and Wood's Lamp",
+      "stem": "A 50-year-old diabetic man has asymptomatic, well-demarcated reddish-brown finely scaly patches in both groins and axillae that failed to improve with topical clotrimazole. Wood's lamp examination glows bright coral-red. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Inverse psoriasis requiring potent topical clobetasol propionate ointment",
+          "rationale": "Psoriasis does not fluoresce coral-red."
+        },
+        {
+          "text": "Cutaneous candidiasis showing satellite pustules requiring oral fluconazole",
+          "rationale": "Candida shows beefy-red plaques with satellite pustules and no coral-red fluorescence."
+        },
+        {
+          "text": "Erythrasma caused by Corynebacterium minutissimum treated with oral erythromycin or topical clindamycin",
+          "rationale": "Erythrasma mimics tinea cruris but is bacterial (C. minutissimum producing coproporphyrin III → coral-red fluorescence) and responds to macrolides (erythromycin/clarithromycin) or topical clindamycin/fusidic acid."
+        },
+        {
+          "text": "Tinea cruris caused by Epidermophyton floccosum requiring oral terbinafine",
+          "rationale": "Dermatophytes do NOT fluoresce coral-red under Wood's lamp."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J323",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lupus Vulgaris: Diascopy and Apple-Jelly Nodules",
+      "stem": "A 30-year-old woman presents with a slowly expanding reddish-brown plaque on her cheek showing central scarring and an active spreading border. Pressing a clear glass slide against the lesion (diascopy) reveals yellowish-brown 'apple-jelly' nodules. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Discoid lupus erythematosus showing carpet-tack follicular plugging without apple-jelly nodules",
+          "rationale": "DLE shows follicular plugging ('carpet-tack sign'), telangiectasia, and dyspigmentation, not classic apple-jelly nodules."
+        },
+        {
+          "text": "Tuberculosis verrucosa cutis presenting as a warty hyperkeratotic plaque on the sole",
+          "rationale": "TBVC ('prosector's wart') occurs on hands/feet from direct exogenous inoculation."
+        },
+        {
+          "text": "Lupus vulgaris (most common form of cutaneous tuberculosis in India) treated with standard ATT",
+          "rationale": "Lupus vulgaris is a paucibacillary reinfection cutaneous TB in individuals with high immunity, showing classic apple-jelly nodules on diascopy and risk of squamous cell carcinoma in chronic scars."
+        },
+        {
+          "text": "Scrofuloderma arising from contiguous breakdown of underlying tuberculous lymph nodes",
+          "rationale": "Scrofuloderma presents as bluish undermined ulcers and puckered scars directly over cold abscesses/nodes in the neck."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Tuberculosis Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/tuberculosis",
+          "locator": "Epidemiology, diagnosis & treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J324",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Allergic Contact Dermatitis: Patch Testing and Mechanism",
+      "stem": "A 36-year-old mason develops chronic eczematous, fissured, itchy plaques on his hands and forearms whenever working with wet cement. Which allergen, hypersensitivity type, and diagnostic test confirm the diagnosis?",
+      "options": [
+        {
+          "text": "Potassium dichromate (chromate), Type IV delayed hypersensitivity, confirmed by patch testing",
+          "rationale": "Cement dermatitis is classic allergic contact dermatitis to hexavalent chromate (potassium dichromate)—a Type IV T-cell reaction confirmed by epicutaneous patch testing read at 48 and 96 hours (nickel is commonest overall in jewelry; PPD in hair dye; Parthenium in airborne plant dermatitis)."
+        },
+        {
+          "text": "Paraphenylenediamine (PPD), Type III immune-complex reaction, confirmed by DIF",
+          "rationale": "PPD causes hair-dye contact dermatitis (Type IV), not cement dermatitis."
+        },
+        {
+          "text": "Latex proteins, Type II cytotoxic reaction, confirmed by Tzanck smear",
+          "rationale": "Latex urticaria is Type I IgE-mediated, and Tzanck smear is for herpes/pemphigus."
+        },
+        {
+          "text": "Nickel sulfate, Type I IgE hypersensitivity, confirmed by skin prick testing",
+          "rationale": "Nickel causes wristwatch/earring dermatitis, and allergic contact dermatitis is Type IV (patch test), never Type I (skin prick test)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J325",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parthenium (Airborne Contact) Dermatitis in India",
+      "stem": "A 55-year-old Indian farmer presents with chronic lichenified eczematous plaques involving the forehead, cheeks, upper eyelids, retroauricular areas, and V of the neck, notably involving the recessed nasolabial folds and upper eyelids. What distinguishes this from pure phototoxic dermatitis?",
+      "options": [
+        {
+          "text": "Airborne contact dermatitis to Parthenium hysterophorus (sesquiterpene lactone) involving shaded folds",
+          "rationale": "Unlike pure photodermatitis (which SPARES shaded areas like upper eyelids, submental area, and retroauricular creases), Parthenium airborne contact dermatitis affects exposed skin INCLUDING shaded creases/upper eyelids."
+        },
+        {
+          "text": "Pellagra causing sharply demarcated Casal necklace sparing the face and eyelids",
+          "rationale": "Pellagra is a phototoxic niacin deficiency sparing shaded creases."
+        },
+        {
+          "text": "Porphyria cutanea tarda causing blistering exclusively on sun-protected skin",
+          "rationale": "PCT causes fragile bullae and milia on dorsal hands/sun-exposed areas, not eyelid/retroauricular airborne eczema."
+        },
+        {
+          "text": "Seborrheic dermatitis limited exclusively to the scalp and eyebrows",
+          "rationale": "Parthenium causes severe chronic airborne dermatitis across the face, neck, and flexures."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J326",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atopic Dermatitis: Hanifin and Rajka Major Criteria",
+      "stem": "A 3-year-old child with asthma and allergic rhinitis has intensely itchy erythematous oozing plaques in the antecubital and popliteal fossae, Dennie-Morgan infraorbital folds, and white dermographism. Which genetic barrier defect is the strongest predisposing factor for atopic dermatitis?",
+      "options": [
+        {
+          "text": "Gain-of-function mutations in the KIT proto-oncogene in dermal mast cells",
+          "rationale": "KIT mutations cause cutaneous/systemic mastocytosis (positive Darier sign)."
+        },
+        {
+          "text": "Deficiency of uroporphyrinogen decarboxylase enzyme in hepatocytes",
+          "rationale": "UROD deficiency causes porphyria cutanea tarda."
+        },
+        {
+          "text": "Autoantibodies targeting desmoglein-1 in the upper spinous epidermis",
+          "rationale": "Anti-Dsg 1 antibodies cause pemphigus foliaceus, not atopic dermatitis."
+        },
+        {
+          "text": "Loss-of-function mutations in the Filaggrin (FLG) epidermal barrier gene",
+          "rationale": "Filaggrin mutations impair stratum corneum barrier integrity, increasing transepidermal water loss and allergen sensitization; Dennie-Morgan folds, Hertoghe sign, and white dermographism are classic minor criteria."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J327",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Mastocytosis: Darier Sign",
+      "stem": "A 1-year-old infant has several reddish-brown macules and papules on the trunk. When the pediatrician gently strokes one lesion with a tongue depressor, it rapidly develops localized urtication, erythema, and whealing within minutes. Name this sign.",
+      "options": [
+        {
+          "text": "Auspitz sign caused by pinpoint capillary bleeding after scale removal",
+          "rationale": "Auspitz sign is pinpoint bleeding in psoriasis."
+        },
+        {
+          "text": "Darier sign caused by mechanical degranulation of dermal mast cells",
+          "rationale": "Urticaria pigmentosa (cutaneous mastocytosis) demonstrates Darier sign (stroking a lesion releases histamine from dense mast cell infiltrates, forming an immediate wheal and flare)."
+        },
+        {
+          "text": "Koebner phenomenon caused by new plaques appearing weeks after skin trauma",
+          "rationale": "Koebner (isomorphic) phenomenon occurs over weeks in psoriasis, lichen planus, and vitiligo."
+        },
+        {
+          "text": "Nikolsky sign caused by epidermal shearing under lateral finger pressure",
+          "rationale": "Nikolsky sign produces epidermal sloughing in pemphigus/SJS-TEN/SSSS, not whealing."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J328",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Alopecia Areata: Exclamation-Mark Hairs",
+      "stem": "A 24-year-old woman notices a sudden, smooth, coin-shaped patch of complete hair loss on her scalp with no scaling, erythema, or scarring. Dermoscopy reveals yellow dots and short broken hairs tapering toward the scalp ('exclamation-mark hairs'). What is the first-line therapy for limited patches?",
+      "options": [
+        {
+          "text": "Oral terbinafine for twelve weeks to eradicate subclinical Trichophyton tonsurans",
+          "rationale": "Alopecia areata is autoimmune, not fungal."
+        },
+        {
+          "text": "Oral finasteride 1 mg daily to block scalp 5-alpha reductase",
+          "rationale": "Finasteride treats male androgenetic alopecia, not autoimmune alopecia areata."
+        },
+        {
+          "text": "Surgical follicular unit hair transplantation during active patch expansion",
+          "rationale": "Hair transplant is contraindicated in active autoimmune alopecia areata."
+        },
+        {
+          "text": "Intralesional triamcinolone acetonide injections for localized non-scarring alopecia areata",
+          "rationale": "Alopecia areata is T-cell autoimmune non-scarring hair loss ('swarm of bees' lymphocytic infiltrate around hair bulbs); exclamation-mark hairs and nail pitting are classic, and intralesional triamcinolone is first-line for limited patches."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J329",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acne Vulgaris: Nodulocystic Acne and Isotretinoin Teratogenicity",
+      "stem": "A 20-year-old man has severe nodulocystic acne with scarring on his face and back unresponsive to oral doxycycline and topical retinoids. Oral isotretinoin is initiated. Which single mechanism makes isotretinoin uniquely effective, and what monitoring is essential?",
+      "options": [
+        {
+          "text": "Inhibits melanin synthesis in pilosebaceous ducts; requires zero laboratory monitoring",
+          "rationale": "Baseline and periodic lipid profile and liver enzymes are standard during isotretinoin therapy."
+        },
+        {
+          "text": "Blocks androgen receptors competitively in hair follicles; combine routinely with doxycycline",
+          "rationale": "Combining isotretinoin with tetracyclines (doxycycline/minocycline) is strictly CONTRAINDICATED due to benign intracranial hypertension (pseudotumor cerebri)."
+        },
+        {
+          "text": "Acts exclusively as a bactericidal antibiotic against Cutibacterium acnes; monitor serum potassium",
+          "rationale": "Isotretinoin is a retinoid, not a direct antibiotic, and causes hypertriglyceridemia/cheilitis rather than hyperkalemia."
+        },
+        {
+          "text": "Targets all four pathogenic factors including profound sebaceous gland involution; monitor lipids and LFTs",
+          "rationale": "Isotretinoin (13-cis-retinoic acid) shrinks sebaceous glands, reduces sebum, normalizes follicular keratinization, decreases C. acnes, and reduces inflammation; monitor triglycerides/LFTs (and strict contraception in females due to severe teratogenicity; avoid combining with tetracyclines due to pseudotumor cerebri)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J330",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vitiligo: Pathogenesis and Narrowband UVB",
+      "stem": "A 26-year-old woman has chalky-white depigmented macules with sharply convex borders over her dorsum of hands and periorificial face, showing bright ivory-white accentuation under Wood's lamp. What is the preferred phototherapy for widespread progressive vitiligo?",
+      "options": [
+        {
+          "text": "Topical hydroquinone 4% cream applied daily to the white patches",
+          "rationale": "Hydroquinone is a depigmenting agent for melasma, not a repigmenting therapy for vitiligo."
+        },
+        {
+          "text": "Long-wavelength infrared laser therapy to stimulate dermal fibroblasts",
+          "rationale": "Infrared lasers do not induce repigmentation in vitiligo."
+        },
+        {
+          "text": "Systemic oral ketoconazole to eradicate Malassezia depigmentation",
+          "rationale": "Pityriasis versicolor causes hypopigmented scaly macules (not chalky-white depigmented vitiligo)."
+        },
+        {
+          "text": "Narrowband UVB (311 nm) phototherapy promoting melanocyte migration and immunomodulation",
+          "rationale": "Vitiligo results from CD8+ T-cell autoimmune destruction of epidermal melanocytes; NB-UVB (311 nm) is safer and more effective than PUVA for generalized vitiligo, while topical steroids/tacrolimus treat localized disease and grafting treats stable refractory patches."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J331",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Herpes Zoster: Hutchinson Sign",
+      "stem": "A 64-year-old man presents with painful grouped vesicles on an erythematous base strictly respecting the midline over his right forehead, with prominent vesicles on the tip and side of his nose (Hutchinson sign). What urgent clinical implication does Hutchinson sign carry?",
+      "options": [
+        {
+          "text": "Guarantee that the cornea is completely spared because nasal skin drains separately",
+          "rationale": "The nasal tip shares nasociliary nerve innervation WITH the cornea, predicting high ocular risk."
+        },
+        {
+          "text": "Diagnostic proof of congenital syphilis requiring immediate intravenous penicillin",
+          "rationale": "Hutchinson triad (notched incisors, interstitial keratitis, CN VIII deafness) is congenital syphilis; Hutchinson SIGN in zoster is nasal-tip vesicles."
+        },
+        {
+          "text": "High risk of ocular involvement (herpes zoster ophthalmicus) via nasociliary nerve branch",
+          "rationale": "Vesicles on the nasal tip/ala indicate involvement of the nasociliary branch of CN V1 (which also innervates the cornea and iris), mandating prompt systemic acyclovir/valacyclovir within 72 hours and urgent ophthalmology evaluation."
+        },
+        {
+          "text": "Pathognomonic indicator of impending Ramsay Hunt geniculate ganglion paralysis",
+          "rationale": "Ramsay Hunt involves CN VII/VIII with vesicles in the external ear canal/concha, not nasal tip."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Anterior, intermediate & posterior uveitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J332",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Molluscum Contagiosum: Classic Morphology and Histology",
+      "stem": "A 6-year-old child has multiple firm, pearly, dome-shaped flesh-colored papules with central umbilication on his trunk. Curdy white material is expressed on curettage, and biopsy shows large intracytoplasmic eosinophilic inclusions. Identify the virus and inclusion bodies.",
+      "options": [
+        {
+          "text": "Coxsackievirus A16 producing painful grayish elliptical vesicles on palms and soles",
+          "rationale": "Coxsackie A16 causes hand-foot-and-mouth disease."
+        },
+        {
+          "text": "Herpes simplex virus type 1 producing Cowdry type A intranuclear inclusions",
+          "rationale": "HSV produces grouped vesicles and multinucleated giant cells with Cowdry A intranuclear inclusions."
+        },
+        {
+          "text": "Human papillomavirus type 2 producing koilocytes with perinuclear halos",
+          "rationale": "HPV causes verruca vulgaris (warts) with hyperkeratotic rough surface and koilocytes, not smooth pearly umbilicated papules."
+        },
+        {
+          "text": "Poxvirus (molluscum contagiosum virus) producing Henderson-Paterson molluscum bodies",
+          "rationale": "Molluscum contagiosum is caused by a DNA poxvirus; dome-shaped umbilicated papules show large intracytoplasmic eosinophilic Henderson-Paterson bodies pushing the nucleus to the periphery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J333",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Staphylococcal Scalded Skin Syndrome (SSSS) vs TEN",
+      "stem": "A 2-year-old toddler develops fever, tender generalized erythema, perioral radial crusting, and positive Nikolsky sign with superficial sheets of skin peeling off, yet the oral and conjunctival mucosae are completely spared. What is the toxin target and cleavage level?",
+      "options": [
+        {
+          "text": "IgG autoantibodies cleaving desmoglein-3 in the suprabasal epidermal layer",
+          "rationale": "Anti-Dsg-3 causes adult pemphigus vulgaris with severe oral erosions."
+        },
+        {
+          "text": "Streptococcal pyrogenic exotoxin causing subepidermal bullous cleavage",
+          "rationale": "SSSS is staphylococcal and strictly subcorneal/granular, not subepidermal."
+        },
+        {
+          "text": "CD8+ cytotoxic T-cell apoptosis causing full-thickness dermo-epidermal detachment",
+          "rationale": "Full-thickness epidermal necrosis with severe mucosal involvement is TEN, not SSSS."
+        },
+        {
+          "text": "Staphylococcal exfoliative toxin cleaving desmoglein-1 in the superficial granular layer",
+          "rationale": "SSSS (Ritter disease) is caused by S. aureus exfoliative toxins A/B cleaving Dsg-1 at the subcorneal/granular level (sparing mucous membranes, which express Dsg-3); TEN causes full-thickness epidermal necrosis with severe mucosal sloughing."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Stevens-Johnson Syndrome and TEN",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459323/",
+          "locator": "Severe cutaneous adverse drug reactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J334",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cutaneous Larva Migrans (Creeping Eruption)",
+      "stem": "A week after walking barefoot on a tropical beach, a 28-year-old tourist develops an intensely itchy, raised, erythematous serpiginous (snake-like) track advancing 1–2 cm daily on the dorsum of his foot. What is the causative parasite and treatment?",
+      "options": [
+        {
+          "text": "Strongyloides stercoralis causing larva currens moving 5–10 cm per hour around buttocks",
+          "rationale": "Larva currens from Strongyloides moves much faster (5–15 cm/hour) typically around the perianal/buttock region."
+        },
+        {
+          "text": "Ancylostoma braziliense (dog/cat hookworm) larvae treated with oral ivermectin or albendazole",
+          "rationale": "Cutaneous larva migrans is caused by animal hookworm larvae (A. braziliense / A. caninum) trapped in human epidermis; single-dose oral ivermectin (200 mcg/kg) or 3-day albendazole is curative."
+        },
+        {
+          "text": "Wuchereria bancrofti microfilariae requiring prolonged diethylcarbamazine therapy",
+          "rationale": "W. bancrofti causes lymphatic filariasis/lymphedema, not a serpiginous epidermal track."
+        },
+        {
+          "text": "Dracunculus medinensis emerging from a painful leg blister after drinking well water",
+          "rationale": "Guinea worm emerges as a long white adult worm from a painful blister, not an epidermal creeping track."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J335",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Erythema Nodosum vs Erythema Induratum (Bazin Disease)",
+      "stem": "A 32-year-old woman presents with tender, bruise-like, erythematous nodules on the anterior shins (pretibial area) that never ulcerate and heal without scarring. Biopsy shows septal panniculitis without vasculitis. What is the most common infectious trigger worldwide?",
+      "options": [
+        {
+          "text": "Treponema pallidum causing painless rubbery pretibial gummas",
+          "rationale": "Syphilitic gummas are painless punched-out ulcerating granulomas."
+        },
+        {
+          "text": "Streptococcal pharyngitis (and tuberculosis/sarcoidosis/IBD) causing erythema nodosum",
+          "rationale": "Erythema nodosum is a reactive septal panniculitis without vasculitis on the anterior shins (never ulcerates); by contrast, erythema induratum (Bazin disease, TB-associated) affects posterior calves, shows lobular panniculitis with vasculitis, and ulcerates with scarring."
+        },
+        {
+          "text": "Staphylococcus aureus causing deep suppurative anterior tibial furunculosis",
+          "rationale": "Furuncles are follicular suppurative abscesses, not sterile septal panniculitis."
+        },
+        {
+          "text": "Mycobacterium leprae causing exclusively posterior calf ulcerating lobular panniculitis",
+          "rationale": "Posterior calf ulcerating lobular panniculitis with vasculitis is erythema induratum of Bazin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J336",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acanthosis Nigricans: Benign vs Malignant Associations",
+      "stem": "A 62-year-old man with recent 12 kg weight loss rapidly develops velvety, hyperpigmented, hyperkeratotic plaques in his axillae, neck folds, and unusually prominent velvety thickening of his palms ('tripe palms'). Which internal malignancy is most strongly associated?",
+      "options": [
+        {
+          "text": "Gastric adenocarcinoma (most common malignancy linked to malignant acanthosis nigricans)",
+          "rationale": "While benign acanthosis nigricans reflects insulin resistance (obesity, PCOS, T2DM), sudden-onset extensive acanthosis nigricans with tripe palms and sign of Leser-Trélat in an older adult strongly signals gastric adenocarcinoma."
+        },
+        {
+          "text": "Testicular seminoma presenting in young adult males",
+          "rationale": "Gastric adenocarcinoma is the classic paraneoplastic association."
+        },
+        {
+          "text": "Papillary thyroid microcarcinoma detected incidentally on neck ultrasound",
+          "rationale": "Gastric/GI adenocarcinomas account for >60% of malignant acanthosis nigricans."
+        },
+        {
+          "text": "Cutaneous basal cell carcinoma of the sun-exposed lower eyelid",
+          "rationale": "Basal cell carcinoma is locally invasive and does not trigger paraneoplastic acanthosis nigricans."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J337",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dermatitis Artefacta vs Fixed Drug Eruption",
+      "stem": "A 34-year-old man develops a solitary, sharply demarcated, oval dusky-violaceous plaque with a central bulla on his glans penis within 4 hours of taking cotrimoxazole; he recalls an identical rash at the exact same spot last year. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Pemphigus vulgaris presenting as a solitary self-limiting drug blister",
+          "rationale": "Pemphigus vulgaris is chronic, progressive, and autoimmune against Dsg-3."
+        },
+        {
+          "text": "Primary syphilitic chancre triggered by sulfonamide exposure",
+          "rationale": "Syphilitic chancre is infectious (T. pallidum) and does not recur acutely within 4 hours of cotrimoxazole."
+        },
+        {
+          "text": "Fixed drug eruption (FDE) mediated by resident intraepidermal CD8+ memory T cells",
+          "rationale": "FDE recurs at the exact same anatomical site upon re-exposure to the culprit drug (cotrimoxazole, NSAIDs, tetracyclines, metronidazole, fluoroquinolones) and heals with characteristic slate-gray post-inflammatory hyperpigmentation."
+        },
+        {
+          "text": "Erythema multiforme minor limited permanently to a single genital plaque",
+          "rationale": "EM produces multiple symmetric acral target lesions, not a recurring solitary hyperpigmented plaque at one identical locus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Stevens-Johnson Syndrome and TEN",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459323/",
+          "locator": "Severe cutaneous adverse drug reactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J338",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Koebner (Isomorphic) Phenomenon True vs Pseudo-Koebner",
+      "stem": "In which group of dermatologic disorders does true Koebner (isomorphic) phenomenon—appearance of identical disease lesions along a line of linear scratch trauma—classically occur?",
+      "options": [
+        {
+          "text": "Psoriasis, lichen planus, and vitiligo (true Koebner phenomenon)",
+          "rationale": "True Koebner occurs in Psoriasis, Lichen Planus, and Vitiligo; pseudo-Koebner (autoinoculation of infectious agents along scratches) occurs in warts (HPV) and molluscum contagiosum."
+        },
+        {
+          "text": "Verruca vulgaris, molluscum contagiosum, and impetigo (true Koebner phenomenon)",
+          "rationale": "Warts and molluscum demonstrate PSEUDO-Koebner via direct viral autoinoculation."
+        },
+        {
+          "text": "Acne vulgaris, melasma, and androgenetic alopecia (true Koebner phenomenon)",
+          "rationale": "These do not exhibit true isomorphic Koebnerization."
+        },
+        {
+          "text": "Bullous pemphigoid, scabies, and tinea versicolor (true Koebner phenomenon)",
+          "rationale": "None of these three are classic true Koebner diseases."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J339",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Basal Cell Carcinoma: Classic Clinical Feature and Margin",
+      "stem": "A 68-year-old fair-skinned farmer has a slowly enlarging, painless nodule on the upper lip/cheek above a line connecting the oral commissure to the ear lobule, featuring a pearly rolled translucent border with fine arborizing telangiectasias and central ulceration ('rodent ulcer'). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Basal cell carcinoma showing palisading basaloid nests with stromal retraction clefts",
+          "rationale": "BCC (most common human malignancy) occurs above the Ohngren/mouth-ear line, exhibits pearly rolled edges with telangiectasias, virtually never metastasizes, and shows peripheral palisading on histology."
+        },
+        {
+          "text": "Squamous cell carcinoma showing keratin pearls and high nodal metastasis rate",
+          "rationale": "SCC typically affects the lower lip/sun-damaged skin with hyperkeratotic everted edges and keratin pearls."
+        },
+        {
+          "text": "Keratoacanthoma regressing completely within two weeks of biopsy",
+          "rationale": "Keratoacanthoma is a rapid crateriform keratin-plugged dome resembling SCC, not a slow pearly rodent ulcer."
+        },
+        {
+          "text": "Nodular malignant melanoma showing rapid vertical growth and S100/HMB-45 positivity",
+          "rationale": "Melanoma presents as pigmented/amelanotic asymmetric nodules without classic pearly rolled rodent-ulcer borders."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J340",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mycosis Fungoides (Cutaneous T-Cell Lymphoma) Histology",
+      "stem": "A 58-year-old man has persistent, refractory, erythematous scaly patches over sun-protected 'bathing-trunk' areas (buttocks and lower abdomen) for 6 years that gradually thicken into plaques. Skin biopsy shows epidermotropism of atypical cerebriform CD4+ lymphocytes forming intraepidermal clusters. Name these clusters.",
+      "options": [
+        {
+          "text": "Spongiform pustules of Kogoj within the upper spinous layer",
+          "rationale": "Kogoj pustules are neutrophilic lesions of psoriasis."
+        },
+        {
+          "text": "Pautrier microabscesses pathognomonic for mycosis fungoides",
+          "rationale": "Mycosis fungoides (CD4+ cutaneous T-cell lymphoma) classically shows epidermotropism, cerebriform (Sézary-Lutzner) nuclei, and Pautrier microabscesses in the epidermis (contrast with neutrophilic Munro microabscesses in psoriasis)."
+        },
+        {
+          "text": "Papillary tip neutrophilic microabscesses with granular IgA fluorescence",
+          "rationale": "Papillary tip neutrophilic microabscesses characterize dermatitis herpetiformis."
+        },
+        {
+          "text": "Munro microabscesses consisting of neutrophils within the stratum corneum",
+          "rationale": "Munro microabscesses are neutrophilic collections in psoriasis, not lymphocytic CTCL."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J341",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Melanoma: Single Most Important Prognostic Factor",
+      "stem": "A 49-year-old man undergoes excisional biopsy of an asymmetric, variegated dark-brown lesion on his back showing malignant melanoma. Which single histopathologic parameter is the strongest predictor of survival and guides sentinel lymph node biopsy?",
+      "options": [
+        {
+          "text": "Age of the patient at the time of initial skin biopsy",
+          "rationale": "Tumor vertical depth (Breslow) and ulceration far outweigh age in AJCC staging."
+        },
+        {
+          "text": "Horizontal clinical diameter of the pigmented lesion in centimeters",
+          "rationale": "Horizontal diameter (the 'D' in ABCDE) aids clinical detection, whereas vertical Breslow depth dictates prognosis."
+        },
+        {
+          "text": "Breslow vertical tumor thickness measured in millimeters from granular layer to deepest cell",
+          "rationale": "Breslow thickness (mm) is the #1 prognostic indicator in localized cutaneous melanoma (followed by ulceration and mitotic rate), superseding Clark anatomic level."
+        },
+        {
+          "text": "Degree of dark melanin pigment visible under dermoscopy",
+          "rationale": "Pigment intensity does not determine prognosis (amelanotic melanomas often carry worse outcomes due to delayed diagnosis)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J342",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tuberous Sclerosis: Earliest Cutaneous Marker",
+      "stem": "A 6-month-old infant presents with infantile spasms (West syndrome). Wood's lamp examination of the trunk reveals four hypopigmented 'ash-leaf' macules. Which other cutaneous lesions develop later in childhood in tuberous sclerosis?",
+      "options": [
+        {
+          "text": "Heliotrope eyelid rash, Gottron papules, and periungual telangiectasias",
+          "rationale": "Those are pathognomonic cutaneous signs of dermatomyositis."
+        },
+        {
+          "text": "Port-wine stain in V1 trigeminal distribution with leptomeningeal angioma",
+          "rationale": "That defines Sturge-Weber syndrome."
+        },
+        {
+          "text": "Facial angiofibromas (adenoma sebaceum), shagreen patch, and periungual Koenen fibromas",
+          "rationale": "Ash-leaf macules (hypomelanotic, accentuated by Wood's lamp) are the earliest cutaneous sign of tuberous sclerosis; facial angiofibromas, lumbosacral shagreen patch (connective tissue nevus), and Koenen periungual fibromas appear later."
+        },
+        {
+          "text": "Café-au-lait macules, axillary freckling (Crowe sign), and iris Lisch nodules",
+          "rationale": "That triad defines Neurofibromatosis Type 1 (NF1), not tuberous sclerosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J343",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dermatomyositis Pathognomonic Cutaneous Signs",
+      "stem": "A 46-year-old woman with proximal shoulder and hip muscle weakness develops violaceous periorbital erythema/edema (heliotrope rash) and flat-topped violaceous papules over the dorsal metacarpophalangeal and interphalangeal joints. Name the knuckle papules.",
+      "options": [
+        {
+          "text": "Wickham papules representing mucosal hypergranulosis of lichen planus",
+          "rationale": "Wickham striae are white lines on lichen planus papules, not dermatomyositis knuckle papules."
+        },
+        {
+          "text": "Osler nodes representing painful immune-complex lesions of infective endocarditis",
+          "rationale": "Osler nodes occur on finger/toe pads in infective endocarditis."
+        },
+        {
+          "text": "Heberden nodes representing bony osteophytes at distal interphalangeal joints",
+          "rationale": "Heberden nodes are bony enlargements of osteoarthritis."
+        },
+        {
+          "text": "Gottron papules pathognomonic for dermatomyositis",
+          "rationale": "Gottron papules (over MCP/PIP/DIP joints, in contrast to SLE which classically involves skin BETWEEN joints) and heliotrope rash are pathognomonic for dermatomyositis; also look for Shawl sign, V-sign, and underlying occult malignancy in adults."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J344",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Porphyria Cutanea Tarda: Classic Cutaneous Trigger and Treatment",
+      "stem": "A 50-year-old man with chronic hepatitis C and heavy alcohol intake develops fragile blisters, crusts, milia, and hypertrichosis on the dorsa of his hands and face, with pinkish-red urine fluorescence under Wood's lamp. What is the defective enzyme and first-line therapy?",
+      "options": [
+        {
+          "text": "Uroporphyrinogen decarboxylase (UROD); therapeutic phlebotomy and low-dose hydroxychloroquine",
+          "rationale": "PCT (most common porphyria) is caused by UROD deficiency (often triggered by alcohol, HCV, iron overload, estrogens); treated by sun protection, HCV cure, phlebotomy (to deplete iron), or low-dose hydroxychloroquine."
+        },
+        {
+          "text": "ALA dehydratase; oral dapsone and gluten-free dietary restriction",
+          "rationale": "ALA dehydratase deficiency causes acute neurovisceral porphyria/lead mimic, not PCT."
+        },
+        {
+          "text": "Porphobilinogen deaminase; intravenous hemin without any photosensitivity",
+          "rationale": "PBG deaminase deficiency causes Acute Intermittent Porphyria (neurovisceral attacks, NO cutaneous photosensitivity)."
+        },
+        {
+          "text": "Ferrochelatase; oral beta-carotene for painful non-blistering childhood erythema",
+          "rationale": "Ferrochelatase deficiency causes Erythropoietic Protoporphyria (painful burning without severe blistering/milia in children)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J345",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acrodermatitis Enteropathica: Deficient Micronutrient",
+      "stem": "Shortly after weaning from breast milk to cow's milk, a 7-month-old infant develops sharply demarcated erythematous, crusted, erosive plaques around the mouth, anus, and acral digits, accompanied by alopecia and chronic diarrhea. What is the defect and treatment?",
+      "options": [
+        {
+          "text": "Autosomal recessive SLC39A4 zinc transporter defect treated with lifelong oral elemental zinc",
+          "rationale": "Acrodermatitis enteropathica presents after weaning (human milk contains zinc-binding picolinate enhancing absorption) with the classic triad of acral/periorificial dermatitis, alopecia, and diarrhea; oral zinc produces dramatic clearing within days."
+        },
+        {
+          "text": "Copper transport ATP7A defect causing kinky steely hair (Menkes disease)",
+          "rationale": "Menkes disease causes pili torti (kinky brittle hair) and neurodegeneration, not erosive periorificial dermatitis responding to zinc."
+        },
+        {
+          "text": "Vitamin C deficiency treated with oral ascorbic acid supplementation",
+          "rationale": "Scurvy causes perifollicular hemorrhage, corkscrew hairs, and bleeding gums."
+        },
+        {
+          "text": "Niacin deficiency treated with high-dose intravenous nicotinamide",
+          "rationale": "Pellagra causes photosensitive Casal necklace and dorsal hand dermatitis, not periorificial infantile plaques after weaning."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J346",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Impetigo: Non-Bullous vs Bullous Impetigo",
+      "stem": "A 5-year-old boy develops fragile vesicles around his nose and mouth that rupture to leave thick, stuck-on, golden 'honey-colored' crusts. What is the commonest causative organism and first-line topical treatment for localized lesions?",
+      "options": [
+        {
+          "text": "Pseudomonas aeruginosa treated with systemic intravenous piperacillin-tazobactam",
+          "rationale": "Pseudomonas causes ecthyma gangrenosum (necrotic black eschars in neutropenic hosts), not honey-colored impetigo."
+        },
+        {
+          "text": "Staphylococcus aureus (and Streptococcus pyogenes) treated with topical mupirocin 2% ointment",
+          "rationale": "Non-bullous impetigo (70% of cases) produces honey-colored crusts (S. aureus > S. pyogenes); bullous impetigo is exclusively caused by exfoliative toxin-producing S. aureus. Topical mupirocin or fusidic acid treats localized disease."
+        },
+        {
+          "text": "Trichophyton rubrum treated with topical terbinafine cream for four weeks",
+          "rationale": "Impetigo is bacterial, not dermatophytic."
+        },
+        {
+          "text": "Herpes simplex virus type 1 treated exclusively with topical acyclovir ointment",
+          "rationale": "HSV causes grouped vesicles on erythematous base rather than classic stuck-on honey crusts (though secondary impetiginization can occur)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J347",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tinea Incognito Diagnosis",
+      "stem": "A 34-year-old woman treated a groin rash for 2 months with an over-the-counter triple-combination cream containing clobetasol. The classic raised scaly border disappeared, leaving an atypical, widespread, pustular erythematous eruption. What is this condition and next step?",
+      "options": [
+        {
+          "text": "Tinea incognito caused by topical corticosteroid suppression; stop steroid and confirm via KOH mount",
+          "rationale": "Potent topical steroids blunt local cell-mediated immunity, stripping away tinea's classic annular border and creating widespread tinea incognito; stop steroids immediately, confirm hyphae on 10% KOH mount, and start systemic terbinafine/itraconazole."
+        },
+        {
+          "text": "Steroid-responsive inverse psoriasis requiring escalation to oral prednisolone",
+          "rationale": "Escalating steroids will worsen fungal proliferation dramatically."
+        },
+        {
+          "text": "Secondary syphilis requiring immediate intramuscular benzathine penicillin",
+          "rationale": "KOH mount will readily identify abundant fungal hyphae."
+        },
+        {
+          "text": "Fixed drug eruption requiring immediate skin patch testing with clobetasol",
+          "rationale": "The clinical picture of a steroid-modified groin dermatophytosis is classic tinea incognito."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Type IV Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562228/",
+          "locator": "Contact dermatitis & T-cell mediated dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J348",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hidradenitis Suppurativa Pathophysiology",
+      "stem": "A 29-year-old obese female smoker presents with recurrent, painful, deep-seated inflamed nodules, draining sinus tracts, and rope-like bridging scars with double-headed open comedones in both axillae and the inframammary folds. What is the primary initiating event?",
+      "options": [
+        {
+          "text": "Primary hematogenous Staphylococcus aureus seeding of eccrine sweat glands",
+          "rationale": "HS is primarily a follicular occlusion disorder of apocrine-bearing regions, not hematogenous eccrine infection."
+        },
+        {
+          "text": "Mycobacterium tuberculosis cold abscess tracking from apical lung cavities",
+          "rationale": "Scrofuloderma occurs over cervical lymph nodes, not bilateral axillae/groins with double-headed comedones."
+        },
+        {
+          "text": "Autoimmune IgA deposition within eccrine sweat ducts triggered by gluten",
+          "rationale": "That describes dermatitis herpetiformis, unrelated to HS."
+        },
+        {
+          "text": "Follicular occlusion and rupture in apocrine-bearing intertriginous skin",
+          "rationale": "Hidradenitis suppurativa (acne inversa) begins with pilosebaceous follicular hyperkeratosis/occlusion (not primary bacterial infection), progressing through Hurley Stages I–III; adalimumab (anti-TNF-α) is approved for moderate-to-severe disease."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J349",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Lichen Sclerosus et Atrophicus: Clinical Sign and Malignancy Risk",
+      "stem": "A 60-year-old postmenopausal woman complains of severe vulvar itching and dyspareunia. Examination shows porcelain-white, thinned, crinkled ('cigarette-paper') skin in a classic 'figure-of-8' anogenital distribution with resorption of the labia minora. What is the first-line therapy and long-term risk?",
+      "options": [
+        {
+          "text": "Oral fluconazole weekly; completely benign with zero long-term malignant potential",
+          "rationale": "Lichen sclerosus is autoimmune/inflammatory (not fungal) and carries a well-established risk of vulvar SCC."
+        },
+        {
+          "text": "Topical estrogen cream alone; carries high risk of vulvar malignant melanoma",
+          "rationale": "Estrogen treats genitourinary syndrome of menopause but does NOT treat lichen sclerosus, whose malignancy risk is SCC."
+        },
+        {
+          "text": "Immediate radical vulvectomy at diagnosis; prevents transformation to basal cell carcinoma",
+          "rationale": "First-line management is medical (topical clobetasol), reserving biopsy/surgery for suspicious hyperkeratotic or ulcerated foci."
+        },
+        {
+          "text": "Ultra-potent topical clobetasol propionate 0.05%; carries ~4% to 5% risk of vulvar squamous cell carcinoma",
+          "rationale": "Anogenital lichen sclerosus shows figure-of-8 porcelain-white cigarette-paper atrophy; ultra-potent topical clobetasol is first-line, and regular surveillance is required due to ~5% lifetime risk of invasive vulvar SCC."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Psoriasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448194/",
+          "locator": "Papulosquamous disorders & cutaneous signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J350",
+      "unitId": "W5J-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Erythema Multiforme vs Urticaria",
+      "stem": "A 22-year-old man develops symmetric, fixed, raised 'target' (iris) lesions with three concentric color zones on his palms, soles, and dorsal hands 10 days after a cold sore on his lip. Individual lesions remain fixed in place for over a week. What is the commonest trigger?",
+      "options": [
+        {
+          "text": "Allopurinol hypersensitivity causing >30% epidermal detachment and high mortality",
+          "rationale": "Drugs predominantly trigger SJS/TEN (atypical flat 2-zone targets with mucosal necrosis), whereas HSV triggers typical EM."
+        },
+        {
+          "text": "Treponema pallidum causing painless copper-colored palmar macules with lymphadenopathy",
+          "rationale": "Secondary syphilis causes copper-colored scaly palmar macules/papules, not acute HSV-triggered 3-zone iris targets."
+        },
+        {
+          "text": "IgE-mediated food allergy causing migratory wheals resolving within 24 hours",
+          "rationale": "Urticaria wheals are transient (<24 hours in one spot) and lack true 3-zone necrotic centers."
+        },
+        {
+          "text": "Herpes simplex virus (HSV-1) infection triggering erythema multiforme minor",
+          "rationale": "Typical 3-zone raised target lesions fixed >7 days on acral surfaces (palms/soles) define erythema multiforme—overwhelmingly triggered by HSV (>70–80%) or Mycoplasma pneumoniae, unlike transient (<24 h) migratory urticarial wheals."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Stevens-Johnson Syndrome and TEN",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459323/",
+          "locator": "Severe cutaneous adverse drug reactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-medicine-negr-part07",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5G301",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Rheumatoid Arthritis Most Specific Serologic Marker",
+      "stem": "A 42-year-old woman presents with 4 months of symmetric swelling and morning stiffness (>1 hour) in her MCP, PIP, and wrist joints, sparing the DIP joints. Which autoantibody has the highest specificity (~95%) for rheumatoid arthritis and predicts erosive disease?",
+      "options": [
+        {
+          "text": "Anti-cyclic citrullinated peptide (anti-CCP / ACPA) antibody",
+          "rationale": "Correct. Anti-CCP (ACPA) has ~95% specificity for RA (superior to rheumatoid factor) and strongly predicts aggressive erosive joint progression."
+        },
+        {
+          "text": "IgM rheumatoid factor targeting Fc portion of IgG",
+          "rationale": "Incorrect. Rheumatoid factor has lower specificity (~70–80%) and is frequently positive in chronic HCV, Sjögren syndrome, endocarditis, and healthy older adults."
+        },
+        {
+          "text": "Antinuclear antibody (ANA) with speckled pattern",
+          "rationale": "Incorrect. ANA is nonspecific and primarily associated with SLE, Sjögren syndrome, and MCTD."
+        },
+        {
+          "text": "Anti-double-stranded DNA (anti-dsDNA) antibody",
+          "rationale": "Incorrect. Anti-dsDNA is highly specific for systemic lupus erythematosus and lupus nephritis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G302",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rheumatoid Arthritis Anchor First-Line DMARD",
+      "stem": "A 46-year-old woman is newly diagnosed with moderate-to-severe seropositive rheumatoid arthritis with normal liver and renal function. Per ACR/EULAR guidelines, what is the anchor first-line disease-modifying antirheumatic drug (DMARD)?",
+      "options": [
+        {
+          "text": "Oral celecoxib NSAID monotherapy for 1 year",
+          "rationale": "Incorrect. NSAIDs relieve pain but do NOT prevent irreversible radiographic joint erosion."
+        },
+        {
+          "text": "Weekly oral or subcutaneous methotrexate plus folic acid",
+          "rationale": "Correct. Methotrexate (typically 15–25 mg weekly with folic acid supplementation) is the universal anchor first-line DMARD in RA, often bridged briefly with low-dose steroids."
+        },
+        {
+          "text": "Oral prednisolone 40 mg daily monotherapy lifelong",
+          "rationale": "Incorrect. Long-term high-dose steroid monotherapy carries severe toxicity and is inferior to DMARDs."
+        },
+        {
+          "text": "Intravenous rituximab monotherapy as initial drug",
+          "rationale": "Incorrect. Biologics/JAK inhibitors are added or substituted after inadequate response to conventional synthetic DMARDs (methotrexate)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G303",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Atlantoaxial Subluxation Preoperative Screening in RA",
+      "stem": "A 61-year-old woman with 20-year erosive seropositive rheumatoid arthritis is scheduled for elective total knee arthroplasty under general anesthesia. She reports mild occipital neck pain and tingling in her fingers on neck flexion. Which preoperative imaging study is mandatory before endotracheal intubation?",
+      "options": [
+        {
+          "text": "Plain anteroposterior chest radiograph alone",
+          "rationale": "Incorrect. A chest X-ray does not evaluate the cervical spine or atlantoaxial stability."
+        },
+        {
+          "text": "Lumbar spine flexion-extension radiographs",
+          "rationale": "Incorrect. RA classically involves the cervical spine (C1–C2 atlantoaxial joint), sparing the thoracic and lumbar spine."
+        },
+        {
+          "text": "Cervical spine lateral flexion-extension X-rays (or MRI)",
+          "rationale": "Correct. Pannus erosion of the transverse ligament of the atlas causes C1–C2 atlantoaxial subluxation; preoperative flexion-extension cervical imaging prevents catastrophic cord transection during intubation."
+        },
+        {
+          "text": "Sacroiliac joint MRI with STIR sequence",
+          "rationale": "Incorrect. Sacroiliac MRI evaluates axial spondyloarthritis, not RA cervical instability."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G304",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Felty Syndrome Classic Triad in Long-Standing RA",
+      "stem": "A 58-year-old man with severe nodular seropositive rheumatoid arthritis presents with recurrent bacterial skin infections, splenomegaly, and an absolute neutrophil count of 450 cells/µL. What is this syndrome called?",
+      "options": [
+        {
+          "text": "Caplan syndrome with coal-worker lung nodules",
+          "rationale": "Incorrect. Caplan syndrome combines RA with intrapulmonary rheumatoid nodules in pneumoconiosis (coal/silica exposure)."
+        },
+        {
+          "text": "Adult-onset Still disease with quotidian fever",
+          "rationale": "Incorrect. Still disease causes spiking fevers, salmon rash, and hyperferritinemia with LEUKOCYTOSIS, not neutropenia."
+        },
+        {
+          "text": "Reactive arthritis with conjunctivitis and urethritis",
+          "rationale": "Incorrect. Reactive arthritis is a seronegative spondyloarthritis, not seropositive RA with neutropenia."
+        },
+        {
+          "text": "Felty syndrome (RA, splenomegaly, and neutropenia)",
+          "rationale": "Correct. Felty syndrome is the triad of severe seropositive RA, splenomegaly, and neutropenia (must exclude T-cell large granular lymphocytic leukemia)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G305",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rheumatoid Pleural Effusion Classic Biochemical Profile",
+      "stem": "A 55-year-old man with active seropositive rheumatoid arthritis develops a moderate right-sided pleural effusion. Thoracentesis shows an exudate with pH 7.15, LDH 1,100 U/L, negative Gram stain/culture, and strikingly low pleural fluid glucose of 18 mg/dL. What is the most likely etiology?",
+      "options": [
+        {
+          "text": "Rheumatoid pleuritis with impaired pleural glucose transport",
+          "rationale": "Correct. Rheumatoid pleural effusions are sterile exudates classically characterized by markedly low glucose (<30–40 mg/dL), low pH (<7.2), high LDH, and low complement (after ruling out empyema)."
+        },
+        {
+          "text": "Congestive heart failure transudative effusion",
+          "rationale": "Incorrect. Heart failure causes a transudate with normal pleural glucose and normal pH."
+        },
+        {
+          "text": "Hepatic hydrothorax from occult cirrhosis",
+          "rationale": "Incorrect. Hepatic hydrothorax is a transudate with normal glucose matching serum."
+        },
+        {
+          "text": "Chylothorax from thoracic duct injury",
+          "rationale": "Incorrect. Chylothorax has milky fluid with triglycerides >110 mg/dL and normal glucose."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G306",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Latent TB Screening Before Anti-TNF Therapy",
+      "stem": "A 49-year-old man with methotrexate-refractory rheumatoid arthritis is being started on adalimumab (anti-TNF-alpha). Which mandatory pre-treatment screening tests must be completed before the first biologic dose?",
+      "options": [
+        {
+          "text": "Serum anti-dsDNA and serum uric acid only",
+          "rationale": "Incorrect. Neither anti-dsDNA nor uric acid screens for latent infections reactivated by TNF blockade."
+        },
+        {
+          "text": "Latent tuberculosis (IGRA/TST) and hepatitis B surface/core serology",
+          "rationale": "Correct. Anti-TNF therapy disrupts granuloma integrity and carries high risk of disseminated TB reactivation and HBV flare; IGRA/TST and full HBV serology (HBsAg, anti-HBc, anti-HBs) are mandatory prior to initiation."
+        },
+        {
+          "text": "Serum ceruloplasmin and 24-hour urine copper",
+          "rationale": "Incorrect. Copper studies diagnose Wilson disease and are unrelated to anti-TNF safety."
+        },
+        {
+          "text": "HLA-B27 typing and sacroiliac joint MRI",
+          "rationale": "Incorrect. HLA-B27 is not a safety screen prior to anti-TNF therapy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Rheumatoid Arthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G307",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ankylosing Spondylitis Earliest Diagnostic Imaging Modality",
+      "stem": "A 26-year-old man has 9 months of insidious inflammatory low back pain that wakes him in the second half of the night, improves with exercise, and worsens with rest. Plain pelvic X-ray of the sacroiliac joints is normal, and HLA-B27 is positive. What is the most sensitive imaging test to detect early non-radiographic axial spondyloarthritis?",
+      "options": [
+        {
+          "text": "CT scan of the lumbar spine with contrast",
+          "rationale": "Incorrect. CT detects structural erosions and sclerosis but misses early bone marrow edema (active sacroiliitis)."
+        },
+        {
+          "text": "DEXA bone mineral density scan of hip",
+          "rationale": "Incorrect. DEXA evaluates osteoporosis, not sacroiliac inflammation."
+        },
+        {
+          "text": "MRI of sacroiliac joints (STIR/T2 fat-suppressed) showing bone marrow edema",
+          "rationale": "Correct. Non-contrast MRI of the sacroiliac joints (STIR sequence) detects active subchondral bone marrow edema years before plain X-ray erosions or ankylosis appear."
+        },
+        {
+          "text": "Technetium-99m whole-body bone scintigraphy",
+          "rationale": "Incorrect. Bone scan has poor specificity for early sacroiliitis and is not recommended."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Spondyloarthritis (SpA)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G308",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Axial Spondyloarthritis Escalation After NSAID Failure",
+      "stem": "A 30-year-old man with active ankylosing spondylitis (pure axial spine and sacroiliac involvement, no peripheral arthritis) has persistent severe back pain and high ASDAS despite adequate trials of two different NSAIDs plus physical therapy. What is the next evidence-based pharmacologic step?",
+      "options": [
+        {
+          "text": "Oral methotrexate 20 mg weekly for 6 months",
+          "rationale": "Incorrect. Conventional synthetic DMARDs (methotrexate, sulfasalazine) are INEFFECTIVE for pure axial spondyloarthritis."
+        },
+        {
+          "text": "Oral prednisolone 20 mg daily long-term",
+          "rationale": "Incorrect. Long-term systemic corticosteroids are ineffective and contraindicated in axial SpA."
+        },
+        {
+          "text": "Oral hydroxychloroquine 400 mg daily",
+          "rationale": "Incorrect. Hydroxychloroquine has zero efficacy in ankylosing spondylitis."
+        },
+        {
+          "text": "Biologic TNF-alpha inhibitor or IL-17A inhibitor",
+          "rationale": "Correct. After failing two NSAIDs, pure axial SpA escalates directly to a TNF inhibitor or IL-17A inhibitor (or JAK inhibitor), bypassing csDMARDs."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Axial Spondyloarthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G309",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ankylosing Spondylitis Most Common Extra-Articular Manifestation",
+      "stem": "A 29-year-old man with HLA-B27-positive ankylosing spondylitis presents with acute unilateral painful red eye, photophobia, blurred vision, and constricted pupil. What is the most common extra-articular manifestation of ankylosing spondylitis?",
+      "options": [
+        {
+          "text": "Acute unilateral anterior uveitis",
+          "rationale": "Correct. Acute anterior uveitis occurs in 25–40% of AS patients, presenting as unilateral painful red eye with photophobia; treated with topical corticosteroids and cycloplegics."
+        },
+        {
+          "text": "Scleromalacia perforans with necrotizing scleritis",
+          "rationale": "Incorrect. Scleromalacia perforans is a classic ocular complication of severe rheumatoid arthritis, not AS."
+        },
+        {
+          "text": "Retinal central artery occlusion",
+          "rationale": "Incorrect. Central retinal artery occlusion is a feature of giant cell arteritis or thromboembolism."
+        },
+        {
+          "text": "Bilateral keratitis sicca from lacrimal destruction",
+          "rationale": "Incorrect. Keratoconjunctivitis sicca is the hallmark of Sjögren syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Spondyloarthritis (SpA)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G310",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Psoriatic Arthritis Radiographic and Clinical Hallmarks",
+      "stem": "A 44-year-old man with nail pitting, onycholysis, and scaly extensor elbow plaques presents with diffuse sausage-like swelling of his right index finger (dactylitis) and asymmetric distal interphalangeal joint pain. Hand X-rays are most likely to show which classic deformity?",
+      "options": [
+        {
+          "text": "Subchondral sclerosis with Heberden osteophytes alone",
+          "rationale": "Incorrect. Osteophytes without erosions characterize nodal osteoarthritis."
+        },
+        {
+          "text": "Pencil-in-cup DIP erosions with concurrent new bone proliferation",
+          "rationale": "Correct. Psoriatic arthritis uniquely combines bone resorption ('pencil-in-cup' osteolysis at DIPs) with juxta-articular new bone formation, dactylitis, and enthesitis."
+        },
+        {
+          "text": "Symmetric juxta-articular osteopenia sparing DIP joints",
+          "rationale": "Incorrect. Symmetric PIP/MCP involvement sparing DIP joints is characteristic of rheumatoid arthritis."
+        },
+        {
+          "text": "Linear chondrocalcinosis of the triangular fibrocartilage",
+          "rationale": "Incorrect. Triangular fibrocartilage chondrocalcinosis is pathognomonic for CPPD (pseudogout)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Psoriatic Arthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G311",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Reactive Arthritis Cutaneous Hallmarks and Trigger Pathogens",
+      "stem": "A 27-year-old man develops asymmetric left knee and right ankle oligoarthritis, Achilles enthesitis, conjunctivitis, hyperkeratotic waxy plaques on his soles (keratoderma blennorrhagicum), and painless shallow penile lesions (circinate balanitis) 3 weeks after non-gonococcal urethritis. Which pathogen most commonly triggers genitourinary reactive arthritis?",
+      "options": [
+        {
+          "text": "Neisseria gonorrhoeae causing disseminated septic joints",
+          "rationale": "Incorrect. N. gonorrhoeae causes true septic disseminated gonococcal arthritis rather than sterile HLA-B27 reactive arthritis."
+        },
+        {
+          "text": "Staphylococcus aureus from cutaneous colonization",
+          "rationale": "Incorrect. S. aureus causes pyogenic septic arthritis, not sterile reactive arthritis."
+        },
+        {
+          "text": "Chlamydia trachomatis triggering sterile HLA-B27 arthritis",
+          "rationale": "Correct. Chlamydia trachomatis (GU) and Salmonella, Shigella, Yersinia, and Campylobacter (GI) are the classic triggers of sterile reactive arthritis."
+        },
+        {
+          "text": "Borrelia burgdorferi from tick bite",
+          "rationale": "Incorrect. Borrelia causes Lyme arthritis, without circinate balanitis or keratoderma blennorrhagicum."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Spondyloarthritis (SpA)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G312",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Gouty Arthritis Synovial Fluid Polarized Microscopy",
+      "stem": "A 56-year-old man taking hydrochlorothiazide wakes with excruciating swelling and erythema of his right first metatarsophalangeal joint (podagra). Arthrocentesis yields inflammatory fluid (WBC 38,000/µL). Which crystal morphology under compensated polarized light confirms acute gout?",
+      "options": [
+        {
+          "text": "Rhomboid weakly positively birefringent blue parallel crystals",
+          "rationale": "Incorrect. Rhomboid weakly positively birefringent crystals (blue when parallel to compensator axis) confirm CPPD (pseudogout)."
+        },
+        {
+          "text": "Envelope-shaped calcium oxalate bipyramidal crystals",
+          "rationale": "Incorrect. Calcium oxalate crystals occur in end-stage renal disease/oxalosis, not classic podagra."
+        },
+        {
+          "text": "Clumped non-birefringent basic calcium phosphate crystals",
+          "rationale": "Incorrect. Basic calcium phosphate (hydroxyapatite) crystals cause Milwaukee shoulder and are not birefringent on standard polarized microscopy."
+        },
+        {
+          "text": "Needle-shaped strongly negatively birefringent yellow parallel crystals",
+          "rationale": "Correct. Monosodium urate (MSU) crystals are needle-shaped and strongly negatively birefringent (yellow when parallel to slow axis of red compensator, blue when perpendicular)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Gout",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G313",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Gout Treatment in Stage 4 Chronic Kidney Disease",
+      "stem": "A 68-year-old man with stage 4 CKD (eGFR 22 mL/min/1.73 m²) and prior peptic ulcer bleeding presents with an acute gout flare of his left knee confirmed by arthrocentesis (negative Gram stain). What is the safest first-line anti-inflammatory treatment?",
+      "options": [
+        {
+          "text": "Intra-articular or short-course oral corticosteroids",
+          "rationale": "Correct. Both NSAIDs and colchicine carry severe toxicity in stage 4 CKD (eGFR <30); intra-articular triamcinolone (for monoarticular gout) or a short oral prednisone course is safest."
+        },
+        {
+          "text": "High-dose oral indomethacin 50 mg three times daily",
+          "rationale": "Incorrect. NSAIDs are contraindicated in stage 4 CKD and prior peptic ulcer hemorrhage."
+        },
+        {
+          "text": "High-dose oral colchicine 1.2 mg every 6 hours",
+          "rationale": "Incorrect. Colchicine accumulates in renal failure causing fatal neuromyopathy and marrow suppression."
+        },
+        {
+          "text": "Immediate high-dose allopurinol 600 mg daily alone",
+          "rationale": "Incorrect. Urate-lowering therapy alone does not relieve acute flare inflammation and high starting doses worsen flares and risk hypersensitivity in CKD."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Gout",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G314",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Gout Target Serum Urate and Flare Prophylaxis",
+      "stem": "A 59-year-old man with three gout flares in the past year and a palpable olecranon tophus is starting allopurinol 100 mg daily. What is the target serum uric acid level, and what should be co-prescribed for the first 3–6 months?",
+      "options": [
+        {
+          "text": "Target urate <8.0 mg/dL with no flare prophylaxis needed",
+          "rationale": "Incorrect. Serum urate above 6.8 mg/dL remains supersaturated and allows ongoing MSU crystal deposition."
+        },
+        {
+          "text": "Target urate <6.0 mg/dL (<5.0 if tophaceous) with low-dose colchicine or NSAID",
+          "rationale": "Correct. ACR guidelines recommend treat-to-target urate <6.0 mg/dL (<5.0 mg/dL for tophaceous gout) with anti-inflammatory prophylaxis (low-dose colchicine, NSAID, or low-dose prednisone) for 3–6 months to prevent mobilization flares."
+        },
+        {
+          "text": "Stop allopurinol immediately if a gout flare occurs during titration",
+          "rationale": "Incorrect. Established urate-lowering therapy should NEVER be stopped during an acute gout flare because abrupt urate fluctuations prolong the attack."
+        },
+        {
+          "text": "Start allopurinol at 300 mg daily and add azathioprine",
+          "rationale": "Incorrect. Allopurinol should start low (≤100 mg/day) and NEVER be combined with azathioprine without drastic dose reduction due to fatal xanthine oxidase blockade myelotoxicity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Gout",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G315",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CPPD (Pseudogout) Secondary Metabolic Workup in Young Patients",
+      "stem": "A 44-year-old man presents with acute knee arthritis and linear calcification of the meniscal fibrocartilage (chondrocalcinosis) with rhomboid positively birefringent crystals on synovial fluid microscopy. Because CPPD is unusual before age 55, which metabolic disorders must be screened?",
+      "options": [
+        {
+          "text": "Wilson disease, celiac disease, and Addison disease",
+          "rationale": "Incorrect. These are not classic secondary metabolic triggers of CPPD crystal deposition."
+        },
+        {
+          "text": "Graves disease, acromegaly, and pheochromocytoma",
+          "rationale": "Incorrect. Hypothyroidism (not Graves) is associated with CPPD."
+        },
+        {
+          "text": "Hemochromatosis, hyperparathyroidism, hypomagnesemia, and hypophosphatasia",
+          "rationale": "Correct. Early-onset CPPD (<55–60 years) mandates screening for the '4 Hs': Hemochromatosis (iron/TSAT/ferritin), Hyperparathyroidism (Ca/PTH), Hypomagnesemia (Mg), and Hypophosphatasia (low ALP)."
+        },
+        {
+          "text": "G6PD deficiency, sickle cell trait, and thalassemia",
+          "rationale": "Incorrect. Hemoglobinopathies cause gout (high cell turnover) or osteonecrosis, not CPPD."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Crystal Arthropathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G316",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Monoarticular Septic Arthritis Key Diagnostic Principle",
+      "stem": "A 62-year-old man with diabetes presents with 24 hours of fever, severe right knee pain, and inability to bear weight. Synovial fluid shows WBC 78,000/µL (94% PMNs) AND monosodium urate crystals. Gram stain is pending. What is the safest management?",
+      "options": [
+        {
+          "text": "Treat solely for acute gout because MSU crystals exclude infection",
+          "rationale": "Incorrect. Crystal arthritis and septic arthritis frequently coexist; finding MSU or CPPD crystals NEVER rules out bacterial septic arthritis."
+        },
+        {
+          "text": "Inject intra-articular triamcinolone immediately for pain relief",
+          "rationale": "Incorrect. Intra-articular steroids are strictly contraindicated when septic arthritis has not been excluded."
+        },
+        {
+          "text": "Discharge on oral colchicine and recheck in 1 week",
+          "rationale": "Incorrect. Untreated septic arthritis rapidly destroys articular cartilage and causes fatal sepsis."
+        },
+        {
+          "text": "Start empiric IV vancomycin plus ceftriaxone and arrange joint drainage",
+          "rationale": "Correct. Coexisting crystals do not exclude septic arthritis; high PMN count (>50,000) with fever demands empiric IV antibiotics (covering MRSA + Gram-negatives) and prompt joint drainage until cultures return negative."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Septic Arthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G317",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Disseminated Gonococcal Infection Arthritis-Dermatitis Triad",
+      "stem": "A 23-year-old sexually active woman presents with migratory polyarthralgias, painful wrist tenosynovitis, and 5 painless hemorrhagic pustules on her extremities. Blood and synovial cultures are often negative. What is the best diagnostic sample and first-line empiric antibiotic?",
+      "options": [
+        {
+          "text": "Mucosal NAAT (cervix/urine/pharynx/rectum) and IV ceftriaxone",
+          "rationale": "Correct. Disseminated gonococcal infection (tenosynovitis, dermatitis, migratory polyarthralgia) is best confirmed by mucosal NAAT swabs (~80% sensitive) and treated with IV ceftriaxone (plus doxycycline if chlamydia not excluded)."
+        },
+        {
+          "text": "Serum anti-CCP antibody and oral methotrexate",
+          "rationale": "Incorrect. Acute tenosynovitis with hemorrhagic pustules in a young adult is infectious DGI, not RA."
+        },
+        {
+          "text": "Skin biopsy for IgA deposits and oral dapsone",
+          "rationale": "Incorrect. IgA vasculitis presents with palpable purpura on lower legs, not migratory tenosynovitis with pustules."
+        },
+        {
+          "text": "Oral ciprofloxacin monotherapy for 3 days",
+          "rationale": "Incorrect. Fluoroquinolone resistance in Neisseria gonorrhoeae is widespread; IV ceftriaxone is mandatory."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Septic Arthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G318",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteoarthritis vs Rheumatoid Arthritis Hand Distribution",
+      "stem": "A 66-year-old woman presents with chronic bony enlargement of her distal interphalangeal (Heberden nodes), proximal interphalangeal (Bouchard nodes), and first carpometacarpal (thumb base) joints with 15 minutes of morning stiffness that worsens with use. Which finding is classic on plain hand radiographs?",
+      "options": [
+        {
+          "text": "Symmetric joint space narrowing with marginal bony erosions",
+          "rationale": "Incorrect. Symmetric narrowing with marginal erosions and osteopenia characterizes rheumatoid arthritis."
+        },
+        {
+          "text": "Asymmetric joint space narrowing, osteophytes, subchondral sclerosis, and cysts",
+          "rationale": "Correct. The four radiographic hallmarks of osteoarthritis (LOSS: Loss of joint space asymmetrically, Osteophytes, Subchondral sclerosis, Subchondral cysts) affect DIP, PIP, and 1st CMC joints while sparing MCPs."
+        },
+        {
+          "text": "Overhanging rat-bite erosions with preserved joint space",
+          "rationale": "Incorrect. Rat-bite erosions with preserved joint space are classic for chronic gout."
+        },
+        {
+          "text": "Diffuse periarticular osteopenia with swan-neck subluxation",
+          "rationale": "Incorrect. Periarticular osteopenia and swan-neck deformities are typical of rheumatoid arthritis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Osteoarthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G319",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Adult-Onset Still Disease Classic Laboratory Biomarker",
+      "stem": "A 27-year-old man presents with 3 weeks of daily evening fever spikes to 40°C (quotidian), an evanescent salmon-pink maculopapular rash appearing with fever, sore throat, polyarthritis, lymphadenopathy, and negative RF/ANA. Which laboratory finding is most characteristic?",
+      "options": [
+        {
+          "text": "Markedly low serum ferritin with microcytic anemia",
+          "rationale": "Incorrect. AOSD causes extreme hyperferritinemia, not low ferritin."
+        },
+        {
+          "text": "Severe neutropenia with positive anti-CCP antibody",
+          "rationale": "Incorrect. Neutropenia with positive anti-CCP suggests Felty syndrome, whereas AOSD causes marked neutrophilic leukocytosis."
+        },
+        {
+          "text": "Extreme hyperferritinemia (>3,000–10,000 ng/mL) with low glycosylated ferritin",
+          "rationale": "Correct. AOSD (Yamaguchi criteria) features neutrophilic leukocytosis, markedly elevated ferritin (often >5× ULN) with glycosylated ferritin <20%, and risk of macrophage activation syndrome."
+        },
+        {
+          "text": "Elevated serum IgG4 with storiform fibrosis",
+          "rationale": "Incorrect. Elevated IgG4 defines IgG4-related fibroinflammatory disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Adult-Onset Still Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G320",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypertension Drug Choice in Patients with Gout",
+      "stem": "A 61-year-old man with recurrent gout flares and hypertension needs an antihypertensive switch off hydrochlorothiazide. Which antihypertensive uniquely lowers serum uric acid via uricosuric inhibition of URAT1?",
+      "options": [
+        {
+          "text": "Oral furosemide loop diuretic",
+          "rationale": "Incorrect. Both loop and thiazide diuretics reduce urate excretion and precipitate gout flares."
+        },
+        {
+          "text": "Oral metoprolol beta-blocker",
+          "rationale": "Incorrect. Beta-blockers mildly increase serum uric acid."
+        },
+        {
+          "text": "Oral chlorthalidone thiazide-like diuretic",
+          "rationale": "Incorrect. Chlorthalidone elevates serum urate and worsens gout."
+        },
+        {
+          "text": "Oral losartan angiotensin II receptor blocker",
+          "rationale": "Correct. Losartan uniquely inhibits the renal proximal tubular URAT1 transporter, promoting uricosuria and lowering serum uric acid (calcium channel blockers like amlodipine are also gout-friendly)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Gout",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G321",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "DISH (Diffuse Idiopathic Skeletal Hyperostosis) vs Ankylosing Spondylitis",
+      "stem": "A 69-year-old diabetic man has mild thoracic back stiffness. Lateral thoracic spine X-ray shows thick flowing ossification along the anterolateral aspect of 5 contiguous vertebral bodies with completely preserved disc spaces and completely normal sacroiliac joints. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Diffuse idiopathic skeletal hyperostosis (Forestier disease)",
+          "rationale": "Correct. DISH features flowing anterolateral ossification over ≥4 contiguous vertebrae (classically right thoracic spine) with preserved disc height and spared sacroiliac joints, linked to diabetes and obesity."
+        },
+        {
+          "text": "Ankylosing spondylitis with bamboo spine",
+          "rationale": "Incorrect. Ankylosing spondylitis causes thin vertical marginal syndesmophytes and ALWAYS involves bilateral sacroiliitis."
+        },
+        {
+          "text": "Lumbar degenerative spondylolisthesis",
+          "rationale": "Incorrect. Degenerative disc disease narrows disc spaces rather than producing flowing anterolateral ossification with preserved discs."
+        },
+        {
+          "text": "Tuberculous spondylitis (Pott disease)",
+          "rationale": "Incorrect. Pott disease destroys intervertebral discs and adjacent vertebral endplates causing gibbus deformity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Spinal Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G322",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Alkaptonuria (Ochronosis) Classic Arthritis and Urine Clue",
+      "stem": "A 48-year-old man presents with early severe lumbar spine stiffness, intervertebral disc calcification on X-ray, bluish-black pigmentation of his ear cartilage and sclerae, and urine that turns dark black upon standing. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Hypoxanthine-guanine phosphoribosyltransferase (HGPRT)",
+          "rationale": "Incorrect. HGPRT deficiency causes Lesch-Nyhan syndrome with severe hyperuricemia and self-mutilation."
+        },
+        {
+          "text": "Homogentisate 1,2-dioxygenase in tyrosine catabolism",
+          "rationale": "Correct. Homogentisate dioxygenase deficiency causes homogentisic acid accumulation, turning urine black on oxidation and depositing ochronotic pigment in cartilage and intervertebral discs."
+        },
+        {
+          "text": "Cystathionine beta-synthase in methionine metabolism",
+          "rationale": "Incorrect. Cystathionine beta-synthase deficiency causes homocystinuria with marfanoid habitus and thrombosis."
+        },
+        {
+          "text": "Phenylalanine hydroxylase in phenylalanine metabolism",
+          "rationale": "Incorrect. Phenylalanine hydroxylase deficiency causes phenylketonuria with musty odor and intellectual disability."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Metabolic Arthropathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G323",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parvovirus B19 Acute Symmetric Polyarthritis Mimicking RA",
+      "stem": "A 32-year-old preschool teacher develops acute symmetric swelling of her MCP, PIP, and wrist joints 1 week after several children in her class had a bright red 'slapped-cheek' rash. Anti-CCP is negative and parvovirus B19 IgM is positive. How should she be managed?",
+      "options": [
+        {
+          "text": "Start weekly methotrexate immediately for 2 years",
+          "rationale": "Incorrect. Viral arthritis is self-limiting and does not cause erosive RA; DMARDs are unnecessary."
+        },
+        {
+          "text": "Start intravenous immunoglobulin for 5 days",
+          "rationale": "Incorrect. IVIG is reserved for chronic parvovirus pure red cell aplasia in immunocompromised patients, not immunocompetent viral arthritis."
+        },
+        {
+          "text": "Reassurance and short-term NSAIDs because symptoms resolve in 2 to 4 weeks",
+          "rationale": "Correct. Adult parvovirus B19 arthritis closely mimics early RA symmetrically, but it is non-erosive and self-limiting within weeks, managed with NSAIDs alone."
+        },
+        {
+          "text": "Start oral prednisone 60 mg daily for 3 months",
+          "rationale": "Incorrect. High-dose prolonged steroids are unwarranted for self-limiting viral polyarthritis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G324",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pregnancy-Safe DMARDs in Rheumatoid Arthritis",
+      "stem": "A 29-year-old woman with active rheumatoid arthritis plans to conceive in 4 months and is currently taking methotrexate and leflunomide. Which DMARDs must be discontinued well before conception, and which options are compatible with pregnancy?",
+      "options": [
+        {
+          "text": "Continue methotrexate throughout pregnancy and stop hydroxychloroquine",
+          "rationale": "Incorrect. Methotrexate is strongly teratogenic and abortifacient, whereas hydroxychloroquine is safe in pregnancy."
+        },
+        {
+          "text": "Continue leflunomide throughout pregnancy without washout",
+          "rationale": "Incorrect. Leflunomide is highly teratogenic with a very long half-life requiring cholestyramine washout before conception."
+        },
+        {
+          "text": "Switch to oral tofacitinib JAK inhibitor during pregnancy",
+          "rationale": "Incorrect. JAK inhibitors are small molecules with teratogenic concern and are avoided in pregnancy."
+        },
+        {
+          "text": "Stop methotrexate/leflunomide (with washout); use sulfasalazine, HCQ, or certolizumab",
+          "rationale": "Correct. Methotrexate (stop ≥3 months prior) and leflunomide (requires cholestyramine washout) are teratogenic; hydroxychloroquine, sulfasalazine, azathioprine, and certolizumab (minimal placental transfer) are pregnancy-compatible."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Rheumatoid Arthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G325",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Sarcoidosis Löfgren Syndrome Triad",
+      "stem": "A 30-year-old woman presents with acute bilateral ankle arthritis, tender erythematous pretibial nodules (erythema nodosum), and bilateral hilar lymphadenopathy on chest X-ray. What is this acute sarcoidosis syndrome called, and what is its prognosis?",
+      "options": [
+        {
+          "text": "Löfgren syndrome carrying an excellent prognosis with spontaneous remission",
+          "rationale": "Correct. Löfgren syndrome (erythema nodosum, bilateral hilar adenopathy, bilateral ankle periarthritis/arthritis) is virtually diagnostic of acute sarcoidosis (often bypassing biopsy) and remits spontaneously in >80% with NSAIDs."
+        },
+        {
+          "text": "Heerfordt syndrome carrying high risk of fatal pulmonary fibrosis",
+          "rationale": "Incorrect. Heerfordt (uveoparotid fever) syndrome consists of uveitis, parotid enlargement, fever, and facial nerve palsy."
+        },
+        {
+          "text": "Felty syndrome requiring splenectomy",
+          "rationale": "Incorrect. Felty syndrome is RA with splenomegaly and neutropenia."
+        },
+        {
+          "text": "Mikulicz syndrome requiring R-CHOP chemotherapy",
+          "rationale": "Incorrect. Mikulicz disease is bilateral painless lacrimal/salivary gland enlargement within IgG4-related disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Sarcoidosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G326",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chikungunya Chronic Post-Viral Polyarthritis Pattern",
+      "stem": "A 45-year-old woman from Karnataka develops sudden high fever, severe incapacitating bilateral symmetric pain in her wrists, ankles, and small hand joints, and a maculopapular rash 4 days after mosquito exposure. Two months later, she still has chronic symmetric morning stiffness mimicking RA. Which virus causes this classic epidemic polyarthritis?",
+      "options": [
+        {
+          "text": "Dengue flavivirus serotype 2",
+          "rationale": "Incorrect. Dengue causes acute myalgias ('breakbone fever') and thrombocytopenia, not persistent chronic erosive-like small-joint polyarthritis."
+        },
+        {
+          "text": "Chikungunya alphavirus transmitted by Aedes mosquitoes",
+          "rationale": "Correct. Chikungunya virus classically causes severe acute symmetric polyarthralgia/polyarthritis that can persist for months to years in 30–40% of patients, mimicking RA."
+        },
+        {
+          "text": "Japanese encephalitis flavivirus",
+          "rationale": "Incorrect. Japanese encephalitis causes acute CNS encephalitis and parkinsonism, not chronic polyarthritis."
+        },
+        {
+          "text": "Zika flavivirus transmitted by Culex mosquitoes",
+          "rationale": "Incorrect. Zika causes mild transient rash/conjunctivitis and congenital microcephaly, not severe chronic polyarthritis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G327",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypertrophic Pulmonary Osteoarthropathy (Pierre Marie-Bamberger)",
+      "stem": "A 62-year-old heavy smoker presents with digital clubbing, painful symmetric swelling of both wrists and ankles, and deep aching shin pain. Long-bone radiographs show bilateral symmetric periosteal new bone formation along the distal tibia and radius. What is the mandatory next diagnostic test?",
+      "options": [
+        {
+          "text": "Serum anti-CCP and rheumatoid factor",
+          "rationale": "Incorrect. Periostitis along long-bone diaphyses with severe clubbing is hypertrophic osteoarthropathy, not RA."
+        },
+        {
+          "text": "Synovial fluid polarized crystal microscopy",
+          "rationale": "Incorrect. Joint fluid in HPOA is typically non-inflammatory without crystals."
+        },
+        {
+          "text": "Contrast-enhanced CT chest to exclude lung adenocarcinoma",
+          "rationale": "Correct. Secondary hypertrophic osteoarthropathy (clubbing, arthralgias, symmetric periostosis) is strongly associated with intrathoracic malignancy (especially lung adenocarcinoma); CT chest is mandatory."
+        },
+        {
+          "text": "Serum HLA-B27 and sacroiliac MRI",
+          "rationale": "Incorrect. HPOA is a paraneoplastic/cardiopulmonary syndrome unrelated to HLA-B27."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Osteoarthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G328",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "JAK Inhibitor Cardiovascular and Malignancy Safety Warning",
+      "stem": "A 67-year-old male smoker with coronary artery disease and rheumatoid arthritis has an inadequate response to methotrexate. Based on the ORAL Surveillance trial, which class of targeted RA therapy carries increased risk of major adverse cardiovascular events (MACE), VTE, and malignancy compared to TNF inhibitors?",
+      "options": [
+        {
+          "text": "CTLA4-Ig costimulation blocker (abatacept)",
+          "rationale": "Incorrect. Abatacept does not carry the ORAL Surveillance boxed warning for MACE/VTE/malignancy."
+        },
+        {
+          "text": "Anti-CD20 B-cell depleting antibody (rituximab)",
+          "rationale": "Incorrect. Rituximab was not implicated in the ORAL Surveillance cardiovascular/VTE warning."
+        },
+        {
+          "text": "Conventional sulfasalazine DMARD therapy",
+          "rationale": "Incorrect. Sulfasalazine does not increase MACE or VTE risk."
+        },
+        {
+          "text": "Janus kinase (JAK) inhibitors (tofacitinib, baricitinib, upadacitinib)",
+          "rationale": "Correct. ORAL Surveillance showed higher rates of MACE, VTE, serious infections/herpes zoster, and malignancy with JAK inhibitors vs TNF inhibitors in patients ≥50–65 with CV risk factors or smoking."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Rheumatoid Arthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G329",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rheumatoid Arthritis Interstitial Lung Disease Pattern",
+      "stem": "A 63-year-old male smoker with high-titer anti-CCP-positive rheumatoid arthritis develops progressive exertional dyspnea and dry Velcro-like bibasilar crackles. Unlike systemic sclerosis (which predominantly causes NSIP), what is the most common HRCT pattern of RA-associated ILD?",
+      "options": [
+        {
+          "text": "Usual interstitial pneumonia (UIP) with basal subpleural honeycombing",
+          "rationale": "Correct. Unlike most other connective tissue diseases (SSc, myositis, Sjögren) where NSIP predominates, RA-ILD most commonly presents with a UIP pattern carrying a worse prognosis."
+        },
+        {
+          "text": "Lymphoid interstitial pneumonia (LIP) with thin-walled cysts",
+          "rationale": "Incorrect. LIP with thin-walled cysts is classically associated with Sjögren syndrome."
+        },
+        {
+          "text": "Pulmonary alveolar proteinosis with crazy-paving",
+          "rationale": "Incorrect. PAP is mediated by anti-GM-CSF antibodies, not RA."
+        },
+        {
+          "text": "Diffuse alveolar hemorrhage from capillaritis",
+          "rationale": "Incorrect. Diffuse alveolar hemorrhage is classic for ANCA vasculitis, SLE, and Goodpasture syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G330",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Baker Cyst Rupture Mimicking Deep Vein Thrombosis",
+      "stem": "A 56-year-old woman with active knee rheumatoid arthritis develops sudden severe posterior calf pain, swelling, warmth, and a crescentic ecchymosis below the medial malleolus. Venous duplex ultrasound shows patent deep veins and a large fluid collection dissecting into the calf from the popliteal fossa. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Acute proximal femoral deep vein thrombosis",
+          "rationale": "Incorrect. Patent compressible deep veins on duplex ultrasound exclude DVT."
+        },
+        {
+          "text": "Ruptured popliteal (Baker) cyst causing pseudothrombophlebitis",
+          "rationale": "Correct. Rupture of a synovial Baker cyst (gastrocnemius-semimembranosus bursa) mimics DVT ('pseudothrombophlebitis'); management is conservative (rest, ice, NSAIDs, treating knee synovitis) without anticoagulation."
+        },
+        {
+          "text": "Acute arterial thromboembolism of popliteal artery",
+          "rationale": "Incorrect. Arterial embolism causes a pale, cold, pulseless limb rather than a warm swollen calf with popliteal fluid."
+        },
+        {
+          "text": "Necrotizing fasciitis of the posterior calf",
+          "rationale": "Incorrect. Necrotizing fasciitis presents with systemic sepsis, severe pain out of proportion, and subcutaneous crepitus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G331",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Avascular Necrosis of Femoral Head Most Sensitive Early Test",
+      "stem": "A 38-year-old woman on chronic prednisone for SLE develops insidious right groin pain radiating to the thigh, worsened by internal rotation of the hip. Plain anteroposterior and frog-leg hip X-rays are completely normal. What is the most sensitive test to diagnose early osteonecrosis?",
+      "options": [
+        {
+          "text": "Repeat plain hip X-rays in 6 months",
+          "rationale": "Incorrect. Waiting for plain X-ray crescent sign or femoral head collapse forfeits joint-preserving intervention."
+        },
+        {
+          "text": "Arthrocentesis of the hip joint",
+          "rationale": "Incorrect. Arthrocentesis rules out septic arthritis but cannot diagnose avascular necrosis."
+        },
+        {
+          "text": "Non-contrast MRI of both hips showing double-line sign",
+          "rationale": "Correct. Non-contrast MRI is >95% sensitive for early pre-collapse avascular necrosis (showing the classic T2 'double-line sign'); both hips are imaged because AVN is frequently bilateral."
+        },
+        {
+          "text": "Serum alkaline phosphatase and bone-specific ALP",
+          "rationale": "Incorrect. Serum ALP is normal in avascular necrosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Osteonecrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G332",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Allopurinol Hypersensitivity Syndrome Genetic Risk Screening",
+      "stem": "A 55-year-old man of Han Chinese descent with CKD stage 3 and recurrent tophaceous gout is being considered for allopurinol. Testing for which HLA allele is recommended by ACR guidelines before starting allopurinol in high-risk Asian and African American populations?",
+      "options": [
+        {
+          "text": "HLA-B*27 allele",
+          "rationale": "Incorrect. HLA-B27 is associated with spondyloarthritis, not allopurinol hypersensitivity."
+        },
+        {
+          "text": "HLA-B*1502 allele",
+          "rationale": "Incorrect. HLA-B*1502 predicts carbamazepine-induced SJS/TEN."
+        },
+        {
+          "text": "HLA-DQ2 and HLA-DQ8 alleles",
+          "rationale": "Incorrect. HLA-DQ2/DQ8 are associated with celiac disease."
+        },
+        {
+          "text": "HLA-B*5801 allele",
+          "rationale": "Correct. HLA-B*5801 strongly predicts severe allopurinol hypersensitivity syndrome (DRESS/SJS/TEN); if positive, febuxostat is preferred."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Gout",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G333",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Psoriatic Arthritis Contraindication to Systemic Steroid Withdrawal",
+      "stem": "A 40-year-old woman with cutaneous psoriasis and psoriatic arthritis receives a high-dose oral prednisone burst from an urgent care clinic. Upon tapering the steroid, she develops acute fever, malaise, and widespread sheets of sterile pustules on erythematous skin. What is this rebound complication?",
+      "options": [
+        {
+          "text": "Generalized pustular psoriasis (von Zumbusch) triggered by steroid taper",
+          "rationale": "Correct. Systemic corticosteroids are generally avoided in psoriatic disease because abrupt withdrawal/tapering can precipitate life-threatening generalized pustular psoriasis."
+        },
+        {
+          "text": "Staphylococcal scalded skin syndrome",
+          "rationale": "Incorrect. SSSS is caused by exfoliative toxin in infants/renal failure and presents with flaccid bullae and sloughing, not sterile pustules after steroid taper."
+        },
+        {
+          "text": "Erythema multiforme minor from viral infection",
+          "rationale": "Incorrect. Erythema multiforme presents with acral target lesions, not generalized sterile pustules."
+        },
+        {
+          "text": "Sweet syndrome acute febrile neutrophilic dermatosis",
+          "rationale": "Incorrect. Sweet syndrome presents with tender edematous violaceous plaques, typically associated with AML or G-CSF."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Psoriatic Arthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G334",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prosthetic Joint Infection Biofilm Therapy Principle",
+      "stem": "A 71-year-old man develops acute Staphylococcus aureus prosthetic knee infection 3 weeks after primary arthroplasty and undergoes debridement, antibiotics, and implant retention (DAIR). Which oral antibiotic is specifically combined with a fluoroquinolone to penetrate staphylococcal biofilm on the retained metal hardware?",
+      "options": [
+        {
+          "text": "Oral amoxicillin monotherapy",
+          "rationale": "Incorrect. Beta-lactams have poor activity against sessile bacteria embedded within prosthetic biofilms."
+        },
+        {
+          "text": "Oral rifampin combined with a companion drug",
+          "rationale": "Correct. Rifampin uniquely penetrates staphylococcal biofilms on retained prosthetic hardware and MUST always be paired with a companion drug (e.g., levofloxacin) to prevent rapid resistance."
+        },
+        {
+          "text": "Oral metronidazole for anaerobic biofilm",
+          "rationale": "Incorrect. Metronidazole has no activity against Staphylococcus aureus."
+        },
+        {
+          "text": "Oral doxycycline monotherapy for 7 days",
+          "rationale": "Incorrect. Short-course doxycycline monotherapy cannot eradicate staphylococcal biofilm on hardware."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Septic Arthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G335",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ankylosing Spondylitis Spinal Fracture Red Flag",
+      "stem": "A 56-year-old man with advanced bamboo-spine ankylosing spondylitis slips on a wet floor and develops new localized mid-thoracic pain. Plain X-rays appear unchanged from baseline due to severe ossification. What is the mandatory next diagnostic step?",
+      "options": [
+        {
+          "text": "Reassure and prescribe a stronger oral NSAID",
+          "rationale": "Incorrect. Even trivial low-energy trauma in a fused ankylosed spine frequently causes unstable transdiscal 'chalk-stick' fractures."
+        },
+        {
+          "text": "Order physical therapy with spinal manipulation",
+          "rationale": "Incorrect. Spinal manipulation in an undiagnosed ankylosed spine fracture can cause catastrophic quadriplegia/paraplegia."
+        },
+        {
+          "text": "Maintain spinal precautions and obtain CT or MRI of the spine",
+          "rationale": "Correct. Plain radiographs miss unstable chalk-stick fractures in ankylosing spondylitis; maintain immobilization and immediately perform CT/MRI to prevent cord transection."
+        },
+        {
+          "text": "Start an IL-17A inhibitor for disease flare",
+          "rationale": "Incorrect. New acute focal back pain after trauma in advanced AS is a fracture until proven otherwise."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Spondyloarthritis (SpA)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G336",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hemochromatosis Arthropathy Classic Joint Involvement",
+      "stem": "A 54-year-old man presents with chronic osteoarthritis-like pain and hook-shaped osteophytes specifically affecting his 2nd and 3rd metacarpophalangeal (MCP) joints, along with chondrocalcinosis and elevated ferritin. Which metabolic condition classically causes OA of the 2nd and 3rd MCP joints?",
+      "options": [
+        {
+          "text": "Primary nodal osteoarthritis",
+          "rationale": "Incorrect. Primary OA affects DIP, PIP, and 1st CMC joints and characteristically SPARES the MCP joints."
+        },
+        {
+          "text": "Chronic tophaceous gout",
+          "rationale": "Incorrect. Gout classically involves the 1st MTP joint, midfoot, and ankles with rat-bite erosions."
+        },
+        {
+          "text": "Wilson disease copper overload",
+          "rationale": "Incorrect. Wilson disease causes premature OA of knees/wrists, whereas 2nd/3rd MCP hook osteophytes are classic for hemochromatosis."
+        },
+        {
+          "text": "Hereditary hemochromatosis",
+          "rationale": "Correct. Degenerative arthropathy of the 2nd and 3rd MCP joints with radial hook-like osteophytes ('iron fist') and chondrocalcinosis is pathognomonic for hereditary hemochromatosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Metabolic Arthropathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G337",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteoarthritis First-Line Evidence-Based Management",
+      "stem": "A 64-year-old woman with BMI 32 kg/m² has painful bilateral knee osteoarthritis (Kellgren-Lawrence grade 2) without effusions. Per ACR/EULAR guidelines, which combination is strongly recommended as first-line therapy?",
+      "options": [
+        {
+          "text": "Structured exercise, weight loss, and topical NSAIDs",
+          "rationale": "Correct. Aerobic/strengthening exercise, weight loss, and topical NSAIDs (for knee OA, minimizing systemic GI/renal/CV toxicity) are strongly recommended first-line therapies."
+        },
+        {
+          "text": "Oral glucosamine and chondroitin sulfate monotherapy",
+          "rationale": "Incorrect. ACR guidelines strongly recommend AGAINST glucosamine and chondroitin due to lack of clinical benefit over placebo."
+        },
+        {
+          "text": "Arthroscopic partial meniscectomy and joint lavage",
+          "rationale": "Incorrect. Arthroscopic debridement/lavage has no proven benefit over physical therapy in degenerative knee OA."
+        },
+        {
+          "text": "Chronic oral tramadol and oxycodone therapy",
+          "rationale": "Incorrect. Opioids are strongly discouraged in osteoarthritis due to poor benefit-to-harm ratio."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Osteoarthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G338",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Methotrexate Hepatotoxicity and Pulmonary Toxicity Monitoring",
+      "stem": "A 57-year-old man on weekly methotrexate for rheumatoid arthritis develops subacute dry cough, dyspnea, low-grade fever, peripheral eosinophilia, and diffuse ground-glass opacities on chest CT after 4 months of therapy. Infectious workup is negative. What is the diagnosis and immediate action?",
+      "options": [
+        {
+          "text": "RA-associated UIP requiring higher methotrexate dose",
+          "rationale": "Incorrect. UIP causes chronic basal honeycombing without acute fever/eosinophilia; continuing methotrexate in drug pneumonitis can be fatal."
+        },
+        {
+          "text": "Methotrexate-induced hypersensitivity pneumonitis requiring immediate cessation and steroids",
+          "rationale": "Correct. Subacute methotrexate pneumonitis (classically in the first year, with fever, dyspnea, eosinophilia, and GGOs) requires immediate permanent methotrexate discontinuation and systemic corticosteroids."
+        },
+        {
+          "text": "Caplan syndrome requiring antifibrotic nintedanib",
+          "rationale": "Incorrect. Caplan syndrome produces discrete pulmonary nodules in coal/silica workers."
+        },
+        {
+          "text": "Pulmonary embolism requiring lifelong warfarin",
+          "rationale": "Incorrect. Diffuse ground-glass opacities with eosinophilia and fever point to hypersensitivity pneumonitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G339",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Febuxostat vs Allopurinol Cardiovascular Caution",
+      "stem": "A 65-year-old man with chronic tophaceous gout and a history of myocardial infarction is evaluated for urate-lowering therapy. Based on the CARES trial and ACR guidelines, which xanthine oxidase inhibitor is preferred first-line?",
+      "options": [
+        {
+          "text": "Febuxostat 80 mg daily as first-line over allopurinol",
+          "rationale": "Incorrect. The CARES trial showed higher cardiovascular mortality with febuxostat compared to allopurinol, leading to a boxed warning."
+        },
+        {
+          "text": "Probenecid 500 mg twice daily in all CKD patients",
+          "rationale": "Incorrect. Probenecid is ineffective when eGFR <50 and contraindicated in nephrolithiasis."
+        },
+        {
+          "text": "Allopurinol started low (≤100 mg/day) and titrated to target urate",
+          "rationale": "Correct. ACR strongly recommends allopurinol as the first-line urate-lowering agent for all gout patients (including CKD), reserving febuxostat for allopurinol intolerance or HLA-B*5801 positivity."
+        },
+        {
+          "text": "Pegloticase IV infusion as first-line therapy",
+          "rationale": "Incorrect. Pegloticase is reserved strictly for severe refractory tophaceous gout failing maximal oral ULT."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Gout",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G340",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ankylosing Spondylitis Cardiac Conduction and Valvular Complication",
+      "stem": "A 52-year-old man with 25-year ankylosing spondylitis presents with exertional dyspnea and a newly detected early diastolic decrescendo murmur at the left sternal border along with complete heart block on ECG. Which cardiac pathology complicates long-standing AS?",
+      "options": [
+        {
+          "text": "Mitral valve stenosis with left atrial enlargement",
+          "rationale": "Incorrect. Mitral stenosis is classically a sequela of rheumatic heart disease, not AS."
+        },
+        {
+          "text": "Tricuspid regurgitation from carcinoid plaques",
+          "rationale": "Incorrect. Right-sided fibrous plaques occur in carcinoid syndrome."
+        },
+        {
+          "text": "Restrictive cardiomyopathy from amyloid deposition",
+          "rationale": "Incorrect. Although secondary AA amyloidosis can occur, the classic AS cardiac lesion is aortitis/aortic regurgitation and conduction block."
+        },
+        {
+          "text": "Ascending aortitis causing aortic regurgitation and AV conduction block",
+          "rationale": "Correct. Fibrosing inflammation extending from the aortic root into the membranous interventricular septum classically causes aortic regurgitation and AV nodal conduction block in long-standing AS."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Spondyloarthritis (SpA)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G341",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Rheumatoid Arthritis Hand Deformities Anatomy",
+      "stem": "A 60-year-old woman with advanced untreated rheumatoid arthritis has flexion of the proximal interphalangeal (PIP) joint and hyperextension of the distal interphalangeal (DIP) joint of her index finger. What is this deformity called?",
+      "options": [
+        {
+          "text": "Boutonnière deformity from central extensor slip rupture",
+          "rationale": "Correct. Rupture of the central slip of the extensor tendon allows the PIP joint to buttonhole dorsally (PIP flexion + DIP hyperextension = Boutonnière deformity)."
+        },
+        {
+          "text": "Swan-neck deformity from volar plate laxity",
+          "rationale": "Incorrect. Swan-neck deformity is the exact opposite: PIP HYPEREXTENSION with DIP FLEXION."
+        },
+        {
+          "text": "Mallet finger from terminal extensor avulsion",
+          "rationale": "Incorrect. Mallet finger causes isolated DIP flexion deformity without PIP flexion."
+        },
+        {
+          "text": "Dupuytren contracture of palmar fascia",
+          "rationale": "Incorrect. Dupuytren contracture causes fixed MCP/PIP flexion of the 4th and 5th digits from palmar fascial fibrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G342",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "SAPHO Syndrome Clinical Acronym and Manifestations",
+      "stem": "A 36-year-old man presents with painful swelling of the sternoclavicular joint (anterior chest wall hyperostosis), sterile pustules on his palms and soles (palmoplantar pustulosis), and osteitis on bone scan ('bull's head sign'). What syndrome does this represent?",
+      "options": [
+        {
+          "text": "CREST limited cutaneous systemic sclerosis",
+          "rationale": "Incorrect. CREST features calcinosis, Raynaud, esophageal dysmotility, sclerodactyly, and telangiectasia."
+        },
+        {
+          "text": "SAPHO syndrome (Synovitis, Acne, Pustulosis, Hyperostosis, Osteitis)",
+          "rationale": "Correct. SAPHO syndrome is a seronegative autoinflammatory bone/skin disorder classically involving the sternoclavicular joint ('bull's head sign' on scintigraphy) and palmoplantar pustulosis."
+        },
+        {
+          "text": "MAGIC syndrome combining Behçet and polychondritis",
+          "rationale": "Incorrect. MAGIC syndrome combines Mouth And Genital ulcers with Inflamed Cartilage."
+        },
+        {
+          "text": "POEMS syndrome of plasma cell dyscrasia",
+          "rationale": "Incorrect. POEMS stands for Polyneuropathy, Organomegaly, Endocrinopathy, M-protein, and Skin changes."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Spondyloarthritis (SpA)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G343",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fibromyalgia Evidence-Based First-Line Pharmacotherapy",
+      "stem": "A 44-year-old woman has 2 years of widespread musculoskeletal pain above and below the waist, unrefreshing sleep, fatigue, and cognitive fog ('fibro fog') with completely normal ESR, CRP, CK, TSH, and joint exams. Alongside aerobic exercise and CBT, which drug classes are FDA-approved first-line pharmacotherapies?",
+      "options": [
+        {
+          "text": "Oral prednisolone 15 mg daily and hydroxychloroquine",
+          "rationale": "Incorrect. Fibromyalgia is a central pain-processing (nociplastic) disorder, not an inflammatory arthritis; steroids and DMARDs are ineffective."
+        },
+        {
+          "text": "Oral oxycodone and benzodiazepines nightly",
+          "rationale": "Incorrect. Opioids and benzodiazepines worsen central sensitization and sleep architecture and are contraindicated."
+        },
+        {
+          "text": "Duloxetine, milnacipran, pregabalin, or low-dose amitriptyline",
+          "rationale": "Correct. SNRIs (duloxetine, milnacipran), gabapentinoids (pregabalin), and low-dose tricyclics (amitriptyline/cyclobenzaprine) modulate central descending pain pathways in fibromyalgia."
+        },
+        {
+          "text": "Oral colchicine and allopurinol daily",
+          "rationale": "Incorrect. Antigout agents have no role in fibromyalgia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Fibromyalgia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G344",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Relapsing Polychondritis Classic Ear Finding",
+      "stem": "A 49-year-old woman develops recurrent episodes of exquisitely painful, swollen, violaceous inflammation of the upper cartilaginous pinna of both ears that sharply SPARES the fleshy earlobes, along with saddle-nose deformity and hoarseness. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Pseudomonas malignant otitis externa",
+          "rationale": "Incorrect. Malignant otitis externa is a unilateral invasive ear canal infection in elderly diabetics involving granulation tissue, not bilateral earlobe-sparing chondritis with saddle nose."
+        },
+        {
+          "text": "Cutaneous leishmaniasis of the pinna",
+          "rationale": "Incorrect. Chiclero ulcer affects the helix without bilateral symmetric chondritis and tracheal collapse."
+        },
+        {
+          "text": "Cellulitis of the external auricle",
+          "rationale": "Incorrect. Bacterial cellulitis involves the fleshy earlobe freely, whereas relapsing polychondritis strictly spares the non-cartilaginous earlobe."
+        },
+        {
+          "text": "Relapsing polychondritis targeting type II collagen cartilage",
+          "rationale": "Correct. Autoimmune inflammation of cartilaginous structures spares the earlobes (no cartilage) and can cause life-threatening tracheobronchial collapse and saddle-nose deformity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Systemic Rheumatic Diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G345",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Secondary AA Amyloidosis Complicating Chronic Inflammatory Arthritis",
+      "stem": "A 58-year-old man with 20 years of poorly controlled ankylosing spondylitis develops nephrotic-range proteinuria (6.2 g/day) and peripheral edema. Kidney biopsy shows Congo red-positive glomerular deposits with apple-green birefringence under polarized light. Which precursor protein forms these fibrils?",
+      "options": [
+        {
+          "text": "Serum amyloid A (SAA) acute-phase hepatic protein",
+          "rationale": "Correct. Chronic uncontrolled inflammation (RA, AS, FMF, bronchiectasis, IBD) drives persistent hepatic SAA production, causing secondary AA amyloidosis (classically presenting with nephrotic syndrome)."
+        },
+        {
+          "text": "Monoclonal immunoglobulin lambda light chains",
+          "rationale": "Incorrect. Light chains form primary AL amyloidosis in plasma cell dyscrasias."
+        },
+        {
+          "text": "Wild-type transthyretin (TTR) transport protein",
+          "rationale": "Incorrect. Wild-type ATTR amyloidosis causes senile restrictive cardiomyopathy and carpal tunnel syndrome in older men."
+        },
+        {
+          "text": "Beta-2 microglobulin accumulating in hemodialysis",
+          "rationale": "Incorrect. Beta-2 microglobulin forms dialysis-related amyloidosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G346",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Familial Mediterranean Fever (FMF) First-Line Therapy",
+      "stem": "A 19-year-old man of Turkish ancestry has recurrent 2-day self-limiting episodes of high fever, sterile peritonitis mimicking acute abdomen, pleuritis, and erysipelas-like erythema over his ankles since childhood. Genetic testing confirms an MEFV (pyrin) mutation. Which lifelong drug prevents both attacks and AA amyloidosis?",
+      "options": [
+        {
+          "text": "Oral methotrexate 15 mg weekly",
+          "rationale": "Incorrect. Methotrexate is ineffective in FMF."
+        },
+        {
+          "text": "Daily oral colchicine 1.2 to 2.4 mg/day",
+          "rationale": "Correct. Daily colchicine dramatically reduces febrile serositis attacks and completely prevents renal AA amyloidosis in FMF (IL-1 inhibitors like anakinra/canakinumab are added if colchicine-resistant)."
+        },
+        {
+          "text": "Oral hydroxychloroquine 400 mg daily",
+          "rationale": "Incorrect. Hydroxychloroquine does not prevent FMF attacks or amyloidosis."
+        },
+        {
+          "text": "Oral allopurinol 300 mg daily",
+          "rationale": "Incorrect. Allopurinol lowers uric acid in gout and has no role in FMF."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "EULAR — Clinical Management Recommendations",
+          "url": "https://www.eular.org/recommendations-management",
+          "locator": "Autoinflammatory Diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G347",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gout Flare Triggered by Initiation of Urate-Lowering Therapy",
+      "stem": "A 55-year-old man started on allopurinol 2 weeks ago develops an acute gout flare in his right ankle. He asks whether he should stop his allopurinol until the flare resolves. What is the correct instruction?",
+      "options": [
+        {
+          "text": "Stop allopurinol for 4 weeks and restart later",
+          "rationale": "Incorrect. Stopping allopurinol causes sudden urate spikes that prolong and worsen acute gout flares."
+        },
+        {
+          "text": "Triple the allopurinol dose immediately to dissolve crystals faster",
+          "rationale": "Incorrect. Rapidly escalating allopurinol during an active flare worsens crystal shedding and pain."
+        },
+        {
+          "text": "Continue allopurinol unchanged and treat the acute flare with anti-inflammatories",
+          "rationale": "Correct. Never stop established urate-lowering therapy during a flare; continue allopurinol at the same dose while treating the acute attack with NSAIDs, colchicine, or steroids."
+        },
+        {
+          "text": "Switch immediately to intravenous pegloticase",
+          "rationale": "Incorrect. Mobilization flares on allopurinol initiation are expected and do not indicate treatment failure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Gout",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G348",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Synovial Fluid WBC Count Classification",
+      "stem": "A 68-year-old man undergoes diagnostic knee arthrocentesis showing clear yellow fluid with high viscosity, WBC count of 850 cells/µL (15% neutrophils), and no crystals. Which diagnostic category does this synovial fluid represent?",
+      "options": [
+        {
+          "text": "Septic pyogenic bacterial arthritis",
+          "rationale": "Incorrect. Septic arthritis typically shows turbid fluid with WBC >50,000/µL (>75–90% PMNs)."
+        },
+        {
+          "text": "Inflammatory rheumatoid or crystal arthritis",
+          "rationale": "Incorrect. Inflammatory synovial fluid has WBC 2,000–50,000/µL with >50% PMNs."
+        },
+        {
+          "text": "Traumatic hemarthrosis or hemophilia",
+          "rationale": "Incorrect. Hemarthrosis yields grossly bloody fluid that does not clot."
+        },
+        {
+          "text": "Non-inflammatory effusion such as osteoarthritis",
+          "rationale": "Correct. Clear, viscous synovial fluid with WBC <2,000 cells/µL and <25% neutrophils is classic non-inflammatory fluid seen in osteoarthritis or mechanical derangement."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Degenerative and Inflammatory Joint Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585963/",
+          "locator": "Osteoarthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G349",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Schober Test Clinical Significance in Axial Spondyloarthritis",
+      "stem": "A 31-year-old man with chronic inflammatory low back pain undergoes a modified Schober test. Marks placed 10 cm above and 5 cm below the lumbosacral junction (15 cm apart) increase to only 17 cm upon maximal forward flexion. What does an excursion of <5 cm indicate?",
+      "options": [
+        {
+          "text": "Restricted lumbar spine flexion characteristic of ankylosing spondylitis",
+          "rationale": "Correct. Normal modified Schober excursion is ≥5 cm (expanding from 15 cm to ≥20 cm); <5 cm objectively documents limited lumbar flexion in axial spondyloarthritis."
+        },
+        {
+          "text": "Acute L5–S1 intervertebral disc herniation with sciatica",
+          "rationale": "Incorrect. Straight-leg raise (Lasègue test) assesses nerve root tension in lumbar disc herniation."
+        },
+        {
+          "text": "Rotator cuff supraspinatus impingement syndrome",
+          "rationale": "Incorrect. Hawkins and Neer tests evaluate shoulder impingement."
+        },
+        {
+          "text": "Carpal tunnel median nerve entrapment",
+          "rationale": "Incorrect. Phalen and Tinel signs evaluate carpal tunnel syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Classification Criteria for Rheumatic Diseases",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK585758/",
+          "locator": "Spondyloarthritis (SpA)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G350",
+      "unitId": "W5G-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rheumatoid Arthritis Cardiovascular Risk Management",
+      "stem": "A 55-year-old woman with active rheumatoid arthritis asks about the leading cause of premature mortality in patients with RA. What is the single most common cause of death in rheumatoid arthritis?",
+      "options": [
+        {
+          "text": "Cervical spinal cord compression from C1–C2 subluxation",
+          "rationale": "Incorrect. While atlantoaxial subluxation is a serious complication, it is not the leading cause of overall RA mortality."
+        },
+        {
+          "text": "Accelerated atherosclerotic cardiovascular disease",
+          "rationale": "Correct. Systemic chronic inflammation accelerates atherosclerosis (increasing MI/stroke risk ~1.5–2×); tight DMARD disease control and aggressive CV risk management are essential."
+        },
+        {
+          "text": "Renal failure from secondary AA amyloidosis",
+          "rationale": "Incorrect. AA amyloidosis is now uncommon in the biologic DMARD era."
+        },
+        {
+          "text": "Fatal neutropenic sepsis from Felty syndrome",
+          "rationale": "Incorrect. Felty syndrome occurs in <1% of RA patients and is not the leading cause of death."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Rheumatoid Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441999/",
+          "locator": "Prognosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1446 @@
+{
+  "module": "endocrinology",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "EN01-N",
+      "unitId": "EN01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Pituitary Adenomas: Prolactinoma & Acromegaly",
+      "note": "Prolactinoma is the most common functional pituitary adenoma; dopamine from the tuberoinfundibular pathway tonically inhibits lactotrophs via D2 receptors. First-line treatment is medical with cabergoline (preferred over bromocriptine for efficacy and tolerability), even for macroadenomas with visual field loss. Acromegaly (GH-secreting adenoma) is screened with serum IGF-1 and confirmed by failure of GH suppression (<1 ng/mL) on an oral glucose tolerance test (OGTT); first-line therapy is transsphenoidal resection, followed by somatostatin analogs (octreotide/lanreotide), pegvisomant (GH-receptor antagonist), or cabergoline.",
+      "reviewTrap": "Trap: Random GH fluctuates widely; always screen acromegaly with IGF-1 and confirm with an OGTT GH suppression test.",
+      "anchors": [
+        {
+          "label": "StatPearls · Prolactinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459347/",
+          "locator": "Diagnosis and cabergoline therapy",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Acromegaly",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431086/",
+          "locator": "IGF-1 screening and OGTT confirmation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN02-N",
+      "unitId": "EN02",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Posterior Pituitary: SIADH vs AVP Deficiency & Resistance",
+      "note": "SIADH causes euvolemic hypo-osmolar hyponatremia (<275 mOsm/kg) with inappropriately concentrated urine (>100 mOsm/kg) and elevated urine Na+ (>40 mEq/L) after excluding hypothyroidism and adrenal insufficiency; classic causes include SCLC, CNS injury, SSRIs, carbamazepine, and cyclophosphamide. Diabetes insipidus is now termed AVP deficiency (AVP-D, central) and AVP resistance (AVP-R, nephrogenic — lithium, hypercalcemia, demeclocycline). On water deprivation + desmopressin testing, AVP-D raises urine osmolality >50% after DDAVP, whereas AVP-R shows minimal response (<10%); treat AVP-D with desmopressin and AVP-R with amiloride/thiazides + low-solute diet.",
+      "reviewTrap": "Trap: Copeptin (C-terminal pre-pro-AVP) is the modern stable biomarker replacing direct AVP assays to separate AVP-D from AVP-R and primary polydipsia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetes Insipidus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470458/",
+          "locator": "Water deprivation and desmopressin response",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Hyponatremia & SIADH",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Diagnostic criteria for SIADH",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN03-N",
+      "unitId": "EN03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Hypothyroidism, Hashimoto Thyroiditis & Myxedema Coma",
+      "note": "Primary hypothyroidism shows high TSH and low free T4; Hashimoto thyroiditis (anti-TPO, anti-thyroglobulin, Hurthle cells, lymphoid follicles with germinal centers) is the leading cause in iodine-sufficient regions and increases risk of primary thyroid MALT/diffuse large B-cell lymphoma. Levothyroxine (T4) is taken on an empty stomach; iron, calcium, PPIs, and sucralfate impair absorption, while pregnancy requires a ~25-30% dose increase early. Myxedema coma (hypothermia, altered sensorium, hyponatremia, hypoventilation) is treated with IV stress-dose hydrocortisone FIRST (to cover coexisting adrenal insufficiency) alongside IV levothyroxine and passive rewarming.",
+      "reviewTrap": "Trap: Never give IV levothyroxine alone in suspected myxedema coma without empiric IV hydrocortisone, as thyroid hormone accelerates cortisol clearance and can precipitate adrenal crisis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hypothyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519536/",
+          "locator": "Primary vs central and levothyroxine",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Myxedema Coma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545193/",
+          "locator": "Hydrocortisone and IV T4 protocol",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN04-N",
+      "unitId": "EN04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Graves Disease, Antithyroid Drugs & Thyroid Storm",
+      "note": "Graves disease is mediated by TSH-receptor stimulating IgG (TRAb), causing diffuse high radioactive iodine uptake (RAIU), ophthalmopathy (retro-orbital glycosaminoglycan deposition), and pretibial myxedema. Methimazole is first-line except in the 1st trimester of pregnancy (use propylthiouracil [PTU] to avoid methimazole embryopathy/aplasia cutis, then switch back to methimazole in 2nd/3rd trimesters due to PTU hepatotoxicity). Both thioamides risk agranulocytosis (check CBC immediately for sore throat/fever). Thyroid storm management: propranolol (blocks beta-receptors and T4->T3), PTU (blocks synthesis and T4->T3), potassium iodide (Lugol solution GIVEN >=1 hour AFTER PTU to prevent Jod-Basedow), and IV hydrocortisone.",
+      "reviewTrap": "Trap: Always administer PTU BEFORE Lugol/SSKI iodine in thyroid storm; giving iodine first fuels new hormone synthesis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Graves Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448195/",
+          "locator": "TRAb, RAIU, pregnancy thioamides",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Thyroid Storm",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448095/",
+          "locator": "Sequential pharmacotherapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN05-N",
+      "unitId": "EN05",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Thyroid Carcinomas: Papillary, Follicular, Medullary & Anaplastic",
+      "note": "Papillary thyroid carcinoma (PTC, ~80-85%) is linked to childhood radiation, BRAF V600E and RET/PTC rearrangements, lymphatic spread, Orphan Annie eye empty nuclei, nuclear grooves/pseudoinclusions, and psammoma bodies. Follicular carcinoma (FTC, ~10%) spreads hematogenously (bone/lung) and requires capsular or vascular invasion on excision (FNAC cannot distinguish FTC from follicular adenoma). Medullary carcinoma (MTC, parafollicular C-cells) secretes calcitonin, deposits Congo-red amyloid stroma, and is associated with RET mutations (MEN 2A/2B). Anaplastic carcinoma (ATC) affects older adults with rapid tracheal invasion and dismal prognosis.",
+      "reviewTrap": "Trap: FNAC can diagnose papillary, medullary, and anaplastic thyroid cancer, but CANNOT distinguish follicular carcinoma from benign follicular adenoma.",
+      "anchors": [
+        {
+          "label": "StatPearls · Papillary Thyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Nuclear features and BRAF/RET",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Follicular Thyroid Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539775/",
+          "locator": "Capsular/vascular invasion",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Medullary Thyroid Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538179/",
+          "locator": "Calcitonin, amyloid, RET",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN06-N",
+      "unitId": "EN06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Calcium-PTH-Vitamin D Axis & Hyperparathyroidism",
+      "note": "PTH raises serum Ca2+ (osteoclastic resorption via RANKL, distal tubular Ca2+ reabsorption, PCT 1-alpha-hydroxylase activation) and lowers serum PO4 (blocks PCT Na+/PO4 cotransporter). Primary hyperparathyroidism (85% solitary adenoma): high Ca2+, low PO4, high/unsuppressed PTH, high urinary Ca2+ (distinguishing it from benign familial hypocalciuric hypercalcemia [FHH], where CaSR mutation yields urine Ca/Cr clearance ratio <0.01). Secondary HPT (CKD/vitamin D deficiency): low Ca2+, high PTH. Tertiary HPT (autonomous hyperplasia after long-standing CKD): high Ca2+, high PTH. Malignancy hypercalcemia (PTHrP or osteolysis) suppresses intact PTH.",
+      "reviewTrap": "Trap: Always check 24-hour urine calcium / fractional excretion of calcium before parathyroidectomy to exclude FHH (which requires NO surgery).",
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "Biochemical profile and FHH",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "Endocrine Society · Vitamin D Guideline",
+          "url": "https://www.endocrine.org/clinical-practice-guidelines/vitamin-d-for-prevention-of-disease",
+          "locator": "Vitamin D physiology and testing",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN07-N",
+      "unitId": "EN07",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Metabolic Bone Disease: Osteoporosis, Paget & Osteomalacia",
+      "note": "Osteoporosis shows reduced bone mass with normal mineralization (normal Ca2+, PO4, ALP, PTH) and DEXA T-score <= -2.5; first-line treatment is oral bisphosphonates (alendronate/risedronate), while denosumab (anti-RANKL) and romosozumab (anti-sclerostin) or teriparatide (intermittent PTH) treat high-risk patients. Rickets/osteomalacia reflects defective mineralization (low Ca2+, low PO4, high ALP, high PTH; Looser pseudofractures). Paget disease of bone features disorganized osteoclast-osteoblast remodeling (mosaic lamellar bone), isolated markedly elevated ALP with normal Ca2+/PO4, hat-size increase, hearing loss, high-output CHF, and osteosarcoma risk; treat with IV zoledronic acid.",
+      "reviewTrap": "Trap: Continuous high PTH (hyperparathyroidism) causes bone resorption, whereas pulsatile once-daily teriparatide stimulates osteoblastic bone formation.",
+      "anchors": [
+        {
+          "label": "StatPearls · Osteoporosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441901/",
+          "locator": "DEXA T-score and pharmacology",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Paget Disease of Bone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430805/",
+          "locator": "Isolated ALP elevation and mosaic bone",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Osteomalacia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551616/",
+          "locator": "Looser zones and labs",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN08-N",
+      "unitId": "EN08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Cushing Syndrome Diagnostic Algorithm",
+      "note": "First exclude exogenous glucocorticoids, then confirm hypercortisolism using >=2 first-line screening tests: 1 mg overnight dexamethasone suppression test (ODST), late-night salivary cortisol, or 24-hour urinary free cortisol. Next measure plasma ACTH: suppressed ACTH (<5-10 pg/mL) indicates ACTH-independent adrenal adenoma/carcinoma (order adrenal CT). Elevated/normal ACTH indicates ACTH-dependent disease; high-dose (8 mg) DST suppresses cortisol by >50% in pituitary Cushing disease (and CRH stimulation raises ACTH/cortisol), whereas ectopic ACTH (SCLC, bronchial carcinoid) fails to suppress and often shows severe hypokalemic alkalosis. Bilateral inferior petrosal sinus sampling (IPSS) is the gold standard when pituitary MRI is equivocal.",
+      "reviewTrap": "Trap: Do not order a pituitary MRI as the first test for suspected Cushing syndrome; biochemical confirmation and ACTH level must come first because incidentalomas are common.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cushing Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470218/",
+          "locator": "Screening and localization algorithm",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Dexamethasone Suppression Test",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542317/",
+          "locator": "Low-dose vs high-dose DST",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN09-N",
+      "unitId": "EN09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Primary Aldosteronism (2025 Endocrine Society Update)",
+      "note": "Primary aldosteronism (Conn adenoma ~35%, bilateral idiopathic adrenal hyperplasia ~60%) causes hypertension, suppressed renin, variable hypokalemia (normokalemia is actually more common than hypokalemia!), and metabolic alkalosis. The July 2025 Endocrine Society guideline recommends screening ALL adults with hypertension using plasma aldosterone-to-renin ratio (ARR). Adrenal venous sampling (AVS) distinguishes unilateral adenoma (treated with laparoscopic adrenalectomy) from bilateral hyperplasia (treated with spironolactone or eplerenone) in surgical candidates aged >35 years.",
+      "reviewTrap": "Trap: Normal serum potassium does NOT exclude primary aldosteronism; most patients with primary aldosteronism are normokalemic.",
+      "anchors": [
+        {
+          "label": "Endocrine Society · 2025 Primary Aldosteronism Guideline",
+          "url": "https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism-2",
+          "locator": "Universal HTN screening and AVS",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Primary Hyperaldosteronism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499983/",
+          "locator": "ARR and unilateral vs bilateral therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN10-N",
+      "unitId": "EN10",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Primary vs Secondary Adrenal Insufficiency & Adrenal Crisis",
+      "note": "Primary adrenal insufficiency (Addison disease — autoimmune in West, TB in India) destroys all three cortical zones: low cortisol, low aldosterone (hyponatremia, hyperkalemia, NAGMA, salt craving), high ACTH -> POMC cleavage -> alpha-MSH hyperpigmentation of palmar creases and buccal mucosa. Secondary AI (pituitary/exogenous steroid withdrawal) spares the zona glomerulosa (RAAS intact -> NO hyperkalemia, NO hyperpigmentation, normal/low ACTH). Confirm with cosyntropin (250 mcg ACTH) stimulation test. Adrenal crisis requires immediate IV hydrocortisone (100 mg bolus then 50 mg q6h) and IV 0.9% saline + dextrose without waiting for lab results.",
+      "reviewTrap": "Trap: Hyperkalemia and mucocutaneous hyperpigmentation distinguish primary (Addison) from secondary (pituitary/steroid-withdrawal) adrenal insufficiency.",
+      "anchors": [
+        {
+          "label": "StatPearls · Adrenal Insufficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441832/",
+          "locator": "Primary vs secondary and cosyntropin test",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN11-N",
+      "unitId": "EN11",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Pheochromocytoma: Diagnosis & Preoperative Blockade",
+      "note": "Pheochromocytoma arises from adrenal medulla chromaffin cells (neural crest) causing episodic headache, diaphoresis, and palpitations with paroxysmal or sustained hypertension. Screen with plasma-free metanephrines (highest sensitivity) or 24-hour urinary fractionated metanephrines before imaging. Genetic syndromes include MEN 2A/2B (RET), VHL, NF1, and SDHB (high malignancy risk). Preoperative preparation MUST start with alpha-adrenergic blockade (phenoxybenzamine or doxazosin) for 7-14 days + high-sodium fluids BEFORE adding beta-blockers; starting beta-blockers first causes unopposed alpha-1 vasoconstriction and hypertensive crisis.",
+      "reviewTrap": "Trap: Never initiate a beta-blocker before established alpha-blockade in pheochromocytoma — unopposed alpha-1 stimulation precipitates severe hypertensive crisis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Metanephrines and alpha-before-beta rule",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN12-N",
+      "unitId": "EN12",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Multiple Endocrine Neoplasia (MEN 1, 2A & 2B)",
+      "note": "All MEN syndromes are autosomal dominant. MEN 1 (MEN1 tumor suppressor, menin, chr 11q13) causes the 3 Ps: Parathyroid hyperplasia (most common/earliest), Pituitary adenoma (prolactinoma), and Pancreatic neuroendocrine tumors (gastrinoma/Zollinger-Ellison, insulinoma). MEN 2A (RET proto-oncogene, chr 10) causes Medullary thyroid carcinoma (nearly 100%), Pheochromocytoma, and Parathyroid hyperplasia. MEN 2B (RET M918T) causes Medullary thyroid carcinoma, Pheochromocytoma, mucosal neuromas, and Marfanoid habitus (no parathyroid disease). Always screen and treat pheochromocytoma BEFORE thyroidectomy in MEN 2.",
+      "reviewTrap": "Trap: MEN 1 is a loss-of-function tumor suppressor (menin), whereas MEN 2A/2B are gain-of-function RET proto-oncogene mutations.",
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Endocrine Neoplasia Type 1",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536980/",
+          "locator": "3 Ps and menin gene",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Multiple Endocrine Neoplasia Type 2",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519054/",
+          "locator": "MEN 2A vs 2B and RET",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN13-N",
+      "unitId": "EN13",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Diabetes Mellitus Pharmacotherapy: Metformin, SGLT2i & GLP-1 RA",
+      "note": "ADA diagnosis: HbA1c >=6.5%, fasting plasma glucose >=126 mg/dL, 2h OGTT >=200 mg/dL, or random >=200 mg/dL with classic symptoms. Metformin activates AMPK, lowers hepatic gluconeogenesis, causes weight neutrality/loss, and risks B12 deficiency and lactic acidosis (contraindicated if eGFR <30 mL/min). SGLT2 inhibitors (empagliflozin, dapagliflozin) block PCT glucose reabsorption, reduce HF hospitalizations and CKD progression independently of HbA1c, and risk euglycemic DKA and genital mycotic infections. GLP-1 RAs (semaglutide, liraglutide) and dual GIP/GLP-1 agonist tirzepatide reduce MACE and body weight; contraindicated in personal/family history of MTC or MEN 2.",
+      "reviewTrap": "Trap: SGLT2 inhibitors can precipitate euglycemic DKA (high anion gap acidosis + ketonemia with blood glucose <250 mg/dL) during surgery, fasting, or illness.",
+      "anchors": [
+        {
+          "label": "StatPearls · Type 2 Diabetes Mellitus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513253/",
+          "locator": "Diagnosis and cardiorenal agents",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN14-N",
+      "unitId": "EN14",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Diabetic Ketoacidosis (DKA) vs Hyperosmolar Hyperglycemic State (HHS)",
+      "note": "DKA (usually T1D; glucose >250 mg/dL, pH <7.3, HCO3- <18, HAGMA, ketonemia/beta-hydroxybutyrate) vs HHS (usually T2D; glucose >600 mg/dL, serum osmolality >320 mOsm/kg, pH >7.3, minimal ketones, severe dehydration). Management sequence: (1) Aggressive IV 0.9% saline first; (2) Check serum K+ BEFORE insulin — if K+ <3.3 mEq/L, hold insulin and replace K+ first; if K+ 3.3-5.2, give IV insulin + KCl; (3) Continuous IV regular insulin; (4) Add D5 when glucose reaches ~200-250 mg/dL while continuing insulin until anion gap closes (<12) and pH >7.3. Give SC basal insulin 1-2 hours BEFORE stopping IV insulin.",
+      "reviewTrap": "Trap: Never stop IV insulin in DKA just because blood glucose falls below 200 mg/dL — add dextrose and keep insulin running until the anion gap closes.",
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetic Ketoacidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+          "locator": "Fluid, potassium, and insulin sequence",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN15-N",
+      "unitId": "EN15",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Congenital Adrenal Hyperplasia (21-OH, 11-Beta-OH & 17-Alpha-OH)",
+      "note": "All CAH variants are autosomal recessive with impaired cortisol -> high ACTH -> bilateral adrenal hyperplasia. 21-hydroxylase deficiency (>90%): elevated 17-hydroxyprogesterone, salt-wasting hypotension/hyponatremia/hyperkalemia (low aldosterone), and XX virilization/ambiguous genitalia (high androgens). 11-beta-hydroxylase deficiency: hypertension + hypokalemia (excess 11-deoxycorticosterone with mineralocorticoid activity) + XX virilization (high androgens). 17-alpha-hydroxylase deficiency: hypertension + hypokalemia (excess DOC/corticosterone) + XY undervirilization / XX primary amenorrhea (low androgens/estrogens).",
+      "reviewTrap": "Trap: 21-OH deficiency causes hypotension + hyperkalemia (salt wasting), whereas both 11-beta-OH and 17-alpha-OH deficiencies cause hypertension + hypokalemia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Congenital Adrenal Hyperplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448098/",
+          "locator": "Enzyme blocks and electrolyte profiles",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "EN01-Q1",
+      "unitId": "EN01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line management of macroprolactinoma with visual field loss",
+      "stem": "A 31-year-old woman presents with galactorrhea, secondary amenorrhea, and bitemporal hemianopia. Serum prolactin is 480 ng/mL, pregnancy test is negative, and MRI shows a 1.6 cm sellar mass compressing the optic chiasm. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Urgent transsphenoidal resection",
+          "rationale": "Surgery is reserved for dopamine-agonist resistance, intolerance, or pituitary apoplexy."
+        },
+        {
+          "text": "Oral cabergoline therapy",
+          "rationale": "Dopamine agonists (cabergoline preferred) rapidly normalize prolactin and shrink even macroprolactinomas with visual compromise."
+        },
+        {
+          "text": "Stereotactic radiosurgery",
+          "rationale": "Radiation is third-line after medical and surgical failure."
+        },
+        {
+          "text": "Subcutaneous octreotide",
+          "rationale": "Somatostatin analogs treat GH- and TSH-secreting adenomas, not prolactinomas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Prolactinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459347/",
+          "locator": "First-line medical therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN01-Q2",
+      "unitId": "EN01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Confirmatory test for acromegaly",
+      "stem": "A 46-year-old man has coarse facial features, enlarging shoe size, and an elevated serum IGF-1 level. Which test confirms the diagnosis of acromegaly?",
+      "options": [
+        {
+          "text": "Oral glucose tolerance test with GH levels",
+          "rationale": "Failure of GH to suppress below 1 ng/mL after a 75 g oral glucose load confirms autonomous GH secretion."
+        },
+        {
+          "text": "Single random morning serum GH level",
+          "rationale": "Pulsatile GH secretion makes a single random GH unreliable."
+        },
+        {
+          "text": "Overnight 1 mg dexamethasone suppression",
+          "rationale": "Screens for Cushing syndrome, not acromegaly."
+        },
+        {
+          "text": "Water deprivation with desmopressin",
+          "rationale": "Evaluates AVP deficiency and resistance, not GH excess."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Acromegaly",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431086/",
+          "locator": "OGTT confirmation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN02-Q1",
+      "unitId": "EN02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Water deprivation and desmopressin interpretation",
+      "stem": "A 38-year-old man on chronic lithium therapy develops polyuria (6 L/day) and hypernatremia (Na+ 149 mEq/L). After water deprivation, urine osmolality remains 130 mOsm/kg; 2 hours after desmopressin, urine osmolality is 138 mOsm/kg. What is the diagnosis?",
+      "options": [
+        {
+          "text": "AVP resistance (nephrogenic DI)",
+          "rationale": "Lithium impairs collecting duct aquaporin-2 translocation, yielding <10% urine osmolality rise after DDAVP."
+        },
+        {
+          "text": "Syndrome of inappropriate ADH",
+          "rationale": "SIADH presents with hyponatremia and concentrated urine, not polyuria."
+        },
+        {
+          "text": "Primary psychogenic polydipsia",
+          "rationale": "Primary polydipsia concentrates urine during water deprivation and has low/normal serum Na+."
+        },
+        {
+          "text": "AVP deficiency (central DI)",
+          "rationale": "Central AVP deficiency raises urine osmolality >50% after desmopressin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetes Insipidus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470458/",
+          "locator": "Lithium-induced AVP-R",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN02-Q2",
+      "unitId": "EN02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Amiloride in lithium-induced AVP resistance",
+      "stem": "Which drug specifically treats lithium-induced nephrogenic diabetes insipidus by blocking lithium entry into collecting duct principal cells?",
+      "options": [
+        {
+          "text": "Demeclocycline",
+          "rationale": "Demeclocycline induces nephrogenic DI rather than treating it."
+        },
+        {
+          "text": "Tolvaptan",
+          "rationale": "Tolvaptan is a V2 antagonist used for SIADH/ADPKD and worsens polyuria."
+        },
+        {
+          "text": "Desmopressin",
+          "rationale": "Collecting duct V2 signaling is resistant to desmopressin in lithium toxicity."
+        },
+        {
+          "text": "Amiloride",
+          "rationale": "Lithium enters principal cells via apical ENaC channels; amiloride blocks ENaC and reduces intracellular lithium accumulation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetes Insipidus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470458/",
+          "locator": "Amiloride mechanism",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN03-Q1",
+      "unitId": "EN03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Emergency sequence in myxedema coma",
+      "stem": "A 72-year-old woman with untreated Hashimoto thyroiditis arrives comatose with core temperature 33.8°C, HR 44/min, BP 82/50 mmHg, Na+ 122 mEq/L, and TSH 94 mIU/L. Which medication MUST be given intravenously alongside or before IV levothyroxine?",
+      "options": [
+        {
+          "text": "IV propranolol",
+          "rationale": "Beta-blockers worsen severe bradycardia and hypotension in myxedema coma."
+        },
+        {
+          "text": "IV potassium iodide",
+          "rationale": "Iodide inhibits thyroid hormone release and worsens hypothyroidism."
+        },
+        {
+          "text": "IV hydrocortisone",
+          "rationale": "Empiric stress-dose hydrocortisone prevents adrenal crisis triggered by accelerated cortisol metabolism after T4 replacement."
+        },
+        {
+          "text": "IV propylthiouracil",
+          "rationale": "PTU treats thyroid storm, not severe hypothyroidism."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Myxedema Coma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545193/",
+          "locator": "Stress-dose steroids",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN03-Q2",
+      "unitId": "EN03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Levothyroxine dosing in early pregnancy",
+      "stem": "A 29-year-old woman with well-controlled Hashimoto hypothyroidism on levothyroxine 75 mcg/day has a positive home pregnancy test at 6 weeks gestation. How should her levothyroxine dose be adjusted?",
+      "options": [
+        {
+          "text": "Hold levothyroxine until 20 weeks",
+          "rationale": "Fetal brain depends on maternal T4 throughout the first half of pregnancy."
+        },
+        {
+          "text": "Reduce dose by 25% during trimester 1",
+          "rationale": "Lowering T4 causes maternal/fetal hypothyroidism and neurodevelopmental risk."
+        },
+        {
+          "text": "Switch levothyroxine to liothyronine",
+          "rationale": "T3 does not cross the placenta effectively for fetal brain development."
+        },
+        {
+          "text": "Increase dose by 25–30% immediately",
+          "rationale": "Estrogen-driven TBG elevation and fetal demand increase T4 requirements by ~25-30% (e.g., two extra tablets weekly) in early pregnancy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Hypothyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519536/",
+          "locator": "Pregnancy dosing",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN04-Q1",
+      "unitId": "EN04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Antithyroid drug selection in first-trimester pregnancy",
+      "stem": "A 27-year-old woman at 8 weeks gestation is newly diagnosed with Graves hyperthyroidism (suppressed TSH, high free T4, TRAb positive). Which antithyroid medication is preferred during the first trimester?",
+      "options": [
+        {
+          "text": "Radioactive iodine-131",
+          "rationale": "Radioactive iodine is strictly contraindicated in pregnancy."
+        },
+        {
+          "text": "Oral methimazole therapy",
+          "rationale": "Methimazole carries higher 1st-trimester teratogenic risk; switch to it in the 2nd trimester."
+        },
+        {
+          "text": "Lugol iodine monotherapy",
+          "rationale": "Prolonged iodine causes fetal goiter and hypothyroidism."
+        },
+        {
+          "text": "Oral propylthiouracil (PTU)",
+          "rationale": "PTU is preferred in the 1st trimester to avoid methimazole teratogenicity (aplasia cutis, choanal/esophageal atresia)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Graves Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448195/",
+          "locator": "Pregnancy management",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN04-Q2",
+      "unitId": "EN04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Correct timing of Lugol iodine in thyroid storm",
+      "stem": "A 40-year-old man with Graves disease is admitted in thyroid storm (temp 40.2°C, HR 158/min, agitation). Propranolol and IV hydrocortisone are started. When should Lugol potassium iodide be administered relative to propylthiouracil (PTU)?",
+      "options": [
+        {
+          "text": "At least 1 hour AFTER PTU",
+          "rationale": "PTU must first block thyroid peroxidase organification so incoming iodide inhibits hormone release (Wolff-Chaikoff) without fueling new synthesis."
+        },
+        {
+          "text": "Only after 7 days of PTU",
+          "rationale": "Delaying iodine for a week forfeits rapid hormone-release blockade in storm."
+        },
+        {
+          "text": "Contraindicated in thyroid storm",
+          "rationale": "Iodide is a key pillar of thyroid storm therapy once timed after PTU."
+        },
+        {
+          "text": "At least 1 hour BEFORE PTU",
+          "rationale": "Giving iodide before PTU provides substrate for new T3/T4 synthesis (Jod-Basedow)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Thyroid Storm",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448095/",
+          "locator": "Iodine timing",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN05-Q1",
+      "unitId": "EN05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Thyroid FNAC limitation in follicular lesions",
+      "stem": "A 44-year-old woman has a solitary 2.8 cm cold thyroid nodule. FNAC shows abundant uniform follicular cells in microfollicles without nuclear grooves, pseudoinclusions, or amyloid. What is required to diagnose follicular thyroid carcinoma?",
+      "options": [
+        {
+          "text": "Congo-red apple-green birefringence",
+          "rationale": "Amyloid stroma is characteristic of medullary thyroid carcinoma."
+        },
+        {
+          "text": "Elevated serum calcitonin level",
+          "rationale": "Calcitonin is the marker for parafollicular C-cell medullary carcinoma."
+        },
+        {
+          "text": "Orphan Annie eye nuclei on repeat FNAC",
+          "rationale": "Empty ground-glass nuclei define papillary thyroid carcinoma."
+        },
+        {
+          "text": "Capsular or vascular invasion on excision",
+          "rationale": "Follicular adenoma and carcinoma appear identical on cytology; histology showing capsular/vascular invasion is mandatory."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Follicular Thyroid Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539775/",
+          "locator": "Cytology vs histology",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN05-Q2",
+      "unitId": "EN05",
+      "format": "match",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Thyroid carcinoma signature features match",
+      "stem": "Match the thyroid cancer with its classic pathologic hallmark:\n1. Papillary carcinoma — (a) Orphan Annie nuclei & psammoma bodies\n2. Follicular carcinoma — (b) Hematogenous spread & capsular invasion\n3. Medullary carcinoma — (c) Calcitonin & amyloid stroma",
+      "options": [
+        {
+          "text": "1-b, 2-a, 3-c",
+          "rationale": "Swaps papillary and follicular carcinoma features."
+        },
+        {
+          "text": "1-a, 2-b, 3-c",
+          "rationale": "PTC shows nuclear clearing/psammoma bodies, FTC shows capsular invasion, and MTC shows calcitonin-derived amyloid."
+        },
+        {
+          "text": "1-c, 2-b, 3-a",
+          "rationale": "Reverses papillary and medullary carcinoma."
+        },
+        {
+          "text": "1-a, 2-c, 3-b",
+          "rationale": "Swaps follicular and medullary carcinoma features."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Papillary Thyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536943/",
+          "locator": "Histologic comparison",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN06-Q1",
+      "unitId": "EN06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary hyperparathyroidism vs FHH",
+      "stem": "An asymptomatic 36-year-old man has serum Ca2+ 10.9 mg/dL, PO4 2.8 mg/dL, intact PTH 72 pg/mL, and a 24-hour urine calcium-to-creatinine clearance ratio of 0.004. His father also had lifelong mild hypercalcemia. What is the best management?",
+      "options": [
+        {
+          "text": "Reassurance and observation (FHH)",
+          "rationale": "Clearance ratio <0.01 with family history identifies benign familial hypocalciuric hypercalcemia (CaSR mutation); surgery is NOT indicated."
+        },
+        {
+          "text": "Immediate four-gland parathyroidectomy",
+          "rationale": "Parathyroidectomy is ineffective and unnecessary in FHH."
+        },
+        {
+          "text": "Oral hydrochlorothiazide therapy",
+          "rationale": "Thiazides further decrease urinary calcium excretion."
+        },
+        {
+          "text": "IV zoledronic acid and calcitonin",
+          "rationale": "Reserved for severe symptomatic hypercalcemia, not benign FHH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "Excluding FHH",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN06-Q2",
+      "unitId": "EN06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Biochemical pattern of PTHrP-mediated hypercalcemia",
+      "stem": "A 64-year-old smoker with squamous cell lung carcinoma has serum Ca2+ 13.4 mg/dL and PO4 2.1 mg/dL. Which intact PTH and 1,25-(OH)2-vitamin D pattern is expected?",
+      "options": [
+        {
+          "text": "Suppressed intact PTH; low/normal calcitriol",
+          "rationale": "PTHrP binds PTH1R to raise Ca2+ and lower PO4, suppressing endogenous intact PTH, and does not robustly activate 1-alpha-hydroxylase."
+        },
+        {
+          "text": "Elevated intact PTH; high calcitriol",
+          "rationale": "Describes primary hyperparathyroidism rather than PTHrP malignancy."
+        },
+        {
+          "text": "Elevated intact PTH; low calcitriol",
+          "rationale": "Characteristic of secondary hyperparathyroidism in CKD (which has low Ca2+)."
+        },
+        {
+          "text": "Suppressed intact PTH; markedly high calcitriol",
+          "rationale": "Characteristic of granulomatous disease (sarcoidosis) or Hodgkin lymphoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "Differential diagnosis of hypercalcemia",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN07-Q1",
+      "unitId": "EN07",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Paget disease of bone lab and histology profile",
+      "stem": "A 68-year-old man notices his hats no longer fit and develops progressive conductive hearing loss. Serum Ca2+, PO4, and PTH are normal, while alkaline phosphatase is 640 U/L. Skull X-ray shows thickened cotton-wool calvarium. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Daily subcutaneous teriparatide",
+          "rationale": "Teriparatide is contraindicated in Paget disease due to osteosarcoma risk."
+        },
+        {
+          "text": "IV zoledronic acid",
+          "rationale": "Potent nitrogen-containing bisphosphonates (single-dose IV zoledronate) suppress hyperactive osteoclasts in symptomatic Paget disease."
+        },
+        {
+          "text": "Total parathyroidectomy",
+          "rationale": "PTH and calcium are normal in Paget disease."
+        },
+        {
+          "text": "High-dose oral ergocalciferol",
+          "rationale": "Vitamin D treats osteomalacia, not Paget bone remodeling."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Paget Disease of Bone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430805/",
+          "locator": "Bisphosphonate therapy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN07-Q2",
+      "unitId": "EN07",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Anabolic vs antiresorptive osteoporosis drugs",
+      "stem": "Which osteoporosis medication acts as a monoclonal antibody against sclerostin, simultaneously stimulating osteoblast bone formation and inhibiting bone resorption?",
+      "options": [
+        {
+          "text": "Denosumab",
+          "rationale": "Denosumab blocks RANKL, acting purely as an antiresorptive agent."
+        },
+        {
+          "text": "Romosozumab",
+          "rationale": "Romosozumab blocks sclerostin (a Wnt pathway inhibitor), giving dual anabolic and antiresorptive effects."
+        },
+        {
+          "text": "Alendronate",
+          "rationale": "Bisphosphonates induce osteoclast apoptosis (pure antiresorptive)."
+        },
+        {
+          "text": "Raloxifene",
+          "rationale": "SERM acting as an estrogen agonist on bone to reduce resorption."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Osteoporosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441901/",
+          "locator": "Romosozumab mechanism",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN08-Q1",
+      "unitId": "EN08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Localizing ACTH-dependent Cushing syndrome",
+      "stem": "A 58-year-old smoker with rapid muscle weakness, hyperpigmentation, and serum K+ 2.6 mEq/L fails to suppress cortisol on 1 mg overnight DST. Plasma ACTH is 185 pg/mL, and cortisol does NOT suppress on an 8 mg high-dose DST. What is the most likely etiology?",
+      "options": [
+        {
+          "text": "Pituitary corticotroph adenoma",
+          "rationale": "Pituitary Cushing disease typically suppresses cortisol >50% on 8 mg high-dose DST."
+        },
+        {
+          "text": "Ectopic ACTH from lung neoplasm",
+          "rationale": "Markedly high ACTH, severe hypokalemia, and failure to suppress on 8 mg DST point to ectopic ACTH (SCLC or carcinoid)."
+        },
+        {
+          "text": "Autonomous adrenal cortical adenoma",
+          "rationale": "Adrenal adenomas suppress plasma ACTH (<5-10 pg/mL)."
+        },
+        {
+          "text": "Exogenous prednisone ingestion",
+          "rationale": "Exogenous steroids suppress endogenous ACTH."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Dexamethasone Suppression Test",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542317/",
+          "locator": "High-dose DST interpretation",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN08-Q2",
+      "unitId": "EN08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Gold standard test when pituitary MRI is equivocal in Cushing",
+      "stem": "A patient with confirmed ACTH-dependent Cushing syndrome has a normal 3-Tesla pituitary MRI. Which procedure is the gold standard to distinguish pituitary Cushing disease from occult ectopic ACTH?",
+      "options": [
+        {
+          "text": "Bilateral adrenal venous sampling",
+          "rationale": "AVS lateralizes primary aldosteronism, not ACTH-dependent Cushing."
+        },
+        {
+          "text": "Bilateral inferior petrosal sinus sampling",
+          "rationale": "IPSS with CRH/desmopressin stimulation measures central-to-peripheral ACTH gradients (>2 baseline or >3 stimulated confirms pituitary source)."
+        },
+        {
+          "text": "Serum 17-hydroxyprogesterone assay",
+          "rationale": "Screens for 21-hydroxylase congenital adrenal hyperplasia."
+        },
+        {
+          "text": "Repeat 24-hour urinary free cortisol",
+          "rationale": "UFC confirms hypercortisolism but cannot localize the ACTH source."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cushing Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470218/",
+          "locator": "IPSS gold standard",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN09-Q1",
+      "unitId": "EN09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary aldosteronism 2025 guideline screening and lateralization",
+      "stem": "A 49-year-old man with hypertension (BP 156/96 mmHg) and normal serum K+ (4.0 mEq/L) has a markedly elevated plasma aldosterone-to-renin ratio (ARR) and suppressed renin. Adrenal CT shows a 1.1 cm left adrenal nodule. What is the best next step before considering adrenalectomy?",
+      "options": [
+        {
+          "text": "Bilateral adrenal venous sampling (AVS)",
+          "rationale": "In surgical candidates >35 years, AVS is required to confirm unilateral aldosterone hypersecretion vs incidental non-functioning adenoma."
+        },
+        {
+          "text": "Exclude primary aldosteronism due to normal K+",
+          "rationale": "Most primary aldosteronism patients are normokalemic; 2025 Endocrine Society screens all hypertensive adults."
+        },
+        {
+          "text": "Proceed directly to left adrenalectomy",
+          "rationale": "CT alone misclassifies lateralization in ~30-40% of older adults due to incidentalomas."
+        },
+        {
+          "text": "Start lisinopril and repeat ARR",
+          "rationale": "ACE inhibitors raise renin and do not replace AVS for surgical localization."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Endocrine Society · 2025 Primary Aldosteronism Guideline",
+          "url": "https://www.endocrine.org/clinical-practice-guidelines/primary-aldosteronism-2",
+          "locator": "Screening and AVS",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN09-Q2",
+      "unitId": "EN09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line medical therapy for bilateral adrenal hyperplasia",
+      "stem": "Adrenal venous sampling confirms bilateral idiopathic adrenal hyperplasia in a 52-year-old man with primary aldosteronism. Which first-line medication directly addresses the pathophysiology?",
+      "options": [
+        {
+          "text": "Bilateral total adrenalectomy",
+          "rationale": "Avoided in bilateral hyperplasia because it causes lifelong adrenal insufficiency."
+        },
+        {
+          "text": "Phenoxybenzamine",
+          "rationale": "Alpha-blocker used preoperatively in pheochromocytoma."
+        },
+        {
+          "text": "Spironolactone or eplerenone",
+          "rationale": "Mineralocorticoid receptor antagonists are first-line therapy for bilateral primary aldosteronism."
+        },
+        {
+          "text": "Fludrocortisone",
+          "rationale": "Fludrocortisone is a mineralocorticoid agonist used in Addison disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Hyperaldosteronism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499983/",
+          "locator": "Bilateral hyperplasia management",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN10-Q1",
+      "unitId": "EN10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary vs secondary adrenal insufficiency electrolytes",
+      "stem": "A 34-year-old man presents with fatigue, orthostatic hypotension, darkening of palmar creases and buccal mucosa, serum Na+ 128 mEq/L, and K+ 5.9 mEq/L. Why does hyperkalemia occur in this condition but NOT in pituitary ACTH deficiency?",
+      "options": [
+        {
+          "text": "Excess alpha-MSH blocks principal cell channels",
+          "rationale": "Alpha-MSH causes hyperpigmentation, not hyperkalemia."
+        },
+        {
+          "text": "Pituitary AI increases renal renin secretion",
+          "rationale": "Pituitary AI preserves normal RAAS without causing hyperkalemia."
+        },
+        {
+          "text": "Primary adrenal destruction causes aldosterone loss",
+          "rationale": "Addison disease destroys the zona glomerulosa; in pituitary AI, RAAS-driven aldosterone secretion remains intact."
+        },
+        {
+          "text": "ACTH directly stimulates renal potassium excretion",
+          "rationale": "Aldosterone (not ACTH) is the primary regulator of renal K+ excretion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Adrenal Insufficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441832/",
+          "locator": "Primary vs secondary pathophysiology",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN10-Q2",
+      "unitId": "EN10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Immediate treatment of acute adrenal crisis",
+      "stem": "A patient with known Addison disease arrives after viral gastroenteritis with BP 74/42 mmHg, confusion, glucose 52 mg/dL, and K+ 6.1 mEq/L. What is the immediate first-line management?",
+      "options": [
+        {
+          "text": "Oral fludrocortisone monotherapy",
+          "rationale": "Oral fludrocortisone acts too slowly and lacks glucocorticoid effect."
+        },
+        {
+          "text": "IV hydrocortisone plus IV 0.9% saline and dextrose",
+          "rationale": "Immediate high-dose IV hydrocortisone (provides both glucocorticoid and mineralocorticoid activity) + saline/dextrose is life-saving."
+        },
+        {
+          "text": "Wait for cosyntropin stimulation test results",
+          "rationale": "Never delay emergency hydrocortisone in suspected adrenal crisis."
+        },
+        {
+          "text": "IV norepinephrine without corticosteroids",
+          "rationale": "Vasopressors are poorly responsive without cortisol-mediated alpha-receptor permissiveness."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Adrenal Insufficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441832/",
+          "locator": "Adrenal crisis management",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN11-Q1",
+      "unitId": "EN11",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Preoperative alpha-before-beta rule in pheochromocytoma",
+      "stem": "A 41-year-old woman with episodic headaches, sweating, and palpitations has markedly elevated plasma-free metanephrines and a 3.5 cm right adrenal mass. Which medication must be initiated FIRST for 7-14 days before surgery?",
+      "options": [
+        {
+          "text": "Furosemide volume depletion",
+          "rationale": "Patients are volume-contracted and require high-sodium fluid expansion after alpha-blockade."
+        },
+        {
+          "text": "Labetalol as sole initial agent",
+          "rationale": "Labetalol has much stronger beta than alpha blockade and can still provoke paradoxical hypertension."
+        },
+        {
+          "text": "Phenoxybenzamine or doxazosin",
+          "rationale": "Alpha-adrenergic blockade must precede beta-blockade to prevent unopposed alpha-1 vasoconstriction and hypertensive crisis."
+        },
+        {
+          "text": "Propranolol monotherapy",
+          "rationale": "Beta-blockade before alpha-blockade eliminates beta-2 vasodilation and precipitates hypertensive crisis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Preoperative alpha blockade",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN11-Q2",
+      "unitId": "EN11",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Highest sensitivity biochemical screen for pheochromocytoma",
+      "stem": "Which initial biochemical test offers the highest sensitivity for diagnosing pheochromocytoma?",
+      "options": [
+        {
+          "text": "Plasma-free fractionated metanephrines",
+          "rationale": "Continuous intratumoral catecholamine methylation by COMT makes plasma-free metanephrines ~96-99% sensitive."
+        },
+        {
+          "text": "Percutaneous adrenal core biopsy",
+          "rationale": "Biopsy of an unsuspected pheochromocytoma can trigger fatal catecholamine crisis."
+        },
+        {
+          "text": "24-hour urinary vanillylmandelic acid",
+          "rationale": "VMA has lower sensitivity than fractionated metanephrines."
+        },
+        {
+          "text": "Random serum epinephrine level",
+          "rationale": "Episodic catecholamine release makes random epinephrine insensitive."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Pheochromocytoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK589700/",
+          "locator": "Biochemical screening",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN12-Q1",
+      "unitId": "EN12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "MEN 2B presentation and RET mutation",
+      "stem": "A 19-year-old tall man with Marfanoid habitus and multiple mucosal neuromas on his tongue and lips presents with a thyroid nodule and elevated serum calcitonin. Which genetic mutation and additional tumor must be screened BEFORE thyroidectomy?",
+      "options": [
+        {
+          "text": "RET mutation; screen for pheochromocytoma",
+          "rationale": "MEN 2B (RET gain-of-function) causes MTC, mucosal neuromas, Marfanoid habitus, and pheochromocytoma (must exclude/treat pheo before surgery)."
+        },
+        {
+          "text": "BRAF mutation; screen for insulinoma",
+          "rationale": "BRAF V600E is associated with papillary thyroid cancer, not MEN 2B."
+        },
+        {
+          "text": "MEN1 mutation; screen for gastrinoma",
+          "rationale": "MEN1 (menin) causes parathyroid, pituitary, and pancreatic tumors, not MTC/mucosal neuromas."
+        },
+        {
+          "text": "VHL mutation; screen for prolactinoma",
+          "rationale": "VHL causes hemangioblastomas, RCC, and pheochromocytoma, not MTC/neuromas."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Endocrine Neoplasia Type 2",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519054/",
+          "locator": "MEN 2B features",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN12-Q2",
+      "unitId": "EN12",
+      "format": "match",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "MEN syndromes gene and tumor triad match",
+      "stem": "Match the syndrome with its hallmark combination:\n1. MEN 1 — (a) Parathyroid, Pituitary, Pancreatic NET (menin)\n2. MEN 2A — (b) MTC, Pheochromocytoma, Parathyroid (RET)\n3. MEN 2B — (c) MTC, Pheochromocytoma, Mucosal neuromas (RET)",
+      "options": [
+        {
+          "text": "1-c, 2-b, 3-a",
+          "rationale": "Reverses MEN 1 and MEN 2B."
+        },
+        {
+          "text": "1-a, 2-c, 3-b",
+          "rationale": "Swaps MEN 2A and MEN 2B."
+        },
+        {
+          "text": "1-b, 2-a, 3-c",
+          "rationale": "Swaps MEN 1 and MEN 2A."
+        },
+        {
+          "text": "1-a, 2-b, 3-c",
+          "rationale": "MEN 1 = 3 Ps (menin); MEN 2A = MTC/Pheo/Parathyroid; MEN 2B = MTC/Pheo/Neuromas."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Endocrine Neoplasia Type 1",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536980/",
+          "locator": "MEN comparison",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN13-Q1",
+      "unitId": "EN13",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "SGLT2 inhibitor euglycemic DKA",
+      "stem": "A 55-year-old man with T2D taking empagliflozin presents 24 hours after laparoscopic cholecystectomy with nausea, pH 7.18, HCO3- 11 mEq/L, anion gap 24, serum beta-hydroxybutyrate 5.2 mmol/L, and blood glucose 178 mg/dL. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Metformin-associated lactic acidosis",
+          "rationale": "MALA produces elevated lactate without high beta-hydroxybutyrate ketonemia."
+        },
+        {
+          "text": "Type 1 distal renal tubular acidosis",
+          "rationale": "RTA causes normal anion gap acidosis without ketonemia."
+        },
+        {
+          "text": "SGLT2i-induced euglycemic DKA",
+          "rationale": "SGLT2 inhibitors promote glycosuria and raise glucagon:insulin ratios during perioperative fasting, causing HAGMA ketosis with glucose <250 mg/dL."
+        },
+        {
+          "text": "Hyperosmolar hyperglycemic state",
+          "rationale": "HHS requires glucose >600 mg/dL and minimal ketones."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Type 2 Diabetes Mellitus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513253/",
+          "locator": "SGLT2i adverse effects",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN13-Q2",
+      "unitId": "EN13",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "GLP-1 receptor agonist boxed contraindication",
+      "stem": "Before starting semaglutide for obesity and T2D, which personal or family history is a strict contraindication?",
+      "options": [
+        {
+          "text": "Heart failure with preserved EF",
+          "rationale": "Semaglutide improves symptoms and outcomes in obesity-related HFpEF."
+        },
+        {
+          "text": "Stage 3 chronic kidney disease",
+          "rationale": "GLP-1 RAs are safe and renoprotective in CKD."
+        },
+        {
+          "text": "Medullary thyroid carcinoma or MEN 2",
+          "rationale": "GLP-1 RAs carry a boxed warning against use in personal/family history of MTC or MEN 2 due to rodent C-cell tumor risk."
+        },
+        {
+          "text": "Primary hyperparathyroidism",
+          "rationale": "Not a boxed contraindication to GLP-1 receptor agonists."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Type 2 Diabetes Mellitus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513253/",
+          "locator": "GLP-1 RA contraindications",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN14-Q1",
+      "unitId": "EN14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Potassium threshold before starting IV insulin in DKA",
+      "stem": "A 21-year-old woman in DKA has glucose 490 mg/dL, pH 7.12, HCO3- 9 mEq/L, and serum K+ 2.9 mEq/L. After starting IV 0.9% saline, what is the critical next step?",
+      "options": [
+        {
+          "text": "Give IV sodium bicarbonate bolus",
+          "rationale": "Bicarbonate shifts K+ intracellularly further and is avoided unless pH <6.9."
+        },
+        {
+          "text": "Start high-dose IV regular insulin immediately",
+          "rationale": "Insulin before K+ repletion worsens severe hypokalemia."
+        },
+        {
+          "text": "Switch fluids to D5W immediately",
+          "rationale": "Dextrose is added only after glucose drops to 200-250 mg/dL."
+        },
+        {
+          "text": "Hold insulin and infuse IV potassium first",
+          "rationale": "If serum K+ <3.3 mEq/L, starting insulin drives K+ intracellularly and risks fatal arrhythmias; replete K+ above 3.3 first."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetic Ketoacidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+          "locator": "Hypokalemia rule",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN14-Q2",
+      "unitId": "EN14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Transitioning off IV insulin in resolving DKA",
+      "stem": "After 6 hours of DKA therapy, a patient's blood glucose is 190 mg/dL, pH is 7.22, HCO3- is 13 mEq/L, and anion gap is 19 mEq/L. What is the correct next adjustment?",
+      "options": [
+        {
+          "text": "Switch to oral metformin",
+          "rationale": "Metformin is inappropriate in acute DKA."
+        },
+        {
+          "text": "Add D5 to IV fluids and continue insulin",
+          "rationale": "Ketoacidosis has not resolved (AG still 19); add dextrose to prevent hypoglycemia while keeping IV insulin running until AG closes."
+        },
+        {
+          "text": "Stop IV insulin immediately",
+          "rationale": "Stopping insulin before anion gap closure causes rebound ketoacidosis."
+        },
+        {
+          "text": "Give IV glucagon bolus",
+          "rationale": "Glucagon stimulates ketogenesis and worsens DKA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Diabetic Ketoacidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+          "locator": "Anion gap closure",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN15-Q1",
+      "unitId": "EN15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "21-hydroxylase vs 11-beta-hydroxylase CAH",
+      "stem": "A 46,XX newborn presents with virilized external genitalia, hypertension (BP 112/74 mmHg), and serum K+ 2.8 mEq/L. Which adrenal enzyme is deficient?",
+      "options": [
+        {
+          "text": "Aldosterone synthase",
+          "rationale": "Causes isolated hypoaldosteronism with salt wasting and normal genitalia."
+        },
+        {
+          "text": "21-hydroxylase",
+          "rationale": "21-OH deficiency causes salt-wasting hypotension and hyperkalemia."
+        },
+        {
+          "text": "11-beta-hydroxylase",
+          "rationale": "11-beta-OH deficiency causes excess androgens (XX virilization) plus excess 11-deoxycorticosterone (mineralocorticoid hypertension + hypokalemia)."
+        },
+        {
+          "text": "17-alpha-hydroxylase",
+          "rationale": "17-alpha-OH deficiency causes low sex steroids (no XX virilization) with hypertension."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Congenital Adrenal Hyperplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448098/",
+          "locator": "11-beta-OH vs 21-OH",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "EN15-Q2",
+      "unitId": "EN15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "17-alpha-hydroxylase deficiency presentation",
+      "stem": "A 17-year-old phenotypic girl with primary amenorrhea, absent pubic hair, BP 164/98 mmHg, and serum K+ 2.9 mEq/L has a 46,XY karyotype and bilateral intra-abdominal testes. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "5-alpha-reductase",
+          "rationale": "Causes XY undervirilization with normal blood pressure and normal K+."
+        },
+        {
+          "text": "21-hydroxylase",
+          "rationale": "Causes salt wasting and hyperandrogenism rather than undervirilization."
+        },
+        {
+          "text": "11-beta-hydroxylase",
+          "rationale": "Causes excess androgens, not XY undervirilization."
+        },
+        {
+          "text": "17-alpha-hydroxylase",
+          "rationale": "Blocks sex steroid and cortisol synthesis (XY female phenotype) while shunting into DOC/corticosterone (hypertension + hypokalemia)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Congenital Adrenal Hyperplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448098/",
+          "locator": "17-alpha-OH deficiency",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}

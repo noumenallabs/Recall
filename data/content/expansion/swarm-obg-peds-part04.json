@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-obg-peds-part04",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5I151",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Most Effective Reversible Contraception",
+      "stem": "A 25-year-old woman seeks the most effective reversible method of contraception with the lowest typical-use Pearl Index (<0.1 pregnancies per 100 woman-years). Which method should be recommended?",
+      "options": [
+        {
+          "text": "Subdermal etonogestrel implant",
+          "rationale": "The etonogestrel subdermal implant (~0.05% failure rate) and LNG-IUS (~0.2%) are the most effective reversible contraceptives (LARCs), surpassing even tubal sterilization."
+        },
+        {
+          "text": "Male latex condom barrier method",
+          "rationale": "Male condoms have a typical-use failure rate of ~13–18%, though they uniquely protect against STIs."
+        },
+        {
+          "text": "Depot medroxyprogesterone injection",
+          "rationale": "DMPA has a typical-use failure rate of ~4–6% due to delayed repeat injections."
+        },
+        {
+          "text": "Combined oral contraceptive pill",
+          "rationale": "COCPs have a typical-use failure rate of ~7–9% due to missed pills."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Contraceptive Efficacy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I152",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Most Effective Emergency Contraception",
+      "stem": "A 23-year-old woman presents 96 hours after an episode of unprotected sexual intercourse requesting the single most effective form of emergency contraception. What is the best option?",
+      "options": [
+        {
+          "text": "Oral misoprostol 800 micrograms",
+          "rationale": "Misoprostol is not an emergency contraceptive; it is an abortifacient/uterotonic."
+        },
+        {
+          "text": "Copper intrauterine device insertion",
+          "rationale": "Copper IUD insertion within 5 days (120 hours) of unprotected intercourse is the most effective emergency contraceptive (>99% efficacy) and provides ongoing 10-year contraception."
+        },
+        {
+          "text": "Single-dose levonorgestrel 1.5 mg",
+          "rationale": "Levonorgestrel EC is most effective within 72 hours and has significantly lower efficacy at 96 hours than copper IUD or ulipristal."
+        },
+        {
+          "text": "Combined estrogen-progestin Yuzpe pills",
+          "rationale": "The Yuzpe regimen has the lowest efficacy and highest nausea/vomiting side effects among EC options."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Emergency Contraception",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I153",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "COCP Absolute Contraindication (WHO MEC 4)",
+      "stem": "A 30-year-old woman requests combined oral contraceptive pills. Which medical condition in her history is an absolute contraindication (WHO MEC Category 4) to estrogen-containing pills?",
+      "options": [
+        {
+          "text": "History of iron deficiency anemia",
+          "rationale": "COCPs actually reduce menstrual blood loss and help improve iron deficiency anemia."
+        },
+        {
+          "text": "Uncomplicated uterine leiomyomas",
+          "rationale": "Uterine fibroids are WHO MEC Category 1 for COCPs and often benefit from reduced bleeding."
+        },
+        {
+          "text": "Migraine with visual aura",
+          "rationale": "Migraine with aura at any age is WHO MEC Category 4 for combined hormonal contraceptives due to markedly increased ischemic stroke risk; progestin-only methods or copper IUD are safe."
+        },
+        {
+          "text": "Controlled hypothyroidism on T4",
+          "rationale": "Hypothyroidism is WHO MEC Category 1 and not a contraindication to COCPs."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Medical Eligibility Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I154",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Postpartum Contraception in Breastfeeding Mother",
+      "stem": "A 27-year-old exclusively breastfeeding mother presents 3 weeks postpartum requesting contraception. Why should combined oral contraceptive pills be avoided right now?",
+      "options": [
+        {
+          "text": "Copper IUD cannot be used postpartum",
+          "rationale": "Copper IUD can be inserted immediately postpartum (within 48 hours) or after 4 weeks postpartum."
+        },
+        {
+          "text": "Lactation prevents all pregnancies",
+          "rationale": "LAM is only effective if exclusively breastfeeding, amenorrheic, and <6 months postpartum."
+        },
+        {
+          "text": "Progestins are toxic to the newborn",
+          "rationale": "Progestin-only pills, implants, and LNG-IUS are safe during breastfeeding and do not harm the infant."
+        },
+        {
+          "text": "Estrogen raises VTE and lowers milk",
+          "rationale": "In the first 6 weeks postpartum, estrogen-containing COCPs are WHO MEC 4 due to high thromboembolic risk and potential suppression of breast milk supply; POPs, implants, or IUDs are preferred."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Postpartum Contraception",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I155",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Levonorgestrel IUS Primary Mechanism",
+      "stem": "A 34-year-old woman with heavy menstrual bleeding receives a 52-mg levonorgestrel-releasing intrauterine system (LNG-IUS). What is its primary contraceptive mechanism of action?",
+      "options": [
+        {
+          "text": "Cervical mucus thickening and atrophy",
+          "rationale": "LNG-IUS primarily acts locally by thickening cervical mucus (impeding sperm penetration) and inducing endometrial decidualization/atrophy; most cycles remain ovulatory."
+        },
+        {
+          "text": "Permanent occlusion of fallopian tubes",
+          "rationale": "LNG-IUS is completely reversible and does not structurally occlude the fallopian tubes."
+        },
+        {
+          "text": "Complete suppression of pituitary FSH",
+          "rationale": "Unlike COCPs or DMPA, LNG-IUS does not consistently suppress ovulation or pituitary gonadotropins."
+        },
+        {
+          "text": "Destruction of fertilized blastocysts",
+          "rationale": "The primary mechanism is pre-fertilization (thickened cervical mucus and impaired sperm motility)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Intrauterine Device Placement and Removal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557403/",
+          "locator": "Mechanism of Action",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I156",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Copper-T 380A Duration and Mechanism",
+      "stem": "Under India's National Family Planning Programme, a 28-year-old woman has a CuT-380A inserted. What is its approved duration of contraceptive efficacy?",
+      "options": [
+        {
+          "text": "Three years of effective contraception",
+          "rationale": "3 years is the duration of the etonogestrel single-rod subdermal implant (Nexplanon), not CuT-380A."
+        },
+        {
+          "text": "Ten years of effective contraception",
+          "rationale": "CuT-380A is approved for 10 years of use (CuT-375/Multiload for 5 years), acting primarily via copper-ion spermicidal and sterile inflammatory effects preventing fertilization."
+        },
+        {
+          "text": "Five years of effective contraception",
+          "rationale": "5 years is the duration of CuT-375 (Multiload) and older LNG-IUS labeling (now up to 8 years for 52 mg)."
+        },
+        {
+          "text": "Two years of effective contraception",
+          "rationale": "Copper IUDs provide much longer protection than 2 years."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Intrauterine Device Placement and Removal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557403/",
+          "locator": "IUD Specifications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I157",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Missing IUD Strings Management",
+      "stem": "A 29-year-old woman using a Copper IUD for 2 years presents for routine checkup and the clinician cannot visualize the IUD strings at the cervical os. Her urine pregnancy test is negative. What is the appropriate next step?",
+      "options": [
+        {
+          "text": "Insert a second copper IUD immediately",
+          "rationale": "Never insert a second IUD before confirming whether the first was expelled or perforated."
+        },
+        {
+          "text": "Start empiric intravenous antibiotics",
+          "rationale": "Missing strings without fever or pelvic tenderness do not indicate infection."
+        },
+        {
+          "text": "Perform transvaginal pelvic ultrasound",
+          "rationale": "When IUD strings are missing, first rule out pregnancy, then perform transvaginal ultrasound to confirm intrauterine position; if absent on ultrasound, obtain an abdominal/pelvic X-ray to exclude perforation."
+        },
+        {
+          "text": "Schedule immediate diagnostic laparoscopy",
+          "rationale": "Most missing strings are simply coiled in the endocervical canal with the IUD properly inside the uterus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Intrauterine Device Placement and Removal",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557403/",
+          "locator": "Complications Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I158",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Centchroman (Chhaya) Mechanism",
+      "stem": "Under India's family planning program, a 26-year-old breastfeeding mother chooses Chhaya (ormeloxifene/centchroman), a non-steroidal oral contraceptive taken twice weekly for 3 months then once weekly. What is its pharmacologic class?",
+      "options": [
+        {
+          "text": "Aromatase enzyme competitive inhibitor",
+          "rationale": "Letrozole is an aromatase inhibitor used for ovulation induction, not contraception."
+        },
+        {
+          "text": "Pure synthetic progestin receptor agonist",
+          "rationale": "Centchroman is non-steroidal and is not a progestin."
+        },
+        {
+          "text": "Gonadotropin-releasing hormone antagonist",
+          "rationale": "Centchroman does not inhibit GnRH receptors or suppress the HPO axis."
+        },
+        {
+          "text": "Selective estrogen receptor modulator",
+          "rationale": "Centchroman (ormeloxifene) is a non-steroidal SERM with weak estrogenic and potent anti-estrogenic activity that creates endometrial-embryonic asynchrony to prevent implantation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Non-Steroidal Contraceptives",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I159",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "DMPA Injectable Contraceptive Side Effect",
+      "stem": "A 24-year-old woman using depot medroxyprogesterone acetate (DMPA 150 mg IM q3 months) for 3 years asks about long-term adverse effects. Which reversible metabolic effect is classically associated with DMPA?",
+      "options": [
+        {
+          "text": "Reversible loss of bone mineral density",
+          "rationale": "DMPA suppresses ovarian estradiol, causing reversible bone mineral density loss (and delayed return of fertility averaging 9–10 months), along with amenorrhea/weight gain."
+        },
+        {
+          "text": "Markedly elevated risk of DVT/PE",
+          "rationale": "Estrogen-containing COCPs—not progestin-only DMPA—are the primary cause of contraceptive-associated VTE."
+        },
+        {
+          "text": "Increased risk of endometrial cancer",
+          "rationale": "DMPA strongly PROTECTS against endometrial cancer (~80% risk reduction)."
+        },
+        {
+          "text": "Permanent irreversible premature menopause",
+          "rationale": "Fertility returns after DMPA discontinuation (typically within 9–18 months); it does not cause permanent menopause."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Progestin-Only Methods",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I160",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "MTP Amendment Act 2021 Gestational Limit",
+      "stem": "Under India's Medical Termination of Pregnancy (Amendment) Act 2021, up to what gestational age is termination permitted for special categories (such as survivors of sexual assault, minors, or change in marital status) with the opinion of two registered medical practitioners?",
+      "options": [
+        {
+          "text": "Up to twenty weeks gestation maximum",
+          "rationale": "20 weeks was the prior maximum under the 1971 Act, extended to 24 weeks in 2021 for special categories."
+        },
+        {
+          "text": "Up to twenty-four weeks gestation",
+          "rationale": "The MTP Amendment Act 2021 expanded the upper limit from 20 to 24 weeks for special categories (2 RMPs required between 20–24 weeks; 1 RMP up to 20 weeks; no upper limit for substantial fetal abnormalities via Medical Board)."
+        },
+        {
+          "text": "Up to thirty-two weeks by one doctor",
+          "rationale": "Beyond 24 weeks, termination is allowed only for substantial fetal abnormalities approved by a state Medical Board."
+        },
+        {
+          "text": "Up to twelve weeks gestation only",
+          "rationale": "12 weeks was the old 1971 limit for a single RMP; now 1 RMP suffices up to 20 weeks."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "MTP Guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I161",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Medical Abortion Regimen Mechanism",
+      "stem": "A 25-year-old woman at 7 weeks of gestation requests medical termination of pregnancy using mifepristone 200 mg oral followed 24–48 hours later by misoprostol 800 mcg buccal/vaginal. How does mifepristone act?",
+      "options": [
+        {
+          "text": "Selective beta-2 adrenergic blocker",
+          "rationale": "Mifepristone acts on nuclear progesterone (and glucocorticoid) receptors, not adrenergic receptors."
+        },
+        {
+          "text": "Direct prostaglandin F2-alpha agonist",
+          "rationale": "Misoprostol is a PGE1 analog that induces contractions; mifepristone is an antiprogestin."
+        },
+        {
+          "text": "Competitive progesterone receptor blocker",
+          "rationale": "Mifepristone (RU-486) is a competitive progesterone receptor antagonist causing decidual necrosis, trophoblast detachment, cervical softening, and sensitization of the myometrium to misoprostol."
+        },
+        {
+          "text": "Inhibitor of dihydrofolate reductase",
+          "rationale": "Methotrexate inhibits dihydrofolate reductase, not mifepristone."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Medical Abortion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I162",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vasectomy Post-Procedure Contraception",
+      "stem": "A 34-year-old man undergoes no-scalpel vasectomy. When can the couple safely discontinue backup contraception?",
+      "options": [
+        {
+          "text": "Immediately after the skin heals",
+          "rationale": "Viable sperm persist in the distal vas deferens and seminal vesicles for weeks after vasectomy."
+        },
+        {
+          "text": "Exactly seven days after surgery",
+          "rationale": "Seven days is far too early to clear residual sperm from the reproductive tract."
+        },
+        {
+          "text": "After one single ejaculation post-op",
+          "rationale": "One ejaculation does not clear the distal ductal system of motile sperm."
+        },
+        {
+          "text": "After 3 months and azoospermia confirm",
+          "rationale": "Sperm remain stored distal to the vasectomy site; backup contraception is required for ~3 months (or ~20 ejaculations) until a post-vasectomy semen analysis confirms azoospermia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Male Sterilization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I163",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rotterdam Criteria for PCOS",
+      "stem": "A 24-year-old woman presents with oligomenorrhea (cycles every 55 days), facial hirsutism (Ferriman-Gallwey score 12), and normal pelvic ultrasound. Prolactin, TSH, and 17-OH progesterone are normal. Does she meet Rotterdam criteria for PCOS?",
+      "options": [
+        {
+          "text": "Yes; two of three criteria met",
+          "rationale": "Rotterdam criteria require at least 2 of 3 features (after excluding mimics): (1) oligo/anovulation, (2) clinical/biochemical hyperandrogenism, (3) polycystic ovaries on USG. Ultrasound is not mandatory if 1 & 2 are present."
+        },
+        {
+          "text": "No; LH:FSH ratio >3 is mandatory",
+          "rationale": "An elevated LH:FSH ratio is supportive but NOT part of the formal Rotterdam diagnostic criteria."
+        },
+        {
+          "text": "No; BMI >30 kg/m2 is mandatory",
+          "rationale": "Lean PCOS is well recognized; obesity is neither necessary nor sufficient for diagnosis."
+        },
+        {
+          "text": "No; polycystic ovaries are mandatory",
+          "rationale": "Polycystic ovarian morphology is only 1 of 3 criteria; only 2 of 3 are needed for diagnosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Polycystic Ovarian Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I164",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "PCOS Ovulation Induction First-Line Drug",
+      "stem": "A 27-year-old woman with PCOS (BMI 29 kg/m2) and anovulatory infertility desires pregnancy. After lifestyle modification, what is the current first-line pharmacologic agent for ovulation induction?",
+      "options": [
+        {
+          "text": "Laparoscopic ovarian drilling first",
+          "rationale": "Ovarian drilling is a second-line surgical option for medication-resistant PCOS."
+        },
+        {
+          "text": "Oral letrozole",
+          "rationale": "Letrozole (an aromatase inhibitor) has superseded clomiphene citrate as first-line ovulation induction in PCOS due to higher live birth rates and lower multiple-gestation rates."
+        },
+        {
+          "text": "Oral metformin monotherapy daily",
+          "rationale": "Metformin improves insulin sensitivity but has significantly lower live birth rates than letrozole for ovulation induction."
+        },
+        {
+          "text": "Injectable gonadotropins first-line",
+          "rationale": "Gonadotropins are second-line due to high costs and risks of OHSS and high-order multiple pregnancy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "PCOS Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I165",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ovarian Hyperstimulation Syndrome Pathophysiology",
+      "stem": "A 29-year-old woman with PCOS undergoing IVF develops severe abdominal distension, ascites, pleural effusion, hemoconcentration (Hct 49%), and oliguria 5 days after hCG trigger. Which mediator drives the capillary leak in OHSS?",
+      "options": [
+        {
+          "text": "Pituitary prolactin hypersecretion",
+          "rationale": "Prolactin does not cause third-spacing or capillary leak syndrome."
+        },
+        {
+          "text": "Adrenal aldosterone deficiency",
+          "rationale": "In OHSS, secondary activation of the renin-angiotensin-aldosterone system occurs due to intravascular depletion."
+        },
+        {
+          "text": "Vascular endothelial growth factor (VEGF)",
+          "rationale": "Exogenous hCG stimulates hyperstimulated granulosa-lutein cells to overproduce VEGF, causing massive systemic capillary permeability, third-spacing, hemoconcentration, and thrombosis risk."
+        },
+        {
+          "text": "Ovarian inhibin B suppression",
+          "rationale": "Inhibin B suppresses FSH and does not mediate vascular hyperpermeability."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "ART Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I166",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Semen Analysis Lower Reference Limits",
+      "stem": "During evaluation of an infertile couple, the male partner's semen analysis shows volume 2.0 mL, concentration 12 million/mL, total motility 45%, and normal forms 5%. According to WHO 6th edition (2021) criteria, which abnormality is present?",
+      "options": [
+        {
+          "text": "Teratozoospermia (<4% morphology)",
+          "rationale": "Normal morphology of 5% exceeds the WHO lower reference limit of 4%."
+        },
+        {
+          "text": "Hypospermia (<1.4 mL volume)",
+          "rationale": "Semen volume of 2.0 mL is above the WHO lower reference limit of 1.4 mL."
+        },
+        {
+          "text": "Asthenozoospermia (<42% motility)",
+          "rationale": "Total motility of 45% exceeds the WHO lower reference limit of 42%."
+        },
+        {
+          "text": "Oligozoospermia (<16 million/mL)",
+          "rationale": "WHO 6th edition (2021) lower reference limits are volume >=1.4 mL, concentration >=16 million/mL (previously 15 million/mL), total motility >=42%, and normal morphology >=4%; 12 million/mL is oligozoospermia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Male Factor Infertility",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I167",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tubal Patency Gold Standard Test",
+      "stem": "A 30-year-old woman with 2 years of primary infertility and a history of pelvic inflammatory disease needs definitive evaluation of both tubal patency and peritubal adhesions. What is the gold-standard test?",
+      "options": [
+        {
+          "text": "Diagnostic laparoscopy with chromopertubation",
+          "rationale": "Laparoscopy with methylene blue chromopertubation directly visualizes tubal spill, peritubal adhesions, and endometriosis, making it the gold standard (HSG is the initial screening test)."
+        },
+        {
+          "text": "Post-coital cervical mucus test",
+          "rationale": "The post-coital test is obsolete and evaluates cervical mucus-sperm interaction, not tubal patency."
+        },
+        {
+          "text": "Serum mid-luteal progesterone level",
+          "rationale": "Mid-luteal progesterone confirms ovulation (>3 ng/mL or >10 ng/mL), not tubal patency."
+        },
+        {
+          "text": "Day-3 serum anti-Mullerian hormone",
+          "rationale": "AMH measures ovarian reserve, not fallopian tube patency."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Tubal Factor Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I168",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ovarian Reserve Best Cycle-Independent Marker",
+      "stem": "A 36-year-old woman planning IVF asks which single serum biomarker best reflects her functional ovarian reserve and can be drawn on any day of the menstrual cycle.",
+      "options": [
+        {
+          "text": "Day-21 serum progesterone level",
+          "rationale": "Mid-luteal progesterone reflects corpus luteum function/ovulation, not follicular reserve."
+        },
+        {
+          "text": "Anti-Mullerian hormone (AMH)",
+          "rationale": "AMH is secreted by granulosa cells of preantral and small antral follicles, correlates strongly with oocyte yield, and remains relatively stable throughout the menstrual cycle."
+        },
+        {
+          "text": "Mid-cycle luteinizing hormone surge",
+          "rationale": "LH surge triggers ovulation and varies dramatically by cycle day."
+        },
+        {
+          "text": "Random serum estradiol level",
+          "rationale": "Estradiol fluctuates markedly across follicular and luteal phases and does not independently measure reserve."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Ovarian Reserve Testing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I169",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Amenorrhea Turner Syndrome",
+      "stem": "A 16-year-old girl presents with primary amenorrhea, short stature (138 cm), webbed neck, shield chest, and absent breast development. Labs show FSH 84 mIU/mL and estradiol <15 pg/mL. What is the karyotype and diagnosis?",
+      "options": [
+        {
+          "text": "46,XX Mullerian agenesis (MRKH)",
+          "rationale": "MRKH syndrome has normal ovarian function (normal FSH, normal breast and pubic hair development) with absent uterus/upper vagina."
+        },
+        {
+          "text": "47,XXY Klinefelter syndrome",
+          "rationale": "Klinefelter syndrome occurs in phenotypic males with small firm testes and tall eunuchoid habitus."
+        },
+        {
+          "text": "45,X Turner syndrome (hypergonadotropic)",
+          "rationale": "Primary ovarian insufficiency with streak gonads in 45,X Turner syndrome produces hypergonadotropic hypogonadism (very high FSH, low estradiol) and classic somatic stigmata."
+        },
+        {
+          "text": "46,XY complete androgen insensitivity",
+          "rationale": "CAIS presents with normal-to-tall stature, well-developed breasts (Tanner 4–5), absent pubic/axillary hair, and blind vagina."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Primary Amenorrhea",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I170",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MRKH Syndrome vs Complete Androgen Insensitivity",
+      "stem": "A 17-year-old phenotypically female adolescent presents with primary amenorrhea, Tanner stage 5 breast development, normal axillary and pubic hair, a 2 cm blind-ending vaginal pouch, and absent uterus on MRI. Serum testosterone is in the normal female range. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Kallmann hypogonadotropic syndrome",
+          "rationale": "Kallmann syndrome presents with anosmia, absent breast development, and low FSH/LH."
+        },
+        {
+          "text": "Complete androgen insensitivity syndrome",
+          "rationale": "CAIS (46,XY) features absent/scant pubic and axillary hair and male-range serum testosterone levels."
+        },
+        {
+          "text": "Imperforate hymen with hematocolpos",
+          "rationale": "Imperforate hymen presents with cyclic pelvic pain, a bluish bulging membrane, and a normal uterus distended with blood."
+        },
+        {
+          "text": "Mayer-Rokitansky-Kuster-Hauser syndrome",
+          "rationale": "MRKH (46,XX Mullerian agenesis) features normal ovaries, normal breasts AND normal pubic/axillary hair (normal female androgens), with absent uterus/upper two-thirds of vagina."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Primary Amenorrhea",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I171",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Complete Androgen Insensitivity Gonadectomy Timing",
+      "stem": "An 18-year-old woman with confirmed 46,XY complete androgen insensitivity syndrome (CAIS) has bilateral inguinal testes. When is bilateral gonadectomy recommended?",
+      "options": [
+        {
+          "text": "After completion of pubertal feminization",
+          "rationale": "In CAIS, gonadectomy is deferred until after spontaneous puberty (late adolescence/early adulthood) so endogenous testosterone aromatizes to estrogen for normal breast/bone maturation; malignancy risk before puberty is <1%."
+        },
+        {
+          "text": "Immediately during neonatal infancy",
+          "rationale": "Early gonadectomy in CAIS prevents natural pubertal breast and bone development and is unnecessary given negligible prepubertal tumor risk."
+        },
+        {
+          "text": "Never because gonads never turn malignant",
+          "rationale": "Undescended intra-abdominal/inguinal testes carry an increasing germ cell tumor (gonadoblastoma/dysgerminoma) risk after puberty."
+        },
+        {
+          "text": "Only after spontaneous pregnancy occurs",
+          "rationale": "Patients with CAIS lack a uterus and ovaries and cannot become spontaneously pregnant."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Disorders of Sex Development",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I172",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Asherman Syndrome Evaluation",
+      "stem": "A 31-year-old woman develops secondary amenorrhea 6 months after a vigorous dilation and curettage for postpartum hemorrhage. Urine pregnancy test, TSH, prolactin, and FSH are normal, and she fails to bleed after an estrogen-progestin challenge test. What is the diagnosis and gold-standard treatment?",
+      "options": [
+        {
+          "text": "Hyperprolactinemia; oral cabergoline",
+          "rationale": "Normal serum prolactin excludes hyperprolactinemia."
+        },
+        {
+          "text": "Asherman syndrome; hysteroscopic lysis",
+          "rationale": "Failure to bleed after combined estrogen-progestin challenge indicates outflow/endometrial pathology (Asherman intrauterine synechiae); hysteroscopic adhesiolysis followed by estrogen/balloon barrier is gold standard."
+        },
+        {
+          "text": "Hypothalamic amenorrhea; weight gain",
+          "rationale": "Hypothalamic amenorrhea responds with withdrawal bleeding after an estrogen-progestin challenge."
+        },
+        {
+          "text": "Premature ovarian insufficiency; HRT",
+          "rationale": "Normal FSH rules out premature ovarian insufficiency (which shows FSH >25–40 mIU/mL)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Secondary Amenorrhea",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I173",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prolactinoma First-Line Treatment",
+      "stem": "A 28-year-old woman presents with secondary amenorrhea, bilateral galactorrhea, serum prolactin of 145 ng/mL, and a 7 mm pituitary microadenoma on MRI. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Combined oral contraceptive pills alone",
+          "rationale": "COCPs do not lower prolactin or restore fertility in a woman with a prolactinoma."
+        },
+        {
+          "text": "Transsphenoidal pituitary resection",
+          "rationale": "Surgery is reserved for dopamine-agonist-resistant tumors, intolerance, or pituitary apoplexy with visual loss."
+        },
+        {
+          "text": "Oral cabergoline dopamine agonist",
+          "rationale": "Cabergoline (a D2 receptor agonist) is first-line therapy for both micro- and macroprolactinomas, normalizing prolactin, restoring ovulation, and shrinking tumors with better tolerability than bromocriptine."
+        },
+        {
+          "text": "Stereotactic pituitary radiotherapy",
+          "rationale": "Radiotherapy is a last-resort option for refractory aggressive adenomas due to hypopituitarism risk."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Hyperprolactinemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I174",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Endometriosis Gold Standard Diagnosis",
+      "stem": "A 30-year-old woman presents with progressive dysmenorrhea, deep dyspareunia, dyschezia, and 2 years of infertility. Exam reveals tender uterosacral ligament nodularity and a fixed retroverted uterus. What is the gold-standard method for definitive diagnosis?",
+      "options": [
+        {
+          "text": "Serum CA-125 tumor marker assay",
+          "rationale": "CA-125 is nonspecific and neither sensitive nor specific enough to diagnose endometriosis."
+        },
+        {
+          "text": "Hysterosalpingography contrast study",
+          "rationale": "HSG assesses the uterine cavity and tubal lumen but cannot visualize peritoneal endometriotic implants."
+        },
+        {
+          "text": "Endometrial pipelle office biopsy",
+          "rationale": "Endometrial biopsy samples eutopic endometrium and cannot detect extrauterine peritoneal endometriosis."
+        },
+        {
+          "text": "Laparoscopy with lesion biopsy",
+          "rationale": "Direct laparoscopic visualization of classic 'powder-burn' lesions with histologic confirmation of ectopic endometrial glands and stroma remains the definitive diagnostic gold standard."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Endometriosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567777/",
+          "locator": "Evaluation and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I175",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Endometrioma Ultrasound Classic Appearance",
+      "stem": "A 29-year-old woman with chronic pelvic pain undergoes transvaginal ultrasonography, which reveals a 5 cm unilocular ovarian cyst filled with diffuse, homogeneous low-level internal echoes ('ground-glass' appearance) and no internal Doppler flow. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Ovarian endometrioma (chocolate cyst)",
+          "rationale": "A unilocular cyst with homogeneous low-level 'ground-glass' echogenicity and absent internal vascularity is the classic sonographic appearance of an ovarian endometrioma."
+        },
+        {
+          "text": "Ovarian serous cystadenocarcinoma",
+          "rationale": "Malignancy shows thick septations, papillary projections with internal Doppler blood flow, and ascites."
+        },
+        {
+          "text": "Simple functional follicular cyst",
+          "rationale": "Simple follicular cysts are completely anechoic (black) with posterior acoustic enhancement."
+        },
+        {
+          "text": "Mature cystic teratoma (dermoid)",
+          "rationale": "Dermoid cysts show Rokitansky nodules, acoustic shadowing, and echogenic hair-fluid lines (tip-of-the-iceberg sign)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Endometriosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567777/",
+          "locator": "Imaging Features",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I176",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Endometriosis First-Line Medical Therapy",
+      "stem": "A 26-year-old woman with painful endometriosis who does NOT currently desire pregnancy seeks medical symptom relief. Which pharmacologic regimen is first-line?",
+      "options": [
+        {
+          "text": "Oral clomiphene citrate monthly",
+          "rationale": "Clomiphene induces ovulation and does not treat endometriosis pain."
+        },
+        {
+          "text": "Combined hormonal pills or progestins",
+          "rationale": "NSAIDs combined with continuous or cyclic combined hormonal contraceptives or progestins (e.g., dienogest, norethindrone, LNG-IUS) are first-line medical therapy for endometriosis pain."
+        },
+        {
+          "text": "Oral danazol 800 mg daily first",
+          "rationale": "Danazol causes severe androgenic side effects (hirsutism, voice deepening) and is rarely used today."
+        },
+        {
+          "text": "Immediate bilateral oophorectomy",
+          "rationale": "Definitive extirpative surgery is a last resort, never first-line in a 26-year-old woman."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Endometriosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567777/",
+          "locator": "Medical Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I177",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Adenomyosis Classic Presentation and MRI",
+      "stem": "A 42-year-old multiparous woman presents with worsening heavy menstrual bleeding and severe dysmenorrhea. Exam shows a symmetrically enlarged, globular, soft, tender uterus of 12-week size. Pelvic MRI shows a junctional zone thickness of 15 mm. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Subserosal uterine leiomyoma",
+          "rationale": "Fibroids produce an asymmetric, irregular, firm, non-tender nodular uterus rather than diffuse junctional zone thickening."
+        },
+        {
+          "text": "Acute pelvic inflammatory disease",
+          "rationale": "PID presents with fever, cervical motion tenderness, and mucopurulent discharge rather than chronic junctional zone >12 mm."
+        },
+        {
+          "text": "Uterine adenomyosis condition",
+          "rationale": "Adenomyosis (ectopic endometrial glands/stroma within myometrium) classically causes a symmetrically enlarged globular tender uterus in multiparous women >40 with MRI junctional zone >12 mm."
+        },
+        {
+          "text": "Endometrial polyp in cavity",
+          "rationale": "Endometrial polyps cause intermenstrual bleeding with a normal-sized uterus and focal intracavitary mass."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Endometriosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567777/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I178",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "PALM-COEIN AUB Classification",
+      "stem": "Under the FIGO PALM-COEIN classification of abnormal uterine bleeding in non-pregnant reproductive-age women, which group represents purely STRUCTURAL uterine causes?",
+      "options": [
+        {
+          "text": "Prolapse, Atrophy, Laceration, Myometritis",
+          "rationale": "These are not the components of the FIGO PALM-COEIN acronym."
+        },
+        {
+          "text": "PCOS, Amenorrhea, Luteal, Menopause",
+          "rationale": "These are endocrine/ovulatory conditions, not the PALM structural categories."
+        },
+        {
+          "text": "Coagulopathy, Ovulatory, Endometrial, Iatrogenic",
+          "rationale": "COEIN represents the non-structural (functional/systemic) etiologies of AUB."
+        },
+        {
+          "text": "Polyp, Adenomyosis, Leiomyoma, Malignancy",
+          "rationale": "PALM = structural causes (Polyp, Adenomyosis, Leiomyoma, Malignancy/hyperplasia); COEIN = non-structural causes (Coagulopathy, Ovulatory dysfunction, Endometrial, Iatrogenic, Not yet classified)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Abnormal Uterine Bleeding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I179",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Submucosal Fibroid Bleeding Mechanism",
+      "stem": "A 36-year-old woman has severe heavy menstrual bleeding and iron deficiency anemia (Hb 7.9 g/dL). Which FIGO leiomyoma location causes the most severe menorrhagia and infertility even when small?",
+      "options": [
+        {
+          "text": "Submucosal leiomyoma (FIGO 0-2)",
+          "rationale": "Submucosal fibroids distort the endometrial cavity, increase endometrial surface area, and impair spiral arteriole hemostasis, causing severe menorrhagia and implantation failure."
+        },
+        {
+          "text": "Broad ligament fibroid (FIGO 8)",
+          "rationale": "Intraligamentous fibroids cause ureteric compression or pelvic mass symptoms, not primary menorrhagia."
+        },
+        {
+          "text": "Pedunculated subserosal (FIGO 7)",
+          "rationale": "Subserosal fibroids project outward into the peritoneal cavity and primarily cause bulk/pressure symptoms or torsion."
+        },
+        {
+          "text": "Cervical stromal fibroid (FIGO 8)",
+          "rationale": "Cervical fibroids cause pressure or dyspareunia rather than the classic heavy endometrial bleeding of submucosal fibroids."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Uterine Leiomyomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I180",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Heavy Menstrual Bleeding First-Line Drug",
+      "stem": "A 19-year-old hemodynamically stable woman presents to the ER with acute heavy anovulatory uterine bleeding (Hb 9.6 g/dL, negative pregnancy test). What is the first-line medical therapy to rapidly arrest acute bleeding?",
+      "options": [
+        {
+          "text": "Immediate emergency hysterectomy",
+          "rationale": "Hysterectomy is never first-line in a stable 19-year-old with anovulatory bleeding."
+        },
+        {
+          "text": "High-dose IV estrogen or oral COCPs",
+          "rationale": "ACOG recommends IV conjugated equine estrogen (for severe acute bleeding), multi-dose oral COCPs, multi-dose oral progestins, or tranexamic acid to rapidly stabilize the endometrium."
+        },
+        {
+          "text": "Oral letrozole for five days",
+          "rationale": "Letrozole induces ovulation and does not acutely stabilize shedding endometrium."
+        },
+        {
+          "text": "Intramuscular GnRH agonist today",
+          "rationale": "GnRH agonists cause an initial flare and take weeks to suppress bleeding, making them unsuitable for acute arrest."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Acute AUB Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I181",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Endometrial Biopsy Age Cutoff in AUB",
+      "stem": "A 47-year-old obese woman presents with irregular heavy menstrual bleeding for 4 months. Under ACOG guidelines, at what age is endometrial sampling mandatory in all women with AUB to exclude endometrial hyperplasia or carcinoma?",
+      "options": [
+        {
+          "text": "Age 25 years and older always",
+          "rationale": "Routine endometrial biopsy is not mandatory in low-risk 25-year-old women without unopposed estrogen risk factors."
+        },
+        {
+          "text": "Only after menopause is complete",
+          "rationale": "Perimenopausal women >=45 years with AUB require endometrial sampling before assuming benign anovulation."
+        },
+        {
+          "text": "Age 45 years and older",
+          "rationale": "ACOG recommends endometrial biopsy in all women >=45 years with AUB, and in women <45 years with unopposed estrogen exposure (obesity, PCOS, failed medical therapy)."
+        },
+        {
+          "text": "Age 60 years and older only",
+          "rationale": "Waiting until age 60 misses a substantial proportion of perimenopausal endometrial hyperplasias and carcinomas."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "AUB Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I182",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atypical Endometrial Hyperplasia Management",
+      "stem": "A 52-year-old woman with AUB undergoes endometrial biopsy showing endometrial intraepithelial neoplasia (atypical hyperplasia). Because of the ~30–40% risk of concurrent or progressive endometrial carcinoma, what is the standard definitive treatment?",
+      "options": [
+        {
+          "text": "Radical Wertheim hysterectomy",
+          "rationale": "Radical hysterectomy with parametrectomy is for early cervical cancer, not endometrial hyperplasia."
+        },
+        {
+          "text": "Cyclic oral combined pills alone",
+          "rationale": "Low-dose cyclic COCPs are inadequate to treat atypical hyperplasia/EIN."
+        },
+        {
+          "text": "Reassurance and repeat scan in 1 year",
+          "rationale": "Observation without treatment carries a high risk of invasive endometrial adenocarcinoma."
+        },
+        {
+          "text": "Total hysterectomy with salpingectomy",
+          "rationale": "Total hysterectomy (with bilateral salpingo-oophorectomy in postmenopausal women) is standard treatment for atypical hyperplasia/EIN; high-dose progestins (LNG-IUS/megestrol) are reserved only for fertility preservation or poor surgical candidates."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Endometrial Hyperplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I183",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Dysmenorrhea Pathophysiology",
+      "stem": "A 19-year-old woman has crampy lower abdominal pain starting 4 hours before menses and lasting 48 hours, with a completely normal pelvic exam and ultrasound. What is the underlying mechanism and first-line therapy?",
+      "options": [
+        {
+          "text": "Excess PGF2-alpha; start NSAIDs",
+          "rationale": "Primary dysmenorrhea occurs in ovulatory cycles due to excess endometrial PGF2-alpha causing myometrial hypercontractility and ischemia; NSAIDs (COX inhibitors) and/or hormonal contraceptives are first-line."
+        },
+        {
+          "text": "Pelvic adhesions; do laparoscopy",
+          "rationale": "Laparoscopy is reserved for suspected secondary dysmenorrhea refractory to first-line medical therapy."
+        },
+        {
+          "text": "Estrogen deficiency; give estrogen",
+          "rationale": "Primary dysmenorrhea is prostaglandin-mediated in normal ovulatory cycles, not estrogen deficiency."
+        },
+        {
+          "text": "Bacterial cervicitis; give doxycycline",
+          "rationale": "Cyclic menstrual pain with normal exam and no discharge is primary dysmenorrhea, not cervicitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Endometriosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567777/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I184",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Premenstrual Dysphoric Disorder First-Line Drug",
+      "stem": "A 30-year-old woman has severe irritability, depressed mood, breast tenderness, and functional impairment strictly during the luteal phase (days 21–28) resolving within 2 days of menses onset. What is the first-line pharmacologic therapy?",
+      "options": [
+        {
+          "text": "Oral lithium carbonate maintenance",
+          "rationale": "Lithium treats bipolar disorder, not luteal-phase PMDD."
+        },
+        {
+          "text": "Selective serotonin reuptake inhibitor",
+          "rationale": "SSRIs (e.g., fluoxetine, sertraline, continuous or luteal-phase dosing) are first-line pharmacotherapy for PMDD, showing rapid symptom relief within days."
+        },
+        {
+          "text": "High-dose evening primrose oil",
+          "rationale": "Evening primrose oil lacks strong evidence for severe PMDD compared with SSRIs."
+        },
+        {
+          "text": "Daily oral haloperidol antipsychotic",
+          "rationale": "Antipsychotics have no role in PMDD management."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Premenstrual Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I185",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Premature Ovarian Insufficiency Diagnosis",
+      "stem": "A 33-year-old woman presents with 6 months of secondary amenorrhea and hot flashes. Two serum FSH levels drawn 6 weeks apart are 52 mIU/mL and 58 mIU/mL with low estradiol. What is the diagnosis and key genetic test to order?",
+      "options": [
+        {
+          "text": "Sheehan syndrome; order pituitary MRI",
+          "rationale": "Sheehan syndrome causes hypogonadotropic hypogonadism (LOW FSH/LH), not elevated FSH."
+        },
+        {
+          "text": "Normal menopause; no testing needed",
+          "rationale": "Menopause before age 40 is pathological POI requiring etiologic workup and hormone replacement until age ~50."
+        },
+        {
+          "text": "POI; order karyotype and FMR1",
+          "rationale": "Premature ovarian insufficiency (menopause before age 40, FSH >25–40 mIU/mL on 2 occasions >=4 weeks apart) requires karyotyping (Turner mosaicism) and FMR1 (Fragile X) premutation testing."
+        },
+        {
+          "text": "PCOS; order oral glucose tolerance",
+          "rationale": "PCOS has normal-to-low FSH, not markedly elevated postmenopausal FSH >50 mIU/mL."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Premature Ovarian Insufficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I186",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Menopause Hormone Therapy Endometrial Protection",
+      "stem": "A 53-year-old postmenopausal woman with an intact uterus requests hormone therapy for severe debilitating vasomotor hot flashes. Why MUST a progestogen be combined with systemic estrogen?",
+      "options": [
+        {
+          "text": "Prevents breast cancer development",
+          "rationale": "Combined estrogen-progestin therapy slightly increases breast cancer risk compared with estrogen alone."
+        },
+        {
+          "text": "Prevents deep venous thrombosis",
+          "rationale": "Progestins do not eliminate the VTE risk of oral estrogen (transdermal estrogen minimizes VTE risk)."
+        },
+        {
+          "text": "Improves vaginal lubrication directly",
+          "rationale": "Estrogen—not progestogen—restores vaginal epithelial thickness and lubrication."
+        },
+        {
+          "text": "Prevents endometrial hyperplasia/cancer",
+          "rationale": "Unopposed systemic estrogen in a woman with an intact uterus markedly increases endometrial hyperplasia and adenocarcinoma risk; adding a progestogen (or bazedoxifene) protects the endometrium."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Menopause Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I187",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Genitourinary Syndrome of Menopause First-Line",
+      "stem": "A 62-year-old postmenopausal woman reports vaginal dryness, dyspareunia, and recurrent UTIs without hot flashes. What is the most effective targeted pharmacologic treatment?",
+      "options": [
+        {
+          "text": "Low-dose vaginal topical estrogen",
+          "rationale": "Low-dose local vaginal estrogen (cream, tablet, or ring) restores vaginal pH, lactobacilli, and mucosal thickness with minimal systemic absorption and does NOT require systemic progestin."
+        },
+        {
+          "text": "Daily oral fluconazole antifungal",
+          "rationale": "Atrophic vaginitis is due to hypoestrogenism, not Candida infection."
+        },
+        {
+          "text": "Long-term prophylactic ciprofloxacin",
+          "rationale": "Restoring vaginal estrogenic flora prevents recurrent postmenopausal UTIs more safely than chronic fluoroquinolones."
+        },
+        {
+          "text": "High-dose oral conjugated estrogen",
+          "rationale": "Systemic oral estrogen is unnecessary for isolated genitourinary symptoms and carries systemic VTE/stroke risks."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Menopause Genitourinary Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I188",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hirsutism Rapid Virilization Red Flag",
+      "stem": "A 31-year-old woman develops rapidly progressive severe hirsutism, clitoromegaly, deepening voice, and frontal balding over 4 months. Serum total testosterone is 280 ng/dL and DHEA-S is normal. What is the most urgent diagnosis to exclude?",
+      "options": [
+        {
+          "text": "Idiopathic familial hirsutism",
+          "rationale": "Idiopathic hirsutism has normal serum androgen levels and regular menses without virilization."
+        },
+        {
+          "text": "Androgen-secreting ovarian tumor",
+          "rationale": "Rapidly progressive virilization with total testosterone >150–200 ng/dL and normal DHEA-S strongly indicates an androgen-secreting ovarian neoplasm (e.g., Sertoli-Leydig cell tumor); DHEA-S >700 ug/dL points to an adrenal tumor."
+        },
+        {
+          "text": "Classic polycystic ovary syndrome",
+          "rationale": "PCOS causes gradual peripubertal hirsutism with mild testosterone elevation (<150 ng/dL), never rapid virilization."
+        },
+        {
+          "text": "Non-classic 21-OH CAH deficiency",
+          "rationale": "Non-classic CAH causes mild hyperandrogenism with elevated 17-OH progesterone, not rapid virilization with testosterone 280 ng/dL."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Hyperandrogenism Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I189",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "PCOS Hirsutism First-Line Pharmacotherapy",
+      "stem": "A 25-year-old woman with PCOS who does not desire pregnancy is distressed by moderate facial hirsutism. What is the first-line pharmacologic treatment?",
+      "options": [
+        {
+          "text": "Oral spironolactone without contraception",
+          "rationale": "Spironolactone is teratogenic (feminization of male fetus) and should only be used with reliable contraception."
+        },
+        {
+          "text": "Oral finasteride monotherapy daily",
+          "rationale": "Finasteride is teratogenic and not first-line monotherapy in reproductive-age women."
+        },
+        {
+          "text": "Combined oral contraceptive pills",
+          "rationale": "COCPs suppress ovarian LH-driven androgen production and raise hepatic SHBG (lowering free testosterone); antiandrogens like spironolactone can be added after 6 months if needed."
+        },
+        {
+          "text": "Oral metformin 500 mg daily alone",
+          "rationale": "Metformin has minimal direct efficacy on hirsutism compared with COCPs and antiandrogens."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "PCOS Hirsutism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I190",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Clomiphene Citrate Mechanism of Action",
+      "stem": "How does clomiphene citrate induce ovulation in women with normogonadotropic anovulation?",
+      "options": [
+        {
+          "text": "Inhibits peripheral aromatase enzyme",
+          "rationale": "Letrozole—not clomiphene—inhibits the aromatase enzyme."
+        },
+        {
+          "text": "Suppresses pituitary prolactin release",
+          "rationale": "Dopamine agonists (cabergoline/bromocriptine) suppress prolactin, not clomiphene."
+        },
+        {
+          "text": "Directly stimulates ovarian LH receptors",
+          "rationale": "hCG mimics LH directly on ovarian receptors; clomiphene acts centrally at the hypothalamus."
+        },
+        {
+          "text": "Blocks hypothalamic estrogen receptors",
+          "rationale": "Clomiphene is a SERM that blocks estrogen negative feedback at the hypothalamus, increasing GnRH pulsatility and pituitary FSH/LH release to drive follicular recruitment."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Ovulation Induction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I191",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Septate Uterus Reproductive Impact",
+      "stem": "A 29-year-old woman with two second-trimester miscarriages undergoes 3D pelvic ultrasound and MRI showing a normal convex external uterine fundal contour with a fibrous midline septum dividing the cavity. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Septate uterus; hysteroscopic resection",
+          "rationale": "A normal external fundal contour distinguishes septate from bicornuate uterus (indented fundus); septate uterus has the highest miscarriage rate and is cured by hysteroscopic metroplasty (septoplasty)."
+        },
+        {
+          "text": "Unicornuate uterus; laparoscopic repair",
+          "rationale": "Unicornuate uterus has a single banana-shaped horn from unilateral Mullerian development."
+        },
+        {
+          "text": "Bicornuate uterus; abdominal Strassman",
+          "rationale": "Bicornuate uterus shows a deep (>1 cm) external fundal indentation, not a smooth convex fundus."
+        },
+        {
+          "text": "Uterus didelphys; total hysterectomy",
+          "rationale": "Uterus didelphys has two separate uterine horns and two cervices, and never warrants hysterectomy for fertility."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Mullerian Anomalies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I192",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ovarian Torsion Acute Management",
+      "stem": "A 23-year-old woman presents with sudden-onset severe right lower quadrant pain, nausea, and vomiting. Transvaginal ultrasound shows a 7 cm enlarged edematous right ovary with a dermoid cyst and absent arterial/venous Doppler flow. What is the preferred surgical management?",
+      "options": [
+        {
+          "text": "Immediate open salpingo-oophorectomy",
+          "rationale": "Routine oophorectomy unnecessarily sacrifices ovarian reserve in reproductive-age women."
+        },
+        {
+          "text": "Emergency laparoscopic detorsion + cystectomy",
+          "rationale": "Ovarian-sparing laparoscopic detorsion (even if the ovary appears dusky/bluish) plus cystectomy is preferred in young women because most detorsed ovaries recover viability; oophorectomy is only for frank necrosis."
+        },
+        {
+          "text": "IV antibiotics and observe 72 hours",
+          "rationale": "Delaying surgery leads to irreversible ovarian infarction and necrosis."
+        },
+        {
+          "text": "Needle aspiration of the dermoid cyst",
+          "rationale": "Aspirating a dermoid cyst causes severe chemical peritonitis and does not relieve torsion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Ovarian Cystadenoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536950/",
+          "locator": "Ovarian Torsion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I193",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ovarian Cystadenoma vs Functional Cyst Follow-Up",
+      "stem": "A 32-year-old asymptomatic premenopausal woman has an incidental 4.5 cm simple, thin-walled, unilocular anechoic ovarian cyst on pelvic ultrasound. What is the appropriate management?",
+      "options": [
+        {
+          "text": "Serum CA-125 and staging laparotomy",
+          "rationale": "CA-125 is not indicated for small simple benign-appearing cysts in premenopausal women."
+        },
+        {
+          "text": "Start combined pills to shrink cyst",
+          "rationale": "COCPs prevent new functional cysts but do not accelerate resolution of an existing simple cyst."
+        },
+        {
+          "text": "Reassurance without routine follow-up",
+          "rationale": "Simple unilocular cysts <=5 cm in premenopausal women are almost always benign functional cysts that resolve spontaneously and require no routine surgery or surveillance."
+        },
+        {
+          "text": "Immediate laparoscopic oophorectomy",
+          "rationale": "Operating on a 4.5 cm simple premenopausal cyst is unnecessary overtreatment."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Ovarian Cystadenoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536950/",
+          "locator": "Adnexal Mass Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I194",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Pomeroy Tubal Ligation Method",
+      "stem": "During postpartum minilaparotomy tubal sterilization, the mid-portion of the fallopian tube is elevated into a loop, ligated with plain catgut suture, and the knuckle is excised so the cut ends separate as the absorbable suture dissolves. Which technique is this?",
+      "options": [
+        {
+          "text": "Filshie titanium clip application",
+          "rationale": "Filshie clips are mechanical silicone-lined titanium clips applied laparoscopically without excision."
+        },
+        {
+          "text": "Irving retroperitoneal burying method",
+          "rationale": "The Irving procedure buries the proximal tubal stump into the myometrium of the posterior uterus."
+        },
+        {
+          "text": "Uchida subserosal saline injection",
+          "rationale": "The Uchida method injects saline-epinephrine beneath the tubal serosa, excises the muscularis, and buries the proximal stump."
+        },
+        {
+          "text": "Modified Pomeroy tubal ligation",
+          "rationale": "The modified Pomeroy technique uses absorbable plain catgut to tie a tubal loop and excise the knuckle, allowing the ends to retract apart upon suture absorption."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Female Sterilization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I195",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hysteroscopy Best Cycle Timing",
+      "stem": "A 34-year-old woman is scheduled for diagnostic hysteroscopy and polypectomy for intermenstrual bleeding. During which phase of the menstrual cycle should hysteroscopy be performed for optimal visualization?",
+      "options": [
+        {
+          "text": "Early proliferative (post-menstrual)",
+          "rationale": "The early proliferative phase (days 5–10, immediately after menses) provides the thinnest endometrium, clearest cavity visualization, and lowest chance of an undiagnosed early pregnancy."
+        },
+        {
+          "text": "Late secretory (pre-menstrual) phase",
+          "rationale": "Thick secretory endometrium obscures polyps/adhesions and risks disrupting an early implanted pregnancy."
+        },
+        {
+          "text": "During peak menstrual bleeding days",
+          "rationale": "Heavy menstrual blood obscures hysteroscopic visualization."
+        },
+        {
+          "text": "At mid-cycle ovulation day fourteen",
+          "rationale": "Early post-menstrual proliferative phase is preferred over mid-cycle when endometrium is already thicker."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Hysteroscopic Procedures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I196",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "GnRH Agonist Add-Back Therapy Rationale",
+      "stem": "A 31-year-old woman with refractory endometriosis is started on depot leuprolide (GnRH agonist) for 6 months. Why is low-dose norethindrone acetate 'add-back' therapy co-prescribed?",
+      "options": [
+        {
+          "text": "Directly destroys endometriotic cysts",
+          "rationale": "Add-back therapy mitigates side effects rather than directly lysing endometriomas."
+        },
+        {
+          "text": "Prevents bone loss and hot flashes",
+          "rationale": "Progestin (or low-dose estrogen-progestin) add-back therapy prevents hypoestrogenic trabecular bone mineral density loss and vasomotor symptoms while maintaining endometriosis suppression (estrogen threshold hypothesis)."
+        },
+        {
+          "text": "Increases serum estrogen above normal",
+          "rationale": "Add-back maintains estradiol in the low 'therapeutic window' (30–45 pg/mL), below levels that stimulate endometriosis."
+        },
+        {
+          "text": "Enhances pituitary FSH flare effect",
+          "rationale": "Add-back therapy protects bone and relieves hot flashes without reversing pituitary downregulation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Endometriosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567777/",
+          "locator": "Second-Line Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I197",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Luteal Phase Support in IVF",
+      "stem": "Why is exogenous progesterone supplementation routinely administered during the luteal phase of stimulated fresh IVF cycles?",
+      "options": [
+        {
+          "text": "Progesterone eliminates OHSS risk",
+          "rationale": "OHSS is prevented by GnRH-agonist trigger and freeze-all strategies, not luteal progesterone."
+        },
+        {
+          "text": "Progesterone induces multiple ovulation",
+          "rationale": "Progesterone suppresses ovulation; it is given AFTER oocyte retrieval to support endometrial receptivity."
+        },
+        {
+          "text": "Downregulation impairs corpus luteum",
+          "rationale": "GnRH agonist/antagonist suppression and granulosa cell aspiration during oocyte retrieval impair endogenous corpus luteum progesterone secretion needed for implantation."
+        },
+        {
+          "text": "Progesterone prevents ectopic implantation",
+          "rationale": "Luteal progesterone supports decidualization and implantation; it does not prevent tubal implantation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Assisted Reproduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I198",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ulipristal Acetate Emergency Contraception",
+      "stem": "A 26-year-old woman presents 100 hours after unprotected intercourse and declines IUD insertion. Which oral emergency contraceptive retains high efficacy up to 120 hours (5 days) post-intercourse?",
+      "options": [
+        {
+          "text": "Oral levonorgestrel 0.75 mg single",
+          "rationale": "Levonorgestrel (1.5 mg) loses significant efficacy after 72 hours and fails once the LH surge has started."
+        },
+        {
+          "text": "Oral ethinyl estradiol 50 mcg once",
+          "rationale": "Single-dose estrogen alone is not an effective emergency contraceptive regimen."
+        },
+        {
+          "text": "Oral medroxyprogesterone 10 mg once",
+          "rationale": "Oral MPA 10 mg is used for withdrawal bleeding, not emergency contraception."
+        },
+        {
+          "text": "Oral ulipristal acetate 30 mg single",
+          "rationale": "Ulipristal acetate (a selective progesterone receptor modulator) inhibits or delays ovulation even after the LH surge has begun, maintaining high efficacy up to 120 hours."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Contraception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Emergency Contraception",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I199",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Unexplained Infertility First-Line Treatment",
+      "stem": "A 31-year-old couple has 18 months of primary infertility with normal ovulation, patent tubes on HSG, and normal WHO semen analysis. What is the standard first-line treatment before proceeding to IVF?",
+      "options": [
+        {
+          "text": "Ovarian stimulation with IUI (3-4 cycles)",
+          "rationale": "For unexplained infertility, 3–4 cycles of oral ovarian stimulation (clomiphene or letrozole) combined with intrauterine insemination (IUI) is recommended before escalating to IVF."
+        },
+        {
+          "text": "Empiric bilateral tubal microsurgery",
+          "rationale": "Tubal surgery is unwarranted when HSG confirms patent fallopian tubes."
+        },
+        {
+          "text": "Empirical oral bromocriptine daily",
+          "rationale": "Bromocriptine has no benefit in unexplained infertility with normal serum prolactin."
+        },
+        {
+          "text": "Immediate donor oocyte IVF cycle",
+          "rationale": "Donor oocytes are indicated for premature ovarian insufficiency or severe diminished reserve, not unexplained infertility at age 31."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Unexplained Infertility",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I200",
+      "unitId": "W5I-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Kallmann Syndrome Classic Triad",
+      "stem": "An 18-year-old female presents with primary amenorrhea, absent breast development, inability to smell coffee or perfume, low serum FSH/LH, and low estradiol. What is the embryologic defect?",
+      "options": [
+        {
+          "text": "Mutation in androgen receptor gene",
+          "rationale": "Androgen receptor mutations cause 46,XY CAIS with normal breasts and normal olfaction."
+        },
+        {
+          "text": "Failed GnRH and olfactory migration",
+          "rationale": "Kallmann syndrome results from defective migration of GnRH-secreting neurons and olfactory axons from the olfactory placode to the hypothalamus, causing anosmia and hypogonadotropic hypogonadism."
+        },
+        {
+          "text": "Complete absence of Mullerian ducts",
+          "rationale": "Mullerian agenesis (MRKH) has normal ovaries, normal breasts, and normal sense of smell."
+        },
+        {
+          "text": "Autoimmune destruction of ovarian cortex",
+          "rationale": "Ovarian destruction causes hypergonadotropic hypogonadism (high FSH) without anosmia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Hypogonadotropic Amenorrhea",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

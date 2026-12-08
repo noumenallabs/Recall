@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-surgery-ortho-part06",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5H251",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Acute Calculous Cholecystitis Initial Imaging",
+      "stem": "A 46-year-old obese woman presents with 14 hours of steady right upper quadrant pain, fever 38.4 C, positive Murphy sign, and WBC 15,200/uL. What is the initial diagnostic imaging test of choice?",
+      "options": [
+        {
+          "text": "Right upper quadrant abdominal ultrasonography",
+          "rationale": "RUQ ultrasound is first-line (>90% sensitive for gallstones, gallbladder wall thickening >3 mm, pericholecystic fluid, and sonographic Murphy sign); HIDA scan is the most sensitive confirmatory test if ultrasound is equivocal."
+        },
+        {
+          "text": "Contrast-enhanced triphasic CT of the liver",
+          "rationale": "CT is less sensitive than ultrasound for radiolucent cholesterol gallstones and exposes the patient to radiation."
+        },
+        {
+          "text": "Endoscopic retrograde cholangiopancreatography (ERCP)",
+          "rationale": "ERCP is invasive and reserved for therapeutic common bile duct stone extraction or cholangitis, not uncomplicated cholecystitis."
+        },
+        {
+          "text": "Plain supine abdominal radiograph (KUB)",
+          "rationale": "Only ~15-20% of gallstones are radiopaque on plain X-rays."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Diagnostic Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H252",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Cholecystitis Optimal Timing of Cholecystectomy",
+      "stem": "A 50-year-old hemodynamically stable woman is diagnosed with Grade I-II acute calculous cholecystitis 24 hours after symptom onset. What is the optimal timing for laparoscopic cholecystectomy?",
+      "options": [
+        {
+          "text": "Routine percutaneous cholecystostomy tube in all stable patients",
+          "rationale": "Percutaneous cholecystostomy is reserved for critically ill or high-surgical-risk patients unfit for general anesthesia."
+        },
+        {
+          "text": "Early laparoscopic cholecystectomy during the same index admission",
+          "rationale": "Tokyo Guidelines and randomized trials show early laparoscopic cholecystectomy within 72 hours of presentation reduces hospital stay, recurrent biliary events, and overall morbidity compared with delayed interval surgery."
+        },
+        {
+          "text": "Lifelong oral ursodeoxycholic acid dissolution therapy",
+          "rationale": "Ursodeoxycholic acid does not treat acute cholecystitis and has high stone recurrence rates."
+        },
+        {
+          "text": "Discharge on oral antibiotics for 6 weeks before interval surgery",
+          "rationale": "Delayed surgery carries a ~15-20% risk of recurrent attacks or complications during the waiting period."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Management of Acute Cholecystitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H253",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Critical View of Safety Calot Triangle",
+      "stem": "During laparoscopic cholecystectomy, the surgeon establishes Strasberg's Critical View of Safety to prevent common bile duct injury. What are the three mandatory criteria of the Critical View of Safety?",
+      "options": [
+        {
+          "text": "Clipping the largest tubular structure closest to the duodenum",
+          "rationale": "Mistaking the common bile duct for the cystic duct is the classic mechanism of major iatrogenic bile duct injury."
+        },
+        {
+          "text": "Direct visualization of the common bile duct and portal vein",
+          "rationale": "Excessive dissection directly onto the CBD is unnecessary and increases risk of thermal or ischemic bile duct injury."
+        },
+        {
+          "text": "Cleared hepatocystic triangle, lower third of gallbladder off cystic plate, only two structures entering gallbladder",
+          "rationale": "The Critical View of Safety requires clearing fat/fibrous tissue from the hepatocystic triangle, dissecting the lower third of the gallbladder off the cystic plate, and confirming that ONLY two structures (cystic duct and cystic artery) enter the gallbladder."
+        },
+        {
+          "text": "Routine intraoperative cholangiogram prior to any dissection",
+          "rationale": "While IOC is a helpful adjunct when anatomy is unclear, it is not one of the three elements of Strasberg's Critical View of Safety."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Laparoscopic Safety",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H254",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acalculous Cholecystitis High-Risk Setting",
+      "stem": "A 65-year-old man in the ICU for 12 days after major burn trauma and total parenteral nutrition develops unexplained fever, leukocytosis, and RUQ tenderness. Ultrasound shows a thickened gallbladder wall (6 mm), pericholecystic fluid, and sludge without stones. What is the preferred urgent intervention in this critically ill unstable patient?",
+      "options": [
+        {
+          "text": "Outpatient oral ciprofloxacin and repeat ultrasound in 2 weeks",
+          "rationale": "Acalculous cholecystitis rapidly progresses to gangrene and perforation if not urgently drained."
+        },
+        {
+          "text": "Immediate open Whipple pancreaticoduodenectomy",
+          "rationale": "Pancreaticoduodenectomy is a pancreatic cancer operation, never indicated for cholecystitis."
+        },
+        {
+          "text": "Observation with discontinuation of enteral feeding alone",
+          "rationale": "Fasting/TPN actually worsens gallbladder stasis; urgent drainage or cholecystectomy is mandatory."
+        },
+        {
+          "text": "IV broad-spectrum antibiotics plus bedside percutaneous cholecystostomy",
+          "rationale": "Acute acalculous cholecystitis carries high perforation/gangrene mortality (30-50%) in ICU patients; in unstable/unfit patients, percutaneous cholecystostomy provides rapid decompression and is often definitive."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acalculous Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459182/",
+          "locator": "Management of Acalculous Cholecystitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H255",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Ascending Cholangitis Reynolds Pentad",
+      "stem": "A 71-year-old man with gallstones presents with fever 39.6 C, jaundice, RUQ pain, BP 78/46 mm Hg, and acute confusion. Total bilirubin is 8.2 mg/dL and CBD measures 14 mm on ultrasound. After IV fluids and broad-spectrum antibiotics, what is the urgent definitive intervention?",
+      "options": [
+        {
+          "text": "Oral ursodeoxycholic acid and serial liver function tests",
+          "rationale": "Medical stone dissolution cannot relieve septic biliary obstruction."
+        },
+        {
+          "text": "Urgent ERCP with sphincterotomy and biliary decompression",
+          "rationale": "Reynolds' pentad (Charcot's triad + hypotension + altered mental status) indicates severe suppurative ascending cholangitis (Tokyo Grade III); urgent biliary decompression via ERCP (or PTBD if ERCP fails) is life-saving."
+        },
+        {
+          "text": "Percutaneous liver biopsy to evaluate cholestatic pattern",
+          "rationale": "Liver biopsy is contraindicated and dangerous in acute suppurative biliary obstruction."
+        },
+        {
+          "text": "Immediate elective laparoscopic cholecystectomy tonight",
+          "rationale": "Decompressing the obstructed infected common bile duct via ERCP takes priority over cholecystectomy in septic shock."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Ascending Cholangitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H256",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mirizzi Syndrome Pathophysiology",
+      "stem": "A 58-year-old woman presents with obstructive jaundice and RUQ pain. MRCP reveals a large 2.5-cm gallstone impacted in Hartmann's pouch/cystic duct extrinsically compressing the common hepatic duct, with normal caliber distal CBD. What is this condition?",
+      "options": [
+        {
+          "text": "Mirizzi syndrome (extrinsic CHD compression by impacted cystic duct stone)",
+          "rationale": "Mirizzi syndrome occurs when an impacted stone in the gallbladder neck/cystic duct compresses the common hepatic duct (Type I) or erodes into it creating a cholecystobiliary fistula (Types II-IV)."
+        },
+        {
+          "text": "Bouveret syndrome with gastric outlet gallstone impaction",
+          "rationale": "Bouveret syndrome is gastric outlet obstruction from a large gallstone impacted in the duodenal bulb."
+        },
+        {
+          "text": "Courvoisier sign from painless pancreatic head adenocarcinoma",
+          "rationale": "Courvoisier's law states a palpable, nontender gallbladder with jaundice suggests malignant obstruction rather than stones."
+        },
+        {
+          "text": "Caroli disease with congenital intrahepatic biliary sacculations",
+          "rationale": "Caroli disease is congenital segmental multifocal dilation of intrahepatic bile ducts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Mirizzi Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H257",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Porcelain Gallbladder Management",
+      "stem": "A 64-year-old woman undergoes abdominal CT for unrelated back pain and is found to have selective mucosal calcification of the gallbladder wall ('porcelain gallbladder'). Why is prophylactic cholecystectomy considered?",
+      "options": [
+        {
+          "text": "High risk of acute hemorrhagic pancreatitis within 48 hours",
+          "rationale": "Porcelain gallbladder is a chronic calcific process associated with malignancy rather than immediate pancreatitis."
+        },
+        {
+          "text": "Guaranteed progression to portal vein thrombosis",
+          "rationale": "Gallbladder wall calcification does not directly cause portal vein thrombosis."
+        },
+        {
+          "text": "Inability to absorb fat-soluble vitamins A, D, E, and K",
+          "rationale": "Calcification of the gallbladder wall does not impair hepatic bile production or vitamin absorption."
+        },
+        {
+          "text": "Elevated risk of underlying gallbladder adenocarcinoma",
+          "rationale": "Porcelain gallbladder (especially selective/stippled mucosal calcification) is associated with chronic inflammation and an elevated risk of gallbladder carcinoma (~5-10%); prophylactic cholecystectomy is recommended in surgical candidates."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Porcelain Gallbladder",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H258",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Incidental Gallbladder Cancer T1b Management",
+      "stem": "A 62-year-old woman undergoes laparoscopic cholecystectomy for symptomatic gallstones. Final pathology unexpectedly shows gallbladder adenocarcinoma invading the muscularis propria (T1b). What is the recommended oncologic next step?",
+      "options": [
+        {
+          "text": "Total hepatectomy with orthotopic liver transplantation",
+          "rationale": "Liver transplantation is not indicated for resectable T1b gallbladder cancer."
+        },
+        {
+          "text": "Definitive external beam radiation without re-resection",
+          "rationale": "Radical re-resection (segments IVb/V + portal nodes) is the cornerstone of cure for T1b-T3 gallbladder cancer."
+        },
+        {
+          "text": "Extended (radical) cholecystectomy: liver segments IVb/V plus portal lymphadenectomy",
+          "rationale": "While T1a (lamina propria only) is cured by simple cholecystectomy, T1b and higher (>=T1b) carry high risk of nodal/hepatic spread and require re-resection of liver segments IVb and V plus hepatoduodenal lymphadenectomy."
+        },
+        {
+          "text": "No further surgery; simple cholecystectomy is curative for T1b",
+          "rationale": "Simple cholecystectomy is curative only for Tis and T1a tumors with negative cystic duct margins."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Gallbladder Carcinoma Staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H259",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Klatskin Tumor Hilar Cholangiocarcinoma",
+      "stem": "A 67-year-old man presents with progressive painless jaundice, pruritus, pale stools, and weight loss. MRCP demonstrates dilated intrahepatic bile ducts with a normal-caliber distal CBD and a collapsed gallbladder, caused by a mass at the confluence of the right and left hepatic ducts. What is this tumor?",
+      "options": [
+        {
+          "text": "Intraductal papillary mucinous neoplasm of the pancreas",
+          "rationale": "IPMN arises from the pancreatic ducts with mucin extrusion from a 'fish-mouth' ampulla."
+        },
+        {
+          "text": "Ampullary adenocarcinoma causing a distended gallbladder",
+          "rationale": "Periampullary tumors obstruct the distal CBD and classically produce a distended gallbladder (Courvoisier sign) and dilated distal CBD."
+        },
+        {
+          "text": "Klatskin tumor (perihilar cholangiocarcinoma) classified by Bismuth-Corlette",
+          "rationale": "Klatskin tumors arise at the hepatic duct bifurcation (accounting for ~50-60% of cholangiocarcinomas) and are classified anatomically by Bismuth-Corlette (Type I below confluence, II at confluence, IIIa/IIIb extending into right/left duct, IV bilateral)."
+        },
+        {
+          "text": "Fibrolamellar hepatocellular carcinoma with central scar",
+          "rationale": "Fibrolamellar HCC occurs in young non-cirrhotic adults with normal AFP and a central calcified scar."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Cholangiocarcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H260",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Choledochal Cyst Todani Type I and Risk",
+      "stem": "A 16-year-old girl presents with episodic RUQ pain, intermittent jaundice, and a palpable RUQ mass. MRCP shows fusiform dilation of the entire extrahepatic common bile duct (Todani Type I). What is the definitive surgical treatment and why?",
+      "options": [
+        {
+          "text": "Simple cystoduodenostomy leaving the cyst wall in situ",
+          "rationale": "Internal drainage without cyst excision leaves the premalignant biliary epithelium in place, risking fatal cholangiocarcinoma."
+        },
+        {
+          "text": "Endoscopic sphincterotomy alone without surgical excision",
+          "rationale": "Sphincterotomy does not remove the anomalous dilated extrahepatic bile duct wall."
+        },
+        {
+          "text": "Right hepatectomy for isolated extrahepatic dilation",
+          "rationale": "Hepatectomy is needed only for Type V (Caroli disease) confined to one lobe, not Type I extrahepatic cysts."
+        },
+        {
+          "text": "Complete cyst excision with Roux-en-Y hepaticojejunostomy to prevent cholangiocarcinoma",
+          "rationale": "Todani Type I (~80-90%) is fusiform extrahepatic bile duct dilation; because of chronic pancreaticobiliary reflux and a 10-30% lifetime risk of cholangiocarcinoma, complete cyst excision + Roux-en-Y hepaticojejunostomy is mandatory (avoid simple internal drainage)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Choledochal Cysts",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H261",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Couinaud Liver Segments Anatomical Landmarks",
+      "stem": "During hepatic resection planning, a surgeon reviews Couinaud's functional liver anatomy. Which anatomical landmark divides the liver into the functional right and left hemilivers, and which segment is the caudate lobe?",
+      "options": [
+        {
+          "text": "Cantlie line (middle hepatic vein) divides hemilivers; Segment I is caudate lobe",
+          "rationale": "Cantlie's line runs from the gallbladder fossa to the IVC along the middle hepatic vein, dividing functional right (V-VIII) and left (II-IV) lobes; Segment I (caudate) has independent bilateral portal supply and direct venous drainage into the IVC."
+        },
+        {
+          "text": "Right hepatic vein divides hemilivers; Segment VIII is caudate lobe",
+          "rationale": "The right hepatic vein separates the right anterior (V/VIII) and right posterior (VI/VII) sectors."
+        },
+        {
+          "text": "Round ligament divides hemilivers; Segment II is caudate lobe",
+          "rationale": "The ligamentum teres (round ligament) lies in the left umbilical fissure, not the functional midline."
+        },
+        {
+          "text": "Falciform ligament divides functional hemilivers; Segment IV is caudate lobe",
+          "rationale": "The falciform ligament divides anatomical lobes (separating segments II/III from IV), NOT functional hemilivers."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Couinaud Liver Anatomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H262",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pringle Maneuver Vascular Control",
+      "stem": "During a major hepatectomy with brisk parenchymal bleeding, the surgeon places a vascular clamp across the hepatoduodenal ligament (Pringle maneuver). Which three structures are occluded, and what does continued dark venous bleeding indicate?",
+      "options": [
+        {
+          "text": "Hepatic veins and inferior vena cava only; bleeding suggests arterial tear",
+          "rationale": "Hepatic veins drain directly into the suprahepatic IVC and are NOT occluded by the Pringle maneuver."
+        },
+        {
+          "text": "Portal vein, hepatic artery, and CBD; persistent bleeding suggests hepatic vein/IVC injury",
+          "rationale": "The Pringle maneuver occludes the portal triad (hepatic artery, portal vein, CBD) in the free edge of the lesser omentum (foramen of Winslow); persistent dark hemorrhage indicates retrohepatic IVC or hepatic vein injury."
+        },
+        {
+          "text": "Inferior vena cava, aorta, and splenic vein; bleeding suggests portal injury",
+          "rationale": "The Pringle maneuver does not clamp the IVC, aorta, or splenic vein."
+        },
+        {
+          "text": "Superior mesenteric artery, portal vein, and ureter; bleeding suggests renal injury",
+          "rationale": "None of the SMA or ureter runs within the hepatoduodenal ligament."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hepatic Vascular Control",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H263",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hepatic Hemangioma vs Focal Nodular Hyperplasia vs Adenoma",
+      "stem": "A 31-year-old woman on oral contraceptive pills for 9 years presents with acute severe RUQ pain and hypotension from spontaneous intraperitoneal hemorrhage. CT shows a 7-cm hypervascular right hepatic mass without a central scar. Which benign liver lesion is most likely?",
+      "options": [
+        {
+          "text": "Cavernous hepatic hemangioma with peripheral nodular enhancement",
+          "rationale": "Hemangiomas are the most common benign liver tumor, show peripheral discontinuous nodular enhancement with centripetal fill-in, and almost never rupture spontaneously or transform."
+        },
+        {
+          "text": "Focal nodular hyperplasia with central stellate scar",
+          "rationale": "FNH is a hyperplastic response to an anomalous artery with a classic central scar on MRI/CT, does not rupture, has zero malignant potential, and requires no surgery."
+        },
+        {
+          "text": "Simple congenital hepatic cyst with thin wall",
+          "rationale": "Simple hepatic cysts are avascular fluid-filled lesions that do not cause massive arterial intraperitoneal hemorrhage."
+        },
+        {
+          "text": "Hepatic adenoma carrying risk of rupture and malignant transformation",
+          "rationale": "Hepatic adenomas are strongly associated with oral contraceptives and anabolic steroids; lesions >=5 cm (or in men/beta-catenin mutated) carry significant risk of spontaneous hemorrhage and HCC transformation, warranting OCP cessation and resection."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Benign Liver Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H264",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatocellular Carcinoma Milan Criteria for Transplant",
+      "stem": "A 59-year-old man with Child-Pugh B cirrhosis is found on surveillance ultrasound and triphasic CT (arterial enhancement + portal venous washout) to have hepatocellular carcinoma. Under the Milan criteria, which tumor burden qualifies him for orthotopic liver transplantation?",
+      "options": [
+        {
+          "text": "Up to 5 tumors each <=5 cm with pulmonary nodules",
+          "rationale": "Extrahepatic metastasis disqualifies a patient from liver transplantation."
+        },
+        {
+          "text": "Any tumor size provided serum alpha-fetoprotein is normal",
+          "rationale": "Tumor size, number, and absence of vascular invasion/extrahepatic spread govern Milan eligibility."
+        },
+        {
+          "text": "Single tumor <=5 cm, or up to 3 tumors each <=3 cm, without vascular invasion",
+          "rationale": "The Milan criteria (1 lesion <=5 cm, or <=3 lesions each <=3 cm, no macrovascular invasion, no extrahepatic spread) yield >70% 5-year post-transplant survival by curing both the HCC and underlying cirrhosis."
+        },
+        {
+          "text": "Single tumor up to 10 cm with main portal vein thrombosis",
+          "rationale": "Portal vein tumor thrombus is an absolute contraindication to liver transplantation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hepatocellular Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H265",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pyogenic vs Amebic Liver Abscess",
+      "stem": "A 40-year-old man presents with fever, RUQ pain, and a solitary 7-cm cystic lesion in the right lobe of the liver. Entamoeba histolytica serology is strongly positive. How does initial treatment differ from a pyogenic liver abscess?",
+      "options": [
+        {
+          "text": "Oral albendazole for 6 months with PAIR procedure",
+          "rationale": "Albendazole and PAIR (Puncture, Aspiration, Injection, Re-aspiration) are used for Echinococcus hydatid cysts, not amebic abscesses."
+        },
+        {
+          "text": "Oral or IV metronidazole alone (plus luminal agent); drainage rarely needed",
+          "rationale": "Amebic liver abscess (anchovy-paste pus) responds rapidly to metronidazole/tinidazole followed by a luminal amebicide (paromomycin/diloxanide); aspiration is reserved only for left-lobe abscess risking pericardial rupture, size >5-10 cm with imminent rupture, or failure to respond in 72 hours."
+        },
+        {
+          "text": "Immediate open surgical laparotomy and right hepatectomy",
+          "rationale": "Hepatectomy is never first-line for uncomplicated amebic liver abscess."
+        },
+        {
+          "text": "Mandatory immediate percutaneous catheter drainage before drugs",
+          "rationale": "Unlike pyogenic liver abscesses (which require IV antibiotics PLUS percutaneous drainage), amebic abscesses are cured medically in >90% of cases."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Amebic vs Pyogenic Liver Abscess",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H266",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hydatid Cyst of Liver PAIR and Precaution",
+      "stem": "A 36-year-old sheep farmer has an 8-cm unilocular hepatic cyst with daughter cysts and 'water-lily sign' on CT. Why is preoperative albendazole mandatory and uncontrolled percutaneous leakage strictly avoided?",
+      "options": [
+        {
+          "text": "Spillage of protoscolices causes anaphylactic shock and peritoneal hydatidosis",
+          "rationale": "Echinococcus granulosus cyst fluid is highly antigenic; rupture or spillage triggers fatal anaphylaxis and secondary peritoneal seeding, so peri-procedural albendazole and scolicidal agents (hypertonic saline/cetrimide) are essential."
+        },
+        {
+          "text": "Spillage causes acute bacterial cholangitis from E. coli",
+          "rationale": "The immediate lethal hazard of hydatid cyst rupture is IgE-mediated anaphylactic shock and scolices seeding."
+        },
+        {
+          "text": "Albendazole calcifies the cyst wall within 24 hours",
+          "rationale": "Albendazole sterilizes protoscolices and lowers intracystic tension over weeks before intervention; it does not calcify the wall in 24 hours."
+        },
+        {
+          "text": "Hydatid cysts contain malignant hepatoblastoma cells",
+          "rationale": "Hydatid cysts are parasitic larval cysts of Echinococcus granulosus, not malignant tumors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hepatic Hydatid Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H267",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Child-Pugh Score Components and Surgical Risk",
+      "stem": "A cirrhotic patient requires elective abdominal surgery. Which five parameters comprise the Child-Pugh-Turcotte classification used to estimate perioperative mortality (Class A ~10%, B ~30%, C ~75-80%)?",
+      "options": [
+        {
+          "text": "Bilirubin, albumin, INR, ascites, and hepatic encephalopathy",
+          "rationale": "Child-Pugh parameters (ABCDE mnemonic: Ascites, Bilirubin, Coagulopathy/INR, Encephalopathy, plus Albumin) stratify cirrhosis severity; elective major abdominal surgery is generally contraindicated in Child-Pugh C."
+        },
+        {
+          "text": "AST, ALT, alkaline phosphatase, GGT, and LDH",
+          "rationale": "Liver transaminases reflect hepatocellular injury rather than synthetic reserve or Child-Pugh stage."
+        },
+        {
+          "text": "Ammonia, glucose, lactate, fibrinogen, and hemoglobin",
+          "rationale": "These labs do not constitute the Child-Pugh scoring system."
+        },
+        {
+          "text": "Creatinine, bilirubin, INR, sodium, and platelet count",
+          "rationale": "Bilirubin, INR, creatinine, and sodium are components of the MELD-Na score, not Child-Pugh."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cirrhosis Surgical Risk",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H268",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Variceal Hemorrhage Emergency Protocol",
+      "stem": "A 54-year-old man with cirrhosis arrives with massive hematemesis, BP 84/52 mm Hg, and HR 122/min. What is the complete evidence-based first-line management bundle?",
+      "options": [
+        {
+          "text": "Immediate Sengstaken-Blakemore tube placement before endoscopy",
+          "rationale": "Balloon tamponade is a temporary salvage bridge ONLY for massive refractory bleeding failing endoscopy, before TIPS."
+        },
+        {
+          "text": "Aggressive transfusion to Hb >12 g/dL and immediate portacaval shunt",
+          "rationale": "Over-transfusion raises portal venous pressure and worsens variceal rebleeding; emergency portacaval shunt is obsolete."
+        },
+        {
+          "text": "Restrictive transfusion (Hb 7-8), IV octreotide, IV ceftriaxone, and urgent band ligation",
+          "rationale": "Acute variceal hemorrhage requires airway protection, restrictive PRBC transfusion (target Hb 7-8 g/dL to avoid raising portal pressure), vasoactive therapy (octreotide/terlipressin), prophylactic antibiotics (ceftriaxone), and urgent EGD with endoscopic variceal band ligation within 12 hours."
+        },
+        {
+          "text": "IV proton pump inhibitor alone with outpatient banding next week",
+          "rationale": "Variceal bleeding requires urgent endoscopic band ligation within 12 hours plus vasoactive drug and antibiotics."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Variceal Hemorrhage Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H269",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "TIPS Procedure Complication",
+      "stem": "A 57-year-old cirrhotic man undergoes transjugular intrahepatic portosystemic shunt (TIPS) placement for refractory variceal bleeding. Two weeks later he develops asterixis, confusion, and elevated serum ammonia. Why did this occur?",
+      "options": [
+        {
+          "text": "Acute occlusion of the hepatic artery causing ischemic hepatitis",
+          "rationale": "TIPS connects the portal vein to the hepatic vein and does not intentionally occlude the hepatic artery."
+        },
+        {
+          "text": "Portosystemic shunting bypasses hepatic detoxification of gut-derived ammonia",
+          "rationale": "Creating a shunt between the portal vein and hepatic vein lowers portal pressure effectively, but worsens hepatic encephalopathy in ~20-30% of patients by diverting ammonia-rich portal blood directly into systemic circulation."
+        },
+        {
+          "text": "Iatrogenic bile duct transection causing obstructive jaundice",
+          "rationale": "Biliary injury is rare and causes jaundice/hemobilia rather than isolated hyperammonemic asterixis."
+        },
+        {
+          "text": "Spontaneous bacterial peritonitis triggered by stent insertion",
+          "rationale": "SBP presents with fever and abdominal pain with ascitic PMNs >=250, not pure post-TIPS shunt encephalopathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "TIPS Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H270",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sinistral Left-Sided Portal Hypertension",
+      "stem": "A 49-year-old man with chronic pancreatitis and normal liver function presents with bleeding isolated gastric fundal varices without esophageal varices and massive splenomegaly. What is the underlying vascular lesion and curative treatment?",
+      "options": [
+        {
+          "text": "Budd-Chiari hepatic vein thrombosis; systemic anticoagulation",
+          "rationale": "Budd-Chiari syndrome causes hepatomegaly, ascites, and RUQ pain from hepatic outflow obstruction."
+        },
+        {
+          "text": "Superior mesenteric vein thrombosis; bowel resection",
+          "rationale": "SMV thrombosis causes small bowel venous congestion and ischemia, not isolated gastric fundal varices."
+        },
+        {
+          "text": "Cirrhosis with main portal vein thrombosis; TIPS procedure",
+          "rationale": "Normal liver function and isolated gastric fundal varices point to splenic vein thrombosis, which is cured by splenectomy rather than TIPS."
+        },
+        {
+          "text": "Isolated splenic vein thrombosis; curative splenectomy",
+          "rationale": "Pancreatitis-induced splenic vein thrombosis forces splenic venous outflow through short gastric veins into the gastric fundus (left-sided/sinistral portal hypertension); splenectomy is curative."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Left-Sided Portal Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H271",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Acute Pancreatitis Revised Atlanta Diagnostic Criteria",
+      "stem": "A 45-year-old man presents with acute epigastric pain radiating to the back. According to the Revised Atlanta Classification, what establishes the diagnosis of acute pancreatitis?",
+      "options": [
+        {
+          "text": "Presence of Cullen and Grey Turner signs on admission",
+          "rationale": "Cullen (periumbilical) and Grey Turner (flank) ecchymoses are rare, late signs of retroperitoneal hemorrhage (<3% of cases)."
+        },
+        {
+          "text": "At least 2 of 3: characteristic pain, lipase/amylase >=3x ULN, or typical imaging",
+          "rationale": "Acute pancreatitis requires >=2 of 3 criteria: typical epigastric pain radiating to the back, serum lipase (preferred) or amylase >=3x upper limit of normal, and characteristic findings on CT/MRI/US (so CT is NOT needed on day 1 if the first two criteria are met)."
+        },
+        {
+          "text": "Mandatory contrast-enhanced CT scan within 2 hours of arrival",
+          "rationale": "Early CT (<48-72 hours) underestimates pancreatic necrosis and is unnecessary when clinical pain and lipase >=3x ULN already confirm the diagnosis."
+        },
+        {
+          "text": "Elevated serum amylase >1.5x normal even without abdominal pain",
+          "rationale": "Mild amylase elevation (<3x ULN) is nonspecific and occurs in bowel ischemia, parotitis, renal failure, and perforated ulcer."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Diagnosis of Acute Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H272",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Pancreatitis Initial Fluid Resuscitation WATERFALL Trial",
+      "stem": "A 48-year-old woman is admitted with gallstone acute pancreatitis. Based on recent evidence (WATERFALL trial), what is the recommended initial fluid resuscitation strategy?",
+      "options": [
+        {
+          "text": "Aggressive 0.9% normal saline at 500 mL/hr for 72 hours",
+          "rationale": "Excessive normal saline causes hyperchloremic acidosis, fluid overload, and abdominal compartment syndrome."
+        },
+        {
+          "text": "Strict nil IV fluids and total parenteral nutrition on day 1",
+          "rationale": "Hypovolemia worsens pancreatic microcirculatory ischemia and necrosis; early oral/enteral feeding is preferred over TPN."
+        },
+        {
+          "text": "Routine prophylactic meropenem for all mild pancreatitis",
+          "rationale": "Prophylactic antibiotics are NOT indicated in mild or sterile necrotizing pancreatitis."
+        },
+        {
+          "text": "Moderate goal-directed Lactated Ringer's infusion avoiding fluid overload",
+          "rationale": "The WATERFALL RCT showed that overly aggressive fluid resuscitation caused significantly higher fluid overload without improving necrosis or mortality; moderate goal-directed Lactated Ringer's (1.5 mL/kg/hr after optional 10 mL/kg bolus if hypovolemic) is preferred."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Fluid Resuscitation in Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H273",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Pancreatitis Enteral Nutrition Timing",
+      "stem": "A 52-year-old man with moderately severe acute pancreatitis has resolving nausea on hospital day 2. Why is early oral or enteral nutrition strongly preferred over prolonged NPO and total parenteral nutrition?",
+      "options": [
+        {
+          "text": "Maintains gut barrier function and lowers infected necrosis and mortality",
+          "rationale": "Early enteral nutrition (as soon as pain/nausea allow, or via nasogastric/nasojejunal tube if intolerant) preserves intestinal mucosal integrity, preventing bacterial translocation and reducing infected pancreatic necrosis."
+        },
+        {
+          "text": "Stimulates maximal pancreatic enzyme secretion to flush ducts",
+          "rationale": "The goal of enteral nutrition is preserving gut barrier integrity without causing harm, not flushing ducts."
+        },
+        {
+          "text": "Eliminates the need for cholecystectomy after gallstone pancreatitis",
+          "rationale": "Cholecystectomy is still required during the index admission for mild gallstone pancreatitis to prevent recurrence."
+        },
+        {
+          "text": "Directly dissolves impacted common bile duct gallstones",
+          "rationale": "Nutrition does not dissolve gallstones."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Nutrition in Acute Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H274",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gallstone Pancreatitis Timing of Cholecystectomy",
+      "stem": "A 41-year-old woman recovers completely from mild acute gallstone pancreatitis by hospital day 3, with normalizing liver enzymes and lipase. When should laparoscopic cholecystectomy be performed?",
+      "options": [
+        {
+          "text": "Never; endoscopic sphincterotomy alone replaces cholecystectomy",
+          "rationale": "Sphincterotomy alone is reserved for elderly patients unfit for surgery."
+        },
+        {
+          "text": "After a mandatory 12-week outpatient cooling-off period",
+          "rationale": "Delaying surgery in mild gallstone pancreatitis exposes the patient to high rates of recurrent, potentially fatal pancreatitis."
+        },
+        {
+          "text": "During the same index hospital admission before discharge",
+          "rationale": "Performing cholecystectomy during the index admission for mild gallstone pancreatitis dramatically reduces recurrent biliary pancreatitis (~20-30% recurrence within weeks if deferred)."
+        },
+        {
+          "text": "Only if she experiences a third episode of pancreatitis",
+          "rationale": "A single episode of gallstone pancreatitis is an absolute indication for cholecystectomy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Gallstone Pancreatitis Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H275",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Infected Pancreatic Necrosis Step-Up Approach",
+      "stem": "Four weeks after severe necrotizing pancreatitis, a 56-year-old man develops persistent fever, worsening leukocytosis, and gas bubbles within a walled-off pancreatic necrotic collection on CT. What is the preferred modern management strategy?",
+      "options": [
+        {
+          "text": "Immediate open necrosectomy within the first 7 days of onset",
+          "rationale": "Early open necrosectomy (<4 weeks) carries massive hemorrhage and mortality rates; intervention should be delayed >=4 weeks for encapsulation whenever possible."
+        },
+        {
+          "text": "Oral amoxicillin and outpatient observation for 3 months",
+          "rationale": "Infected pancreatic necrosis is lethal without IV penetrating antibiotics and drainage."
+        },
+        {
+          "text": "IV carbapenem antibiotics plus minimally invasive step-up drainage/necrosectomy",
+          "rationale": "Infected walled-off necrosis (confirmed by gas on CT or clinical sepsis) is treated with broad-spectrum penetrating antibiotics (carbapenem) and a 'step-up' approach: percutaneous or endoscopic transmural drainage first, followed by minimally invasive necrosectomy (VARD/endoscopic) only if needed."
+        },
+        {
+          "text": "Emergency total pancreatectomy with splenectomy",
+          "rationale": "Total pancreatectomy is never indicated for necrotizing pancreatitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Infected Necrotizing Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H276",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pancreatic Pseudocyst Management Threshold",
+      "stem": "Eight weeks after an episode of acute pancreatitis, a 49-year-old man has a 9-cm mature, thick-walled pancreatic pseudocyst pressing on the posterior gastric wall, causing early satiety and pain. What is the preferred definitive drainage procedure?",
+      "options": [
+        {
+          "text": "Endoscopic ultrasound-guided cystogastrostomy",
+          "rationale": "Symptomatic or enlarging mature pseudocysts (>6 weeks with mature wall) abutting the stomach are best drained internally via EUS-guided transmural cystogastrostomy (or laparoscopic/open cystogastrostomy); asymptomatic pseudocysts are simply observed regardless of size."
+        },
+        {
+          "text": "Distal pancreatectomy and splenectomy as first-line",
+          "rationale": "Resection is reserved for suspected mucinous cystic neoplasm, not a straightforward retrogastric pseudocyst."
+        },
+        {
+          "text": "Prophylactic drainage of all 2-cm asymptomatic pseudocysts",
+          "rationale": "Asymptomatic pseudocysts do not require intervention regardless of size and often resolve spontaneously."
+        },
+        {
+          "text": "Immediate external needle aspiration alone in clinic",
+          "rationale": "Simple aspiration has >70% recurrence and risks introducing infection into a sterile pseudocyst."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Pancreatic Pseudocyst",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H277",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Pancreatitis Frey vs Puestow Procedure",
+      "stem": "A 50-year-old man with chronic alcoholic pancreatitis has intractable pain despite analgesia and pancreatic enzymes. CT shows a diffusely dilated main pancreatic duct (10 mm, 'chain of lakes') with multiple intraductal stones and an enlarged, inflammatory pancreatic head. Which operation relieves both ductal obstruction and head inflammation?",
+      "options": [
+        {
+          "text": "Sphincteroplasty alone without ductal decompression",
+          "rationale": "Simple sphincteroplasty cannot drain a diffusely strictured 'chain of lakes' pancreatic duct."
+        },
+        {
+          "text": "Simple laparoscopic cholecystectomy without pancreatic intervention",
+          "rationale": "Cholecystectomy does not treat chronic calcific pancreatitis with a 10-mm obstructed pancreatic duct."
+        },
+        {
+          "text": "Distal pancreatectomy alone leaving the obstructed head intact",
+          "rationale": "Distal resection fails when the obstruction and pacemaker of pain reside in the pancreatic head."
+        },
+        {
+          "text": "Frey procedure (local pancreatic head coring plus longitudinal pancreaticojejunostomy)",
+          "rationale": "When chronic pancreatitis features both a dilated main duct (>7 mm) AND an inflammatory head mass, the Frey procedure (coring the anterior head + lateral pancreaticojejunostomy) combines ductal drainage (Puestow) with head decompression (Beger) while preserving the duodenum."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Surgical Management of Chronic Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H278",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Pancreatic Head Adenocarcinoma Resectability Criteria",
+      "stem": "A 66-year-old man presents with painless obstructive jaundice, palpable nontender gallbladder (Courvoisier sign), and a 2.8-cm pancreatic head mass on pancreas-protocol CT. Which vascular finding makes the tumor locally UNRESECTABLE?",
+      "options": [
+        {
+          "text": "Simple abutment of less than 90 degrees against the portal vein",
+          "rationale": "Limited venous contact (<180 deg) without occlusion is resectable or borderline resectable after neoadjuvant therapy."
+        },
+        {
+          "text": "Greater than 180-degree encasement of the superior mesenteric artery or celiac axis",
+          "rationale": "Per NCCN guidelines, >180-degree arterial encasement of the SMA or celiac axis (or unreconstructible SMV/portal vein occlusion) renders pancreatic ductal adenocarcinoma locally unresectable; limited SMV/PV contact (<180 deg) is resectable/borderline resectable with venous reconstruction."
+        },
+        {
+          "text": "Obstruction of the distal common bile duct causing jaundice",
+          "rationale": "Biliary obstruction is the classic presentation of resectable pancreatic head cancer, not a contraindication to surgery."
+        },
+        {
+          "text": "Elevation of serum CA 19-9 to 220 U/mL without metastases",
+          "rationale": "CA 19-9 aids prognosis and recurrence monitoring (note: 5-10% Lewis-negative patients cannot produce CA 19-9), but alone does not define anatomical unresectability."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pancreatic Adenocarcinoma Resectability",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H279",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Whipple Procedure Most Common Postoperative Complication",
+      "stem": "A 63-year-old man undergoes a Whipple pancreaticoduodenectomy for pancreatic head cancer. On postoperative day 4, his drain fluid amylase is 4,500 U/L (>3x serum amylase). What is the most common major complication and leading cause of morbidity after Whipple surgery?",
+      "options": [
+        {
+          "text": "Complete transection of the inferior mesenteric artery",
+          "rationale": "The IMA lies far inferior to the surgical field of pancreaticoduodenectomy."
+        },
+        {
+          "text": "Spontaneous splenic rupture on postoperative day 4",
+          "rationale": "The spleen is preserved in a standard Whipple procedure and does not typically rupture postoperatively."
+        },
+        {
+          "text": "Acute hepatic artery thrombosis requiring liver transplant",
+          "rationale": "Hepatic artery thrombosis is a catastrophic complication of liver transplantation, not routine Whipple surgery."
+        },
+        {
+          "text": "Postoperative pancreatic fistula (pancreaticojejunostomy leak) and delayed gastric emptying",
+          "rationale": "Delayed gastric emptying is the single most common complication overall (~20-30%), while postoperative pancreatic fistula (drain amylase >3x serum amylase on POD >=3) is the most dangerous driver of sepsis and gastroduodenal artery stump hemorrhage."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pancreaticoduodenectomy Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H280",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pancreatic Cystic Lesions Serous vs Mucinous vs IPMN",
+      "stem": "A 55-year-old woman has an incidental 4-cm cystic lesion in the pancreatic tail with thick walls, peripheral eggshell calcification, no communication with the main pancreatic duct, and EUS-FNA fluid showing CEA 680 ng/mL, low amylase, and mucin. What is the diagnosis and management?",
+      "options": [
+        {
+          "text": "Main-duct IPMN; observation without surgery",
+          "rationale": "Main-duct IPMN communicates with the main pancreatic duct (high amylase, high CEA) and also requires surgical resection due to ~60% malignancy risk."
+        },
+        {
+          "text": "Mucinous cystic neoplasm (MCN); surgical resection due to malignant potential",
+          "rationale": "MCNs occur almost exclusively in middle-aged women ('mother'), predominantly in the body/tail, lack ductal communication (low amylase), have ovarian-type stroma and high CEA (>192 ng/mL), and carry high malignant potential requiring distal pancreatectomy."
+        },
+        {
+          "text": "Serous cystadenoma; benign lesion requiring observation only",
+          "rationale": "Serous cystadenomas ('grandmother') have honeycomb microcysts with a central stellate scar, very LOW CEA (<5 ng/mL), and negligible malignant potential."
+        },
+        {
+          "text": "Pancreatic pseudocyst; EUS-guided cystogastrostomy",
+          "rationale": "Pseudocysts follow pancreatitis and show markedly ELEVATED fluid amylase with LOW CEA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pancreatic Cystic Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H281",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Post-Splenectomy Overwhelming Sepsis (OPSI) Vaccines",
+      "stem": "A 29-year-old man undergoes emergency splenectomy for a Grade V shattered spleen after a motorcycle crash. To prevent overwhelming post-splenectomy infection (OPSI), which three encapsulated organisms MUST he be vaccinated against, and when?",
+      "options": [
+        {
+          "text": "Staphylococcus aureus, Pseudomonas aeruginosa, and Candida albicans immediately",
+          "rationale": "These are not the classic encapsulated organisms driving OPSI."
+        },
+        {
+          "text": "Mycobacterium tuberculosis, Salmonella typhi, and Hepatitis A at 6 months",
+          "rationale": "OPSI is overwhelmingly caused by S. pneumoniae (>50%), H. influenzae, and N. meningitidis."
+        },
+        {
+          "text": "Streptococcus pneumoniae, Neisseria meningitidis, Haemophilus influenzae type b at 2 weeks",
+          "rationale": "After emergent splenectomy, vaccines against encapsulated organisms (Pneumococcus, Meningococcus, Hib) are given ~14 days postoperatively (for elective splenectomy, give 2 weeks BEFORE surgery) for optimal antibody response."
+        },
+        {
+          "text": "Vaccines are unnecessary in adults older than 18 years",
+          "rationale": "OPSI carries >50% mortality at any age; vaccination and fever precautions are lifelong mandates."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Post-Splenectomy Vaccination",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H282",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Elective Splenectomy Indications ITP and Spherocytosis",
+      "stem": "A 24-year-old woman with immune thrombocytopenic purpura (ITP) fails corticosteroids, IVIG, and thrombopoietin receptor agonists, with persistent platelets of 12,000/uL. During laparoscopic splenectomy, what must the surgeon carefully search for to prevent relapse?",
+      "options": [
+        {
+          "text": "Accessory spleens (splenunculi) most commonly near the splenic hilum",
+          "rationale": "Accessory spleens occur in ~15-20% of people (most commonly in the splenic hilum, omentum, or pancreatic tail); missing one during splenectomy for ITP or hereditary spherocytosis causes hematologic relapse."
+        },
+        {
+          "text": "Meckel diverticulum in the terminal ileum",
+          "rationale": "Meckel diverticulum does not cause ITP relapse."
+        },
+        {
+          "text": "Choledochal cyst in the hepatoduodenal ligament",
+          "rationale": "Choledochal cysts are unrelated to ITP platelet destruction."
+        },
+        {
+          "text": "Ectopic parathyroid glands within the lesser omentum",
+          "rationale": "Ectopic parathyroids occur in the neck/mediastinum, not the splenic hilum."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Splenectomy for Hematologic Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H283",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Howell-Jolly Bodies Post-Splenectomy Blood Smear",
+      "stem": "Following splenectomy, a patient's peripheral blood smear shows basophilic nuclear remnants inside erythrocytes. What are these inclusions called, and what does their disappearance later in an ITP patient suggest?",
+      "options": [
+        {
+          "text": "Howell-Jolly bodies; their disappearance suggests a missed hypertrophied accessory spleen",
+          "rationale": "Normally, splenic macrophages pit nuclear remnants (Howell-Jolly bodies) from circulating RBCs. Their presence confirms asplenia; their subsequent disappearance indicates functioning residual splenic tissue (accessory spleen or splenosis)."
+        },
+        {
+          "text": "Basophilic stippling; their disappearance confirms lead chelation",
+          "rationale": "Basophilic stippling represents ribosomal RNA aggregates seen in lead poisoning or thalassemia."
+        },
+        {
+          "text": "Heinz bodies; their disappearance confirms cure of G6PD deficiency",
+          "rationale": "Heinz bodies are denatured hemoglobin precipitates seen in G6PD deficiency."
+        },
+        {
+          "text": "Auer rods; their disappearance indicates remission of leukemia",
+          "rationale": "Auer rods are fused myeloperoxidase granules in acute myeloid leukemia blasts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Post-Splenectomy Hematologic Findings",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H284",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Colorectal Liver Metastases Resection Criteria",
+      "stem": "A 58-year-old man has a resected sigmoid colon cancer and three synchronous metastases confined to segments VI and VII of the right liver, with no extrahepatic disease. What is the key criterion determining whether hepatic resection is feasible?",
+      "options": [
+        {
+          "text": "Tumor count strictly limited to a single solitary metastasis",
+          "rationale": "Multiple bilobar metastases can be curatively resected (including two-stage hepatectomy or portal vein embolization) if FLR is adequate."
+        },
+        {
+          "text": "Achieving R0 resection while leaving >=20 to 30 percent healthy future liver remnant",
+          "rationale": "Modern resectability of colorectal liver metastases depends NOT on tumor count or size alone, but on achieving negative margins while preserving an adequate future liver remnant (>=20% in normal liver, >=30% after chemotherapy, >=40% in cirrhosis) with intact inflow/outflow and biliary drainage."
+        },
+        {
+          "text": "Normal baseline serum CEA level below 2.5 ng/mL",
+          "rationale": "Elevated CEA does not contraindicate curative-intent hepatic metastasectomy."
+        },
+        {
+          "text": "Age strictly younger than 50 years at the time of diagnosis",
+          "rationale": "Physiological fitness and liver reserve, not chronological age <50, determine surgical candidacy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Colorectal Liver Metastases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H285",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Portal Vein Embolization Purpose",
+      "stem": "A patient with right-sided colorectal liver metastases requires an extended right hepatectomy, but the calculated future liver remnant (segments II and III) is only 16% of total liver volume. What preoperative interventional procedure induces hypertrophy of the left lateral section?",
+      "options": [
+        {
+          "text": "Transjugular intrahepatic portosystemic shunt placement",
+          "rationale": "TIPS diverts portal blood away from the liver parenchyma and impairs regeneration."
+        },
+        {
+          "text": "Left portal vein ligation to shrink the future remnant",
+          "rationale": "Embolizing the left portal vein would atrophy the very remnant needed to survive surgery."
+        },
+        {
+          "text": "Preoperative right hepatic artery chemoembolization alone",
+          "rationale": "TACE treats unresectable HCC but does not reliably induce rapid contralateral FLR hypertrophy like PVE."
+        },
+        {
+          "text": "Preoperative right portal vein embolization (PVE)",
+          "rationale": "Embolizing the right portal vein redirects portal hepatotrophic flow to the left lobe, inducing hypertrophy of the future liver remnant over 4-6 weeks to safely exceed the >=20-30% threshold and prevent post-hepatectomy liver failure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Future Liver Remnant Optimization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H286",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ranson Criteria vs BISAP in Acute Pancreatitis",
+      "stem": "Which laboratory parameter is measured AT ADMISSION (0 hours) in Ranson's criteria for non-gallstone acute pancreatitis, rather than at 48 hours?",
+      "options": [
+        {
+          "text": "Serum bilirubin >5 mg/dL and INR >2.0",
+          "rationale": "Bilirubin and INR are components of Child-Pugh and MELD scores, not Ranson criteria."
+        },
+        {
+          "text": "Serum calcium <8 mg/dL and PaO2 <60 mm Hg",
+          "rationale": "Hypocalcemia and hypoxemia are 48-hour Ranson criteria, not admission criteria."
+        },
+        {
+          "text": "Age >55, WBC >16,000, glucose >200, LDH >350, AST >250",
+          "rationale": "At admission (GA LAW): Glucose >200, Age >55, LDH >350, AST >250, WBC >16,000. At 48 hours (C HOBBS): Calcium <8, Hematocrit drop >10%, PaO2 <60, BUN rise >5, Base deficit >4, Fluid sequestration >6 L. Note: serum amylase/lipase are NOT part of Ranson criteria!"
+        },
+        {
+          "text": "Serum lipase >2,000 U/L and serum amylase >1,500 U/L",
+          "rationale": "Amylase and lipase levels confirm diagnosis but do NOT correlate with pancreatitis severity and are excluded from Ranson criteria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Pancreatitis Severity Scoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H287",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Biliary Atresia Kasai Portoenterostomy Window",
+      "stem": "A 5-week-old term infant presents with persistent conjugated hyperbilirubinemia (direct bilirubin 6.8 mg/dL), acholic clay-colored stools, and dark urine. Ultrasound shows an absent/atretic gallbladder and 'triangular cord sign'. What is the optimal timing for the Kasai portoenterostomy?",
+      "options": [
+        {
+          "text": "After 12 months of age once infant weight exceeds 10 kg",
+          "rationale": "Waiting until 12 months leads to universal end-stage biliary cirrhosis and failure of the Kasai procedure."
+        },
+        {
+          "text": "Before 60 days of life to maximize native liver survival",
+          "rationale": "In biliary atresia, Kasai hepatoportoenterostomy restores bile flow best when performed before 60 days of age; delayed surgery (>90-120 days) results in irreversible biliary cirrhosis requiring liver transplantation."
+        },
+        {
+          "text": "Observation until age 6 months for spontaneous recanalization",
+          "rationale": "Biliary atresia is a progressive obliterative cholangiopathy that never recanalizes spontaneously."
+        },
+        {
+          "text": "Simple cholecystectomy without biliary-enteric anastomosis",
+          "rationale": "The entire extrahepatic biliary tree is obliterated and must be excised to the porta hepatis with Roux-en-Y portoenterostomy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Biliary Atresia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H288",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Choledocholithiasis Evaluation MRCP vs ERCP",
+      "stem": "A 44-year-old woman with symptomatic gallstones has normal bilirubin (0.9 mg/dL), mildly elevated alkaline phosphatase, and a 7-mm common bile duct on ultrasound without a visualized stone (intermediate probability of choledocholithiasis). What is the preferred next diagnostic step?",
+      "options": [
+        {
+          "text": "Percutaneous transhepatic cholangiography (PTC)",
+          "rationale": "PTC is invasive and reserved for failed ERCP or altered anatomy."
+        },
+        {
+          "text": "Immediate open common bile duct exploration with T-tube",
+          "rationale": "Open CBD exploration is rarely needed first-line when MRCP/ERCP are available."
+        },
+        {
+          "text": "MRCP or endoscopic ultrasound (EUS) before invasive ERCP",
+          "rationale": "Per ASGE guidelines, intermediate-risk patients undergo noninvasive MRCP or EUS first; high-risk patients (visualized CBD stone, cholangitis, or bilirubin >4 mg/dL with dilated CBD) go directly to therapeutic ERCP."
+        },
+        {
+          "text": "Direct diagnostic ERCP in every patient with mild ALP rise",
+          "rationale": "ERCP carries a 5-10% risk of post-ERCP pancreatitis and should be reserved for therapeutic intervention or high-probability CBD stones."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Choledocholithiasis Algorithm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H289",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Post-Cholecystectomy Bile Leak Strasberg Type A",
+      "stem": "Four days after laparoscopic cholecystectomy, a 47-year-old woman develops RUQ pain, low-grade fever, and a subhepatic fluid collection. HIDA scan shows a bile leak, and ERCP reveals a leak from the cystic duct stump (Strasberg Type A) with an intact common bile duct. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "ERCP with biliary sphincterotomy and temporary plastic CBD stent",
+          "rationale": "Strasberg Type A leaks (cystic duct stump or duct of Luschka) resolve in >90% of cases with endoscopic biliary stenting/sphincterotomy (lowering sphincter of Oddi pressure so bile flows preferentially into the duodenum) plus percutaneous biloma drainage if large."
+        },
+        {
+          "text": "Percutaneous alcohol ablation of the cystic duct stump",
+          "rationale": "Alcohol ablation risks severe chemical sclerosis of the main biliary tree."
+        },
+        {
+          "text": "Immediate emergency Roux-en-Y hepaticojejunostomy",
+          "rationale": "Major biliary reconstruction is reserved for complete CBD transections (Strasberg Type E), not simple cystic duct stump leaks."
+        },
+        {
+          "text": "Observation without drainage or endoscopic intervention",
+          "rationale": "Untreated biloma and ongoing leak cause bile peritonitis and sepsis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Post-Cholecystectomy Bile Leak",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H290",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Bile Duct Injury Strasberg Type E Management",
+      "stem": "During a difficult laparoscopic cholecystectomy, the common hepatic duct is completely transected 1 cm below the biliary confluence (Strasberg Type E2). What is the definitive surgical reconstruction with the lowest stricture rate?",
+      "options": [
+        {
+          "text": "Primary end-to-end suture anastomosis of the transected duct",
+          "rationale": "End-to-end repair of a transected bile duct suffers from tenuous axial blood supply (3 and 9 o'clock arteries) and high stricture rates."
+        },
+        {
+          "text": "Simple external T-tube placement without reconstruction",
+          "rationale": "A T-tube cannot bridge a complete transection defect reliably without chronic stricture."
+        },
+        {
+          "text": "Cholecystoduodenostomy using the gallbladder remnant",
+          "rationale": "The gallbladder has been removed and cannot reconstruct a transected common hepatic duct."
+        },
+        {
+          "text": "Tension-free mucosa-to-mucosa Roux-en-Y hepaticojejunostomy",
+          "rationale": "Complete CBD/CHD transections (Strasberg Type E) require a wide, tension-free Roux-en-Y hepaticojejunostomy performed by an experienced hepatobiliary surgeon; direct end-to-end ductal repair has >50% ischemic stricture rate."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Bile Duct Injury Reconstruction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H291",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Budd-Chiari Syndrome Classic Triad",
+      "stem": "A 33-year-old woman with polycythemia vera presents with acute right upper quadrant pain, massive ascites, and painful hepatomegaly. Doppler ultrasound shows absent flow in the hepatic veins and caudate lobe hypertrophy. Why does the caudate lobe hypertrophy?",
+      "options": [
+        {
+          "text": "Caudate lobe is completely immune to polycythemia thrombosis",
+          "rationale": "Its sparing reflects anatomical venous outflow directly into the IVC below the occluded major hepatic veins."
+        },
+        {
+          "text": "Caudate lobe produces endogenous tissue plasminogen activator",
+          "rationale": "Caudate hypertrophy is a hemodynamic compensation, not local fibrinolysin production."
+        },
+        {
+          "text": "Caudate lobe drains directly into the IVC via independent emissary veins",
+          "rationale": "In Budd-Chiari syndrome (hepatic venous outflow obstruction), Segments II-VIII become congested while the caudate lobe (Segment I) drains directly into the IVC independently of the three major hepatic veins, undergoing compensatory hypertrophy."
+        },
+        {
+          "text": "Caudate lobe receives exclusively arterial blood without portal flow",
+          "rationale": "The caudate lobe receives bilateral portal and arterial inflow; its sparing is due to direct IVC venous drainage."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Budd-Chiari Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H292",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gallbladder Polyp Cholecystectomy Cutoff",
+      "stem": "A 52-year-old asymptomatic man undergoes abdominal ultrasound showing a solitary, sessile 12-mm gallbladder polyp without gallstones. What is the recommended management?",
+      "options": [
+        {
+          "text": "Oral ursodeoxycholic acid for 6 months to dissolve polyp",
+          "rationale": "Ursodeoxycholic acid does not shrink adenomatous or malignant gallbladder polyps."
+        },
+        {
+          "text": "No follow-up needed because all polyps are cholesterol polyps",
+          "rationale": "While polyps <6 mm are almost always benign cholesterol polyps, lesions >=10 mm carry substantial malignancy risk."
+        },
+        {
+          "text": "Endoscopic ultrasound-guided polypectomy via duodenum",
+          "rationale": "Gallbladder polyps cannot be endoscopically resected without violating the gallbladder wall."
+        },
+        {
+          "text": "Elective laparoscopic cholecystectomy due to size >=10 mm",
+          "rationale": "Gallbladder polyps >=10 mm (or >=6 mm in primary sclerosing cholangitis, rapidly growing, or sessile with wall thickening) carry a significant risk of gallbladder adenocarcinoma and warrant cholecystectomy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Gallbladder Polyps",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H293",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Sclerosing Cholangitis Cancer Surveillance",
+      "stem": "A 39-year-old man with ulcerative colitis and primary sclerosing cholangitis (MRCP showing multifocal 'beads-on-a-string' intrahepatic and extrahepatic biliary strictures) asks about his highest hepatobiliary cancer risk. Which malignancy has a 10-15% lifetime risk in PSC?",
+      "options": [
+        {
+          "text": "Fibrolamellar hepatocellular carcinoma in young adults",
+          "rationale": "Fibrolamellar HCC occurs in normal non-diseased livers and is not linked to PSC."
+        },
+        {
+          "text": "Cholangiocarcinoma requiring annual MRCP/US and CA 19-9 surveillance",
+          "rationale": "PSC carries a ~10-15% lifetime risk of cholangiocarcinoma (plus elevated risks of gallbladder cancer and colorectal cancer in UC-PSC), warranting regular imaging and CA 19-9 monitoring."
+        },
+        {
+          "text": "Hepatic angiosarcoma from vinyl chloride exposure",
+          "rationale": "Hepatic angiosarcoma is linked to vinyl chloride, Thorotrast, and arsenic, not PSC."
+        },
+        {
+          "text": "Pancreatic insulinoma arising from islet hyperplasia",
+          "rationale": "Insulinoma is linked to MEN1, not PSC."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Primary Sclerosing Cholangitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H294",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Spleen Trauma Grade V vs OPSI Risk",
+      "stem": "A 19-year-old hemodynamically stable college athlete sustains a Grade IV blunt splenic laceration with a focal arterial contrast blush on CT scan and no peritonitis. What is the preferred spleen-preserving intervention?",
+      "options": [
+        {
+          "text": "Selective transcatheter splenic artery angioembolization",
+          "rationale": "In hemodynamically stable patients with high-grade splenic injury (Grade III-V) and active contrast blush/pseudoaneurysm on CT, splenic artery angioembolization achieves >85-90% splenic salvage while preserving immunologic function."
+        },
+        {
+          "text": "Discharge home immediately without intervention",
+          "rationale": "Active arterial contrast extravasation on CT predicts high failure of observation alone and requires angioembolization."
+        },
+        {
+          "text": "Laparoscopic total splenectomy with morcellation",
+          "rationale": "Angioembolization is less invasive and preserves the spleen."
+        },
+        {
+          "text": "Immediate open total splenectomy to prevent delayed rupture",
+          "rationale": "Total splenectomy sacrifices lifelong splenic immunity when stable patients with blush can be safely salvaged via angioembolization."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Splenic Artery Embolization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H295",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pancreas Divisum Embryologic Failure",
+      "stem": "A 26-year-old man with recurrent idiopathic acute pancreatitis undergoes MRCP showing that the main dorsal pancreatic duct (Santorini) drains the majority of the pancreas through the minor papilla, without fusing with the ventral duct (Wirsung). What is this congenital anomaly?",
+      "options": [
+        {
+          "text": "Choledochal cyst compressing the ampulla of Vater",
+          "rationale": "Choledochal cyst is a biliary ductal malformation, not failed pancreatic duct fusion."
+        },
+        {
+          "text": "Annular pancreas encircling the second part of duodenum",
+          "rationale": "Annular pancreas results from incomplete rotation of the ventral bud, causing duodenal obstruction ('double-bubble' sign)."
+        },
+        {
+          "text": "Heterotopic pancreatic rest in the gastric antrum",
+          "rationale": "Pancreatic rest is ectopic submucosal pancreatic tissue in the stomach/duodenum/Meckel diverticulum."
+        },
+        {
+          "text": "Pancreas divisum from failed fusion of dorsal and ventral buds",
+          "rationale": "Pancreas divisum (most common congenital pancreatic anomaly, ~5-10%) results from failure of dorsal and ventral pancreatic ducts to fuse; relative outflow obstruction at the minor papilla can cause recurrent pancreatitis, treated with minor papilla sphincterotomy if symptomatic."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Congenital Pancreatic Anomalies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H296",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Courvoisier Law Clinical Meaning",
+      "stem": "A 68-year-old man presents with progressive painless jaundice and a smooth, nontender, palpable gallbladder in the right upper quadrant (positive Courvoisier sign). Why does gallstone obstruction of the CBD rarely produce a palpable gallbladder?",
+      "options": [
+        {
+          "text": "Chronic gallstone inflammation causes a fibrotic, contracted, non-distensible gallbladder",
+          "rationale": "Courvoisier's law: a palpable nontender gallbladder with jaundice points away from gallstones (where chronic cholecystitis scars and contracts the gallbladder) and toward malignant distal biliary obstruction (pancreatic head or periampullary cancer)."
+        },
+        {
+          "text": "Gallstones always obstruct the biliary tree above the cystic duct",
+          "rationale": "Choledocholithiasis obstructs the distal CBD below the cystic duct, yet the chronically scarred gallbladder cannot distend."
+        },
+        {
+          "text": "Pancreatic cancer directly secretes cholecystokinin to enlarge it",
+          "rationale": "Gallbladder distension in malignancy is passive hydrostatic back-pressure into a previously normal, compliant gallbladder wall."
+        },
+        {
+          "text": "Gallstones dissolve spontaneously once bilirubin exceeds 5 mg/dL",
+          "rationale": "Gallstones do not dissolve spontaneously in obstructive jaundice."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Courvoisier Sign",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H297",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hemochromatosis vs Wilson Disease Liver Cancer Risk",
+      "stem": "Which feature of fibrolamellar hepatocellular carcinoma uniquely distinguishes it from conventional hepatocellular carcinoma?",
+      "options": [
+        {
+          "text": "Produces markedly elevated serum AFP above 10,000 ng/mL",
+          "rationale": "Serum AFP is characteristically normal in fibrolamellar HCC."
+        },
+        {
+          "text": "Never metastasizes to regional lymph nodes at presentation",
+          "rationale": "Unlike conventional HCC, fibrolamellar HCC frequently metastasizes to regional hilar lymph nodes."
+        },
+        {
+          "text": "Occurs in young adults without cirrhosis with normal AFP and central scar",
+          "rationale": "Fibrolamellar HCC (DNAJB1-PRKACA fusion) affects young adults (15-35 yr) with normal non-cirrhotic livers, normal AFP, a central calcified stellate scar on CT/MRI, and a better prognosis after surgical resection."
+        },
+        {
+          "text": "Occurs exclusively in elderly hepatitis B cirrhotic men",
+          "rationale": "That describes conventional HCC, not fibrolamellar HCC."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Fibrolamellar HCC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H298",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Liver Transplantation MELD-Na Score Components",
+      "stem": "Which four objective laboratory values are used to calculate the MELD-Na score that prioritizes adult patients on the liver transplant waitlist?",
+      "options": [
+        {
+          "text": "Serum alpha-fetoprotein, CA 19-9, CEA, and ferritin",
+          "rationale": "Tumor markers and ferritin are not part of MELD-Na."
+        },
+        {
+          "text": "Serum bilirubin, INR, serum creatinine, and serum sodium",
+          "rationale": "MELD-Na uses four objective lab values (bilirubin, INR, creatinine, sodium) to predict 90-day waitlist mortality without subjective clinical variables like ascites or encephalopathy."
+        },
+        {
+          "text": "Serum albumin, AST, ALT, and platelet count",
+          "rationale": "Albumin is in Child-Pugh, not MELD-Na; transaminases do not enter MELD-Na."
+        },
+        {
+          "text": "Serum ammonia, alkaline phosphatase, LDH, and glucose",
+          "rationale": "None of these four values is used in MELD-Na calculation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "MELD-Na Score",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H299",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatic Encephalopathy Precipitants and Treatment",
+      "stem": "A 60-year-old cirrhotic man develops confusion and asterixis 2 days after starting furosemide for ascites. Serum K+ is 2.8 mEq/L. After correcting hypokalemia, what are the two cornerstone pharmacologic agents to lower gut-derived ammonia?",
+      "options": [
+        {
+          "text": "Oral lactulose (titrated to 2-3 soft stools/day) plus rifaximin",
+          "rationale": "Lactulose acidifies colonic lumen (trapping NH3 as non-absorbable NH4+) and promotes catharsis; rifaximin is a non-absorbable gut antibiotic that reduces ammonia-producing flora and prevents recurrence."
+        },
+        {
+          "text": "Oral neomycin monotherapy for 12 months continuously",
+          "rationale": "Chronic neomycin causes nephrotoxicity and ototoxicity and has been replaced by rifaximin."
+        },
+        {
+          "text": "Strict zero-protein diet indefinitely to starve gut bacteria",
+          "rationale": "Severe protein restriction worsens cirrhotic sarcopenia and actually increases ammonia; adequate protein (1.2-1.5 g/kg/day) is recommended."
+        },
+        {
+          "text": "Intravenous flumazenil infusion as primary curative therapy",
+          "rationale": "Flumazenil does not lower ammonia or treat the underlying cause of hepatic encephalopathy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hepatic Encephalopathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H300",
+      "unitId": "W5H-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Splenic Artery Aneurysm Pregnancy Rupture Risk",
+      "stem": "A 31-year-old pregnant woman at 32 weeks' gestation has an incidental 2.6-cm calcified splenic artery aneurysm detected on ultrasound. Why is intervention (endovascular embolization/stenting or surgery) strongly indicated in women of childbearing age?",
+      "options": [
+        {
+          "text": "Guaranteed development of acute gallstone pancreatitis",
+          "rationale": "Splenic artery aneurysms can rupture into the GI tract or peritoneum, not cause gallstones."
+        },
+        {
+          "text": "High risk of catastrophic rupture during pregnancy with >70% maternal-fetal mortality",
+          "rationale": "Splenic artery aneurysm is the most common visceral artery aneurysm; while asymptomatic aneurysms in general are repaired at >=3 cm, ANY splenic artery aneurysm in pregnant women or women of childbearing age requires repair due to extreme rupture mortality."
+        },
+        {
+          "text": "Spontaneous resolution always occurs immediately postpartum",
+          "rationale": "Hormonal and hemodynamic stresses of pregnancy enlarge aneurysms and trigger rupture rather than resolution."
+        },
+        {
+          "text": "High risk of transformation into splenic angiosarcoma",
+          "rationale": "Splenic artery aneurysms are vascular dilations, not premalignant lesions."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Abdominal Aortic Aneurysm",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470237/",
+          "locator": "Visceral Artery Aneurysms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

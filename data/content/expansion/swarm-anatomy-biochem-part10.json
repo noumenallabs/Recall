@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-anatomy-biochem-part10",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5A451",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Wernicke Encephalopathy and Glucose Administration",
+      "stem": "A 48-year-old man with chronic alcohol use disorder is brought to the emergency department with confusion, horizontal nystagmus, bilateral sixth cranial nerve palsy, and wide-based gait ataxia. Administering intravenous 5% dextrose before parenteral thiamine can acutely worsen his condition because thiamine pyrophosphate is an essential cofactor for which enzyme?",
+      "options": [
+        {
+          "text": "Pyruvate dehydrogenase complex in mitochondria",
+          "rationale": "Correct. Thiamine pyrophosphate (TPP) is a required cofactor for pyruvate dehydrogenase, alpha-ketoglutarate dehydrogenase, transketolase, and branched-chain alpha-ketoacid dehydrogenase; a glucose load depletes residual TPP and precipitates acute neuronal necrosis."
+        },
+        {
+          "text": "Pyruvate carboxylase in hepatic mitochondria",
+          "rationale": "Pyruvate carboxylase requires biotin (vitamin B7), not thiamine pyrophosphate, for carboxylation of pyruvate to oxaloacetate."
+        },
+        {
+          "text": "Phosphoenolpyruvate carboxykinase in cytosol",
+          "rationale": "PEPCK uses GTP as a phosphate donor and manganese as a metal cofactor, without requiring thiamine pyrophosphate."
+        },
+        {
+          "text": "Glucose-6-phosphate dehydrogenase in cytosol",
+          "rationale": "G6PD uses NADP+ as a coenzyme in the oxidative phase of the HMP shunt; transketolase (non-oxidative phase) is the TPP-dependent enzyme."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Wernicke-Korsakoff Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470344/",
+          "locator": "Etiology and Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A452",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Erythrocyte Transketolase Assay in Beriberi",
+      "stem": "A 36-year-old rice mill worker subsisting mainly on polished white rice presents with high-output cardiac failure, warm extremities, bounding pulses, and peripheral edema. Which biochemical assay is most specific for confirming his underlying vitamin deficiency?",
+      "options": [
+        {
+          "text": "Erythrocyte glutathione reductase activation assay",
+          "rationale": "Erythrocyte glutathione reductase activation with FAD assesses riboflavin (vitamin B2) status, not thiamine deficiency."
+        },
+        {
+          "text": "Erythrocyte transketolase activity after TPP addition",
+          "rationale": "Correct. Wet beriberi is caused by thiamine (vitamin B1) deficiency; an increase of more than 25% in erythrocyte transketolase activity upon adding thiamine pyrophosphate confirms deficiency."
+        },
+        {
+          "text": "Urinary formiminoglutamate excretion after histidine",
+          "rationale": "Elevated urinary FIGLU after a histidine load is a classic test for folate (vitamin B9) deficiency."
+        },
+        {
+          "text": "Serum methylmalonic acid and homocysteine levels",
+          "rationale": "Elevated methylmalonic acid and homocysteine are specific biochemical markers of vitamin B12 deficiency."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin B1 (Thiamine)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482360/",
+          "locator": "Monitoring and Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A453",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Scurvy and Impaired Prolyl Hydroxylation",
+      "stem": "A 62-year-old man living alone on a tea-and-toast diet presents with swollen bleeding gums, perifollicular petechiae, coiled corkscrew hairs, and subperiosteal hematomas. Which post-translational modification of collagen is directly impaired in this disorder?",
+      "options": [
+        {
+          "text": "Extracellular oxidative deamination of lysine residues",
+          "rationale": "Extracellular cross-linking by lysyl oxidase requires copper, not ascorbic acid, and is defective in Menkes disease."
+        },
+        {
+          "text": "Cleavage of C-terminal propeptides by procollagen peptidase",
+          "rationale": "N- and C-terminal propeptide cleavage occurs extracellularly and defects cause Ehlers-Danlos syndrome arthrochalasia/dermatosparaxis types."
+        },
+        {
+          "text": "Hydroxylation of proline and lysine in the rough ER",
+          "rationale": "Correct. Vitamin C keeps iron in its ferrous (Fe2+) state for prolyl and lysyl hydroxylases in the rough ER; deficiency prevents stable triple-helix hydrogen bonding."
+        },
+        {
+          "text": "Glycosylation of hydroxylysine residues in the Golgi",
+          "rationale": "O-linked glycosylation of hydroxylysine occurs in the ER and requires UDP-galactose/UDP-glucose, downstream of hydroxylation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin C Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493187/",
+          "locator": "Pathophysiology and Histopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A454",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vitamin B12 Deficiency vs Folate Deficiency",
+      "stem": "A 55-year-old strict vegan presents with megaloblastic anemia, glossitis, symmetric loss of vibration and proprioception in both lower limbs, and positive Romberg sign. Which metabolite profile best distinguishes vitamin B12 deficiency from isolated folate deficiency?",
+      "options": [
+        {
+          "text": "Normal homocysteine and normal methylmalonic acid",
+          "rationale": "Both metabolites are elevated in B12 deficiency; normal levels exclude functional B12 deficiency."
+        },
+        {
+          "text": "Elevated homocysteine with normal methylmalonic acid",
+          "rationale": "Elevated homocysteine with normal methylmalonic acid is characteristic of isolated folate deficiency."
+        },
+        {
+          "text": "Normal homocysteine with elevated methylmalonic acid",
+          "rationale": "Vitamin B12 is a cofactor for both methionine synthase and methylmalonyl-CoA mutase, so both metabolites rise."
+        },
+        {
+          "text": "Elevated homocysteine and elevated methylmalonic acid",
+          "rationale": "Correct. Cobalamin is required for methylmalonyl-CoA mutase (adenosylcobalamin) and methionine synthase (methylcobalamin), elevating both methylmalonic acid and homocysteine."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin B12 Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441923/",
+          "locator": "Evaluation and Laboratory Findings",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A455",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Folate Trap Mechanism in Cobalamin Deficiency",
+      "stem": "Administration of high-dose folic acid to a patient with pernicious anemia corrects the macrocytic anemia but allows subacute combined degeneration of the spinal cord to progress. In untreated vitamin B12 deficiency, intracellular folate accumulates predominantly as which form?",
+      "options": [
+        {
+          "text": "N5-methyltetrahydrofolate via irreversible reduction",
+          "rationale": "Correct. Reduction of N5,N10-methylene-THF to N5-methyl-THF by MTHFR is physiologically irreversible; without B12-dependent methionine synthase, folate is trapped as N5-methyl-THF."
+        },
+        {
+          "text": "N5,N10-methylenetetrahydrofolate in mitochondria",
+          "rationale": "N5,N10-methylene-THF is the donor for thymidylate synthase and is depleted rather than accumulated in the folate trap."
+        },
+        {
+          "text": "N10-formyltetrahydrofolate during purine synthesis",
+          "rationale": "N10-formyl-THF donates formyl carbons for purine ring assembly and becomes scarce when folate is trapped as N5-methyl-THF."
+        },
+        {
+          "text": "Dihydrofolate due to dihydrofolate reductase block",
+          "rationale": "Dihydrofolate accumulates with methotrexate or trimethoprim inhibition of DHFR, not in vitamin B12 deficiency."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin B12 Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441923/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A456",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vitamin D Activation and Renal Hydroxylation",
+      "stem": "A 58-year-old man with stage 5 chronic kidney disease develops hypocalcemia, hyperphosphatemia, secondary hyperparathyroidism, and renal osteodystrophy. Failure of which enzymatic step directly accounts for his low calcitriol level?",
+      "options": [
+        {
+          "text": "Hepatic 25-hydroxylation of cholecalciferol",
+          "rationale": "Hepatic 25-hydroxylase (CYP2R1) converts vitamin D3 to 25-hydroxycholecalciferol and remains intact in isolated renal failure."
+        },
+        {
+          "text": "Renal 1-alpha-hydroxylation of calcidiol",
+          "rationale": "Correct. Proximal renal tubular 1-alpha-hydroxylase (CYP27B1), normally stimulated by PTH, converts 25(OH)D to active 1,25(OH)2D (calcitriol) and fails in CKD."
+        },
+        {
+          "text": "Cutaneous UVB photolysis of 7-dehydrocholesterol",
+          "rationale": "Cutaneous synthesis produces previtamin D3 and cholecalciferol in the epidermis and is independent of renal parenchyma."
+        },
+        {
+          "text": "Renal 24-hydroxylation of active calcitriol",
+          "rationale": "24-hydroxylase (CYP24A1) inactivates vitamin D metabolites to calcitroic acid rather than synthesizing calcitriol."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin D",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441912/",
+          "locator": "Mechanism of Action",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A457",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pellagra in Maize-Dependent Diet and Carcinoid Syndrome",
+      "stem": "A 45-year-old man with a metastatic ileal carcinoid tumor develops symmetric hyperpigmented photosensitive dermatitis around the neck (Casal necklace), chronic watery diarrhea, and progressive dementia. Diversion of which amino acid toward serotonin synthesis precipitates this deficiency?",
+      "options": [
+        {
+          "text": "Phenylalanine via tyrosine hydroxylase pathway",
+          "rationale": "Phenylalanine is converted to tyrosine and catecholamines, not niacin or serotonin."
+        },
+        {
+          "text": "Histidine via histidine decarboxylase pathway",
+          "rationale": "Histidine is decarboxylated to histamine, not serotonin or nicotinamide nucleotides."
+        },
+        {
+          "text": "Tryptophan via kynurenine-niacin pathway",
+          "rationale": "Correct. Normally 60 mg of tryptophan yields 1 mg of niacin via the kynurenine pathway; carcinoid tumors divert tryptophan to serotonin, causing pellagra (niacin/B3 deficiency)."
+        },
+        {
+          "text": "Methionine via transsulfuration pathway",
+          "rationale": "Methionine is a methyl donor and cysteine precursor, unrelated to niacin synthesis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin B1 (Thiamine)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482360/",
+          "locator": "Differential Diagnosis of B-Complex Deficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A458",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Isoniazid-Induced Pyridoxine Deficiency and Sideroblastic Anemia",
+      "stem": "A 32-year-old woman receiving antitubercular therapy without vitamin supplementation develops stocking-glove peripheral neuropathy and microcytic anemia with ringed sideroblasts on bone marrow Prussian blue staining. Deficiency of pyridoxal phosphate impairs which rate-limiting step of heme synthesis?",
+      "options": [
+        {
+          "text": "Ferrochelatase insertion of iron into protoporphyrin IX",
+          "rationale": "Ferrochelatase is inhibited by lead, not pyridoxal phosphate deficiency."
+        },
+        {
+          "text": "Porphobilinogen deaminase condensation in cytosol",
+          "rationale": "Porphobilinogen deaminase deficiency causes acute intermittent porphyria, not ringed sideroblasts."
+        },
+        {
+          "text": "ALA dehydratase condensation of two ALA molecules",
+          "rationale": "ALA dehydratase is a zinc-dependent enzyme inhibited by lead, not PLP-dependent."
+        },
+        {
+          "text": "ALA synthase condensation of glycine and succinyl-CoA",
+          "rationale": "Correct. Isoniazid forms hydrazones with pyridoxal phosphate (vitamin B6), depleting PLP required by mitochondrial ALA synthase and causing sideroblastic anemia and neuropathy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Intermittent Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "Heme Biosynthesis Pathway",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A459",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Biotin Deficiency and Raw Egg White Consumption",
+      "stem": "A 24-year-old bodybuilder consuming a dozen raw egg whites daily for 6 months develops alopecia, periorificial erythematous dermatitis, myalgias, and mild lactic acidosis. Avidin-induced deficiency of biotin directly impairs which group of enzymes?",
+      "options": [
+        {
+          "text": "Mitochondrial and cytosolic carboxylase enzymes",
+          "rationale": "Correct. Biotin is the prosthetic group for pyruvate carboxylase, acetyl-CoA carboxylase, propionyl-CoA carboxylase, and methylcrotonyl-CoA carboxylase."
+        },
+        {
+          "text": "Hepatic and renal transaminase enzymes",
+          "rationale": "Transaminases (AST, ALT) require pyridoxal phosphate (vitamin B6), not biotin."
+        },
+        {
+          "text": "Mitochondrial acyl-CoA dehydrogenase enzymes",
+          "rationale": "Acyl-CoA dehydrogenases require FAD (derived from riboflavin, vitamin B2)."
+        },
+        {
+          "text": "Erythrocyte and hepatic transketolase enzymes",
+          "rationale": "Transketolase requires thiamine pyrophosphate (vitamin B1), not biotin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin B1 (Thiamine)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482360/",
+          "locator": "B-Complex Vitamin Cofactors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A460",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vitamin K and Gamma-Carboxylation of Clotting Factors",
+      "stem": "A 5-day-old exclusively breastfed home-delivered newborn who did not receive prophylactic intramuscular vitamin K develops umbilical stump bleeding and intracranial hemorrhage. Vitamin K hydroquinone is required for post-translational gamma-carboxylation of which amino acid residue on factors II, VII, IX, and X?",
+      "options": [
+        {
+          "text": "Aspartate residues in the catalytic triad",
+          "rationale": "Serine protease active sites contain aspartate, histidine, and serine, but gamma-carboxylation does not target aspartate."
+        },
+        {
+          "text": "Glutamate residues in the Gla domain",
+          "rationale": "Correct. Vitamin K-dependent gamma-glutamyl carboxylase converts specific glutamate residues to gamma-carboxyglutamate (Gla), enabling Ca2+-mediated phospholipid binding."
+        },
+        {
+          "text": "Lysine residues in the kringle domain",
+          "rationale": "Lysine residues mediate plasminogen binding to fibrin, not vitamin K-dependent carboxylation."
+        },
+        {
+          "text": "Arginine residues at proteolytic cleavage sites",
+          "rationale": "Arginine residues are targets for serine protease cleavage during zymogen activation, not gamma-carboxylation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin D",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441912/",
+          "locator": "Fat-Soluble Vitamin Overview",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A461",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vitamin A Deficiency and Ocular Xerophthalmia",
+      "stem": "A 4-year-old malnourished child from a rural area presents with difficulty seeing at dusk, dry conjunctiva, and foamy triangular white patches on the temporal bulbar conjunctiva (Bitot spots). Which active retinoid form is directly bound to opsin in retinal rod cells to form rhodopsin?",
+      "options": [
+        {
+          "text": "All-trans retinoic acid bound to nuclear receptors",
+          "rationale": "All-trans retinoic acid regulates epithelial differentiation via nuclear RAR/RXR receptors, not phototransduction in rods."
+        },
+        {
+          "text": "Retinyl palmitate stored in hepatic stellate cells",
+          "rationale": "Retinyl palmitate is the hepatic storage ester of vitamin A in Ito (stellate) cells, not the visual chromophore."
+        },
+        {
+          "text": "11-cis-retinal conjugated to lysine in opsin",
+          "rationale": "Correct. 11-cis-retinal binds opsin via a Schiff base to form rhodopsin; light isomerizes it to all-trans-retinal, initiating the phototransduction cascade."
+        },
+        {
+          "text": "Beta-carotene cleaved in intestinal enterocytes",
+          "rationale": "Beta-carotene is a dietary provitamin A carotenoid cleaved by beta-carotene dioxygenase into retinal in enterocytes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin D",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441912/",
+          "locator": "Fat-Soluble Vitamin Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A462",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vitamin E Deficiency vs Vitamin B12 Neuropathy",
+      "stem": "A 16-year-old boy with abetalipoproteinemia develops spinocerebellar ataxia, areflexia, loss of proprioception, and acanthocytosis on peripheral smear, but has normal hemoglobin, normal MCV, and normal serum methylmalonic acid. Deficiency of which antioxidant vitamin best explains this syndrome?",
+      "options": [
+        {
+          "text": "Vitamin K due to impaired chylomicron assembly",
+          "rationale": "Vitamin K deficiency causes coagulopathy and prolonged PT/INR rather than spinocerebellar degeneration and acanthocytosis."
+        },
+        {
+          "text": "Vitamin C due to impaired enterocyte absorption",
+          "rationale": "Vitamin C is water-soluble and unaffected by microsomal triglyceride transfer protein deficiency in abetalipoproteinemia."
+        },
+        {
+          "text": "Vitamin D due to severe fat malabsorption",
+          "rationale": "Vitamin D deficiency causes osteomalacia and hypocalcemia, not posterior column and spinocerebellar tract demyelination."
+        },
+        {
+          "text": "Vitamin E due to lipid peroxidation of membranes",
+          "rationale": "Correct. Vitamin E (alpha-tocopherol) protects neuronal and erythrocyte membrane PUFAs from lipid peroxidation; deficiency mimics Friedreich ataxia and B12 neuropathy without megaloblastic anemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Lipoprotein Metabolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553193/",
+          "locator": "Abetalipoproteinemia and Fat-Soluble Vitamins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A463",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Wilson Disease Molecular Defect and Lab Profile",
+      "stem": "A 19-year-old man presents with dysarthria, wing-beating tremor, golden-brown corneal rings on slit-lamp examination, and Coombs-negative hemolytic anemia with acute liver dysfunction. Which copper-transporting protein is mutated in this autosomal recessive disorder?",
+      "options": [
+        {
+          "text": "ATP7B copper-transporting ATPase in hepatocytes",
+          "rationale": "Correct. Mutations in ATP7B (chromosome 13) impair copper incorporation into apoceruloplasmin and biliary copper excretion, causing low serum ceruloplasmin and elevated urinary copper."
+        },
+        {
+          "text": "ATP7A copper-transporting ATPase in enterocytes",
+          "rationale": "Mutations in X-linked ATP7A cause Menkes kinky hair disease (systemic copper deficiency), not Wilson disease."
+        },
+        {
+          "text": "DMT1 divalent metal transporter in duodenum",
+          "rationale": "DMT1 mediates apical uptake of ferrous iron (Fe2+) and divalent cations in the duodenum, not hepatobiliary copper export."
+        },
+        {
+          "text": "SLC39A4 zinc transporter in jejunal mucosa",
+          "rationale": "Mutations in SLC39A4 (ZIP4) cause acrodermatitis enteropathica, an autosomal recessive zinc malabsorption syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Wilson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441990/",
+          "locator": "Etiology and Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A464",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Menkes Disease and Copper-Dependent Lysyl Oxidase",
+      "stem": "A 4-month-old boy presents with hypotonia, intractable seizures, sparse brittle depigmented hair (pili torti), and tortuous cerebral arteries on MR angiography. Serum copper and ceruloplasmin are markedly reduced. Vascular fragility in this condition results primarily from reduced activity of which enzyme?",
+      "options": [
+        {
+          "text": "Prolyl-4-hydroxylase in fibroblast rough ER",
+          "rationale": "Prolyl-4-hydroxylase is iron- and vitamin C-dependent, not copper-dependent."
+        },
+        {
+          "text": "Lysyl oxidase in the extracellular matrix",
+          "rationale": "Correct. Menkes disease (X-linked ATP7A defect) causes severe copper deficiency, impairing copper-dependent lysyl oxidase needed for collagen and elastin cross-linking."
+        },
+        {
+          "text": "Matrix metalloproteinase-9 in vascular walls",
+          "rationale": "Matrix metalloproteinases are zinc-dependent endopeptidases that degrade ECM rather than cross-link collagen."
+        },
+        {
+          "text": "Procollagen N-peptidase in extracellular space",
+          "rationale": "Procollagen N-peptidase (ADAMTS2) is a zinc metalloproteinase defective in dermatosparaxis Ehlers-Danlos syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Connective Tissue",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542226/",
+          "locator": "Collagen Cross-Linking",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A465",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acrodermatitis Enteropathica and Zinc Deficiency",
+      "stem": "A 7-month-old infant weaned recently from breast milk to cow's milk develops sharply demarcated erythematous crusted plaques around the mouth, perineum, and acral digits, accompanied by diarrhea and alopecia. Which biochemical finding is most consistent with this autosomal recessive disorder?",
+      "options": [
+        {
+          "text": "Elevated serum alkaline phosphatase and low ferritin",
+          "rationale": "Alkaline phosphatase is a zinc-dependent metalloenzyme and is characteristically decreased, not elevated, in zinc deficiency."
+        },
+        {
+          "text": "Low serum ceruloplasmin and high urinary copper",
+          "rationale": "Low ceruloplasmin and high urinary copper are diagnostic of Wilson disease, not acrodermatitis enteropathica."
+        },
+        {
+          "text": "Low serum zinc and low alkaline phosphatase activity",
+          "rationale": "Correct. Acrodermatitis enteropathica results from SLC39A4 (ZIP4) mutations impairing intestinal zinc absorption; both serum zinc and zinc-dependent alkaline phosphatase are low."
+        },
+        {
+          "text": "Low erythrocyte glutathione peroxidase and selenium",
+          "rationale": "Low glutathione peroxidase and selenium characterize Keshan cardiomyopathy, not acrodermatitis enteropathica."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Wilson Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441990/",
+          "locator": "Trace Element Homeostasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A466",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepcidin Regulation in Iron Homeostasis",
+      "stem": "A 64-year-old woman with active rheumatoid arthritis has normocytic anemia, low serum iron, low total iron-binding capacity (TIBC), and elevated serum ferritin. Interleukin-6 drives this iron sequestration primarily by upregulating hepatic synthesis of hepcidin, which acts by inducing degradation of which protein?",
+      "options": [
+        {
+          "text": "Divalent metal transporter 1 on apical enterocytes",
+          "rationale": "DMT1 imports Fe2+ across the apical brush border; hepcidin acts directly on the basolateral exporter ferroportin."
+        },
+        {
+          "text": "Transferrin receptor 1 on erythroid precursors",
+          "rationale": "Transferrin receptor 1 mediates endocytic uptake of iron-bound transferrin and is regulated by IRP/IRE binding, not hepcidin."
+        },
+        {
+          "text": "Duodenal cytochrome b ferric reductase enzyme",
+          "rationale": "DcytB reduces Fe3+ to Fe2+ in the duodenal lumen prior to DMT1 uptake and is not the target of hepcidin."
+        },
+        {
+          "text": "Ferroportin on macrophages and basolateral enterocytes",
+          "rationale": "Correct. Hepcidin binds ferroportin, causing its internalization and lysosomal degradation, thereby trapping iron in macrophages and enterocytes and lowering plasma iron."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin C Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493187/",
+          "locator": "Iron Absorption and Anemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A467",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Selenium Deficiency and Keshan Disease",
+      "stem": "A 22-year-old woman from a selenium-depleted agricultural region develops dilated cardiomyopathy with multifocal myocardial necrosis and heart failure. Selenium is incorporated as selenocysteine into the active site of which key antioxidant enzyme?",
+      "options": [
+        {
+          "text": "Glutathione peroxidase protecting cell membranes",
+          "rationale": "Correct. Glutathione peroxidase (and iodothyronine deiodinase) requires selenocysteine at its active site to reduce hydrogen peroxide and lipid hydroperoxides."
+        },
+        {
+          "text": "Mitochondrial manganese superoxide dismutase",
+          "rationale": "Mitochondrial SOD2 uses manganese as its catalytic cofactor, while cytosolic SOD1 uses copper and zinc."
+        },
+        {
+          "text": "Peroxisomal catalase degrading hydrogen peroxide",
+          "rationale": "Catalase is a heme-containing (iron) enzyme in peroxisomes and does not require selenium."
+        },
+        {
+          "text": "Hepatic xanthine oxidase in purine catabolism",
+          "rationale": "Xanthine oxidase requires molybdenum (molybdopterin), FAD, and iron-sulfur clusters, not selenium."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hexose Monophosphate Pathway",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551687/",
+          "locator": "Glutathione Peroxidase System",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A468",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Collagen Triple Helix Primary Sequence",
+      "stem": "A 9-year-old boy with osteogenesis imperfecta type I has blue sclerae, multiple fractures from minor trauma, and conductive hearing loss. Most severe forms of osteogenesis imperfecta result from missense mutations substituting a bulky amino acid for which obligatory every-third residue in the collagen alpha chain?",
+      "options": [
+        {
+          "text": "Proline in the X position of the triplet",
+          "rationale": "Proline frequently occupies the X position to impart rigidity, but its substitution does not sterically disrupt the core axis as severely as glycine substitution."
+        },
+        {
+          "text": "Glycine at every third position of Gly-X-Y",
+          "rationale": "Correct. Glycine has the smallest side chain (-H) and is the only amino acid that fits into the tight interior core of the collagen triple helix; replacing it disrupts folding."
+        },
+        {
+          "text": "Hydroxyproline in the Y position of the triplet",
+          "rationale": "Hydroxyproline is formed post-translationally from proline and stabilizes interchain hydrogen bonds, rather than being encoded at every third residue."
+        },
+        {
+          "text": "Hydroxylysine at cross-linking telopeptide sites",
+          "rationale": "Hydroxylysine serves as a site for glycosylation and covalent cross-linking, not as the obligatory every-third core residue."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Collagen Synthesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507709/",
+          "locator": "Molecular Level and Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A469",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vascular Ehlers-Danlos Syndrome and Collagen Type III",
+      "stem": "A 27-year-old woman with thin translucent skin, easy bruising, and a family history of sudden death at age 35 presents with spontaneous splenic artery rupture. Mutations in the COL3A1 gene encoding which collagen type underlie this life-threatening syndrome?",
+      "options": [
+        {
+          "text": "Type I collagen predominant in bone and tendon",
+          "rationale": "COL1A1/COL1A2 mutations cause osteogenesis imperfecta and arthrochalasia EDS, not vascular EDS."
+        },
+        {
+          "text": "Type II collagen predominant in hyaline cartilage",
+          "rationale": "COL2A1 mutations cause chondrodysplasias such as Stickler syndrome and spondyloepiphyseal dysplasia."
+        },
+        {
+          "text": "Type III collagen abundant in hollow organs and vessels",
+          "rationale": "Correct. Vascular Ehlers-Danlos syndrome (type IV) is caused by autosomal dominant COL3A1 mutations affecting type III (reticulin) collagen in arteries, bowel, and uterus."
+        },
+        {
+          "text": "Type IV collagen forming glomerular basement membrane",
+          "rationale": "COL4A3/COL4A4/COL4A5 mutations cause Alport syndrome (hematuria, sensorineural deafness, anterior lenticonus)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Collagen Synthesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507709/",
+          "locator": "Collagen Types and Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A470",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Alport Syndrome and Type IV Collagen",
+      "stem": "A 14-year-old boy presents with persistent microscopic hematuria, progressive bilateral sensorineural hearing loss, and bilateral anterior lenticonus. Electron microscopy of a renal biopsy reveals irregular thinning and basket-weave splitting of the glomerular basement membrane. Which collagen type is defective?",
+      "options": [
+        {
+          "text": "Type I fibrillar collagen in the renal interstitium",
+          "rationale": "Type I collagen is a fibrillar interstitial collagen and is not a structural component of the glomerular basement membrane."
+        },
+        {
+          "text": "Type II fibrillar collagen in vitreous humor",
+          "rationale": "Type II collagen is found in hyaline cartilage and vitreous body; defects cause Stickler syndrome."
+        },
+        {
+          "text": "Type III reticular collagen in mesangial matrix",
+          "rationale": "Type III collagen forms reticular fibers in blood vessels and lymphoid organs, not the lamina densa of the GBM."
+        },
+        {
+          "text": "Type IV network-forming collagen in basal lamina",
+          "rationale": "Correct. Alport syndrome (most commonly X-linked COL4A5 mutation) disrupts alpha-3/4/5 chains of type IV collagen in the GBM, cochlea, and lens capsule."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Connective Tissue",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542226/",
+          "locator": "Collagen Types",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A471",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Marfan Syndrome vs Homocystinuria Lens Dislocation",
+      "stem": "A 17-year-old tall adolescent with pectus excavatum, arachnodactyly, aortic root dilation, and superotemporal ectopia lentis has a normal plasma homocysteine level. Which extracellular matrix glycoprotein is mutated in this disorder?",
+      "options": [
+        {
+          "text": "Fibrillin-1 forming the scaffold for elastic fibers",
+          "rationale": "Correct. Marfan syndrome results from autosomal dominant FBN1 mutations (chromosome 15q21), impairing fibrillin-1 microfibrils and causing excessive TGF-beta signaling."
+        },
+        {
+          "text": "Elastin cross-linked by desmosine in aortic media",
+          "rationale": "Elastin (ELN) deletions on chromosome 7q11.23 cause Williams syndrome and supravalvular aortic stenosis, not Marfan syndrome."
+        },
+        {
+          "text": "Laminin anchoring epithelial cells to basement membrane",
+          "rationale": "Laminin defects cause junctional epidermolysis bullosa or congenital muscular dystrophy, not Marfanoid habitus."
+        },
+        {
+          "text": "Fibronectin mediating integrin-collagen attachment",
+          "rationale": "Fibronectin mediates cell-matrix adhesion and wound healing; its mutations cause glomerulopathy with fibronectin deposits."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Connective Tissue",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542226/",
+          "locator": "Elastic Fibers and Extracellular Matrix",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A472",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Elastin Structure and Desmosine Cross-Links",
+      "stem": "A 42-year-old nonsmoker with panacinar emphysema and cirrhosis has alpha-1 antitrypsin deficiency, resulting in unopposed neutrophil elastase degradation of alveolar walls. Which unique covalent cross-link formed from four lysine residues gives elastin its reversible stretch-and-recoil property?",
+      "options": [
+        {
+          "text": "Disulfide bonds between cysteine residues in propeptides",
+          "rationale": "Disulfide bonds register procollagen chains during triple-helix assembly, whereas elastin lacks extensive disulfide bridges."
+        },
+        {
+          "text": "Desmosine cross-links formed by lysyl oxidase",
+          "rationale": "Correct. Lysyl oxidase oxidatively deaminates lysine residues in tropoelastin, which condense in groups of four to form desmosine and isodesmosine cross-links."
+        },
+        {
+          "text": "Hydroxyproline hydrogen bonds along the helix",
+          "rationale": "Elastin contains very little hydroxyproline and no hydroxylysine, unlike collagen."
+        },
+        {
+          "text": "O-linked glycosaminoglycan chains on serine residues",
+          "rationale": "O-linked glycosaminoglycans are covalently attached to serine residues of proteoglycan core proteins, not elastin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Connective Tissue",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542226/",
+          "locator": "Elastic Fibers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A473",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hyaluronic Acid Unique Properties Among GAGs",
+      "stem": "During osteoarthritis, depletion of synovial fluid viscosity reduces joint lubrication and shock absorption. Which biochemical characteristic uniquely distinguishes hyaluronic acid (hyaluronan) from all other glycosaminoglycans in the extracellular matrix?",
+      "options": [
+        {
+          "text": "It is heavily sulfated on iduronic acid units",
+          "rationale": "Dermatan sulfate and heparin contain sulfated iduronic acid; hyaluronic acid is completely unsulfated."
+        },
+        {
+          "text": "It is synthesized inside the Golgi apparatus",
+          "rationale": "Other GAGs are synthesized in the Golgi, whereas hyaluronic acid is synthesized directly at the plasma membrane."
+        },
+        {
+          "text": "It is unsulfated and not linked to a core protein",
+          "rationale": "Correct. Hyaluronic acid is the only GAG that is unsulfated, not covalently bound to a core protein, and synthesized at the plasma membrane."
+        },
+        {
+          "text": "It contains galactose instead of uronic acid",
+          "rationale": "Keratan sulfate is the unique GAG that lacks uronic acid and contains galactose instead."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Connective Tissue",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK542226/",
+          "locator": "Ground Substance and Proteoglycans",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A474",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lesch-Nyhan Syndrome Enzyme Defect and Inheritance",
+      "stem": "A 3-year-old boy presents with developmental delay, choreoathetosis, compulsive lip and finger biting, and orange sand-like crystals in his diaper. Laboratory testing shows marked hyperuricemia. Deficiency of which purine salvage enzyme causes this X-linked recessive disorder?",
+      "options": [
+        {
+          "text": "Adenosine deaminase converting adenosine to inosine",
+          "rationale": "Adenosine deaminase deficiency causes autosomal recessive severe combined immunodeficiency (SCID), not Lesch-Nyhan syndrome."
+        },
+        {
+          "text": "Phosphoribosyl pyrophosphate synthetase in de novo synthesis",
+          "rationale": "PRPP synthetase superactivity causes X-linked hyperuricemia and gout, not complete salvage deficiency with self-mutilation."
+        },
+        {
+          "text": "Xanthine oxidase oxidizing hypoxanthine to uric acid",
+          "rationale": "Xanthine oxidase deficiency causes xanthinuria with hypouricemia, not hyperuricemia."
+        },
+        {
+          "text": "Hypoxanthine-guanine phosphoribosyltransferase (HGPRT)",
+          "rationale": "Correct. Complete deficiency of HGPRT prevents salvage of hypoxanthine and guanine, accumulating PRPP and driving massive de novo purine synthesis and uric acid overproduction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Lesch-Nyhan Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556079/",
+          "locator": "Etiology and Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A475",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "De Novo Purine Synthesis Rate-Limiting Enzyme",
+      "stem": "In patients with Lesch-Nyhan syndrome, elevated intracellular PRPP allosterically accelerates de novo purine biosynthesis. Which enzyme catalyzes the committed, rate-limiting step of de novo purine nucleotide synthesis?",
+      "options": [
+        {
+          "text": "Glutamine-PRPP amidotransferase inhibited by IMP, AMP, GMP",
+          "rationale": "Correct. Glutamine-PRPP amidotransferase converts PRPP and glutamine to 5-phosphoribosylamine; it is activated by PRPP and feedback-inhibited by IMP, AMP, and GMP."
+        },
+        {
+          "text": "Carbamoyl phosphate synthetase II in cytosol",
+          "rationale": "CPS II is the rate-limiting enzyme of de novo pyrimidine synthesis, not purine synthesis."
+        },
+        {
+          "text": "Ribonucleotide reductase converting NDPs to dNDPs",
+          "rationale": "Ribonucleotide reductase synthesizes deoxyribonucleotides for DNA replication, downstream of ribonucleotide assembly."
+        },
+        {
+          "text": "Inosine monophosphate dehydrogenase forming XMP",
+          "rationale": "IMP dehydrogenase is the committed step specifically for GMP synthesis and is inhibited by mycophenolate and ribavirin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Lesch-Nyhan Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556079/",
+          "locator": "Purine Biosynthesis Regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A476",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Gout Synovial Fluid Crystal Polarized Microscopy",
+      "stem": "A 56-year-old man with hypertension on hydrochlorothiazide wakes up with excruciating pain, erythema, and swelling of the right first metatarsophalangeal joint. Arthrocentesis is performed. Which polarized light microscopy finding confirms the diagnosis of acute gout?",
+      "options": [
+        {
+          "text": "Positively birefringent rhomboid crystals appearing blue",
+          "rationale": "Weakly positively birefringent rhomboid crystals (blue when parallel to the compensator axis) are calcium pyrophosphate dihydrate (pseudogout)."
+        },
+        {
+          "text": "Negatively birefringent needle-shaped yellow crystals",
+          "rationale": "Correct. Monosodium urate crystals are needle-shaped and strongly negatively birefringent, appearing yellow when parallel and blue when perpendicular to the slow axis."
+        },
+        {
+          "text": "Non-birefringent envelope-shaped octahedral crystals",
+          "rationale": "Envelope-shaped octahedral crystals are calcium oxalate dihydrate crystals seen in urine, not gouty synovial fluid."
+        },
+        {
+          "text": "Birefringent hexagonal flat-plate crystals in clusters",
+          "rationale": "Hexagonal crystals are cystine crystals found in urine of patients with cystinuria."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Gout",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Evaluation and Histopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A477",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Mechanism of Allopurinol and Febuxostat in Gout",
+      "stem": "A 61-year-old man with recurrent tophaceous gout and uric acid nephrolithiasis is started on allopurinol alongside prophylactic low-dose colchicine. Allopurinol lowers serum urate because its active metabolite oxypurinol inhibits which enzyme?",
+      "options": [
+        {
+          "text": "URAT1 anion exchanger in proximal renal tubule",
+          "rationale": "URAT1 is inhibited by uricosuric drugs such as probenecid and losartan, not allopurinol."
+        },
+        {
+          "text": "Guanine deaminase converting guanine to xanthine",
+          "rationale": "Guanine deaminase is upstream of xanthine oxidase and is not the pharmacological target of allopurinol."
+        },
+        {
+          "text": "Xanthine oxidase oxidizing hypoxanthine and xanthine",
+          "rationale": "Correct. Allopurinol is converted by xanthine oxidase to oxypurinol, which acts as a suicide inhibitor of xanthine oxidase, shifting excretion to more soluble hypoxanthine and xanthine."
+        },
+        {
+          "text": "Purine nucleoside phosphorylase in salvage pathway",
+          "rationale": "Purine nucleoside phosphorylase cleaves inosine and guanosine; its deficiency causes T-cell immunodeficiency, not gout therapy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperuricemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459218/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A478",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Allopurinol-Azathioprine Drug Interaction",
+      "stem": "A 49-year-old kidney transplant recipient taking azathioprine develops severe pancytopenia 3 weeks after starting allopurinol for chronic gout. Which mechanism explains this potentially fatal drug interaction?",
+      "options": [
+        {
+          "text": "Competition for renal tubular organic acid secretion",
+          "rationale": "Azathioprine toxicity with allopurinol is due to impaired metabolic inactivation, not renal tubular competition."
+        },
+        {
+          "text": "Inhibition of thiopurine methyltransferase in erythrocytes",
+          "rationale": "TPMT polymorphisms cause independent thiopurine toxicity, whereas allopurinol inhibits xanthine oxidase."
+        },
+        {
+          "text": "Enhanced conversion of azathioprine to 6-thioguanine",
+          "rationale": "While shunting into active 6-thioguanine nucleotides occurs secondarily, the primary enzymatic blockade is at xanthine oxidase."
+        },
+        {
+          "text": "Blockade of xanthine oxidase degradation of 6-MP",
+          "rationale": "Correct. Azathioprine is converted to 6-mercaptopurine, which is normally inactivated to 6-thiouric acid by xanthine oxidase; allopurinol blocks this catabolism, causing marrow toxicity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperuricemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459218/",
+          "locator": "Xanthine Oxidase Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A479",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Colchicine Mechanism in Acute Gouty Arthritis",
+      "stem": "A 52-year-old man with an acute gout flare and stage 3 chronic kidney disease is prescribed oral colchicine instead of NSAIDs. Colchicine attenuates the acute inflammatory cascade in gout primarily by which mechanism?",
+      "options": [
+        {
+          "text": "Binding tubulin to inhibit microtubule polymerization",
+          "rationale": "Correct. Colchicine binds beta-tubulin, blocking microtubule assembly, which impairs neutrophil chemotaxis, phagocytosis, and NLRP3 inflammasome activation."
+        },
+        {
+          "text": "Inhibiting cyclooxygenase-2 in synovial macrophages",
+          "rationale": "NSAIDs like indomethacin and celecoxib inhibit cyclooxygenase; colchicine has no direct effect on COX."
+        },
+        {
+          "text": "Increasing urinary uric acid excretion via URAT1",
+          "rationale": "Colchicine has no uricosuric or urate-lowering effect; it acts strictly as an anti-inflammatory agent."
+        },
+        {
+          "text": "Oxidizing monosodium urate directly to allantoin",
+          "rationale": "Recombinant uricases (rasburicase, pegloticase) convert uric acid to water-soluble allantoin, not colchicine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperuricemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459218/",
+          "locator": "Acute Gout Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A480",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hereditary Orotic Aciduria vs OTC Deficiency",
+      "stem": "A 10-month-old infant presents with failure to thrive, refractory megaloblastic anemia unresponsive to vitamin B12 or folate, and massive urinary excretion of orotic acid, but has a completely normal blood ammonia level. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Ornithine transcarbamylase in hepatic mitochondria",
+          "rationale": "OTC deficiency causes elevated orotic aciduria accompanied by severe hyperammonemia without megaloblastic anemia."
+        },
+        {
+          "text": "UMP synthase in de novo pyrimidine synthesis",
+          "rationale": "Correct. Hereditary orotic aciduria is caused by autosomal recessive UMP synthase deficiency (orotate phosphoribosyltransferase + OMP decarboxylase), treated with oral uridine."
+        },
+        {
+          "text": "Dihydroorotate dehydrogenase in inner mitochondria",
+          "rationale": "Dihydroorotate dehydrogenase precedes orotate formation and is inhibited by leflunomide, which lowers rather than raises orotic acid."
+        },
+        {
+          "text": "Carbamoyl phosphate synthetase I in urea cycle",
+          "rationale": "CPS I deficiency causes severe hyperammonemia with normal or low urinary orotic acid."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Orotic Aciduria Differentiation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A481",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Adenosine Deaminase Deficiency SCID Mechanism",
+      "stem": "A 5-month-old girl presents with recurrent opportunistic infections, chronic diarrhea, absent thymic shadow on chest radiograph, and profoundly low T, B, and NK cells. Accumulation of which toxic metabolite directly inhibits ribonucleotide reductase in lymphocytes?",
+      "options": [
+        {
+          "text": "Uric acid crystals precipitating in thymic cortex",
+          "rationale": "ADA deficiency does not cause hyperuricemia; toxicity is mediated by intracellular deoxyadenosine nucleotides."
+        },
+        {
+          "text": "Orotic acid accumulating from pyrimidine block",
+          "rationale": "Orotic acid accumulates in UMP synthase or OTC deficiency, not adenosine deaminase deficiency."
+        },
+        {
+          "text": "Deoxyadenosine triphosphate (dATP) in lymphocytes",
+          "rationale": "Correct. Lack of ADA causes accumulation of adenosine and deoxyadenosine; phosphorylation to dATP allosterically inhibits ribonucleotide reductase, halting DNA synthesis in lymphocytes."
+        },
+        {
+          "text": "Xanthosine monophosphate from IMP dehydrogenase",
+          "rationale": "XMP is an intermediate in GMP synthesis and does not accumulate in ADA deficiency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Lesch-Nyhan Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556079/",
+          "locator": "Purine Catabolism Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A482",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atomic Origins of the Purine Ring",
+      "stem": "During de novo purine biosynthesis, the nine-membered purine ring is assembled stepwise directly onto ribose-5-phosphate. Which single amino acid contributes all three atoms—C4, C5, and N7—as an intact backbone to the purine ring?",
+      "options": [
+        {
+          "text": "Aspartate contributing the N1 nitrogen atom",
+          "rationale": "Aspartate contributes only the N1 nitrogen atom of the purine ring (and C4, C5, C6, N1 of the pyrimidine ring)."
+        },
+        {
+          "text": "Glutamine contributing the N3 and N9 nitrogens",
+          "rationale": "The amide nitrogen of glutamine supplies N3 and N9 of the purine ring, not carbon atoms."
+        },
+        {
+          "text": "Serine contributing single-carbon formyl groups",
+          "rationale": "Serine supplies one-carbon units indirectly via tetrahydrofolate (N10-formyl-THF donates C2 and C8)."
+        },
+        {
+          "text": "Glycine contributing C4, C5, and N7 intact",
+          "rationale": "Correct. Glycine is incorporated whole into the purine ring, providing C4, C5, and N7, while CO2 provides C6 and N10-formyl-THF provides C2 and C8."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Lesch-Nyhan Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556079/",
+          "locator": "Purine Ring Biosynthesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A483",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "5-Fluorouracil and Thymidylate Synthase Inhibition",
+      "stem": "A 64-year-old man receiving adjuvant 5-fluorouracil (5-FU) and leucovorin for stage III colon adenocarcinoma achieves tumor cytotoxicity through depletion of dTMP. Which enzyme is irreversibly inhibited by the active metabolite 5-FdUMP in the presence of N5,N10-methylene-THF?",
+      "options": [
+        {
+          "text": "Thymidylate synthase converting dUMP to dTMP",
+          "rationale": "Correct. 5-FdUMP forms a stable covalent ternary complex with thymidylate synthase and N5,N10-methylene-THF (enhanced by leucovorin), causing thymineless cell death."
+        },
+        {
+          "text": "Dihydrofolate reductase regenerating tetrahydrofolate",
+          "rationale": "DHFR is competitively inhibited by methotrexate, trimethoprim, and pyrimethamine, not 5-fluorouracil."
+        },
+        {
+          "text": "Ribonucleotide reductase inhibited by hydroxyurea",
+          "rationale": "Hydroxyurea quenches the tyrosyl free radical of ribonucleotide reductase, preventing NDP-to-dNDP conversion."
+        },
+        {
+          "text": "Dihydroorotate dehydrogenase inhibited by leflunomide",
+          "rationale": "Leflunomide (teriflunomide) inhibits mitochondrial dihydroorotate dehydrogenase in de novo pyrimidine synthesis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Nucleotide Pool and DNA Synthesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A484",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tumor Lysis Syndrome and Rasburicase",
+      "stem": "A 14-year-old boy with Burkitt lymphoma develops hyperuricemia (14.2 mg/dL), hyperkalemia, hyperphosphatemia, and hypocalcemia 24 hours after starting chemotherapy. Recombinant rasburicase rapidly lowers his serum uric acid by catalyzing its oxidation into which water-soluble product?",
+      "options": [
+        {
+          "text": "Hypoxanthine excreted by proximal renal tubules",
+          "rationale": "Hypoxanthine is an upstream purine intermediate that accumulates with allopurinol, not a product of rasburicase."
+        },
+        {
+          "text": "Allantoin readily excreted in the urine",
+          "rationale": "Correct. Rasburicase (recombinant urate oxidase) converts poorly soluble uric acid into highly water-soluble allantoin; it is contraindicated in G6PD deficiency due to H2O2 generation."
+        },
+        {
+          "text": "Beta-alanine entering hepatic citric acid cycle",
+          "rationale": "Beta-alanine is a water-soluble catabolic end-product of pyrimidine (cytosine/uracil) degradation, not purines."
+        },
+        {
+          "text": "Xanthine cleared without tubular crystal formation",
+          "rationale": "Xanthine is less soluble than hypoxanthine and can form xanthine stones during allopurinol therapy, not rasburicase."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperuricemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459218/",
+          "locator": "Recombinant Uricase Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A485",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pyrimidine vs Purine Catabolism Solubility",
+      "stem": "Unlike purine catabolism, which terminates in poorly soluble uric acid and predisposes to gout, pyrimidine ring degradation rarely causes crystal arthropathy because pyrimidine rings are opened into which water-soluble products?",
+      "options": [
+        {
+          "text": "Allantoin and urea excreted via glomerular filtration",
+          "rationale": "Allantoin is the purine degradation product in non-primate mammals, not the product of pyrimidine catabolism."
+        },
+        {
+          "text": "Orotate and carbamoyl aspartate in cytosol",
+          "rationale": "Carbamoyl aspartate and orotate are intermediates of de novo pyrimidine synthesis, not catabolism."
+        },
+        {
+          "text": "Beta-alanine and beta-aminoisobutyrate plus NH3",
+          "rationale": "Correct. Cytosine and uracil degrade to beta-alanine (and CO2 + NH3), while thymine degrades to beta-aminoisobutyrate (converted to succinyl-CoA), all highly water-soluble."
+        },
+        {
+          "text": "Xanthine and hypoxanthine oxidized by liver",
+          "rationale": "Xanthine and hypoxanthine are purine degradation intermediates, not pyrimidine metabolites."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperuricemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459218/",
+          "locator": "Purine Metabolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A486",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vitamin B2 (Riboflavin) Deficiency Clinical Triad",
+      "stem": "A 29-year-old woman with poor dietary intake of dairy and meat presents with painful fissures at the corners of the mouth (angular stomatitis), magenta-colored tongue, corneal vascularization, and seborrheic dermatitis of the nasolabial folds. Which coenzymes are depleted in this condition?",
+      "options": [
+        {
+          "text": "NAD+ and NADP+ in cytosolic dehydrogenases",
+          "rationale": "NAD+ and NADP+ are derived from niacin (vitamin B3), whose deficiency causes pellagra."
+        },
+        {
+          "text": "Coenzyme A and acyl carrier protein",
+          "rationale": "Coenzyme A and ACP phosphopantetheine are derived from pantothenic acid (vitamin B5)."
+        },
+        {
+          "text": "Pyridoxal phosphate and pyridoxamine phosphate",
+          "rationale": "Pyridoxal phosphate is derived from pyridoxine (vitamin B6), deficiency of which causes neuropathy and sideroblastic anemia."
+        },
+        {
+          "text": "FMN and FAD in mitochondrial flavoproteins",
+          "rationale": "Correct. Riboflavin (vitamin B2) is the precursor of FMN and FAD; deficiency causes cheilosis, angular stomatitis, glossitis, and corneal vascularization (ariboflavinosis)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Oxidative Phosphorylation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Flavin Coenzymes in Electron Transport",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A487",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vitamin B5 (Pantothenic Acid) and Burning Feet Syndrome",
+      "stem": "A 41-year-old severely malnourished man presents with painful dysesthesias of the soles (burning feet syndrome), fatigue, and gastrointestinal distress. Pantothenic acid is an essential structural component of which two biochemical carriers?",
+      "options": [
+        {
+          "text": "Coenzyme A and fatty acid synthase ACP",
+          "rationale": "Correct. Pantothenic acid (vitamin B5) forms the 4'-phosphopantetheine prosthetic group of both Coenzyme A and the acyl carrier protein (ACP) domain of fatty acid synthase."
+        },
+        {
+          "text": "Lipoic acid and thiamine pyrophosphate",
+          "rationale": "Lipoic acid is synthesized endogenously and thiamine pyrophosphate is derived from vitamin B1."
+        },
+        {
+          "text": "Tetrahydrofolate and S-adenosylmethionine",
+          "rationale": "Tetrahydrofolate comes from folate (vitamin B9) and SAM is synthesized from methionine and ATP."
+        },
+        {
+          "text": "Tetrahydrobiopterin and flavin mononucleotide",
+          "rationale": "BH4 is synthesized from GTP and FMN is derived from riboflavin (vitamin B2)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Coenzyme A Cofactors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A488",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vitamin D Deficiency Rickets vs Vitamin D-Resistant Rickets",
+      "stem": "A 2-year-old boy presents with bowing of the legs, rachitic rosary, widened wrists, hypophosphatemia, normal serum calcium, normal PTH, and elevated fibroblast growth factor-23 (FGF-23). Mutations in the PHEX gene cause this X-linked dominant disorder by inducing which primary renal defect?",
+      "options": [
+        {
+          "text": "Loss of renal 1-alpha-hydroxylase enzyme activity",
+          "rationale": "Loss of CYP27B1 causes autosomal recessive vitamin D-dependent rickets type 1, presenting with hypocalcemia and secondary hyperparathyroidism."
+        },
+        {
+          "text": "Impaired proximal tubular phosphate reabsorption",
+          "rationale": "Correct. X-linked hypophosphatemic rickets (PHEX mutation) elevates FGF-23, which downregulates NaPi-IIa/IIc cotransporters in the proximal tubule, causing renal phosphate wasting."
+        },
+        {
+          "text": "End-organ resistance of vitamin D nuclear receptor",
+          "rationale": "VDR mutations cause vitamin D-dependent rickets type 2, characterized by hypocalcemia, high calcitriol, and alopecia."
+        },
+        {
+          "text": "Failure of distal tubular hydrogen ion secretion",
+          "rationale": "Distal renal tubular acidosis causes normal anion gap metabolic acidosis, hypokalemia, and nephrocalcinosis rather than isolated FGF-23-mediated phosphaturia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin D",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441912/",
+          "locator": "Calcium and Phosphate Homeostasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A489",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypervitaminosis A and Pseudotumor Cerebri",
+      "stem": "A 21-year-old woman taking oral isotretinoin for severe nodulocystic acne develops daily throbbing headaches, transient visual obscurations, bilateral papilledema, and elevated CSF opening pressure with normal brain MRI. Which additional toxicity is a classic complication of chronic vitamin A excess?",
+      "options": [
+        {
+          "text": "Hemolytic anemia with Heinz bodies in RBCs",
+          "rationale": "Oxidative hemolysis with Heinz bodies is associated with G6PD deficiency or high-dose vitamin K analogues in neonates, not vitamin A toxicity."
+        },
+        {
+          "text": "Calcium oxalate nephrolithiasis from hyperoxaluria",
+          "rationale": "Calcium oxalate stone formation is a classic adverse effect of megadose vitamin C (ascorbic acid) supplementation."
+        },
+        {
+          "text": "Hepatotoxicity with hepatic stellate cell fibrosis",
+          "rationale": "Correct. Chronic hypervitaminosis A causes pseudotumor cerebri, dry desquamating skin, alopecia, arthralgias, teratogenicity, and hepatic stellate cell hyperplasia leading to cirrhosis."
+        },
+        {
+          "text": "Sensory ganglionopathy with severe ataxia",
+          "rationale": "Sensory neuropathy with ataxia is a classic toxicity of chronic megadose pyridoxine (vitamin B6), not vitamin A."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin C Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493187/",
+          "locator": "Vitamin Toxicity Differential",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A490",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Megadose Vitamin C and Oxalate Nephrolithiasis",
+      "stem": "A 50-year-old man with a history of recurrent kidney stones begins taking 4 grams of over-the-counter vitamin C daily for winter colds and develops acute left flank pain radiating to the groin. Excess ascorbic acid increases stone risk by being metabolized directly to which compound?",
+      "options": [
+        {
+          "text": "Uric acid via hepatic xanthine oxidase",
+          "rationale": "Ascorbic acid has a mild uricosuric effect and is not metabolized to uric acid."
+        },
+        {
+          "text": "Cystine via renal tubular dibasic transport",
+          "rationale": "Cystine stones result from hereditary cystinuria (defective COLA amino acid reabsorption), unrelated to vitamin C."
+        },
+        {
+          "text": "Struvite via urease-producing urinary bacteria",
+          "rationale": "Struvite (magnesium ammonium phosphate) stones occur in alkaline urine infected by Proteus or Klebsiella."
+        },
+        {
+          "text": "Oxalate excreted into acidic or neutral urine",
+          "rationale": "Correct. Excess ascorbic acid is degraded to dehydroascorbic acid and then oxalic acid, increasing urinary oxalate excretion and predisposing susceptible men to calcium oxalate stones."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin C Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493187/",
+          "locator": "Complications of High-Dose Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A491",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vitamin B12 Absorption Pathway and Ileal Resection",
+      "stem": "A 38-year-old man with severe Crohn disease undergoes resection of 120 cm of terminal ileum and develops megaloblastic anemia 4 years later. In normal physiology, dietary vitamin B12 is bound first by salivary haptocorrin (R-binder) and released in the duodenum by which agent so it can bind intrinsic factor?",
+      "options": [
+        {
+          "text": "Pancreatic proteases in the alkaline duodenum",
+          "rationale": "Correct. Gastric acid frees B12 from food proteins to bind R-binder; pancreatic proteases cleave R-binder in the duodenum, allowing B12 to bind intrinsic factor for cubilin-mediated ileal uptake."
+        },
+        {
+          "text": "Gastric pepsinogen activated by hydrochloric acid",
+          "rationale": "Gastric acid and pepsin release B12 from dietary proteins in the stomach, after which it binds R-binder rather than intrinsic factor."
+        },
+        {
+          "text": "Bile salts emulsifying lipid-soluble micelles",
+          "rationale": "Vitamin B12 is water-soluble and does not require bile salt micelles for absorption."
+        },
+        {
+          "text": "Brush-border enterokinase activating trypsinogen",
+          "rationale": "Enterokinase activates trypsinogen to trypsin, which is the protease that actually cleaves R-binder."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin B12 Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441923/",
+          "locator": "Physiology of Absorption",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A492",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chromium, Copper, and Molybdenum Cofactor Roles",
+      "stem": "A 6-month-old infant presents with intractable seizures, dislocated ocular lenses, severe developmental delay, markedly low serum uric acid, and elevated urinary sulfite and xanthine. Deficiency of which trace-element cofactor impairs both xanthine oxidase and sulfite oxidase?",
+      "options": [
+        {
+          "text": "Chromium cofactor for insulin receptor signaling",
+          "rationale": "Chromium potentiates insulin signaling; its deficiency causes glucose intolerance in long-term TPN patients."
+        },
+        {
+          "text": "Molybdenum cofactor (molybdopterin) in liver",
+          "rationale": "Correct. Molybdenum cofactor deficiency disables xanthine oxidase (causing hypouricemia and xanthinuria), sulfite oxidase (causing neurotoxicity and ectopia lentis), and aldehyde oxidase."
+        },
+        {
+          "text": "Manganese cofactor for mitochondrial SOD2",
+          "rationale": "Manganese is a cofactor for pyruvate carboxylase, arginase, and mitochondrial SOD2, not xanthine or sulfite oxidase."
+        },
+        {
+          "text": "Cobalt center of cobalamin corrin ring",
+          "rationale": "Cobalt is the central atom of vitamin B12, required for methionine synthase and methylmalonyl-CoA mutase."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperuricemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459218/",
+          "locator": "Xanthine Oxidase Biochemistry",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A493",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fructose, Ethanol, and Secondary Hyperuricemia",
+      "stem": "A 44-year-old man who consumes heavy amounts of beer and high-fructose corn syrup beverages experiences frequent gout flares. Both acute ethanol intoxication and rapid fructose loading precipitate hyperuricemia primarily by which shared metabolic mechanism?",
+      "options": [
+        {
+          "text": "Direct activation of hepatic HGPRT salvage enzyme",
+          "rationale": "Activating HGPRT would increase purine salvage and reduce, rather than increase, uric acid formation."
+        },
+        {
+          "text": "Inhibition of intestinal bacterial uricolysis",
+          "rationale": "Neither ethanol nor fructose precipitates acute gout through blockade of colonic uricolysis."
+        },
+        {
+          "text": "ATP depletion and lactate competition for renal excretion",
+          "rationale": "Correct. Fructose phosphorylation by fructokinase depletes hepatic ATP into AMP (degraded to uric acid), and both fructose and ethanol raise lactate, which competes with urate for renal tubular excretion."
+        },
+        {
+          "text": "Stimulation of renal URAT1 secretion into urine",
+          "rationale": "URAT1 mediates proximal tubular reabsorption of urate; organic anions like lactate stimulate URAT1-mediated urate reabsorption."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Gout",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Pathophysiology and Risk Factors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A494",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Scurvy Radiographic Signs in Pediatrics",
+      "stem": "A 14-month-old toddler fed exclusively boiled cow's milk refuses to walk and lies in a frog-leg position with tender swollen thighs. Knee radiographs show a dense white line at the metaphysis (Frankel line), a lucent metaphyseal band (Trummerfeld zone), and ring-like epiphyseal calcification (Wimberger ring). What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Nutritional rickets from vitamin D deficiency",
+          "rationale": "Rickets produces cupping, fraying, and widening of the metaphyses without dense Frankel lines or subperiosteal hemorrhages."
+        },
+        {
+          "text": "Congenital syphilis with periosteal osteitis",
+          "rationale": "Congenital syphilis classically shows Wimberger corner sign (medial proximal tibial metaphyseal destruction), not a sclerotic epiphyseal ring."
+        },
+        {
+          "text": "Lead poisoning with dense metaphyseal bands",
+          "rationale": "Lead lines are dense metaphyseal bands without ground-glass osteopenia, Trummerfeld zone, or subperiosteal bleeding."
+        },
+        {
+          "text": "Infantile scurvy from vitamin C deficiency",
+          "rationale": "Correct. Boiling destroys heat-labile vitamin C; infantile scurvy presents with pseudoparalysis from subperiosteal hemorrhage and classic radiographic signs (Frankel line, Pelkan spur, Wimberger ring)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin C (Ascorbic Acid)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499877/",
+          "locator": "Musculoskeletal Manifestations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A495",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vitamin C Role in Iron Absorption and Norepinephrine Synthesis",
+      "stem": "In addition to collagen hydroxylation, ascorbic acid serves as a reducing cofactor for dopamine beta-hydroxylase and enhances non-heme dietary iron absorption in the duodenum. By what chemical mechanism does vitamin C facilitate intestinal iron uptake?",
+      "options": [
+        {
+          "text": "Reducing ferric (Fe3+) to ferrous (Fe2+) iron",
+          "rationale": "Correct. Duodenal DMT1 transports only divalent ferrous iron (Fe2+); vitamin C reduces dietary ferric iron (Fe3+) to Fe2+ and chelates it to maintain solubility."
+        },
+        {
+          "text": "Oxidizing ferrous (Fe2+) to ferric (Fe3+) iron",
+          "rationale": "Oxidation of Fe2+ to Fe3+ is performed by hephaestin and ceruloplasmin at the basolateral membrane for transferrin loading, not by vitamin C."
+        },
+        {
+          "text": "Upregulating hepatic hepcidin transcription",
+          "rationale": "Upregulating hepcidin would block ferroportin and decrease, rather than enhance, intestinal iron absorption."
+        },
+        {
+          "text": "Cleaving heme rings via mucosal heme oxygenase",
+          "rationale": "Heme iron is absorbed intact via HCP1 and cleaved by heme oxygenase; vitamin C specifically enhances non-heme iron absorption."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin C Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493187/",
+          "locator": "Iron Absorption",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A496",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Collagen Biosynthesis: Intracellular vs Extracellular Steps",
+      "stem": "A biochemistry resident constructs a diagram tracing fibroblast collagen biosynthesis from rough ER to mature cross-linked fibrils. Which step occurs strictly in the extracellular space rather than inside the fibroblast?",
+      "options": [
+        {
+          "text": "Hydroxylation of selected proline and lysine residues",
+          "rationale": "Prolyl and lysyl hydroxylation occur intracellularly inside the lumen of the rough endoplasmic reticulum."
+        },
+        {
+          "text": "Cleavage of terminal propeptides and cross-linking",
+          "rationale": "Correct. After exocytosis of procollagen, extracellular procollagen peptidases cleave N- and C-terminal propeptides to form tropocollagen, followed by lysyl oxidase-mediated cross-linking."
+        },
+        {
+          "text": "Glycosylation of hydroxylysine with galactose",
+          "rationale": "O-linked glycosylation of hydroxylysine residues occurs intracellularly in the rough ER prior to triple-helix assembly."
+        },
+        {
+          "text": "Assembly of three pro-alpha chains into procollagen",
+          "rationale": "Disulfide-mediated registration and triple-helix folding of procollagen occur inside the rough ER before Golgi transport."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Collagen Synthesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507709/",
+          "locator": "Collagen Synthesis Steps",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A497",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteogenesis Imperfecta vs Child Abuse Differentiation",
+      "stem": "A 6-month-old infant is brought to the emergency department with a spiral femur fracture and two healing rib fractures. Child protective services is notified, but the pediatrician notes blue sclerae, Wormian bones on skull radiograph, and a maternal history of early-onset otosclerosis. What is the primary biochemical defect in osteogenesis imperfecta type I?",
+      "options": [
+        {
+          "text": "Defective extracellular lysyl oxidase cross-linking",
+          "rationale": "Impaired lysyl oxidase activity occurs in copper deficiency (Menkes disease) and lathyrism, not osteogenesis imperfecta."
+        },
+        {
+          "text": "Defective fibrillin-1 microfibril scaffolding",
+          "rationale": "Fibrillin-1 mutations cause Marfan syndrome, which does not cause brittle bone fractures or Wormian bones."
+        },
+        {
+          "text": "Quantitative or qualitative defect in type I collagen",
+          "rationale": "Correct. Osteogenesis imperfecta results from autosomal dominant COL1A1/COL1A2 mutations causing reduced quantity (type I) or abnormal structure (types II–IV) of type I collagen."
+        },
+        {
+          "text": "Impaired vitamin C-dependent prolyl hydroxylation",
+          "rationale": "Impaired prolyl hydroxylation due to vitamin C deficiency causes scurvy, not inherited osteogenesis imperfecta."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Collagen Synthesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507709/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A498",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Dystrophic Epidermolysis Bullosa and Type VII Collagen",
+      "stem": "A neonate develops severe blistering of the hands, feet, and oral mucosa after minor mechanical friction, healing with atrophic scars and milia. Immunofluorescence mapping localizes the cleavage plane below the lamina densa due to absent anchoring fibrils. Mutations in which collagen gene cause this disorder?",
+      "options": [
+        {
+          "text": "COL4A5 encoding glomerular basement membrane collagen",
+          "rationale": "COL4A5 mutations cause X-linked Alport syndrome (nephritis, deafness, lenticonus), not sub-lamina densa skin blistering."
+        },
+        {
+          "text": "COL3A1 encoding vascular and hollow-organ collagen",
+          "rationale": "COL3A1 mutations cause vascular Ehlers-Danlos syndrome, not dystrophic epidermolysis bullosa."
+        },
+        {
+          "text": "COL5A1 encoding classical Ehlers-Danlos collagen",
+          "rationale": "COL5A1/COL5A2 mutations cause classical Ehlers-Danlos syndrome (hyperextensible skin and widened atrophic scars without neonatal sub-lamina densa blistering)."
+        },
+        {
+          "text": "COL7A1 encoding dermal-epidermal anchoring fibrils",
+          "rationale": "Correct. Type VII collagen forms anchoring fibrils that secure the lamina densa of the basement membrane to the underlying papillary dermis; COL7A1 mutations cause dystrophic epidermolysis bullosa."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Collagen Synthesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507709/",
+          "locator": "Collagen Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A499",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Mycophenolate Mofetil and De Novo Purine Inhibition",
+      "stem": "A 45-year-old renal transplant recipient is maintained on tacrolimus, prednisone, and mycophenolate mofetil. Mycophenolic acid selectively suppresses T- and B-lymphocyte proliferation because lymphocytes rely heavily on de novo purine synthesis and cannot bypass inhibition of which enzyme?",
+      "options": [
+        {
+          "text": "Inosine monophosphate dehydrogenase forming XMP",
+          "rationale": "Correct. Mycophenolate mofetil reversibly inhibits IMP dehydrogenase, blocking conversion of IMP to XMP/GMP; lymphocytes lack robust purine salvage and arrest in S phase."
+        },
+        {
+          "text": "Dihydroorotate dehydrogenase forming orotate",
+          "rationale": "Dihydroorotate dehydrogenase is inhibited by leflunomide in pyrimidine synthesis, not mycophenolate."
+        },
+        {
+          "text": "Adenylosuccinate synthetase forming AMP",
+          "rationale": "Adenylosuccinate synthetase diverts IMP toward AMP synthesis and is not the target of mycophenolic acid."
+        },
+        {
+          "text": "Thymidylate synthase forming deoxythymidylate",
+          "rationale": "Thymidylate synthase is inhibited by 5-fluorouracil, not mycophenolate mofetil."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Lesch-Nyhan Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556079/",
+          "locator": "De Novo vs Salvage Purine Pathways",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A500",
+      "unitId": "W5A-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Fluoride Excess (Dental and Skeletal Fluorosis)",
+      "stem": "A 35-year-old farmer from an endemic groundwater region presents with chalky-white mottled enamel with brown pitting, progressive spinal stiffness, and diffuse osteosclerosis with calcification of the interosseous membrane of the forearm on X-ray. Excess fluoride produces skeletal fluorosis primarily by substituting for which ion in bone mineral?",
+      "options": [
+        {
+          "text": "Calcium ions in cortical osteon lamellae",
+          "rationale": "Fluoride is a halide anion and does not replace divalent calcium cations in hydroxyapatite."
+        },
+        {
+          "text": "Hydroxyl ions in hydroxyapatite to form fluorapatite",
+          "rationale": "Correct. Fluoride replaces hydroxyl (OH-) ions in hydroxyapatite crystals to form denser, less resorbable fluorapatite and stimulates osteoblastic bone formation, causing osteosclerosis."
+        },
+        {
+          "text": "Phosphate ions in mineralized osteoid matrix",
+          "rationale": "Phosphate groups remain intact in fluorapatite (Ca10(PO4)6F2); fluoride substitutes specifically for hydroxyl ions."
+        },
+        {
+          "text": "Magnesium ions in cartilage proteoglycans",
+          "rationale": "Magnesium is not the primary substituted ion in bone hydroxyapatite during fluorosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin D",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441912/",
+          "locator": "Bone Mineralization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-physiology-part08",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5B351",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Sexual Differentiation: SRY, AMH, Testosterone, and DHT",
+      "stem": "In a 46,XY fetus, which pair of testicular hormones—and their exact somatic cell sources—mediate regression of Müllerian ducts and virilization of the external genitalia (penis/scrotum) respectively?",
+      "options": [
+        {
+          "text": "Inhibin B from Leydig cells; Testosterone from Sertoli cells",
+          "rationale": "Sertoli cells secrete AMH and inhibin B; Leydig cells secrete testosterone."
+        },
+        {
+          "text": "AMH from Sertoli cells; Dihydrotestosterone (DHT) from Leydig testosterone",
+          "rationale": "Sertoli cells secrete Anti-Müllerian Hormone (regressing paramesonephric ducts); Leydig cells secrete testosterone (maintaining Wolffian ducts), which 5α-reductase converts to DHT for external genitalia."
+        },
+        {
+          "text": "Testosterone from Sertoli cells; Estradiol from Leydig cells",
+          "rationale": "Testosterone is made by Leydig cells, and estradiol does not virilize external genitalia."
+        },
+        {
+          "text": "AMH from Leydig cells; FSH from anterior pituitary gonadotrophs",
+          "rationale": "AMH is strictly a Sertoli cell product, not a Leydig cell hormone."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B352",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "5-Alpha-Reductase Deficiency vs Complete Androgen Insensitivity Syndrome",
+      "stem": "A 16-year-old phenotypic female with primary amenorrhea, breast development, sparse axillary/pubic hair, blind vaginal pouch, and 46,XY karyotype has markedly elevated testosterone and LH. What is the physiological defect?",
+      "options": [
+        {
+          "text": "Complete absence of Leydig cell LH receptors with low testosterone",
+          "rationale": "Leydig cell hypoplasia produces LOW testosterone and no breast development."
+        },
+        {
+          "text": "Isolated deficiency of Sertoli cell Anti-Müllerian Hormone",
+          "rationale": "AMH deficiency causes Persistent Müllerian Duct Syndrome in an otherwise virilized 46,XY male."
+        },
+        {
+          "text": "Congenital deficiency of 5-alpha-reductase type 2 enzyme",
+          "rationale": "5α-reductase deficiency presents with ambiguous genitalia at birth that virilize markedly at puberty (no breast development) when testosterone surges."
+        },
+        {
+          "text": "Inactivating mutation of intracellular androgen receptor (CAIS)",
+          "rationale": "In Complete Androgen Insensitivity Syndrome, functioning testes secrete AMH (no uterus/upper vagina) and testosterone (which aromatizes to estrogen, causing breast development), but target tissues ignore androgens."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B353",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Spermatogenesis Duration and Blood-Testis Barrier",
+      "stem": "Approximately how long does complete human spermatogenesis take from spermatogonium to mature spermatozoon, and which cell junctions form the blood-testis barrier protecting haploid germ cells from autoimmune attack?",
+      "options": [
+        {
+          "text": "Approximately 28 days; adherens junctions between epididymal principal cells",
+          "rationale": "28 days is the menstrual cycle length; epididymal transit adds ~12 days for sperm maturation."
+        },
+        {
+          "text": "Approximately 120 days; desmosomes between peritubular myoid cells",
+          "rationale": "120 days is erythrocyte lifespan; Sertoli tight junctions form the blood-testis barrier."
+        },
+        {
+          "text": "Approximately 14–21 days; gap junctions between adjacent Leydig cells",
+          "rationale": "Leydig cells reside in the interstitium outside the seminiferous tubule and do not form the blood-testis barrier."
+        },
+        {
+          "text": "Approximately 64–74 days; tight junctions between adjacent Sertoli cells",
+          "rationale": "Spermatogenesis requires ~64–74 days (~2.5 months); Sertoli-Sertoli tight junctions divide the seminiferous epithelium into basal (spermatogonia) and adluminal (meiotic/haploid) compartments."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B354",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Sertoli Cell vs Leydig Cell Hormonal Regulation",
+      "stem": "In the male hypothalamic-pituitary-gonadal axis, which gonadotropin selectively stimulates Sertoli cells versus Leydig cells, and which Sertoli hormone selectively provides negative feedback on FSH?",
+      "options": [
+        {
+          "text": "LH stimulates Sertoli cells (secreting AMH); FSH stimulates Leydig cells (testosterone)",
+          "rationale": "This reverses the gonadotropin receptors on Sertoli and Leydig cells."
+        },
+        {
+          "text": "Prolactin stimulates Leydig cells; oxytocin stimulates Sertoli cells",
+          "rationale": "LH and FSH are the primary gonadotropins controlling Leydig and Sertoli cells."
+        },
+        {
+          "text": "FSH stimulates Sertoli cells (secreting Inhibin B); LH stimulates Leydig cells (testosterone)",
+          "rationale": "FSH drives Sertoli androgen-binding protein (ABP), aromatase, and Inhibin B (which selectively suppresses pituitary FSH); LH drives Leydig cholesterol side-chain cleavage and testosterone."
+        },
+        {
+          "text": "FSH stimulates Leydig cells (Inhibin A); LH stimulates Sertoli cells (DHT)",
+          "rationale": "Male Sertoli cells secrete Inhibin B (not A), and LH acts on Leydig cells."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B355",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Sperm Capacitation and Acrosome Reaction",
+      "stem": "Freshly ejaculated human spermatozoa are motile yet CANNOT fertilize an oocyte until they spend several hours inside the female reproductive tract. What key membrane change occurs during capacitation?",
+      "options": [
+        {
+          "text": "Cholesterol efflux from sperm plasma membrane increases fluidity and Ca2+ influx",
+          "rationale": "Removal of decapacitation factors and cholesterol efflux destabilize the sperm head membrane, enabling hyperactivated motility and responsiveness to zona pellucida ZP3 for the acrosome reaction."
+        },
+        {
+          "text": "Completion of meiosis II inside the spermatozoon nucleus",
+          "rationale": "Spermatozoa are already haploid post-meiotic cells before leaving the testis."
+        },
+        {
+          "text": "Fusion of mitochondrial sheath with the oocyte pronucleus",
+          "rationale": "Sperm mitochondria are degraded after fertilization; mitochondrial DNA is strictly maternally inherited."
+        },
+        {
+          "text": "Immediate rupture of the acrosome inside the epididymis prior to ejaculation",
+          "rationale": "Premature acrosome reaction prevents penetration of the corona radiata and zona pellucida."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Female Reproduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537132/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B356",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Autonomic Control of Male Erection and Ejaculation",
+      "stem": "Sildenafil treats erectile dysfunction by prolonging the intracellular second messenger of penile erection. Which autonomic division and neurotransmitter initiate erection versus ejaculation?",
+      "options": [
+        {
+          "text": "Erection: parasympathetic (S2–S4) NO -> cGMP; Ejaculation: sympathetic (T12–L2) emission + pudendal expulsion",
+          "rationale": "Pelvic splanchnic nerves release NO/ACh raising cGMP (broken down by PDE-5) to relax corpus cavernosum; sympathetic alpha-1 drives vas deferens/seminal emission and closes bladder neck, while somatic pudendal nerve contracts bulbospongiosus."
+        },
+        {
+          "text": "Erection: sympathetic (T12–L2) NE -> cAMP; Ejaculation: parasympathetic (S2–S4) ACh",
+          "rationale": "Remember 'Point (Parasympathetic) and Shoot (Sympathetic)'; sympathetic tone causes detumescence (flaccidity), not erection."
+        },
+        {
+          "text": "Erection: vagal VIP -> IP3; Ejaculation: hypogastric GABA -> Cl- influx",
+          "rationale": "The vagus nerve does not innervate the genitalia."
+        },
+        {
+          "text": "Both erection and ejaculation are mediated strictly by somatic pudendal nerve",
+          "rationale": "Vascular engorgement during erection and emission are autonomic, not purely somatic."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B357",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pulsatile vs Continuous GnRH Administration (Leuprolide)",
+      "stem": "Why does pulsatile GnRH administration restore ovulation in hypothalamic amenorrhea, whereas continuous non-pulsatile GnRH agonist infusion (leuprolide) causes medical castration in prostate cancer and precocious puberty?",
+      "options": [
+        {
+          "text": "Continuous GnRH downregulates and desensitizes pituitary GnRH receptors",
+          "rationale": "Pituitary gonadotrophs require intermittent GnRH pulses (~every 60–90 min) to maintain receptor expression; tonic occupancy causes receptor internalization and suppresses LH/FSH."
+        },
+        {
+          "text": "Continuous GnRH directly destroys testicular Leydig and ovarian granulosa cells",
+          "rationale": "Leuprolide acts centrally on pituitary gonadotrophs; gonadal function recovers after stopping it."
+        },
+        {
+          "text": "Pulsatile GnRH selectively stimulates prolactin to suppress ovulation",
+          "rationale": "Pulsatile GnRH drives physiological LH/FSH secretion to promote ovulation."
+        },
+        {
+          "text": "Continuous GnRH converts pituitary gonadotrophs into corticotrophs",
+          "rationale": "Downregulation of GnRH receptors suppresses gonadotropin release without transdifferentiating cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B358",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Two-Cell, Two-Gonadotropin Model of Ovarian Estrogen Synthesis",
+      "stem": "In the growing ovarian follicle, how do theca interna and granulosa cells cooperate to synthesize 17-beta-estradiol?",
+      "options": [
+        {
+          "text": "FSH drives theca cells to make estradiol; LH drives granulosa cells to make cholesterol",
+          "rationale": "Granulosa cells lack 17α-hydroxylase (CYP17A1) and rely on theca-derived androgens; theca cells lack aromatase."
+        },
+        {
+          "text": "Granulosa cells synthesize estradiol directly from cholesterol under LH control alone",
+          "rationale": "Granulosa cells cannot convert C21 progestins to C19 androgens independently."
+        },
+        {
+          "text": "Oocyte zona pellucida converts progesterone directly into estradiol via 5α-reductase",
+          "rationale": "5α-reductase converts testosterone to DHT, not estradiol."
+        },
+        {
+          "text": "LH drives theca cells to make androgens; FSH drives granulosa aromatase to make estradiol",
+          "rationale": "Theca interna expresses LH receptors and CYP17A1 to convert cholesterol to androstenedione/testosterone, which diffuse into granulosa cells where FSH-induced aromatase (CYP19A1) converts them to estradiol."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Female Reproduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537132/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B359",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Estrogen Switch from Negative to Positive Feedback (LH Surge)",
+      "stem": "Throughout most of the follicular phase, rising estradiol suppresses pituitary LH and FSH. What specific hormonal threshold switches estradiol from negative to POSITIVE feedback to trigger the mid-cycle LH surge?",
+      "options": [
+        {
+          "text": "Complete absence of ovarian follicular FSH receptors on day 12",
+          "rationale": "Dominant follicles actually have abundant FSH and newly acquired LH receptors."
+        },
+        {
+          "text": "Sudden drop in serum estradiol below 30 pg/mL paired with high progesterone",
+          "rationale": "High progesterone blocks the positive-feedback LH surge (the main mechanism of hormonal contraceptives)."
+        },
+        {
+          "text": "Sustained serum estradiol >200 pg/mL for at least 36–50 hours with low progesterone",
+          "rationale": "Sustained high estradiol from the dominant Graafian follicle stimulates kisspeptin neurons in the AVPV nucleus, triggering a surge of GnRH and pituitary LH (ovulation occurs ~36 h after surge onset / ~10–12 h after peak)."
+        },
+        {
+          "text": "Surge in corpus luteum inhibin A suppressing hypothalamic somatostatin",
+          "rationale": "The corpus luteum forms only AFTER ovulation; the LH surge precedes ovulation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B360",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Ovarian Cycle Timing: Variable Follicular vs Fixed Luteal Phase",
+      "stem": "A healthy woman has regular 35-day menstrual cycles (Day 1 = first day of menses). On approximately which cycle day does she ovulate?",
+      "options": [
+        {
+          "text": "Day 17",
+          "rationale": "Ovulation does not simply occur at the exact midpoint of longer cycles."
+        },
+        {
+          "text": "Day 21",
+          "rationale": "The luteal phase is remarkably fixed at ~14 days (lifespan of the corpus luteum); therefore ovulation occurs ~14 days BEFORE the next menses: 35 - 14 = Day 21."
+        },
+        {
+          "text": "Day 14",
+          "rationale": "Day 14 applies only to a 28-day cycle; variations in cycle length reflect variations in the follicular phase."
+        },
+        {
+          "text": "Day 28",
+          "rationale": "Day 28 would leave only a 7-day luteal phase (luteal phase defect)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B361",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Basal Body Temperature (BBT) Shift After Ovulation",
+      "stem": "A woman tracking fertility notes a sustained rise of 0.4°C (0.7°F) in her waking basal body temperature starting on Day 15 and lasting until Day 28. Which hormone and hypothalamic mechanism cause this thermogenic shift?",
+      "options": [
+        {
+          "text": "FSH stimulation of thyroid peroxidase raising basal metabolic rate",
+          "rationale": "FSH does not drive thyroid hormone synthesis or luteal BBT elevation."
+        },
+        {
+          "text": "Estrogen peak on Day 13 stimulating brown adipose tissue uncoupling",
+          "rationale": "Estrogen slightly lowers BBT; the sustained luteal rise is driven by progesterone."
+        },
+        {
+          "text": "Pituitary LH surge directly constricting cutaneous arterioles",
+          "rationale": "The LH surge lasts only ~24–48 hours, whereas the BBT elevation persists throughout the 14-day luteal phase."
+        },
+        {
+          "text": "Progesterone from corpus luteum raising the hypothalamic thermoregulatory set-point",
+          "rationale": "Progesterone acts on the preoptic anterior hypothalamus to elevate core temperature set-point by 0.3–0.5°C, confirming that ovulation has ALREADY occurred."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Female Reproduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537132/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B362",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cervical Mucus Ferning (Spinnbarkeit) vs Progesterone Effect",
+      "stem": "How do pre-ovulatory estrogen dominance and luteal-phase progesterone dominance alter cervical mucus rheology?",
+      "options": [
+        {
+          "text": "Estrogen makes mucus thick and acidic; progesterone makes it thin and ferning",
+          "rationale": "This reverses the classic estrogenic and progestogenic cervical mucus properties."
+        },
+        {
+          "text": "Both estrogen and progesterone abolish cervical mucus secretion completely",
+          "rationale": "Estrogen strongly stimulates endocervical glandular secretion."
+        },
+        {
+          "text": "Progesterone induces arborization ferning to trap capacitated sperm",
+          "rationale": "Progesterone abolishes ferning and thickens mucus."
+        },
+        {
+          "text": "Estrogen makes mucus thin, watery, stretchy (ferning); progesterone makes it thick and scant",
+          "rationale": "High pre-ovulatory estrogen creates abundant, alkaline, elastic (spinnbarkeit) mucus with NaCl arborization ('ferning') to facilitate sperm entry; progesterone thickens mucus into an impenetrable plug."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Female Reproduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537132/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B363",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Meiotic Arrest Stages of the Human Oocyte",
+      "stem": "At which two exact meiotic stages is the human female gamete arrested—first from fetal life until the pre-ovulatory LH surge, and second from ovulation until fertilization?",
+      "options": [
+        {
+          "text": "First arrest: Prophase I (diplotene); Second arrest: Metaphase II",
+          "rationale": "Primary oocytes arrest in diplotene of Prophase I until the LH surge triggers Meiosis I completion (expelling 1st polar body); secondary oocytes arrest in Metaphase II until sperm entry triggers Meiosis II completion (2nd polar body)."
+        },
+        {
+          "text": "First arrest: Prophase II; Second arrest: Metaphase I",
+          "rationale": "Meiosis I precedes Meiosis II sequentially."
+        },
+        {
+          "text": "First arrest: Interphase G0; Second arrest: Telophase I",
+          "rationale": "Fetal primary oocytes have already entered Meiosis I (Prophase I) before birth."
+        },
+        {
+          "text": "First arrest: Metaphase I; Second arrest: Anaphase II",
+          "rationale": "The two physiological meiotic arrest points are Prophase I and Metaphase II."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Female Reproduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537132/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B364",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cortical Reaction (Zona Reaction) Preventing Polyspermy",
+      "stem": "The instant a single spermatozoon fuses with the oocyte plasma membrane, a wave of intracellular Ca2+ sweeps across the egg. What prevents additional spermatozoa from fertilizing the same oocyte (slow block to polyspermy)?",
+      "options": [
+        {
+          "text": "Sustained membrane hyperpolarization to -120 mV for 48 hours",
+          "rationale": "In mammals, the cortical/zona reaction is the principal block to polyspermy."
+        },
+        {
+          "text": "Exocytosis of cortical granules modifying ZP2/ZP3 to harden the zona pellucida",
+          "rationale": "The Ca2+ wave (triggered by sperm PLC-zeta via IP3) induces cortical granule exocytosis, releasing proteases (ovastacin) that cleave ZP2 and alter ZP3 so no further sperm can bind or penetrate."
+        },
+        {
+          "text": "Rapid secretion of progesterone from the oocyte to paralyze sperm flagella",
+          "rationale": "Polyspermy blockade is mediated by enzymatic modification of the zona pellucida, not progesterone."
+        },
+        {
+          "text": "Immediate shedding of the entire zona pellucida within 5 seconds",
+          "rationale": "The zona pellucida remains intact until blastocyst hatching (~Day 5–6) to prevent ectopic tubal implantation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Female Reproduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537132/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B365",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Corpus Luteum Rescue and Luteoplacental Shift",
+      "stem": "If fertilization and implantation occur, the corpus luteum does not degenerate on Day 28. Which hormone rescues the corpus luteum, and around which gestational week does the placenta take over primary progesterone production (luteoplacental shift)?",
+      "options": [
+        {
+          "text": "Syncytiotrophoblast hCG rescues corpus luteum; luteoplacental shift occurs at ~7–10 weeks",
+          "rationale": "hCG binds luteal LH receptors to sustain progesterone in early pregnancy; by 8–10 weeks gestation (6–8 weeks post-ovulation), placental syncytiotrophoblast takes over progesterone synthesis."
+        },
+        {
+          "text": "Maternal pituitary LH rescues corpus luteum; shift occurs at 28 weeks",
+          "rationale": "Maternal LH is suppressed by high progesterone/estrogen; embryonic hCG takes over."
+        },
+        {
+          "text": "Fetal adrenal DHEA-S rescues corpus luteum; shift occurs at 36 weeks",
+          "rationale": "Fetal adrenal DHEA-S is the precursor for placental estriol, not luteal rescue."
+        },
+        {
+          "text": "Human placental lactogen rescues corpus luteum; shift occurs at 2 weeks",
+          "rationale": "hPL regulates maternal insulin resistance in the 2nd/3rd trimester, not early luteal rescue."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B366",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Fetoplacental Unit and Estriol (E3) Synthesis",
+      "stem": "Estriol (E3) is the predominant estrogen of pregnancy and serves as a marker of fetal well-being. Why can neither the placenta nor the fetus synthesize estriol alone?",
+      "options": [
+        {
+          "text": "Maternal ovary synthesizes 95% of estriol throughout the third trimester",
+          "rationale": "By the third trimester, >90% of estriol comes from the fetoplacental unit."
+        },
+        {
+          "text": "Placenta lacks 17α-hydroxylase; fetal adrenal makes DHEA-S and fetal liver 16α-hydroxylates it",
+          "rationale": "Placental pregnenolone goes to fetal adrenal (DHEA-S) -> fetal liver (16α-OH-DHEA-S) -> placenta (sulfatase + aromatase -> Estriol); low E3 signals fetal adrenal hypoplasia or placental sulfatase deficiency."
+        },
+        {
+          "text": "Placenta lacks aromatase; fetal kidney converts cholesterol directly to estriol",
+          "rationale": "The placenta has abundant aromatase (CYP19A1) but lacks 17α-hydroxylase/17,20-lyase."
+        },
+        {
+          "text": "Fetal thyroid synthesizes estriol from maternal thyroxine precursors",
+          "rationale": "Estriol is a C18 steroid synthesized from cholesterol/DHEA-S, unrelated to thyroxine."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B367",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Human Placental Lactogen (hPL / hCS) and Gestational Diabetes",
+      "stem": "In the late second and third trimesters, maternal fasting blood glucose tends to be slightly lower while postprandial insulin resistance rises markedly (predisposing to gestational diabetes). Which placental hormone primarily drives this anti-insulin state?",
+      "options": [
+        {
+          "text": "Relaxin from the corpus luteum",
+          "rationale": "Relaxin softens cervical collagen and pelvic ligaments rather than driving gestational insulin resistance."
+        },
+        {
+          "text": "Human chorionic gonadotropin (hCG)",
+          "rationale": "hCG peaks at 8–10 weeks gestation to rescue the corpus luteum, whereas insulin resistance peaks in late 2nd/3rd trimester with hPL."
+        },
+        {
+          "text": "Oxytocin from the maternal posterior pituitary",
+          "rationale": "Oxytocin drives uterine contractions and milk ejection, not third-trimester insulin resistance."
+        },
+        {
+          "text": "Human placental lactogen (hPL / human chorionic somatomammotropin)",
+          "rationale": "Structurally homologous to GH, hPL increases maternal lipolysis and peripheral insulin resistance so glucose and amino acids are preferentially shunted across the placenta to the growing fetus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B368",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cardiovascular Adaptations in Normal Pregnancy",
+      "stem": "By 32 weeks of normal singleton gestation, which set of maternal cardiovascular changes is physiologically expected?",
+      "options": [
+        {
+          "text": "Increased RBC mass (+60%) exceeding plasma volume (+10%), raising hematocrit",
+          "rationale": "Plasma volume expands far more than red cell mass, LOWERING hematocrit (physiological hemodilution)."
+        },
+        {
+          "text": "Decreased blood volume, decreased CO, bradycardia, markedly increased TPR",
+          "rationale": "Elevated TPR and hypertension in late pregnancy indicate preeclampsia, not normal pregnancy."
+        },
+        {
+          "text": "Unchanged cardiac output with a 40 mmHg rise in mean arterial pressure",
+          "rationale": "Cardiac output increases by 30–50% in normal pregnancy while MAP decreases slightly in the second trimester."
+        },
+        {
+          "text": "Increased blood volume (+45%), increased CO (+40%), increased HR, DECREASED TPR and BP",
+          "rationale": "Progesterone/NO/placental low-resistance shunt lower systemic vascular resistance (dropping BP, especially DBP in mid-trimester), while plasma volume (+50%) rises more than RBC mass (+25%), causing dilutional physiological anemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B369",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Respiratory Adaptations in Normal Pregnancy",
+      "stem": "A healthy 30-week pregnant woman has arterial blood gas values showing pH 7.44, PaCO2 30 mmHg, and HCO3- 20 mEq/L. What explains this physiological chronic compensated respiratory alkalosis?",
+      "options": [
+        {
+          "text": "Placental carbonic anhydrase pumps maternal HCO3- into amniotic fluid",
+          "rationale": "Lower maternal HCO3- (18–21 mEq/L) is renal compensation for progesterone-induced respiratory alkalosis."
+        },
+        {
+          "text": "Uterine compression doubles Functional Residual Capacity (FRC)",
+          "rationale": "Gravid uterine elevation of the diaphragm DECREASES FRC by ~20% (reducing ERV and RV), while TLC stays nearly unchanged."
+        },
+        {
+          "text": "Progesterone directly stimulates medullary respiratory center, raising tidal volume (+40%)",
+          "rationale": "Progesterone increases central CO2 sensitivity, increasing tidal volume and minute ventilation (~40%) with minimal change in respiratory rate; low maternal PaCO2 aids fetal CO2 unloading across the placenta."
+        },
+        {
+          "text": "Fetal oxygen consumption causes severe maternal hypoxic hyperventilation",
+          "rationale": "Maternal PaO2 actually rises slightly (~105 mmHg); hyperventilation is progesterone-driven, not hypoxic."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B370",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Renal Adaptations in Normal Pregnancy",
+      "stem": "During normal pregnancy, maternal GFR increases by ~50% (to ~170–180 mL/min) and renal plasma flow increases by ~60–80%. What normal laboratory findings result from this physiological hyperfiltration?",
+      "options": [
+        {
+          "text": "Lower serum creatinine (~0.5 mg/dL), lower BUN, and mild physiological glucosuria",
+          "rationale": "Higher GFR clears creatinine and urea more rapidly (so a 'normal' non-pregnant Cr of 1.0 mg/dL may signify renal injury in pregnancy), and high filtered glucose load can occasionally exceed PCT TmG."
+        },
+        {
+          "text": "Elevated serum creatinine (~1.8 mg/dL) and severe hyperuricemia",
+          "rationale": "Rising creatinine or uric acid in pregnancy is pathological (e.g., preeclampsia), not physiological."
+        },
+        {
+          "text": "Complete abolition of RAAS activity with hyperkalemia",
+          "rationale": "All components of RAAS actually rise in pregnancy, though vessels are relatively refractory to angiotensin II."
+        },
+        {
+          "text": "Markedly decreased renal plasma flow with elevated serum BUN",
+          "rationale": "RPF increases substantially in normal pregnancy due to relaxin/NO-mediated renal vasodilation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B371",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Parturition Physiology: Ferguson Reflex and Prostaglandins",
+      "stem": "During active labor, descent of the fetal head stretches the uterine cervix, triggering a neuroendocrine positive feedback loop (Ferguson reflex). What is the efferent limb and what role does the late-pregnancy estrogen/progesterone ratio play?",
+      "options": [
+        {
+          "text": "Anterior pituitary prolactin surge; high progesterone upregulates myometrial gap junctions",
+          "rationale": "Progesterone maintains uterine QUIESCENCE by suppressing gap junctions and oxytocin receptors."
+        },
+        {
+          "text": "Placental hCG surge; inhibits cervical prostaglandin synthesis",
+          "rationale": "PGE2 and PGF2α promote cervical ripening and myometrial contractions."
+        },
+        {
+          "text": "Adrenal epinephrine surge; beta-2 activation contracts the uterine fundus",
+          "rationale": "Beta-2 agonists (terbutaline) RELAX the myometrium (tocolysis), rather than contracting it."
+        },
+        {
+          "text": "Posterior pituitary oxytocin surge; rising estrogen/progesterone ratio upregulates oxytocin receptors and gap junctions",
+          "rationale": "Cervical stretch afferents stimulate PVN/SON oxytocin release; high estrogen-to-progesterone ratio induces myometrial oxytocin receptors, connexin-43 gap junctions, and PGF2α/PGE2 synthesis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B372",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Lactation: Prolactin (Milk Synthesis) vs Oxytocin (Milk Ejection)",
+      "stem": "During pregnancy, serum prolactin rises 10- to 20-fold yet copious milk production (lactogenesis II) does NOT begin until 2–3 days after delivery of the placenta. Why?",
+      "options": [
+        {
+          "text": "Prolactin receptors are absent in human breast tissue until 48 hours after birth",
+          "rationale": "Prolactin receptors are present during pregnancy, but intracellular milk-protein gene transcription is suppressed by high progesterone."
+        },
+        {
+          "text": "Fetal cortisol crosses the placenta to destroy maternal lactotrophs",
+          "rationale": "Cortisol is actually permissive for lactogenesis, and lactotrophs remain hyperplastic."
+        },
+        {
+          "text": "Posterior pituitary cannot synthesize oxytocin until the umbilical cord is clamped",
+          "rationale": "Oxytocin is synthesized throughout pregnancy and drives milk let-down (myoepithelial contraction) once suckling begins."
+        },
+        {
+          "text": "High placental progesterone and estrogen block prolactin's lactogenic action on mammary alveoli",
+          "rationale": "Placental steroids promote ductal/alveolar growth during pregnancy but inhibit prolactin-induced milk synthesis; postpartum placental expulsion drops progesterone abruptly, unleashing lactation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B373",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Milk Let-Down Reflex and Lactational Amenorrhea",
+      "stem": "When an infant suckles at the breast, tactile mechanoreceptors in the nipple trigger two distinct neuroendocrine responses. Which pairing accurately describes these two responses?",
+      "options": [
+        {
+          "text": "Estrogen contracts myoepithelial cells; progesterone stimulates milk secretion",
+          "rationale": "Both estrogen and progesterone are low during exclusive breastfeeding."
+        },
+        {
+          "text": "Oxytocin contracts myoepithelial cells (let-down); prolactin suppresses GnRH",
+          "rationale": "Suckling inhibits hypothalamic dopamine (spiking prolactin for next feed and suppressing GnRH/ovulation) while exciting PVN/SON oxytocin release (ejecting milk from alveoli)."
+        },
+        {
+          "text": "Prolactin contracts myoepithelial cells; oxytocin suppresses hypothalamic GnRH",
+          "rationale": "Oxytocin causes myoepithelial contraction (let-down), while prolactin drives milk synthesis and GnRH suppression."
+        },
+        {
+          "text": "Dopamine stimulates milk synthesis; somatostatin triggers milk ejection",
+          "rationale": "Dopamine INHIBITS prolactin secretion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B374",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Menstrual Bleeding Mechanism: Spiral Artery Vasospasm",
+      "stem": "If implantation does not occur, degeneration of the corpus luteum causes progesterone and estradiol to plummet around Day 26–28. What immediate vascular event in the endometrium initiates menstrual shedding?",
+      "options": [
+        {
+          "text": "Prostaglandin F2α-mediated intense vasospasm of coiled spiral arteries causing ischemia",
+          "rationale": "Progesterone withdrawal releases endometrial PGF2α and matrix metalloproteinases; spiral arterioles constrict intensely causing functional-layer ischemia, followed by vasodilation, hemorrhage, and sloughing."
+        },
+        {
+          "text": "Autoimmune complement lysis triggered by rising serum FSH",
+          "rationale": "Menstruation is triggered by steroid withdrawal (especially progesterone), not complement lysis."
+        },
+        {
+          "text": "Massive venous thrombosis of the uterine arcuate arteries",
+          "rationale": "The basal layer supplied by straight arteries remains intact; shedding is driven by spiral artery vasospasm in the stratum functionalis."
+        },
+        {
+          "text": "Direct enzymatic digestion of the myometrium by ovarian relaxin",
+          "rationale": "Only the endometrial stratum functionalis sheds; the myometrium is untouched."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B375",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Why Menstrual Blood Normally Does Not Clot",
+      "stem": "In a normal menstrual cycle, menstrual effluent remains predominantly liquid without large clots unless bleeding is abnormally heavy. What physiological mechanism prevents clotting of normal menstrual fluid?",
+      "options": [
+        {
+          "text": "Cervical glands secrete high-dose heparin directly into the uterine lumen",
+          "rationale": "The cervix does not secrete heparin; local endometrial fibrinolysis (plasmin) liquefies menstrual blood."
+        },
+        {
+          "text": "High vaginal pH (8.5) permanently denatures fibrinogen molecules",
+          "rationale": "Normal vaginal pH is acidic (~3.8–4.5) due to Lactobacillus lactic acid."
+        },
+        {
+          "text": "Endometrial fibrinolysin (plasmin) rapidly lyses fibrin clots inside the uterine cavity",
+          "rationale": "Blood initially clots in the endometrium, but abundant local tissue plasminogen activator (tPA) converts plasminogen to plasmin, lysing fibrin before vaginal exit unless flow overwhelms fibrinolysis."
+        },
+        {
+          "text": "Menstrual blood completely lacks platelets and hepatic clotting factors",
+          "rationale": "Menstrual blood originates from systemic arterioles containing normal platelets and clotting factors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B376",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Menopause Endocrine Profile",
+      "stem": "A 53-year-old woman with 14 months of amenorrhea and hot flashes undergoes hormonal evaluation. Which endocrine profile defines physiological menopause?",
+      "options": [
+        {
+          "text": "Normal FSH/LH with isolated elevation of serum prolactin",
+          "rationale": "Menopause is hypergonadotropic hypogonadism (primary ovarian exhaustion)."
+        },
+        {
+          "text": "Low FSH, high LH, and markedly elevated ovarian progesterone",
+          "rationale": "Postmenopausal ovaries are anovulatory and produce virtually no progesterone."
+        },
+        {
+          "text": "Markedly elevated FSH (>40 mIU/mL) and LH, low estradiol, low inhibin B",
+          "rationale": "Depletion of ovarian primordial follicles eliminates estradiol and inhibin B negative feedback, causing steep rises in FSH (rises earlier and higher than LH) and LH."
+        },
+        {
+          "text": "Undetectable FSH and LH with markedly elevated estradiol",
+          "rationale": "Undetectable gonadotropins with high estradiol occur in pregnancy or estrogen-secreting tumors, not menopause."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B377",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Predominant Estrogens Across Life Stages (E1, E2, E3)",
+      "stem": "Which pairing accurately matches the predominant endogenous estrogen across reproductive years, pregnancy, and post-menopause?",
+      "options": [
+        {
+          "text": "Reproductive: Estriol (E3); Pregnancy: Estrone (E1); Post-menopause: Estradiol (E2)",
+          "rationale": "Estriol is predominantly a pregnancy hormone made by the fetoplacental unit."
+        },
+        {
+          "text": "Estradiol (E2) is exclusively synthesized in adipose tissue after menopause",
+          "rationale": "Adipose aromatase converts adrenal androstenedione primarily to Estrone (E1)."
+        },
+        {
+          "text": "Reproductive: Estradiol (E2); Pregnancy: Estriol (E3); Post-menopause: Estrone (E1)",
+          "rationale": "Ovaries produce potent E2; fetoplacental unit produces abundant E3; after menopause, adipose tissue aromatizes adrenal androstenedione into weaker Estrone (E1)."
+        },
+        {
+          "text": "Reproductive: Estrone (E1); Pregnancy: Estradiol (E2); Post-menopause: Estriol (E3)",
+          "rationale": "E2 is the most potent and predominant reproductive estrogen; E1 predominates after menopause."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Female Reproduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537132/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B378",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Puberty Initiation: Kisspeptin and Adrenarche vs Gonadarche",
+      "stem": "What hypothalamic peptide signal triggers reactivation of the GnRH pulse generator at the onset of central puberty (gonadarche), and what is the first visible physical sign of normal female puberty?",
+      "options": [
+        {
+          "text": "Somatostatin; menarche is the first physical sign in girls",
+          "rationale": "Menarche is a LATE pubertal milestone occurring ~2–2.5 years after thelarche."
+        },
+        {
+          "text": "Melatonin surge; axillary sweating is the first sign of gonadarche",
+          "rationale": "Pineal melatonin actually declines slightly or modulates timing; adrenarche (DHEA-S) drives pubarche, separate from HPG gonadarche."
+        },
+        {
+          "text": "Kisspeptin (KISS1/GPR54); breast budding (thelarche) is the first sign in girls",
+          "rationale": "Kisspeptin neurons activate pulsatile nocturnal GnRH -> LH/FSH -> ovarian estradiol -> thelarche (~age 9–11), followed by pubarche, peak height velocity, and menarche (~2–2.5 yr after thelarche)."
+        },
+        {
+          "text": "Dopamine surge; voice deepening precedes testicular growth in boys",
+          "rationale": "In boys, testicular enlargement (>4 mL) is the first sign of central puberty; voice deepening occurs late."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B379",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Testosterone vs DHT Biological Roles in Adult Males",
+      "stem": "Finasteride (a 5α-reductase type 2 inhibitor) treats benign prostatic hyperplasia and male-pattern baldness while preserving skeletal muscle mass and spermatogenesis. Which actions require testosterone directly versus DHT?",
+      "options": [
+        {
+          "text": "Testosterone: muscle mass, spermatogenesis, Wolffian ducts; DHT: prostate, external genitalia, male-pattern hair",
+          "rationale": "DHT binds the androgen receptor with ~3–5× higher affinity/stability, driving prostate growth, fetal external virilization, facial/body hair, and scalp alopecia, while testosterone drives anabolism and spermatogenesis."
+        },
+        {
+          "text": "Testosterone acts solely via nuclear ER-alpha; DHT acts solely via GPCRs",
+          "rationale": "Both testosterone and DHT act through the same intracellular nuclear androgen receptor (AR)."
+        },
+        {
+          "text": "DHT: Wolffian duct differentiation; Testosterone: scrotal fusion",
+          "rationale": "Wolffian ducts (epididymis, vas deferens, seminal vesicles) depend on testosterone; external genitalia (penis/scrotum) depend on DHT."
+        },
+        {
+          "text": "DHT: spermatogenesis and epiphyseal closure; Testosterone: prostate hyperplasia",
+          "rationale": "Epiphyseal plate closure in BOTH sexes is mediated by ESTROGEN (aromatized from testosterone), and prostate growth is DHT-driven."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B380",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Epiphyseal Plate Closure Mediated by Estrogen in Both Sexes",
+      "stem": "A 28-year-old tall man (height 204 cm) with normal serum testosterone and normal virilization still has unfused open epiphyseal growth plates on hand radiographs and severe osteoporosis. Deficiency of which enzyme or receptor explains this?",
+      "options": [
+        {
+          "text": "Aromatase (CYP19A1) or Estrogen Receptor-alpha (ER-alpha) deficiency",
+          "rationale": "In both males and females, local/circulating estradiol (aromatized from testosterone in males) is strictly required for epiphyseal fusion and peak bone mineral density."
+        },
+        {
+          "text": "Growth hormone receptor deficiency (Laron dwarfism)",
+          "rationale": "Laron syndrome causes severe SHORT stature, not tall stature with open epiphyses."
+        },
+        {
+          "text": "5-alpha-reductase type 2 deficiency",
+          "rationale": "5α-reductase deficiency impairs external virilization but does not prevent normal epiphyseal closure."
+        },
+        {
+          "text": "Sertoli cell Anti-Müllerian Hormone deficiency",
+          "rationale": "AMH deficiency does not prevent epiphyseal plate closure."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B381",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Seminal Fluid Composition and Accessory Gland Contributions",
+      "stem": "In human semen analysis, which male accessory gland contributes the majority (~60–70%) of ejaculate volume along with fructose and prostaglandins, versus the gland providing zinc, citric acid, and prostate-specific antigen (PSA)?",
+      "options": [
+        {
+          "text": "Seminal vesicles: ~65% volume, fructose, alkaline fluid; Prostate: ~25% volume, PSA, zinc, citrate",
+          "rationale": "Seminal vesicles produce alkaline fructose-rich fluid (sperm energy) and semenogelin (coagulation); prostate secretes acidic fluid with PSA (a serine protease that liquefies the coagulum within 20 min)."
+        },
+        {
+          "text": "Epididymis: ~80% volume and citric acid; Seminal vesicles: acidic liquefying enzymes",
+          "rationale": "Spermatozoa and epididymal fluid make up <5% of total ejaculate volume."
+        },
+        {
+          "text": "Bulbourethral (Cowper) glands: ~65% volume and semenogelin; Testes: fructose",
+          "rationale": "Bulbourethral glands secrete only a small pre-ejaculatory lubricating mucus."
+        },
+        {
+          "text": "Prostate: ~70% volume and fructose; Bulbourethral glands: PSA and zinc",
+          "rationale": "Seminal vesicles—not the prostate—provide fructose and the bulk of ejaculate volume."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B382",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Varicocele and Scrotal Thermoregulation (Pampiniform Plexus)",
+      "stem": "Why must human testes descend into the scrotum and stay ~2–3°C cooler than core abdominal temperature (~34–35°C) for normal fertility?",
+      "options": [
+        {
+          "text": "Pampiniform plexus warms incoming blood to 39°C to speed sperm motility",
+          "rationale": "Elevated testicular temperature halts spermatogenesis."
+        },
+        {
+          "text": "Leydig cells cannot synthesize testosterone below 37°C",
+          "rationale": "Leydig steroidogenesis remains intact even in abdominal cryptorchid testes; germ cell meiosis is heat-sensitive."
+        },
+        {
+          "text": "Spermatogenesis is heat-sensitive; pampiniform plexus cools arterial blood via countercurrent exchange",
+          "rationale": "The pampiniform venous plexus wraps around the testicular artery to pre-cool incoming blood, assisted by dartos/cremaster muscles; cryptorchidism or varicocele elevates temperature and impairs spermatogenesis (sparing Leydig testosterone)."
+        },
+        {
+          "text": "Epididymal fructose synthesis occurs only at 32°C",
+          "rationale": "Fructose is produced by seminal vesicles inside the warm pelvis, not the epididymis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B383",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Placental Transport Mechanisms (Glucose, Amino Acids, IgG, Gases)",
+      "stem": "How do O2/CO2, D-glucose, amino acids, and maternal IgG antibodies cross the human syncytiotrophoblast barrier from mother to fetus?",
+      "options": [
+        {
+          "text": "All nutrients including glucose, iron, and IgG cross strictly by simple diffusion",
+          "rationale": "Amino acids, iron (transferrin receptor), calcium, and IgG all require specific active or receptor-mediated transport."
+        },
+        {
+          "text": "Gases: simple diffusion; Glucose: GLUT1 facilitated diffusion; Amino acids: active; IgG: FcRn transcytosis",
+          "rationale": "Lipophilic gases diffuse down partial pressure gradients; glucose uses GLUT1; amino acids are actively concentrated (fetal > maternal levels); IgG (NOT IgM) crosses via FcRn receptor-mediated transcytosis."
+        },
+        {
+          "text": "Glucose: primary ATP pump; IgM: FcRn transcytosis; Gases: active transport",
+          "rationale": "IgM is a pentamer that CANNOT cross the placenta (elevated fetal IgM proves congenital fetal infection), and gases cross passively."
+        },
+        {
+          "text": "Maternal insulin and thyroid-stimulating hormone freely cross by GLUT1",
+          "rationale": "Neither maternal insulin nor TSH crosses the placenta in significant amounts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B384",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Double Bohr and Double Haldane Effects in the Placenta",
+      "stem": "In addition to HbF's higher intrinsic oxygen affinity, how does the 'double Bohr effect' further enhance oxygen transfer from maternal blood to fetal blood across the placenta?",
+      "options": [
+        {
+          "text": "CO2 moves fetus -> mother: maternal blood acidifies (right-shift, unloads O2); fetal blood alkalizes",
+          "rationale": "As fetal CO2 diffuses into maternal intervillous blood, maternal pH falls (Bohr right-shift releasing O2) while fetal pH rises simultaneously (Bohr left-shift avidly binding O2)."
+        },
+        {
+          "text": "CO2 moves mother -> fetus: fetal blood acidifies to absorb maternal O2",
+          "rationale": "Fetal metabolic CO2 diffuses FROM fetus TO mother, not mother to fetus."
+        },
+        {
+          "text": "Placental carbonic anhydrase pumps O2 actively from low PO2 to high PO2",
+          "rationale": "Gas exchange across the placenta is strictly passive diffusion down partial pressure gradients."
+        },
+        {
+          "text": "Maternal 2,3-BPG diffuses directly into fetal RBCs to shift HbF right",
+          "rationale": "2,3-BPG does not cross the placenta and binds HbF poorly."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B385",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Supine Hypotensive Syndrome in Late Pregnancy",
+      "stem": "A 36-week pregnant woman lying flat on her back for an ultrasound suddenly becomes diaphoretic, dizzy, and hypotensive (BP 78/46 mmHg). Turning her onto her left lateral decubitus position immediately restores blood pressure. Why?",
+      "options": [
+        {
+          "text": "Gravid uterus occludes the carotid arteries causing cerebral ischemia",
+          "rationale": "The uterus is abdominal/pelvic and compresses the IVC and abdominal aorta, not cervical carotid arteries."
+        },
+        {
+          "text": "Supine posture triggers sudden parasympathetic vagal arrest of the SA node",
+          "rationale": "The primary mechanism is mechanical IVC compression reducing venous return (preload)."
+        },
+        {
+          "text": "Gravid uterus compresses the inferior vena cava, slashing venous return and cardiac output",
+          "rationale": "Supine aortocaval compression (chiefly IVC on the right of midline) reduces preload by up to 30%; left lateral tilt shifts the uterus off the IVC, instantly restoring venous return."
+        },
+        {
+          "text": "Lying supine halts placental hPL secretion within 60 seconds",
+          "rationale": "Hormonal changes do not cause immediate positional hypotension."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B386",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Hormonal Contraceptives: Primary Mechanism of Combined Estrogen-Progestin Pills",
+      "stem": "How do combined oral contraceptive pills (ethinyl estradiol + progestin) primarily prevent pregnancy?",
+      "options": [
+        {
+          "text": "Progestin directly lyses implanted blastocysts via complement activation",
+          "rationale": "OCPs act primarily by preventing ovulation and fertilization, not by complement lysis."
+        },
+        {
+          "text": "Ethinyl estradiol blocks tubal cilia to trap sperm inside the ovary",
+          "rationale": "Preventing the LH surge (anovulation) is the primary mechanism."
+        },
+        {
+          "text": "Estrogen induces a continuous daily LH surge that exhausts all primordial oocytes",
+          "rationale": "Combined OCPs SUPPRESS the LH surge rather than inducing it."
+        },
+        {
+          "text": "Progestin suppresses LH surge (preventing ovulation) and thickens cervical mucus; estrogen suppresses FSH",
+          "rationale": "Negative feedback on hypothalamus/pituitary prevents follicular maturation (low FSH) and abolishes the mid-cycle LH surge (anovulation), reinforced by thick hostile cervical mucus and thin endometrium."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B387",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Polycystic Ovary Syndrome (PCOS) Endocrine Pathophysiology",
+      "stem": "A 25-year-old woman with oligomenorrhea, hirsutism, and obesity has an elevated LH:FSH ratio (>2:1), elevated free testosterone, and low sex hormone-binding globulin (SHBG). How does hyperinsulinemia worsen hyperandrogenism in PCOS?",
+      "options": [
+        {
+          "text": "Insulin synergizes with LH on theca cells to boost androgens and suppresses hepatic SHBG",
+          "rationale": "High insulin acts on ovarian theca cells (via insulin/IGF-1 receptors) to amplify androgen synthesis and inhibits liver SHBG production, elevating biologically active FREE testosterone."
+        },
+        {
+          "text": "High FSH converts granulosa cells into adrenal zona fasciculata cells",
+          "rationale": "PCOS features relatively low/normal FSH with elevated LH pulse frequency."
+        },
+        {
+          "text": "Insulin directly inhibits ovarian theca CYP17A1 to halt androgen production",
+          "rationale": "Insulin STIMULATES—not inhibits—theca androgen synthesis."
+        },
+        {
+          "text": "Insulin increases hepatic SHBG 3-fold, trapping all free testosterone",
+          "rationale": "Insulin SUPPRESSES hepatic SHBG synthesis (increasing free testosterone)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Female Reproduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537132/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B388",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Inhibin A vs Inhibin B Patterns Across the Menstrual Cycle",
+      "stem": "Granulosa cells and the corpus luteum secrete two isoforms of inhibin that selectively suppress pituitary FSH. When do Inhibin B and Inhibin A peak during a normal 28-day menstrual cycle?",
+      "options": [
+        {
+          "text": "Inhibin A peaks in the early follicular phase; Inhibin B peaks in the late luteal phase",
+          "rationale": "This reverses the follicular (Inhibin B) and luteal (Inhibin A) dominance."
+        },
+        {
+          "text": "Inhibin B peaks in the follicular phase; Inhibin A peaks in the mid-luteal phase",
+          "rationale": "Developing antral granulosa cells secrete Inhibin B during the follicular phase (helping select a single dominant follicle by lowering FSH), while the corpus luteum secretes Inhibin A in the luteal phase."
+        },
+        {
+          "text": "Neither isoform affects FSH because both act solely on LH secretion",
+          "rationale": "Inhibins selectively inhibit pituitary FSH synthesis/release with minimal direct effect on LH."
+        },
+        {
+          "text": "Both Inhibin A and B are secreted exclusively by the anterior pituitary",
+          "rationale": "Inhibins are ovarian (granulosa/luteal) and testicular (Sertoli) glycoprotein hormones."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B389",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Fetal Lung Maturity: Cortisol and Lecithin/Sphingomyelin (L/S) Ratio",
+      "stem": "Betamethasone is given to a mother in preterm labor at 30 weeks gestation to prevent neonatal respiratory distress syndrome. How do glucocorticoids accelerate fetal lung maturation?",
+      "options": [
+        {
+          "text": "Eliminate alveolar fluid by activating maternal posterior pituitary ADH",
+          "rationale": "Fetal lung fluid clearance at birth is driven by epinephrine-activated alveolar ENaC channels."
+        },
+        {
+          "text": "Stimulate Type II pneumocytes to synthesize surfactant phosphatidylcholine",
+          "rationale": "Cortisol/betamethasone induces fetal Type II alveolar cell differentiation and DPPC (lecithin) synthesis, raising amniotic fluid L/S ratio above 2.0 (and phosphatidylglycerol presence)."
+        },
+        {
+          "text": "Stimulate fetal insulin secretion to double alveolar surface tension",
+          "rationale": "Fetal hyperinsulinemia (as in infants of diabetic mothers) actually INHIBITS surfactant synthesis, increasing RDS risk."
+        },
+        {
+          "text": "Close the ductus arteriosus in utero to divert blood into fetal lungs",
+          "rationale": "In utero ductal closure (e.g., from NSAIDs) causes fetal pulmonary hypertension, not lung maturity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B390",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Uterine Endometrial Phases: Proliferative vs Secretory",
+      "stem": "On endometrial biopsy performed on Day 22 of a 28-day cycle, glands appear tortuous and corkscrew-shaped with subnuclear/luminal glycogen vacuoles and edematous stroma. Which hormone drives this secretory phase?",
+      "options": [
+        {
+          "text": "Unopposed estradiol secreted by growing pre-antral follicles",
+          "rationale": "Unopposed estradiol drives the PROLIFERATIVE phase (straight tubular glands with abundant mitoses)."
+        },
+        {
+          "text": "Progesterone secreted by the corpus luteum",
+          "rationale": "Progesterone arrests estrogen-driven mitoses, induces tortuous glycogen-rich secretory glands, and promotes spiral artery coiling and stromal decidualization for implantation."
+        },
+        {
+          "text": "FSH acting directly on endometrial stromal fibroblasts",
+          "rationale": "Endometrial histology is driven by ovarian steroids (estradiol then progesterone), not direct FSH."
+        },
+        {
+          "text": "Oxytocin secreted by the maternal neurohypophysis",
+          "rationale": "Oxytocin acts on myometrial smooth muscle and mammary myoepithelial cells, not secretory endometrial transformation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B391",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Implantation Window and Decidualization",
+      "stem": "Approximately how many days after fertilization does the human blastocyst hatch from the zona pellucida and begin implanting into the secretory endometrium, and which blastocyst layer invades the maternal decidua?",
+      "options": [
+        {
+          "text": "Days 1–2 post-fertilization; inner cell mass (embryoblast) invades the endometrium",
+          "rationale": "On Day 1–2 the zygote is still in the fallopian tube, and the trophoblast—not the embryoblast—mediates invasion."
+        },
+        {
+          "text": "Days 21–24 post-fertilization; yolk sac endoderm erodes the myometrium",
+          "rationale": "Implantation occurs ~6–7 days after fertilization (around Cycle Day 20–21)."
+        },
+        {
+          "text": "Days 6–7 post-fertilization; syncytiotrophoblast invades the endometrium",
+          "rationale": "After reaching the uterine cavity (~Day 4–5), the blastocyst hatches and attaches via trophoblast integrins/L-selectin around Day 6–7; invasive syncytiotrophoblast erodes into maternal decidual vessels and begins secreting hCG."
+        },
+        {
+          "text": "Days 14–16 post-fertilization; zona pellucida fuses with spiral arteries",
+          "rationale": "By Day 14 implantation is already complete and the missed period is occurring."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B392",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Hematologic Changes in Normal Pregnancy: Hypercoagulability",
+      "stem": "Pregnancy is a physiological hypercoagulable state that protects the mother against catastrophic postpartum hemorrhage at delivery (while raising VTE risk). Which hemostatic profile characterizes normal third-trimester pregnancy?",
+      "options": [
+        {
+          "text": "Doubled antithrombin III levels with accelerated plasmin fibrinolysis",
+          "rationale": "Fibrinolysis is suppressed by placental PAI-2, and antithrombin stays stable or slightly lower."
+        },
+        {
+          "text": "Complete absence of von Willebrand factor and Factor VIII",
+          "rationale": "Both vWF and Factor VIII rise markedly during pregnancy."
+        },
+        {
+          "text": "Markedly decreased fibrinogen and elevated Protein S activity",
+          "rationale": "Fibrinogen rises substantially in pregnancy (so a 'normal' non-pregnant fibrinogen of 180 mg/dL in a bleeding pregnant woman suggests DIC)."
+        },
+        {
+          "text": "Increased fibrinogen and Factors VII/VIII/X/vWF; decreased Protein S and fibrinolysis",
+          "rationale": "Estrogen increases hepatic synthesis of procoagulant factors (fibrinogen rises ~50%, Factors VII, VIII, IX, X, vWF) while lowering free Protein S and raising PAI-1/PAI-2."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B393",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Male Hypogonadism: Primary (Hypergonadotropic) vs Secondary (Hypogonadotropic)",
+      "stem": "A 22-year-old man with tall eunuchoid habitus, gynecomastia, small firm testes, and azoospermia (Klinefelter syndrome, 47,XXY) undergoes endocrine testing. What hormone profile is expected?",
+      "options": [
+        {
+          "text": "Low testosterone, undetectable LH and FSH, anosmia",
+          "rationale": "Low testosterone with low LH/FSH and anosmia defines Kallmann syndrome (secondary/hypogonadotropic hypogonadism due to failed GnRH neuronal migration)."
+        },
+        {
+          "text": "Normal testosterone, undetectable LH, markedly elevated prolactin",
+          "rationale": "Elevated prolactin suppresses GnRH/LH/FSH (secondary hypogonadism), not Klinefelter primary failure."
+        },
+        {
+          "text": "High testosterone, high LH, low FSH, normal sperm count",
+          "rationale": "Klinefelter syndrome causes low-to-low-normal testosterone and azoospermia."
+        },
+        {
+          "text": "Low testosterone, markedly elevated LH and FSH, low inhibin B",
+          "rationale": "Seminiferous tubule hyalinization and Leydig cell dysfunction cause primary testicular failure, removing negative feedback and driving high LH and FSH."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B394",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Kallmann Syndrome Embryological and Physiological Basis",
+      "stem": "A 19-year-old male presents with delayed puberty, small testes, low serum testosterone, low LH/FSH, and inability to smell coffee or peppermint (anosmia). What developmental defect causes Kallmann syndrome?",
+      "options": [
+        {
+          "text": "Inactivating mutation of the FSH beta-subunit gene on chromosome 11",
+          "rationale": "Isolated FSH-beta mutation does not affect olfaction or LH levels."
+        },
+        {
+          "text": "Failure of GnRH neurons to migrate from the olfactory placode to the hypothalamus",
+          "rationale": "GnRH neurons normally originate in the olfactory placode and migrate along olfactory/vomeronasal nerves into the arcuate/preoptic hypothalamus (requiring anosmin-1 / KAL1); failed migration causes both anosmia and GnRH deficiency."
+        },
+        {
+          "text": "Autoimmune destruction of Leydig cells during fetal life",
+          "rationale": "Primary testicular failure causes HIGH LH/FSH, not low LH/FSH."
+        },
+        {
+          "text": "Congenital absence of pituitary Rathke pouch gonadotrophs",
+          "rationale": "Rathke pouch defects cause panhypopituitarism without congenital anosmia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B395",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Ovarian Follicle Selection and Dominant Follicle Survival",
+      "stem": "At the start of each menstrual cycle, ~10–20 antral follicles are recruited by rising FSH, yet normally only ONE dominant follicle ovulates while the others undergo atresia. Why does the dominant follicle survive falling mid-follicular FSH?",
+      "options": [
+        {
+          "text": "Complete independence from both FSH and LH starting on Day 2",
+          "rationale": "The dominant follicle strictly depends on FSH early and both FSH/LH later."
+        },
+        {
+          "text": "Secretion of cytotoxic progesterone that kills neighboring follicles on Day 5",
+          "rationale": "Progesterone remains very low until just before/after the LH surge."
+        },
+        {
+          "text": "Highest density of FSH receptors and newly induced granulosa LH receptors",
+          "rationale": "The dominant follicle's high estradiol and inhibin B suppress pituitary FSH; less mature cohorts starve and undergo atresia, while the dominant follicle thrives via dense FSH receptors and newly acquired LH responsiveness."
+        },
+        {
+          "text": "Exclusive vascular supply from the uterine artery bypassing the ovary",
+          "rationale": "All ovarian follicles share ovarian arterial supply; enhanced local angiogenesis and receptor density select the dominant follicle."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Menstrual Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500020/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B396",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Amniotic Fluid Dynamics in Late Pregnancy",
+      "stem": "During the second half of pregnancy, what are the principal source of amniotic fluid production and the principal route of amniotic fluid clearance?",
+      "options": [
+        {
+          "text": "Production: fetal urination (and lung fluid); Clearance: fetal swallowing",
+          "rationale": "Hence bilateral renal agenesis (Potter sequence) causes severe oligohydramnios, whereas esophageal/duodenal atresia or anencephaly (impaired swallowing) causes polyhydramnios."
+        },
+        {
+          "text": "Production: maternal sweat glands; Clearance: umbilical venous suction",
+          "rationale": "Fetal kidneys and fetal GI tract govern amniotic fluid volume after 20 weeks."
+        },
+        {
+          "text": "Production: placental bile ducts; Clearance: fetal respiratory exhalation",
+          "rationale": "Amniotic fluid is predominantly fetal urine cleared by fetal swallowing and intramembranous absorption."
+        },
+        {
+          "text": "Production: fetal swallowing; Clearance: fetal urination",
+          "rationale": "This reverses the physiological inflow and outflow pathways of amniotic fluid."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B397",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Colostrum vs Mature Breast Milk Composition",
+      "stem": "During the first 2–4 days postpartum, the mammary glands secrete yellowish colostrum before transitioning to mature milk. How does colostrum differ physiologically from mature human breast milk?",
+      "options": [
+        {
+          "text": "Identical to cow's milk with 3-fold higher casein and sodium",
+          "rationale": "Human milk (and colostrum) is whey-predominant and far lower in solute load than cow's milk."
+        },
+        {
+          "text": "Higher protein, secretory IgA, lactoferrin, and leukocytes; lower fat and lactose",
+          "rationale": "Colostrum provides concentrated passive mucosal immunity (sIgA), growth factors, and fat-soluble vitamins in small volume, whereas mature milk has higher lactose, lipids, and caloric density."
+        },
+        {
+          "text": "Higher fat and lactose; virtually devoid of immunoglobulins and protein",
+          "rationale": "That describes mature hindmilk, not immunologically rich colostrum."
+        },
+        {
+          "text": "Rich in maternal IgM and vitamin K with zero secretory IgA",
+          "rationale": "Secretory IgA is the signature protective immunoglobulin of colostrum (and breast milk is notably low in vitamin K and vitamin D)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B398",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Human Chorionic Gonadotropin (hCG) Doubling Time and Peak",
+      "stem": "In a normal early intrauterine pregnancy, serum beta-hCG doubles approximately every 48 hours. Around which gestational week does maternal serum hCG reach its peak before declining to a lower plateau?",
+      "options": [
+        {
+          "text": "36 to 38 weeks of gestation (peaking right before labor)",
+          "rationale": "Estriol, progesterone, and hPL peak near term (36–40 weeks), whereas hCG peaks early at 8–10 weeks."
+        },
+        {
+          "text": "2 to 3 weeks of gestation (before missed menses)",
+          "rationale": "At 2–3 weeks gestational age, ovulation/implantation has barely occurred."
+        },
+        {
+          "text": "24 to 26 weeks of gestation (peaking at the end of second trimester)",
+          "rationale": "By 20–24 weeks hCG has already declined to its lower plateau."
+        },
+        {
+          "text": "8 to 10 weeks of gestation (peaking around 100,000 mIU/mL)",
+          "rationale": "hCG rises exponentially after implantation (~Day 8 post-ovulation), peaks at 8–10 weeks (coinciding with peak morning sickness and luteoplacental shift), then declines to a steady plateau for the rest of pregnancy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559304/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B399",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Testosterone Negative Feedback and Exogenous Anabolic Steroids",
+      "stem": "A 26-year-old bodybuilder injecting high-dose exogenous testosterone cypionate develops testicular atrophy and oligospermia despite supraphysiologic serum testosterone. Why?",
+      "options": [
+        {
+          "text": "Exogenous testosterone raises pituitary FSH 10-fold, causing Sertoli exhaustion",
+          "rationale": "Exogenous testosterone strongly SUPPRESSES both LH and FSH via negative feedback."
+        },
+        {
+          "text": "Exogenous testosterone suppresses hypothalamic GnRH and pituitary LH/FSH, slashing intratesticular testosterone",
+          "rationale": "Spermatogenesis requires ~50–100× higher local intratesticular testosterone produced by LH-stimulated Leydig cells plus FSH on Sertoli cells; exogenous testosterone suppresses LH/FSH, collapsing intratesticular levels."
+        },
+        {
+          "text": "Exogenous testosterone directly blocks Sertoli cell androgen receptors",
+          "rationale": "Exogenous testosterone is an androgen receptor agonist, not an antagonist; it causes central HPG suppression."
+        },
+        {
+          "text": "Exogenous testosterone cannot cross the blood-brain barrier to reach the pituitary",
+          "rationale": "Steroid hormones readily cross the BBB and suppress GnRH/LH/FSH."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reproductive Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B400",
+      "unitId": "W5B-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Progesterone Thermogenic, Smooth Muscle, and Respiratory Actions",
+      "stem": "Which triad of non-uterine physiological effects is directly attributable to elevated circulating progesterone during the luteal phase and pregnancy?",
+      "options": [
+        {
+          "text": "Induces intense arteriolar vasoconstriction raising diastolic pressure by 30 mmHg",
+          "rationale": "Progesterone promotes systemic vasodilation, lowering TPR and DBP in normal pregnancy."
+        },
+        {
+          "text": "Lowers BBT, causes severe hypoventilation, induces intense colonic peristalsis",
+          "rationale": "Progesterone raises BBT, stimulates ventilation, and SLOWS GI motility."
+        },
+        {
+          "text": "Raises BBT, stimulates ventilation (lowers PaCO2), relaxes GI/ureteric smooth muscle",
+          "rationale": "Progesterone elevates the hypothalamic temperature set-point, boosts medullary CO2 drive, and relaxes smooth muscle (contributing to pregnancy GERD, constipation, and physiological hydronephrosis)."
+        },
+        {
+          "text": "Stimulates renal aldosterone receptors to cause severe hypokalemic alkalosis",
+          "rationale": "Progesterone is actually a weak mineralocorticoid receptor ANTAGONIST (promoting natriuresis)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Female Reproduction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537132/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

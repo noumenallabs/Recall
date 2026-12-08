@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-anatomy-biochem-part08",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5A351",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Ornithine Transcarbamylase Deficiency vs CPS-I Deficiency",
+      "stem": "A 3-day-old male neonate develops lethargy, vomiting, respiratory alkalosis, and severe hyperammonemia (NH3 920 µmol/L). Urine organic acid analysis reveals markedly elevated orotic acid with low plasma citrulline and NO megaloblastic anemia. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Carbamoyl phosphate synthetase I (CPS-I)",
+          "rationale": "Incorrect. CPS-I deficiency causes hyperammonemia WITHOUT orotic aciduria because carbamoyl phosphate is not formed."
+        },
+        {
+          "text": "Ornithine transcarbamylase (OTC)",
+          "rationale": "Correct. OTC deficiency is the most common urea cycle disorder and the ONLY X-linked recessive one; excess mitochondrial carbamoyl phosphate spills into cytosol and feeds pyrimidine synthesis (orotic aciduria)."
+        },
+        {
+          "text": "UMP synthase (hereditary orotic aciduria)",
+          "rationale": "Incorrect. UMP synthase deficiency causes orotic aciduria WITH megaloblastic anemia and NORMAL plasma ammonia."
+        },
+        {
+          "text": "Argininosuccinate synthetase (citrullinemia)",
+          "rationale": "Incorrect. Citrullinemia features markedly ELEVATED (not low) plasma citrulline."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A352",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Classic Phenylketonuria (PKU) Biochemical Defect",
+      "stem": "An unscreened 8-month-old infant presents with developmental delay, eczema, fair skin and hair relative to parents, and a mousy/musty body odor. Urine ferric chloride test turns olive-green. Which amino acid becomes conditionally essential in this child?",
+      "options": [
+        {
+          "text": "Tryptophan for serotonin synthesis",
+          "rationale": "Incorrect. Tryptophan is always an essential amino acid regardless of PKU."
+        },
+        {
+          "text": "Cysteine for glutathione synthesis",
+          "rationale": "Incorrect. Cysteine becomes essential in classic homocystinuria (cystathionine beta-synthase deficiency), not PKU."
+        },
+        {
+          "text": "Tyrosine due to PAH deficiency",
+          "rationale": "Correct. Deficiency of phenylalanine hydroxylase (PAH) blocks conversion of phenylalanine to tyrosine, making dietary tyrosine essential and causing hypopigmentation (low melanin)."
+        },
+        {
+          "text": "Arginine for urea cycle flux",
+          "rationale": "Incorrect. Arginine becomes essential in urea cycle defects (except arginase deficiency)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A353",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Malignant PKU Tetrahydrobiopterin (BH4) Deficiency",
+      "stem": "A newborn with hyperphenylalaninemia continues to deteriorate with dystonia, seizures, and severe hyperprolactinemia despite strict dietary phenylalanine restriction. Deficiency of tetrahydrobiopterin (BH4) cofactor impairs synthesis of which neurotransmitters in addition to phenylalanine hydroxylation?",
+      "options": [
+        {
+          "text": "GABA and glycine inhibitory transmitters",
+          "rationale": "Incorrect. GABA synthesis from glutamate requires PLP (vitamin B6), not BH4."
+        },
+        {
+          "text": "Acetylcholine and histamine transmitters",
+          "rationale": "Incorrect. Acetylcholine and histamine synthesis do not depend on BH4."
+        },
+        {
+          "text": "Glutamate and aspartate excitatory transmitters",
+          "rationale": "Incorrect. Glutamate and aspartate are transamination products, not BH4-dependent."
+        },
+        {
+          "text": "Dopamine, norepinephrine, and serotonin",
+          "rationale": "Correct. BH4 is the obligate cofactor for phenylalanine hydroxylase, tyrosine hydroxylase (dopamine/catecholamines—preventing hyperprolactinemia), tryptophan hydroxylase (serotonin), and nitric oxide synthase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Etiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A354",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Maple Syrup Urine Disease (MSUD) Enzyme and Amino Acids",
+      "stem": "A 6-day-old neonate develops poor feeding, opisthotonus, severe ketoacidosis, and urine smelling of burnt sugar/maple syrup. Deficiency of branched-chain alpha-ketoacid dehydrogenase causes accumulation of which three amino acids?",
+      "options": [
+        {
+          "text": "Isoleucine, leucine, and valine",
+          "rationale": "Correct. MSUD impairs degradation of the three branched-chain amino acids—Isoleucine, Leucine, and Valine ('I Love Vermont maple syrup'); leucine is most neurotoxic."
+        },
+        {
+          "text": "Phenylalanine, tyrosine, and tryptophan",
+          "rationale": "Incorrect. Those are the three aromatic amino acids."
+        },
+        {
+          "text": "Lysine, arginine, and histidine",
+          "rationale": "Incorrect. Those are the three basic positively charged amino acids."
+        },
+        {
+          "text": "Methionine, cysteine, and homocysteine",
+          "rationale": "Incorrect. Those are sulfur-containing amino acids."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A355",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Homocystinuria vs Marfan Syndrome Clinical Differentiation",
+      "stem": "A 17-year-old tall, thin boy with arachnodactyly and pectus excavatum presents with deep vein thrombosis, intellectual disability, and downward-and-inward lens subluxation. Which enzyme is most commonly deficient, and which vitamin cofactor can treat responsive cases?",
+      "options": [
+        {
+          "text": "Fibrillin-1; treated with beta-blockers",
+          "rationale": "Incorrect. Marfan syndrome (FBN1) has upward-and-outward lens dislocation, normal intelligence, and aortic root dissection rather than thrombosis."
+        },
+        {
+          "text": "Cystathionine beta-synthase; vitamin B6 (PLP)",
+          "rationale": "Correct. Classic homocystinuria (CBS deficiency) causes marfanoid habitus, downward/medial ectopia lentis, intellectual disability, and thromboembolism; ~50% respond to high-dose pyridoxine (B6)."
+        },
+        {
+          "text": "Homogentisate oxidase; vitamin C therapy",
+          "rationale": "Incorrect. Homogentisate oxidase deficiency causes alkaptonuria (dark urine and ochronosis)."
+        },
+        {
+          "text": "Tyrosinase; treated with melanin supplements",
+          "rationale": "Incorrect. Tyrosinase deficiency causes oculocutaneous albinism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperhomocysteinemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554408/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A356",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Alkaptonuria Ochronosis and Black Urine",
+      "stem": "A 45-year-old man presents with bluish-black pigmentation of his ear cartilage and sclerae, severe lumbar spinal arthritis with calcified intervertebral discs, and urine that turns pitch-black upon standing in air. Which enzyme in tyrosine catabolism is deficient?",
+      "options": [
+        {
+          "text": "Fumarylacetoacetate hydrolase (tyrosinemia I)",
+          "rationale": "Incorrect. Tyrosinemia type I causes infantile liver failure, Fanconi syndrome, and cabbage-like odor."
+        },
+        {
+          "text": "Tyrosine aminotransferase (tyrosinemia II)",
+          "rationale": "Incorrect. Tyrosinemia type II (Richner-Hanhart) causes oculocutaneous painful palmoplantar hyperkeratosis and corneal ulcers."
+        },
+        {
+          "text": "Homogentisate 1,2-dioxygenase (alkaptonuria)",
+          "rationale": "Correct. Deficiency of homogentisate oxidase accumulates homogentisic acid, which oxidizes to black alkapton pigment in urine and deposits in cartilage/joints (ochronosis)."
+        },
+        {
+          "text": "Phenylalanine hydroxylase (classic PKU)",
+          "rationale": "Incorrect. PAH deficiency causes PKU without ochronosis or dark urine."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A357",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Acute Intermittent Porphyria Enzyme and Treatment",
+      "stem": "A 28-year-old woman develops excruciating colicky abdominal pain without peritoneal signs, tachycardia, peripheral neuropathy, psychosis, and port-wine urine after starting phenobarbital. There is NO skin photosensitivity. Which enzyme is deficient, and what is the definitive acute therapy?",
+      "options": [
+        {
+          "text": "Uroporphyrinogen decarboxylase; phlebotomy",
+          "rationale": "Incorrect. UROD deficiency causes porphyria cutanea tarda (blistering photosensitivity, NO neurovisceral attacks)."
+        },
+        {
+          "text": "Ferrochelatase; oral beta-carotene",
+          "rationale": "Incorrect. Ferrochelatase deficiency causes erythropoietic protoporphyria (painful non-blistering photosensitivity in childhood)."
+        },
+        {
+          "text": "ALA synthase-2; pyridoxine therapy",
+          "rationale": "Incorrect. ALAS2 deficiency causes X-linked sideroblastic anemia, not porphyria."
+        },
+        {
+          "text": "Porphobilinogen deaminase; IV hemin/glucose",
+          "rationale": "Correct. AIP is caused by autosomal dominant PBG deaminase (HMB synthase) deficiency; IV hemin and glucose repress hepatic ALAS1 to halt toxic ALA/PBG overproduction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Intermittent Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "Continuing Education Activity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A358",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Rate-Limiting Step of Heme Synthesis",
+      "stem": "The first and rate-limiting step of heme biosynthesis occurs in the mitochondrial matrix by condensing glycine and succinyl-CoA into delta-aminolevulinic acid (ALA). Which enzyme and vitamin cofactor catalyze this reaction?",
+      "options": [
+        {
+          "text": "ALA synthase with pyridoxal phosphate (B6)",
+          "rationale": "Correct. ALA synthase (ALAS1 in liver, ALAS2 in erythroblasts) requires vitamin B6 (PLP); B6 deficiency (e.g., isoniazid) causes sideroblastic anemia."
+        },
+        {
+          "text": "ALA dehydratase with zinc cofactor",
+          "rationale": "Incorrect. ALA dehydratase is the second (cytosolic) enzyme and is inhibited by lead."
+        },
+        {
+          "text": "Ferrochelatase inserting ferrous iron",
+          "rationale": "Incorrect. Ferrochelatase catalyzes the final mitochondrial step inserting Fe2+ into protoporphyrin IX."
+        },
+        {
+          "text": "PBG deaminase in hepatocyte cytosol",
+          "rationale": "Incorrect. PBG deaminase is the third enzyme, deficient in AIP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Intermittent Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A359",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Lead Poisoning Heme Synthesis Inhibition Sites",
+      "stem": "A 4-year-old living in an old house with peeling paint presents with microcytic anemia, basophilic stippling, Burton gum lines, wrist drop, and elevated erythrocyte protoporphyrin. Which two heme synthesis enzymes are directly inhibited by lead?",
+      "options": [
+        {
+          "text": "ALA synthase and PBG deaminase",
+          "rationale": "Incorrect. Lead does not directly inhibit ALA synthase or PBG deaminase."
+        },
+        {
+          "text": "ALA dehydratase and ferrochelatase",
+          "rationale": "Correct. Lead inhibits cytosolic ALA dehydratase (raising ALA) and mitochondrial ferrochelatase (raising free erythrocyte/zinc protoporphyrin), plus 5'-nucleotidase (causing basophilic stippling)."
+        },
+        {
+          "text": "Uroporphyrinogen decarboxylase and oxidase",
+          "rationale": "Incorrect. UROD is inhibited by iron/alcohol/HCV in porphyria cutanea tarda."
+        },
+        {
+          "text": "Heme oxygenase and biliverdin reductase",
+          "rationale": "Incorrect. Those enzymes belong to heme catabolism (bilirubin formation), not heme synthesis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Intermittent Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A360",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Urea Cycle Obligate Allosteric Activator (CPS-I)",
+      "stem": "Carbamoyl phosphate synthetase I (CPS-I) catalyzes the rate-limiting mitochondrial step of the urea cycle. Which molecule is the obligate allosteric activator of CPS-I, and which amino acid stimulates its synthesis?",
+      "options": [
+        {
+          "text": "Glutamine stimulated by ammonia",
+          "rationale": "Incorrect. Glutamine is the nitrogen donor for cytosolic CPS-II (pyrimidine synthesis), not the CPS-I activator."
+        },
+        {
+          "text": "Fumarate stimulated by aspartate",
+          "rationale": "Incorrect. Fumarate is a product of argininosuccinate lyase linking the urea cycle to TCA."
+        },
+        {
+          "text": "N-acetylglutamate stimulated by arginine",
+          "rationale": "Correct. N-acetylglutamate (synthesized from glutamate + acetyl-CoA by NAGS, upregulated by arginine) is the obligate allosteric activator of CPS-I."
+        },
+        {
+          "text": "Citrulline stimulated by ornithine",
+          "rationale": "Incorrect. Citrulline is the product of OTC, not an activator of CPS-I."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A361",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Sources of the Two Nitrogen Atoms in Urea",
+      "stem": "Each molecule of urea [CO(NH2)2] carries two nitrogen atoms out of the body. What are the exact immediate donors of these two nitrogen atoms in the urea cycle?",
+      "options": [
+        {
+          "text": "Two free ammonia (NH4+) ions",
+          "rationale": "Incorrect. Only the first nitrogen enters as free NH4+ via CPS-I."
+        },
+        {
+          "text": "Alanine and glutamine directly",
+          "rationale": "Incorrect. Alanine and glutamine transport nitrogen to the liver, but do not directly donate nitrogens inside the urea cycle."
+        },
+        {
+          "text": "Ornithine and citrulline directly",
+          "rationale": "Incorrect. Ornithine and citrulline are regenerated cycle carriers, not net nitrogen donors."
+        },
+        {
+          "text": "Free ammonia (NH4+) and aspartate",
+          "rationale": "Correct. One nitrogen comes from free NH4+ (via CPS-I) and the second comes from aspartate (via argininosuccinate synthetase); the carbon comes from CO2/HCO3-."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A362",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Ammonia Neurotoxicity Mechanism in Hepatic Encephalopathy",
+      "stem": "In acute hyperammonemia from cirrhosis or urea cycle defects, excess ammonia crosses the blood-brain barrier and causes cerebral edema and coma. How does excess ammonia directly impair neuronal TCA cycle ATP production?",
+      "options": [
+        {
+          "text": "Depletes alpha-ketoglutarate to form glutamate/glutamine",
+          "rationale": "Correct. Excess NH3 drives glutamate dehydrogenase and glutamine synthetase in reverse/forward, depleting TCA alpha-ketoglutarate (halting ATP production) and accumulating osmotically active astrocyte glutamine."
+        },
+        {
+          "text": "Directly inhibits Complex IV cytochrome oxidase",
+          "rationale": "Incorrect. Cyanide and CO inhibit Complex IV, not ammonia."
+        },
+        {
+          "text": "Blocks neuronal GLUT-3 glucose uptake",
+          "rationale": "Incorrect. Ammonia depletes alpha-ketoglutarate and causes astrocyte swelling rather than blocking GLUT-3."
+        },
+        {
+          "text": "Destroys myelin sheaths via sulfatide buildup",
+          "rationale": "Incorrect. Sulfatide accumulation occurs in metachromatic leukodystrophy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A363",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Porphyria Cutanea Tarda Most Common Porphyria",
+      "stem": "A 52-year-old man with chronic hepatitis C and heavy alcohol use develops fragile skin, painful blistering vesicles on the dorsum of his hands upon sun exposure, facial hypertrichosis, and tea-colored urine fluorescing coral-red under Wood lamp. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Porphobilinogen deaminase (AIP)",
+          "rationale": "Incorrect. AIP causes neurovisceral attacks with NO photosensitivity."
+        },
+        {
+          "text": "Uroporphyrinogen decarboxylase (PCT)",
+          "rationale": "Correct. Porphyria cutanea tarda (the most common porphyria overall) is caused by UROD deficiency, triggered by iron overload, alcohol, estrogen, or HCV."
+        },
+        {
+          "text": "Coproporphyrinogen oxidase (HCP)",
+          "rationale": "Incorrect. Hereditary coproporphyria is rare and causes both acute neurovisceral attacks and photosensitivity."
+        },
+        {
+          "text": "Protoporphyrinogen oxidase (VP)",
+          "rationale": "Incorrect. Variegate porphyria causes both acute attacks and photosensitivity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Intermittent Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A364",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Hartnup Disease Neutral Amino Acid Transport Defect",
+      "stem": "A 10-year-old boy presents with a photosensitive pellagra-like erythematous rash on sun-exposed areas, intermittent cerebellar ataxia, and massive neutral aminoaciduria, responding rapidly to oral nicotinamide. Impaired intestinal and renal absorption of which amino acid causes the pellagra?",
+      "options": [
+        {
+          "text": "Cystine and dibasic amino acids",
+          "rationale": "Incorrect. Impaired reabsorption of Cystine, Ornithine, Lysine, and Arginine (COLA) causes cystinuria (hexagonal renal stones)."
+        },
+        {
+          "text": "Phenylalanine and tyrosine only",
+          "rationale": "Incorrect. Phenylalanine and tyrosine deficiency does not cause niacin/pellagra deficiency."
+        },
+        {
+          "text": "Tryptophan (precursor of niacin)",
+          "rationale": "Correct. Hartnup disease is an autosomal recessive defect in the SLC6A19 (B0AT1) neutral amino acid transporter; tryptophan malabsorption causes secondary niacin (B3) deficiency and pellagra."
+        },
+        {
+          "text": "Proline and hydroxyproline only",
+          "rationale": "Incorrect. Iminoglycinuria affects proline/glycine transport and is benign."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A365",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Cystinuria COLA Amino Acids and Cyanide-Nitroprusside Test",
+      "stem": "A 16-year-old boy presents with recurrent staghorn renal calculi. Urine microscopy reveals pathognomonic flat hexagonal crystals, and the urinary sodium cyanide-nitroprusside test is positive. Reabsorption of which four amino acids is impaired in the proximal tubule?",
+      "options": [
+        {
+          "text": "Cysteine, leucine, valine, alanine",
+          "rationale": "Incorrect. Leucine, valine, and alanine are neutral branched/aliphatic amino acids."
+        },
+        {
+          "text": "Glutamate, aspartate, glycine, serine",
+          "rationale": "Incorrect. Those are acidic and small neutral amino acids."
+        },
+        {
+          "text": "Methionine, tryptophan, proline, histidine",
+          "rationale": "Incorrect. Those are not the dibasic/cystine transporter substrates."
+        },
+        {
+          "text": "Cystine, ornithine, lysine, arginine",
+          "rationale": "Correct. Cystinuria is an autosomal recessive defect in the proximal tubular dibasic amino acid transporter (SLC3A1/SLC7A9) affecting Cystine, Ornithine, Lysine, and Arginine (COLA)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperhomocysteinemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554408/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A366",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Purely Ketogenic vs Glucogenic Amino Acids",
+      "stem": "Which two essential amino acids are strictly (purely) ketogenic and can NEVER yield net glucose via gluconeogenesis?",
+      "options": [
+        {
+          "text": "Leucine and lysine exclusively",
+          "rationale": "Correct. Leucine and lysine ('the two L's') are the ONLY purely ketogenic amino acids; isoleucine, phenylalanine, tyrosine, tryptophan, and threonine are both glucogenic and ketogenic."
+        },
+        {
+          "text": "Alanine and glutamine exclusively",
+          "rationale": "Incorrect. Alanine and glutamine are purely glucogenic amino acids."
+        },
+        {
+          "text": "Phenylalanine and tyrosine exclusively",
+          "rationale": "Incorrect. Phenylalanine and tyrosine yield both fumarate (glucogenic) and acetoacetate (ketogenic)."
+        },
+        {
+          "text": "Valine and methionine exclusively",
+          "rationale": "Incorrect. Valine and methionine yield succinyl-CoA and are purely glucogenic."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A367",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Amino Acid Derivatives: Tryptophan, Tyrosine, Histidine, Arginine",
+      "stem": "Which pairing of precursor amino acid and biologically active derivative is completely accurate?",
+      "options": [
+        {
+          "text": "Histidine -> serotonin and melatonin",
+          "rationale": "Incorrect. Serotonin and melatonin derive from tryptophan; histidine decarboxylates to histamine."
+        },
+        {
+          "text": "Arginine -> nitric oxide, urea, creatine",
+          "rationale": "Correct. Arginine is the direct precursor of nitric oxide (via NOS), urea (via arginase), and creatine (along with glycine and SAM)."
+        },
+        {
+          "text": "Glycine -> dopamine and epinephrine",
+          "rationale": "Incorrect. Catecholamines derive from tyrosine; glycine forms heme, purines, glutathione, and creatine."
+        },
+        {
+          "text": "Tryptophan -> GABA and glutathione",
+          "rationale": "Incorrect. GABA derives from glutamate; tryptophan forms niacin, serotonin, and melatonin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A368",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Givosiran siRNA Therapy for Acute Hepatic Porphyria",
+      "stem": "A 31-year-old woman with recurrent life-threatening attacks of acute intermittent porphyria is started on monthly subcutaneous givosiran to prevent future attacks. What is the molecular target of givosiran?",
+      "options": [
+        {
+          "text": "Hepatic PBG deaminase mRNA",
+          "rationale": "Incorrect. PBG deaminase is already deficient in AIP; silencing it would worsen the disease."
+        },
+        {
+          "text": "Erythroid ALAS2 mitochondrial mRNA",
+          "rationale": "Incorrect. Silencing erythroid ALAS2 would cause severe sideroblastic anemia."
+        },
+        {
+          "text": "Hepatic ALAS1 mRNA via siRNA",
+          "rationale": "Correct. Givosiran is a GalNAc-conjugated siRNA directed against hepatocyte ALAS1 mRNA, preventing toxic upstream accumulation of ALA and PBG."
+        },
+        {
+          "text": "Hepatic ferrochelatase mRNA",
+          "rationale": "Incorrect. Silencing ferrochelatase would cause protoporphyria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Intermittent Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "Continuing Education Activity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A369",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Transamination Cofactor and Amino Acid Exceptions",
+      "stem": "Aminotransferases (AST, ALT) transfer alpha-amino groups from amino acids to alpha-ketoglutarate using pyridoxal phosphate (vitamin B6). Which two amino acids NEVER undergo transamination?",
+      "options": [
+        {
+          "text": "Alanine and aspartate",
+          "rationale": "Incorrect. Alanine (ALT) and aspartate (AST) are the prototypical transamination substrates."
+        },
+        {
+          "text": "Glutamate and glutamine",
+          "rationale": "Incorrect. Glutamate is the central hub of all transamination reactions."
+        },
+        {
+          "text": "Valine and isoleucine",
+          "rationale": "Incorrect. Branched-chain amino acids undergo transamination as their first catabolic step."
+        },
+        {
+          "text": "Lysine and threonine",
+          "rationale": "Correct. Lysine and threonine (along with proline/hydroxyproline) do not participate in reversible transamination."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A370",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "S-Adenosylmethionine (SAM) Methyl Donor Cycle",
+      "stem": "Conversion of norepinephrine to epinephrine (by PNMT), synthesis of creatine, and DNA cytosine methylation all require the universal methyl donor S-adenosylmethionine (SAM). After donating its methyl group, SAM becomes S-adenosylhomocysteine and then homocysteine, which is remethylated to methionine using which two vitamins?",
+      "options": [
+        {
+          "text": "Vitamin B12 and folate (5-methyl-THF)",
+          "rationale": "Correct. Methionine synthase transfers a methyl group from 5-methyl-THF to homocysteine using methylcobalamin (vitamin B12) to regenerate methionine."
+        },
+        {
+          "text": "Vitamin B1 and biotin (B7)",
+          "rationale": "Incorrect. Thiamine and biotin are not involved in methionine synthase."
+        },
+        {
+          "text": "Vitamin B6 and vitamin C",
+          "rationale": "Incorrect. Vitamin B6 is required for the transsulfuration branch (homocysteine -> cystathionine), not remethylation to methionine."
+        },
+        {
+          "text": "Vitamin B2 and vitamin B3",
+          "rationale": "Incorrect. While FAD is used by MTHFR upstream, methionine synthase itself directly uses B12 and 5-methyl-THF."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperhomocysteinemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554408/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A371",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Heme Catabolism to Bilirubin and Carbon Monoxide",
+      "stem": "In splenic macrophages, senescent red blood cell heme is cleaved into biliverdin by heme oxygenase before biliverdin reductase converts it to unconjugated bilirubin. Which endogenous gas is released as a byproduct of the heme oxygenase reaction?",
+      "options": [
+        {
+          "text": "Nitric oxide (NO) vasodilator",
+          "rationale": "Incorrect. Nitric oxide is produced from arginine by nitric oxide synthase."
+        },
+        {
+          "text": "Carbon monoxide (CO) gas",
+          "rationale": "Correct. Heme oxygenase cleaves the alpha-methene bridge of heme using O2 and NADPH, releasing Fe2+, biliverdin, and carbon monoxide (CO — the only endogenous source of CO in humans)."
+        },
+        {
+          "text": "Hydrogen sulfide (H2S) gas",
+          "rationale": "Incorrect. Hydrogen sulfide derives from cysteine catabolism."
+        },
+        {
+          "text": "Ammonia (NH3) gas",
+          "rationale": "Incorrect. Heme cleavage does not release ammonia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Intermittent Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A372",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Crigler-Najjar Type I vs Gilbert Syndrome",
+      "stem": "A 5-day-old newborn develops severe unconjugated hyperbilirubinemia (total bilirubin 26 mg/dL) with kernicterus that completely fails to respond to phenobarbital induction. Which hepatic enzyme is completely absent?",
+      "options": [
+        {
+          "text": "MRP2 canalicular bilirubin transporter",
+          "rationale": "Incorrect. MRP2 deficiency causes Dubin-Johnson syndrome (conjugated hyperbilirubinemia with black liver)."
+        },
+        {
+          "text": "OATP1B1/1B3 hepatic uptake carriers",
+          "rationale": "Incorrect. OATP1B1/1B3 deficiency causes Rotor syndrome (conjugated hyperbilirubinemia with normal liver color)."
+        },
+        {
+          "text": "UDP-glucuronosyltransferase 1A1 (UGT1A1)",
+          "rationale": "Correct. Complete absence of UGT1A1 causes Crigler-Najjar type I (unresponsive to phenobarbital, requiring phototherapy/liver transplant), whereas partial deficiency causes type II and mild promoter reduction causes Gilbert syndrome."
+        },
+        {
+          "text": "Biliverdin reductase in macrophages",
+          "rationale": "Incorrect. Absence of biliverdin reductase would prevent bilirubin formation altogether."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Intermittent Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A373",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Phenylbutyrate / Sodium Benzoate Mechanism in Urea Cycle Defects",
+      "stem": "A neonate with severe CPS-I deficiency receives intravenous sodium benzoate and sodium phenylbutyrate to rapidly lower blood ammonia. How do these nitrogen-scavenging drugs bypass the urea cycle?",
+      "options": [
+        {
+          "text": "Directly activate mitochondrial CPS-I",
+          "rationale": "Incorrect. Carglumic acid (N-carbamylglutamate) activates CPS-I in NAGS deficiency, not benzoate/phenylbutyrate."
+        },
+        {
+          "text": "Convert ammonia to urea in kidney",
+          "rationale": "Incorrect. They eliminate nitrogen as amino acid conjugates rather than urea."
+        },
+        {
+          "text": "Inhibit intestinal bacterial urease",
+          "rationale": "Incorrect. Rifaximin and lactulose reduce gut bacterial ammonia production."
+        },
+        {
+          "text": "Conjugate glycine and glutamine for excretion",
+          "rationale": "Correct. Benzoate conjugates glycine (excreted as hippurate) and phenylbutyrate/phenylacetate conjugates glutamine (excreted as phenylacetylglutamine), safely draining body nitrogen into urine."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A374",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Tyrosinemia Type I Nitisinone (NTBC) Therapy",
+      "stem": "A 4-month-old infant presents with acute liver failure, coagulopathy, renal Fanconi syndrome, peripheral neuropathy crises, and a boiled-cabbage odor with elevated urinary succinylacetone. How does nitisinone (NTBC) treat Tyrosinemia type I?",
+      "options": [
+        {
+          "text": "Inhibits 4-hydroxyphenylpyruvate dioxygenase upstream",
+          "rationale": "Correct. Nitisinone blocks 4-HPPD upstream of fumarylacetoacetate hydrolase, preventing formation of toxic maleylacetoacetate, fumarylacetoacetate, and succinylacetone."
+        },
+        {
+          "text": "Replaces defective fumarylacetoacetate hydrolase",
+          "rationale": "Incorrect. Nitisinone is a small-molecule substrate-reduction inhibitor, not enzyme replacement."
+        },
+        {
+          "text": "Chelates excess tyrosine in intestinal lumen",
+          "rationale": "Incorrect. Nitisinone acts enzymatically inside hepatocytes rather than chelating tyrosine in the gut."
+        },
+        {
+          "text": "Stimulates renal excretion of homogentisate",
+          "rationale": "Incorrect. Nitisinone prevents homogentisate and downstream toxic metabolite formation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A375",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Glutathione Tripeptide Composition and Function",
+      "stem": "Reduced glutathione (GSH) protects red blood cells and hepatocytes against reactive oxygen species and acetaminophen toxicity (NAPQI). Which three amino acids compose the tripeptide glutathione?",
+      "options": [
+        {
+          "text": "Glycine, arginine, and methionine",
+          "rationale": "Incorrect. Glycine, arginine, and methionine (via SAM) are the three amino acids required to synthesize CREATINE."
+        },
+        {
+          "text": "Glutamate, cysteine, and glycine",
+          "rationale": "Correct. Glutathione is gamma-glutamyl-cysteinyl-glycine; the sulfhydryl (-SH) group of cysteine provides its reducing power (explaining why N-acetylcysteine replenishes GSH)."
+        },
+        {
+          "text": "Glutamine, proline, and serine",
+          "rationale": "Incorrect. Those three amino acids do not form glutathione."
+        },
+        {
+          "text": "Aspartate, cysteine, and alanine",
+          "rationale": "Incorrect. Glutamate (linked via its gamma-carboxyl), cysteine, and glycine form GSH."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperhomocysteinemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554408/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A376",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Physiological pH Buffering Amino Acid Side Chain",
+      "stem": "Which amino acid has an imidazole side chain with a pKa of ~6.0, making it the primary intracellular and hemoglobin protein buffer at physiological blood pH (7.4)?",
+      "options": [
+        {
+          "text": "Arginine (guanidinium pKa 12.5)",
+          "rationale": "Incorrect. Arginine remains permanently protonated at pH 7.4 and cannot buffer effectively."
+        },
+        {
+          "text": "Lysine (epsilon-amino pKa 10.5)",
+          "rationale": "Incorrect. Lysine pKa is too far above 7.4 for physiological buffering."
+        },
+        {
+          "text": "Histidine (imidazole pKa ~6.0)",
+          "rationale": "Correct. Histidine's imidazole ring has a pKa near physiological pH (~6.0, shifting near 6.8–7.0 inside proteins like hemoglobin), making it the chief protein buffer."
+        },
+        {
+          "text": "Aspartate (beta-carboxyl pKa 3.9)",
+          "rationale": "Incorrect. Aspartate is fully deprotonated at pH 7.4."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A377",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Maternal PKU Syndrome Fetal Teratogenicity",
+      "stem": "A 24-year-old woman with classic PKU who stopped her low-phenylalanine diet during adolescence gives birth to a heterozygous (unaffected carrier) infant with microcephaly, intellectual disability, and congenital heart disease. What caused these fetal anomalies?",
+      "options": [
+        {
+          "text": "Fetal inheritance of autosomal dominant PAH",
+          "rationale": "Incorrect. PKU is autosomal recessive; a heterozygous carrier fetus has normal PAH activity."
+        },
+        {
+          "text": "Placental deficiency of tetrahydrobiopterin",
+          "rationale": "Incorrect. The teratogen is high maternal phenylalanine crossing the placenta."
+        },
+        {
+          "text": "Fetal tyrosine overdose from maternal diet",
+          "rationale": "Incorrect. Maternal PKU causes high phenylalanine and LOW tyrosine, not tyrosine toxicity."
+        },
+        {
+          "text": "High maternal phenylalanine crossing placenta",
+          "rationale": "Correct. Maternal phenylalanine is actively transported across the placenta and acts as a direct teratogen causing microcephaly, growth restriction, and cardiac defects even in a genetically normal fetus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A378",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Catecholamine Synthesis Rate-Limiting Step and PNMT Induction",
+      "stem": "In the adrenal medulla, tyrosine is sequentially converted to DOPA, dopamine, norepinephrine, and epinephrine. Which enzyme catalyzes the rate-limiting step, and which hormone induces PNMT (norepinephrine -> epinephrine)?",
+      "options": [
+        {
+          "text": "Tyrosine hydroxylase; induced by cortisol",
+          "rationale": "Correct. Tyrosine hydroxylase (BH4-dependent) is the rate-limiting enzyme; high local cortisol draining from the adrenal cortex induces PNMT in chromaffin cells."
+        },
+        {
+          "text": "DOPA decarboxylase; induced by aldosterone",
+          "rationale": "Incorrect. DOPA decarboxylase (PLP-dependent) is not rate-limiting, and cortisol (not aldosterone) induces PNMT."
+        },
+        {
+          "text": "Dopamine beta-hydroxylase; induced by insulin",
+          "rationale": "Incorrect. Dopamine beta-hydroxylase requires vitamin C and copper, and is not the rate-limiting step."
+        },
+        {
+          "text": "Monoamine oxidase; induced by glucagon",
+          "rationale": "Incorrect. MAO degrades catecholamines rather than synthesizing them."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A379",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Congenital Erythropoietic Porphyria (Gunther Disease)",
+      "stem": "A 3-year-old boy presents with severe mutilating cutaneous photosensitivity, hemolytic anemia, splenomegaly, and reddish-brown fluorescence of his teeth (erythrodontia) under UV light. Which enzyme is deficient in Gunther disease?",
+      "options": [
+        {
+          "text": "Porphobilinogen deaminase (AIP)",
+          "rationale": "Incorrect. AIP lacks cutaneous photosensitivity and erythrodontia."
+        },
+        {
+          "text": "Uroporphyrinogen III synthase (CEP)",
+          "rationale": "Correct. Autosomal recessive uroporphyrinogen III synthase deficiency shunts HMB into non-enzymatic uroporphyrinogen I/coproporphyrinogen I isomers, causing erythrodontia and mutilating photosensitivity."
+        },
+        {
+          "text": "Uroporphyrinogen decarboxylase (PCT)",
+          "rationale": "Incorrect. PCT presents in adulthood and does not cause erythrodontia."
+        },
+        {
+          "text": "Ferrochelatase (EPP)",
+          "rationale": "Incorrect. EPP causes acute painful non-blistering photosensitivity without erythrodontia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Intermittent Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A380",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Selenocysteine the 21st Genetically Encoded Amino Acid",
+      "stem": "Glutathione peroxidase and iodothyronine deiodinase contain selenocysteine (the 21st proteinogenic amino acid). How is selenocysteine co-translationally incorporated into polypeptides?",
+      "options": [
+        {
+          "text": "Post-translational selenium addition to serine",
+          "rationale": "Incorrect. Selenocysteine is synthesized on its own tRNA (tRNA-Sec) before incorporation, not added post-translationally."
+        },
+        {
+          "text": "Encoded by the UAG amber stop codon",
+          "rationale": "Incorrect. UAG encodes pyrrolysine in archaea; selenocysteine uses UGA."
+        },
+        {
+          "text": "Encoded by UGA stop codon with SECIS element",
+          "rationale": "Correct. A stem-loop SECIS (selenocysteine insertion sequence) in the 3'-UTR recodes an internal UGA stop codon to insert selenocysteine."
+        },
+        {
+          "text": "Encoded by AUG start codon in mitochondria",
+          "rationale": "Incorrect. AUG encodes methionine/formylmethionine."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperhomocysteinemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554408/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A381",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Argininosuccinic Aciduria Trichorrhexis Nodosa",
+      "stem": "An infant with hyperammonemia develops brittle, friable hair showing microscopic bamboo-like nodes (trichorrhexis nodosa) and markedly elevated plasma argininosuccinate. Which urea cycle enzyme is deficient?",
+      "options": [
+        {
+          "text": "Ornithine transcarbamylase (OTC)",
+          "rationale": "Incorrect. OTC deficiency causes low citrulline and orotic aciduria without trichorrhexis nodosa."
+        },
+        {
+          "text": "Arginase (hyperargininemia)",
+          "rationale": "Incorrect. Arginase deficiency causes spastic diplegia with mild or absent hyperammonemia."
+        },
+        {
+          "text": "Carbamoyl phosphate synthetase I",
+          "rationale": "Incorrect. CPS-I deficiency does not elevate argininosuccinate."
+        },
+        {
+          "text": "Argininosuccinate lyase (ASL)",
+          "rationale": "Correct. Argininosuccinate lyase deficiency (cleaving argininosuccinate to arginine + fumarate) uniquely features trichorrhexis nodosa alongside hyperammonemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A382",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Carcinoid Syndrome Tryptophan Depletion",
+      "stem": "A 60-year-old man with a metastatic ileal carcinoid tumor presents with cutaneous flushing, secretory diarrhea, right-sided tricuspid regurgitation, and a pellagra-like dermatitis on his neck (Casal necklace). Why does carcinoid syndrome cause pellagra?",
+      "options": [
+        {
+          "text": "Tumor diverts tryptophan to serotonin away from niacin",
+          "rationale": "Correct. Normally 1% of tryptophan forms serotonin and most forms niacin; carcinoid tumors divert up to 70% of dietary tryptophan into serotonin (5-HIAA), causing secondary niacin deficiency."
+        },
+        {
+          "text": "Serotonin directly destroys intestinal brush border",
+          "rationale": "Incorrect. Pellagra arises from substrate diversion of tryptophan away from NAD+ synthesis."
+        },
+        {
+          "text": "Tumor secretes antibodies against vitamin B3",
+          "rationale": "Incorrect. No anti-niacin antibodies are produced."
+        },
+        {
+          "text": "Hepatic metastases block vitamin B12 uptake",
+          "rationale": "Incorrect. B12 deficiency causes megaloblastic anemia and neuropathy, not Casal necklace pellagra."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A383",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Non-Toxic Ammonia Transport from Peripheral Tissues",
+      "stem": "Because free ammonia is neurotoxic, peripheral tissues (especially brain and skeletal muscle) package amino nitrogen into two non-toxic carrier amino acids for safe transport in blood to the liver and kidneys. Which two amino acids serve this primary role?",
+      "options": [
+        {
+          "text": "Glycine and proline carriers",
+          "rationale": "Incorrect. Glycine and proline are not the main inter-organ nitrogen shuttles."
+        },
+        {
+          "text": "Glutamine and alanine carriers",
+          "rationale": "Correct. Glutamine (from brain and most tissues, carrying 2 nitrogens) and alanine (from skeletal muscle via the Cahill glucose-alanine cycle) safely transport nitrogen to liver/kidney."
+        },
+        {
+          "text": "Citrulline and ornithine carriers",
+          "rationale": "Incorrect. Citrulline and ornithine operate inside the hepatocyte urea cycle."
+        },
+        {
+          "text": "Leucine and valine carriers",
+          "rationale": "Incorrect. Branched-chain amino acids are oxidized primarily in skeletal muscle rather than exporting nitrogen."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A384",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Urea Cycle Compartmentalization: Mitochondria vs Cytosol",
+      "stem": "The five enzymatic reactions of the urea cycle span both the mitochondrial matrix and cytosol of hepatocytes. Which exact two enzymes operate inside the mitochondrial matrix?",
+      "options": [
+        {
+          "text": "Argininosuccinate synthetase and lyase",
+          "rationale": "Incorrect. Both argininosuccinate synthetase and lyase are cytosolic."
+        },
+        {
+          "text": "Arginase and ornithine transcarbamylase",
+          "rationale": "Incorrect. Arginase is cytosolic; only CPS-I and OTC are mitochondrial."
+        },
+        {
+          "text": "CPS-I and ornithine transcarbamylase",
+          "rationale": "Correct. Steps 1 and 2—CPS-I (forming carbamoyl phosphate) and OTC (forming citrulline)—occur inside mitochondria; steps 3, 4, and 5 occur in the cytosol."
+        },
+        {
+          "text": "CPS-I and argininosuccinate synthetase",
+          "rationale": "Incorrect. Argininosuccinate synthetase operates in the cytosol after citrulline is exported."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A385",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Cystinosis vs Cystinuria Distinction",
+      "stem": "A 1-year-old child presents with severe renal Fanconi syndrome (polyuria, rickets, glycosuria), photophobia from corneal cystine crystal deposition, and hypothyroidism, with NORMAL urinary dibasic amino acid transport initially. Which organelle defect causes cystinosis?",
+      "options": [
+        {
+          "text": "Proximal tubule COLA apical carrier",
+          "rationale": "Incorrect. Apical COLA carrier defect causes cystinuria (kidney stones without corneal crystals or Fanconi syndrome)."
+        },
+        {
+          "text": "Peroxisomal cystine oxidase deficiency",
+          "rationale": "Incorrect. Cystinosis is a lysosomal storage disorder, not peroxisomal."
+        },
+        {
+          "text": "Mitochondrial cystine import failure",
+          "rationale": "Incorrect. Cystinosin resides in the lysosomal membrane, not mitochondria."
+        },
+        {
+          "text": "Lysosomal cystine efflux transporter (CTNS)",
+          "rationale": "Correct. Cystinosis is caused by CTNS (cystinosin) mutations preventing cystine export from lysosomes, causing multi-organ crystal deposition (cornea, kidney, thyroid) treated with cysteamine."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperhomocysteinemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554408/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A386",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Isovaleric Acidemia Sweaty Feet Odor",
+      "stem": "A 5-day-old newborn develops poor feeding, severe metabolic acidosis with elevated anion gap, thrombocytopenia, and a pungent odor resembling 'sweaty feet'. Deficiency of isovaleryl-CoA dehydrogenase impairs catabolism of which branched-chain amino acid?",
+      "options": [
+        {
+          "text": "Leucine catabolism pathway",
+          "rationale": "Correct. Isovaleryl-CoA dehydrogenase acts downstream in leucine degradation; deficiency accumulates isovaleric acid ('sweaty feet' odor) and is treated with glycine and carnitine."
+        },
+        {
+          "text": "Valine catabolism pathway",
+          "rationale": "Incorrect. Valine yields propionyl-CoA, not isovaleryl-CoA."
+        },
+        {
+          "text": "Isoleucine catabolism pathway",
+          "rationale": "Incorrect. Isoleucine yields propionyl-CoA and acetyl-CoA, not isovaleric acid."
+        },
+        {
+          "text": "Methionine catabolism pathway",
+          "rationale": "Incorrect. Methionine catabolism yields homocysteine and propionyl-CoA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A387",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Hemoglobin Oxygen Dissociation Curve Right Shift Factors",
+      "stem": "During vigorous skeletal muscle exercise, hemoglobin unloads oxygen more readily to metabolically active tissue (right shift of the O2-Hb dissociation curve, higher P50). Which combination of factors shifts the curve to the RIGHT?",
+      "options": [
+        {
+          "text": "Decreased CO2, alkalosis, low 2,3-BPG, HbF",
+          "rationale": "Incorrect. Those four factors shift the curve to the LEFT (increased O2 affinity)."
+        },
+        {
+          "text": "Increased CO2, acidosis, high 2,3-BPG, heat",
+          "rationale": "Correct. 'CADET, face RIGHT!': increased CO2, Acidosis (low pH), 2,3-DPG/BPG, Exercise, and Temperature stabilize the T (taut/deoxy) state and promote O2 unloading."
+        },
+        {
+          "text": "Carbon monoxide binding and methemoglobin",
+          "rationale": "Incorrect. CO and methemoglobin shift the curve of remaining heme sites sharply to the LEFT, impairing O2 unloading."
+        },
+        {
+          "text": "Hypothermia and stored banked blood",
+          "rationale": "Incorrect. Cold and 2,3-BPG-depleted banked blood shift the curve to the LEFT."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A388",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Fetal Hemoglobin (HbF) Higher Oxygen Affinity Mechanism",
+      "stem": "Fetal hemoglobin (alpha2-gamma2) extracts oxygen efficiently across the placenta from maternal HbA (alpha2-beta2) because HbF has higher oxygen affinity. What specific molecular difference in the gamma-globin chain explains this?",
+      "options": [
+        {
+          "text": "Gamma chain binds oxygen irreversibly",
+          "rationale": "Incorrect. HbF releases oxygen reversibly to fetal tissues."
+        },
+        {
+          "text": "Gamma chain contains six heme groups",
+          "rationale": "Incorrect. Both HbA and HbF are tetramers containing exactly four heme groups."
+        },
+        {
+          "text": "Gamma chain binds 2,3-BPG much less avidly",
+          "rationale": "Correct. In gamma-globin, His143 is replaced by neutral Ser143, reducing positive charge in the central cavity so 2,3-BPG binds poorly and HbF stays left-shifted with higher O2 affinity."
+        },
+        {
+          "text": "Gamma chain maintains iron in Fe3+ state",
+          "rationale": "Incorrect. Fe3+ (methemoglobin) cannot bind oxygen at all."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A389",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Methemoglobinemia Chocolate-Brown Blood and Methylene Blue",
+      "stem": "After topical benzocaine spray during transesophageal echocardiography, a patient develops central cyanosis unresponsive to 100% oxygen, saturation gap (SpO2 85% with normal PaO2 280 mmHg), and chocolate-brown blood. How does intravenous methylene blue reverse methemoglobinemia?",
+      "options": [
+        {
+          "text": "Directly chelates ferrous iron out of heme",
+          "rationale": "Incorrect. Removing iron would destroy oxygen transport."
+        },
+        {
+          "text": "Displaces benzocaine from hemoglobin beta chain",
+          "rationale": "Incorrect. Benzocaine oxidizes heme Fe2+ to Fe3+ rather than binding competitively."
+        },
+        {
+          "text": "Activates RBC cytochrome b5 reductase directly",
+          "rationale": "Incorrect. Methylene blue acts via NADPH methemoglobin reductase (G6PD-dependent), not cytochrome b5 reductase."
+        },
+        {
+          "text": "Reduced to leukomethylene blue reducing Fe3+ to Fe2+",
+          "rationale": "Correct. NADPH-dependent methemoglobin reductase converts methylene blue to leukomethylene blue, which transfers an electron to reduce oxidized Fe3+ back to oxygen-binding Fe2+."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Hexose Monophosphate Pathway",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551687/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A390",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Sickle Cell Disease Single Amino Acid Substitution",
+      "stem": "Sickle cell anemia (HbS) is caused by a single missense point mutation (GAG -> GTG) in the 6th codon of the beta-globin gene. Which amino acid substitution creates a hydrophobic patch promoting deoxy-HbS polymerization?",
+      "options": [
+        {
+          "text": "Glutamate (polar) replaced by valine (hydrophobic)",
+          "rationale": "Correct. Substituting negatively charged glutamate at beta-6 with hydrophobic valine causes deoxy-HbS tetramers to polymerize into rigid fibers."
+        },
+        {
+          "text": "Glutamate (polar) replaced by lysine (basic)",
+          "rationale": "Incorrect. Beta-6 Glu -> Lys produces Hemoglobin C (HbC), which forms hexagonal crystals rather than sickle fibers."
+        },
+        {
+          "text": "Valine (hydrophobic) replaced by glutamate (polar)",
+          "rationale": "Incorrect. That is the reverse of the actual HbS mutation."
+        },
+        {
+          "text": "Histidine replaced by tyrosine at proximal site",
+          "rationale": "Incorrect. Proximal/distal histidine-to-tyrosine mutations produce congenital methemoglobinemia (HbM)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, DNA Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560563/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A391",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Protein Folding Levels: Alpha-Helix Breaking Residues",
+      "stem": "Which two amino acids classically disrupt (break) regular alpha-helical secondary structure in globular proteins due to rigid cyclic ring geometry or excessive conformational flexibility?",
+      "options": [
+        {
+          "text": "Alanine and leucine residues",
+          "rationale": "Incorrect. Alanine and leucine are strong alpha-helix formers."
+        },
+        {
+          "text": "Proline and glycine residues",
+          "rationale": "Correct. Proline (rigid imino ring lacking an amide H for hydrogen bonding) and glycine (too flexible, entropically unfavorable) are classic alpha-helix breakers, common in beta-turns and collagen."
+        },
+        {
+          "text": "Glutamate and lysine residues",
+          "rationale": "Incorrect. Glutamate and lysine readily participate in amphipathic alpha-helices."
+        },
+        {
+          "text": "Valine and isoleucine residues",
+          "rationale": "Incorrect. Valine and isoleucine favor beta-sheets rather than acting as classic kink-inducing helix breakers like proline."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A392",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Oculocutaneous Albinism Type 1 Enzyme Defect",
+      "stem": "A 6-year-old boy has snow-white hair, pale skin, translucent irides, nystagmus, and foveal hypoplasia, with normal melanocyte numbers on skin biopsy. Which copper-containing enzyme converting tyrosine to DOPA and dopaquinone is deficient?",
+      "options": [
+        {
+          "text": "Tyrosine hydroxylase (BH4-dependent)",
+          "rationale": "Incorrect. Tyrosine hydroxylase is the neuronal/adrenal enzyme for catecholamine synthesis, not melanocyte melanin synthesis."
+        },
+        {
+          "text": "Phenylalanine hydroxylase (liver)",
+          "rationale": "Incorrect. PAH deficiency causes PKU with lighter pigmentation, not complete oculocutaneous albinism with foveal hypoplasia."
+        },
+        {
+          "text": "Tyrosinase (copper-dependent enzyme)",
+          "rationale": "Correct. Melanocyte tyrosinase (requiring Cu2+) converts tyrosine -> DOPA -> dopaquinone -> melanin; deficiency causes classic OCA1 with normal melanocyte counts."
+        },
+        {
+          "text": "Homogentisate oxidase (liver)",
+          "rationale": "Incorrect. Homogentisate oxidase deficiency causes alkaptonuria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A393",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "AIP Urine Screening Test During Acute Attack",
+      "stem": "A 26-year-old woman presents to the emergency room with acute severe abdominal pain, hyponatremia (SIADH), and tachycardia suspected to be acute intermittent porphyria. What is the single best initial diagnostic test to order during the acute attack?",
+      "options": [
+        {
+          "text": "Serum total iron and ferritin",
+          "rationale": "Incorrect. Iron studies evaluate hemochromatosis or PCT, not acute hepatic porphyria."
+        },
+        {
+          "text": "24-hour urinary free cortisol",
+          "rationale": "Incorrect. Urinary cortisol evaluates Cushing syndrome."
+        },
+        {
+          "text": "Erythrocyte free protoporphyrin level",
+          "rationale": "Incorrect. Erythrocyte protoporphyrin diagnoses erythropoietic protoporphyria or lead toxicity, not AIP."
+        },
+        {
+          "text": "Spot urine porphobilinogen (PBG) and ALA",
+          "rationale": "Correct. A random (spot) light-protected urine test for porphobilinogen (PBG) and ALA normalized to creatinine is the rapid gold-standard initial test during an acute AIP attack."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Intermittent Porphyria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547665/",
+          "locator": "Continuing Education Activity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A394",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Only Optically Inactive Amino Acid",
+      "stem": "Nineteen of the twenty standard proteinogenic amino acids have a chiral alpha-carbon and exist as L-isomers in human proteins. Which single amino acid is optically inactive (achiral)?",
+      "options": [
+        {
+          "text": "Glycine (R-group is hydrogen)",
+          "rationale": "Correct. Glycine has two hydrogen atoms attached to its alpha-carbon, making it achiral and optically inactive."
+        },
+        {
+          "text": "Alanine (R-group is methyl)",
+          "rationale": "Incorrect. Alanine has four distinct groups on its alpha-carbon and is optically active."
+        },
+        {
+          "text": "Proline (cyclic imino acid)",
+          "rationale": "Incorrect. Proline has a chiral alpha-carbon and is optically active."
+        },
+        {
+          "text": "Serine (R-group is hydroxymethyl)",
+          "rationale": "Incorrect. Serine has a chiral alpha-carbon and is optically active."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A395",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Ubiquitin-Proteasome System Protein Degradation Tag",
+      "stem": "Short-lived regulatory intracellular proteins (such as cyclins, I-kappa-B, and misfolded ER proteins) are selectively targeted for ATP-dependent degradation by the 26S proteasome. Which amino acid residue on the target protein is covalently tagged with polyubiquitin chains?",
+      "options": [
+        {
+          "text": "Serine hydroxyl side chain",
+          "rationale": "Incorrect. Serine, threonine, and tyrosine are targets for phosphorylation, not classic polyubiquitination."
+        },
+        {
+          "text": "Lysine epsilon-amino side chain",
+          "rationale": "Correct. E1/E2/E3 ubiquitin ligases attach polyubiquitin chains via isopeptide bonds to lysine residues (typically K48-linked) on target proteins, marking them for 26S proteasome destruction."
+        },
+        {
+          "text": "Cysteine sulfhydryl side chain",
+          "rationale": "Incorrect. Cysteine forms disulfide bonds and serves as the catalytic nucleophile in E1/E2 enzymes, not the target tag."
+        },
+        {
+          "text": "Asparagine amide side chain",
+          "rationale": "Incorrect. Asparagine is the site of N-linked glycosylation in the ER."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A396",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Glutamate Dehydrogenase Unique Dual Coenzyme Specificity",
+      "stem": "In hepatocyte mitochondria, oxidative deamination of glutamate releases free ammonia directly for the urea cycle while regenerating alpha-ketoglutarate. Which unique property characterizes glutamate dehydrogenase (GDH)?",
+      "options": [
+        {
+          "text": "Requires pyridoxal phosphate (vitamin B6)",
+          "rationale": "Incorrect. Transaminases require PLP; glutamate dehydrogenase does NOT require PLP."
+        },
+        {
+          "text": "Operates exclusively inside erythrocyte cytosol",
+          "rationale": "Incorrect. GDH is a mitochondrial matrix enzyme (RBCs lack mitochondria)."
+        },
+        {
+          "text": "Can utilize either NAD+ or NADP+",
+          "rationale": "Correct. Glutamate dehydrogenase is uniquely able to use either NAD+ (oxidative deamination) or NADPH (reductive amination); it is activated by ADP and inhibited by GTP/ATP."
+        },
+        {
+          "text": "Is irreversibly activated by high GTP",
+          "rationale": "Incorrect. High GTP and ATP INHIBIT glutamate dehydrogenase (signaling ample energy)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Urea Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513323/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A397",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Methylmalonic Acidemia vs Propionic Acidemia",
+      "stem": "A newborn develops severe ketoacidosis, hyperammonemia, hyperglycinemia, and markedly elevated urinary methylmalonic acid despite normal serum vitamin B12 levels. Deficiency of which mitochondrial enzyme causes this disorder?",
+      "options": [
+        {
+          "text": "Propionyl-CoA carboxylase (biotin)",
+          "rationale": "Incorrect. Propionyl-CoA carboxylase deficiency causes propionic acidemia WITHOUT elevated methylmalonic acid."
+        },
+        {
+          "text": "Cystathionine beta-synthase (PLP)",
+          "rationale": "Incorrect. CBS deficiency causes homocystinuria, not neonatal methylmalonic acidemia."
+        },
+        {
+          "text": "Ornithine transcarbamylase (urea cycle)",
+          "rationale": "Incorrect. OTC deficiency causes respiratory alkalosis and orotic aciduria, not high anion gap ketoacidosis."
+        },
+        {
+          "text": "Methylmalonyl-CoA mutase (B12-dependent)",
+          "rationale": "Correct. Methylmalonyl-CoA mutase converts L-methylmalonyl-CoA to succinyl-CoA using adenosylcobalamin (B12); deficiency causes methylmalonic acidemia (from Val, Ile, Met, Thr, odd-chain FAs)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin B12 Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441923/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A398",
+      "unitId": "W5A-U08",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Aromatic Amino Acid UV Absorption at 280 nm",
+      "stem": "Spectrophotometric quantification of purified protein solutions is routinely performed at a wavelength of 280 nm. Which amino acid contributes the strongest UV absorbance at 280 nm?",
+      "options": [
+        {
+          "text": "Tryptophan (indole ring highest absorbance)",
+          "rationale": "Correct. Tryptophan (and to a lesser extent tyrosine, and minimally phenylalanine) absorbs UV light strongly at 280 nm due to its conjugated aromatic indole ring."
+        },
+        {
+          "text": "Histidine (imidazole ring at 280 nm)",
+          "rationale": "Incorrect. Histidine does not significantly absorb at 280 nm."
+        },
+        {
+          "text": "Proline (pyrrolidine ring at 280 nm)",
+          "rationale": "Incorrect. Proline is aliphatic and does not absorb at 280 nm."
+        },
+        {
+          "text": "Cysteine (sulfhydryl group at 280 nm)",
+          "rationale": "Incorrect. Cysteine/disulfides contribute negligibly compared to tryptophan and tyrosine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Phenylketonuria (PKU)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535378/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A399",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Hyperhomocysteinemia Cardiovascular Risk and MTHFR C677T",
+      "stem": "A 38-year-old man with recurrent unprovoked venous thromboembolism has moderately elevated plasma homocysteine (28 µmol/L) and a homozygous C677T thermolabile variant in the MTHFR gene. Which reaction does MTHFR normally catalyze?",
+      "options": [
+        {
+          "text": "Homocysteine + serine -> cystathionine",
+          "rationale": "Incorrect. That reaction is catalyzed by cystathionine beta-synthase (CBS)."
+        },
+        {
+          "text": "5,10-methylene-THF -> 5-methyl-THF",
+          "rationale": "Correct. Methylenetetrahydrofolate reductase (MTHFR, FAD-dependent) reduces 5,10-methylene-THF to 5-methyl-THF, the methyl donor required by methionine synthase to clear homocysteine."
+        },
+        {
+          "text": "Methionine + ATP -> S-adenosylmethionine",
+          "rationale": "Incorrect. That reaction is catalyzed by methionine adenosyltransferase (MAT)."
+        },
+        {
+          "text": "Dihydrofolate -> tetrahydrofolate (THF)",
+          "rationale": "Incorrect. That reaction is catalyzed by dihydrofolate reductase (DHFR, inhibited by methotrexate)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hyperhomocysteinemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554408/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A400",
+      "unitId": "W5A-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "FIGLU Excretion Test in Folate Deficiency",
+      "stem": "During histidine catabolism, formiminoglutamate (FIGLU) transfers its formimino group to tetrahydrofolate (THF) to form glutamate. Why does an oral histidine load cause massive urinary FIGLU excretion in folate deficiency?",
+      "options": [
+        {
+          "text": "Histidine directly inhibits renal tubular reabsorption",
+          "rationale": "Incorrect. FIGLU accumulates systemically because its metabolic conversion requires THF."
+        },
+        {
+          "text": "Vitamin B6 is absent for histidine decarboxylation",
+          "rationale": "Incorrect. Histidine decarboxylation forms histamine, not FIGLU."
+        },
+        {
+          "text": "THF is required by glutamate formiminotransferase",
+          "rationale": "Correct. Without sufficient THF, FIGLU cannot donate its one-carbon formimino group to become glutamate and spills into urine (classic biochemical marker of folate deficiency)."
+        },
+        {
+          "text": "Urea cycle converts excess histidine to FIGLU",
+          "rationale": "Incorrect. FIGLU is an intermediate of hepatic histidine degradation, not the urea cycle."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vitamin B12 Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441923/",
+          "locator": "Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

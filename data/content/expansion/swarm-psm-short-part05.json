@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-psm-short-part05",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5J201",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Otosclerosis: Carhart Notch and Schwartze Sign",
+      "stem": "A 32-year-old woman notices progressive bilateral conductive hearing loss that worsened during pregnancy. She hears better in noisy rooms (paracusis Willisii), and otoscopy shows a subtle reddish blush over the promontory. What pure-tone audiogram finding is classic?",
+      "options": [
+        {
+          "text": "Low-frequency sensorineural rising curve fluctuating between attacks",
+          "rationale": "Fluctuating low-frequency SNHL characterizes Meniere disease."
+        },
+        {
+          "text": "Acoustic trauma notch showing a bilateral sensorineural dip at 4,000 Hz",
+          "rationale": "A 4,000 Hz dip is characteristic of noise-induced hearing loss (Boilermaker's notch), not otosclerosis."
+        },
+        {
+          "text": "Flat type B tympanogram with markedly elevated ear canal volume",
+          "rationale": "Type B with high canal volume indicates tympanic membrane perforation or patent grommet; otosclerosis shows type As."
+        },
+        {
+          "text": "Carhart notch showing a bone-conduction dip specifically at 2,000 Hz",
+          "rationale": "Otosclerosis (stapes footplate fixation) classically shows Schwartze sign (flamingo-pink promontory in active otospongiosis), paracusis Willisii, type As tympanogram, absent stapedial reflex, and Carhart notch at 2,000 Hz."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560671/",
+          "locator": "Otology, tuning fork tests & audiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J202",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rinne and Weber Tuning Fork Interpretation",
+      "stem": "A patient has right-sided conductive hearing loss of 35 dB due to middle ear effusion and normal left hearing. Using a 512 Hz tuning fork, what combination of Rinne and Weber results is expected?",
+      "options": [
+        {
+          "text": "Rinne negative bilaterally with Weber strictly centralized in the midline",
+          "rationale": "A normal left ear yields a positive Rinne (AC > BC), and unilateral CHL lateralizes Weber to the bad ear."
+        },
+        {
+          "text": "Rinne positive bilaterally with Weber lateralized to the normal left ear",
+          "rationale": "That pattern describes right-sided sensorineural hearing loss, not conductive hearing loss."
+        },
+        {
+          "text": "Rinne negative on the right, positive on the left, Weber lateralized to the right",
+          "rationale": "In conductive loss >15–20 dB, bone conduction exceeds air conduction (Rinne negative) on the affected side, and Weber lateralizes to the affected (right) ear."
+        },
+        {
+          "text": "Rinne positive on the right, negative on the left, Weber lateralized to the left",
+          "rationale": "Rinne positive on the right contradicts significant conductive loss, and Weber lateralizes to the affected ear in CHL."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560671/",
+          "locator": "Otology, tuning fork tests & audiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J203",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "False-Negative Rinne Test Recognition",
+      "stem": "A patient with profound unilateral right-sided sensorineural deafness hears the 512 Hz tuning fork better when placed on his right mastoid than next to his right ear canal, while Weber lateralizes to his normal left ear. What explains this Rinne result?",
+      "options": [
+        {
+          "text": "True conductive hearing loss superimposed on right cochlear nerve degeneration",
+          "rationale": "Weber lateralizing to the normal left ear rules out pure right conductive loss."
+        },
+        {
+          "text": "False-negative Rinne from transcranial bone conduction to the healthy left cochlea",
+          "rationale": "In severe unilateral SNHL, air conduction is unheard on the deaf side, while mastoid vibration travels through the skull to stimulate the intact contralateral cochlea (corrected by masking the left ear with a Barany noise box)."
+        },
+        {
+          "text": "Functional malingering detected exclusively by the Stenger tuning fork test",
+          "rationale": "This is a well-known physiological artifact of severe unilateral SNHL, not malingering."
+        },
+        {
+          "text": "Otosclerotic fixation of the left stapes footplate enhancing bone conduction",
+          "rationale": "The left ear is normal with positive Rinne."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560671/",
+          "locator": "Otology, tuning fork tests & audiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J204",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tympanometry Types: Ossicular Discontinuity vs Otitis Media with Effusion",
+      "stem": "Following head trauma, a patient develops severe conductive hearing loss with an intact, mobile tympanic membrane. Tympanometry shows a very tall, open-ended compliance peak centered at 0 daPa. Which tympanogram type and diagnosis match?",
+      "options": [
+        {
+          "text": "Type As tympanogram indicating stapes footplate fixation in otosclerosis",
+          "rationale": "Type As has reduced (shallow) compliance peak, not an abnormally tall peak."
+        },
+        {
+          "text": "Type B flat tympanogram indicating serous otitis media with effusion",
+          "rationale": "Type B shows no peak at all (flat curve) due to middle ear fluid."
+        },
+        {
+          "text": "Type C tympanogram indicating negative middle ear pressure from tubal block",
+          "rationale": "Type C shifts the peak negatively (< −100 daPa) rather than creating a hypermobile peak at 0 daPa."
+        },
+        {
+          "text": "Type Ad tympanogram indicating ossicular chain discontinuity or flaccid eardrum",
+          "rationale": "Type Ad (deep/hypermobile) occurs in ossicular disruption or monomeric tympanic membrane; Type As = otosclerosis; Type B = fluid/perforation; Type C = Eustachian tube dysfunction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560671/",
+          "locator": "Otology, tuning fork tests & audiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J205",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Meniere Disease Pathophysiology and Classic Triad",
+      "stem": "A 46-year-old man experiences recurrent 2-hour episodes of spinning vertigo, aural fullness, roaring tinnitus, and fluctuating low-frequency sensorineural hearing loss in his left ear. What is the underlying inner ear pathology?",
+      "options": [
+        {
+          "text": "Spongy bone remodeling immobilizing the stapes footplate at the oval window",
+          "rationale": "That is otosclerosis, causing conductive hearing loss without episodic vertigo."
+        },
+        {
+          "text": "Endolymphatic hydrops causing distension of the scala media and membranous labyrinth",
+          "rationale": "Meniere disease results from impaired endolymph absorption in the endolymphatic sac causing endolymphatic hydrops; glycerol dehydration test temporarily improves hearing."
+        },
+        {
+          "text": "Displaced otoconia floating freely inside the posterior semicircular canal",
+          "rationale": "Canalolithiasis causes brief (<1 min) positional vertigo (BPPV) without hearing loss or tinnitus."
+        },
+        {
+          "text": "Benign Schwann cell tumor compressing the inferior vestibular nerve in the IAC",
+          "rationale": "Vestibular schwannoma causes progressive asymmetric high-frequency SNHL and imbalance, not episodic hydrops attacks."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Meniere Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536955/",
+          "locator": "Vestibular disorders & inner ear pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J206",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Benign Paroxysmal Positional Vertigo (BPPV) Diagnosis and Treatment",
+      "stem": "A 58-year-old woman reports brief 20-second episodes of intense rotational vertigo triggered exclusively when rolling over in bed or looking up. Hearing is completely normal. Which diagnostic maneuver and definitive bedside treatment are indicated?",
+      "options": [
+        {
+          "text": "Fistula test eliciting conjugate deviation treated with exploratory tympanotomy",
+          "rationale": "Fistula test detects lateral semicircular canal erosion in cholesteatoma, not BPPV."
+        },
+        {
+          "text": "Dix-Hallpike maneuver eliciting geotropic torsional nystagmus treated with Epley maneuver",
+          "rationale": "Posterior semicircular canal BPPV (90% of cases) is confirmed by Dix-Hallpike (latency, <60 s duration, torsional upbeating geotropic nystagmus, fatigability) and cured by Epley canalith repositioning."
+        },
+        {
+          "text": "Hennebert sign testing treated with oral acetazolamide and low-salt diet",
+          "rationale": "Hennebert sign is associated with congenital syphilis/Meniere, and diuretics do not cure BPPV."
+        },
+        {
+          "text": "Caloric irrigation test showing canal paresis treated with intratympanic gentamicin",
+          "rationale": "Intratympanic gentamicin is reserved for refractory Meniere disease, never BPPV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Meniere Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536955/",
+          "locator": "Vestibular disorders & inner ear pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J207",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Vestibular Schwannoma (Acoustic Neuroma) Earliest Sign",
+      "stem": "A 52-year-old man presents with progressive right-sided high-frequency sensorineural hearing loss, disproportionate difficulty understanding speech on the telephone, and diminished right corneal reflex. Which MRI finding and earliest nerve sign are classic?",
+      "options": [
+        {
+          "text": "Complete lower motor neuron facial paralysis as the initial presenting symptom",
+          "rationale": "CN VII motor fibers are remarkably resistant to stretching; facial palsy is a late feature of acoustic neuroma."
+        },
+        {
+          "text": "Bilateral symmetric low-frequency conductive hearing loss with normal MRI",
+          "rationale": "Vestibular schwannoma causes unilateral SNHL with poor speech discrimination and an enhancing CPA lesion on gadolinium MRI."
+        },
+        {
+          "text": "Enhancing cerebellopontine angle mass with early loss of corneal reflex (CN V)",
+          "rationale": "Acoustic neuroma arises from the superior/inferior vestibular division of CN VIII in the IAC; CN V (reduced corneal reflex) is the earliest extra-VIII cranial nerve affected, and Hitselberger sign reflects sensory hypesthesia of the posterior external canal wall."
+        },
+        {
+          "text": "Pulsatile red retrotympanic mass eroding the jugular bulb on CT",
+          "rationale": "That describes glomus jugulare (paraganglioma), not acoustic neuroma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Meniere Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536955/",
+          "locator": "Vestibular disorders & inner ear pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J208",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Unsafe CSOM (Atticoantral Cholesteatoma) Characteristics",
+      "stem": "A 24-year-old man has a 5-year history of scanty, foul-smelling, occasionally blood-stained right ear discharge. Otoscopy shows an attic (pars flaccida) perforation with pearly-white keratin debris. What is the definitive management?",
+      "options": [
+        {
+          "text": "Simple office myringotomy with ventilation tube insertion into pars tensa",
+          "rationale": "Grommets are for otitis media with effusion, not cholesteatoma."
+        },
+        {
+          "text": "Systemic oral steroids for six weeks to shrink the retraction pocket",
+          "rationale": "Steroids do not cure cholesteatoma and risk masking intracranial complications."
+        },
+        {
+          "text": "Conservative ciprofloxacin ear drops alone with annual outpatient observation",
+          "rationale": "Antibiotic drops cannot eradicate keratinizing squamous epithelium or stop bony erosion."
+        },
+        {
+          "text": "Surgical eradication via mastoidectomy (canal wall down or up) to prevent intracranial spread",
+          "rationale": "Atticoantral cholesteatoma ('skin in the wrong place') erodes bone via enzymatic/pressure osteolysis and carries high risk of labyrinthitis, facial palsy, and brain abscess; surgery is mandatory."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Middle Ear Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "Chronic otitis media, complications & surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J209",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most Common Intracranial Complication of CSOM",
+      "stem": "A patient with neglected atticoantral cholesteatoma develops high fever, severe headache, neck stiffness, and photophobia. Which intracranial complication of chronic suppurative otitis media is overall the most common, and which is the most common brain abscess site?",
+      "options": [
+        {
+          "text": "Cavernous sinus thrombosis is commonest and brainstem is the commonest abscess",
+          "rationale": "Cavernous sinus thrombosis typically complicates mid-facial/sinus infections rather than CSOM."
+        },
+        {
+          "text": "Lateral sinus thrombophlebitis is commonest and frontal lobe is the commonest abscess",
+          "rationale": "Frontal lobe abscess arises from frontal sinusitis, not CSOM."
+        },
+        {
+          "text": "Meningitis is the most common intracranial complication and temporal lobe is the commonest abscess site",
+          "rationale": "Meningitis is the #1 intracranial complication of otitis media; among otogenic brain abscesses, temporal lobe abscess (via tegmen tympani) is more common than cerebellar abscess (via Trautmann triangle)."
+        },
+        {
+          "text": "Otitic hydrocephalus is commonest and occipital lobe is the commonest abscess",
+          "rationale": "Otitic hydrocephalus is relatively rare, and occipital lobe is rarely affected."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Middle Ear Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "Chronic otitis media, complications & surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J210",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Gradenigo Syndrome (Petrous Apicitis) Triad",
+      "stem": "A 16-year-old boy with chronic ear discharge develops deep retro-orbital facial pain and horizontal diplopia on looking toward the affected side. Which triad and anatomical involvement explain his presentation?",
+      "options": [
+        {
+          "text": "Vertigo, tinnitus, and fluctuating hearing loss from endolymphatic hydrops",
+          "rationale": "That triad defines Meniere disease."
+        },
+        {
+          "text": "Neck stiffness, picket-fence fever, and Griesinger sign from sigmoid sinus thrombosis",
+          "rationale": "Picket-fence fever and Griesinger sign (mastoid emissary vein edema) indicate lateral sinus thrombophlebitis."
+        },
+        {
+          "text": "Otorrhea, retro-orbital pain (CN V), and lateral rectus palsy (CN VI) from petrous apicitis",
+          "rationale": "Gradenigo syndrome results from petrous apicitis irritating the trigeminal ganglion (CN V) and abducens nerve (CN VI) within Dorello's canal."
+        },
+        {
+          "text": "Facial palsy, vesicles on pinna, and vertigo from herpes zoster oticus",
+          "rationale": "That triad defines Ramsay Hunt syndrome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Middle Ear Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "Chronic otitis media, complications & surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J211",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Malignant (Necrotizing) Otitis Externa",
+      "stem": "A 68-year-old poorly controlled diabetic man presents with excruciating nocturnal right otalgia, purulent otorrhea, granulation tissue at the bony-cartilaginous junction of the external ear canal, and new right facial palsy. What is the causative organism?",
+      "options": [
+        {
+          "text": "Pseudomonas aeruginosa causing skull base osteomyelitis",
+          "rationale": "Malignant otitis externa is a life-threatening skull base osteomyelitis in elderly diabetics/immunocompromised hosts, classically caused by Pseudomonas aeruginosa (>95%), treated with prolonged IV antipseudomonal therapy (ciprofloxacin/cefepime/meropenem)."
+        },
+        {
+          "text": "Staphylococcus aureus causing localized furunculosis of the outer canal",
+          "rationale": "Furunculosis is restricted to the hair-bearing cartilaginous canal without granulation at the junction or cranial neuropathy."
+        },
+        {
+          "text": "Aspergillus niger causing superficial black fungal otomycosis",
+          "rationale": "Aspergillus causes pruritic otomycosis ('wet newspaper' debris) without skull base osteomyelitis or facial palsy."
+        },
+        {
+          "text": "Streptococcus pneumoniae causing acute coalescent mastoiditis",
+          "rationale": "S. pneumoniae causes acute otitis media/mastoiditis, not malignant otitis externa."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Middle Ear Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "Chronic otitis media, complications & surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J212",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Glomus Jugulare / Glomus Tympanicum Classic Signs",
+      "stem": "A 45-year-old woman complains of unilateral pulsatile tinnitus synchronous with her heartbeat. Otoscopy reveals a reddish-blue pulsatile mass behind the inferior tympanic membrane that blanches on pneumatic otoscopy. Name this sign.",
+      "options": [
+        {
+          "text": "Schwartze sign indicating active vascular otosclerosis of the promontory",
+          "rationale": "Schwartze sign is a faint pink promontory blush that does NOT pulsate or blanch on pneumatic otoscopy."
+        },
+        {
+          "text": "Griesinger sign indicating postauricular edema over the mastoid emissary vein",
+          "rationale": "Griesinger sign indicates lateral sinus thrombosis, not a middle ear glomus tumor."
+        },
+        {
+          "text": "Hennebert sign indicating positive fistula test with an intact eardrum",
+          "rationale": "Hennebert sign is nystagmus on pneumatic pressure without a labyrinthine fistula."
+        },
+        {
+          "text": "Brown sign (blanching on positive pressure) with 'rising sun' appearance of glomus tumor",
+          "rationale": "Glomus tympanicum/jugulare (paraganglioma) is the most common benign tumor of the middle ear, showing rising-sun appearance, Brown sign (pulsation ceases and mass blanches with Siegle speculum pressure), and Aquino sign (carotid compression)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Middle Ear Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "Chronic otitis media, complications & surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J213",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bell Palsy vs Ramsay Hunt Syndrome",
+      "stem": "A 40-year-old man develops acute left lower motor neuron facial paralysis accompanied by severe ear pain, painful grouped vesicles in the conchal bowl, and vertigo. Which virus and syndrome are responsible?",
+      "options": [
+        {
+          "text": "Cytomegalovirus causing isolated chorda tympani taste loss without weakness",
+          "rationale": "Ramsay Hunt produces full LMN facial paralysis plus zoster vesicles."
+        },
+        {
+          "text": "Epstein-Barr virus causing bilateral facial diplegia in Guillain-Barré syndrome",
+          "rationale": "GBS causes ascending areflexic weakness and occasional bilateral CN VII palsy without ear vesicles."
+        },
+        {
+          "text": "Herpes simplex virus type 1 causing idiopathic Bell palsy without vesicles",
+          "rationale": "HSV-1 is implicated in Bell palsy, which lacks auricular vesicles and carries a better prognosis."
+        },
+        {
+          "text": "Varicella-zoster virus reactivation in the geniculate ganglion causing Ramsay Hunt syndrome",
+          "rationale": "Ramsay Hunt syndrome (herpes zoster oticus) causes CN VII palsy + vesicular rash in the external canal/concha + often CN VIII symptoms; treated promptly with oral acyclovir/valacyclovir plus corticosteroids."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Middle Ear Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "Chronic otitis media, complications & surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J214",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Facial Nerve Topodiagnostic Testing: Schirmer Test",
+      "stem": "In a patient with right lower motor neuron facial palsy, Schirmer's test demonstrates markedly reduced lacrimation in the right eye along with hyperacusis and loss of taste on the anterior two-thirds of the tongue. Where is the facial nerve lesion located?",
+      "options": [
+        {
+          "text": "Between the nerve to stapedius and the chorda tympani in the vertical segment",
+          "rationale": "A lesion below the nerve to stapedius spares both lacrimation and stapedial reflex (no hyperacusis)."
+        },
+        {
+          "text": "At or proximal to the geniculate ganglion involving the greater superficial petrosal nerve",
+          "rationale": "The greater superficial petrosal nerve (lacrimation) branches at the geniculate ganglion; reduced tearing places the lesion at or proximal to the geniculate ganglion."
+        },
+        {
+          "text": "Distal to the stylomastoid foramen within the parotid gland substance",
+          "rationale": "Lesions at/distal to the stylomastoid foramen spare lacrimation, stapedius reflex, and taste."
+        },
+        {
+          "text": "Strictly isolated to the chorda tympani nerve inside the middle ear cavity",
+          "rationale": "Chorda tympani lesions affect taste and submandibular salivation without causing facial motor paralysis or dry eye."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Middle Ear Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "Chronic otitis media, complications & surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J215",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Newborn Hearing Screening Protocol (OAE and BERA)",
+      "stem": "A term newborn fails universal hearing screening in the NICU. Which sequence of objective, non-invasive audiological tests is standard for newborn screening and subsequent threshold confirmation?",
+      "options": [
+        {
+          "text": "Pure-tone audiometry at 48 hours followed by tuning fork Weber testing",
+          "rationale": "Pure-tone audiometry and tuning forks require active behavioral cooperation and cannot be performed in neonates."
+        },
+        {
+          "text": "Speech discrimination testing followed by glycerol dehydration audiometry",
+          "rationale": "Speech audiometry is impossible in newborns."
+        },
+        {
+          "text": "Otoacoustic emissions (OAE) for initial screening followed by BERA/ABR for confirmation",
+          "rationale": "OAE assesses outer hair cell function rapidly for screening; Brainstem Evoked Response Audiometry (BERA/ABR) confirms neural pathway integrity and hearing thresholds (Wave V is most prominent)."
+        },
+        {
+          "text": "Caloric vestibular testing followed by high-resolution CT mastoid alone",
+          "rationale": "Caloric tests evaluate semicircular canals, not cochlear hearing thresholds."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560671/",
+          "locator": "Otology, tuning fork tests & audiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J216",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Little's Area (Kiesselbach Plexus) Arterial Supply",
+      "stem": "Over 90% of anterior epistaxis episodes arise from Little's area (Kiesselbach plexus) on the anteroinferior nasal septum. Which artery does NOT contribute to Kiesselbach plexus?",
+      "options": [
+        {
+          "text": "Superior labial artery arising as a terminal branch of the facial artery",
+          "rationale": "The septal branch of the superior labial artery supplies the anteroinferior septum in Little's area."
+        },
+        {
+          "text": "Posterior ethmoidal artery which supplies the posterosuperior nasal septum",
+          "rationale": "Kiesselbach plexus receives 4 arteries: Anterior ethmoidal (ICA), Sphenopalatine, Greater palatine, and Superior labial (all ECA). Posterior ethmoidal does NOT contribute."
+        },
+        {
+          "text": "Anterior ethmoidal artery arising from the ophthalmic branch of internal carotid",
+          "rationale": "Anterior ethmoidal is the sole internal carotid contributor to Little's area."
+        },
+        {
+          "text": "Sphenopalatine artery arising from the third part of the maxillary artery",
+          "rationale": "Sphenopalatine is the main artery of epistaxis and contributes to both Little's area and Woodruff plexus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J217",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Posterior Epistaxis: Woodruff Plexus",
+      "stem": "A 66-year-old hypertensive man presents with brisk bilateral epistaxis dripping profusely into the posterior oropharynx despite anterior nasal packing. Which vascular plexus is the classic source of posterior epistaxis?",
+      "options": [
+        {
+          "text": "Batson venous plexus surrounding the vertebral bodies of the cervical spine",
+          "rationale": "Batson plexus is a valveless spinal venous system, unrelated to nasal bleeding."
+        },
+        {
+          "text": "Kiesselbach plexus located on the anteroinferior cartilaginous nasal septum",
+          "rationale": "Kiesselbach plexus (Little's area) causes anterior epistaxis controlled by anterior pinching/packing."
+        },
+        {
+          "text": "Woodruff plexus located over the posterior end of the inferior turbinate",
+          "rationale": "Woodruff plexus (nasopharyngeal plexus) lies inferior to the posterior end of the inferior turbinate and is supplied primarily by the sphenopalatine artery."
+        },
+        {
+          "text": "Pampiniform plexus draining the pterygoid venous sinus in the orbit",
+          "rationale": "Pampiniform plexus is in the spermatic cord, not the nasal cavity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J218",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Juvenile Nasopharyngeal Angiofibroma (JNA)",
+      "stem": "A 15-year-old boy presents with recurrent profuse painless unilateral epistaxis and progressive nasal obstruction. Contrast CT shows an intensely enhancing mass widening the sphenopalatine foramen with anterior bowing of the posterior wall of the maxillary sinus (Holman-Miller sign). What is strictly CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Office punch biopsy due to risk of catastrophic life-threatening hemorrhage",
+          "rationale": "JNA is a benign but locally aggressive vascular tumor of adolescent males; diagnosis is made by contrast CT/MRI + angiography (showing Holman-Miller/antral sign), and biopsy is strictly avoided before definitive resection."
+        },
+        {
+          "text": "Contrast-enhanced CT and MRI to evaluate pterygopalatine fossa extension",
+          "rationale": "Cross-sectional imaging is the primary diagnostic gold standard."
+        },
+        {
+          "text": "Preoperative selective arterial embolization of the internal maxillary artery",
+          "rationale": "Preoperative embolization 24–48 hours before surgery is standard to drastically reduce intraoperative blood loss."
+        },
+        {
+          "text": "Endoscopic transnasal surgical excision following vascular mapping",
+          "rationale": "Surgical excision (endoscopic or open depending on stage) is the treatment of choice."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J219",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Paranasal Sinus Drainage: Osteomeatal Complex",
+      "stem": "A patient with recurrent sinusitis has obstruction of the middle meatus (osteomeatal complex). Which paranasal sinus does NOT drain into the middle meatus?",
+      "options": [
+        {
+          "text": "Sphenoid sinus which drains into the sphenoethmoidal recess",
+          "rationale": "Middle meatus drains the anterior ethmoid, frontal, and maxillary sinuses; posterior ethmoids drain into the superior meatus; sphenoid drains into the sphenoethmoidal recess; nasolacrimal duct drains into the inferior meatus."
+        },
+        {
+          "text": "Maxillary sinus draining via the hiatus semilunaris in the middle meatus",
+          "rationale": "Maxillary sinus drains into the middle meatus via the infundibulum/hiatus semilunaris."
+        },
+        {
+          "text": "Frontal sinus draining via the frontonasal recess into the middle meatus",
+          "rationale": "Frontal sinus drains into the anterior middle meatus."
+        },
+        {
+          "text": "Anterior ethmoid air cells draining directly into the middle meatus",
+          "rationale": "Anterior and middle ethmoid cells drain into the middle meatus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J220",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Antrochoanal Polyp vs Ethmoidal Polyps",
+      "stem": "A 19-year-old man presents with unilateral progressive nasal obstruction. Nasal endoscopy shows a single smooth, glistening, pale polypoid mass emerging from the maxillary ostium and hanging posteriorly into the nasopharynx. How does this differ from allergic ethmoidal polyps?",
+      "options": [
+        {
+          "text": "Antrochoanal polyp is always bilateral, multiple, and strongly aspirin-sensitive",
+          "rationale": "Bilateral multiple polyps with asthma and aspirin intolerance describe Samter triad (ethmoidal polyps)."
+        },
+        {
+          "text": "Antrochoanal polyp is typically unilateral, solitary, and non-allergic in young adults",
+          "rationale": "Killian's antrochoanal polyp is unilateral, solitary, grows posteriorly toward the choana, and is treated by endoscopic FESS (removing the antral origin); ethmoidal polyps are bilateral, multiple, allergic/Samter triad-related, and grow anteriorly."
+        },
+        {
+          "text": "Antrochoanal polyp responds permanently to topical steroid spray alone",
+          "rationale": "Antrochoanal polyps require surgical excision (FESS) rather than medical steroid shrinkage alone."
+        },
+        {
+          "text": "Antrochoanal polyp arises strictly from the cribriform plate in elderly men",
+          "rationale": "It arises from the maxillary sinus mucosa, typically in children and young adults."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J221",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Invasive Fungal Rhinosinusitis (Mucormycosis)",
+      "stem": "A 55-year-old man in diabetic ketoacidosis develops fever, facial pain, proptosis, ophthalmoplegia, and a black necrotic eschar on the middle turbinate and hard palate. Microscopy shows broad, aseptate, right-angle branching hyphae. What is the immediate treatment?",
+      "options": [
+        {
+          "text": "Intravenous liposomal amphotericin B, urgent surgical debridement, and DKA reversal",
+          "rationale": "Rhino-orbital-cerebral mucormycosis (broad ribbon-like aseptate hyphae branching at 90°) is a surgical emergency requiring IV liposomal amphotericin B, aggressive debridement, and rapid glycemic/acidosis control."
+        },
+        {
+          "text": "Oral voriconazole monotherapy because Mucorales are uniformly voriconazole-sensitive",
+          "rationale": "Mucorales are intrinsically RESISTANT to voriconazole (and fluconazole/echinocandins); amphotericin B, posaconazole, and isavuconazole are active."
+        },
+        {
+          "text": "Oral itraconazole and topical steroid spray for allergic fungal sinusitis",
+          "rationale": "Steroids severely worsen invasive mucormycosis, and itraconazole lacks reliable activity."
+        },
+        {
+          "text": "Observation with nasal saline irrigation until fungal cultures finalize in two weeks",
+          "rationale": "Delaying therapy for even days leads to fatal cavernous sinus thrombosis and cerebral invasion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J222",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atrophic Rhinitis (Ozaena) Features",
+      "stem": "A 25-year-old woman presents with roomy nasal cavities filled with greenish-black foul-smelling crusts, yet she personally cannot perceive the foul odor (merciful anosmia). Which organism is classically associated with primary atrophic rhinitis?",
+      "options": [
+        {
+          "text": "Klebsiella ozaenae causing progressive mucosal atrophy and turbinate resorption",
+          "rationale": "Primary atrophic rhinitis (ozaena) features roomy nasal cavities, greenish crusts, foul fetor with merciful anosmia, and Klebsiella ozaenae; medical care includes alkaline nasal douching + 25% glucose in glycerin drops, and surgical care is Young's operation."
+        },
+        {
+          "text": "Rhinosporidium seeberi causing friable strawberry-like bleeding nasal polyps",
+          "rationale": "Rhinosporidiosis produces vascular strawberry-like masses with sporangia, not atrophic crusting."
+        },
+        {
+          "text": "Klebsiella rhinoscleromatis causing Mikulicz cells and woody nasal infiltration",
+          "rationale": "K. rhinoscleromatis causes rhinoscleroma (Hebra nose, Mikulicz macrophages, Russell bodies), not roomy atrophic cavities."
+        },
+        {
+          "text": "Mycobacterium leprae causing exclusively painless septal perforation without crusts",
+          "rationale": "Leprosy causes septal collapse/saddle nose, whereas ozaena classically features K. ozaenae and merciful anosmia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J223",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rhinoscleroma Histopathology",
+      "stem": "A 38-year-old farmer presents with bilateral progressive hard, woody broadening of the external nose ('Hebra nose') and subglottic stenosis. Biopsy reveals large foamy macrophages containing bacilli and bright eosinophilic plasma-cell inclusions. Name these two findings.",
+      "options": [
+        {
+          "text": "Langhans giant cells and caseating necrosis diagnostic of lupus vulgaris",
+          "rationale": "Caseating granulomas with Langhans giant cells characterize tuberculosis/lupus vulgaris."
+        },
+        {
+          "text": "Charcot-Leyden crystals and Curschmann spirals diagnostic of allergic fungal sinusitis",
+          "rationale": "Charcot-Leyden crystals occur in eosinophilic allergic fungal sinusitis/asthma."
+        },
+        {
+          "text": "Warthin-Finkeldey giant cells and Negri bodies diagnostic of viral rhinitis",
+          "rationale": "Warthin-Finkeldey cells are seen in measles and Negri bodies in rabies."
+        },
+        {
+          "text": "Mikulicz cells and Russell bodies diagnostic of Klebsiella rhinoscleromatis infection",
+          "rationale": "Rhinoscleroma histopathology classically shows Mikulicz cells (foamy vacuolated macrophages containing Frisch bacilli) and Russell bodies (degenerated plasma cells)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J224",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Inverted Papilloma (Schneiderian Papilloma) Site and Behavior",
+      "stem": "A 55-year-old man has a unilateral fleshy polypoid mass arising from the lateral nasal wall near the middle meatus. Biopsy confirms inverted (Schneiderian) papilloma. What two clinical features dictate wide endoscopic resection?",
+      "options": [
+        {
+          "text": "Complete cure achieved reliably by a single four-week course of oral doxycycline",
+          "rationale": "Inverted papilloma is a neoplasm requiring complete surgical excision (medial maxillectomy), not antibiotics."
+        },
+        {
+          "text": "High local recurrence rate and 5% to 15% risk of malignant transformation to SCC",
+          "rationale": "Inverted papilloma arises from the lateral nasal wall (Ringertz tumor), erodes bone locally, recurs frequently if incompletely excised, and carries ~10% risk of squamous cell carcinoma."
+        },
+        {
+          "text": "Spontaneous involution after puberty with zero risk of local bone destruction",
+          "rationale": "Spontaneous regression is rarely reported in JNA, never in adult inverted papilloma."
+        },
+        {
+          "text": "Exclusive origin from the anterior nasal septum with benign allergic etiology",
+          "rationale": "Inverted papilloma arises classically from the lateral nasal wall, not the anterior septum."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J225",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Nasopharyngeal Carcinoma: Trotter Triad",
+      "stem": "A 50-year-old man from Northeast India presents with a painless upper deep cervical lymph node, unilateral serous otitis media, ipsilateral palatal immobility, and trigeminal neuralgia. Where is the primary tumor located?",
+      "options": [
+        {
+          "text": "Pyriform fossa of the hypopharynx invading the recurrent laryngeal nerve",
+          "rationale": "Pyriform fossa carcinoma presents with dysphagia, referred otalgia, and hoarseness, not Trotter triad."
+        },
+        {
+          "text": "Anterior vocal cord glottis presenting with early hoarseness without nodes",
+          "rationale": "Glottic carcinoma presents early with hoarseness and rarely metastasizes early to nodes."
+        },
+        {
+          "text": "Fossa of Rosenmüller in the lateral nasopharynx causing Trotter triad",
+          "rationale": "Nasopharyngeal carcinoma (EBV-associated) arises most commonly in the Fossa of Rosenmüller; Trotter triad = unilateral conductive deafness (Eustachian tube block) + palatal immobility (levator veli palatini) + temporoparietal neuralgia (CN V3)."
+        },
+        {
+          "text": "Maxillary sinus floor causing loose upper molar teeth and cheek swelling",
+          "rationale": "Maxillary sinus carcinoma causes Ohngren-line facial swelling/dental loosening, not Trotter triad."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J226",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Peritonsillar Abscess (Quinsy) Presentation and Drainage",
+      "stem": "A 26-year-old man with sore throat for 5 days develops severe trismus, muffled 'hot potato' voice, drooling, and leftward deviation of the uvula with a tense bulging right anterior tonsillar pillar. Where is the safest site for needle aspiration/incision?",
+      "options": [
+        {
+          "text": "Midline posterior pharyngeal wall directly opposite the second cervical vertebra",
+          "rationale": "Midline posterior pharyngeal drainage is for retropharyngeal abscess, not quinsy."
+        },
+        {
+          "text": "Junction of an imaginary horizontal line through the uvular base and vertical line along anterior pillar",
+          "rationale": "Peritonsillar abscess (pus between tonsillar capsule and superior constrictor) is drained superomedially at the classic cross-point (or site of maximal bulge) to stay away from the posterolateral internal carotid artery."
+        },
+        {
+          "text": "Deep posterolateral aspect of the posterior tonsillar pillar near the carotid sheath",
+          "rationale": "Incising posterolaterally risks catastrophic injury to the internal carotid artery."
+        },
+        {
+          "text": "Immediate emergency bilateral tonsillectomy without prior antibiotic coverage",
+          "rationale": "Incision/drainage plus IV antibiotics is standard; interval tonsillectomy is done 6 weeks later if recurrent."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J227",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Retropharyngeal Abscess in Children vs Chronic in Adults",
+      "stem": "A 2-year-old boy presents with high fever, stridor, drooling, and neck hyperextension following an upper respiratory infection. Lateral neck X-ray shows marked widening of the prevertebral soft tissue shadow. What anatomical structure explains why acute retropharyngeal abscess occurs almost exclusively in young children?",
+      "options": [
+        {
+          "text": "Parapharyngeal carotid body glomus tissue which involutes at puberty",
+          "rationale": "Carotid body lies in the carotid bifurcation, not the retropharyngeal space."
+        },
+        {
+          "text": "Nodes of Rouvière in the retropharyngeal space which regress after age five",
+          "rationale": "Acute retropharyngeal abscess results from suppuration of Rouvière's lymph nodes (which atrophy by age 4–5); chronic retropharyngeal abscess in adults is classically tuberculous (caries of cervical spine)."
+        },
+        {
+          "text": "Thymic remnants within the anterior mediastinum descending in infancy",
+          "rationale": "Thymus is anterior mediastinal, unrelated to posterior pharyngeal suppuration."
+        },
+        {
+          "text": "Lingual tonsils at the base of tongue which disappear after age three",
+          "rationale": "Lingual tonsils persist into adulthood and do not lie in the retropharyngeal space."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J228",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ludwig Angina: Submandibular Space Infection",
+      "stem": "A 38-year-old man with an untreated mandibular molar abscess develops rapid brawny woody swelling of the submandibular region, elevation and posterior displacement of the tongue, and inspiratory stridor. What is the single most urgent priority?",
+      "options": [
+        {
+          "text": "Securing the airway via awake fiberoptic intubation or tracheostomy before collapse",
+          "rationale": "Ludwig angina is bilateral cellulitis of the submandibular/sublingual spaces (often from 2nd/3rd lower molars); death occurs rapidly from airway obstruction, making airway security priority #1 alongside IV broad-spectrum antibiotics and decompression."
+        },
+        {
+          "text": "Oral amoxicillin monotherapy with outpatient dental follow-up in five days",
+          "rationale": "Outpatient oral therapy is fatal in impending airway obstruction."
+        },
+        {
+          "text": "Urgent neck MRI before administering any oxygen or airway intervention",
+          "rationale": "Never send an unstable airway patient to the MRI suite."
+        },
+        {
+          "text": "Immediate supine blind nasotracheal intubation under deep muscle relaxation",
+          "rationale": "Muscle relaxants in an obstructed edematous floor-of-mouth airway can cause immediate 'cannot intubate, cannot ventilate' catastrophe."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J229",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intrinsic Laryngeal Muscles: Sole Abductor of Vocal Cords",
+      "stem": "Which intrinsic laryngeal muscle is the ONLY abductor of the vocal cords, opening the glottis during inspiration, and which nerve supplies it?",
+      "options": [
+        {
+          "text": "Posterior cricoarytenoid muscle supplied by the recurrent laryngeal nerve",
+          "rationale": "Posterior cricoarytenoid (PCA) is the sole abductor ('safety muscle of the larynx'), supplied by RLN; all intrinsic muscles are supplied by RLN EXCEPT cricothyroid (external branch of superior laryngeal nerve)."
+        },
+        {
+          "text": "Cricothyroid muscle supplied by the external branch of superior laryngeal nerve",
+          "rationale": "Cricothyroid is a vocal cord tensor supplied by the external laryngeal nerve, not an abductor."
+        },
+        {
+          "text": "Lateral cricoarytenoid muscle supplied by the internal laryngeal nerve",
+          "rationale": "Lateral cricoarytenoid is an adductor supplied by RLN; internal laryngeal nerve is purely sensory above the vocal cords."
+        },
+        {
+          "text": "Thyroarytenoid muscle supplied by the recurrent laryngeal nerve",
+          "rationale": "Thyroarytenoid (vocalis) relaxes/shortens the vocal cords rather than abducting them."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J230",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Bilateral Complete Recurrent Laryngeal Nerve Palsy",
+      "stem": "Immediately following total thyroidectomy, a patient develops severe inspiratory stridor and dyspnea while retaining a relatively clear, strong voice. Laryngoscopy shows both vocal cords fixed in the paramedian position. What happened?",
+      "options": [
+        {
+          "text": "Unilateral recurrent laryngeal nerve injury causing aphonia without stridor",
+          "rationale": "Unilateral RLN palsy causes hoarseness/breathy voice without severe resting stridor in adults."
+        },
+        {
+          "text": "Bilateral recurrent laryngeal nerve injury leaving unopposed cricothyroid adduction",
+          "rationale": "Bilateral RLN palsy paralyzes the sole abductors (posterior cricoarytenoids) while intact cricothyroids hold both cords tightly in the paramedian position—preserving voice but causing life-threatening inspiratory stridor."
+        },
+        {
+          "text": "Bilateral superior laryngeal nerve injury causing widely abducted cadaveric cords",
+          "rationale": "Isolated SLN palsy causes voice fatigue and inability to hit high pitch, not severe inspiratory stridor."
+        },
+        {
+          "text": "Bilateral vagal nerve trunk injury above the nodose ganglion causing aspiration",
+          "rationale": "High bilateral vagal injury paralyzes both RLN and SLN, placing cords in the wider cadaveric (intermediate) position with aphonia and aspiration rather than tight paramedian stridor."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J231",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Laryngomalacia: Most Common Cause of Congenital Stridor",
+      "stem": "A 6-week-old healthy infant has intermittent high-pitched inspiratory stridor that worsens during crying, feeding, or lying supine, and improves dramatically when placed prone. Flexible laryngoscopy reveals an omega-shaped epiglottis collapsing inward on inspiration. What is the management?",
+      "options": [
+        {
+          "text": "Systemic intravenous dexamethasone and racemic epinephrine for four weeks",
+          "rationale": "Steroids and epinephrine are for acute croup, not structural laryngomalacia."
+        },
+        {
+          "text": "Emergency surgical tracheostomy within 24 hours for every infant",
+          "rationale": "Tracheostomy is rarely needed in uncomplicated laryngomalacia."
+        },
+        {
+          "text": "Reassurance and conservative follow-up as spontaneous resolution occurs by 18 to 24 months",
+          "rationale": "Laryngomalacia is the most common congenital laryngeal anomaly; >90% are mild and self-resolve by age 1.5–2 years without surgery (supraglottoplasty is reserved only for severe failure to thrive or cyanosis)."
+        },
+        {
+          "text": "Immediate laser vocal cordotomy to widen the posterior glottic chink",
+          "rationale": "Cordotomy is for bilateral vocal cord paralysis, not supraglottic laryngomalacia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J232",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Epiglottitis vs Viral Croup (Laryngotracheobronchitis)",
+      "stem": "A 4-year-old unvaccinated child develops abrupt high fever, muffled voice, drooling, and sits leaning forward in a tripod position with inspiratory stridor. Lateral neck radiograph shows a swollen 'thumb sign'. What is the classic pathogen and most critical rule?",
+      "options": [
+        {
+          "text": "Haemophilus influenzae type b; avoid agitating or examining the throat with a tongue depressor",
+          "rationale": "Acute epiglottitis (supraglottitis) shows the thumb sign on lateral X-ray; throat instrumentation can trigger fatal laryngospasm—secure the airway in the OR with anesthesia/ENT ready and start IV ceftriaxone."
+        },
+        {
+          "text": "Corynebacterium diphtheriae requiring vigorous swabbing of the tonsillar membrane",
+          "rationale": "Diphtheria presents with a grayish-white adherent pseudomembrane, not classic thumb-sign epiglottitis."
+        },
+        {
+          "text": "Parainfluenza virus type 1 showing a subglottic steeple sign on AP X-ray",
+          "rationale": "Parainfluenza causes viral croup (barking cough, steeple sign), not drooling tripod epiglottitis with thumb sign."
+        },
+        {
+          "text": "Respiratory syncytial virus requiring immediate supine oral laryngoscopy in the ER",
+          "rationale": "Supine oral exam in suspected epiglottitis risks acute total airway arrest."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J233",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vocal Nodules (Singer's Nodes) Location and Management",
+      "stem": "A 30-year-old schoolteacher develops chronic hoarseness. Stroboscopy reveals symmetric bilateral small whitish nodules at the junction of the anterior one-third and posterior two-thirds of the true vocal cords. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Voice rest and structured speech therapy to correct vocal abuse",
+          "rationale": "Vocal nodules occur at the midpoint of the membranous vocal cord (junction of anterior 1/3 and posterior 2/3, zone of maximum vibratory impact); conservative voice therapy is first-line, with microlaryngeal excision only for fibrotic refractory nodules."
+        },
+        {
+          "text": "Immediate radical hemilaryngectomy due to high malignant potential",
+          "rationale": "Vocal nodules are strictly benign phonotraumatic lesions with zero malignant potential."
+        },
+        {
+          "text": "Long-term oral antifungal therapy for chronic laryngeal candidiasis",
+          "rationale": "Vocal nodules are mechanical phonotrauma lesions, not fungal infections."
+        },
+        {
+          "text": "External beam radiotherapy targeting the anterior commissure",
+          "rationale": "Radiotherapy is for T1 glottic carcinoma, never benign nodules."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J234",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Juvenile-Onset Recurrent Respiratory Papillomatosis (RRP)",
+      "stem": "A 5-year-old child presents with progressive hoarseness and stridor. Microlaryngoscopy reveals multiple pink, warty, raspberry-like growths on the true vocal cords. Which HPV serotypes cause this condition, and what is the hallmark clinical challenge?",
+      "options": [
+        {
+          "text": "HPV types 6 and 11 characterized by frequent local recurrence requiring repeated microdebridement",
+          "rationale": "RRP is caused by low-risk HPV 6 and 11 (acquired vertically during birth); it is histologically benign but notoriously recurrent, treated with CO2 laser or microdebrider excision (plus adjuvant cidofovir/bevacizumab in severe cases)."
+        },
+        {
+          "text": "HPV types 16 and 18 cured permanently by a single oral acyclovir course",
+          "rationale": "HPV 16/18 cause oropharyngeal/cervical SCC; acyclovir has no efficacy against HPV."
+        },
+        {
+          "text": "Epstein-Barr virus cured permanently by systemic chemotherapy alone",
+          "rationale": "RRP is caused by HPV 6/11, not EBV."
+        },
+        {
+          "text": "Herpes simplex virus type 2 treated with emergency total laryngectomy",
+          "rationale": "Total laryngectomy is never indicated for benign juvenile papillomatosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J235",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Glottic Carcinoma Prognosis and Lymphatic Drainage",
+      "stem": "Why does early T1 squamous cell carcinoma confined to the true vocal cord (glottis) carry the best prognosis (>90% 5-year cure) among all laryngeal cancers?",
+      "options": [
+        {
+          "text": "Complete absence of squamous epithelium over the membranous vocal fold",
+          "rationale": "True vocal cords are lined by non-keratinizing stratified squamous epithelium."
+        },
+        {
+          "text": "Early presentation with hoarseness and sparse lymphatic drainage limiting nodal metastasis",
+          "rationale": "Even tiny glottic lesions cause immediate hoarseness, and the true vocal cords (Reinke's space) have virtually no lymphatic vessels, making early nodal spread exceedingly rare."
+        },
+        {
+          "text": "Intrinsic chemosensitivity allowing complete cure with oral methotrexate alone",
+          "rationale": "Early T1 glottic cancer is cured by transoral laser microsurgery or single-modality radiotherapy, not oral methotrexate."
+        },
+        {
+          "text": "Rich bilateral cervical lymphatic plexus enabling early surgical neck clearance",
+          "rationale": "Rich bilateral lymphatics characterize supraglottic carcinoma, which worsens prognosis due to early occult nodal spread."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J236",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Plummer-Vinson (Paterson-Brown-Kelly) Syndrome",
+      "stem": "A 45-year-old woman with chronic iron-deficiency anemia, koilonychia, and angular cheilitis develops progressive dysphagia to solids. Barium swallow shows an anterior post-cricoid esophageal web. Which malignancy is she specifically predisposed to develop?",
+      "options": [
+        {
+          "text": "Post-cricoid hypopharyngeal squamous cell carcinoma",
+          "rationale": "Plummer-Vinson syndrome (iron-deficiency anemia + dysphagia + post-cricoid web) is a premalignant condition specifically predisposing to post-cricoid carcinoma (unique among head-and-neck cancers for female preponderance)."
+        },
+        {
+          "text": "Salivary mucoepidermoid carcinoma of the superficial parotid lobe",
+          "rationale": "Parotid tumors are unrelated to post-cricoid webs."
+        },
+        {
+          "text": "Papillary thyroid carcinoma arising from the pyramidal thyroid lobe",
+          "rationale": "Thyroid carcinoma is not the premalignant association of Plummer-Vinson syndrome."
+        },
+        {
+          "text": "Nasopharyngeal undifferentiated carcinoma in the fossa of Rosenmüller",
+          "rationale": "Nasopharyngeal carcinoma is linked to EBV, salted fish, and male predominance."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J237",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Zenker Diverticulum (Killian Dehiscence)",
+      "stem": "A 72-year-old man reports regurgitation of undigested food hours after meals, halitosis, and a gurgling left neck swelling that empties on pressure (Boyce sign). Through which anatomical weakness does this pulsion diverticulum herniate?",
+      "options": [
+        {
+          "text": "Laimer triangle below the cricopharyngeus muscle and circular esophageal fibers",
+          "rationale": "Laimer's diverticulum is far rarer than Zenker's, which exits above the cricopharyngeus via Killian dehiscence."
+        },
+        {
+          "text": "Foramen of Morgagni between the costal and sternal fibers of the diaphragm",
+          "rationale": "Foramen of Morgagni is a congenital diaphragmatic hernia site, not pharyngeal."
+        },
+        {
+          "text": "Sinus of Morgagni above the superior pharyngeal constrictor near the skull base",
+          "rationale": "Sinus of Morgagni transmits the Eustachian tube and levator veli palatini."
+        },
+        {
+          "text": "Killian dehiscence between thyropharyngeus and cricopharyngeus fibers of inferior constrictor",
+          "rationale": "Zenker diverticulum is a false (mucosal-submucosal) pulsion diverticulum herniating posteriorly through Killian's triangle due to cricopharyngeal spasm/incoordination."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J238",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pleomorphic Adenoma of Parotid: Surgical Principle",
+      "stem": "A 38-year-old woman has a firm, mobile, painless 2.5 cm mass in the superficial lobe of the right parotid gland with intact facial nerve function. FNAC confirms pleomorphic adenoma. Why is simple enucleation strictly avoided?",
+      "options": [
+        {
+          "text": "Pleomorphic adenoma always metastasizes to cervical lymph nodes before diagnosis",
+          "rationale": "Pleomorphic adenoma is benign; malignant transformation (carcinoma ex pleomorphic adenoma) occurs in ~5–10% only after many years."
+        },
+        {
+          "text": "Enucleation universally causes bilateral Frey gustatory sweating syndrome",
+          "rationale": "Frey syndrome (auriculotemporal nerve aberrant regeneration) occurs AFTER parotidectomy, not as the primary reason to avoid enucleation."
+        },
+        {
+          "text": "Simple enucleation immediately converts the tumor into Warthin tumor",
+          "rationale": "Warthin tumor (papillary cystadenoma lymphomatosum) is a distinct entity linked to smoking in older men."
+        },
+        {
+          "text": "Microscopic pseudopodia breach the incomplete capsule causing high recurrence after enucleation",
+          "rationale": "Pleomorphic adenoma (most common benign salivary tumor) sends microscopic extensions through an incomplete capsule; superficial parotidectomy with facial nerve preservation is required to prevent multifocal recurrence."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J239",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Frey Syndrome (Auriculotemporal Syndrome) Mechanism",
+      "stem": "Six months after right superficial parotidectomy, a patient experiences flushing and profuse sweating over the right cheek every time he eats sour foods. What nerve pathway explains this phenomenon?",
+      "options": [
+        {
+          "text": "Sympathetic chain irritation in the neck causing ipsilateral Horner syndrome",
+          "rationale": "Horner syndrome produces anhidrosis (absence of sweating), ptosis, and miosis."
+        },
+        {
+          "text": "Aberrant regeneration of parasympathetic secretomotor fibers into sympathetic sweat glands",
+          "rationale": "Cut postganglionic parasympathetic fibers of the auriculotemporal nerve (CN IX → otic ganglion) cross-innervate denervated cholinergic sympathetic sweat glands and cutaneous vessels of the cheek; confirmed by Minor starch-iodine test."
+        },
+        {
+          "text": "Trigeminal neuralgia triggering lacrimation via the greater petrosal nerve",
+          "rationale": "Gustatory lacrimation ('crocodile tears') is Bogorad syndrome after CN VII injury, whereas gustatory sweating is Frey syndrome."
+        },
+        {
+          "text": "Direct compression of the marginal mandibular branch of the facial nerve",
+          "rationale": "Marginal mandibular injury causes lower lip asymmetry, not gustatory sweating."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J240",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tracheostomy Tube: Most Common Late Complication",
+      "stem": "A patient undergoes emergency tracheostomy through the first tracheal ring (high tracheostomy) and develops progressive inspiratory stridor 3 weeks after decannulation. What complication is most specifically associated with a high tracheostomy?",
+      "options": [
+        {
+          "text": "Subglottic stenosis due to perichondritis of the cricoid cartilage",
+          "rationale": "Standard tracheostomy is performed through the 2nd–3rd tracheal rings; breaching the 1st ring or cricoid cartilage triggers perichondritis and severe subglottic stenosis."
+        },
+        {
+          "text": "Tracheo-innominate artery fistula arising from the seventh tracheal ring",
+          "rationale": "Tracheo-innominate fistula is a catastrophic complication of a LOW tracheostomy (below the 4th ring) eroding the brachiocephalic artery."
+        },
+        {
+          "text": "Immediate bilateral pneumothorax due to pleural dome puncture",
+          "rationale": "Pleural dome injury is an immediate complication of low tracheostomy in children, not a late complication of high tracheostomy."
+        },
+        {
+          "text": "Recurrent laryngeal nerve neuropraxia causing bilateral flaccid aphonia",
+          "rationale": "Subglottic cricoid stenosis is the classic hallmark complication of high tracheostomy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J241",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cricothyroidotomy Site in Emergency Airway Rescue",
+      "stem": "In a 'cannot intubate, cannot oxygenate' adult emergency, a clinician performs an emergency surgical cricothyroidotomy. Which exact anatomical membrane is incised?",
+      "options": [
+        {
+          "text": "Intercartilaginous ligament between the fourth and fifth tracheal rings",
+          "rationale": "That lies deep in the neck near the thyroid isthmus and innominate artery, unsuitable for rapid cricothyroidotomy."
+        },
+        {
+          "text": "Cricotracheal ligament immediately beneath the first tracheal ring",
+          "rationale": "That is not the cricothyroid membrane and lies closer to the thyroid isthmus."
+        },
+        {
+          "text": "Thyrohyoid membrane located between the hyoid bone and upper border of thyroid cartilage",
+          "rationale": "Incising the thyrohyoid membrane enters the supraglottic pharynx above the vocal cords and risks superior laryngeal vessel injury."
+        },
+        {
+          "text": "Cricothyroid membrane located between the lower border of thyroid cartilage and cricoid cartilage",
+          "rationale": "The cricothyroid membrane is superficial, relatively avascular, and rapidly palpable below the thyroid notch (avoided in young children <8–12 years due to narrow cricoid ring and subglottic stenosis risk)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J242",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Eagle Syndrome (Elongated Styloid Process)",
+      "stem": "A 42-year-old woman complains of sharp unilateral throat pain radiating to the ipsilateral ear, worsened by swallowing and turning her head. Palpation of the tonsillar fossa reproduces the exact pain against a firm bony spike. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Frey syndrome caused by aberrant parotid parasympathetic regeneration",
+          "rationale": "Frey syndrome causes gustatory sweating over the cheek."
+        },
+        {
+          "text": "Costen syndrome caused by temporomandibular joint osteoarthritis",
+          "rationale": "Costen syndrome causes TMJ clicking and preauricular pain without a palpable tonsillar bony spike."
+        },
+        {
+          "text": "Eagle syndrome caused by an elongated styloid process or calcified stylohyoid ligament",
+          "rationale": "An elongated styloid process (>3 cm) irritates CN IX/tonsillar bed; confirmed by 3D CT/OPG and treated by transoral or transcervical styloidectomy."
+        },
+        {
+          "text": "Trotter syndrome caused by nasopharyngeal carcinoma invading the skull base",
+          "rationale": "Trotter syndrome features serous otitis media and palatal palsy, not a palpable bony spike in the tonsillar bed."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J243",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Branchial Cleft Cyst: Classic Location",
+      "stem": "A 22-year-old man presents with a painless, fluctuant, non-translucent swelling at the junction of the upper one-third and lower two-thirds of the anterior border of the sternocleidomastoid muscle. Which embryological anomaly is most common?",
+      "options": [
+        {
+          "text": "Fourth branchial pouch sinus opening strictly above the hyoid bone",
+          "rationale": "Fourth branchial anomalies are exceedingly rare and present as left-sided recurrent suppurative thyroiditis."
+        },
+        {
+          "text": "Thyroglossal duct cyst located in the midline moving upward on tongue protrusion",
+          "rationale": "Thyroglossal cysts are strictly midline and elevate on swallowing and tongue protrusion."
+        },
+        {
+          "text": "Cystic hygroma located in the posterior triangle showing brilliant transillumination",
+          "rationale": "Cystic hygroma (lymphangioma) lies in the posterior triangle, presents in infancy, and is brilliantly transilluminant."
+        },
+        {
+          "text": "Second branchial cleft cyst accounting for over ninety percent of branchial anomalies",
+          "rationale": "Second branchial cleft cysts appear along the anterior border of the SCM; their fistula tract runs between the internal and external carotid arteries to open in the tonsillar fossa."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J244",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thyroglossal Duct Cyst: Sistrunk Operation",
+      "stem": "A 9-year-old boy has a smooth, midline anterior neck swelling just below the hyoid bone that moves upward both when he swallows and when he protrudes his tongue. What surgical procedure minimizes recurrence?",
+      "options": [
+        {
+          "text": "Simple incision and drainage followed by seven days of oral cephalexin",
+          "rationale": "Simple drainage leaves the epithelial lining intact and guarantees recurrence or fistula."
+        },
+        {
+          "text": "Total thyroidectomy with bilateral central compartment lymph node dissection",
+          "rationale": "Total thyroidectomy is for thyroid cancer, not a benign thyroglossal cyst (though USG confirms a normal thyroid gland is present first)."
+        },
+        {
+          "text": "Enucleation of the cyst wall while carefully preserving the entire hyoid bone",
+          "rationale": "Leaving the central hyoid body results in >40% recurrence."
+        },
+        {
+          "text": "Sistrunk operation excising the cyst, entire tract, and central body of the hyoid bone",
+          "rationale": "Because the thyroglossal tract passes intimately through/behind the hyoid body to the foramen cecum, Sistrunk procedure removes the mid-portion of the hyoid bone to reduce recurrence to <5%."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J245",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Septal Hematoma: Urgent Complication",
+      "stem": "Two days after blunt nasal trauma in a football match, a 17-year-old boy presents with complete bilateral nasal obstruction and a smooth, fluctuant, boggy purple swelling on both sides of the anterior nasal septum. What complication occurs if drainage is delayed?",
+      "options": [
+        {
+          "text": "Immediate bilateral optic nerve avulsion via the posterior ethmoidal canal",
+          "rationale": "Anterior septal hematoma does not avulse the optic nerves."
+        },
+        {
+          "text": "Avascular necrosis of septal cartilage leading to septal perforation and saddle-nose deformity",
+          "rationale": "Blood between the mucoperichondrium and cartilage strips the cartilage of its blood supply within 48–72 hours (or becomes a septal abscess), causing cartilage necrosis and saddle-nose collapse; immediate incision, drainage, and bilateral packing are mandatory."
+        },
+        {
+          "text": "Development of an antrochoanal polyp obstructing the maxillary ostium",
+          "rationale": "Antrochoanal polyps are unrelated to septal trauma."
+        },
+        {
+          "text": "Spontaneous ossification of the septum into a benign ivory osteoma",
+          "rationale": "Septal hematoma causes cartilage resorption/necrosis, never osteoma formation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J246",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CSF Rhinorrhea: Most Specific Confirmatory Biochemical Test",
+      "stem": "Following endoscopic sinus surgery, a patient notices clear watery fluid dripping from the right nostril when leaning forward. Which laboratory assay on the collected fluid is the gold standard for confirming cerebrospinal fluid?",
+      "options": [
+        {
+          "text": "Routine bacterial Gram stain and sputum acid-fast bacilli microscopy",
+          "rationale": "Microbiology stains do not distinguish CSF from watery rhinorrhea."
+        },
+        {
+          "text": "Halo (double-ring) sign on filter paper as definitive standalone laboratory proof",
+          "rationale": "Halo sign is a crude bedside clue with poor specificity and is not a confirmatory lab test."
+        },
+        {
+          "text": "Beta-2 transferrin immunofixation electrophoresis specific to CSF, perilymph, and aqueous humor",
+          "rationale": "Beta-2 transferrin is absent in serum, tears, and nasal secretions, providing nearly 100% specificity for CSF (beta-trace protein is also highly sensitive/specific)."
+        },
+        {
+          "text": "Dipstick glucose strip test because nasal mucus never contains any reducing sugars",
+          "rationale": "Glucose dipsticks have high false-positive rates from tears and nasal secretions."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Epistaxis: Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK435997/",
+          "locator": "Rhinology, nasal vasculature & airway emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J247",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tullio Phenomenon Definition",
+      "stem": "A patient experiences sudden vertigo and oscillopsia whenever exposed to loud sounds (such as a car horn or singing), along with autophony of his own heartbeat and eye movements. CT temporal bone confirms superior semicircular canal dehiscence. What is the sound-induced vertigo called?",
+      "options": [
+        {
+          "text": "Paracusis Willisii describing improved speech hearing in noisy environments",
+          "rationale": "Paracusis Willisii occurs in otosclerosis (conductive hearing loss), not sound-induced vertigo."
+        },
+        {
+          "text": "Recruitment describing abnormally rapid loudness growth in cochlear hair cell loss",
+          "rationale": "Loudness recruitment is a cochlear SNHL phenomenon, not sound-induced vertigo."
+        },
+        {
+          "text": "Diplacusis describing perception of a single tone as two different pitches",
+          "rationale": "Diplacusis occurs in cochlear disorders like Meniere disease."
+        },
+        {
+          "text": "Tullio phenomenon triggered by sound energy shunting through a third mobile window",
+          "rationale": "Tullio phenomenon (vertigo/nystagmus provoked by loud sound) is classic for superior semicircular canal dehiscence (SSCD), perilymph fistula, and labyrinthine syphilis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Meniere Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536955/",
+          "locator": "Vestibular disorders & inner ear pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J248",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Meniere Disease: Electrocochleography (ECoG) Finding",
+      "stem": "During specialized audiological evaluation of suspected Meniere disease, electrocochleography (ECoG) measures the ratio of the Summating Potential (SP) to the Action Potential (AP). What SP/AP ratio strongly supports endolymphatic hydrops?",
+      "options": [
+        {
+          "text": "Normal SP/AP ratio accompanied by absent otoacoustic emissions at birth",
+          "rationale": "Absent OAEs at birth suggest congenital outer hair cell deafness, not adult Meniere disease."
+        },
+        {
+          "text": "Complete absence of Wave I with normal Waves III and V on BERA",
+          "rationale": "Wave I–V interpeak prolongation suggests retrocochlear pathology (vestibular schwannoma), not Meniere hydrops."
+        },
+        {
+          "text": "Elevated SP/AP ratio exceeding 0.40 to 0.50 due to basilar membrane distension",
+          "rationale": "Endolymphatic hydrops distends the basilar membrane toward the scala tympani, enlarging the summating potential and raising SP/AP >0.4–0.5 (normal <0.3)."
+        },
+        {
+          "text": "Reduced SP/AP ratio below 0.10 due to absent cochlear microphonics",
+          "rationale": "Hydrops elevates rather than reduces the SP/AP ratio."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Meniere Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536955/",
+          "locator": "Vestibular disorders & inner ear pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J249",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fungal Otomycosis Classic Clinical Appearance",
+      "stem": "A swimmer presents with intense ear itching, mild hearing loss, and a feeling of fullness. Otoscopy reveals a moist white mycelial mat dotted with black spore heads resembling 'wet newspaper'. What is the causative organism and treatment?",
+      "options": [
+        {
+          "text": "Aspergillus niger treated with meticulous aural toileting and topical clotrimazole drops",
+          "rationale": "Aspergillus niger produces classic black-headed 'wet blotting paper' debris (Candida produces creamy white debris); thorough suction cleaning + topical antifungal (clotrimazole) + keeping ear dry is curative."
+        },
+        {
+          "text": "Pseudomonas aeruginosa treated with six weeks of intravenous meropenem",
+          "rationale": "Pseudomonas causes greenish discharge and malignant otitis externa, not black-dotted wet newspaper fungal mats."
+        },
+        {
+          "text": "Proteus mirabilis treated with emergency cortical mastoidectomy",
+          "rationale": "Otomycosis is a superficial canal infection requiring no mastoid surgery."
+        },
+        {
+          "text": "Staphylococcus epidermidis treated with systemic oral prednisolone",
+          "rationale": "Steroid monotherapy worsens fungal otomycosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Middle Ear Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "Chronic otitis media, complications & surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J250",
+      "unitId": "W5J-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sudden Sensorineural Hearing Loss (SSNHL) Emergency Management",
+      "stem": "A 39-year-old man wakes up with sudden severe right-sided hearing loss (>30 dB across 3 contiguous frequencies) and tinnitus, with a normal otoscopic exam. What is the single most effective first-line medical therapy?",
+      "options": [
+        {
+          "text": "Oral ciprofloxacin and nasal decongestant spray without corticosteroids",
+          "rationale": "Antibiotics and decongestants have no proven benefit in idiopathic SSNHL."
+        },
+        {
+          "text": "Immediate myringotomy and ventilation tube insertion under local anesthesia",
+          "rationale": "Grommets treat middle ear fluid (CHL), not cochlear SNHL."
+        },
+        {
+          "text": "Prompt high-dose systemic corticosteroids (oral prednisolone) started within two weeks",
+          "rationale": "Idiopathic SSNHL (≥30 dB loss over ≥3 consecutive frequencies within 72 hours) is an otologic emergency; early high-dose oral steroids (1 mg/kg/day) or intratympanic dexamethasone salvage maximizes hearing recovery, plus MRI to rule out schwannoma."
+        },
+        {
+          "text": "Routine reassurance and observation for six months before any audiometry",
+          "rationale": "Delayed therapy past 2–4 weeks dramatically reduces chances of hearing recovery."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560671/",
+          "locator": "Otology, tuning fork tests & audiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

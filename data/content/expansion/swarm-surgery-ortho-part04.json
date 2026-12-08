@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-surgery-ortho-part04",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5H151",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Solitary Thyroid Nodule Initial Workup",
+      "stem": "A 36-year-old woman presents with an asymptomatic 2.2-cm firm solitary nodule in the right thyroid lobe. What are the two mandatory initial diagnostic investigations?",
+      "options": [
+        {
+          "text": "Serum TSH measurement and high-resolution neck ultrasound",
+          "rationale": "Initial evaluation of every thyroid nodule begins with serum TSH (to detect autonomous hot nodules) and high-resolution thyroid ultrasound to guide FNA via TI-RADS criteria."
+        },
+        {
+          "text": "Radioactive iodine uptake scan and serum calcitonin",
+          "rationale": "Radionuclide scan is reserved only when serum TSH is suppressed (to distinguish hot from cold nodules); routine calcitonin is not first-line."
+        },
+        {
+          "text": "Contrast-enhanced neck CT and serum thyroglobulin",
+          "rationale": "Iodinated CT contrast interferes with subsequent radioactive iodine therapy, and thyroglobulin is a post-thyroidectomy tumor marker, not a screening test."
+        },
+        {
+          "text": "Whole-body FDG PET-CT and core needle biopsy",
+          "rationale": "PET-CT is not an initial diagnostic tool for solitary thyroid nodules, and FNA precedes core biopsy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Thyroid Cancer Evaluation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570634/",
+          "locator": "Initial Thyroid Nodule Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H152",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Papillary Thyroid Carcinoma Cytologic Hallmarks",
+      "stem": "Fine-needle aspiration of a hypoechoic thyroid nodule with microcalcifications shows papillae with fibrovascular cores, optically clear 'Orphan Annie eye' nuclei, intranuclear pseudoinclusions, nuclear grooves, and psammoma bodies. Which mutation is most commonly associated?",
+      "options": [
+        {
+          "text": "PAX8/PPARG fusion and RAS point mutations predominantly",
+          "rationale": "PAX8/PPARG translocations and RAS mutations are characteristically linked to follicular thyroid carcinoma."
+        },
+        {
+          "text": "BRAF V600E point mutation or RET/PTC rearrangement",
+          "rationale": "Papillary thyroid carcinoma (~80-85% of thyroid cancers) is classically associated with BRAF V600E (most common) and RET/PTC rearrangements (especially after childhood radiation exposure)."
+        },
+        {
+          "text": "Biallelic TP53 inactivation in undifferentiated spindle cells",
+          "rationale": "TP53 mutations are characteristic of aggressive anaplastic thyroid carcinoma."
+        },
+        {
+          "text": "Germline RET proto-oncogene mutation in parafollicular cells",
+          "rationale": "RET germline mutations drive hereditary medullary thyroid carcinoma (MEN2A/2B), arising from calcitonin-producing C cells."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Thyroid Cancer Evaluation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570634/",
+          "locator": "Papillary Thyroid Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H153",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Follicular Thyroid Carcinoma FNA Limitation",
+      "stem": "A 44-year-old woman undergoes FNA of a 3-cm thyroid nodule, which returns 'Bethesda IV: Follicular Neoplasm'. Why can FNA not distinguish follicular adenoma from follicular thyroid carcinoma?",
+      "options": [
+        {
+          "text": "Follicular carcinoma arises exclusively outside the thyroid capsule",
+          "rationale": "Follicular carcinoma arises within the thyroid parenchyma and invades through its own fibrous capsule."
+        },
+        {
+          "text": "Follicular carcinoma cells lack any cytologic nuclear atypia",
+          "rationale": "While nuclei look uniform, the definitive diagnostic criterion is capsular/vascular invasion rather than nuclear atypia alone."
+        },
+        {
+          "text": "Capsular or vascular invasion requires histologic architecture on lobectomy",
+          "rationale": "Follicular carcinoma is diagnosed solely by demonstrating capsular or lymphovascular invasion on permanent histopathology; cytology cannot evaluate the intact capsule."
+        },
+        {
+          "text": "Follicular cells dissolve immediately in alcohol cytology fixatives",
+          "rationale": "Follicular cells are readily seen on FNA as microfollicles; the limitation is architectural rather than fixative artifact."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Follicular Thyroid Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539775/",
+          "locator": "Diagnosis of Follicular Thyroid Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H154",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Follicular vs Papillary Thyroid Spread Route",
+      "stem": "A 55-year-old woman presents with a pathologic fracture of the femur and a 4-cm thyroid mass. Unlike papillary thyroid carcinoma, how does follicular thyroid carcinoma predominantly metastasize?",
+      "options": [
+        {
+          "text": "Direct lymphatic spread to central Level VI nodes only",
+          "rationale": "Lymphatic spread to Level VI and lateral cervical nodes is the hallmark of papillary thyroid carcinoma."
+        },
+        {
+          "text": "Perineural invasion along the vagus nerve trunk",
+          "rationale": "Perineural spread is characteristic of adenoid cystic carcinoma of the salivary glands, not follicular thyroid cancer."
+        },
+        {
+          "text": "Transcoelomic seeding into the anterior mediastinum",
+          "rationale": "Transcoelomic seeding occurs in peritoneal/pleural surfaces (e.g., ovarian cancer), not thyroid malignancies."
+        },
+        {
+          "text": "Hematogenous spread to lungs, bone, and brain",
+          "rationale": "Follicular thyroid carcinoma spreads primarily hematogenously (lungs and bone), whereas papillary thyroid carcinoma spreads predominantly via cervical lymphatics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Follicular Thyroid Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539775/",
+          "locator": "Metastatic Pattern",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H155",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Medullary Thyroid Carcinoma Preoperative Mandatory Screening",
+      "stem": "A 32-year-old man is diagnosed with medullary thyroid carcinoma on FNA (positive for calcitonin and Congo red amyloid). Before performing total thyroidectomy, what MUST be ruled out first?",
+      "options": [
+        {
+          "text": "Pituitary prolactinoma via contrast brain MRI",
+          "rationale": "Pituitary adenomas belong to MEN1 rather than MEN2."
+        },
+        {
+          "text": "Pheochromocytoma via plasma or urinary fractionated metanephrines",
+          "rationale": "MTC may be part of MEN2A or MEN2B; operating on an undiagnosed pheochromocytoma can trigger fatal intraoperative hypertensive crisis, so pheochromocytoma MUST be excluded and resected FIRST."
+        },
+        {
+          "text": "Adrenocortical carcinoma via serum DHEA-S level",
+          "rationale": "MEN2 causes adrenal medullary pheochromocytoma, not adrenocortical carcinoma."
+        },
+        {
+          "text": "Insulinoma via a 72-hour supervised fasting test",
+          "rationale": "Insulinoma is associated with MEN1 (pituitary, parathyroid, pancreas), not MEN2."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Thyroid Cancer Evaluation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570634/",
+          "locator": "Medullary Thyroid Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H156",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Anaplastic Thyroid Carcinoma Clinical Presentation",
+      "stem": "A 72-year-old woman with a long-standing multinodular goiter develops a rock-hard, rapidly enlarging anterior neck mass over 4 weeks with stridor, dysphagia, and hoarseness. All cases of anaplastic thyroid carcinoma are automatically staged as what AJCC stage?",
+      "options": [
+        {
+          "text": "Stage IV (IVA intrathyroidal, IVB extrathyroidal, IVC metastatic)",
+          "rationale": "Because of its dismal prognosis and rapid local/distant progression, every anaplastic thyroid carcinoma is automatically classified as Stage IV; BRAF V600E testing is urgent for targeted dabrafenib/trametinib therapy."
+        },
+        {
+          "text": "Stage I in patients younger than 55 years of age",
+          "rationale": "The age-55 staging cutoff applies to differentiated (papillary/follicular) thyroid cancers, NOT anaplastic carcinoma."
+        },
+        {
+          "text": "Stage II when confined strictly to one thyroid lobe",
+          "rationale": "Even small intrathyroidal anaplastic carcinomas are staged as IVA, never Stage I or II."
+        },
+        {
+          "text": "Stage III only when cervical lymph nodes are palpable",
+          "rationale": "Anaplastic thyroid cancer has no Stage I, II, or III categories in AJCC staging."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Anaplastic Thyroid Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538179/",
+          "locator": "Staging and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H157",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Post-Thyroidectomy Neck Hematoma Airway Emergency",
+      "stem": "Three hours after total thyroidectomy, a 48-year-old woman develops sudden agitation, inspiratory stridor, hypoxia, and a tense, bulging anterior neck incision. What is the immediate bedside action?",
+      "options": [
+        {
+          "text": "Obtain an urgent lateral neck radiograph and CT angiogram",
+          "rationale": "Imaging delays life-saving decompression and risks rapid anoxic cardiac arrest."
+        },
+        {
+          "text": "Administer intravenous dexamethasone and racemic epinephrine",
+          "rationale": "Medical therapy cannot relieve mechanical tracheal compression from a deep cervical hematoma."
+        },
+        {
+          "text": "Wait for the operating room to be prepared before opening sutures",
+          "rationale": "Opening the wound and strap muscles immediately at the bedside is mandatory when respiratory distress is present."
+        },
+        {
+          "text": "Immediately open the neck incision and strap muscles at the bedside",
+          "rationale": "An expanding post-thyroidectomy neck hematoma causes lethal airway obstruction via venous congestion and tracheal compression; immediately cut the skin AND strap muscle sutures at the bedside to evacuate the clot before securing the airway."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Post-Thyroidectomy Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H158",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Recurrent vs Superior Laryngeal Nerve Injury",
+      "stem": "After total thyroidectomy, an opera singer has a normal speaking voice and no stridor, but notices vocal fatigue and inability to hit high-pitched notes. Which nerve was most likely injured during ligation of the superior thyroid artery?",
+      "options": [
+        {
+          "text": "Bilateral recurrent laryngeal nerves causing paramedian cord fixation",
+          "rationale": "Bilateral RLN injury causes severe inspiratory stridor and acute airway obstruction."
+        },
+        {
+          "text": "Hypoglossal nerve supplying intrinsic tongue musculature",
+          "rationale": "Hypoglossal nerve injury causes ipsilateral tongue deviation toward the injured side."
+        },
+        {
+          "text": "External branch of the superior laryngeal nerve supplying cricothyroid",
+          "rationale": "The external branch of the SLN runs close to the superior thyroid artery and innervates the cricothyroid muscle (vocal cord tensor); injury causes loss of high pitch and vocal fatigue."
+        },
+        {
+          "text": "Unilateral recurrent laryngeal nerve supplying posterior cricoarytenoid",
+          "rationale": "Unilateral RLN injury causes hoarseness and breathy voice due to ipsilateral vocal cord paralysis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Thyroidectomy Nerve Injuries",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H159",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Post-Thyroidectomy Hypocalcemia Classic Signs",
+      "stem": "Twenty-four hours after total thyroidectomy for Graves disease, a 34-year-old woman develops perioral paresthesias, carpopedal spasm upon inflating a blood pressure cuff (Trousseau sign), and facial twitching on tapping the facial nerve (Chvostek sign). What is the most common cause?",
+      "options": [
+        {
+          "text": "Excessive intraoperative normal saline hemodilution",
+          "rationale": "Simple hemodilution does not cause frank Trousseau-positive hypocalcemic tetany."
+        },
+        {
+          "text": "Acute thyroid storm releasing excess calcitonin",
+          "rationale": "Thyroid storm causes hyperthermia, tachycardia, and delirium, not symptomatic hypocalcemia."
+        },
+        {
+          "text": "Transient hypoparathyroidism from parathyroid ischemia or inadvertent removal",
+          "rationale": "Transient hypoparathyroidism (ischemia/stunning of parathyroids) is the most common cause of post-thyroidectomy hypocalcemia, treated with IV calcium gluconate if symptomatic plus oral calcium and calcitriol."
+        },
+        {
+          "text": "Unilateral recurrent laryngeal nerve traction neurapraxia",
+          "rationale": "RLN injury causes hoarseness, not tetany or hypocalcemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Parathyroidectomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563274/",
+          "locator": "Post-Thyroidectomy Hypocalcemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H160",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Thyroid Storm Preoperative Prevention",
+      "stem": "A 30-year-old woman with Graves disease is scheduled for total thyroidectomy. Which preoperative medication regimen is administered 7-10 days before surgery to render her euthyroid and reduce thyroid gland vascularity (Wolff-Chaikoff effect)?",
+      "options": [
+        {
+          "text": "High-dose levothyroxine alone to suppress pituitary TSH",
+          "rationale": "Levothyroxine worsens thyrotoxicosis and precipitates thyroid storm in Graves disease."
+        },
+        {
+          "text": "Single dose of radioactive iodine 48 hours preoperatively",
+          "rationale": "Radioactive iodine causes acute radiation thyroiditis with hormone release and can precipitate thyroid storm."
+        },
+        {
+          "text": "Intravenous calcium gluconate and oral calcitriol alone",
+          "rationale": "Calcium/calcitriol do not control hyperthyroidism or thyroid vascularity."
+        },
+        {
+          "text": "Antithyroid drug (methimazole), beta-blocker, and Lugol iodine (SSKI)",
+          "rationale": "Patients must be rendered euthyroid with methimazole/PTU and beta-blockers, plus Lugol's iodine or SSKI for 7-10 days preoperatively to decrease thyroid blood flow and hormone release."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Preoperative Preparation in Graves Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H161",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Hyperparathyroidism Most Common Cause",
+      "stem": "A 58-year-old woman has serum calcium 11.4 mg/dL, elevated intact PTH 148 pg/mL, low serum phosphorus, and elevated 24-hour urinary calcium. What is the most common underlying etiology?",
+      "options": [
+        {
+          "text": "Solitary benign parathyroid adenoma (~80 to 85 percent)",
+          "rationale": "Solitary parathyroid adenoma accounts for 80-85% of primary hyperparathyroidism cases, followed by four-gland hyperplasia (~15%), double adenomas (~2-4%), and parathyroid carcinoma (<1%)."
+        },
+        {
+          "text": "Malignant parathyroid carcinoma invading the trachea",
+          "rationale": "Parathyroid carcinoma accounts for <1% of PHPT and presents with severe hypercalcemia (>14 mg/dL) and a palpable neck mass."
+        },
+        {
+          "text": "Ectopic PTH-related peptide secretion from lung cancer",
+          "rationale": "PTHrP malignancy-associated hypercalcemia suppresses intact serum PTH to very low levels."
+        },
+        {
+          "text": "Four-gland chief cell parathyroid hyperplasia (~85 percent)",
+          "rationale": "Four-gland hyperplasia accounts for only ~10-15% of sporadic PHPT (though it is the rule in MEN1 and lithium use)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Primary Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "Etiology of Primary Hyperparathyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H162",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Asymptomatic Primary Hyperparathyroidism Surgery Criteria",
+      "stem": "A 46-year-old asymptomatic woman has confirmed primary hyperparathyroidism with serum calcium 10.9 mg/dL (0.7 mg/dL above upper limit), eGFR 82 mL/min, and normal DEXA scan. Which single feature in her profile is an absolute guideline indication for parathyroidectomy?",
+      "options": [
+        {
+          "text": "Normal bone mineral density on lumbar DEXA",
+          "rationale": "The skeletal criterion requires osteoporosis (T-score <= -2.5) or fragility fracture."
+        },
+        {
+          "text": "Age less than 50 years at diagnosis",
+          "rationale": "International workshop criteria for surgery in asymptomatic PHPT: age <50 yr, serum Ca >1.0 mg/dL above ULN, T-score <= -2.5 or vertebral fracture, eGFR <60, 24-hr urine Ca >250-300 mg/day, or nephrolithiasis/nephrocalcinosis."
+        },
+        {
+          "text": "Serum calcium 0.7 mg/dL above the upper normal limit",
+          "rationale": "The biochemical calcium threshold for asymptomatic surgery is >1.0 mg/dL above the upper limit of normal."
+        },
+        {
+          "text": "Estimated glomerular filtration rate of 82 mL/min",
+          "rationale": "The renal dysfunction threshold for surgery is eGFR <60 mL/min/1.73 m2."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Primary Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "Indications for Parathyroidectomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H163",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parathyroid Localization Imaging Gold Standard",
+      "stem": "A patient with biochemically confirmed primary hyperparathyroidism is scheduled for minimally invasive focused parathyroidectomy. Which preoperative imaging pair provides the highest combined localization accuracy?",
+      "options": [
+        {
+          "text": "Whole-body FDG PET scan and plain neck radiograph",
+          "rationale": "FDG PET and plain X-rays are not standard localization tests for benign parathyroid adenomas."
+        },
+        {
+          "text": "Diagnostic fine-needle aspiration of all four glands",
+          "rationale": "Parathyroid FNA is avoided because it risks parathyromatosis (seeding parathyroid cells) and fibrosis."
+        },
+        {
+          "text": "Selective bilateral jugular venous sampling routinely",
+          "rationale": "Venous sampling is invasive and reserved only for difficult reoperative cases after failed noninvasive imaging."
+        },
+        {
+          "text": "High-resolution neck ultrasound and Tc-99m sestamibi scan",
+          "rationale": "Combined neck ultrasound and Tc-99m sestamibi scintigraphy (or 4D-CT when discordant/negative) achieve >95% specificity for localizing a solitary adenoma; imaging is for localization, never diagnosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Parathyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519038/",
+          "locator": "Parathyroid Localization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H164",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intraoperative PTH Miami Criterion",
+      "stem": "During minimally invasive parathyroidectomy for a right inferior parathyroid adenoma, baseline serum PTH is 180 pg/mL. According to the Miami criterion, what intraoperative PTH level 10 minutes after adenoma excision confirms biochemical cure?",
+      "options": [
+        {
+          "text": "Undetectable PTH below 1 pg/mL within 2 minutes",
+          "rationale": "Complete undetectability is not expected because the remaining three normal glands still secrete baseline PTH."
+        },
+        {
+          "text": "Normalization of serum calcium within 10 minutes",
+          "rationale": "Serum calcium falls over hours to days and cannot confirm cure within 10 minutes intraoperatively."
+        },
+        {
+          "text": "Decrease by at least 50 percent from baseline (to <=90 pg/mL)",
+          "rationale": "Because intact PTH has a half-life of only 3-5 minutes, the Miami criterion confirms cure when PTH falls by >=50% from the highest pre-incision/pre-excision baseline at 10 minutes post-excision."
+        },
+        {
+          "text": "Decrease by at least 10 percent from baseline (to <=162 pg/mL)",
+          "rationale": "A 10% drop is insufficient and indicates persistent hyperfunctioning multiglandular disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Primary Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "Intraoperative PTH Monitoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H165",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hungry Bone Syndrome Post-Parathyroidectomy",
+      "stem": "Three days after parathyroidectomy for severe long-standing primary hyperparathyroidism with osteitis fibrosa cystica, a 52-year-old man develops profound hypocalcemia (6.2 mg/dL), hypophosphatemia, hypomagnesemia, and high alkaline phosphatase, while PTH is normal. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Acute tumor lysis syndrome from parathyroid necrosis",
+          "rationale": "Tumor lysis causes hyperkalemia, hyperphosphatemia, and hyperuricemia."
+        },
+        {
+          "text": "Hungry bone syndrome from rapid skeletal mineral uptake",
+          "rationale": "Sudden withdrawal of high PTH stops osteoclast resorption while unopposed osteoblast activity rapidly pulls calcium, phosphate, and magnesium into bone (unlike hypoparathyroidism, which causes HYPERphosphatemia)."
+        },
+        {
+          "text": "Permanent iatrogenic hypoparathyroidism from four-gland removal",
+          "rationale": "Hypoparathyroidism presents with LOW PTH and HIGH serum phosphate, not normal PTH with hypophosphatemia."
+        },
+        {
+          "text": "Vitamin D intoxication from preoperative supplementation",
+          "rationale": "Vitamin D toxicity causes hypercalcemia and hyperphosphatemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Primary Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "Postoperative Hungry Bone Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H166",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Familial Hypocalciuric Hypercalcemia Trap",
+      "stem": "A 35-year-old asymptomatic man has mild hypercalcemia (10.8 mg/dL), mildly elevated PTH, and a family history of asymptomatic hypercalcemia. His 24-hour urine calcium-to-creatinine clearance ratio is 0.004 (<0.01). What is the diagnosis and correct management?",
+      "options": [
+        {
+          "text": "Familial hypocalciuric hypercalcemia (CASR mutation); avoid surgery",
+          "rationale": "FHH is an autosomal dominant inactivating mutation of the calcium-sensing receptor (CASR) causing benign hypercalcemia with Ca/Cr clearance ratio <0.01; parathyroidectomy is ineffective and contraindicated."
+        },
+        {
+          "text": "Sporadic parathyroid adenoma; urgent focused parathyroidectomy",
+          "rationale": "A Ca/Cr clearance ratio <0.01 distinguishes FHH from PHPT (which typically has ratio >0.02); surgery does not cure FHH."
+        },
+        {
+          "text": "MEN1 multigland hyperplasia; subtotal 3.5-gland parathyroidectomy",
+          "rationale": "MEN1 causes hypercalciuric PHPT with pituitary and pancreatic tumors, not benign hypocalciuria."
+        },
+        {
+          "text": "Tertiary hyperparathyroidism; total parathyroidectomy with autograft",
+          "rationale": "Tertiary HPT occurs after long-standing chronic kidney disease and renal transplantation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Primary Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "Differential Diagnosis of Hypercalcemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H167",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Secondary vs Tertiary Hyperparathyroidism",
+      "stem": "A 49-year-old man with end-stage renal disease undergoes a successful kidney transplant. One year later with normal graft function, he has persistent hypercalcemia (11.5 mg/dL) and markedly elevated PTH (420 pg/mL). What is this condition?",
+      "options": [
+        {
+          "text": "Tertiary hyperparathyroidism from autonomous parathyroid hyperplasia",
+          "rationale": "Secondary HPT (in CKD) has low/normal calcium and high PTH; when chronically stimulated glands become autonomous and continue hypersecreting PTH causing hypercalcemia post-transplant, it is tertiary hyperparathyroidism."
+        },
+        {
+          "text": "Secondary hyperparathyroidism from persistent hypocalcemia",
+          "rationale": "Secondary hyperparathyroidism is characterized by hypocalcemia or normocalcemia, not hypercalcemia."
+        },
+        {
+          "text": "Pseudohypoparathyroidism from peripheral PTH resistance",
+          "rationale": "Pseudohypoparathyroidism causes hypocalcemia, hyperphosphatemia, and Albright hereditary osteodystrophy."
+        },
+        {
+          "text": "Primary hyperparathyroidism from a sporadic solitary adenoma",
+          "rationale": "Autonomous multigland hypersecretion persisting after CKD/renal transplant defines tertiary hyperparathyroidism."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Parathyroidectomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563274/",
+          "locator": "Secondary and Tertiary Hyperparathyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H168",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parathyroid Carcinoma En Bloc Resection",
+      "stem": "During neck exploration for severe hypercalcemia (15.2 mg/dL) and PTH 10 times normal, the surgeon finds a hard, grayish-white parathyroid mass densely adherent to the right thyroid lobe and recurrent laryngeal nerve. What is the required surgical procedure?",
+      "options": [
+        {
+          "text": "Medical therapy with cinacalcet without surgical resection",
+          "rationale": "Cinacalcet palliates hypercalcemia in unresectable/metastatic disease, not localized resectable parathyroid carcinoma."
+        },
+        {
+          "text": "Simple capsular enucleation preserving the thyroid lobe",
+          "rationale": "Simple enucleation violates the tumor capsule and guarantees local recurrence and intractable hypercalcemia."
+        },
+        {
+          "text": "En bloc resection with ipsilateral thyroid lobectomy and adjacent tissue",
+          "rationale": "Suspected parathyroid carcinoma must NEVER be biopsied or ruptured (risk of parathyromatosis); en bloc resection with ipsilateral thyroid lobectomy and central nodes achieves the best chance of cure."
+        },
+        {
+          "text": "Incisional biopsy alone followed by external beam radiation",
+          "rationale": "Incisional biopsy seeds malignant cells across the neck; surgical en bloc excision is the only curative therapy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Parathyroid Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519038/",
+          "locator": "Surgical Management of Parathyroid Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H169",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MEN1 Classic 3 Ps Syndrome",
+      "stem": "A 38-year-old man presents with recurrent kidney stones (hypercalcemia), severe refractory peptic ulcer disease (gastrinoma), and bitemporal hemianopia (prolactinoma). Which gene mutation underlies this syndrome?",
+      "options": [
+        {
+          "text": "RET proto-oncogene gain-of-function on chromosome 10",
+          "rationale": "RET mutations cause MEN2A (MTC, pheochromocytoma, PHPT) and MEN2B (MTC, pheochromocytoma, mucosal neuromas, Marfanoid habitus)."
+        },
+        {
+          "text": "MEN1 tumor suppressor gene (menin) on chromosome 11q13",
+          "rationale": "MEN1 (Wermer syndrome: Parathyroid hyperplasia, Pancreatic neuroendocrine tumors, Pituitary adenomas) is caused by autosomal dominant inactivation of the MEN1 gene encoding menin."
+        },
+        {
+          "text": "VHL tumor suppressor gene on chromosome 3p25",
+          "rationale": "Von Hippel-Lindau syndrome causes hemangioblastomas, clear cell RCC, and pheochromocytoma."
+        },
+        {
+          "text": "NF1 neurofibromin gene on chromosome 17q11",
+          "rationale": "Neurofibromatosis type 1 causes cafe-au-lait spots, neurofibromas, optic gliomas, and pheochromocytoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Primary Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "Multiple Endocrine Neoplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H170",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MEN2B Phenotype and Prophylactic Thyroidectomy",
+      "stem": "A 1-year-old infant with a Marfanoid habitus and mucosal neuromas on the lips and tongue tests positive for the RET M918T mutation (MEN2B). When is prophylactic total thyroidectomy recommended?",
+      "options": [
+        {
+          "text": "Only after serum calcitonin rises above 500 pg/mL",
+          "rationale": "Waiting for markedly elevated calcitonin means invasive or metastatic MTC has already occurred."
+        },
+        {
+          "text": "Prophylactic surgery is unnecessary; monitor with annual ultrasound",
+          "rationale": "MEN2B has ~100% penetrance for aggressive early-onset MTC, making prophylactic thyroidectomy mandatory."
+        },
+        {
+          "text": "At age 18 years once adult stature is reached",
+          "rationale": "Waiting until adulthood in MEN2B virtually guarantees metastatic, incurable medullary thyroid carcinoma."
+        },
+        {
+          "text": "Within the first year of life",
+          "rationale": "MEN2B carries the highest-risk RET mutation (M918T) with aggressive medullary thyroid carcinoma developing in infancy; ATA guidelines mandate prophylactic total thyroidectomy within the first year of life."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Thyroid Cancer Evaluation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570634/",
+          "locator": "Hereditary MTC and MEN2B",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H171",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pheochromocytoma Preoperative Alpha Blockade",
+      "stem": "A 42-year-old woman with episodic headaches, diaphoresis, palpitations, and BP 210/120 mm Hg has elevated plasma free metanephrines and a 4-cm right adrenal mass on CT. What is the mandatory sequence of preoperative pharmacologic preparation?",
+      "options": [
+        {
+          "text": "High-dose intravenous furosemide to deplete intravascular volume",
+          "rationale": "Pheochromocytoma patients are already volume-contracted; diuresis worsens severe post-resection hypotension."
+        },
+        {
+          "text": "Alpha-adrenergic blockade first (phenoxybenzamine/doxazosin), then beta-blockade",
+          "rationale": "Alpha-blockade for 7-14 days plus volume/salt loading MUST precede beta-blockade; giving a beta-blocker first leaves alpha-1 vasoconstriction unopposed, precipitating hypertensive crisis and pulmonary edema."
+        },
+        {
+          "text": "Beta-adrenergic blockade first (propranolol), then alpha-blockade",
+          "rationale": "Starting beta-blockade before adequate alpha-blockade blocks beta-2 vasodilation and causes severe unopposed alpha-mediated hypertension."
+        },
+        {
+          "text": "Immediate laparoscopic adrenalectomy without blood pressure medication",
+          "rationale": "Unprepared adrenalectomy in pheochromocytoma carries high mortality from catecholamine storm during tumor manipulation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pheochromocytoma Preoperative Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H172",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Adrenal Incidentaloma Workup and Size Cutoff",
+      "stem": "A 54-year-old man undergoes abdominal CT for renal colic and is incidentally found to have a 4.8-cm heterogeneous left adrenal mass with unenhanced attenuation of 32 Hounsfield units. After biochemical workup excludes functional tumor, what is the surgical recommendation?",
+      "options": [
+        {
+          "text": "No follow-up needed because all incidentalomas are benign",
+          "rationale": "Lesions >=4 cm with high unenhanced attenuation (>20 HU) carry significant malignancy risk (~10-25%)."
+        },
+        {
+          "text": "CT-guided core needle biopsy as the mandatory first step",
+          "rationale": "Adrenal biopsy cannot reliably distinguish benign adenoma from adrenocortical carcinoma, risks tumor seeding, and is dangerous if pheochromocytoma is unexcluded."
+        },
+        {
+          "text": "Annual ultrasound monitoring until mass exceeds 8 cm",
+          "rationale": "Waiting until 8 cm allows potentially curable adrenocortical carcinoma to invade vena cava or metastasize."
+        },
+        {
+          "text": "Surgical adrenalectomy due to size >=4 cm and malignant features",
+          "rationale": "Nonfunctional adrenal incidentalomas >=4 cm (or with suspicious imaging: HU >10-20, irregular margins, poor contrast washout <40-60%) warrant adrenalectomy due to high risk of adrenocortical carcinoma."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Adrenal Incidentaloma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H173",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Aldosteronism Conn Syndrome Localization",
+      "stem": "A 47-year-old man has resistant hypertension, hypokalemia (2.9 mEq/L), and an elevated aldosterone-to-renin ratio confirmed by saline suppression testing. Abdominal CT shows a subtle 1-cm left adrenal nodule. What is the gold-standard test to confirm unilateral disease before adrenalectomy?",
+      "options": [
+        {
+          "text": "Bilateral adrenal venous sampling (AVS) for aldosterone/cortisol ratio",
+          "rationale": "In patients >35 years old, CT can miss microadenomas or identify nonfunctional incidentalomas; bilateral adrenal venous sampling is the gold standard to distinguish unilateral adenoma (surgical) from bilateral hyperplasia (medical eplerenone/spironolactone)."
+        },
+        {
+          "text": "High-dose dexamethasone suppression test overnight",
+          "rationale": "Dexamethasone suppression evaluates Cushing syndrome, not primary hyperaldosteronism."
+        },
+        {
+          "text": "Percutaneous biopsy of the left adrenal nodule",
+          "rationale": "Biopsy cannot determine functional aldosterone hypersecretion."
+        },
+        {
+          "text": "MIBG nuclear scintigraphy of the retroperitoneum",
+          "rationale": "MIBG scintigraphy localizes pheochromocytoma/paraganglioma, not aldosterone-producing adenomas."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Primary Hyperaldosteronism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H174",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Insulinoma Whipple Triad",
+      "stem": "A 44-year-old woman experiences recurrent morning confusion and diaphoresis relieved by orange juice. During a supervised 72-hour fast, blood glucose drops to 38 mg/dL with inappropriately high serum insulin, elevated C-peptide, and negative sulfonylurea screen. What is the diagnosis and standard treatment?",
+      "options": [
+        {
+          "text": "Glucagonoma; distal pancreatectomy for necrolytic erythema",
+          "rationale": "Glucagonoma causes hyperglycemia (diabetes), necrolytic migratory erythema, and weight loss."
+        },
+        {
+          "text": "Factitious exogenous insulin injection; psychiatric counseling",
+          "rationale": "Exogenous insulin suppresses endogenous C-peptide to very low/undetectable levels."
+        },
+        {
+          "text": "Pancreatic insulinoma; surgical enucleation or parenchyma-sparing resection",
+          "rationale": "Whipple's triad (hypoglycemic symptoms, glucose <50 mg/dL, relief with glucose) with elevated insulin and C-peptide confirms endogenous insulinoma (~90% benign, solitary); enucleation is preferred if >2-3 mm from main pancreatic duct."
+        },
+        {
+          "text": "Zollinger-Ellison gastrinoma; high-dose proton pump inhibitor",
+          "rationale": "Gastrinoma causes refractory peptic ulcers and secretory diarrhea, not fasting hypoglycemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Insulinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H175",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gastrinoma Triangle Anatomical Boundaries",
+      "stem": "A 46-year-old man with Zollinger-Ellison syndrome has recurrent jejunal ulcers and fasting gastrin >1,000 pg/mL with gastric pH <2. Where are 70-90% of sporadic gastrinomas anatomically located?",
+      "options": [
+        {
+          "text": "Tail of the pancreas adjacent to the splenic hilum",
+          "rationale": "While insulinomas distribute evenly across the pancreas, gastrinomas cluster overwhelmingly inside the gastrinoma triangle (duodenal wall > pancreatic head)."
+        },
+        {
+          "text": "Gastric antrum along the lesser curvature near incisura",
+          "rationale": "G-cells reside in the antrum, but gastrinomas almost always arise in the duodenum or pancreatic head."
+        },
+        {
+          "text": "Passaro gastrinoma triangle",
+          "rationale": "The gastrinoma triangle is bounded by the junction of cystic and common bile ducts superiorly, junction of 2nd and 3rd parts of duodenum inferiorly, and junction of neck and body of pancreas medially."
+        },
+        {
+          "text": "Ampulla of Vater strictly within the sphincter of Oddi",
+          "rationale": "Most gastrinomas are submucosal duodenal wall or pancreatic head lesions within Passaro's triangle, not restricted to the ampulla."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Zollinger-Ellison Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H176",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "VIPoma WDHA Verner-Morrison Syndrome",
+      "stem": "A 53-year-old man presents with profuse watery diarrhea (>5 L/day persisting during fasting), severe hypokalemia (2.4 mEq/L), and achlorhydria. CT shows a 5-cm hypervascular mass in the tail of the pancreas. What is this syndrome?",
+      "options": [
+        {
+          "text": "VIPoma (Verner-Morrison or pancreatic cholera syndrome)",
+          "rationale": "VIPoma secretes vasoactive intestinal peptide, causing WDHA syndrome (Watery Diarrhea, Hypokalemia, Achlorhydria); initial management is fluid/electrolyte replacement and octreotide followed by surgical resection."
+        },
+        {
+          "text": "Carcinoid syndrome causing flushing and wheezing",
+          "rationale": "Carcinoid syndrome causes episodic flushing, secretory diarrhea, bronchospasm, and right-sided valvular fibrosis from serotonin."
+        },
+        {
+          "text": "Glucagonoma causing migratory skin rash and anemia",
+          "rationale": "Glucagonoma presents with 4 Ds: Diabetes, Dermatitis (necrolytic migratory erythema), DVT, and Depression."
+        },
+        {
+          "text": "Somatostatinoma causing steatorrhea and gallstones",
+          "rationale": "Somatostatinoma causes diabetes, cholelithiasis, and steatorrhea via inhibition of GI hormones."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pancreatic Neuroendocrine Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H177",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thyroglossal Duct Cyst Sistrunk Procedure",
+      "stem": "A 9-year-old boy has a painless, smooth, 2-cm midline anterior neck mass just below the hyoid bone that moves upward both with swallowing and with tongue protrusion. What is the definitive surgical operation?",
+      "options": [
+        {
+          "text": "Incision and drainage with 6 weeks of oral clindamycin",
+          "rationale": "I&D is reserved only for an acutely infected abscess prior to definitive elective Sistrunk excision."
+        },
+        {
+          "text": "Simple cyst enucleation sparing the hyoid bone",
+          "rationale": "Leaving the central hyoid bone and tract behind results in a very high recurrence rate."
+        },
+        {
+          "text": "Total thyroidectomy with central neck lymph node dissection",
+          "rationale": "Total thyroidectomy is only needed if ectopic thyroid is the sole functioning thyroid tissue (always check ultrasound first!) or papillary carcinoma arises inside the cyst."
+        },
+        {
+          "text": "Sistrunk procedure excising cyst, tract, and central hyoid bone",
+          "rationale": "A thyroglossal duct cyst elevates with tongue protrusion; simple cyst excision has >40% recurrence, whereas the Sistrunk procedure (removing cyst, entire tract to foramen cecum, and central body of hyoid bone) reduces recurrence to <5%."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Thyroglossal Duct Cyst",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H178",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Branchial Cleft Cyst Second Arch Anatomy",
+      "stem": "A 22-year-old man presents with a painless, fluctuant, lateral neck swelling along the anterior border of the sternocleidomastoid muscle at the junction of its upper and middle thirds. Which branchial anomaly is most common (>90%) and where does its tract course?",
+      "options": [
+        {
+          "text": "First branchial cleft cyst tracking through the parotid gland",
+          "rationale": "First branchial cleft cysts (<10%) occur near the external auditory canal and parotid gland."
+        },
+        {
+          "text": "Second branchial cleft cyst tracking between internal and external carotids",
+          "rationale": "Second branchial cleft anomalies are the most common (>90%), located anterior to the SCM, with tracts coursing between the internal and external carotid arteries to end in the tonsillar fossa."
+        },
+        {
+          "text": "Third branchial cleft cyst ending in the pyriform sinus",
+          "rationale": "Third and fourth branchial anomalies are rare and present lower in the neck or with recurrent left-sided suppurative thyroiditis."
+        },
+        {
+          "text": "Midline thyroglossal duct cyst beneath the mylohyoid",
+          "rationale": "Thyroglossal cysts are strictly midline and move with tongue protrusion, unlike lateral branchial cleft cysts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Branchial Cleft Anomalies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H179",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cystic Hygroma Lymphatic Malformation",
+      "stem": "A newborn has a large, soft, compressible, brilliantly transilluminant swelling in the posterior triangle of the neck. What is the diagnosis and preferred initial therapy for macrocystic lesions?",
+      "options": [
+        {
+          "text": "Branchial cleft cyst; immediate newborn radical neck dissection",
+          "rationale": "Branchial cleft cysts lie along the anterior SCM border and do not brilliantly transilluminate like macrocystic hygromas."
+        },
+        {
+          "text": "Ranula of the sublingual gland; floor-of-mouth marsupialization",
+          "rationale": "Ranulas arise in the floor of the mouth from the sublingual gland, not the posterior triangle."
+        },
+        {
+          "text": "Carotid body chemodectoma; urgent carotid artery resection",
+          "rationale": "Carotid body tumors are firm, pulsatile, non-transilluminant masses at the carotid bifurcation in adults."
+        },
+        {
+          "text": "Cystic hygroma (lymphatic malformation); sclerotherapy or surgical excision",
+          "rationale": "Cystic hygroma is a congenital macrocystic lymphatic malformation classically in the posterior triangle of the neck that brilliantly transilluminates; OK-432/doxycycline/bleomycin sclerotherapy or complete surgical excision is used."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cystic Hygroma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H180",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Carotid Body Tumor Shamblin and Lyre Sign",
+      "stem": "A 45-year-old man living at high altitude presents with a painless, pulsatile lateral neck mass that moves horizontally (side-to-side) but NOT vertically (Fontaine sign). Angiography shows splaying of the internal and external carotid arteries ('lyre sign'). What is contraindicated?",
+      "options": [
+        {
+          "text": "Complete surgical excision along the subadventitial white line",
+          "rationale": "Subadventitial surgical resection is the definitive curative treatment."
+        },
+        {
+          "text": "Fine-needle aspiration or incisional biopsy of the hypervascular tumor",
+          "rationale": "Carotid body tumors (paragangliomas/chemodectomas) are intensely vascular; biopsy risks catastrophic hemorrhage and pseudoaneurysm—diagnosis is by imaging (CTA/MRA showing lyre sign) followed by subadventitial surgical excision."
+        },
+        {
+          "text": "Preoperative plasma metanephrine screening for catecholamine secretion",
+          "rationale": "Screening for functional catecholamine secretion is appropriate before operating on paragangliomas."
+        },
+        {
+          "text": "Preoperative selective arterial embolization for large Shamblin III tumors",
+          "rationale": "Preoperative embolization reduces intraoperative blood loss in large (>4-5 cm) carotid body tumors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Carotid Body Tumor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H181",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pleomorphic Adenoma Parotid Surgical Principle",
+      "stem": "A 42-year-old woman has a painless, firm, mobile 2.5-cm mass in the superficial lobe of the right parotid gland with intact facial nerve function. FNA confirms pleomorphic adenoma. What is the standard surgical procedure?",
+      "options": [
+        {
+          "text": "Simple extracapsular enucleation without nerve dissection",
+          "rationale": "Simple enucleation leaves microscopic pseudopods behind, leading to high multifocal recurrence and risk of carcinoma ex pleomorphic adenoma."
+        },
+        {
+          "text": "Total parotidectomy with intentional facial nerve sacrifice",
+          "rationale": "CN VII is preserved unless directly invaded by high-grade malignancy."
+        },
+        {
+          "text": "Superficial parotidectomy with facial nerve identification and preservation",
+          "rationale": "Pleomorphic adenoma (most common benign salivary tumor) has microscopic pseudopods piercing its capsule; simple enucleation causes >30% recurrence, so superficial parotidectomy preserving CN VII is standard."
+        },
+        {
+          "text": "Definitive external beam radiation therapy without surgery",
+          "rationale": "Pleomorphic adenoma is radioresistant and requires surgical excision."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pleomorphic Adenoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H182",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Warthin Tumor Parotid Epidemiology",
+      "stem": "A 64-year-old heavy smoker presents with painless bilateral masses in the tails of both parotid glands. Tc-99m pertechnetate scan shows focal 'hot' uptake. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Warthin tumor (papillary cystadenoma lymphomatosum)",
+          "rationale": "Warthin tumor is the second most common benign parotid tumor, strongly linked to smoking, most often bilateral (~10%), occurs almost exclusively in the parotid tail of older men, and is 'hot' on Tc-99m scan."
+        },
+        {
+          "text": "Adenoid cystic carcinoma with perineural spread",
+          "rationale": "Adenoid cystic carcinoma is a painful malignant tumor with strong perineural invasion, not bilateral hot parotid tail masses."
+        },
+        {
+          "text": "Acinic cell carcinoma with serous differentiation",
+          "rationale": "Acinic cell carcinoma is a rare low-grade unilateral malignancy, not strongly smoking-associated bilateral hot tumors."
+        },
+        {
+          "text": "Mucoepidermoid carcinoma of the minor salivary glands",
+          "rationale": "Mucoepidermoid carcinoma is the most common malignant salivary tumor and is unilateral and 'cold' on Tc-99m scan."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Warthin Tumor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H183",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Salivary Gland Malignancy Most Common Types",
+      "stem": "Which pairing correctly identifies the most common malignant tumor of the parotid gland versus the most common malignant tumor of the submandibular/minor salivary glands (notorious for perineural invasion)?",
+      "options": [
+        {
+          "text": "Mucoepidermoid carcinoma (parotid); adenoid cystic carcinoma (submandibular/minor)",
+          "rationale": "Mucoepidermoid carcinoma is the most common malignant salivary tumor overall (especially parotid); adenoid cystic carcinoma predominates in submandibular/minor glands and shows relentless perineural invasion and late lung metastases."
+        },
+        {
+          "text": "Polymorphous adenocarcinoma (parotid); oncocytoma (submandibular)",
+          "rationale": "Oncocytoma is a rare benign salivary tumor."
+        },
+        {
+          "text": "Adenoid cystic carcinoma (parotid); Warthin tumor (submandibular)",
+          "rationale": "Warthin tumor is benign and confined almost exclusively to the parotid gland."
+        },
+        {
+          "text": "Squamous cell carcinoma (parotid); pleomorphic adenoma (minor)",
+          "rationale": "Pleomorphic adenoma is benign, and primary parotid SCC is rare (most parotid SCCs are cutaneous metastases)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Salivary Gland Malignancies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H184",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Frey Syndrome Post-Parotidectomy Mechanism",
+      "stem": "Six months after a superficial parotidectomy, a 48-year-old man experiences flushing and profuse sweating over his right cheek whenever he eats sour foods. What is the underlying mechanism?",
+      "options": [
+        {
+          "text": "Direct injury to the marginal mandibular branch of CN VII",
+          "rationale": "Marginal mandibular injury causes ipsilateral lower lip droop, not gustatory sweating."
+        },
+        {
+          "text": "Aberrant regeneration of auriculotemporal parasympathetic fibers to sweat glands",
+          "rationale": "Frey syndrome (gustatory sweating) results from cut parasympathetic secretomotor fibers of the auriculotemporal nerve (CN V3/IX) regenerating into denervated sympathetic sweat glands and skin vessels; botulinum toxin A is first-line treatment."
+        },
+        {
+          "text": "Traumatic neuroma of the great auricular sensory nerve",
+          "rationale": "Great auricular nerve injury causes earlobe numbness and localized neuroma pain, not flushing/sweating with meals."
+        },
+        {
+          "text": "Postoperative parotid salivary fistula through the skin",
+          "rationale": "A salivary fistula drains clear saliva from a punctate opening rather than causing diffuse cheek flushing and sweating."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Frey Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H185",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Submandibular Sialolithiasis vs Parotid",
+      "stem": "A 38-year-old man reports painful swelling beneath his right mandible that worsens sharply during meals and subsides afterward. Why do >80% of salivary stones occur in the submandibular (Wharton) duct rather than the parotid (Stensen) duct?",
+      "options": [
+        {
+          "text": "Absence of myoepithelial cells around submandibular acini",
+          "rationale": "Both major salivary glands contain contractile myoepithelial cells."
+        },
+        {
+          "text": "Direct communication between Wharton duct and maxillary sinus",
+          "rationale": "Wharton's duct opens into the floor of the mouth beside the lingual frenulum, not the maxillary sinus."
+        },
+        {
+          "text": "Acidic purely serous saliva draining downhill through a short duct",
+          "rationale": "Parotid saliva is purely serous and less alkaline, explaining why parotid stones are much less common (and often radiolucent)."
+        },
+        {
+          "text": "Alkaline mucinous calcium-rich saliva flowing uphill through a long duct",
+          "rationale": "Submandibular saliva is more alkaline, richer in mucin and calcium phosphate, and drains upward against gravity through a long, narrow, tortuous Wharton's duct."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Sialolithiasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H186",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Oral Squamous Cell Carcinoma Margin and Neck Rule",
+      "stem": "A 54-year-old tobacco chewer has a 2.5-cm squamous cell carcinoma on the lateral border of the oral tongue with depth of invasion (DOI) of 6 mm and clinically negative neck nodes (cN0). What is the recommended surgical management?",
+      "options": [
+        {
+          "text": "Primary chemotherapy alone without surgical resection",
+          "rationale": "Surgery is the primary curative modality for resectable oral cavity squamous cell carcinoma."
+        },
+        {
+          "text": "Simple laser ablation of the tongue lesion with neck observation",
+          "rationale": "Laser ablation cannot assess margins or treat high-risk occult cervical nodal disease in a 6-mm DOI tongue cancer."
+        },
+        {
+          "text": "Wide local excision (1-cm margin) plus ipsilateral elective neck dissection",
+          "rationale": "Oral tongue SCC with depth of invasion >=3-4 mm has >20% risk of occult cervical nodal metastasis (Levels I-III/IV); elective selective supraomohyoid neck dissection significantly improves survival."
+        },
+        {
+          "text": "Observation of the neck until palpable nodes exceed 3 cm",
+          "rationale": "Waiting for clinically palpable nodal relapse yields significantly worse survival than elective neck dissection."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Oral Cavity Squamous Cell Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H187",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Modified Radical Neck Dissection Preserved Structures",
+      "stem": "During a Type III (functional) modified radical neck dissection for papillary thyroid cancer with lateral cervical node metastasis, all nodal Levels I-V are removed while preserving which three non-lymphatic structures sacrificed in a classic radical neck dissection?",
+      "options": [
+        {
+          "text": "Vagus nerve, common carotid artery, and phrenic nerve",
+          "rationale": "The vagus nerve, carotid artery, and phrenic nerve are preserved even in a classic radical neck dissection unless directly invaded."
+        },
+        {
+          "text": "Spinal accessory nerve, internal jugular vein, and sternocleidomastoid muscle",
+          "rationale": "Classic radical neck dissection removes Levels I-V plus CN XI, IJV, and SCM. Modified radical neck dissection preserves one (Type I: CN XI), two (Type II: CN XI + IJV), or all three (Type III: CN XI + IJV + SCM)."
+        },
+        {
+          "text": "Hypoglossal nerve, lingual nerve, and thoracic duct",
+          "rationale": "These structures are preserved in standard neck dissections and do not define the classic RND triad."
+        },
+        {
+          "text": "External carotid artery, submandibular gland, and omohyoid",
+          "rationale": "Classic RND sacrifices CN XI, IJV, and SCM (as well as submandibular gland), not the external carotid artery."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Neck Dissection Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H188",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ludwig Angina Deep Neck Space Infection",
+      "stem": "A 36-year-old man with an untreated lower molar abscess develops fever, drooling, trismus, brawny woody induration of the submandibular space, and superior-posterior elevation of the tongue. What is the immediate priority?",
+      "options": [
+        {
+          "text": "Oral amoxicillin and outpatient dental extraction next week",
+          "rationale": "Ludwig angina is a life-threatening airway emergency requiring inpatient airway control and IV broad-spectrum antibiotics."
+        },
+        {
+          "text": "Immediate needle aspiration of the tongue base in clinic",
+          "rationale": "Ludwig angina is primarily brawny cellulitis rather than a simple drainable abscess, and manipulation can worsen airway edema."
+        },
+        {
+          "text": "Securing the airway via awake fiberoptic intubation or tracheostomy",
+          "rationale": "Ludwig angina is rapidly progressive bilateral cellulitis of the submandibular, sublingual, and submental spaces; death occurs from sudden airway asphyxiation, so securing the airway takes absolute priority before IV antibiotics and drainage."
+        },
+        {
+          "text": "Immediate blind nasotracheal intubation in the supine position",
+          "rationale": "Blind intubation and supine positioning can precipitate complete laryngospasm and fatal airway loss."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Ludwig Angina",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H189",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Hyperaldosteronism vs Renovascular Hypertension",
+      "stem": "How does plasma renin activity (PRA) differentiate primary hyperaldosteronism (Conn syndrome) from secondary hyperaldosteronism caused by renal artery stenosis?",
+      "options": [
+        {
+          "text": "Primary has high aldosterone with suppressed low renin; secondary has high renin",
+          "rationale": "In Conn syndrome, autonomous adrenal aldosterone secretion suppresses renin via negative feedback (high ARR); in renal artery stenosis, renal hypoperfusion drives high renin and high aldosterone."
+        },
+        {
+          "text": "Plasma renin activity is normal in both conditions",
+          "rationale": "Renin suppression is the defining biochemical feature separating primary from secondary aldosteronism."
+        },
+        {
+          "text": "Primary has low aldosterone with elevated renin; secondary has low renin",
+          "rationale": "Primary hyperaldosteronism by definition has elevated aldosterone and suppressed renin."
+        },
+        {
+          "text": "Both conditions show markedly suppressed plasma renin activity",
+          "rationale": "Renovascular hypertension elevates plasma renin activity due to juxtaglomerular hypoperfusion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Primary vs Secondary Aldosteronism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H190",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cushing Disease vs Ectopic ACTH vs Adrenal Adenoma",
+      "stem": "A 40-year-old woman has centripetal obesity, purple striae, hypertension, and elevated 24-hour urinary free cortisol. Her plasma ACTH is markedly suppressed (<5 pg/mL). What is the most likely anatomic source?",
+      "options": [
+        {
+          "text": "Pituitary corticotroph microadenoma (Cushing disease)",
+          "rationale": "Cushing disease is ACTH-dependent with normal-to-elevated plasma ACTH."
+        },
+        {
+          "text": "Small cell lung carcinoma secreting ectopic ACTH",
+          "rationale": "Ectopic ACTH production yields markedly elevated plasma ACTH levels."
+        },
+        {
+          "text": "Bronchial carcinoid tumor secreting CRH",
+          "rationale": "Ectopic CRH stimulates pituitary ACTH release, producing high ACTH levels."
+        },
+        {
+          "text": "Autonomous cortisol-secreting adrenal adenoma or carcinoma",
+          "rationale": "Suppressed ACTH (<5-10 pg/mL) indicates ACTH-independent Cushing syndrome caused by a primary adrenal adenoma, carcinoma, or bilateral macronodular hyperplasia; proceed directly to adrenal CT."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cushing Syndrome Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H191",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ectopic Thyroid Lingual Thyroid Precaution",
+      "stem": "A 14-year-old girl presents with dysphagia and a smooth, vascular midline mass at the base of the tongue (foramen cecum). Before excising a suspected lingual thyroid, what imaging is mandatory?",
+      "options": [
+        {
+          "text": "Contrast-enhanced esophageal manometry study",
+          "rationale": "Manometry evaluates esophageal motility disorders, not ectopic thyroid tissue."
+        },
+        {
+          "text": "Bilateral carotid angiography to exclude chemodectoma",
+          "rationale": "A midline tongue-base mass at the foramen cecum is a lingual thyroid, not a lateral carotid body tumor."
+        },
+        {
+          "text": "Neck ultrasound or thyroid scintigraphy to verify normal cervical thyroid",
+          "rationale": "In ~70% of patients with a lingual thyroid, it is their ONLY functioning thyroid tissue; excising it without confirming a normal orthotopic cervical gland causes permanent hypothyroidism."
+        },
+        {
+          "text": "Immediate punch biopsy in the clinic without imaging",
+          "rationale": "Lingual thyroid is highly vascular and biopsy can cause severe oropharyngeal bleeding; imaging precedes intervention."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Lingual Thyroid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H192",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Retrosternal Goiter Surgical Approach",
+      "stem": "A 66-year-old woman with a large multinodular goiter extending into the superior mediastinum develops dyspnea and facial plethora when raising both arms above her head (Pemberton sign). How are >90% of substernal goiters safely resected?",
+      "options": [
+        {
+          "text": "Radioactive iodine ablation as first-line for tracheal compression",
+          "rationale": "RAI causes transient thyroid swelling that can worsen acute tracheal compression; surgery is definitive."
+        },
+        {
+          "text": "Mandatory median sternotomy in every substernal goiter",
+          "rationale": "Sternotomy is rarely required (<5%), reserved for primary intrathoracic goiters, posterior mediastinal extension below the aortic arch, or invasive malignancy."
+        },
+        {
+          "text": "Right posterolateral thoracotomy as initial exposure",
+          "rationale": "Thoracotomy is not the standard approach for cervical-origin substernal goiters."
+        },
+        {
+          "text": "Standard transcervical collar incision without sternotomy",
+          "rationale": "Because retrosternal goiters derive their blood supply from the inferior thyroid arteries in the neck, >90-95% can be delivered and resected safely through a standard cervical collar incision."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Substernal Goiter",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H193",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Papillary Thyroid Cancer Post-Op Surveillance Marker",
+      "stem": "Two years after total thyroidectomy and radioactive iodine ablation for Stage II papillary thyroid carcinoma, which serum biomarker is most sensitive for detecting biochemical recurrence?",
+      "options": [
+        {
+          "text": "Serum calcitonin and carcinoembryonic antigen (CEA)",
+          "rationale": "Calcitonin and CEA are the tumor markers for medullary thyroid carcinoma, not papillary thyroid carcinoma."
+        },
+        {
+          "text": "Serum thyroglobulin alongside anti-thyroglobulin antibodies",
+          "rationale": "Thyroglobulin is produced exclusively by thyroid follicular cells; after total thyroidectomy and RAI, rising thyroglobulin signals persistent or recurrent differentiated thyroid cancer (anti-Tg antibodies must be measured concurrently because they cause falsely low Tg)."
+        },
+        {
+          "text": "Serum chromogranin A and 5-HIAA levels",
+          "rationale": "Chromogranin A and 5-HIAA monitor neuroendocrine/carcinoid tumors."
+        },
+        {
+          "text": "Serum CA-125 and alpha-fetoprotein levels",
+          "rationale": "CA-125 and AFP are markers for ovarian and hepatic/germ cell malignancies."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Thyroid Cancer Evaluation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570634/",
+          "locator": "Differentiated Thyroid Cancer Follow-Up",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H194",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Riedel Thyroiditis Clinical Presentation",
+      "stem": "A 52-year-old woman presents with a painless, stony-hard, fixed anterior neck mass causing dyspnea and dysphagia, mimicking anaplastic thyroid cancer. Open wedge biopsy shows dense keloid-like fibrous tissue replacing the thyroid and obliterative phlebitis, with elevated serum IgG4. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Riedel (invasive fibrous) thyroiditis within the IgG4-related spectrum",
+          "rationale": "Riedel thyroiditis is a rare IgG4-related fibroinflammatory disorder causing a stony-hard fixed goiter; treatment is corticosteroids/tamoxifen and isthmusectomy only to relieve tracheal compression (avoid radical thyroidectomy)."
+        },
+        {
+          "text": "De Quervain subacute granulomatous painful thyroiditis",
+          "rationale": "Subacute thyroiditis presents with a severely tender thyroid after a viral illness with high ESR and giant cells."
+        },
+        {
+          "text": "Anaplastic thyroid carcinoma with spindle cell atypia",
+          "rationale": "Anaplastic carcinoma shows severe nuclear pleomorphism, mitoses, and necrosis, not benign dense IgG4-related fibrosis."
+        },
+        {
+          "text": "Hashimoto chronic lymphocytic thyroiditis with Hurthle cells",
+          "rationale": "Hashimoto thyroiditis shows dense lymphocytic follicles with germinal centers and Hurthle cell metaplasia, not stony extrathyroidal fibrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Anaplastic Thyroid Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538179/",
+          "locator": "Differential Diagnosis of Hard Goiter",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H195",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parathyroid Embryology Superior vs Inferior",
+      "stem": "During bilateral neck exploration for primary hyperparathyroidism, a surgeon searches for an ectopic missing inferior parathyroid gland. Based on embryologic migration, from which pharyngeal pouch do the inferior parathyroids arise, and where are ectopic inferior glands most often found?",
+      "options": [
+        {
+          "text": "First pharyngeal pouch; ectopic in the middle ear cavity",
+          "rationale": "The 1st pharyngeal pouch forms the middle ear cavity and Eustachian tube."
+        },
+        {
+          "text": "Fourth pharyngeal pouch; ectopic in the carotid sheath",
+          "rationale": "Superior parathyroids arise from the 4th pharyngeal pouch."
+        },
+        {
+          "text": "Second pharyngeal pouch; ectopic in the palatine tonsil",
+          "rationale": "The 2nd pharyngeal pouch forms the palatine tonsillar fossa, not parathyroid glands."
+        },
+        {
+          "text": "Third pharyngeal pouch; ectopic in the thymus or anterior mediastinum",
+          "rationale": "Inferior parathyroids arise from the 3rd pharyngeal pouch alongside the thymus and migrate further, so they have more variable positions (often intrathymic/anterior mediastinum); superior parathyroids arise from the 4th pouch and are more constant (posterior to RLN)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Parathyroidectomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563274/",
+          "locator": "Parathyroid Embryology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H196",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Adrenocortical Carcinoma Weiss Criteria",
+      "stem": "A 49-year-old woman presents with rapidly progressive virilization (hirsutism, voice deepening) and Cushingoid features, with an 8-cm heterogeneous necrotic right adrenal mass on CT. What is the only potentially curative treatment for localized disease?",
+      "options": [
+        {
+          "text": "Open en bloc R0 radical adrenalectomy with lymphadenectomy",
+          "rationale": "Adrenocortical carcinoma is aggressive and frequently co-secretes cortisol and androgens; open en bloc resection avoiding capsular rupture (often followed by adjuvant mitotane) offers the only chance for cure."
+        },
+        {
+          "text": "Laparoscopic morcellation and piecemeal tumor extraction",
+          "rationale": "Capsular violation or morcellation causes peritoneal carcinomatosis and is strictly contraindicated in suspected ACC."
+        },
+        {
+          "text": "Oral ketoconazole monotherapy for 12 months",
+          "rationale": "Ketoconazole inhibits steroidogenesis to control hypercortisolism but does not cure adrenocortical carcinoma."
+        },
+        {
+          "text": "Radiofrequency ablation of the adrenal mass",
+          "rationale": "Ablation does not achieve oncologic R0 resection for an 8-cm adrenocortical carcinoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Adrenocortical Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H197",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thyroid Lobectomy vs Total Thyroidectomy Low-Risk PTC",
+      "stem": "A 34-year-old woman without prior neck radiation or family history has a solitary 1.8-cm intrathyroidal papillary thyroid carcinoma with no extrathyroidal extension and a completely negative neck ultrasound (cN0). Under ATA guidelines, what surgical extent is acceptable?",
+      "options": [
+        {
+          "text": "Active surveillance without any imaging follow-up",
+          "rationale": "Active surveillance is considered only for select microcarcinomas (<1 cm), not 1.8-cm tumors without imaging."
+        },
+        {
+          "text": "External beam radiation therapy without surgical excision",
+          "rationale": "EBRT is not primary therapy for resectable low-risk papillary thyroid carcinoma."
+        },
+        {
+          "text": "Thyroid lobectomy (hemithyroidectomy) with isthmusectomy",
+          "rationale": "ATA guidelines allow thyroid lobectomy alone for low-risk, unifocal, intrathyroidal differentiated thyroid cancers measuring 1 to 4 cm without nodal metastases, extrathyroidal extension, or prior radiation."
+        },
+        {
+          "text": "Total thyroidectomy plus bilateral radical neck dissection",
+          "rationale": "Prophylactic bilateral radical neck dissection is never indicated in low-risk cN0 papillary thyroid cancer."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Thyroid Cancer Evaluation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570634/",
+          "locator": "ATA Surgical Guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H198",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cleft Lip and Palate Rule of 10s",
+      "stem": "A healthy newborn is diagnosed with an isolated unilateral complete cleft lip and palate. According to Millard's classic 'Rule of 10s', when is cleft lip repair typically performed, and when is cleft palate repair performed?",
+      "options": [
+        {
+          "text": "Both lip and palate repaired simultaneously at 3 years",
+          "rationale": "Delaying both repairs until age 3 impairs feeding, speech, and psychosocial development."
+        },
+        {
+          "text": "Lip at 10 weeks (10 lb, Hb 10 g/dL); palate at 9 to 12 months",
+          "rationale": "Cleft lip repair is typically performed around 3 months (Rule of 10s: >=10 weeks, >=10 lb, Hb >=10 g/dL); cleft palate repair is performed around 9-12 months before speech development."
+        },
+        {
+          "text": "Lip at 24 hours of birth; palate at 5 years of age",
+          "rationale": "Repairing the palate at age 5 causes severe velopharyngeal insufficiency and permanent speech impairment."
+        },
+        {
+          "text": "Palate at 10 weeks; lip at 2 years of age",
+          "rationale": "Lip repair precedes palate repair to facilitate feeding and maxillary alignment."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cleft Lip and Palate Timing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H199",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ranula Floor of Mouth Origin",
+      "stem": "A 19-year-old woman presents with a painless, translucent, bluish, fluctuant swelling in the floor of her mouth lateral to the lingual frenulum, resembling a frog's belly. From which salivary gland does a ranula originate?",
+      "options": [
+        {
+          "text": "Sublingual salivary gland mucous extravasation pseudocyst",
+          "rationale": "A ranula is a mucous extravasation pseudocyst arising from the sublingual gland in the floor of the mouth; definitive treatment to prevent recurrence is excision of the ipsilateral sublingual gland (marsupialization has higher recurrence)."
+        },
+        {
+          "text": "Parotid salivary gland Stensen duct obstruction",
+          "rationale": "Stensen's duct opens opposite the upper second molar in the buccal mucosa, not the floor of the mouth."
+        },
+        {
+          "text": "Minor labial glands of the lower lip mucosa",
+          "rationale": "Lower lip mucoceles arise from minor labial glands, whereas floor-of-mouth ranulas arise from the sublingual gland."
+        },
+        {
+          "text": "Ectopic thyroid tissue in the foramen cecum",
+          "rationale": "Foramen cecum thyroid tissue lies at the posterior tongue base, not the anterior floor of the mouth."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Ranula",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H200",
+      "unitId": "W5H-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parathyroid Autotransplantation Site",
+      "stem": "During a total thyroidectomy, the surgeon notices that a devascularized normal parathyroid gland has turned dark and ischemic. What is the proper intraoperative technique to prevent permanent hypoparathyroidism?",
+      "options": [
+        {
+          "text": "Suture the intact gland directly onto the tracheal cartilage",
+          "rationale": "Tracheal cartilage is poorly vascularized and cannot support parathyroid graft revascularization."
+        },
+        {
+          "text": "Mince into 1-mm fragments and autotransplant into sternocleidomastoid muscle",
+          "rationale": "A devascularized parathyroid gland (confirmed by frozen section if uncertain) should be minced into 1-mm pieces and implanted into a well-vascularized pocket in the sternocleidomastoid (or brachioradialis in MEN/renal HPT)."
+        },
+        {
+          "text": "Place the gland loosely in the subcutaneous neck fat",
+          "rationale": "Subcutaneous fat has poor vascularity compared with skeletal muscle pockets."
+        },
+        {
+          "text": "Discard the gland immediately because reimplantation always fails",
+          "rationale": "Parathyroid autotransplantation succeeds in >85-90% of cases and prevents lifelong hypocalcemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Parathyroidectomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563274/",
+          "locator": "Parathyroid Autotransplantation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

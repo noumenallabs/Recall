@@ -1,0 +1,2283 @@
+{
+  "module": "psm-biostats-deep",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "CM01-N",
+      "unitId": "CM01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Levels of Prevention & Iceberg Phenomenon of Disease",
+      "note": "Levels of prevention: Primordial (preventing emergence of risk factors in healthy populations — e.g., discouraging smoking/fast-food habits in children); Primary (health promotion + specific protection BEFORE disease onset — vaccination, chemoprophylaxis, iodized salt, seatbelts); Secondary (early diagnosis & prompt treatment to halt progression — Pap smear, mammography, sputum microscopy, BP screening); Tertiary (disability limitation + rehabilitation AFTER disease — physiotherapy, prosthetics, cataract surgery with IOL). Iceberg phenomenon: floating tip = clinically apparent cases seen by physicians; submerged mass = subclinical/asymptomatic/undiagnosed cases (HUGE in HTN, diabetes, polio; ABSENT/minimal in rabies, tetanus, measles).",
+      "reviewTrap": "Trap: Rabies, tetanus, and measles do NOT exhibit a significant iceberg phenomenon (virtually all infected individuals become clinically apparent), whereas hypertension, diabetes, and polio have massive submerged icebergs.",
+      "anchors": [
+        {
+          "label": "StatPearls · Primary, Secondary, and Tertiary Prevention",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "Primordial through tertiary prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM02-N",
+      "unitId": "CM02",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Epidemiological Study Designs: Case-Control, Cohort, RCT & Ecological",
+      "note": "Cross-sectional: snapshot at one point in time -> measures PREVALENCE only (no temporality). Case-Control: starts from outcome (cases vs controls) and looks backward -> best for RARE diseases/outbreaks, calculates ODDS RATIO (cannot directly measure incidence!), prone to recall & Berkson bias. Cohort: starts from exposure (exposed vs unexposed) and follows forward -> measures INCIDENCE, Relative Risk (RR), Attributable Risk; best for RARE exposures; prone to attrition bias. RCT: gold standard for causality/interventions; randomization eliminates CONFOUNDING (both known & unknown); blinding eliminates observer/performance bias; intention-to-treat (ITT) preserves randomization. Ecological fallacy: inferring individual risk from group-level aggregate data.",
+      "reviewTrap": "Trap: Randomization in an RCT is the ONLY design step that balances BOTH known AND unknown confounders across arms, whereas blinding prevents measurement/observer bias.",
+      "anchors": [
+        {
+          "label": "StatPearls · Case-Control Studies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448143/",
+          "locator": "Odds ratio and recall bias",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Randomized Controlled Trials",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Randomization, blinding, and ITT",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "PMC · Epidemiological Study Designs",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9536647/",
+          "locator": "Cohort vs cross-sectional",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM03-N",
+      "unitId": "CM03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Measures of Association: OR, RR, Attributable Risk, PAR & NNT",
+      "note": "In a 2x2 table (a=Exp+Dis+, b=Exp+Dis-, c=Exp-Dis+, d=Exp-Dis-): Relative Risk (RR) = [a/(a+b)] / [c/(c+d)] (cohort/RCT); Odds Ratio (OR) = (a*d)/(b*c) (case-control; approximates RR when disease prevalence <10% — rare disease assumption). Attributable Risk (AR / Risk Difference) = Ie - Iu; AR% = (Ie - Iu)/Ie * 100 = (RR - 1)/RR * 100. Population Attributable Risk (PAR) = Itotal - Iu (reflects public health impact of removing exposure). Absolute Risk Reduction (ARR) = I_control - I_treatment; Number Needed to Treat (NNT) = 1 / ARR (always round UP to whole patient); Number Needed to Harm (NNH) = 1 / ARI.",
+      "reviewTrap": "Trap: Number Needed to Treat (NNT) is the reciprocal of ABSOLUTE Risk Reduction (1 / ARR) — NEVER 1 / Relative Risk Reduction (RRR)!",
+      "anchors": [
+        {
+          "label": "StatPearls · Relative Risk, Odds Ratio & NNT",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430824/",
+          "locator": "RR, OR, ARR, and NNT formulas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM04-N",
+      "unitId": "CM04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Bias, Confounding & Effect Modification (Stratification)",
+      "note": "Selection bias: Berkson bias (hospital-based controls differ in admission rates), Neyman prevalence-incidence bias (missing rapidly fatal cases in cross-sectional/case-control), healthy worker effect. Information bias: recall bias, Hawthorne effect (subjects alter behavior when observed), Pygmalion/observer bias. Lead-time bias: earlier screening diagnosis makes survival LOOK longer without delaying actual death; Length-time bias: screening preferentially detects slow-growing indolent tumors. Confounding: third variable linked to BOTH exposure and outcome (not on causal pathway) -> eliminated by randomization, restriction, matching, stratification (Mantel-Haenszel), or regression. Effect modification (interaction): true biological difference in effect across strata -> DO NOT adjust away; REPORT STRATUM-SPECIFIC estimates!",
+      "reviewTrap": "Trap: Confounding is a distortion you REMOVE (via matching/stratification/regression), whereas Effect Modification is a true biological difference that you REPORT SEPARATELY by stratum.",
+      "anchors": [
+        {
+          "label": "StatPearls · Bias and Confounding in Research",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574513/",
+          "locator": "Lead-time, Berkson, confounding vs effect modification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM05-N",
+      "unitId": "CM05",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Screening Tests: Sensitivity, Specificity, PPV/NPV, Likelihood Ratios & ROC",
+      "note": "Sensitivity = TP/(TP+FN) ('SnNout' — high sensitivity rules OUT disease; ideal for initial screening). Specificity = TN/(TN+FP) ('SpPin' — high specificity rules IN disease; ideal for confirmation). Sensitivity, Specificity, and Likelihood Ratios (LR+ = Sens/[1-Spec]; LR- = [1-Sens]/Spec) are INTRINSIC test properties INDEPENDENT of disease prevalence! PPV = TP/(TP+FP) INCREASES as prevalence rises; NPV = TN/(TN+FN) DECREASES as prevalence rises. Series testing (both tests must be positive): INCREASES specificity & PPV, lowers sensitivity. Parallel testing (either test positive): INCREASES sensitivity & NPV, lowers specificity. ROC curve plots Sensitivity (Y-axis) vs 1 - Specificity (X-axis); ideal test hugs top-left corner (AUC = 1.0; random guess = 0.5).",
+      "reviewTrap": "Trap: Raising disease prevalence INCREASES Positive Predictive Value (PPV) and DECREASES Negative Predictive Value (NPV), while leaving Sensitivity and Specificity completely unchanged.",
+      "anchors": [
+        {
+          "label": "StatPearls · Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Sensitivity, specificity, PPV/NPV, and ROC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM06-N",
+      "unitId": "CM06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Central Tendency, Normal Distribution, Skewness & Standard Error",
+      "note": "Normal (Gaussian) bell curve: Mean = Median = Mode; Mean +/- 1 SD covers 68.3%, +/- 2 SD (1.96 SD) covers 95%, +/- 3 SD covers 99.7%. Right (positively) skewed distribution (tail drags to the right — e.g., income, hospital stay): Mean > Median > Mode. Left (negatively) skewed distribution (tail drags left): Mean < Median < Mode. Median and Interquartile Range (IQR) are preferred for skewed data because outliers pull the Mean and SD. Standard Deviation (SD) measures spread of individual observations around the sample mean; Standard Error of Mean (SEM = SD / sqrt(n)) measures precision of the sample mean estimate (shrinks as sample size n grows). Coefficient of variation (CV = [SD/Mean]*100) compares variability across different units.",
+      "reviewTrap": "Trap: In a positively (right) skewed distribution, extreme high outliers pull the mean rightward so Mean > Median > Mode; always summarize skewed data with Median and IQR.",
+      "anchors": [
+        {
+          "label": "StatPearls · Biostatistics & Distributions",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546702/",
+          "locator": "Normal curve, skewness, and SEM",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM07-N",
+      "unitId": "CM07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Hypothesis Testing: Type I/II Errors, Power, P-value & Confidence Intervals",
+      "note": "Null hypothesis (H0): no difference/effect. Type I error (alpha, usually 0.05): falsely rejecting a true H0 (false positive — concluding a drug works when it doesn't). Type II error (beta, usually 0.20): failing to reject a false H0 (false negative — missing a real drug effect). Statistical Power = 1 - beta (typically >=80%): increases with LARGER sample size (n), LARGER effect size, LOWER variance, and higher alpha. 95% Confidence Interval (CI): for difference in means/risk, statistical significance at p <0.05 requires CI NOT crossing 0; for ratios (OR, RR, HR), significance requires CI NOT crossing 1.0.",
+      "reviewTrap": "Trap: A 95% CI for an Odds Ratio or Relative Risk that includes 1.0 (e.g., 0.85 to 1.42) is NOT statistically significant at p <0.05; for a Mean Difference, the null value is 0.",
+      "anchors": [
+        {
+          "label": "StatPearls · Type I & II Errors and Power",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557530/",
+          "locator": "Alpha, beta, power, and 95% CI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM08-N",
+      "unitId": "CM08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Selecting Parametric & Non-Parametric Statistical Tests",
+      "note": "Continuous normal (Parametric) -> Non-parametric equivalent: 2 independent groups = Unpaired Student t-test -> Mann-Whitney U (Wilcoxon rank-sum); 2 paired/before-after groups = Paired t-test -> Wilcoxon signed-rank; >=3 independent groups = One-way ANOVA -> Kruskal-Wallis; >=3 repeated measures = Repeated-measures ANOVA -> Friedman test. Categorical (nominal/proportions): Independent proportions = Chi-square test (Fisher exact test if any expected cell <5); Paired categorical (before/after binary) = McNemar test. Correlation of two continuous variables: Pearson r (parametric, linear; range -1 to +1) vs Spearman rho (non-parametric/ranked). Survival/time-to-event analysis: Kaplan-Meier curves compared by Log-rank test; multivariable survival = Cox proportional hazards.",
+      "reviewTrap": "Trap: Use McNemar test for PAIRED binary/categorical outcomes (same patients before and after), Chi-square for INDEPENDENT categorical outcomes, and Fisher exact when any expected cell count is <5.",
+      "anchors": [
+        {
+          "label": "StatPearls · Parametric & Non-Parametric Tests",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560699/",
+          "locator": "t-test, ANOVA, Chi-square, and non-parametrics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "PMC · Choosing the Correct Statistical Test",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900058/",
+          "locator": "McNemar, Kruskal-Wallis, and survival",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM09-N",
+      "unitId": "CM09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Demography, Fertility Indicators (TFR/NRR/GRR) & Pearl Index",
+      "note": "Demographic cycle stages: Stage 1 High stationary (high BR/DR); Stage 2 Early expanding (BR high, DR falls); Stage 3 Late expanding (BR falls, DR falls further — India); Stage 4 Low stationary (low BR/DR); Stage 5 Declining (DR > BR). Total Fertility Rate (TFR): average children a woman would bear (replacement level = 2.1; India NFHS-5 reached 2.0!). Gross Reproduction Rate (GRR): average DAUGHTERS per woman ignoring mortality. Net Reproduction Rate (NRR): average daughters surviving to childbearing age accounting for mortality (replacement NRR = 1.0, requires ~60% couple protection rate). Pearl Index (contraceptive failure rate per 100 woman-years) = (Total accidental pregnancies / Total months of exposure) * 1,200.",
+      "reviewTrap": "Trap: Net Reproduction Rate (NRR = 1.0) accounts for female mortality and counts ONLY daughters, whereas Total Fertility Rate (TFR = 2.1) counts both boys and girls.",
+      "anchors": [
+        {
+          "label": "WHO · Total Fertility Rate Metadata",
+          "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/123",
+          "locator": "TFR replacement definition",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Contraceptive Efficacy & Pearl Index",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Pearl Index formula",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM10-N",
+      "unitId": "CM10",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "India Universal Immunization Programme (NIS), Cold Chain & VVM",
+      "note": "India National Immunization Schedule (UIP): Birth = BCG (0.1 mL ID left upper arm; 0.05 mL <1 mo), OPV-0, HepB birth dose (within 24h); 6, 10, 14 weeks = Pentavalent (DPT+HepB+Hib), OPV 1-2-3, Rotavirus 1-2-3, fIPV (6w & 14w ID right upper arm + 9m), PCV (6w, 14w, booster 9m); 9–12 mo = MR-1, JE-1 (endemic districts), Vit A 1 lakh IU; 16–24 mo = MR-2, DPT booster-1, OPV booster, JE-2, Vit A 2 lakh IU (q6m till 5y). Cold chain: +2°C to +8°C in ILR (Ice-Lined Refrigerator at PHC; most heat-sensitive vaccine = OPV at bottom? NO! Freeze-sensitive T-series [Pentavalent, HepB, TT/Td, IPV, PCV] go in TOP basket; heat-sensitive OPV/MR/BCG go LOWER — never freeze T-series; check with Shake Test!). Vaccine Vial Monitor (VVM): discard when inner square MATCHES or is DARKER than outer circle (Stage 3 & 4). Open Vial Policy applies to OPV, Pentavalent, IPV, HepB, PCV, Td (up to 28 days) — NEVER to BCG, MR, JE, Rotavirus (discard after 4h!).",
+      "reviewTrap": "Trap: The Open Vial Policy (reuse up to 28 days) does NOT apply to reconstituted live vaccines (BCG, MR, JE) — they must be discarded within 4 hours of reconstitution to prevent toxic shock syndrome.",
+      "anchors": [
+        {
+          "label": "MoHFW India · Universal Immunization Programme (U-WIN)",
+          "url": "https://uwin.mohfw.gov.in/",
+          "locator": "India NIS schedule and cold chain",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM11-N",
+      "unitId": "CM11",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Outbreak Investigation, Secondary Attack Rate, R0 & Herd Immunity",
+      "note": "Epidemic curves: Point-source (single sharp peak within 1 incubation period — e.g., wedding food poisoning); Continuous common-source (broad plateau); Propagated (successive progressively taller peaks separated by 1 incubation period — person-to-person spread). Secondary Attack Rate (SAR) = [Cases among exposed susceptibles within 1 incubation period / Total exposed susceptibles (excluding primary case & immune)] * 100 (high in measles ~80%, chickenpox ~90%). Herd Immunity Threshold (HIT) = 1 - (1 / R0) (e.g., if R0 = 4, HIT = 75%; measles R0 ~12–18 needs >92–95%). Tetanus has NO herd immunity because it is not transmitted person-to-person! Serial interval = time between symptom onset in primary case and secondary case.",
+      "reviewTrap": "Trap: Tetanus is the classic vaccine-preventable disease that provides ZERO herd immunity because Clostridium tetani spores come from soil, not person-to-person transmission.",
+      "anchors": [
+        {
+          "label": "PMC · Epidemic Curves & Outbreak Investigation",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7187955/",
+          "locator": "Point-source vs propagated and SAR",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "PMC · R0 and Herd Immunity Threshold",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8166024/",
+          "locator": "HIT = 1 - 1/R0",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM12-N",
+      "unitId": "CM12",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "India National Health Programs I: NTEP (TB), NLEP (Leprosy) & NCVBDC",
+      "note": "NTEP (National TB Elimination Programme): daily weight-band FDC (2HRZE + 4HRE — NO intermittent alternate-day DOTS!); Nikshay Poshan Yojana nutritional support; Nikshay digital portal; mandatory TB notification; upfront CBNAAT/Truenat; BPaLM regimen for MDR/RR-TB. NLEP (Leprosy): Paucibacillary (<=5 skin lesions, <=1 nerve, smear negative -> 6 months MDT: Rifampicin + Dapsone + Clofazimine under updated WHO/NLEP 3-drug uniform MDT); Multibacillary (>5 lesions or >1 nerve or smear positive -> 12 months MDT); single-dose Rifampicin (SDR) post-exposure prophylaxis for contacts. NCVBDC (6 vector-borne diseases: Malaria, Dengue, Chikungunya, JE, Kala-azar, Lymphatic Filariasis): Annual Parasite Incidence (API) = confirmed malaria cases / 1,000 population/year; Mass Drug Administration (MDA) for filariasis (DEC + Albendazole +/- Ivermectin).",
+      "reviewTrap": "Trap: Under India's NTEP, drug-sensitive pulmonary TB is treated with DAILY fixed-dose combinations (2HRZE + 4HRE), and the continuation phase now includes ETHAMBUTOL (4HRE, not 4HR).",
+      "anchors": [
+        {
+          "label": "DGHS MoHFW · National Tuberculosis Elimination Programme",
+          "url": "https://dghs.mohfw.gov.in/national-tuberculosis-elimination-programme.php",
+          "locator": "Daily FDC 2HRZE+4HRE and Nikshay",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "DGHS MoHFW · National Leprosy Eradication Programme",
+          "url": "https://dghs.mohfw.gov.in/nlep.php",
+          "locator": "PB vs MB classification and MDT",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "MoHFW IHIP · Vector-Borne Disease Control",
+          "url": "https://ihip.mohfw.gov.in/vbd/",
+          "locator": "Six NCVBDC diseases and API",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM13-N",
+      "unitId": "CM13",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "India National Health Programs II: NACP, NPCBVI, NP-NCD & NMHP",
+      "note": "NACP (National AIDS Control Programme): 95-95-95 targets; ICTC counseling/testing; 'Test and Treat' universal ART regardless of CD4 (TLD = Tenofovir + Lamivudine + Dolutegravir); syndromic STI color-coded kits (Kit 1 Grey = urethral/cervical discharge, Kit 2 Green = vaginitis, Kit 3 White = non-herpetic GUD, Kit 5 Red = herpetic GUD, Kit 6 Yellow = LAP/PID). NPCBVI (National Programme for Control of Blindness & Visual Impairment): India adopted WHO definition of BLINDNESS = presenting visual acuity <3/60 in the BETTER eye (changed from older <6/60!); #1 cause of blindness in India = CATARACT (~66%). NP-NCD (formerly NPCDCS): opportunistic screening at age >=30 for HTN, diabetes, oral/breast/cervical cancers. NMHP: District Mental Health Programme + Tele-MANAS (14416).",
+      "reviewTrap": "Trap: India's NPCBVI definition of blindness is presenting visual acuity <3/60 in the BETTER eye (not <6/60), aligning with the WHO definition.",
+      "anchors": [
+        {
+          "label": "NACO MoHFW · National AIDS Control Programme",
+          "url": "https://naco.mohfw.gov.in/nacp/",
+          "locator": "95-95-95 and Test & Treat TLD",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "DGHS MoHFW · NPCBVI Blindness Definition",
+          "url": "https://dghs.mohfw.gov.in/opthalmology-division.php",
+          "locator": "Blindness <3/60 better eye",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "DGHS MoHFW · National Mental Health Programme",
+          "url": "https://dghs.mohfw.gov.in/national-mental-health-programme.php",
+          "locator": "DMHP and Tele-MANAS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM14-N",
+      "unitId": "CM14",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Maternal & Child Health Indicators (MMR, IMR, NMR) & JSY/JSSK",
+      "note": "Maternal Mortality Ratio (MMR) = (Maternal deaths during pregnancy or within 42 days of termination / Total LIVE BIRTHS) * 100,000 (denominator is LIVE BIRTHS, multiplier 100,000; #1 direct cause = postpartum hemorrhage; SDG target <70). Infant Mortality Rate (IMR) = deaths <1 year / 1,000 live births; Neonatal Mortality Rate (NMR) = deaths <28 days / 1,000 live births (#1 cause = prematurity/LBW). Perinatal Mortality Rate = (late fetal deaths >=28w + early neonatal deaths <7d) / 1,000 total births (live + stillbirths). JSY (Janani Suraksha Yojana): conditional cash transfer to promote institutional delivery. JSSK (Janani Shishu Suraksha Karyakram): 100% FREE delivery (including C-section), drugs, diagnostics, blood, diet, and transport for pregnant women and sick infants up to 1 year.",
+      "reviewTrap": "Trap: Maternal Mortality Ratio (MMR) uses 100,000 LIVE BIRTHS as the denominator (not total pregnancies and not 1,000!), whereas IMR and NMR use 1,000 live births.",
+      "anchors": [
+        {
+          "label": "WHO · Maternal Mortality Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/maternal-mortality",
+          "locator": "MMR 42-day window and 100,000 live births",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "PIB India · JSY & JSSK Maternal Health Schemes",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2118786&reg=48&lang=2",
+          "locator": "JSY cash transfer and JSSK free entitlements",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM15-N",
+      "unitId": "CM15",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Nutrition: ICMR-NIN 2020 Reference Weights, Anemia Mukt Bharat & Toxins",
+      "note": "ICMR-NIN 2020 RDA update: Reference Indian Adult Man = 65 kg (up from 60 kg), Woman = 55 kg (up from 50 kg); protein RDA = 0.83 g/kg/day (reduced from 1.0 g/kg); extra pregnancy energy +350 kcal/day; lactation +600 kcal/day (0–6 mo). Anemia Mukt Bharat (AMB): 6x6x6 strategy (6 beneficiaries, 6 interventions, 6 institutional mechanisms); prophylactic IFA tablets — pink (children 5–9y), blue (adolescents 10–19y weekly), red (pregnant/lactating daily 60 mg elemental iron + 500 mcg folic acid). Nutritional toxins: Neurolathyrism (Khesari dal, Lathyrus sativus -> BOAA toxin -> spastic paraparesis); Epidemic dropsy (Argemone mexicana oil -> sanguinarine -> edema, glaucoma, CCF); Aflatoxicosis (Aspergillus flavus on stored peanuts/grains -> HCC). Fluorosis: dental (>1.5 ppm), skeletal (>3–6 ppm; safe drinking water 0.5–0.8 mg/L).",
+      "reviewTrap": "Trap: ICMR-NIN 2020 raised Indian reference adult body weights to 65 kg (man) and 55 kg (woman) and updated adult protein RDA to 0.83 g/kg/day.",
+      "anchors": [
+        {
+          "label": "ICMR-NIN · Nutrient Requirements for Indians 2020 Brief Note",
+          "url": "https://www.nin.res.in/rdabook/brief_note.pdf",
+          "locator": "65kg/55kg reference and 0.83 g/kg protein",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "MoHFW India · Anemia Mukt Bharat Strategy",
+          "url": "https://ambabhiyaan.mohfw.gov.in/",
+          "locator": "6x6x6 strategy and IFA color coding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM16-N",
+      "unitId": "CM16",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Occupational Health: Pneumoconioses, Plumbism & Factories/ESI Acts",
+      "note": "Respirable dust size reaching alveoli = 0.5–3 microns. Silicosis (quartz/sandblasting/quarries): UPPER lobes, 'snowstorm' opacities, EGGSHELL hilar lymph node calcification, markedly increased TUBERCULOSIS risk (silicotuberculosis). Asbestosis (shipyards/roofing/brakes): LOWER lobes, pleural plaques, ferruginous/asbestos bodies; #1 cancer = bronchogenic carcinoma (synergistic with smoking), most specific = mesothelioma. Byssinosis (cotton dust -> 'Monday morning chest tightness'). Bagassosis (moldy sugarcane -> Thermoactinomyces sacchari). Plumbism (lead poisoning): basophilic stippling of RBCs, Burtonian blue gum line, wrist drop (radial nerve), coproporphyrin in urine -> EDTA/dimercaprol/succimer. Indian Factories Act 1948: minimum age 14y, max 48h/week, 500 cu.ft/worker, crèche if >=30 women, safety officer if >=1,000 workers. ESI Act: medical, sickness, maternity (26w), disablement, dependents, funeral benefits.",
+      "reviewTrap": "Trap: In asbestos exposure, BRONCHOGENIC CARCINOMA is the most common malignancy (especially in smokers), whereas malignant MESOTHELIOMA is the most specific.",
+      "anchors": [
+        {
+          "label": "StatPearls · Silicosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Upper lobes, eggshell calcification, TB",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Asbestosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555985/",
+          "locator": "Lower lobes, plaques, bronchogenic vs mesothelioma",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Lead Toxicity (Plumbism)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541097/",
+          "locator": "Basophilic stippling and wrist drop",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM17-N",
+      "unitId": "CM17",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Environment, Water Chlorination (Horrocks) & Medical Entomology",
+      "note": "Water chlorination: free residual chlorine target = 0.5 mg/L after 1 hour contact time (2 mg/L during epidemics/swimming pools); breakpoint chlorination = point where chlorine demand is satisfied and free residual chlorine appears; Horrocks apparatus estimates bleaching powder dose (first cup showing definite blue starch-iodide color * 2 g per 455 L). Orthotolidine-arsenite (OTA) test measures free vs combined chlorine. Slow sand filter vital layer = Schmutzdecke (biological filtration). Bacteriological indicator of recent fecal water pollution = E. coli (thermotolerant coliforms; zero per 100 mL). Entomology: Anopheles (clean water, 45° angle, spotted wings, malaria); Culex (dirty stagnant water, parallel, filaria/JE); Aedes (artificial containers, tiger stripes, day-biter, dengue/chikungunya/Zika); Mansonia (aquatic Pistia plants, Brugia malayi).",
+      "reviewTrap": "Trap: Free residual chlorine in routine municipal drinking water should be at least 0.5 mg/L after a 1-hour contact period (measured by the Orthotolidine-Arsenite test).",
+      "anchors": [
+        {
+          "label": "WHO · Guidelines for Drinking-Water Quality",
+          "url": "https://www.who.int/publications/i/item/9789240045064",
+          "locator": "E. coli zero/100mL and chlorination",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "WHO · Chlorine Chemical Fact Sheet",
+          "url": "https://www.who.int/docs/default-source/wash-documents/wash-chemicals/chlorine-chemical-fact-sheet.pdf",
+          "locator": "Free residual chlorine 0.5 mg/L",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM18-N",
+      "unitId": "CM18",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Biomedical Waste (BMW) Management Rules (India) Color Coding",
+      "note": "India BMW Rules (4 color categories): YELLOW (non-chlorinated plastic bag -> incineration/deep burial): human/animal anatomical waste, soiled blood-soaked dressings/cotton, expired/discarded medicines, chemical liquid waste, microbiology lab cultures (pre-treated by autoclaving first). RED (non-chlorinated bag -> autoclaving/microwaving then SHREDDING & recycling — NEVER incinerate!): contaminated recyclable plastics — IV tubing, catheters, urine bags, syringes WITHOUT needles, gloves, vacutainers. WHITE (translucent puncture-proof leak-proof container -> autoclaving + shredding/encapsulation): metal SHARPS — needles, scalpels, blades, syringes with fixed needles. BLUE (cardboard box with blue marking / puncture-proof): broken/unbroken GLASSWARE, ampoules, vials, metallic body implants.",
+      "reviewTrap": "Trap: Syringes WITHOUT needles, IV tubing, Foley catheters, and gloves go into the RED bag (recyclable plastics — NEVER incinerated); needles/scalpels go into WHITE puncture-proof containers; broken vials/ampoules go into BLUE.",
+      "anchors": [
+        {
+          "label": "StatPearls · Healthcare Waste & Infection Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "Segregation of infectious waste and sharps",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM19-N",
+      "unitId": "CM19",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "India Public Health Delivery Norms & Landmark Health Committees",
+      "note": "Three-tier rural health norms (Plain / Hilly-Tribal): Sub-Centre / Ayushman Arogya Mandir (5,000 / 3,000 population; staffed by CHO + ANM/MPW); Primary Health Centre — PHC (30,000 / 20,000; 4–6 beds, Medical Officer); Community Health Centre — CHC (1,20,000 / 80,000; 30 beds, 4 specialists: Medicine, Surgery, OBG, Pediatrics). ASHA worker: 1 per 1,000 rural population (local woman, incentive-based). Landmark committees: Bhore Committee (1946 — 3-million plan, PHC concept, 'social physician'); Mudaliar (1962 — strengthen existing PHCs, All-India Health Service); Chadah (1963 — basic health worker); Jungalwalla (1967 — integration of health services); Kartar Singh (1973 — Multipurpose Workers MPW); Shrivastava (1975 — Village Health Guides, ROME scheme).",
+      "reviewTrap": "Trap: Match the committee fast: Bhore = PHC & 3-million plan; Kartar Singh = Multipurpose Workers (MPW); Shrivastava = Village Health Guides & ROME; Jungalwalla = Integration of health services.",
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Healthcare Systems",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "Three-tier primary healthcare delivery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM20-N",
+      "unitId": "CM20",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Health Planning, Management Techniques (PERT/CPM) & Disaster Triage",
+      "note": "Management & economic evaluation: Cost-Effectiveness Analysis (CEA — compares cost per natural health unit like cost per life-year saved or mmHg drop); Cost-Benefit Analysis (CBA — both costs and benefits measured in MONETARY rupees/dollars); Cost-Utility Analysis (CUA — cost per QALY or DALY). Network Analysis: PERT (Program Evaluation & Review Technique — arrows/nodes showing project sequence and critical path) and CPM (Critical Path Method — LONGEST path through the network determining minimum project duration; any delay on the critical path delays the entire project). Disaster Triage (START color coding): RED (Priority 1 — immediate life-threatening, salvageable: tension pneumothorax, hemorrhage); YELLOW (Priority 2 — delayed/urgent: open fracture); GREEN (Priority 3 — walking wounded); BLACK (Priority 4 — dead or moribund/unsalvageable).",
+      "reviewTrap": "Trap: In Critical Path Method (CPM), the critical path is the LONGEST (not shortest!) time path through the project network — it sets the minimum total time required to finish the project.",
+      "anchors": [
+        {
+          "label": "StatPearls · Public Health Planning & Triage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "Triage priorities and health economics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "CM01-Q1",
+      "unitId": "CM01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primordial vs primary prevention in school health",
+      "stem": "A state government bans sugary soda vending machines in primary schools and integrates daily physical education so children never develop obesity or hypertension. Which level of prevention is this?",
+      "options": [
+        {
+          "text": "Primary prevention (specific protection)",
+          "rationale": "Primary prevention targets existing risk factors or specific agents (e.g., vaccines, chemoprophylaxis)."
+        },
+        {
+          "text": "Secondary prevention",
+          "rationale": "Early detection and prompt treatment of existing disease (screening)."
+        },
+        {
+          "text": "Tertiary prevention",
+          "rationale": "Disability limitation and rehabilitation after established disease."
+        },
+        {
+          "text": "Primordial prevention",
+          "rationale": "Preventing the emergence and adoption of risk factors themselves in a healthy population is primordial prevention."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary, Secondary, and Tertiary Prevention",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "Primordial prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM01-Q2",
+      "unitId": "CM01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Diseases NOT showing the iceberg phenomenon",
+      "stem": "Which infectious disease does NOT exhibit a significant 'iceberg phenomenon' (nearly 100% of infected persons manifest overt clinical illness)?",
+      "options": [
+        {
+          "text": "Acute poliomyelitis",
+          "rationale": "Over 95% of poliovirus infections are asymptomatic (classic massive iceberg)."
+        },
+        {
+          "text": "Essential hypertension",
+          "rationale": "Vast majority of cases are undiagnosed/asymptomatic."
+        },
+        {
+          "text": "Rabies encephalitis",
+          "rationale": "Rabies, tetanus, and measles lack a large subclinical/asymptomatic carrier pool, unlike polio, hypertension, or diabetes."
+        },
+        {
+          "text": "Type 2 diabetes mellitus",
+          "rationale": "Large submerged proportion of undiagnosed subclinical disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary, Secondary, and Tertiary Prevention",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "Iceberg phenomenon exceptions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM01-Q3",
+      "unitId": "CM01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Classifying Pap smear screening as secondary prevention",
+      "stem": "A 38-year-old asymptomatic woman undergoes routine cervical Pap cytology screening at a primary health center, detecting high-grade CIN 3 that is excised by LEEP. Which level of prevention is illustrated?",
+      "options": [
+        {
+          "text": "Tertiary prevention (rehabilitation)",
+          "rationale": "Applies after established invasive disease causes disability."
+        },
+        {
+          "text": "Primary prevention (specific protection)",
+          "rationale": "HPV vaccination is primary prevention; Pap screening is secondary prevention."
+        },
+        {
+          "text": "Primordial prevention (risk-factor prevention)",
+          "rationale": "Primordial prevents emergence of risk behaviors."
+        },
+        {
+          "text": "Secondary prevention (early diagnosis and treatment)",
+          "rationale": "Screening asymptomatic individuals to detect and treat early-stage pathology before progression is the hallmark of secondary prevention."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary, Secondary, and Tertiary Prevention",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "Secondary prevention screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM02-Q1",
+      "unitId": "CM02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Unique role of randomization in clinical trials",
+      "stem": "In a double-blind randomized controlled trial evaluating a new antihypertensive drug, what is the specific methodological purpose of RANDOMIZATION?",
+      "options": [
+        {
+          "text": "Replaces the need for statistical hypothesis testing",
+          "rationale": "Statistical testing is still required to assess chance."
+        },
+        {
+          "text": "Balances both known and unknown confounders across treatment arms",
+          "rationale": "Randomization prevents selection bias and distributes both measured and unmeasured confounders evenly between groups."
+        },
+        {
+          "text": "Eliminates measurement and observer assessment bias",
+          "rationale": "Blinding (masking), not randomization, eliminates observer/performance bias."
+        },
+        {
+          "text": "Guarantees zero loss to follow-up during the trial",
+          "rationale": "Attrition can still occur after randomization."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Randomized Controlled Trials",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Randomization controls confounding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM02-Q2",
+      "unitId": "CM02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Best study design for a rare pediatric malignancy",
+      "stem": "Investigators want to identify maternal environmental risk factors for an extremely rare childhood hepatoblastoma (incidence 1 per million). Which observational study design is MOST efficient?",
+      "options": [
+        {
+          "text": "Prospective cohort study",
+          "rationale": "Would require following millions of children for years to observe a handful of cases."
+        },
+        {
+          "text": "Case-control study",
+          "rationale": "Starting with existing rare cases and matching controls is fast, inexpensive, and yields an Odds Ratio that closely approximates Relative Risk."
+        },
+        {
+          "text": "Cross-sectional prevalence survey",
+          "rationale": "Captures too few cases and cannot establish temporality."
+        },
+        {
+          "text": "Ecological correlation study",
+          "rationale": "Aggregate data prone to ecological fallacy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Case-Control Studies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448143/",
+          "locator": "Case-control for rare diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM02-Q3",
+      "unitId": "CM02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Intention-to-treat analysis in RCTs",
+      "stem": "In a large RCT comparing drug X vs placebo, 15% of patients assigned to drug X stop taking it early. Why must the primary analysis follow the Intention-to-Treat (ITT) principle?",
+      "options": [
+        {
+          "text": "Artificially inflates the p-value to guarantee significance",
+          "rationale": "ITT is actually more conservative (biases toward the null)."
+        },
+        {
+          "text": "Excludes all non-adherent participants to maximize drug efficacy",
+          "rationale": "Describes per-protocol analysis, which breaks randomization."
+        },
+        {
+          "text": "Eliminates the need for blinding of outcome assessors",
+          "rationale": "ITT does not replace blinding."
+        },
+        {
+          "text": "Preserves randomization balance and reflects real-world effectiveness",
+          "rationale": "Analyzing patients in their originally assigned groups prevents attrition/non-compliance bias from breaking randomization."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Randomized Controlled Trials",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Intention-to-treat principle",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM03-Q1",
+      "unitId": "CM03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Calculating Number Needed to Treat (NNT)",
+      "stem": "In an RCT of a new anticoagulant after knee arthroplasty, DVT occurs in 10% of the placebo group and 6% of the drug group. What is the Number Needed to Treat (NNT) to prevent one DVT?",
+      "options": [
+        {
+          "text": "40 patients",
+          "rationale": "40% is the Relative Risk Reduction (RRR = 4/10), not NNT."
+        },
+        {
+          "text": "4 patients",
+          "rationale": "4% is the ARR, not the NNT."
+        },
+        {
+          "text": "25 patients",
+          "rationale": "ARR = 10% - 6% = 4% = 0.04; NNT = 1 / 0.04 = 25 patients."
+        },
+        {
+          "text": "16 patients",
+          "rationale": "Incorrect arithmetic."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Relative Risk, Odds Ratio & NNT",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430824/",
+          "locator": "NNT = 1 / ARR",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM03-Q2",
+      "unitId": "CM03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Calculating Odds Ratio from a 2x2 case-control table",
+      "stem": "In a case-control study of oral cancer and betel quid chewing: 60 cases chewed and 20 did not; 30 controls chewed and 90 did not. What is the Odds Ratio (OR)?",
+      "options": [
+        {
+          "text": "9.0",
+          "rationale": "OR = (a * d) / (b * c) = (60 * 90) / (30 * 20) = 5,400 / 600 = 9.0."
+        },
+        {
+          "text": "6.0",
+          "rationale": "Incorrect cross-product calculation."
+        },
+        {
+          "text": "2.0",
+          "rationale": "Compares only exposed cases to exposed controls."
+        },
+        {
+          "text": "3.0",
+          "rationale": "Underestimates cross-product ratio."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Relative Risk, Odds Ratio & NNT",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430824/",
+          "locator": "Odds ratio ad/bc",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM03-Q3",
+      "unitId": "CM03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Attributable risk percent from relative risk",
+      "stem": "A cohort study finds that heavy smokers have a Relative Risk (RR) of 5.0 for developing lung cancer compared to non-smokers. What percentage of lung cancer cases among heavy smokers is attributable to smoking (AR%)?",
+      "options": [
+        {
+          "text": "50%",
+          "rationale": "Corresponds to an RR of 2.0."
+        },
+        {
+          "text": "90%",
+          "rationale": "Corresponds to an RR of 10.0."
+        },
+        {
+          "text": "20%",
+          "rationale": "20% is 1/RR, the baseline fraction not attributable to smoking."
+        },
+        {
+          "text": "80%",
+          "rationale": "AR% = (RR - 1) / RR * 100 = (5 - 1) / 5 * 100 = 4/5 * 100 = 80%."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Relative Risk, Odds Ratio & NNT",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430824/",
+          "locator": "Attributable risk percent",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM04-Q1",
+      "unitId": "CM04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lead-time bias in cancer screening programs",
+      "stem": "A new blood test detects pancreatic cancer 18 months earlier than symptom onset, raising 5-year post-diagnosis survival from 10% to 35%, yet overall age-specific pancreatic cancer mortality remains unchanged. Which bias explains this illusion?",
+      "options": [
+        {
+          "text": "Lead-time bias",
+          "rationale": "Earlier diagnosis merely starts the survival clock sooner without actually prolonging the patient's life or lowering mortality."
+        },
+        {
+          "text": "Berkson admission bias",
+          "rationale": "Selection bias in hospital-based case-control studies."
+        },
+        {
+          "text": "Hawthorne effect",
+          "rationale": "Subjects improving behavior simply because they know they are being observed."
+        },
+        {
+          "text": "Recall bias",
+          "rationale": "Differential memory of past exposures between cases and controls."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Bias and Confounding in Research",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574513/",
+          "locator": "Lead-time bias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM04-Q2",
+      "unitId": "CM04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Distinguishing effect modification from confounding",
+      "stem": "In a study of asbestos and lung cancer, the Relative Risk is 5.0 among non-smokers and 50.0 among smokers (crude RR = 14.0). How should investigators handle smoking in this analysis?",
+      "options": [
+        {
+          "text": "Classify smoking as recall bias and ignore it",
+          "rationale": "Smoking-asbestos synergy is classic biological effect modification."
+        },
+        {
+          "text": "Discard all smokers from the dataset as measurement errors",
+          "rationale": "Discarding valid strata destroys crucial biological synergy data."
+        },
+        {
+          "text": "Pool into a single Mantel-Haenszel adjusted RR of 14.0",
+          "rationale": "Pooling is appropriate for confounding (when stratum RRs are equal to each other but differ from crude RR), not effect modification."
+        },
+        {
+          "text": "Report stratum-specific RRs separately",
+          "rationale": "Because the magnitude of association differs genuinely across strata (5 vs 50), smoking is an effect modifier — do not pool into one adjusted summary."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Bias and Confounding in Research",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574513/",
+          "locator": "Effect modification vs confounding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM04-Q3",
+      "unitId": "CM04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Identifying Berkson bias in hospital case-control studies",
+      "stem": "A hospital-based case-control study finds an unexpectedly strong association between gallstones and diabetes because patients who have BOTH conditions are far more likely to be hospitalized than patients with only one. What is this bias called?",
+      "options": [
+        {
+          "text": "Neyman survival bias",
+          "rationale": "Missing rapidly fatal cases in prevalence-based studies."
+        },
+        {
+          "text": "Berkson bias (admission-rate selection bias)",
+          "rationale": "Differential hospitalization rates between cases and controls distort true community associations in hospital-based case-control studies."
+        },
+        {
+          "text": "Length-time bias",
+          "rationale": "Screening preferentially detecting slower-growing tumors."
+        },
+        {
+          "text": "Pygmalion (observer) bias",
+          "rationale": "Investigator expectation altering outcome measurements."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Bias and Confounding in Research",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574513/",
+          "locator": "Berkson selection bias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM05-Q1",
+      "unitId": "CM05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Effect of rising disease prevalence on PPV and sensitivity",
+      "stem": "A rapid malaria test (90% sensitivity, 95% specificity) is moved from a low-prevalence urban clinic (1% malaria) to a high-prevalence endemic district (30% malaria). What happens to Sensitivity and Positive Predictive Value (PPV)?",
+      "options": [
+        {
+          "text": "Sensitivity remains 90%; PPV increases markedly",
+          "rationale": "Sensitivity and specificity are intrinsic test metrics independent of prevalence; PPV rises sharply as disease prevalence increases."
+        },
+        {
+          "text": "Sensitivity remains 90%; PPV decreases markedly",
+          "rationale": "Higher prevalence yields more true positives relative to false positives, raising PPV."
+        },
+        {
+          "text": "Specificity increases while NPV stays unchanged",
+          "rationale": "Specificity is unchanged and NPV decreases as prevalence rises."
+        },
+        {
+          "text": "Both sensitivity and PPV increase markedly",
+          "rationale": "Sensitivity does not change with prevalence."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Prevalence impact on PPV/NPV",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM05-Q2",
+      "unitId": "CM05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Axes and interpretation of an ROC curve",
+      "stem": "When evaluating a continuous biomarker using a Receiver Operating Characteristic (ROC) curve, what are the Y-axis and X-axis respectively?",
+      "options": [
+        {
+          "text": "Y-axis: Positive Predictive Value; X-axis: Prevalence",
+          "rationale": "ROC curves are prevalence-independent."
+        },
+        {
+          "text": "Y-axis: Specificity; X-axis: 1 - Sensitivity",
+          "rationale": "Reversed axes."
+        },
+        {
+          "text": "Y-axis: Odds Ratio; X-axis: Sample Size",
+          "rationale": "Not an ROC curve."
+        },
+        {
+          "text": "Y-axis: Sensitivity (TPR); X-axis: 1 - Specificity (FPR)",
+          "rationale": "ROC plots true positive rate (Sensitivity) against false positive rate (1 - Specificity); an ideal curve bows toward the upper-left corner (AUC -> 1.0)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "ROC curve axes and AUC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM05-Q3",
+      "unitId": "CM05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Net effect of series vs parallel diagnostic testing",
+      "stem": "In HIV screening, a patient must test positive on ELISA AND then positive on a second confirmatory assay (series testing) to be diagnosed. How does series testing alter net Sensitivity and Specificity?",
+      "options": [
+        {
+          "text": "Increases net specificity and PPV; decreases net sensitivity",
+          "rationale": "Requiring BOTH tests to be positive eliminates false positives (raising specificity/PPV) at the expense of slightly more false negatives."
+        },
+        {
+          "text": "Increases both net sensitivity and net specificity simultaneously",
+          "rationale": "Series and parallel testing trade off sensitivity against specificity."
+        },
+        {
+          "text": "Increases net sensitivity and NPV; decreases net specificity",
+          "rationale": "Effect of PARALLEL testing (either test positive)."
+        },
+        {
+          "text": "Leaves both sensitivity and specificity completely unchanged",
+          "rationale": "Combining tests always alters net accuracy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Series vs parallel testing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM06-Q1",
+      "unitId": "CM06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Order of Mean, Median, and Mode in a right-skewed dataset",
+      "stem": "Hospital length of stay (days) in a surgical ward is strongly POSITIVELY (right) skewed because a few complicated patients stay >60 days. What is the relationship between Mean, Median, and Mode?",
+      "options": [
+        {
+          "text": "Mode > Median > Mean",
+          "rationale": "Describes a negatively (left) skewed distribution."
+        },
+        {
+          "text": "Mean > Median > Mode",
+          "rationale": "High outliers on the right tail pull the mean upward the most and the median slightly, leaving Mean > Median > Mode."
+        },
+        {
+          "text": "Mean = Median = Mode",
+          "rationale": "Holds only in a symmetric normal distribution."
+        },
+        {
+          "text": "Median > Mean > Mode",
+          "rationale": "The mean is pulled further toward the right tail than the median."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Biostatistics & Distributions",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546702/",
+          "locator": "Positive skewness order",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM06-Q2",
+      "unitId": "CM06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Calculating Standard Error of the Mean (SEM)",
+      "stem": "In a sample of 100 adults, mean systolic blood pressure is 120 mmHg with a standard deviation (SD) of 20 mmHg. What is the Standard Error of the Mean (SEM)?",
+      "options": [
+        {
+          "text": "0.2 mmHg",
+          "rationale": "Divided by n (100) instead of sqrt(n) (10)."
+        },
+        {
+          "text": "4.0 mmHg",
+          "rationale": "4.0 mmHg is approximately 2 * SEM (the 95% CI half-width), not SEM."
+        },
+        {
+          "text": "2.0 mmHg",
+          "rationale": "SEM = SD / sqrt(n) = 20 / sqrt(100) = 20 / 10 = 2.0 mmHg."
+        },
+        {
+          "text": "10.0 mmHg",
+          "rationale": "Incorrect calculation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Biostatistics & Distributions",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546702/",
+          "locator": "SEM = SD / sqrt(n)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM06-Q3",
+      "unitId": "CM06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Percentage of observations within Mean +/- 2 SD",
+      "stem": "For a normally distributed serum hemoglobin dataset with mean 14.0 g/dL and standard deviation 1.0 g/dL, approximately what percentage of individuals fall between 12.0 and 16.0 g/dL?",
+      "options": [
+        {
+          "text": "50%",
+          "rationale": "50% lies within the interquartile range."
+        },
+        {
+          "text": "68%",
+          "rationale": "68.3% falls within Mean +/- 1 SD (13.0 to 15.0 g/dL)."
+        },
+        {
+          "text": "95%",
+          "rationale": "12.0 to 16.0 g/dL spans Mean +/- 2 SD, which encompasses ~95% (95.4%) of a normal distribution."
+        },
+        {
+          "text": "99.7%",
+          "rationale": "99.7% falls within Mean +/- 3 SD (11.0 to 17.0 g/dL)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Biostatistics & Distributions",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546702/",
+          "locator": "Empirical 68-95-99.7 rule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM07-Q1",
+      "unitId": "CM07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Interpreting 95% confidence intervals for Odds Ratios",
+      "stem": "Four risk factors for stroke are analyzed in a cohort study. Which 95% Confidence Interval for the Relative Risk is NOT statistically significant at alpha = 0.05?",
+      "options": [
+        {
+          "text": "RR 2.10 (95% CI: 1.15 – 3.84)",
+          "rationale": "Entirely above 1.0 — statistically significant risk factor."
+        },
+        {
+          "text": "RR 1.45 (95% CI: 0.92 – 2.28)",
+          "rationale": "Because the 95% CI crosses the null value of 1.0, the result is not statistically significant (p >= 0.05)."
+        },
+        {
+          "text": "RR 1.18 (95% CI: 1.04 – 1.34)",
+          "rationale": "Entirely above 1.0 — statistically significant."
+        },
+        {
+          "text": "RR 0.62 (95% CI: 0.45 – 0.86)",
+          "rationale": "Entirely below 1.0 — statistically significant protective effect."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Type I & II Errors and Power",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557530/",
+          "locator": "95% CI crossing 1.0",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM07-Q2",
+      "unitId": "CM07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Type II error (beta) and statistical power",
+      "stem": "A small underpowered clinical trial (n = 30) concludes that a genuinely effective chemotherapy drug 'has no benefit over placebo' (p = 0.24). Which statistical error occurred, and what most reliably reduces it?",
+      "options": [
+        {
+          "text": "Type I error (alpha); tighten alpha to 0.001",
+          "rationale": "Tightening alpha actually increases Type II error."
+        },
+        {
+          "text": "Type I error (alpha); decrease sample size (n)",
+          "rationale": "Type I error is a false positive (rejecting a true null hypothesis)."
+        },
+        {
+          "text": "Type II error (beta); increase sample size (n)",
+          "rationale": "Failing to detect a true difference is a Type II (false-negative) error; increasing sample size boosts statistical power (1 - beta)."
+        },
+        {
+          "text": "Type II error (beta); increase measurement variance",
+          "rationale": "Higher variance reduces statistical power."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Type I & II Errors and Power",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557530/",
+          "locator": "Type II error and sample size",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM07-Q3",
+      "unitId": "CM07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Meaning of a p-value of 0.03",
+      "stem": "An RCT comparing a new statin vs placebo reports a p-value of 0.03 for LDL reduction. What is the exact statistical meaning of p = 0.03?",
+      "options": [
+        {
+          "text": "A 97% probability that the drug works clinically in every patient",
+          "rationale": "Common misconception; p-value does not measure clinical effect size or individual response."
+        },
+        {
+          "text": "Only 3% of patients experienced side effects in the study",
+          "rationale": "Unrelated to adverse event rates."
+        },
+        {
+          "text": "The drug lowers LDL by exactly 3% compared to placebo",
+          "rationale": "Statistical significance is distinct from magnitude of effect."
+        },
+        {
+          "text": "A 3% probability of seeing this difference (or more extreme) by chance if H0 is true",
+          "rationale": "The p-value is P(data as extreme or more | null hypothesis is true), NOT the probability that the null hypothesis itself is true."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Type I & II Errors and Power",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557530/",
+          "locator": "Exact p-value interpretation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM08-Q1",
+      "unitId": "CM08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Choosing One-Way ANOVA vs Kruskal-Wallis for three groups",
+      "stem": "A researcher compares normally distributed mean HbA1c levels across THREE independent diet groups (low-carb, Mediterranean, standard). Which statistical test is appropriate?",
+      "options": [
+        {
+          "text": "Chi-square test of independence",
+          "rationale": "Compares categorical proportions, not continuous means."
+        },
+        {
+          "text": "McNemar test",
+          "rationale": "Compares paired binary outcomes."
+        },
+        {
+          "text": "One-way ANOVA",
+          "rationale": "One-way ANOVA compares continuous normally distributed means across >=3 independent groups without inflating Type I error."
+        },
+        {
+          "text": "Paired Student t-test",
+          "rationale": "Compares 2 paired/before-after measurements, not 3 independent groups."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Parametric & Non-Parametric Tests",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560699/",
+          "locator": "One-way ANOVA for >=3 groups",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM08-Q2",
+      "unitId": "CM08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "McNemar test for paired binary outcomes",
+      "stem": "A hospital tests 100 nurses for hand-hygiene compliance (Pass/Fail) BEFORE and AFTER a training workshop. Which test evaluates the change in paired binary proportions?",
+      "options": [
+        {
+          "text": "Log-rank test",
+          "rationale": "Compares Kaplan-Meier survival curves."
+        },
+        {
+          "text": "Pearson Chi-square test",
+          "rationale": "Requires independent observations, not paired subjects."
+        },
+        {
+          "text": "McNemar test",
+          "rationale": "McNemar test analyzes paired nominal/binary (2x2 before-after) data on the same subjects."
+        },
+        {
+          "text": "Mann-Whitney U test",
+          "rationale": "Compares two independent non-parametric continuous/ordinal groups."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "PMC · Choosing the Correct Statistical Test",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3900058/",
+          "locator": "McNemar paired categorical test",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM08-Q3",
+      "unitId": "CM08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Non-parametric equivalent of unpaired t-test",
+      "stem": "An investigator compares heavily right-skewed serum ferritin levels between two independent cohorts (rural vs urban women). Which non-parametric test should be used?",
+      "options": [
+        {
+          "text": "Kruskal-Wallis test",
+          "rationale": "Non-parametric counterpart to one-way ANOVA (>=3 groups)."
+        },
+        {
+          "text": "Friedman ANOVA test",
+          "rationale": "Non-parametric counterpart to repeated-measures ANOVA."
+        },
+        {
+          "text": "Wilcoxon signed-rank test",
+          "rationale": "Non-parametric counterpart to the PAIRED t-test."
+        },
+        {
+          "text": "Mann-Whitney U (rank-sum) test",
+          "rationale": "Mann-Whitney U is the non-parametric counterpart to the unpaired two-sample t-test."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Parametric & Non-Parametric Tests",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560699/",
+          "locator": "Mann-Whitney U test",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM09-Q1",
+      "unitId": "CM09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Replacement-level Net Reproduction Rate vs TFR",
+      "stem": "A country achieves demographic replacement-level fertility. Which pair of values represents replacement-level Net Reproduction Rate (NRR) and Total Fertility Rate (TFR)?",
+      "options": [
+        {
+          "text": "NRR = 1.0 and TFR = 2.1",
+          "rationale": "NRR = 1.0 means each woman replaces herself with 1 surviving daughter; TFR = 2.1 accounts for both sexes and pre-reproductive mortality."
+        },
+        {
+          "text": "NRR = 0.5 and TFR = 3.0",
+          "rationale": "Incorrect thresholds."
+        },
+        {
+          "text": "NRR = 1.5 and TFR = 1.5",
+          "rationale": "NRR counts only daughters surviving to reproductive age, so it is always less than half of TFR."
+        },
+        {
+          "text": "NRR = 2.1 and TFR = 1.0",
+          "rationale": "Replacement-level fertility corresponds to a Net Reproduction Rate (NRR) of 1.0 and a Total Fertility Rate (TFR) of approximately 2.1."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO · Total Fertility Rate Metadata",
+          "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/123",
+          "locator": "TFR 2.1 and NRR 1.0",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM09-Q2",
+      "unitId": "CM09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pearl Index calculation of contraceptive failure",
+      "stem": "In a cohort of 100 women using a barrier contraceptive for 12 months (1,200 total woman-months of exposure), 6 accidental pregnancies occur. What is the Pearl Index?",
+      "options": [
+        {
+          "text": "0.5 per 100 woman-years",
+          "rationale": "0.5% is the monthly rate, not per 100 woman-years."
+        },
+        {
+          "text": "12 per 100 woman-years",
+          "rationale": "Incorrect multiplication."
+        },
+        {
+          "text": "72 per 100 woman-years",
+          "rationale": "Multiplied instead of dividing by exposure months."
+        },
+        {
+          "text": "6 per 100 woman-years",
+          "rationale": "Pearl Index = (6 / 1,200) * 1,200 = 6 pregnancies per 100 woman-years."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Contraceptive Efficacy & Pearl Index",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536949/",
+          "locator": "Pearl Index per 100 woman-years",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM09-Q3",
+      "unitId": "CM09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "India's current stage in the demographic cycle",
+      "stem": "India currently has a declining birth rate alongside a low, still-falling death rate (with population continuing to grow slowly due to demographic momentum). Which stage of the demographic cycle is this?",
+      "options": [
+        {
+          "text": "Stage 3 (Late expanding)",
+          "rationale": "Stage 3 features falling birth rate with low death rate; Stage 2 has high birth rate with falling death rate."
+        },
+        {
+          "text": "Stage 5 (Declining)",
+          "rationale": "Death rate exceeds birth rate, causing net population shrinkage."
+        },
+        {
+          "text": "Stage 2 (Early expanding)",
+          "rationale": "Birth rate remains high while death rate drops rapidly."
+        },
+        {
+          "text": "Stage 1 (High stationary)",
+          "rationale": "Both birth and death rates are very high."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO · Total Fertility Rate Metadata",
+          "url": "https://www.who.int/data/gho/indicator-metadata-registry/imr-details/123",
+          "locator": "Demographic transition stages",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM10-Q1",
+      "unitId": "CM10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Open Vial Policy exclusions under India UIP",
+      "stem": "At a PHC immunization clinic, multi-dose vials of OPV, Pentavalent, IPV, and Measles-Rubella (MR) are opened during a morning session. Which vaccine MUST be discarded 4 hours after reconstitution (NOT covered by the 28-day Open Vial Policy)?",
+      "options": [
+        {
+          "text": "Pentavalent (DPT-HepB-Hib) vaccine",
+          "rationale": "Liquid vaccine covered by the 28-day Open Vial Policy."
+        },
+        {
+          "text": "Fractional IPV (fIPV)",
+          "rationale": "Covered by the 28-day Open Vial Policy."
+        },
+        {
+          "text": "Oral Polio Vaccine (OPV)",
+          "rationale": "Covered by the 28-day Open Vial Policy if VVM is usable and cold chain maintained."
+        },
+        {
+          "text": "Measles-Rubella (MR) vaccine",
+          "rationale": "Reconstituted lyophilized live vaccines (BCG, MR, JE) lack preservative and risk fatal Staphylococcal toxic shock syndrome if kept >4 hours."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "MoHFW India · Universal Immunization Programme (U-WIN)",
+          "url": "https://uwin.mohfw.gov.in/",
+          "locator": "Open Vial Policy 4-hour rule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM10-Q2",
+      "unitId": "CM10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Interpreting Vaccine Vial Monitor (VVM) stages",
+      "stem": "Before administering OPV at an outreach session, an ANM inspects the Vaccine Vial Monitor (VVM) and sees that the inner square has turned the EXACT SAME color as the outer circle (Stage 3). What is the mandatory action?",
+      "options": [
+        {
+          "text": "Use the vial first before fresher vials",
+          "rationale": "Applies to Stage 2, never Stage 3."
+        },
+        {
+          "text": "Freeze the vial overnight to reset the VVM",
+          "rationale": "VVM color change is cumulative and irreversible."
+        },
+        {
+          "text": "Discard the vial immediately",
+          "rationale": "VVM Stage 1 (white) and Stage 2 (lighter than circle) are usable; Stage 3 (matches circle) and Stage 4 (darker than circle) MUST be discarded."
+        },
+        {
+          "text": "Perform a Shake Test before administering",
+          "rationale": "Shake Test checks freeze damage in T-series vaccines, not heat damage in OPV."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "MoHFW India · Universal Immunization Programme (U-WIN)",
+          "url": "https://uwin.mohfw.gov.in/",
+          "locator": "VVM Stage 3 discard rule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM10-Q3",
+      "unitId": "CM10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Correct placement of freeze-sensitive vaccines in an ILR",
+      "stem": "In a PHC Ice-Lined Refrigerator (ILR, +2°C to +8°C), where must freeze-sensitive T-series vaccines (Pentavalent, HepB, Td, IPV) be stored?",
+      "options": [
+        {
+          "text": "Inside the deep freezer at -20°C",
+          "rationale": "Freezing permanently destroys potency of Pentavalent/HepB/Td/IPV."
+        },
+        {
+          "text": "Directly on the bottom floor of the ILR",
+          "rationale": "Bottom floor risks freezing T-series vaccines."
+        },
+        {
+          "text": "At room temperature outside the ILR",
+          "rationale": "All UIP vaccines require +2°C to +8°C cold chain."
+        },
+        {
+          "text": "Upper basket (away from the coldest bottom liner)",
+          "rationale": "The bottom of an ILR is coldest and can freeze T-series aluminum-adjuvanted vaccines; place freeze-sensitive vaccines in the top basket."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "MoHFW India · Universal Immunization Programme (U-WIN)",
+          "url": "https://uwin.mohfw.gov.in/",
+          "locator": "ILR storage arrangement",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM11-Q1",
+      "unitId": "CM11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Herd immunity threshold calculation from R0",
+      "stem": "A novel respiratory virus has a basic reproduction number (R0) of 5. Using the standard formula, what minimum proportion of the population must be immune to achieve herd immunity?",
+      "options": [
+        {
+          "text": "80%",
+          "rationale": "Herd Immunity Threshold = 1 - (1 / R0) = 1 - (1/5) = 0.80 (80%)."
+        },
+        {
+          "text": "20%",
+          "rationale": "20% is 1/R0, the maximum proportion that may remain susceptible."
+        },
+        {
+          "text": "50%",
+          "rationale": "Corresponds to R0 = 2."
+        },
+        {
+          "text": "95%",
+          "rationale": "Corresponds to R0 = 20 (e.g., measles)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "PMC · R0 and Herd Immunity Threshold",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8166024/",
+          "locator": "HIT = 1 - 1/R0",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM11-Q2",
+      "unitId": "CM11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vaccine-preventable disease without herd immunity",
+      "stem": "High childhood immunization coverage (>90%) protects unvaccinated infants against measles, diphtheria, and pertussis through herd immunity. For which vaccine-preventable disease does herd immunity NOT apply?",
+      "options": [
+        {
+          "text": "Diphtheria",
+          "rationale": "Person-to-person droplet spread exhibiting herd immunity."
+        },
+        {
+          "text": "Measles",
+          "rationale": "Classic person-to-person disease with strong herd immunity at >95%."
+        },
+        {
+          "text": "Tetanus",
+          "rationale": "Tetanus is acquired from environmental Clostridium tetani spores in soil, not person-to-person spread, so vaccinating others does not protect an unvaccinated individual."
+        },
+        {
+          "text": "Poliomyelitis",
+          "rationale": "Strong herd immunity (especially via OPV gut mucosal IgA)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "PMC · R0 and Herd Immunity Threshold",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8166024/",
+          "locator": "Tetanus zero herd immunity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM12-Q1",
+      "unitId": "CM12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "India NTEP regimen for newly diagnosed drug-sensitive TB",
+      "stem": "A 32-year-old man is newly diagnosed with rifampicin-sensitive pulmonary TB under India's NTEP. What is the standard daily fixed-dose combination (FDC) regimen?",
+      "options": [
+        {
+          "text": "2 months HRZ daily + 4 months H monotherapy",
+          "rationale": "Inadequate continuation coverage risking resistance."
+        },
+        {
+          "text": "2 months HRZE daily + 4 months HRE daily",
+          "rationale": "NTEP replaced intermittent DOTS with daily weight-band FDCs and added ethambutol throughout the 4-month continuation phase (4HRE)."
+        },
+        {
+          "text": "2 months HRZE thrice-weekly + 4 months HR thrice-weekly",
+          "rationale": "Outdated RNTCP intermittent regimen, discontinued due to relapse/resistance."
+        },
+        {
+          "text": "6 months Bedaquiline + Linezolid daily",
+          "rationale": "Reserved for drug-resistant (MDR/RR) TB."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "DGHS MoHFW · National Tuberculosis Elimination Programme",
+          "url": "https://dghs.mohfw.gov.in/national-tuberculosis-elimination-programme.php",
+          "locator": "2HRZE + 4HRE daily FDC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM12-Q2",
+      "unitId": "CM12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NLEP classification of multibacillary leprosy",
+      "stem": "A patient has 3 hypopigmented anesthetic skin patches on the trunk, TWO thickened peripheral nerves (left ulnar and right common peroneal), and a negative slit-skin smear. Under NLEP, how is this classified?",
+      "options": [
+        {
+          "text": "Not leprosy — observe for 6 months",
+          "rationale": "Anesthetic patches + thickened nerves are cardinal diagnostic signs of leprosy."
+        },
+        {
+          "text": "Multibacillary (MB) leprosy — 12 months MDT",
+          "rationale": "Involvement of MORE THAN ONE peripheral nerve (>1 nerve) automatically classifies a case as Multibacillary even if skin patches are <=5 and smear is negative."
+        },
+        {
+          "text": "Paucibacillary (PB) leprosy — 6 months MDT",
+          "rationale": "PB requires <=5 lesions AND <=1 nerve AND smear negative."
+        },
+        {
+          "text": "Single-lesion leprosy — single-dose ROM",
+          "rationale": "Has 3 patches and 2 involved nerves."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "DGHS MoHFW · National Leprosy Eradication Programme",
+          "url": "https://dghs.mohfw.gov.in/nlep.php",
+          "locator": "MB criteria >1 nerve",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM13-Q1",
+      "unitId": "CM13",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Current NPCBVI definition of blindness in India",
+      "stem": "Under India's National Programme for Control of Blindness & Visual Impairment (NPCBVI), what presenting visual acuity cutoff in the BETTER eye defines blindness?",
+      "options": [
+        {
+          "text": "Presenting visual acuity <3/60 in the better eye",
+          "rationale": "India harmonized NPCBVI with the WHO blindness threshold (<3/60 in the better eye), replacing the older <6/60 cutoff."
+        },
+        {
+          "text": "Presenting visual acuity <6/60 in the worse eye",
+          "rationale": "Blindness is always defined in the BETTER eye and now uses <3/60."
+        },
+        {
+          "text": "Best-corrected acuity <6/18 in the better eye",
+          "rationale": "Defines moderate visual impairment, not blindness."
+        },
+        {
+          "text": "Complete absence of light perception bilaterally",
+          "rationale": "Too restrictive; legal/epidemiologic blindness begins at <3/60."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "DGHS MoHFW · NPCBVI Blindness Definition",
+          "url": "https://dghs.mohfw.gov.in/opthalmology-division.php",
+          "locator": "WHO <3/60 blindness cutoff",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM13-Q2",
+      "unitId": "CM13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NACO first-line adult antiretroviral regimen (TLD)",
+      "stem": "A 30-year-old newly diagnosed HIV-positive adult with CD4 count 480 cells/mm3 presents to a NACO ART center. Under India's 'Test and Treat' policy, what is the preferred first-line ART regimen?",
+      "options": [
+        {
+          "text": "Dolutegravir monotherapy",
+          "rationale": "HIV always requires multi-drug combination ART to prevent resistance."
+        },
+        {
+          "text": "Tenofovir + Lamivudine + Dolutegravir (TLD) started immediately",
+          "rationale": "Universal ART is initiated regardless of CD4 count using the integrase-inhibitor backbone TLD."
+        },
+        {
+          "text": "Defer ART until CD4 drops below 350 cells/mm3",
+          "rationale": "Replaced by universal Test and Treat."
+        },
+        {
+          "text": "Zidovudine + Stavudine + Nevirapine",
+          "rationale": "Stavudine and nevirapine are obsolete due to high toxicity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NACO MoHFW · National AIDS Control Programme",
+          "url": "https://naco.mohfw.gov.in/nacp/",
+          "locator": "TLD first-line ART",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM14-Q1",
+      "unitId": "CM14",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Denominator and multiplier of Maternal Mortality Ratio (MMR)",
+      "stem": "How is the Maternal Mortality Ratio (MMR) formally defined by WHO and SRS India?",
+      "options": [
+        {
+          "text": "Maternal deaths per 1,000 total pregnancies",
+          "rationale": "Wrong denominator and wrong multiplier."
+        },
+        {
+          "text": "Maternal deaths within 1 year postpartum per 10,000 births",
+          "rationale": "Standard maternal death window is 42 days (deaths 43 days–1 year are late maternal deaths)."
+        },
+        {
+          "text": "Maternal deaths per 1,000 women of reproductive age",
+          "rationale": "That defines the Maternal Mortality RATE, not Ratio."
+        },
+        {
+          "text": "Maternal deaths (within 42 days postpartum) per 100,000 LIVE BIRTHS",
+          "rationale": "MMR uses 100,000 live births as denominator (whereas IMR/NMR use 1,000 live births)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO · Maternal Mortality Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/maternal-mortality",
+          "locator": "MMR definition 100,000 live births",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM14-Q2",
+      "unitId": "CM14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "JSY vs JSSK entitlements in India",
+      "stem": "A pregnant woman from a rural village delivers by emergency cesarean section at a government district hospital with zero out-of-pocket expense for surgery, medicines, blood transfusion, diet, and ambulance transport. Which national scheme guarantees these completely FREE entitlements?",
+      "options": [
+        {
+          "text": "Janani Shishu Suraksha Karyakram (JSSK)",
+          "rationale": "JSSK provides 100% free delivery/C-section, drugs, diagnostics, blood, diet, and transport for mothers and sick infants; JSY provides cash incentives."
+        },
+        {
+          "text": "Janani Suraksha Yojana (JSY) alone",
+          "rationale": "JSY is a conditional cash transfer scheme, whereas JSSK guarantees free zero-expense services."
+        },
+        {
+          "text": "Nikshay Poshan Yojana",
+          "rationale": "Nutritional cash support for tuberculosis patients."
+        },
+        {
+          "text": "Rashtriya Bal Swasthya Karyakram (RBSK)",
+          "rationale": "Focuses on 4Ds child health screening (Defects, Deficiencies, Diseases, Developmental delays)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "PIB India · JSY & JSSK Maternal Health Schemes",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2118786&reg=48&lang=2",
+          "locator": "JSSK zero-expense entitlements",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM15-Q1",
+      "unitId": "CM15",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ICMR-NIN 2020 reference adult weights and protein RDA",
+      "stem": "According to the updated ICMR-NIN 2020 Nutrient Requirements for Indians, what are the reference body weights for an adult Indian man and woman, and the adult protein RDA?",
+      "options": [
+        {
+          "text": "65 kg man, 55 kg woman; 0.83 g/kg/day protein",
+          "rationale": "ICMR-NIN 2020 revised reference weights up from 60/50 kg to 65/55 kg and lowered adult protein RDA from 1.0 to 0.83 g/kg/day."
+        },
+        {
+          "text": "60 kg man, 50 kg woman; 1.0 g/kg/day protein",
+          "rationale": "Outdated 2010 ICMR guidelines."
+        },
+        {
+          "text": "70 kg man, 60 kg woman; 1.5 g/kg/day protein",
+          "rationale": "Does not match ICMR-NIN 2020."
+        },
+        {
+          "text": "55 kg man, 45 kg woman; 0.50 g/kg/day protein",
+          "rationale": "Underestimates both weights and protein requirement."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ICMR-NIN · Nutrient Requirements for Indians 2020 Brief Note",
+          "url": "https://www.nin.res.in/rdabook/brief_note.pdf",
+          "locator": "65kg/55kg and 0.83 g/kg",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM15-Q2",
+      "unitId": "CM15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Neurolathyrism vs epidemic dropsy food toxins",
+      "stem": "During a drought in central India, impoverished villagers subsist on Khesari dal (Lathyrus sativus) and develop progressive bilateral lower-limb spastic paraparesis. Which neurotoxin is responsible?",
+      "options": [
+        {
+          "text": "Aflatoxin B1",
+          "rationale": "Mycotoxin from Aspergillus flavus causing hepatocellular carcinoma."
+        },
+        {
+          "text": "Beta-oxalyl amino alanine (BOAA)",
+          "rationale": "BOAA (ODAP) in Lathyrus sativus causes irreversible upper motor neuron spastic paraparesis (neurolathyrism)."
+        },
+        {
+          "text": "Sanguinarine alkaloid",
+          "rationale": "Toxin in Argemone mexicana oil causing epidemic dropsy (edema, glaucoma, cardiac failure)."
+        },
+        {
+          "text": "Pyrrolizidine alkaloid",
+          "rationale": "Causes hepatic veno-occlusive disease (endemic ascites)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ICMR-NIN · Nutrient Requirements for Indians 2020 Brief Note",
+          "url": "https://www.nin.res.in/rdabook/brief_note.pdf",
+          "locator": "Indian nutritional toxicology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM16-Q1",
+      "unitId": "CM16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Silicosis eggshell calcification and TB predisposition",
+      "stem": "A 48-year-old granite quarry worker develops dyspnea and a chest X-ray showing bilateral upper-lobe nodular opacities with peripheral 'eggshell' calcification of hilar lymph nodes. Which pulmonary infection is he at markedly elevated risk of developing?",
+      "options": [
+        {
+          "text": "Pleural mesothelioma",
+          "rationale": "Specifically linked to asbestos (lower lobes + pleural plaques), not silica."
+        },
+        {
+          "text": "Acute farmer's lung (Saccharopolyspora)",
+          "rationale": "Hypersensitivity pneumonitis from moldy hay."
+        },
+        {
+          "text": "Pulmonary tuberculosis (silicotuberculosis)",
+          "rationale": "Silica particles kill alveolar macrophages and impair phagolysosome killing, sharply increasing susceptibility to M. tuberculosis."
+        },
+        {
+          "text": "Byssinosis Monday-morning asthma",
+          "rationale": "Caused by cotton textile dust."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Silicosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Eggshell calcification and TB risk",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM16-Q2",
+      "unitId": "CM16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most common vs most specific malignancy in asbestos workers",
+      "stem": "A 62-year-old retired shipyard insulator who smoked 1 pack/day for 30 years has calcified diaphragmatic pleural plaques. Which malignancy is the MOST COMMON cause of cancer death in asbestos-exposed smokers?",
+      "options": [
+        {
+          "text": "Hepatic angiosarcoma",
+          "rationale": "Linked to vinyl chloride monomer exposure."
+        },
+        {
+          "text": "Sinonasal adenocarcinoma",
+          "rationale": "Linked to hardwood dust and nickel refining."
+        },
+        {
+          "text": "Bronchogenic lung carcinoma",
+          "rationale": "Bronchogenic carcinoma is far more common than mesothelioma in asbestos workers (with multiplicative smoking synergy), though mesothelioma is more specific."
+        },
+        {
+          "text": "Malignant pleural mesothelioma",
+          "rationale": "Most SPECIFIC tumor of asbestos exposure, but less common than bronchogenic carcinoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Asbestosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555985/",
+          "locator": "Bronchogenic carcinoma vs mesothelioma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM17-Q1",
+      "unitId": "CM17",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Free residual chlorine target in municipal drinking water",
+      "stem": "After breakpoint chlorination of a municipal drinking water supply, what minimum concentration of FREE RESIDUAL CHLORINE should be maintained after a 1-hour contact period under routine conditions?",
+      "options": [
+        {
+          "text": "10.0 mg/L (ppm)",
+          "rationale": "Used for superchlorination/disinfection of pipes, not routine drinking."
+        },
+        {
+          "text": "5.0 mg/L (ppm)",
+          "rationale": "Exceeds palatability and routine potable limits."
+        },
+        {
+          "text": "0.5 mg/L (ppm)",
+          "rationale": "0.5 mg/L free residual chlorine after 1 hour ensures ongoing antimicrobial safety in the distribution pipes (2.0 mg/L during epidemics/swimming pools)."
+        },
+        {
+          "text": "0.05 mg/L (ppm)",
+          "rationale": "Too low to guarantee microbial safety."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO · Chlorine Chemical Fact Sheet",
+          "url": "https://www.who.int/docs/default-source/wash-documents/wash-chemicals/chlorine-chemical-fact-sheet.pdf",
+          "locator": "0.5 mg/L free residual chlorine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM17-Q2",
+      "unitId": "CM17",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bacteriological indicator of recent fecal water contamination",
+      "stem": "In routine drinking-water microbiology surveillance, which organism is the gold-standard indicator of RECENT fecal pollution (must be 0 per 100 mL)?",
+      "options": [
+        {
+          "text": "Pseudomonas aeruginosa",
+          "rationale": "Environmental water organism, not a specific fecal indicator."
+        },
+        {
+          "text": "Escherichia coli",
+          "rationale": "E. coli survives poorly outside the gut, so its presence specifically confirms recent fecal contamination (WHO standard: 0 CFU/100 mL)."
+        },
+        {
+          "text": "Clostridium perfringens spores",
+          "rationale": "Resistant spores indicate REMOTE/past fecal pollution, not recent."
+        },
+        {
+          "text": "Bacillus subtilis",
+          "rationale": "Ubiquitous soil organism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO · Guidelines for Drinking-Water Quality",
+          "url": "https://www.who.int/publications/i/item/9789240045064",
+          "locator": "E. coli indicator 0/100mL",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM18-Q1",
+      "unitId": "CM18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "India BMW segregation of IV tubing, catheters, and gloves",
+      "stem": "Under India's Biomedical Waste Management Rules, into which color-coded container must contaminated IV tubing, Foley catheters, urine bags, and disposable gloves be discarded?",
+      "options": [
+        {
+          "text": "Red bag (autoclaved, shredded, and recycled)",
+          "rationale": "Contaminated recyclable plastics belong in the RED bag and must NEVER be incinerated (avoids toxic dioxins)."
+        },
+        {
+          "text": "Blue cardboard box",
+          "rationale": "Blue is for broken/intact glassware, ampoules, and metallic implants."
+        },
+        {
+          "text": "Yellow bag (incinerated)",
+          "rationale": "Yellow is for anatomical waste, blood-soaked cotton/dressings, and expired medicines."
+        },
+        {
+          "text": "White translucent puncture-proof container",
+          "rationale": "White is strictly for metallic sharps (needles, scalpels, blades)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Healthcare Waste & Infection Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "BMW Red recyclable plastics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM18-Q2",
+      "unitId": "CM18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "India BMW segregation of blood-soaked dressings vs broken ampoules",
+      "stem": "A ward nurse finishes dressing an infected wound and breaks a glass antibiotic ampoule. Which respective BMW containers should receive the blood-soaked gauze and the broken glass ampoule?",
+      "options": [
+        {
+          "text": "Blood-soaked gauze in Red bag; broken glass ampoule in White box",
+          "rationale": "Red is for plastics; White is for metallic sharps."
+        },
+        {
+          "text": "Blood-soaked gauze in Yellow bag; broken glass ampoule in Blue box",
+          "rationale": "Soiled dressings go to Yellow (incineration), while glassware/ampoules/vials go to Blue puncture-proof boxes."
+        },
+        {
+          "text": "Blood-soaked gauze in Blue box; broken glass ampoule in Yellow bag",
+          "rationale": "Blood-soaked gauze goes in the Yellow bag (incineration/deep burial), whereas broken glass ampoules go in the Blue puncture-proof box."
+        },
+        {
+          "text": "Both items together in the White sharps container",
+          "rationale": "Gauze and glassware do not belong in the metallic sharps container."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Healthcare Waste & Infection Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "BMW Yellow vs Blue segregation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM19-Q1",
+      "unitId": "CM19",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Population norms for PHC and CHC in plain vs tribal India",
+      "stem": "Under India's rural three-tier health infrastructure norms, what population is served by ONE Primary Health Centre (PHC) in plain areas vs hilly/tribal areas?",
+      "options": [
+        {
+          "text": "1,000 in plain areas; 500 in hilly/tribal areas",
+          "rationale": "1 per 1,000 is the rural norm for an ASHA worker."
+        },
+        {
+          "text": "1,20,000 in plain areas; 80,000 in hilly/tribal areas",
+          "rationale": "Population norm for a Community Health Centre (CHC)."
+        },
+        {
+          "text": "5,000 in plain areas; 3,000 in hilly/tribal areas",
+          "rationale": "Population norm for a Sub-Centre / Ayushman Arogya Mandir."
+        },
+        {
+          "text": "30,000 in plain areas; 20,000 in hilly/tribal areas",
+          "rationale": "Sub-Centre = 5,000/3,000; PHC = 30,000/20,000; CHC = 1,20,000/80,000."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Healthcare Systems",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "PHC 30,000 / 20,000 norm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM19-Q2",
+      "unitId": "CM19",
+      "format": "match",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Landmark Indian health committees and key recommendations",
+      "stem": "Match the Indian health committee to its signature recommendation:\n1. Bhore Committee (1946) — (a) Primary Health Centres & 3-million plan\n2. Kartar Singh Committee (1973) — (b) Multipurpose Workers (MPW)\n3. Shrivastava Committee (1975) — (c) Village Health Guides & ROME scheme\n4. Jungalwalla Committee (1967) — (d) Integration of health services",
+      "options": [
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps Kartar Singh and Shrivastava committees."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four landmark Indian health committees match accurately."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps Bhore and Jungalwalla committees."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps Bhore and Kartar Singh committees."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Healthcare Systems",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "Indian health planning committees",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM20-Q1",
+      "unitId": "CM20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "START disaster triage color coding",
+      "stem": "After a major highway bus crash, a conscious 28-year-old passenger has an open tibial fracture with stable vitals (RR 18/min, radial pulse strong, obeys commands). Which START triage tag color should be assigned?",
+      "options": [
+        {
+          "text": "Yellow (Priority 2 — delayed/urgent)",
+          "rationale": "Serious injury (open fracture) unable to walk, but airway/breathing/circulation/mentation are stable -> Yellow (delayed)."
+        },
+        {
+          "text": "Green (Priority 3 — walking wounded)",
+          "rationale": "Cannot walk with an open tibial fracture."
+        },
+        {
+          "text": "Black (Priority 4 — dead/expectant)",
+          "rationale": "Reserved for apneic/unsalvageable victims."
+        },
+        {
+          "text": "Red (Priority 1 — immediate life-threatening)",
+          "rationale": "Reserved for unstable ABCs (e.g., RR >30, absent radial pulse, tension pneumothorax)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Public Health Planning & Triage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "START triage color categories",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "CM20-Q2",
+      "unitId": "CM20",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cost-Utility Analysis (QALY/DALY) vs Cost-Benefit Analysis",
+      "stem": "A health ministry compares two cancer screening strategies by measuring the monetary cost per Quality-Adjusted Life Year (QALY) gained. Which health-economics evaluation method is being used?",
+      "options": [
+        {
+          "text": "Cost-Minimization Analysis (CMA)",
+          "rationale": "Compares only costs when two interventions have identical proven effectiveness."
+        },
+        {
+          "text": "Cost-Benefit Analysis (CBA)",
+          "rationale": "Measures both costs and health benefits strictly in monetary rupees/dollars."
+        },
+        {
+          "text": "Cost-Utility Analysis (CUA)",
+          "rationale": "CUA expresses outcomes in utility-weighted measures (QALYs or DALYs); CBA expresses both inputs and outcomes in currency; CEA uses natural clinical units."
+        },
+        {
+          "text": "Cost-Effectiveness Analysis (CEA)",
+          "rationale": "Measures cost per natural unit (e.g., cost per case detected or mmHg lowered)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Public Health Planning & Triage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537222/",
+          "locator": "CUA vs CBA vs CEA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

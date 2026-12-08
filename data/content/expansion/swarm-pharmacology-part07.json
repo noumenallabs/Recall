@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pharmacology-part07",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5D301",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Beta-Lactam Mechanism of Action",
+      "stem": "How do penicillins, cephalosporins, and carbapenems exert bactericidal activity against susceptible bacteria?",
+      "options": [
+        {
+          "text": "Bind 30S ribosomal subunit blocking initiation",
+          "rationale": "Aminoglycosides and tetracyclines target the 30S ribosomal subunit."
+        },
+        {
+          "text": "Inhibit bacterial DNA gyrase and topoisomerase IV",
+          "rationale": "Fluoroquinolones inhibit DNA gyrase and topoisomerase IV."
+        },
+        {
+          "text": "Bind D-Ala-D-Ala directly blocking transglycosylation",
+          "rationale": "Vancomycin binds the D-Ala-D-Ala terminus of peptidoglycan precursors directly rather than binding PBPs."
+        },
+        {
+          "text": "Bind PBPs inhibiting peptidoglycan transpeptidation",
+          "rationale": "Beta-lactams mimic D-Ala-D-Ala, covalently acylating penicillin-binding proteins (transpeptidases) to block cell wall cross-linking and trigger bacterial autolysins."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Mechanism of Action",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D302",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "MRSA Resistance Mechanism",
+      "stem": "A hospitalized patient has blood cultures growing methicillin-resistant Staphylococcus aureus (MRSA). Which genetic alteration confers resistance to nafcillin, oxacillin, and most cephalosporins?",
+      "options": [
+        {
+          "text": "mecA gene encoding altered PBP2a with low affinity",
+          "rationale": "MRSA acquires the mecA gene producing PBP2a, which maintains cell wall transpeptidation despite the presence of standard beta-lactams."
+        },
+        {
+          "text": "Methylation of 23S ribosomal RNA target site",
+          "rationale": "erm-mediated 23S rRNA methylation causes macrolide and clindamycin resistance (MLS-B)."
+        },
+        {
+          "text": "Production of extended-spectrum beta-lactamase",
+          "rationale": "ESBLs mediate gram-negative resistance; MRSA resistance is target-site modification (PBP2a), not beta-lactamase."
+        },
+        {
+          "text": "Substitution of D-Ala-D-Ala with D-Ala-D-Lac",
+          "rationale": "vanA-mediated D-Ala-D-Lac substitution causes vancomycin resistance (VRE/VRSA)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Beta-Lactam Resistance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D303",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Antipseudomonal Penicillin Choice",
+      "stem": "A neutropenic patient with febrile sepsis from suspected Pseudomonas aeruginosa requires empiric intravenous antipseudomonal beta-lactam therapy. Which penicillin combination provides reliable antipseudomonal coverage?",
+      "options": [
+        {
+          "text": "Ampicillin-sulbactam aminopenicillin combination",
+          "rationale": "Ampicillin-sulbactam covers Acinetobacter and anaerobes but has NO reliable activity against Pseudomonas aeruginosa."
+        },
+        {
+          "text": "Piperacillin-tazobactam extended-spectrum penicillin",
+          "rationale": "Piperacillin is an antipseudomonal ureidopenicillin paired with the beta-lactamase inhibitor tazobactam."
+        },
+        {
+          "text": "Amoxicillin-clavulanate oral aminopenicillin",
+          "rationale": "Amoxicillin-clavulanate lacks antipseudomonal activity."
+        },
+        {
+          "text": "Nafcillin antistaphylococcal penicillin",
+          "rationale": "Nafcillin is narrow-spectrum for MSSA and has no gram-negative antipseudomonal coverage."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Penicillins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D304",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Nafcillin Advantage in Renal Failure",
+      "stem": "A patient with end-stage renal disease on hemodialysis develops methicillin-susceptible Staphylococcus aureus (MSSA) bacteremia. Why does nafcillin require NO renal dose adjustment?",
+      "options": [
+        {
+          "text": "Excreted unchanged through pulmonary alveoli",
+          "rationale": "Beta-lactams are not eliminated via the lungs."
+        },
+        {
+          "text": "Completely metabolized by red blood cell esterases",
+          "rationale": "Nafcillin is not cleared by RBC esterases."
+        },
+        {
+          "text": "Eliminated predominantly via hepatic biliary excretion",
+          "rationale": "Nafcillin and oxacillin are cleared primarily by the liver and bile, unlike cefazolin and most penicillins which require renal adjustment."
+        },
+        {
+          "text": "Cleared entirely via spontaneous Hofmann degradation",
+          "rationale": "Nafcillin is hepatically cleared, not degraded by Hofmann elimination."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Antistaphylococcal Penicillins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D305",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "First-Generation Cephalosporin Surgical Prophylaxis",
+      "stem": "A 55-year-old woman is scheduled for elective total knee arthroplasty. Which cephalosporin is the standard first-line choice for perioperative surgical prophylaxis against skin staphylococci and streptococci?",
+      "options": [
+        {
+          "text": "Intravenous cefiderocol (siderophore cephalosporin)",
+          "rationale": "Cefiderocol is a reserve agent for multidrug-resistant gram-negative rods."
+        },
+        {
+          "text": "Intravenous ceftazidime (third-generation)",
+          "rationale": "Ceftazidime has weak gram-positive coverage and is reserved for Pseudomonas aeruginosa."
+        },
+        {
+          "text": "Intravenous cefoxitin (second-generation cephamycin)",
+          "rationale": "Cefoxitin adds Bacteroides anaerobic coverage and is used for colorectal/pelvic surgery, not clean orthopedic arthroplasty."
+        },
+        {
+          "text": "Intravenous cefazolin (first-generation)",
+          "rationale": "Cefazolin has excellent gram-positive (MSSA, streptococci) activity, good bone/tissue penetration, and appropriate half-life for surgical prophylaxis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "First-Generation Cephalosporins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D306",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Ceftriaxone Neonatal Contraindication",
+      "stem": "A 12-day-old jaundiced neonate with suspected bacterial meningitis requires empiric third-generation cephalosporin therapy. Why is cefotaxime chosen instead of ceftriaxone?",
+      "options": [
+        {
+          "text": "Ceftriaxone displaces bilirubin risking kernicterus",
+          "rationale": "Ceftriaxone strongly binds albumin (displacing unconjugated bilirubin) and precipitates insoluble calcium-ceftriaxone salts in neonatal lungs/kidneys; cefotaxime is safe."
+        },
+        {
+          "text": "Ceftriaxone does not cross the blood-brain barrier",
+          "rationale": "Ceftriaxone penetrates inflamed meninges well in older infants and adults."
+        },
+        {
+          "text": "Ceftriaxone lacks activity against Streptococcus pneumoniae",
+          "rationale": "Ceftriaxone has strong activity against S. pneumoniae and N. meningitidis."
+        },
+        {
+          "text": "Ceftriaxone causes gray baby syndrome",
+          "rationale": "Chloramphenicol causes gray baby syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Third-Generation Cephalosporins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D307",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ceftriaxone Biliary Pseudolithiasis",
+      "stem": "A patient receiving high-dose IV ceftriaxone for 3 weeks develops right upper quadrant pain with sludge and gallstone-like shadows on ultrasound that resolve after stopping the antibiotic. Why does ceftriaxone cause this?",
+      "options": [
+        {
+          "text": "Causes acute intravascular hemolysis producing pigment stones",
+          "rationale": "The sludge is composed primarily of calcium-ceftriaxone precipitate, not bilirubin pigment."
+        },
+        {
+          "text": "Dual biliary excretion forms calcium-ceftriaxone sludge",
+          "rationale": "Approximately 40% of ceftriaxone is excreted unchanged in bile, where it precipitates with calcium to form reversible biliary pseudolithiasis."
+        },
+        {
+          "text": "Paralyzes gallbladder smooth muscle M3 receptors",
+          "rationale": "Ceftriaxone has no antimuscarinic activity."
+        },
+        {
+          "text": "Stimulates hepatic HMG-CoA reductase markedly",
+          "rationale": "Ceftriaxone does not increase cholesterol synthesis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Adverse Effects of Cephalosporins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D308",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Fifth-Generation Cephalosporin Ceftaroline",
+      "stem": "Which cephalosporin uniquely binds altered PBP2a to provide bactericidal activity against MRSA while still lacking coverage against Pseudomonas aeruginosa?",
+      "options": [
+        {
+          "text": "Cefuroxime (second-generation cephalosporin)",
+          "rationale": "Cefuroxime covers respiratory pathogens (H. influenzae, M. catarrhalis) but not MRSA or Pseudomonas."
+        },
+        {
+          "text": "Cefepime (fourth-generation cephalosporin)",
+          "rationale": "Cefepime covers Pseudomonas and MSSA, but has no activity against MRSA."
+        },
+        {
+          "text": "Ceftaroline (fifth-generation cephalosporin)",
+          "rationale": "Ceftaroline covers MRSA, VRSA, and penicillin-resistant pneumococci via high PBP2a affinity, but does NOT cover Pseudomonas aeruginosa."
+        },
+        {
+          "text": "Ceftazidime (third-generation cephalosporin)",
+          "rationale": "Ceftazidime covers Pseudomonas but has poor gram-positive and zero MRSA activity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Fifth-Generation Cephalosporins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D309",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cephalosporin Disulfiram-Like Reaction",
+      "stem": "A patient treated with cefotetan drinks alcohol and develops severe facial flushing, throbbing headache, and vomiting, alongside an elevated PT/INR. Which chemical side chain mediates both effects?",
+      "options": [
+        {
+          "text": "Beta-lactam thiazolidine ring core",
+          "rationale": "All penicillins share the thiazolidine ring without causing disulfiram reactions."
+        },
+        {
+          "text": "Dihydrothiazine six-membered ring",
+          "rationale": "All cephalosporins have a dihydrothiazine ring, yet only NMTT-containing agents cause this toxicity."
+        },
+        {
+          "text": "Sulfonamide para-aminobenzoic moiety",
+          "rationale": "Cephalosporins do not contain a PABA sulfonamide group."
+        },
+        {
+          "text": "N-methylthiotetrazole (NMTT) side chain",
+          "rationale": "Cefotetan and cefoperazone carry an NMTT side chain that inhibits aldehyde dehydrogenase (disulfiram reaction) and vitamin K epoxide reductase (hypoprothrombinemia)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D310",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Imipenem-Cilastatin Combination Purpose",
+      "stem": "Why is the carbapenem imipenem always co-formulated with cilastatin, whereas meropenem and ertapenem are given alone?",
+      "options": [
+        {
+          "text": "Cilastatin inhibits renal dehydropeptidase-I (DHP-I)",
+          "rationale": "Renal tubular DHP-I hydrolyzes imipenem into an inactive, nephrotoxic metabolite; cilastatin blocks DHP-I. Meropenem and ertapenem are naturally DHP-I resistant."
+        },
+        {
+          "text": "Cilastatin prevents imipenem-induced red man syndrome",
+          "rationale": "Red man syndrome is caused by vancomycin, not imipenem."
+        },
+        {
+          "text": "Cilastatin enhances oral bioavailability of imipenem",
+          "rationale": "Imipenem-cilastatin is administered parenterally, not orally."
+        },
+        {
+          "text": "Cilastatin inhibits bacterial carbapenemase enzymes",
+          "rationale": "Cilastatin is a human renal enzyme inhibitor with zero beta-lactamase inhibitory activity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Carbapenems",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D311",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ertapenem Spectrum Gap",
+      "stem": "A patient with complicated intra-abdominal infection caused by ESBL-producing E. coli is treated with once-daily ertapenem. Which major hospital pathogen is notably NOT covered by ertapenem?",
+      "options": [
+        {
+          "text": "Methicillin-susceptible Staphylococcus aureus",
+          "rationale": "Ertapenem retains activity against MSSA and streptococci."
+        },
+        {
+          "text": "Pseudomonas aeruginosa and Acinetobacter",
+          "rationale": "Unlike imipenem, meropenem, and doripenem, ertapenem has NO reliable activity against Pseudomonas aeruginosa or Acinetobacter baumannii."
+        },
+        {
+          "text": "Extended-spectrum beta-lactamase E. coli",
+          "rationale": "Ertapenem is highly active against ESBL-producing Enterobacterales."
+        },
+        {
+          "text": "Bacteroides fragilis anaerobic bacilli",
+          "rationale": "Ertapenem provides strong anaerobic coverage including Bacteroides fragilis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Carbapenem Spectrum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D312",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Aztreonam in Severe Penicillin Anaphylaxis",
+      "stem": "A patient with documented IgE-mediated anaphylaxis to penicillin develops nosocomial Pseudomonas aeruginosa pneumonia. Which beta-lactam monobactam has negligible cross-reactivity with penicillins and covers only aerobic gram-negative rods?",
+      "options": [
+        {
+          "text": "Cefepime fourth-generation cephalosporin",
+          "rationale": "Although cefepime has low cross-reactivity, it covers gram-positives too and is not a monobactam."
+        },
+        {
+          "text": "Meropenem broad-spectrum carbapenem",
+          "rationale": "Meropenem covers gram-positives, gram-negatives, and anaerobes."
+        },
+        {
+          "text": "Aztreonam monobactam (binds PBP3)",
+          "rationale": "Aztreonam is a monocyclic beta-lactam active strictly against aerobic gram-negative rods (including Pseudomonas) with virtually no cross-reactivity in penicillin allergy."
+        },
+        {
+          "text": "Daptomycin cyclic lipopeptide",
+          "rationale": "Daptomycin covers only gram-positive bacteria and is inactivated by pulmonary surfactant."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Monobactams",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D313",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Vancomycin Red Man Syndrome Management",
+      "stem": "Twenty minutes into an IV vancomycin infusion, a patient develops intense erythematous flushing and pruritus of the face, neck, and upper torso without wheezing. What is the mechanism and correct management?",
+      "options": [
+        {
+          "text": "Immune complex serum sickness; start prednisone",
+          "rationale": "Serum sickness develops 7–14 days later with fever, arthralgias, and rash."
+        },
+        {
+          "text": "Direct vasodilation via nitric oxide; give methylene blue",
+          "rationale": "The reaction is histamine-mediated, not nitric oxide-mediated."
+        },
+        {
+          "text": "IgE-mediated anaphylaxis; permanently contraindicate vancomycin",
+          "rationale": "True IgE anaphylaxis causes bronchospasm/angioedema; rate-dependent flushing is not an absolute contraindication."
+        },
+        {
+          "text": "Direct mast cell histamine release; slow infusion and give H1 blocker",
+          "rationale": "Vancomycin infusion reaction is a non-IgE rate-dependent mast cell degranulation; slowing infusion over >=2 hours and pre-treating with diphenhydramine allows continuation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Glycopeptide Antibiotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D314",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Oral Vancomycin Indication",
+      "stem": "Why is oral vancomycin effective for severe Clostridioides difficile colitis yet completely useless for systemic MRSA bacteremia?",
+      "options": [
+        {
+          "text": "Poorly absorbed orally yielding high colonic lumen levels",
+          "rationale": "Vancomycin is a large hydrophilic glycopeptide with virtually zero oral absorption, achieving high local gut concentrations for C. difficile while failing to enter plasma."
+        },
+        {
+          "text": "Completely cleared by first-pass hepatic CYP3A4",
+          "rationale": "Vancomycin is not absorbed across the gut wall into the portal circulation."
+        },
+        {
+          "text": "Inactivated by gastric hydrochloric acid rapidly",
+          "rationale": "Vancomycin survives gastric acid intact to reach the colon."
+        },
+        {
+          "text": "Requires colonic bacterial enzymes for activation",
+          "rationale": "Vancomycin is active as administered without bacterial prodrug cleavage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Vancomycin Pharmacokinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D315",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Vancomycin Resistance (VRE) Mechanism",
+      "stem": "A patient in the ICU develops bacteremia with vancomycin-resistant Enterococcus faecium (VRE). Which cell wall precursor modification abolishes vancomycin binding?",
+      "options": [
+        {
+          "text": "Alteration of PBP2a transpeptidase",
+          "rationale": "PBP2a causes beta-lactam resistance in MRSA, not vancomycin resistance."
+        },
+        {
+          "text": "D-Ala-D-Ala replaced by D-Ala-D-Lactate",
+          "rationale": "The vanA gene cluster replaces terminal D-Ala-D-Ala with D-Ala-D-Lac, eliminating a key hydrogen bond and dropping vancomycin affinity 1,000-fold."
+        },
+        {
+          "text": "Overexpression of chromosomal AmpC beta-lactamase",
+          "rationale": "AmpC hydrolyzes beta-lactams, not glycopeptides."
+        },
+        {
+          "text": "Mutation in DNA gyrase gyrA subunit",
+          "rationale": "gyrA mutations cause fluoroquinolone resistance."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Glycopeptide Resistance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D316",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Daptomycin Inactivation in Pneumonia",
+      "stem": "A patient has MRSA bacteremia complicated by septic pulmonary emboli and MRSA pneumonia. Why must daptomycin NOT be used to treat MRSA pneumonia?",
+      "options": [
+        {
+          "text": "Causes immediate fatal pulmonary fibrosis",
+          "rationale": "Daptomycin's main toxicities are myopathy/CK elevation and rare eosinophilic pneumonia, not immediate fibrosis."
+        },
+        {
+          "text": "Lacks bactericidal activity against Staphylococcus aureus",
+          "rationale": "Daptomycin is rapidly bactericidal against MRSA and VRE in bloodstream and skin infections."
+        },
+        {
+          "text": "Inactivated by binding to pulmonary surfactant",
+          "rationale": "Pulmonary surfactant irreversibly binds and inactivates daptomycin, rendering it ineffective for pneumonia (though it remains active for right-sided MRSA endocarditis)."
+        },
+        {
+          "text": "Cannot penetrate the alveolar capillary endothelium",
+          "rationale": "It is specifically inactivated by alveolar surfactant phospholipids."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Lipopeptide Antibiotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D317",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Aminoglycoside Oxygen-Dependent Uptake",
+      "stem": "Why are aminoglycosides (gentamicin, amikacin, tobramycin) completely INACTIVE against obligate anaerobic bacteria such as Bacteroides fragilis?",
+      "options": [
+        {
+          "text": "Aminoglycosides are instantly oxidized in anaerobic abscesses",
+          "rationale": "Lack of O2-dependent active transport (and low pH) prevents bacterial uptake."
+        },
+        {
+          "text": "Anaerobes lack 30S ribosomal subunits",
+          "rationale": "All bacteria possess 30S and 50S ribosomal subunits."
+        },
+        {
+          "text": "Anaerobes produce potent aminoglycoside-inactivating beta-lactamases",
+          "rationale": "Beta-lactamases act on beta-lactams, not aminoglycosides."
+        },
+        {
+          "text": "Require oxygen-dependent active transport into bacteria",
+          "rationale": "Aminoglycoside entry across the bacterial inner membrane requires an O2-dependent proton motive force absent in obligate anaerobes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Aminoglycosides",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541105/",
+          "locator": "Mechanism and Spectrum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D318",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Aminoglycoside Synergism with Beta-Lactams",
+      "stem": "A patient with Enterococcus faecalis prosthetic valve endocarditis is treated with IV ampicillin plus gentamicin. What is the pharmacological basis of this synergy?",
+      "options": [
+        {
+          "text": "Cell wall disruption enhances intracellular aminoglycoside entry",
+          "rationale": "Ampicillin damages the bacterial peptidoglycan wall, allowing gentamicin to enter the cytoplasm and reach 30S ribosomes for bactericidal killing."
+        },
+        {
+          "text": "Gentamicin inhibits enterococcal beta-lactamase",
+          "rationale": "Gentamicin has no beta-lactamase inhibitory activity."
+        },
+        {
+          "text": "Ampicillin prevents gentamicin-induced nephrotoxicity",
+          "rationale": "Ampicillin does not protect renal tubules from aminoglycoside toxicity."
+        },
+        {
+          "text": "Gentamicin blocks renal tubular excretion of ampicillin",
+          "rationale": "Probenecid blocks renal tubular secretion of penicillins, not gentamicin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Aminoglycosides",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541105/",
+          "locator": "Synergistic Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D319",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Once-Daily Aminoglycoside Dosing Rationale",
+      "stem": "Why does extended-interval (once-daily high-dose) aminoglycoside dosing improve efficacy while reducing nephrotoxicity compared with divided q8h dosing?",
+      "options": [
+        {
+          "text": "Prevents irreversible binding to 50S ribosomes",
+          "rationale": "Aminoglycosides bind the 30S subunit."
+        },
+        {
+          "text": "Concentration-dependent killing with post-antibiotic effect",
+          "rationale": "High peak/MIC ratios maximize bactericidal killing and prolonged post-antibiotic effect, while low troughs allow saturable renal cortical uptake pathways to clear, lowering nephrotoxicity."
+        },
+        {
+          "text": "Shifts aminoglycoside elimination to hepatic bile",
+          "rationale": "Aminoglycosides remain renally excreted regardless of dosing interval."
+        },
+        {
+          "text": "Time-dependent killing requiring constant trough levels",
+          "rationale": "Time-dependent killing (T > MIC) applies to beta-lactams, not aminoglycosides."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Aminoglycosides",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541105/",
+          "locator": "Pharmacodynamics and Dosing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D320",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Aminoglycoside Contraindication in Myasthenia Gravis",
+      "stem": "A patient with myasthenia gravis receives IV gentamicin for pyelonephritis and develops acute respiratory paralysis. How do aminoglycosides impair neuromuscular transmission?",
+      "options": [
+        {
+          "text": "Directly paralyze central medullary respiratory neurons",
+          "rationale": "The weakness is peripheral neuromuscular junction blockade."
+        },
+        {
+          "text": "Irreversibly inhibit acetylcholinesterase",
+          "rationale": "Blocking AChE increases acetylcholine and would cause cholinergic crisis, not reduced release."
+        },
+        {
+          "text": "Inhibit presynaptic Ca2+ influx reducing ACh release",
+          "rationale": "Aminoglycosides block presynaptic voltage-gated calcium channels at the NMJ, inhibiting acetylcholine exocytosis and worsening myasthenia gravis."
+        },
+        {
+          "text": "Destroy postsynaptic nicotinic receptors via complement",
+          "rationale": "Autoantibodies destroy postsynaptic receptors in MG; aminoglycosides act presynaptically."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Aminoglycosides",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541105/",
+          "locator": "Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D321",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Doxycycline Advantage in Renal Failure",
+      "stem": "Which tetracycline requires NO dose adjustment in end-stage renal disease because it is predominantly eliminated via non-renal (fecal/biliary) routes?",
+      "options": [
+        {
+          "text": "Tetracycline hydrochloride renal excretion",
+          "rationale": "Tetracycline accumulates in renal failure and worsens azotemia."
+        },
+        {
+          "text": "Demeclocycline renal excretion",
+          "rationale": "Demeclocycline causes nephrogenic DI (used off-label in SIADH) and accumulates in renal failure."
+        },
+        {
+          "text": "Oxytetracycline renal glomerular clearance",
+          "rationale": "Oxytetracycline requires renal dose adjustment."
+        },
+        {
+          "text": "Doxycycline hepatobiliary and fecal excretion",
+          "rationale": "Doxycycline is excreted largely in feces via biliary and intestinal secretion, making it safe in renal impairment unlike older tetracyclines."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Tetracyclines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D322",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tetracycline Chelation and Pediatric Contraindication",
+      "stem": "Why should oral tetracyclines not be taken with milk, iron tablets, or antacids, and why are prolonged courses avoided in pregnancy and young children?",
+      "options": [
+        {
+          "text": "Chelate divalent/trivalent cations; deposit in teeth/bone",
+          "rationale": "Tetracyclines form insoluble chelates with Ca2+, Mg2+, Fe2+, and Al3+ (blocking absorption) and deposit in developing fetal/child tooth enamel and bone."
+        },
+        {
+          "text": "Block CYP3A4 absorption; cause cartilage rupture",
+          "rationale": "Fluoroquinolones cause cartilage/tendon toxicity."
+        },
+        {
+          "text": "Cause Fanconi syndrome even when freshly manufactured",
+          "rationale": "Fanconi syndrome (proximal RTA) is specifically caused by EXPIRED degraded tetracyclines."
+        },
+        {
+          "text": "Induce gastric acid destruction; cause kernicterus",
+          "rationale": "Sulfonamides and ceftriaxone cause neonatal kernicterus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Tetracycline Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D323",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tigecycline Limitations and Mortality Warning",
+      "stem": "Tigecycline (a glycylcycline) covers MRSA, VRE, and MDR Acinetobacter, yet carries an FDA boxed warning for increased mortality in bloodstream infections and is unsuitable for Pseudomonas or UTIs. Why?",
+      "options": [
+        {
+          "text": "Requires oxygen-dependent uptake failing in sepsis",
+          "rationale": "Oxygen-dependent uptake applies to aminoglycosides."
+        },
+        {
+          "text": "Huge Vd yields low serum/urine levels; no Pseudomonas activity",
+          "rationale": "Tigecycline distributes heavily into tissues with very low serum and urinary concentrations and is intrinsically inactive against Pseudomonas, Proteus, and Providencia."
+        },
+        {
+          "text": "Rapidly inactivated by plasma esterases within minutes",
+          "rationale": "Tigecycline has a long half-life (~40 h); its limitation is low plasma/urine concentrations due to massive Vd."
+        },
+        {
+          "text": "Blocks cardiac fast sodium channels causing arrest",
+          "rationale": "The mortality signal is linked to treatment failure in bacteremia/HAP, not Class I cardiotoxicity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Glycylcyclines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D324",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Macrolide Mechanism and Prokinetic Effect",
+      "stem": "A patient with diabetic gastroparesis receives low-dose IV erythromycin to accelerate gastric emptying. Beyond binding bacterial 50S ribosomes, which enteric receptor does erythromycin activate?",
+      "options": [
+        {
+          "text": "Enteric serotonin 5-HT4 receptors",
+          "rationale": "Prucalopride and metoclopramide stimulate 5-HT4 receptors."
+        },
+        {
+          "text": "Gastric parietal histamine H2 receptors",
+          "rationale": "H2 stimulation increases acid rather than gastric emptying."
+        },
+        {
+          "text": "Gastric and duodenal motilin receptors",
+          "rationale": "Erythromycin is a motilin receptor agonist that triggers migrating motor complexes (explaining both its GI cramping side effect and prokinetic use)."
+        },
+        {
+          "text": "Myenteric dopamine D2 receptors",
+          "rationale": "Domperidone and metoclopramide block D2 receptors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Macrolides",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D325",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Azithromycin vs Clarithromycin CYP Interactions",
+      "stem": "A 68-year-old man taking atorvastatin, warfarin, and carbamazepine develops community-acquired pneumonia needing atypical coverage. Why is azithromycin safer than clarithromycin or erythromycin?",
+      "options": [
+        {
+          "text": "Azithromycin has a 2-hour elimination half-life",
+          "rationale": "Azithromycin has an extremely long tissue half-life (~68 hours), permitting 3–5 day courses."
+        },
+        {
+          "text": "Azithromycin is excreted 100% unchanged in urine",
+          "rationale": "Azithromycin is excreted primarily unchanged in bile."
+        },
+        {
+          "text": "Azithromycin is completely devoid of QTc prolongation",
+          "rationale": "All macrolides, including azithromycin, can prolong QTc and risk torsades de pointes."
+        },
+        {
+          "text": "Azithromycin does not inhibit hepatic CYP3A4",
+          "rationale": "Erythromycin and clarithromycin potently inhibit CYP3A4 (causing statin rhabdomyolysis and warfarin bleeding), whereas azithromycin has minimal CYP inhibition."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Macrolide Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D326",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Clindamycin Anaerobic Coverage and C. difficile Risk",
+      "stem": "A patient with a foul-smelling lung abscess above the diaphragm receives clindamycin and later develops watery diarrhea with pseudomembranous colitis. What is clindamycin's ribosomal target?",
+      "options": [
+        {
+          "text": "50S subunit blocking peptide translocation",
+          "rationale": "Clindamycin binds 50S rRNA (overlapping the macrolide/chloramphenicol site), covers supradiaphragmatic anaerobes and MRSA, and carries the highest risk of C. difficile colitis."
+        },
+        {
+          "text": "Bacterial isoleucyl-tRNA synthetase",
+          "rationale": "Mupirocin inhibits isoleucyl-tRNA synthetase (used topically for nasal MRSA decolonization)."
+        },
+        {
+          "text": "30S subunit blocking aminoacyl-tRNA binding",
+          "rationale": "Tetracyclines block aminoacyl-tRNA binding at the 30S subunit."
+        },
+        {
+          "text": "Bacterial RNA polymerase beta subunit",
+          "rationale": "Rifampin inhibits DNA-dependent RNA polymerase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Lincosamides",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D327",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Linezolid Toxicities Beyond 2 Weeks",
+      "stem": "A patient treated with oral linezolid for 4 weeks for VRE osteomyelitis develops thrombocytopenia (platelets 48,000/uL), peripheral neuropathy, and optic neuritis. What additional interaction occurs if he takes an SSRI?",
+      "options": [
+        {
+          "text": "Severe hyperkalemia via ENaC blockade",
+          "rationale": "Trimethoprim blocks collecting duct ENaC causing hyperkalemia."
+        },
+        {
+          "text": "Serotonin syndrome via weak reversible MAO inhibition",
+          "rationale": "Linezolid inhibits bacterial 50S initiation (23S rRNA), causes mitochondrial-mediated myelosuppression/neuropathy after >2 weeks, and acts as a weak non-selective MAOI."
+        },
+        {
+          "text": "Disulfiram reaction via ALDH inhibition",
+          "rationale": "Metronidazole and NMTT cephalosporins cause disulfiram-like reactions."
+        },
+        {
+          "text": "Acute hypoglycemia via insulin release",
+          "rationale": "Gatifloxacin and sulfonamides can cause hypoglycemia, not linezolid."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Oxazolidinones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D328",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Fluoroquinolone Mechanism and Resistance",
+      "stem": "A patient with complicated pyelonephritis is prescribed oral levofloxacin. Which two bacterial enzymes do fluoroquinolones inhibit?",
+      "options": [
+        {
+          "text": "Peptidoglycan transpeptidase and carboxypeptidase",
+          "rationale": "Beta-lactams inhibit PBPs."
+        },
+        {
+          "text": "DNA-dependent RNA polymerase sigma subunit",
+          "rationale": "Rifamycins inhibit bacterial RNA polymerase."
+        },
+        {
+          "text": "DNA gyrase (topoisomerase II) and topoisomerase IV",
+          "rationale": "Fluoroquinolones stabilize DNA-enzyme cleavage complexes, inhibiting DNA gyrase (primarily in gram-negatives) and topoisomerase IV (primarily in gram-positives)."
+        },
+        {
+          "text": "Dihydropteroate synthase and dihydrofolate reductase",
+          "rationale": "Sulfonamides and trimethoprim inhibit bacterial folate synthesis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Fluoroquinolones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D329",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Fluoroquinolone Tendonitis and Aortic Risk",
+      "stem": "A 68-year-old man on chronic prednisone for polymyalgia rheumatica takes ciprofloxacin for prostatitis and suffers a spontaneous Achilles tendon rupture. Which additional vascular boxed warning applies to fluoroquinolones in older adults?",
+      "options": [
+        {
+          "text": "Cerebral venous sinus thrombosis",
+          "rationale": "Collagen-degrading tendinopathy and aortic rupture are the classic structural toxicities."
+        },
+        {
+          "text": "Coronary artery stent thrombosis",
+          "rationale": "Aortic aneurysm/dissection, not stent thrombosis, is the FDA boxed vascular warning."
+        },
+        {
+          "text": "Pulmonary arterial hypertension crisis",
+          "rationale": "Fluoroquinolones do not cause pulmonary arterial hypertension."
+        },
+        {
+          "text": "Aortic aneurysm rupture and aortic dissection",
+          "rationale": "Fluoroquinolones up-regulate matrix metalloproteinases degrading collagen, increasing risks of tendinopathy/rupture (worsened by steroids), aortic dissection, peripheral neuropathy, and QTc prolongation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Fluoroquinolone Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D330",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Moxifloxacin Urinary Tract Limitation",
+      "stem": "Why is moxifloxacin (a respiratory fluoroquinolone with excellent anaerobic coverage) NEVER used to treat urinary tract infections?",
+      "options": [
+        {
+          "text": "Predominantly hepatic clearance yields low urine levels",
+          "rationale": "Unlike ciprofloxacin and levofloxacin, moxifloxacin is metabolized hepatically and does not achieve therapeutic concentrations in urine."
+        },
+        {
+          "text": "Inactivated by urinary urea and acidic pH",
+          "rationale": "The reason is pharmacokinetic hepatic elimination rather than chemical inactivation by urea."
+        },
+        {
+          "text": "Has zero activity against Escherichia coli",
+          "rationale": "Moxifloxacin is active in vitro against E. coli, but fails clinically in UTIs due to low urinary excretion."
+        },
+        {
+          "text": "Precipitates immediately as urinary crystals",
+          "rationale": "Sulfonamides and high-dose acyclovir/methotrexate cause crystalluria, not moxifloxacin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Fluoroquinolone Pharmacokinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D331",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "TMP-SMX Sequential Folate Blockade",
+      "stem": "A patient with HIV (CD4 90/uL) receives trimethoprim-sulfamethoxazole for Pneumocystis jirovecii pneumonia. How do these two drugs produce bactericidal synergy?",
+      "options": [
+        {
+          "text": "Both inhibit bacterial thymidylate synthase directly",
+          "rationale": "5-Fluorouracil inhibits thymidylate synthase."
+        },
+        {
+          "text": "SMX blocks dihydropteroate synthase; TMP blocks DHFR",
+          "rationale": "Sequential blockade of two consecutive steps in bacterial/fungal tetrahydrofolate synthesis converts two bacteriostatic drugs into a synergistic bactericidal combination."
+        },
+        {
+          "text": "SMX inhibits bacterial cell wall; TMP blocks 50S",
+          "rationale": "Neither component targets cell wall synthesis or ribosomes."
+        },
+        {
+          "text": "SMX blocks DHFR; TMP blocks dihydropteroate synthase",
+          "rationale": "This reverses the enzymatic targets of sulfamethoxazole and trimethoprim."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Folate Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D332",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Trimethoprim Hyperkalemia and Pseudocreatinine Rise",
+      "stem": "A 72-year-old man taking lisinopril receives high-dose TMP-SMX and develops serum potassium of 6.1 mEq/L and a rise in serum creatinine from 1.0 to 1.4 mg/dL with unchanged cystatin C. What explains both lab changes?",
+      "options": [
+        {
+          "text": "Directly stimulates aldosterone release from adrenals",
+          "rationale": "Aldosterone stimulation would cause hypokalemia, not hyperkalemia."
+        },
+        {
+          "text": "Causes acute interstitial nephritis with renal failure",
+          "rationale": "While sulfa can cause AIN, unchanged cystatin C proves true GFR is intact and the creatinine rise is tubular secretion blockade."
+        },
+        {
+          "text": "Blocks collecting duct ENaC and proximal OCT2 creatinine secretion",
+          "rationale": "Trimethoprim structurally resembles amiloride (blocking ENaC -> hyperkalemia) and inhibits tubular creatinine secretion via OCT2 (raising serum creatinine without lowering true GFR)."
+        },
+        {
+          "text": "Induces massive rhabdomyolysis releasing K+ and creatinine",
+          "rationale": "Rhabdomyolysis would elevate CK and true AKI markers."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Trimethoprim Renal Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D333",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Sulfonamide Adverse Effects in G6PD and Neonates",
+      "stem": "Why is TMP-SMX avoided in neonates under 2 months of age and used cautiously in G6PD-deficient individuals?",
+      "options": [
+        {
+          "text": "Causes irreversible dental staining and bone arrest",
+          "rationale": "Dental staining is caused by tetracyclines."
+        },
+        {
+          "text": "Causes gray baby syndrome via UGT deficiency",
+          "rationale": "Gray baby syndrome is caused by chloramphenicol."
+        },
+        {
+          "text": "Causes irreversible Achilles tendon rupture",
+          "rationale": "Tendon rupture is caused by fluoroquinolones."
+        },
+        {
+          "text": "Displaces bilirubin (kernicterus) and triggers oxidative hemolysis",
+          "rationale": "Sulfonamides displace unconjugated bilirubin from albumin in neonates and generate oxidative stress causing hemolytic anemia in G6PD deficiency."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Sulfonamide Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D334",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Metronidazole Mechanism and Anaerobic Selectivity",
+      "stem": "How does metronidazole selectively kill obligate anaerobic bacteria (Bacteroides, C. difficile) and anaerobic protozoa (Giardia, Trichomonas, Entamoeba) while sparing aerobic organisms?",
+      "options": [
+        {
+          "text": "Reduced by anaerobic ferredoxin to DNA-damaging radicals",
+          "rationale": "Only anaerobes possess low-redox-potential ferredoxin/flavodoxin electron transport proteins capable of reducing metronidazole's nitro group into cytotoxic free radicals."
+        },
+        {
+          "text": "Inhibits peptidoglycan cross-linking exclusively in anaerobes",
+          "rationale": "Metronidazole does not target cell wall synthesis."
+        },
+        {
+          "text": "Blocks oxygen-dependent active transport pumps",
+          "rationale": "Metronidazole enters passively and requires anaerobic enzymatic reduction for activation."
+        },
+        {
+          "text": "Binds anaerobic-specific 60S ribosomal subunits",
+          "rationale": "Bacteria have 30S/50S ribosomes, and metronidazole damages DNA rather than binding ribosomes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Nitroimidazoles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D335",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Metronidazole Neurotoxicity and Disulfiram Reaction",
+      "stem": "A patient taking metronidazole for an amebic liver abscess drinks beer and develops flushing and vomiting; after 6 weeks of prolonged therapy he develops ataxia and metallic taste. Which neurological toxicity occurs with prolonged metronidazole?",
+      "options": [
+        {
+          "text": "Optic neuritis with red-green color blindness",
+          "rationale": "Optic neuritis is classic for ethambutol and prolonged linezolid."
+        },
+        {
+          "text": "Reversible cerebellar ataxia and peripheral neuropathy",
+          "rationale": "Prolonged high-dose metronidazole causes peripheral sensory neuropathy and characteristic dentate nucleus cerebellar toxicity (reversible on stopping), plus metallic taste and disulfiram reaction."
+        },
+        {
+          "text": "Irreversible bilateral sensorineural deafness",
+          "rationale": "Ototoxicity is classic for aminoglycosides and loop diuretics."
+        },
+        {
+          "text": "Acute parkinsonian cogwheel rigidity",
+          "rationale": "Drug-induced parkinsonism is caused by D2 antagonists."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Metronidazole Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D336",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Nitrofurantoin Indication and Contraindication",
+      "stem": "A 26-year-old woman with uncomplicated acute cystitis receives 5 days of oral nitrofurantoin. Why is nitrofurantoin NOT used for pyelonephritis, and when is it contraindicated in pregnancy?",
+      "options": [
+        {
+          "text": "Zero activity against E. coli; teratogenic in week 4",
+          "rationale": "Nitrofurantoin is highly active against E. coli and generally safe in the second trimester."
+        },
+        {
+          "text": "Causes severe tendon rupture; avoid in trimester 1",
+          "rationale": "Tendon rupture is a fluoroquinolone toxicity."
+        },
+        {
+          "text": "Poor renal parenchymal levels; avoid near term",
+          "rationale": "Nitrofurantoin concentrates only in urine (failing in pyelonephritis/CKD with CrCl <30) and is avoided at 38–42 weeks gestation due to neonatal hemolytic anemia risk."
+        },
+        {
+          "text": "Rapidly destroyed by renal parenchyma; causes kernicterus",
+          "rationale": "It fails in pyelonephritis due to low tissue/serum concentrations, and near-term risk is neonatal hemolysis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Urinary Antiseptics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D337",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Fosfomycin Mechanism in Uncomplicated Cystitis",
+      "stem": "A pregnant woman at 20 weeks gestation with uncomplicated E. coli cystitis receives a single 3-gram oral sachet of fosfomycin tromethamine. Which early cell wall step does fosfomycin inhibit?",
+      "options": [
+        {
+          "text": "Inhibits bactoprenol lipid carrier dephosphorylation",
+          "rationale": "Bacitracin inhibits dephosphorylation of the C55-isoprenyl pyrophosphate lipid carrier."
+        },
+        {
+          "text": "Inhibits bacterial dihydrofolate reductase",
+          "rationale": "Trimethoprim inhibits bacterial DHFR."
+        },
+        {
+          "text": "Inhibits D-Ala-D-Ala cross-linking transpeptidase",
+          "rationale": "Beta-lactams inhibit late extracellular transpeptidation."
+        },
+        {
+          "text": "Inhibits MurA (enolpyruvyl transferase) blocking NAM synthesis",
+          "rationale": "Fosfomycin covalently inhibits MurA, blocking the very first cytoplasmic step of peptidoglycan precursor (N-acetylmuramic acid) synthesis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Fosfomycin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D338",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Chloramphenicol Two Bone Marrow Toxicities",
+      "stem": "What distinguishes the two hematologic toxicities of chloramphenicol?",
+      "options": [
+        {
+          "text": "Dose-dependent reversible suppression vs idiosyncratic fatal aplasia",
+          "rationale": "Chloramphenicol causes (1) predictable, dose-dependent reversible inhibition of mitochondrial protein synthesis (anemia/reticulocytopenia) and (2) rare, irreversible, dose-independent aplastic anemia."
+        },
+        {
+          "text": "Megaloblastic anemia reversed by folate vs B12 deficiency",
+          "rationale": "Folate deficiency occurs with TMP-SMX and methotrexate, not chloramphenicol."
+        },
+        {
+          "text": "Autoimmune hemolytic anemia vs thrombotic microangiopathy",
+          "rationale": "Its hallmark marrow toxicities are dose-dependent suppression and idiosyncratic aplastic anemia."
+        },
+        {
+          "text": "Isolated eosinophilia vs megakaryocytic hyperplasia",
+          "rationale": "Chloramphenicol suppresses rather than stimulates marrow lineages."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Chloramphenicol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D339",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Colistin (Polymyxin E) Mechanism and Toxicity",
+      "stem": "A patient with ventilator-associated pneumonia caused by carbapenem-resistant Acinetobacter baumannii receives IV colistin. How does colistin kill gram-negative rods, and what are its main toxicities?",
+      "options": [
+        {
+          "text": "Inhibits 50S ribosomal translocation; hepatotoxicity",
+          "rationale": "Polymyxins disrupt bacterial membranes, not ribosomes."
+        },
+        {
+          "text": "Detergent disruption of LPS outer membrane; nephro/neurotoxicity",
+          "rationale": "Polycationic colistin displaces Mg2+/Ca2+ from negatively charged LPS in the gram-negative outer membrane, causing cell lysis; major toxicities are nephrotoxicity and paresthesias/neuromuscular blockade."
+        },
+        {
+          "text": "Blocks bacterial RNA polymerase; orange secretions",
+          "rationale": "Rifampin inhibits RNA polymerase and causes orange secretions."
+        },
+        {
+          "text": "Chelates bacterial intracellular iron; bone marrow aplasia",
+          "rationale": "Cefiderocol uses iron siderophore transport; colistin acts as a cationic membrane detergent."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Polymyxins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D340",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Ceftazidime-Avibactam Against KPC Carbapenemase",
+      "stem": "A patient develops sepsis from Klebsiella pneumoniae producing KPC (Ambler Class A serine carbapenemase). Why is ceftazidime-avibactam effective against KPC while failing against NDM-1 metallo-beta-lactamase?",
+      "options": [
+        {
+          "text": "Ceftazidime alone is immune to KPC hydrolysis",
+          "rationale": "Ceftazidime is hydrolyzed by KPC unless protected by avibactam."
+        },
+        {
+          "text": "NDM-1 occurs exclusively in gram-positive MRSA",
+          "rationale": "NDM-1 is a plasmid-borne carbapenemase in gram-negative Enterobacterales."
+        },
+        {
+          "text": "Avibactam inhibits Class A/C/D serine enzymes, not Class B MBLs",
+          "rationale": "Avibactam is a non-beta-lactam diazabicyclooctane inhibitor active against ESBLs, AmpC, KPC, and OXA-48, but inactive against zinc-dependent Class B metallo-beta-lactamases (NDM, VIM, IMP)."
+        },
+        {
+          "text": "Avibactam chelates zinc ions in Class B enzymes",
+          "rationale": "Avibactam cannot chelate zinc or inhibit metallo-beta-lactamases."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Beta-Lactamase Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D341",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cefiderocol Trojan Horse Siderophore Mechanism",
+      "stem": "How does cefiderocol overcome porin loss and efflux pumps to kill multidrug-resistant Pseudomonas, Acinetobacter, and NDM-1 Enterobacterales?",
+      "options": [
+        {
+          "text": "Inhibits efflux pumps via calcium chelation",
+          "rationale": "It bypasses porin loss via ferric iron uptake channels rather than blocking efflux pumps."
+        },
+        {
+          "text": "Uses liposomal fusion to bypass outer membranes",
+          "rationale": "Cefiderocol enters via active iron-siderophore transporters, not liposomal fusion."
+        },
+        {
+          "text": "Directly degrades bacterial DNA gyrase",
+          "rationale": "Cefiderocol is a cephalosporin that inhibits PBPs after periplasmic entry."
+        },
+        {
+          "text": "Catechol siderophore hijacks bacterial iron uptake channels",
+          "rationale": "Cefiderocol chelates extracellular ferric iron and enters the periplasmic space actively via bacterial iron transporters, resisting hydrolysis by all four Ambler beta-lactamase classes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Siderophore Cephalosporins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D342",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Fidaxomicin Advantage in C. difficile Infection",
+      "stem": "Why is oral fidaxomicin associated with significantly lower recurrence rates of Clostridioides difficile infection than oral vancomycin?",
+      "options": [
+        {
+          "text": "Narrow-spectrum RNA polymerase inhibition spares gut flora",
+          "rationale": "Fidaxomicin is a minimally absorbed macrocyclic antibiotic that inhibits C. difficile RNA polymerase and sporulation while preserving protective Bacteroides commensals."
+        },
+        {
+          "text": "Achieves high systemic serum concentrations",
+          "rationale": "Like oral vancomycin, fidaxomicin is minimally absorbed and acts locally in the gut."
+        },
+        {
+          "text": "Directly neutralizes C. difficile toxin B antibodies",
+          "rationale": "Bezlotoxumab is the monoclonal antibody that neutralizes C. difficile toxin B."
+        },
+        {
+          "text": "Inhibits bacterial cell wall cross-linking irreversibly",
+          "rationale": "Fidaxomicin inhibits bacterial RNA polymerase (sigma subunit), not cell wall synthesis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "C. difficile Therapeutics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D343",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Quinupristin-Dalfopristin Spectrum Gap",
+      "stem": "Quinupristin-dalfopristin (streptogramins) synergistically inhibit the 50S ribosomal subunit and cover VRE caused by Enterococcus faecium. Which major Enterococcus species is intrinsically RESISTANT to it?",
+      "options": [
+        {
+          "text": "Staphylococcus aureus via PBP2a expression",
+          "rationale": "Quinupristin-dalfopristin retains activity against MRSA."
+        },
+        {
+          "text": "Enterococcus faecalis via lsa efflux pump",
+          "rationale": "E. faecalis possesses the chromosomal lsa efflux pump conferring intrinsic resistance to quinupristin-dalfopristin, whereas E. faecium is susceptible."
+        },
+        {
+          "text": "Streptococcus pyogenes via M-protein",
+          "rationale": "S. pyogenes is generally susceptible."
+        },
+        {
+          "text": "Enterococcus faecium via vanA mutation",
+          "rationale": "E. faecium VRE is actually the primary indication for quinupristin-dalfopristin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Streptogramins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D344",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bactericidal vs Bacteriostatic Clinical Requirement",
+      "stem": "In which clinical scenario is a BACTERICIDAL antimicrobial regimen (e.g., beta-lactam, vancomycin, aminoglycoside) strictly preferred over a purely bacteriostatic agent?",
+      "options": [
+        {
+          "text": "Mild acne vulgaris in healthy adolescents",
+          "rationale": "Bacteriostatic tetracyclines and topical clindamycin are standard for acne."
+        },
+        {
+          "text": "Uncomplicated mild streptococcal pharyngitis",
+          "rationale": "Immunocompetent pharyngeal infections can respond to bacteriostatic macrolides if penicillin-allergic."
+        },
+        {
+          "text": "Infective endocarditis and bacterial meningitis",
+          "rationale": "Sites with poor host phagocytic/immune clearance (endocardial vegetations, CSF, febrile neutropenia, osteomyelitis) require direct bactericidal killing."
+        },
+        {
+          "text": "Uncomplicated Chlamydia trachomatis urethritis",
+          "rationale": "Doxycycline and azithromycin (bacteriostatic) are first-line for chlamydial urethritis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Antimicrobial Principles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D345",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Time-Dependent vs Concentration-Dependent Killing",
+      "stem": "Which PK/PD parameter best predicts clinical efficacy for beta-lactam antibiotics (e.g., meropenem, piperacillin-tazobactam), justifying extended 3–4 hour infusions in ICU sepsis?",
+      "options": [
+        {
+          "text": "Peak concentration to MIC ratio (Cmax/MIC)",
+          "rationale": "Cmax/MIC governs concentration-dependent agents like aminoglycosides and daptomycin."
+        },
+        {
+          "text": "Total area under curve to half-life ratio",
+          "rationale": "AUC/MIC governs vancomycin, fluoroquinolones, and azithromycin."
+        },
+        {
+          "text": "Protein binding percentage to Vd ratio",
+          "rationale": "Free unbound drug time above MIC (fT > MIC) governs beta-lactam efficacy."
+        },
+        {
+          "text": "Time plasma concentration stays above MIC (fT > MIC)",
+          "rationale": "Beta-lactams exhibit time-dependent killing; prolonged infusions maximize the fraction of the dosing interval spent above the bacterial MIC."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Antimicrobial PK/PD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D346",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Rifampin Monotherapy Resistance Rule",
+      "stem": "Why is rifampin NEVER used as monotherapy for active bacterial infections such as Staphylococcal prosthetic joint infection or tuberculosis, yet IS used alone for Neisseria meningitidis close-contact prophylaxis?",
+      "options": [
+        {
+          "text": "Single-step rpoB mutation causes rapid resistance in high burden",
+          "rationale": "In high-bacterial-load infections, spontaneous rpoB RNA polymerase mutations rapidly emerge unless paired with another drug; asymptomatic nasopharyngeal carriage has a low burden."
+        },
+        {
+          "text": "Rifampin requires isoniazid for hepatic bioactivation",
+          "rationale": "Rifampin is active directly without needing isoniazid."
+        },
+        {
+          "text": "Monotherapy causes fatal orange-red renal failure",
+          "rationale": "Orange-red urine/tears are harmless; rapid single-step resistance is the reason for combination therapy."
+        },
+        {
+          "text": "Rifampin has zero bactericidal activity when given alone",
+          "rationale": "Rifampin is potently bactericidal, including against intracellular and biofilm bacteria."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Isoniazid",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557617/",
+          "locator": "Rifampin Resistance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D347",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mupirocin Nasal MRSA Decolonization",
+      "stem": "A patient with recurrent MRSA furunculosis applies intranasal mupirocin ointment twice daily for 5 days. What is mupirocin's unique antibacterial mechanism?",
+      "options": [
+        {
+          "text": "Cross-links bacterial chromosomal DNA strands",
+          "rationale": "Metronidazole and nitrofurantoin cause DNA strand damage."
+        },
+        {
+          "text": "Inhibits bacterial isoleucyl-tRNA synthetase",
+          "rationale": "Mupirocin prevents incorporation of isoleucine into nascent bacterial proteins, arresting protein synthesis with no cross-resistance to systemic antibiotics."
+        },
+        {
+          "text": "Disrupts cytoplasmic membrane via pore formation",
+          "rationale": "Daptomycin and polymyxins disrupt bacterial membranes."
+        },
+        {
+          "text": "Inhibits cell wall bactoprenol recycling",
+          "rationale": "Bacitracin inhibits bactoprenol dephosphorylation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Topical Antibacterials",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D348",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Vancomycin-Piperacillin/Tazobactam Nephrotoxicity",
+      "stem": "An ICU patient receiving empiric IV vancomycin plus piperacillin-tazobactam develops acute kidney injury on day 4. Which antipseudomonal beta-lactam paired with vancomycin carries a significantly lower AKI risk?",
+      "options": [
+        {
+          "text": "Gentamicin plus vancomycin combination",
+          "rationale": "Adding an aminoglycoside markedly INCREASES nephrotoxicity."
+        },
+        {
+          "text": "Colistin plus vancomycin combination",
+          "rationale": "Colistin is highly nephrotoxic and worsens AKI risk."
+        },
+        {
+          "text": "Cefepime or meropenem with vancomycin",
+          "rationale": "Vancomycin plus piperacillin-tazobactam has a well-established synergistic nephrotoxicity signal (likely tubular/interstitial); substituting cefepime or meropenem significantly reduces AKI risk."
+        },
+        {
+          "text": "Amphotericin B deoxycholate plus vancomycin",
+          "rationale": "Amphotericin B is intensely nephrotoxic."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cephalosporins",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551517/",
+          "locator": "Antimicrobial Nephrotoxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D349",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Doxycycline Esophagitis Prevention",
+      "stem": "A 22-year-old student taking oral doxycycline for acne wakes up with severe retrosternal odynophagia. How is pill-induced esophagitis from doxycycline prevented?",
+      "options": [
+        {
+          "text": "Take with full glass of water and stay upright 30 min",
+          "rationale": "Acidic doxycycline capsules cause direct caustic mucosal ulceration if lodged in the esophagus; taking with ample water and avoiding lying down prevents injury."
+        },
+        {
+          "text": "Crush the capsule and mix with antacid gel",
+          "rationale": "Antacid aluminum/magnesium chelates doxycycline and blocks absorption."
+        },
+        {
+          "text": "Co-administer IV pantoprazole before every dose",
+          "rationale": "Mechanical water wash-down and upright posture prevent pill esophagitis without needing IV PPIs."
+        },
+        {
+          "text": "Take immediately before sleep with milk",
+          "rationale": "Lying down causes esophageal lodging, and calcium in milk chelates tetracyclines."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Tetracycline Administration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D350",
+      "unitId": "W5D-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Penicillin G Jarisch-Herxheimer Reaction",
+      "stem": "Six hours after receiving intramuscular benzathine penicillin G for secondary syphilis, a 28-year-old man develops fever 39.2°C, rigors, myalgias, and accentuation of his maculopapular rash. What is the cause and management?",
+      "options": [
+        {
+          "text": "Stevens-Johnson syndrome; stop penicillin permanently",
+          "rationale": "SJS presents days to weeks later with painful mucosal blistering and epidermal detachment."
+        },
+        {
+          "text": "IgE-mediated penicillin anaphylaxis; give epinephrine",
+          "rationale": "Anaphylaxis presents with urticaria, angioedema, and bronchospasm within minutes, not fever/rigors at 6 hours."
+        },
+        {
+          "text": "Spirochetal lipoprotein release; supportive antipyretics",
+          "rationale": "Rapid killing of Treponema pallidum releases endotoxin-like lipoproteins and cytokines (Jarisch-Herxheimer reaction); continue/complete therapy and treat supportively with NSAIDs/acetaminophen."
+        },
+        {
+          "text": "Treatment failure from resistant syphilis; switch to doxycycline",
+          "rationale": "T. pallidum remains universally susceptible to penicillin G."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Penicillin Reactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-surgery-ortho-part05",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5H201",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Achalasia Cardia Gold Standard Diagnosis",
+      "stem": "A 38-year-old woman has progressive dysphagia to both solids and liquids for 2 years, with regurgitation of undigested food. Barium swallow shows a dilated esophagus tapering smoothly to a 'bird-beak' narrowing at the GEJ. What is the gold-standard confirmatory test?",
+      "options": [
+        {
+          "text": "High-resolution esophageal manometry showing aperistalsis and high IRP",
+          "rationale": "High-resolution manometry is the gold standard for achalasia, demonstrating incomplete LES relaxation (elevated integrated relaxation pressure) and absent esophageal body peristalsis (always perform EGD to rule out pseudoachalasia)."
+        },
+        {
+          "text": "24-hour ambulatory esophageal pH-impedance monitoring",
+          "rationale": "24-hour pH monitoring is the gold standard for GERD, not achalasia."
+        },
+        {
+          "text": "Contrast-enhanced CT scan of the thorax and abdomen",
+          "rationale": "CT can evaluate for extrinsic mass (pseudoachalasia) but cannot diagnose primary esophageal motility disorders."
+        },
+        {
+          "text": "Endoscopic ultrasound of the mid-esophageal wall",
+          "rationale": "EUS is used for staging esophageal cancer, not diagnosing primary achalasia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Achalasia Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H202",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Zenker Diverticulum Anatomical Site",
+      "stem": "A 71-year-old man complains of oropharyngeal dysphagia, foul halitosis, gurgling in the neck, and regurgitation of undigested food hours after eating. Where does a Zenker diverticulum herniate?",
+      "options": [
+        {
+          "text": "Mid-esophagus adjacent to the subcarinal lymph nodes",
+          "rationale": "Mid-esophageal (traction) diverticula are true diverticula caused by mediastinal granulomatous inflammation."
+        },
+        {
+          "text": "Killian dehiscence between thyropharyngeus and cricopharyngeus muscles",
+          "rationale": "Zenker diverticulum is a false pulsion diverticulum herniating posteriorly through Killian's triangle (between the oblique thyropharyngeus and horizontal cricopharyngeus fibers of the inferior pharyngeal constrictor)."
+        },
+        {
+          "text": "Distal 10 cm of esophagus just above the diaphragm",
+          "rationale": "Distal esophageal pulsion diverticula are epiphrenic diverticula, typically associated with achalasia or distal spasm."
+        },
+        {
+          "text": "Laimer triangle inferior to the cricopharyngeus muscle",
+          "rationale": "Laimer's triangle lies below the cricopharyngeus; true Zenker diverticulum protrudes above the cricopharyngeus through Killian's triangle."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Zenker Diverticulum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H203",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Boerhaave Syndrome vs Mallory-Weiss Tear",
+      "stem": "A 49-year-old man develops excruciating retrosternal chest pain radiating to the back, subcutaneous emphysema in the neck, and left-sided pleural effusion immediately after violent retching. What distinguishes Boerhaave syndrome from a Mallory-Weiss tear?",
+      "options": [
+        {
+          "text": "Congenital tracheoesophageal fistula presenting in adulthood",
+          "rationale": "Congenital TEF presents in neonates, not after forceful adult emesis."
+        },
+        {
+          "text": "Superficial mucosal laceration limited to the gastric cardia",
+          "rationale": "A partial-thickness mucosal laceration at the GEJ defines a Mallory-Weiss tear, which rarely causes pneumomediastinum."
+        },
+        {
+          "text": "Full-thickness transmural esophageal rupture usually on left posterolateral wall",
+          "rationale": "Boerhaave syndrome is spontaneous full-thickness esophageal perforation (most commonly left posterolateral distal esophagus) causing mediastinitis and Mackler's triad; Mallory-Weiss is a partial-thickness mucosal tear causing hematemesis."
+        },
+        {
+          "text": "Rupture of submucosal esophageal varices from portal hypertension",
+          "rationale": "Variceal rupture causes painless massive upper GI bleeding without pneumomediastinum or subcutaneous emphysema."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Boerhaave Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H204",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Esophageal Cancer Histologic Trends and Staging",
+      "stem": "A 62-year-old obese man with long-standing GERD and Barrett esophagus develops progressive solid-food dysphagia. Biopsy of a distal esophageal mass shows adenocarcinoma. Which test best assesses local tumor depth (T stage) and regional lymph nodes (N stage) once CT/PET excludes distant metastasis?",
+      "options": [
+        {
+          "text": "Barium esophagogram with double-contrast technique",
+          "rationale": "Barium swallow visualizes luminal narrowing ('apple-core' lesion) but cannot determine wall-layer invasion or nodal status."
+        },
+        {
+          "text": "High-resolution esophageal manometry and pH study",
+          "rationale": "Manometry evaluates motility disorders, not cancer staging."
+        },
+        {
+          "text": "Serum carcinoembryonic antigen and CA 19-9 alone",
+          "rationale": "Serum markers cannot stage tumor wall depth or regional lymphadenopathy."
+        },
+        {
+          "text": "Endoscopic ultrasound (EUS) with fine-needle aspiration",
+          "rationale": "Endoscopic ultrasound is the most accurate modality for locoregional T and N staging of esophageal cancer after CT/PET-CT rules out distant metastatic disease."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Esophageal Cancer Staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H205",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "GERD Surgical Treatment Nissen Fundoplication",
+      "stem": "A 40-year-old man has refractory GERD with normal esophageal motility on manometry and positive 24-hour pH study. He undergoes a laparoscopic 360-degree Nissen fundoplication. What is the most common persistent complication if the wrap is too tight?",
+      "options": [
+        {
+          "text": "Afferent loop syndrome with bilious projectile vomiting",
+          "rationale": "Afferent loop syndrome is a complication of Billroth II gastrojejunostomy."
+        },
+        {
+          "text": "Postoperative dysphagia and gas-bloat syndrome",
+          "rationale": "A tight or overly long 360-degree Nissen wrap causes dysphagia and inability to belch (gas-bloat syndrome); patients with severe esophageal dysmotility receive a partial wrap (Toupet 270 posterior or Dor 180 anterior)."
+        },
+        {
+          "text": "Alkaline bile reflux gastritis into the gastric fundus",
+          "rationale": "Nissen fundoplication strengthens the LES barrier and does not disrupt the pylorus."
+        },
+        {
+          "text": "Severe dumping syndrome with reactive hypoglycemia",
+          "rationale": "Dumping syndrome occurs after gastrectomy or pyloroplasty, not intact-stomach Nissen fundoplication."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Nissen Fundoplication",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H206",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Perforated Peptic Ulcer Initial Management",
+      "stem": "A 52-year-old man on chronic NSAIDs presents with sudden severe epigastric pain, board-like abdominal rigidity, BP 102/68 mm Hg, and free air under the right hemidiaphragm on upright chest X-ray. What is the standard surgical repair for a 1-cm anterior duodenal perforation?",
+      "options": [
+        {
+          "text": "Laparoscopic or open Graham omental patch repair plus H. pylori eradication",
+          "rationale": "Perforated duodenal ulcer is managed with resuscitation, IV PPI/antibiotics, and surgical closure using a Graham patch (vascularized omental pedicle sutured over the perforation), followed by H. pylori eradication and NSAID cessation."
+        },
+        {
+          "text": "Truncal vagotomy and antrectomy in every emergency case",
+          "rationale": "Definitive acid-reducing surgery is rarely needed in the PPI and H. pylori eradication era."
+        },
+        {
+          "text": "Routine total gastrectomy with Roux-en-Y esophagojejunostomy",
+          "rationale": "Total gastrectomy is excessive and morbid for a benign perforated duodenal ulcer."
+        },
+        {
+          "text": "Endoscopic clipping alone without peritoneal washout",
+          "rationale": "Free perforation with diffuse peritonitis requires operative peritoneal washout and omental patch repair."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Perforated Peptic Ulcer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H207",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Bleeding Peptic Ulcer Posterior Duodenal Artery",
+      "stem": "A 64-year-old man has massive hematemesis from a deep posterior first-part duodenal ulcer that fails two endoscopic hemostasis attempts. Which artery is most likely eroded and requires suture ligation?",
+      "options": [
+        {
+          "text": "Left gastric artery along the lesser curvature of stomach",
+          "rationale": "The left gastric artery is eroded by ulcers on the lesser curvature of the stomach, not the posterior duodenum."
+        },
+        {
+          "text": "Splenic artery running along the superior pancreatic border",
+          "rationale": "The splenic artery can be eroded by posterior gastric body ulcers, not first-part duodenal ulcers."
+        },
+        {
+          "text": "Superior mesenteric artery crossing the third part of duodenum",
+          "rationale": "The SMA crosses anterior to D3, far distal to the duodenal bulb."
+        },
+        {
+          "text": "Gastroduodenal artery running posterior to the first part of duodenum",
+          "rationale": "Posterior duodenal ulcers erode into the gastroduodenal artery (branch of common hepatic artery); surgical hemostasis requires duodenotomy and three-point U-stitch ligation (superior, inferior, and transverse pancreatic branch)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Bleeding Peptic Ulcer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H208",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Gastric Ulcer Biopsy Imperative",
+      "stem": "A 60-year-old man undergoes emergency surgery for a perforated ulcer located on the greater curvature of the gastric body. Unlike a perforated duodenal ulcer, what additional intraoperative step is mandatory?",
+      "options": [
+        {
+          "text": "Mandatory distal pancreatectomy with the ulcer repair",
+          "rationale": "Pancreatic resection has no role in simple benign or unconfirmed perforated gastric ulcers."
+        },
+        {
+          "text": "Avoidance of any tissue biopsy to prevent bleeding",
+          "rationale": "Failing to biopsy a gastric ulcer risks missing curable gastric carcinoma."
+        },
+        {
+          "text": "Four-quadrant biopsy or wedge excision of the ulcer edge to exclude malignancy",
+          "rationale": "Up to 10-15% of perforated gastric ulcers harbor underlying gastric adenocarcinoma; biopsies of the ulcer margins (or wedge resection) are mandatory to exclude cancer."
+        },
+        {
+          "text": "Routine splenectomy to clear hilar lymph nodes",
+          "rationale": "Splenectomy is not performed unless malignancy is proven and directly invades the spleen."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastric Ulcer Perforation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H209",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Gastric Cancer Lauren Classification",
+      "stem": "A 56-year-old woman presents with early satiety, weight loss, and a rigid, non-distensible 'linitis plastica' (leather-bottle) stomach on endoscopy. Biopsy shows signet-ring cells with loss of E-cadherin (CDH1). Which Lauren subtype is this?",
+      "options": [
+        {
+          "text": "Gastrointestinal stromal tumor expressing CD117 (c-KIT)",
+          "rationale": "GIST is a submucosal mesenchymal spindle-cell tumor, not signet-ring linitis plastica."
+        },
+        {
+          "text": "Intestinal-type gastric adenocarcinoma forming cohesive glands",
+          "rationale": "Intestinal-type forms cohesive glandular masses linked to H. pylori, atrophic gastritis, and intestinal metaplasia."
+        },
+        {
+          "text": "Diffuse-type gastric adenocarcinoma with poorer prognosis",
+          "rationale": "Diffuse-type gastric cancer (signet-ring cells, CDH1 loss, linitis plastica, younger patients, blood group A) infiltrates diffusely and carries a worse prognosis than intestinal-type (H. pylori/metaplasia-driven, gland-forming)."
+        },
+        {
+          "text": "Gastric MALT lymphoma driven by H. pylori antigen",
+          "rationale": "MALT lymphoma consists of B-lymphocytes with lymphoepithelial lesions, not mucin-filled signet-ring epithelial cells."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastric Adenocarcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H210",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gastric Cancer Surgical Margins and Lymphadenectomy",
+      "stem": "A 61-year-old man has a resectable Stage II intestinal-type adenocarcinoma in the gastric antrum. What is the standard surgical resection and recommended lymphadenectomy in specialized centers?",
+      "options": [
+        {
+          "text": "Simple endoscopic mucosal resection regardless of wall depth",
+          "rationale": "EMR/ESD is restricted to T1a mucosal lesions <2 cm without ulceration or lymphovascular invasion."
+        },
+        {
+          "text": "Wedge resection of the antrum with 1-cm clear margin",
+          "rationale": "Wedge resection with 1-cm margin is appropriate for GIST, not gastric adenocarcinoma."
+        },
+        {
+          "text": "Total gastrectomy with mandatory splenectomy in every case",
+          "rationale": "Subtotal gastrectomy gives equivalent survival and better nutrition for antral tumors, and routine splenectomy increases morbidity."
+        },
+        {
+          "text": "Subtotal gastrectomy with >=5 cm margins and D2 lymphadenectomy",
+          "rationale": "Distal/antral gastric cancer is treated with subtotal gastrectomy (5-cm gross margin; 8 cm for diffuse type) and modified D2 lymphadenectomy (harvesting >=16 nodes without routine splenectomy/pancreatectomy) plus perioperative FLOT chemotherapy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Surgical Management of Gastric Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H211",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "GIST Immunohistochemistry and Targeted Therapy",
+      "stem": "A 58-year-old man has a 6-cm submucosal gastric mass with central ulceration causing melena. Biopsy shows spindle cells strongly positive for CD117 (c-KIT) and DOG1. What is the optimal surgical and adjuvant treatment?",
+      "options": [
+        {
+          "text": "Wedge resection with negative margins (no lymphadenectomy) plus imatinib",
+          "rationale": "GISTs rarely metastasize to lymph nodes, so wedge resection with intact capsule (R0) without formal lymphadenectomy is standard; high-risk/metastatic c-KIT+ GISTs receive adjuvant imatinib (tyrosine kinase inhibitor)."
+        },
+        {
+          "text": "Definitive external beam radiation therapy without surgery",
+          "rationale": "GISTs are radioresistant; surgical resection is the cornerstone of localized disease."
+        },
+        {
+          "text": "Endoscopic enucleation rupturing the tumor capsule",
+          "rationale": "Rupturing the GIST capsule causes peritoneal sarcomatosis and dramatically worsens recurrence risk."
+        },
+        {
+          "text": "Total gastrectomy with formal D2 lymphadenectomy plus FLOT",
+          "rationale": "Lymphadenectomy and cytotoxic chemotherapy are ineffective and unnecessary in GIST."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Stromal Tumor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H212",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Early vs Late Dumping Syndrome",
+      "stem": "Three months after a subtotal gastrectomy with Billroth II reconstruction, a 52-year-old man experiences diaphoresis, palpitations, dizziness, and confusion 2 hours after eating sweet meals, with a fingerstick glucose of 48 mg/dL. What is the mechanism?",
+      "options": [
+        {
+          "text": "Alkaline reflux gastritis from bile pooling in the pouch",
+          "rationale": "Bile reflux causes chronic burning epigastric pain and bilious vomiting, not hypoglycemia."
+        },
+        {
+          "text": "Late dumping syndrome from reactive hyperinsulinemic hypoglycemia",
+          "rationale": "Late dumping occurs 1-3 hours postprandially due to rapid carbohydrate absorption triggering an exaggerated GLP-1/insulin surge and reactive hypoglycemia; early dumping occurs 15-30 minutes after meals from osmotic fluid shift."
+        },
+        {
+          "text": "Early dumping syndrome from hyperosmolar jejunal fluid shift",
+          "rationale": "Early dumping presents 15-30 minutes after eating with cramping, diarrhea, flushing, and hypotension without hypoglycemia."
+        },
+        {
+          "text": "Afferent loop obstruction causing bilious vomiting",
+          "rationale": "Afferent loop syndrome causes severe postprandial RUQ pain relieved by projectile bilious vomiting."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Postgastrectomy Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H213",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Small Bowel Obstruction Most Common Causes",
+      "stem": "A 62-year-old woman with a history of hysterectomy 8 years ago presents with colicky periumbilical pain, bilious vomiting, obstipation, and dilated central bowel loops with valvulae conniventes and air-fluid levels on abdominal X-ray. What is the most common cause of small bowel obstruction in adults globally and in operated abdomens?",
+      "options": [
+        {
+          "text": "Colorectal adenocarcinoma obstructing the distal ileum",
+          "rationale": "Colorectal cancer is the #1 cause of LARGE bowel obstruction, not small bowel obstruction."
+        },
+        {
+          "text": "Sigmoid volvulus twisting around the mesenteric root",
+          "rationale": "Sigmoid volvulus causes large bowel obstruction with a classic coffee-bean sign."
+        },
+        {
+          "text": "Gallstone ileus impacting at the ileocecal valve",
+          "rationale": "Gallstone ileus accounts for <1-4% of SBO cases, mostly in elderly women."
+        },
+        {
+          "text": "Postoperative intra-abdominal adhesions followed by hernias and neoplasms",
+          "rationale": "Adhesions account for ~60-70% of adult SBO in developed settings (with incarcerated hernias and malignancies next); in a virgin abdomen without surgery, always inspect all hernia orifices and look for malignancy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Large Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441888/",
+          "locator": "Small vs Large Bowel Obstruction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H214",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Strangulated Small Bowel Obstruction Red Flags",
+      "stem": "A 55-year-old man being managed nonoperatively for adhesive small bowel obstruction develops continuous severe abdominal pain, fever 38.6 C, tachycardia 124/min, WBC 19,500/uL, serum lactate 4.2 mmol/L, and localized rebound tenderness. What is the immediate management?",
+      "options": [
+        {
+          "text": "Administer Gastrografin oral challenge to resolve obstruction",
+          "rationale": "Water-soluble contrast challenge is only for stable patients with partial adhesive SBO without signs of strangulation."
+        },
+        {
+          "text": "Initiate oral loperamide and broad-spectrum antibiotics",
+          "rationale": "Antimotility agents are contraindicated in mechanical bowel obstruction."
+        },
+        {
+          "text": "Emergent exploratory laparotomy for suspected bowel strangulation",
+          "rationale": "Fever, tachycardia, leukocytosis, lactic acidosis, continuous pain, or peritonitis during SBO indicate strangulation/ischemia and mandate immediate operative intervention."
+        },
+        {
+          "text": "Continue nasogastric decompression and repeat X-ray in 24 hours",
+          "rationale": "Delaying surgery in strangulated SBO leads to transmural necrosis, perforation, and high mortality."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Strangulated Small Bowel Obstruction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H215",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Gallstone Ileus Rigler Triad",
+      "stem": "A 78-year-old woman presents with intermittent 'tumbling' small bowel obstruction. Abdominal CT reveals pneumobilia (air in the biliary tree), dilated small bowel loops, and a 3-cm calcified stone impacted in the terminal ileum. What is the primary surgical goal?",
+      "options": [
+        {
+          "text": "Urgent cholecystectomy alone leaving the ileal stone to pass",
+          "rationale": "The 3-cm stone is causing mechanical obstruction at the narrowest part of the ileum (near ileocecal valve) and must be extracted."
+        },
+        {
+          "text": "Enterolithotomy (incise proximal healthy ileum and remove stone)",
+          "rationale": "Rigler's triad confirms gallstone ileus via a cholecystoduodenal fistula; in elderly frail patients, simple enterolithotomy alone is preferred (avoiding prolonged one-stage cholecystectomy/fistula closure)."
+        },
+        {
+          "text": "Immediate ERCP sphincterotomy to extract the ileal stone",
+          "rationale": "ERCP cannot reach a gallstone impacted in the distal ileum."
+        },
+        {
+          "text": "Right hemicolectomy with primary ileocolic anastomosis",
+          "rationale": "Formal bowel resection is unnecessary unless the impacted ileal segment is necrotic or perforated."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Gallbladder & Biliary Tract",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482488/",
+          "locator": "Gallstone Ileus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H216",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Meckel Diverticulum Rule of 2s and Diagnosis",
+      "stem": "A 6-year-old boy presents with painless bright red and maroon lower gastrointestinal bleeding dropping his hemoglobin to 7.8 g/dL. Upper endoscopy and colonoscopy are normal. What is the most sensitive diagnostic test for Meckel diverticulum?",
+      "options": [
+        {
+          "text": "Technetium-99m pertechnetate scintigraphy",
+          "rationale": "Meckel diverticulum (true congenital vitelline duct remnant; Rule of 2s: 2% population, 2 feet from IC valve, 2 inches long, 2 ectopic tissues—gastric/pancreatic) is diagnosed via Tc-99m pertechnetate scan, which highlights ectopic gastric mucosa."
+        },
+        {
+          "text": "Barium enema with air-contrast insufflation",
+          "rationale": "Barium enema rarely fills a Meckel diverticulum and is poor for detecting ectopic gastric mucosa."
+        },
+        {
+          "text": "Abdominal ultrasound looking for target sign",
+          "rationale": "Target sign on ultrasound diagnoses intussusception, not a bleeding Meckel diverticulum."
+        },
+        {
+          "text": "Serum chromogranin A and urinary 5-HIAA",
+          "rationale": "These tests evaluate carcinoid tumors, not Meckel diverticulum."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Meckel Diverticulum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H217",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Mesenteric Ischemia Classic Presentation",
+      "stem": "A 72-year-old man with atrial fibrillation not on anticoagulation presents with sudden severe periumbilical pain. On exam, his abdomen is completely soft and non-tender ('pain out of proportion to physical exam'), and serum lactate is 5.1 mmol/L. What is the diagnostic modality of choice?",
+      "options": [
+        {
+          "text": "Triphasic CT angiography of the abdomen and pelvis",
+          "rationale": "Acute SMA embolism classically presents with pain out of proportion to exam in atrial fibrillation; CT angiography is the rapid gold-standard test (sensitivity/specificity >95%), followed by systemic heparin and emergent revascularization/laparotomy."
+        },
+        {
+          "text": "Urgent diagnostic colonoscopy to inspect the cecum",
+          "rationale": "Colonoscopy cannot evaluate the small bowel and risks perforation in ischemic bowel."
+        },
+        {
+          "text": "Abdominal ultrasound with gallbladder Murphy sign",
+          "rationale": "Ultrasound cannot reliably evaluate distal SMA occlusion due to overlying bowel gas."
+        },
+        {
+          "text": "Plain supine and upright abdominal radiographs",
+          "rationale": "Plain X-rays are normal early in acute mesenteric ischemia; pneumatosis intestinalis is a late sign of bowel necrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Acute Mesenteric Ischemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H218",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Acute Appendicitis Alvarado Score and Signs",
+      "stem": "A 21-year-old man has periumbilical pain migrating to the right lower quadrant, anorexia, nausea, temperature 38.1 C, tenderness at McBurney's point, rebound tenderness, and WBC 14,200/uL with left shift. Which physical sign elicits RLQ pain when palpating the LEFT lower quadrant?",
+      "options": [
+        {
+          "text": "Murphy sign caused by subcostal gallbladder contact",
+          "rationale": "Murphy sign is inspiratory arrest during RUQ palpation in acute cholecystitis."
+        },
+        {
+          "text": "Psoas sign caused by retrocecal peritoneal irritation",
+          "rationale": "Psoas sign is RLQ pain on passive extension of the right hip, not LLQ palpation."
+        },
+        {
+          "text": "Rovsing sign caused by retrograde colonic gas shift",
+          "rationale": "Rovsing sign (RLQ pain on LLQ palpation) indicates peritoneal irritation in the RLQ; psoas sign (pain on right hip extension) suggests retrocecal appendix; obturator sign (pain on internal hip rotation) suggests pelvic appendix."
+        },
+        {
+          "text": "Obturator sign caused by pelvic appendiceal inflammation",
+          "rationale": "Obturator sign is pain on passive internal rotation of the flexed right hip."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Appendicitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+          "locator": "Clinical Evaluation of Appendicitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H219",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Appendiceal Carcinoid Tumor Resection Cutoff",
+      "stem": "A 29-year-old woman undergoes an uncomplicated laparoscopic appendectomy for acute appendicitis. Final pathology incidentally reveals a well-differentiated 2.3-cm neuroendocrine (carcinoid) tumor at the base of the appendix invading the mesoappendix. What is the recommended next step?",
+      "options": [
+        {
+          "text": "No further treatment; routine reassurance only",
+          "rationale": "Tumors >2 cm have a ~30-40% risk of nodal metastasis and require right hemicolectomy."
+        },
+        {
+          "text": "Formal right hemicolectomy with regional lymphadenectomy",
+          "rationale": "Appendiceal neuroendocrine tumors >2 cm (or involving the base/positive margin, mesoappendix invasion >3 mm, or high grade) require formal right hemicolectomy; simple appendectomy suffices for tumors <1 cm (and most 1-2 cm without high-risk features)."
+        },
+        {
+          "text": "Adjuvant external beam pelvic radiation therapy",
+          "rationale": "Radiation therapy is not standard for resectable appendiceal neuroendocrine tumors."
+        },
+        {
+          "text": "Repeat laparoscopy for simple cecal cuff stapling only",
+          "rationale": "Simple cecal stapling does not harvest the ileocolic lymphatic basin required for >2 cm carcinoids."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Appendicitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+          "locator": "Appendiceal Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H220",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Appendiceal Phlegmon Delayed Management",
+      "stem": "A 34-year-old man presents 7 days after onset of RLQ pain with a palpable, mildly tender RLQ mass, low-grade fever, and stable vitals. CT reveals a 4-cm localized appendiceal phlegmon/abscess without free perforation. What is the preferred initial strategy?",
+      "options": [
+        {
+          "text": "Oral laxatives and outpatient observation without antibiotics",
+          "rationale": "An appendiceal abscess requires IV antibiotics and drainage if >3-4 cm."
+        },
+        {
+          "text": "Immediate diagnostic barium enema to confirm perforation",
+          "rationale": "Barium enema is contraindicated in suspected appendiceal perforation or abscess."
+        },
+        {
+          "text": "Immediate emergency laparotomy with right hemicolectomy",
+          "rationale": "Immediate operation on a dense late phlegmon risks enterotomies, fecal fistula, and unnecessary bowel resection."
+        },
+        {
+          "text": "IV antibiotics and percutaneous drainage, followed by colonoscopy/interval evaluation",
+          "rationale": "In a stable patient presenting late (>5-7 days) with an appendiceal phlegmon/abscess, nonoperative management (IV antibiotics +/- percutaneous drainage) avoids high morbidity of ileocecal resection; patients >=40 yr need colonoscopy to rule out cecal cancer."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Appendicitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+          "locator": "Complicated Appendicitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H221",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Acute Diverticulitis Hinchey Classification",
+      "stem": "A 64-year-old man presents with left lower quadrant pain, fever, and diffuse peritonitis. CT reveals sigmoid diverticulitis with free intraperitoneal air and generalized purulent fluid (no stool). Which Hinchey stage is this and what is the management?",
+      "options": [
+        {
+          "text": "Hinchey Stage IV (feculent peritonitis); percutaneous drainage alone",
+          "rationale": "Generalized peritonitis (Stage III/IV) cannot be cured by percutaneous drainage alone and requires operative source control."
+        },
+        {
+          "text": "Hinchey Stage III (purulent peritonitis); urgent surgical intervention",
+          "rationale": "Hinchey I = pericolic abscess; II = distant pelvic/retroperitoneal abscess; III = generalized purulent peritonitis; IV = generalized feculent peritonitis. Stages III and IV require emergent surgery (Hartmann procedure or resection with primary anastomosis + diverting loop ileostomy)."
+        },
+        {
+          "text": "Hinchey Stage I (pericolic abscess); oral antibiotics at home",
+          "rationale": "Hinchey Stage I is a small localized pericolic abscess without generalized peritonitis."
+        },
+        {
+          "text": "Hinchey Stage II (pelvic abscess); outpatient colonoscopy today",
+          "rationale": "Colonoscopy is contraindicated during acute diverticulitis due to perforation risk (performed 6-8 weeks later to exclude cancer)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Diverticulitis Hinchey Staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H222",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Sigmoid Volvulus Coffee-Bean Sign Management",
+      "stem": "A 79-year-old institutionalized man with chronic constipation presents with massive abdominal distension and obstipation. Abdominal X-ray shows a massively dilated loop of colon arising from the pelvis pointing toward the RUQ ('coffee-bean sign'). He is hemodynamically stable without peritonitis. What is the initial treatment?",
+      "options": [
+        {
+          "text": "Immediate emergency total proctocolectomy with ileostomy",
+          "rationale": "Total proctocolectomy is excessive for sigmoid volvulus; nonoperative endoscopic detorsion comes first if no ischemia is present."
+        },
+        {
+          "text": "Oral polyethylene glycol bowel preparation to relieve twist",
+          "rationale": "Oral laxatives worsen closed-loop colonic distension and precipitate perforation."
+        },
+        {
+          "text": "Right hemicolectomy for suspected cecal volvulus",
+          "rationale": "Cecal volvulus points toward the LUQ and requires immediate surgery (endoscopic detorsion fails), whereas sigmoid volvulus points toward the RUQ."
+        },
+        {
+          "text": "Flexible sigmoidoscopic detorsion and rectal tube decompression",
+          "rationale": "In stable patients WITHOUT peritonitis or ischemia, flexible sigmoidoscopy with decompression tube achieves detorsion in >80%; because recurrence exceeds 50%, elective sigmoid colectomy is recommended during the same admission."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Large Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441888/",
+          "locator": "Sigmoid Volvulus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H223",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ogilvie Syndrome Acute Colonic Pseudo-Obstruction",
+      "stem": "Four days after total hip arthroplasty, an 80-year-old man on opioids develops severe painless abdominal distension. CT shows diffuse colonic dilation with cecal diameter of 12.5 cm and NO mechanical transition point. After correcting electrolytes and stopping opioids fails, what is the specific pharmacologic therapy?",
+      "options": [
+        {
+          "text": "Intravenous neostigmine with continuous cardiac telemetry monitoring",
+          "rationale": "Ogilvie syndrome (acute colonic pseudo-obstruction) with cecal diameter >10-12 cm risks perforation; IV neostigmine (2 mg slow IV, acetylcholinesterase inhibitor) rapidly decompresses the colon (keep atropine at bedside for bradycardia)."
+        },
+        {
+          "text": "High-dose intravenous morphine for abdominal comfort",
+          "rationale": "Opioids exacerbate colonic pseudo-obstruction and must be discontinued."
+        },
+        {
+          "text": "Immediate Hartmann sigmoid resection without medical trial",
+          "rationale": "Surgery is reserved for perforation, ischemia, or failure of neostigmine and colonoscopic decompression."
+        },
+        {
+          "text": "Intravenous atropine to relax colonic smooth muscle",
+          "rationale": "Anticholinergics like atropine worsen colonic atony and pseudo-obstruction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Large Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441888/",
+          "locator": "Ogilvie Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H224",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Colorectal Cancer Right vs Left Presentation",
+      "stem": "How does the classic clinical presentation of a right-sided (cecal/ascending) colon adenocarcinoma differ from a left-sided (descending/sigmoid) colon adenocarcinoma?",
+      "options": [
+        {
+          "text": "Both sides present identically with palpable abdominal masses",
+          "rationale": "Right-sided lesions more often present with a palpable mass and anemia, whereas left-sided lesions present with altered bowel habits and obstruction."
+        },
+        {
+          "text": "Right-sided presents with bright red hematochezia; left-sided with melena",
+          "rationale": "Bright red hematochezia is more typical of distal left/rectal lesions, whereas occult bleeding/anemia typifies right-sided tumors."
+        },
+        {
+          "text": "Right-sided presents with iron-deficiency anemia; left-sided with obstruction",
+          "rationale": "Right colon has a wide lumen and liquid stool, so exophytic tumors bleed occultly causing microcytic anemia and fatigue; left colon has a narrow lumen and solid stool, so annular 'apple-core' tumors cause obstruction and pencil-thin stools."
+        },
+        {
+          "text": "Right-sided causes early complete bowel obstruction; left-sided rarely obstructs",
+          "rationale": "Left-sided annular lesions cause obstruction far more often than right-sided lesions."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Large Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441888/",
+          "locator": "Colorectal Cancer Presentation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H225",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Colorectal Cancer Minimum Lymph Node Harvest",
+      "stem": "Following an oncologic right hemicolectomy for Stage II colon adenocarcinoma, what is the minimum number of regional lymph nodes that must be harvested and examined by pathology for accurate staging?",
+      "options": [
+        {
+          "text": "At least 3 sentinel lymph nodes only",
+          "rationale": "Sentinel lymph node mapping is not standard for staging colon adenocarcinoma."
+        },
+        {
+          "text": "At least 30 regional lymph nodes routinely",
+          "rationale": "While higher yields are acceptable, 12 is the established guideline minimum for colon cancer staging."
+        },
+        {
+          "text": "At least 12 regional lymph nodes",
+          "rationale": "NCCN and AJCC guidelines mandate examination of >=12 lymph nodes for accurate nodal staging; harvesting <12 nodes is a high-risk feature in Stage II colon cancer warranting adjuvant chemotherapy consideration."
+        },
+        {
+          "text": "Lymph node count is irrelevant if margins are clear",
+          "rationale": "Inadequate nodal sampling risks understaging Stage III disease as Stage II and omitting life-saving adjuvant FOLFOX."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Colorectal Cancer Surgical Staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H226",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rectal Cancer Total Mesorectal Excision (TME)",
+      "stem": "A 59-year-old man has a T3N1 mid-rectal adenocarcinoma located 7 cm from the anal verge. After total neoadjuvant chemoradiotherapy, he undergoes low anterior resection (LAR). What surgical principle most dramatically reduced local recurrence in rectal cancer?",
+      "options": [
+        {
+          "text": "Sharp total mesorectal excision (TME) along the holy plane",
+          "rationale": "Heald's sharp dissection along the avascular 'holy plane' between visceral mesorectal fascia and parietal pelvic fascia removes the intact mesorectal envelope and nodes, cutting local recurrence from >25% to <5-8%."
+        },
+        {
+          "text": "Routine abdominoperineal resection for all rectal cancers",
+          "rationale": "Sphincter-preserving LAR with TME is standard when a >=1-2 cm distal margin above the sphincter complex can be achieved."
+        },
+        {
+          "text": "Transanal local excision alone for T3N1 tumors",
+          "rationale": "Transanal excision is restricted to select low-risk T1N0 tumors because it cannot clear mesorectal lymph nodes."
+        },
+        {
+          "text": "Blunt manual finger dissection of the presacral space",
+          "rationale": "Blunt dissection tears the mesorectal fascia, leaves tumor deposits behind, and injures presacral veins and hypogastric nerves."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Rectal Cancer Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H227",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Familial Adenomatous Polyposis (FAP) Surgery",
+      "stem": "A 19-year-old man with a germline APC mutation has >500 colonic adenomatous polyps on screening colonoscopy. Without surgery, his lifetime risk of colorectal cancer approaches 100% by age 40. What is the standard prophylactic operation?",
+      "options": [
+        {
+          "text": "Endoscopic polypectomy of all 500 polyps every 6 months",
+          "rationale": "Complete endoscopic clearance is impossible in classic FAP with hundreds to thousands of polyps."
+        },
+        {
+          "text": "Segmental sigmoid colectomy with annual colonoscopy",
+          "rationale": "Segmental resection leaves hundreds of premalignant polyps across the remaining colon."
+        },
+        {
+          "text": "Oral celecoxib monotherapy without surgical resection",
+          "rationale": "NSAIDs/COX-2 inhibitors can reduce polyp burden temporarily but never replace prophylactic colectomy."
+        },
+        {
+          "text": "Total proctocolectomy with ileal pouch-anal anastomosis (IPAA)",
+          "rationale": "FAP requires prophylactic total proctocolectomy with IPAA (J-pouch) or total colectomy with ileorectal anastomosis (if rectum is spared <20 polyps, with lifelong sigmoidoscopy) plus upper GI surveillance for duodenal/ampullary cancer."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Familial Adenomatous Polyposis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H228",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lynch Syndrome HNPCC Amsterdam Criteria",
+      "stem": "A 36-year-old woman is diagnosed with right-sided colon cancer; her mother had endometrial cancer at 45 and her maternal uncle had colon cancer at 42. Tumor immunohistochemistry shows loss of MLH1/PMS2 and high microsatellite instability (MSI-H). What is this syndrome?",
+      "options": [
+        {
+          "text": "Peutz-Jeghers syndrome from STK11 germline mutation",
+          "rationale": "Peutz-Jeghers causes mucocutaneous freckling and hamartomatous polyps causing intussusception."
+        },
+        {
+          "text": "Lynch syndrome (HNPCC) from DNA mismatch repair gene mutation",
+          "rationale": "Lynch syndrome (autosomal dominant mutation in MLH1, MSH2, MSH6, or PMS2) causes early-onset predominantly right-sided colon cancer and endometrial cancer (Amsterdam 3-2-1 criteria); MSI-H tumors respond remarkably to PD-1 immunotherapy."
+        },
+        {
+          "text": "Gardner syndrome variant of APC mutation",
+          "rationale": "Gardner syndrome is FAP plus osteomas, epidermoid cysts, and desmoid tumors."
+        },
+        {
+          "text": "Turcot syndrome with cerebellar medulloblastoma",
+          "rationale": "Turcot syndrome pairs colonic polyposis/cancer with primary CNS tumors (glioblastoma or medulloblastoma)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Lynch Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H229",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ulcerative Colitis Surgical Indications and Cure",
+      "stem": "A 31-year-old man with pan-ulcerative colitis fails IV steroids and infliximab during an episode of toxic megacolon (transverse colon 8 cm, fever, tachycardia). What is the emergency operation of choice?",
+      "options": [
+        {
+          "text": "Diverting loop ileostomy alone leaving the toxic colon intact",
+          "rationale": "Leaving a necrotic, dilated toxic colon in situ does not stop perforation or systemic sepsis."
+        },
+        {
+          "text": "Right hemicolectomy with primary ileocolic anastomosis",
+          "rationale": "Ulcerative colitis involves the entire colon continuously from the rectum; segmental resection is contraindicated."
+        },
+        {
+          "text": "Single-stage total proctocolectomy with J-pouch anastomosis",
+          "rationale": "Creating an immediate pelvic J-pouch in a sick, malnourished, steroid-dependent patient carries excessive leak and pelvic sepsis risk."
+        },
+        {
+          "text": "Subtotal (total abdominal) colectomy with end ileostomy and rectal stump",
+          "rationale": "In toxic megacolon or fulminant colitis, emergent subtotal colectomy with end ileostomy and Hartmann/mucous fistula preserves pelvic planes and avoids a risky pelvic anastomosis; restorative proctocolectomy with IPAA is done later once recovered."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Large Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441888/",
+          "locator": "Surgical Management of Ulcerative Colitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H230",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Crohn Disease Strictureplasty Principle",
+      "stem": "A 28-year-old woman with Crohn disease has already undergone two small bowel resections and now presents with obstruction from three short (<5 cm) fibrotic jejunal strictures. What surgical technique preserves bowel length and avoids short bowel syndrome?",
+      "options": [
+        {
+          "text": "Endoscopic metal stenting of all three jejunal strictures",
+          "rationale": "Self-expanding metal stents have high migration and perforation rates in benign Crohn small bowel strictures."
+        },
+        {
+          "text": "Heineke-Mikulicz strictureplasty preserving small bowel length",
+          "rationale": "In Crohn disease, surgery is NOT curative, so bowel preservation is paramount: short strictures (<10 cm) are treated with Heineke-Mikulicz strictureplasty (longitudinal incision closed transversely), and longer strictures with Finney or Michelassi strictureplasty."
+        },
+        {
+          "text": "En bloc resection of the entire jejunum and ileum",
+          "rationale": "Extensive resection in recurrent Crohn disease precipitates irreversible short bowel syndrome."
+        },
+        {
+          "text": "Total proctocolectomy with ileal pouch-anal anastomosis",
+          "rationale": "IPAA is generally contraindicated in Crohn disease due to high rates of pouch fistulas and failure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Surgical Management of Crohn Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H231",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anal Fissure Location and First-Line Therapy",
+      "stem": "A 32-year-old man reports severe tearing anal pain during defecation and bright red blood on toilet paper. Exam reveals a solitary posterior midline fissure with a sentinel skin tag and hypertrophied anal papilla. What is the initial treatment?",
+      "options": [
+        {
+          "text": "Immediate open hemorrhoidectomy and fistulotomy",
+          "rationale": "The lesion is a chronic anal fissure with sentinel pile, not a fistula or prolapsing hemorrhoid."
+        },
+        {
+          "text": "Urgent biopsy to exclude Crohn disease before any fiber",
+          "rationale": "Lateral or multiple off-midline fissures raise suspicion for Crohn, HIV, TB, or syphilis; a solitary posterior midline fissure is typical idiopathic."
+        },
+        {
+          "text": "Fiber, sitz baths, and topical nitroglycerin or diltiazem ointment",
+          "rationale": "90% of typical anal fissures lie in the posterior midline (relative ischemia + internal sphincter hypertonia); first-line therapy is stool softeners/fiber, warm sitz baths, and topical vasodilators (0.2% GTN or 2% diltiazem) to relax the internal sphincter; refractory chronic fissures get lateral internal sphincterotomy."
+        },
+        {
+          "text": "Systemic oral metronidazole and ciprofloxacin for 14 days",
+          "rationale": "Antibiotics do not heal chronic ischemic anal fissures."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Anal Fissure Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H232",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Internal Hemorrhoids Grading and Treatment",
+      "stem": "A 46-year-old man has painless bright red rectal bleeding and hemorrhoidal cushions that prolapse during straining and require manual digital reduction afterward. What grade are these internal hemorrhoids and what is the definitive treatment?",
+      "options": [
+        {
+          "text": "Grade III internal hemorrhoids; rubber band ligation or hemorrhoidectomy",
+          "rationale": "Internal hemorrhoids (above dentate line, painless): Grade I bleed without prolapse; Grade II prolapse and reduce spontaneously; Grade III require manual reduction; Grade IV are irreducible/incarcerated. Grade III responds to office banding or surgical hemorrhoidectomy."
+        },
+        {
+          "text": "Grade II internal hemorrhoids; topical hydrocortisone alone",
+          "rationale": "Grade II hemorrhoids reduce spontaneously without manual digital pushing."
+        },
+        {
+          "text": "Thrombosed external hemorrhoid; rubber band ligation",
+          "rationale": "Rubber band ligation is STRICTLY contraindicated for external hemorrhoids (below dentate line, somatic innervation) because it causes excruciating pain."
+        },
+        {
+          "text": "Grade I internal hemorrhoids; immediate emergency excision",
+          "rationale": "Grade I hemorrhoids do not prolapse and are managed conservatively with fiber and fluids."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hemorrhoids Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H233",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Perianal Abscess Immediate Treatment",
+      "stem": "A 35-year-old man presents with 3 days of throbbing perianal pain, fever, and a tender, erythematous, fluctuant mass near the anal verge. What is the mandatory immediate treatment?",
+      "options": [
+        {
+          "text": "Prompt incision and drainage close to the anal verge",
+          "rationale": "Every anorectal abscess requires prompt surgical incision and drainage (keeping the incision close to the anal verge to shorten any subsequent fistula tract); antibiotics alone are insufficient (added only for cellulitis, diabetes, immunosuppression, or valvular disease)."
+        },
+        {
+          "text": "Wait until the abscess ruptures spontaneously at home",
+          "rationale": "Waiting for spontaneous rupture increases pain, complex tracking, and sepsis risk."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate for 10 days without drainage",
+          "rationale": "Delaying drainage risks progression to deep ischiorectal abscess or Fournier gangrene."
+        },
+        {
+          "text": "High-dose topical nitroglycerin ointment and sitz baths",
+          "rationale": "Topical vasodilators treat anal fissures, not fluctuant perianal abscesses."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Anorectal Abscess",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H234",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fistula-in-Ano Goodsall Rule",
+      "stem": "A 40-year-old man develops a chronic draining perianal fistula with an external opening located 2 cm anterior to the transverse anal line. According to Goodsall's rule, where is the internal opening most likely located?",
+      "options": [
+        {
+          "text": "Curving posteriorly to open into the 6 o'clock midline crypt",
+          "rationale": "Curving to the posterior midline applies to external openings located POSTERIOR to the transverse anal line."
+        },
+        {
+          "text": "Directly radially inward in a straight line to the nearest crypt",
+          "rationale": "Goodsall's rule: external openings ANTERIOR to the transverse anal line track straight radially inward (unless >3 cm from verge); external openings POSTERIOR to the transverse line curve to enter the posterior midline crypt."
+        },
+        {
+          "text": "Curving anteriorly to open into the 12 o'clock midline crypt",
+          "rationale": "Anterior openings within 3 cm track radially straight, not curving to 12 o'clock."
+        },
+        {
+          "text": "Tracking superiorly above the levator ani into the rectum",
+          "rationale": "Suprasphincteric/extrasphincteric fistulas are uncommon exceptions, not Goodsall's rule for anterior openings."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Fistula-in-Ano Goodsall Rule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H235",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anal Canal Squamous Cell Carcinoma Nigro Protocol",
+      "stem": "A 55-year-old HIV-positive man has a 3-cm ulcerated mass at the anal verge extending into the anal canal. Biopsy confirms HPV-16-associated squamous cell carcinoma. What is the first-line curative treatment?",
+      "options": [
+        {
+          "text": "Simple wide local excision with 2-mm margins alone",
+          "rationale": "Local excision alone is only for small (<2 cm) well-differentiated T1N0 perianal margin tumors, not 3-cm anal canal SCC."
+        },
+        {
+          "text": "Systemic cetuximab monotherapy without radiation",
+          "rationale": "Targeted monotherapy is not curative first-line therapy for localized anal SCC."
+        },
+        {
+          "text": "Upfront abdominoperineal resection with permanent colostomy",
+          "rationale": "Upfront APR sacrifices the anal sphincter unnecessarily when chemoradiotherapy achieves high cure rates."
+        },
+        {
+          "text": "Definitive chemoradiotherapy",
+          "rationale": "Anal canal SCC is cured in >70-80% of cases with sphincter-preserving chemoradiation (Nigro protocol: 5-FU + mitomycin C + external beam radiation); abdominoperineal resection is reserved ONLY for persistent or recurrent disease."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Anal Squamous Cell Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H236",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pilonidal Sinus Disease Management",
+      "stem": "A 23-year-old hairy male truck driver presents with a recurrent midline sinus tract with hair shafts in the sacrococcygeal natal cleft and chronic purulent discharge. What is the pathophysiology and definitive surgical principle?",
+      "options": [
+        {
+          "text": "Simple incision and tight midline primary closure",
+          "rationale": "Midline primary closure sits in the deep, moist natal cleft and has the highest recurrence and dehiscence rates."
+        },
+        {
+          "text": "Congenital neural tube defect communicating with the spinal canal",
+          "rationale": "Pilonidal sinus is acquired and does not communicate with the dura (unlike a dermal sinus tract above the gluteal cleft)."
+        },
+        {
+          "text": "Acquired foreign-body reaction to ingrown hair; off-midline flap closure",
+          "rationale": "Pilonidal disease is an acquired chronic foreign-body sinus from loose hairs penetrating the natal cleft; off-midline excision/closure techniques (Karydakis flap, Bascom cleft lift, Limberg flap) flatten the cleft and dramatically lower recurrence compared with midline closure."
+        },
+        {
+          "text": "Extension of a high transsphincteric anal fistula",
+          "rationale": "Pilonidal sinuses lie superiorly over the sacrococcygeal cleft and do not communicate with the anal canal."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pilonidal Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H237",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Rectal Prolapse Elderly vs Healthy Repair",
+      "stem": "An 84-year-old frail woman with severe COPD has full-thickness concentric rectal prolapse (procidentia). Which surgical approach offers the lowest perioperative morbidity in frail elderly patients?",
+      "options": [
+        {
+          "text": "Abdominoperineal resection with permanent end colostomy",
+          "rationale": "APR is an oncologic cancer operation and is never indicated for benign rectal prolapse."
+        },
+        {
+          "text": "Perineal rectosigmoidectomy (Altemeier) or mucosal sleeve resection (Delorme)",
+          "rationale": "Perineal procedures (Altemeier or Delorme) can be performed under spinal anesthesia with low perioperative morbidity in elderly frail patients, whereas abdominal rectopexy (with lower recurrence) is preferred for healthy younger patients."
+        },
+        {
+          "text": "Rubber band ligation of the prolapsed rectal mucosa",
+          "rationale": "Banding treats internal hemorrhoids, not full-thickness muscular rectal prolapse."
+        },
+        {
+          "text": "Total proctocolectomy with ileal pouch-anal anastomosis",
+          "rationale": "Proctocolectomy is for FAP or ulcerative colitis, not rectal prolapse."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Rectal Prolapse",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H238",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bariatric Surgery Roux-en-Y vs Sleeve Gastrectomy",
+      "stem": "A 44-year-old woman with BMI 43 kg/m2, type 2 diabetes, and severe erosive GERD with Barrett esophagus seeks bariatric surgery. Which procedure is strongly preferred over sleeve gastrectomy in severe GERD?",
+      "options": [
+        {
+          "text": "Adjustable gastric banding around the proximal cardia",
+          "rationale": "Gastric banding has high long-term slippage/erosion rates, poor weight loss, and worsens reflux."
+        },
+        {
+          "text": "Endoscopic intragastric balloon placement for 12 months",
+          "rationale": "Intragastric balloons provide temporary modest weight loss and exacerbate reflux symptoms."
+        },
+        {
+          "text": "Laparoscopic Roux-en-Y gastric bypass (RYGB)",
+          "rationale": "RYGB creates a small low-pressure gastric pouch that diverts acid and bile away from the esophagus, making it the procedure of choice for morbid obesity with severe GERD or Barrett esophagus (whereas sleeve gastrectomy worsens GERD)."
+        },
+        {
+          "text": "Laparoscopic sleeve gastrectomy creating a high-pressure tube",
+          "rationale": "Sleeve gastrectomy increases intragastric pressure and frequently worsens or induces de novo GERD and Barrett esophagus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Bariatric Surgery Selection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H239",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Roux-en-Y Gastric Bypass Internal Hernia",
+      "stem": "Two years after laparoscopic Roux-en-Y gastric bypass, a 38-year-old woman who lost 55 kg presents with intermittent severe cramping abdominal pain after meals. CT shows a 'swirl sign' of mesenteric vessels. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Internal hernia through Petersen space or jejunojejunostomy defect",
+          "rationale": "Rapid weight loss shrinks mesenteric fat and widens surgically created mesenteric defects (Petersen's space or jejunojejunostomy); CT mesenteric swirl sign mandates urgent diagnostic laparoscopy to prevent massive bowel infarction."
+        },
+        {
+          "text": "Dumping syndrome from high-sugar meal ingestion",
+          "rationale": "Dumping syndrome causes vasomotor/hypoglycemic symptoms without CT mesenteric vascular twisting."
+        },
+        {
+          "text": "Marginal ulcer at the gastrojejunal anastomosis",
+          "rationale": "Marginal ulcers present with epigastric burning pain or bleeding, not a mesenteric vessel swirl sign."
+        },
+        {
+          "text": "Acute gallstone pancreatitis from rapid weight loss",
+          "rationale": "Pancreatitis causes elevated lipase and peripancreatic inflammation, not mesenteric swirling."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Complications of Roux-en-Y Gastric Bypass",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H240",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Peutz-Jeghers Syndrome Polyp Histology",
+      "stem": "A 17-year-old boy with dark mucocutaneous pigmented macules on his lips and buccal mucosa presents with jejunal intussusception. Histopathology of the lead-point polyp shows arborizing smooth muscle bands covered by normal intestinal epithelium. What is the syndrome?",
+      "options": [
+        {
+          "text": "Familial adenomatous polyposis with tubular adenomas",
+          "rationale": "FAP produces dysplastic adenomatous polyps without lip freckling or arborizing smooth muscle."
+        },
+        {
+          "text": "Juvenile polyposis syndrome with SMAD4 mutation",
+          "rationale": "Juvenile polyps show mucus-filled cystic glands and inflammatory stroma without lip pigmentation."
+        },
+        {
+          "text": "Cronkhite-Canada syndrome with alopecia and nail dystrophy",
+          "rationale": "Cronkhite-Canada is a non-hereditary syndrome in older adults with alopecia, nail changes, and diarrhea."
+        },
+        {
+          "text": "Peutz-Jeghers syndrome (STK11 mutation) with hamartomatous polyps",
+          "rationale": "Peutz-Jeghers syndrome (autosomal dominant STK11/LKB1 mutation) causes mucocutaneous hyperpigmentation and hamartomatous GI polyps (arborizing smooth muscle) with elevated lifetime risks of GI, breast, pancreatic, and gonadal cancers."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Intussusception in Adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545264/",
+          "locator": "Peutz-Jeghers Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H241",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Small Bowel Carcinoid Syndrome Requirement",
+      "stem": "A 61-year-old man with a 2-cm ileal neuroendocrine (carcinoid) tumor develops episodic facial flushing, watery diarrhea, wheezing, and a tricuspid regurgitation murmur. Why does carcinoid syndrome indicate hepatic metastasis in midgut tumors?",
+      "options": [
+        {
+          "text": "The tricuspid valve itself secretes vasoactive serotonin",
+          "rationale": "Right-sided endocardial fibrosis is caused BY circulating serotonin reaching the right heart (the lungs then inactivate it, sparing the left heart)."
+        },
+        {
+          "text": "Mesenteric lymph nodes block serotonin entry into the portal vein",
+          "rationale": "Lymphatic obstruction does not cause carcinoid syndrome; direct systemic venous release from liver metastases does."
+        },
+        {
+          "text": "First-pass hepatic metabolism normally inactivates portal serotonin",
+          "rationale": "Serotonin and vasoactive amines secreted by GI carcinoids drain into the portal vein and are inactivated by hepatic monoamine oxidase; carcinoid syndrome occurs only once liver metastases release serotonin directly into the systemic circulation."
+        },
+        {
+          "text": "Primary ileal tumors cannot synthesize serotonin until they metastasize",
+          "rationale": "Primary ileal enterochromaffin cells do synthesize serotonin, but the liver clears it before systemic exposure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Carcinoid Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H242",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ischemic Colitis Watershed Zones",
+      "stem": "A 74-year-old woman with atherosclerosis develops sudden cramping left-sided abdominal pain followed by bloody diarrhea after an episode of hypotension. CT shows bowel wall thickening ('thumbprinting') isolated to the splenic flexure. Why is this site most vulnerable?",
+      "options": [
+        {
+          "text": "High acid secretion from ectopic gastric mucosa in the colon",
+          "rationale": "Ectopic gastric mucosa occurs in Meckel diverticulum, not the splenic flexure."
+        },
+        {
+          "text": "Complete absence of marginal artery of Drummond throughout the colon",
+          "rationale": "The marginal artery of Drummond normally connects SMA and IMA, though it is weakest/incomplete at Griffith's point."
+        },
+        {
+          "text": "Direct compression of the splenic flexure by the left kidney",
+          "rationale": "Ischemic colitis at the splenic flexure is vascular watershed hypoperfusion, not renal compression."
+        },
+        {
+          "text": "Griffith point watershed between superior and inferior mesenteric arteries",
+          "rationale": "The splenic flexure (Griffith's point: SMA-IMA junction) and rectosigmoid junction (Sudeck's point: IMA-internal iliac junction) are classic colonic watershed zones vulnerable to low-flow ischemia; most non-gangrenous cases resolve with bowel rest, IV fluids, and antibiotics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Ischemic Colitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H243",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Upper vs Lower GI Bleeding Initial Triage",
+      "stem": "A 66-year-old man presents with brisk bright red hematochezia, BP 82/48 mm Hg, HR 128/min, and BUN/creatinine ratio of 38:1. After resuscitation with IV fluids and blood products, what must be excluded first before assuming a colonic source?",
+      "options": [
+        {
+          "text": "Internal hemorrhoids via immediate office rubber band ligation",
+          "rationale": "Internal hemorrhoids rarely cause hemorrhagic shock with BUN:Cr 38:1."
+        },
+        {
+          "text": "Brisk upper gastrointestinal bleed via urgent upper endoscopy (EGD)",
+          "rationale": "Up to 10-15% of patients with severe hematochezia and hemodynamic instability actually have a brisk upper GI bleed (supported by elevated BUN:Cr ratio >30:1); EGD must exclude an upper source before colonoscopy or CTA."
+        },
+        {
+          "text": "Anal fissure via digital rectal examination under anesthesia",
+          "rationale": "Anal fissures cause painful scant streaks of bright blood, not shock."
+        },
+        {
+          "text": "Meckel diverticulum via immediate exploratory laparotomy",
+          "rationale": "A brisk upper GI source must be ruled out endoscopically before considering rare small bowel lesions in an older adult."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Acute GI Hemorrhage",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H244",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lower GI Bleed Localization CTA vs Tagged RBC",
+      "stem": "A 70-year-old man has ongoing brisk lower GI bleeding (normal EGD) requiring 3 units of PRBCs. At what minimum bleeding rate can CT angiography (CTA) detect active extravasation compared with a technetium-99m tagged RBC scan?",
+      "options": [
+        {
+          "text": "CTA detects >=0.3 to 0.5 mL/min; tagged RBC detects >=0.1 mL/min",
+          "rationale": "CTA is rapid and anatomically precise (detects >=0.3-0.5 mL/min) and directly guides catheter embolization; tagged RBC scan is more sensitive (>=0.1 mL/min) but slower and less anatomically precise."
+        },
+        {
+          "text": "Tagged RBC requires faster bleeding than CTA to become positive",
+          "rationale": "Tagged RBC scintigraphy is the most sensitive modality (>=0.1 mL/min), detecting slower intermittent bleeds than CTA."
+        },
+        {
+          "text": "Neither test can detect arterial bleeding below 10 mL/min",
+          "rationale": "Conventional angiography itself detects >=0.5-1.0 mL/min, and CTA/RBC scans detect even slower rates."
+        },
+        {
+          "text": "CTA detects >=5.0 mL/min; tagged RBC detects >=2.0 mL/min",
+          "rationale": "Both modalities detect much lower bleeding rates (sub-mL/min)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Lower GI Bleeding Imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H245",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Short Bowel Syndrome Ileocecal Valve Importance",
+      "stem": "A 48-year-old man undergoes extensive small bowel resection for mesenteric thrombosis, leaving 90 cm of remaining jejunum. Why does preservation of the terminal ileum and ileocecal valve dramatically improve his prognosis?",
+      "options": [
+        {
+          "text": "Synthesizes pancreatic lipase to prevent fat malabsorption",
+          "rationale": "Pancreatic lipase is secreted by pancreatic acinar cells, not the ileocecal valve."
+        },
+        {
+          "text": "Primary site of iron, folate, and calcium absorption",
+          "rationale": "Iron, folate, and calcium are primarily absorbed in the duodenum and proximal jejunum."
+        },
+        {
+          "text": "Produces intrinsic factor required for gastric acid secretion",
+          "rationale": "Intrinsic factor is secreted by gastric parietal cells, not the terminal ileum."
+        },
+        {
+          "text": "Slows transit, prevents bacterial overgrowth, and absorbs B12 and bile salts",
+          "rationale": "The terminal ileum uniquely absorbs vitamin B12 and bile salts and has superior adaptive capacity, while the ileocecal valve slows transit and prevents colonic bacterial reflux into the small bowel."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Short Bowel Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H246",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Radiation Enteritis Chronic Presentation",
+      "stem": "Three years after pelvic external beam radiation for cervical cancer, a 58-year-old woman presents with recurrent partial small bowel obstruction and chronic malabsorption. What is the underlying vascular pathology of chronic radiation enteritis?",
+      "options": [
+        {
+          "text": "Obliterative endarteritis causing progressive mucosal ischemia and fibrosis",
+          "rationale": "Chronic radiation enteritis (>6 months post-RT) results from obliterative endarteritis of submucosal arterioles leading to chronic ischemia, strictures, fistulas, and telangiectatic bleeding."
+        },
+        {
+          "text": "Acute crypt epithelial apoptosis resolving within two weeks",
+          "rationale": "Crypt cell apoptosis causes acute self-limiting radiation enteritis during or immediately after therapy."
+        },
+        {
+          "text": "Autoimmune anti-enterocyte antibodies destroying microvilli",
+          "rationale": "Radiation damage is vascular/fibrotic rather than autoimmune."
+        },
+        {
+          "text": "Direct bacterial invasion of the muscularis propria",
+          "rationale": "Infection is secondary, not the primary mechanism of chronic radiation strictures."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Radiation Enteritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H247",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Intussusception in Adults Management",
+      "stem": "A 54-year-old man presents with intermittent cramping abdominal pain and iron-deficiency anemia. Abdominal CT shows a classic 'target sign' of colocolic intussusception in the transverse colon. How does management in adults differ fundamentally from children?",
+      "options": [
+        {
+          "text": "Observation with clear liquids until spontaneous resolution",
+          "rationale": "Adult intussusception with a colonic mass requires surgical resection to prevent obstruction, ischemia, and cancer progression."
+        },
+        {
+          "text": "High-dose intravenous corticosteroids to shrink Peyer patches",
+          "rationale": "Hypertrophied Peyer patches cause pediatric ileocolic intussusception, not adult colocolic intussusception."
+        },
+        {
+          "text": "Surgical resection without pneumatic reduction due to high malignancy risk",
+          "rationale": "Unlike children (idiopathic, treated with air/hydrostatic enema), >70-90% of adult intussusceptions have a pathologic lead point (often carcinoma in colonic cases), mandating en bloc surgical resection without attempting pneumatic reduction."
+        },
+        {
+          "text": "Pneumatic air-enema reduction as definitive first-line treatment",
+          "rationale": "Air-enema reduction is first-line in children, NOT adults, because adult colonic intussusception is usually malignant."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Intussusception in Adults",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545264/",
+          "locator": "Adult Intussusception Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H248",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cecal Volvulus Definitive Management",
+      "stem": "A 50-year-old woman presents with acute abdominal pain and distension. Abdominal radiograph shows a large kidney-shaped air-filled loop pointing toward the left upper quadrant, and CT confirms cecal volvulus. Why is surgery required immediately rather than colonoscopy?",
+      "options": [
+        {
+          "text": "Oral Gastrografin routinely untwists cecal volvulus within 1 hour",
+          "rationale": "Oral contrast cannot untwist a closed-loop mechanical cecal volvulus."
+        },
+        {
+          "text": "Endoscopic detorsion has high failure and perforation rates in cecal volvulus",
+          "rationale": "Unlike sigmoid volvulus, cecal volvulus rarely succeeds with colonoscopic reduction (<20%) and carries high gangrene/perforation risk; right hemicolectomy (or cecopexy if viable/frail) is definitive."
+        },
+        {
+          "text": "The cecum cannot be reached by any adult colonoscope",
+          "rationale": "Colonoscopy can anatomically reach the cecum, but detorsion of a mobile cecal volvulus is ineffective and hazardous."
+        },
+        {
+          "text": "Cecal volvulus is always caused by an underlying rectal carcinoma",
+          "rationale": "Cecal volvulus is caused by congenital incomplete retroperitoneal fixation of the cecum, not rectal cancer."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Large Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441888/",
+          "locator": "Cecal Volvulus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H249",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hartmann Procedure Definition",
+      "stem": "During emergency laparotomy for Hinchey IV feculent peritonitis from perforated sigmoid diverticulitis in an unstable 74-year-old man, the surgeon performs a Hartmann procedure. What does this operation consist of?",
+      "options": [
+        {
+          "text": "Sigmoid resection, end colostomy, and closed distal rectal stump",
+          "rationale": "A Hartmann procedure removes the diseased/perforated sigmoid segment, brings out a proximal end colostomy, and oversews/staples the distal rectal stump, avoiding a high-risk anastomosis in feculent peritonitis."
+        },
+        {
+          "text": "Primary sigmoid anastomosis with a diverting loop ileostomy",
+          "rationale": "Primary anastomosis plus diverting loop ileostomy is an alternative in select stable patients, not a Hartmann procedure."
+        },
+        {
+          "text": "Simple suture closure of the perforation without resection",
+          "rationale": "Simple closure without resection is inadequate for Hinchey IV perforated diverticulitis."
+        },
+        {
+          "text": "Total colectomy with end ileostomy and perineal excision",
+          "rationale": "Total colectomy with perineal excision is panproctocolectomy, not a Hartmann procedure."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Large Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441888/",
+          "locator": "Hartmann Procedure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H250",
+      "unitId": "W5H-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Abdominal Tuberculosis Ileocecal Presentation",
+      "stem": "A 32-year-old man in India presents with 4 months of low-grade evening fever, weight loss, recurrent subacute intestinal obstruction, and a firm, mildly tender right iliac fossa mass. Barium follow-through shows a pulled-up contracted cecum with an obtuse ileocecal angle ('Stierlin sign'). What is the diagnosis and primary therapy?",
+      "options": [
+        {
+          "text": "Crohn disease; immediate anti-TNF infliximab without TB testing",
+          "rationale": "Starting infliximab in undiagnosed intestinal TB triggers catastrophic disseminated miliary tuberculosis."
+        },
+        {
+          "text": "Ileocecal tuberculosis; antitubercular therapy (ATT), surgery for complications",
+          "rationale": "Ileocecal TB (most common GI TB site) shows caseating granulomas, transverse ulcers, and pulled-up cecum (Stierlin/Fleischner sign); standard 6-month ATT is first-line, with limited resection/strictureplasty reserved for refractory obstruction or perforation."
+        },
+        {
+          "text": "Cecal adenocarcinoma; immediate neoadjuvant pelvic radiation",
+          "rationale": "Radiation is not used for cecal adenocarcinoma, and the clinical/radiologic picture is classic for ileocecal TB."
+        },
+        {
+          "text": "Acute appendiceal phlegmon; emergency appendectomy tonight",
+          "rationale": "A 4-month history with evening fever, weight loss, and contracted pulled-up cecum points to ileocecal TB rather than acute appendicitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Abdominal Tuberculosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-surgery-ortho-part03",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5H101",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hesselbach Triangle Boundaries Direct Hernia",
+      "stem": "During an open inguinal hernia repair, the surgeon identifies a direct hernia sac protruding through Hesselbach's triangle. Which three structures form the borders of Hesselbach's triangle?",
+      "options": [
+        {
+          "text": "Inferior epigastric vessels, rectus abdominis, and inguinal ligament",
+          "rationale": "Hesselbach's triangle is bounded laterally by the inferior epigastric vessels, medially by the lateral border of the rectus abdominis, and inferiorly by the inguinal ligament."
+        },
+        {
+          "text": "Inferior epigastric vessels, sartorius muscle, and Cooper ligament",
+          "rationale": "Sartorius and Cooper's ligament are not the borders of Hesselbach's triangle."
+        },
+        {
+          "text": "Deep inguinal ring, external oblique aponeurosis, and lacunar ligament",
+          "rationale": "These structures relate to the inguinal and femoral canals rather than Hesselbach's triangle."
+        },
+        {
+          "text": "Spermatic cord, conjoint tendon, and femoral vein",
+          "rationale": "These structures lie adjacent to the inguinal/femoral region but do not define Hesselbach's triangle."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Inguinal Anatomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H102",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Indirect vs Direct Inguinal Hernia Relationship",
+      "stem": "During laparoscopic TAPP repair, a surgeon inspects the posterior inguinal wall. How is an indirect inguinal hernia sac anatomically distinguished from a direct inguinal hernia sac?",
+      "options": [
+        {
+          "text": "Indirect passes below the inguinal ligament medial to femoral vein",
+          "rationale": "Herniation inferior to the inguinal ligament and medial to the femoral vein defines a femoral hernia."
+        },
+        {
+          "text": "Indirect passes through the deep ring lateral to inferior epigastric vessels",
+          "rationale": "Indirect hernias traverse the internal inguinal ring lateral to the inferior epigastric vessels; direct hernias protrude medial to the inferior epigastric vessels."
+        },
+        {
+          "text": "Indirect passes through the obturator canal beside the nerve",
+          "rationale": "Herniation through the obturator foramen defines an obturator hernia."
+        },
+        {
+          "text": "Indirect protrudes medial to the inferior epigastric vessels",
+          "rationale": "Protrusion medial to the inferior epigastric vessels through transversalis fascia defines a direct inguinal hernia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Direct vs Indirect Hernia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H103",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lichtenstein Tension-Free Mesh Repair",
+      "stem": "A 48-year-old man undergoes an elective unilateral primary open inguinal hernia repair. Which procedure is the gold standard open repair due to low recurrence and tension-free reinforcement?",
+      "options": [
+        {
+          "text": "Simple high ligation of the sac without posterior wall repair",
+          "rationale": "High ligation alone (herniotomy) is standard in pediatric indirect hernias, not adult inguinal hernias."
+        },
+        {
+          "text": "Bassini tissue repair suturing conjoint tendon to inguinal ligament",
+          "rationale": "Bassini repair creates suture-line tension and has significantly higher recurrence rates than mesh repair."
+        },
+        {
+          "text": "Lichtenstein tension-free polypropylene mesh hernioplasty",
+          "rationale": "Lichtenstein tension-free mesh repair is the gold-standard open technique for primary unilateral inguinal hernia in adults, with recurrence rates <1-2%."
+        },
+        {
+          "text": "McVay tissue repair suturing transversus arch to Cooper ligament",
+          "rationale": "McVay is a tension tissue repair reserved mainly for femoral hernias or contaminated fields where mesh is avoided."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Lichtenstein Repair",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H104",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Laparoscopic Inguinal Hernia Indications",
+      "stem": "Which patient is the strongest candidate for laparoscopic (TEP or TAPP) inguinal hernia repair over an open anterior Lichtenstein repair?",
+      "options": [
+        {
+          "text": "An 82-year-old man with severe COPD unfit for general anesthesia",
+          "rationale": "Laparoscopic repair requires general anesthesia, whereas open Lichtenstein repair can be safely performed under local anesthesia."
+        },
+        {
+          "text": "A 55-year-old man with a massive incarcerated scrotal hernia",
+          "rationale": "Massive irreducible inguinoscrotal hernias are technically difficult laparoscopically and generally favored for open repair."
+        },
+        {
+          "text": "A 60-year-old man with prior radical retropubic prostatectomy",
+          "rationale": "Prior pelvic/preperitoneal surgery obliterates the preperitoneal space, making open anterior repair safer than TEP."
+        },
+        {
+          "text": "A 50-year-old man with bilateral inguinal hernias or prior open recurrence",
+          "rationale": "Laparoscopic TEP/TAPP repairs both sides through the same ports and avoids scarred anterior tissue planes in recurrences after prior open repair."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Minimally Invasive Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430826/",
+          "locator": "Indications for Laparoscopic Repair",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H105",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Triangle of Doom and Triangle of Pain",
+      "stem": "During laparoscopic TEP inguinal hernia repair, the surgeon avoids placing tacks in the 'Triangle of Doom' and 'Triangle of Pain'. Which critical structures are protected in these two zones respectively?",
+      "options": [
+        {
+          "text": "Obturator artery in Doom; pudendal nerve in Pain",
+          "rationale": "Corona mortis/obturator vessels lie over Cooper's ligament medially, and the pudendal nerve is deep in the pelvis."
+        },
+        {
+          "text": "External iliac vessels in Doom; lateral femoral cutaneous and genitofemoral nerves in Pain",
+          "rationale": "Triangle of Doom (between vas deferens and gonadal vessels) contains the external iliac artery and vein; Triangle of Pain (lateral to gonadal vessels, inferior to iliopubic tract) contains the lateral femoral cutaneous, femoral branch of genitofemoral, and femoral nerves."
+        },
+        {
+          "text": "Internal iliac artery in Doom; sciatic nerve in Pain",
+          "rationale": "Neither the internal iliac artery nor the sciatic nerve lies within the anterior myopectineal orifice."
+        },
+        {
+          "text": "Inferior epigastric vessels in Doom; ilioinguinal nerve in Pain",
+          "rationale": "Inferior epigastric vessels lie superiorly outside the Triangle of Doom, and the ilioinguinal nerve is injured more commonly in open anterior repairs."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Minimally Invasive Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430826/",
+          "locator": "Laparoscopic Inguinal Anatomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H106",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Femoral Hernia High Strangulation Risk",
+      "stem": "A 68-year-old multiparous woman presents with acute small bowel obstruction and a tender, irreducible 2-cm lump located inferior and lateral to the pubic tubercle. Why does this hernia carry the highest strangulation risk?",
+      "options": [
+        {
+          "text": "Narrow rigid femoral ring bounded by lacunar and Cooper ligaments",
+          "rationale": "Femoral hernias pass through a narrow, unyielding femoral ring (inguinal ligament anteriorly, Cooper's posteriorly, lacunar medially, femoral vein laterally), conferring a ~20-40% strangulation risk."
+        },
+        {
+          "text": "Herniation through the broad umbilical cicatrix",
+          "rationale": "Umbilical hernias occur at the umbilicus, not below and lateral to the pubic tubercle."
+        },
+        {
+          "text": "Wide defect in the external oblique aponeurosis trapping colon",
+          "rationale": "Wide defects actually have lower strangulation risk than narrow rigid rings."
+        },
+        {
+          "text": "Direct herniation through the weak transversalis fascia floor",
+          "rationale": "Direct inguinal hernias have wide necks and rarely strangulate."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Femoral Hernia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H107",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Richter Hernia Clinical Trap",
+      "stem": "A 72-year-old woman presents with a tender femoral lump, fever, and leukocytosis, yet she continues to pass flatus and stool without abdominal distension. At surgery, only the antimesenteric border of the ileum is necrotic inside the sac. What is this eponym?",
+      "options": [
+        {
+          "text": "Littre hernia containing an inflamed Meckel diverticulum",
+          "rationale": "Littre hernia contains a Meckel diverticulum within the hernia sac."
+        },
+        {
+          "text": "Amyand hernia containing the vermiform appendix in inguinal sac",
+          "rationale": "Amyand hernia is an inguinal hernia containing the appendix (Garengeot hernia is a femoral hernia containing the appendix)."
+        },
+        {
+          "text": "Maydl hernia with W-shaped retrograde loop strangulation",
+          "rationale": "Maydl hernia involves two loops in the sac with the intervening intra-abdominal loop becoming strangulated."
+        },
+        {
+          "text": "Richter hernia strangulating only the antimesenteric bowel wall",
+          "rationale": "In a Richter hernia, only part of the bowel circumference (antimesenteric wall) is trapped, so necrosis and perforation occur without complete luminal obstruction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Special Hernia Eponyms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H108",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Spigelian Hernia Anatomical Location",
+      "stem": "A 55-year-old obese woman presents with localized pain and an intermittent mass along the lateral border of the rectus abdominis just below the arcuate line, best seen on CT because it lies beneath an intact external oblique aponeurosis. What is this hernia?",
+      "options": [
+        {
+          "text": "Obturator hernia with positive Howship-Romberg sign",
+          "rationale": "Obturator hernia causes medial thigh pain (Howship-Romberg sign) in elderly thin women, not a semilunar line mass."
+        },
+        {
+          "text": "Epigastric hernia through the midline linea alba",
+          "rationale": "Epigastric hernias occur in the midline linea alba between xiphoid and umbilicus."
+        },
+        {
+          "text": "Spigelian hernia through the semilunar line below arcuate line",
+          "rationale": "Spigelian hernias protrude through the Spigelian aponeurosis (transversus abdominis/internal oblique) along the linea semilunaris, most often at the arcuate line, remaining interparietal beneath external oblique."
+        },
+        {
+          "text": "Lumbar hernia of Petit through the inferior lumbar triangle",
+          "rationale": "Petit's hernia protrudes posteriorly between latissimus dorsi, external oblique, and iliac crest."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Ventral and Rare Hernias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H109",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Obturator Hernia Howship-Romberg Sign",
+      "stem": "An 84-year-old thin, multiparous woman presents with small bowel obstruction and pain radiating down the medial aspect of her right thigh to the knee, worsened by hip extension and abduction. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Direct inguinal hernia compressing the iliohypogastric nerve",
+          "rationale": "Iliohypogastric nerve irritation causes suprapubic/groin pain, not medial thigh pain."
+        },
+        {
+          "text": "Sciatic hernia compressing the posterior femoral cutaneous nerve",
+          "rationale": "Sciatic hernia presents with a gluteal mass and posterior thigh sciatica."
+        },
+        {
+          "text": "Obturator hernia compressing the obturator nerve",
+          "rationale": "Howship-Romberg sign (medial thigh pain on hip extension/abduction/internal rotation) results from obturator nerve compression by an obturator hernia in elderly thin women."
+        },
+        {
+          "text": "Femoral hernia compressing the lateral femoral cutaneous nerve",
+          "rationale": "Lateral femoral cutaneous nerve compression causes anterolateral thigh numbness (meralgia paresthetica)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Obturator Hernia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H110",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sliding Inguinal Hernia Operative Hazard",
+      "stem": "During repair of a large left-sided indirect inguinal hernia in a 65-year-old man, the surgeon notes that the sigmoid colon forms part of the posterior wall of the hernia sac itself. What is the key operative principle?",
+      "options": [
+        {
+          "text": "Perform immediate segmental sigmoid resection and colostomy",
+          "rationale": "Bowel resection is unnecessary unless the sliding viscus is gangrenous or perforated."
+        },
+        {
+          "text": "Ligate the sac flush at the internal ring with heavy silk",
+          "rationale": "Flush ligation without recognizing a sliding viscus can transect or strangulate the bowel wall."
+        },
+        {
+          "text": "Leave the hernia unrepaired due to high surgical mortality",
+          "rationale": "Sliding hernias can be safely reduced and repaired with standard mesh reinforcement."
+        },
+        {
+          "text": "Reduce the viscus with the sac intact rather than excising it",
+          "rationale": "In a sliding hernia (colon or bladder forming part of the sac wall), attempting complete sac excision risks catastrophic bowel or bladder perforation; reduce the sac intact and repair the floor."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Sliding Hernia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H111",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pantaloon Hernia Definition",
+      "stem": "During open groin exploration, a surgeon discovers both a direct hernia sac medial to the inferior epigastric vessels and an indirect hernia sac lateral to them on the same side. What is this called?",
+      "options": [
+        {
+          "text": "Pantaloon (saddlebag) combined direct and indirect hernia",
+          "rationale": "A pantaloon hernia straddles the inferior epigastric vessels with concurrent direct and indirect components."
+        },
+        {
+          "text": "Richter partial-wall strangulated femoral hernia",
+          "rationale": "Richter hernia refers to partial bowel wall entrapment, not dual direct/indirect sacs."
+        },
+        {
+          "text": "Incisional Swiss-cheese hernia along a Pfannenstiel scar",
+          "rationale": "Swiss-cheese hernias are multiple small ventral defects in an incisional scar."
+        },
+        {
+          "text": "Bilateral symmetric indirect inguinoscrotal hernia",
+          "rationale": "Bilateral hernias involve opposite groins rather than both direct and indirect sacs on one side."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Inguinal Hernia Variants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H112",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Strangulated Hernia Mesh Selection",
+      "stem": "A 62-year-old man undergoes emergency surgery for a strangulated inguinal hernia with a 10-cm segment of gangrenous ileum requiring resection and anastomosis with gross enteric spillage. What is the safest hernia repair?",
+      "options": [
+        {
+          "text": "Simple skin closure leaving the inguinal defect open",
+          "rationale": "Leaving the inguinal defect unrepaired guarantees immediate recurrence and re-incarceration."
+        },
+        {
+          "text": "Primary tissue repair (Shouldice/Bassini) avoiding synthetic mesh",
+          "rationale": "In gross enteric contamination (Class III/IV), permanent synthetic polypropylene mesh carries high infection risk; primary tissue repair (or biologic mesh) is preferred."
+        },
+        {
+          "text": "Standard Lichtenstein permanent polypropylene mesh repair",
+          "rationale": "Permanent synthetic mesh should be avoided when gross bowel necrosis and enteric spillage are present."
+        },
+        {
+          "text": "Laparoscopic TAPP with permanent polyester mesh",
+          "rationale": "Placing permanent mesh laparoscopically in a grossly contaminated field risks severe mesh infection."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Emergency Hernia Repair",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H113",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Umbilical Hernia Natural History",
+      "stem": "A 14-month-old toddler has an asymptomatic, easily reducible 1-cm umbilical hernia with no episodes of incarceration. What is the recommended management?",
+      "options": [
+        {
+          "text": "Immediate elective umbilical herniorrhaphy with mesh",
+          "rationale": "Early surgery is unnecessary for small asymptomatic pediatric umbilical hernias, and mesh is not used in children."
+        },
+        {
+          "text": "Tight coin strapping across the umbilicus for 6 months",
+          "rationale": "Adhesive strapping/coin binding does not hasten fascial closure and causes skin maceration and ulceration."
+        },
+        {
+          "text": "Urgent diagnostic laparoscopy to exclude patent urachus",
+          "rationale": "A reducible umbilical hernia without fluid discharge does not require laparoscopy."
+        },
+        {
+          "text": "Reassurance and observation until 4 to 5 years of age",
+          "rationale": "Most congenital pediatric umbilical hernias (<1.5 cm) close spontaneously by age 4-5 years; surgical repair is deferred unless persistent after age 4-5 or complicated."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pediatric Umbilical Hernia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H114",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Rectus Sheath Hematoma Fothergill Sign",
+      "stem": "A 69-year-old woman on therapeutic enoxaparin develops sudden severe right lower quadrant pain and a firm mass after vigorous coughing. On exam, the mass does not cross the midline and remains palpable when she tenses her abdominal wall (positive Fothergill and Carnett signs). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Incarcerated Spigelian hernia lateral to rectus",
+          "rationale": "Spigelian hernia lies lateral to the rectus border and is not confined within the rectus sheath."
+        },
+        {
+          "text": "Twisted ovarian cyst with pelvic hemorrhage",
+          "rationale": "An ovarian cyst is an intraperitoneal mass that disappears behind tensed rectus muscles."
+        },
+        {
+          "text": "Rectus sheath hematoma from inferior epigastric artery tear",
+          "rationale": "Fothergill sign (mass fixed, does not cross midline, palpable with abdominal wall contraction) and Carnett sign (increased pain on head raise) indicate an abdominal wall mass such as rectus sheath hematoma."
+        },
+        {
+          "text": "Acute perforated appendicitis with localized phlegmon",
+          "rationale": "Intra-abdominal masses become less palpable and less tender when the rectus muscles contract (negative Carnett sign)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Rectus Sheath Hematoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H115",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Desmoid Tumor Abdominal Wall Association",
+      "stem": "A 32-year-old woman with familial adenomatous polyposis (FAP) develops a firm, painless, slowly enlarging mass in her anterior abdominal wall 2 years after prophylactic colectomy. Biopsy shows bland spindle cells with nuclear beta-catenin positivity. What is this lesion?",
+      "options": [
+        {
+          "text": "Incisional suture granuloma from retained silk",
+          "rationale": "Suture granulomas show foreign-body giant cells around suture fibers, not clonal beta-catenin-positive spindle proliferation."
+        },
+        {
+          "text": "Desmoid tumor (aggressive fibromatosis) linked to APC mutation",
+          "rationale": "Desmoid tumors are locally aggressive, non-metastasizing myofibroblastic tumors associated with FAP/Gardner syndrome, prior surgical scars, and pregnancy; active surveillance is often first-line if asymptomatic."
+        },
+        {
+          "text": "Metastatic colorectal adenocarcinoma in the scar",
+          "rationale": "Adenocarcinoma shows malignant glandular epithelium rather than bland spindle cells with beta-catenin staining."
+        },
+        {
+          "text": "Dermatofibrosarcoma protuberans of the dermis",
+          "rationale": "DFSP is a dermal CD34-positive tumor with COL1A1-PDGFB fusion, not linked to FAP."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Desmoid Fibromatosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H116",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Breast Cancer Triple Assessment",
+      "stem": "A 46-year-old woman presents with a firm, painless 2.5-cm lump in the upper outer quadrant of her left breast. What constitutes the gold-standard triple assessment for evaluating a palpable breast lump?",
+      "options": [
+        {
+          "text": "Clinical breast exam, imaging (mammogram/ultrasound), and core biopsy",
+          "rationale": "Triple assessment combines clinical exam, targeted imaging (mammography + ultrasound in women >=35-40), and tissue diagnosis (core needle biopsy preferred over FNAC)."
+        },
+        {
+          "text": "Clinical exam, serum CA 15-3 level, and PET-CT scan",
+          "rationale": "Serum tumor markers and PET-CT are not used for primary diagnosis of a localized breast lump."
+        },
+        {
+          "text": "Clinical exam, breast MRI, and immediate excisional lumpectomy",
+          "rationale": "Core needle biopsy should precede surgery to establish histology and receptor status (ER/PR/HER2) and guide neoadjuvant vs surgical planning."
+        },
+        {
+          "text": "Ultrasound alone followed by 6-month repeat clinical exam",
+          "rationale": "A solid palpable mass in a 46-year-old requires complete triple assessment including tissue biopsy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Evaluation of Breast Mass",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H117",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Core Needle Biopsy vs FNAC in Breast Cancer",
+      "stem": "Why is image-guided core needle biopsy preferred over fine-needle aspiration cytology (FNAC) as the initial tissue diagnostic procedure for a suspicious BI-RADS 4C breast mass?",
+      "options": [
+        {
+          "text": "Distinguishes invasive cancer from DCIS and allows ER/PR/HER2 testing",
+          "rationale": "Core needle biopsy preserves tissue architecture to differentiate invasive carcinoma from DCIS and provides adequate tissue for ER, PR, HER2, and Ki-67 immunohistochemistry."
+        },
+        {
+          "text": "Completely excises the tumor with negative surgical margins",
+          "rationale": "Core biopsy samples tissue cores for diagnosis; it is not a therapeutic excision."
+        },
+        {
+          "text": "Eliminates the need for sentinel lymph node biopsy",
+          "rationale": "Axillary nodal staging is still required for invasive breast carcinoma."
+        },
+        {
+          "text": "Requires no local anesthesia and leaves zero hematoma",
+          "rationale": "Core biopsy uses local anesthesia and has a slightly higher minor bruising risk than FNAC, yet provides far superior diagnostic information."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Tissue Biopsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H118",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BI-RADS Category 4 and 5 Management",
+      "stem": "A 52-year-old woman's screening mammogram shows a spiculated 1.8-cm high-density mass with pleomorphic microcalcifications, reported as BI-RADS 5. What is the malignancy probability and required next step?",
+      "options": [
+        {
+          "text": "Incomplete imaging; recall for spot compression views only",
+          "rationale": "Incomplete evaluation requiring additional imaging is BI-RADS 0."
+        },
+        {
+          "text": "Zero percent malignancy probability; routine annual screening",
+          "rationale": "Zero percent malignancy probability corresponds to BI-RADS 1 (negative) or BI-RADS 2 (benign)."
+        },
+        {
+          "text": "Greater than 95 percent malignancy probability; perform core biopsy",
+          "rationale": "BI-RADS 5 means 'highly suggestive of malignancy' (>=95% probability) and mandates prompt image-guided core needle biopsy."
+        },
+        {
+          "text": "Less than 2 percent probability; 6-month short-interval follow-up",
+          "rationale": "Less than 2% probability with 6-month follow-up corresponds to BI-RADS 3 (probably benign)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "BI-RADS Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H119",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fibroadenoma vs Phyllodes Tumor",
+      "stem": "A 47-year-old woman presents with a rapidly growing, 7-cm painless, mobile, bosselated right breast mass with stretched overlying skin. Core biopsy shows hypercellular stroma with leaf-like epithelial projections and 12 mitoses per 10 HPF. What is the surgical treatment?",
+      "options": [
+        {
+          "text": "Simple enucleation through a circumareolar incision",
+          "rationale": "Enucleation is acceptable for benign fibroadenomas but causes unacceptably high recurrence in phyllodes tumors."
+        },
+        {
+          "text": "Wide local excision with at least 1-cm clear surgical margins",
+          "rationale": "Phyllodes tumors require wide local excision with >=1 cm negative margins (or mastectomy if tumor-to-breast ratio is large) to prevent high local recurrence; axillary dissection is NOT needed because spread is hematogenous."
+        },
+        {
+          "text": "Modified radical mastectomy with full axillary lymph node dissection",
+          "rationale": "Phyllodes tumors rarely metastasize to lymph nodes, so routine axillary lymph node dissection is not indicated."
+        },
+        {
+          "text": "Neoadjuvant tamoxifen therapy for 6 months before excision",
+          "rationale": "Endocrine therapy has no proven role in treating stromal phyllodes tumors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Phyllodes Tumor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H120",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bloody Nipple Discharge Most Common Cause",
+      "stem": "A 42-year-old woman reports spontaneous, unilateral, single-duct bloody discharge from her right nipple. Clinical exam reveals no palpable lump, and mammogram is normal. What is the most common underlying cause?",
+      "options": [
+        {
+          "text": "Mammary duct ectasia causing bilateral greenish discharge",
+          "rationale": "Duct ectasia typically causes bilateral, multiductal thick greenish or sticky discharge."
+        },
+        {
+          "text": "Fibrocystic breast change with serous straw-colored fluid",
+          "rationale": "Fibrocystic change does not classically present with spontaneous single-duct bloody discharge."
+        },
+        {
+          "text": "Prolactin-secreting pituitary microadenoma causing galactorrhea",
+          "rationale": "Prolactinomas cause bilateral, multiductal milky discharge (galactorrhea), not unilateral bloody discharge."
+        },
+        {
+          "text": "Benign intraductal papilloma located in a subareolar duct",
+          "rationale": "Intraductal papilloma is the most common cause of spontaneous unilateral single-duct bloody nipple discharge (~50%), though malignancy (~10-15%) must be excluded via duct excision."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Pathologic Nipple Discharge",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H121",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Paget Disease of the Nipple",
+      "stem": "A 59-year-old woman has a 4-month history of a scaly, eczematous, crusting rash confined to the right nipple-areola complex that failed topical corticosteroids. Punch biopsy shows large clear intraepidermal cells with pale cytoplasm. What is the almost universal underlying association?",
+      "options": [
+        {
+          "text": "Isolated cutaneous squamous cell carcinoma in situ",
+          "rationale": "Paget cells stain positive for CK7 and HER2 and represent epidermal spread from underlying mammary ductal neoplasia."
+        },
+        {
+          "text": "Underlying ductal carcinoma in situ or invasive breast cancer",
+          "rationale": "Paget disease of the nipple (>90% of cases) is associated with underlying DCIS or invasive ductal carcinoma, requiring full breast imaging (mammogram/MRI) and oncologic surgery."
+        },
+        {
+          "text": "Benign allergic contact dermatitis to laundry detergent",
+          "rationale": "Failure to respond to topical steroids and presence of intraepidermal Paget cells exclude contact dermatitis."
+        },
+        {
+          "text": "Subareolar abscess from Staphylococcus aureus infection",
+          "rationale": "Subareolar abscess presents with painful fluctuance and erythema, not chronic eczematous Paget cells."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Paget Disease of the Breast",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H122",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Inflammatory Breast Cancer Presentation and Treatment",
+      "stem": "A 53-year-old woman presents with a 3-week history of diffuse erythema, warmth, edema, and peau d'orange involving more than one-third of her left breast, unchanged after 10 days of cephalexin. Skin punch biopsy shows dermal lymphatic tumor emboli. What is the initial treatment?",
+      "options": [
+        {
+          "text": "Immediate lumpectomy with sentinel lymph node biopsy",
+          "rationale": "Immediate surgery or breast-conserving surgery is contraindicated in inflammatory breast cancer due to diffuse dermal lymphatic invasion."
+        },
+        {
+          "text": "Extended 4-week course of intravenous vancomycin and incision",
+          "rationale": "IBC mimics mastitis but fails antibiotics; incision and drainage delays life-saving neoadjuvant systemic therapy."
+        },
+        {
+          "text": "Upfront modified radical mastectomy without systemic therapy",
+          "rationale": "Upfront surgery before neoadjuvant chemotherapy yields poor local control and survival in IBC."
+        },
+        {
+          "text": "Neoadjuvant systemic chemotherapy followed by modified radical mastectomy and radiation",
+          "rationale": "Inflammatory breast cancer (T4d, Stage IIIB/C) requires trimodality therapy starting with neoadjuvant chemotherapy (+ anti-HER2 if HER2+), followed by MRM and post-mastectomy radiation; breast conservation is contraindicated."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Inflammatory Breast Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H123",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Breast-Conserving Therapy Absolute Contraindication",
+      "stem": "A 48-year-old woman has a 2-cm invasive ductal carcinoma and desires breast-conserving surgery (lumpectomy plus whole-breast radiation). Which finding is an absolute contraindication to breast-conserving therapy?",
+      "options": [
+        {
+          "text": "Multicentric disease in different quadrants or prior chest wall radiation",
+          "rationale": "Absolute contraindications to BCT include multicentric tumors (two or more quadrants), diffuse malignant microcalcifications, persistently positive margins, prior therapeutic breast/chest radiation, and active first/second-trimester pregnancy (radiation contraindicated)."
+        },
+        {
+          "text": "Single clinically negative axilla with 2.2-cm tumor",
+          "rationale": "A 2.2-cm unifocal tumor with clinically negative axilla is an ideal candidate for BCT plus SLNB."
+        },
+        {
+          "text": "Estrogen receptor-negative, progesterone receptor-negative status",
+          "rationale": "Triple-negative or HER2-positive receptor status is not a contraindication to breast-conserving therapy."
+        },
+        {
+          "text": "Subareolar tumor location 2 cm behind the nipple",
+          "rationale": "Central/subareolar tumors can be treated with BCT if negative margins and acceptable cosmesis are achieved."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Breast-Conserving Surgery Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H124",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ACOSOG Z0011 Axillary Management Trial",
+      "stem": "A 56-year-old woman with a 2.5-cm (T2) clinically node-negative (cN0) invasive ductal carcinoma undergoes breast-conserving surgery with whole-breast irradiation and systemic therapy. Sentinel lymph node biopsy shows macrometastasis in 1 of 3 sentinel nodes. What is the recommended axillary management?",
+      "options": [
+        {
+          "text": "Withhold whole-breast radiation to prevent arm lymphedema",
+          "rationale": "Whole-breast radiation is mandatory for Z0011 eligibility and treats low axillary disease."
+        },
+        {
+          "text": "Perform immediate Level I, II, and III axillary dissection",
+          "rationale": "Z0011 proved no survival or regional recurrence benefit from completion ALND when <=2 sentinel nodes are positive under these criteria, while avoiding lymphedema."
+        },
+        {
+          "text": "Omit completion axillary lymph node dissection",
+          "rationale": "Per ACOSOG Z0011, women with T1-T2 cN0 breast cancer undergoing BCT + whole-breast radiation + systemic therapy with 1-2 positive sentinel nodes do NOT need completion ALND."
+        },
+        {
+          "text": "Convert immediately to bilateral radical mastectomy",
+          "rationale": "Mastectomy is unnecessary for a T2 tumor with 1 positive sentinel node."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Axillary Lymph Node Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H125",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Nerve Injured During Axillary Dissection Winged Scapula",
+      "stem": "Two weeks after a modified radical mastectomy with Level I-II axillary lymph node dissection, a 54-year-old woman notices protrusion of the medial border of her right scapula when pushing against a wall. Which nerve was injured?",
+      "options": [
+        {
+          "text": "Thoracodorsal nerve supplying latissimus dorsi muscle",
+          "rationale": "Thoracodorsal nerve injury weakens arm adduction, extension, and internal rotation, without classic scapular winging."
+        },
+        {
+          "text": "Intercostobrachial nerve supplying medial arm sensation",
+          "rationale": "Intercostobrachial nerve injury causes numbness along the posteromedial upper arm, not motor weakness."
+        },
+        {
+          "text": "Long thoracic nerve of Bell supplying serratus anterior",
+          "rationale": "Injury to the long thoracic nerve (C5-C7) along the medial axillary wall paralyzes the serratus anterior, causing medial scapular winging."
+        },
+        {
+          "text": "Medial pectoral nerve supplying pectoralis minor muscle",
+          "rationale": "Medial pectoral nerve injury causes atrophy of the lateral pectoralis major and pectoralis minor."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Surgical Complications of ALND",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H126",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BRCA1 vs BRCA2 Breast Cancer Biology",
+      "stem": "A 33-year-old woman with a strong family history of breast and ovarian cancer tests positive for a pathogenic BRCA1 mutation. Which breast cancer molecular subtype is classically enriched in BRCA1 mutation carriers?",
+      "options": [
+        {
+          "text": "Triple-negative (ER-negative, PR-negative, HER2-negative) basal-like",
+          "rationale": "BRCA1-associated breast cancers are characteristically high-grade, triple-negative (basal-like) carcinomas, whereas BRCA2 cancers are more often ER-positive luminal tumors and also increase male breast cancer risk."
+        },
+        {
+          "text": "Pure HER2-amplified carcinoma with low Ki-67 index",
+          "rationale": "BRCA1 tumors are typically HER2-negative with high proliferative index."
+        },
+        {
+          "text": "Mucinous colloid carcinoma with indolent clinical course",
+          "rationale": "Mucinous carcinoma typically occurs in elderly women and is ER-positive, not BRCA1-associated."
+        },
+        {
+          "text": "Low-grade tubular carcinoma strongly ER and PR positive",
+          "rationale": "Low-grade ER+ tubular carcinomas are not characteristic of BRCA1 mutations."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Hereditary Breast Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H127",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Breast Cancer Molecular Subtype Prognosis",
+      "stem": "Among the intrinsic molecular subtypes of invasive breast carcinoma, which subtype carries the most favorable prognosis and highest responsiveness to endocrine therapy?",
+      "options": [
+        {
+          "text": "Basal-like triple-negative (ER-, PR-, HER2-negative)",
+          "rationale": "Triple-negative breast cancer carries the worst early prognosis and highest visceral/CNS recurrence risk."
+        },
+        {
+          "text": "Luminal B (ER-positive, high Ki-67, often HER2-positive)",
+          "rationale": "Luminal B has higher proliferation and worse prognosis than Luminal A."
+        },
+        {
+          "text": "HER2-enriched (ER-negative, PR-negative, HER2-positive)",
+          "rationale": "HER2-enriched tumors are aggressive, though markedly improved by anti-HER2 therapy (trastuzumab/pertuzumab)."
+        },
+        {
+          "text": "Luminal A (ER-positive, PR-positive, HER2-negative, low Ki-67)",
+          "rationale": "Luminal A is the most common subtype (~50-60%), has the best prognosis, and responds strongly to endocrine therapy (tamoxifen or aromatase inhibitors)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Molecular Subtypes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H128",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Endocrine Therapy Premenopausal vs Postmenopausal",
+      "stem": "A 62-year-old postmenopausal woman undergoes lumpectomy and radiation for a 2.2-cm ER-positive, PR-positive, HER2-negative invasive ductal carcinoma. Which adjuvant endocrine therapy is generally preferred first-line?",
+      "options": [
+        {
+          "text": "Tamoxifen alone is strictly contraindicated after menopause",
+          "rationale": "Tamoxifen is acceptable in postmenopausal women who cannot tolerate AIs, though AIs are generally preferred first-line."
+        },
+        {
+          "text": "Aromatase inhibitor (anastrozole or letrozole) for 5 years",
+          "rationale": "In postmenopausal women, third-generation aromatase inhibitors (anastrozole, letrozole, exemestane) reduce recurrence more effectively than tamoxifen by blocking peripheral estrogen conversion."
+        },
+        {
+          "text": "Aromatase inhibitor monotherapy in premenopausal women",
+          "rationale": "Aromatase inhibitors are ineffective as monotherapy in premenopausal women because ovarian estrogen production is driven by pituitary FSH/LH."
+        },
+        {
+          "text": "Bilateral oophorectomy without any oral endocrine medication",
+          "rationale": "Oophorectomy is irrelevant in a 62-year-old postmenopausal woman whose estrogen comes from peripheral aromatization."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Adjuvant Endocrine Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H129",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Trastuzumab Cardiotoxicity Monitoring",
+      "stem": "A 51-year-old woman with HER2-positive breast cancer is started on adjuvant trastuzumab (Herceptin) following doxorubicin-based chemotherapy. Which baseline and serial test is mandatory during trastuzumab therapy?",
+      "options": [
+        {
+          "text": "Quarterly slit-lamp ophthalmology exams for retinopathy",
+          "rationale": "Ocular monitoring is used for hydroxychloroquine or ethambutol, not trastuzumab."
+        },
+        {
+          "text": "Monthly pure-tone audiometry for sensorineural hearing loss",
+          "rationale": "Ototoxicity monitoring is associated with cisplatin, not trastuzumab."
+        },
+        {
+          "text": "Serial pulmonary function tests with DLCO measurement",
+          "rationale": "Pulmonary fibrosis monitoring is required for bleomycin, not trastuzumab."
+        },
+        {
+          "text": "Echocardiography or MUGA scan to monitor left ventricular ejection fraction",
+          "rationale": "Trastuzumab causes reversible Type II cardiotoxicity (synergistic with anthracyclines), requiring baseline and serial LVEF monitoring every 3 months."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Targeted HER2 Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H130",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tamoxifen Adverse Effects Profile",
+      "stem": "A 49-year-old woman taking adjuvant tamoxifen for ER-positive breast cancer develops painless postmenopausal vaginal bleeding after 3 years of therapy. Which serious adverse effect of tamoxifen must be excluded?",
+      "options": [
+        {
+          "text": "Pulmonary alveolar proteinosis with diffuse infiltrates",
+          "rationale": "Tamoxifen does not cause pulmonary alveolar proteinosis."
+        },
+        {
+          "text": "Endometrial hyperplasia or endometrial adenocarcinoma",
+          "rationale": "Tamoxifen acts as an estrogen antagonist in breast tissue but a partial agonist in the endometrium (increasing endometrial cancer risk 2-3 fold) and also increases VTE risk."
+        },
+        {
+          "text": "Severe osteoporosis with vertebral compression fractures",
+          "rationale": "Tamoxifen actually preserves bone mineral density in postmenopausal women; aromatase inhibitors cause osteoporosis."
+        },
+        {
+          "text": "Acute dilated cardiomyopathy with reduced ejection fraction",
+          "rationale": "Cardiotoxicity is associated with anthracyclines and trastuzumab, not tamoxifen."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Endocrine Therapy Side Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H131",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "DCIS vs LCIS Clinical Management",
+      "stem": "A 45-year-old woman undergoes stereotactic biopsy for mammographic calcifications, revealing classic lobular carcinoma in situ (LCIS) with no invasive component or pleomorphic features. What is the biological significance and management of classic LCIS?",
+      "options": [
+        {
+          "text": "Obligate precursor requiring immediate mastectomy with SLNB",
+          "rationale": "Classic LCIS is not treated with mastectomy or sentinel node biopsy (unlike extensive DCIS or invasive cancer)."
+        },
+        {
+          "text": "Malignant lesion requiring lumpectomy with 2-mm margins and radiation",
+          "rationale": "Lumpectomy with >=2 mm clear margins plus whole-breast radiation is the standard treatment for DCIS, not classic LCIS."
+        },
+        {
+          "text": "Risk marker for bilateral breast cancer; surveillance and chemoprevention",
+          "rationale": "Classic LCIS is a non-obligate risk marker conferring equal (~1%/year) invasive cancer risk in BOTH breasts; it does not require negative margins or radiation, and is managed with surveillance plus tamoxifen/raloxifene."
+        },
+        {
+          "text": "Benign cyst requiring no further follow-up or risk reduction",
+          "rationale": "LCIS increases lifetime breast cancer risk 8-10 fold and warrants enhanced surveillance and chemoprevention counseling."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "DCIS vs LCIS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H132",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lactational Mastitis Management",
+      "stem": "A 27-year-old breastfeeding woman 3 weeks postpartum presents with fever 38.7 C and a tender, erythematous wedge-shaped area in the right breast without fluctuance on ultrasound. What is the recommended management?",
+      "options": [
+        {
+          "text": "Continued breastfeeding or pumping plus anti-staphylococcal antibiotics",
+          "rationale": "Lactational mastitis (most commonly Staphylococcus aureus) is treated with oral dicloxacillin/cephalexin (or clindamycin/TMP-SMX if MRSA suspected) AND continued breast emptying; stopping breastfeeding worsens stasis and abscess risk."
+        },
+        {
+          "text": "Urgent open surgical incision and drainage under anesthesia",
+          "rationale": "Incision and drainage is reserved for a fluctuant breast abscess confirmed clinically or on ultrasound."
+        },
+        {
+          "text": "Oral bromocriptine to suppress prolactin and stop lactation",
+          "rationale": "Pharmacologic lactation suppression is contraindicated and unnecessary in uncomplicated lactational mastitis."
+        },
+        {
+          "text": "Immediate cessation of breastfeeding and tight breast binding",
+          "rationale": "Abruptly stopping breastfeeding causes milk engorgement and promotes progression to breast abscess."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Benign Breast Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H133",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Subareolar Breast Abscess Zuska Disease",
+      "stem": "A 36-year-old heavy smoker who is not breastfeeding presents with recurrent, painful subareolar abscesses and a chronic draining mammillary fistula at the areolar edge. What is the underlying pathophysiology?",
+      "options": [
+        {
+          "text": "Squamous metaplasia of lactiferous ducts causing keratin plugging",
+          "rationale": "Zuska disease (periductal mastitis) is strongly linked to smoking, which causes squamous metaplasia of subareolar ducts, keratin plugging, duct rupture, and anaerobic/staphylococcal fistulas; definitive cure requires smoking cessation and duct excision."
+        },
+        {
+          "text": "Traumatic fat necrosis liquefying into a sterile oil cyst",
+          "rationale": "Fat necrosis follows breast trauma and causes a painless hard lump with rim-calcified oil cysts, not recurrent fistulas."
+        },
+        {
+          "text": "Milk stasis from hyperprolactinemia and Staphylococcus aureus",
+          "rationale": "Lactational mastitis occurs in postpartum nursing mothers, not non-lactating smokers with recurrent fistulas."
+        },
+        {
+          "text": "Tuberculous mastitis tracking from internal mammary nodes",
+          "rationale": "Tuberculous mastitis shows caseating granulomas and multiple sinus tracts rather than classic smoking-related keratin plugging."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Periductal Mastitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H134",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fat Necrosis Breast Cancer Mimic",
+      "stem": "Six months after seat-belt blunt trauma to the chest, a 50-year-old woman notices a firm, painless, slightly tethered 2-cm breast lump. Mammography shows a radiolucent lipid-filled oil cyst with curvilinear rim calcification. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Invasive lobular carcinoma with single-file infiltration",
+          "rationale": "Invasive lobular carcinoma produces architectural distortion or subtle density, not a classic radiolucent rim-calcified oil cyst."
+        },
+        {
+          "text": "Traumatic fat necrosis of the breast",
+          "rationale": "Fat necrosis mimics breast carcinoma clinically (firm, tethered mass), but mammography classically reveals radiolucent oil cysts with eggshell/rim calcifications; biopsy confirms foamy macrophages and giant cells."
+        },
+        {
+          "text": "Medullary carcinoma with pushing circumscribed borders",
+          "rationale": "Medullary carcinoma is a solid cellular malignancy without radiolucent oil-cyst formation."
+        },
+        {
+          "text": "Simple galactocele from obstructed milk duct",
+          "rationale": "Galactoceles occur in lactating or recently lactating women and show fat-fluid levels rather than trauma-induced rim calcifications."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Differential Diagnosis of Breast Mass",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H135",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Stewart-Treves Syndrome Post-Mastectomy",
+      "stem": "Twelve years after radical mastectomy and axillary radiation with severe chronic arm lymphedema, a 68-year-old woman develops rapidly enlarging violaceous papules and bruise-like plaques on her swollen forearm. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Kaposi sarcoma associated with human herpesvirus-8",
+          "rationale": "Kaposi sarcoma occurs in immunocompromised or endemic patients, not specifically in post-mastectomy lymphedema."
+        },
+        {
+          "text": "Radiation-induced chronic venous stasis dermatitis",
+          "rationale": "Stasis dermatitis affects the lower legs and does not form rapidly enlarging violaceous malignant nodules."
+        },
+        {
+          "text": "Cutaneous recurrence of ER-positive ductal carcinoma",
+          "rationale": "Chest wall carcinoma en cuirasse presents as firm nodules near the mastectomy scar rather than violaceous vascular plaques in a chronically lymphedematous forearm."
+        },
+        {
+          "text": "Stewart-Treves syndrome",
+          "rationale": "Stewart-Treves syndrome is a rare, highly aggressive cutaneous angiosarcoma arising in long-standing post-mastectomy lymphedema, carrying a very poor prognosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Late Post-Mastectomy Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H136",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Male Breast Cancer Characteristics",
+      "stem": "A 67-year-old man presents with a painless, firm, eccentric subareolar mass with nipple retraction. Which statement accurately describes male breast cancer?",
+      "options": [
+        {
+          "text": "Sentinel lymph node biopsy is contraindicated in men",
+          "rationale": "Sentinel lymph node biopsy is valid and standard for clinically node-negative male breast cancer."
+        },
+        {
+          "text": "Most are triple-negative invasive lobular carcinomas",
+          "rationale": "Because male breasts lack terminal lobules, lobular carcinoma is exceedingly rare in men."
+        },
+        {
+          "text": "Most are ER-positive invasive ductal carcinomas; strongly linked to BRCA2",
+          "rationale": "Male breast cancer (~1% of all breast cancers) is predominantly invasive ductal carcinoma (>85%), overwhelmingly ER-positive (>80%), and associated with BRCA2 mutations and Klinefelter syndrome (47,XXY)."
+        },
+        {
+          "text": "Most are benign gynecomastia until proven by estrogen level",
+          "rationale": "Gynecomastia is concentric, rubbery, and often bilateral/tender, whereas a firm eccentric painless mass with nipple retraction demands biopsy for cancer."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Male Breast Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H137",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mondor Disease of the Breast",
+      "stem": "A 39-year-old woman develops a sudden tender, palpable, subcutaneous cord running vertically across the lateral aspect of her breast, causing a shallow groove when she raises her arm. What is the diagnosis and management?",
+      "options": [
+        {
+          "text": "Inflammatory breast cancer; immediate neoadjuvant chemotherapy",
+          "rationale": "IBC presents with diffuse erythema and peau d'orange, not a solitary vertical tender subcutaneous cord."
+        },
+        {
+          "text": "Mondor disease (superficial thrombophlebitis); NSAIDs and warm compresses",
+          "rationale": "Mondor disease is benign, self-limiting superficial thrombophlebitis of the thoracoepigastric or lateral thoracic vein; it resolves in 4-8 weeks with NSAIDs and warm compresses (mammogram if age-appropriate to exclude occult mass)."
+        },
+        {
+          "text": "Subcutaneous parasitic larva migrans; oral albendazole",
+          "rationale": "Larva migrans creates serpiginous pruritic erythematous tracks, not a firm straight venous cord."
+        },
+        {
+          "text": "Ruptured breast implant; urgent capsulectomy and removal",
+          "rationale": "Mondor disease occurs in native breasts as superficial venous thrombosis, unrelated to implant rupture."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Benign Breast Conditions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H138",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Breast Cancer in Pregnancy Safe Treatment",
+      "stem": "A 34-year-old woman at 22 weeks' gestation is diagnosed with a 3-cm Stage II invasive ductal carcinoma of the right breast. Which treatment modality is SAFE during the second trimester of pregnancy?",
+      "options": [
+        {
+          "text": "Adjuvant oral tamoxifen and intravenous trastuzumab",
+          "rationale": "Tamoxifen is teratogenic and trastuzumab causes severe oligohydramnios and fetal renal failure."
+        },
+        {
+          "text": "Sentinel lymph node mapping using isosulfan blue dye",
+          "rationale": "Blue dyes (isosulfan/methylene blue) are avoided in pregnancy due to anaphylaxis and fetal teratogenicity; low-dose Tc-99m radiocolloid is safe."
+        },
+        {
+          "text": "Modified radical mastectomy and anthracycline-based chemotherapy",
+          "rationale": "Surgery (mastectomy + SLNB with technetium-99m, avoiding blue dye) and standard chemotherapy (AC/FAC) are safe in the 2nd and 3rd trimesters; radiation, tamoxifen, and trastuzumab are strictly contraindicated during pregnancy."
+        },
+        {
+          "text": "Whole-breast external beam radiation therapy",
+          "rationale": "Radiation therapy is contraindicated throughout pregnancy due to fetal teratogenicity and carcinogenesis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Pregnancy-Associated Breast Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H139",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Invasive Lobular Carcinoma E-Cadherin",
+      "stem": "Histopathology of a breast tumor shows small uniform malignant cells infiltrating the stroma in a 'single-file' Indian-file pattern around normal ducts, with complete loss of immunohistochemical E-cadherin staining. What is the diagnosis and unique metastatic pattern?",
+      "options": [
+        {
+          "text": "Invasive lobular carcinoma with propensity for GI and peritoneal spread",
+          "rationale": "Invasive lobular carcinoma lacks E-cadherin (CDH1 loss), grows in single-file sheets, is often multifocal/bilateral, and uniquely metastasizes to the GI tract, peritoneum, ovaries, and meninges."
+        },
+        {
+          "text": "Medullary carcinoma with dense lymphocytic infiltrate",
+          "rationale": "Medullary carcinoma grows in syncytial sheets with prominent lymphoplasmacytic infiltrate, not single-file cords."
+        },
+        {
+          "text": "Invasive ductal carcinoma with classic bone-only spread",
+          "rationale": "Invasive ductal carcinoma retains E-cadherin expression and forms cohesive glands/nests."
+        },
+        {
+          "text": "Tubular carcinoma with high nodal metastatic rate",
+          "rationale": "Tubular carcinoma forms well-differentiated open tubules and has an excellent prognosis with rare metastasis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Histologic Types of Breast Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H140",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Axillary Lymph Node Levels Pectoralis Minor",
+      "stem": "During a modified radical mastectomy, the surgeon dissects Level I and Level II axillary lymph nodes. Which anatomical muscle serves as the landmark dividing axillary lymph nodes into Levels I, II, and III?",
+      "options": [
+        {
+          "text": "Pectoralis major muscle along the clavipectoral fascia",
+          "rationale": "Pectoralis major is preserved in modified radical mastectomy and does not define the three axillary levels."
+        },
+        {
+          "text": "Latissimus dorsi muscle along the posterior axillary fold",
+          "rationale": "Latissimus dorsi forms the posterior axillary border rather than dividing the three nodal levels."
+        },
+        {
+          "text": "Subscapularis muscle overlying the anterior scapula",
+          "rationale": "Subscapularis forms the posterior wall of the axilla, not the landmark for Levels I-III."
+        },
+        {
+          "text": "Pectoralis minor muscle",
+          "rationale": "Level I nodes lie lateral/inferior to pectoralis minor; Level II nodes lie posterior (deep) to pectoralis minor (including Rotter's interpectoral nodes); Level III nodes lie medial/superior to pectoralis minor."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Axillary Lymphatic Anatomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H141",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ventral Incisional Hernia Component Separation",
+      "stem": "A 58-year-old man has a 14-cm wide midline incisional hernia with loss of domain. To achieve tension-free midline fascial closure without bridging mesh, the surgeon performs an anterior component separation. Which muscle aponeurosis is released?",
+      "options": [
+        {
+          "text": "Transversus abdominis along the anterior rectus sheath",
+          "rationale": "Posterior component separation (TAR) divides the transversus abdominis posteriorly, not via the anterior sheath."
+        },
+        {
+          "text": "Rectus abdominis horizontally at the tendinous intersections",
+          "rationale": "Transversely dividing the rectus muscle destroys abdominal wall integrity."
+        },
+        {
+          "text": "External oblique aponeurosis lateral to the linea semilunaris",
+          "rationale": "Ramirez anterior component separation divides the external oblique aponeurosis 1-2 cm lateral to the linea semilunaris, advancing the rectus complex medially by up to 8-10 cm per side."
+        },
+        {
+          "text": "Internal oblique muscle directly through the midline",
+          "rationale": "Dividing the internal oblique weakens the core abdominal wall and risks denervating the rectus abdominis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Complex Ventral Hernia Repair",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H142",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Umbilical Hernia in Cirrhotic Ascites",
+      "stem": "A 56-year-old man with Child-Pugh C cirrhosis and tense ascites has a thin-walled umbilical hernia leaking clear ascitic fluid (Flood syndrome). What is the safest management sequence?",
+      "options": [
+        {
+          "text": "High-dose oral lactulose alone without wound closure",
+          "rationale": "Lactulose treats hepatic encephalopathy, not a ruptured ascitic umbilical hernia."
+        },
+        {
+          "text": "Immediate discharge with compressive abdominal binder",
+          "rationale": "Compressive binders do not stop ascitic leakage and precipitate spontaneous bacterial peritonitis."
+        },
+        {
+          "text": "Elective outpatient observation for 6 months",
+          "rationale": "Open ascitic leakage rapidly leads to fatal peritonitis and sepsis if observed."
+        },
+        {
+          "text": "Medical ascites control, IV antibiotics, and urgent surgical repair",
+          "rationale": "Spontaneous rupture of an umbilical hernia in cirrhosis (Flood syndrome) carries ~30% mortality; immediate sterile dressing, IV antibiotics, aggressive ascites control (paracentesis/TIPS), and prompt surgical closure are required."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Umbilical Hernia in Cirrhosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H143",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Paraesophageal Hiatal Hernia Type III",
+      "stem": "A 68-year-old woman has postprandial chest pain, early satiety, and iron-deficiency anemia. Barium swallow shows both the gastroesophageal junction AND the gastric fundus herniated into the posterior mediastinum. Which hiatal hernia type is this?",
+      "options": [
+        {
+          "text": "Type I pure sliding hiatal hernia with GERD",
+          "rationale": "In Type I sliding hernia, only the GEJ and cardia slide upward without a paraesophageal fundic sac."
+        },
+        {
+          "text": "Type III mixed sliding and paraesophageal hiatal hernia",
+          "rationale": "Type I = sliding (GEJ above diaphragm, 95%); Type II = pure paraesophageal (GEJ normal, fundus herniated); Type III = mixed (both GEJ and fundus herniated); Type IV = other organs (colon/spleen) herniated."
+        },
+        {
+          "text": "Type II pure paraesophageal hernia with normal GEJ",
+          "rationale": "In Type II, the GEJ remains anchored below the diaphragm while only the fundus rolls up."
+        },
+        {
+          "text": "Type IV hiatal hernia containing transverse colon",
+          "rationale": "Type IV requires herniation of an additional abdominal viscus such as colon, spleen, or pancreas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hiatal Hernia Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H144",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Gastric Volvulus Borchardt Triad",
+      "stem": "A 74-year-old man with a known large paraesophageal hernia arrives with severe epigastric pain, violent retching with inability to vomit, and failure of a nasogastric tube to pass into the stomach. What is this classic triad?",
+      "options": [
+        {
+          "text": "Borchardt triad indicating acute gastric volvulus",
+          "rationale": "Borchardt's triad (severe epigastric pain/distension, unproductive retching, inability to pass an NG tube) is classic for acute organoaxial gastric volvulus, a surgical emergency."
+        },
+        {
+          "text": "Rigler triad indicating gallstone ileus obstruction",
+          "rationale": "Rigler's triad is pneumobilia, small bowel obstruction, and an ectopic gallstone."
+        },
+        {
+          "text": "Saint triad indicating diverticulosis, gallstones, and hernia",
+          "rationale": "Saint's triad is the incidental coexistence of hiatal hernia, cholelithiasis, and colonic diverticulosis."
+        },
+        {
+          "text": "Charcot triad indicating acute ascending cholangitis",
+          "rationale": "Charcot's triad is fever, jaundice, and RUQ pain in acute cholangitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Acute Gastric Volvulus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H145",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bochdalek vs Morgagni Diaphragmatic Hernia",
+      "stem": "Which anatomical comparison correctly contrasts congenital Bochdalek and Morgagni diaphragmatic hernias?",
+      "options": [
+        {
+          "text": "Morgagni is the most common cause of neonatal pulmonary hypoplasia",
+          "rationale": "Bochdalek hernia is the classic cause of severe neonatal pulmonary hypoplasia and persistent pulmonary hypertension."
+        },
+        {
+          "text": "Bochdalek is anteromedial (usually right); Morgagni is posterolateral (usually left)",
+          "rationale": "This reverses the anatomical locations and laterality of Bochdalek and Morgagni hernias."
+        },
+        {
+          "text": "Both Bochdalek and Morgagni occur through the esophageal hiatus",
+          "rationale": "Hiatal hernias occur through the esophageal hiatus; Bochdalek and Morgagni occur through pleuroperitoneal and sternocostal defects."
+        },
+        {
+          "text": "Bochdalek is posterolateral (usually left); Morgagni is anteromedial (usually right)",
+          "rationale": "Bochdalek hernias (~85-90%) are posterolateral, predominantly left-sided, and present in neonates with pulmonary hypoplasia; Morgagni hernias (~2-5%) are anteromedial (retrosternal), predominantly right-sided, and often present later in life."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Congenital Diaphragmatic Hernia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H146",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Breast Cyst Aspiration Management",
+      "stem": "A 40-year-old woman presents with a smooth, mobile, slightly tender 3-cm breast lump. Ultrasound confirms a simple anechoic cyst. Aspiration yields clear straw-colored fluid and the mass disappears completely. What is the next step?",
+      "options": [
+        {
+          "text": "Discard the fluid and reassure with routine follow-up",
+          "rationale": "Simple breast cysts that resolve completely on aspiration with non-bloody fluid do not require cytology; bloody fluid, residual mass, or recurrence warrants imaging and core biopsy."
+        },
+        {
+          "text": "Send clear fluid for mandatory BRCA genetic sequencing",
+          "rationale": "Clear simple cyst fluid does not indicate hereditary cancer or require genetic sequencing."
+        },
+        {
+          "text": "Schedule immediate lumpectomy to excise the cyst wall",
+          "rationale": "Surgical excision is unnecessary for an uncomplicated simple cyst that disappears on aspiration."
+        },
+        {
+          "text": "Initiate 5 years of prophylactic oral tamoxifen",
+          "rationale": "Simple cysts do not significantly elevate breast cancer risk and do not warrant chemoprevention."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Benign Breast Cysts",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H147",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Post-Herniorrhaphy Inguinodynia Nerve",
+      "stem": "Four months after an open Lichtenstein inguinal hernia repair, a 45-year-old man complains of burning neuropathic pain radiating to the base of the penis, upper scrotum, and medial thigh. Which nerve is most commonly entrapped in open anterior repair?",
+      "options": [
+        {
+          "text": "Obturator nerve passing through the obturator foramen",
+          "rationale": "The obturator nerve lies deep in the pelvis and is not encountered during standard anterior Lichtenstein repair."
+        },
+        {
+          "text": "Pudendal nerve exiting through Alcock canal",
+          "rationale": "The pudendal nerve supplies the perineum and is unaffected by anterior inguinal mesh placement."
+        },
+        {
+          "text": "Ilioinguinal nerve running anterior to the spermatic cord",
+          "rationale": "The ilioinguinal nerve is the most frequently injured or entrapped nerve during open anterior inguinal hernia repair, supplying sensation to the groin, upper scrotum/labia, and medial thigh."
+        },
+        {
+          "text": "Lateral femoral cutaneous nerve beneath the inguinal ligament",
+          "rationale": "Lateral femoral cutaneous nerve injury causes anterolateral thigh numbness and is the most common nerve injured in laparoscopic TEP/TAPP repair."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Post-Herniorrhaphy Neuralgia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H148",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Myopectineal Orifice of Fruchaud",
+      "stem": "In laparoscopic inguinal hernia repair, a single large mesh (at least 10 x 15 cm) is placed to cover the entire myopectineal orifice of Fruchaud. Which three hernia sites are simultaneously reinforced by covering this orifice?",
+      "options": [
+        {
+          "text": "Bochdalek, Morgagni, and sliding esophageal hiatal sites",
+          "rationale": "Diaphragmatic hernias are thoracic-abdominal defects unrelated to the groin."
+        },
+        {
+          "text": "Direct inguinal, indirect inguinal, and femoral hernia sites",
+          "rationale": "Fruchaud's myopectineal orifice encompasses the indirect ring, Hesselbach's direct triangle, and the femoral ring, allowing one preperitoneal mesh to prevent all three hernias."
+        },
+        {
+          "text": "Umbilical, epigastric, and Spigelian ventral hernia sites",
+          "rationale": "Ventral abdominal wall hernias lie far superior to the pelvic myopectineal orifice."
+        },
+        {
+          "text": "Sciatic, obturator, and perineal pelvic floor sites",
+          "rationale": "These rare deep pelvic hernias lie outside the anterior inguinal/femoral myopectineal orifice."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Minimally Invasive Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430826/",
+          "locator": "Myopectineal Orifice",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H149",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Oncotype DX Assay Clinical Utility",
+      "stem": "A 58-year-old postmenopausal woman has a 1.8-cm, ER-positive, PR-positive, HER2-negative, node-negative invasive ductal carcinoma. Which genomic assay is used to decide whether adjuvant chemotherapy can be safely omitted in favor of endocrine therapy alone?",
+      "options": [
+        {
+          "text": "21-gene Oncotype DX recurrence score assay",
+          "rationale": "Based on TAILORx and RxPONDER trials, a low Oncotype DX recurrence score (<=25 in postmenopausal node-negative/1-3 node-positive ER+/HER2- disease) allows safe omission of adjuvant chemotherapy."
+        },
+        {
+          "text": "Serum CA 27.29 and carcinoembryonic antigen panel",
+          "rationale": "Serum tumor markers cannot guide adjuvant chemotherapy decisions in early breast cancer."
+        },
+        {
+          "text": "Germline TP53 and PTEN mutation sequencing panel",
+          "rationale": "Germline syndromes guide risk-reducing surgery and surveillance, not adjuvant chemotherapy omission in sporadic ER+ cancer."
+        },
+        {
+          "text": "Whole-body FDG PET-CT metabolic uptake score",
+          "rationale": "PET-CT does not substitute for tumor gene expression profiling in early ER+/HER2- breast cancer."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Genomic Assays in Breast Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H150",
+      "unitId": "W5H-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Breast Cancer Staging T4 Classification",
+      "stem": "A 61-year-old woman has a 3-cm breast carcinoma with direct ulceration of the overlying skin and satellite skin nodules confined to the same breast, but no distant metastases. What is her T stage?",
+      "options": [
+        {
+          "text": "T4a due to direct invasion of the pectoralis major",
+          "rationale": "T4a denotes chest wall invasion (ribs, intercostal muscles, serratus anterior); pectoralis muscle invasion alone is NOT T4a."
+        },
+        {
+          "text": "T4b due to skin ulceration and satellite skin nodules",
+          "rationale": "Regardless of tumor diameter, chest wall invasion is T4a, skin edema (peau d'orange)/ulceration/satellite skin nodules is T4b, both is T4c, and inflammatory carcinoma is T4d."
+        },
+        {
+          "text": "T3 because tumor size is less than 5 cm",
+          "rationale": "T3 is defined as tumor >5 cm without skin or chest wall involvement."
+        },
+        {
+          "text": "T2 based purely on the 3-cm tumor diameter",
+          "rationale": "Skin ulceration automatically upstages any tumor to T4b regardless of size."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "AJCC TNM Breast Cancer Staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

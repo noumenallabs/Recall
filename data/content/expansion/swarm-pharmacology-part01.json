@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pharmacology-part01",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5D001",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bioavailability Calculation from AUC",
+      "stem": "A new oral antihypertensive is given at 100 mg IV (AUC 40 mg·h/L) and 200 mg orally (AUC 20 mg·h/L) in a crossover study. What is its oral bioavailability?",
+      "options": [
+        {
+          "text": "12.5% oral bioavailability",
+          "rationale": "This erroneously doubles the denominator instead of normalizing each AUC by its dose."
+        },
+        {
+          "text": "25% oral bioavailability",
+          "rationale": "F = (AUC_oral / Dose_oral) / (AUC_IV / Dose_IV) = (20/200) / (40/100) = 0.25 (25%)."
+        },
+        {
+          "text": "40% oral bioavailability",
+          "rationale": "This confuses the intravenous AUC numeric value with the fraction absorbed."
+        },
+        {
+          "text": "50% oral bioavailability",
+          "rationale": "This ignores the twofold higher oral dose compared with the intravenous dose."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Absorption and Bioavailability",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D002",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Ion Trapping in Aspirin Overdose",
+      "stem": "A 26-year-old man presents with tinnitus, tachypnea, and metabolic acidosis after ingesting aspirin (pKa 3.5). Intravenous sodium bicarbonate is started to enhance urinary excretion. What is the primary mechanism?",
+      "options": [
+        {
+          "text": "Enhancing active tubular secretion via OCT2",
+          "rationale": "Bicarbonate does not directly stimulate organic cation transporter-2 secretion."
+        },
+        {
+          "text": "Acidifying urine traps unionized salicylate",
+          "rationale": "Acidic urine increases the unionized fraction, which promotes passive reabsorption."
+        },
+        {
+          "text": "Alkalinizing urine traps ionized salicylate",
+          "rationale": "Raising urine pH increases ionized salicylate in the lumen, preventing tubular reabsorption."
+        },
+        {
+          "text": "Inhibiting hepatic glucuronidation of salicylate",
+          "rationale": "Bicarbonate acts on renal tubular pH rather than hepatic conjugating enzymes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Renal Excretion and Ion Trapping",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D003",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Volume of Distribution Calculation",
+      "stem": "A 60-kg patient receives an IV bolus of 300 mg of an antiarrhythmic drug. The extrapolated plasma concentration at time zero (C0) is 5 mg/L. What is the apparent volume of distribution?",
+      "options": [
+        {
+          "text": "15 liters total volume",
+          "rationale": "This results from multiplying concentration by 3 rather than dividing dose by C0."
+        },
+        {
+          "text": "30 liters total volume",
+          "rationale": "This underestimates Vd by half and corresponds to a C0 of 10 mg/L."
+        },
+        {
+          "text": "120 liters total volume",
+          "rationale": "This overestimates Vd by twofold and corresponds to a C0 of 2.5 mg/L."
+        },
+        {
+          "text": "60 liters total volume",
+          "rationale": "Vd = Dose / C0 = 300 mg / 5 mg/L = 60 L, indicating extensive tissue distribution."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Distribution and Volume of Distribution",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D004",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Loading Dose in Renal Failure",
+      "stem": "A patient with stage 4 chronic kidney disease needs urgent IV vancomycin to rapidly achieve a target plasma concentration. How should the initial loading dose be modified compared with a healthy adult?",
+      "options": [
+        {
+          "text": "Keep loading dose unchanged",
+          "rationale": "Loading dose depends on Vd and target concentration (LD = Vd × Cp), not renal clearance."
+        },
+        {
+          "text": "Double the initial loading dose",
+          "rationale": "Doubling the loading dose risks immediate toxicity because Vd is not doubled."
+        },
+        {
+          "text": "Omit loading and start low infusion",
+          "rationale": "Omitting a loading dose delays steady state by 4–5 half-lives, risking treatment failure."
+        },
+        {
+          "text": "Reduce loading dose by 75%",
+          "rationale": "Reducing the loading dose delays reaching therapeutic concentration; only maintenance dose falls."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Loading and Maintenance Dosing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D005",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Maintenance Dose Determinants",
+      "stem": "A patient stabilized on an oral maintenance regimen of theophylline develops severe cirrhosis that reduces hepatic clearance by 50%. To keep the same steady-state concentration, how must the maintenance dose rate change?",
+      "options": [
+        {
+          "text": "Decrease maintenance rate by 75%",
+          "rationale": "A 75% reduction overshoots the 50% clearance drop and leads to subtherapeutic levels."
+        },
+        {
+          "text": "Decrease maintenance rate by 50%",
+          "rationale": "Maintenance dose rate = (CL × Css) / F; halving clearance requires halving the dose rate."
+        },
+        {
+          "text": "Increase maintenance rate by 50%",
+          "rationale": "Increasing the dose when clearance falls causes rapid accumulation and toxicity."
+        },
+        {
+          "text": "Keep maintenance rate unchanged",
+          "rationale": "Unchanged dosing with halved clearance doubles steady-state concentration."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Clearance and Maintenance Dosing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D006",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Time to Steady State",
+      "stem": "An oral drug with first-order elimination has a half-life of 12 hours and is administered every 12 hours without a loading dose. Approximately how long will it take to reach >90% of steady-state plasma concentration?",
+      "options": [
+        {
+          "text": "12 to 24 hours",
+          "rationale": "Only 50% to 75% of steady state is achieved after 1 to 2 half-lives."
+        },
+        {
+          "text": "6 to 12 hours",
+          "rationale": "Less than one half-life achieves under 50% of steady-state concentration."
+        },
+        {
+          "text": "48 to 60 hours",
+          "rationale": "Steady state (>93%–97%) is reached in 4 to 5 half-lives, which equals 48 to 60 hours."
+        },
+        {
+          "text": "96 to 120 hours",
+          "rationale": "Eight to ten half-lives is far beyond the 4–5 half-lives needed for steady state."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Half-Life and Steady State",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D007",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Zero-Order Elimination Kinetics",
+      "stem": "A patient on phenytoin has a dose increase from 300 mg/day to 350 mg/day, and his plasma level jumps disproportionately from 14 mg/L to 28 mg/L with nystagmus and ataxia. Which kinetic property explains this?",
+      "options": [
+        {
+          "text": "Enhanced enterohepatic recirculation",
+          "rationale": "Enterohepatic cycling prolongs half-life but does not cause abrupt non-linear saturation."
+        },
+        {
+          "text": "Autoinduction of hepatic CYP enzymes",
+          "rationale": "Enzyme autoinduction lowers plasma concentrations over time rather than causing toxic spikes."
+        },
+        {
+          "text": "Linear first-order elimination",
+          "rationale": "First-order kinetics produces proportional increases in plasma level with dose increases."
+        },
+        {
+          "text": "Saturable zero-order elimination",
+          "rationale": "At therapeutic levels, phenytoin saturates hepatic enzymes so a constant amount is eliminated per unit time."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Zero-Order vs First-Order Kinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D008",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "High First-Pass Metabolism Route",
+      "stem": "A 62-year-old man with stable angina receives nitroglycerin sublingually rather than orally for acute chest pain relief. What pharmacokinetic advantage does the sublingual route provide?",
+      "options": [
+        {
+          "text": "Bypasses hepatic first-pass metabolism",
+          "rationale": "Sublingual venous drainage enters the superior vena cava directly, avoiding portal hepatic extraction."
+        },
+        {
+          "text": "Prolongs elimination half-life to 12 hours",
+          "rationale": "Sublingual nitroglycerin remains short-acting with rapid onset and brief duration."
+        },
+        {
+          "text": "Eliminates plasma protein binding",
+          "rationale": "Route of administration does not abolish drug binding to plasma proteins."
+        },
+        {
+          "text": "Converts drug to an active prodrug",
+          "rationale": "Nitroglycerin bioactivation to nitric oxide occurs in vascular smooth muscle, not sublingual mucosa."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Drug Absorption",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557405/",
+          "locator": "Routes of Administration and First-Pass Effect",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D009",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "CYP450 Enzyme Induction Interaction",
+      "stem": "A woman taking combined oral contraceptive pills starts rifampin for tuberculosis and experiences breakthrough bleeding and unintended pregnancy. Which mechanism explains this drug interaction?",
+      "options": [
+        {
+          "text": "Inhibition of hepatic CYP2C9 metabolism",
+          "rationale": "Enzyme inhibition would raise hormone levels rather than causing contraceptive failure."
+        },
+        {
+          "text": "Induction of hepatic CYP3A4 metabolism",
+          "rationale": "Rifampin potently induces CYP3A4, accelerating ethinyl estradiol and progestin clearance."
+        },
+        {
+          "text": "Displacement from serum albumin binding",
+          "rationale": "Protein displacement rarely causes sustained loss of efficacy without altered clearance."
+        },
+        {
+          "text": "Chelation of steroids in the gut lumen",
+          "rationale": "Rifampin does not chelate oral contraceptives in the gastrointestinal tract."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Metabolism and CYP450 Inducers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D010",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "CYP450 Enzyme Inhibition Interaction",
+      "stem": "A patient on stable warfarin therapy (INR 2.4) starts fluconazole for esophageal candidiasis and develops epistaxis with an INR of 6.8 five days later. What is the underlying mechanism?",
+      "options": [
+        {
+          "text": "Direct activation of circulating plasminogen",
+          "rationale": "Fluconazole has no fibrinolytic activity and does not activate plasminogen."
+        },
+        {
+          "text": "Decreased renal tubular secretion of warfarin",
+          "rationale": "Warfarin is cleared hepatically, not via unchanged renal tubular secretion."
+        },
+        {
+          "text": "Inhibition of CYP2C9 clearing S-warfarin",
+          "rationale": "Fluconazole inhibits CYP2C9, reducing clearance of the more potent S-warfarin enantiomer."
+        },
+        {
+          "text": "Induction of hepatic vitamin K epoxide reductase",
+          "rationale": "Inducing VKOR would antagonize warfarin and lower the INR rather than elevate it."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Metabolism and CYP450 Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D011",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Phase II Conjugation in Neonates",
+      "stem": "A premature neonate treated with chloramphenicol develops abdominal distension, cyanosis, and circulatory collapse (gray baby syndrome). Deficiency of which hepatic pathway causes this toxicity?",
+      "options": [
+        {
+          "text": "Plasma pseudocholinesterase hydrolysis",
+          "rationale": "Pseudocholinesterase hydrolyzes succinylcholine and ester local anesthetics."
+        },
+        {
+          "text": "Cytochrome P450 2D6 hydroxylation",
+          "rationale": "Chloramphenicol clearance relies predominantly on glucuronidation rather than CYP2D6 oxidation."
+        },
+        {
+          "text": "Hepatic N-acetyltransferase-2 acetylation",
+          "rationale": "NAT2 mediates isoniazid and hydralazine metabolism, not chloramphenicol detoxification."
+        },
+        {
+          "text": "UDP-glucuronosyltransferase conjugation",
+          "rationale": "Immature hepatic UGT1A1/UGT enzymes fail to glucuronidate chloramphenicol, causing toxic accumulation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Phase II Metabolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D012",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Slow Acetylator Pharmacogenetics",
+      "stem": "A 45-year-old man on isoniazid and hydralazine develops symmetrical polyarthralgia, malar rash, and positive anti-histone antibodies. Genetic polymorphism of which enzyme predisposes to this reaction?",
+      "options": [
+        {
+          "text": "N-acetyltransferase-2 slow acetylation",
+          "rationale": "NAT2 slow acetylators accumulate parent isoniazid and hydralazine, increasing drug-induced lupus risk."
+        },
+        {
+          "text": "Thiopurine methyltransferase deficiency",
+          "rationale": "TPMT deficiency causes severe myelosuppression with azathioprine and 6-mercaptopurine."
+        },
+        {
+          "text": "Glucose-6-phosphate dehydrogenase deficiency",
+          "rationale": "G6PD deficiency causes oxidative hemolysis with primaquine, dapsone, and sulfonamides."
+        },
+        {
+          "text": "UDP-glucuronosyltransferase 1A1 deficiency",
+          "rationale": "UGT1A1*28 deficiency predisposes to severe irinotecan-induced neutropenia and diarrhea."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Pharmacokinetics and Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK595006/",
+          "locator": "Pharmacogenetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D013",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Prodrug Activation via CYP2C19",
+      "stem": "A patient with a coronary stent placed on clopidogrel suffers stent thrombosis despite strict adherence. Genotyping reveals a CYP2C19*2 loss-of-function allele. Why did clopidogrel fail?",
+      "options": [
+        {
+          "text": "Up-regulation of platelet GPIIb/IIIa receptors",
+          "rationale": "CYP2C19 polymorphism does not alter expression of platelet integrin receptors."
+        },
+        {
+          "text": "Impaired bioactivation to active thiol metabolite",
+          "rationale": "Clopidogrel is a prodrug requiring CYP2C19 oxidation to form its active P2Y12-inhibiting metabolite."
+        },
+        {
+          "text": "Competitive blockade at P2Y12 binding site",
+          "rationale": "Loss-of-function alleles reduce active metabolite formation rather than blocking the receptor."
+        },
+        {
+          "text": "Accelerated renal clearance of parent drug",
+          "rationale": "CYP2C19 is a hepatic metabolizing enzyme and does not regulate renal filtration."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Prodrugs and Genetic Polymorphisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D014",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Competitive Antagonist Curve Shift",
+      "stem": "In an isolated vascular smooth muscle assay, adding a fixed concentration of phentolamine shifts the norepinephrine log dose-response curve to the right without lowering maximal contraction. How is phentolamine classified?",
+      "options": [
+        {
+          "text": "Inverse agonist at constitutive receptors",
+          "rationale": "Inverse agonists reduce basal constitutive receptor activity below baseline."
+        },
+        {
+          "text": "Irreversible non-competitive antagonist",
+          "rationale": "Non-competitive antagonists reduce Emax because excess agonist cannot surmount receptor blockade."
+        },
+        {
+          "text": "Reversible competitive antagonist",
+          "rationale": "Competitive antagonists increase EC50 (rightward shift) while preserving Emax at high agonist doses."
+        },
+        {
+          "text": "Partial agonist with low efficacy",
+          "rationale": "Partial agonists produce a submaximal response alone and lower full-agonist Emax."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Receptor Antagonism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D015",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Irreversible Antagonist Pharmacodynamics",
+      "stem": "A patient with pheochromocytoma is started on phenoxybenzamine preoperatively. On a log dose-response curve for norepinephrine, what change does phenoxybenzamine produce?",
+      "options": [
+        {
+          "text": "Rightward parallel shift with intact Emax",
+          "rationale": "A parallel rightward shift with preserved Emax is characteristic of reversible competitive blockade."
+        },
+        {
+          "text": "Leftward parallel shift with higher Emax",
+          "rationale": "A leftward shift indicates increased potency or sensitization, not irreversible antagonism."
+        },
+        {
+          "text": "Increased Emax with unchanged EC50",
+          "rationale": "Antagonists never increase the maximal efficacy of an endogenous agonist."
+        },
+        {
+          "text": "Decreased Emax without parallel shift",
+          "rationale": "Phenoxybenzamine covalently binds alpha receptors, reducing available receptors and lowering Emax."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Non-Competitive Antagonism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D016",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Partial Agonist Clinical Behavior",
+      "stem": "A patient dependent on high-dose morphine is inadvertently given buprenorphine and immediately develops sweating, yawning, and abdominal cramps. Which pharmacodynamic principle explains this?",
+      "options": [
+        {
+          "text": "Partial agonist displaces full agonist",
+          "rationale": "Buprenorphine has high mu-receptor affinity but lower intrinsic efficacy, precipitating withdrawal."
+        },
+        {
+          "text": "Allosteric enhancer degrades morphine rapidly",
+          "rationale": "Buprenorphine competes at the orthosteric mu site rather than accelerating morphine metabolism."
+        },
+        {
+          "text": "Chemical antagonist chelates circulating morphine",
+          "rationale": "Chemical antagonism binds drug directly in solution rather than acting at opioid receptors."
+        },
+        {
+          "text": "Inverse agonist silences basal receptor tone",
+          "rationale": "Buprenorphine is a partial agonist with positive intrinsic activity, not an inverse agonist."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Partial Agonists and Intrinsic Activity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D017",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Potency Versus Efficacy Comparison",
+      "stem": "Drug X relieves pain at an EC50 of 2 mg with a maximal analgesic score of 70%. Drug Y relieves pain at an EC50 of 20 mg with a maximal score of 95%. Which statement accurately compares them?",
+      "options": [
+        {
+          "text": "Drug Y is both more potent and more efficacious",
+          "rationale": "Drug Y requires a 10-fold higher concentration for half-maximal effect, so it is less potent."
+        },
+        {
+          "text": "Drug X is more potent; Drug Y is more efficacious",
+          "rationale": "Lower EC50 means higher potency (Drug X), while higher Emax means greater efficacy (Drug Y)."
+        },
+        {
+          "text": "Drug Y is more potent; Drug X is more efficacious",
+          "rationale": "This reverses the definitions of EC50 (potency) and Emax (efficacy)."
+        },
+        {
+          "text": "Drug X is both more potent and more efficacious",
+          "rationale": "Drug X has a lower Emax (70% vs 95%), so it is less efficacious than Drug Y."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — ED50 and Dose-Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538269/",
+          "locator": "Potency vs Efficacy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D018",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Therapeutic Index Interpretation",
+      "stem": "A narrow-therapeutic-index drug has a median toxic dose (TD50) of 20 mg and a median effective dose (ED50) of 10 mg. What is its therapeutic index and clinical implication?",
+      "options": [
+        {
+          "text": "Therapeutic index 0.5; wide safety margin",
+          "rationale": "Inverting the ratio gives 0.5 and misinterprets a narrow margin as safe."
+        },
+        {
+          "text": "Therapeutic index 10; safe without monitoring",
+          "rationale": "Subtracting ED50 from TD50 instead of dividing yields an incorrect index."
+        },
+        {
+          "text": "Therapeutic index 2; requires level monitoring",
+          "rationale": "TI = TD50 / ED50 = 20 / 10 = 2, indicating a narrow safety margin needing therapeutic drug monitoring."
+        },
+        {
+          "text": "Therapeutic index 200; ideal for OTC use",
+          "rationale": "Multiplying TD50 and ED50 does not represent the therapeutic index."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — ED50 and Dose-Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538269/",
+          "locator": "Therapeutic Index",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D019",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Physiological Antagonism Example",
+      "stem": "A patient with anaphylaxis from penicillin develops bronchospasm and hypotension mediated by histamine acting on H1 receptors. Intramuscular epinephrine rapidly reverses both findings. What type of antagonism is this?",
+      "options": [
+        {
+          "text": "Chemical neutralization antagonism",
+          "rationale": "Epinephrine does not chemically bind or inactivate histamine molecules in plasma."
+        },
+        {
+          "text": "Pharmacokinetic disposition antagonism",
+          "rationale": "Epinephrine does not accelerate enzymatic breakdown or renal excretion of histamine."
+        },
+        {
+          "text": "Competitive orthosteric receptor antagonism",
+          "rationale": "Epinephrine does not bind to or block histamine H1 receptors."
+        },
+        {
+          "text": "Physiological functional antagonism",
+          "rationale": "Epinephrine acts on distinct adrenergic receptors to produce opposing physiological effects to histamine."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Types of Antagonism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D020",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Chemical Antagonism in Overdose",
+      "stem": "A patient receiving unfractionated heparin during cardiopulmonary bypass develops severe bleeding and is given intravenous protamine sulfate, which binds heparin electrostatically to neutralize it. What type of antagonism is this?",
+      "options": [
+        {
+          "text": "Chemical antagonism by direct binding",
+          "rationale": "Positively charged protamine forms a stable inactive salt complex with negatively charged heparin."
+        },
+        {
+          "text": "Non-competitive blockade of factor Xa",
+          "rationale": "Protamine does not directly inhibit or bind coagulation factor Xa."
+        },
+        {
+          "text": "Competitive antagonism at antithrombin III",
+          "rationale": "Protamine binds heparin itself rather than competing at the antithrombin receptor site."
+        },
+        {
+          "text": "Physiological antagonism via clotting factors",
+          "rationale": "Protamine does not stimulate independent procoagulant pathways to offset heparin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Chemical Antagonism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D021",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tachyphylaxis Mechanism with Ephedrine",
+      "stem": "A patient receives repeated intravenous boluses of ephedrine every 10 minutes for spinal anesthesia-induced hypotension, and each subsequent dose produces a smaller pressor response. What causes this rapid loss of response?",
+      "options": [
+        {
+          "text": "Hepatic CYP3A4 enzyme autoinduction",
+          "rationale": "Enzyme induction requires days of gene transcription, not minutes."
+        },
+        {
+          "text": "Depletion of presynaptic norepinephrine stores",
+          "rationale": "Ephedrine acts partly indirectly; rapid repeated dosing depletes neuronal catecholamine vesicles."
+        },
+        {
+          "text": "Production of neutralizing IgG antibodies",
+          "rationale": "Antibody formation takes weeks and does not explain minute-to-minute tachyphylaxis."
+        },
+        {
+          "text": "Irreversible covalent blockade of alpha receptors",
+          "rationale": "Ephedrine is an agonist and does not covalently block adrenergic receptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Tachyphylaxis and Desensitization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D022",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Receptor Up-Regulation Withdrawal",
+      "stem": "A 58-year-old man abruptly stops chronic propranolol therapy after 2 years and develops severe rebound tachycardia and unstable angina within 48 hours. Which cellular mechanism underlies this rebound?",
+      "options": [
+        {
+          "text": "Depletion of myocardial ATP reserves",
+          "rationale": "Beta-blocker withdrawal raises sympathetic tone rather than directly depleting ATP first."
+        },
+        {
+          "text": "Accumulation of active propranolol metabolites",
+          "rationale": "Active metabolites would prolong beta blockade rather than cause sympathetic rebound."
+        },
+        {
+          "text": "Up-regulation of cardiac beta-1 receptors",
+          "rationale": "Chronic beta blockade increases surface beta-1 receptor density, causing hypersensitivity upon abrupt withdrawal."
+        },
+        {
+          "text": "Down-regulation of cardiac muscarinic receptors",
+          "rationale": "Propranolol does not chronically stimulate or down-regulate M2 muscarinic receptors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Receptor Regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D023",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "G-Protein Coupled Receptor Signaling",
+      "stem": "Which second messenger cascade is directly activated when an agonist binds to a Gq-protein coupled receptor such as the vascular alpha-1 adrenergic or bronchial M3 muscarinic receptor?",
+      "options": [
+        {
+          "text": "Guanylyl cyclase increasing intracellular cGMP",
+          "rationale": "Nitric oxide and natriuretic peptides signal via guanylyl cyclase and cGMP, not Gq."
+        },
+        {
+          "text": "Adenylyl cyclase increasing intracellular cAMP",
+          "rationale": "Gs-coupled receptors (e.g., beta-1, beta-2, D1) stimulate adenylyl cyclase to raise cAMP."
+        },
+        {
+          "text": "Adenylyl cyclase inhibition lowering cAMP",
+          "rationale": "Gi-coupled receptors (e.g., alpha-2, M2, D2) inhibit adenylyl cyclase and reduce cAMP."
+        },
+        {
+          "text": "Phospholipase C increasing IP3 and DAG",
+          "rationale": "Gq activates phospholipase C, cleaving PIP2 into IP3 (releasing intracellular Ca2+) and DAG (activating PKC)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Receptor Signal Transduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D024",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Intracellular Nuclear Receptors",
+      "stem": "A patient receives intravenous hydrocortisone for an acute asthma exacerbation, yet maximal anti-inflammatory improvement takes 4 to 6 hours. Why is the clinical onset delayed?",
+      "options": [
+        {
+          "text": "Requires gene transcription and protein synthesis",
+          "rationale": "Glucocorticoids bind cytosolic receptors that translocate to the nucleus to modulate DNA transcription."
+        },
+        {
+          "text": "Requires hepatic conversion to active prednisone",
+          "rationale": "Hydrocortisone (cortisol) is already active and does not require hepatic activation."
+        },
+        {
+          "text": "Exhibits slow dissolution from subcutaneous fat",
+          "rationale": "Intravenous hydrocortisone enters plasma immediately without subcutaneous absorption delay."
+        },
+        {
+          "text": "Acts exclusively by blocking cell-surface channels",
+          "rationale": "Glucocorticoids exert their main anti-inflammatory actions via genomic nuclear receptors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554612/",
+          "locator": "Mechanism of Action",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D025",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tyrosine Kinase Linked Receptor",
+      "stem": "Which endogenous hormone exerts its physiological effects by binding to a transmembrane receptor with intrinsic tyrosine kinase activity that undergoes autophosphorylation?",
+      "options": [
+        {
+          "text": "Aldosterone acting on renal collecting ducts",
+          "rationale": "Aldosterone binds an intracellular cytosolic mineralocorticoid receptor."
+        },
+        {
+          "text": "Insulin acting on metabolic target tissues",
+          "rationale": "The insulin receptor is a heterotetrameric transmembrane receptor with intrinsic tyrosine kinase activity."
+        },
+        {
+          "text": "Acetylcholine acting at the neuromuscular junction",
+          "rationale": "Nicotinic NM receptors are pentameric ligand-gated sodium ion channels."
+        },
+        {
+          "text": "Epinephrine acting on cardiac beta-1 receptors",
+          "rationale": "Beta-1 adrenergic receptors are seven-transmembrane Gs-coupled receptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Receptor Families",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D026",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "JAK-STAT Receptor Signaling",
+      "stem": "Erythropoietin and growth hormone lack intrinsic enzymatic activity in their cytoplasmic receptor domains. Which intracellular signaling pathway do these receptors recruit upon ligand binding?",
+      "options": [
+        {
+          "text": "Direct activation of soluble guanylyl cyclase",
+          "rationale": "Soluble guanylyl cyclase is activated by nitric oxide donors such as nitroprusside."
+        },
+        {
+          "text": "Gq-mediated phospholipase C activation",
+          "rationale": "Cytokine receptors do not couple to heterotrimeric Gq proteins."
+        },
+        {
+          "text": "JAK-STAT tyrosine kinase phosphorylation cascade",
+          "rationale": "Cytokine and GH receptors dimerize and activate associated Janus kinases (JAKs) that phosphorylate STATs."
+        },
+        {
+          "text": "Ligand-gated chloride channel opening",
+          "rationale": "Chloride channels mediate GABA-A and glycine inhibitory neurotransmission."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Cytokine Receptors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D027",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Phase I Clinical Trial Objective",
+      "stem": "A novel oral tyrosine kinase inhibitor enters human testing for the first time in 30 healthy adult volunteers using an ascending single-dose design. What is the primary objective of this trial phase?",
+      "options": [
+        {
+          "text": "Confirm superiority over standard care in thousands",
+          "rationale": "Large-scale comparative efficacy confirmation is the goal of Phase III randomized trials."
+        },
+        {
+          "text": "Monitor rare post-marketing adverse drug reactions",
+          "rationale": "Post-marketing pharmacovigilance occurs during Phase IV surveillance."
+        },
+        {
+          "text": "Establish therapeutic efficacy in 200 diseased patients",
+          "rationale": "Initial proof-of-concept efficacy and dose-ranging in patients define Phase II trials."
+        },
+        {
+          "text": "Assess safety, tolerability, and pharmacokinetics",
+          "rationale": "Phase I trials determine maximum tolerated dose, safety profile, and human PK in a small cohort."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Pharmacokinetics and Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK595006/",
+          "locator": "Clinical Trial Phases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D028",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Phase IV Pharmacovigilance Purpose",
+      "stem": "Three years after regulatory approval, a COX-2 selective NSAID is found to increase myocardial infarction rates in a large real-world cohort, prompting market withdrawal. Which trial phase detects such rare or long-term events?",
+      "options": [
+        {
+          "text": "Phase IV post-marketing surveillance",
+          "rationale": "Phase IV monitors real-world populations after approval to identify rare, delayed, or subgroup ADRs."
+        },
+        {
+          "text": "Phase I first-in-human dose escalation",
+          "rationale": "Phase I evaluates acute tolerability in 20–80 subjects and cannot detect rare long-term risks."
+        },
+        {
+          "text": "Phase II exploratory efficacy trials",
+          "rationale": "Phase II studies a few hundred patients over short periods for efficacy signals."
+        },
+        {
+          "text": "Phase 0 exploratory microdosing studies",
+          "rationale": "Phase 0 uses subtherapeutic microdoses in very few subjects to evaluate basic PK."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Pharmacokinetics and Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK595006/",
+          "locator": "Pharmacovigilance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D029",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Type A vs Type B Adverse Drug Reaction",
+      "stem": "A patient develops severe hypoglycemia after accidentally taking twice his prescribed dose of glibenclamide. How is this adverse drug reaction classified under the Rawlins-Thompson system?",
+      "options": [
+        {
+          "text": "Type D delayed carcinogenic reaction",
+          "rationale": "Type D reactions appear long after stopping therapy (e.g., teratogenesis or secondary malignancy)."
+        },
+        {
+          "text": "Type A augmented predictable reaction",
+          "rationale": "Type A reactions are dose-dependent, predictable extensions of a drug's known pharmacology."
+        },
+        {
+          "text": "Type B bizarre idiosyncratic reaction",
+          "rationale": "Type B reactions (e.g., anaphylaxis, SJS) are unpredictable and largely dose-independent."
+        },
+        {
+          "text": "Type C chronic cumulative reaction",
+          "rationale": "Type C reactions arise from prolonged continuous exposure (e.g., HPA axis suppression)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Pharmacokinetics and Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK595006/",
+          "locator": "Adverse Drug Reactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D030",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Type B Idiosyncratic Hypersensitivity",
+      "stem": "Two weeks after starting carbamazepine, a Han Chinese patient develops fever, painful mucosal erosions, and epidermal detachment (>30% BSA). Which genetic marker strongly predicts this Type B reaction?",
+      "options": [
+        {
+          "text": "HLA-B*5701 allele positivity",
+          "rationale": "HLA-B*5701 predicts severe hypersensitivity reactions to abacavir."
+        },
+        {
+          "text": "HLA-B*5801 allele positivity",
+          "rationale": "HLA-B*5801 predicts allopurinol-induced severe cutaneous adverse reactions."
+        },
+        {
+          "text": "HLA-B*1502 allele positivity",
+          "rationale": "HLA-B*1502 strongly predisposes Asian patients to carbamazepine-induced Stevens-Johnson syndrome/TEN."
+        },
+        {
+          "text": "CYP2D6 ultrarapid metabolizer genotype",
+          "rationale": "CYP2D6 ultrarapid metabolism causes morphine toxicity from codeine, not SJS/TEN."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Seizure Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482269/",
+          "locator": "Adverse Effects and Pharmacogenetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D031",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Enterohepatic Recirculation Effect",
+      "stem": "A patient taking oral morphine experiences a secondary plasma concentration peak several hours after dosing, accompanied by prolonged analgesia. Which pharmacokinetic process causes this secondary peak?",
+      "options": [
+        {
+          "text": "Active renal tubular secretion",
+          "rationale": "Renal tubular secretion accelerates elimination rather than causing secondary plasma peaks."
+        },
+        {
+          "text": "Redistribution from adipose tissue",
+          "rationale": "Redistribution ends acute effects of lipophilic IV agents like thiopental rather than creating oral double peaks."
+        },
+        {
+          "text": "Zero-order gastric emptying kinetics",
+          "rationale": "Delayed gastric emptying shifts the initial peak rather than generating a distinct secondary peak."
+        },
+        {
+          "text": "Enterohepatic recirculation of glucuronides",
+          "rationale": "Biliary-excreted glucuronide conjugates are hydrolyzed by gut flora and reabsorbed into portal blood."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Metabolism and Excretion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D032",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Plasma Protein Binding Displacement",
+      "stem": "A hypoalbuminemic patient with cirrhosis receives IV phenytoin. Although total serum phenytoin is within the normal range (12 mg/L), the patient shows nystagmus and diplopia. What explains this?",
+      "options": [
+        {
+          "text": "Increased free active phenytoin fraction",
+          "rationale": "Phenytoin is ~90% albumin-bound; low albumin raises the pharmacologically active unbound fraction."
+        },
+        {
+          "text": "Conversion to an inactive metabolite",
+          "rationale": "Inactive metabolites would reduce rather than precipitate phenytoin toxicity."
+        },
+        {
+          "text": "Decreased hepatic CYP2C9 saturation",
+          "rationale": "Lower saturation would enhance clearance and lower free drug levels."
+        },
+        {
+          "text": "Increased renal excretion of bound drug",
+          "rationale": "Albumin-bound drug is not filtered at the glomerulus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Protein Binding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D033",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Redistribution Ending Drug Action",
+      "stem": "After a single IV induction bolus of thiopental sodium, a patient loses consciousness within 20 seconds and awakens 10 minutes later despite an elimination half-life of 11 hours. What terminates its anesthetic effect?",
+      "options": [
+        {
+          "text": "Rapid hydrolysis by plasma esterases",
+          "rationale": "Thiopental is metabolized slowly in the liver, not rapidly hydrolyzed by plasma esterases."
+        },
+        {
+          "text": "Redistribution from brain to muscle and fat",
+          "rationale": "Highly lipophilic thiopental rapidly leaves the vessel-rich brain and redistributes to lean muscle and fat."
+        },
+        {
+          "text": "Immediate glomerular filtration in urine",
+          "rationale": "Lipophilic barbiturates are extensively reabsorbed in renal tubules and not rapidly excreted unchanged."
+        },
+        {
+          "text": "Pulmonary exhalation of unchanged drug",
+          "rationale": "Intravenous barbiturates are non-volatile and are not eliminated via the lungs."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Distribution and Redistribution",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D034",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Clearance and Half-Life Formula",
+      "stem": "A drug has a volume of distribution (Vd) of 70 L and a total body clearance (CL) of 7 L/hour. Assuming first-order kinetics, what is its approximate elimination half-life?",
+      "options": [
+        {
+          "text": "Approximately 3.5 hours",
+          "rationale": "This underestimates half-life by half and would require a clearance of 14 L/hour."
+        },
+        {
+          "text": "Approximately 14.0 hours",
+          "rationale": "This doubles the true half-life and would require a Vd of 140 L."
+        },
+        {
+          "text": "Approximately 6.9 hours",
+          "rationale": "t1/2 = (0.693 × Vd) / CL = (0.693 × 70) / 7 = 6.93 hours."
+        },
+        {
+          "text": "Approximately 10.0 hours",
+          "rationale": "Dividing Vd by CL without multiplying by ln(2) = 0.693 overestimates half-life."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Half-Life Calculation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D035",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Effect of Acidic vs Basic Drugs on pH",
+      "stem": "A weak base drug (pKa 8.4) is administered orally. In which physiological compartment will the highest fraction of this drug exist in its non-ionized, lipid-soluble form for passive diffusion?",
+      "options": [
+        {
+          "text": "Acidic inflammatory abscess (pH 5.5)",
+          "rationale": "Acidic tissue traps weak bases (such as local anesthetics) in ionized form, reducing membrane penetration."
+        },
+        {
+          "text": "Acidic gastric lumen (pH 1.5)",
+          "rationale": "In strongly acidic gastric juice, weak bases are almost completely protonated (ionized) and poorly absorbed."
+        },
+        {
+          "text": "Acidic distal renal tubule (pH 5.0)",
+          "rationale": "Acidic urine ionizes weak bases, promoting ion trapping and excretion rather than reabsorption."
+        },
+        {
+          "text": "Alkaline small intestinal lumen (pH 7.8)",
+          "rationale": "Weak bases are less ionized in alkaline environments; closer to/above pKa maximizes the unionized fraction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Drug Absorption",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557405/",
+          "locator": "Henderson-Hasselbalch Principle",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D036",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Local Anesthetic Failure in Abscess",
+      "stem": "A dentist injects lidocaine (weak base, pKa 7.9) around an acutely infected, fluctuant periapical abscess, but the patient still feels severe pain. What is the pharmacokinetic reason?",
+      "options": [
+        {
+          "text": "Acidic tissue increases ionized lidocaine fraction",
+          "rationale": "Low pH in infected tissue protonates lidocaine, preventing passive diffusion across the nerve membrane."
+        },
+        {
+          "text": "Alkaline pus hydrolyzes amide bonds rapidly",
+          "rationale": "Infected tissue is acidic, and amide local anesthetics are resistant to local hydrolysis."
+        },
+        {
+          "text": "Inflammation destroys voltage-gated sodium channels",
+          "rationale": "Sodium channels remain functional; the drug simply fails to reach the intracellular binding site."
+        },
+        {
+          "text": "Bacteria actively pump lidocaine into plasma",
+          "rationale": "Failure is caused by pH-dependent ionization and hyperemic washout, not bacterial efflux pumps."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Topical, Local, and Regional Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430894/",
+          "locator": "Pharmacokinetics and Tissue pH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D037",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "P-Glycoprotein Efflux Barrier",
+      "stem": "Loperamide is a potent mu-opioid agonist used for diarrhea that rarely causes central euphoria or respiratory depression at standard oral doses. Which blood-brain barrier transporter restricts its CNS entry?",
+      "options": [
+        {
+          "text": "Sodium-glucose cotransporter 2 channel",
+          "rationale": "SGLT2 reabsorbs glucose in the renal proximal tubule."
+        },
+        {
+          "text": "P-glycoprotein (MDR1/ABCB1) efflux pump",
+          "rationale": "P-gp actively extrudes loperamide back into capillary blood, keeping CNS concentrations minimal."
+        },
+        {
+          "text": "Vesicular monoamine transporter 2",
+          "rationale": "VMAT2 packages monoamines into presynaptic neuronal vesicles."
+        },
+        {
+          "text": "Organic anion transporting polypeptide 1B1",
+          "rationale": "OATP1B1 mediates hepatic uptake of statins and bile acids, not BBB efflux of loperamide."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Drug Absorption",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557405/",
+          "locator": "Drug Transporters and P-gp",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D038",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "P-gp Inhibition Interaction",
+      "stem": "A patient taking digoxin for atrial fibrillation starts verapamil and develops nausea, yellow-green halos, and junctional bradycardia with a serum digoxin level of 3.2 ng/mL. What is the primary mechanism?",
+      "options": [
+        {
+          "text": "Competitive displacement from potassium channels",
+          "rationale": "Verapamil blocks L-type calcium channels and does not displace digoxin from Na+/K+-ATPase."
+        },
+        {
+          "text": "Induction of hepatic CYP3A4 metabolism",
+          "rationale": "Digoxin is minimally metabolized by CYP3A4, and induction would lower levels."
+        },
+        {
+          "text": "Inhibition of renal P-glycoprotein secretion",
+          "rationale": "Verapamil inhibits P-gp in renal tubules and gut, reducing digoxin clearance and raising serum levels."
+        },
+        {
+          "text": "Enhanced intestinal hydrolysis by gut flora",
+          "rationale": "Gut flora (Eubacterium lentum) inactivates digoxin; enhancing it would reduce levels."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Verapamil",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538495/",
+          "locator": "Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D039",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Hit-and-Run Drug Mechanism",
+      "stem": "A patient takes a single 75 mg dose of aspirin, and platelet aggregation remains impaired for 7 days even though aspirin's plasma half-life is only 20 minutes. Why does the effect persist?",
+      "options": [
+        {
+          "text": "Slow release from bone marrow storage depots",
+          "rationale": "Aspirin does not accumulate in bone marrow depots."
+        },
+        {
+          "text": "Active metabolite with a 7-day half-life",
+          "rationale": "Salicylate does not irreversibly inhibit platelet COX-1 and is cleared much faster than 7 days."
+        },
+        {
+          "text": "Auto-inhibition of hepatic esterases",
+          "rationale": "Plasma esterases remain active and rapidly hydrolyze aspirin to salicylate."
+        },
+        {
+          "text": "Irreversible acetylation of platelet COX-1",
+          "rationale": "Anucleate platelets cannot synthesize new COX-1, so inhibition persists for their 7–10 day lifespan."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — COX Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549795/",
+          "locator": "Mechanism of Action",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D040",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Spare Receptors Concept",
+      "stem": "In a myocardial bioassay, epinephrine achieves 100% maximal inotropic contraction when only 10% of beta-1 receptors are occupied. What happens if an irreversible antagonist permanently blocks 50% of receptors?",
+      "options": [
+        {
+          "text": "Curve shifts right with Emax preserved",
+          "rationale": "Because spare receptors remain (>10% available), higher agonist doses still achieve full Emax."
+        },
+        {
+          "text": "Curve shifts left with increased potency",
+          "rationale": "Blocking receptors decreases apparent potency, shifting the curve rightward."
+        },
+        {
+          "text": "Agonist converts into a partial agonist",
+          "rationale": "Receptor blockade does not alter the intrinsic efficacy of the agonist molecule itself."
+        },
+        {
+          "text": "Emax immediately drops by exactly 50%",
+          "rationale": "Emax falls only after the fraction of remaining receptors drops below the threshold needed for maximal response."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Spare Receptors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D041",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Inverse Agonist Pharmacology",
+      "stem": "Certain beta-carbolines bind to the benzodiazepine site on constitutively active GABA-A receptors and produce anxiety and convulsions, reducing chloride conductance below baseline. How are these agents classified?",
+      "options": [
+        {
+          "text": "Weak partial agonists",
+          "rationale": "Partial agonists still produce a positive response above baseline when given alone."
+        },
+        {
+          "text": "Inverse agonists at benzodiazepine site",
+          "rationale": "Inverse agonists stabilize the inactive receptor conformation, lowering basal constitutive activity below baseline."
+        },
+        {
+          "text": "Neutral competitive antagonists",
+          "rationale": "Neutral antagonists (like flumazenil) block agonists without altering basal constitutive activity."
+        },
+        {
+          "text": "Positive allosteric modulators",
+          "rationale": "Positive allosteric modulators (like diazepam) enhance GABA-mediated chloride influx."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Inverse Agonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D042",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Orphan Drug Definition",
+      "stem": "A pharmaceutical company receives extended market exclusivity and tax incentives to develop an enzyme replacement therapy for Gaucher disease, which affects fewer than 200,000 people in the US. What is this drug designation?",
+      "options": [
+        {
+          "text": "Essential medicine on WHO core list",
+          "rationale": "Essential medicines address priority public health needs of the general population."
+        },
+        {
+          "text": "Me-too analog with minor modification",
+          "rationale": "Me-too drugs are structurally similar copies of existing blockbuster drugs."
+        },
+        {
+          "text": "Orphan drug for a rare disease",
+          "rationale": "Orphan drugs treat rare diseases with small patient populations that would otherwise be commercially unviable."
+        },
+        {
+          "text": "Fixed-dose combination therapy",
+          "rationale": "Fixed-dose combinations merge two or more active drugs into a single dosage form."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Drug Classification and Regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D043",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Teratogenicity Window",
+      "stem": "A pregnant woman takes isotretinoin during week 6 of gestation (embryonic period). Compared with exposure during week 2 (pre-implantation), what is the expected risk pattern?",
+      "options": [
+        {
+          "text": "Isolated functional growth restriction only",
+          "rationale": "Functional deficits and growth restriction predominate during the fetal period (second/third trimesters)."
+        },
+        {
+          "text": "Zero fetal risk due to placental barrier",
+          "rationale": "Isotretinoin freely crosses the placenta and is a potent human teratogen."
+        },
+        {
+          "text": "All-or-none effect with no malformations",
+          "rationale": "The all-or-none phenomenon occurs during the pre-implantation period (weeks 1–2)."
+        },
+        {
+          "text": "High risk of major structural malformations",
+          "rationale": "Weeks 3–8 (organogenesis) carry the highest risk of gross structural teratogenicity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Pharmacokinetics and Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK595006/",
+          "locator": "Special Populations and Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D044",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "First-Order Elimination Half-Life",
+      "stem": "An IV drug following first-order kinetics has a plasma concentration of 80 mg/L at 2:00 PM and 20 mg/L at 8:00 PM. What is its elimination half-life?",
+      "options": [
+        {
+          "text": "3 hours elimination half-life",
+          "rationale": "Dropping from 80 to 20 mg/L is two half-lives (80 -> 40 -> 20) over 6 hours, so t1/2 = 3 hours."
+        },
+        {
+          "text": "4 hours elimination half-life",
+          "rationale": "A 4-hour half-life would require 8 hours for a fourfold concentration decline."
+        },
+        {
+          "text": "6 hours elimination half-life",
+          "rationale": "A 6-hour half-life would drop the concentration from 80 to 40 mg/L over 6 hours."
+        },
+        {
+          "text": "1.5 hours elimination half-life",
+          "rationale": "A 1.5-hour half-life equals 4 half-lives in 6 hours, dropping 80 mg/L to 5 mg/L."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "First-Order Kinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D045",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Extraction Ratio and Hepatic Blood Flow",
+      "stem": "Lidocaine has a high hepatic extraction ratio (>0.7). In a patient with acute decompensated heart failure and reduced cardiac output, what primarily reduces lidocaine clearance?",
+      "options": [
+        {
+          "text": "Reduced plasma protein binding fraction",
+          "rationale": "Protein binding changes primarily affect low-extraction (capacity-limited) drugs."
+        },
+        {
+          "text": "Decreased hepatic blood flow delivery",
+          "rationale": "For high-extraction (flow-limited) drugs, clearance is governed primarily by hepatic blood flow."
+        },
+        {
+          "text": "Decreased renal glomerular filtration rate",
+          "rationale": "Lidocaine is cleared hepatically rather than by renal filtration."
+        },
+        {
+          "text": "Down-regulation of biliary P-glycoprotein",
+          "rationale": "Biliary P-gp does not govern hepatic blood-flow-limited clearance of lidocaine."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Hepatic Clearance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D046",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Hofmann Elimination Advantage",
+      "stem": "A patient with combined end-stage renal disease and Child-Pugh C cirrhosis requires neuromuscular blockade during surgery. Which agent is safest because it undergoes spontaneous pH- and temperature-dependent degradation?",
+      "options": [
+        {
+          "text": "Vecuronium via hepatic biliary clearance",
+          "rationale": "Vecuronium and its active 3-desacetyl metabolite accumulate in hepatic and renal failure."
+        },
+        {
+          "text": "Rocuronium via hepatic uptake and bile",
+          "rationale": "Rocuronium is cleared predominantly by the liver and has prolonged duration in cirrhosis."
+        },
+        {
+          "text": "Cisatracurium via Hofmann elimination",
+          "rationale": "Cisatracurium degrades spontaneously at physiological pH and temperature, independent of liver or kidney function."
+        },
+        {
+          "text": "Pancuronium via renal glomerular excretion",
+          "rationale": "Pancuronium relies heavily on renal excretion and causes prolonged paralysis in renal failure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Non-Enzymatic Drug Elimination",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D047",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Active Metabolite Accumulation",
+      "stem": "A 78-year-old man with severe renal impairment receives repeated doses of morphine for cancer pain and develops profound respiratory depression despite modest dosing. Which active metabolite accumulates?",
+      "options": [
+        {
+          "text": "Acrolein urotoxic aldehyde metabolite",
+          "rationale": "Acrolein is the bladder-toxic metabolite of cyclophosphamide and ifosfamide."
+        },
+        {
+          "text": "Normeperidine neuroexcitatory metabolite",
+          "rationale": "Normeperidine is the seizure-inducing metabolite of meperidine (pethidine), not morphine."
+        },
+        {
+          "text": "N-acetyl-p-benzoquinone imine",
+          "rationale": "NAPQI is the hepatotoxic reactive metabolite of acetaminophen."
+        },
+        {
+          "text": "Morphine-6-glucuronide potent mu agonist",
+          "rationale": "Morphine-6-glucuronide is more potent than morphine itself and depends on renal excretion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Opioid Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532956/",
+          "locator": "Pharmacokinetics and Active Metabolites",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D048",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Biopharmaceutical Bioequivalence",
+      "stem": "A generic tablet is tested against a reference brand-name tablet in a fasting bioequivalence study. To be declared bioequivalent by standard regulatory criteria, the 90% confidence interval for AUC and Cmax ratios must fall within which range?",
+      "options": [
+        {
+          "text": "80% to 125% of reference",
+          "rationale": "Standard FDA/EMA/CDSCO bioequivalence requires the 90% CI of geometric mean AUC and Cmax ratios within 0.80–1.25."
+        },
+        {
+          "text": "95% to 105% of reference",
+          "rationale": "This overly narrow interval is not the standard general bioequivalence criterion."
+        },
+        {
+          "text": "50% to 150% of reference",
+          "rationale": "A 50%–150% range is far too wide and risks therapeutic failure or toxicity."
+        },
+        {
+          "text": "70% to 130% of reference",
+          "rationale": "Standard bioequivalence uses log-transformed 80%–125%, not 70%–130%."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Drug Absorption",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557405/",
+          "locator": "Bioavailability and Bioequivalence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D049",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Chronopharmacology of Statins",
+      "stem": "Simvastatin has a short plasma half-life (~2–3 hours) and is prescribed to be taken at bedtime rather than in the morning. What is the pharmacological rationale?",
+      "options": [
+        {
+          "text": "CYP3A4 activity completely ceases at night",
+          "rationale": "CYP3A4 remains active overnight; dosing aligns with circadian cholesterol synthesis."
+        },
+        {
+          "text": "Renal excretion slows down during sleep",
+          "rationale": "Simvastatin is eliminated primarily via hepatic metabolism and bile, not renal excretion."
+        },
+        {
+          "text": "Peak hepatic HMG-CoA reductase synthesis at night",
+          "rationale": "Endogenous cholesterol synthesis peaks overnight, maximizing inhibition by short-acting statins."
+        },
+        {
+          "text": "Gastric acid is lowest during morning hours",
+          "rationale": "Simvastatin absorption is not enhanced by nocturnal gastric pH changes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Pharmacokinetics and Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK595006/",
+          "locator": "Chronopharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D050",
+      "unitId": "W5D-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Quantal vs Graded Dose-Response Curve",
+      "stem": "A researcher plots the cumulative percentage of animals protected from pentylenetetrazol-induced seizures against log dose of a new anticonvulsant to determine ED50 and LD50. Which type of curve is this?",
+      "options": [
+        {
+          "text": "Quantal all-or-none population curve",
+          "rationale": "Quantal curves measure the proportion of a population exhibiting a binary endpoint (e.g., seizure protection or death)."
+        },
+        {
+          "text": "Michaelis-Menten saturation velocity plot",
+          "rationale": "Michaelis-Menten curves depict enzymatic reaction rate against substrate concentration."
+        },
+        {
+          "text": "Graded continuous individual response curve",
+          "rationale": "Graded curves plot continuous magnitude of response (e.g., mmHg drop) in a single biological system."
+        },
+        {
+          "text": "Lineweaver-Burk double reciprocal plot",
+          "rationale": "Lineweaver-Burk plots enzyme velocity versus substrate concentration in biochemistry."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — ED50 and Dose-Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538269/",
+          "locator": "Quantal Dose-Response Relationships",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

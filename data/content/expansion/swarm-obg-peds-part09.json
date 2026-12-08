@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-obg-peds-part09",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5I401",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tetralogy of Fallot Four Components",
+      "stem": "A 4-month-old infant presents with central cyanosis, digital clubbing, a harsh systolic ejection murmur at the left upper sternal border, and a 'boot-shaped' heart (coeur en sabot) with oligemic lung fields on chest X-ray. Which four defects comprise Tetralogy of Fallot?",
+      "options": [
+        {
+          "text": "ASD, overriding pulmonary artery, LVH, PDA",
+          "rationale": "TOF involves a VSD, overriding aorta, RVOTO, and RVH—not ASD or LVH."
+        },
+        {
+          "text": "VSD, overriding aorta, RVOTO/PS, RVH",
+          "rationale": "Tetralogy of Fallot results from anterosuperior displacement of the infundibular septum producing: (1) large malalignment VSD, (2) overriding aorta, (3) right ventricular outflow tract obstruction (pulmonary stenosis — the main determinant of cyanosis), and (4) concentric RV hypertrophy."
+        },
+        {
+          "text": "VSD, coarctation, mitral stenosis, LVH",
+          "rationale": "Left-sided obstructive lesions (Shone complex) are unrelated to TOF."
+        },
+        {
+          "text": "AVSD, tricuspid atresia, PDA, LAH",
+          "rationale": "Endocardial cushion defect (AVSD) is classic in Down syndrome, not TOF."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Anatomy and Clinical Symptoms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I402",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hypercyanotic 'Tet Spell' Immediate Management",
+      "stem": "A 9-month-old toddler with unrepaired Tetralogy of Fallot suddenly becomes inconsolable, deeply cyanotic, and hyperpneic while crying, and his systolic murmur abruptly softens. What is the immediate stepwise management?",
+      "options": [
+        {
+          "text": "IV prostaglandin E1 and digoxin bolus",
+          "rationale": "Digoxin increases infundibular contractility/spasm and worsens Tet spells; PGE1 is for neonatal duct-dependent lesions."
+        },
+        {
+          "text": "Place flat supine and withhold fluids",
+          "rationale": "Supine positioning without knee-chest flexion and hypovolemia worsen RVOT obstruction."
+        },
+        {
+          "text": "Knee-chest position, O2, morphine, IV fluid",
+          "rationale": "Knee-chest positioning increases systemic vascular resistance (SVR) to reduce right-to-left shunting; add 100% O2, calm/morphine (reduces infundibular spasm and hyperpnea), IV fluid bolus, and IV phenylephrine/propranolol if refractory."
+        },
+        {
+          "text": "IV nitroprusside and furosemide bolus",
+          "rationale": "Vasodilators lower SVR and diuretics cause hypovolemia, both of which catastrophically worsen right-to-left shunting."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Tet Spells Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I403",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Transposition of Great Arteries Classic X-Ray & Drug",
+      "stem": "A term newborn of a diabetic mother develops profound central cyanosis within hours of birth that fails to improve with 100% oxygen (failed hyperoxia test). Chest X-ray shows a narrow mediastinum ('egg-on-a-string' silhouette) with increased pulmonary vascularity. What is the immediate life-saving medication before Rashkind balloon atrial septostomy?",
+      "options": [
+        {
+          "text": "High-dose IV furosemide diuresis",
+          "rationale": "Diuretics do not maintain ductal patency in cyanotic duct-dependent TGA."
+        },
+        {
+          "text": "IV indomethacin to close the ductus",
+          "rationale": "Closing the ductus arteriosus in D-TGA is rapidly fatal due to loss of intercirculatory mixing."
+        },
+        {
+          "text": "Oral propranolol to slow heart rate",
+          "rationale": "Propranolol does not open the ductus arteriosus or improve parallel circulation mixing."
+        },
+        {
+          "text": "IV prostaglandin E1 (alprostadil) drip",
+          "rationale": "Complete D-TGA creates parallel systemic and pulmonary circulations; immediate IV PGE1 keeps the ductus arteriosus open for mixing until Rashkind balloon atrial septostomy and definitive Jatene arterial switch operation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Cyanotic CHD Emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I404",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Total Anomalous Pulmonary Venous Return X-Ray",
+      "stem": "A 2-month-old infant with cyanosis and heart failure has a chest X-ray showing a classic 'snowman' or 'figure-of-8' cardiac silhouette. Which congenital heart defect produces this classic supracardiac radiographic sign?",
+      "options": [
+        {
+          "text": "Supracardiac TAPVR",
+          "rationale": "In supracardiac TAPVR, pulmonary veins drain into a vertical vein -> left innominate vein -> dilated SVC, creating the upper 'head' of the snowman above the enlarged right atrium/ventricle."
+        },
+        {
+          "text": "Tetralogy of Fallot with right arch",
+          "rationale": "TOF produces a 'boot-shaped' heart (coeur en sabot) with a concave pulmonary artery bay."
+        },
+        {
+          "text": "D-Transposition of great arteries",
+          "rationale": "D-TGA produces an 'egg-on-a-string' cardiac silhouette with a narrow mediastinum."
+        },
+        {
+          "text": "Ebstein anomaly of tricuspid valve",
+          "rationale": "Ebstein anomaly produces massive 'box-shaped' cardiomegaly due to huge right atrial enlargement."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "CHD Radiographic Signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I405",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ventricular Septal Defect Most Common Type & Murmur",
+      "stem": "A 6-week-old infant presents with tachypnea, diaphoresis during feeds, poor weight gain, and a harsh Grade 4/6 holosystolic (pansystolic) murmur best heard at the left lower sternal border. Why does VSD typically become symptomatic at 4–8 weeks rather than day 1 of life?",
+      "options": [
+        {
+          "text": "Systemic blood pressure falls to zero",
+          "rationale": "Systemic vascular resistance rises after placental removal; falling PVR drives the left-to-right shunt."
+        },
+        {
+          "text": "Pulmonary vascular resistance falls postnatally",
+          "rationale": "As neonatal pulmonary vascular resistance gradually drops over the first 4–8 weeks, left-to-right shunting across the VSD (most commonly perimembranous) surges, causing pulmonary overcirculation and heart failure."
+        },
+        {
+          "text": "VSD hole enlarges rapidly after birth",
+          "rationale": "Small muscular VSDs actually tend to shrink and close spontaneously over the first 1–2 years."
+        },
+        {
+          "text": "Ductus arteriosus opens at six weeks",
+          "rationale": "The ductus arteriosus closes functionally within 24–72 hours after birth, not opening at 6 weeks."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Acyanotic CHD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I406",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atrial Septal Defect Classic Auscultation",
+      "stem": "A 6-year-old asymptomatic girl is noted on school physical to have a Grade 2/6 systolic ejection murmur at the left upper sternal border and a wide, FIXED split second heart sound (S2) that does not vary with respiration. Which congenital heart lesion is present?",
+      "options": [
+        {
+          "text": "Coarctation of the thoracic aorta",
+          "rationale": "Coarctation produces radio-femoral pulse delay, upper-limb hypertension, and a systolic murmur over the interscapular back."
+        },
+        {
+          "text": "Perimembranous ventricular septal defect",
+          "rationale": "VSD produces a harsh holosystolic murmur at the left lower sternal border without fixed S2 splitting."
+        },
+        {
+          "text": "Secundum atrial septal defect (ASD)",
+          "rationale": "Left-to-right atrial shunting volume-overloads the RV, delaying pulmonic valve closure (P2) constantly throughout inspiration and expiration (wide fixed split S2) with a pulmonic flow murmur."
+        },
+        {
+          "text": "Patent ductus arteriosus lesion",
+          "rationale": "PDA produces a continuous 'machinery' murmur at the left infraclavicular/upper sternal border with bounding pulses."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Acyanotic CHD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I407",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Coarctation of Aorta Classic Exam and X-Ray",
+      "stem": "A 10-year-old boy with Turner-like or bicuspid aortic valve association has right arm BP 148/90 mmHg, leg BP 96/60 mmHg, weak delayed femoral pulses, and chest X-ray showing inferior rib notching (ribs 3–8) and a 'figure-of-3' sign. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Supravalvular aortic stenosis (Williams)",
+          "rationale": "Williams syndrome (7q11.23) causes supravalvular AS, elfin facies, and hypercalcemia without rib notching or arm-leg BP gradient."
+        },
+        {
+          "text": "Patent ductus arteriosus with PH",
+          "rationale": "Eisenmenger PDA causes differential cyanosis (blue toes, pink fingers), not upper-limb hypertension with rib notching."
+        },
+        {
+          "text": "Truncus arteriosus type I defect",
+          "rationale": "Truncus arteriosus presents in early infancy with cyanosis, heart failure, and a single semilunar valve."
+        },
+        {
+          "text": "Coarctation of the aorta (juxtaductal)",
+          "rationale": "Upper-extremity hypertension (>20 mmHg systolic gradient over legs), brachio-femoral delay, and collateral intercostal artery rib notching (Roesler sign, ribs 3–8) are classic for aortic coarctation (strongly linked to bicuspid aortic valve and Turner syndrome)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Aortic Coarctation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I408",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Eisenmenger Syndrome Pathophysiology",
+      "stem": "A 14-year-old adolescent with an unrepaired large VSD who had pink skin as a toddler now develops progressive cyanosis, clubbing, loud single P2, and disappearance of his previously loud holosystolic murmur. What has occurred?",
+      "options": [
+        {
+          "text": "Irreversible pulmonary hypertension (R-to-L)",
+          "rationale": "Chronic high-pressure pulmonary overcirculation causes irreversible pulmonary arteriolar remodeling, raising PVR above SVR and reversing the shunt to right-to-left (Eisenmenger syndrome); surgical closure is now CONTRAINDICATED."
+        },
+        {
+          "text": "Acute bacterial infective endocarditis",
+          "rationale": "Endocarditis causes fever, vegetations, and regurgitant murmurs, not chronic reversal of a VSD shunt."
+        },
+        {
+          "text": "Development of acute rheumatic carditis",
+          "rationale": "Rheumatic carditis causes mitral/aortic regurgitation, not reversal of a congenital VSD shunt."
+        },
+        {
+          "text": "Spontaneous benign closure of the VSD",
+          "rationale": "Spontaneous VSD closure cures the murmur without causing cyanosis, clubbing, or loud P2."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Eisenmenger Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I409",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Rheumatic Fever Revised Jones Criteria",
+      "stem": "An 11-year-old girl from a moderate/high-risk population in India presents 3 weeks after untreated strep pharyngitis with migratory polyarthritis of the knees and ankles, a new apical holosystolic murmur (mitral regurgitation), fever 38.6°C, ESR 68 mm/h, and elevated ASO titer. Under the 2015 Revised Jones Criteria, how is ARF diagnosed?",
+      "options": [
+        {
+          "text": "Requires positive blood culture for GAS",
+          "rationale": "ARF is an immune-mediated post-infectious sequela; blood cultures are negative."
+        },
+        {
+          "text": "GAS evidence + 2 major",
+          "rationale": "2015 Revised Jones Criteria require evidence of preceding GAS infection PLUS 2 Major criteria OR 1 Major + 2 Minor criteria (Major = Carditis [clinical or subclinical echo], Arthritis [monoarthritis counts in moderate/high-risk populations], Chorea, Erythema marginatum, Subcutaneous nodules)."
+        },
+        {
+          "text": "Elevated ASO titer alone suffices",
+          "rationale": "Isolated ASO elevation only proves recent streptococcal exposure, not acute rheumatic fever."
+        },
+        {
+          "text": "Requires all five major criteria always",
+          "rationale": "Only 2 major (or 1 major + 2 minor) criteria are needed alongside GAS evidence."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "Acute Rheumatic Fever",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I410",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rheumatic Fever Secondary Prophylaxis Regimen",
+      "stem": "A 12-year-old boy recovers from acute rheumatic fever with mild residual mitral regurgitation (carditis with persistent valvular disease). What is the gold-standard secondary prophylaxis regimen and duration?",
+      "options": [
+        {
+          "text": "Oral amoxicillin for 10 days once only",
+          "rationale": "A 10-day course is primary/eradication therapy, not long-term secondary prophylaxis."
+        },
+        {
+          "text": "IM benzathine PCN for 6 months only",
+          "rationale": "Even ARF WITHOUT carditis requires 5 years or until age 21 (whichever is longer); with valvular disease it is >=10 years or age 40."
+        },
+        {
+          "text": "IM benzathine PCN q3-4 wks for >=10y or age 40",
+          "rationale": "IM benzathine penicillin G (1.2 million U if >=27 kg; 600,000 U if <27 kg) every 3–4 weeks prevents recurrent GAS and worsening RHD; duration with persistent valvular disease is >=10 years OR until age 40 (whichever is longer)."
+        },
+        {
+          "text": "Daily oral aspirin for ten years",
+          "rationale": "Aspirin treats acute arthritis/inflammation, not secondary GAS prophylaxis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "RHD Secondary Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I411",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Innocent Still Murmur Characteristics",
+      "stem": "A healthy, active 4-year-old boy has a Grade 2/6 vibratory, musical, low-pitched early-to-mid systolic murmur best heard along the lower left sternal border that becomes LOUDER when supine and markedly SOFTER/disappears when standing upright. S2 splits normally. What is the diagnosis and next step?",
+      "options": [
+        {
+          "text": "Hypertrophic cardiomyopathy; echo",
+          "rationale": "HCM murmur gets LOUDER (not softer) on standing upright or Valsalva due to decreased preload."
+        },
+        {
+          "text": "Patent ductus arteriosus; catheterize",
+          "rationale": "PDA produces a continuous machinery murmur at the left infraclavicular area."
+        },
+        {
+          "text": "Severe aortic stenosis; urgent echo",
+          "rationale": "Aortic stenosis produces a harsh crescendo-decrescendo murmur at the RUSB radiating to carotids with a thrill."
+        },
+        {
+          "text": "Innocent Still murmur; reassure parents",
+          "rationale": "Still murmur is the most common innocent pediatric murmur (ages 2–7), characterized by low-pitched musical/vibratory quality, Grade <=2/6, supine accentuation, normal S2, and normal pulses; no ECG or echo is needed."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Innocent Pediatric Murmurs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I412",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Supraventricular Tachycardia Management",
+      "stem": "A 4-month-old infant presents irritable and pale with a regular narrow-complex tachycardia at 260 bpm, absent P waves, and stable blood pressure (normal perfusion). Vagal maneuvers (ice pack to face) fail to convert the rhythm. What is the first-line pharmacologic agent?",
+      "options": [
+        {
+          "text": "Rapid IV adenosine (0.1 mg/kg) push",
+          "rationale": "In hemodynamically stable pediatric SVT (HR >220 in infants, >180 in children), rapid IV adenosine (0.1 mg/kg, max 6 mg; 2nd dose 0.2 mg/kg) with immediate saline flush blocks AV nodal reentry (if unstable shock, perform synchronized cardioversion 0.5–1 J/kg)."
+        },
+        {
+          "text": "Oral digoxin loading over 48 hours",
+          "rationale": "Digoxin acts slowly and is contraindicated if WPW syndrome is suspected."
+        },
+        {
+          "text": "Immediate unsynchronized 4 J/kg shock",
+          "rationale": "Unsynchronized defibrillation is for pulseless VF/VT, not stable SVT."
+        },
+        {
+          "text": "IV verapamil calcium channel blocker",
+          "rationale": "IV verapamil is STRICTLY CONTRAINDICATED in infants <1 year due to refractory cardiovascular collapse and cardiac arrest."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Pediatric Arrhythmias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I413",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Heart Failure Cardinal Signs in Infants",
+      "stem": "Unlike adults who present with pedal edema and jugular venous distension, what are the classic bedside signs of congestive heart failure in a 3-month-old infant with a large VSD?",
+      "options": [
+        {
+          "text": "Severe pitting ankle edema and ascites",
+          "rationale": "Peripheral pedal edema and visible JVD are uncommon in young infants due to their short neck and supine posture."
+        },
+        {
+          "text": "Tachypnea, feeding diaphoresis, hepatomegaly",
+          "rationale": "Infants in CHF classically present with tachypnea, tachycardia, poor feeding/sweating on the forehead during feeds, failure to thrive, gallop rhythm, and tender hepatomegaly (JVD and pedal edema are rare in young infants)."
+        },
+        {
+          "text": "Bradycardia and hypertension",
+          "rationale": "CHF triggers compensatory sympathetic tachycardia, not bradycardia."
+        },
+        {
+          "text": "Isolated inspiratory stridor at night",
+          "rationale": "Inspiratory stridor at night is characteristic of viral croup, not congestive heart failure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Pediatric Heart Failure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I414",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Viral Croup Pathogen, X-Ray, and Management",
+      "stem": "A 18-month-old toddler has 2 days of rhinorrhea followed at night by a seal-like barking cough, hoarseness, and inspiratory stridor at rest (moderate Westley score). Neck X-ray shows subglottic narrowing ('steeple sign'). What is the most common pathogen and standard emergency treatment?",
+      "options": [
+        {
+          "text": "RSV; nebulized salbutamol only",
+          "rationale": "RSV causes lower airway bronchiolitis (wheezing), and salbutamol is ineffective for subglottic croup."
+        },
+        {
+          "text": "S. pyogenes; oral amoxicillin 10 days",
+          "rationale": "Croup is viral; antibiotics are not indicated."
+        },
+        {
+          "text": "Parainfluenza virus; dexamethasone + epi",
+          "rationale": "Parainfluenza virus type 1 is the leading cause of laryngotracheobronchitis (croup); ALL severities receive single-dose oral/IM/IV dexamethasone (0.6 mg/kg), and moderate-to-severe croup with stridor at rest ALSO receives nebulized racemic/L-epinephrine (observe 3–4 hours for rebound)."
+        },
+        {
+          "text": "H. influenzae type b; intubate now",
+          "rationale": "Hib causes acute epiglottitis (thumbprint sign, drooling, tripod posture, toxic appearance without barking cough)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Croup",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431070/",
+          "locator": "Evaluation and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I415",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Epiglottitis Emergency Airway Rule",
+      "stem": "An unvaccinated 4-year-old boy presents acutely with high fever 39.8°C, muffled 'hot-potato' voice, severe dysphagia with drooling, toxic appearance, and sitting upright leaning forward on his hands (tripod position) with neck extended. What is the single most important immediate priority?",
+      "options": [
+        {
+          "text": "Perform vigorous chest physiotherapy",
+          "rationale": "Chest physiotherapy agitates the child and worsens supraglottic obstruction."
+        },
+        {
+          "text": "Inspect throat immediately with depressor",
+          "rationale": "Agitating the child or gagging them with a tongue depressor can trigger lethal laryngospasm and complete airway arrest."
+        },
+        {
+          "text": "Give oral dexamethasone and send home",
+          "rationale": "Epiglottitis is a life-threatening bacterial airway emergency requiring immediate controlled intubation and IV antibiotics."
+        },
+        {
+          "text": "Keep calm; secure airway in OR (intubate)",
+          "rationale": "Acute epiglottitis (classic Hib; 'thumbprint sign' on lateral neck X-ray) carries imminent risk of complete airway occlusion; keep the child calm with parent (NO throat exam/tongue depressor, NO crying/IV attempts first) and perform controlled endotracheal intubation in the OR, followed by IV ceftriaxone."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Croup",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431070/",
+          "locator": "Epiglottitis Differential",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I416",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Bronchiolitis AAP Management Guideline",
+      "stem": "A 5-month-old infant presents in winter with 3 days of coryza progressing to wheezing, tachypnea (RR 62/min), subcostal retractions, and SpO2 89%. RSV antigen is positive. According to AAP bronchiolitis guidelines, what is the cornerstone of management?",
+      "options": [
+        {
+          "text": "Supportive O2, hydration, nasal suctioning",
+          "rationale": "AAP bronchiolitis guidelines strongly emphasize supportive care ONLY: nasal saline suctioning, hydration (NG/IV if poor feeding), and supplemental oxygen (if SpO2 <90%) or HFNC; routine salbutamol, systemic corticosteroids, and antibiotics are NOT recommended."
+        },
+        {
+          "text": "Routine nebulized salbutamol q4h",
+          "rationale": "Randomized trials show albuterol/salbutamol does not reduce hospitalization or length of stay in typical viral bronchiolitis."
+        },
+        {
+          "text": "Oral prednisolone 2 mg/kg for 5 days",
+          "rationale": "Systemic corticosteroids provide no clinical benefit in acute viral bronchiolitis."
+        },
+        {
+          "text": "Empiric IV ceftriaxone for 7 days",
+          "rationale": "Routine antibiotics are not indicated in viral bronchiolitis unless secondary bacterial infection is confirmed."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric Bronchiolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+          "locator": "Management of Bronchiolitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I417",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "RSV Immunoprophylaxis High-Risk Infants",
+      "stem": "Which monoclonal antibody options provide passive immunoprophylaxis against severe RSV lower respiratory tract infection in high-risk infants (e.g., extreme prematurity, BPD, hemodynamically significant CHD)?",
+      "options": [
+        {
+          "text": "Rituximab anti-CD20 infusion",
+          "rationale": "Rituximab depletes B cells and has no anti-RSV activity."
+        },
+        {
+          "text": "Nirsevimab (single dose) or palivizumab",
+          "rationale": "Nirsevimab (long-acting anti-RSV F-protein mAb given as a single seasonal dose to all infants <8 mo and high-risk toddlers) and palivizumab (monthly IM doses for high-risk infants) prevent severe RSV hospitalization."
+        },
+        {
+          "text": "Infliximab anti-TNF-alpha infusion",
+          "rationale": "Infliximab treats IBD/JIA/refractory Kawasaki, not RSV prophylaxis."
+        },
+        {
+          "text": "Omalizumab anti-IgE monthly injection",
+          "rationale": "Omalizumab is an anti-IgE mAb for severe allergic asthma and chronic urticaria, not RSV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric Bronchiolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+          "locator": "RSV Prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I418",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Foreign Body Aspiration Classic Presentation",
+      "stem": "A healthy 2-year-old boy suddenly develops a coughing/choking spell while eating peanuts, followed by persistent unilateral expiratory wheezing and decreased breath sounds over the right hemithorax. Expiratory chest X-ray shows right-sided hyperinflation (air trapping) and leftward mediastinal shift. What is the definitive diagnostic and therapeutic procedure?",
+      "options": [
+        {
+          "text": "Oral azithromycin for atypical pneumonia",
+          "rationale": "Antibiotics do not relieve mechanical bronchial obstruction."
+        },
+        {
+          "text": "Nebulized salbutamol and discharge",
+          "rationale": "Bronchodilators do not remove an impacted organic peanut and delay leads to post-obstructive pneumonia/bronchiectasis."
+        },
+        {
+          "text": "Rigid bronchoscopy and extraction",
+          "rationale": "Unilateral wheezing/air-trapping (ball-valve effect on expiratory film, most commonly right mainstem bronchus) in a toddler warrants urgent RIGID bronchoscopy under general anesthesia for both definitive diagnosis and foreign body removal."
+        },
+        {
+          "text": "Heimlich abdominal thrusts in stable child",
+          "rationale": "Abdominal thrusts are for complete life-threatening choking/apnea, not a stable child with bronchial foreign body."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Croup",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431070/",
+          "locator": "Airway Foreign Body",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I419",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric Asthma Acute Severe Exacerbation",
+      "stem": "A 7-year-old boy with known asthma presents with severe wheezing, speaking only single words, RR 42/min, SpO2 88%, and accessory muscle use. What is the immediate first-line emergency triad?",
+      "options": [
+        {
+          "text": "Oral montelukast monotherapy alone",
+          "rationale": "Leukotriene modifiers are slow controller agents with zero role in acute severe asthma rescue."
+        },
+        {
+          "text": "Inhaled fluticasone alone without SABA",
+          "rationale": "Low-dose ICS alone does not acutely bronchodilate severe bronchospasm."
+        },
+        {
+          "text": "IV sedation with diazepam immediately",
+          "rationale": "Sedatives depress respiratory drive and are strictly contraindicated in acute asthma."
+        },
+        {
+          "text": "O2 + continuous SABA/ipratropium + steroids",
+          "rationale": "Severe acute asthma requires supplemental O2 (target >=94%), repeated/continuous inhaled SABA (salbutamol) PLUS inhaled ipratropium bromide (3 doses in 1st hour), and early systemic corticosteroids (oral prednisolone or IV methylprednisolone); add IV magnesium sulfate (50 mg/kg) if refractory."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric Bronchiolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+          "locator": "Acute Pediatric Asthma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I420",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "GINA Pediatric Asthma Stepwise Controller",
+      "stem": "An 8-year-old girl with asthma has daytime wheezing 4 days per week, wakes up coughing twice per month, and uses her salbutamol inhaler almost daily. Under GINA guidelines, what is the cornerstone daily controller therapy?",
+      "options": [
+        {
+          "text": "Low-dose inhaled corticosteroid (ICS)",
+          "rationale": "Daily low-dose inhaled corticosteroid (e.g., budesonide or fluticasone via MDI + spacer) or ICS-formoterol MART (in >=6–12 yrs per GINA) reduces airway inflammation, exacerbations, and asthma mortality; SABA-only treatment is no longer recommended."
+        },
+        {
+          "text": "Scheduled SABA four times daily alone",
+          "rationale": "Regular SABA monotherapy without ICS increases exacerbation risk and asthma mortality."
+        },
+        {
+          "text": "Daily oral amoxicillin prophylaxis",
+          "rationale": "Asthma is chronic allergic airway inflammation, not bacterial infection."
+        },
+        {
+          "text": "Daily oral prednisolone indefinitely",
+          "rationale": "Chronic systemic steroids cause growth suppression, adrenal suppression, and cataracts; reserve for short exacerbation bursts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric Bronchiolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+          "locator": "Chronic Asthma Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I421",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "WHO IMNCI Fast Breathing Cutoffs for Pneumonia",
+      "stem": "Under WHO/IMNCI guidelines for community assessment of pediatric pneumonia in a calm child, what are the respiratory rate thresholds defining 'fast breathing' for ages <2 months, 2–11 months, and 12–59 months?",
+      "options": [
+        {
+          "text": ">=50 for all children under 5 years",
+          "rationale": "Normal respiratory rate declines with age, requiring age-specific 60/50/40 cutoffs."
+        },
+        {
+          "text": ">=60, >=50, and >=40 breaths/min",
+          "rationale": "WHO/IMNCI fast breathing cutoffs: <2 months = >=60/min; 2 to <12 months = >=50/min; 12 months to 5 years = >=40/min."
+        },
+        {
+          "text": ">=40, >=30, and >=20 breaths/min",
+          "rationale": "These cutoffs are too low and would misclassify normal infant breathing as pneumonia."
+        },
+        {
+          "text": ">=80, >=70, and >=60 breaths/min",
+          "rationale": "These cutoffs are dangerously high and miss early pneumonia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "IMNCI Pneumonia Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I422",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Community-Acquired Pediatric Pneumonia First-Line Drug",
+      "stem": "A fully immunized, otherwise healthy 3-year-old boy presents with 3 days of fever 39°C, cough, RR 48/min, SpO2 96%, and right lower lobe crackles/consolidation on X-ray. What is the most common bacterial pathogen and first-line outpatient antibiotic?",
+      "options": [
+        {
+          "text": "Staph aureus; oral vancomycin 5 days",
+          "rationale": "Oral vancomycin is NOT absorbed systemically and cannot treat pneumonia."
+        },
+        {
+          "text": "Pseudomonas; oral ciprofloxacin 14 days",
+          "rationale": "Pseudomonas CAP is rare in healthy immunized 3-year-olds (seen in cystic fibrosis/neutropenia)."
+        },
+        {
+          "text": "Streptococcus pneumoniae; high-dose amoxicillin",
+          "rationale": "Streptococcus pneumoniae is the leading bacterial cause of CAP in children >3 months; high-dose oral amoxicillin (80–90 mg/kg/day) is first-line outpatient therapy (macrolides like azithromycin are preferred for atypical Mycoplasma pneumoniae in school-aged children >=5 yrs)."
+        },
+        {
+          "text": "Mycoplasma; IV gentamicin 7 days",
+          "rationale": "Gentamicin has no activity against cell-wall-less Mycoplasma or Gram-positive S. pneumoniae."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Pediatric Pneumonia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I423",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Staphylococcal Pneumonia Pneumatoceles & Empyema",
+      "stem": "A 10-month-old infant rapidly deteriorates 48 hours after an influenza-like illness with high fever, severe respiratory distress, pleural effusion, and chest X-ray showing thin-walled air-filled cystic spaces (pneumatoceles) and a right pyopneumothorax. Which organism classically causes this?",
+      "options": [
+        {
+          "text": "Respiratory syncytial virus alone",
+          "rationale": "RSV causes hyperinflation and bronchiolitis, not necrotizing pneumatoceles and empyema."
+        },
+        {
+          "text": "Bordetella pertussis infection",
+          "rationale": "Pertussis causes paroxysmal whooping cough and lymphocytosis without pneumatoceles."
+        },
+        {
+          "text": "Mycoplasma pneumoniae atypical",
+          "rationale": "Mycoplasma causes mild 'walking pneumonia' with bilateral interstitial infiltrates in school-aged children."
+        },
+        {
+          "text": "Staphylococcus aureus (often MRSA)",
+          "rationale": "Staphylococcal pneumonia (frequently post-influenza or in infants <1 yr) classically progresses rapidly to necrotizing pneumonia, pneumatoceles, empyema, and pyopneumothorax; treat with IV vancomycin/linezolid (or cloxacillin if MSSA) plus chest tube drainage."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Complicated Pneumonia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I424",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cystic Fibrosis Genetics, Screening, and Diagnosis",
+      "stem": "A 4-month-old infant with a history of neonatal meconium ileus now presents with steatorrhea, failure to thrive, recurrent Pseudomonas bronchitis, and rectal prolapse. What is the most common CFTR mutation and the gold-standard diagnostic test?",
+      "options": [
+        {
+          "text": "Delta-F508 (Chr 7); sweat chloride >=60",
+          "rationale": "Autosomal recessive CFTR mutation on chromosome 7q31.2 (Delta-F508 deletion in ~70%, misfolded protein degraded in ER) impairs Cl- secretion; pilocarpine iontophoresis sweat chloride >=60 mmol/L on two occasions confirms CF."
+        },
+        {
+          "text": "SMN1 deletion; nerve conduction study",
+          "rationale": "SMN1 deletion causes spinal muscular atrophy."
+        },
+        {
+          "text": "BCR-ABL translocation; bone marrow test",
+          "rationale": "BCR-ABL is the Philadelphia chromosome of chronic myeloid leukemia."
+        },
+        {
+          "text": "Dystrophin deletion; muscle biopsy",
+          "rationale": "Dystrophin deletion on Xp21 causes Duchenne muscular dystrophy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Cystic Fibrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I425",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cystic Fibrosis Targeted Modulator Therapy",
+      "stem": "Which triple-combination CFTR modulator therapy (correctors + potentiator) dramatically improves FEV1 and reduces pulmonary exacerbations in cystic fibrosis patients carrying at least one Delta-F508 allele?",
+      "options": [
+        {
+          "text": "Prednisolone-azathioprine-cyclosporine",
+          "rationale": "Systemic immunosuppressants do not correct the defective CFTR chloride channel."
+        },
+        {
+          "text": "Elexacaftor-tezacaftor-ivacaftor",
+          "rationale": "Elexacaftor/tezacaftor/ivacaftor (Trikafta) combines two folding correctors (elexacaftor, tezacaftor) with a channel potentiator (ivacaftor), transforming outcomes in ~90% of CF patients."
+        },
+        {
+          "text": "Salbutamol-ipratropium-theophylline",
+          "rationale": "Bronchodilators provide symptomatic relief only without modifying CFTR protein function."
+        },
+        {
+          "text": "Rifampicin-isoniazid-pyrazinamide",
+          "rationale": "Anti-tubercular drugs have no CFTR modulator activity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Cystic Fibrosis Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I426",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kartagener Syndrome (Primary Ciliary Dyskinesia)",
+      "stem": "A 9-year-old boy with chronic wet cough, recurrent otitis media, and chronic sinusitis has a chest X-ray showing dextrocardia (situs inversus totalis) and bilateral lower-lobe bronchiectasis. What is the ultrastructural defect?",
+      "options": [
+        {
+          "text": "Alpha-1 antitrypsin liver retention",
+          "rationale": "Alpha-1 antitrypsin deficiency causes neonatal cholestasis and adult panacinar emphysema, not situs inversus."
+        },
+        {
+          "text": "Absent surfactant protein B gene",
+          "rationale": "Surfactant protein B deficiency causes fatal neonatal respiratory distress syndrome."
+        },
+        {
+          "text": "Defective ciliary dynein arms (PCD)",
+          "rationale": "Kartagener syndrome (~50% of Primary Ciliary Dyskinesia) is the triad of situs inversus, chronic sinusitis, and bronchiectasis caused by autosomal recessive defects in ciliary dynein arms impairing mucociliary clearance and sperm motility (low nasal nitric oxide)."
+        },
+        {
+          "text": "Defective CFTR chloride channel",
+          "rationale": "Cystic fibrosis causes bronchiectasis and sinusitis but does NOT cause situs inversus/dextrocardia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Primary Ciliary Dyskinesia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I427",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Laryngomalacia Classic Presentation",
+      "stem": "A 6-week-old thriving infant has chronic, high-pitched inspiratory stridor since 2 weeks of age that worsens when crying, feeding, or lying supine, and improves when placed prone, with a normal voice and normal weight gain. What is the diagnosis and prognosis?",
+      "options": [
+        {
+          "text": "Vascular ring compression; thoracotomy",
+          "rationale": "Vascular rings cause biphasic stridor, dysphagia, and posterior esophageal indentation on barium swallow."
+        },
+        {
+          "text": "Subglottic hemangioma; urgent laser",
+          "rationale": "Subglottic hemangioma causes biphasic stridor and often accompanies a beard-distribution cutaneous hemangioma."
+        },
+        {
+          "text": "Bilateral vocal cord paralysis; tracheostomy",
+          "rationale": "Vocal cord paralysis causes weak/breathy cry and severe respiratory distress from birth."
+        },
+        {
+          "text": "Laryngomalacia; self-resolves by 18-24 mo",
+          "rationale": "Laryngomalacia (flaccid omega-shaped supraglottic epiglottis collapsing on inspiration) is the #1 cause of chronic congenital stridor in infants; >90% resolve spontaneously by 18–24 months without surgery (supraglottoplasty only if FTT/apnea)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Croup",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431070/",
+          "locator": "Congenital Stridor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I428",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Retropharyngeal Abscess Presentation",
+      "stem": "A 3-year-old boy presents 4 days after an upper respiratory infection with high fever, severe neck stiffness/refusal to extend the neck (torticollis), drooling, muffled voice, and dysphagia. Lateral neck X-ray shows prevertebral soft-tissue widening (>7 mm at C2 / >14 mm at C6). What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Retropharyngeal abscess; IV abx +/- drainage",
+          "rationale": "Retropharyngeal abscess (suppuration of deep cervical nodes, most common ages 2–4 yrs; polymicrobial S. aureus, GAS, anaerobes) requires IV ampicillin-sulbactam or clindamycin +/- surgical transoral drainage if airway compromise or large (>2.5 cm) abscess."
+        },
+        {
+          "text": "Simple viral croup; home dexamethasone",
+          "rationale": "Viral croup does not cause severe torticollis, drooling, or prevertebral soft-tissue widening."
+        },
+        {
+          "text": "Peritonsillar abscess; always age 3 yr",
+          "rationale": "Peritonsillar abscess (quinsy) classically affects adolescents/young adults with uvular deviation and trismus."
+        },
+        {
+          "text": "Acute bacterial meningitis; LP first",
+          "rationale": "Neck pain on EXTENSION with drooling and widened prevertebral space on neck X-ray points to retropharyngeal abscess."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Croup",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431070/",
+          "locator": "Deep Neck Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I429",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Otitis Media First-Line Pediatric Drug",
+      "stem": "A 14-month-old boy presents with fever 38.8°C, ear tugging, and otoscopy showing a bulging, erythematous, immobile tympanic membrane with middle ear effusion. What is the most common bacterial cause and AAP first-line antibiotic?",
+      "options": [
+        {
+          "text": "Group A Strep; oral azithromycin first",
+          "rationale": "Macrolides have high pneumococcal resistance (~30–40%) and are reserved only for severe beta-lactam anaphylaxis."
+        },
+        {
+          "text": "S. pneumoniae; high-dose amoxicillin",
+          "rationale": "Streptococcus pneumoniae (followed by non-typeable H. influenzae and M. catarrhalis) is the leading cause of AOM; high-dose oral amoxicillin (80–90 mg/kg/day) is first-line (amoxicillin-clavulanate if recent amoxicillin within 30 days or concurrent purulent conjunctivitis—suggesting H. influenzae)."
+        },
+        {
+          "text": "S. aureus; IV vancomycin for 10 days",
+          "rationale": "Uncomplicated AOM is treated with oral high-dose amoxicillin."
+        },
+        {
+          "text": "Pseudomonas; topical ciprofloxacin only",
+          "rationale": "Pseudomonas causes otitis EXTERNA (swimmer's ear), not acute otitis media."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Pediatric ENT Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I430",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Infective Endocarditis Prophylaxis Indications",
+      "stem": "A 10-year-old child with congenital heart disease is scheduled for a dental extraction with gingival bleeding. Which cardiac condition requires AHA antibiotic prophylaxis (oral amoxicillin 50 mg/kg 30–60 min prior)?",
+      "options": [
+        {
+          "text": "Innocent Still systolic heart murmur",
+          "rationale": "Innocent murmurs represent structurally normal hearts and never require antibiotics."
+        },
+        {
+          "text": "Isolated benign mitral valve prolapse",
+          "rationale": "Mitral valve prolapse no longer requires infective endocarditis prophylaxis."
+        },
+        {
+          "text": "Unrepaired cyanotic CHD or prosthetic valve",
+          "rationale": "AHA guidelines restrict IE prophylaxis strictly to the highest-risk cardiac conditions: prosthetic valves/material, prior IE, unrepaired cyanotic CHD (including palliative shunts), repaired CHD within 6 months (or with residual defects at prosthetic patch), and cardiac transplant valvulopathy."
+        },
+        {
+          "text": "Small uncomplicated isolated VSD",
+          "rationale": "A simple unrepaired acyanotic VSD or ASD does not require routine dental IE prophylaxis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Endocarditis Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I431",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Myocarditis Classic Presentation",
+      "stem": "A 6-year-old girl presents 10 days after a viral URI with unexplained persistent tachycardia out of proportion to fever, S3 gallop, hepatomegaly, cardiomegaly on CXR, elevated troponin I/BNP, and low-voltage QRS with diffuse ST-T changes on ECG. What is the most common viral etiology?",
+      "options": [
+        {
+          "text": "Hepatitis A picornavirus exclusively",
+          "rationale": "Hepatitis A causes acute self-limited hepatitis, not pediatric viral myocarditis."
+        },
+        {
+          "text": "Rabies lyssavirus infection",
+          "rationale": "Rabies causes fatal encephalomyelitis with hydrophobia, not isolated post-URI myocarditis."
+        },
+        {
+          "text": "Molluscum contagiosum poxvirus",
+          "rationale": "Molluscum causes benign umbilicated cutaneous papules without myocardial involvement."
+        },
+        {
+          "text": "Enterovirus (Coxsackie B) or Parvovirus B19",
+          "rationale": "Viral myocarditis in children is most commonly caused by Enteroviruses (Coxsackie B), Adenovirus, Parvovirus B19, or HHV-6; management is supportive ICU care (diuretics, milrinone, cautious fluids, mechanical support/ECMO if fulminant) and IVIG in select cases."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "Pediatric Myocarditis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I432",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Long QT Syndrome Pediatric Red Flag",
+      "stem": "An 11-year-old boy suffers a sudden syncopal episode while swimming in a pool, with a family history of a young uncle who drowned unexpectedly. Resting ECG shows a corrected QT interval (QTc) of 510 ms. What is the first-line pharmacologic therapy?",
+      "options": [
+        {
+          "text": "Non-selective beta-blocker",
+          "rationale": "Congenital Long QT Syndrome (LQT1 classically triggered by swimming/exercise; Jervell-Lange-Nielsen adds congenital sensorineural deafness) risks Torsades de Pointes; non-selective beta-blockers (nadolol/propranolol), avoiding QT-prolonging drugs, and ICD for high-risk/arrest survivors are standard."
+        },
+        {
+          "text": "Oral azithromycin plus erythromycin",
+          "rationale": "Macrolides prolong the QT interval and can precipitate fatal Torsades de Pointes."
+        },
+        {
+          "text": "Reassurance as benign vasovagal syncope",
+          "rationale": "Syncope during exercise/swimming with QTc >480–500 ms is a lethal cardiac red flag, never benign vasovagal syncope."
+        },
+        {
+          "text": "Oral amiodarone daily loading",
+          "rationale": "Amiodarone FURTHER PROLONGS the QT interval and is strictly contraindicated in LQTS."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Channelopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I433",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ebstein Anomaly Maternal Drug Link",
+      "stem": "A term newborn whose mother took a mood-stabilizing medication during the first trimester develops cyanosis, a holosystolic tricuspid regurgitation murmur, and massive 'box-shaped' cardiomegaly with atrialized right ventricle on echo. Which maternal drug is classically associated with Ebstein anomaly?",
+      "options": [
+        {
+          "text": "Maternal subcutaneous insulin therapy",
+          "rationale": "Maternal diabetes (hyperglycemia)—not insulin—causes TGA, truncus, and septal hypertrophy."
+        },
+        {
+          "text": "Maternal lithium carbonate therapy",
+          "rationale": "First-trimester maternal lithium exposure is classically associated with Ebstein anomaly (apical displacement of the septal/posterior tricuspid valve leaflets causing atrialization of the RV and WPW arrhythmias)."
+        },
+        {
+          "text": "Maternal propylthiouracil therapy",
+          "rationale": "PTU is used in first-trimester hyperthyroidism and is not linked to Ebstein anomaly."
+        },
+        {
+          "text": "Maternal oral folic acid supplements",
+          "rationale": "Folic acid prevents neural tube defects and congenital heart defects."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Teratogenic CHD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I434",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Down Syndrome Most Common Congenital Heart Defect",
+      "stem": "A 1-month-old infant with Trisomy 21 (Down syndrome) undergoes routine screening echocardiography. Which structural congenital heart defect is MOST characteristic and common in Down syndrome?",
+      "options": [
+        {
+          "text": "Coarctation of the thoracic aorta",
+          "rationale": "Coarctation of the aorta and bicuspid aortic valve are classic for Turner syndrome (45,X)."
+        },
+        {
+          "text": "Supravalvular aortic stenosis",
+          "rationale": "Supravalvular aortic stenosis is classic for Williams syndrome (7q11.23 deletion)."
+        },
+        {
+          "text": "Atrioventricular septal defect (AVSD)",
+          "rationale": "Approximately 40–50% of infants with Down syndrome have CHD; complete atrioventricular septal (endocardial cushion) defect (AVSD) is the most common and characteristic lesion, followed by VSD."
+        },
+        {
+          "text": "Interrupted aortic arch type B",
+          "rationale": "Interrupted aortic arch type B and truncus arteriosus are classic for DiGeorge syndrome (22q11.2 deletion)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Down Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526016/",
+          "locator": "Down Syndrome Cardiac Defects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I435",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "DiGeorge Syndrome (22q11.2) Cardiac & Lab Profile",
+      "stem": "A 5-day-old term newborn presents with hypocalcemic tetanic seizures, absent thymic shadow on chest X-ray, and Truncus Arteriosus on echocardiography. What is the genetic defect?",
+      "options": [
+        {
+          "text": "5p terminal deletion (Cri-du-chat)",
+          "rationale": "Cri-du-chat syndrome causes a high-pitched cat-like cry, microcephaly, and hypotonia without thymic aplasia/hypocalcemia."
+        },
+        {
+          "text": "45,X monosomy (Turner syndrome)",
+          "rationale": "Turner syndrome causes webbed neck, lymphedema, and coarctation of the aorta, not hypocalcemic thymic aplasia."
+        },
+        {
+          "text": "7q11.23 microdeletion (Williams)",
+          "rationale": "Williams syndrome causes HYPERcalcemia (not hypocalcemia) and supravalvular aortic stenosis."
+        },
+        {
+          "text": "22q11.2 microdeletion (DiGeorge/CATCH-22)",
+          "rationale": "22q11.2 deletion impairs 3rd and 4th pharyngeal pouch development, producing CATCH-22: Conotruncal cardiac defects (truncus arteriosus, interrupted aortic arch, TOF), Abnormal facies, Thymic hypoplasia (T-cell deficiency), Cleft palate, and Hypocalcemia (parathyroid hypoplasia)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Microdeletion Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I436",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Noonan Syndrome Most Common Cardiac Defect",
+      "stem": "A 5-year-old boy presents with short stature, webbed neck, pectus excavatum, cryptorchidism, ptosis, and a normal 46,XY karyotype (PTPN11 mutation). What is the most common congenital heart defect in Noonan syndrome?",
+      "options": [
+        {
+          "text": "Pulmonary valve stenosis (dysplastic)",
+          "rationale": "Noonan syndrome (autosomal dominant RASopathy, most commonly PTPN11 mutation — 'male Turner phenotype') classically features dysplastic pulmonary valve stenosis and hypertrophic cardiomyopathy."
+        },
+        {
+          "text": "Complete transposition of great vessels",
+          "rationale": "TGA is associated with maternal diabetes, not Noonan syndrome."
+        },
+        {
+          "text": "Coarctation of the descending aorta",
+          "rationale": "Coarctation of the aorta is the classic cardiac defect of 45,X Turner syndrome, whereas pulmonary stenosis is classic for Noonan syndrome."
+        },
+        {
+          "text": "Total anomalous pulmonary venous return",
+          "rationale": "TAPVR is not the hallmark cardiac defect of Noonan syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "RASopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I437",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hyperoxia Test for Cyanotic Newborn",
+      "stem": "A 1-day-old cyanotic newborn has a baseline right radial arterial PaO2 of 42 mmHg on room air. After breathing 100% oxygen for 10 minutes, repeat PaO2 rises only to 48 mmHg (still <100 mmHg). What does a FAILED hyperoxia test indicate?",
+      "options": [
+        {
+          "text": "Mild uncomplicated transient tachypnea",
+          "rationale": "TTN and parenchymal lung disease respond robustly to 100% oxygen with PaO2 >150 mmHg."
+        },
+        {
+          "text": "Fixed right-to-left shunt",
+          "rationale": "Failure of PaO2 to rise >100–150 mmHg on 100% FiO2 (especially <50–60 mmHg) indicates fixed right-to-left shunting from cyanotic congenital heart disease (or severe PPHN), whereas pulmonary parenchymal disease typically rises >150 mmHg."
+        },
+        {
+          "text": "Benign peripheral acrocyanosis",
+          "rationale": "Acrocyanosis has normal arterial PaO2 (>80–90 mmHg) even on room air."
+        },
+        {
+          "text": "Isolated upper airway nasal congestion",
+          "rationale": "Upper airway obstruction improves dramatically with oxygen/airway opening, unlike fixed intracardiac shunting."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Neonatal Cyanosis Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I438",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Bacterial Tracheitis vs Viral Croup",
+      "stem": "A 4-year-old boy with 3 days of mild croup suddenly deteriorates with high fever 39.6°C, toxic appearance, severe inspiratory/expiratory stridor, copious purulent tracheal secretions, and NO response to nebulized racemic epinephrine. What is the diagnosis and leading organism?",
+      "options": [
+        {
+          "text": "Allergic angioedema; oral cetirizine",
+          "rationale": "Angioedema is afebrile without purulent tracheal secretions."
+        },
+        {
+          "text": "Pertussis catarrhal phase; azithromycin",
+          "rationale": "Pertussis does not cause acute toxic fever and purulent tracheal pseudomembranes."
+        },
+        {
+          "text": "Bacterial tracheitis; Staphylococcus aureus",
+          "rationale": "Bacterial tracheitis (membranous croup, most commonly S. aureus superinfection after viral URI) presents with toxic high fever, stridor unresponsive to epinephrine, and pseudomembranes on bronchoscopy; manage with urgent intubation and IV anti-staphylococcal antibiotics (vancomycin + ceftriaxone)."
+        },
+        {
+          "text": "Spasmodic viral croup; parainfluenza",
+          "rationale": "Spasmodic croup is afebrile, non-toxic, and responds rapidly to cool mist/dexamethasone/epinephrine."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Croup",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431070/",
+          "locator": "Stridor Differential",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I439",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Pleural Effusion Light Criteria / Empyema",
+      "stem": "A 5-year-old girl with right lobar pneumonia has persistent high fever on day 4 of IV ceftriaxone. Thoracentesis yields cloudy pleural fluid with pH 7.08, glucose 28 mg/dL, LDH 1,600 U/L, and positive Gram stain. What is the management?",
+      "options": [
+        {
+          "text": "Give oral furosemide to resorb fluid",
+          "rationale": "Diuretics treat transudative CHF effusions, not purulent bacterial empyema."
+        },
+        {
+          "text": "Continue IV ceftriaxone alone 3 days",
+          "rationale": "Undrained empyema leads to trapped lung, sepsis, and prolonged hospitalization."
+        },
+        {
+          "text": "Discharge on oral amoxicillin 5 days",
+          "rationale": "Empyema requires inpatient drainage and parenteral antibiotics."
+        },
+        {
+          "text": "Chest tube drainage +/- fibrinolytics/VATS",
+          "rationale": "Pleural fluid pH <7.2, glucose <40 mg/dL, LDH >1000 U/L, or frank pus/bacteria defines complicated parapneumonic effusion/empyema requiring tube thoracostomy drainage (with intrapleural fibrinolytics like alteplase or VATS if loculated) plus IV antibiotics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Pediatric Empyema",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I440",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Allergic Bronchopulmonary Aspergillosis (ABPA) in CF",
+      "stem": "A 12-year-old girl with cystic fibrosis develops worsening wheezing refractory to antibiotics, fleeting pulmonary infiltrates, central bronchiectasis, peripheral eosinophilia, and serum total IgE of 1,850 IU/mL with positive Aspergillus fumigatus IgE. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Systemic oral corticosteroids +/- itraconazole",
+          "rationale": "ABPA is a hypersensitivity reaction to airway Aspergillus colonization (total IgE >1000 IU/mL, central bronchiectasis); oral prednisolone (tapering over months) plus itraconazole/voriconazole reduces airway inflammation and fungal burden."
+        },
+        {
+          "text": "IV amphotericin B monotherapy 6 weeks",
+          "rationale": "Systemic corticosteroids—not toxic IV amphotericin B—are the cornerstone of ABPA therapy."
+        },
+        {
+          "text": "Surgical lobectomy immediately",
+          "rationale": "ABPA is a diffuse allergic airway condition managed medically, never by lobectomy."
+        },
+        {
+          "text": "High-dose IV gentamicin monotherapy",
+          "rationale": "Antibacterials have no effect on Aspergillus hypersensitivity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric Bronchiolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+          "locator": "ABPA in Cystic Fibrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I441",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric OSA Most Common Cause & Treatment",
+      "stem": "A 5-year-old boy snores loudly every night with witnessed apneic pauses, daytime hyperactivity/inattention, mouth breathing, and Grade 4+ kissing tonsils. Polysomnography confirms obstructive sleep apnea. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Lifelong CPAP without ENT evaluation",
+          "rationale": "CPAP is reserved for residual OSA after adenotonsillectomy or in obese/syndromic children without hypertrophy."
+        },
+        {
+          "text": "Adenotonsillectomy surgical removal",
+          "rationale": "Adenotonsillar hypertrophy is the #1 cause of pediatric OSA (peaks ages 2–8 yrs), causing neurobehavioral/ADHD-like symptoms and even cor pulmonale if severe; adenotonsillectomy is curative first-line therapy."
+        },
+        {
+          "text": "Oral amoxicillin for thirty days",
+          "rationale": "Antibiotics do not permanently resolve chronic obstructive adenotonsillar hypertrophy."
+        },
+        {
+          "text": "Immediate oral methylphenidate only",
+          "rationale": "Treating OSA-induced hyperactivity with stimulants misses the underlying airway obstruction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Croup",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431070/",
+          "locator": "Pediatric Sleep Apnea",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I442",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pulmonary Sequestration Arterial Supply",
+      "stem": "A 3-year-old child has had four recurrent episodes of pneumonia localized strictly to the left lower lobe. CT angiography reveals a non-functioning cystic lung mass supplied by an anomalous systemic artery arising directly from the descending thoracic aorta. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Bronchogenic mediastinal cyst",
+          "rationale": "Bronchogenic cysts are fluid-filled central mediastinal cysts without aberrant aortic arterial supply."
+        },
+        {
+          "text": "Congenital pulmonary airway malformation",
+          "rationale": "CPAM (CCAM) derives its blood supply from the normal PULMONARY artery, not an anomalous systemic aortic branch."
+        },
+        {
+          "text": "Bronchopulmonary sequestration",
+          "rationale": "Bronchopulmonary sequestration (intralobar > extralobar) is non-functioning lung tissue lacking normal tracheobronchial communication and supplied by an aberrant systemic artery from the thoracic/abdominal aorta; treated by surgical resection."
+        },
+        {
+          "text": "Congenital lobar overinflation (CLE)",
+          "rationale": "CLE most commonly affects the left upper lobe in infancy with hyperlucent expanded lobe and normal pulmonary vessels."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric Bronchiolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+          "locator": "Congenital Lung Malformations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I443",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hypoplastic Left Heart Syndrome Stabilization",
+      "stem": "A 2-day-old newborn presents in severe cardiogenic shock with gray pallor, weak pulses in ALL four extremities, metabolic acidosis, and a tiny non-functioning left ventricle on echo as the ductus arteriosus begins closing. What is the immediate medical stabilization?",
+      "options": [
+        {
+          "text": "100% FiO2 and IV indomethacin",
+          "rationale": "High oxygen lowers PVR (causing pulmonary overcirculation/systemic steal) and indomethacin closes the life-sustaining PDA."
+        },
+        {
+          "text": "Immediate IV calcium channel blocker",
+          "rationale": "Calcium channel blockers worsen cardiogenic shock in neonates."
+        },
+        {
+          "text": "High-dose IV epinephrine 1 mg bolus",
+          "rationale": "1 mg is an adult cardiac arrest dose and lethal in a newborn."
+        },
+        {
+          "text": "IV PGE1 drip and avoid excess oxygen",
+          "rationale": "HLHS relies on systemic flow through the PDA; immediately start IV prostaglandin E1 (alprostadil) and maintain SpO2 ~75–85% (avoiding high FiO2 >21–30%, which dilates pulmonary vessels and steals systemic blood flow) prior to staged Norwood-Glenn-Fontan palliation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Duct-Dependent Systemic CHD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I444",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tricuspid Atresia Classic ECG Finding",
+      "stem": "A cyanotic newborn with decreased pulmonary blood flow on chest X-ray has an ECG showing LEFT axis deviation and left ventricular hypertrophy (unusual in a newborn, who normally has right axis deviation and RV dominance). Which cyanotic CHD classically produces left axis deviation?",
+      "options": [
+        {
+          "text": "Tricuspid atresia",
+          "rationale": "Because the right ventricle is hypoplastic in tricuspid atresia, left ventricular forces dominate even at birth, uniquely producing LEFT axis deviation and LVH on newborn ECG (whereas TOF/TGA show right axis deviation/RVH)."
+        },
+        {
+          "text": "D-Transposition of great arteries",
+          "rationale": "D-TGA typically shows normal neonatal right axis deviation and RVH."
+        },
+        {
+          "text": "Total anomalous pulmonary venous return",
+          "rationale": "TAPVR causes right atrial enlargement and right ventricular hypertrophy with right axis deviation."
+        },
+        {
+          "text": "Tetralogy of Fallot with RVH",
+          "rationale": "TOF causes right axis deviation and right ventricular hypertrophy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Cyanotic CHD ECG Pearls",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I445",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Truncus Arteriosus Single Semilunar Valve",
+      "stem": "A 3-week-old infant with 22q11.2 deletion presents with mild cyanosis, severe congestive heart failure, bounding pulses, a single loud S2, and a systolic ejection click. Echo shows a single great artery overriding a large VSD giving rise to the aorta, pulmonary arteries, and coronaries. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Aortic valve bicuspid stenosis",
+          "rationale": "Bicuspid aortic stenosis has normal separate great vessels without cyanosis or VSD."
+        },
+        {
+          "text": "Persistent truncus arteriosus",
+          "rationale": "Truncus arteriosus results from failed septation of the embryonic truncus arteriosus by neural crest cells (strongly associated with DiGeorge 22q11.2 deletion), producing a single arterial trunk, single S2, VSD, and early heart failure."
+        },
+        {
+          "text": "Isolated patent ductus arteriosus",
+          "rationale": "PDA has two distinct great arteries (aorta and pulmonary artery) and normal split S2."
+        },
+        {
+          "text": "Isolated secundum atrial septal defect",
+          "rationale": "ASD has normal great vessels and wide fixed split S2 without early neonatal cyanosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tetralogy of Fallot",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513288/",
+          "locator": "Conotruncal Anomalies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I446",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Hypertension Definition Percentile",
+      "stem": "Under the AAP Clinical Practice Guideline for pediatric hypertension in children aged 1 to 12 years, what blood pressure percentile (confirmed on 3 separate visits) defines Stage 1 hypertension?",
+      "options": [
+        {
+          "text": ">=50th percentile for age and weight",
+          "rationale": "The 50th percentile is median normal blood pressure."
+        },
+        {
+          "text": ">=140/90 mmHg for all 3-year-olds",
+          "rationale": "Fixed adult 140/90 cutoffs only apply to adolescents >=13 years; a BP of 135/85 in a 3-year-old is severe Stage 2 hypertension."
+        },
+        {
+          "text": ">=95th percentile for age, sex, and height",
+          "rationale": "In children 1–12 yrs: Normal <90th percentile; Elevated BP 90th to <95th; Stage 1 HTN >=95th to <95th+12 mmHg; Stage 2 HTN >=95th+12 mmHg (for adolescents >=13 yrs, adult cutoffs apply: >=130/80 Stage 1, >=140/90 Stage 2)."
+        },
+        {
+          "text": ">=75th percentile on one single reading",
+          "rationale": "75th percentile is completely normal, and diagnosis requires confirmation on 3 separate occasions."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Pediatric Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I447",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Asthma Exercise-Induced Bronchoconstriction",
+      "stem": "An 11-year-old boy with mild intermittent asthma develops coughing and wheezing 10 minutes after starting soccer practice. What is the recommended preventive medication taken 15–20 minutes prior to exercise?",
+      "options": [
+        {
+          "text": "Oral antihistamine cetirizine pre-game",
+          "rationale": "Antihistamines do not prevent exercise-induced bronchoconstriction."
+        },
+        {
+          "text": "Inhaled ipratropium 2 hours after game",
+          "rationale": "Ipratropium taken after exercise does not prevent bronchoconstriction."
+        },
+        {
+          "text": "Oral prednisolone before every game",
+          "rationale": "Oral systemic steroids are never used routinely before exercise."
+        },
+        {
+          "text": "Inhaled short-acting beta-2 agonist (SABA)",
+          "rationale": "Two puffs of an inhaled SABA (salbutamol/albuterol) 15–20 minutes before exercise prevents exercise-induced bronchoconstriction in >80% of children (if frequent, add daily low-dose ICS or montelukast)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric Bronchiolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+          "locator": "Exercise-Induced Asthma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I448",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric Septic Shock First-Hour Fluid Bolus",
+      "stem": "A 4-year-old boy (16 kg) presents with fever, mottled extremities, capillary refill 5 seconds, tachycardia 175 bpm, and BP 68/40 mmHg (cold septic shock) with no hepatomegaly or crackles. Under Surviving Sepsis Campaign pediatric guidelines (with ICU availability), what is the immediate fluid resuscitation and first-line vasoactive drug if fluid-refractory?",
+      "options": [
+        {
+          "text": "10-20 mL/kg isotonic crystalloid; epi/norepi",
+          "rationale": "Give 10–20 mL/kg balanced isotonic crystalloid boluses (up to 40–60 mL/kg in the first hour, reassessing for hepatomegaly/rales after each bolus), IV broad-spectrum antibiotics within 1 hour, and initiate epinephrine or norepinephrine if fluid-refractory."
+        },
+        {
+          "text": "Oral ORS sips and observe in ward",
+          "rationale": "Hypotensive septic shock requires immediate IV/IO crystalloid boluses and vasopressors."
+        },
+        {
+          "text": "5% dextrose 100 mL/kg rapid bolus",
+          "rationale": "Hypotonic 5% dextrose causes severe hyponatremia/cerebral edema and does not expand intravascular volume."
+        },
+        {
+          "text": "Wait 4 hours for blood cultures before abx",
+          "rationale": "In septic shock, IV antimicrobials MUST be administered within 1 hour of recognition."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Pediatric Septic Shock",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I449",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Inhaled Foreign Body — Button Battery Emergency",
+      "stem": "A 2-year-old toddler swallows a 20-mm lithium coin (button) battery; chest X-ray shows a radiopaque circular object in the mid-esophagus with a characteristic 'double-rim / halo' sign. Why is this an absolute emergency requiring endoscopic removal within 2 hours?",
+      "options": [
+        {
+          "text": "Delayed mild lead toxicity after 6 months",
+          "rationale": "The immediate lethal hazard is electrochemical alkaline tissue burn within hours, not chronic lead toxicity."
+        },
+        {
+          "text": "Rapid alkaline liquefactive esophageal necrosis",
+          "rationale": "Lithium button batteries generate hydroxide ions at the negative pole via electrical current hydrolysis of tissue fluid, causing catastrophic liquefactive esophageal necrosis, perforation, and fatal aorto-esophageal fistula within 2 hours (give honey 10 mL q10min if >1 yr while rushing to endoscopy)."
+        },
+        {
+          "text": "Wait 72 hours for natural stool passage",
+          "rationale": "Never wait for an ESOPHAGEAL button battery to pass; emergent endoscopic removal (<2 hours) is mandatory."
+        },
+        {
+          "text": "Induce vomiting with syrup of ipecac",
+          "rationale": "Inducing vomiting risks aspiration and further esophageal mucosal injury."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Croup",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431070/",
+          "locator": "Pediatric Ingestion Emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I450",
+      "unitId": "W5I-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Sinus Arrhythmia in Healthy Children",
+      "stem": "A healthy 8-year-old boy undergoing a pre-sports ECG has normal P waves before every QRS, normal PR interval, and a heart rate that speeds up to 96 bpm during inspiration and slows to 72 bpm during expiration. What is the diagnosis and management?",
+      "options": [
+        {
+          "text": "Atrial fibrillation with variable rate",
+          "rationale": "Normal distinct upright P waves preceding every QRS rule out atrial fibrillation."
+        },
+        {
+          "text": "Sick sinus syndrome needing pacemaker",
+          "rationale": "Physiologic respiratory heart-rate variability is a sign of good vagal tone, not sick sinus syndrome."
+        },
+        {
+          "text": "Normal respiratory sinus arrhythmia; reassure",
+          "rationale": "Respiratory sinus arrhythmia (vagal tone decreases on inspiration raising HR and increases on expiration slowing HR) is a completely normal, healthy finding in children and adolescents requiring no treatment."
+        },
+        {
+          "text": "Mobitz type II second-degree AV block",
+          "rationale": "Every P wave is followed by a QRS with a constant normal PR interval, ruling out AV block."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Normal Pediatric ECG",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

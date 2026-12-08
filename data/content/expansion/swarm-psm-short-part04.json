@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-psm-short-part04",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5J151",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BMW Rules 2016: Yellow Bin Segregation",
+      "stem": "Under India's Bio-Medical Waste Management Rules 2016, an operating room nurse has blood-soaked cotton gauze, discarded placenta, and expired cytotoxic vials. Into which color-coded container must all three be segregated?",
+      "options": [
+        {
+          "text": "Blue cardboard box with blue liner for glassware disinfection",
+          "rationale": "Blue box is for broken/discarded glassware and metallic body implants."
+        },
+        {
+          "text": "White puncture-proof translucent container for dry heat sterilization",
+          "rationale": "White container is strictly for metal sharps (needles, scalpels, blades)."
+        },
+        {
+          "text": "Red non-chlorinated plastic bag for autoclaving and plastic recycling",
+          "rationale": "Red bag is for contaminated recyclable plastics (IV tubing, syringes without needles, catheters, gloves)."
+        },
+        {
+          "text": "Yellow non-chlorinated plastic bag for incineration or plasma pyrolysis",
+          "rationale": "Yellow bag holds human/animal anatomical waste, soiled blood-soaked dressings, expired/discarded medicines, cytotoxic drugs, and microbiology lab cultures."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO — Health-care Waste Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/health-care-waste",
+          "locator": "Waste categories, segregation & disposal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J152",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BMW Rules 2016: Red Bag Contents",
+      "stem": "After removing a Foley catheter, IV infusion tubing, and a plastic syringe (with needle already sheared off into a sharp container), where must a ward nurse dispose of these contaminated plastic items under BMW 2016?",
+      "options": [
+        {
+          "text": "Yellow non-chlorinated bag destined for high-temperature incineration",
+          "rationale": "Incinerating PVC/plastics generates toxic dioxins and furans; contaminated plastics go in the Red bag."
+        },
+        {
+          "text": "Blue puncture-proof box destined for autoclaving and glass recycling",
+          "rationale": "Blue box is exclusively for glassware (vials, ampoules) and metallic implants."
+        },
+        {
+          "text": "Red non-chlorinated plastic bag destined for autoclaving, shredding, and recycling",
+          "rationale": "Red bag collects contaminated recyclable plastic/rubber waste (tubing, bottles, IV sets, catheters, syringes without fixed needles, gloves)."
+        },
+        {
+          "text": "Black municipal bin destined for routine sanitary landfill disposal",
+          "rationale": "Black bin is for non-infectious general municipal waste only, not blood-contaminated catheters."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Health-care Waste Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/health-care-waste",
+          "locator": "Waste categories, segregation & disposal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J153",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BMW Rules 2016: White Container Sharps Disposal",
+      "stem": "Under Bio-Medical Waste Management Rules 2016, which waste category belongs exclusively in the White (translucent) puncture-proof, leak-proof, tamper-proof container?",
+      "options": [
+        {
+          "text": "Waste sharps including hypodermic needles, scalpel blades, and syringes with fixed needles",
+          "rationale": "White container is dedicated to metal sharps (needles, blades, lancets, syringes with fixed needles) treated by autoclaving/dry heat + shredding/encapsulation."
+        },
+        {
+          "text": "Broken glass ampoules, empty medicine vials, and glass microscope slides",
+          "rationale": "Glassware (broken or intact vials/ampoules) goes into the Blue puncture-proof box, not White."
+        },
+        {
+          "text": "Used nitrile examination gloves and empty plastic saline bottles",
+          "rationale": "Contaminated recyclable plastics go into the Red bag."
+        },
+        {
+          "text": "Blood-soaked surgical sponges and amputated necrotic limb tissue",
+          "rationale": "Soiled dressings and anatomical waste go into the Yellow bag."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Health-care Waste Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/health-care-waste",
+          "locator": "Waste categories, segregation & disposal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J154",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BMW Rules 2016: Blue Cardboard Box",
+      "stem": "A ward pharmacist discards empty glass penicillin vials and a surgeon removes a fractured titanium orthopedic plate during revision surgery. Under BMW 2016, where are both items disposed?",
+      "options": [
+        {
+          "text": "Red plastic bag for microwaving and plastic pelletization",
+          "rationale": "Red is strictly for contaminated recyclable plastics/rubber."
+        },
+        {
+          "text": "Blue puncture-proof cardboard box for disinfection and recycling",
+          "rationale": "Blue category specifically receives broken/discarded glassware (except cytotoxic-contaminated glass, which goes to Yellow) and metallic body implants."
+        },
+        {
+          "text": "White translucent sharp container for foundry smelting or encapsulation",
+          "rationale": "White is for waste sharps (needles/blades), whereas glass vials and metallic implants go in Blue."
+        },
+        {
+          "text": "Yellow non-chlorinated bag for deep burial or rotary kiln incineration",
+          "rationale": "Glass and metal implants cannot be incinerated."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Health-care Waste Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/health-care-waste",
+          "locator": "Waste categories, segregation & disposal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J155",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BMW Rules 2016: Blood Bag and Microbiology Waste Pre-Treatment",
+      "stem": "Before handing over discarded blood bags and live microbiology culture plates in the Yellow bag to the Common Bio-Medical Waste Treatment Facility (CBWTF), what mandatory on-site step is required under BMW 2016?",
+      "options": [
+        {
+          "text": "Direct disposal into the municipal sewer line after diluting with tap water",
+          "rationale": "Untreated blood bags and live cultures must never be flushed into municipal sewers."
+        },
+        {
+          "text": "On-site pre-treatment by autoclaving or non-chlorinated chemical disinfection",
+          "rationale": "Microbiology lab waste, blood bags, and live attenuated vaccine vials must be pre-treated on-site per WHO/NACO guidelines before placement in the Yellow bag for final disposal."
+        },
+        {
+          "text": "Open-air burning in a hospital courtyard drum to reduce volume",
+          "rationale": "Open burning of biomedical waste is strictly illegal."
+        },
+        {
+          "text": "Soaking in 10% concentrated hydrochloric acid inside a Red plastic bag",
+          "rationale": "Chlorinated/acidic mixtures are prohibited for pre-treatment; non-chlorinated disinfectants or autoclaving are mandated."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Health-care Waste Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/health-care-waste",
+          "locator": "Waste categories, segregation & disposal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J156",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Reference Protein and Net Protein Utilization (NPU)",
+      "stem": "Which natural food is used as the nutritional 'reference protein' with a Net Protein Utilization (NPU) of approximately 96 and a Biological Value approaching 100?",
+      "options": [
+        {
+          "text": "Hen's egg containing all essential amino acids in optimal human proportions",
+          "rationale": "Egg protein is the gold-standard reference protein (NPU ~96, BV ~94–100) because its essential amino acid profile closely matches human requirements."
+        },
+        {
+          "text": "Cow's milk due to its high casein and lactose concentration",
+          "rationale": "Milk has high quality (NPU ~81) but is lower than egg."
+        },
+        {
+          "text": "Polished rice due to its superior digestibility in weaning infants",
+          "rationale": "Cereals are deficient in lysine and have NPU around 57."
+        },
+        {
+          "text": "Soybean due to its high crude protein percentage by dry weight",
+          "rationale": "Soybean has high protein quantity (~43%), but lower NPU (~55–61) than egg due to limiting methionine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J157",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Limiting Amino Acids in Cereals vs Pulses",
+      "stem": "In traditional Indian vegetarian diets combining rice or wheat with lentils (dal), why does the mixture achieve much higher protein quality than either food eaten alone?",
+      "options": [
+        {
+          "text": "Cereals lack tryptophan while pulses lack leucine creating complete absorption",
+          "rationale": "Maize specifically lacks tryptophan/niacin, but the classic cereal-pulse pair is lysine vs methionine."
+        },
+        {
+          "text": "Cereals lack lysine/threonine while pulses lack methionine creating mutual supplementation",
+          "rationale": "Cereals are rich in methionine but deficient in lysine; pulses are rich in lysine but deficient in methionine and cysteine."
+        },
+        {
+          "text": "Pulses neutralize phytates in cereals to double dietary iron bioavailability",
+          "rationale": "Both cereals and pulses contain phytates; vitamin C, not pulse protein, enhances iron absorption."
+        },
+        {
+          "text": "Cereals supply vitamin B12 while pulses supply intrinsic factor for uptake",
+          "rationale": "Neither cereals nor pulses naturally contain vitamin B12."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J158",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Endemic Pellagra in Maize and Jowar Eaters",
+      "stem": "A rural agricultural worker whose staple diet consists almost exclusively of jowar (sorghum) develops photosensitive Casal necklace dermatitis, chronic diarrhea, and confusion. What metabolic mechanism causes his niacin deficiency?",
+      "options": [
+        {
+          "text": "Complete absence of dietary fat preventing micellar niacin absorption",
+          "rationale": "Niacin (vitamin B3) is water-soluble and does not require dietary fat for absorption."
+        },
+        {
+          "text": "Presence of avidin glycoprotein in jowar irreversibly binding biotin",
+          "rationale": "Avidin is found in raw egg whites and causes biotin deficiency."
+        },
+        {
+          "text": "Excess dietary leucine in jowar inhibits conversion of tryptophan to niacin",
+          "rationale": "Both maize (niacin bound as niacytin + low tryptophan) and jowar (excess leucine inhibiting quinolinate phosphoribosyltransferase) precipitate pellagra."
+        },
+        {
+          "text": "Presence of thiaminase enzyme in jowar destroying intestinal B vitamins",
+          "rationale": "Thiaminase is found in raw fish/ferns and causes beriberi, not pellagra."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J159",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Epidemic Dropsy: Adulterant and Toxin",
+      "stem": "Several families in a town develop bilateral non-pitting leg edema, watery diarrhea, congestive heart failure, and elevated intraocular pressure (glaucoma) after buying loose mustard oil. Which adulterant and toxin are responsible?",
+      "options": [
+        {
+          "text": "Argemone mexicana oil containing the toxic alkaloid sanguinarine",
+          "rationale": "Argemone oil adulteration of mustard oil introduces sanguinarine, which inhibits pyruvate oxidation and causes widespread capillary dilatation (epidemic dropsy), detected by nitric acid or paper chromatography tests."
+        },
+        {
+          "text": "Claviceps fusiformis fungus producing vasoconstrictive ergot alkaloids",
+          "rationale": "Ergotism causes nausea, vomiting, and peripheral vasospasm/gangrene, not epidemic dropsy."
+        },
+        {
+          "text": "Lathyrus sativus flour containing beta-oxalyl amino alanine (BOAA)",
+          "rationale": "Lathyrus sativus (kesari dal) causes neurolathyrism (spastic paraparesis), not epidemic dropsy."
+        },
+        {
+          "text": "Aspergillus flavus mold producing hepatotoxic aflatoxin B1",
+          "rationale": "Aflatoxin causes acute hepatic necrosis and hepatocellular carcinoma, not dropsy or glaucoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J160",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Neurolathyrism: Toxin and Prevention",
+      "stem": "A cluster of young men in a drought-affected village who consumed large quantities of kesari dal (Lathyrus sativus) develop progressive spastic paraparesis with scissor gait. What is the causative neurotoxin and household removal method?",
+      "options": [
+        {
+          "text": "Beta-oxalyl amino alanine (BOAA) removed by steeping or parboiling the pulse",
+          "rationale": "BOAA is a water-soluble excitotoxin; steeping in hot water (discarding the water) or parboiling removes >80% of the toxin, and vitamin C prophylaxis helps."
+        },
+        {
+          "text": "Sanguinarine removed by heating the pulse with concentrated nitric acid",
+          "rationale": "Sanguinarine causes epidemic dropsy from argemone oil, and nitric acid is a lab test, not a cooking step."
+        },
+        {
+          "text": "Aflatoxin B1 destroyed completely by boiling the dal for ten minutes",
+          "rationale": "Aflatoxin is heat-stable and causes liver injury rather than spastic paraparesis."
+        },
+        {
+          "text": "Pyrrolizidine alkaloids removed by sun-drying the seeds for two days",
+          "rationale": "Pyrrolizidine alkaloids from Crotalaria seeds cause endemic ascites (hepatic veno-occlusive disease)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J161",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ICDS Supplementary Nutrition Norms for Children",
+      "stem": "Under India's Integrated Child Development Services (ICDS), what daily energy and protein supplement is mandated for a normally nourished child aged 6 to 72 months?",
+      "options": [
+        {
+          "text": "800 kilocalories and 20 to 25 grams of protein per day",
+          "rationale": "800 kcal and 20–25 g protein is the enhanced norm specifically for severely malnourished children."
+        },
+        {
+          "text": "300 kilocalories and 8 to 10 grams of protein per day",
+          "rationale": "300 kcal and 8–10 g protein was the older pre-2009 ICDS child norm (now 500 kcal)."
+        },
+        {
+          "text": "600 kilocalories and 18 to 20 grams of protein per day",
+          "rationale": "600 kcal and 18–20 g protein is the norm for pregnant and lactating women."
+        },
+        {
+          "text": "500 kilocalories and 12 to 15 grams of protein per day",
+          "rationale": "ICDS norms: Children 6–72 mo = 500 kcal & 12–15 g protein; Severely malnourished (SAM) children = 800 kcal & 20–25 g protein; Pregnant/lactating women = 600 kcal & 18–20 g protein."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J162",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mid-Day Meal (PM POSHAN) Nutritional Norm",
+      "stem": "Under India's PM POSHAN (Mid-Day Meal Scheme), a primary school child (Classes I–V) receives a cooked school lunch designed to provide what proportion of daily requirements?",
+      "options": [
+        {
+          "text": "250 kilocalories and 5 grams of protein provided strictly as dry biscuits",
+          "rationale": "PM POSHAN mandates hot cooked meals meeting 450 kcal / 12 g protein."
+        },
+        {
+          "text": "700 kilocalories and 20 grams of protein covering two-thirds of daily calories",
+          "rationale": "700 kcal + 20 g protein is the norm for Upper Primary (Classes VI–VIII), not Primary."
+        },
+        {
+          "text": "450 kilocalories and 12 grams of protein covering roughly one-third of daily calories",
+          "rationale": "PM POSHAN provides 450 kcal + 12 g protein for Primary (Classes I–V) and 700 kcal + 20 g protein for Upper Primary (Classes VI–VIII) for at least 200 days/year."
+        },
+        {
+          "text": "1,200 kilocalories and 40 grams of protein replacing all household meals",
+          "rationale": "Mid-Day Meal is a supplement (~1/3 calories, 1/2 protein), never a substitute for home food."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J163",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Salt Iodization Standard in India",
+      "stem": "Under India's National Iodine Deficiency Disorders Control Programme (NIDDCP), what is the minimum mandatory iodine concentration in iodized salt at the production level and at the consumer level?",
+      "options": [
+        {
+          "text": "At least 10 ppm at production level and 5 ppm at consumer level",
+          "rationale": "5 ppm at consumer level delivers only 50 mcg/day, insufficient to prevent goiter."
+        },
+        {
+          "text": "At least 50 ppm at production level and 30 ppm at consumer level",
+          "rationale": "30 ppm is the production threshold, while 15 ppm is the consumer threshold."
+        },
+        {
+          "text": "At least 100 ppm at production level and 50 ppm at consumer level",
+          "rationale": "50–100 ppm exceeds Indian statutory standards and risks iodine-induced hyperthyroidism."
+        },
+        {
+          "text": "At least 30 ppm at production level and 15 ppm at consumer level",
+          "rationale": "To ensure 150 mcg daily iodine intake from 10 g salt, FSSAI/NIDDCP mandates ≥30 ppm at manufacture and ≥15 ppm at retail/consumer level."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J164",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Gomez vs Waterlow Classification of Malnutrition",
+      "stem": "A community pediatrician evaluates a 3-year-old child whose Weight-for-Age is 68% of the reference median. According to the Gomez classification, which grade of malnutrition does this represent?",
+      "options": [
+        {
+          "text": "Grade III severe malnutrition below 60% of expected weight-for-age",
+          "rationale": "Grade III requires Weight-for-Age <60%."
+        },
+        {
+          "text": "Grade I mild malnutrition between 75% and 89.9% of expected weight-for-age",
+          "rationale": "68% falls below the 75% cutoff for Grade I."
+        },
+        {
+          "text": "Normal nutritional status because weight-for-age exceeds sixty percent",
+          "rationale": "Normal under Gomez requires >90% weight-for-age."
+        },
+        {
+          "text": "Grade II moderate malnutrition between 60% and 74.9% of expected weight-for-age",
+          "rationale": "Gomez classification (Weight-for-Age): >90% normal; 75–89.9% Grade I (mild); 60–74.9% Grade II (moderate); <60% Grade III (severe)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J165",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Silicosis Classic Radiologic and Clinical Complication",
+      "stem": "A 48-year-old sandblaster and granite quarry worker presents with progressive dyspnea. Chest radiograph shows upper-lobe nodular opacities with peripheral 'eggshell' calcification of hilar lymph nodes. Which complication is he uniquely predisposed to develop?",
+      "options": [
+        {
+          "text": "Pleural mesothelioma arising from parietal pleural plaques",
+          "rationale": "Pleural mesothelioma and lower-lobe fibrosis are hallmarks of asbestosis, not silicosis."
+        },
+        {
+          "text": "Monday morning chest tightness improving steadily by Friday",
+          "rationale": "Monday morning fever/chest tightness is the hallmark of byssinosis (cotton dust)."
+        },
+        {
+          "text": "Diffuse basal honeycombing with asbestos ferruginous bodies in sputum",
+          "rationale": "Lower-lobe fibrosis and ferruginous bodies characterize asbestosis."
+        },
+        {
+          "text": "Pulmonary tuberculosis (silicotuberculosis) due to impaired alveolar macrophage killing",
+          "rationale": "Crystalline silica (0.5–3 µm) is directly toxic to macrophages, causing upper-lobe fibrosis, eggshell hilar calcification, and dramatically heightened TB risk."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pneumoconiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Occupational dust diseases & prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J166",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Byssinosis (Monday Fever) Occupational Exposure",
+      "stem": "A 36-year-old textile mill worker in the carding room reports severe chest tightness, wheezing, and cough every Monday morning upon returning to work after the weekend, with symptoms improving later in the week. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Bagassosis caused by Thermoactinomyces sacchari in moldy sugarcane fiber",
+          "rationale": "Bagassosis is hypersensitivity pneumonitis in sugarcane workers, without classic Monday-only periodicity."
+        },
+        {
+          "text": "Farmer's lung caused by Micropolyspora faeni in moldy hay",
+          "rationale": "Farmer's lung affects agricultural workers exposed to moldy hay."
+        },
+        {
+          "text": "Siderosis caused by inhalation of metallic iron oxide welding fumes",
+          "rationale": "Siderosis is a benign pneumoconiosis of welders/iron miners without asthma-like Monday tightness."
+        },
+        {
+          "text": "Byssinosis caused by inhalation of raw cotton dust endotoxin",
+          "rationale": "Byssinosis ('brown lung' / Monday chest tightness) occurs in cotton, flax, and hemp mill workers due to bacterial endotoxins in raw fiber dust."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pneumoconiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Occupational dust diseases & prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J167",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bagassosis Prevention in Sugarcane Industry",
+      "stem": "Workers in a paper mill utilizing crushed sugarcane residue (bagasse) develop acute fever, cough, and diffuse micronodular pulmonary infiltrates. Which simple storage intervention prevents this occupational disease?",
+      "options": [
+        {
+          "text": "Heating dry bagasse bales in open furnaces to burn off silica dust",
+          "rationale": "Bagassosis is a fungal hypersensitivity pneumonitis, not silica dust fibrosis."
+        },
+        {
+          "text": "Replacing cotton masks with standard paper surgical masks during harvesting",
+          "rationale": "Basic paper masks do not filter thermophilic actinomycete spores."
+        },
+        {
+          "text": "Providing oral isoniazid prophylaxis to all sugarcane mill employees",
+          "rationale": "Isoniazid prevents tuberculosis, not Thermoactinomyces hypersensitivity pneumonitis."
+        },
+        {
+          "text": "Maintaining moisture above 20% and spraying bagasse with 2% propionic acid",
+          "rationale": "Bagassosis is caused by Thermoactinomyces sacchari growing in dry moldy bagasse; keeping moisture >20% and spraying 2% propionic acid (a fungicide) prevents fungal growth."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pneumoconiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Occupational dust diseases & prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J168",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Respirable Dust Particle Size Causing Pneumoconiosis",
+      "stem": "Occupational dust particles of which aerodynamic diameter range penetrate past the mucociliary escalator to reach the alveoli and cause pneumoconiosis?",
+      "options": [
+        {
+          "text": "0.5 to 3 micrometers settling directly within terminal bronchioles and alveoli",
+          "rationale": "Particles >10 µm trap in the nose/pharynx, 3–10 µm trap in upper airways, 0.5–3 µm deposit in alveoli (most fibrogenic), and <0.5 µm are mostly exhaled."
+        },
+        {
+          "text": "5 to 15 micrometers exclusively bypassing the nasal turbinates",
+          "rationale": "Particles >5 µm are predominantly cleared by the mucociliary escalator."
+        },
+        {
+          "text": "10 to 50 micrometers impacting directly onto alveolar capillary walls",
+          "rationale": "Particles >10 µm are filtered out in the nasopharynx and never reach alveoli."
+        },
+        {
+          "text": "Less than 0.1 micrometers permanently embedding in alveolar septa",
+          "rationale": "Ultrafine particles <0.5 µm behave like gases and are largely exhaled by Brownian motion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pneumoconiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Occupational dust diseases & prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J169",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Occupational Lead Poisoning Screening Test",
+      "stem": "A storage-battery factory conducts routine health surveillance of workers exposed to inorganic lead. Which early laboratory biomarker is most sensitive for detecting biological lead effect on heme synthesis?",
+      "options": [
+        {
+          "text": "Severe microcytic anemia with hemoglobin below 7 g/dL on routine smear",
+          "rationale": "Anemia and basophilic stippling are late findings, not the earliest screening markers."
+        },
+        {
+          "text": "Elevated serum unconjugated bilirubin with positive direct Coombs test",
+          "rationale": "Lead does not cause autoimmune Coombs-positive hemolysis."
+        },
+        {
+          "text": "Presence of radiodense lead lines on adult femoral shaft radiographs",
+          "rationale": "Metaphyseal lead lines appear in growing children, not adult factory workers."
+        },
+        {
+          "text": "Elevated urinary aminolevulinic acid (ALA) and free erythrocyte protoporphyrin",
+          "rationale": "Lead inhibits ALA dehydratase and ferrochelatase, causing early rises in urinary ALA (>5 mg/L), coproporphyrin III, and blood zinc/free erythrocyte protoporphyrin; blood lead >70 µg/dL indicates clinical toxicity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Lead Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541097/",
+          "locator": "Heavy metal poisoning & chelation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J170",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Factories Act 1948: Safety Officer and Creche Thresholds",
+      "stem": "Under India's Factories Act 1948, a manufacturing plant must provide a dedicated crèche for children under 6 years when employing more than how many women workers, and a welfare officer when employing how many total workers?",
+      "options": [
+        {
+          "text": "More than 100 women workers for a crèche and 100 workers for a welfare officer",
+          "rationale": "The crèche threshold is >30 women and welfare officer is ≥500 workers."
+        },
+        {
+          "text": "More than 10 women workers for a crèche and 250 workers for a welfare officer",
+          "rationale": "250 workers is the threshold for a canteen, not a welfare officer."
+        },
+        {
+          "text": "More than 30 women workers for a crèche and 500 or more workers for a welfare officer",
+          "rationale": "Factories Act thresholds: >30 women = crèche; >250 workers = canteen; ≥500 workers = welfare officer; ≥1,000 workers = safety officer; 48 hours/week max work."
+        },
+        {
+          "text": "More than 50 women workers for a crèche and 1,000 workers for a welfare officer",
+          "rationale": "1,000 workers is the threshold for a safety officer, not a welfare officer."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pneumoconiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Occupational dust diseases & prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J171",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "ESI Act 1948: Extended Sickness Benefit",
+      "stem": "Under India's Employees' State Insurance (ESI) Act, an insured worker diagnosed with pulmonary tuberculosis or malignancy exhausts standard 91-day sickness benefit. For how long can Extended Sickness Benefit be availed?",
+      "options": [
+        {
+          "text": "Up to 5 years unconditionally for any minor upper respiratory illness",
+          "rationale": "It is capped at 2 years and restricted to 34 specified serious illnesses."
+        },
+        {
+          "text": "Up to 180 days maximum with strictly 50% of daily wages",
+          "rationale": "Extended sickness benefit lasts up to 2 years (730 days) at ~80% wages."
+        },
+        {
+          "text": "Up to 2 years (730 days) for 34 specified long-term diseases",
+          "rationale": "ESI provides Sickness Benefit for 91 days/year (70% wages) and Extended Sickness Benefit for up to 2 years (80% wages) for 34 chronic/malignant/TB conditions."
+        },
+        {
+          "text": "Up to 26 weeks reserved exclusively for pregnant female employees",
+          "rationale": "26 weeks at 100% wages is the Maternity Benefit under ESI, not Extended Sickness Benefit."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pneumoconiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Occupational dust diseases & prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J172",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ergonomics Definition in Occupational Health",
+      "stem": "An industrial health physician redesigns an assembly-line workstation height, tool grip angle, and lighting to reduce repetitive wrist strain and back pain among workers. What is this discipline called?",
+      "options": [
+        {
+          "text": "Disability limitation rehabilitating workers after permanent spinal injury",
+          "rationale": "Ergonomics is primary prevention before injury occurs."
+        },
+        {
+          "text": "Ergonomics meaning fitting the job to the worker to optimize safety and efficiency",
+          "rationale": "Ergonomics ('fitting the job to the worker') adapts workplace design, tools, and schedules to human anatomical and physiological limits."
+        },
+        {
+          "text": "Industrial toxicology monitoring chemical vapors in ambient factory air",
+          "rationale": "Industrial toxicology deals with chemical hazards, not biomechanical workstation design."
+        },
+        {
+          "text": "Pre-placement examination matching worker height strictly to existing machines",
+          "rationale": "Pre-placement screening fits the worker to the job; ergonomics fits the job to the worker."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pneumoconiosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Occupational dust diseases & prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J173",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Breakpoint Chlorination of Drinking Water",
+      "stem": "During municipal water purification, chlorine is added progressively until ammonia and organic matter are fully oxidized and free residual chlorine begins to appear linearly in the water. What is this critical point called?",
+      "options": [
+        {
+          "text": "Superchlorination used exclusively for emergency disinfection of raw sewage",
+          "rationale": "Superchlorination adds excess chlorine well past the breakpoint followed by dechlorination."
+        },
+        {
+          "text": "Flocculation point where alum precipitates suspended clay turbidity",
+          "rationale": "Alum flocculation occurs during rapid sand filtration before chlorination."
+        },
+        {
+          "text": "Breakpoint chlorination beyond which free residual chlorine provides sustained disinfection",
+          "rationale": "At the breakpoint, chloramines and organic demand are satisfied; adding chlorine beyond this point yields free residual chlorine (HOCl/OCl−) for ongoing protection."
+        },
+        {
+          "text": "Schmutzdecke formation occurring on the surface of slow sand filters",
+          "rationale": "Schmutzdecke is the biological vital layer of a slow sand filter."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J174",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Recommended Free Residual Chlorine in Drinking Water",
+      "stem": "After a minimum contact period of 1 hour during routine municipal water disinfection, what minimum free residual chlorine level should be present at the point of delivery, and what instrument measures it?",
+      "options": [
+        {
+          "text": "2.5 mg/L measured by a sling psychrometer during water sampling",
+          "rationale": "Sling psychrometer measures relative humidity, not water chlorine."
+        },
+        {
+          "text": "0.5 mg/L measured by the Orthotolidine-Arsenite (OTA) test",
+          "rationale": "WHO/Indian drinking water standards require ≥0.5 mg/L free residual chlorine after 1 hour contact (≥2.0 mg/L in swimming pools/outbreaks); OTA test distinguishes free from combined chlorine."
+        },
+        {
+          "text": "5.0 mg/L measured by the Horrocks apparatus at the household tap",
+          "rationale": "5.0 mg/L is unpalatable; Horrocks apparatus estimates chlorine demand/bleaching powder dose, not tap residual."
+        },
+        {
+          "text": "0.05 mg/L measured by the Kata thermometer at the water plant",
+          "rationale": "0.05 mg/L is insufficient for disinfection; Kata thermometer measures air cooling power."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J175",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Slow Sand Filter: Vital Biological Layer (Schmutzdecke)",
+      "stem": "In a municipal slow sand (biological) water filter, which component is primarily responsible for removing 99.9% of bacteria, oxidizing organic matter, and trapping suspended impurities?",
+      "options": [
+        {
+          "text": "Schmutzdecke gelatinous zoogleal layer of algae, plankton, and bacteria on top of sand",
+          "rationale": "The schmutzdecke ('vital layer') forms over the top sand bed in 2–3 days and performs biological purification; cleaning is done by scraping the top 1–2 cm, not backwashing."
+        },
+        {
+          "text": "Alum coagulant flocs rapidly backwashed every twenty-four hours",
+          "rationale": "Alum coagulation and backwashing are features of a rapid sand (mechanical) filter, not a slow sand filter."
+        },
+        {
+          "text": "Activated charcoal cartridge replacing the entire sand bed monthly",
+          "rationale": "Standard slow sand filters rely on biological sand ripening, not monthly charcoal cartridges."
+        },
+        {
+          "text": "Underdrainage gravel bed generating high-pressure reverse osmosis",
+          "rationale": "Gravel supports the sand and drains filtered water without reverse osmosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J176",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hardness of Water: Temporary vs Permanent",
+      "stem": "A rural borewell water sample has high hardness that is completely eliminated by simple boiling. Which dissolved salts caused this temporary hardness?",
+      "options": [
+        {
+          "text": "Bicarbonates of calcium and magnesium that precipitate upon boiling",
+          "rationale": "Temporary (carbonate) hardness is due to Ca and Mg bicarbonates (removed by boiling or Clark's lime method); permanent hardness is due to sulfates, chlorides, and nitrates."
+        },
+        {
+          "text": "Dissolved ferrous iron and manganese oxides causing metallic taste",
+          "rationale": "Iron and manganese cause staining/taste, not classic bicarbonate temporary hardness."
+        },
+        {
+          "text": "Sulfates and chlorides of calcium and magnesium resistant to boiling",
+          "rationale": "Sulfates and chlorides cause permanent (non-carbonate) hardness requiring soda ash or Permutit ion exchange."
+        },
+        {
+          "text": "Nitrates and fluorides of sodium dissolved from agricultural runoff",
+          "rationale": "Sodium salts do not cause water hardness (soap-destroying capacity)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J177",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bacteriological Indicator of Recent Fecal Water Contamination",
+      "stem": "During routine bacteriological surveillance of a town's piped water supply, which organism is the primary confirmatory indicator of recent fecal contamination?",
+      "options": [
+        {
+          "text": "Clostridium perfringens spores proving contamination within the past hour",
+          "rationale": "C. perfringens spores resist chlorination and persist long-term, indicating remote (past) contamination."
+        },
+        {
+          "text": "Escherichia coli (thermotolerant fecal coliform) with zero tolerance per 100 mL",
+          "rationale": "E. coli is exclusively fecal in origin and must be 0 per 100 mL in drinking water; Clostridium perfringens spores indicate remote/past fecal contamination."
+        },
+        {
+          "text": "Vibrio cholerae O1 which is routinely cultured from every clean tap",
+          "rationale": "Pathogens are not used as routine surveillance indicators because they occur intermittently in low numbers."
+        },
+        {
+          "text": "Pseudomonas aeruginosa confirming sewage leakage into deep aquifers",
+          "rationale": "Pseudomonas is an environmental opportunist, not a specific fecal indicator."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J178",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Safe Fluoride Limit in Drinking Water (Nalgonda Technique)",
+      "stem": "In a village where groundwater fluoride is 4.2 mg/L, children develop dental mottling and adults develop genu valgum. What is the recommended optimal drinking water fluoride concentration and the defluoridation technique developed by NEERI?",
+      "options": [
+        {
+          "text": "2.5 to 3.5 mg/L achieved via slow sand filtration with gravel",
+          "rationale": "Levels >1.5 mg/L cause dental fluorosis and >3.0 mg/L cause skeletal fluorosis."
+        },
+        {
+          "text": "0.5 to 0.8 mg/L achieved via the Nalgonda technique using lime and alum",
+          "rationale": "Optimal fluoride in India is 0.5–0.8 mg/L (max acceptable 1.0–1.5 mg/L); the Nalgonda technique removes excess fluoride using lime + alum + bleaching powder."
+        },
+        {
+          "text": "1.5 to 2.5 mg/L achieved via the Horrocks bleaching powder method",
+          "rationale": "Horrocks measures chlorine demand and does not defluoridate water."
+        },
+        {
+          "text": "0.0 mg/L achieved via simple boiling and chlorination of borewell water",
+          "rationale": "Boiling concentrates fluoride rather than removing it, and zero fluoride increases dental caries."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J179",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Air Quality Monitoring: Best Indicator of Air Pollution",
+      "stem": "In urban ambient air quality monitoring, which triad of pollutants represents the classic primary indicators of general air pollution, and which fine particulate fraction penetrates deepest into alveoli?",
+      "options": [
+        {
+          "text": "Sulfur dioxide, smoke/particulate matter, and grit with PM2.5 reaching alveoli",
+          "rationale": "SO2, smoke/suspended particles, and grit/dust are classic air pollution indicators; PM2.5 (≤2.5 µm) penetrates deep into alveoli and bloodstream."
+        },
+        {
+          "text": "Helium, methane, and radon with coarse dust exceeding 20 micrometers",
+          "rationale": "Coarse dust >10 µm does not reach alveoli."
+        },
+        {
+          "text": "Nitrogen gas, argon, and water vapor with PM100 reaching alveoli",
+          "rationale": "Nitrogen and argon are normal inert atmospheric gases, and PM100 is trapped in the nose."
+        },
+        {
+          "text": "Oxygen, carbon dioxide, and hydrogen with PM10 trapped only in alveoli",
+          "rationale": "PM10 deposits mostly in upper bronchi/trachea, whereas PM2.5 reaches alveoli."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J180",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Heat Stress Index: Wet Bulb Globe Temperature (WBGT)",
+      "stem": "Which thermal comfort index integrates air temperature, humidity, radiant heat, and air velocity using a natural wet-bulb thermometer, a black globe thermometer, and a dry-bulb thermometer?",
+      "options": [
+        {
+          "text": "Hygrometer dew point measuring exclusively indoor carbon dioxide levels",
+          "rationale": "Hygrometers measure humidity, not CO2."
+        },
+        {
+          "text": "Sling psychrometer index measuring exclusively atmospheric barometric pressure",
+          "rationale": "Sling psychrometer measures dry and wet bulb temperatures to compute relative humidity only."
+        },
+        {
+          "text": "Wet Bulb Globe Temperature (WBGT) index used for occupational heat stress",
+          "rationale": "WBGT = 0.7 NWB + 0.2 GT + 0.1 DB (outdoors with solar load), accounting for humidity, radiant heat, and ambient temperature."
+        },
+        {
+          "text": "Kata thermometer cooling power measuring exclusively ultraviolet radiation",
+          "rationale": "Kata thermometer measures low air velocities and cooling power of air, not UV radiation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J181",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Noise Exposure Permissible Limit",
+      "stem": "To prevent permanent noise-induced sensorineural hearing loss (4,000 Hz dip) in factory workers, what is the maximum permissible sound level for an 8-hour daily workday without hearing protection?",
+      "options": [
+        {
+          "text": "85 decibels (dB) with hearing conservation required above this threshold",
+          "rationale": "Continuous exposure to >85 dB for 8 hours/day causes permanent cochlear outer hair cell damage (early 4 kHz audiometric dip); rupture of tympanic membrane occurs around 160 dB."
+        },
+        {
+          "text": "120 decibels (dB) representing the safe limit for an eight-hour factory shift",
+          "rationale": "120 dB causes pain and rapid hearing damage within minutes."
+        },
+        {
+          "text": "140 decibels (dB) representing the standard occupational permissible limit",
+          "rationale": "140 dB is the peak impulse pain threshold, never safe for 8-hour shifts."
+        },
+        {
+          "text": "45 decibels (dB) representing the threshold for immediate acoustic trauma",
+          "rationale": "45–60 dB is normal quiet-to-conversational speech, completely safe."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560671/",
+          "locator": "Otology, tuning fork tests & audiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J182",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vector Identification: Aedes aegypti Breeding and Biting Habits",
+      "stem": "During a dengue outbreak investigation, health inspectors search for the breeding sites of Aedes aegypti ('tiger mosquito'). Where does Aedes aegypti characteristically breed and when does it bite?",
+      "options": [
+        {
+          "text": "Artificial collections of clean water around homes with daytime biting behavior",
+          "rationale": "Aedes aegypti has white stripes on black legs/thorax, breeds in clean artificial containers (coolers, tires, flowerpots), and is a fierce daytime biter."
+        },
+        {
+          "text": "Water hyacinth ponds with larvae attached to submerged plant roots",
+          "rationale": "Larvae piercing aquatic plant roots (Pistia/water hyacinth) characterize Mansonia mosquitoes (Brugia malayi vector)."
+        },
+        {
+          "text": "Dirty stagnant sewage drains and septic tanks with midnight biting behavior",
+          "rationale": "Dirty polluted water breeding and nighttime biting are hallmarks of Culex quinquefasciatus (filariasis vector)."
+        },
+        {
+          "text": "Slow-moving rocky forest streams with strictly nocturnal biting behavior",
+          "rationale": "Clean natural water/streams and nocturnal biting characterize Anopheles species (malaria vector)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Malaria Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "locator": "Transmission, diagnosis & antimalarial therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J183",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vector Identification: Sandfly (Phlebotomus argentipes)",
+      "stem": "Which distinguishing morphological and behavioral feature identifies the sandfly (Phlebotomus argentipes), vector of kala-azar in India?",
+      "options": [
+        {
+          "text": "Black-and-white striped legs flying over five kilometers from marshlands",
+          "rationale": "Striped legs describe Aedes mosquitoes (which also have short flight range ~100 m)."
+        },
+        {
+          "text": "Long metallic proboscis breeding exclusively in sunlit rice paddies",
+          "rationale": "Rice-paddy breeding characterizes Culex tritaeniorhynchus (Japanese Encephalitis vector)."
+        },
+        {
+          "text": "Hairy body, lanceolate wings held upright, hopping flight, and no humming sound",
+          "rationale": "Sandflies are tiny hairy insects with upright V-shaped wings, short hopping flights confined within 50 yards of breeding cracks, and silent flight."
+        },
+        {
+          "text": "Spotted wings resting at a 45-degree angle to the wall surface",
+          "rationale": "Spotted wings and 45° resting posture characterize Anopheles mosquitoes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Malaria Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "locator": "Transmission, diagnosis & antimalarial therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J184",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Larvivorous Fish for Biological Vector Control",
+      "stem": "As an eco-friendly biological control measure against mosquito larvae in ornamental tanks and village ponds, which larvivorous fish are widely deployed under India's NCVBDC?",
+      "options": [
+        {
+          "text": "Cyclops crustaceans introduced into wells to consume Anopheles larvae",
+          "rationale": "Cyclops is the intermediate host of guinea worm (Dracunculus) and Diphyllobothrium, not a mosquito predator."
+        },
+        {
+          "text": "Gambusia affinis and Poecilia reticulata (guppy) consuming surface larvae",
+          "rationale": "Gambusia affinis (mosquito fish) and Lebister/Poecilia reticulata (Barbados millions/guppy) are voracious larvivorous fish used in biological control."
+        },
+        {
+          "text": "Toxorhynchites adult females deployed to bite and kill Culex adults",
+          "rationale": "Toxorhynchites larvae (not biting adults—adults are non-biting) prey on other mosquito larvae."
+        },
+        {
+          "text": "Catla catla and Labeo rohita deployed specifically to eat adult mosquitoes",
+          "rationale": "Carp species are food fish, not standard vector-control larvivorous fish."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Malaria Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "locator": "Transmission, diagnosis & antimalarial therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J185",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Paris Green Mechanism as Larvicide",
+      "stem": "How does Paris green (copper acetoarsenite) selectively kill Anopheles mosquito larvae when dusted onto the surface of water bodies?",
+      "options": [
+        {
+          "text": "Acts as a nerve contact poison targeting adult resting mosquitoes on walls",
+          "rationale": "Contact adulticides on walls include synthetic pyrethroids and DDT."
+        },
+        {
+          "text": "Acts as a stomach poison ingested by surface-feeding Anopheles larvae",
+          "rationale": "Paris green floats on the water surface as a green dust and acts as a stomach poison specifically targeting surface-feeding Anopheles larvae without harming bottom-dwelling fish."
+        },
+        {
+          "text": "Sterilizes adult male mosquitoes upon contact with dusted vegetation",
+          "rationale": "Chemosterilization is a genetic control method, not the mechanism of Paris green."
+        },
+        {
+          "text": "Forms an oily film that suffocates bottom-feeding Culex larvae",
+          "rationale": "Oiling (mineral oil/kerosene) suffocates larvae by blocking respiratory siphons."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Malaria Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/malaria",
+          "locator": "Transmission, diagnosis & antimalarial therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J186",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Disaster Triage Color Coding (START Protocol)",
+      "stem": "At the scene of a railway derailment with 120 casualties, a triage officer evaluates a conscious passenger with an open tibial fracture, normal radial pulse, respiratory rate 18/min, and no active arterial bleeding. Which triage color tag is assigned?",
+      "options": [
+        {
+          "text": "Black tag for expectant or deceased victims receiving comfort care only",
+          "rationale": "Black is for dead or unsalvageable moribund casualties."
+        },
+        {
+          "text": "Yellow tag for delayed treatment of serious but non-life-threatening injuries",
+          "rationale": "Disaster triage: Red = Immediate (life-threatening but salvageable); Yellow = Delayed (serious, stable, e.g., open long-bone fracture); Green = Walking wounded; Black = Dead/moribund."
+        },
+        {
+          "text": "Green tag for minor walking-wounded abrasions requiring outpatient dressing",
+          "rationale": "An open tibial fracture is non-ambulatory and requires operative debridement (Yellow, not Green)."
+        },
+        {
+          "text": "Red tag for immediate life-saving resuscitation within minutes",
+          "rationale": "Red is reserved for airway compromise, tension pneumothorax, or uncontrolled hemorrhage."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J187",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most Common Epidemic Following Natural Disasters",
+      "stem": "In the first 2 weeks following a severe flood displacing 50,000 residents into temporary relief camps, what is the most common infectious disease outbreak seen in disaster settings?",
+      "options": [
+        {
+          "text": "Tetanus outbreaks sweeping through camps via person-to-person coughing",
+          "rationale": "Tetanus is non-communicable and not spread by coughing."
+        },
+        {
+          "text": "Bubonic plague transmitted by dead human bodies left in floodwaters",
+          "rationale": "Dead bodies from natural disasters do NOT cause plague or cholera epidemics—a classic disaster myth."
+        },
+        {
+          "text": "Acute watery gastroenteritis and diarrheal disease from fecal water contamination",
+          "rationale": "Overcrowding, broken water pipes, and poor sanitation make acute diarrheal diseases (cholera, rotavirus, E. coli) the #1 post-disaster epidemic."
+        },
+        {
+          "text": "Rabies outbreaks within 48 hours from contaminated drinking water",
+          "rationale": "Rabies is transmitted by animal bites and has a weeks-to-months incubation period."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J188",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Health Planning Committees: Bhore Committee (1946)",
+      "stem": "Which landmark Indian health planning committee first recommended the concept of 'Comprehensive Health Care' integrating preventive and curative services, Primary Health Centres, and a 3-month Social Physician training?",
+      "options": [
+        {
+          "text": "Kartar Singh Committee (1973) introducing Multipurpose Health Workers",
+          "rationale": "Kartar Singh Committee replaced unipurpose workers with male and female Multipurpose Workers (MPWs)."
+        },
+        {
+          "text": "Mudaliar Committee (Health Survey and Planning Committee, 1962)",
+          "rationale": "Mudaliar Committee recommended consolidating existing PHCs (1 per 40,000) and strengthening district hospitals."
+        },
+        {
+          "text": "Bhore Committee (Health Survey and Development Committee, 1946)",
+          "rationale": "The Bhore Committee (1946) laid the blueprint for India's PHC network, comprehensive care, and the '3-million plan'."
+        },
+        {
+          "text": "Shrivastav Committee (1975) establishing Village Health Guides and ROME",
+          "rationale": "Shrivastav Committee recommended Village Health Guides (paraprofessionals) and Reorientation of Medical Education (ROME)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J189",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Health Economics: Cost-Effectiveness vs Cost-Utility Analysis",
+      "stem": "A ministry of health compares two cancer screening programs by calculating the rupees spent per Quality-Adjusted Life Year (QALY) gained. Which economic evaluation method is being used?",
+      "options": [
+        {
+          "text": "Cost-benefit analysis converting all clinical outcomes directly into monetary rupees",
+          "rationale": "CBA expresses both costs and benefits strictly in monetary terms (benefit-cost ratio)."
+        },
+        {
+          "text": "Cost-effectiveness analysis measuring solely rupees per single biopsy performed",
+          "rationale": "Using QALYs specifically defines Cost-Utility Analysis (a specialized form of CEA)."
+        },
+        {
+          "text": "Cost-minimization analysis assuming both interventions have identical outcomes",
+          "rationale": "CMA compares only costs when two treatments are proven equally effective."
+        },
+        {
+          "text": "Cost-utility analysis expressing health outcomes in QALYs or DALYs",
+          "rationale": "Cost-utility analysis (CUA) measures outcomes in generic preference-weighted units (QALYs gained or DALYs averted); Cost-effectiveness (CEA) uses natural clinical units (e.g., lives saved, mmHg reduced); Cost-benefit (CBA) monetizes outcomes in rupees."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J190",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Network Analysis: Critical Path Method (CPM)",
+      "stem": "In hospital project management using Network Analysis (PERT/CPM), what does the 'Critical Path' represent?",
+      "options": [
+        {
+          "text": "Single contingency step executed only after a project misses its deadline",
+          "rationale": "Critical path is mapped prospectively during planning before execution."
+        },
+        {
+          "text": "Shortest path through the network containing tasks with maximum slack time",
+          "rationale": "The shortest path has slack; the longest path dictates minimum total project duration."
+        },
+        {
+          "text": "Most expensive budget line item within a hospital construction grant",
+          "rationale": "Critical path is a time-sequencing concept, not a purely financial line item."
+        },
+        {
+          "text": "Longest path through the network determining the minimum total project completion time",
+          "rationale": "The critical path is the longest sequence of dependent activities with zero slack; any delay on the critical path delays the entire project."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J191",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Inventory Control: ABC-VED Matrix in Hospital Pharmacy",
+      "stem": "In hospital pharmacy inventory management, a life-saving epinephrine ampoule is inexpensive (low annual expenditure) yet indispensable for emergency resuscitation. How is it classified in the ABC-VED matrix?",
+      "options": [
+        {
+          "text": "Category B-E (moderate cost under ABC, Essential under VED) ordered once yearly",
+          "rationale": "Life-saving resuscitation drugs are Vital (V), not Essential (E)."
+        },
+        {
+          "text": "Category C-V (low cost under ABC, Vital under VED) requiring strict stock monitoring",
+          "rationale": "ABC classifies by annual usage value (A=high cost 70%, C=low cost 10%), while VED classifies by clinical criticality (V=Vital, E=Essential, D=Desirable); Category I (AV, AE, AD, BV, CV) demands top-management control."
+        },
+        {
+          "text": "Category C-D (low cost under ABC, Desirable under VED) delegated to junior clerks",
+          "rationale": "Vital drugs must never be placed in the low-priority C-D category."
+        },
+        {
+          "text": "Category A-D (high cost under ABC, Desirable under VED) allowing occasional stockout",
+          "rationale": "Epinephrine is cheap (C) and life-saving (V), not expensive or merely desirable."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J192",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Health Education: Mass Media vs Group Discussion",
+      "stem": "Which health communication method is best described as a structured two-way group discussion among 6 to 12 participants guided by a leader to actively change attitudes and health behaviors?",
+      "options": [
+        {
+          "text": "Symposium presenting sequential prepared speeches by experts without audience interaction",
+          "rationale": "A symposium is a series of formal speeches on one topic with minimal two-way group decision-making."
+        },
+        {
+          "text": "Didactic chalk-and-talk lecture delivering one-way facts to two hundred students",
+          "rationale": "Lectures are one-way didactic methods effective for knowledge transfer but weak for behavior change."
+        },
+        {
+          "text": "Public poster campaign broadcasting short slogans across railway stations",
+          "rationale": "Posters are mass media one-way awareness tools."
+        },
+        {
+          "text": "Group discussion fostering active two-way dialogue and behavioral change",
+          "rationale": "Group discussion (6–12 people) is an effective two-way Socratic method for attitude and behavior change, unlike one-way didactic lectures or mass media."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J193",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SPIKES Protocol for Breaking Bad News",
+      "stem": "When disclosing a new diagnosis of metastatic lung cancer to a patient using the SPIKES six-step protocol, what does the letter 'P' stand for?",
+      "options": [
+        {
+          "text": "Perception assessing what the patient already knows or suspects about the illness",
+          "rationale": "SPIKES: Setting, Perception (assessing patient's current understanding before telling), Invitation, Knowledge, Emotions/Empathy, Strategy/Summary."
+        },
+        {
+          "text": "Pharmacology listing chemotherapy regimens before confirming emotional readiness",
+          "rationale": "Treatment planning comes last under Strategy/Summary."
+        },
+        {
+          "text": "Privacy locking the clinic door while excluding all family members automatically",
+          "rationale": "Setting covers privacy, and the patient—not the doctor—decides whether family should be present."
+        },
+        {
+          "text": "Prognosis immediately quoting exact median survival months in the opening sentence",
+          "rationale": "Giving blunt prognosis before assessing perception and invitation violates SPIKES."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J194",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acculturation and Social Stratification: Kuppuswamy Scale",
+      "stem": "In urban India, which three variables are combined to calculate socioeconomic status using the Modified Kuppuswamy Scale?",
+      "options": [
+        {
+          "text": "Education of head of family, occupation of head of family, and monthly family income",
+          "rationale": "Modified Kuppuswamy Scale (urban) uses Education + Occupation of head of family + Monthly family income (updated via Consumer Price Index); BG Prasad uses per-capita monthly income alone."
+        },
+        {
+          "text": "Land ownership, caste, house type, and farm animals in rural villages",
+          "rationale": "Those variables are part of the Udai Pareek Scale for rural socioeconomic status."
+        },
+        {
+          "text": "Per-capita monthly income alone without considering education or occupation",
+          "rationale": "Per-capita monthly income alone is the BG Prasad Scale (applicable to both rural and urban areas)."
+        },
+        {
+          "text": "Literacy rate, infant mortality rate, and life expectancy at age one",
+          "rationale": "Those are the three components of PQLI, not a household socioeconomic scale."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J195",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sewage Treatment: Biochemical Oxygen Demand (BOD)",
+      "stem": "In environmental sanitation, how is the organic strength of municipal sewage quantified by the 5-day Biochemical Oxygen Demand (BOD) test?",
+      "options": [
+        {
+          "text": "Concentration of dissolved calcium carbonate causing temporary water hardness",
+          "rationale": "Hardness is unrelated to sewage BOD."
+        },
+        {
+          "text": "Total chlorine required to kill all coliform bacteria within five hours",
+          "rationale": "Chlorine demand measures disinfection requirement, not organic BOD."
+        },
+        {
+          "text": "Volume of methane gas generated anaerobically inside a septic tank",
+          "rationale": "BOD specifically measures aerobic oxygen consumption over 5 days at 20°C."
+        },
+        {
+          "text": "Amount of dissolved oxygen consumed by aerobic bacteria decomposing organic matter over 5 days at 20°C",
+          "rationale": "Strong sewage has BOD ≥300 mg/L, weak sewage ≤100 mg/L; higher BOD means greater organic pollution and higher oxygen depletion in receiving rivers."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J196",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Overcrowding Standards: Persons Per Room",
+      "stem": "According to standard public health housing criteria, a two-room urban dwelling is classified as overcrowded if it houses more than how many adult equivalents?",
+      "options": [
+        {
+          "text": "More than 3 persons in a two-room house",
+          "rationale": "Standard persons-per-room limit: 1 room = 2 persons; 2 rooms = 3 persons; 3 rooms = 5 persons; 4 rooms = 7 persons; 5+ rooms = 10 persons (children 1–10 yrs count as half, <1 yr not counted)."
+        },
+        {
+          "text": "More than 7 persons in a two-room house",
+          "rationale": "7 persons is the limit for a 4-room house."
+        },
+        {
+          "text": "More than 5 persons in a two-room house",
+          "rationale": "5 persons is the limit for a 3-room house."
+        },
+        {
+          "text": "More than 2 persons in a two-room house",
+          "rationale": "2 persons is the limit for a 1-room house."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J197",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Alma-Ata Primary Health Care Four Pillars",
+      "stem": "The 1978 Alma-Ata Declaration defined four fundamental principles (pillars) of Primary Health Care. Which set accurately lists all four pillars?",
+      "options": [
+        {
+          "text": "Quarantine, mass vaccination, vector fogging, and antibiotic stockpiling",
+          "rationale": "Those are specific communicable disease tactics, not the four Alma-Ata principles."
+        },
+        {
+          "text": "Tertiary specialization, private insurance, robotic surgery, and centralized funding",
+          "rationale": "Alma-Ata emphasized decentralized, community-based appropriate technology rather than tertiary centralization."
+        },
+        {
+          "text": "Free housing, universal basic income, agricultural subsidies, and free transport",
+          "rationale": "While social determinants matter, these are not the four PHC principles."
+        },
+        {
+          "text": "Equitable distribution, community participation, intersectoral coordination, and appropriate technology",
+          "rationale": "The 4 pillars of Primary Health Care are Equitable distribution, Community participation, Intersectoral coordination, and Appropriate technology."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J198",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sustainable Development Goal (SDG) 3 Target for MMR",
+      "stem": "Under the United Nations Sustainable Development Goals (SDG 3: Good Health and Well-Being), what is the global 2030 target for Maternal Mortality Ratio (MMR)?",
+      "options": [
+        {
+          "text": "Reduce global MMR to fewer than 12 maternal deaths per 100,000 live births",
+          "rationale": "12 per 1,000 live births is the SDG 3.2 target for Neonatal Mortality Rate (NMR)."
+        },
+        {
+          "text": "Reduce global MMR to fewer than 70 maternal deaths per 100,000 live births",
+          "rationale": "SDG Target 3.1 aims for global MMR <70 per 100,000 live births by 2030 (with no country >140); SDG 3.2 targets NMR ≤12 and U5MR ≤25 per 1,000 live births."
+        },
+        {
+          "text": "Reduce global MMR to fewer than 25 maternal deaths per 100,000 live births",
+          "rationale": "25 per 1,000 live births is the SDG 3.2 target for Under-Five Mortality Rate (U5MR)."
+        },
+        {
+          "text": "Reduce global MMR to fewer than 150 maternal deaths per 100,000 live births",
+          "rationale": "150 is well above the 70 per 100,000 SDG 3.1 benchmark."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J199",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "WHO Headquarters and World Health Day",
+      "stem": "World Health Day is celebrated annually on April 7 to commemorate the founding of the World Health Organization in 1948. Where is the WHO South-East Asia Regional Office (SEARO) covering India located?",
+      "options": [
+        {
+          "text": "Bangkok, Thailand while global WHO headquarters is in New York, USA",
+          "rationale": "Global HQ is in Geneva (UN HQ is in New York), and SEARO is in New Delhi."
+        },
+        {
+          "text": "Manila, Philippines while global WHO headquarters is in Vienna, Austria",
+          "rationale": "Manila hosts the Western Pacific Regional Office (WPRO), not SEARO."
+        },
+        {
+          "text": "New Delhi, India while global WHO headquarters is in Geneva, Switzerland",
+          "rationale": "WHO global HQ is in Geneva; its 6 regional offices include SEARO located in New Delhi, India."
+        },
+        {
+          "text": "Cairo, Egypt while global WHO headquarters is in Paris, France",
+          "rationale": "Cairo hosts the Eastern Mediterranean Regional Office (EMRO), not SEARO."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J200",
+      "unitId": "W5J-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "GOBI-FFF Strategy of UNICEF",
+      "stem": "UNICEF's child survival revolution promoted the GOBI-FFF strategy. What do the four letters G, O, B, and I stand for?",
+      "options": [
+        {
+          "text": "Gastroenteritis surveillance, Obstetric care, Birth registration, and Iodized salt",
+          "rationale": "While valuable, these do not match the GOBI acronym."
+        },
+        {
+          "text": "Genetics screening, Oxygen therapy, Blood transfusion, and Intensive care",
+          "rationale": "GOBI focuses on low-cost primary child survival interventions, not tertiary ICU care."
+        },
+        {
+          "text": "Growth monitoring, Oral rehydration therapy, Breastfeeding, and Immunization",
+          "rationale": "GOBI = Growth monitoring, Oral rehydration, Breastfeeding, Immunization; FFF = Female education, Family spacing, Food supplementation."
+        },
+        {
+          "text": "Goiter control, Ophthalmic surgery, BCG revaccination, and Iron fortification",
+          "rationale": "These are not the four GOBI components."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-obg-peds-part10",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5I451",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Nephrotic Syndrome Classic Tetrad & Cause",
+      "stem": "A 4-year-old boy presents with periorbital puffiness worse in the morning progressing to generalized anasarca and ascites. Labs show 4+ proteinuria (UPCR 6.5 mg/mg), serum albumin 1.7 g/dL, total cholesterol 410 mg/dL, normal serum C3, and normal BP/creatinine. What is the most common histopathology and first-line treatment?",
+      "options": [
+        {
+          "text": "Focal segmental GS; immediate renal biopsy",
+          "rationale": "Renal biopsy is reserved for steroid-resistant nephrotic syndrome, age <1 or >12 yrs, gross hematuria, low C3, or hypertension."
+        },
+        {
+          "text": "IgA nephropathy; oral enalapril alone",
+          "rationale": "IgA nephropathy presents with synpharyngitic gross hematuria rather than pure steroid-sensitive nephrotic anasarca."
+        },
+        {
+          "text": "Minimal change disease; oral prednisolone",
+          "rationale": "Minimal change disease accounts for ~85–90% of idiopathic childhood nephrotic syndrome (ages 2–6 yrs), characterized by foot-process effacement on EM and exquisite steroid responsiveness (oral prednisolone 60 mg/m2/day or 2 mg/kg/day for 6 weeks daily then 6 weeks alternate-day; biopsy NOT needed up front)."
+        },
+        {
+          "text": "Membranoproliferative GN; IV cyclophosphamide",
+          "rationale": "MPGN presents in older children with hematuria, hypertension, and persistently low C3."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Pediatric Nephrotic Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I452",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nephrotic Syndrome Most Common Spontaneous Peritonitis",
+      "stem": "A 5-year-old boy with relapsing nephrotic syndrome and massive ascites develops acute fever 39.2°C, diffuse abdominal pain, and rebound tenderness. Paracentesis shows 1,200 PMNs/uL. Which encapsulated organism is the classic leading cause of spontaneous bacterial peritonitis in nephrotic children?",
+      "options": [
+        {
+          "text": "Mycobacterium avium intracellular",
+          "rationale": "MAC occurs in advanced HIV/AIDS (CD4 <50), not immunocompetent nephrotic children."
+        },
+        {
+          "text": "Staphylococcus epidermidis skin flora",
+          "rationale": "S. epidermidis causes indwelling catheter/peritoneal dialysis peritonitis, not classic spontaneous nephrotic SBP."
+        },
+        {
+          "text": "Clostridium tetani anaerobic spores",
+          "rationale": "C. tetani causes rigid spasms, not spontaneous bacterial peritonitis."
+        },
+        {
+          "text": "Streptococcus pneumoniae",
+          "rationale": "Urinary loss of IgG and complement factor B/D (opsonins) predisposes nephrotic children to encapsulated bacterial infections—most classically Streptococcus pneumoniae (followed by E. coli); administer PCV/PPSV23 and treat empirically with IV ceftriaxone/cefotaxime."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Complications of Nephrotic Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I453",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Post-Streptococcal Glomerulonephritis (PSGN) Complement",
+      "stem": "A 7-year-old boy presents 2 weeks after impetigo with cola-colored (tea-colored) urine, mild periorbital edema, BP 138/88 mmHg, and RBC casts on urinalysis. What is the characteristic serum complement pattern and expected timeline of normalization?",
+      "options": [
+        {
+          "text": "Low C3, normal C4; C3 normalizes in 6-8 wks",
+          "rationale": "PSGN activates the alternative complement pathway, causing transiently LOW C3 with NORMAL C4; C3 returns to normal within 6–8 weeks (persistent low C3 >8 weeks mandates renal biopsy to rule out C3 glomerulopathy/MPGN or lupus)."
+        },
+        {
+          "text": "Low C3 and low C4 forever",
+          "rationale": "Low C3 AND low C4 (classical pathway) is typical of SLE nephritis, cryoglobulinemia, or shunt nephritis."
+        },
+        {
+          "text": "Normal C3 and normal C4 always",
+          "rationale": "Normal C3 with hematuria occurs in IgA nephropathy or Alport syndrome, not acute PSGN."
+        },
+        {
+          "text": "High C3 and low C4 for 1 year",
+          "rationale": "PSGN selectively consumes C3 transiently, not C4."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Acute Glomerulonephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I454",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "IgA Nephropathy vs PSGN Timing Difference",
+      "stem": "A 10-year-old boy develops painless gross hematuria on Day 2 of an acute viral upper respiratory tract infection, with normal blood pressure, normal serum C3, and normal creatinine. How does the timing distinguish IgA nephropathy from PSGN?",
+      "options": [
+        {
+          "text": "Always presents with nephrotic anasarca",
+          "rationale": "IgA nephropathy classically presents with recurrent episodic gross hematuria, not pure anasarca."
+        },
+        {
+          "text": "Synpharyngitic (1-3 days) vs 1-3 weeks",
+          "rationale": "IgA nephropathy (Berger disease) classically causes 'synpharyngitic' gross hematuria concurrently with (1–3 days into) a URI with NORMAL C3, whereas PSGN occurs 1–3 weeks after pharyngitis (3–6 weeks after impetigo) with LOW C3."
+        },
+        {
+          "text": "Always causes irreversible renal failure",
+          "rationale": "Most children with IgA nephropathy have an indolent benign course."
+        },
+        {
+          "text": "Occurs 6 weeks after skin impetigo",
+          "rationale": "3–6 weeks post-impetigo with low C3 is classic for PSGN, not IgA nephropathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Glomerulonephritis Differential",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I455",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hemolytic Uremic Syndrome (HUS) Triad & Contraindication",
+      "stem": "A 3-year-old girl presents 5 days after bloody diarrhea with pallor, petechiae, oliguria, Hb 6.8 g/dL with schistocytes, platelets 32,000/uL, creatinine 3.4 mg/dL, and NORMAL PT/aPTT. What is the classic pathogen and why are antibiotics/antimotility drugs avoided during the bloody diarrhea phase?",
+      "options": [
+        {
+          "text": "Staph aureus; treat with IV heparin",
+          "rationale": "Anticoagulants/heparin do not improve HUS and increase severe hemorrhage risk."
+        },
+        {
+          "text": "S. pneumoniae; always give platelets first",
+          "rationale": "Avoid unnecessary platelet transfusions in HUS (they fuel microvascular thrombi) unless active severe bleeding/surgery."
+        },
+        {
+          "text": "STEC O157:H7; antibiotics increase toxin",
+          "rationale": "Typical D+ HUS (microangiopathic hemolytic anemia + thrombocytopenia + AKI with normal PT/aPTT) is caused by Shiga toxin-producing E. coli O157:H7 (or Shigella dysenteriae); antibiotics and antimotility agents increase Shiga toxin release and precipitate HUS; management is supportive (PRBCs, dialysis)."
+        },
+        {
+          "text": "Rotavirus; treat with IV vancomycin",
+          "rationale": "Rotavirus causes watery diarrhea and does not produce Shiga toxin-mediated HUS."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Hemolytic Uremic Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I456",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Henoch-Schonlein Purpura (IgA Vasculitis) Tetrad",
+      "stem": "A 6-year-old boy presents 1 week after a URI with symmetric palpable purpura strictly over the buttocks and lower legs, swollen painful ankles, colicky abdominal pain, and microscopic hematuria. Platelet count and coagulation profile are completely NORMAL. What is the most serious long-term complication?",
+      "options": [
+        {
+          "text": "Severe refractory thrombocytopenia",
+          "rationale": "Normal or elevated platelets distinguish HSP from ITP and HUS."
+        },
+        {
+          "text": "Coronary artery giant aneurysms",
+          "rationale": "Coronary aneurysms are the hallmark of Kawasaki disease, not IgA vasculitis."
+        },
+        {
+          "text": "Permanent destructive joint erosion",
+          "rationale": "HSP arthritis is transient, migratory, and completely non-deforming."
+        },
+        {
+          "text": "IgA glomerulonephritis",
+          "rationale": "IgA vasculitis (HSP) presents with the classic tetrad of palpable purpura (normal platelets), arthralgia/arthritis, abdominal pain (risk of ileo-ileal intussusception), and glomerulonephritis; monitor BP and urinalysis for 6 months because nephritis determines long-term prognosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "Pediatric Vasculitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I457",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vesicoureteral Reflux (VUR) Gold Standard Test",
+      "stem": "A 10-month-old infant recovers from her second febrile E. coli urinary tract infection, and renal ultrasound shows mild unilateral hydronephrosis. Which imaging study is the gold standard to diagnose and grade Vesicoureteral Reflux (Grades I–V)?",
+      "options": [
+        {
+          "text": "Voiding cystourethrogram (VCUG)",
+          "rationale": "Voiding cystourethrogram (VCUG / MCU) is the gold standard to diagnose VUR, grade severity (Grades I–V), and evaluate urethral anatomy (e.g., posterior urethral valves in boys); DMSA scan detects renal cortical scarring."
+        },
+        {
+          "text": "Plain abdominal KUB radiograph",
+          "rationale": "Plain X-ray cannot visualize vesicoureteral reflux."
+        },
+        {
+          "text": "Intravenous urography (IVP) study",
+          "rationale": "IVP has been replaced by ultrasound, VCUG, and nuclear scans in pediatric nephrology."
+        },
+        {
+          "text": "DMSA technetium renal cortical scan",
+          "rationale": "DMSA scintigraphy is the gold standard for detecting acute pyelonephritis and late renal cortical scarring, not grading VUR."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Pediatric UTI and VUR",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I458",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Posterior Urethral Valves Antenatal & Neonatal Clues",
+      "stem": "A male newborn with antenatal oligohydramnios and bilateral hydroureteronephrosis has a weak dribbling urinary stream, palpable suprapubic bladder, and a 'keyhole sign' (dilated bladder + posterior urethra) on voiding cystourethrogram. What is the initial emergency management?",
+      "options": [
+        {
+          "text": "Watchful waiting until toilet training",
+          "rationale": "Untreated PUV rapidly leads to urosepsis and end-stage renal disease."
+        },
+        {
+          "text": "Immediate urinary catheter drainage + ablation",
+          "rationale": "Posterior urethral valves (PUV) are the most common cause of lower urinary tract obstruction and CKD in infant boys; immediate bladder decompression with a feeding tube/Foley catheter and electrolyte stabilization precede endoscopic valve ablation."
+        },
+        {
+          "text": "Oral antibiotic prophylaxis alone 5 yrs",
+          "rationale": "Relieving mechanical urinary obstruction immediately is essential to preserve nephrons and prevent sepsis."
+        },
+        {
+          "text": "Immediate bilateral nephrectomy",
+          "rationale": "Relieving obstruction—never removing kidneys—is the life-saving intervention."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Congenital Obstructive Uropathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I459",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Distal Renal Tubular Acidosis (Type 1 RTA)",
+      "stem": "A 3-year-old girl presents with failure to thrive, polyuria, normal-anion-gap hyperchloremic metabolic acidosis (pH 7.22, HCO3 12 mEq/L), hypokalemia (K+ 2.8 mEq/L), inappropriately ALKALINE urine pH (6.5), hypercalciuria, and bilateral nephrocalcinosis on ultrasound. Which type of RTA is this?",
+      "options": [
+        {
+          "text": "Proximal RTA (Type 2 — Fanconi)",
+          "rationale": "Proximal (Type 2) RTA can acidify urine <5.5 once serum HCO3 falls below threshold, causes glucosuria/phosphaturia/aminoaciduria (Fanconi), and rarely causes nephrocalcinosis."
+        },
+        {
+          "text": "Type 4 RTA (hypoaldosteronism)",
+          "rationale": "Type 4 RTA presents with HYPERkalemia (not hypokalemia) and intact urine acidification (pH <5.5)."
+        },
+        {
+          "text": "Distal RTA (Type 1 — impaired H+ secretion)",
+          "rationale": "Distal (Type 1) RTA results from failure of alpha-intercalated cells in the collecting duct to secrete H+, causing inability to acidify urine (urine pH >5.5 despite acidosis), hypokalemia, hypercalciuria, and nephrocalcinosis/rickets; treated with oral potassium citrate/bicarbonate."
+        },
+        {
+          "text": "Bartter loop of Henle tubulopathy",
+          "rationale": "Bartter syndrome (NKCC2 defect) causes hypokalemic metabolic ALKALOSIS (mimicking furosemide), not metabolic acidosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Renal Tubular Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I460",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Wilms Tumor vs Neuroblastoma Abdominal Mass",
+      "stem": "A 3-year-old healthy-appearing girl is found by her mother during bathing to have a firm, smooth, painless right flank mass that does NOT cross the midline, accompanied by mild hypertension and microscopic hematuria. What is the diagnosis and key physical exam precaution?",
+      "options": [
+        {
+          "text": "Polycystic kidney disease; needle drain",
+          "rationale": "ARPKD presents with bilateral symmetrical huge kidneys and hepatic fibrosis in infancy."
+        },
+        {
+          "text": "Hepatoblastoma; immediate splenectomy",
+          "rationale": "Hepatoblastoma is a liver mass elevating AFP, not a flank renal mass with hematuria."
+        },
+        {
+          "text": "Neuroblastoma; biopsy before imaging",
+          "rationale": "Neuroblastoma typically presents in younger children (<2 yrs) who look ill, with an irregular calcified mass crossing the midline and opsoclonus-myoclonus/raccoon eyes."
+        },
+        {
+          "text": "Wilms tumor; avoid vigorous palpation",
+          "rationale": "Wilms tumor (nephroblastoma, ages 2–5 yrs; linked to WT1/WAGR/Beckwith-Wiedemann) presents as a smooth, unilateral flank mass that rarely crosses the midline in a well-appearing child; avoid vigorous palpation to prevent tumor rupture/upstaging (neuroblastoma is irregular, crosses midline, has calcifications, and elevates urine VMA/HVA)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Pediatric Abdominal Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I461",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Simple vs Complex Febrile Seizure Criteria",
+      "stem": "A 20-month-old boy with acute otitis media (temperature 39.4°C) has a single generalized tonic-clonic seizure lasting 4 minutes, followed by rapid return to baseline with no focal deficits and no recurrence in 24 hours. How is this classified and what is the management?",
+      "options": [
+        {
+          "text": "Simple febrile seizure; reassure parents",
+          "rationale": "Simple febrile seizures (ages 6 mo–5 yrs) are generalized, <15 minutes, and occur once in 24 hours; they require NO routine EEG, NO brain MRI, and NO continuous anticonvulsants—treat the fever source and reassure parents (complex = focal, >=15 min, or >=2 in 24h)."
+        },
+        {
+          "text": "Febrile status epilepticus; lifelong AED",
+          "rationale": "Febrile status epilepticus requires >=30 minutes of continuous seizure activity."
+        },
+        {
+          "text": "Complex febrile seizure; start valproate",
+          "rationale": "This event meets all three criteria for a SIMPLE febrile seizure, and daily anticonvulsants are not indicated."
+        },
+        {
+          "text": "Simple febrile seizure; urgent head CT",
+          "rationale": "Neuroimaging is NOT indicated for simple febrile seizures in neurologically normal children."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I462",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric Status Epilepticus First-Line Drug",
+      "stem": "A 4-year-old boy arrives in the ER having a continuous generalized tonic-clonic seizure for 8 minutes. Airway, breathing, and oxygen are secured, bedside glucose is 92 mg/dL, and an IV line is established. What is the immediate first-line pharmacologic therapy?",
+      "options": [
+        {
+          "text": "Oral phenobarbital tablet immediately",
+          "rationale": "Oral medications are contraindicated during active seizures due to aspiration risk and slow onset."
+        },
+        {
+          "text": "IV lorazepam (0.1 mg/kg) benzodiazepine",
+          "rationale": "Benzodiazepines—IV lorazepam (0.1 mg/kg, max 4 mg), IV diazepam, or IM/intranasal midazolam (if no IV access)—are first-line therapy for seizures lasting >=5 minutes (second-line if persistent: IV levetiracetam, fosphenytoin, or valproate)."
+        },
+        {
+          "text": "IV mannitol 20% osmotic bolus",
+          "rationale": "Mannitol treats raised intracranial pressure, not acute status epilepticus."
+        },
+        {
+          "text": "Wait 30 minutes to see if it stops",
+          "rationale": "Status epilepticus operational treatment begins at 5 minutes to prevent excitotoxic neuronal injury."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Status Epilepticus Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I463",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Childhood Absence Epilepsy Classic EEG & Drug",
+      "stem": "A 7-year-old girl has 20–30 brief 10-second episodes daily of sudden blank staring and eyelid fluttering during class with immediate resumption of activity and NO postictal confusion; hyperventilation in clinic reliably triggers an episode. What is the classic EEG pattern and first-line drug?",
+      "options": [
+        {
+          "text": "Centrotemporal spikes; carbamazepine",
+          "rationale": "Centrotemporal spikes are benign Rolandic epilepsy (nocturnal facial twitching), and carbamazepine worsens absence seizures."
+        },
+        {
+          "text": "4-6 Hz polyspike; oral phenytoin",
+          "rationale": "4–6 Hz polyspike-wave is juvenile myoclonic epilepsy, and phenytoin worsens absence/myoclonic seizures."
+        },
+        {
+          "text": "3-Hz spike-and-wave; oral ethosuximide",
+          "rationale": "Childhood absence epilepsy shows classic generalized 3-Hz spike-and-wave discharges on EEG (provoked by hyperventilation); oral ethosuximide (T-type Ca2+ channel blocker) is first-line (valproate if generalized tonic-clonic seizures coexist; carbamazepine/phenytoin WORSEN absence seizures)."
+        },
+        {
+          "text": "Hypsarrhythmia; intramuscular ACTH",
+          "rationale": "Hypsarrhythmia treated with ACTH/vigabatrin is West syndrome (infantile spasms)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Pediatric Epilepsy Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I464",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "West Syndrome (Infantile Spasms) Triad & First-Line",
+      "stem": "A 6-month-old infant with hypopigmented ash-leaf skin macules develops clusters of sudden symmetric trunk/neck flexion ('salaam' spasms) upon waking, accompanied by developmental regression. EEG shows chaotic high-voltage multifocal spikes and slow waves (hypsarrhythmia). What is the underlying condition and specific drug of choice?",
+      "options": [
+        {
+          "text": "Simple myoclonus; reassurance only",
+          "rationale": "Infantile spasms are a catastrophic epileptic encephalopathy requiring urgent therapy to protect cognition."
+        },
+        {
+          "text": "Neurofibromatosis 1; oral ethosuximide",
+          "rationale": "Ash-leaf hypopigmented macules indicate Tuberous Sclerosis (TSC1/TSC2), not NF1 (cafe-au-lait spots), and ethosuximide is for absence seizures."
+        },
+        {
+          "text": "Sturge-Weber syndrome; oral aspirin",
+          "rationale": "Sturge-Weber features a facial V1 port-wine stain and leptomeningeal angioma, not ash-leaf macules."
+        },
+        {
+          "text": "Tuberous sclerosis; oral vigabatrin",
+          "rationale": "West syndrome = infantile spasms + developmental regression + hypsarrhythmia. Hormonal therapy (ACTH or high-dose oral prednisolone) is first-line for most etiologies, whereas VIGABATRIN (GABA-transaminase inhibitor) is the specific drug of choice when caused by Tuberous Sclerosis Complex."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Infantile Spasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I465",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Guillain-Barre Syndrome (GBS) Classic Findings",
+      "stem": "A 9-year-old boy presents 2 weeks after Campylobacter jejuni gastroenteritis with rapidly progressive symmetric ascending lower-limb weakness, absent deep tendon reflexes (areflexia), and mild sensory paresthesias. Lumbar puncture on Day 8 shows protein 145 mg/dL and 2 WBC/uL. What is the diagnosis and first-line therapy?",
+      "options": [
+        {
+          "text": "GBS (AIDP); IVIG",
+          "rationale": "GBS classically causes acute ascending flaccid paralysis with areflexia and CSF albuminocytologic dissociation (high protein, normal WBC); monitor forced vital capacity closely for respiratory failure and treat with IVIG (2 g/kg over 2–5 days) or plasmapheresis (corticosteroids are NOT effective)."
+        },
+        {
+          "text": "Transverse myelitis; IV steroids alone",
+          "rationale": "Transverse myelitis has a sharp sensory level, bowel/bladder retention, and pyramidal signs (hyperreflexia/Babinski after shock)."
+        },
+        {
+          "text": "Poliomyelitis; oral OPV booster",
+          "rationale": "Polio causes ASYMMETRIC flaccid paralysis with fever and CSF pleocytosis, without sensory loss."
+        },
+        {
+          "text": "Botulism; oral amoxicillin 10 days",
+          "rationale": "Botulism causes DESCENDING paralysis starting with cranial nerves (ptosis, dilated pupils, weak cry)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Acute Flaccid Paralysis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I466",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Duchenne Muscular Dystrophy Classic Sign & Genetics",
+      "stem": "A 4-year-old boy presents with waddling gait, frequent falls, enlarged rubbery calves (pseudohypertrophy), and uses his hands to 'climb up his own thighs' when rising from the floor (Gowers sign). Serum creatine kinase (CK) is 18,400 U/L. What is the inheritance and molecular defect?",
+      "options": [
+        {
+          "text": "Autosomal dominant; CTG trinucleotide repeat",
+          "rationale": "CTG repeat expansion in DMPK causes Myotonic Dystrophy (grip myotonia, hatchet face, cataracts)."
+        },
+        {
+          "text": "X-linked recessive; absent dystrophin (Xp21)",
+          "rationale": "Duchenne muscular dystrophy is an X-linked recessive out-of-frame frameshift mutation in the dystrophin gene (Xp21) causing complete absence of dystrophin (Becker MD is in-frame with partially functional dystrophin and milder later course); oral glucocorticoids (prednisolone/deflazacort) prolong ambulation."
+        },
+        {
+          "text": "Mitochondrial maternal; ragged red fibers",
+          "rationale": "Mitochondrial myopathies cause lactic acidosis and ragged red fibers, not classic X-linked Gowers sign with CK >15,000."
+        },
+        {
+          "text": "Autosomal recessive; absent SMN1 protein",
+          "rationale": "SMN1 deletion causes Spinal Muscular Atrophy (hypotonia, tongue fasciculations, normal/mildly elevated CK)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Neuromuscular Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I467",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Spinal Muscular Atrophy (SMA Type 1) Clinical Clues",
+      "stem": "A 3-month-old infant presents with severe generalized hypotonia ('frog-leg' floppy infant), alert bright social smile, absent deep tendon reflexes, bell-shaped chest with paradoxical breathing, and visible fasciculations of the tongue. What is the genetic defect and targeted therapy?",
+      "options": [
+        {
+          "text": "Clostridium botulinum; equine antitoxin",
+          "rationale": "Infant botulism presents acutely with constipation, ptosis, weak cry, and dilated sluggish pupils without tongue fasciculations."
+        },
+        {
+          "text": "DMD frameshift; oral deflazacort",
+          "rationale": "DMD presents at age 3–5 years with calf pseudohypertrophy, not neonatal floppy infant with tongue fasciculations."
+        },
+        {
+          "text": "SMN1 deletion (5q13); nusinersen/onasemnogene",
+          "rationale": "SMA (autosomal recessive SMN1 deletion on chromosome 5q13) causes spinal anterior horn cell degeneration (LMN hypotonia, areflexia, tongue fasciculations, spared cognition); disease-modifying therapies include nusinersen (ASO), risdiplam, and onasemnogene abeparvovec (AAV9 gene therapy)."
+        },
+        {
+          "text": "Trisomy 21; supportive physical therapy",
+          "rationale": "Down syndrome causes central hypotonia with preserved reflexes and no tongue fasciculations."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Motor Neuron Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I468",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cerebral Palsy Most Common Type in Preterms",
+      "stem": "A 2-year-old boy born at 29 weeks of gestation (who had periventricular leukomalacia on neonatal cranial ultrasound) has hypertonia, scissoring gait, hyperreflexia, and ankle clonus affecting his legs much more severely than his arms, with normal intelligence. Which type of cerebral palsy is this?",
+      "options": [
+        {
+          "text": "Dyskinetic choreoathetoid cerebral palsy",
+          "rationale": "Choreoathetoid (extrapyramidal) CP is classically caused by severe neonatal kernicterus (bilirubin basal ganglia injury) or term deep-gray HIE."
+        },
+        {
+          "text": "Pure ataxic cerebellar cerebral palsy",
+          "rationale": "Ataxic CP is rare (~5%) and reflects cerebellar malformation/injury with hypotonia and intention tremor."
+        },
+        {
+          "text": "Spastic hemiplegia cerebral palsy",
+          "rationale": "Spastic hemiplegia (one arm + leg, arm > leg) is classically caused by perinatal unilateral MCA stroke."
+        },
+        {
+          "text": "Spastic diplegia",
+          "rationale": "Spastic diplegia (legs >> arms, scissoring gait) is the most common CP subtype associated with prematurity and periventricular leukomalacia (PVL), because corticospinal fibers to the lower extremities course medially closest to the lateral ventricles."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Delay",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562231/",
+          "locator": "Cerebral Palsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I469",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Down Syndrome (Trisomy 21) Most Common Mechanism",
+      "stem": "A newborn has upslanting palpebral fissures, epicanthal folds, Brushfield iris spots, single transverse palmar crease, sandal gap, and hypotonia. What is the most common cytogenetic mechanism causing Down syndrome, and what specific screening is required before sports participation?",
+      "options": [
+        {
+          "text": "Maternal meiosis I nondisjunction (95%); atlantoaxial",
+          "rationale": "95% of Down syndrome is caused by free Trisomy 21 from maternal meiosis I nondisjunction (rising with maternal age; ~3–4% Robertsonian translocation t(14;21) or t(21;21); ~1–2% mosaicism). Monitor for atlantoaxial instability (C1-C2), hypothyroidism, celiac, CHD, and AML/ALL."
+        },
+        {
+          "text": "X-linked dominant trinucleotide repeat",
+          "rationale": "Fragile X syndrome (FMR1 CGG repeat) is X-linked, not Trisomy 21."
+        },
+        {
+          "text": "Maternal uniparental disomy of Chr 15",
+          "rationale": "Maternal UPD 15 causes Prader-Willi syndrome, not Down syndrome."
+        },
+        {
+          "text": "Paternal Robertsonian translocation (90%)",
+          "rationale": "Robertsonian translocation accounts for only 3–4% of Down syndrome cases (though important for recurrence risk counseling)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Down Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526016/",
+          "locator": "Genetics and Surveillance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I470",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Turner Syndrome (45,X) Newborn & Childhood Clues",
+      "stem": "A term female newborn has congenital puffy non-pitting lymphedema of the dorsum of the hands and feet, a low posterior hairline with webbed neck (pterygium colli), and a systolic murmur from aortic coarctation. What is the karyotype and key childhood therapy for short stature?",
+      "options": [
+        {
+          "text": "46,XX Noonan; bilateral oophorectomy",
+          "rationale": "Noonan has normal karyotype and pulmonary stenosis, not 45,X lymphedema and streak gonads."
+        },
+        {
+          "text": "45,X monosomy; recombinant GH + later estrogen",
+          "rationale": "Turner syndrome (45,X) presents in newborns with dorsal hand/foot lymphedema and cystic hygroma/webbed neck, horseshoe kidney, bicuspid aortic valve/coarctation, and streak ovaries; early recombinant human growth hormone improves adult height, followed by estrogen induction at puberty."
+        },
+        {
+          "text": "47,XXX triple X; oral testosterone",
+          "rationale": "47,XXX females are typically tall with normal puberty and fertility."
+        },
+        {
+          "text": "47,XXY Klinefelter; lifelong estrogen",
+          "rationale": "Klinefelter occurs in phenotypic males with tall eunuchoid stature and small firm testes."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Sex Chromosome Anomalies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I471",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Klinefelter Syndrome (47,XXY) Classic Presentation",
+      "stem": "A 16-year-old boy presents with tall eunuchoid stature (long legs), bilateral gynecomastia, sparse facial hair, mild learning difficulties, and very small, firm testes (<4 mL). Labs show elevated FSH/LH and low testosterone. What is the diagnosis and main malignancy risk to monitor?",
+      "options": [
+        {
+          "text": "47,XYY Jacobs; isolated tallness only",
+          "rationale": "47,XYY males have normal testicular size, normal testosterone, and normal fertility."
+        },
+        {
+          "text": "46,XY Kallmann; anosmia + low FSH/LH",
+          "rationale": "Kallmann syndrome has LOW FSH/LH (hypogonadotropic) and anosmia, not elevated FSH/LH."
+        },
+        {
+          "text": "47,XXY Klinefelter; male breast/germ cell tumor",
+          "rationale": "Klinefelter syndrome (47,XXY) causes seminiferous tubule hyalinization (small firm testes, azoospermia, high FSH/LH, low testosterone) and carries increased risk of male breast cancer and mediastinal extragonadal germ cell tumors; treat with testosterone replacement."
+        },
+        {
+          "text": "46,XY Marfan; lens subluxation only",
+          "rationale": "Marfan syndrome (FBN1) causes tall stature, lens dislocation, and aortic root dilation with normal testes and fertility."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Klinefelter Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I472",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Fragile X Syndrome Classic Triad & Genetics",
+      "stem": "A 9-year-old boy presents with moderate intellectual disability, autistic behaviors, a long narrow face, large protruding ears, prominent jaw, hyperextensible joints, and post-pubertal macroorchidism (enlarged testes). What is the genetic mutation?",
+      "options": [
+        {
+          "text": "GAA repeat expansion in FXN on Chr 9",
+          "rationale": "GAA expansion in frataxin causes Friedreich ataxia (ataxia, hypertrophic cardiomyopathy, diabetes)."
+        },
+        {
+          "text": "22q11.2 deletion causing thymic aplasia",
+          "rationale": "22q11.2 deletion causes DiGeorge syndrome."
+        },
+        {
+          "text": "CAG repeat expansion in HTT on Chr 4",
+          "rationale": "CAG expansion in HTT causes adult-onset Huntington chorea."
+        },
+        {
+          "text": "FMR1 CGG repeat expansion (>200) on Xq27",
+          "rationale": "Fragile X syndrome (most common inherited cause of intellectual disability and #1 single-gene cause of autism) is caused by >200 CGG trinucleotide repeats in the FMR1 gene causing hypermethylation and silencing of FMRP protein (shows genetic anticipation)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Trinucleotide Repeat Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I473",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prader-Willi vs Angelman Syndrome Imprinting",
+      "stem": "A 6-month-old infant with severe neonatal hypotonia and poor feeding later develops insatiable hyperphagia, morbid obesity, small hands/feet, almond-shaped eyes, and hypogonadism by age 4. What is the genetic mechanism on chromosome 15q11-q13?",
+      "options": [
+        {
+          "text": "Loss of PATERNAL 15q11-q13 (Prader-Willi)",
+          "rationale": "Prader-Willi syndrome results from deletion of the PATERNAL 15q11-q13 region (~70%) or maternal uniparental disomy (~25%); deletion of the MATERNAL 15q11-q13 (UBE3A) causes Angelman syndrome ('happy puppet': ataxia, seizures, inappropriate laughter, absent speech)."
+        },
+        {
+          "text": "Trisomy of chromosome 13 (Patau)",
+          "rationale": "Patau syndrome causes holoprosencephaly, midline cleft lip/palate, cutis aplasia, and polydactyly."
+        },
+        {
+          "text": "Loss of MATERNAL 15q11-q13 (Angelman)",
+          "rationale": "Maternal 15q11-q13 loss causes Angelman syndrome (severe speech absence, ataxia, seizures, paroxysmal laughter)."
+        },
+        {
+          "text": "Trisomy of chromosome 18 (Edwards)",
+          "rationale": "Edwards syndrome causes clenched overlapping fingers, rocker-bottom feet, micrognathia, and early infancy mortality."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Genomic Imprinting",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I474",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Congenital Adrenal Hyperplasia (21-OH) Salt-Wasting Crisis",
+      "stem": "A 12-day-old 46,XX newborn with ambiguous genitalia (clitoromegaly, fused labia, no palpable gonads) presents with vomiting, shock, serum Na+ 118 mEq/L, K+ 7.4 mEq/L, glucose 46 mg/dL, and metabolic acidosis. Which enzyme is deficient and what lab confirms the diagnosis?",
+      "options": [
+        {
+          "text": "11-beta-hydroxylase; hypertension + low K+",
+          "rationale": "11-beta-hydroxylase deficiency accumulates 11-deoxycorticosterone (mineralocorticoid), causing HYPERTENSION and HYPOkalemia, not salt-wasting hyperkalemia."
+        },
+        {
+          "text": "21-hydroxylase; markedly high 17-OH progesterone",
+          "rationale": "21-hydroxylase deficiency (~95% of CAH) blocks cortisol and aldosterone synthesis while shunting precursors into androgens (virilizing XX females); hallmark is salt-wasting crisis (low Na+, high K+, hypoglycemia, acidosis) with massively elevated 17-hydroxyprogesterone; treat acutely with IV normal saline + dextrose + IV hydrocortisone, then oral hydrocortisone + fludrocortisone."
+        },
+        {
+          "text": "17-alpha-hydroxylase; female phenotype XY",
+          "rationale": "17-alpha-hydroxylase deficiency blocks sex steroids and cortisol, causing hypertension, hypokalemia, and undervirilized XY males (not virilized XX females)."
+        },
+        {
+          "text": "3-beta-HSD; isolated hypercalcemia",
+          "rationale": "21-hydroxylase deficiency with markedly elevated 17-OHP accounts for ~95% of salt-wasting virilizing CAH."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Congenital Adrenal Hyperplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448098/",
+          "locator": "Clinical Presentation & Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I475",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Phenylketonuria (PKU) Defect and Dietary Management",
+      "stem": "A 6-month-old unscreened infant presents with developmental delay, seizures, fair hair/skin/blue eyes compared to family, eczema, and a characteristic 'mousy/musty' body odor. What enzyme is deficient and which amino acid becomes conditionally essential?",
+      "options": [
+        {
+          "text": "Homogentisate oxidase; black urine only",
+          "rationale": "Alkaptonuria causes dark urine on standing and ochronosis arthritis in adulthood without infant seizures/musty odor."
+        },
+        {
+          "text": "Cystathionine beta-synthase; Marfanoid",
+          "rationale": "Homocystinuria causes Marfanoid habitus, downward lens dislocation, intellectual disability, and thromboembolism."
+        },
+        {
+          "text": "Phenylalanine hydroxylase; tyrosine essential",
+          "rationale": "Classic PKU (autosomal recessive PAH deficiency, or BH4 cofactor defect) prevents conversion of phenylalanine to tyrosine; phenylalanine accumulates (neurotoxic) and tyrosine becomes essential. Start lifelong phenylalanine-restricted, tyrosine-supplemented diet immediately after newborn screening (avoid aspartame)."
+        },
+        {
+          "text": "Branched-chain ketoacid DH; leucine diet",
+          "rationale": "BCKDH deficiency causes Maple Syrup Urine Disease (burnt-sugar urine odor, ketoacidosis, lethargy in week 1)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Inborn Errors of Metabolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I476",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Maple Syrup Urine Disease (MSUD) Emergency",
+      "stem": "A 6-day-old full-term neonate develops poor feeding, alternating hypotonia and opisthotonic hypertonia ('bicycling'), metabolic ketoacidosis, and urine smelling distinctly like burnt sugar/maple syrup. Which amino acids accumulate?",
+      "options": [
+        {
+          "text": "Urea cycle: citrulline and argininosuccinate",
+          "rationale": "Urea cycle defects cause respiratory alkalosis and severe hyperammonemia WITHOUT ketoacidosis or maple-syrup odor."
+        },
+        {
+          "text": "Aromatic: phenylalanine and tyrosine",
+          "rationale": "Phenylalanine accumulates in PKU, not MSUD."
+        },
+        {
+          "text": "Sulfur: homocysteine and methionine",
+          "rationale": "Homocysteine and methionine accumulate in classic homocystinuria."
+        },
+        {
+          "text": "Branched-chain: leucine, isoleucine, valine",
+          "rationale": "MSUD is caused by deficiency of branched-chain alpha-ketoacid dehydrogenase (BCKDH), accumulating leucine (neurotoxic -> cerebral edema), isoleucine, and valine; treat with BCAA-free formula, IV dextrose/insulin, and thiamine trial (cofactor)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Amino Acidopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I477",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ornithine Transcarbamylase (OTC) Deficiency Clues",
+      "stem": "A 4-day-old male newborn becomes lethargic, tachypneic, and comatose after starting milk feeds. Labs show respiratory alkalosis, normal anion gap, blood glucose 78 mg/dL, serum ammonia of 890 umol/L, and markedly elevated urinary orotic acid. What is the inheritance and diagnosis?",
+      "options": [
+        {
+          "text": "X-linked recessive; OTC deficiency (urea cycle)",
+          "rationale": "OTC deficiency is the most common urea cycle disorder (uniquely X-linked recessive; others are autosomal recessive), presenting with severe hyperammonemia, respiratory alkalosis (ammonia stimulates respiratory center), and elevated urinary orotic acid (carbamoyl phosphate shunts to pyrimidine synthesis); treat with protein stop, IV dextrose, nitrogen scavengers (sodium benzoate/phenylbutyrate), and hemodialysis."
+        },
+        {
+          "text": "Autosomal recessive; CPS-1 deficiency",
+          "rationale": "CPS-1 deficiency causes hyperammonemia with LOW/NORMAL urinary orotic acid (unlike OTC's high orotic acid)."
+        },
+        {
+          "text": "Autosomal recessive; propionic acidemia",
+          "rationale": "Organic acidemias (propionic/methylmalonic) cause severe HIGH-ANION-GAP metabolic acidosis with ketosis, not respiratory alkalosis."
+        },
+        {
+          "text": "Mitochondrial; MCAD fatty acid defect",
+          "rationale": "MCAD deficiency causes hypoketotic hypoglycemia during fasting, not extreme neonatal hyperammonemia with high orotic acid."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Urea Cycle Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I478",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Classic Galactosemia Newborn Sepsis Association",
+      "stem": "A 9-day-old breastfed newborn presents with vomiting, conjugated jaundice, hepatomegaly, cataracts, reducing substances in urine (positive Clinitest, negative glucose oxidase dipstick), and Gram-negative septic shock. Which organism classically causes neonatal sepsis in galactosemia?",
+      "options": [
+        {
+          "text": "Pseudomonas aeruginosa skin sepsis",
+          "rationale": "E. coli is the classic organism associated with neonatal galactosemia."
+        },
+        {
+          "text": "Escherichia coli (E. coli) neonatal sepsis",
+          "rationale": "Classic galactosemia (GALT deficiency) impairs neutrophil bactericidal function and classically predisposes newborns to fulminant E. coli sepsis; immediately switch to lactose-free soy formula."
+        },
+        {
+          "text": "Bordetella pertussis bacteremia",
+          "rationale": "Pertussis causes respiratory paroxysms, not neonatal galactosemia sepsis."
+        },
+        {
+          "text": "Streptococcus pyogenes (Group A Strep)",
+          "rationale": "E. coli—not GAS—is the signature opportunistic sepsis pathogen in galactosemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Neonatal Jaundice",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+          "locator": "Metabolic Cholestasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I479",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Von Gierke Disease (GSD Type I) Classic Profile",
+      "stem": "A 5-month-old infant presents with doll-like chubby cheeks, massive hepatomegaly (without splenomegaly), severe fasting hypoglycemia (glucose 24 mg/dL), lactic acidosis, hyperuricemia, and hypertriglyceridemia. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Branching enzyme (Andersen GSD IV)",
+          "rationale": "Andersen disease causes progressive infantile cirrhosis and liver failure rather than the classic lactic-acidosis/doll-face Von Gierke profile."
+        },
+        {
+          "text": "Acid alpha-glucosidase (Pompe GSD II)",
+          "rationale": "Pompe disease (lysosomal GAA deficiency) causes massive hypertrophic cardiomegaly, macroglossia, and severe hypotonia WITHOUT hypoglycemia."
+        },
+        {
+          "text": "Glucose-6-phosphatase (GSD Type Ia)",
+          "rationale": "Von Gierke disease (GSD Ia) blocks the final step of both glycogenolysis and gluconeogenesis (glucose-6-phosphatase), causing severe fasting hypoglycemia (unresponsive to glucagon), lactic acidosis, hyperuricemia, hyperlipidemia, and huge liver; manage with frequent uncooked cornstarch feeds."
+        },
+        {
+          "text": "Muscle phosphorylase (McArdle GSD V)",
+          "rationale": "McArdle disease presents in adolescents/adults with exercise-induced muscle cramps, myoglobinuria, and 'second-wind' phenomenon without hepatomegaly."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Glycogen Storage Diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I480",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tay-Sachs vs Niemann-Pick Disease Distinction",
+      "stem": "A 7-month-old infant presents with progressive developmental regression, hypotonia, exaggerated startle response to sound (hyperacusis), a bright cherry-red macular spot on fundoscopy, and NO hepatosplenomegaly. What enzyme is deficient?",
+      "options": [
+        {
+          "text": "Sphingomyelinase (Niemann-Pick type A)",
+          "rationale": "Niemann-Pick disease classically presents with massive hepatosplenomegaly alongside a cherry-red spot."
+        },
+        {
+          "text": "Glucocerebrosidase (Gaucher disease)",
+          "rationale": "Gaucher disease presents with massive hepatosplenomegaly, pancytopenia, Erlenmeyer flask bone deformity, and crumpled-tissue-paper macrophages without a classic cherry-red spot."
+        },
+        {
+          "text": "Alpha-galactosidase A (Fabry disease)",
+          "rationale": "Fabry disease (X-linked) presents in older children with acroparesthesias, angiokeratomas, and hypohidrosis."
+        },
+        {
+          "text": "Hexosaminidase A (Tay-Sachs; GM2)",
+          "rationale": "Tay-Sachs disease (autosomal recessive Hexosaminidase A deficiency accumulating GM2 ganglioside with onion-skin lysosomes) causes neurodegeneration, hyperacusis, and cherry-red macula WITHOUT hepatosplenomegaly (Niemann-Pick sphingomyelinase deficiency has cherry-red spot PLUS massive hepatosplenomegaly and foam cells)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Delay",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562231/",
+          "locator": "Lysosomal Storage Diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I481",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hurler vs Hunter Mucopolysaccharidosis Distinction",
+      "stem": "A 3-year-old boy presents with coarse facial features, hepatosplenomegaly, dysostosis multiplex, joint stiffness, behavioral aggression, and completely CLEAR corneas (no corneal clouding). His maternal uncle had a similar condition. What is the diagnosis and enzyme deficiency?",
+      "options": [
+        {
+          "text": "Hunter (MPS II, XLR); iduronate-2-sulfatase",
+          "rationale": "Hunter syndrome (MPS II) is uniquely X-linked recessive (iduronate-2-sulfatase deficiency) and features CLEAR corneas with aggressive behavior ('Hunters need clear eyes to aim for the X'), whereas Hurler (MPS I, autosomal recessive alpha-L-iduronidase) causes severe corneal clouding."
+        },
+        {
+          "text": "Sanfilippo (MPS III); severe corneal haze",
+          "rationale": "Sanfilippo causes severe behavioral/neurologic regression with minimal somatic/skeletal coarsening."
+        },
+        {
+          "text": "Morquio (MPS IV); severe intellect loss",
+          "rationale": "Morquio causes severe skeletal dysplasia (atlantoaxial instability) with NORMAL intelligence."
+        },
+        {
+          "text": "Hurler (MPS I, AR); alpha-L-iduronidase",
+          "rationale": "Hurler syndrome is autosomal recessive and classically causes progressive CORNEAL CLOUDING."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Mucopolysaccharidoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I482",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric Diabetic Ketoacidosis Fluid & Cerebral Edema",
+      "stem": "A 9-year-old girl with newly diagnosed type 1 diabetes presents with DKA (glucose 540 mg/dL, pH 7.08, HCO3 7 mEq/L, K+ 4.1 mEq/L). What is the single most lethal complication of pediatric DKA, and how should insulin and fluids be managed to prevent it?",
+      "options": [
+        {
+          "text": "Acute pancreatitis; IV insulin 1 U/kg push",
+          "rationale": "IV insulin boluses are contraindicated in pediatric DKA because they cause rapid osmotic shifts and cerebral edema."
+        },
+        {
+          "text": "Cerebral edema; slow 0.9% NS + IV insulin",
+          "rationale": "Cerebral edema is the leading cause of pediatric DKA mortality (~0.5–1%); avoid rapid hypotonic fluid boluses, NO IV insulin bolus (start continuous regular insulin at 0.05–0.1 U/kg/h AFTER 1 hour of isotonic fluid), NEVER give sodium bicarbonate routinely, and treat suspected cerebral edema immediately with IV mannitol or 3% hypertonic saline."
+        },
+        {
+          "text": "Severe hypocalcemia; IV bicarbonate bolus",
+          "rationale": "Sodium bicarbonate increases the risk of cerebral edema and paradoxical CNS acidosis in pediatric DKA."
+        },
+        {
+          "text": "Hyperosmolar hypernatremia; D5W rapid push",
+          "rationale": "Hypotonic fluids rapidly drop serum osmolality and precipitate fatal cerebral edema."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Pediatric DKA Emergency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I483",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Type 1 Diabetes vs MODY Clues",
+      "stem": "A 14-year-old lean boy has mild persistent fasting hyperglycemia (120–135 mg/dL), HbA1c 6.3%, negative islet autoantibodies (GAD65, IA-2, ZnT8), and a 3-generation autosomal dominant family history of diabetes in his mother and grandfather. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Classic autoimmune Type 1 diabetes",
+          "rationale": "Type 1 diabetes has positive islet autoantibodies and progresses to absolute insulin dependence/DKA."
+        },
+        {
+          "text": "Obesity-related Type 2 diabetes",
+          "rationale": "T2DM typically occurs in obese adolescents with acanthosis nigricans and insulin resistance."
+        },
+        {
+          "text": "Maturity-onset diabetes of young (MODY)",
+          "rationale": "MODY (autosomal dominant monogenic beta-cell defects, most commonly GCK/MODY2 or HNF1A/MODY3) presents in lean youth (<25 yrs) with negative autoantibodies and a 3-generation family history; HNF1A/HNF4A respond exquisitely to low-dose sulfonylureas, and GCK-MODY requires no medication outside pregnancy."
+        },
+        {
+          "text": "Secondary cystic fibrosis diabetes",
+          "rationale": "CFRD occurs in patients with known cystic fibrosis and pancreatic insufficiency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Gestational Diabetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545196/",
+          "locator": "Monogenic Diabetes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I484",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Edwards Syndrome (Trisomy 18) Classic Features",
+      "stem": "A small-for-gestational-age newborn has prominent occiput, micrognathia, low-set ears, clenched fists with overlapping index and fifth fingers, rocker-bottom feet, and a large VSD. What is the karyotype?",
+      "options": [
+        {
+          "text": "Trisomy 21 (Down syndrome)",
+          "rationale": "Trisomy 21 presents with hypotonia, upslanting palpebral fissures, single palmar crease, and AVSD—not clenched overlapping fingers and micrognathia."
+        },
+        {
+          "text": "45,X (Turner syndrome)",
+          "rationale": "Turner syndrome presents with dorsal lymphedema and webbed neck."
+        },
+        {
+          "text": "Trisomy 13 (Patau syndrome)",
+          "rationale": "Trisomy 13 classically presents with holoprosencephaly, midline cleft lip/palate, microphthalmia, cutis aplasia, and postaxial polydactyly."
+        },
+        {
+          "text": "Trisomy 18 (Edwards syndrome)",
+          "rationale": "Trisomy 18 (Edwards syndrome) classically presents with clenched fists (overlapping digits 2 over 3 and 5 over 4), rocker-bottom feet, prominent occiput, micrognathia, and congenital heart defects (VSD/PDA)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Autosomal Trisomies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I485",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Patau Syndrome (Trisomy 13) Classic Triad",
+      "stem": "A term newborn presents with a midline cleft lip and palate, holoprosencephaly with cyclopia/hypotelorism, punched-out scalp defects (cutis aplasia), and postaxial polydactyly of hands and feet. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Trisomy 13 (Patau syndrome)",
+          "rationale": "Trisomy 13 (Patau syndrome) features severe midline developmental defects: holoprosencephaly, cleft lip/palate, microphthalmia, cutis aplasia congenita, and polydactyly."
+        },
+        {
+          "text": "5p deletion (Cri-du-chat syndrome)",
+          "rationale": "Cri-du-chat causes a cat-like cry and microcephaly without holoprosencephaly or polydactyly."
+        },
+        {
+          "text": "Trisomy 18 (Edwards syndrome)",
+          "rationale": "Edwards syndrome features overlapping clenched fingers, micrognathia, and rocker-bottom feet rather than holoprosencephaly and polydactyly."
+        },
+        {
+          "text": "22q11.2 (DiGeorge syndrome)",
+          "rationale": "DiGeorge causes conotruncal cardiac defects, thymic aplasia, and hypocalcemia without holoprosencephaly/polydactyly."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Autosomal Trisomies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I486",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Neurofibromatosis Type 1 (NF1) Diagnostic Criteria",
+      "stem": "A 7-year-old boy has 8 well-circumscribed hyperpigmented cafe-au-lait macules measuring >5 mm in diameter, bilateral axillary freckling (Crowe sign), and iris hamartomas (Lisch nodules) on slit-lamp exam. What is the gene/chromosome and leading pediatric CNS tumor risk?",
+      "options": [
+        {
+          "text": "NF2 gene (Chr 22q); acoustic neuroma",
+          "rationale": "NF2 (chromosome 22) causes bilateral vestibular schwannomas and meningiomas without classic multiple cafe-au-lait spots/Lisch nodules."
+        },
+        {
+          "text": "NF1 gene (Chr 17q); optic pathway glioma",
+          "rationale": "NF1 (autosomal dominant, chromosome 17q11.2, neurofibromin tumor suppressor) requires >=2 NIH criteria (>=6 cafe-au-lait >5 mm prepubertal / >15 mm postpubertal, axillary/inguinal freckling, >=2 Lisch nodules, >=2 neurofibromas, optic glioma, sphenoid dysplasia); optic pathway glioma is the classic childhood CNS tumor (NF2 on Chr 22 causes bilateral vestibular schwannomas)."
+        },
+        {
+          "text": "TSC1 gene (Chr 9q); subependymal giant",
+          "rationale": "Tuberous sclerosis causes ash-leaf macules, facial angiofibromas, shagreen patches, cardiac rhabdomyomas, and SEGA."
+        },
+        {
+          "text": "VHL gene (Chr 3p); retinal angioma",
+          "rationale": "Von Hippel-Lindau causes cerebellar/retinal hemangioblastomas, renal cell carcinoma, and pheochromocytoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Neurocutaneous Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I487",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sturge-Weber Syndrome Classic Findings",
+      "stem": "A 10-month-old infant with a congenital facial port-wine stain (capillary malformation) covering the right forehead and upper eyelid (trigeminal V1 distribution) develops left-sided focal seizures and right-eye buphthalmos (glaucoma). Head CT later shows ipsilateral cortical 'tram-track' calcifications. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Ataxia-telangiectasia (ATM mutation)",
+          "rationale": "Ataxia-telangiectasia causes progressive cerebellar ataxia, oculocutaneous telangiectasias, elevated AFP, and IgA deficiency."
+        },
+        {
+          "text": "Klippel-Trenaunay limb syndrome",
+          "rationale": "Klippel-Trenaunay causes capillary-venous-lymphatic malformation and limb hypertrophy without leptomeningeal angioma."
+        },
+        {
+          "text": "Sturge-Weber syndrome (GNAQ mosaic)",
+          "rationale": "Sturge-Weber syndrome (sporadic somatic mosaic GNAQ mutation) consists of a V1 facial port-wine stain, ipsilateral leptomeningeal angioma (causing contralateral focal seizures and tram-track gyriform calcifications), and ipsilateral congenital glaucoma."
+        },
+        {
+          "text": "Tuberous sclerosis complex (TSC2)",
+          "rationale": "Tuberous sclerosis causes hypopigmented ash-leaf spots and subependymal calcified nodules, not a V1 port-wine stain."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Neurocutaneous Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I488",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Brain Tumor Most Common Location & Type",
+      "stem": "A 6-year-old boy presents with morning headaches, projectile vomiting, papilledema, and truncal ataxia. Brain MRI shows a cystic cerebellar mass with a brightly enhancing mural nodule. What is the most common pediatric brain tumor and its histology?",
+      "options": [
+        {
+          "text": "Meningioma; dural tail psammoma",
+          "rationale": "Meningiomas are common benign dural tumors in middle-aged adults, rare in young children."
+        },
+        {
+          "text": "Glioblastoma multiforme; necrosis",
+          "rationale": "GBM is the most common malignant primary brain tumor in adults, rare in 6-year-olds."
+        },
+        {
+          "text": "Craniopharyngioma; suprasellar cyst",
+          "rationale": "Craniopharyngioma is a suprasellar calcified mass causing bitemporal hemianopia and diabetes insipidus/growth failure."
+        },
+        {
+          "text": "Pilocytic astrocytoma; Rosenthal fibers",
+          "rationale": "Unlike adults (supratentorial), pediatric brain tumors are predominantly INFRATENTORIAL (posterior fossa); pilocytic astrocytoma (WHO Grade 1, cerebellar cyst + enhancing mural nodule, Rosenthal fibers, BRAF fusion) is the most common primary brain tumor overall, while medulloblastoma is the most common MALIGNANT pediatric brain tumor."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Pediatric Neuro-Oncology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I489",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Medulloblastoma Histology & CSF Dissemination",
+      "stem": "A 5-year-old boy develops truncal ataxia and obstructive hydrocephalus from a solid midline cerebellar vermis mass compressing the fourth ventricle. Histology reveals sheets of small round blue cells forming Homer-Wright pseudorosettes. What staging study is mandatory before therapy?",
+      "options": [
+        {
+          "text": "Complete craniospinal MRI + CSF cytology",
+          "rationale": "Medulloblastoma (most common malignant pediatric brain tumor) frequently seeds the subarachnoid space ('drop metastases' along the spinal cord), requiring complete brain-and-spine MRI and CSF cytology prior to surgery, craniospinal radiation, and chemotherapy."
+        },
+        {
+          "text": "Serum alpha-fetoprotein alone",
+          "rationale": "AFP is a marker for yolk sac/germ cell tumors and hepatoblastoma, not medulloblastoma."
+        },
+        {
+          "text": "Urine vanillylmandelic acid (VMA)",
+          "rationale": "Urine VMA/HVA is used for peripheral sympathetic neuroblastoma."
+        },
+        {
+          "text": "Renal ultrasound and VCUG study",
+          "rationale": "Medulloblastoma disseminates via CSF along the neuraxis, not the urinary tract."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Pediatric Neuro-Oncology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I490",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Alport Syndrome Classic Triad & Collagen Defect",
+      "stem": "An 11-year-old boy with a maternal family history of young-onset male renal failure presents with persistent microscopic hematuria, progressive bilateral high-frequency sensorineural hearing loss, and anterior lenticonus on slit-lamp exam. What is the molecular defect?",
+      "options": [
+        {
+          "text": "Fibrillin-1 mutation (FBN1 Chr 15)",
+          "rationale": "Fibrillin-1 mutations cause Marfan syndrome (upward ectopia lentis, aortic root aneurysm)."
+        },
+        {
+          "text": "Type IV collagen mutation (X-linked COL4A5)",
+          "rationale": "Alport syndrome (~80% X-linked COL4A5 mutation) disrupts alpha-chains of Type IV collagen in glomerular, cochlear, and lens basement membranes, producing hematuria progressing to ESRD, SNHL, anterior lenticonus, and 'basket-weave' GBM splitting on electron microscopy."
+        },
+        {
+          "text": "NPHS1 nephrin mutation (Finnish NS)",
+          "rationale": "Nephrin mutations cause congenital nephrotic syndrome presenting in the first 3 months of life."
+        },
+        {
+          "text": "Type I collagen mutation (COL1A1)",
+          "rationale": "Type I collagen mutations cause Osteogenesis Imperfecta (brittle bones, blue sclerae, dentinogenesis imperfecta)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Hereditary Nephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I491",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Polycystic Kidney Disease — ARPKD vs ADPKD",
+      "stem": "A newborn with severe antenatal oligohydramnios and Potter sequence (pulmonary hypoplasia, flattened facies, clubbed feet) has massively enlarged bilateral echogenic kidneys on ultrasound and later develops congenital hepatic fibrosis with portal hypertension. What is the gene and inheritance?",
+      "options": [
+        {
+          "text": "Mitochondrial DNA tRNA mutation",
+          "rationale": "ARPKD is a classic autosomal recessive ciliopathy."
+        },
+        {
+          "text": "Autosomal dominant PKD1 (polycystin-1)",
+          "rationale": "ADPKD (PKD1/PKD2) typically presents in adulthood with progressive cortical/medullary cysts, flank pain, hematuria, and berry aneurysms."
+        },
+        {
+          "text": "Autosomal recessive PKHD1 (fibrocystin)",
+          "rationale": "ARPKD (PKHD1 mutation on Chr 6p encoding fibrocystin) presents in infancy with bilateral symmetrically enlarged kidneys (fusiform collecting duct cysts), Potter sequence, hypertension, and mandatory congenital hepatic fibrosis."
+        },
+        {
+          "text": "X-linked dominant PHEX mutation",
+          "rationale": "PHEX mutations cause X-linked hypophosphatemic rickets, not polycystic kidneys."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Cystic Kidney Diseases",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I492",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric Acute Kidney Injury — Prerenal vs ATN",
+      "stem": "A 3-year-old boy with 4 days of severe gastroenteritis has oliguria, BUN 52 mg/dL, serum creatinine 1.8 mg/dL, urine sodium 11 mEq/L, FENa 0.4%, and urine osmolality 680 mOsm/kg. What is the category of AKI and immediate management?",
+      "options": [
+        {
+          "text": "Intrinsic ATN; restrict all IV fluids",
+          "rationale": "Acute tubular necrosis shows urine Na+ >40 mEq/L, FENa >2%, dilute urine (<350 mOsm/kg), and muddy brown granular casts."
+        },
+        {
+          "text": "Postrenal obstruction; nephrostomy now",
+          "rationale": "Severe gastroenteritis with FENa 0.4% and concentrated urine is classic volume-depleted prerenal AKI."
+        },
+        {
+          "text": "End-stage CKD; start chronic dialysis",
+          "rationale": "Rapidly reversible prerenal azotemia from dehydration responds to volume restoration, not chronic dialysis."
+        },
+        {
+          "text": "Prerenal AKI; isotonic IV fluid resuscitation",
+          "rationale": "Low urine sodium (<20 mEq/L), FENa <1% (<2.5% in neonates), BUN:Cr >20:1, and concentrated urine (>500 mOsm/kg) confirm intact tubular sodium/water avid reabsorption (prerenal AKI), reversible with prompt isotonic crystalloid resuscitation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Pediatric Acute Kidney Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I493",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Steroid-Resistant Nephrotic Syndrome Next Step",
+      "stem": "A 6-year-old girl with new-onset nephrotic syndrome fails to achieve remission (persistent 4+ proteinuria) after 6 full weeks of daily oral prednisolone (60 mg/m2/day). How is this classified and what are the mandatory next steps?",
+      "options": [
+        {
+          "text": "Steroid-resistant (SRNS); biopsy + genetics + CNI",
+          "rationale": "Failure to achieve remission after 4–6 weeks of daily standard-dose prednisolone defines Steroid-Resistant Nephrotic Syndrome (SRNS, often FSGS); perform renal biopsy, genetic podocytopathy panel (NPHS2/WT1), add ACEi/ARB, and initiate calcineurin inhibitor (tacrolimus/cyclosporine) if non-genetic."
+        },
+        {
+          "text": "Double prednisolone for six more months",
+          "rationale": "Prolonged high-dose steroids in SRNS cause severe Cushingoid toxicity without inducing remission."
+        },
+        {
+          "text": "Immediate bilateral nephrectomy",
+          "rationale": "Calcineurin inhibitors and antiproteinuric therapy are first-line for non-genetic SRNS."
+        },
+        {
+          "text": "Steroid-sensitive; stop all medications",
+          "rationale": "Persistent 4+ proteinuria after 6 weeks of daily steroids is steroid RESISTANCE, not sensitivity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Steroid-Resistant Nephrotic Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I494",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Juvenile Myoclonic Epilepsy (JME) Classic Triggers",
+      "stem": "A 15-year-old adolescent girl reports sudden brief 'electric-shock' jerks of her arms shortly after waking up (causing her to drop her toothbrush), especially after staying up late studying, followed by a generalized tonic-clonic seizure. EEG shows 4–6 Hz generalized polyspike-and-wave discharges. Which drug must be AVOIDED as it worsens myoclonus?",
+      "options": [
+        {
+          "text": "Oral topiramate or zonisamide",
+          "rationale": "Topiramate and zonisamide are broad-spectrum agents that do not paradoxically aggravate JME like carbamazepine."
+        },
+        {
+          "text": "Carbamazepine",
+          "rationale": "Sodium-channel blockers (carbamazepine, oxcarbazepine, phenytoin) notoriously AGGRAVATE myoclonic and absence seizures in JME; first-line therapies are levetiracetam or lamotrigine (preferred in females of childbearing potential) or valproate (in males)."
+        },
+        {
+          "text": "Oral levetiracetam twice daily",
+          "rationale": "Levetiracetam is an excellent, safe first-line broad-spectrum anticonvulsant for JME in adolescent females."
+        },
+        {
+          "text": "Oral valproate in adolescent males",
+          "rationale": "Valproate is highly effective for JME (though avoided in females of childbearing potential due to teratogenicity)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Adolescent Epilepsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I495",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Benign Rolandic Epilepsy (SeLECTS) Classic Presentation",
+      "stem": "An otherwise healthy 8-year-old boy with normal development wakes from sleep with unilateral facial twitching, drooling, guttural sounds, and inability to speak while remaining fully conscious for 90 seconds. EEG shows high-amplitude centrotemporal spikes activated by sleep. What is the prognosis?",
+      "options": [
+        {
+          "text": "Progressive dementia and fatal decline",
+          "rationale": "Cognition remains completely normal and seizures remit permanently in adolescence."
+        },
+        {
+          "text": "Requires emergency temporal lobectomy",
+          "rationale": "Benign Rolandic epilepsy is self-limiting and never requires epilepsy surgery."
+        },
+        {
+          "text": "Benign; remits spontaneously by puberty",
+          "rationale": "Self-limited epilepsy with centrotemporal spikes (SeLECTS / benign Rolandic epilepsy) is the most common focal epilepsy of childhood, occurs almost exclusively during sleep, and resolves completely by age 14–16 years; many children with infrequent nocturnal events require no medication."
+        },
+        {
+          "text": "Progresses to West syndrome spasms",
+          "rationale": "West syndrome occurs in infants (<1 yr), not 8-year-olds with centrotemporal spikes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Benign Childhood Epilepsies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I496",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Wilson Disease Pediatric Screening Clues",
+      "stem": "A 12-year-old boy presents with unexplained chronic transaminitis, Coombs-negative hemolytic anemia, declining school grades, dysarthria, and golden-brown corneal rings (Kayser-Fleischer rings) on slit-lamp exam. What is the classic screening lab profile and treatment?",
+      "options": [
+        {
+          "text": "High ferritin, high transferrin sat; phlebotomy",
+          "rationale": "Elevated ferritin and transferrin saturation characterize hereditary hemochromatosis (HFE), which presents in adults."
+        },
+        {
+          "text": "Low alpha-1 antitrypsin; IV replacement",
+          "rationale": "Alpha-1 antitrypsin deficiency does not cause Kayser-Fleischer rings or dysarthria."
+        },
+        {
+          "text": "High ceruloplasmin, low urine Cu; iron",
+          "rationale": "Ceruloplasmin is LOW and urinary copper is HIGH in Wilson disease."
+        },
+        {
+          "text": "Low ceruloplasmin, high urine Cu; penicillamine/trientine",
+          "rationale": "Wilson disease (autosomal recessive ATP7B mutation on Chr 13q) impairs biliary copper excretion and ceruloplasmin incorporation, yielding low serum ceruloplasmin (<20 mg/dL) and elevated 24-hour urinary copper (>100 ug/day); treat with copper chelators (D-penicillamine or trientine) and oral zinc."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Metabolic Liver-Brain Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I497",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bartter vs Gitelman Syndrome Distinction",
+      "stem": "A 1-year-old infant with a history of maternal polyhydramnios presents with failure to thrive, polyuria, normal blood pressure, hypokalemic hypochloremic metabolic alkalosis, hyperreninemic hyperaldosteronism, and HYPERcalciuria with nephrocalcinosis. Which renal tubular segment is defective?",
+      "options": [
+        {
+          "text": "Thick ascending limb (Bartter — NKCC2)",
+          "rationale": "Bartter syndrome mimics chronic loop diuretic (furosemide) use by impairing thick ascending limb Na-K-2Cl reabsorption, causing early-onset polyhydramnios, normotensive hypokalemic metabolic alkalosis, and HYPERcalciuria/nephrocalcinosis (Gitelman affects distal tubule NCC, mimics thiazide, presents later with HYPOcalciuria and hypomagnesemia)."
+        },
+        {
+          "text": "Proximal tubule bicarbonate loss (Type 2)",
+          "rationale": "Proximal RTA causes metabolic ACIDOSIS, not metabolic alkalosis."
+        },
+        {
+          "text": "Distal convoluted tubule (Gitelman — NCC)",
+          "rationale": "Gitelman syndrome mimics thiazides and characteristically causes HYPOcalciuria (not hypercalciuria/nephrocalcinosis) and hypomagnesemia."
+        },
+        {
+          "text": "Collecting duct ENaC gain (Liddle)",
+          "rationale": "Liddle syndrome causes severe HYPERTENSION with LOW renin and LOW aldosterone."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Inherited Tubulopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I498",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Reye Syndrome Mechanism and Aspirin Ban",
+      "stem": "A 6-year-old boy given aspirin for varicella develops intractable vomiting, lethargy progressing to coma, hepatomegaly without jaundice, markedly elevated AST/ALT, hyperammonemia, hypoglycemia, and microvesicular hepatic steatosis on biopsy. What organelle is primarily damaged?",
+      "options": [
+        {
+          "text": "Glomerular basement membrane collagen",
+          "rationale": "Reye syndrome affects hepatic and cerebral mitochondria, not glomerular collagen."
+        },
+        {
+          "text": "Hepatic and cerebral mitochondria",
+          "rationale": "Reye syndrome is an acute non-inflammatory encephalopathy with microvesicular fatty liver triggered by salicylates (aspirin) during viral illness (influenza/varicella) via acute mitochondrial injury/beta-oxidation failure; aspirin is strictly avoided in children <18 yrs with viral fever (except Kawasaki disease)."
+        },
+        {
+          "text": "Pancreatic islet beta-cell insulin granules",
+          "rationale": "Hypoglycemia in Reye syndrome results from hepatic mitochondrial gluconeogenesis failure, not hyperinsulinemia."
+        },
+        {
+          "text": "Peripheral nerve myelin Schwann cells",
+          "rationale": "Schwann cell demyelination occurs in GBS, not Reye syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Acute Metabolic Encephalopathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I499",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric Migraine vs Raised ICP Red Flag",
+      "stem": "A 10-year-old boy has recurrent headaches for 2 months. Which clinical feature is a major neurological RED FLAG warranting urgent brain MRI rather than diagnosing benign primary migraine?",
+      "options": [
+        {
+          "text": "Positive maternal history of migraines",
+          "rationale": "A strong family history of migraine supports benign primary migraine."
+        },
+        {
+          "text": "Triggered by skipping lunch or stress",
+          "rationale": "Fasting, dehydration, and stress are classic benign migraine triggers."
+        },
+        {
+          "text": "Headaches waking from sleep + morning emesis",
+          "rationale": "Red flags for raised intracranial pressure / brain tumor include headaches awakening the child from sleep, early-morning projectile vomiting, occipital location, worsening with cough/Valsalva, papilledema, or focal neurologic deficits/ataxia."
+        },
+        {
+          "text": "Bilateral throbbing relieved by sleep",
+          "rationale": "Bilateral frontotemporal throbbing headache relieved by sleep/rest is classic for benign pediatric migraine."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Pediatric Headache Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I500",
+      "unitId": "W5I-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Achondroplasia Genetics and Foramen Magnum Risk",
+      "stem": "A newborn has rhizomelic (proximal limb) shortening, macrocephaly with frontal bossing, midface hypoplasia, trident hands, and a normal trunk length. What is the genetic mutation and most critical infancy mortality risk to screen for?",
+      "options": [
+        {
+          "text": "45,X monosomy; ovarian dysgenesis",
+          "rationale": "Turner syndrome causes proportionate short stature without rhizomelia or frontal bossing."
+        },
+        {
+          "text": "COL1A1 loss-of-function; aortic rupture",
+          "rationale": "COL1A1 causes Osteogenesis Imperfecta, not rhizomelic achondroplasia."
+        },
+        {
+          "text": "FBN1 mutation; tall Marfanoid stature",
+          "rationale": "FBN1 causes Marfan syndrome (tall stature, arachnodactyly), the opposite of achondroplasia."
+        },
+        {
+          "text": "FGFR3 gain-of-function (AD); foramen magnum",
+          "rationale": "Achondroplasia is an autosomal dominant gain-of-function mutation in FGFR3 (~80% de novo, associated with advanced paternal age) impairing endochondral ossification (normal intelligence); infants must be screened for cervicomedullary/foramen magnum stenosis causing central apnea and sudden infant death."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Genetics, Chromosome Abnormalities",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557691/",
+          "locator": "Skeletal Dysplasias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

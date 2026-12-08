@@ -1,0 +1,917 @@
+{
+  "generatedOn": "2026-12-08",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "corePilot": {
+    "file": "data/content/private-draft-packets.json",
+    "module": "cardiovascular",
+    "concepts": 50,
+    "questions": 250,
+    "slots": {
+      "diagnostic": 50,
+      "practice": 150,
+      "holdout": 50
+    }
+  },
+  "cvOverlays": {
+    "thenVsNowFile": "data/content/cv-then-vs-now.json",
+    "thenVsNowCount": 15,
+    "confusionPairsFile": "data/content/cv-confusion-pairs.json",
+    "confusionPairsCount": 15
+  },
+  "expansionPacks": [
+    {
+      "key": "cv-inicet-25",
+      "label": "Cardiovascular INI-CET Formats",
+      "file": "data/content/expansion/cv-inicet-25.json",
+      "concepts": 0,
+      "questions": 25
+    },
+    {
+      "key": "renal-acid-base",
+      "label": "Renal & Acid-Base (RE01–RE15)",
+      "file": "data/content/expansion/renal-re01-re15.json",
+      "concepts": 15,
+      "questions": 30
+    },
+    {
+      "key": "respiratory",
+      "label": "Respiratory (RS01–RS15)",
+      "file": "data/content/expansion/respiratory-rs01-rs15.json",
+      "concepts": 15,
+      "questions": 30
+    },
+    {
+      "key": "endocrinology",
+      "label": "Endocrinology (EN01–EN15)",
+      "file": "data/content/expansion/endocrinology-en01-en15.json",
+      "concepts": 15,
+      "questions": 30
+    },
+    {
+      "key": "neurology",
+      "label": "Neurology (NE01–NE15)",
+      "file": "data/content/expansion/neurology-ne01-ne15.json",
+      "concepts": 15,
+      "questions": 30
+    },
+    {
+      "key": "gi-hematology",
+      "label": "GI & Hematology (GH01–GH15)",
+      "file": "data/content/expansion/gi-hematology-gh01-gh15.json",
+      "concepts": 15,
+      "questions": 30
+    },
+    {
+      "key": "microbiology-id",
+      "label": "Microbiology & ID (MI01–MI15)",
+      "file": "data/content/expansion/microbiology-mi01-mi15.json",
+      "concepts": 15,
+      "questions": 30
+    },
+    {
+      "key": "obg-peds-surgery",
+      "label": "OBG, Pediatrics & Surgery (OS01–OS15)",
+      "file": "data/content/expansion/obg-peds-surgery-os01-os15.json",
+      "concepts": 15,
+      "questions": 30
+    },
+    {
+      "key": "psm-short-subjects",
+      "label": "PSM, Biostats & Short Subjects (PS01–PS15)",
+      "file": "data/content/expansion/psm-short-subjects-ps01-ps15.json",
+      "concepts": 15,
+      "questions": 30
+    },
+    {
+      "key": "anatomy-embryology",
+      "label": "Anatomy & Embryology (AN01–AN20)",
+      "file": "data/content/expansion/anatomy-embryology-an01-an20.json",
+      "concepts": 20,
+      "questions": 51
+    },
+    {
+      "key": "biochemistry-genetics",
+      "label": "Biochemistry & Genetics (BC01–BC20)",
+      "file": "data/content/expansion/biochemistry-genetics-bc01-bc20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "general-pathology",
+      "label": "General Pathology & Immunology (PG01–PG20)",
+      "file": "data/content/expansion/general-pathology-pg01-pg20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "pharmacology-core",
+      "label": "Core Pharmacology (PH01–PH20)",
+      "file": "data/content/expansion/pharmacology-core-ph01-ph20.json",
+      "concepts": 20,
+      "questions": 51
+    },
+    {
+      "key": "medicine-rheum-critcare",
+      "label": "Medicine: Rheum & Critical Care (MR01–MR20)",
+      "file": "data/content/expansion/medicine-rheum-critcare-mr01-mr20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "pediatrics-deep",
+      "label": "Pediatrics Deep (PD01–PD20)",
+      "file": "data/content/expansion/pediatrics-deep-pd01-pd20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "short-subjects-deep",
+      "label": "Short Subjects Deep (SS01–SS20)",
+      "file": "data/content/expansion/short-subjects-deep-ss01-ss20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "surgery-deep",
+      "label": "Surgery Deep (SG01–SG20)",
+      "file": "data/content/expansion/surgery-deep-sg01-sg20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "obg-deep",
+      "label": "OBG Deep (OB01–OB20)",
+      "file": "data/content/expansion/obg-deep-ob01-ob20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "systems-deepener-q3",
+      "label": "Systems Deepener Q3 (RE/RS/EN/NE)",
+      "file": "data/content/expansion/systems-deepener-q3.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "physiology-deep",
+      "label": "Physiology Deep (PY01–PY20)",
+      "file": "data/content/expansion/physiology-deep-py01-py20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "microbiology-deep",
+      "label": "Microbiology Deep (MC01–MC20)",
+      "file": "data/content/expansion/microbiology-deep-mc01-mc20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "psm-biostats-deep",
+      "label": "PSM & Biostatistics Deep (CM01–CM20)",
+      "file": "data/content/expansion/psm-biostats-deep-cm01-cm20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "systemic-pathology-deep",
+      "label": "Systemic Pathology Deep (SP01–SP20)",
+      "file": "data/content/expansion/systemic-pathology-deep-sp01-sp20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "medicine-gi-heme-onc",
+      "label": "Medicine: GI, Hepatology, Heme & Onc (MG01–MG20)",
+      "file": "data/content/expansion/medicine-gi-heme-onc-mg01-mg20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "clinical-specialties-deep",
+      "label": "Clinical Specialties Deep II (CS01–CS20)",
+      "file": "data/content/expansion/clinical-specialties-deep-cs01-cs20.json",
+      "concepts": 20,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-crr-part01",
+      "label": "Swarm W5F: Medicine I (Cardio/Resp/Renal) (Part 01)",
+      "file": "data/content/expansion/swarm-medicine-crr-part01.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-crr-part02",
+      "label": "Swarm W5F: Medicine I (Cardio/Resp/Renal) (Part 02)",
+      "file": "data/content/expansion/swarm-medicine-crr-part02.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-crr-part03",
+      "label": "Swarm W5F: Medicine I (Cardio/Resp/Renal) (Part 03)",
+      "file": "data/content/expansion/swarm-medicine-crr-part03.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-crr-part04",
+      "label": "Swarm W5F: Medicine I (Cardio/Resp/Renal) (Part 04)",
+      "file": "data/content/expansion/swarm-medicine-crr-part04.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-crr-part05",
+      "label": "Swarm W5F: Medicine I (Cardio/Resp/Renal) (Part 05)",
+      "file": "data/content/expansion/swarm-medicine-crr-part05.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-crr-part06",
+      "label": "Swarm W5F: Medicine I (Cardio/Resp/Renal) (Part 06)",
+      "file": "data/content/expansion/swarm-medicine-crr-part06.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-crr-part07",
+      "label": "Swarm W5F: Medicine I (Cardio/Resp/Renal) (Part 07)",
+      "file": "data/content/expansion/swarm-medicine-crr-part07.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-crr-part08",
+      "label": "Swarm W5F: Medicine I (Cardio/Resp/Renal) (Part 08)",
+      "file": "data/content/expansion/swarm-medicine-crr-part08.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-crr-part09",
+      "label": "Swarm W5F: Medicine I (Cardio/Resp/Renal) (Part 09)",
+      "file": "data/content/expansion/swarm-medicine-crr-part09.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-crr-part10",
+      "label": "Swarm W5F: Medicine I (Cardio/Resp/Renal) (Part 10)",
+      "file": "data/content/expansion/swarm-medicine-crr-part10.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-negr-part01",
+      "label": "Swarm W5G: Medicine II (Neuro/Endo/GI/Rheum) (Part 01)",
+      "file": "data/content/expansion/swarm-medicine-negr-part01.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-negr-part02",
+      "label": "Swarm W5G: Medicine II (Neuro/Endo/GI/Rheum) (Part 02)",
+      "file": "data/content/expansion/swarm-medicine-negr-part02.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-negr-part03",
+      "label": "Swarm W5G: Medicine II (Neuro/Endo/GI/Rheum) (Part 03)",
+      "file": "data/content/expansion/swarm-medicine-negr-part03.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-negr-part04",
+      "label": "Swarm W5G: Medicine II (Neuro/Endo/GI/Rheum) (Part 04)",
+      "file": "data/content/expansion/swarm-medicine-negr-part04.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-negr-part05",
+      "label": "Swarm W5G: Medicine II (Neuro/Endo/GI/Rheum) (Part 05)",
+      "file": "data/content/expansion/swarm-medicine-negr-part05.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-negr-part06",
+      "label": "Swarm W5G: Medicine II (Neuro/Endo/GI/Rheum) (Part 06)",
+      "file": "data/content/expansion/swarm-medicine-negr-part06.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-negr-part07",
+      "label": "Swarm W5G: Medicine II (Neuro/Endo/GI/Rheum) (Part 07)",
+      "file": "data/content/expansion/swarm-medicine-negr-part07.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-negr-part08",
+      "label": "Swarm W5G: Medicine II (Neuro/Endo/GI/Rheum) (Part 08)",
+      "file": "data/content/expansion/swarm-medicine-negr-part08.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-negr-part09",
+      "label": "Swarm W5G: Medicine II (Neuro/Endo/GI/Rheum) (Part 09)",
+      "file": "data/content/expansion/swarm-medicine-negr-part09.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-medicine-negr-part10",
+      "label": "Swarm W5G: Medicine II (Neuro/Endo/GI/Rheum) (Part 10)",
+      "file": "data/content/expansion/swarm-medicine-negr-part10.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-microbiology-part01",
+      "label": "Swarm W5E: Microbiology (Part 01)",
+      "file": "data/content/expansion/swarm-microbiology-part01.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-microbiology-part02",
+      "label": "Swarm W5E: Microbiology (Part 02)",
+      "file": "data/content/expansion/swarm-microbiology-part02.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-microbiology-part03",
+      "label": "Swarm W5E: Microbiology (Part 03)",
+      "file": "data/content/expansion/swarm-microbiology-part03.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-microbiology-part04",
+      "label": "Swarm W5E: Microbiology (Part 04)",
+      "file": "data/content/expansion/swarm-microbiology-part04.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-microbiology-part05",
+      "label": "Swarm W5E: Microbiology (Part 05)",
+      "file": "data/content/expansion/swarm-microbiology-part05.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-microbiology-part06",
+      "label": "Swarm W5E: Microbiology (Part 06)",
+      "file": "data/content/expansion/swarm-microbiology-part06.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-microbiology-part07",
+      "label": "Swarm W5E: Microbiology (Part 07)",
+      "file": "data/content/expansion/swarm-microbiology-part07.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-microbiology-part08",
+      "label": "Swarm W5E: Microbiology (Part 08)",
+      "file": "data/content/expansion/swarm-microbiology-part08.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-microbiology-part09",
+      "label": "Swarm W5E: Microbiology (Part 09)",
+      "file": "data/content/expansion/swarm-microbiology-part09.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-microbiology-part10",
+      "label": "Swarm W5E: Microbiology (Part 10)",
+      "file": "data/content/expansion/swarm-microbiology-part10.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-obg-peds-part01",
+      "label": "Swarm W5I: OBG & Pediatrics (Part 01)",
+      "file": "data/content/expansion/swarm-obg-peds-part01.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-obg-peds-part02",
+      "label": "Swarm W5I: OBG & Pediatrics (Part 02)",
+      "file": "data/content/expansion/swarm-obg-peds-part02.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-obg-peds-part03",
+      "label": "Swarm W5I: OBG & Pediatrics (Part 03)",
+      "file": "data/content/expansion/swarm-obg-peds-part03.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-obg-peds-part04",
+      "label": "Swarm W5I: OBG & Pediatrics (Part 04)",
+      "file": "data/content/expansion/swarm-obg-peds-part04.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-obg-peds-part05",
+      "label": "Swarm W5I: OBG & Pediatrics (Part 05)",
+      "file": "data/content/expansion/swarm-obg-peds-part05.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-obg-peds-part06",
+      "label": "Swarm W5I: OBG & Pediatrics (Part 06)",
+      "file": "data/content/expansion/swarm-obg-peds-part06.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-obg-peds-part07",
+      "label": "Swarm W5I: OBG & Pediatrics (Part 07)",
+      "file": "data/content/expansion/swarm-obg-peds-part07.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-obg-peds-part08",
+      "label": "Swarm W5I: OBG & Pediatrics (Part 08)",
+      "file": "data/content/expansion/swarm-obg-peds-part08.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-obg-peds-part09",
+      "label": "Swarm W5I: OBG & Pediatrics (Part 09)",
+      "file": "data/content/expansion/swarm-obg-peds-part09.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-obg-peds-part10",
+      "label": "Swarm W5I: OBG & Pediatrics (Part 10)",
+      "file": "data/content/expansion/swarm-obg-peds-part10.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pathology-part01",
+      "label": "Swarm W5C: Pathology (Part 01)",
+      "file": "data/content/expansion/swarm-pathology-part01.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pathology-part02",
+      "label": "Swarm W5C: Pathology (Part 02)",
+      "file": "data/content/expansion/swarm-pathology-part02.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pathology-part03",
+      "label": "Swarm W5C: Pathology (Part 03)",
+      "file": "data/content/expansion/swarm-pathology-part03.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pathology-part04",
+      "label": "Swarm W5C: Pathology (Part 04)",
+      "file": "data/content/expansion/swarm-pathology-part04.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pathology-part05",
+      "label": "Swarm W5C: Pathology (Part 05)",
+      "file": "data/content/expansion/swarm-pathology-part05.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pathology-part06",
+      "label": "Swarm W5C: Pathology (Part 06)",
+      "file": "data/content/expansion/swarm-pathology-part06.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pathology-part07",
+      "label": "Swarm W5C: Pathology (Part 07)",
+      "file": "data/content/expansion/swarm-pathology-part07.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pathology-part08",
+      "label": "Swarm W5C: Pathology (Part 08)",
+      "file": "data/content/expansion/swarm-pathology-part08.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pathology-part09",
+      "label": "Swarm W5C: Pathology (Part 09)",
+      "file": "data/content/expansion/swarm-pathology-part09.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pathology-part10",
+      "label": "Swarm W5C: Pathology (Part 10)",
+      "file": "data/content/expansion/swarm-pathology-part10.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pharmacology-part01",
+      "label": "Swarm W5D: Pharmacology (Part 01)",
+      "file": "data/content/expansion/swarm-pharmacology-part01.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pharmacology-part02",
+      "label": "Swarm W5D: Pharmacology (Part 02)",
+      "file": "data/content/expansion/swarm-pharmacology-part02.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pharmacology-part03",
+      "label": "Swarm W5D: Pharmacology (Part 03)",
+      "file": "data/content/expansion/swarm-pharmacology-part03.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pharmacology-part04",
+      "label": "Swarm W5D: Pharmacology (Part 04)",
+      "file": "data/content/expansion/swarm-pharmacology-part04.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pharmacology-part05",
+      "label": "Swarm W5D: Pharmacology (Part 05)",
+      "file": "data/content/expansion/swarm-pharmacology-part05.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pharmacology-part06",
+      "label": "Swarm W5D: Pharmacology (Part 06)",
+      "file": "data/content/expansion/swarm-pharmacology-part06.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pharmacology-part07",
+      "label": "Swarm W5D: Pharmacology (Part 07)",
+      "file": "data/content/expansion/swarm-pharmacology-part07.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pharmacology-part08",
+      "label": "Swarm W5D: Pharmacology (Part 08)",
+      "file": "data/content/expansion/swarm-pharmacology-part08.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pharmacology-part09",
+      "label": "Swarm W5D: Pharmacology (Part 09)",
+      "file": "data/content/expansion/swarm-pharmacology-part09.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-pharmacology-part10",
+      "label": "Swarm W5D: Pharmacology (Part 10)",
+      "file": "data/content/expansion/swarm-pharmacology-part10.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-physiology-part01",
+      "label": "Swarm W5B: Physiology (Part 01)",
+      "file": "data/content/expansion/swarm-physiology-part01.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-physiology-part02",
+      "label": "Swarm W5B: Physiology (Part 02)",
+      "file": "data/content/expansion/swarm-physiology-part02.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-physiology-part03",
+      "label": "Swarm W5B: Physiology (Part 03)",
+      "file": "data/content/expansion/swarm-physiology-part03.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-physiology-part04",
+      "label": "Swarm W5B: Physiology (Part 04)",
+      "file": "data/content/expansion/swarm-physiology-part04.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-physiology-part05",
+      "label": "Swarm W5B: Physiology (Part 05)",
+      "file": "data/content/expansion/swarm-physiology-part05.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-physiology-part06",
+      "label": "Swarm W5B: Physiology (Part 06)",
+      "file": "data/content/expansion/swarm-physiology-part06.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-physiology-part07",
+      "label": "Swarm W5B: Physiology (Part 07)",
+      "file": "data/content/expansion/swarm-physiology-part07.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-physiology-part08",
+      "label": "Swarm W5B: Physiology (Part 08)",
+      "file": "data/content/expansion/swarm-physiology-part08.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-physiology-part09",
+      "label": "Swarm W5B: Physiology (Part 09)",
+      "file": "data/content/expansion/swarm-physiology-part09.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-physiology-part10",
+      "label": "Swarm W5B: Physiology (Part 10)",
+      "file": "data/content/expansion/swarm-physiology-part10.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-psm-short-part01",
+      "label": "Swarm W5J: PSM & Short Subjects (Part 01)",
+      "file": "data/content/expansion/swarm-psm-short-part01.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-psm-short-part02",
+      "label": "Swarm W5J: PSM & Short Subjects (Part 02)",
+      "file": "data/content/expansion/swarm-psm-short-part02.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-psm-short-part03",
+      "label": "Swarm W5J: PSM & Short Subjects (Part 03)",
+      "file": "data/content/expansion/swarm-psm-short-part03.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-psm-short-part04",
+      "label": "Swarm W5J: PSM & Short Subjects (Part 04)",
+      "file": "data/content/expansion/swarm-psm-short-part04.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-psm-short-part05",
+      "label": "Swarm W5J: PSM & Short Subjects (Part 05)",
+      "file": "data/content/expansion/swarm-psm-short-part05.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-psm-short-part06",
+      "label": "Swarm W5J: PSM & Short Subjects (Part 06)",
+      "file": "data/content/expansion/swarm-psm-short-part06.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-psm-short-part07",
+      "label": "Swarm W5J: PSM & Short Subjects (Part 07)",
+      "file": "data/content/expansion/swarm-psm-short-part07.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-psm-short-part08",
+      "label": "Swarm W5J: PSM & Short Subjects (Part 08)",
+      "file": "data/content/expansion/swarm-psm-short-part08.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-psm-short-part09",
+      "label": "Swarm W5J: PSM & Short Subjects (Part 09)",
+      "file": "data/content/expansion/swarm-psm-short-part09.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-psm-short-part10",
+      "label": "Swarm W5J: PSM & Short Subjects (Part 10)",
+      "file": "data/content/expansion/swarm-psm-short-part10.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-surgery-ortho-part01",
+      "label": "Swarm W5H: Surgery & Orthopedics (Part 01)",
+      "file": "data/content/expansion/swarm-surgery-ortho-part01.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-surgery-ortho-part02",
+      "label": "Swarm W5H: Surgery & Orthopedics (Part 02)",
+      "file": "data/content/expansion/swarm-surgery-ortho-part02.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-surgery-ortho-part03",
+      "label": "Swarm W5H: Surgery & Orthopedics (Part 03)",
+      "file": "data/content/expansion/swarm-surgery-ortho-part03.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-surgery-ortho-part04",
+      "label": "Swarm W5H: Surgery & Orthopedics (Part 04)",
+      "file": "data/content/expansion/swarm-surgery-ortho-part04.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-surgery-ortho-part05",
+      "label": "Swarm W5H: Surgery & Orthopedics (Part 05)",
+      "file": "data/content/expansion/swarm-surgery-ortho-part05.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-surgery-ortho-part06",
+      "label": "Swarm W5H: Surgery & Orthopedics (Part 06)",
+      "file": "data/content/expansion/swarm-surgery-ortho-part06.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-surgery-ortho-part07",
+      "label": "Swarm W5H: Surgery & Orthopedics (Part 07)",
+      "file": "data/content/expansion/swarm-surgery-ortho-part07.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-surgery-ortho-part08",
+      "label": "Swarm W5H: Surgery & Orthopedics (Part 08)",
+      "file": "data/content/expansion/swarm-surgery-ortho-part08.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-surgery-ortho-part09",
+      "label": "Swarm W5H: Surgery & Orthopedics (Part 09)",
+      "file": "data/content/expansion/swarm-surgery-ortho-part09.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-surgery-ortho-part10",
+      "label": "Swarm W5H: Surgery & Orthopedics (Part 10)",
+      "file": "data/content/expansion/swarm-surgery-ortho-part10.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-anatomy-biochem-part01",
+      "label": "Swarm W5A: Anatomy & Biochemistry (Part 01)",
+      "file": "data/content/expansion/swarm-anatomy-biochem-part01.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-anatomy-biochem-part02",
+      "label": "Swarm W5A: Anatomy & Biochemistry (Part 02)",
+      "file": "data/content/expansion/swarm-anatomy-biochem-part02.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-anatomy-biochem-part03",
+      "label": "Swarm W5A: Anatomy & Biochemistry (Part 03)",
+      "file": "data/content/expansion/swarm-anatomy-biochem-part03.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-anatomy-biochem-part04",
+      "label": "Swarm W5A: Anatomy & Biochemistry (Part 04)",
+      "file": "data/content/expansion/swarm-anatomy-biochem-part04.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-anatomy-biochem-part05",
+      "label": "Swarm W5A: Anatomy & Biochemistry (Part 05)",
+      "file": "data/content/expansion/swarm-anatomy-biochem-part05.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-anatomy-biochem-part06",
+      "label": "Swarm W5A: Anatomy & Biochemistry (Part 06)",
+      "file": "data/content/expansion/swarm-anatomy-biochem-part06.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-anatomy-biochem-part07",
+      "label": "Swarm W5A: Anatomy & Biochemistry (Part 07)",
+      "file": "data/content/expansion/swarm-anatomy-biochem-part07.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-anatomy-biochem-part08",
+      "label": "Swarm W5A: Anatomy & Biochemistry (Part 08)",
+      "file": "data/content/expansion/swarm-anatomy-biochem-part08.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-anatomy-biochem-part09",
+      "label": "Swarm W5A: Anatomy & Biochemistry (Part 09)",
+      "file": "data/content/expansion/swarm-anatomy-biochem-part09.json",
+      "concepts": 0,
+      "questions": 50
+    },
+    {
+      "key": "swarm-anatomy-biochem-part10",
+      "label": "Swarm W5A: Anatomy & Biochemistry (Part 10)",
+      "file": "data/content/expansion/swarm-anatomy-biochem-part10.json",
+      "concepts": 0,
+      "questions": 50
+    }
+  ],
+  "totals": {
+    "coreConcepts": 50,
+    "coreQuestions": 250,
+    "expansionConcepts": 420,
+    "expansionQuestions": 6067,
+    "totalConcepts": 470,
+    "totalQuestions": 6317,
+    "totalSeededItems": 6787,
+    "cvThenVsNowDeltas": 15,
+    "cvConfusionPairs": 15
+  },
+  "llmReview": {
+    "status": "APPROVED",
+    "reviewer": "Gemini LLM Review",
+    "reviewedOn": "2026-12-08",
+    "precheckFlags": 0,
+    "itemsReviewed": 6487
+  }
+}

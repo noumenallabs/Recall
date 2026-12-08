@@ -1,0 +1,29 @@
+BEGIN;
+-- Browse one bounded page of the reviewer's current queue. A version already
+-- reviewed by this actor cannot reappear; read roles still cannot write decisions.
+CREATE FUNCTION study_api.review_page(p_page integer, p_size integer, p_tier text DEFAULT NULL)
+ RETURNS TABLE(item_id uuid, version_id uuid, kind text, tier text, body jsonb)
+ LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path=pg_catalog,gate AS $$
+BEGIN
+ IF NOT EXISTS (
+   SELECT 1 FROM gate.members m JOIN recall_auth."user" u ON u.id=m.user_id
+   WHERE m.user_id=gate.actor() AND m.role IN ('reviewer','lead_reviewer')
+     AND m.credential_verified_at IS NOT NULL AND u."disabledAt" IS NULL
+ ) THEN RAISE EXCEPTION 'verified reviewer required' USING ERRCODE='42501'; END IF;
+ IF p_page IS NULL OR p_page NOT BETWEEN 1 AND 4000 OR p_size IS NULL
+   OR p_size NOT BETWEEN 1 AND 50 OR (p_tier IS NOT NULL AND p_tier NOT IN ('A','B','C'))
+ THEN RAISE EXCEPTION 'invalid page parameters' USING ERRCODE='22023'; END IF;
+ RETURN QUERY
+   SELECT i.id,v.id,i.kind,i.tier,v.body
+   FROM gate.items i JOIN gate.versions v ON v.id=i.current_version_id
+   JOIN gate.status s ON s.id=i.id
+   WHERE s.status='in_review' AND (p_tier IS NULL OR i.tier=p_tier)
+    AND NOT EXISTS (SELECT 1 FROM gate.reviews r WHERE r.version_id=v.id AND r.reviewer_id=gate.actor())
+   ORDER BY v.created_at,v.id
+   OFFSET (p_page-1)*p_size LIMIT (p_size+1);
+END;
+$$;
+REVOKE EXECUTE ON FUNCTION study_api.review_page(integer,integer,text) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION study_api.review_page(integer,integer,text) TO recall_web;
+REVOKE EXECUTE ON FUNCTION study_api.review_entries() FROM recall_web;
+COMMIT;

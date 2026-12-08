@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-medicine-negr-part01",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5G001",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "IV Thrombolysis Window and BP Threshold in Acute Ischemic Stroke",
+      "stem": "A 64-year-old man arrives 2 hours after sudden onset of right hemiparesis and expressive aphasia. Non-contrast CT head shows no hemorrhage. His blood pressure is 196/112 mmHg and capillary glucose is 128 mg/dL. What is the most appropriate immediate step before administering IV alteplase?",
+      "options": [
+        {
+          "text": "Lower blood pressure below 185/110 mmHg with IV labetalol",
+          "rationale": "Correct. AHA/ASA guidelines require BP <185/110 mmHg prior to IV thrombolysis and <180/105 mmHg for 24 hours after; IV labetalol or nicardipine is first-line."
+        },
+        {
+          "text": "Administer IV alteplase immediately without blood pressure reduction",
+          "rationale": "Incorrect. Giving fibrinolytics when BP exceeds 185/110 mmHg markedly increases the risk of symptomatic intracerebral hemorrhage."
+        },
+        {
+          "text": "Lower blood pressure below 140/90 mmHg with IV nitroprusside",
+          "rationale": "Incorrect. Excessive BP reduction compromises collateral perfusion to the ischemic penumbra and nitroprusside is avoided unless refractory."
+        },
+        {
+          "text": "Withhold IV alteplase permanently and start oral aspirin 300 mg",
+          "rationale": "Incorrect. Elevated BP is a modifiable contraindication; once safely lowered below 185/110 mmHg, the patient remains eligible for thrombolysis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G002",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lateral Medullary (Wallenberg) Syndrome Localization",
+      "stem": "A 58-year-old hypertensive man develops acute vertigo, dysphagia, hoarseness, ipsilateral Horner syndrome, ipsilateral facial pain-temperature loss, and contralateral body pain-temperature loss without limb weakness. Occlusion of which artery best explains this presentation?",
+      "options": [
+        {
+          "text": "Anterior spinal artery supplying medial medulla",
+          "rationale": "Incorrect. Anterior spinal artery occlusion causes Dejerine medial medullary syndrome with contralateral hemiparesis and ipsilateral tongue deviation."
+        },
+        {
+          "text": "Posterior inferior cerebellar artery supplying lateral medulla",
+          "rationale": "Correct. PICA or vertebral artery occlusion produces Wallenberg syndrome affecting nucleus ambiguus, vestibular nuclei, sympathetic tract, spinal trigeminal nucleus, and spinothalamic tract."
+        },
+        {
+          "text": "Anterior inferior cerebellar artery supplying lateral pons",
+          "rationale": "Incorrect. AICA occlusion causes lateral pontine syndrome characterized by ipsilateral facial paralysis and sensorineural deafness."
+        },
+        {
+          "text": "Paramedian basilar branches supplying ventral pons",
+          "rationale": "Incorrect. Paramedian pontine occlusion causes contralateral hemiparesis with ipsilateral abducens palsy rather than dysphagia and hoarseness."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G003",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mechanical Thrombectomy Extended Time Window",
+      "stem": "A 71-year-old woman wakes up with left hemiplegia and hemineglect; she was last known well 10 hours ago. CT angiography reveals a proximal right M1 middle cerebral artery occlusion, and CT perfusion shows a small ischemic core with a large salvageable penumbra. What is the best definitive intervention?",
+      "options": [
+        {
+          "text": "IV tenecteplase bolus followed by heparin infusion",
+          "rationale": "Incorrect. Routine IV thrombolysis beyond 4.5 hours without specific MRI DWI-FLAIR mismatch is not standard, and heparin is not indicated."
+        },
+        {
+          "text": "Oral dual antiplatelet therapy with clopidogrel and aspirin",
+          "rationale": "Incorrect. DAPT is used for minor non-cardioembolic stroke or high-risk TIA, not proximal large-vessel occlusion with salvageable penumbra."
+        },
+        {
+          "text": "Endovascular mechanical thrombectomy within 24 hours",
+          "rationale": "Correct. Per DAWN and DEFUSE-3 criteria, anterior circulation large-vessel occlusion with favorable perfusion mismatch qualifies for thrombectomy up to 24 hours."
+        },
+        {
+          "text": "Urgent decompressive hemicraniectomy before reperfusion",
+          "rationale": "Incorrect. Hemicraniectomy is reserved for malignant MCA edema with impending herniation, not as primary reperfusion therapy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AHA/ASA — Acute Ischemic Stroke Guidelines",
+          "url": "https://www.heart.org/-/media/Files/Professional/Quality-Improvement/Get-With-the-Guidelines/Get-With-The-Guidelines-Stroke/2019UpdateAHAASAAISGuidelineSlideDeckrevisedADL12919.pdf",
+          "locator": "Endovascular Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G004",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anterior Cerebral Artery Territory Infarction",
+      "stem": "A 66-year-old man presents with acute weakness and sensory loss predominantly affecting his right lower limb, urinary incontinence, abulia, and a grasp reflex. Which vascular territory is most likely infarcted?",
+      "options": [
+        {
+          "text": "Left middle cerebral artery superior division",
+          "rationale": "Incorrect. Left MCA superior division infarct causes contralateral face and arm weakness with Broca aphasia."
+        },
+        {
+          "text": "Left posterior cerebral artery cortical branch",
+          "rationale": "Incorrect. PCA infarction causes contralateral homonymous hemianopia with macular sparing and alexia without agraphia."
+        },
+        {
+          "text": "Right anterior choroidal artery territory",
+          "rationale": "Incorrect. Anterior choroidal artery stroke affects the posterior limb of the internal capsule, causing pure contralateral hemiparesis and hemianopia."
+        },
+        {
+          "text": "Left anterior cerebral artery territory",
+          "rationale": "Correct. ACA supplies the medial frontal and parietal lobes, including the leg homunculus and paracentral lobule, causing contralateral leg weakness, abulia, and incontinence."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G005",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cerebral Venous Sinus Thrombosis Management",
+      "stem": "A 29-year-old woman on combined oral contraceptives presents with 4 days of worsening headache, papilledema, and a focal seizure. MR venography confirms superior sagittal sinus thrombosis, and non-contrast CT shows a small parietal hemorrhagic venous infarct. What is the cornerstone of initial therapy?",
+      "options": [
+        {
+          "text": "Therapeutic anticoagulation with low-molecular-weight heparin",
+          "rationale": "Correct. Therapeutic LMWH or unfractionated heparin is first-line for CVST even in the presence of secondary venous hemorrhagic infarction."
+        },
+        {
+          "text": "Withholding anticoagulation due to intracranial hemorrhage",
+          "rationale": "Incorrect. Unlike arterial ICH, hemorrhagic venous infarction in CVST results from venous hypertension and is NOT a contraindication to anticoagulation."
+        },
+        {
+          "text": "Oral aspirin plus clopidogrel for 90 days",
+          "rationale": "Incorrect. Antiplatelet therapy does not prevent venous thrombus propagation and is inferior to anticoagulation in CVST."
+        },
+        {
+          "text": "Immediate decompressive craniectomy without anticoagulation",
+          "rationale": "Incorrect. Surgery is reserved for severe mass effect and impending herniation, not for a small uncomplicated hemorrhagic venous infarct."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G006",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Subarachnoid Hemorrhage Delayed Cerebral Ischemia Prophylaxis",
+      "stem": "A 48-year-old woman undergoes successful endovascular coiling for a ruptured anterior communicating artery aneurysm after presenting with thunderclap headache. Which medication should be administered orally for 21 days to reduce delayed cerebral ischemia and improve functional outcome?",
+      "options": [
+        {
+          "text": "Intravenous magnesium sulfate continuous infusion",
+          "rationale": "Incorrect. Randomized trials showed no benefit of prophylactic IV magnesium infusion for preventing delayed cerebral ischemia."
+        },
+        {
+          "text": "Oral nimodipine 60 mg every 4 hours",
+          "rationale": "Correct. Oral nimodipine is the only pharmacologic agent proven to improve neurological outcomes after aneurysmal SAH by reducing delayed cerebral ischemia."
+        },
+        {
+          "text": "Oral phenytoin prophylaxis for 3 months",
+          "rationale": "Incorrect. Prolonged prophylactic phenytoin worsens cognitive outcomes in SAH and is avoided."
+        },
+        {
+          "text": "Intravenous tranexamic acid for 14 days",
+          "rationale": "Incorrect. Prolonged antifibrinolytic therapy increases ischemic complications and is not used after aneurysm securing."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Cerebrovascular Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G007",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lacunar Pure Motor Hemiparesis Localization",
+      "stem": "A 62-year-old man with long-standing poorly controlled hypertension develops sudden equal weakness of the left face, arm, and leg without sensory loss, visual field defects, aphasia, or neglect. MRI diffusion-weighted imaging is most likely to show a small deep infarct in which structure?",
+      "options": [
+        {
+          "text": "Ventral posterolateral nucleus of the thalamus",
+          "rationale": "Incorrect. VPL thalamic lacunar infarction produces pure sensory stroke rather than pure motor hemiparesis."
+        },
+        {
+          "text": "Dorsolateral medulla near nucleus ambiguus",
+          "rationale": "Incorrect. Dorsolateral medullary infarction causes Wallenberg syndrome with crossed sensory loss and bulbar signs."
+        },
+        {
+          "text": "Posterior limb of the right internal capsule",
+          "rationale": "Correct. Pure motor hemiparesis is the most common lacunar syndrome and localizes to the posterior limb of the internal capsule or basis pontis."
+        },
+        {
+          "text": "Right occipital cortex along calcarine sulcus",
+          "rationale": "Incorrect. Occipital cortical infarction produces contralateral homonymous hemianopia without motor weakness."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "Etiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G008",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cerebral Amyloid Angiopathy Presentation",
+      "stem": "A 78-year-old normotensive woman with mild cognitive decline presents with acute left homonymous hemianopia and headache. Non-contrast CT shows a right occipital lobar hemorrhage, and MRI gradient-echo reveals multiple strictly cortical-subcortical microbleeds. What is the most likely underlying etiology?",
+      "options": [
+        {
+          "text": "Hypertensive Charcot-Bouchard microaneurysm rupture",
+          "rationale": "Incorrect. Hypertensive ICH classically involves deep structures such as basal ganglia, thalamus, pons, and cerebellum."
+        },
+        {
+          "text": "Ruptured congenital saccular berry aneurysm",
+          "rationale": "Incorrect. Berry aneurysms typically cause subarachnoid hemorrhage in the basal cisterns rather than isolated lobar microbleeds."
+        },
+        {
+          "text": "Cavernous malformation of the brainstem",
+          "rationale": "Incorrect. Cavernomas produce a popcorn-like lesion with a hemosiderin rim, not diffuse cortical-subcortical microbleeds."
+        },
+        {
+          "text": "Cerebral amyloid angiopathy of cortical vessels",
+          "rationale": "Correct. Recurrent lobar hemorrhages and strictly lobar microbleeds in normotensive elderly patients are hallmark features of cerebral amyloid angiopathy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Hemorrhagic Stroke",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G009",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Weber Syndrome Midbrain Localization",
+      "stem": "A 60-year-old diabetic man develops sudden right-sided ptosis, a dilated unreactive right pupil with the eye deviated down and out, and left-sided hemiparesis involving the face, arm, and leg. Where is the lesion located?",
+      "options": [
+        {
+          "text": "Ventral midbrain affecting cerebral peduncle and oculomotor fascicles",
+          "rationale": "Correct. Weber syndrome results from paramedian midbrain infarction involving the ipsilateral CN III fascicles and corticospinal tract in the crus cerebri."
+        },
+        {
+          "text": "Dorsal midbrain affecting superior colliculus and pretectal area",
+          "rationale": "Incorrect. Dorsal midbrain lesions produce Parinaud syndrome with upgaze palsy and convergence-retraction nystagmus."
+        },
+        {
+          "text": "Ventral pons affecting abducens nerve and corticospinal tract",
+          "rationale": "Incorrect. Millard-Gubler syndrome in the ventral pons causes ipsilateral CN VI and CN VII palsy with contralateral hemiparesis."
+        },
+        {
+          "text": "Medial medulla affecting hypoglossal nerve and medullary pyramid",
+          "rationale": "Incorrect. Medial medullary syndrome causes ipsilateral tongue deviation with contralateral hemiparesis and dorsal column loss."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G010",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Alexia Without Agraphia Localization",
+      "stem": "A 67-year-old right-handed man suffers an acute stroke and can write coherent sentences spontaneously and to dictation, yet he cannot read what he has just written. He also has a right homonymous hemianopia. Which structures are damaged?",
+      "options": [
+        {
+          "text": "Left angular gyrus and arcuate fasciculus",
+          "rationale": "Incorrect. Left angular gyrus lesions cause Gerstmann syndrome or alexia with agraphia."
+        },
+        {
+          "text": "Left occipital cortex and splenium of corpus callosum",
+          "rationale": "Correct. Left PCA occlusion damaging the left visual cortex and callosal splenium disconnects right visual input from left language centers, causing pure alexia."
+        },
+        {
+          "text": "Right parietal cortex and optic radiation",
+          "rationale": "Incorrect. Right parietal lesions produce left hemispatial neglect and left inferior quadrantanopia."
+        },
+        {
+          "text": "Left inferior frontal gyrus and insula",
+          "rationale": "Incorrect. Left inferior frontal gyrus damage causes Broca expressive aphasia with impaired writing."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G011",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-Line Therapy for Convulsive Status Epilepticus",
+      "stem": "A 32-year-old man with known epilepsy has been having continuous generalized tonic-clonic seizures for 8 minutes in the emergency department. Airway is patent, oxygen is applied, and bedside glucose is 110 mg/dL. What is the first-line pharmacologic agent?",
+      "options": [
+        {
+          "text": "Intravenous fosphenytoin 20 mg PE/kg loading infusion",
+          "rationale": "Incorrect. Fosphenytoin is a second-line urgent control agent administered after benzodiazepines fail."
+        },
+        {
+          "text": "Intravenous levetiracetam 60 mg/kg loading infusion",
+          "rationale": "Incorrect. Levetiracetam is a second-line antiseizure medication, not the initial emergent therapy."
+        },
+        {
+          "text": "Intravenous lorazepam 0.1 mg/kg up to 4 mg",
+          "rationale": "Correct. IV lorazepam (or IM midazolam if no IV access) is the first-line emergent therapy for convulsive status epilepticus."
+        },
+        {
+          "text": "Intravenous propofol infusion after rapid intubation",
+          "rationale": "Incorrect. Continuous anesthetic infusions are reserved for refractory status epilepticus after first- and second-line drugs fail."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Status Epilepticus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G012",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Juvenile Myoclonic Epilepsy Drug Selection and Contraindication",
+      "stem": "A 17-year-old boy presents with morning myoclonic jerks causing him to drop his toothbrush, along with two generalized tonic-clonic seizures triggered by sleep deprivation. EEG shows 4–6 Hz generalized polyspike-and-wave discharges. Which antiseizure drug is most likely to worsen his myoclonic seizures?",
+      "options": [
+        {
+          "text": "Sodium valproate given as daily monotherapy",
+          "rationale": "Incorrect. Valproate is the most effective broad-spectrum agent for juvenile myoclonic epilepsy in males."
+        },
+        {
+          "text": "Levetiracetam given as daily monotherapy",
+          "rationale": "Incorrect. Levetiracetam is a safe, first-line broad-spectrum option effective for both myoclonic and generalized tonic-clonic seizures."
+        },
+        {
+          "text": "Topiramate titrated slowly as monotherapy",
+          "rationale": "Incorrect. Topiramate has broad-spectrum activity and does not aggravate myoclonic seizures in JME."
+        },
+        {
+          "text": "Carbamazepine initiated as daily monotherapy",
+          "rationale": "Correct. Narrow-spectrum sodium channel blockers like carbamazepine, phenytoin, and oxcarbazepine can paradoxically aggravate myoclonic and absence seizures in JME."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Epilepsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G013",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Childhood Absence Epilepsy First-Line Therapy",
+      "stem": "An 8-year-old girl has 20–30 daily episodes of sudden staring lasting 10 seconds with eyelid fluttering and immediate return to activity without postictal confusion. Hyperventilation provokes an attack, and EEG demonstrates 3 Hz generalized spike-and-wave discharges. What is the drug of choice?",
+      "options": [
+        {
+          "text": "Ethosuximide targeting thalamic T-type calcium channels",
+          "rationale": "Correct. Ethosuximide is first-line for typical childhood absence seizures without generalized tonic-clonic seizures, acting by blocking thalamic T-type calcium channels."
+        },
+        {
+          "text": "Carbamazepine targeting voltage-gated sodium channels",
+          "rationale": "Incorrect. Carbamazepine is contraindicated because it exacerbates typical absence seizures."
+        },
+        {
+          "text": "Phenytoin targeting inactivated sodium channels",
+          "rationale": "Incorrect. Phenytoin worsens absence seizures and has an unfavorable side-effect profile in children."
+        },
+        {
+          "text": "Vigabatrin inhibiting GABA transaminase enzyme",
+          "rationale": "Incorrect. Vigabatrin is used for infantile spasms (especially tuberous sclerosis) and worsens absence seizures."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Epilepsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G014",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mesial Temporal Lobe Epilepsy Classic Aura",
+      "stem": "A 26-year-old woman reports recurrent 90-second episodes beginning with a rising epigastric sensation and intense déjà vu, followed by lip smacking, fumbling with her clothes, and postictal confusion. MRI brain is most likely to reveal which abnormality?",
+      "options": [
+        {
+          "text": "Calcified subependymal nodules along lateral ventricles",
+          "rationale": "Incorrect. Subependymal nodules are characteristic of tuberous sclerosis complex."
+        },
+        {
+          "text": "Unilateral hippocampal atrophy with T2 hyperintensity",
+          "rationale": "Correct. Mesial temporal sclerosis (hippocampal atrophy and gliosis on FLAIR/T2) is the hallmark MRI finding in temporal lobe epilepsy."
+        },
+        {
+          "text": "Ring-enhancing lesion with eccentric scolex in cortex",
+          "rationale": "Incorrect. A scolex inside a cyst indicates neurocysticercosis rather than classic mesial temporal sclerosis."
+        },
+        {
+          "text": "Bilateral symmetric basal ganglia T1 hyperintensity",
+          "rationale": "Incorrect. Bilateral basal ganglia T1 hyperintensity suggests hepatic encephalopathy or manganese deposition."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Seizure Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G015",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Antiseizure Medication Choice in Women of Childbearing Potential",
+      "stem": "A 24-year-old woman planning pregnancy next year is diagnosed with new-onset focal epilepsy with impaired awareness. Which antiseizure medication carries the lowest risk of major congenital malformations and neurodevelopmental delay?",
+      "options": [
+        {
+          "text": "Sodium valproate extended-release tablets",
+          "rationale": "Incorrect. Valproate has the highest teratogenic risk (~10% major malformations including neural tube defects) and reduces offspring IQ."
+        },
+        {
+          "text": "Phenobarbital once-daily oral therapy",
+          "rationale": "Incorrect. Phenobarbital carries high risks of cardiac defects, oral clefts, and cognitive impairment."
+        },
+        {
+          "text": "Lamotrigine or levetiracetam monotherapy",
+          "rationale": "Correct. Lamotrigine and levetiracetam consistently demonstrate the lowest rates of major congenital malformations and favorable neurodevelopmental outcomes."
+        },
+        {
+          "text": "Topiramate high-dose oral monotherapy",
+          "rationale": "Incorrect. Topiramate is associated with increased risk of oral clefts and small-for-gestational-age infants."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Seizure Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G016",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "HLA-B*1502 Screening Prior to Carbamazepine",
+      "stem": "A 30-year-old man of Han Chinese ancestry is being started on carbamazepine for trigeminal neuralgia. Screening for which allele is recommended prior to initiation to prevent Stevens-Johnson syndrome and toxic epidermal necrolysis?",
+      "options": [
+        {
+          "text": "HLA-B*5701 allele associated with abacavir hypersensitivity",
+          "rationale": "Incorrect. HLA-B*5701 predicts severe hypersensitivity to abacavir, not carbamazepine."
+        },
+        {
+          "text": "HLA-B*5801 allele associated with allopurinol toxicity",
+          "rationale": "Incorrect. HLA-B*5801 is strongly linked to allopurinol-induced SJS/TEN."
+        },
+        {
+          "text": "HLA-DRB1*1501 allele associated with multiple sclerosis",
+          "rationale": "Incorrect. HLA-DRB1*1501 confers genetic susceptibility to multiple sclerosis, not carbamazepine cutaneous reactions."
+        },
+        {
+          "text": "HLA-B*1502 allele associated with carbamazepine SJS",
+          "rationale": "Correct. HLA-B*1502 strongly predicts carbamazepine-induced SJS/TEN in patients of East and South Asian ancestry."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Seizure Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G017",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cluster Headache Acute Abortive Therapy",
+      "stem": "A 36-year-old man wakes at 2 AM nightly for 2 weeks with excruciating, stabbing right retro-orbital pain lasting 45 minutes, accompanied by ipsilateral lacrimation, rhinorrhea, miosis, and severe restlessness. What is the most effective first-line acute abortive treatment?",
+      "options": [
+        {
+          "text": "High-flow 100% oxygen via non-rebreather mask",
+          "rationale": "Correct. Inhaled 100% oxygen at 12–15 L/min for 15 minutes (or subcutaneous sumatriptan) is first-line acute abortive therapy for cluster headache."
+        },
+        {
+          "text": "Oral indomethacin 50 mg three times daily",
+          "rationale": "Incorrect. Indomethacin is specifically diagnostic and therapeutic for paroxysmal hemicrania and hemicrania continua, not cluster headache."
+        },
+        {
+          "text": "Oral propranolol 80 mg once daily",
+          "rationale": "Incorrect. Propranolol is a migraine preventive agent and has no role in aborting acute cluster attacks."
+        },
+        {
+          "text": "Oral acetaminophen 1000 mg with caffeine",
+          "rationale": "Incorrect. Simple oral analgesics are ineffective for the rapid, extreme intensity of cluster headaches."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Headache Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G018",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cluster Headache Prophylactic Drug of Choice",
+      "stem": "A 40-year-old man with episodic cluster headache responds well to high-flow oxygen during acute attacks but continues to experience 3 attacks daily during his 6-week cluster bout. Which medication is the preventive drug of choice, and what monitoring is required?",
+      "options": [
+        {
+          "text": "Topiramate with periodic serum bicarbonate monitoring",
+          "rationale": "Incorrect. Topiramate is a second-line option; verapamil is the established first-line preventive drug for cluster headache."
+        },
+        {
+          "text": "Verapamil with baseline and serial ECG PR-interval checks",
+          "rationale": "Correct. High-dose verapamil is first-line prophylaxis for cluster headache and requires ECG monitoring for PR prolongation and AV block."
+        },
+        {
+          "text": "Amitriptyline with periodic serum sodium monitoring",
+          "rationale": "Incorrect. Amitriptyline is used for tension-type headache and migraine prevention, not cluster headache."
+        },
+        {
+          "text": "Propranolol with baseline pulmonary function testing",
+          "rationale": "Incorrect. Beta-blockers are effective for migraine prophylaxis but are ineffective for cluster headache."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Headache Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G019",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Idiopathic Intracranial Hypertension First-Line Medical Therapy",
+      "stem": "A 27-year-old woman with BMI 36 kg/m² presents with daily pulsatile headaches, transient visual obscurations, pulsatile tinnitus, and bilateral papilledema. MRI/MRV brain is normal except for an empty sella, and lumbar puncture shows opening pressure of 34 cm H2O with normal CSF composition. What is the first-line medical therapy alongside weight loss?",
+      "options": [
+        {
+          "text": "Oral topiramate 25 mg twice daily alone",
+          "rationale": "Incorrect. Topiramate is a useful second-line or adjunct agent, whereas acetazolamide is the established first-line drug."
+        },
+        {
+          "text": "Oral dexamethasone 4 mg four times daily",
+          "rationale": "Incorrect. Systemic corticosteroids cause weight gain and rebound intracranial hypertension upon tapering."
+        },
+        {
+          "text": "Oral acetazolamide to reduce CSF production",
+          "rationale": "Correct. Acetazolamide (carbonic anhydrase inhibitor) reduces choroid plexus CSF secretion and is first-line medical therapy for IIH alongside weight loss."
+        },
+        {
+          "text": "Serial therapeutic lumbar punctures every week",
+          "rationale": "Incorrect. Repeated lumbar punctures are poorly tolerated and not recommended for routine long-term IIH management."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Intracranial Pressure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G020",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Trigeminal Neuralgia First-Line Pharmacotherapy",
+      "stem": "A 57-year-old woman experiences brief, paroxysmal, electric shock-like pains lasting seconds along the right maxillary and mandibular distributions, triggered by brushing her teeth or cold wind. Neurological exam is normal. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Oral amitriptyline 25 mg at bedtime",
+          "rationale": "Incorrect. Tricyclic antidepressants are used for neuropathic pain like postherpetic neuralgia, not first-line for classic trigeminal neuralgia."
+        },
+        {
+          "text": "Oral pregabalin 75 mg twice daily",
+          "rationale": "Incorrect. Pregabalin is a second- or third-line option with lower efficacy than sodium channel blockers in trigeminal neuralgia."
+        },
+        {
+          "text": "Oral sumatriptan 50 mg during attacks",
+          "rationale": "Incorrect. Triptans treat migraine and cluster headaches, not neuralgic pain of the trigeminal nerve."
+        },
+        {
+          "text": "Oral carbamazepine or oxcarbazepine therapy",
+          "rationale": "Correct. Carbamazepine and oxcarbazepine are first-line therapies for trigeminal neuralgia, providing dramatic pain relief."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Cranial Nerve Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G021",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Contraindication to Triptans in Migraine",
+      "stem": "A 54-year-old man with chronic migraine and a history of coronary artery disease with prior stenting presents with an acute severe migraine headache. Which acute therapy should be avoided because of its vasoconstrictive properties?",
+      "options": [
+        {
+          "text": "Subcutaneous sumatriptan 6 mg injection",
+          "rationale": "Correct. Triptans (5-HT1B/1D agonists) cause coronary vasoconstriction and are contraindicated in coronary artery disease, uncontrolled hypertension, and hemiplegic migraine."
+        },
+        {
+          "text": "Oral rimegepant 75 mg disintegrating tablet",
+          "rationale": "Incorrect. Gepants (CGRP receptor antagonists) do not cause vasoconstriction and are safe in patients with cardiovascular disease."
+        },
+        {
+          "text": "Oral lasmiditan 100 mg tablet",
+          "rationale": "Incorrect. Lasmiditan is a selective 5-HT1F agonist (ditan) lacking vasoconstrictive activity and is safe in CAD."
+        },
+        {
+          "text": "Intravenous metoclopramide 10 mg infusion",
+          "rationale": "Incorrect. Dopamine antagonists like metoclopramide do not cause coronary vasospasm and are safe acute migraine options."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Headache Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G022",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Normal Pressure Hydrocephalus Classic Triad and Diagnostic Test",
+      "stem": "A 74-year-old man presents with a 1-year history of magnetic, broad-based shuffling gait, urinary urgency with incontinence, and progressive cognitive slowing. MRI shows ventriculomegaly out of proportion to sulcal atrophy with a narrow callosal angle. Which test best predicts a favorable response to ventriculoperitoneal shunting?",
+      "options": [
+        {
+          "text": "Serum vitamin B12 and thyroid panel",
+          "rationale": "Incorrect. These exclude reversible dementias but do not predict shunt responsiveness in NPH."
+        },
+        {
+          "text": "High-volume lumbar puncture with gait reassessment",
+          "rationale": "Correct. Removing 30–50 mL of CSF (Miller Fisher tap test) with objective gait improvement strongly predicts shunt responsiveness in NPH."
+        },
+        {
+          "text": "Electroencephalogram showing periodic sharp waves",
+          "rationale": "Incorrect. Periodic sharp wave complexes on EEG are characteristic of Creutzfeldt-Jakob disease, not NPH."
+        },
+        {
+          "text": "Dopamine transporter SPECT brain scan",
+          "rationale": "Incorrect. DaTscan evaluates nigrostriatal degeneration in Parkinson disease and dementia with Lewy bodies."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Hydrocephalus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G023",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Locked-In Syndrome Vascular Cause",
+      "stem": "A 61-year-old man collapses and is found quadriplegic and anarthric, yet fully awake and able to communicate by blinking and moving his eyes vertically. Horizontal eye movements are absent. Occlusion of which vessel is the classic cause?",
+      "options": [
+        {
+          "text": "Bilateral anterior cerebral arteries",
+          "rationale": "Incorrect. Bilateral ACA infarcts cause akinetic mutism and paraparesis rather than preserved vertical gaze with quadriplegia."
+        },
+        {
+          "text": "Left middle cerebral artery main stem",
+          "rationale": "Incorrect. Left MCA occlusion produces right hemiplegia and global aphasia, not quadriplegia with preserved consciousness."
+        },
+        {
+          "text": "Basilar artery causing ventral pontine infarction",
+          "rationale": "Correct. Basilar artery occlusion infarcts bilateral ventral pons (corticospinal and corticobulbar tracts) while sparing the reticular activating system and midbrain vertical gaze centers."
+        },
+        {
+          "text": "Right posterior inferior cerebellar artery",
+          "rationale": "Incorrect. PICA occlusion causes Wallenberg lateral medullary syndrome without quadriplegia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G024",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Internuclear Ophthalmoplegia Localization",
+      "stem": "A 29-year-old woman presents with horizontal diplopia on rightward gaze. On exam, attempted right gaze shows failure of left eye adduction accompanied by abducting nystagmus of the right eye, while convergence is intact. Where is the lesion?",
+      "options": [
+        {
+          "text": "Right abducens nucleus in the dorsal pons",
+          "rationale": "Incorrect. A right CN VI nuclear lesion causes complete right horizontal gaze palsy of both eyes."
+        },
+        {
+          "text": "Left oculomotor nerve in the interpeduncular fossa",
+          "rationale": "Incorrect. A left CN III palsy would impair convergence, vertical gaze, and pupil constriction."
+        },
+        {
+          "text": "Right paramedian pontine reticular formation",
+          "rationale": "Incorrect. Right PPRF lesions abolish all rightward saccades in both eyes rather than isolated adduction failure."
+        },
+        {
+          "text": "Left medial longitudinal fasciculus in the pons",
+          "rationale": "Correct. INO is named for the side of the impaired adducting eye; a left MLF lesion prevents left medial rectus activation during rightward gaze while sparing convergence."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Cranial Nerve Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G025",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Carotid Artery Dissection Classic Triad",
+      "stem": "A 38-year-old man develops acute left neck pain, left-sided ptosis and miosis with preserved facial sweating, and transient right arm weakness 2 days after chiropractic neck manipulation. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Internal carotid artery dissection with third-order Horner syndrome",
+          "rationale": "Correct. Postganglionic sympathetic fibers travel along the internal carotid artery; dissection causes neck pain, partial Horner syndrome (anhidrosis spared), and hemispheric ischemia."
+        },
+        {
+          "text": "Vertebral artery dissection with Wallenberg syndrome",
+          "rationale": "Incorrect. Vertebral dissection causes posterior circulation symptoms (vertigo, ataxia, crossed sensory loss) rather than contralateral arm weakness."
+        },
+        {
+          "text": "Pancoast tumor compressing stellate sympathetic ganglion",
+          "rationale": "Incorrect. A second-order preganglionic Horner lesion causes ipsilateral facial anhidrosis and lacks acute hemispheric TIA."
+        },
+        {
+          "text": "Posterior communicating artery aneurysm compressing CN III",
+          "rationale": "Incorrect. PComm aneurysm causes a painful third nerve palsy with a dilated pupil (mydriasis), not miosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "Etiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G026",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Wernicke Encephalopathy Acute Management Sequence",
+      "stem": "A 52-year-old man with chronic alcohol use disorder is brought in confused with bilateral horizontal nystagmus, bilateral abducens palsy, and truncal ataxia. What is the most urgent immediate intervention?",
+      "options": [
+        {
+          "text": "Intravenous 50% dextrose bolus before vitamin supplementation",
+          "rationale": "Incorrect. Administering glucose before thiamine depletes residual thiamine stores and precipitates or worsens Wernicke encephalopathy."
+        },
+        {
+          "text": "High-dose intravenous thiamine 500 mg prior to glucose",
+          "rationale": "Correct. Immediate high-dose IV thiamine (500 mg TID for 2–3 days) must precede or accompany glucose to prevent irreversible Korsakoff psychosis."
+        },
+        {
+          "text": "Oral thiamine 100 mg once daily with food",
+          "rationale": "Incorrect. Oral thiamine has poor and erratic absorption in malnourished patients with alcohol use disorder."
+        },
+        {
+          "text": "Intravenous haloperidol 5 mg for acute agitation",
+          "rationale": "Incorrect. Antipsychotics do not treat the underlying thiamine deficiency and may mask clinical deterioration."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Metabolic Encephalopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G027",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dementia with Lewy Bodies Key Clinical Feature",
+      "stem": "A 73-year-old man has fluctuating attention, recurrent well-formed visual hallucinations of children, REM sleep behavior disorder, and mild symmetric bradykinesia. He develops severe rigidity and confusion after receiving a single dose of haloperidol. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Alzheimer disease with late-onset behavioral psychosis",
+          "rationale": "Incorrect. Alzheimer disease begins with prominent episodic memory loss and lacks early visual hallucinations, REM sleep behavior disorder, and neuroleptic sensitivity."
+        },
+        {
+          "text": "Behavioral variant frontotemporal dementia",
+          "rationale": "Incorrect. bvFTD presents with early disinhibition, apathy, and hyperorality rather than visual hallucinations and parkinsonism."
+        },
+        {
+          "text": "Dementia with Lewy bodies with neuroleptic sensitivity",
+          "rationale": "Correct. Core features of DLB include fluctuating cognition, visual hallucinations, REM sleep behavior disorder, parkinsonism, and extreme sensitivity to dopamine antagonists."
+        },
+        {
+          "text": "Vascular dementia from subcortical lacunar infarcts",
+          "rationale": "Incorrect. Vascular dementia shows stepwise decline and focal neurological signs without classic Lewy body neuroleptic sensitivity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Neurocognitive Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G028",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Gerstmann Syndrome Localization",
+      "stem": "A 64-year-old right-handed woman presents after an ischemic stroke with acalculia, agraphia, finger agnosia, and left-right disorientation. Where is the lesion localized?",
+      "options": [
+        {
+          "text": "Right superior parietal lobule near postcentral gyrus",
+          "rationale": "Incorrect. Nondominant right parietal lesions cause hemineglect and anosognosia rather than Gerstmann syndrome."
+        },
+        {
+          "text": "Left inferior frontal gyrus in Broca area",
+          "rationale": "Incorrect. Left inferior frontal lesions cause non-fluent expressive aphasia."
+        },
+        {
+          "text": "Bilateral medial temporal lobes and amygdala",
+          "rationale": "Incorrect. Bilateral medial temporal lesions cause Klüver-Bucy syndrome and anterograde amnesia."
+        },
+        {
+          "text": "Dominant left angular gyrus in inferior parietal lobule",
+          "rationale": "Correct. The tetrad of agraphia, acalculia, finger agnosia, and left-right disorientation localizes to the dominant (left) angular gyrus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G029",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Transient Global Amnesia Clinical Profile",
+      "stem": "A 63-year-old healthy man suddenly begins asking repetitive questions about where he is and what day it is after swimming in cold water. He remains alert, recognizes his wife, has no focal weakness, and recovers completely within 8 hours with amnesia only for the episode. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Transient global amnesia with benign self-limiting course",
+          "rationale": "Correct. TGA presents with acute anterograde amnesia, repetitive questioning, preserved personal identity, and resolution within 24 hours, often triggered by cold water or stress."
+        },
+        {
+          "text": "Transient ischemic attack of left middle cerebral artery",
+          "rationale": "Incorrect. MCA TIA presents with focal motor, sensory, or language deficits rather than isolated anterograde amnesia."
+        },
+        {
+          "text": "Complex partial status epilepticus of frontal lobe",
+          "rationale": "Incorrect. Frontal lobe seizures are brief, stereotyped, and motor-predominant, unlike prolonged isolated amnesia."
+        },
+        {
+          "text": "Dissociative fugue secondary to acute psychological trauma",
+          "rationale": "Incorrect. Dissociative fugue involves loss of personal identity and purposeful travel rather than repetitive questioning with intact identity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Neurocognitive Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G030",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Posterior Reversible Encephalopathy Syndrome (PRES)",
+      "stem": "A 34-year-old woman on tacrolimus after renal transplantation develops headache, cortical blindness, and two generalized seizures with blood pressure of 210/120 mmHg. Brain MRI FLAIR shows bilateral symmetric parieto-occipital subcortical white matter hyperintensities without restricted diffusion. What is the primary management?",
+      "options": [
+        {
+          "text": "Immediate IV alteplase thrombolysis and aspirin",
+          "rationale": "Incorrect. Absence of restricted diffusion indicates vasogenic edema (PRES), not acute cytotoxic infarction; thrombolysis is harmful."
+        },
+        {
+          "text": "Controlled blood pressure lowering and tacrolimus withdrawal",
+          "rationale": "Correct. PRES is reversible vasogenic edema treated by controlled BP reduction (20–25% initially), seizure control, and stopping the offending calcineurin inhibitor."
+        },
+        {
+          "text": "High-dose IV methylprednisolone for 5 days",
+          "rationale": "Incorrect. Corticosteroids can worsen hypertension and fluid retention in PRES."
+        },
+        {
+          "text": "Emergent ventriculostomy and decompressive craniectomy",
+          "rationale": "Incorrect. Surgical decompression is unnecessary unless rare malignant cerebellar edema with hydrocephalus occurs."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Cerebrovascular Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G031",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Minor Stroke and High-Risk TIA Dual Antiplatelet Duration",
+      "stem": "A 65-year-old man presents 6 hours after a minor non-cardioembolic ischemic stroke (NIHSS 2). Non-contrast CT excludes hemorrhage, and he did not receive thrombolysis. Per AHA/ASA guidelines, what is the optimal early antiplatelet regimen?",
+      "options": [
+        {
+          "text": "Lifelong aspirin plus clopidogrel dual therapy",
+          "rationale": "Incorrect. Long-term DAPT beyond 90 days increases major bleeding without additional stroke reduction."
+        },
+        {
+          "text": "Oral apixaban 5 mg twice daily immediately",
+          "rationale": "Incorrect. Anticoagulation is not indicated for non-cardioembolic ischemic stroke."
+        },
+        {
+          "text": "Aspirin plus clopidogrel for 21 days then single agent",
+          "rationale": "Correct. Short-term DAPT (aspirin + clopidogrel) initiated within 24 hours for 21 days reduces early recurrent stroke in minor stroke (NIHSS ≤3) or high-risk TIA."
+        },
+        {
+          "text": "Aspirin 81 mg monotherapy delayed for 7 days",
+          "rationale": "Incorrect. Delaying antiplatelet therapy misses the highest-risk window for early stroke recurrence."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AHA/ASA — Acute Ischemic Stroke Guidelines",
+          "url": "https://www.heart.org/-/media/Files/Professional/Quality-Improvement/Get-With-the-Guidelines/Get-With-The-Guidelines-Stroke/2019UpdateAHAASAAISGuidelineSlideDeckrevisedADL12919.pdf",
+          "locator": "Antiplatelet Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G032",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Brown-Séquard Hemisection of Spinal Cord",
+      "stem": "A 28-year-old man sustains a penetrating stab injury to the right side of the thoracic spine at T8. Which pattern of neurological deficits below the level of injury is expected?",
+      "options": [
+        {
+          "text": "Ipsilateral pain loss with contralateral motor weakness",
+          "rationale": "Incorrect. Spinothalamic fibers decussate near entry, so pain-temperature loss is contralateral while corticospinal weakness is ipsilateral."
+        },
+        {
+          "text": "Bilateral motor paralysis with preserved vibration sense",
+          "rationale": "Incorrect. Bilateral motor and pain-temperature loss with preserved dorsal columns defines anterior spinal artery syndrome."
+        },
+        {
+          "text": "Bilateral loss of vibration and proprioception only",
+          "rationale": "Incorrect. Isolated dorsal column loss occurs in tabes dorsalis or subacute combined degeneration, not hemisection."
+        },
+        {
+          "text": "Ipsilateral weakness and proprioception loss with contralateral pain loss",
+          "rationale": "Correct. Brown-Séquard syndrome causes ipsilateral UMN weakness and dorsal column loss with contralateral spinothalamic pain-temperature loss 1–2 levels below the lesion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Spinal Cord Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G033",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Syringomyelia Cape-Like Sensory Loss",
+      "stem": "A 35-year-old man presents with painless burns on his fingers, wasting of the intrinsic hand muscles, and loss of pain and temperature sensation over both shoulders and arms with preserved vibration and joint position sense. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Cervical syringomyelia damaging anterior white commissure",
+          "rationale": "Correct. A central cervical syrinx disrupts crossing spinothalamic fibers (cape-like dissociated sensory loss) and later anterior horn cells (hand wasting)."
+        },
+        {
+          "text": "Subacute combined degeneration from vitamin B12 deficiency",
+          "rationale": "Incorrect. B12 deficiency affects dorsal columns and lateral corticospinal tracts, causing proprioception loss and spasticity rather than cape-like analgesia."
+        },
+        {
+          "text": "Amyotrophic lateral sclerosis affecting cervical cord",
+          "rationale": "Incorrect. ALS is a pure motor neuron disorder and spares all sensory modalities."
+        },
+        {
+          "text": "Guillain-Barré syndrome with upper limb onset",
+          "rationale": "Incorrect. GBS presents acutely with areflexic ascending weakness rather than chronic dissociated cape-like pain loss."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Spinal Cord Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G034",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Conus Medullaris vs Cauda Equina Differentiation",
+      "stem": "A 46-year-old man develops sudden-onset bilateral symmetric saddle anesthesia, early severe urinary and fecal incontinence, preserved knee jerks, absent ankle jerks, and minimal leg weakness. Which syndrome best matches this clinical pattern?",
+      "options": [
+        {
+          "text": "Cauda equina syndrome with asymmetric radicular pain",
+          "rationale": "Incorrect. Cauda equina syndrome typically causes severe asymmetric radicular pain, asymmetric flaccid leg weakness, and later sphincter dysfunction."
+        },
+        {
+          "text": "Conus medullaris syndrome with early sphincter failure",
+          "rationale": "Correct. Conus medullaris lesions (T12–L1) classically produce sudden, symmetric saddle anesthesia, early bowel/bladder incontinence, and mild symmetric motor findings."
+        },
+        {
+          "text": "Anterior spinal artery infarction at T4 level",
+          "rationale": "Incorrect. T4 anterior cord infarction causes bilateral paraplegia and pain-temperature loss below T4."
+        },
+        {
+          "text": "Brown-Séquard syndrome at L1 vertebral level",
+          "rationale": "Incorrect. Hemisection causes asymmetric ipsilateral weakness and contralateral pain loss."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Spinal Cord Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G035",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parinaud Dorsal Midbrain Syndrome",
+      "stem": "A 19-year-old man with a pineal region mass presents with impaired upward gaze, convergence-retraction nystagmus on attempted upgaze, eyelid retraction, and pupillary light-near dissociation. What is the eponymous name of this syndrome?",
+      "options": [
+        {
+          "text": "Benedikt syndrome of the midbrain tegmentum",
+          "rationale": "Incorrect. Benedikt syndrome involves the red nucleus and CN III, producing ipsilateral CN III palsy and contralateral tremor/ataxia."
+        },
+        {
+          "text": "Millard-Gubler syndrome of the ventral pons",
+          "rationale": "Incorrect. Millard-Gubler syndrome causes ipsilateral CN VI/VII palsy and contralateral hemiparesis."
+        },
+        {
+          "text": "Parinaud syndrome of the dorsal midbrain",
+          "rationale": "Correct. Compression of the dorsal midbrain tectum (e.g., pinealoma) causes Parinaud syndrome: upgaze palsy, light-near dissociation, and convergence-retraction nystagmus."
+        },
+        {
+          "text": "Claude syndrome of the superior cerebellar peduncle",
+          "rationale": "Incorrect. Claude syndrome combines ipsilateral CN III palsy with contralateral cerebellar ataxia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Cranial Nerve Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G036",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bell Palsy Corticosteroid Window",
+      "stem": "A 33-year-old man wakes up with acute right-sided facial droop involving both the forehead and lower face, inability to close his right eye, and hyperacusis. Otoscopic exam is normal with no vesicles. What is the most effective medical intervention?",
+      "options": [
+        {
+          "text": "Oral valacyclovir monotherapy for 7 days",
+          "rationale": "Incorrect. Antiviral monotherapy is ineffective in Bell palsy and inferior to corticosteroids."
+        },
+        {
+          "text": "Oral carbamazepine titrated over 2 weeks",
+          "rationale": "Incorrect. Carbamazepine treats trigeminal neuralgia, not idiopathic facial nerve palsy."
+        },
+        {
+          "text": "Urgent facial nerve surgical decompression",
+          "rationale": "Incorrect. Routine surgical decompression is not indicated for acute uncomplicated Bell palsy."
+        },
+        {
+          "text": "Oral prednisolone started within 72 hours",
+          "rationale": "Correct. High-dose oral corticosteroids started within 72 hours of onset significantly improve complete facial nerve recovery; eye lubrication is also essential."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Cranial Nerve Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G037",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BPPV Posterior Semicircular Canal Diagnosis and Treatment",
+      "stem": "A 55-year-old woman reports brief 20-second episodes of intense spinning vertigo triggered by rolling over in bed or looking up. Dix-Hallpike maneuver to the right reproduces vertigo with torsional upbeating nystagmus after a 3-second latency. What is the definitive treatment?",
+      "options": [
+        {
+          "text": "Epley canalith repositioning maneuver",
+          "rationale": "Correct. Posterior canal BPPV is confirmed by the Dix-Hallpike test and definitively treated by the Epley canalith repositioning procedure."
+        },
+        {
+          "text": "Oral betahistine for 6 months",
+          "rationale": "Incorrect. Betahistine is used for Ménière disease, not as definitive therapy for BPPV."
+        },
+        {
+          "text": "Oral prednisolone taper for 10 days",
+          "rationale": "Incorrect. Corticosteroids are used in vestibular neuritis or sudden sensorineural hearing loss, not BPPV."
+        },
+        {
+          "text": "Intratympanic gentamicin chemical ablation",
+          "rationale": "Incorrect. Intratympanic gentamicin is reserved for refractory Ménière disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Vestibular Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G038",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "HINTS Exam Differentiating Central vs Peripheral Vertigo",
+      "stem": "A 68-year-old man with hypertension presents with 12 hours of continuous vertigo and nausea. On HINTS examination, which finding strongly favors a central posterior circulation stroke over peripheral vestibular neuritis?",
+      "options": [
+        {
+          "text": "Unidirectional horizontal nystagmus suppressed by fixation",
+          "rationale": "Incorrect. Unidirectional horizontal nystagmus that diminishes with visual fixation is typical of peripheral vestibular neuritis."
+        },
+        {
+          "text": "Normal head impulse test with skew deviation",
+          "rationale": "Correct. A normal (negative) head impulse test, direction-changing nystagmus, or vertical skew deviation (INFARCT rule) strongly indicates central cerebellar/brainstem stroke."
+        },
+        {
+          "text": "Abnormal corrective saccade on head impulse test",
+          "rationale": "Incorrect. A catch-up saccade indicates an impaired vestibulo-ocular reflex typical of peripheral vestibular neuritis."
+        },
+        {
+          "text": "Severe nausea with inability to stand unaided",
+          "rationale": "Incorrect. Severe nausea occurs in both peripheral and central vertigo and cannot reliably differentiate them alone."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G039",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osmotic Demyelination Syndrome Risk and Prevention",
+      "stem": "A 50-year-old man with chronic alcohol use disorder presents with serum sodium of 108 mEq/L. After rapid correction to 126 mEq/L over 18 hours, he develops dysarthria, dysphagia, and spastic quadriparesis 3 days later. MRI shows a trident-shaped T2 hyperintensity in the central pons. What was the safe maximum 24-hour sodium correction limit in this high-risk patient?",
+      "options": [
+        {
+          "text": "14 to 16 mEq/L over 24 hours",
+          "rationale": "Incorrect. Exceeding 10–12 mEq/L in 24 hours dramatically increases the risk of osmotic demyelination syndrome."
+        },
+        {
+          "text": "12 to 14 mEq/L over 24 hours",
+          "rationale": "Incorrect. In high-risk patients (alcoholism, malnutrition, hypokalemia, liver disease), 12 mEq/L is too rapid."
+        },
+        {
+          "text": "6 to 8 mEq/L over 24 hours",
+          "rationale": "Correct. In patients at high risk for osmotic demyelination syndrome, serum sodium correction should be capped at 6–8 mEq/L per 24 hours."
+        },
+        {
+          "text": "18 to 20 mEq/L over 24 hours",
+          "rationale": "Incorrect. Correcting by 18–20 mEq/L causes severe astrocyte apoptosis and central pontine myelinolysis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Basic Neurochemistry",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK20385/",
+          "locator": "Metabolic Encephalopathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G040",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Conduction Aphasia Localization and Clinical Hallmark",
+      "stem": "A 61-year-old man after a left MCA stroke speaks fluently with occasional phonemic paraphasias and understands complex spoken commands well, but he is completely unable to repeat simple phrases like 'no ifs, ands, or buts'. Which structure is damaged?",
+      "options": [
+        {
+          "text": "Left inferior frontal gyrus in Broca area",
+          "rationale": "Incorrect. Broca aphasia causes non-fluent, effortful speech with impaired repetition."
+        },
+        {
+          "text": "Left superior temporal gyrus in Wernicke area",
+          "rationale": "Incorrect. Wernicke aphasia causes fluent speech with severely impaired comprehension and impaired repetition."
+        },
+        {
+          "text": "Watershed zone anterior to Broca area",
+          "rationale": "Incorrect. Transcortical motor aphasia spares repetition while impairing fluency."
+        },
+        {
+          "text": "Arcuate fasciculus connecting Wernicke and Broca areas",
+          "rationale": "Correct. Conduction aphasia from arcuate fasciculus damage features fluent speech, intact comprehension, and disproportionately impaired repetition."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G041",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Spontaneous Intracerebral Hemorrhage Blood Pressure Target",
+      "stem": "A 65-year-old man presents 2 hours after acute left basal ganglia intracerebral hemorrhage with initial systolic blood pressure of 192 mmHg. Based on INTERACT-2 and AHA/ASA guidelines, what is the recommended acute systolic BP target?",
+      "options": [
+        {
+          "text": "Lower systolic BP smoothly toward 140 mmHg",
+          "rationale": "Correct. Acute lowering of SBP to ~140 mmHg (range 130–150 mmHg) in patients presenting with SBP 150–220 mmHg is safe and reduces hematoma expansion."
+        },
+        {
+          "text": "Maintain permissive hypertension up to 220 mmHg",
+          "rationale": "Incorrect. Permissive hypertension up to 220/120 mmHg applies to non-thrombolyzed acute ischemic stroke, not ICH."
+        },
+        {
+          "text": "Drop systolic BP rapidly below 100 mmHg",
+          "rationale": "Incorrect. Dropping SBP below 110–120 mmHg increases renal injury and perihematomal ischemia."
+        },
+        {
+          "text": "Avoid antihypertensives until 24 hours after onset",
+          "rationale": "Incorrect. Hematoma expansion occurs primarily within the first 3–6 hours, making early BP control essential."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Hemorrhagic Stroke",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G042",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Warfarin-Associated Intracerebral Hemorrhage Reversal",
+      "stem": "A 72-year-old woman on warfarin for atrial fibrillation presents with an acute cerebellar hemorrhage and an INR of 3.8. What is the fastest and most effective reversal regimen?",
+      "options": [
+        {
+          "text": "Oral vitamin K 5 mg and hold warfarin",
+          "rationale": "Incorrect. Oral vitamin K takes 24–48 hours to normalize INR and is wholly inadequate for life-threatening ICH."
+        },
+        {
+          "text": "Four-factor prothrombin complex concentrate plus IV vitamin K",
+          "rationale": "Correct. 4-factor PCC rapidly corrects INR within minutes, and IV vitamin K (10 mg) provides sustained reversal once PCC factors wear off."
+        },
+        {
+          "text": "Fresh frozen plasma infusion alone without vitamin K",
+          "rationale": "Incorrect. FFP requires larger volumes, causes volume overload, and corrects INR much slower than 4-factor PCC."
+        },
+        {
+          "text": "Intravenous protamine sulfate 50 mg slow push",
+          "rationale": "Incorrect. Protamine reverses unfractionated heparin, not vitamin K antagonists."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Hemorrhagic Stroke",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G043",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cerebellar Hemorrhage Surgical Indication",
+      "stem": "A 69-year-old man presents with acute occipital headache, vomiting, and truncal ataxia. Non-contrast CT shows a 3.8 cm right cerebellar hemorrhage with effacement of the fourth ventricle and early hydrocephalus. What is the most urgent definitive step?",
+      "options": [
+        {
+          "text": "Conservative ICU observation with mannitol alone",
+          "rationale": "Incorrect. Cerebellar hemorrhages >3 cm with brainstem compression or hydrocephalus rapidly deteriorate and require surgery."
+        },
+        {
+          "text": "Diagnostic lumbar puncture to relieve hydrocephalus",
+          "rationale": "Incorrect. Lumbar puncture is strictly contraindicated due to high risk of fatal tonsillar herniation."
+        },
+        {
+          "text": "Emergent neurosurgical suboccipital decompression",
+          "rationale": "Correct. Cerebellar hemorrhage >3 cm (or causing brainstem compression/hydrocephalus) is an absolute indication for urgent surgical evacuation."
+        },
+        {
+          "text": "Intravenous dexamethasone 10 mg bolus",
+          "rationale": "Incorrect. Corticosteroids do not reduce cytotoxic or hemorrhagic mass effect and worsen outcomes in ICH."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Hemorrhagic Stroke",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G044",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "West Syndrome (Infantile Spasms) EEG and Therapy",
+      "stem": "A 6-month-old infant with tuberous sclerosis develops clusters of sudden flexor trunk spasms upon waking and developmental regression. Interictal EEG shows chaotic high-amplitude polymorphic delta waves with multifocal spikes. What is the EEG pattern and first-line therapy in tuberous sclerosis?",
+      "options": [
+        {
+          "text": "3 Hz spike-and-wave treated with ethosuximide",
+          "rationale": "Incorrect. 3 Hz spike-and-wave characterizes childhood absence epilepsy, not infantile spasms."
+        },
+        {
+          "text": "Centrotemporal spikes treated with levetiracetam",
+          "rationale": "Incorrect. Centrotemporal spikes occur in benign Rolandic epilepsy of childhood."
+        },
+        {
+          "text": "Burst suppression treated with phenobarbital",
+          "rationale": "Incorrect. Burst suppression characterizes Ohtahara syndrome or severe hypoxic encephalopathy."
+        },
+        {
+          "text": "Hypsarrhythmia treated with vigabatrin",
+          "rationale": "Correct. Infantile spasms present with hypsarrhythmia on EEG; vigabatrin is the first-line therapy specifically when associated with tuberous sclerosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Seizure Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G045",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Refractory Status Epilepticus Second-Line Agent Equivalence",
+      "stem": "A 45-year-old woman remains in convulsive status epilepticus despite two full doses of IV lorazepam. According to the Established Status Epilepticus Treatment Trial (ESETT), which group of IV second-line agents demonstrated equivalent efficacy (~45–47% seizure cessation at 60 minutes)?",
+      "options": [
+        {
+          "text": "Levetiracetam, fosphenytoin, and sodium valproate",
+          "rationale": "Correct. ESETT demonstrated comparable efficacy and safety among IV levetiracetam (60 mg/kg), fosphenytoin (20 mg PE/kg), and valproate (40 mg/kg) for benzodiazepine-refractory status epilepticus."
+        },
+        {
+          "text": "Ethosuximide, carbamazepine, and gabapentin",
+          "rationale": "Incorrect. None of these agents are available or recommended as IV second-line therapy for convulsive status epilepticus."
+        },
+        {
+          "text": "Topiramate, lamotrigine, and pregabalin",
+          "rationale": "Incorrect. These lack rapid IV formulations for emergent status epilepticus management."
+        },
+        {
+          "text": "Haloperidol, clonidine, and magnesium sulfate",
+          "rationale": "Incorrect. These are not standard antiseizure agents for non-eclamptic status epilepticus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Status Epilepticus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G046",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Paroxysmal Hemicrania Indomethacin Response",
+      "stem": "A 38-year-old woman has 8–12 daily episodes of severe unilateral orbital pain lasting 10 minutes each with ipsilateral tearing and nasal congestion. Oxygen and sumatriptan provide minimal relief. Which medication produces an absolute diagnostic and therapeutic response?",
+      "options": [
+        {
+          "text": "Oral verapamil 240 mg daily",
+          "rationale": "Incorrect. Verapamil is first-line for cluster headache, not paroxysmal hemicrania."
+        },
+        {
+          "text": "Oral indomethacin 25 to 75 mg three times daily",
+          "rationale": "Correct. Complete resolution with indomethacin is a mandatory diagnostic criterion for paroxysmal hemicrania and hemicrania continua."
+        },
+        {
+          "text": "Oral carbamazepine 200 mg twice daily",
+          "rationale": "Incorrect. Carbamazepine is used for trigeminal neuralgia and SUNCT/SUNA (lamotrigine is preferred for SUNCT)."
+        },
+        {
+          "text": "Oral propranolol 40 mg twice daily",
+          "rationale": "Incorrect. Propranolol is ineffective for trigeminal autonomic cephalalgias."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Headache Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G047",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Subclavian Steal Syndrome Pathophysiology",
+      "stem": "A 64-year-old smoker experiences vertigo, diplopia, and ataxia whenever he paints ceilings with his left arm. Blood pressure is 148/86 mmHg in the right arm and 106/68 mmHg in the left arm, with a left supraclavicular bruit. What is the underlying mechanism?",
+      "options": [
+        {
+          "text": "Compression of left internal carotid artery by cervical rib",
+          "rationale": "Incorrect. Cervical ribs cause thoracic outlet syndrome, not posterior circulation vertebrobasilar ischemia."
+        },
+        {
+          "text": "Embolization from left atrial appendage thrombus",
+          "rationale": "Incorrect. Cardioembolism causes sudden deficits unrelated to arm exertion or inter-arm BP discrepancy."
+        },
+        {
+          "text": "Retrograde flow in left vertebral artery past proximal subclavian stenosis",
+          "rationale": "Correct. Stenosis proximal to the left vertebral artery origin causes arm exercise to siphon blood retrogradely down the vertebral artery, inducing vertebrobasilar ischemia."
+        },
+        {
+          "text": "Bilateral carotid sinus hypersensitivity during arm elevation",
+          "rationale": "Incorrect. Carotid sinus hypersensitivity causes bradycardia and syncope, not inter-arm BP differential."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Ischemic Stroke",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499997/",
+          "locator": "Etiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G048",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Spontaneous Intracranial Hypotension Orthostatic Headache",
+      "stem": "A 41-year-old woman develops a severe occipital headache that worsens within minutes of standing and completely resolves upon lying flat. Brain MRI with contrast shows diffuse smooth pachymeningeal enhancement and cerebellar tonsillar descent. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Idiopathic intracranial hypertension with venous stenosis",
+          "rationale": "Incorrect. IIH headaches worsen when lying flat and feature papilledema rather than diffuse pachymeningeal enhancement."
+        },
+        {
+          "text": "Bacterial meningitis with leptomeningeal exudate",
+          "rationale": "Incorrect. Meningitis causes fever, meningismus, and leptomeningeal (not smooth pachymeningeal) enhancement."
+        },
+        {
+          "text": "Superior sagittal sinus thrombosis with venous edema",
+          "rationale": "Incorrect. CVST causes worsening supine headache and venous sinus filling defects on MRV."
+        },
+        {
+          "text": "Spontaneous intracranial hypotension from spinal CSF leak",
+          "rationale": "Correct. Orthostatic headache with diffuse smooth dural (pachymeningeal) enhancement and brain sagging is diagnostic of CSF hypovolemia/leak, treated with an epidural blood patch."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Headache Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G049",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Symptomatic Carotid Stenosis Endarterectomy Threshold",
+      "stem": "A 68-year-old man experiences two episodes of left amaurosis fugax over the past week. Carotid duplex and CT angiography reveal 80% stenosis of the left internal carotid artery. What is the most appropriate definitive secondary prevention?",
+      "options": [
+        {
+          "text": "Left carotid endarterectomy within 2 weeks plus medical therapy",
+          "rationale": "Correct. Symptomatic internal carotid stenosis of 70–99% strongly benefits from carotid endarterectomy performed within 2 weeks alongside antiplatelet and statin therapy."
+        },
+        {
+          "text": "Lifelong oral anticoagulation with warfarin targeting INR 2.5",
+          "rationale": "Incorrect. Anticoagulation is not superior to antiplatelets plus revascularization for atherosclerotic carotid stenosis."
+        },
+        {
+          "text": "Observation with repeat duplex ultrasound in 1 year",
+          "rationale": "Incorrect. Deferring intervention in high-grade symptomatic stenosis carries a high risk of disabling stroke."
+        },
+        {
+          "text": "Extracranial-intracranial arterial bypass surgery",
+          "rationale": "Incorrect. EC-IC bypass showed no benefit over medical therapy for atherosclerotic carotid disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AHA/ASA — Acute Ischemic Stroke Guidelines",
+          "url": "https://www.heart.org/-/media/Files/Professional/Quality-Improvement/Get-With-the-Guidelines/Get-With-The-Guidelines-Stroke/2019UpdateAHAASAAISGuidelineSlideDeckrevisedADL12919.pdf",
+          "locator": "Secondary Prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G050",
+      "unitId": "W5G-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Uncal Herniation Early Clinical Sign",
+      "stem": "A 44-year-old man with a rapidly expanding right temporoparietal epidural hematoma becomes somnolent. Which physical sign is the earliest classic indicator of right uncal transtentorial herniation?",
+      "options": [
+        {
+          "text": "Bilateral pinpoint pupils reactive to light",
+          "rationale": "Incorrect. Bilateral pinpoint pupils indicate pontine hemorrhage or opioid overdose."
+        },
+        {
+          "text": "Ipsilateral dilated unreactive pupil from CN III compression",
+          "rationale": "Correct. Herniation of the medial temporal uncus compresses superficial parasympathetic fibers of the ipsilateral oculomotor nerve, causing a blown pupil."
+        },
+        {
+          "text": "Contralateral facial nerve palsy sparing the forehead",
+          "rationale": "Incorrect. Isolated central facial droop does not specifically signal uncal herniation."
+        },
+        {
+          "text": "Absent gag reflex with intact pupillary reactivity",
+          "rationale": "Incorrect. Loss of medullary reflexes occurs later with tonsillar/foramen magnum herniation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Intracranial Pressure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

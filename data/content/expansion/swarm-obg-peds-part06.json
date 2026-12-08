@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-obg-peds-part06",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5I251",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "NRP Initial Golden Minute Priority",
+      "stem": "A term newborn delivered after prolonged labor is limp, apneic, and covered in clear amniotic fluid. After drying, warming, positioning the airway, and gentle tactile stimulation for 30 seconds, the infant remains apneic with a heart rate of 76 bpm. What is the single most critical next step?",
+      "options": [
+        {
+          "text": "Start chest compressions immediately",
+          "rationale": "Chest compressions are initiated ONLY if HR remains <60 bpm despite 30 seconds of effective PPV with corrective steps (MR SOPA)."
+        },
+        {
+          "text": "Administer IV epinephrine bolus now",
+          "rationale": "Epinephrine is indicated only if HR remains <60 bpm after 60 seconds of coordinated chest compressions and effective PPV."
+        },
+        {
+          "text": "Initiate positive-pressure ventilation (21% O2)",
+          "rationale": "Effective positive-pressure ventilation (PPV) at 40–60 breaths/min with room air (21% O2 for >=35 weeks) within the first 'Golden Minute' is the most important step in neonatal resuscitation for apnea or HR <100 bpm."
+        },
+        {
+          "text": "Continue vigorous back rubbing 2 min",
+          "rationale": "Prolonged tactile stimulation wastes critical time when an infant is apneic with HR <100 bpm."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Neonatal Resuscitation Algorithm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I252",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "NRP Chest Compression Threshold and Ratio",
+      "stem": "A newborn remains bradycardic with heart rate 48 bpm despite 30 seconds of effective positive-pressure ventilation via endotracheal tube with good chest rise. What is the correct chest compression-to-ventilation ratio and FiO2?",
+      "options": [
+        {
+          "text": "30:2 ratio using 40% oxygen",
+          "rationale": "30:2 is the single-rescuer adult/child CPR ratio, not neonatal resuscitation."
+        },
+        {
+          "text": "5:1 ratio using 50% oxygen",
+          "rationale": "5:1 is an obsolete ratio no longer used in NRP guidelines."
+        },
+        {
+          "text": "15:2 ratio using room air 21% O2",
+          "rationale": "15:2 is the two-rescuer pediatric (PALS) ratio for older infants/children, not NRP newborns."
+        },
+        {
+          "text": "3:1 ratio (90 comp:30 breaths) at 100% O2",
+          "rationale": "NRP guidelines specify a 3:1 compression-to-ventilation ratio (90 compressions + 30 breaths = 120 events/min) using the two-thumb encircling technique and increasing FiO2 to 100%."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Cardiopulmonary Resuscitation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I253",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "NRP Non-Vigorous Meconium-Stained Infant",
+      "stem": "A term infant is born through thick meconium-stained amniotic fluid and is limp with poor respiratory effort. Under current NRP 8th edition guidelines, what is the recommended initial airway management?",
+      "options": [
+        {
+          "text": "Routine initial steps then PPV if needed",
+          "rationale": "NRP 8th edition no longer recommends routine endotracheal intubation and tracheal suctioning for non-vigorous meconium-stained newborns; start initial steps and initiate PPV promptly if apneic/HR <100 bpm."
+        },
+        {
+          "text": "Immediate surfactant bolus in delivery",
+          "rationale": "Surfactant is not given routinely before initial stabilization and PPV."
+        },
+        {
+          "text": "Mandatory intubation and suction first",
+          "rationale": "Routine immediate endotracheal suctioning delays ventilation and has not been shown to reduce MAS or mortality."
+        },
+        {
+          "text": "Gastric lavage before initiating PPV",
+          "rationale": "Gastric lavage is never performed before establishing effective ventilation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Meconium-Stained Fluid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I254",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NRP Preterm Initial Oxygen Concentration",
+      "stem": "A 29-week preterm neonate requires positive-pressure ventilation in the delivery room. What initial FiO2 is recommended by NRP guidelines for preterm infants <35 weeks gestation?",
+      "options": [
+        {
+          "text": "100% oxygen for all preterm infants",
+          "rationale": "Initiating PPV with 100% oxygen causes oxidative stress, bronchopulmonary dysplasia, and retinopathy of prematurity."
+        },
+        {
+          "text": "21% to 30% oxygen titrated by SpO2",
+          "rationale": "NRP recommends starting PPV at 21–30% FiO2 for preterm newborns <35 weeks (and 21% for >=35 weeks) and titrating using a right-hand preductal pulse oximeter to avoid hyperoxic lung/retinal injury."
+        },
+        {
+          "text": "60% to 80% fixed oxygen concentration",
+          "rationale": "Starting at 60–80% risks hyperoxia; target preductal SpO2 is 60–65% at 1 min rising to 85–95% by 10 min."
+        },
+        {
+          "text": "15% hypoxic gas mixture initially",
+          "rationale": "Hypoxic gas (<21% O2) is never used in resuscitation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Oxygen Titration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I255",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "NRP Epinephrine Dose and Route",
+      "stem": "A 3.0 kg term newborn has a heart rate of 40 bpm despite 60 seconds of effective endotracheal PPV and 3:1 chest compressions. What is the preferred route and dose of epinephrine (1:10,000 = 0.1 mg/mL)?",
+      "options": [
+        {
+          "text": "Intramuscular thigh 0.01 mg/kg",
+          "rationale": "IM epinephrine is for anaphylaxis, not neonatal cardiac arrest."
+        },
+        {
+          "text": "Oral sublingual drops 0.1 mg/kg",
+          "rationale": "Oral/sublingual administration has no role in neonatal resuscitation."
+        },
+        {
+          "text": "IV umbilical vein 0.02 mg/kg (0.2 mL/kg)",
+          "rationale": "NRP 8th edition recommends IV (umbilical venous catheter) or IO epinephrine at 0.02 mg/kg (0.2 mL/kg of 0.1 mg/mL), flushed with 3 mL saline; ET dose is 0.1 mg/kg (1 mL/kg) only while IV access is obtained."
+        },
+        {
+          "text": "Subcutaneous injection 0.5 mg/kg",
+          "rationale": "Subcutaneous epinephrine has erratic absorption in shock and is never used in neonatal arrest."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Medications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I256",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "APGAR Score Calculation",
+      "stem": "At 1 minute of life, a newborn has a heart rate of 112 bpm, weak irregular gasping respirations, some flexion of extremities, grimace on suctioning, and pink body with blue hands and feet (acrocyanosis). What is the 1-minute Apgar score?",
+      "options": [
+        {
+          "text": "Apgar score of 9 out of 10",
+          "rationale": "A score of 9 indicates normal vigorous findings in 4 domains with only acrocyanosis (1)."
+        },
+        {
+          "text": "Apgar score of 4 out of 10",
+          "rationale": "Heart rate >100 scores 2, and each of the other 4 parameters scores 1, totaling 6 rather than 4."
+        },
+        {
+          "text": "Apgar score of 8 out of 10",
+          "rationale": "A score of 8 would require vigorous crying (2) and active motion (2) or cough/sneeze (2)."
+        },
+        {
+          "text": "Apgar score of 6 out of 10",
+          "rationale": "HR >100 (2) + weak irregular breathing (1) + some flexion (1) + grimace (1) + acrocyanosis (1) = 6."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — APGAR Score",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470569/",
+          "locator": "Technique or Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I257",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Physiologic vs Pathologic Neonatal Jaundice",
+      "stem": "A term newborn develops visible jaundice extending to the chest at 14 hours of life, with total serum bilirubin 11.8 mg/dL (direct 0.6 mg/dL) and reticulocytes 9%. Why is this jaundice definitively pathological?",
+      "options": [
+        {
+          "text": "Onset within first 24 hours of life",
+          "rationale": "Any jaundice appearing within the first 24 hours of life is ALWAYS pathological (most commonly ABO/Rh hemolytic disease, G6PD deficiency, or sepsis); physiologic jaundice appears after 24–48 hours."
+        },
+        {
+          "text": "Direct bilirubin is below 2.0 mg/dL",
+          "rationale": "Direct bilirubin <2.0 mg/dL indicates unconjugated hyperbilirubinemia, which can be either physiologic or hemolytic."
+        },
+        {
+          "text": "Infant was born at term gestation",
+          "rationale": "Term gestation does not exclude pathological hemolytic jaundice."
+        },
+        {
+          "text": "Total bilirubin is below 15 mg/dL",
+          "rationale": "At 14 hours of life, a TSB of 11.8 mg/dL is critically high and exceeds phototherapy/exchange thresholds."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Neonatal Jaundice",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+          "locator": "Pathologic vs Physiologic",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I258",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Phototherapy Mechanism of Action",
+      "stem": "A 3-day-old term infant with unconjugated hyperbilirubinemia (TSB 17.5 mg/dL) is placed under intensive blue-green LED phototherapy (460–490 nm). What is the primary mechanism by which phototherapy lowers serum bilirubin?",
+      "options": [
+        {
+          "text": "Direct binding of bilirubin in gut",
+          "rationale": "Phototherapy acts in the superficial skin capillaries, not by intestinal binding."
+        },
+        {
+          "text": "Structural isomerization to lumirubin",
+          "rationale": "Blue-green light (460–490 nm) irreversibly converts unconjugated bilirubin into water-soluble structural isomer lumirubin (and reversible photoisomers), which is excreted directly in bile and urine without hepatic glucuronidation."
+        },
+        {
+          "text": "Inhibition of red blood cell hemolysis",
+          "rationale": "Phototherapy clears circulating bilirubin but does not stop ongoing immune hemolysis (IVIG helps in isoimmune hemolysis)."
+        },
+        {
+          "text": "Induction of hepatic UGT1A1 enzyme",
+          "rationale": "Phenobarbital—not phototherapy—induces hepatic UGT1A1 glucuronosyltransferase."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Unconjugated Hyperbilirubinemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549796/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I259",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Breastfeeding vs Breast Milk Jaundice",
+      "stem": "A 12-day-old exclusively breastfed term newborn is thriving, gaining 35 g/day, passing 8 wet diapers and 6 yellow stools daily, but has persistent unconjugated bilirubin of 13.5 mg/dL (direct 0.5 mg/dL) with normal CBC and negative Coombs test. What is the diagnosis and management?",
+      "options": [
+        {
+          "text": "Crigler-Najjar type 1; liver transplant",
+          "rationale": "Crigler-Najjar type 1 presents with severe life-threatening TSB >20–25 mg/dL in the first days of life."
+        },
+        {
+          "text": "Breastfeeding failure jaundice; give IVF",
+          "rationale": "Suboptimal intake (breastfeeding) jaundice occurs in the FIRST week with weight loss >10%, dehydration, and few wet diapers."
+        },
+        {
+          "text": "Breast milk jaundice; continue breastfeeding",
+          "rationale": "Breast milk jaundice begins after day 5–7, peaks at 2–3 weeks in a well-hydrated, thriving breastfed infant (due to beta-glucuronidase increasing enterohepatic circulation), and resolves spontaneously; continue breastfeeding."
+        },
+        {
+          "text": "Extrahepatic biliary atresia; Kasai",
+          "rationale": "Biliary atresia presents with CONJUGATED (direct) hyperbilirubinemia, pale acholic stools, and dark urine."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Breast Milk Jaundice",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537334/",
+          "locator": "Pearls and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I260",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Biliary Atresia Kasai Procedure Window",
+      "stem": "A 5-week-old infant presents with persistent jaundice, pale clay-colored (acholic) stools, dark yellow urine, and conjugated bilirubin of 5.2 mg/dL (total 7.8 mg/dL). Abdominal ultrasound shows an absent gallbladder and triangular cord sign. Before what age does Kasai hepatoportoenterostomy yield the best transplant-free survival?",
+      "options": [
+        {
+          "text": "Between 6 and 9 months of age",
+          "rationale": "By 6 months, progressive biliary cirrhosis is advanced and Kasai success rates plummet."
+        },
+        {
+          "text": "After 1 year of age only",
+          "rationale": "Waiting past 1 year leads to end-stage cirrhosis requiring primary liver transplantation."
+        },
+        {
+          "text": "At 24 hours after birth",
+          "rationale": "Biliary atresia typically presents at 2–6 weeks of life, not at 24 hours."
+        },
+        {
+          "text": "Before 60 days of life",
+          "rationale": "Performing the Kasai hepatoportoenterostomy before 60 days of age maximizes biliary drainage and native liver survival in extrahepatic biliary atresia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Neonatal Jaundice",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+          "locator": "Cholestatic Jaundice",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I261",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Kernicterus Brain Regions Affected",
+      "stem": "A 5-day-old G6PD-deficient neonate with TSB 29 mg/dL develops lethargy, high-pitched cry, opisthotonos, and upward gaze palsy (setting-sun sign). Which brain structures are most selectively stained and damaged in kernicterus?",
+      "options": [
+        {
+          "text": "Basal ganglia, globus pallidus, brainstem",
+          "rationale": "Unconjugated bilirubin selectively deposits in the basal ganglia (globus pallidus, subthalamic nucleus), hippocampus, and brainstem nuclei (especially auditory/cochlear nuclei, causing sensorineural deafness and choreoathetoid CP)."
+        },
+        {
+          "text": "Spinal anterior horn motor neurons",
+          "rationale": "Anterior horn degeneration occurs in spinal muscular atrophy (SMA), not kernicterus."
+        },
+        {
+          "text": "Pituitary stalk and hypothalamus only",
+          "rationale": "Bilirubin encephalopathy classically targets the basal ganglia and auditory brainstem nuclei."
+        },
+        {
+          "text": "Cerebral frontal motor cortex alone",
+          "rationale": "Isolated frontal cortex infarction is typical of MCA stroke, not bilirubin neurotoxicity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Unconjugated Hyperbilirubinemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549796/",
+          "locator": "Bilirubin Encephalopathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I262",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Neonatal RDS Pathophysiology and X-Ray",
+      "stem": "A 30-week preterm neonate born to a diabetic mother who did not receive antenatal steroids develops grunting, nasal flaring, subcostal retractions, and cyanosis within 2 hours of birth. Chest X-ray shows diffuse reticulogranular 'ground-glass' opacities with air bronchograms. What is the primary defect and treatment?",
+      "options": [
+        {
+          "text": "Congenital diaphragmatic hernia; surgery",
+          "rationale": "CDH shows bowel loops in the hemithorax with mediastinal shift and scaphoid abdomen."
+        },
+        {
+          "text": "Surfactant deficiency; CPAP + surfactant",
+          "rationale": "Neonatal RDS (hyaline membrane disease) results from type II pneumocyte surfactant deficiency causing high alveolar surface tension and atelectasis; treat with early nasal CPAP and endotracheal surfactant (INSURE/LISA)."
+        },
+        {
+          "text": "Delayed fluid clearance; observe only",
+          "rationale": "Delayed fetal lung fluid clearance causes TTN (term/cesarean infants, prominent perihilar streaking/fluid in fissures)."
+        },
+        {
+          "text": "Meconium airway obstruction; antibiotics",
+          "rationale": "Meconium aspiration occurs in term/post-term infants with patchy hyperinflation and coarse infiltrates."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Neonatal Respiratory Distress",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I263",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Transient Tachypnea of the Newborn",
+      "stem": "A 38-week neonate born via elective repeat cesarean section without labor develops tachypnea (RR 76/min) and mild grunting at 1 hour of life. Chest X-ray shows hyperinflated lungs, prominent perihilar vascular markings, and fluid in the horizontal fissure. What is the diagnosis and course?",
+      "options": [
+        {
+          "text": "Severe RDS; requires 3 surfactant doses",
+          "rationale": "RDS occurs primarily in preterm infants with low lung volumes and ground-glass opacities, not hyperinflation with fissure fluid."
+        },
+        {
+          "text": "Congenital pneumonia; 14 days IV meds",
+          "rationale": "While sepsis is often ruled out, fluid in the horizontal fissure with hyperinflation after elective CS is classic TTN."
+        },
+        {
+          "text": "TTN; resolves within 48-72 hours",
+          "rationale": "Transient tachypnea of the newborn (TTN) results from delayed clearance of fetal alveolar fluid (lack of labor catecholamine/ENaC surge in elective CS) and resolves with supportive oxygen/CPAP within 48–72 hours."
+        },
+        {
+          "text": "Bronchopulmonary dysplasia; chronic O2",
+          "rationale": "BPD is a chronic lung disease of prematurity diagnosed at >=36 weeks PMA requiring O2 >28 days."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Transitional Respiratory Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I264",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Meconium Aspiration Syndrome Complication",
+      "stem": "A 41+3-week post-term infant delivered through thick pea-soup meconium develops severe respiratory distress, barrel chest, and refractory hypoxemia with a >10% SpO2 drop between the right hand (preductal 94%) and foot (postductal 80%). Which complication has developed?",
+      "options": [
+        {
+          "text": "Isolated benign laryngomalacia",
+          "rationale": "Laryngomalacia causes chronic positional inspiratory stridor weeks after birth, not acute differential cyanosis."
+        },
+        {
+          "text": "Congenital lobar emphysema alone",
+          "rationale": "Lobar emphysema causes focal hyperlucency of one lobe without differential pre/postductal desaturation."
+        },
+        {
+          "text": "Patent ductus with left-to-right shunt",
+          "rationale": "Left-to-right ductal shunting does not produce differential cyanosis (lower postductal SpO2)."
+        },
+        {
+          "text": "Persistent pulmonary hypertension (PPHN)",
+          "rationale": "A pre- to post-ductal SpO2 gradient >5–10% indicates right-to-left shunting across the ductus arteriosus due to PPHN, a classic life-threatening complication of MAS; treat with inhaled nitric oxide (iNO) and gentle ventilation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "MAS and PPHN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I265",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Apnea of Prematurity First-Line Drug",
+      "stem": "A 28-week preterm infant in the NICU has recurrent 22-second episodes of respiratory pauses accompanied by bradycardia (HR 85 bpm) and SpO2 80%, with normal sepsis workup. What is the first-line pharmacologic therapy?",
+      "options": [
+        {
+          "text": "Caffeine citrate loading and maintenance",
+          "rationale": "Caffeine citrate (methylxanthine adenosine-receptor antagonist) is first-line for apnea of prematurity; the CAP trial showed it reduces apnea, BPD, and cerebral palsy with a wide therapeutic window."
+        },
+        {
+          "text": "Nebulized racemic epinephrine",
+          "rationale": "Racemic epinephrine treats upper airway croup edema, not central apnea of prematurity."
+        },
+        {
+          "text": "Oral phenobarbital daily maintenance",
+          "rationale": "Phenobarbital is an anticonvulsant that causes CNS/respiratory depression and worsens apnea."
+        },
+        {
+          "text": "Intravenous morphine infusion",
+          "rationale": "Opioids suppress medullary respiratory drive and precipitate severe apnea."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Preterm Apnea",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I266",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Early-Onset Neonatal Sepsis Pathogens & Therapy",
+      "stem": "A 12-hour-old term newborn born after 24 hours of maternal membrane rupture and maternal fever develops temperature instability, lethargy, poor feeding, and mottled skin. What are the leading pathogens and empiric IV antibiotic regimen?",
+      "options": [
+        {
+          "text": "S. epidermidis; oral amoxicillin alone",
+          "rationale": "Coagulase-negative Staphylococci cause late-onset (>72h) NICU line-associated sepsis, and oral antibiotics are never used for neonatal sepsis."
+        },
+        {
+          "text": "GBS and E. coli; ampicillin + gentamicin",
+          "rationale": "Early-onset neonatal sepsis (<72 hours) is acquired vertically—classically GBS and E. coli (and Klebsiella in Indian NICUs)—and empiric first-line therapy is IV ampicillin plus gentamicin (or cefotaxime if meningitis suspected)."
+        },
+        {
+          "text": "Pseudomonas; IV vancomycin alone",
+          "rationale": "Vancomycin has zero Gram-negative activity against E. coli or Pseudomonas."
+        },
+        {
+          "text": "Mycoplasma; oral azithromycin daily",
+          "rationale": "Mycoplasma is not a primary cause of acute early-onset neonatal septic shock."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Neonatal Sepsis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I267",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hypoxic-Ischemic Encephalopathy Therapeutic Hypothermia",
+      "stem": "A 39-week neonate born after uterine rupture has a 10-minute Apgar score of 4, umbilical cord pH 6.92, base deficit -18 mEq/L, and Sarnat Stage II moderate encephalopathy (lethargy, hypotonia, subtle seizures). Which neuroprotective intervention must be started within 6 hours of birth?",
+      "options": [
+        {
+          "text": "Hyperventilation to PaCO2 20 mmHg",
+          "rationale": "Hypocarbia causes cerebral vasoconstriction and worsens ischemic brain injury."
+        },
+        {
+          "text": "Warming incubator to 38.5 degrees C",
+          "rationale": "Hyperthermia accelerates excitotoxic neuronal death and is strictly avoided in HIE."
+        },
+        {
+          "text": "Therapeutic hypothermia",
+          "rationale": "Whole-body (or selective head) therapeutic hypothermia to 33.5°C for 72 hours, initiated within 6 hours of birth in >=36-week infants with moderate-to-severe HIE, significantly reduces death and neurodevelopmental disability."
+        },
+        {
+          "text": "High-dose IV dexamethasone for 7 days",
+          "rationale": "Systemic corticosteroids do not improve HIE outcomes and impair preterm/neonatal brain growth."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — APGAR Score",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470569/",
+          "locator": "HIE Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I268",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Necrotizing Enterocolitis Pathognomonic X-Ray",
+      "stem": "A 10-day-old 29-week preterm infant fed cow's milk formula develops feeding intolerance, bilious aspirates, abdominal distension with erythema, and bloody stools. Abdominal X-ray shows linear gas bubbles within the bowel wall. What is this pathognomonic sign and initial management?",
+      "options": [
+        {
+          "text": "String sign; Ramstedt pyloromyotomy",
+          "rationale": "String sign and pyloromyotomy are for infantile hypertrophic pyloric stenosis (3–6 weeks)."
+        },
+        {
+          "text": "Double-bubble sign; immediate Kasai",
+          "rationale": "Double-bubble sign indicates duodenal atresia, and Kasai is for biliary atresia."
+        },
+        {
+          "text": "Target sign; hydrostatic air enema",
+          "rationale": "Target sign and air enema are for ileocolic intussusception in older infants (6–36 months)."
+        },
+        {
+          "text": "Pneumatosis intestinalis; NPO, NG, IV abx",
+          "rationale": "Pneumatosis intestinalis (intramural gas from bacterial fermentation) is pathognomonic for Bell Stage II NEC; initial medical management is bowel rest (NPO), nasogastric decompression, TPN, and broad-spectrum IV antibiotics (surgery if pneumoperitoneum)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Necrotizing Enterocolitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I269",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "NEC Absolute Indication for Surgery",
+      "stem": "A preterm neonate being treated medically for Stage II necrotizing enterocolitis deteriorates acutely. Which abdominal radiograph finding is an absolute indication for urgent surgical intervention (laparotomy or peritoneal drain)?",
+      "options": [
+        {
+          "text": "Pneumoperitoneum",
+          "rationale": "Pneumoperitoneum confirms intestinal perforation (Bell Stage IIIB NEC) and is an absolute indication for urgent surgical intervention."
+        },
+        {
+          "text": "Mild generalized bowel loop dilation",
+          "rationale": "Nonspecific bowel dilation (Stage I) is managed medically with NPO and antibiotics."
+        },
+        {
+          "text": "Single fixed loop without free air",
+          "rationale": "A persistent fixed loop is a relative indication; free intraperitoneal air (pneumoperitoneum) is the classic absolute indication."
+        },
+        {
+          "text": "Normal colonic gas pattern alone",
+          "rationale": "Normal gas distribution rules out perforation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "NEC Surgical Indications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I270",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Neonatal Hypoglycemia Symptomatic Management",
+      "stem": "A 4.4 kg infant of a diabetic mother develops jitteriness, weak cry, and a bedside blood glucose of 28 mg/dL at 2 hours of life. What is the immediate intravenous bolus treatment?",
+      "options": [
+        {
+          "text": "Oral glucose water only and recheck 4h",
+          "rationale": "Symptomatic hypoglycemia with neurological signs requires immediate IV dextrose, not oral water."
+        },
+        {
+          "text": "IV 10% dextrose 2 mL/kg then GIR 6-8",
+          "rationale": "Symptomatic neonatal hypoglycemia (<40–45 mg/dL) requires an immediate IV 'mini-bolus' of 10% dextrose at 2 mL/kg (200 mg/kg) followed by a continuous D10W infusion at GIR 6–8 mg/kg/min."
+        },
+        {
+          "text": "Intramuscular insulin 0.1 units/kg",
+          "rationale": "Insulin drastically worsens hypoglycemia and is fatal in this setting."
+        },
+        {
+          "text": "IV 50% dextrose 5 mL/kg rapid push",
+          "rationale": "Hyperosmolar 50% dextrose causes rebound hyperinsulinemic hypoglycemia and IVH/venous necrosis and is NEVER used in neonates."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Gestational Diabetes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545196/",
+          "locator": "Neonatal Hypoglycemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I271",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vitamin K Deficiency Bleeding Prophylaxis",
+      "stem": "A 5-day-old exclusively breastfed home-delivered newborn who received no routine birth injections presents with oozing from the umbilical stump and melena. PT and aPTT are markedly prolonged, while platelets and fibrinogen are normal. What birth intervention prevents this?",
+      "options": [
+        {
+          "text": "Fresh frozen plasma routinely at birth",
+          "rationale": "Routine FFP is unnecessary; a single IM vitamin K1 injection prevents VKDB."
+        },
+        {
+          "text": "Oral vitamin D3 400 IU at birth",
+          "rationale": "Vitamin D prevents rickets, not coagulation factor II/VII/IX/X deficiency."
+        },
+        {
+          "text": "IM vitamin K1 (1 mg) at birth",
+          "rationale": "A single intramuscular dose of vitamin K1 (phytomenadione: 1 mg for >=1000 g or >=1500 g, 0.5 mg for smaller preterms) at birth prevents early, classic (days 2–7), and late (2–12 weeks) VKDB."
+        },
+        {
+          "text": "Intramuscular iron dextran at birth",
+          "rationale": "Iron does not correct vitamin K-dependent clotting factor synthesis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Routine Newborn Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I272",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cephalohematoma vs Caput Succedaneum",
+      "stem": "A 2-day-old term newborn delivered by vacuum extraction has a firm, fluctuant scalp swelling over the right parietal bone that does NOT cross the sagittal or coronal suture lines. What is the diagnosis and main complication?",
+      "options": [
+        {
+          "text": "Caput succedaneum; hypovolemic shock",
+          "rationale": "Caput succedaneum is subcutaneous edema that CROSSES suture lines, is present at birth, and resolves in 24–48 hours."
+        },
+        {
+          "text": "Subgaleal hemorrhage; suture-bounded",
+          "rationale": "Subgaleal hemorrhage crosses suture lines freely across the entire scalp and causes life-threatening hypovolemic shock."
+        },
+        {
+          "text": "Encephalocele; immediate aspiration",
+          "rationale": "Encephalocele is a midline neural tube defect and should never be aspirated."
+        },
+        {
+          "text": "Cephalohematoma; hyperbilirubinemia",
+          "rationale": "Cephalohematoma is a subperiosteal hemorrhage strictly bounded by cranial suture lines; it resolves over weeks without aspiration and increases risk of indirect hyperbilirubinemia as blood resorbs."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Neonatal Birth Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I273",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Subgaleal Hemorrhage Emergency",
+      "stem": "Three hours after a difficult vacuum-assisted delivery, a term neonate develops a boggy, fluctuant scalp swelling crossing all suture lines with increasing head circumference, pallor, tachycardia 185 bpm, and hypotension. What is the life-threatening diagnosis?",
+      "options": [
+        {
+          "text": "Subgaleal hemorrhage (shock risk)",
+          "rationale": "Subgaleal hemorrhage collects between the epicranial aponeurosis and periosteum, crosses sutures freely, and can sequester >40% of a newborn's blood volume, requiring emergent blood/fluid resuscitation."
+        },
+        {
+          "text": "Uncomplicated parietal cephalohematoma",
+          "rationale": "Cephalohematoma is strictly confined by periosteum to a single skull bone and rarely causes acute shock."
+        },
+        {
+          "text": "Congenital cutis aplasia lesion",
+          "rationale": "Aplasia cutis is a localized congenital absence of scalp skin without acute hypovolemic shock."
+        },
+        {
+          "text": "Benign caput succedaneum edema",
+          "rationale": "Caput succedaneum never causes expanding head circumference or hypovolemic shock."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Neonatal Birth Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I274",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Erb-Duchenne vs Klumpke Palsy",
+      "stem": "A 4.3 kg newborn delivered after shoulder dystocia holds his right arm adducted, internally rotated, extended at the elbow, with pronated forearm ('waiter's tip' posture) and absent right Moro reflex, while palmar grasp is intact. Which nerve roots are injured?",
+      "options": [
+        {
+          "text": "Isolated facial nerve seventh cranial",
+          "rationale": "Facial nerve injury causes asymmetric crying facies without upper limb paralysis."
+        },
+        {
+          "text": "Upper brachial plexus roots C5-C6",
+          "rationale": "Erb-Duchenne palsy involves C5–C6 (upper trunk) traction injury during shoulder dystocia, producing waiter's tip posture with intact grasp reflex (C8–T1); evaluate for ipsilateral phrenic nerve (C3–C5) palsy if tachypneic."
+        },
+        {
+          "text": "Lower brachial plexus roots C8-T1",
+          "rationale": "C8–T1 injury causes Klumpke palsy (claw hand, absent grasp reflex, and Horner syndrome)."
+        },
+        {
+          "text": "Isolated radial nerve mid-humeral",
+          "rationale": "Radial nerve injury causes isolated wrist drop without shoulder adduction/internal rotation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Brachial Plexus Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I275",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Congenital Cytomegalovirus Classic Features",
+      "stem": "A newborn with intrauterine growth restriction has microcephaly, petechial 'blueberry muffin' rash, hepatosplenomegaly, chorioretinitis, and periventricular intracranial calcifications on cranial ultrasound. What is the most common long-term sequela of this congenital infection?",
+      "options": [
+        {
+          "text": "Isolated congenital heart block",
+          "rationale": "Congenital complete heart block is caused by maternal anti-Ro/anti-La antibodies, not CMV."
+        },
+        {
+          "text": "Congenital cataract without deafness",
+          "rationale": "Cataracts, PDA, and deafness form the Gregg triad of congenital rubella; CMV classically causes periventricular calcifications and SNHL."
+        },
+        {
+          "text": "Progressive sensorineural hearing loss",
+          "rationale": "Congenital CMV is the most common congenital viral infection and the leading non-genetic cause of progressive sensorineural hearing loss; symptomatic infants are treated with oral valganciclovir for 6 months."
+        },
+        {
+          "text": "Pyloric stenosis at three weeks",
+          "rationale": "Hypertrophic pyloric stenosis is not a sequela of congenital CMV."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Congenital TORCH Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I276",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Congenital Toxoplasmosis Classic Triad",
+      "stem": "A term newborn presents with macrocephaly, diffuse scattered parenchymal intracranial calcifications on CT, bilateral chorioretinitis, and obstructive hydrocephalus. Which congenital infection produces this classic triad?",
+      "options": [
+        {
+          "text": "Congenital Rubella virus infection",
+          "rationale": "Congenital rubella classically causes sensorineural deafness, cataracts, and patent ductus arteriosus."
+        },
+        {
+          "text": "Congenital Syphilis infection",
+          "rationale": "Early congenital syphilis causes snuffles, maculopapular palmar-plantar rash, hepatosplenomegaly, and osteochondritis."
+        },
+        {
+          "text": "Congenital Cytomegalovirus infection",
+          "rationale": "CMV classically produces microcephaly and periventricular (subependymal) calcifications rather than diffuse calcifications with hydrocephalus."
+        },
+        {
+          "text": "Congenital Toxoplasma gondii infection",
+          "rationale": "Congenital toxoplasmosis classically causes the triad of chorioretinitis, hydrocephalus, and diffuse (scattered) intracranial calcifications (contrasting with CMV's periventricular calcifications)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Congenital TORCH Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I277",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Congenital Rubella Syndrome Classic Triad",
+      "stem": "A newborn whose unvaccinated mother had a febrile rash in the first trimester has bilateral leukocoria (cataracts), a continuous machinery murmur at the left infraclavicular area (PDA), and failed newborn hearing screen. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Congenital rubella syndrome (Gregg)",
+          "rationale": "The Gregg triad of congenital rubella syndrome consists of sensorineural deafness (most common), ocular defects (cataracts/salt-and-pepper retinopathy), and congenital heart disease (PDA/peripheral pulmonary stenosis)."
+        },
+        {
+          "text": "Congenital Zika virus syndrome",
+          "rationale": "Zika causes severe microcephaly, subcortical calcifications, and arthrogryposis without classic PDA."
+        },
+        {
+          "text": "Congenital varicella syndrome",
+          "rationale": "Congenital varicella causes cicatricial dermatomal skin scars and limb hypoplasia."
+        },
+        {
+          "text": "Congenital parvovirus B19 infection",
+          "rationale": "Parvovirus B19 causes severe fetal aplastic anemia and non-immune hydrops without cataracts or PDA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Congenital TORCH Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I278",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Retinopathy of Prematurity Screening Criteria",
+      "stem": "A 29-week, 1,150 g preterm infant who required supplemental oxygen in the NICU is stable for discharge planning. What is the primary pathogenesis of retinopathy of prematurity (ROP) and when is screening performed?",
+      "options": [
+        {
+          "text": "Direct phototherapy retinal burn",
+          "rationale": "Phototherapy eye shields protect the eyes, but ROP is driven by prematurity and oxygen-VEGF dysregulation."
+        },
+        {
+          "text": "VEGF neovascularization; screen at 4 wks",
+          "rationale": "Hyperoxia suppresses retinal VEGF (Phase 1), followed by relative retinal hypoxia driving abnormal VEGF neovascularization (Phase 2); screen preterm infants (<=30–32 wks or <=1500–2000 g in India) at 3–4 weeks of life."
+        },
+        {
+          "text": "Congenital glaucoma at birth",
+          "rationale": "ROP is an acquired vasoproliferative retinopathy of prematurity, not congenital glaucoma."
+        },
+        {
+          "text": "Screen only at one year of age",
+          "rationale": "Waiting until 1 year misses the critical window for laser/anti-VEGF treatment before retinal detachment occurs."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Preterm Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I279",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Germinal Matrix Intraventricular Hemorrhage",
+      "stem": "A 26-week, 820 g preterm neonate develops an acute drop in hematocrit, bulging anterior fontanelle, apnea, and hypotonia at 48 hours of life. Cranial ultrasound shows blood filling >50% of the lateral ventricles with ventricular dilation. Which Papile grade of IVH is this?",
+      "options": [
+        {
+          "text": "Grade II intraventricular hemorrhage",
+          "rationale": "Grade II involves blood in the lateral ventricles WITHOUT acute ventricular dilation."
+        },
+        {
+          "text": "Grade IV parenchymal infarction",
+          "rationale": "Grade IV involves extension/venous hemorrhagic infarction into the periventricular brain parenchyma."
+        },
+        {
+          "text": "Grade III intraventricular hemorrhage",
+          "rationale": "Papile grading: Grade I = germinal matrix only; Grade II = IVH without ventricular dilation; Grade III = IVH WITH ventricular dilation; Grade IV = periventricular hemorrhagic venous infarction (parenchymal involvement)."
+        },
+        {
+          "text": "Grade I germinal matrix hemorrhage",
+          "rationale": "Grade I is confined strictly to the subependymal germinal matrix without intraventricular blood."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Preterm Neurologic Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I280",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Congenital Hypothyroidism Newborn Screening",
+      "stem": "A 3-week-old newborn presents with prolonged unconjugated jaundice, umbilical hernia, macroglossia, coarse cry, constipation, and a wide posterior fontanelle. What is the most common cause worldwide (outside iodine-deficient areas) and critical treatment goal?",
+      "options": [
+        {
+          "text": "Autoimmune Graves disease; give PTU",
+          "rationale": "PTU treats hyperthyroidism and would worsen congenital hypothyroidism."
+        },
+        {
+          "text": "Pituitary TSH adenoma; surgery",
+          "rationale": "Central hypothyroidism is rare (<5%) and TSH adenomas do not cause congenital hypothyroidism."
+        },
+        {
+          "text": "Maternal iodine excess; observe 6 mo",
+          "rationale": "Delaying levothyroxine replacement causes permanent neurocognitive impairment."
+        },
+        {
+          "text": "Thyroid dysgenesis; start T4 immediately",
+          "rationale": "Thyroid dysgenesis (ectopy/agenesis, ~85%) is the leading cause of congenital hypothyroidism; starting oral levothyroxine within the first 2 weeks of life prevents irreversible intellectual disability."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Newborn Screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I281",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ophthalmia Neonatorum Gonococcal vs Chlamydial",
+      "stem": "A 3-day-old newborn presents with severe bilateral eyelid edema and profuse purulent conjunctival exudate; Gram stain shows intracellular Gram-negative diplococci. What is the diagnosis and urgent treatment?",
+      "options": [
+        {
+          "text": "Gonococcal; single IM/IV ceftriaxone",
+          "rationale": "Gonococcal ophthalmia neonatorum presents early (days 2–5) with severe purulent discharge and risks rapid corneal perforation; treat urgently with single-dose IV/IM ceftriaxone (25–50 mg/kg) plus saline irrigation (chlamydia presents days 5–14, treated with oral erythromycin/azithromycin)."
+        },
+        {
+          "text": "Chlamydial; topical erythromycin only",
+          "rationale": "Chlamydial conjunctivitis presents later (days 5–14) and requires ORAL macrolide (topical fails to eradicate nasopharyngeal carriage)."
+        },
+        {
+          "text": "Chemical silver nitrate; reassure only",
+          "rationale": "Chemical conjunctivitis occurs within the first 24 hours with watery discharge and negative Gram stain."
+        },
+        {
+          "text": "Nasolacrimal duct block; massage only",
+          "rationale": "Congenital dacryostenosis presents weeks later with watery epiphora without Gram-negative diplococci."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Neonatal Conjunctivitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I282",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Patent Ductus Arteriosus in Preterm Infants",
+      "stem": "A 27-week preterm infant on day 6 of life develops bounding peripheral pulses, widened pulse pressure, hyperactive precordium, a continuous murmur at the left upper sternal border, and increasing ventilator requirements. Which pharmacologic agents induce functional closure of a hemodynamically significant PDA?",
+      "options": [
+        {
+          "text": "Oral sildenafil phosphodiesterase blocker",
+          "rationale": "Sildenafil dilates pulmonary vessels (used for pulmonary hypertension) and does not close a PDA."
+        },
+        {
+          "text": "IV indomethacin, ibuprofen, or paracetamol",
+          "rationale": "COX inhibitors (ibuprofen or indomethacin) or acetaminophen (paracetamol, inhibiting peroxidase site of prostaglandin H2 synthase) reduce PGE2 and induce preterm PDA closure."
+        },
+        {
+          "text": "Intravenous furosemide monotherapy",
+          "rationale": "Furosemide actually stimulates renal prostaglandin synthesis and can KEEP a PDA open."
+        },
+        {
+          "text": "IV prostaglandin E1 (alprostadil)",
+          "rationale": "PGE1 KEEPS the ductus arteriosus open (used in duct-dependent congenital heart diseases like TGA/tricuspid atresia)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Preterm PDA Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I283",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Kangaroo Mother Care Core Components",
+      "stem": "A hemodynamically stable 1,450 g preterm infant in a step-down neonatal unit is started on Kangaroo Mother Care (KMC). Which triad defines standard KMC?",
+      "options": [
+        {
+          "text": "Phototherapy, cow milk, monthly visits",
+          "rationale": "Cow's milk is inappropriate for preterm infants and phototherapy is unrelated to KMC."
+        },
+        {
+          "text": "Incubator warming, formula, IV antibiotics",
+          "rationale": "KMC replaces routine incubator warming in stable LBW infants and promotes exclusive breastmilk rather than formula."
+        },
+        {
+          "text": "Skin-to-skin, exclusive breastmilk, early follow-up",
+          "rationale": "KMC consists of prolonged continuous skin-to-skin contact (kangaroo position), exclusive breastfeeding/breastmilk feeding (kangaroo nutrition), and timely discharge with close follow-up, reducing mortality, hypothermia, and sepsis."
+        },
+        {
+          "text": "Radiant warmer, TPN, mechanical ventilation",
+          "rationale": "Mechanically ventilated unstable infants cannot receive standard KMC until stabilized."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Low Birth Weight Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I284",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Neonatal Hypothermia WHO Classification",
+      "stem": "A newborn delivered in a cool room has an axillary temperature of 35.4°C. Under WHO thermal protection guidelines, how is this temperature classified?",
+      "options": [
+        {
+          "text": "Mild cold stress (36.0-36.4°C)",
+          "rationale": "Cold stress is defined strictly between 36.0°C and 36.4°C."
+        },
+        {
+          "text": "Severe neonatal hypothermia (<32.0°C)",
+          "rationale": "Severe hypothermia is defined as core/axillary temperature below 32.0°C."
+        },
+        {
+          "text": "Normal transitional temperature",
+          "rationale": "Normal newborn temperature is 36.5–37.5°C; 35.4°C requires active rewarming and blood glucose check."
+        },
+        {
+          "text": "Moderate neonatal hypothermia (32-35.9°C)",
+          "rationale": "WHO newborn temperature classification: Normal 36.5–37.5°C; Cold stress (mild hypothermia) 36.0–36.4°C; Moderate hypothermia 32.0–35.9°C; Severe hypothermia <32.0°C."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Thermal Regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I285",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "New Ballard Score Gestational Age Assessment",
+      "stem": "A newborn with unknown maternal LMP undergoes a New Ballard Score examination within 24 hours of birth. Which two domains are scored to estimate gestational age from 20 to 44 weeks?",
+      "options": [
+        {
+          "text": "Six neuromuscular + six physical criteria",
+          "rationale": "The New Ballard Score evaluates 6 neuromuscular signs (posture, square window, arm recoil, popliteal angle, scarf sign, heel-to-ear) and 6 physical maturity signs (skin, lanugo, plantar surface, breast, eye/ear, genitals)."
+        },
+        {
+          "text": "Head circumference and weight alone",
+          "rationale": "Anthropometry alone cannot distinguish a preterm AGA infant from a term SGA infant."
+        },
+        {
+          "text": "Bilirubin level and blood glucose",
+          "rationale": "Biochemical labs do not determine gestational maturity."
+        },
+        {
+          "text": "Five Apgar plus five Silverman signs",
+          "rationale": "Apgar assesses immediate transition and Silverman-Anderson assesses respiratory distress severity, not gestational age."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Gestational Age Assessment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I286",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Silverman-Anderson vs Downe Score",
+      "stem": "A 31-week preterm neonate with RDS is assessed using the Silverman-Anderson scoring system. Which five clinical signs are graded (0–2 each, max 10) to quantify respiratory distress severity?",
+      "options": [
+        {
+          "text": "pH, PaCO2, PaO2, HCO3, lactate",
+          "rationale": "Silverman-Anderson is a purely clinical bedside scoring system without blood gas variables."
+        },
+        {
+          "text": "Upper chest lag, lower retraction, xiphoid, flare, grunt",
+          "rationale": "Silverman-Anderson scores 5 parameters: upper chest movement (seesaw), lower intercostal retraction, xiphoid retraction, nasal flaring, and expiratory grunting (higher score = worse distress; note respiratory rate is in Downe score, not Silverman)."
+        },
+        {
+          "text": "Heart rate, tone, reflex, color, cry",
+          "rationale": "Those five items are the components of the Apgar score."
+        },
+        {
+          "text": "Fever, cyanosis, murmur, hepatomegaly, edema",
+          "rationale": "These are signs of heart failure/sepsis, not the Silverman-Anderson respiratory distress score."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Respiratory Distress Scoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I287",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Congenital Diaphragmatic Hernia Delivery Room Step",
+      "stem": "A term newborn with antenatally diagnosed left congenital diaphragmatic hernia is born apneic with a scaphoid abdomen and heart sounds shifted to the right. What resuscitation intervention is strictly CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Immediate endotracheal intubation",
+          "rationale": "Immediate endotracheal intubation with gentle low-pressure ventilation is the exact recommended airway management."
+        },
+        {
+          "text": "Orogastric tube bowel decompression",
+          "rationale": "Placing an orogastric tube on suction decompresses the herniated gut and is mandatory."
+        },
+        {
+          "text": "Bag-and-mask positive-pressure ventilation",
+          "rationale": "Bag-mask ventilation inflates the herniated intrathoracic stomach/bowel, worsening lung compression and mediastinal shift; immediately intubate the trachea and place an orogastric decompression tube."
+        },
+        {
+          "text": "Pulse oximetry on right upper limb",
+          "rationale": "Right-hand preductal pulse oximetry is essential to guide oxygenation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Special Resuscitation Situations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I288",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Esophageal Atresia with TEF Classic Presentation",
+      "stem": "A 6-hour-old newborn exhibits excessive frothy oral secretions, choking and cyanosis on the first attempt at breastfeeding, and a coiled nasogastric tube at T3–T4 on chest X-ray with gas visible in the stomach. Which anatomical type of tracheoesophageal fistula is most common?",
+      "options": [
+        {
+          "text": "Isolated H-type fistula without atresia",
+          "rationale": "H-type (Type E, ~4%) allows NG tube passage into the stomach and presents later with recurrent aspiration."
+        },
+        {
+          "text": "Proximal TEF with distal atresia",
+          "rationale": "Type B (proximal fistula only) is rare (~1%) and produces a gasless abdomen."
+        },
+        {
+          "text": "Pure esophageal atresia without fistula",
+          "rationale": "Pure atresia (Type A, ~8%) shows a completely gasless abdomen on X-ray."
+        },
+        {
+          "text": "Proximal atresia with distal TEF (Type C)",
+          "rationale": "Gross Type C (blind proximal esophageal pouch + distal tracheoesophageal fistula) accounts for ~85% of cases, explaining both the coiled NG tube and air in the stomach."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Congenital GI Anomalies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I289",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Neonatal Seizures First-Line Drug",
+      "stem": "A 2-day-old term neonate with moderate HIE develops repetitive rhythmic lip smacking, bicycling movements, and apnea with EEG-confirmed electrographic seizures. After ruling out hypoglycemia and hypocalcemia, what is the first-line anticonvulsant?",
+      "options": [
+        {
+          "text": "Intravenous phenobarbital (20 mg/kg)",
+          "rationale": "IV phenobarbital (20 mg/kg loading dose) remains the WHO/ILAE first-line antiepileptic drug for neonatal seizures (with levetiracetam or phenytoin/fosphenytoin as second-line)."
+        },
+        {
+          "text": "Intramuscular magnesium sulfate",
+          "rationale": "Magnesium sulfate treats maternal eclampsia and hypomagnesemia, not hypoxic neonatal seizures."
+        },
+        {
+          "text": "Oral carbamazepine suspension",
+          "rationale": "Oral carbamazepine is not used for acute neonatal seizure control."
+        },
+        {
+          "text": "Oral ethosuximide syrup daily",
+          "rationale": "Ethosuximide treats childhood absence seizures, not acute neonatal seizures."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Neonatal Neurology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I290",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Benign Erythema Toxicum Neonatorum",
+      "stem": "A healthy 2-day-old term newborn develops multiple blotchy erythematous macules with central 1–2 mm yellow-white papules/pustules on the trunk and face, sparing the palms and soles. Wright stain of a pustule smear shows sheets of eosinophils. What is the diagnosis and management?",
+      "options": [
+        {
+          "text": "Neonatal HSV vesicles; IV acyclovir",
+          "rationale": "Neonatal HSV shows multinucleated giant cells on Tzanck smear and requires urgent IV acyclovir."
+        },
+        {
+          "text": "Erythema toxicum neonatorum; reassure",
+          "rationale": "Erythema toxicum neonatorum is a completely benign, self-limiting neonatal rash peaking at days 2–3, sparing palms/soles, eosinophil-rich on smear, requiring only parental reassurance."
+        },
+        {
+          "text": "Staphylococcal scalded skin; IV vancomycin",
+          "rationale": "SSSS shows tender diffuse erythroderma, Nikolsky-positive bullae, and neutrophils/bacteria, not benign eosinophils."
+        },
+        {
+          "text": "Transient neonatal pustular melanosis",
+          "rationale": "TNPM is present at birth, involves palms/soles, leaves hyperpigmented macules, and shows NEUTROPHILS on smear."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Normal Newborn Cutaneous Findings",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I291",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Neonatal Polycythemia Threshold and Complication",
+      "stem": "A term small-for-gestational-age infant of a diabetic mother appears plethoric and lethargic at 12 hours of life with a central venous hematocrit of 68%. What defines neonatal polycythemia and what is the treatment if symptomatic?",
+      "options": [
+        {
+          "text": "Venous Hct >=65%; IV furosemide",
+          "rationale": "Furosemide causes hemoconcentration and dangerously worsens hyperviscosity."
+        },
+        {
+          "text": "Venous Hct >=55%; double exchange",
+          "rationale": "Double-volume blood exchange is for severe hyperbilirubinemia; polycythemia uses partial exchange with normal saline."
+        },
+        {
+          "text": "Venous Hct >=65%; partial exchange",
+          "rationale": "Neonatal polycythemia is defined as central venous Hct >=65% (causes hyperviscosity, hypoglycemia, NEC, renal vein thrombosis); symptomatic infants (or asymptomatic Hct >70–75%) receive partial exchange transfusion with normal saline."
+        },
+        {
+          "text": "Venous Hct >=50%; packed RBCs",
+          "rationale": "A hematocrit of 50–60% is normal in term newborns, and PRBCs would worsen hyperviscosity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Neonatal Hematology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I292",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Umbilical Granuloma vs Patent Urachus",
+      "stem": "A 3-week-old infant whose umbilical cord fell off at day 10 has a small, moist, pink, friable fleshy nodule at the base of the umbilicus with mild mucoid discharge and no urine or stool drainage. What is the diagnosis and office treatment?",
+      "options": [
+        {
+          "text": "Omphalocele; emergency silo closure",
+          "rationale": "Omphalocele is a large congenital midline abdominal wall defect covered by a sac present at birth."
+        },
+        {
+          "text": "Umbilical polyp; silver nitrate only",
+          "rationale": "Umbilical polyps are bright red intestinal mucosal remnants that do NOT respond to silver nitrate and require surgical excision."
+        },
+        {
+          "text": "Patent urachus; oral antibiotics only",
+          "rationale": "Patent urachus leaks clear urine and requires surgical excision."
+        },
+        {
+          "text": "Umbilical granuloma; topical silver nitrate",
+          "rationale": "Umbilical granuloma is excess granulation tissue treated simply with topical silver nitrate cauterization (or topical common salt); persistent yellow/acidic urine drainage suggests patent urachus and fecal drainage suggests patent vitellointestinal duct."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Umbilical Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I293",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bronchopulmonary Dysplasia Diagnostic Timing",
+      "stem": "A 26-week preterm infant who required prolonged mechanical ventilation and oxygen for severe RDS still requires nasal cannula oxygen (FiO2 28%) at 36 weeks postmenstrual age. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Bronchopulmonary dysplasia (BPD)",
+          "rationale": "BPD (chronic lung disease of prematurity) is diagnosed in infants born <32 weeks who still require supplemental oxygen or positive pressure respiratory support at 36 weeks postmenstrual age."
+        },
+        {
+          "text": "Transient tachypnea of the newborn",
+          "rationale": "TTN resolves within 48–72 hours after birth in term/late-preterm infants."
+        },
+        {
+          "text": "Acute meconium aspiration syndrome",
+          "rationale": "MAS occurs in term/post-term infants at birth, not at 36 weeks PMA in a 26-week preterm."
+        },
+        {
+          "text": "Primary ciliary dyskinesia syndrome",
+          "rationale": "BPD is the classic ventilator/oxygen-induced chronic lung disease of extreme prematurity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "Chronic Lung Disease of Prematurity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I294",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Moro Reflex Persistence Red Flag",
+      "stem": "During a routine well-child check, when does the primitive Moro (startle) reflex normally disappear, and what does asymmetric absence at birth suggest?",
+      "options": [
+        {
+          "text": "Disappears at 18 months; Down syndrome",
+          "rationale": "Persistence of Moro past 6 months is abnormal and indicates upper motor neuron pathology."
+        },
+        {
+          "text": "Disappears 4-6 months; Erb/clavicle fx",
+          "rationale": "The Moro reflex appears at 28–32 weeks gestation, is complete at term, and integrates/disappears by 4–6 months; an asymmetric Moro at birth points to clavicular fracture or brachial plexus (Erb) injury, while persistence >6 months suggests cerebral palsy."
+        },
+        {
+          "text": "Never present in healthy term infants",
+          "rationale": "A symmetric Moro reflex is a normal, expected primitive reflex in all healthy term neonates."
+        },
+        {
+          "text": "Disappears at 1 month; normal variant",
+          "rationale": "Absence of the Moro reflex at 1 month is abnormally early and suggests severe CNS depression."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Developmental Milestones",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557518/",
+          "locator": "Primitive Reflexes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I295",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Delayed Passage of Meconium Differential",
+      "stem": "A 48-hour-old term newborn has not yet passed meconium and develops progressive abdominal distension and bilious vomiting. Digital rectal exam produces an explosive gush of liquid stool and gas. What is the most likely diagnosis and definitive test?",
+      "options": [
+        {
+          "text": "Pyloric stenosis; abdominal ultrasound",
+          "rationale": "Pyloric stenosis causes non-bilious projectile vomiting at 3–6 weeks, not neonatal failure to pass meconium."
+        },
+        {
+          "text": "Meconium ileus; sweat test only",
+          "rationale": "Meconium ileus (cystic fibrosis) shows soap-bubble sign in RLQ and microcolon, without the classic explosive DRE sign of Hirschsprung."
+        },
+        {
+          "text": "Hirschsprung disease; rectal suction biopsy",
+          "rationale": "Failure to pass meconium within 48 hours with explosive decompression on DRE is classic for Hirschsprung disease (aganglionic distal colon); rectal suction biopsy showing absent ganglion cells and hypertrophied nerve trunks is gold standard."
+        },
+        {
+          "text": "Imperforate anus; barium enema",
+          "rationale": "Imperforate anus is diagnosed immediately on visual perineal inspection (absent anal opening)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Neonatal GI Obstruction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I296",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gastroschisis vs Omphalocele",
+      "stem": "A newborn has loops of free-floating, edematous small intestine protruding through a small abdominal wall defect located strictly to the RIGHT of a normal umbilical cord insertion, with NO covering peritoneal sac. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Congenital omphalocele defect",
+          "rationale": "Omphalocele protrudes centrally through the umbilical ring and is covered by an amnion-peritoneum sac."
+        },
+        {
+          "text": "Congenital umbilical hernia",
+          "rationale": "Umbilical hernia is completely covered by intact normal skin and usually closes spontaneously by age 4–5."
+        },
+        {
+          "text": "Prune-belly abdominal syndrome",
+          "rationale": "Prune-belly syndrome features deficient abdominal wall musculature, cryptorchidism, and urinary tract anomalies without evisceration."
+        },
+        {
+          "text": "Congenital gastroschisis defect",
+          "rationale": "Gastroschisis is a right-paraumbilical defect with NO covering sac, rarely associated with chromosomal anomalies (unlike omphalocele, which is midline through the umbilicus, covered by a sac, and strongly associated with trisomy 13/18 and Beckwith-Wiedemann)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Abdominal Wall Defects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I297",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ABO vs Rh Hemolytic Disease of Newborn",
+      "stem": "A term first-born infant of a Blood Group O-positive mother and Blood Group A-positive father develops jaundice at 18 hours of life with spherocytes on peripheral smear and weakly positive direct Coombs test. Why can ABO hemolytic disease affect the FIRST pregnancy unlike Rh disease?",
+      "options": [
+        {
+          "text": "Naturally occurring maternal anti-A/B IgG",
+          "rationale": "Group O mothers possess naturally occurring anti-A and anti-B IgG antibodies without prior pregnancy sensitization, allowing ABO incompatibility to affect first-born infants (usually milder than Rh, with spherocytes on smear)."
+        },
+        {
+          "text": "First-born infants lack A/B antigens",
+          "rationale": "Fetal RBCs express A/B antigens (though weaker than adult RBCs), enabling maternal IgG binding."
+        },
+        {
+          "text": "Rh disease always affects first baby",
+          "rationale": "Unsensitized Rh-negative mothers require a prior sensitizing event/pregnancy to form anti-D IgG."
+        },
+        {
+          "text": "Placenta only lets IgM cross in first",
+          "rationale": "IgM antibodies do NOT cross the placenta; only IgG crosses transplacentally."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Neonatal Jaundice",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532930/",
+          "locator": "Isoimmune Hemolysis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I298",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Neonatal Tetanus Prevention and Triad",
+      "stem": "A 7-day-old home-delivered newborn whose umbilical cord was cut with an unsterile blade develops inability to suck, trismus (lockjaw), risus sardonicus, and opisthotonic spasms triggered by touch. What is the primary preventive measure?",
+      "options": [
+        {
+          "text": "Prophylactic oral metronidazole all babies",
+          "rationale": "Universal maternal vaccination and aseptic cord care—not routine newborn antibiotics—prevent neonatal tetanus."
+        },
+        {
+          "text": "Maternal Td/TT vaccination + clean cord",
+          "rationale": "Maternal tetanus toxoid (Td) immunization (2 doses during pregnancy) transfers protective IgG across the placenta, combined with clean delivery/cord care, eliminating neonatal tetanus."
+        },
+        {
+          "text": "BCG vaccine given at birth",
+          "rationale": "BCG protects against severe childhood tuberculosis, not Clostridium tetani."
+        },
+        {
+          "text": "Oral polio vaccine given at birth",
+          "rationale": "OPV protects against poliovirus, not tetanus neurotoxin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Neonatal Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I299",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Neonatal Abstinence Syndrome Scoring",
+      "stem": "A 36-hour-old term newborn born to a mother on methadone maintenance develops high-pitched crying, tremors, hypertonia, sneezing, watery diarrhea, and poor feeding. Which clinical scoring tool guides pharmacologic therapy (e.g., oral morphine)?",
+      "options": [
+        {
+          "text": "Ballard maturational scoring system",
+          "rationale": "Ballard score estimates gestational age, not opioid withdrawal."
+        },
+        {
+          "text": "Westley airway severity scoring",
+          "rationale": "Westley score grades pediatric croup severity."
+        },
+        {
+          "text": "Modified Finnegan neonatal scoring",
+          "rationale": "The Modified Finnegan Neonatal Abstinence Scoring System (or Eat, Sleep, Console approach) quantifies CNS, autonomic, and GI withdrawal signs to guide non-pharmacologic care and oral morphine/methadone."
+        },
+        {
+          "text": "Bishop cervical readiness scoring",
+          "rationale": "Bishop score evaluates maternal cervical favorability for labor induction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Neonatal Withdrawal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I300",
+      "unitId": "W5I-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Double-Bubble Sign Diagnosis",
+      "stem": "A term newborn with Trisomy 21 develops bilious vomiting within 12 hours of birth without significant abdominal distension. Plain abdominal X-ray shows two large air-fluid levels in the upper abdomen ('double-bubble' sign) with complete absence of distal bowel gas. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Congenital jejunal atresia",
+          "rationale": "Jejunal atresia shows multiple ('triple-bubble' or more) dilated air-fluid levels."
+        },
+        {
+          "text": "Hirschsprung colonic aganglionosis",
+          "rationale": "Hirschsprung disease causes lower GI distension with numerous dilated colonic loops, not a double-bubble sign."
+        },
+        {
+          "text": "Infantile hypertrophic pyloric stenosis",
+          "rationale": "Pyloric stenosis causes NON-bilious projectile vomiting at 3–6 weeks and a single gastric bubble."
+        },
+        {
+          "text": "Congenital duodenal atresia",
+          "rationale": "Duodenal atresia (strongly associated with Down syndrome, ~30%) presents with early bilious vomiting and the classic 'double-bubble' sign (distended stomach and proximal duodenum) with no distal gas; treated by duodenoduodenostomy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Down Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526016/",
+          "locator": "Associated Congenital Anomalies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

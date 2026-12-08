@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-surgery-ortho-part07",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5H301",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Abdominal Aortic Aneurysm Repair Size Threshold",
+      "stem": "A 68-year-old male smoker has an asymptomatic infrarenal abdominal aortic aneurysm detected on screening ultrasound. According to SVS guidelines, what diameter threshold (or growth rate) indicates elective repair in men?",
+      "options": [
+        {
+          "text": "Diameter >=5.5 cm in men (>=5.0 cm in women) or growth >0.5 cm in 6 months",
+          "rationale": "Elective EVAR or open repair is indicated for asymptomatic AAA >=5.5 cm in men (>=5.0 cm in women), rapid expansion (>0.5 cm/6 mo or >1 cm/yr), or ANY symptomatic/ruptured aneurysm."
+        },
+        {
+          "text": "Diameter >=3.5 cm in all men regardless of growth rate",
+          "rationale": "AAAs of 3.0-3.9 cm are monitored with ultrasound every 3 years; repair at 3.5 cm carries more procedural risk than rupture risk."
+        },
+        {
+          "text": "Diameter >=7.5 cm only after onset of back pain",
+          "rationale": "Waiting until 7.5 cm or symptoms exposes the patient to >30% annual rupture risk and >50% rupture mortality."
+        },
+        {
+          "text": "Diameter >=4.0 cm even if completely stable for 3 years",
+          "rationale": "AAAs of 4.0-4.9 cm are surveilled annually with duplex ultrasound."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Abdominal Aortic Aneurysm",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470237/",
+          "locator": "AAA Repair Indications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H302",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ruptured AAA Classic Triad and Management",
+      "stem": "A 74-year-old man arrives with sudden tearing abdominal and flank pain, BP 74/46 mm Hg, and a tender pulsatile midline abdominal mass. He is too unstable for CT. What is the immediate life-saving step?",
+      "options": [
+        {
+          "text": "Routine abdominal CT with oral and IV contrast first",
+          "rationale": "Hemodynamically unstable patients with clinically evident ruptured AAA must not be delayed in the CT scanner."
+        },
+        {
+          "text": "Immediate transfer to operating room with permissive hypotension for aortic control",
+          "rationale": "The classic triad (abdominal/back pain, hypotension, pulsatile mass) indicates ruptured AAA; unstable patients go directly to the OR for emergent EVAR or open aortic clamping, using permissive hypotension (SBP 70-90 mm Hg) to avoid blowing off retroperitoneal tamponade."
+        },
+        {
+          "text": "Intravenous beta-blocker and observation in the ICU",
+          "rationale": "Ruptured AAA is universally fatal without emergent surgical or endovascular repair."
+        },
+        {
+          "text": "Aggressive crystalloid resuscitation to SBP 160 mm Hg before CT",
+          "rationale": "Over-resuscitation raises blood pressure, disrupts retroperitoneal clot tamponade, and causes fatal free intraperitoneal exsanguination."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Abdominal Aortic Aneurysm",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470237/",
+          "locator": "Ruptured AAA Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H303",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "EVAR Endoleak Most Common Type",
+      "stem": "Six months after endovascular aneurysm repair (EVAR) of an infrarenal AAA, surveillance CT angiography shows retrograde blood flow filling the aneurysm sac from a patent lumbar artery and inferior mesenteric artery. Which type of endoleak is this?",
+      "options": [
+        {
+          "text": "Type V endoleak (endotension without visible contrast flow)",
+          "rationale": "Type V (endotension) is sac enlargement without any radiographically visible contrast leak."
+        },
+        {
+          "text": "Type I endoleak (proximal or distal stent-graft seal failure)",
+          "rationale": "Type I endoleaks occur at the proximal (Ia) or distal (Ib) landing zones and require urgent re-intervention."
+        },
+        {
+          "text": "Type II endoleak (retrograde collateral branch flow; most common)",
+          "rationale": "Type II endoleak (retrograde flow from lumbar or IMA branches) is the most common endoleak after EVAR and is usually observed unless the sac expands; Type I (attachment site seal failure) and Type III (graft tear/separation) carry high rupture risk and require immediate repair."
+        },
+        {
+          "text": "Type III endoleak (modular stent-graft component separation)",
+          "rationale": "Type III endoleaks arise from fabric tears or modular disconnect, exposing the sac to systemic pressure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Abdominal Aortic Aneurysm",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470237/",
+          "locator": "EVAR Endoleaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H304",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Limb Ischemia Rutherford Classification and 6 Ps",
+      "stem": "A 69-year-old woman with atrial fibrillation presents 3 hours after sudden right leg pain, pallor, paresthesias, coolness, absent pedal pulses, and mild toe weakness (Rutherford Class IIb immediately threatened). What is the immediate bedside medication and definitive step?",
+      "options": [
+        {
+          "text": "Oral aspirin alone with outpatient duplex scan next week",
+          "rationale": "Rutherford IIb acute limb ischemia progresses to irreversible myonecrosis and amputation within hours without urgent revascularization."
+        },
+        {
+          "text": "Immediate above-knee amputation without vascular attempt",
+          "rationale": "Amputation is reserved ONLY for Rutherford Class III (irreversible: profound anesthesia, complete rigor/paralysis, absent venous Doppler)."
+        },
+        {
+          "text": "Compressive elastic stockings and leg elevation",
+          "rationale": "Compression and elevation further reduce arterial perfusion pressure in acute arterial occlusion."
+        },
+        {
+          "text": "Immediate IV unfractionated heparin bolus plus urgent surgical thromboembolectomy",
+          "rationale": "Immediate systemic IV heparin halts proximal/distal thrombus propagation; Rutherford IIb (immediately threatened with motor weakness) mandates urgent operative Fogarty catheter embolectomy (or surgical revascularization) within 6 hours."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Acute Limb Ischemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H305",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Carotid Endarterectomy NASCET Indications",
+      "stem": "A 67-year-old man experiences a transient right monocular vision loss (amaurosis fugax) lasting 10 minutes. Carotid duplex and CTA confirm 80% stenosis of the right internal carotid artery. Per NASCET criteria, what is the recommended surgical management?",
+      "options": [
+        {
+          "text": "Immediate external carotid artery ligation",
+          "rationale": "The internal carotid artery supplies the brain/retina; ligating the ECA does not prevent ICA thromboembolism."
+        },
+        {
+          "text": "Carotid endarterectomy within 2 weeks plus optimal medical therapy",
+          "rationale": "Symptomatic internal carotid stenosis of 70-99% (and select 50-69%) derives major stroke-reduction benefit from CEA performed ideally within 14 days of TIA/minor stroke (asymptomatic CEA threshold is >=70-80% in patients with >3-5 yr life expectancy)."
+        },
+        {
+          "text": "Carotid endarterectomy for 100% chronic complete ICA occlusion",
+          "rationale": "100% chronic total ICA occlusion is a CONTRAINDICATION to CEA because there is no distal lumen to restore and high reperfusion stroke risk."
+        },
+        {
+          "text": "Medical therapy alone because 80% stenosis is not severe",
+          "rationale": "Symptomatic 70-99% ICA stenosis has a >25% 2-year stroke risk on medical therapy alone, cut by more than half with CEA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Carotid Artery Stenosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H306",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Peripheral Arterial Disease Leriche Syndrome",
+      "stem": "A 58-year-old heavy smoker presents with bilateral buttock and thigh claudication, erectile dysfunction, and absent bilateral femoral pulses. Where is the atherosclerotic occlusion located?",
+      "options": [
+        {
+          "text": "Aortoiliac bifurcation",
+          "rationale": "Leriche syndrome (triad: buttock/thigh claudication, impotence, absent/diminished femoral pulses) results from aortoiliac occlusive disease, treated with smoking cessation, statin/antiplatelet, and aortobifemoral bypass or endovascular stenting if disabling/limb-threatening."
+        },
+        {
+          "text": "Bilateral anterior tibial arteries at the ankle",
+          "rationale": "Infrapopliteal disease causes foot claudication/rest pain with intact femoral and popliteal pulses."
+        },
+        {
+          "text": "Isolated superficial femoral artery at Hunter canal",
+          "rationale": "SFA occlusion causes calf claudication with intact femoral pulses and preserved erectile function."
+        },
+        {
+          "text": "Isolated popliteal artery behind the knee joint",
+          "rationale": "Popliteal occlusion causes calf/foot claudication with strong femoral pulses."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Aortoiliac Occlusive Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H307",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Buerger Disease Thromboangiitis Obliterans",
+      "stem": "A 32-year-old man who smokes 2 packs of cigarettes daily presents with painful ischemic ulcerations on his toes and fingers, migratory superficial thrombophlebitis, and corkscrew collaterals on angiography with normal proximal arteries. What is the ONLY therapy that halts progression?",
+      "options": [
+        {
+          "text": "High-dose intravenous corticosteroids and cyclophosphamide",
+          "rationale": "Immunosuppressants and steroids are ineffective in Buerger disease."
+        },
+        {
+          "text": "Immediate bilateral aortobifemoral bypass grafting",
+          "rationale": "Because distal runoff vessels are diffusely obliterated, bypass surgery is rarely feasible."
+        },
+        {
+          "text": "Lifelong therapeutic warfarin anticoagulation alone",
+          "rationale": "Anticoagulation does not halt disease progression if tobacco exposure continues."
+        },
+        {
+          "text": "Complete and permanent cessation of all tobacco products",
+          "rationale": "Buerger disease (thromboangiitis obliterans) is an inflammatory non-atherosclerotic segmental thrombosis of small/medium distal vessels in young male smokers; absolute smoking cessation is the sole proven measure to prevent limb amputation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Thromboangiitis Obliterans",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H308",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Venous Insufficiency Varicose Veins Treatment",
+      "stem": "A 45-year-old teacher has symptomatic great saphenous vein (GSV) varicosities with aching legs, ankle edema, and documented saphenofemoral junction reflux on duplex ultrasound. After failure of graduated compression stockings, what is the modern first-line interventional treatment?",
+      "options": [
+        {
+          "text": "Long-term therapeutic rivaroxaban anticoagulation",
+          "rationale": "Anticoagulation treats DVT, not uncomplicated superficial saphenous valvular reflux."
+        },
+        {
+          "text": "Bilateral iliac artery angioplasty and stenting",
+          "rationale": "Varicose veins represent superficial venous reflux, not arterial stenosis."
+        },
+        {
+          "text": "Endovenous thermal ablation",
+          "rationale": "Endovenous thermal ablation (RFA or EVLA) of the incompetent great saphenous vein has replaced open high ligation and stripping as first-line intervention due to equivalent efficacy, faster recovery, and less morbidity."
+        },
+        {
+          "text": "Immediate open femoral vein ligation at the groin",
+          "rationale": "Ligating the deep femoral vein causes catastrophic venous gangrene (phlegmasia cerulea dolens)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Varicose Veins Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H309",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Subclavian Steal Syndrome Mechanism",
+      "stem": "A 64-year-old man experiences dizziness, vertigo, and diplopia whenever he lifts heavy boxes with his left arm. Blood pressure is 144/84 mm Hg in the right arm and 106/68 mm Hg in the left arm. What vascular mechanism explains his neurologic symptoms?",
+      "options": [
+        {
+          "text": "Right internal carotid artery occlusion causing aphasia",
+          "rationale": "ICA occlusion causes hemispheric symptoms (hemiparesis/aphasia), not exercise-triggered vertebrobasilar steal."
+        },
+        {
+          "text": "Distal radial artery aneurysm embolizing to the hand",
+          "rationale": "Distal forearm lesions do not affect vertebrobasilar cerebral perfusion."
+        },
+        {
+          "text": "Proximal left subclavian stenosis reversing flow down the left vertebral artery",
+          "rationale": "Stenosis of the subclavian artery proximal to the vertebral artery origin causes arm exercise to 'steal' blood retrogradely down the ipsilateral vertebral artery from the basilar circulation, producing vertebrobasilar insufficiency."
+        },
+        {
+          "text": "Internal jugular vein thrombosis raising intracranial pressure",
+          "rationale": "Jugular thrombosis causes headache and papilledema, not arm-exercise-induced vertigo with asymmetric brachial BPs."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Subclavian Steal Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H310",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thoracic Outlet Syndrome Most Common Type",
+      "stem": "A 29-year-old swimmer presents with numbness and tingling along the ulnar forearm and 4th/5th digits plus intrinsic hand muscle wasting, reproduced by arm abduction and external rotation (Roos test). Which subtype of thoracic outlet syndrome accounts for >90% of cases?",
+      "options": [
+        {
+          "text": "Arterial TOS from subclavian aneurysm (~90 percent)",
+          "rationale": "Arterial TOS is the rarest subtype (<1-2% of cases)."
+        },
+        {
+          "text": "Venous TOS causing acute arm swelling (~90 percent)",
+          "rationale": "Venous TOS (Paget-Schroetter) accounts for only ~3-5% of TOS cases."
+        },
+        {
+          "text": "Lymphatic TOS obstructing the thoracic duct",
+          "rationale": "Lymphatic obstruction is not one of the three clinical TOS subtypes."
+        },
+        {
+          "text": "Neurogenic TOS compressing the lower trunk (C8-T1) of brachial plexus",
+          "rationale": "Neurogenic TOS accounts for >90-95% of TOS cases (affecting C8-T1 lower trunk/ulnar distribution), followed by venous TOS (Paget-Schroetter effort thrombosis, ~3-5%) and arterial TOS (<1%, often with cervical rib)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Thoracic Outlet Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H311",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nephrolithiasis Gold Standard Imaging",
+      "stem": "A 38-year-old man presents with acute severe left flank pain radiating to the groin, nausea, and microscopic hematuria. He is afebrile. What is the gold-standard diagnostic imaging test for suspected ureteral calculus?",
+      "options": [
+        {
+          "text": "Non-contrast helical CT scan of abdomen and pelvis (CT KUB)",
+          "rationale": "Non-contrast CT KUB is >95% sensitive and specific for virtually all urinary stones (except indinavir/matrix stones) and measures stone size and Hounsfield density; ultrasound is preferred first-line in pregnancy and children."
+        },
+        {
+          "text": "Contrast-enhanced MRI of the retroperitoneum",
+          "rationale": "MRI poorly visualizes calcified stones as signal voids and is slow/expensive."
+        },
+        {
+          "text": "Retrograde pyelography under general anesthesia",
+          "rationale": "Retrograde pyelography is an invasive operative procedure, not an initial diagnostic test."
+        },
+        {
+          "text": "Plain KUB abdominal radiograph as sole diagnostic test",
+          "rationale": "Plain X-ray misses radiolucent uric acid stones and small ureteral stones (~45-60% sensitivity)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AUA / StatPearls — Renal Calculi, Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442014/",
+          "locator": "Imaging of Renal Calculi",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H312",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Obstructed Infected Kidney Stone Urologic Emergency",
+      "stem": "A 54-year-old diabetic woman has a 9-mm obstructing proximal right ureteral stone with hydronephrosis, fever 39.4 C, rigors, BP 84/50 mm Hg, and pyuria. After IV fluids and broad-spectrum antibiotics, what is the immediate mandatory urologic intervention?",
+      "options": [
+        {
+          "text": "Immediate open nephrolithotomy via flank incision",
+          "rationale": "Rapid minimally invasive drainage (DJ stent or PCN) is far safer and faster than open surgery in septic shock."
+        },
+        {
+          "text": "Emergent urinary decompression via ureteral double-J stent or percutaneous nephrostomy",
+          "rationale": "An obstructed infected kidney (obstructive pyelonephritis/pyonephrosis) is a true urologic emergency; immediate decompression (DJ stent or PCN) is life-saving—definitive stone extraction (URS/ESWL) is STRICTLY deferred until sepsis resolves."
+        },
+        {
+          "text": "Immediate shock wave lithotripsy (ESWL) to shatter the stone",
+          "rationale": "ESWL or ureteroscopic stone manipulation during active urosepsis drives bacteria into the bloodstream, triggering fatal septic shock."
+        },
+        {
+          "text": "Oral tamsulosin medical expulsive therapy and discharge",
+          "rationale": "Medical expulsive therapy is completely contraindicated in febrile obstructing urosepsis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AUA / StatPearls — Uric Acid Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560726/",
+          "locator": "Obstructing Stone with Sepsis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H313",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Uric Acid Kidney Stones Radiographic and Medical Features",
+      "stem": "A 59-year-old man with gout and metabolic syndrome has a 10-mm renal pelvic stone that is radiolucent on plain KUB X-ray, shows 380 Hounsfield units on CT, and is accompanied by urine pH 5.0. What is the single most effective medical therapy?",
+      "options": [
+        {
+          "text": "Urinary acidification with oral ammonium chloride",
+          "rationale": "Acidifying urine precipitates uric acid and worsens stone growth."
+        },
+        {
+          "text": "High-dose oral calcium carbonate supplementation",
+          "rationale": "Calcium supplementation does not dissolve uric acid stones."
+        },
+        {
+          "text": "Immediate percutaneous nephrolithotomy before medical trial",
+          "rationale": "Uncomplicated uric acid stones uniquely respond to oral urinary alkalinization (chemolysis) without surgery."
+        },
+        {
+          "text": "Urinary alkalinization with oral potassium citrate targeting urine pH 6.5",
+          "rationale": "Uric acid stones (~10% of stones) form in persistently acidic urine (pH <5.5), are radiolucent on KUB (<500 HU on CT), and can actually be DISSOLVED medically by alkalinizing urine to pH 6.5-7.0 with potassium citrate."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AUA / StatPearls — Uric Acid Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560726/",
+          "locator": "Uric Acid Stone Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H314",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Struvite Staghorn Calculus Organism and Treatment",
+      "stem": "A 62-year-old woman with recurrent urinary tract infections has a large branching staghorn calculus filling the entire right renal pelvis and calyces. Which organism most classically causes struvite (magnesium ammonium phosphate) stones, and what is definitive treatment?",
+      "options": [
+        {
+          "text": "Enterococcus faecalis; extracorporeal shock wave lithotripsy alone",
+          "rationale": "ESWL monotherapy has poor clearance rates for large >2 cm staghorn stones."
+        },
+        {
+          "text": "Staphylococcus saprophyticus; oral thiazide diuretic",
+          "rationale": "Thiazides prevent hypercalciuric calcium stones, not infectious struvite staghorn stones."
+        },
+        {
+          "text": "Urease-producing Proteus mirabilis; percutaneous nephrolithotomy (PCNL)",
+          "rationale": "Urease-splitting bacteria (Proteus, Klebsiella, Pseudomonas, Providencia) alkalinize urine (>7.2) forming struvite 'coffin-lid' staghorn stones; complete surgical clearance via PCNL is required because residual fragments harbor bacteria and recur."
+        },
+        {
+          "text": "Urease-negative Escherichia coli; oral potassium citrate",
+          "rationale": "E. coli rarely produces urease and does not classically form struvite staghorn stones."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AUA / StatPearls — Renal Calculi, Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442014/",
+          "locator": "Struvite Staghorn Stones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H315",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Testicular Torsion Time Window and Management",
+      "stem": "A 15-year-old boy wakes up with sudden severe right scrotal pain and nausea 3 hours ago. Exam shows a high-riding, horizontally oriented tender right testis with an absent cremasteric reflex and negative Prehn sign. What is the next step?",
+      "options": [
+        {
+          "text": "Schedule outpatient scrotal ultrasound tomorrow morning",
+          "rationale": "Delaying beyond 12-24 hours drops testicular salvage rate to <20%."
+        },
+        {
+          "text": "Immediate surgical scrotal exploration, detorsion, and bilateral orchiopexy",
+          "rationale": "Testicular torsion is a surgical emergency with highest salvage (<6 hours); classic clinical presentation warrants immediate operative exploration (do not delay for Doppler if classic) and BILATERAL orchiopexy because bell-clapper deformity is bilateral."
+        },
+        {
+          "text": "Empiric oral doxycycline for 14 days for epididymitis",
+          "rationale": "Missing torsion for epididymitis causes irreversible testicular infarction within 6-12 hours."
+        },
+        {
+          "text": "Unilateral right orchiopexy leaving the left testis unfixed",
+          "rationale": "The contralateral testis shares the bell-clapper anomaly and MUST also undergo prophylactic orchiopexy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Testicular Torsion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H316",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Testicular Cancer Inguinal vs Scrotal Approach",
+      "stem": "A 26-year-old man presents with a painless, firm, non-transilluminant 3-cm intratesticular mass. Scrotal ultrasound confirms a solid hypoechoic vascular testicular lesion. What is the mandatory surgical approach for diagnosis and primary treatment?",
+      "options": [
+        {
+          "text": "Radical inguinal orchiectomy with high ligation of spermatic cord",
+          "rationale": "Transscrotal biopsy or scrotal incision is STRICTLY CONTRAINDICATED because it violates scrotal lymphatics (draining to inguinal nodes instead of retroperitoneal para-aortic nodes) and seeds tumor; radical inguinal orchiectomy is both diagnostic and therapeutic."
+        },
+        {
+          "text": "Transscrotal core needle biopsy in the urology clinic",
+          "rationale": "Transscrotal biopsy seeds tumor cells and alters lymphatic drainage to superficial inguinal nodes."
+        },
+        {
+          "text": "Scrotal-incision partial enucleation of the testicular mass",
+          "rationale": "Scrotal approach violates oncologic principles and risks local/inguinal recurrence."
+        },
+        {
+          "text": "Immediate retroperitoneal radiation before tissue diagnosis",
+          "rationale": "Tissue histology (seminoma vs non-seminomatous germ cell tumor) from radical inguinal orchiectomy is required first."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Testicular Germ Cell Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H317",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Testicular Tumor Markers Seminoma vs Non-Seminoma",
+      "stem": "A 28-year-old man with a right testicular mass has a markedly elevated serum alpha-fetoprotein (AFP 840 ng/mL) and elevated beta-hCG (120 mIU/mL). Even if pathology predominantly shows seminoma, how must this tumor be classified and treated?",
+      "options": [
+        {
+          "text": "Non-seminomatous germ cell tumor (NSGCT) because pure seminoma never elevates AFP",
+          "rationale": "Pure seminoma NEVER produces AFP (though ~15% modestly elevate beta-hCG via syncytiotrophoblasts); any elevated AFP automatically classifies and treats the tumor as NSGCT (yolk sac/embryonal component)."
+        },
+        {
+          "text": "Benign Leydig cell tumor secreting testosterone",
+          "rationale": "Leydig cell tumors produce testosterone/estrogen (gynecomastia) and do not elevate AFP."
+        },
+        {
+          "text": "Primary testicular lymphoma requiring CNS prophylaxis",
+          "rationale": "Testicular lymphoma occurs in older men (>60 yr) and does not produce AFP."
+        },
+        {
+          "text": "Pure classic seminoma managed with low-dose radiation alone",
+          "rationale": "Elevated AFP excludes pure seminoma; NSGCTs are radioresistant and require chemotherapy (BEP) or RPLND."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Testicular Tumor Markers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H318",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Renal Cell Carcinoma Paraneoplastic and Surgical Features",
+      "stem": "A 62-year-old male smoker presents with painless gross hematuria, flank mass, left-sided varicocele that fails to decompress when supine, hemoglobin 18.2 g/dL, and elevated calcium. Why does a left-sided RCC uniquely cause a non-reducing left varicocele?",
+      "options": [
+        {
+          "text": "Compression of the inferior mesenteric artery at the aortic origin",
+          "rationale": "IMA compression does not cause a left scrotal varicocele."
+        },
+        {
+          "text": "Direct invasion of the left vas deferens inside the inguinal canal",
+          "rationale": "Varicocele is pampiniform venous plexus dilation from renal vein obstruction, not vas deferens invasion."
+        },
+        {
+          "text": "Tumor thrombus obstructing left renal vein where left gonadal vein drains",
+          "rationale": "The left testicular vein drains at a 90-degree angle directly into the left renal vein (whereas the right drains directly into the IVC); left RCC renal vein thrombus blocks left gonadal outflow, producing a persistent left varicocele."
+        },
+        {
+          "text": "Ectopic erythropoietin causing pelvic venous hypertension",
+          "rationale": "Erythropoietin causes paraneoplastic polycythemia (Hb 18.2), not unilateral left varicocele."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Renal Cell Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H319",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bladder Cancer Painless Hematuria and BCG",
+      "stem": "A 66-year-old painter and smoker presents with painless gross hematuria. Cystoscopy and TURBT reveal high-grade non-muscle-invasive urothelial carcinoma (T1 + CIS). What is the gold-standard intravesical adjuvant therapy to prevent recurrence and progression?",
+      "options": [
+        {
+          "text": "Immediate radical cystectomy for all low-grade Ta tumors",
+          "rationale": "Non-muscle-invasive tumors are managed with TURBT + intravesical therapy unless BCG-unresponsive or very high risk."
+        },
+        {
+          "text": "Intravesical Bacillus Calmette-Guerin (BCG) immunotherapy",
+          "rationale": "High-grade Ta, T1, and carcinoma in situ (CIS) non-muscle-invasive bladder cancers are treated with TURBT followed by induction and maintenance intravesical BCG; muscle-invasive disease (>=T2) requires neoadjuvant cisplatin-based chemotherapy plus radical cystectomy."
+        },
+        {
+          "text": "Intravesical mitomycin C as sole lifelong cure for T3 cancer",
+          "rationale": "Muscle-invasive (>=T2) bladder cancer requires systemic neoadjuvant chemotherapy and radical cystectomy, not intravesical therapy."
+        },
+        {
+          "text": "Oral finasteride and alpha-blocker therapy",
+          "rationale": "Finasteride and tamsulosin treat benign prostatic hyperplasia, not urothelial carcinoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Bladder Cancer Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H320",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BPH Medical Therapy Mechanism",
+      "stem": "A 69-year-old man has bothersome lower urinary tract symptoms (hesitancy, weak stream, nocturia) and a smooth, symmetrically enlarged 60-g prostate. How do tamsulosin and finasteride complement each other?",
+      "options": [
+        {
+          "text": "Both agents double serum PSA levels within 4 weeks",
+          "rationale": "5-alpha-reductase inhibitors REDUCE serum PSA by ~50% after 6 months (so multiply measured PSA by 2 when screening for prostate cancer)."
+        },
+        {
+          "text": "Both agents are contraindicated in patients with prostates >40 g",
+          "rationale": "Combination therapy (tamsulosin + finasteride) is specifically most beneficial in men with large prostates (>30-40 g)."
+        },
+        {
+          "text": "Finasteride relaxes the urethral sphincter immediately; tamsulosin shrinks the gland",
+          "rationale": "This reverses the mechanisms of alpha-blockers and 5-alpha-reductase inhibitors."
+        },
+        {
+          "text": "Tamsulosin relaxes prostatic smooth muscle quickly; finasteride shrinks gland over months",
+          "rationale": "Alpha-1A blockers (tamsulosin) provide rapid dynamic relaxation of prostatic/bladder neck smooth muscle; 5-alpha-reductase inhibitors (finasteride/dutasteride) block DHT synthesis to shrink large prostates (>30-40 g) over 3-6 months and halve serum PSA."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Benign Prostatic Hyperplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H321",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "TURP Syndrome Dilutional Hyponatremia",
+      "stem": "Toward the end of a prolonged transurethral resection of the prostate (TURP) using hypotonic glycine irrigation, a 72-year-old man under spinal anesthesia becomes confused, hypertensive, bradycardic, and reports visual blurring, with serum sodium 116 mEq/L. What is this complication?",
+      "options": [
+        {
+          "text": "Acute hypernatremic dehydration from mannitol diuresis",
+          "rationale": "TURP syndrome is hypo-osmolar dilutional hyponatremia, not hypernatremia."
+        },
+        {
+          "text": "TURP syndrome from systemic absorption of hypotonic glycine irrigant",
+          "rationale": "Absorption of hypotonic glycine through open prostatic venous sinuses causes dilutional hyponatremia, fluid overload, cerebral edema, and glycine-mediated visual disturbances; bipolar TURP using isotonic normal saline eliminates this risk."
+        },
+        {
+          "text": "Acute anaphylactic reaction to latex Foley catheter",
+          "rationale": "Anaphylaxis presents with hypotension, urticaria, and bronchospasm, not severe hyponatremia with visual blurring."
+        },
+        {
+          "text": "Autonomic dysreflexia from spinal cord transection",
+          "rationale": "Autonomic dysreflexia occurs in chronic spinal cord injury above T6, not acute TURP hyponatremia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "TURP Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H322",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prostate Cancer Metastasis and Bone Scan",
+      "stem": "A 71-year-old man has a rock-hard prostatic nodule, PSA 68 ng/mL, and Gleason 4+5=9 adenocarcinoma on biopsy. What type of bone metastasis is classic for prostate cancer, and what is the primary systemic therapy for metastatic hormone-sensitive disease?",
+      "options": [
+        {
+          "text": "Purely osteolytic punched-out lesions; radical prostatectomy alone",
+          "rationale": "Purely lytic punched-out lesions typify multiple myeloma; radical prostatectomy alone is not curative in metastatic disease."
+        },
+        {
+          "text": "Osteoblastic metastases; immediate estrogen diethylstilbestrol monotherapy",
+          "rationale": "DES causes severe thromboembolic cardiovascular mortality and has been replaced by GnRH analogues + modern AR inhibitors."
+        },
+        {
+          "text": "Isolated pulmonary metastases; high-dose interleukin-2",
+          "rationale": "High-dose IL-2 was historically used for clear cell RCC/melanoma, not prostate cancer."
+        },
+        {
+          "text": "Osteoblastic (sclerotic) metastases; androgen deprivation therapy plus AR pathway inhibitor",
+          "rationale": "Prostate cancer classically produces osteoblastic (sclerotic) metastases to the axial skeleton (spine/pelvis via Batson venous plexus) with elevated alkaline phosphatase; treatment is ADT (GnRH agonist/antagonist or orchiectomy) combined with abiraterone/enzalutamide/apalutamide."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Prostate Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H323",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Posterior Urethral Valves Neonatal Emergency",
+      "stem": "A newborn male fails to pass urine for 24 hours, has a palpable distended suprapubic bladder, weak dribbling stream, and bilateral hydronephrosis on prenatal ultrasound. Voiding cystourethrogram (VCUG) shows a dilated posterior urethra ('keyhole sign'). What is the immediate initial step?",
+      "options": [
+        {
+          "text": "Bladder decompression with a small 5-8 Fr feeding tube followed by valve ablation",
+          "rationale": "Posterior urethral valves are the most common cause of congenital lower urinary tract obstruction in boys; immediate bladder decompression with a feeding tube stabilizes renal function/electrolytes prior to definitive endoscopic cystoscopic valve fulguration."
+        },
+        {
+          "text": "Observation for 6 months expecting spontaneous valve rupture",
+          "rationale": "Ongoing high-pressure obstruction causes rapid irreversible renal dysplasia and urosepsis."
+        },
+        {
+          "text": "Immediate open radical prostatectomy in the neonate",
+          "rationale": "Endoscopic transurethral valve ablation is curative and minimally invasive."
+        },
+        {
+          "text": "Immediate bilateral nephrectomy for hydronephrosis",
+          "rationale": "Relieving lower tract obstruction preserves remaining renal function; nephrectomy is never indicated."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Posterior Urethral Valves",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H324",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cryptorchidism Optimal Orchiopexy Timing",
+      "stem": "A 9-month-old boy has an empty right hemiscrotum with a palpable undescended testis in the right inguinal canal since birth. What is the optimal age for surgical orchiopexy, and how does it affect testicular cancer risk?",
+      "options": [
+        {
+          "text": "Perform immediate prophylactic right orchiectomy at 9 months",
+          "rationale": "Orchiectomy is reserved for postpubertal intra-abdominal or atrophic testes, not a salvageable 9-month-old infant testis."
+        },
+        {
+          "text": "Wait until puberty (age 14) to see if testosterone brings it down",
+          "rationale": "Delaying past 18-24 months causes progressive germ cell loss and infertility."
+        },
+        {
+          "text": "Perform orchiopexy between 6 and 18 months; lowers risk and enables exam",
+          "rationale": "Spontaneous descent rarely occurs after 6 months; orchiopexy between 6 and 18 months preserves fertility, facilitates self-examination, and reduces (though does NOT completely eliminate) the elevated lifetime risk of testicular seminoma."
+        },
+        {
+          "text": "Orchiopexy completely eliminates all future testicular cancer risk",
+          "rationale": "Orchiopexy reduces cancer risk (especially if done before puberty) and enables palpation, but risk remains slightly higher than baseline (even in the contralateral testis)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cryptorchidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H325",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypertrophic Pyloric Stenosis Presentation and Repair",
+      "stem": "A 5-week-old first-born male infant presents with forceful, projectile, NON-BILIOUS vomiting after every feed, remains ravenously hungry, and has a palpable olive-shaped epigastric mass. Labs show Na 134, K 2.9, Cl 84, HCO3 34 mEq/L. What is the mandatory sequence of management?",
+      "options": [
+        {
+          "text": "Immediate emergency pyloromyotomy before starting IV fluids",
+          "rationale": "Operating on an alkalotic, dehydrated infant causes severe postoperative apnea and anesthesia complications."
+        },
+        {
+          "text": "Oral erythromycin therapy to stimulate gastric emptying",
+          "rationale": "Early infant macrolide (erythromycin) exposure is actually a RISK FACTOR for pyloric stenosis, not a treatment."
+        },
+        {
+          "text": "Correct dehydration and metabolic alkalosis first, then Ramstedt pyloromyotomy",
+          "rationale": "Hypertrophic pyloric stenosis is a MEDICAL emergency first, NOT a surgical emergency: resuscitate with isotonic saline + KCl until hypochloremic hypokalemic metabolic alkalosis normalizes (Cl >100, HCO3 <26), then perform laparoscopic/open Ramstedt pyloromyotomy."
+        },
+        {
+          "text": "Total gastrectomy with Roux-en-Y reconstruction",
+          "rationale": "Splitting only the hypertrophied circular muscle layer while leaving mucosa intact (Ramstedt pyloromyotomy) is curative."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Hypertrophic Pyloric Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555931/",
+          "locator": "Pyloric Stenosis Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H326",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Pediatric Intussusception Target Sign and Treatment",
+      "stem": "A 9-month-old boy develops episodic severe crying spells with drawing his knees to his chest every 20 minutes, lethargy between episodes, a sausage-shaped RUQ mass, and 'currant-jelly' stools. Ultrasound shows a 'target sign'. He is stable without peritonitis. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Pneumatic (air) or hydrostatic (saline) enema reduction under imaging guidance",
+          "rationale": "In hemodynamically stable children without peritonitis or perforation, air or hydrostatic enema is both diagnostic and therapeutic (>80-90% success); surgery is reserved for failed reduction, perforation, peritonitis, or older children (>2-5 yr) with suspected pathologic lead point."
+        },
+        {
+          "text": "Oral polyethylene glycol bowel prep and observation",
+          "rationale": "Oral laxatives worsen obstruction and risk bowel necrosis and perforation."
+        },
+        {
+          "text": "High-dose intravenous steroids to shrink Peyer patches",
+          "rationale": "Steroids do not mechanically reduce telescoped bowel."
+        },
+        {
+          "text": "Immediate exploratory laparotomy and right hemicolectomy",
+          "rationale": "Nonoperative air/saline enema is first-line in stable children and avoids unnecessary laparotomy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Child Intussusception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431078/",
+          "locator": "Treatment of Pediatric Intussusception",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H327",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Malrotation with Midgut Volvulus Neonatal Emergency",
+      "stem": "A 6-day-old previously healthy term newborn suddenly develops BILIOUS green vomiting and irritability. Upper GI contrast series shows the duodenojejunal junction (ligament of Treitz) lying to the right of the spine with a 'corkscrew' appearance of the duodenum. What is the emergency operation?",
+      "options": [
+        {
+          "text": "Ramstedt pyloromyotomy via umbilical incision",
+          "rationale": "Pyloromyotomy treats non-bilious hypertrophic pyloric stenosis, not bilious midgut volvulus."
+        },
+        {
+          "text": "Pneumatic air-enema reduction under fluoroscopy",
+          "rationale": "Enema reduction treats intussusception, NOT midgut volvulus."
+        },
+        {
+          "text": "Conservative nasogastric suction and observation for 48 hours",
+          "rationale": "Midgut volvulus rapidly infarcts the entire SMA-supplied midgut within hours, causing fatal short bowel syndrome or death."
+        },
+        {
+          "text": "Emergent Ladd procedure",
+          "rationale": "Bilious vomiting in a neonate is malrotation with midgut volvulus until proven otherwise; emergent Ladd procedure untwists the bowel counterclockwise, divides peritoneal Ladd bands, broadens the mesenteric base, places small bowel right/colon left, and removes the appendix."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Malrotation and Midgut Volvulus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H328",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Duodenal Atresia Double-Bubble Sign",
+      "stem": "A newborn with Down syndrome (trisomy 21) develops bilious vomiting within 12 hours of birth. Abdominal radiograph shows two large air-fluid levels in the stomach and proximal duodenum ('double-bubble sign') with completely gasless distal bowel. What is the definitive repair?",
+      "options": [
+        {
+          "text": "Immediate gastrostomy tube alone without intestinal bypass",
+          "rationale": "A gastrostomy tube does not restore intestinal continuity past the atretic duodenum."
+        },
+        {
+          "text": "Diamond-shaped Kimura duodenoduodenostomy after ruling out cardiac anomalies",
+          "rationale": "Duodenal atresia (failed recanalization, ~30% linked to trisomy 21) produces a classic double-bubble sign with absent distal gas; after NG decompression, IV fluids, and echocardiogram, Kimura diamond duodenoduodenostomy is curative."
+        },
+        {
+          "text": "Emergency Ladd procedure for colonic malrotation",
+          "rationale": "A completely gasless distal bowel with classic double-bubble in trisomy 21 indicates duodenal atresia rather than volvulus (though malrotation is ruled out if distal gas is present)."
+        },
+        {
+          "text": "Sigmoid colostomy with delayed pull-through",
+          "rationale": "Colostomy is for Hirschsprung disease or imperforate anus, not duodenal atresia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Duodenal Atresia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H329",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Esophageal Atresia and Tracheoesophageal Fistula Most Common Type",
+      "stem": "A newborn has frothy oral secretions, choking and cyanosis on the first feed, and a coiled nasogastric tube in the upper esophageal pouch on chest X-ray, WITH abundant air in the stomach and bowel. Which Gross type of EA/TEF is present (~85% of cases)?",
+      "options": [
+        {
+          "text": "Type E: isolated H-type fistula without esophageal atresia",
+          "rationale": "H-type TEF (~4%) allows an NG tube to pass into the stomach and presents later with recurrent aspiration pneumonia."
+        },
+        {
+          "text": "Type B: proximal TEF with blind distal pouch",
+          "rationale": "Type B (~1%) also produces a completely gasless abdomen."
+        },
+        {
+          "text": "Type A: pure esophageal atresia without any fistula",
+          "rationale": "Pure EA (Type A, ~8%) has a completely GASLESS abdomen because there is no distal fistula."
+        },
+        {
+          "text": "Type C: proximal esophageal atresia with distal tracheoesophageal fistula",
+          "rationale": "Gross Type C (~85% of cases) consists of a blind proximal esophageal pouch (coiled NG tube) and a distal TEF allowing air into the stomach; always screen for VACTERL anomalies before surgical fistula ligation and primary esophageal anastomosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Esophageal Atresia and TEF",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H330",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Congenital Diaphragmatic Hernia Stabilization Before Surgery",
+      "stem": "A newborn presents immediately at birth with severe respiratory distress, a scaphoid abdomen, bowel sounds in the left chest, and cardiac apex shifted to the right. What is the critical sequence of management?",
+      "options": [
+        {
+          "text": "Oral feeding trial to stimulate peristalsis back into abdomen",
+          "rationale": "Oral feeding is strictly contraindicated; continuous NG decompression is mandatory."
+        },
+        {
+          "text": "Immediate endotracheal intubation (avoid bag-mask), NG tube, cardiopulmonary stabilization, then delayed repair",
+          "rationale": "In congenital diaphragmatic hernia (Bochdalek), bag-mask ventilation inflates intrathoracic bowel and worsens lung compression; immediate intubation, NG decompression, gentle ventilation/iNO/ECMO for pulmonary hypertension, and DELAYED surgical repair once physiologically stable maximize survival."
+        },
+        {
+          "text": "Vigorous bag-valve-mask ventilation and immediate operating room within 30 minutes",
+          "rationale": "Bag-mask ventilation distends thoracic bowel and emergency immediate surgery before stabilizing pulmonary hypertension dramatically worsens mortality."
+        },
+        {
+          "text": "Immediate needle thoracostomy of the left hemithorax",
+          "rationale": "Inserting a needle or chest tube into herniated bowel loops in the left chest causes catastrophic bowel perforation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Congenital Diaphragmatic Hernia Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H331",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hirschsprung Disease Gold Standard Diagnosis",
+      "stem": "A 4-day-old term newborn fails to pass meconium within 48 hours of birth, develops abdominal distension and bilious vomiting, and has an explosive gush of stool and gas upon digital rectal examination (squirt/blast sign). What is the gold-standard diagnostic test?",
+      "options": [
+        {
+          "text": "Sweat chloride test exceeding 60 mEq/L",
+          "rationale": "Sweat chloride diagnoses cystic fibrosis (which causes meconium ileus, not aganglionic megacolon)."
+        },
+        {
+          "text": "Technetium-99m pertechnetate nuclear scan",
+          "rationale": "Meckel scan detects ectopic gastric mucosa, not Hirschsprung aganglionosis."
+        },
+        {
+          "text": "Rectal biopsy showing absent ganglion cells and hypertrophied nerves",
+          "rationale": "Hirschsprung disease (aganglionic megacolon from failed neural crest migration; RET mutation) is definitively diagnosed by rectal biopsy showing absence of Meissner/Auerbach ganglion cells, hypertrophied nerve trunks, and increased acetylcholinesterase staining; treated with pull-through procedure (Swenson, Duhamel, or Soave)."
+        },
+        {
+          "text": "Plain chest radiograph showing coiled feeding tube",
+          "rationale": "A coiled tube in the chest diagnoses esophageal atresia, not Hirschsprung disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hirschsprung Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H332",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Necrotizing Enterocolitis Absolute Surgical Indication",
+      "stem": "A 1,200-g premature infant in the NICU develops abdominal distension, bloody stools, lethargy, and pneumatosis intestinalis (air in the bowel wall) on X-ray. Which radiographic finding is an ABSOLUTE indication for surgical intervention (laparotomy or peritoneal drain)?",
+      "options": [
+        {
+          "text": "Pneumoperitoneum indicating free intestinal perforation",
+          "rationale": "Bell Stage I/II NEC (including pneumatosis intestinalis and portal venous gas) is managed medically first (NPO, NG decompression, IV broad-spectrum antibiotics, TPN); free intraperitoneal air (pneumoperitoneum, Stage IIIB) is an absolute surgical indication."
+        },
+        {
+          "text": "Mild isolated gastric air bubble on supine X-ray",
+          "rationale": "A normal gastric air bubble is physiologic."
+        },
+        {
+          "text": "Elevated serum C-reactive protein alone",
+          "rationale": "Elevated CRP supports systemic inflammation but is not alone an absolute operative indication without perforation or refractory deterioration."
+        },
+        {
+          "text": "Isolated pneumatosis intestinalis without free air",
+          "rationale": "Pneumatosis intestinalis (Stage IIA/IIB) is diagnostic of NEC and managed medically unless perforation or clinical deterioration occurs."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Necrotizing Enterocolitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H333",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Omphalocele vs Gastroschisis Distinction",
+      "stem": "A newborn has loops of thickened, edematous small bowel herniating through a 3-cm abdominal wall defect located to the RIGHT of an intact umbilical cord, with NO covering peritoneal sac. Which condition is this, and how does its syndromic association compare with omphalocele?",
+      "options": [
+        {
+          "text": "Gastroschisis; rarely associated with chromosomal syndromes (unlike omphalocele)",
+          "rationale": "Gastroschisis lies to the right of an intact umbilical cord, lacks a covering sac, and is rarely associated with chromosomal anomalies (though ~10-15% have intestinal atresia); omphalocele is a midline defect covered by a sac with the cord at its apex and >50% associated anomalies (trisomy 13/18/21, Beckwith-Wiedemann, pentalogy of Cantrell)."
+        },
+        {
+          "text": "Prune-belly syndrome; linked to cryptorchidism and renal dysplasia",
+          "rationale": "Prune-belly syndrome features deficient abdominal musculature with intact skin, not exposed eviscerated bowel."
+        },
+        {
+          "text": "Omphalocele; strongly linked to trisomy 18 and cardiac defects",
+          "rationale": "Omphalocele is midline, covered by an amnion-peritoneum sac, and has the umbilical cord inserting into the sac."
+        },
+        {
+          "text": "Congenital umbilical hernia; closes spontaneously by age 4",
+          "rationale": "Umbilical hernias are completely covered by normal skin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastroschisis vs Omphalocele",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H334",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Wilms Tumor vs Neuroblastoma Pediatric Abdominal Mass",
+      "stem": "A 3-year-old boy has a smooth, painless, unilateral flank mass discovered by his mother during bathing; it does NOT cross the midline. CT shows a well-circumscribed intrarenal mass without calcifications. How does this contrast with neuroblastoma?",
+      "options": [
+        {
+          "text": "Wilms tumor arises from adrenal medulla and crosses the midline",
+          "rationale": "Crossing the midline with stippled calcifications and elevated VMA/HVA describes neuroblastoma, not Wilms tumor."
+        },
+        {
+          "text": "Wilms tumor is intrarenal, rarely crosses midline, and rarely calcifies",
+          "rationale": "Wilms tumor (nephroblastoma, WT1/WAGR/Beckwith-Wiedemann) presents in healthy-appearing toddlers (2-5 yr) as a smooth flank mass not crossing midline; neuroblastoma (N-MYC) arises from adrenal/sympathetic chain, crosses midline, frequently calcifies, elevates urine VMA/HVA, and causes opsoclonus-myoclonus/raccoon eyes."
+        },
+        {
+          "text": "Wilms tumor produces elevated urinary VMA and HVA in 90%",
+          "rationale": "Urinary catecholamine metabolites (VMA/HVA) are diagnostic of neuroblastoma."
+        },
+        {
+          "text": "Wilms tumor requires routine percutaneous biopsy before nephrectomy",
+          "rationale": "In North American COG protocols, percutaneous biopsy is avoided in resectable unilateral Wilms tumor because it spills tumor and upstages the patient to Stage III requiring flank radiation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Wilms Tumor vs Neuroblastoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H335",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Meconium Ileus Cystic Fibrosis Association",
+      "stem": "A 2-day-old newborn fails to pass meconium and develops bilious vomiting. Abdominal X-ray shows dilated small bowel loops with a 'soap-bubble' (ground-glass) appearance in the RLQ and NO air-fluid levels. Contrast enema shows a microcolon. What is the underlying genetic disease and initial nonoperative treatment?",
+      "options": [
+        {
+          "text": "Trisomy 21; immediate Kimura duodenoduodenostomy",
+          "rationale": "Duodenal atresia produces a double-bubble sign with absent distal gas."
+        },
+        {
+          "text": "Biliary atresia; Kasai hepatoportoenterostomy",
+          "rationale": "Biliary atresia presents with acholic stools and conjugated jaundice at 3-6 weeks, not neonatal bowel obstruction."
+        },
+        {
+          "text": "Hirschsprung disease (RET); immediate Swenson pull-through",
+          "rationale": "Hirschsprung disease shows a rectosigmoid transition zone on contrast enema, not microcolon with RLQ soap-bubble meconium."
+        },
+        {
+          "text": "Cystic fibrosis (CFTR); hyperosmolar water-soluble (Gastrografin) enema",
+          "rationale": "Meconium ileus is virtually pathognomonic for cystic fibrosis (>90%); in uncomplicated cases (no volvulus/perforation/atresia), a Gastrografin hyperosmolar enema draws fluid into the lumen to dissolve and flush out the inspissated meconium."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Meconium Ileus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H336",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Priapism Ischemic vs Non-Ischemic Management",
+      "stem": "A 30-year-old man with sickle cell disease presents with a rigid, intensely painful erection lasting 7 hours. Corporal blood gas shows pH 7.12, PaO2 22 mm Hg, and PaCO2 78 mm Hg. What is the first-line urologic intervention?",
+      "options": [
+        {
+          "text": "High-dose oral sildenafil to increase penile blood flow",
+          "rationale": "PDE-5 inhibitors worsen venous pooling and are contraindicated in acute ischemic priapism."
+        },
+        {
+          "text": "Observation and oral ibuprofen for 48 hours",
+          "rationale": "Untreated ischemic priapism beyond 24-48 hours causes irreversible corporal fibrosis and permanent impotence."
+        },
+        {
+          "text": "Corporal blood aspiration/irrigation plus intracavernosal phenylephrine injection",
+          "rationale": "Ischemic (low-flow) priapism is a compartment syndrome of the corpora cavernosa (acidotic, hypoxic, hypercapnic corporal blood) requiring urgent corporal aspiration/saline irrigation and alpha-agonist (phenylephrine) injection to prevent permanent erectile dysfunction; non-ischemic (high-flow, painless, arterial blood gas) is managed conservatively/embolization."
+        },
+        {
+          "text": "Immediate penile arterial embolization in radiology",
+          "rationale": "Arterial embolization is for high-flow (non-ischemic) traumatic priapism, NOT ischemic priapism."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Priapism Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H337",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Fournier Gangrene Urologic Emergency",
+      "stem": "A 58-year-old man with poorly controlled diabetes presents with rapidly progressive scrotal swelling, severe perineal pain, black eschar patches, subcutaneous crepitus, and hypotension. Which polymicrobial flora and treatment are classic?",
+      "options": [
+        {
+          "text": "Monomicrobial Neisseria gonorrhoeae; single IM ceftriaxone dose",
+          "rationale": "Fournier gangrene is a rapidly lethal polymicrobial necrotizing fasciitis, not simple gonococcal urethritis."
+        },
+        {
+          "text": "Polymicrobial aerobic-anaerobic synergy; emergent wide surgical debridement + broad IV antibiotics",
+          "rationale": "Fournier gangrene is Type I polymicrobial necrotizing fasciitis of the perineum/genitalia; emergent radical surgical debridement (sparing the testes, which have separate abdominal blood supply via gonadal arteries) plus broad-spectrum IV antibiotics (vancomycin + piperacillin-tazobactam/meropenem + clindamycin) is mandatory."
+        },
+        {
+          "text": "Routine bilateral orchiectomy in every Fournier case",
+          "rationale": "Because the testes derive blood supply from the internal spermatic (testicular) arteries rather than scrotal skin vessels, they are almost always viable and spared."
+        },
+        {
+          "text": "Scrotal elevation and oral cephalexin for 7 days",
+          "rationale": "Nonoperative management of Fournier gangrene is nearly uniformly fatal."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Fournier Gangrene",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H338",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Varicocele Left-Sided Anatomical Predominance",
+      "stem": "A 22-year-old man presents with a painless 'bag of worms' swelling in his left hemiscrotum that increases with Valsalva and collapses when supine. Why are ~90% of idiopathic varicoceles left-sided?",
+      "options": [
+        {
+          "text": "Left pampiniform plexus drains directly into the portal vein",
+          "rationale": "Testicular veins drain into the systemic venous system (renal vein/IVC), not the portal vein."
+        },
+        {
+          "text": "Right scrotum has thicker dartos fascia preventing dilation",
+          "rationale": "Left predominance is purely venous hemodynamic anatomy."
+        },
+        {
+          "text": "Left testicular vein drains perpendicularly into the left renal vein",
+          "rationale": "The left testicular vein is longer, enters the left renal vein at a 90-degree angle (higher hydrostatic pressure, plus potential SMA/aorta nutcracker compression), whereas the right drains obliquely into the low-pressure IVC."
+        },
+        {
+          "text": "Right testicular vein lacks any venous valves anatomically",
+          "rationale": "Valvular incompetence is much more clinically significant on the left due to higher renal vein pressure and perpendicular entry."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Varicocele Anatomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H339",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "DVT Wells Score and Phlegmasia Cerulea Dolens",
+      "stem": "A 64-year-old man with metastatic pancreatic cancer develops massive painful swelling of his entire left lower extremity with cyanotic bluish skin, tense bullae, and loss of pedal pulses. What is this vascular emergency?",
+      "options": [
+        {
+          "text": "Phlegmasia cerulea dolens (massive iliofemoral DVT causing venous gangrene)",
+          "rationale": "Phlegmasia cerulea dolens is near-total occlusion of deep AND collateral venous outflow causing massive edema, cyanosis, compartment hypertension, arterial compromise, and impending venous gangrene; requires immediate IV heparin, leg elevation, and emergent catheter-directed thrombolysis or thrombectomy (and fasciotomy if needed)."
+        },
+        {
+          "text": "Superficial saphenous thrombophlebitis requiring warm compresses",
+          "rationale": "Superficial thrombophlebitis causes a localized tender cord, never massive cyanotic limb-threatening ischemia."
+        },
+        {
+          "text": "Phlegmasia alba dolens (milk leg) with intact arterial pulses",
+          "rationale": "Phlegmasia alba dolens ('white leg') spares collateral veins, leaving the limb pale without cyanosis or arterial compromise."
+        },
+        {
+          "text": "Chronic primary lymphedema with hyperkeratotic skin",
+          "rationale": "Lymphedema is chronic, painless, non-cyanotic, and preserves arterial pulses."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Phlegmasia Cerulea Dolens",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H340",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Popliteal Artery Aneurysm Primary Complication",
+      "stem": "A 69-year-old man with an abdominal aortic aneurysm is found on physical exam to have a prominent, easily palpable pulsatile mass behind his right knee. What is the most common limb-threatening complication of a popliteal artery aneurysm?",
+      "options": [
+        {
+          "text": "Free retroperitoneal rupture causing hemorrhagic shock",
+          "rationale": "Unlike AAA, popliteal aneurysms rarely rupture; thrombosis and embolization are far more common."
+        },
+        {
+          "text": "Malignant transformation into synovial sarcoma",
+          "rationale": "Arterial aneurysms do not transform into sarcomas."
+        },
+        {
+          "text": "Isolated benign Baker cyst compression without vascular risk",
+          "rationale": "A pulsatile popliteal aneurysm carries high amputation risk if thrombosed."
+        },
+        {
+          "text": "Acute thrombosis or distal thromboembolism causing acute limb ischemia",
+          "rationale": "Popliteal artery aneurysm is the most common peripheral arterial aneurysm (~50% bilateral, ~40% associated with AAA); unlike AAA (which ruptures), popliteal aneurysms primarily threaten the limb via thrombosis and distal embolization—repaired at >=2 cm or if symptomatic."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Abdominal Aortic Aneurysm",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470237/",
+          "locator": "Popliteal Artery Aneurysm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H341",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Arteriovenous Fistula for Hemodialysis Preferred Site",
+      "stem": "A 55-year-old man with Stage 4 chronic kidney disease (eGFR 18 mL/min) needs permanent hemodialysis vascular access. Per KDOQI guidelines, what is the preferred first-line vascular access?",
+      "options": [
+        {
+          "text": "Prosthetic PTFE arteriovenous graft as first choice",
+          "rationale": "PTFE grafts have higher thrombosis and infection rates and are used only when suitable native veins are unavailable."
+        },
+        {
+          "text": "Femoral artery-to-vein shunt in the dominant groin",
+          "rationale": "Lower extremity access is reserved as a last resort due to high infection and limb ischemia risks."
+        },
+        {
+          "text": "Autogenous radiocephalic (Brescia-Cimino) arteriovenous fistula in non-dominant wrist",
+          "rationale": "Native autogenous AV fistulas (starting distally: radiocephalic -> brachiocephalic -> brachiobasilic) have the highest long-term patency and lowest infection/thrombosis rates compared with prosthetic PTFE grafts or tunneled central catheters."
+        },
+        {
+          "text": "Tunneled internal jugular hemodialysis catheter indefinitely",
+          "rationale": "Central venous catheters carry the highest rates of bloodstream infection and central venous stenosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hemodialysis Vascular Access",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H342",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Lymphedema Stemmer Sign and Primary vs Secondary",
+      "stem": "A 52-year-old woman with chronic unilateral non-pitting lower extremity swelling cannot have the skin at the base of her second toe pinched and lifted (positive Stemmer sign). What is the most common cause of lymphedema worldwide versus in developed countries?",
+      "options": [
+        {
+          "text": "Hypoalbuminemia from nephrotic syndrome causes unilateral Stemmer sign",
+          "rationale": "Nephrotic syndrome causes bilateral symmetric pitting edema."
+        },
+        {
+          "text": "Congenital Milroy disease accounts for 95% worldwide",
+          "rationale": "Primary congenital lymphedema (Milroy, Meige, lymphedema tarda) accounts for a small minority compared with secondary causes."
+        },
+        {
+          "text": "Chronic venous insufficiency is the sole cause of Stemmer sign",
+          "rationale": "Venous edema is typically pitting with hemosiderin staining and negative Stemmer sign unless complicated by phlebolymphedema."
+        },
+        {
+          "text": "Wuchereria bancrofti filariasis worldwide; malignancy/lymphadenectomy in developed countries",
+          "rationale": "A positive Stemmer sign is pathognomonic for lymphedema; globally, lymphatic filariasis (W. bancrofti) is the #1 cause, while in developed nations secondary lymphedema from cancer surgery/radiation (e.g., axillary/inguinal dissection) predominates."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Lymphedema",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H343",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Renal Trauma Grading and Nonoperative Rule",
+      "stem": "A 25-year-old man has blunt flank trauma with gross hematuria. He is hemodynamically stable (BP 120/74, HR 82). Contrast CT shows a Grade IV renal laceration extending into the collecting system with urinary extravasation, no active arterial bleeding. What is the preferred initial management?",
+      "options": [
+        {
+          "text": "Immediate radical nephrectomy for any collecting system tear",
+          "rationale": "Collecting system extravasation alone in a stable patient does not mandate nephrectomy."
+        },
+        {
+          "text": "Nonoperative management with bed rest, serial Hb, and ureteral stent if persistent leak",
+          "rationale": "Over 90% of blunt renal injuries (Grades I-IV) in hemodynamically stable patients are managed nonoperatively; persistent urinoma/collecting system leak is managed with a ureteral stent, reserving nephrectomy for Grade V shattered/avulsed pedicle or hemodynamic instability."
+        },
+        {
+          "text": "Immediate discharge home with oral ciprofloxacin",
+          "rationale": "Grade IV renal laceration requires inpatient monitoring for delayed hemorrhage or urinoma."
+        },
+        {
+          "text": "Routine exploratory laparotomy for all gross hematuria",
+          "rationale": "Stable blunt renal trauma with gross hematuria is staged by CT and managed conservatively in most cases."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Renal Trauma Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H344",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vesicoureteral Reflux Diagnostic Test and Grading",
+      "stem": "An 18-month-old girl has her second febrile E. coli urinary tract infection. Renal ultrasound shows mild pelvicalyceal dilation. What is the gold-standard test to diagnose and grade vesicoureteral reflux (VUR)?",
+      "options": [
+        {
+          "text": "Voiding cystourethrogram (VCUG) grading reflux from Grade I to V",
+          "rationale": "VCUG is the gold standard to diagnose and grade VUR (I = ureter only; II = pelvis/calyces without dilation; III = mild dilation; IV = moderate dilation/blunted fornices; V = gross dilation/tortuosity); low grades (I-II) usually resolve spontaneously."
+        },
+        {
+          "text": "24-hour urine calcium and oxalate collection",
+          "rationale": "24-hour urine metabolic studies evaluate recurrent nephrolithiasis, not VUR."
+        },
+        {
+          "text": "Intravenous pyelography (IVP) without voiding phase",
+          "rationale": "IVP evaluates antegrade excretion and cannot reliably detect or grade retrograde reflux."
+        },
+        {
+          "text": "Non-contrast CT scan of the abdomen and pelvis",
+          "rationale": "CT does not dynamically demonstrate retrograde urine reflux during voiding and carries unnecessary pediatric radiation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Vesicoureteral Reflux",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H345",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sacrococcygeal Teratoma Most Common Neonatal Tumor",
+      "stem": "A female neonate is born with a large, lobulated external mass protruding from the sacrococcygeal region (Altman Type I). What is the essential surgical component during resection to prevent the high risk of local recurrence?",
+      "options": [
+        {
+          "text": "Radiation therapy alone without surgical resection",
+          "rationale": "Complete surgical resection including the coccyx is curative for mature/immature neonatal SCT."
+        },
+        {
+          "text": "Simple skin-level amputation leaving the coccyx untouched",
+          "rationale": "Leaving the coccyx behind leaves totipotent stem cells, causing very high recurrence."
+        },
+        {
+          "text": "Wait until age 5 years before attempting surgical excision",
+          "rationale": "Malignancy risk rises sharply with age (<10% at birth vs >50-70% after 2-4 months), so neonatal resection is urgent."
+        },
+        {
+          "text": "Complete excision of the tumor EN BLOC with the entire coccyx",
+          "rationale": "Sacrococcygeal teratoma is the most common germ cell tumor of newborns (female predominance 3-4:1); failing to excise the coccyx along with the tumor results in a 30-40% recurrence rate (often malignant yolk sac tumor)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Sacrococcygeal Teratoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H346",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Inguinal Hernia vs Communicating Hydrocele",
+      "stem": "A 6-month-old boy has a reducible right groin swelling that increases when crying and is diagnosed as an indirect inguinal hernia. Why is surgical repair performed promptly without waiting for spontaneous closure?",
+      "options": [
+        {
+          "text": "Patent processus vaginalis does not close spontaneously and risks incarceration",
+          "rationale": "Pediatric indirect inguinal hernias do NOT resolve spontaneously and carry a high risk (~10-30%, higher in premature infants) of incarceration/strangulation; high ligation of the sac (herniotomy, NO mesh) is performed promptly (whereas isolated congenital hydroceles are observed until age 1-2 yr)."
+        },
+        {
+          "text": "It routinely resolves by age 5 years like an umbilical hernia",
+          "rationale": "Unlike umbilical hernias and non-communicating hydroceles, pediatric inguinal hernias never close spontaneously."
+        },
+        {
+          "text": "Requires permanent polypropylene mesh placement in infancy",
+          "rationale": "Mesh is never used in infant herniotomy because high ligation of the patent processus vaginalis is curative."
+        },
+        {
+          "text": "High risk of malignant transformation into seminoma",
+          "rationale": "Inguinal hernias do not transform into testicular cancer."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Open Inguinal Hernia Repair",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Pediatric Inguinal Hernia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H347",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Imperforate Anus High vs Low Invertogram",
+      "stem": "A newborn male has no visible anal opening and passes meconium through the urethra (meconiumuria), indicating a rectourethral fistula (high anorectal malformation). What is the standard initial surgical management in the neonatal period?",
+      "options": [
+        {
+          "text": "Daily blind bougie dilation of the perineal dimple",
+          "rationale": "Blind dilation of a high imperforate anus without an external fistula causes pelvic trauma and sepsis."
+        },
+        {
+          "text": "Observation with oral stool softeners for 6 months",
+          "rationale": "Imperforate anus causes complete neonatal bowel obstruction requiring immediate diversion."
+        },
+        {
+          "text": "Diverting descending/sigmoid colostomy first, followed later by PSARP",
+          "rationale": "High anorectal malformations (with rectourethral/rectovesical fistula) require a staged approach: neonatal diverting colostomy (plus VACTERL workup), followed later by posterior sagittal anorectoplasty (Pena PSARP) and subsequent colostomy closure; low lesions (perineal fistula) can undergo primary neonatal anoplasty."
+        },
+        {
+          "text": "Single-stage abdominal pull-through within 2 hours of birth",
+          "rationale": "Staged colostomy before PSARP safely decompresses the bowel and allows precise distal colostogram mapping of the fistula."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Anorectal Malformations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H348",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypospadias Contraindication to Circumcision",
+      "stem": "A newborn male is noted on nursery exam to have a ventrally displaced urethral meatus on the mid-penile shaft, ventral chordee (curvature), and a dorsal hooded foreskin. Which routine newborn procedure is STRICTLY contraindicated?",
+      "options": [
+        {
+          "text": "Pediatric urology referral before 6 months of age",
+          "rationale": "Early urology referral is standard to plan reconstruction at 6-12 months."
+        },
+        {
+          "text": "Newborn circumcision, because dorsal foreskin is needed for urethroplasty",
+          "rationale": "In hypospadias, circumcision must be strictly avoided because the dorsal hooded preputial skin is the prime vascularized graft/flap tissue used for surgical urethral reconstruction (typically at 6-12 months of age)."
+        },
+        {
+          "text": "Routine newborn vitamin K intramuscular injection",
+          "rationale": "Vitamin K prophylaxis is completely unrelated to hypospadias."
+        },
+        {
+          "text": "Physical exam checking for bilateral descended testes",
+          "rationale": "Examining for cryptorchidism is essential (coexisting cryptorchidism + hypospadias warrants karyotype/DSD workup)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hypospadias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H349",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Penile Fracture Classic Presentation and Repair",
+      "stem": "A 34-year-old man hears a loud 'pop' during vigorous sexual intercourse, followed by immediate detumescence, severe pain, and a swollen, ecchymotic, deviated penis ('eggplant deformity'). What is the standard management?",
+      "options": [
+        {
+          "text": "Emergent surgical exploration and suture repair of the tunica albuginea tear",
+          "rationale": "Penile fracture (rupture of the tunica albuginea of the corpus cavernosum) requires immediate surgical repair to prevent erectile dysfunction and severe curvature; always evaluate for concomitant urethral injury (~10-20%, especially if blood at meatus/hematuria)."
+        },
+        {
+          "text": "Conservative ice packs, NSAIDs, and observation for 6 weeks",
+          "rationale": "Conservative management leads to high rates (>30-40%) of permanent erectile dysfunction, plaque fibrosis, and penile curvature."
+        },
+        {
+          "text": "Immediate corporal phenylephrine injection for priapism",
+          "rationale": "Penile fracture causes immediate detumescence, the opposite of priapism."
+        },
+        {
+          "text": "Blind Foley catheterization before checking for meatal blood",
+          "rationale": "If blood is at the meatus or voiding fails, retrograde urethrography or intraoperative urethroscopy must evaluate urethral tear."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Penile Fracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H350",
+      "unitId": "W5H-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Aortic Dissection Stanford A vs B Management",
+      "stem": "A 62-year-old hypertensive man presents with sudden tearing chest pain radiating between the scapulae. BP is 196/104 mm Hg. CT angiography shows an intimal flap originating distal to the left subclavian artery (Stanford Type B) with no malperfusion or rupture. What is the initial management?",
+      "options": [
+        {
+          "text": "IV sodium nitroprusside monotherapy before any beta-blocker",
+          "rationale": "Vasodilators alone trigger reflex tachycardia that increases aortic wall shear stress (dP/dt) and propagates dissection; beta-blockers MUST come first."
+        },
+        {
+          "text": "IV esmolol/labetalol to lower HR <60 and SBP 100-120",
+          "rationale": "Uncomplicated Stanford Type B dissection (descending aorta only) is managed medically with IV beta-blockers first (to reduce dP/dt shear stress) then vasodilators if needed; Stanford Type A (involving ascending aorta) is an absolute emergency requiring immediate open surgical repair."
+        },
+        {
+          "text": "Systemic IV thrombolysis with alteplase for chest pain",
+          "rationale": "Thrombolysis in aortic dissection causes catastrophic fatal aortic rupture and hemopericardium."
+        },
+        {
+          "text": "Immediate emergent median sternotomy and ascending aortic replacement",
+          "rationale": "Immediate open ascending aortic repair is mandatory for Stanford Type A, NOT uncomplicated Type B."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Abdominal Aortic Aneurysm",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470237/",
+          "locator": "Aortic Dissection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

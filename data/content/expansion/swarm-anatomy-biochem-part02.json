@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-anatomy-biochem-part02",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5A051",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Common Fibular Nerve Injury at Fibular Neck",
+      "stem": "A 34-year-old man develops a high-stepping gait and inability to dorsiflex or evert his right foot after prolonged immobilization in a tight below-knee plaster cast. Sensation is reduced over the lateral leg and dorsum of the foot. Which nerve is compressed?",
+      "options": [
+        {
+          "text": "Tibial nerve in popliteal fossa",
+          "rationale": "Incorrect. Tibial nerve injury impairs plantarflexion and inversion, producing calcaneovalgus rather than foot drop."
+        },
+        {
+          "text": "Common fibular nerve at fibular neck",
+          "rationale": "Correct. The common fibular (peroneal) nerve winds superficially around the neck of the fibula, making it vulnerable to casts and trauma; injury paralyzes anterior and lateral leg compartments."
+        },
+        {
+          "text": "Superficial fibular nerve in distal leg",
+          "rationale": "Incorrect. Isolated superficial fibular injury impairs eversion and dorsal foot sensation but spares dorsiflexion."
+        },
+        {
+          "text": "Deep fibular nerve at ankle retinaculum",
+          "rationale": "Incorrect. Isolated deep fibular injury causes foot drop and first web space numbness but spares eversion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A052",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Positive Trendelenburg Sign Nerve Localization",
+      "stem": "Following a misplaced intramuscular injection in the superomedial quadrant of the right buttock, a 40-year-old man exhibits drooping of the left hemipelvis when standing on his right leg. Which nerve was injured?",
+      "options": [
+        {
+          "text": "Inferior gluteal nerve (L5–S2)",
+          "rationale": "Incorrect. Inferior gluteal nerve supplies gluteus maximus; injury impairs hip extension and stair climbing."
+        },
+        {
+          "text": "Sciatic nerve below piriformis",
+          "rationale": "Incorrect. Sciatic nerve injury causes hamstring and below-knee paralysis, not isolated hip abductor weakness."
+        },
+        {
+          "text": "Superior gluteal nerve (L4–S1)",
+          "rationale": "Correct. The superior gluteal nerve supplies gluteus medius, gluteus minimus, and tensor fasciae latae; paralysis causes contralateral pelvic drop on stance."
+        },
+        {
+          "text": "Pudendal nerve in Alcock canal",
+          "rationale": "Incorrect. Pudendal nerve innervates the perineum and external sphincters, not hip abductors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A053",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Femoral Triangle Contents Lateral to Medial",
+      "stem": "A critical care fellow prepares to cannulate the right femoral vein inside the femoral triangle using ultrasound. Identifying the pulsating femoral artery first, where should the needle be directed to enter the femoral vein?",
+      "options": [
+        {
+          "text": "Lateral to femoral artery",
+          "rationale": "Incorrect. The femoral nerve lies immediately lateral to the femoral artery outside the femoral sheath."
+        },
+        {
+          "text": "Posterior to femoral nerve",
+          "rationale": "Incorrect. The iliopsoas muscle lies posterior to the femoral nerve, not the femoral vein."
+        },
+        {
+          "text": "Superior to inguinal ligament",
+          "rationale": "Incorrect. Superior to the inguinal ligament, the vessels are the external iliac artery and vein."
+        },
+        {
+          "text": "Medial to femoral artery",
+          "rationale": "Correct. From lateral to medial, femoral triangle contents follow NAVEL (Nerve, Artery, Vein, Empty space/femoral canal, Lymphatics)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A054",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Anterior Cruciate Ligament Attachment and Stability",
+      "stem": "A 23-year-old basketball player pivots sharply on a planted foot, hears a loud pop, and develops rapid knee hemarthrosis with a positive Lachman test. Which bony attachment is torn at the femoral end of this ligament?",
+      "options": [
+        {
+          "text": "Medial aspect of lateral femoral condyle",
+          "rationale": "Correct. The ACL runs from the anterior intercondylar area of the tibia posterolaterally to the medial surface of the lateral femoral condyle."
+        },
+        {
+          "text": "Lateral aspect of medial femoral condyle",
+          "rationale": "Incorrect. The lateral aspect of the medial femoral condyle is the femoral attachment of the posterior cruciate ligament (PCL)."
+        },
+        {
+          "text": "Posterior intercondylar area of tibia",
+          "rationale": "Incorrect. The posterior intercondylar area of the tibia is the tibial origin of the PCL."
+        },
+        {
+          "text": "Medial epicondyle of distal femur",
+          "rationale": "Incorrect. The medial epicondyle gives attachment to the medial collateral ligament (MCL)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A055",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Deep Fibular Nerve Isolated Sensory Territory",
+      "stem": "A 27-year-old runner presents with anterior compartment syndrome of the leg after a marathon, complaining of severe shin pain and loss of pinprick sensation in a small localized patch on the foot. Which cutaneous territory is uniquely tested for deep fibular nerve integrity?",
+      "options": [
+        {
+          "text": "Lateral border of foot and fifth toe",
+          "rationale": "Incorrect. The lateral border of the foot is supplied by the sural nerve."
+        },
+        {
+          "text": "First dorsal web space between toes",
+          "rationale": "Correct. The deep fibular nerve supplies solely the skin of the first dorsal interdigital web space between the hallux and second toe."
+        },
+        {
+          "text": "Medial malleolus and medial arch",
+          "rationale": "Incorrect. The medial leg and medial border of the foot are supplied by the saphenous nerve."
+        },
+        {
+          "text": "Plantar surface of heel and sole",
+          "rationale": "Incorrect. The sole and heel are supplied by the medial/lateral plantar and calcaneal branches of the tibial nerve."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A056",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Saphenous Nerve Injury During Great Saphenous Vein Harvest",
+      "stem": "After great saphenous vein harvesting for CABG from the medial aspect of the leg, a 60-year-old man complains of numbness along the medial side of the lower leg and medial malleolus, with normal foot and ankle strength. Which nerve was injured?",
+      "options": [
+        {
+          "text": "Sural nerve behind lateral malleolus",
+          "rationale": "Incorrect. The sural nerve accompanies the small saphenous vein along the posterolateral leg."
+        },
+        {
+          "text": "Superficial fibular nerve over dorsum",
+          "rationale": "Incorrect. Superficial fibular nerve courses anterolaterally over the distal leg and dorsum of the foot."
+        },
+        {
+          "text": "Saphenous nerve from femoral nerve",
+          "rationale": "Correct. The saphenous nerve is the terminal purely sensory branch of the femoral nerve and closely accompanies the great saphenous vein below the knee."
+        },
+        {
+          "text": "Obturator nerve cutaneous branch",
+          "rationale": "Incorrect. The obturator nerve supplies a small sensory patch on the medial thigh, not the medial leg."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sciatic Nerve Block",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470391/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A057",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Femoral Hernia Anatomical Boundaries and Strangulation",
+      "stem": "A 65-year-old multiparous woman presents with a painful, irreducible groin swelling located inferior and lateral to the pubic tubercle. During surgery, which rigid medial boundary of the femoral ring predisposes the hernia to strangulation?",
+      "options": [
+        {
+          "text": "Inguinal ligament superiorly",
+          "rationale": "Incorrect. The inguinal ligament forms the anterior boundary of the femoral ring."
+        },
+        {
+          "text": "Femoral vein laterally",
+          "rationale": "Incorrect. The femoral vein is a soft compressible lateral boundary of the femoral ring."
+        },
+        {
+          "text": "Pectineal ligament posteriorly",
+          "rationale": "Incorrect. The pectineal (Cooper) ligament forms the posterior border of the femoral ring."
+        },
+        {
+          "text": "Lacunar ligament medially",
+          "rationale": "Correct. The sharp, unyielding medial margin of the lacunar (Gimbernat) ligament is the classic site of femoral hernia constriction and strangulation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A058",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Intracapsular Femoral Neck Fracture Blood Supply",
+      "stem": "A 76-year-old woman sustains a displaced intracapsular fracture of the femoral neck after a fall. Which arterial branch is primarily disrupted, leading to avascular necrosis of the femoral head?",
+      "options": [
+        {
+          "text": "Medial circumflex femoral retinacular branches",
+          "rationale": "Correct. Retinacular branches of the medial circumflex femoral artery ascend along the femoral neck and supply the majority of the adult femoral head."
+        },
+        {
+          "text": "Obturator artery foveolar branch alone",
+          "rationale": "Incorrect. The artery of the ligamentum teres contributes minimally to the adult femoral head."
+        },
+        {
+          "text": "Lateral circumflex femoral ascending branch",
+          "rationale": "Incorrect. Lateral circumflex femoral supplies the greater trochanter and anterior neck but contributes far less to the femoral head."
+        },
+        {
+          "text": "Superior gluteal artery deep branch",
+          "rationale": "Incorrect. Superior gluteal artery supplies gluteal muscles and anastomoses around the trochanter, not directly into the femoral head."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A059",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Unhappy Triad of O'Donoghue Mechanism",
+      "stem": "A football player receives a forceful lateral blow to the planted right knee, sustaining simultaneous tears of the ACL, MCL, and a meniscus. Why is the medial meniscus far more prone to tearing alongside the MCL than the lateral meniscus?",
+      "options": [
+        {
+          "text": "Lateral meniscus is fused to LCL",
+          "rationale": "Incorrect. The lateral collateral ligament is separated from the lateral meniscus by the popliteus tendon."
+        },
+        {
+          "text": "Medial meniscus is adherent to MCL",
+          "rationale": "Correct. The medial meniscus is firmly attached to the deep fibers of the medial collateral ligament and joint capsule, restricting its mobility."
+        },
+        {
+          "text": "Medial meniscus lacks any blood supply",
+          "rationale": "Incorrect. Both menisci have a vascular peripheral red zone and an avascular inner white zone."
+        },
+        {
+          "text": "Lateral meniscus is thicker and wider",
+          "rationale": "Incorrect. Greater mobility of the lateral meniscus, not thickness alone, protects it from MCL-linked tearing."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A060",
+      "unitId": "W5A-U02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Unlocking of the Extended Knee Joint",
+      "stem": "When rising from a fully locked standing posture to flex the knee, which muscle initiates unlocking by laterally rotating the femur on the fixed tibia?",
+      "options": [
+        {
+          "text": "Biceps femoris long head",
+          "rationale": "Incorrect. Biceps femoris flexes the knee and laterally rotates the tibia on the femur when the foot is off the ground."
+        },
+        {
+          "text": "Semimembranosus medial tendon",
+          "rationale": "Incorrect. Semimembranosus flexes the knee and medially rotates the tibia."
+        },
+        {
+          "text": "Popliteus intracapsular tendon",
+          "rationale": "Correct. Popliteus unlocks the extended knee by laterally rotating the femur on a weight-bearing tibia (or medially rotating the tibia when non-weight-bearing)."
+        },
+        {
+          "text": "Gastrocnemius medial head",
+          "rationale": "Incorrect. Gastrocnemius assists knee flexion and plantarflexion but does not unlock the screw-home mechanism."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A061",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Meralgia Paresthetica Entrapment Site",
+      "stem": "A 42-year-old obese police officer who wears a heavy utility belt presents with burning pain and hyperesthesia over the anterolateral thigh without any quadriceps weakness or loss of the patellar reflex. Which nerve is compressed beneath the inguinal ligament?",
+      "options": [
+        {
+          "text": "Femoral nerve lateral trunk",
+          "rationale": "Incorrect. Femoral nerve compression causes quadriceps weakness and diminished knee jerk."
+        },
+        {
+          "text": "Ilioinguinal nerve near ring",
+          "rationale": "Incorrect. Ilioinguinal nerve supplies the groin, upper medial thigh, and anterior scrotum/labia."
+        },
+        {
+          "text": "Genitofemoral nerve femoral branch",
+          "rationale": "Incorrect. The femoral branch supplies a small patch over the femoral triangle, not the anterolateral thigh."
+        },
+        {
+          "text": "Lateral femoral cutaneous nerve",
+          "rationale": "Correct. The lateral femoral cutaneous nerve (L2–L3) is purely sensory and is entrapped under the inguinal ligament medial to the ASIS, causing meralgia paresthetica."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A062",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Tarsal Tunnel Syndrome Compressed Structures",
+      "stem": "A 46-year-old runner presents with burning pain on the sole of the foot worse at night and a positive Tinel sign posterior to the medial malleolus. Which neurovascular bundle passes deep to the flexor retinaculum of the ankle?",
+      "options": [
+        {
+          "text": "Posterior tibial artery and tibial nerve",
+          "rationale": "Correct. Behind the medial malleolus, structures run in order: Tibialis posterior, Flexor digitorum longus, Posterior tibial Artery/vein, Tibial Nerve, Flexor hallucis longus (Tom, Dick, And Very Nervous Harry)."
+        },
+        {
+          "text": "Dorsalis pedis artery and deep fibular",
+          "rationale": "Incorrect. Dorsalis pedis and deep fibular nerve pass anteriorly beneath the extensor retinaculum."
+        },
+        {
+          "text": "Fibular artery and superficial fibular",
+          "rationale": "Incorrect. Superficial fibular nerve lies anterolaterally and does not traverse the tarsal tunnel."
+        },
+        {
+          "text": "Small saphenous vein and sural nerve",
+          "rationale": "Incorrect. Both pass posterior to the lateral malleolus, not the medial malleolus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A063",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Lateral Ankle Sprain Most Commonly Torn Ligament",
+      "stem": "A 20-year-old basketball player lands awkwardly on an inverted, plantarflexed foot and develops anterolateral ankle swelling with a positive anterior drawer test of the ankle. Which ligament is injured first?",
+      "options": [
+        {
+          "text": "Calcaneofibular ligament (CFL)",
+          "rationale": "Incorrect. CFL is typically the second ligament torn in severe inversion sprains."
+        },
+        {
+          "text": "Anterior talofibular ligament (ATFL)",
+          "rationale": "Correct. The ATFL is the weakest of the lateral collateral ligaments and is the most commonly torn ligament in inversion ankle sprains."
+        },
+        {
+          "text": "Posterior talofibular ligament (PTFL)",
+          "rationale": "Incorrect. PTFL is the strongest lateral ligament and rarely tears except in complete ankle dislocation."
+        },
+        {
+          "text": "Medial deltoid ligament complex",
+          "rationale": "Incorrect. The deltoid ligament resists eversion and is injured in eversion sprains."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A064",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Adductor Canal (Hunter Canal) Contents",
+      "stem": "During an ultrasound-guided adductor canal block for total knee arthroplasty analgesia, local anesthetic is injected deep to the sartorius muscle in the mid-thigh to spare quadriceps strength. Which nerve is the primary sensory target inside the adductor canal?",
+      "options": [
+        {
+          "text": "Sciatic nerve tibial division",
+          "rationale": "Incorrect. The sciatic nerve courses in the posterior thigh compartment, not the adductor canal."
+        },
+        {
+          "text": "Obturator nerve anterior division",
+          "rationale": "Incorrect. Anterior obturator division descends between adductor longus and brevis outside the canal."
+        },
+        {
+          "text": "Saphenous nerve sensory branch",
+          "rationale": "Correct. The adductor canal transmits the femoral artery, femoral vein, saphenous nerve, and nerve to vastus medialis."
+        },
+        {
+          "text": "Lateral femoral cutaneous nerve",
+          "rationale": "Incorrect. Lateral femoral cutaneous nerve runs superficially along the anterolateral thigh."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A065",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Popliteal Fossa Superficial-to-Deep Neurovascular Order",
+      "stem": "A trauma surgeon explores the popliteal fossa following a posterior knee dislocation. From superficial (posterior) to deep (anterior), what is the exact anatomical order of the three major neurovascular structures?",
+      "options": [
+        {
+          "text": "Artery, vein, then tibial nerve",
+          "rationale": "Incorrect. That is the deep-to-superficial (anterior-to-posterior) order, not superficial-to-deep."
+        },
+        {
+          "text": "Vein, tibial nerve, then artery",
+          "rationale": "Incorrect. The tibial nerve lies most superficially and laterally, not deep to the vein."
+        },
+        {
+          "text": "Artery, tibial nerve, then vein",
+          "rationale": "Incorrect. The popliteal artery is the deepest structure resting directly on the knee capsule."
+        },
+        {
+          "text": "Tibial nerve, vein, then artery",
+          "rationale": "Correct. From superficial to deep in the popliteal fossa, structures run Nerve (tibial), Vein (popliteal), Artery (popliteal) — making the artery most vulnerable in posterior knee dislocation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sciatic Nerve Block",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470391/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A066",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Obturator Nerve Injury and Howship-Romberg Sign",
+      "stem": "An elderly thin woman presents with small bowel obstruction and pain radiating down the medial aspect of the thigh to the knee, relieved by hip flexion and worsened by hip extension and internal rotation. Which muscle group is weakened if this nerve is compressed?",
+      "options": [
+        {
+          "text": "Medial thigh adductor compartment",
+          "rationale": "Correct. An obturator hernia compresses the obturator nerve (L2–L4), causing Howship-Romberg medial thigh pain and weakness of thigh adductors."
+        },
+        {
+          "text": "Anterior thigh quadriceps extensor",
+          "rationale": "Incorrect. Quadriceps femoris is supplied by the femoral nerve."
+        },
+        {
+          "text": "Posterior thigh hamstring flexors",
+          "rationale": "Incorrect. Hamstrings are supplied by the sciatic nerve."
+        },
+        {
+          "text": "Lateral gluteal abductor muscles",
+          "rationale": "Incorrect. Gluteus medius and minimus are supplied by the superior gluteal nerve."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A067",
+      "unitId": "W5A-U02",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Pes Anserinus Muscular Components",
+      "stem": "A 55-year-old woman with knee osteoarthritis develops localized tenderness 4 cm distal to the medial knee joint line over the pes anserinus bursa. Which three muscles insert together at the pes anserinus?",
+      "options": [
+        {
+          "text": "Sartorius, semimembranosus, and gracilis",
+          "rationale": "Incorrect. Semimembranosus inserts on the posterior medial tibial condyle, not the pes anserinus."
+        },
+        {
+          "text": "Sartorius, gracilis, and semitendinosus",
+          "rationale": "Correct. Sartorius (femoral), gracilis (obturator), and semitendinosus (tibial) converge on the proximal anteromedial tibia as the pes anserinus ('Say Grace before Tea')."
+        },
+        {
+          "text": "Rectus femoris, gracilis, and pectineus",
+          "rationale": "Incorrect. Rectus femoris inserts via the patellar tendon and pectineus inserts on the proximal femur."
+        },
+        {
+          "text": "Adductor magnus, gracilis, and sartorius",
+          "rationale": "Incorrect. Adductor magnus inserts on the linea aspera and adductor tubercle."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A068",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Posterior Hip Dislocation Nerve Complication",
+      "stem": "A 30-year-old front-seat passenger strikes his flexed knee against the dashboard in a head-on collision. His right lower limb appears shortened, adducted, and internally rotated. Which nerve is most vulnerable to stretching or compression?",
+      "options": [
+        {
+          "text": "Femoral nerve anterior to hip",
+          "rationale": "Incorrect. Femoral nerve is endangered in anterior hip dislocations, which present with abduction and external rotation."
+        },
+        {
+          "text": "Obturator nerve in obturator canal",
+          "rationale": "Incorrect. Obturator nerve is injured in rare obturator (inferior-anterior) dislocations."
+        },
+        {
+          "text": "Sciatic nerve posterior to acetabulum",
+          "rationale": "Correct. Dashboard injury causes posterior hip dislocation (shortened, adducted, internally rotated), placing the posterior sciatic nerve (especially its peroneal division) at high risk."
+        },
+        {
+          "text": "Saphenous nerve in subsartorial canal",
+          "rationale": "Incorrect. Saphenous nerve lies distally in the thigh and is not threatened by hip dislocation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A069",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Great Saphenous Vein Termination Site",
+      "stem": "A vascular surgeon performs a Trendelenburg procedure (saphenofemoral junction ligation) for severe primary varicose veins. Through which fascial opening does the great saphenous vein pass to drain into the femoral vein?",
+      "options": [
+        {
+          "text": "Adductor hiatus in adductor magnus",
+          "rationale": "Incorrect. The adductor hiatus transmits the femoral artery and vein into the popliteal fossa."
+        },
+        {
+          "text": "Femoral ring deep to inguinal ligament",
+          "rationale": "Incorrect. The femoral ring is the superior opening of the femoral canal."
+        },
+        {
+          "text": "Greater sciatic foramen below piriformis",
+          "rationale": "Incorrect. The greater sciatic foramen transmits gluteal and sciatic neurovascular structures."
+        },
+        {
+          "text": "Saphenous opening in fascia lata",
+          "rationale": "Correct. The great saphenous vein pierces the cribriform fascia covering the saphenous opening (fossa ovalis) in the fascia lata ~3–4 cm inferolateral to the pubic tubercle."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A070",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Small Saphenous Vein Drainage and Accompanying Nerve",
+      "stem": "A 50-year-old woman undergoes endovenous laser ablation of an incompetent small saphenous vein along the posterior calf. Which cutaneous nerve runs alongside the small saphenous vein and is at risk of thermal injury?",
+      "options": [
+        {
+          "text": "Sural nerve behind lateral malleolus",
+          "rationale": "Correct. The small saphenous vein ascends posterior to the lateral malleolus with the sural nerve and drains into the popliteal vein."
+        },
+        {
+          "text": "Saphenous nerve along medial tibia",
+          "rationale": "Incorrect. The saphenous nerve accompanies the great saphenous vein medially."
+        },
+        {
+          "text": "Deep fibular nerve on interosseous",
+          "rationale": "Incorrect. Deep fibular nerve lies deep in the anterior compartment with the anterior tibial vessels."
+        },
+        {
+          "text": "Posterior femoral cutaneous nerve",
+          "rationale": "Incorrect. Posterior femoral cutaneous nerve terminates in the posterior thigh and proximal calf."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A071",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Lymphatic Drainage of the Lateral Foot and Heel",
+      "stem": "A 38-year-old man presents with a malignant melanoma on the lateral border of his left heel. Which lymph node basin represents the primary sentinel drainage site for the lateral aspect of the foot?",
+      "options": [
+        {
+          "text": "Superficial inguinal vertical group",
+          "rationale": "Incorrect. Superficial inguinal vertical nodes drain the medial foot and most of the leg along the great saphenous vein."
+        },
+        {
+          "text": "Popliteal lymph nodes in fossa",
+          "rationale": "Correct. Lymphatics from the lateral foot and heel follow the small saphenous vein directly to the popliteal lymph nodes before ascending to deep inguinal nodes."
+        },
+        {
+          "text": "Superficial inguinal horizontal group",
+          "rationale": "Incorrect. Horizontal superficial inguinal nodes drain the lower abdominal wall, perineum, and gluteal region."
+        },
+        {
+          "text": "Para-aortic retroperitoneal lymph nodes",
+          "rationale": "Incorrect. Para-aortic nodes drain the testes, ovaries, and kidneys, not the foot."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A072",
+      "unitId": "W5A-U02",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Dual Innervation of Biceps Femoris",
+      "stem": "Why does an isolated injury to the common fibular division of the sciatic nerve at the gluteal level still preserve most hamstring knee flexion, yet denervate one head of biceps femoris?",
+      "options": [
+        {
+          "text": "Long head receives common fibular",
+          "rationale": "Incorrect. The long head of biceps femoris is supplied by the tibial division of the sciatic nerve."
+        },
+        {
+          "text": "Short head receives obturator nerve",
+          "rationale": "Incorrect. The obturator nerve supplies medial thigh adductors, not biceps femoris."
+        },
+        {
+          "text": "Short head receives common fibular",
+          "rationale": "Correct. The short head of biceps femoris is the only posterior thigh muscle innervated by the common fibular division of the sciatic nerve; all other hamstrings receive tibial division."
+        },
+        {
+          "text": "Semitendinosus receives femoral nerve",
+          "rationale": "Incorrect. Semitendinosus is supplied by the tibial division of the sciatic nerve."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Muscles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A073",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Spring Ligament and Medial Longitudinal Arch",
+      "stem": "A 45-year-old woman develops acquired adult flatfoot deformity (pes planus) due to posterior tibial tendon dysfunction and attenuation of the primary passive ligament supporting the head of the talus. Which ligament is stretched?",
+      "options": [
+        {
+          "text": "Long plantar ligament under cuboid",
+          "rationale": "Incorrect. The long plantar ligament primarily supports the lateral longitudinal arch."
+        },
+        {
+          "text": "Bifurcate ligament on dorsal tarsus",
+          "rationale": "Incorrect. The bifurcate ligament stabilizes the calcaneocuboid and talonavicular joints dorsally."
+        },
+        {
+          "text": "Anterior inferior tibiofibular ligament",
+          "rationale": "Incorrect. AITFL stabilizes the distal tibiofibular syndesmosis, not the foot arch."
+        },
+        {
+          "text": "Plantar calcaneonavicular spring ligament",
+          "rationale": "Correct. The plantar calcaneonavicular (spring) ligament spans from sustentaculum tali to navicular, forming a sling beneath the talar head to maintain the medial longitudinal arch."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A074",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Dorsalis Pedis Pulse Surface Landmark",
+      "stem": "While assessing peripheral arterial disease in a 64-year-old diabetic man, the clinician palpates the dorsalis pedis artery on the dorsum of the foot. Immediately lateral to which tendon is this pulse best felt?",
+      "options": [
+        {
+          "text": "Extensor hallucis longus tendon",
+          "rationale": "Correct. The dorsalis pedis artery (continuation of the anterior tibial artery) lies just lateral to the extensor hallucis longus tendon over the navicular and cuneiforms."
+        },
+        {
+          "text": "Tibialis anterior medial tendon",
+          "rationale": "Incorrect. Tibialis anterior lies medial to EHL; the pulse is lateral to EHL."
+        },
+        {
+          "text": "Fibularis tertius lateral tendon",
+          "rationale": "Incorrect. Fibularis tertius inserts at the base of the fifth metatarsal on the lateral foot."
+        },
+        {
+          "text": "Flexor hallucis longus tendon",
+          "rationale": "Incorrect. FHL courses deep on the plantar aspect behind the medial malleolus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A075",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "L5 vs S1 Radiculopathy Reflex and Motor Testing",
+      "stem": "A 44-year-old man with a posterolateral L5–S1 intervertebral disc herniation presents with shooting pain down the posterior calf to the lateral foot, weak plantarflexion, and an absent ankle jerk reflex. Which nerve root is compressed?",
+      "options": [
+        {
+          "text": "L4 nerve root with patellar reflex",
+          "rationale": "Incorrect. L4 compression reduces the patellar reflex and weakens quadriceps and tibialis anterior."
+        },
+        {
+          "text": "S1 nerve root with Achilles reflex",
+          "rationale": "Correct. An L5–S1 posterolateral disc compresses the traversing S1 root, causing weak plantarflexion, lateral foot paresthesia, and loss of the S1 Achilles reflex."
+        },
+        {
+          "text": "L5 nerve root with great toe extension",
+          "rationale": "Incorrect. L5 compression causes weak EHL (great toe dorsiflexion) and dorsal foot numbness, with no classic deep tendon reflex loss."
+        },
+        {
+          "text": "L3 nerve root with hip adduction",
+          "rationale": "Incorrect. L3 compression affects anterior thigh sensation and hip flexion/knee extension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A076",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Piriformis Syndrome Anatomical Variant",
+      "stem": "A 39-year-old taxi driver experiences deep gluteal pain radiating down the posterior thigh aggravated by prolonged sitting, with a normal lumbar MRI. In the most common anatomical variant (Beaton-Anson Type II) predisposing to piriformis entrapment, how does the sciatic nerve exit?",
+      "options": [
+        {
+          "text": "Undivided superior to piriformis belly",
+          "rationale": "Incorrect. Undivided exit superior to piriformis is Type VI and is extremely rare."
+        },
+        {
+          "text": "Undivided inferior to piriformis belly",
+          "rationale": "Incorrect. Type I (undivided below piriformis) is the normal anatomy in ~85–90% of people, not a variant."
+        },
+        {
+          "text": "Common fibular piercing piriformis belly",
+          "rationale": "Correct. In Type II (the most common variant, ~10%), the sciatic nerve divides high and the common fibular division pierces the piriformis muscle."
+        },
+        {
+          "text": "Tibial division passing through obturator",
+          "rationale": "Incorrect. The tibial division does not traverse the obturator foramen."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Physiologic Variants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A077",
+      "unitId": "W5A-U02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Strongest Ligament of the Hip Joint",
+      "stem": "While standing upright at ease, the line of gravity falls slightly posterior to the hip joint axis, passively locking the hip without continuous muscular contraction. Which inverted Y-shaped ligament prevents hyperextension of the hip?",
+      "options": [
+        {
+          "text": "Pubofemoral ligament inferior band",
+          "rationale": "Incorrect. The pubofemoral ligament primarily limits excessive abduction and extension."
+        },
+        {
+          "text": "Ischiofemoral ligament posterior fibers",
+          "rationale": "Incorrect. The ischiofemoral ligament is the weakest of the three capsular ligaments and limits internal rotation."
+        },
+        {
+          "text": "Ligament of head of femur",
+          "rationale": "Incorrect. Ligamentum teres is weak and contributes minimally to mechanical hip stability."
+        },
+        {
+          "text": "Iliofemoral ligament of Bigelow",
+          "rationale": "Correct. The iliofemoral (Y-ligament of Bigelow) is the strongest ligament in the human body and prevents hip hyperextension during upright standing."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A078",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Soleus as Peripheral Heart and Perforator Veins",
+      "stem": "A 58-year-old teacher develops chronic venous ulceration above the medial malleolus (gaiter area) due to incompetence of the Cockett perforating veins. What is the normal physiological direction of blood flow through lower limb perforating veins?",
+      "options": [
+        {
+          "text": "Superficial venous system to deep veins",
+          "rationale": "Correct. One-way valves in perforating veins direct blood from superficial veins into deep veins, where calf muscle (soleus) contraction pumps it proximally."
+        },
+        {
+          "text": "Deep venous system to superficial veins",
+          "rationale": "Incorrect. Deep-to-superficial flow is pathological reflux seen in valvular incompetence and varicose veins."
+        },
+        {
+          "text": "Great saphenous directly to small saphenous",
+          "rationale": "Incorrect. Communicating veins connect superficial veins to each other, whereas perforating veins pierce deep fascia."
+        },
+        {
+          "text": "Deep femoral veins to internal iliac",
+          "rationale": "Incorrect. Deep femoral veins drain into the common femoral and external iliac veins."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A079",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Posterior Cruciate Ligament Dashboard Injury",
+      "stem": "A 25-year-old motorcyclist sustains a direct blow to the anterior proximal tibia with the knee flexed at 90 degrees. Examination reveals a positive posterior sag sign and posterior drawer test. Which ligament is torn?",
+      "options": [
+        {
+          "text": "Anterior cruciate ligament (ACL)",
+          "rationale": "Incorrect. ACL prevents anterior tibial translation and is tested with Lachman and anterior drawer tests."
+        },
+        {
+          "text": "Posterior cruciate ligament (PCL)",
+          "rationale": "Correct. PCL prevents posterior translation of the tibia on the femur; a dashboard impact to a flexed knee characteristically ruptures it."
+        },
+        {
+          "text": "Lateral collateral ligament (LCL)",
+          "rationale": "Incorrect. LCL resists varus stress and is tested with varus stress at 30 degrees."
+        },
+        {
+          "text": "Oblique popliteal capsular ligament",
+          "rationale": "Incorrect. Oblique popliteal ligament reinforces the posterior capsule against hyperextension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A080",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Subtalar Joint Inversion and Eversion Axis",
+      "stem": "A gymnast sprains her midfoot while forcefully inverting her weight-bearing foot. Which two tarsal joints are primarily responsible for inversion and eversion of the foot?",
+      "options": [
+        {
+          "text": "Tibiotalar and distal tibiofibular joints",
+          "rationale": "Incorrect. The tibiotalar (ankle) joint is a hinge joint mediating dorsiflexion and plantarflexion."
+        },
+        {
+          "text": "Tarsometatarsal and intermetatarsal joints",
+          "rationale": "Incorrect. Tarsometatarsal (Lisfranc) joints permit only limited gliding."
+        },
+        {
+          "text": "Subtalar and transverse tarsal joints",
+          "rationale": "Correct. Inversion and eversion occur mainly at the subtalar (talocalcaneal) and transverse tarsal (talonavicular + calcaneocuboid) joints."
+        },
+        {
+          "text": "Metatarsophalangeal and interphalangeal joints",
+          "rationale": "Incorrect. MTP and IP joints mediate toe flexion, extension, abduction, and adduction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A081",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Corona Mortis Vascular Anastomosis",
+      "stem": "During laparoscopic femoral hernia repair (TEP), inadvertent injury to an aberrant vessel crossing the superior pubic ramus causes brisk hemorrhage. This 'corona mortis' connects the obturator artery with which vessel?",
+      "options": [
+        {
+          "text": "Profunda femoris lateral branch",
+          "rationale": "Incorrect. Profunda femoris arises in the femoral triangle below the inguinal ligament."
+        },
+        {
+          "text": "Superior gluteal pelvic branch",
+          "rationale": "Incorrect. Superior gluteal artery exits posteriorly through the greater sciatic foramen."
+        },
+        {
+          "text": "Internal pudendal terminal branch",
+          "rationale": "Incorrect. Internal pudendal artery supplies the perineum via the lesser sciatic foramen."
+        },
+        {
+          "text": "Inferior epigastric or external iliac",
+          "rationale": "Correct. Corona mortis is a vascular anastomosis between the obturator artery (internal iliac) and the inferior epigastric or external iliac artery crossing the superior pubic ramus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Surgical Considerations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A082",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Achilles Tendon Rupture Thompson Test",
+      "stem": "A 42-year-old recreational badminton player feels a sudden pop in the back of his ankle and cannot stand on tiptoe. Squeezing the calf with the patient prone fails to produce passive plantarflexion. Which nerve mediates the S1 reflex arc of this tendon?",
+      "options": [
+        {
+          "text": "Tibial nerve (S1–S2 spinal segments)",
+          "rationale": "Correct. Gastrocnemius and soleus (triceps surae) are innervated by the tibial nerve, which mediates both the afferent and efferent limbs of the S1 ankle jerk."
+        },
+        {
+          "text": "Common fibular nerve (L4–S1 segments)",
+          "rationale": "Incorrect. Common fibular nerve supplies anterior and lateral compartments (dorsiflexors and evertors)."
+        },
+        {
+          "text": "Sural nerve (purely cutaneous branch)",
+          "rationale": "Incorrect. The sural nerve is purely sensory and has no motor fibers to the triceps surae."
+        },
+        {
+          "text": "Femoral nerve (L2–L4 spinal segments)",
+          "rationale": "Incorrect. Femoral nerve mediates the L3–L4 patellar tendon reflex."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A083",
+      "unitId": "W5A-U02",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Adductor Magnus Dual Embryological Innervation",
+      "stem": "Adductor magnus is a hybrid muscle of the thigh with an adductor part and a hamstring part separated by the adductor hiatus. What is its dual nerve supply?",
+      "options": [
+        {
+          "text": "Femoral nerve and obturator nerve",
+          "rationale": "Incorrect. Pectineus (not adductor magnus) is classically dually innervated by the femoral and obturator nerves."
+        },
+        {
+          "text": "Obturator nerve and tibial division",
+          "rationale": "Correct. The adductor part of adductor magnus is innervated by the posterior division of the obturator nerve, while its hamstring part is innervated by the tibial division of the sciatic nerve."
+        },
+        {
+          "text": "Obturator nerve and common fibular",
+          "rationale": "Incorrect. Common fibular division supplies the short head of biceps femoris, not adductor magnus."
+        },
+        {
+          "text": "Superior gluteal and femoral nerve",
+          "rationale": "Incorrect. Neither superior gluteal nor femoral nerve innervates adductor magnus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Muscles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A084",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Fifth Metatarsal Base Avulsion Fracture Muscle",
+      "stem": "A 29-year-old hiker twists her ankle into sharp inversion and develops point tenderness over the tuberosity at the base of the fifth metatarsal. Radiograph shows a transverse avulsion fracture. Which tendon caused this avulsion?",
+      "options": [
+        {
+          "text": "Fibularis longus plantar tendon",
+          "rationale": "Incorrect. Fibularis longus crosses the sole to insert on the medial cuneiform and first metatarsal base."
+        },
+        {
+          "text": "Tibialis anterior medial tendon",
+          "rationale": "Incorrect. Tibialis anterior inserts on the medial cuneiform and first metatarsal base."
+        },
+        {
+          "text": "Fibularis brevis lateral tendon",
+          "rationale": "Correct. Fibularis (peroneus) brevis inserts directly on the tuberosity of the fifth metatarsal base; forced inversion triggers a pseudo-Jones avulsion fracture."
+        },
+        {
+          "text": "Tibialis posterior plantar tendon",
+          "rationale": "Incorrect. Tibialis posterior inserts primarily on the navicular tuberosity and plantar tarsals."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A085",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Femoral Sheath Exclusion of Femoral Nerve",
+      "stem": "During repair of a femoral hernia, a surgeon dissects the three compartments of the femoral sheath. Which major structure of the femoral triangle lies entirely outside the femoral sheath?",
+      "options": [
+        {
+          "text": "Femoral artery in lateral space",
+          "rationale": "Incorrect. The femoral artery occupies the lateral compartment of the femoral sheath."
+        },
+        {
+          "text": "Femoral vein in middle space",
+          "rationale": "Incorrect. The femoral vein occupies the intermediate compartment of the femoral sheath."
+        },
+        {
+          "text": "Cloquet lymph node in medial space",
+          "rationale": "Incorrect. Cloquet (Rosenmuller) node resides inside the medial compartment (femoral canal)."
+        },
+        {
+          "text": "Femoral nerve lateral to sheath",
+          "rationale": "Correct. The femoral sheath encloses only the femoral artery, femoral vein, and femoral canal; the femoral nerve lies outside and lateral to it."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A086",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Iliopsoas Abscess Presentation in Femoral Triangle",
+      "stem": "A 32-year-old man with lumbar vertebral tuberculosis (Pott spine) develops a painless fluctuant swelling below the inguinal ligament, lateral to the femoral vessels, with hip flexion deformity. Along which fascial sheath did the pus track?",
+      "options": [
+        {
+          "text": "Psoas fascia to lesser trochanter",
+          "rationale": "Correct. The psoas sheath extends from the lumbar vertebrae beneath the inguinal ligament to the lesser trochanter, guiding a cold abscess into the femoral triangle."
+        },
+        {
+          "text": "Femoral canal to saphenous opening",
+          "rationale": "Incorrect. The femoral canal lies medial to the femoral vein and is the pathway for femoral hernias."
+        },
+        {
+          "text": "Obturator membrane to medial thigh",
+          "rationale": "Incorrect. Pus tracking along the psoas does not traverse the obturator canal."
+        },
+        {
+          "text": "Greater sciatic foramen to buttock",
+          "rationale": "Incorrect. Gluteal abscesses exit via the greater sciatic foramen posteriorly, not into the femoral triangle."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A087",
+      "unitId": "W5A-U02",
+      "format": "mechanism",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Cruciate Anastomosis Collateral Circulation",
+      "stem": "In occlusion of the external iliac or proximal femoral artery, collateral blood flow reaches the lower limb via the cruciate anastomosis around the posterior upper femur. Which artery does NOT participate in the cruciate anastomosis?",
+      "options": [
+        {
+          "text": "Inferior gluteal descending branch",
+          "rationale": "Incorrect. The descending branch of the inferior gluteal artery forms the superior limb of the cruciate anastomosis."
+        },
+        {
+          "text": "Superior gluteal superficial branch",
+          "rationale": "Correct. The cruciate anastomosis is formed by inferior gluteal, medial and lateral circumflex femoral, and first perforating artery—not the superior gluteal artery."
+        },
+        {
+          "text": "Medial circumflex femoral transverse",
+          "rationale": "Incorrect. Medial circumflex femoral forms the medial limb of the cruciate anastomosis."
+        },
+        {
+          "text": "First perforating ascending branch",
+          "rationale": "Incorrect. The ascending branch of the first perforating artery (profunda femoris) forms the inferior limb."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A088",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Baker Cyst (Popliteal Cyst) Anatomical Origin",
+      "stem": "A 58-year-old man with rheumatoid arthritis develops a fluctuant, painless swelling in the posteromedial popliteal fossa that transilluminates. Between which two tendons does this synovial bursa classically herniate?",
+      "options": [
+        {
+          "text": "Biceps femoris and lateral gastrocnemius",
+          "rationale": "Incorrect. Those form the lateral borders of the popliteal fossa, not the site of a classic Baker cyst."
+        },
+        {
+          "text": "Plantaris and popliteus deep belly",
+          "rationale": "Incorrect. Baker cysts arise from the posteromedial semimembranosus-gastrocnemius bursa."
+        },
+        {
+          "text": "Semimembranosus and medial gastrocnemius",
+          "rationale": "Correct. A Baker cyst represents distension of the gastrocnemius-semimembranosus bursa communicating with the posterior knee joint cavity."
+        },
+        {
+          "text": "Sartorius and gracilis superficial tendons",
+          "rationale": "Incorrect. Sartorius and gracilis insert anteromedially at the pes anserinus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A089",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Lumbosacral Trunk Injury in Obstructed Labor",
+      "stem": "Following a prolonged, difficult forceps delivery, a 27-year-old woman develops postpartum foot drop with normal knee extension and preserved hamstring strength. Which nerve structure crossing the pelvic brim was compressed by the fetal head?",
+      "options": [
+        {
+          "text": "Femoral nerve on iliacus muscle",
+          "rationale": "Incorrect. Femoral nerve compression causes quadriceps weakness and loss of knee jerk, not foot drop."
+        },
+        {
+          "text": "Obturator nerve on pelvic sidewall",
+          "rationale": "Incorrect. Obturator nerve injury causes thigh adductor weakness, not foot drop."
+        },
+        {
+          "text": "Pudendal nerve near ischial spine",
+          "rationale": "Incorrect. Pudendal nerve injury causes perineal numbness and sphincter dysfunction."
+        },
+        {
+          "text": "Lumbosacral trunk",
+          "rationale": "Correct. The lumbosacral trunk (L4–L5) crosses the sacral ala at the pelvic brim and contributes heavily to the common fibular nerve, causing postpartum foot drop when compressed."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A090",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Inferior Gluteal Nerve Injury Clinical Test",
+      "stem": "After posterior hip arthroplasty, a 62-year-old man has marked difficulty rising from a seated position and climbing stairs, though standing on one leg keeps his pelvis level. Which nerve was injured?",
+      "options": [
+        {
+          "text": "Inferior gluteal nerve to gluteus maximus",
+          "rationale": "Correct. Gluteus maximus is the chief hip extensor used when rising from sitting or climbing stairs and is supplied solely by the inferior gluteal nerve (L5–S2)."
+        },
+        {
+          "text": "Superior gluteal nerve to gluteus medius",
+          "rationale": "Incorrect. Superior gluteal injury causes a positive Trendelenburg sign (pelvic drop on single-leg stance)."
+        },
+        {
+          "text": "Femoral nerve to rectus femoris",
+          "rationale": "Incorrect. Femoral nerve injury impairs knee extension and hip flexion rather than hip extension."
+        },
+        {
+          "text": "Obturator nerve to gracilis muscle",
+          "rationale": "Incorrect. Obturator nerve mediates thigh adduction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A091",
+      "unitId": "W5A-U02",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Structures Passing Through Lesser Sciatic Foramen",
+      "stem": "The internal pudendal vessels and pudendal nerve exit the pelvis through the greater sciatic foramen below piriformis, hook around the ischial spine, and re-enter the perineum via the lesser sciatic foramen. Which muscle tendon also traverses the lesser sciatic foramen?",
+      "options": [
+        {
+          "text": "Piriformis muscle belly",
+          "rationale": "Incorrect. Piriformis passes through the greater sciatic foramen, dividing it into suprapiriform and infrapiriform parts."
+        },
+        {
+          "text": "Obturator internus tendon",
+          "rationale": "Correct. The tendon of obturator internus exits the pelvis through the lesser sciatic foramen to insert on the medial greater trochanter."
+        },
+        {
+          "text": "Quadratus femoris muscle",
+          "rationale": "Incorrect. Quadratus femoris originates on the ischial tuberosity outside the pelvis."
+        },
+        {
+          "text": "Gluteus minimus tendon",
+          "rationale": "Incorrect. Gluteus minimus originates on the outer ilium and does not pass through either sciatic foramen."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A092",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Femoral Nerve Injury Clinical Deficit",
+      "stem": "A 55-year-old man on warfarin develops a large retroperitoneal hematoma in the iliacus compartment and presents with absent knee jerk, inability to extend the knee, and numbness over the anterior thigh and medial leg. Which nerve is compressed?",
+      "options": [
+        {
+          "text": "Sciatic nerve in gluteal region",
+          "rationale": "Incorrect. Sciatic nerve injury affects hamstrings and below-knee muscles, sparing knee extension and patellar reflex."
+        },
+        {
+          "text": "Obturator nerve in medial thigh",
+          "rationale": "Incorrect. Obturator nerve injury causes adductor weakness without loss of knee extension or patellar reflex."
+        },
+        {
+          "text": "Femoral nerve in iliacus sheath",
+          "rationale": "Correct. Retroperitoneal hematoma in the psoas-iliacus gutter compresses the femoral nerve (L2–L4), causing quadriceps paralysis, absent patellar reflex, and anterior thigh/saphenous sensory loss."
+        },
+        {
+          "text": "Lateral femoral cutaneous nerve",
+          "rationale": "Incorrect. Lateral femoral cutaneous nerve is purely sensory to the anterolateral thigh."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A093",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Morton Neuroma Interdigital Nerve Localization",
+      "stem": "A 48-year-old woman who wears narrow high-heeled shoes presents with sharp, electric forefoot pain radiating into the third and fourth toes, reproduced by squeezing the metatarsal heads (Mulder click). Which plantar digital nerve is most commonly affected?",
+      "options": [
+        {
+          "text": "First common plantar digital nerve",
+          "rationale": "Incorrect. Morton neuroma rarely affects the first intermetatarsal space."
+        },
+        {
+          "text": "Second common plantar digital nerve",
+          "rationale": "Incorrect. The second interspace is less commonly affected than the third."
+        },
+        {
+          "text": "Lateral marginal branch to fifth toe",
+          "rationale": "Incorrect. The lateral digital nerve of the fifth toe is not compressed in the third web space."
+        },
+        {
+          "text": "Third common plantar digital nerve",
+          "rationale": "Correct. The third common plantar digital nerve (between 3rd and 4th metatarsal heads) receives contributions from both medial and lateral plantar nerves, making it thicker and most prone to Morton neuroma."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A094",
+      "unitId": "W5A-U02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Muscles of the First Layer of the Sole",
+      "stem": "When dissecting the sole of the foot immediately deep to the plantar aponeurosis, which three intrinsic muscles constitute the first (most superficial) muscular layer?",
+      "options": [
+        {
+          "text": "Abductor hallucis, FDB, abductor digiti minimi",
+          "rationale": "Correct. The first layer of the sole consists of abductor hallucis, flexor digitorum brevis (FDB), and abductor digiti minimi."
+        },
+        {
+          "text": "Quadratus plantae, lumbricals, FHL tendon",
+          "rationale": "Incorrect. Quadratus plantae and lumbricals (with FDL/FHL tendons) constitute the second layer of the sole."
+        },
+        {
+          "text": "FHB, adductor hallucis, flexor digiti minimi",
+          "rationale": "Incorrect. Flexor hallucis brevis, adductor hallucis, and flexor digiti minimi brevis form the third layer."
+        },
+        {
+          "text": "Plantar interossei and dorsal interossei",
+          "rationale": "Incorrect. The plantar and dorsal interossei constitute the fourth (deepest) layer."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A095",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Prepatellar vs Infrapatellar Bursitis",
+      "stem": "A 45-year-old tile-layer who kneels upright on hard floors for hours develops a tender, fluctuant swelling directly anterior to the patella ('housemaid knee'). Which bursa is inflamed?",
+      "options": [
+        {
+          "text": "Suprapatellar bursa deep to quadriceps",
+          "rationale": "Incorrect. The suprapatellar bursa communicates with the knee joint and causes joint effusion above the patella."
+        },
+        {
+          "text": "Subcutaneous prepatellar bursa",
+          "rationale": "Correct. Friction during kneeling inflames the subcutaneous prepatellar bursa directly over the lower half of the patella (housemaid knee)."
+        },
+        {
+          "text": "Deep infrapatellar bursa behind tendon",
+          "rationale": "Incorrect. Deep infrapatellar bursa lies behind the patellar ligament above the tibial tuberosity."
+        },
+        {
+          "text": "Pes anserinus bursa on medial tibia",
+          "rationale": "Incorrect. Pes anserinus bursitis causes medial proximal tibial pain."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A096",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Sciatic Nerve Block Sparing Medial Leg",
+      "stem": "A patient undergoing ankle surgery receives a complete ultrasound-guided popliteal sciatic nerve block, yet still feels sharp pain when the surgeon makes a skin incision over the medial malleolus. Which additional nerve must be blocked?",
+      "options": [
+        {
+          "text": "Sural nerve from tibial and fibular",
+          "rationale": "Incorrect. The sural nerve arises from sciatic branches and is already covered by a popliteal sciatic block."
+        },
+        {
+          "text": "Superficial fibular nerve distally",
+          "rationale": "Incorrect. Superficial fibular nerve is a branch of the common fibular (sciatic) nerve and is already blocked."
+        },
+        {
+          "text": "Saphenous nerve from lumbar plexus",
+          "rationale": "Correct. The sciatic nerve supplies the entire leg and foot except a narrow medial strip (including the medial malleolus) supplied by the saphenous nerve (femoral/lumbar plexus)."
+        },
+        {
+          "text": "Medial plantar nerve at tarsal tunnel",
+          "rationale": "Incorrect. Medial plantar nerve is a terminal branch of the tibial nerve and is blocked by the sciatic block."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sciatic Nerve Block",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470391/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A097",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Safe Site for Gluteal Intramuscular Injection",
+      "stem": "To avoid injuring the sciatic nerve and superior gluteal neurovascular bundle during a dorsogluteal intramuscular injection, which quadrant of the buttock is classically taught as the safest zone?",
+      "options": [
+        {
+          "text": "Inferomedial quadrant near sacrum",
+          "rationale": "Incorrect. Inferomedial quadrant risks the pudendal nerve and inferior gluteal vessels."
+        },
+        {
+          "text": "Inferolateral quadrant near trochanter",
+          "rationale": "Incorrect. Inferolateral quadrant lies close to the descending course of the sciatic nerve."
+        },
+        {
+          "text": "Superomedial quadrant near iliac crest",
+          "rationale": "Incorrect. Superomedial quadrant risks the superior gluteal nerve and vessels emerging above piriformis."
+        },
+        {
+          "text": "Superolateral quadrant into gluteus medius",
+          "rationale": "Correct. The upper outer (superolateral) quadrant avoids the sciatic nerve (inferomedial/central) and superior gluteal trunk, targeting gluteus medius safely."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A098",
+      "unitId": "W5A-U02",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Foot Interossei Axis of Abduction and Adduction",
+      "stem": "Unlike the hand (where the axis of digital abduction/adduction is the third digit), which digit forms the functional reference axis for the dorsal and plantar interossei of the foot?",
+      "options": [
+        {
+          "text": "Second toe longitudinal axis",
+          "rationale": "Correct. In the foot, the second toe is the axis: dorsal interossei abduct away from the second toe (two attach to the 2nd toe), and plantar interossei adduct toes 3–5 toward it."
+        },
+        {
+          "text": "Third toe longitudinal axis",
+          "rationale": "Incorrect. The third digit is the axis in the hand, not the foot."
+        },
+        {
+          "text": "First toe (hallux) medial axis",
+          "rationale": "Incorrect. The hallux has its own dedicated abductor and adductor muscles."
+        },
+        {
+          "text": "Fourth toe lateral axis",
+          "rationale": "Incorrect. The fourth toe is not the reference axis for interosseous muscles."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A099",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Mid-Inguinal Point vs Midpoint of Inguinal Ligament",
+      "stem": "A surgeon palpates the femoral artery pulse precisely halfway between the anterior superior iliac spine and the pubic symphysis. What is this anatomical landmark called, and how does it differ from the surface landmark of the deep inguinal ring?",
+      "options": [
+        {
+          "text": "Midpoint of inguinal ligament; same site",
+          "rationale": "Incorrect. The midpoint of the inguinal ligament lies halfway between ASIS and pubic tubercle, marking the deep inguinal ring."
+        },
+        {
+          "text": "Mid-inguinal point; slightly medial to ring",
+          "rationale": "Correct. The mid-inguinal point (halfway between ASIS and pubic symphysis) marks the femoral artery and lies slightly medial to the midpoint of the inguinal ligament (deep ring)."
+        },
+        {
+          "text": "Superficial inguinal ring; over pubic crest",
+          "rationale": "Incorrect. The superficial inguinal ring lies just superolateral to the pubic tubercle."
+        },
+        {
+          "text": "Saphenous opening; 4 cm below tubercle",
+          "rationale": "Incorrect. The saphenous opening lies inferolateral to the pubic tubercle for the great saphenous vein."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Abdomen and Pelvis: Inguinal Region (Inguinal Canal)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A100",
+      "unitId": "W5A-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Tibial Nerve Injury at Popliteal Fossa Gait",
+      "stem": "A 36-year-old man sustains a penetrating wound in the popliteal fossa severing the tibial nerve. On follow-up, he walks with a shuffling, flat-footed gait unable to push off, and develops a calcaneovalgus foot deformity with loss of plantar sensation. Which muscle action is preserved?",
+      "options": [
+        {
+          "text": "Plantarflexion of ankle via gastrocnemius",
+          "rationale": "Incorrect. Gastrocnemius and soleus are paralyzed by a popliteal tibial nerve lesion."
+        },
+        {
+          "text": "Toe flexion via flexor digitorum longus",
+          "rationale": "Incorrect. Deep posterior compartment flexors (FDL, FHL) are paralyzed."
+        },
+        {
+          "text": "Dorsiflexion and eversion via fibular",
+          "rationale": "Correct. The common fibular nerve and its deep/superficial branches remain intact, leaving dorsiflexors and evertors unopposed (calcaneovalgus deformity)."
+        },
+        {
+          "text": "Inversion via tibialis posterior muscle",
+          "rationale": "Incorrect. Tibialis posterior is innervated by the tibial nerve and is paralyzed."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Sciatic Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

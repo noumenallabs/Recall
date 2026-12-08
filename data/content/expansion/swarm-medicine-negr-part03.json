@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-medicine-negr-part03",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5G101",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "DKA Potassium Threshold Before Insulin Initiation",
+      "stem": "A 23-year-old man with type 1 diabetes presents with diabetic ketoacidosis: glucose 480 mg/dL, arterial pH 7.12, bicarbonate 9 mEq/L, anion gap 26, and serum potassium 2.9 mEq/L. After starting 0.9% normal saline, what is the immediate next step?",
+      "options": [
+        {
+          "text": "Hold insulin and infuse intravenous potassium chloride first",
+          "rationale": "Correct. When serum K+ is <3.3 mEq/L in DKA, insulin must be held while IV potassium is aggressively replaced to prevent fatal hypokalemic cardiac arrhythmias."
+        },
+        {
+          "text": "Start IV regular insulin at 0.1 units/kg/hour immediately",
+          "rationale": "Incorrect. Starting insulin when K+ <3.3 mEq/L drives potassium intracellularly and precipitates lethal ventricular arrhythmias."
+        },
+        {
+          "text": "Administer IV sodium bicarbonate 100 mEq bolus immediately",
+          "rationale": "Incorrect. Bicarbonate is reserved for pH <6.9 and worsens hypokalemia by shifting potassium into cells."
+        },
+        {
+          "text": "Switch intravenous fluids to 5% dextrose in half-normal saline",
+          "rationale": "Incorrect. Dextrose is added only when blood glucose falls to ~200–250 mg/dL during insulin therapy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Adult Diabetic Ketoacidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G102",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Euglycemic DKA Precipitated by SGLT2 Inhibitors",
+      "stem": "A 56-year-old woman with type 2 diabetes on empagliflozin presents 2 days after laparoscopic cholecystectomy with nausea, tachypnea, arterial pH 7.18, anion gap 24, positive serum beta-hydroxybutyrate, and blood glucose of 178 mg/dL. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Metformin-associated lactic acidosis without ketosis",
+          "rationale": "Incorrect. Metformin causes lactic acidosis rather than prominent beta-hydroxybutyrate ketoacidosis."
+        },
+        {
+          "text": "Euglycemic diabetic ketoacidosis from SGLT2 inhibition",
+          "rationale": "Correct. SGLT2 inhibitors promote glucosuria and ketogenesis during surgical stress or fasting, causing high-anion-gap ketoacidosis with glucose <250 mg/dL."
+        },
+        {
+          "text": "Hyperosmolar hyperglycemic state with mild ketonemia",
+          "rationale": "Incorrect. HHS features extreme hyperglycemia (>600 mg/dL), serum osmolality >320 mOsm/kg, and minimal ketosis."
+        },
+        {
+          "text": "Alcoholic ketoacidosis from perioperative fasting",
+          "rationale": "Incorrect. Alcoholic ketoacidosis requires a history of heavy alcohol use followed by abrupt cessation and starvation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Adult Diabetic Ketoacidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+          "locator": "Etiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G103",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "DKA Resolution Criteria and Subcutaneous Transition",
+      "stem": "A 26-year-old woman treated for DKA now has blood glucose 168 mg/dL, serum bicarbonate 19 mEq/L, venous pH 7.34, and closed anion gap of 10 mEq/L. She is ready to eat. How should intravenous insulin be discontinued?",
+      "options": [
+        {
+          "text": "Stop IV insulin immediately and start subcutaneous insulin 4 hours later",
+          "rationale": "Incorrect. Stopping IV insulin without subcutaneous overlap causes rapid rebound ketoacidosis due to the 5-minute half-life of IV regular insulin."
+        },
+        {
+          "text": "Continue IV insulin for 24 more hours after anion gap closure",
+          "rationale": "Incorrect. Prolonged IV insulin after DKA resolution is unnecessary and increases hypoglycemia risk."
+        },
+        {
+          "text": "Give subcutaneous basal insulin 1 to 2 hours before stopping IV insulin",
+          "rationale": "Correct. Overlapping subcutaneous basal insulin for 1–2 hours before discontinuing the IV infusion prevents rebound hyperglycemia and ketoacidosis."
+        },
+        {
+          "text": "Switch directly to oral metformin without subcutaneous insulin",
+          "rationale": "Incorrect. Type 1 diabetes or post-DKA transition requires subcutaneous insulin coverage."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Adult Diabetic Ketoacidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G104",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ADA Standards First-Line Add-On in T2DM with CKD and Heart Failure",
+      "stem": "A 61-year-old man with type 2 diabetes, HFrEF (EF 35%), eGFR 42 mL/min/1.73 m², and urine albumin-to-creatinine ratio of 380 mg/g is currently on metformin alone with HbA1c 7.8%. Which class of glucose-lowering drug provides the strongest proven benefit for both heart failure and CKD progression?",
+      "options": [
+        {
+          "text": "Sulfonylureas such as glimepiride daily",
+          "rationale": "Incorrect. Sulfonylureas increase hypoglycemia and weight gain without cardiorenal protection."
+        },
+        {
+          "text": "Thiazolidinediones such as pioglitazone daily",
+          "rationale": "Incorrect. Pioglitazone causes fluid retention and is contraindicated in symptomatic heart failure."
+        },
+        {
+          "text": "DPP-4 inhibitors such as saxagliptin daily",
+          "rationale": "Incorrect. Saxagliptin actually increases heart failure hospitalization risk and provides no renoprotection."
+        },
+        {
+          "text": "SGLT2 inhibitors such as dapagliflozin or empagliflozin",
+          "rationale": "Correct. ADA Standards of Care strongly recommend SGLT2 inhibitors for T2DM with heart failure or albuminuric CKD to reduce HF hospitalization and CKD progression."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Pharmacologic Approaches to Glycemic Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G105",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MODY 3 (HNF1A) Diagnosis and Optimal Therapy",
+      "stem": "A 22-year-old non-obese man with a three-generation autosomal dominant family history of young-onset diabetes has negative islet autoantibodies, preserved C-peptide, and glycosuria at relatively low blood glucose levels. Genetic testing confirms an HNF1A mutation (MODY 3). What is the first-line pharmacotherapy?",
+      "options": [
+        {
+          "text": "Low-dose oral sulfonylurea such as gliclazide",
+          "rationale": "Correct. MODY 3 (HNF1A) and MODY 1 (HNF4A) exhibit marked sensitivity to low-dose sulfonylureas, which bypass the beta-cell glucose-sensing defect."
+        },
+        {
+          "text": "Basal-bolus subcutaneous insulin four times daily",
+          "rationale": "Incorrect. Insulin is unnecessary initially and inferior to low-dose sulfonylureas in HNF1A-MODY."
+        },
+        {
+          "text": "Dietary observation without any medication ever",
+          "rationale": "Incorrect. Observation alone applies to MODY 2 (glucokinase/GCK mutation), whereas MODY 3 causes progressive hyperglycemia and microvascular complications."
+        },
+        {
+          "text": "High-dose pioglitazone monotherapy",
+          "rationale": "Incorrect. MODY 3 is an insulin secretion defect, not insulin resistance."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Diagnosis and Classification of Diabetes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G106",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Insulinoma vs Exogenous Insulin Hypoglycemia Lab Profile",
+      "stem": "A 40-year-old healthcare worker presents with recurrent fasting hypoglycemia (blood glucose 38 mg/dL) with neuroglycopenic symptoms relieved by dextrose. Labs during hypoglycemia show elevated serum insulin, undetectable C-peptide, and negative sulfonylurea screen. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Pancreatic beta-cell insulinoma",
+          "rationale": "Incorrect. Insulinoma produces endogenous insulin along with equimolar elevated C-peptide and proinsulin."
+        },
+        {
+          "text": "Factitious exogenous insulin administration",
+          "rationale": "Correct. Commercial insulin preparations lack C-peptide; high insulin with suppressed/undetectable C-peptide confirms exogenous insulin administration."
+        },
+        {
+          "text": "Surreptitious glibenclamide ingestion",
+          "rationale": "Incorrect. Sulfonylureas stimulate endogenous beta-cell secretion, raising both insulin and C-peptide."
+        },
+        {
+          "text": "Non-islet cell tumor secreting IGF-2",
+          "rationale": "Incorrect. IGF-2-mediated hypoglycemia suppresses both endogenous insulin and C-peptide."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypoglycemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G107",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Somogyi Effect vs Dawn Phenomenon Differentiation",
+      "stem": "A 30-year-old man with type 1 diabetes on NPH insulin at bedtime has fasting morning blood glucose of 235 mg/dL. A 3:00 AM capillary glucose check is 48 mg/dL with nocturnal sweating. What is the underlying mechanism and appropriate adjustment?",
+      "options": [
+        {
+          "text": "Dawn phenomenon requiring increased bedtime NPH insulin",
+          "rationale": "Incorrect. Dawn phenomenon shows normal or elevated 3 AM glucose driven by morning growth hormone/cortisol surge, treated by increasing evening basal insulin."
+        },
+        {
+          "text": "Waning insulin effect requiring an additional midnight bolus",
+          "rationale": "Incorrect. Waning insulin would show progressively rising 3 AM glucose rather than 3 AM hypoglycemia."
+        },
+        {
+          "text": "Somogyi effect requiring reduced evening basal insulin dose",
+          "rationale": "Correct. Nocturnal hypoglycemia at 3 AM triggers counter-regulatory hormones (epinephrine, cortisol, glucagon) causing rebound morning hyperglycemia; reduce evening basal insulin."
+        },
+        {
+          "text": "Insulin resistance requiring addition of bedtime metformin",
+          "rationale": "Incorrect. The primary issue is excess evening insulin causing nocturnal hypoglycemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes",
+          "url": "https://professional.diabetes.org/standards-of-care",
+          "locator": "Glycemic Goals and Hypoglycemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G108",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "GLP-1 Receptor Agonist Contraindication",
+      "stem": "A 49-year-old woman with type 2 diabetes and obesity (BMI 34 kg/m²) requests semaglutide. Her father died of medullary thyroid carcinoma as part of MEN 2A. Why is semaglutide contraindicated in this patient?",
+      "options": [
+        {
+          "text": "Increased risk of papillary thyroid carcinoma recurrence",
+          "rationale": "Incorrect. The boxed warning specifically concerns medullary thyroid carcinoma (C-cell tumors), not follicular-derived papillary thyroid cancer."
+        },
+        {
+          "text": "Severe risk of euglycemic diabetic ketoacidosis",
+          "rationale": "Incorrect. Euglycemic DKA is classically associated with SGLT2 inhibitors, not GLP-1 receptor agonists."
+        },
+        {
+          "text": "High risk of bladder transitional cell carcinoma",
+          "rationale": "Incorrect. Bladder cancer concern is historically associated with pioglitazone."
+        },
+        {
+          "text": "Personal or family history of medullary thyroid carcinoma",
+          "rationale": "Correct. GLP-1 receptor agonists carry a boxed warning and are contraindicated in patients with personal or family history of MTC or MEN 2."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Pharmacologic Approaches to Glycemic Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G109",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Metformin eGFR Contraindication Threshold",
+      "stem": "A 68-year-old man with type 2 diabetes on metformin 1000 mg twice daily has routine renal labs showing serum creatinine 2.6 mg/dL and eGFR 24 mL/min/1.73 m². What is the recommended action regarding metformin?",
+      "options": [
+        {
+          "text": "Discontinue metformin because eGFR is below 30 mL/min/1.73 m²",
+          "rationale": "Correct. Metformin is contraindicated when eGFR falls below 30 mL/min/1.73 m² due to accumulation and risk of metformin-associated lactic acidosis."
+        },
+        {
+          "text": "Continue full-dose metformin and recheck eGFR in 6 months",
+          "rationale": "Incorrect. Continuing full-dose metformin at eGFR <30 risks fatal lactic acidosis."
+        },
+        {
+          "text": "Reduce metformin to 1000 mg daily at eGFR 24 mL/min/1.73 m²",
+          "rationale": "Incorrect. Dose reduction (50% max) applies to eGFR 30–45 mL/min/1.73 m²; below 30, metformin must be stopped."
+        },
+        {
+          "text": "Switch to glyburide 10 mg daily for safer renal clearance",
+          "rationale": "Incorrect. Glyburide has active renally cleared metabolites and causes severe prolonged hypoglycemia in CKD."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Chronic Kidney Disease and Risk Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G110",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hyperosmolar Hyperglycemic State (HHS) Corrected Sodium",
+      "stem": "A 76-year-old man with type 2 diabetes presents obtunded with blood glucose 900 mg/dL, serum sodium 134 mEq/L, pH 7.36, and effective serum osmolality 345 mOsm/kg. Using the standard correction formula (add 1.6 mEq/L per 100 mg/dL glucose >100), what is his approximate corrected serum sodium?",
+      "options": [
+        {
+          "text": "134 mEq/L indicating true eunatremia",
+          "rationale": "Incorrect. Severe hyperglycemia draws water out of cells, causing translocational dilutional hyponatremia."
+        },
+        {
+          "text": "147 mEq/L indicating true free-water hypernatremia",
+          "rationale": "Correct. Corrected Na+ = 134 + (1.6 × 8) = 146.8 (~147) mEq/L (or ~153 mEq/L using the 2.4 factor for glucose >400), confirming profound free-water deficit."
+        },
+        {
+          "text": "121 mEq/L indicating true severe hyponatremia",
+          "rationale": "Incorrect. Glucose correction adds to, rather than subtracts from, the measured sodium."
+        },
+        {
+          "text": "162 mEq/L requiring immediate 3% saline infusion",
+          "rationale": "Incorrect. Even if hypernatremic, hypertonic 3% saline would dangerously worsen hyperosmolality."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Adult Diabetic Ketoacidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G111",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diabetic Neuropathic Pain First-Line Pharmacotherapy",
+      "stem": "A 59-year-old woman with type 2 diabetes reports burning, tingling pain in both feet that is worst at night, with reduced monofilament sensation. Which drug class is recommended by ADA guidelines as first-line symptomatic therapy?",
+      "options": [
+        {
+          "text": "Oral oxycodone extended-release twice daily",
+          "rationale": "Incorrect. Opioids are avoided in diabetic neuropathy due to addiction risk and lack of long-term benefit."
+        },
+        {
+          "text": "Oral ibuprofen 600 mg three times daily",
+          "rationale": "Incorrect. NSAIDs are ineffective for neuropathic pain and carry high nephrotoxicity in diabetic patients."
+        },
+        {
+          "text": "Duloxetine, pregabalin, or gabapentin therapy",
+          "rationale": "Correct. SNRIs (duloxetine), gabapentinoids (pregabalin, gabapentin), and TCAs (amitriptyline) are first-line evidence-based treatments for painful diabetic neuropathy."
+        },
+        {
+          "text": "Oral carbamazepine 400 mg three times daily",
+          "rationale": "Incorrect. Carbamazepine is first-line for trigeminal neuralgia, not painful diabetic peripheral neuropathy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Retinopathy, Neuropathy, and Foot Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G112",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Diabetic Gastroparesis Diagnosis and Prokinetic Therapy",
+      "stem": "A 48-year-old woman with 20-year type 1 diabetes has early satiety, postprandial bloating, vomiting of undigested food hours after meals, and erratic postprandial hypoglycemia. Upper endoscopy rules out mechanical obstruction. What is the gold-standard diagnostic test?",
+      "options": [
+        {
+          "text": "24-hour ambulatory esophageal pH-impedance monitoring",
+          "rationale": "Incorrect. Esophageal pH monitoring evaluates GERD, not delayed gastric emptying."
+        },
+        {
+          "text": "Hydrogen breath test after lactulose ingestion",
+          "rationale": "Incorrect. Lactulose breath testing evaluates small intestinal bacterial overgrowth (SIBO)."
+        },
+        {
+          "text": "Abdominal CT angiography with IV contrast",
+          "rationale": "Incorrect. CT angiography evaluates mesenteric ischemia, not gastric motility."
+        },
+        {
+          "text": "Four-hour solid-phase gastric emptying scintigraphy",
+          "rationale": "Correct. Retention of >10% of a standardized radiolabeled solid meal at 4 hours on scintigraphy is the gold standard for diagnosing gastroparesis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes",
+          "url": "https://professional.diabetes.org/standards-of-care",
+          "locator": "Neuropathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G113",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "LADA (Latent Autoimmune Diabetes in Adults) Autoantibody",
+      "stem": "A 42-year-old lean man diagnosed with 'type 2 diabetes' 18 months ago has failed maximal metformin and sulfonylurea therapy with HbA1c 9.8% and low C-peptide. Which autoantibody has the highest sensitivity for confirming LADA?",
+      "options": [
+        {
+          "text": "Anti-glutamic acid decarboxylase 65 (anti-GAD65) antibody",
+          "rationale": "Correct. Anti-GAD65 is the most sensitive and persistent islet autoantibody in adults with LADA, predicting early insulin dependence."
+        },
+        {
+          "text": "Anti-thyroid peroxidase (anti-TPO) antibody",
+          "rationale": "Incorrect. Anti-TPO indicates autoimmune thyroiditis rather than pancreatic islet autoimmunity."
+        },
+        {
+          "text": "Anti-tissue transglutaminase IgA antibody",
+          "rationale": "Incorrect. Anti-tTG IgA screens for celiac disease."
+        },
+        {
+          "text": "Anti-21-hydroxylase adrenal cortex antibody",
+          "rationale": "Incorrect. Anti-21-hydroxylase confirms autoimmune primary adrenal insufficiency."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Diagnosis and Classification of Diabetes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G114",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Metformin-Induced Vitamin B12 Deficiency",
+      "stem": "A 64-year-old man taking metformin 2000 mg daily for 9 years develops progressive symmetric stocking-glove paresthesias and macrocytic anemia (MCV 106 fL). Which laboratory test should be checked first?",
+      "options": [
+        {
+          "text": "Serum iron and total iron-binding capacity",
+          "rationale": "Incorrect. Iron deficiency causes microcytic anemia rather than macrocytic anemia with neuropathy."
+        },
+        {
+          "text": "Serum vitamin B12 level and methylmalonic acid",
+          "rationale": "Correct. Long-term metformin impairs calcium-dependent ileal B12-intrinsic factor absorption; ADA recommends periodic B12 testing, especially with anemia or neuropathy."
+        },
+        {
+          "text": "Serum copper and ceruloplasmin levels",
+          "rationale": "Incorrect. Copper deficiency is much less common than metformin-associated B12 deficiency."
+        },
+        {
+          "text": "Hemoglobin electrophoresis for beta-thalassemia",
+          "rationale": "Incorrect. Beta-thalassemia causes microcytosis (low MCV), not macrocytosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Pharmacologic Approaches to Glycemic Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G115",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Finerenone Role in Diabetic Kidney Disease",
+      "stem": "A 60-year-old man with type 2 diabetes, eGFR 48 mL/min/1.73 m², and persistent albuminuria (UACR 420 mg/g) despite maximal losartan and empagliflozin has serum potassium of 4.4 mEq/L. Which nonsteroidal agent is recommended to further reduce CKD progression and cardiovascular events?",
+      "options": [
+        {
+          "text": "Oral aliskiren direct renin inhibitor",
+          "rationale": "Incorrect. Combining aliskiren with an ACEi or ARB is contraindicated in diabetes due to hyperkalemia and acute kidney injury."
+        },
+        {
+          "text": "Oral lisinopril added to losartan",
+          "rationale": "Incorrect. Dual RAAS blockade (ACEi + ARB) increases AKI and hyperkalemia without improving outcomes."
+        },
+        {
+          "text": "Oral finerenone nonsteroidal mineralocorticoid receptor antagonist",
+          "rationale": "Correct. Finerenone (FIDELIO-DKD / FIGARO-DKD) reduces CKD progression and cardiovascular events in T2DM with persistent albuminuria on maximum RASi."
+        },
+        {
+          "text": "Oral furosemide loop diuretic daily",
+          "rationale": "Incorrect. Loop diuretics manage volume overload but do not reduce diabetic nephropathy progression."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Chronic Kidney Disease and Risk Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G116",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "HbA1c Falsely Lowered Conditions",
+      "stem": "A 45-year-old man with type 2 diabetes and hereditary spherocytosis has home fasting blood glucose readings consistently 180–210 mg/dL, yet his HbA1c is 5.6%. What explains this discrepancy?",
+      "options": [
+        {
+          "text": "Prolonged red blood cell survival in hemolytic anemia",
+          "rationale": "Incorrect. Prolonged RBC survival (as in asplenia or iron deficiency) falsely elevates HbA1c."
+        },
+        {
+          "text": "Increased non-enzymatic glycation of hemoglobin chains",
+          "rationale": "Incorrect. Increased glycation would raise, not lower, HbA1c."
+        },
+        {
+          "text": "Interference from hypertriglyceridemia in the assay",
+          "rationale": "Incorrect. Severe hypertriglyceridemia does not explain a low HbA1c in active hemolysis."
+        },
+        {
+          "text": "Shortened red blood cell lifespan from chronic hemolysis",
+          "rationale": "Correct. Hemolytic anemias, recent blood loss, erythropoietin therapy, and pregnancy shorten RBC lifespan and falsely lower HbA1c; fructosamine or CGM should be used instead."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Diagnosis and Classification of Diabetes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G117",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Thyroid Storm Sequence of Emergency Pharmacotherapy",
+      "stem": "A 38-year-old woman with untreated Graves disease presents after pneumonia with fever 40.4°C, heart rate 164/min (atrial fibrillation), agitation, and jaundice (Burch-Wartofsky score 75). Why must propylthiouracil (PTU) be administered at least 1 hour BEFORE Lugol iodine solution?",
+      "options": [
+        {
+          "text": "Prevent iodine from fueling further thyroid hormone synthesis",
+          "rationale": "Correct. Blocking new hormone synthesis with PTU first prevents the Jod-Basedow effect (iodine serving as substrate for additional T4/T3 production) before iodine blocks hormone release."
+        },
+        {
+          "text": "Prevent iodine from causing acute agranulocytosis",
+          "rationale": "Incorrect. Agranulocytosis is an idiosyncratic adverse effect of thionamides (PTU/methimazole), not Lugol iodine."
+        },
+        {
+          "text": "Enhance peripheral conversion of T4 to active T3",
+          "rationale": "Incorrect. PTU, propranolol, and hydrocortisone are given specifically to INHIBIT peripheral T4-to-T3 conversion."
+        },
+        {
+          "text": "Prevent beta-blocker-induced bronchospasm in Graves disease",
+          "rationale": "Incorrect. Giving PTU before iodine has no effect on beta-blocker airway reactivity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrine Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613062/",
+          "locator": "Thyroid Storm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G118",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Antithyroid Drug Choice Across Pregnancy Trimesters",
+      "stem": "A 27-year-old woman at 7 weeks gestation is diagnosed with overt Graves hyperthyroidism. Which antithyroid medication is preferred during the first trimester and why?",
+      "options": [
+        {
+          "text": "Methimazole because it avoids maternal hepatotoxicity",
+          "rationale": "Incorrect. Methimazole in the first trimester carries higher risk of embryopathy (aplasia cutis, choanal/esophageal atresia)."
+        },
+        {
+          "text": "Propylthiouracil to avoid methimazole embryopathy in organogenesis",
+          "rationale": "Correct. PTU is preferred in the first trimester to minimize methimazole-associated congenital defects, then switched to methimazole in the second trimester to limit maternal hepatotoxicity."
+        },
+        {
+          "text": "Radioactive iodine-131 ablation for permanent cure",
+          "rationale": "Incorrect. Radioactive iodine is strictly contraindicated in pregnancy because it destroys the fetal thyroid gland."
+        },
+        {
+          "text": "High-dose Lugol potassium iodide throughout pregnancy",
+          "rationale": "Incorrect. Chronic high-dose iodine crosses the placenta and causes fetal goiter and hypothyroidism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Thyroid Disease in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G119",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Thionamide-Induced Agranulocytosis Urgent Action",
+      "stem": "A 34-year-old woman started on methimazole 6 weeks ago for Graves disease presents with acute sore throat and fever of 39.2°C. What is the single most critical immediate step?",
+      "options": [
+        {
+          "text": "Continue methimazole and start oral amoxicillin",
+          "rationale": "Incorrect. Continuing methimazole in agranulocytosis can lead to fatal sepsis."
+        },
+        {
+          "text": "Switch immediately from methimazole to propylthiouracil",
+          "rationale": "Incorrect. Cross-reactivity for agranulocytosis between methimazole and PTU is high; both thionamides are contraindicated."
+        },
+        {
+          "text": "Stop methimazole immediately and obtain urgent CBC with differential",
+          "rationale": "Correct. Fever or pharyngitis on thionamides mandates immediate drug discontinuation and urgent WBC/ANC check to rule out life-threatening agranulocytosis."
+        },
+        {
+          "text": "Halve the methimazole dose and recheck TSH in 4 weeks",
+          "rationale": "Incorrect. Agranulocytosis is an acute hematologic emergency requiring immediate cessation and ANC assessment."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrine Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613062/",
+          "locator": "Hyperthyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G120",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Myxedema Coma Essential Initial Hormone Protocol",
+      "stem": "A 78-year-old woman with long-standing untreated hypothyroidism is brought in comatose with rectal temperature 33.8°C, heart rate 42/min, BP 82/50 mmHg, serum sodium 118 mEq/L, and PaCO2 64 mmHg. Alongside IV levothyroxine, what must be administered simultaneously?",
+      "options": [
+        {
+          "text": "Intravenous propranolol for cardiac protection",
+          "rationale": "Incorrect. Beta-blockers worsen severe bradycardia and hypotension in myxedema coma."
+        },
+        {
+          "text": "Rapid active external rewarming with heating blankets",
+          "rationale": "Incorrect. Rapid active external rewarming causes peripheral vasodilation and cardiovascular collapse; passive rewarming is preferred."
+        },
+        {
+          "text": "Oral propylthiouracil via nasogastric tube",
+          "rationale": "Incorrect. PTU is an antithyroid drug for hyperthyroidism, not myxedema coma."
+        },
+        {
+          "text": "Intravenous stress-dose hydrocortisone before or with levothyroxine",
+          "rationale": "Correct. Concomitant adrenal insufficiency may coexist (especially in secondary hypothyroidism or autoimmune polyglandular syndrome); IV hydrocortisone prevents levothyroxine-precipitated adrenal crisis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrine Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613062/",
+          "locator": "Hypothyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G121",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Subacute Granulomatous (de Quervain) Thyroiditis",
+      "stem": "A 39-year-old woman presents 3 weeks after a viral upper respiratory illness with severe anterior neck pain radiating to her jaw, fever, palpitations, suppressed TSH, elevated free T4, ESR 88 mm/h, and near-absent radioactive iodine uptake (RAIU <2%). What is the appropriate therapy?",
+      "options": [
+        {
+          "text": "NSAIDs or oral prednisone plus propranolol for symptoms",
+          "rationale": "Correct. De Quervain thyroiditis causes destructive release of preformed hormone (low RAIU); thionamides are ineffective, and NSAIDs/steroids plus beta-blockers control pain and adrenergic symptoms."
+        },
+        {
+          "text": "Oral methimazole 30 mg daily for 12 months",
+          "rationale": "Incorrect. Methimazole blocks new hormone synthesis and has no role in destructive thyroiditis with low RAIU."
+        },
+        {
+          "text": "Radioactive iodine-131 ablative therapy",
+          "rationale": "Incorrect. RAI ablation is ineffective when thyroid uptake is suppressed and the condition is self-limiting."
+        },
+        {
+          "text": "Urgent total thyroidectomy within 48 hours",
+          "rationale": "Incorrect. Subacute thyroiditis is a self-limiting inflammatory disorder that resolves spontaneously."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Thyroiditis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G122",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Amiodarone-Induced Thyrotoxicosis Type 1 vs Type 2",
+      "stem": "A 66-year-old man on amiodarone for ventricular tachycardia develops thyrotoxicosis (TSH <0.01, high free T4). Thyroid ultrasound shows a normal-sized gland with absent vascularity on color-flow Doppler and low RAIU. What is the diagnosis and first-line therapy?",
+      "options": [
+        {
+          "text": "Type 1 AIT treated with high-dose methimazole",
+          "rationale": "Incorrect. Type 1 AIT occurs in underlying nodular goiter/Graves disease and shows INCREASED Doppler vascularity."
+        },
+        {
+          "text": "Type 2 destructive thyroiditis treated with oral prednisone",
+          "rationale": "Correct. Type 2 AIT is a drug-induced destructive thyroiditis in a normal gland showing absent Doppler flow, best treated with systemic glucocorticoids."
+        },
+        {
+          "text": "Factitious thyrotoxicosis treated with cholestyramine",
+          "rationale": "Incorrect. Factitious thyrotoxicosis features low serum thyroglobulin from exogenous levothyroxine ingestion."
+        },
+        {
+          "text": "TSH-secreting pituitary adenoma treated with octreotide",
+          "rationale": "Incorrect. A TSHoma presents with elevated or inappropriately normal TSH alongside high free T4."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Amiodarone and the Thyroid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G123",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Graves Orbitopathy Contraindication to Radioactive Iodine",
+      "stem": "A 44-year-old smoker with Graves disease has active moderate-to-severe thyroid eye disease with proptosis, diplopia, and periorbital edema. Why should radioactive iodine-131 ablation be avoided?",
+      "options": [
+        {
+          "text": "RAI increases risk of anaplastic thyroid carcinoma",
+          "rationale": "Incorrect. Therapeutic I-131 for Graves disease does not cause anaplastic thyroid cancer."
+        },
+        {
+          "text": "RAI causes permanent hypoparathyroidism in smokers",
+          "rationale": "Incorrect. Hypoparathyroidism is a complication of thyroidectomy, not RAI."
+        },
+        {
+          "text": "RAI can precipitate or worsen active Graves ophthalmopathy",
+          "rationale": "Correct. RAI triggers a surge in TSH-receptor antibodies that worsens active thyroid orbitopathy, especially in smokers; smoking cessation and antithyroid drugs or surgery are preferred."
+        },
+        {
+          "text": "RAI is ineffective when TSH-receptor antibodies are positive",
+          "rationale": "Incorrect. RAI effectively ablates hyperfunctioning Graves thyroid tissue, but worsens eye disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrine Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613062/",
+          "locator": "Graves Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G124",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thyroid Nodule Initial Evaluation Algorithm",
+      "stem": "A 48-year-old woman is found to have a solitary 2.2 cm firm right thyroid nodule on routine exam. Serum TSH is 0.04 mIU/L (suppressed). What is the most appropriate next diagnostic test?",
+      "options": [
+        {
+          "text": "Immediate fine-needle aspiration biopsy of the nodule",
+          "rationale": "Incorrect. When TSH is suppressed, a radionuclide scan is performed first because hyperfunctioning ('hot') nodules are almost never malignant and do not require FNA."
+        },
+        {
+          "text": "Serum calcitonin and CEA measurement alone",
+          "rationale": "Incorrect. Routine calcitonin screening is not the primary next step for a nodule with suppressed TSH."
+        },
+        {
+          "text": "Empiric levothyroxine suppression therapy for 6 months",
+          "rationale": "Incorrect. Levothyroxine is contraindicated in a patient with already suppressed TSH."
+        },
+        {
+          "text": "Radionuclide iodine-123 or technetium thyroid uptake scan",
+          "rationale": "Correct. A suppressed TSH indicates possible toxic adenoma; a radionuclide scan distinguishes a hot nodule (benign, treat hyperthyroidism) from a cold nodule (requires ultrasound-guided FNA)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Thyroid Nodules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G125",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Papillary Thyroid Carcinoma Nuclear Pathology and Surveillance Marker",
+      "stem": "A 36-year-old woman undergoes FNA of a 1.8 cm hypoechoic thyroid nodule with microcalcifications. Cytology shows Orphan Annie eye optically clear nuclei, nuclear grooves, and psammoma bodies. After total thyroidectomy and RAI ablation, which serum marker is used to monitor for recurrence?",
+      "options": [
+        {
+          "text": "Serum thyroglobulin with anti-thyroglobulin antibodies",
+          "rationale": "Correct. Thyroglobulin is produced exclusively by thyroid follicular cells and is the primary tumor marker for differentiated (papillary/follicular) thyroid carcinoma recurrence."
+        },
+        {
+          "text": "Serum calcitonin and carcinoembryonic antigen",
+          "rationale": "Incorrect. Calcitonin and CEA are tumor markers for medullary thyroid carcinoma (parafollicular C-cell origin)."
+        },
+        {
+          "text": "Serum chromogranin A and 5-HIAA",
+          "rationale": "Incorrect. Chromogranin A and 5-HIAA monitor neuroendocrine/carcinoid tumors."
+        },
+        {
+          "text": "Serum alpha-fetoprotein and beta-hCG",
+          "rationale": "Incorrect. AFP and beta-hCG monitor germ cell tumors and hepatocellular carcinoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Thyroid Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G126",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Factitious Thyrotoxicosis vs Thyroiditis Lab Distinction",
+      "stem": "A 31-year-old woman presents with weight loss, tremor, palpitations, suppressed TSH, elevated free T4, and near-zero 24-hour radioactive iodine uptake. Her thyroid gland is non-tender and normal in size. Which test distinguishes exogenous levothyroxine ingestion from painless thyroiditis?",
+      "options": [
+        {
+          "text": "Elevated TSH-receptor stimulating immunoglobulin",
+          "rationale": "Incorrect. TSI is elevated in Graves disease (which has HIGH RAIU), not in factitious thyrotoxicosis or painless thyroiditis."
+        },
+        {
+          "text": "Suppressed or undetectable serum thyroglobulin level",
+          "rationale": "Correct. Exogenous thyroid hormone suppresses endogenous thyroid secretion, causing low/undetectable thyroglobulin, whereas destructive thyroiditis releases large amounts of thyroglobulin."
+        },
+        {
+          "text": "Elevated erythrocyte sedimentation rate above 60 mm/h",
+          "rationale": "Incorrect. High ESR is characteristic of painful subacute de Quervain thyroiditis, not painless thyroiditis or factitious thyrotoxicosis."
+        },
+        {
+          "text": "Positive anti-thyroid peroxidase antibody titer",
+          "rationale": "Incorrect. Anti-TPO may be positive in painless/postpartum thyroiditis, but thyroglobulin directly differentiates exogenous from endogenous hormone."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hyperthyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G127",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Levothyroxine Dose Adjustment in Pregnancy",
+      "stem": "A 29-year-old woman with Hashimoto hypothyroidism stable on levothyroxine 75 µg daily learns she is 5 weeks pregnant. What immediate change should be made to her levothyroxine regimen?",
+      "options": [
+        {
+          "text": "Reduce dose by 25% to prevent fetal thyrotoxicosis",
+          "rationale": "Incorrect. Pregnancy increases thyroid hormone requirements; reducing the dose risks maternal and fetal hypothyroidism and impaired fetal neurodevelopment."
+        },
+        {
+          "text": "Stop levothyroxine until the second trimester",
+          "rationale": "Incorrect. The fetus relies entirely on maternal T4 during the first trimester for brain development."
+        },
+        {
+          "text": "Increase weekly dose by 25 to 30% immediately",
+          "rationale": "Correct. Increased TBG, placental deiodinase, and fetal demand raise T4 needs by 25–30% early in pregnancy (e.g., adding 2 extra pills per week) with TSH checks every 4 weeks."
+        },
+        {
+          "text": "Switch from levothyroxine to liothyronine (T3) monotherapy",
+          "rationale": "Incorrect. T3 does not cross the fetal blood-brain barrier adequately; levothyroxine (T4) is strictly required in pregnancy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Thyroid Disease in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G128",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Euthyroid Sick Syndrome (Non-Thyroidal Illness)",
+      "stem": "A 69-year-old man in the ICU for septic shock has thyroid function tests showing low total T3, normal free T4, mildly low TSH (0.35 mIU/L), and elevated reverse T3 (rT3). He has no history of thyroid disease. What is the appropriate management?",
+      "options": [
+        {
+          "text": "Start intravenous levothyroxine 200 µg loading dose",
+          "rationale": "Incorrect. Thyroid hormone replacement in non-thyroidal illness does not improve survival and can provoke arrhythmias."
+        },
+        {
+          "text": "Start oral liothyronine 25 µg twice daily",
+          "rationale": "Incorrect. T3 supplementation is not indicated in euthyroid sick syndrome."
+        },
+        {
+          "text": "Start oral methimazole 10 mg twice daily",
+          "rationale": "Incorrect. Mild TSH suppression in critical illness reflects central downregulation, not hyperthyroidism."
+        },
+        {
+          "text": "Treat underlying sepsis and recheck TFTs after recovery",
+          "rationale": "Correct. Non-thyroidal illness syndrome (low T3, high rT3 from inhibited 5'-deiodinase) is an adaptive response to critical illness and resolves upon recovery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Non-Thyroidal Illness",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G129",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Subclinical Hypothyroidism Treatment Threshold",
+      "stem": "An asymptomatic 55-year-old woman has a repeat TSH of 12.4 mIU/L with a normal free T4 and positive anti-TPO antibodies. What is the recommended management?",
+      "options": [
+        {
+          "text": "Initiate oral levothyroxine replacement therapy",
+          "rationale": "Correct. Guidelines recommend treating subclinical hypothyroidism when TSH is persistently ≥10 mIU/L (or lower if symptomatic, pregnant, or planning pregnancy)."
+        },
+        {
+          "text": "Observe without therapy until free T4 falls below normal",
+          "rationale": "Incorrect. TSH ≥10 mIU/L with positive anti-TPO carries high progression risk and cardiovascular morbidity, warranting treatment."
+        },
+        {
+          "text": "Administer radioactive iodine-131 ablation",
+          "rationale": "Incorrect. RAI is for hyperthyroidism, not hypothyroidism."
+        },
+        {
+          "text": "Start oral potassium iodide drops daily",
+          "rationale": "Incorrect. Excess iodine can worsen Hashimoto hypothyroidism (Wolff-Chaikoff effect)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrine Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613062/",
+          "locator": "Hypothyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G130",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hashimoto Thyroiditis Associated Malignancy",
+      "stem": "A 62-year-old woman with a 15-year history of Hashimoto thyroiditis develops a rapidly enlarging, firm, painless thyroid mass over 6 weeks causing mild dysphagia. Which thyroid malignancy is specifically associated with long-standing Hashimoto thyroiditis?",
+      "options": [
+        {
+          "text": "Medullary thyroid carcinoma of C-cell origin",
+          "rationale": "Incorrect. Medullary thyroid cancer is linked to RET mutations and MEN 2, not Hashimoto thyroiditis."
+        },
+        {
+          "text": "Primary thyroid diffuse large B-cell lymphoma",
+          "rationale": "Correct. Chronic autoimmune lymphocytic stimulation in Hashimoto thyroiditis confers a significantly increased risk of primary thyroid B-cell lymphoma (MALT or DLBCL)."
+        },
+        {
+          "text": "Follicular thyroid carcinoma with hematogenous spread",
+          "rationale": "Incorrect. Follicular carcinoma is associated with iodine deficiency and RAS/PAX8-PPARγ alterations."
+        },
+        {
+          "text": "Hürthle cell adenoma of the parathyroid gland",
+          "rationale": "Incorrect. Hürthle cells occur in thyroiditis, but parathyroid tumors are unrelated to Hashimoto."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hashimoto Thyroiditis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G131",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Levothyroxine Malabsorption Drug Interactions",
+      "stem": "A 58-year-old woman on stable levothyroxine 100 µg daily has a newly elevated TSH of 14.5 mIU/L despite claiming full adherence. She recently began taking calcium carbonate, ferrous sulfate, and omeprazole with breakfast alongside her levothyroxine. What is the best initial intervention?",
+      "options": [
+        {
+          "text": "Double her levothyroxine dose to 200 µg daily",
+          "rationale": "Incorrect. Doubling the dose without fixing malabsorption risks iatrogenic thyrotoxicosis once spacing is corrected."
+        },
+        {
+          "text": "Switch to desiccated porcine thyroid extract",
+          "rationale": "Incorrect. Desiccated thyroid has variable T4/T3 ratios and still suffers from cation-binding malabsorption."
+        },
+        {
+          "text": "Take levothyroxine on an empty stomach 4 hours apart from calcium and iron",
+          "rationale": "Correct. Calcium, iron, sucralfate, and bile acid sequestrants bind levothyroxine in the gut; separating them by 4 hours and taking levothyroxine fasting restores absorption."
+        },
+        {
+          "text": "Check pituitary MRI for a TSH-secreting adenoma",
+          "rationale": "Incorrect. A TSHoma causes high free T4 with non-suppressed TSH, whereas malabsorption lowers free T4 and raises TSH."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrine Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613062/",
+          "locator": "Hypothyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G132",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Riedel Fibrosing Thyroiditis and IgG4-Related Disease",
+      "stem": "A 51-year-old man presents with a painless, rock-hard ('woody'), fixed thyroid mass causing progressive stridor and dysphagia, along with retroperitoneal fibrosis. Biopsy shows dense keloid-like fibrosis extending beyond the thyroid capsule without malignant cells. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Anaplastic undifferentiated thyroid carcinoma",
+          "rationale": "Incorrect. Anaplastic carcinoma mimics Riedel clinically but shows pleomorphic giant/spindle malignant cells on biopsy."
+        },
+        {
+          "text": "Subacute granulomatous de Quervain thyroiditis",
+          "rationale": "Incorrect. De Quervain thyroiditis is tender, painful, and shows multinucleated giant cell granulomas without extrathyroidal fibrosis."
+        },
+        {
+          "text": "Silent lymphocytic postpartum thyroiditis",
+          "rationale": "Incorrect. Silent thyroiditis presents with a soft, small gland and transient hyper- then hypothyroidism."
+        },
+        {
+          "text": "Riedel thyroiditis within IgG4-related disease spectrum",
+          "rationale": "Correct. Riedel thyroiditis is a rare invasive fibrosing thyroiditis associated with IgG4-related systemic fibroinflammatory disease (e.g., retroperitoneal fibrosis)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Thyroiditis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G133",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Diabetic Ketoacidosis Cerebral Edema Warning in Young Patients",
+      "stem": "A 15-year-old girl receiving IV fluids and insulin for severe DKA develops sudden severe headache, bradycardia, rising blood pressure, and lethargy 6 hours into treatment. What is the most urgent immediate intervention?",
+      "options": [
+        {
+          "text": "Administer intravenous mannitol or 3% hypertonic saline",
+          "rationale": "Correct. Cerebral edema (Cushing triad: bradycardia, hypertension, altered sensorium) is the leading cause of DKA mortality in youth and requires immediate IV mannitol (0.5–1 g/kg) or 3% hypertonic saline."
+        },
+        {
+          "text": "Administer an additional 2 L bolus of 0.9% normal saline",
+          "rationale": "Incorrect. Rapid excess fluid boluses worsen cerebral edema."
+        },
+        {
+          "text": "Administer intravenous sodium bicarbonate 2 mEq/kg",
+          "rationale": "Incorrect. Bicarbonate is an independent risk factor for worsening cerebral edema in DKA."
+        },
+        {
+          "text": "Perform an urgent diagnostic lumbar puncture",
+          "rationale": "Incorrect. Lumbar puncture is contraindicated in suspected raised ICP/cerebral edema due to herniation risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Adult Diabetic Ketoacidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+          "locator": "Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G134",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thyroid Function Test Interference by Biotin",
+      "stem": "An asymptomatic 42-year-old woman taking over-the-counter high-dose hair-growth supplements (biotin 10 mg/day) has routine labs showing TSH 0.02 mIU/L, markedly elevated free T4, and positive TRAb, mimicking Graves disease. What is the best next step?",
+      "options": [
+        {
+          "text": "Start oral methimazole 20 mg daily immediately",
+          "rationale": "Incorrect. Treating a biochemical assay artifact in a clinically euthyroid patient causes iatrogenic hypothyroidism."
+        },
+        {
+          "text": "Hold biotin for 48 to 72 hours and repeat TFTs",
+          "rationale": "Correct. High-dose biotin interferes with streptavidin-biotin immunoassays, falsely lowering TSH (sandwich assay) and falsely raising free T4/TRAb (competitive assays)."
+        },
+        {
+          "text": "Schedule urgent radioactive iodine-131 ablation",
+          "rationale": "Incorrect. RAI should never be given without confirming true clinical and biochemical hyperthyroidism."
+        },
+        {
+          "text": "Order a pituitary MRI for central hyperthyroidism",
+          "rationale": "Incorrect. Central hyperthyroidism shows elevated/normal TSH, not suppressed TSH."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Thyroid Function Testing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G135",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diabetic Retinopathy Screening Schedule in T1DM vs T2DM",
+      "stem": "A 51-year-old man is newly diagnosed with type 2 diabetes mellitus (HbA1c 8.4%). According to ADA Standards of Care, when should his first dilated comprehensive eye examination be performed?",
+      "options": [
+        {
+          "text": "Five years after the date of diagnosis",
+          "rationale": "Incorrect. The 5-year rule applies to type 1 diabetes, not type 2 diabetes."
+        },
+        {
+          "text": "Only if he develops blurred vision or floaters",
+          "rationale": "Incorrect. Vision-threatening proliferative retinopathy is often asymptomatic until vitreous hemorrhage occurs."
+        },
+        {
+          "text": "At the time of initial diabetes diagnosis",
+          "rationale": "Correct. Because T2DM often goes undiagnosed for years, a dilated eye exam is required immediately at diagnosis (whereas T1DM starts within 5 years of onset)."
+        },
+        {
+          "text": "After HbA1c exceeds 10% on two occasions",
+          "rationale": "Incorrect. Retinopathy screening is mandatory at T2DM diagnosis regardless of HbA1c level."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Retinopathy, Neuropathy, and Foot Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G136",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sulfonylurea-Induced Refractory Hypoglycemia Antidote",
+      "stem": "A 71-year-old man with CKD accidentally doubles his glibenclamide dose and experiences recurrent episodes of blood glucose <45 mg/dL despite multiple IV D50W boluses and a D10W infusion. Which pharmacologic agent directly halts endogenous insulin release?",
+      "options": [
+        {
+          "text": "Intravenous hydrocortisone 100 mg every 6 hours",
+          "rationale": "Incorrect. Steroids do not directly suppress sulfonylurea-stimulated beta-cell insulin release."
+        },
+        {
+          "text": "Oral acarbose 50 mg three times daily",
+          "rationale": "Incorrect. Acarbose delays carbohydrate absorption and would worsen acute hypoglycemia management."
+        },
+        {
+          "text": "Intramuscular glucagon 1 mg repeated hourly",
+          "rationale": "Incorrect. Glucagon stimulates glycogenolysis transiently and can paradoxically trigger further insulin release."
+        },
+        {
+          "text": "Subcutaneous octreotide 50 to 100 µg every 6 hours",
+          "rationale": "Correct. Octreotide (somatostatin analog) directly inhibits pancreatic beta-cell calcium channels and suppresses sulfonylurea-induced insulin secretion, preventing rebound hypoglycemia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hypoglycemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G137",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gestational Diabetes Mellitus First-Line Pharmacotherapy",
+      "stem": "A 31-year-old pregnant woman at 28 weeks gestation diagnosed with gestational diabetes has persistent fasting blood glucose of 108–118 mg/dL despite 2 weeks of medical nutrition therapy and exercise. Per ADA guidelines, what is the preferred first-line medication?",
+      "options": [
+        {
+          "text": "Subcutaneous insulin because it does not cross the placenta",
+          "rationale": "Correct. Insulin is the ADA-preferred first-line pharmacologic therapy for GDM because it does not cross the placenta and allows precise glycemic titration."
+        },
+        {
+          "text": "Oral glibenclamide because it lowers neonatal hypoglycemia",
+          "rationale": "Incorrect. Glyburide crosses the placenta and is associated with higher neonatal hypoglycemia and macrosomia than insulin."
+        },
+        {
+          "text": "Oral empagliflozin for maternal weight control",
+          "rationale": "Incorrect. SGLT2 inhibitors are not approved or recommended in pregnancy."
+        },
+        {
+          "text": "Subcutaneous semaglutide once weekly",
+          "rationale": "Incorrect. GLP-1 receptor agonists are contraindicated in pregnancy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Management of Diabetes in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G138",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Anaplastic Thyroid Carcinoma Clinical Presentation",
+      "stem": "A 76-year-old man presents with a stony-hard anterior neck mass that tripled in size over 3 weeks, causing hoarseness, dysphagia, and stridor. Biopsy shows sheets of pleomorphic spindle and giant cells with high mitotic index and BRAF V600E positivity. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Papillary thyroid microcarcinoma",
+          "rationale": "Incorrect. Papillary carcinoma is indolent and slow-growing with >95% 10-year survival."
+        },
+        {
+          "text": "Anaplastic thyroid carcinoma (stage IV)",
+          "rationale": "Correct. Rapidly expanding, locally invasive neck mass in an elderly patient with pleomorphic spindle/giant cells is classic for anaplastic thyroid carcinoma (automatically stage IV); BRAF/MEK inhibitors (dabrafenib + trametinib) are used if BRAF V600E-positive."
+        },
+        {
+          "text": "Follicular thyroid adenoma",
+          "rationale": "Incorrect. Follicular adenomas are benign, encapsulated, slow-growing nodules."
+        },
+        {
+          "text": "Subacute viral thyroiditis",
+          "rationale": "Incorrect. Subacute thyroiditis presents with pain and granulomas, not pleomorphic mitotic cells."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Thyroid Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G139",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thyroid Hormone Resistance vs TSH-Secreting Pituitary Adenoma",
+      "stem": "A 38-year-old man has elevated free T4 (2.6 ng/dL) and elevated TSH (6.8 mIU/L). Which finding strongly favors a TSH-secreting pituitary adenoma over thyroid hormone resistance syndrome?",
+      "options": [
+        {
+          "text": "Elevated serum anti-TPO antibodies",
+          "rationale": "Incorrect. Anti-TPO antibodies indicate autoimmune thyroiditis and do not distinguish TSHoma from RTH."
+        },
+        {
+          "text": "Elevated TSH response after TRH stimulation",
+          "rationale": "Incorrect. RTH shows a normal/exaggerated TSH response to TRH, whereas a TSHoma shows a blunted/flat response."
+        },
+        {
+          "text": "Elevated molar ratio of alpha-subunit to TSH and pituitary macroadenoma",
+          "rationale": "Correct. TSHomas characteristically secrete excess glycoprotein alpha-subunit (high alpha-subunit/TSH molar ratio), have elevated SHBG, and show a pituitary adenoma on MRI."
+        },
+        {
+          "text": "Autosomal dominant mutation in THRB gene",
+          "rationale": "Incorrect. THRB (thyroid hormone receptor beta) mutation confirms thyroid hormone resistance syndrome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Central Hyperthyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G140",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Teplizumab Delay of Stage 3 Type 1 Diabetes",
+      "stem": "A 12-year-old girl whose brother has type 1 diabetes screens positive for anti-GAD65 and anti-IA2 antibodies and has impaired glucose tolerance on OGTT (Stage 2 T1DM) without overt symptoms. Which monoclonal antibody can delay progression to clinical Stage 3 T1DM?",
+      "options": [
+        {
+          "text": "Rituximab targeting CD20 on B lymphocytes",
+          "rationale": "Incorrect. Rituximab is not approved for delaying Stage 2 to Stage 3 type 1 diabetes."
+        },
+        {
+          "text": "Tocilizumab targeting interleukin-6 receptor",
+          "rationale": "Incorrect. Tocilizumab is used in rheumatoid arthritis, GCA, and cytokine release syndrome."
+        },
+        {
+          "text": "Ustekinumab targeting IL-12 and IL-23",
+          "rationale": "Incorrect. Ustekinumab is approved for psoriasis and inflammatory bowel disease."
+        },
+        {
+          "text": "Teplizumab targeting CD3 on T lymphocytes",
+          "rationale": "Correct. Teplizumab (anti-CD3 monoclonal antibody) is FDA-approved to delay progression from Stage 2 to Stage 3 clinical type 1 diabetes in patients ≥8 years."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Prevention or Delay of Diabetes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G141",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Charcot Neuroarthropathy Acute Management",
+      "stem": "A 57-year-old man with long-standing diabetic peripheral neuropathy presents with a warm, markedly swollen, erythematous right midfoot after a minor twist, with minimal pain, intact skin, normal WBC count, and midfoot subluxation on X-ray. What is the primary initial management?",
+      "options": [
+        {
+          "text": "Immediate strict off-loading in a total contact cast",
+          "rationale": "Correct. Acute Charcot foot requires immediate immobilization and non-weight-bearing off-loading (total contact cast) to prevent progressive rocker-bottom collapse and ulceration."
+        },
+        {
+          "text": "Six weeks of intravenous vancomycin and cefepime",
+          "rationale": "Incorrect. With intact skin and no systemic infection, this is acute Charcot neuroarthropathy rather than osteomyelitis."
+        },
+        {
+          "text": "Intra-articular triamcinolone corticosteroid injection",
+          "rationale": "Incorrect. Steroid injections worsen bone resorption and joint destruction in Charcot arthropathy."
+        },
+        {
+          "text": "Immediate below-knee surgical amputation",
+          "rationale": "Incorrect. Early immobilized Charcot foot is managed conservatively with off-loading, not amputation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Retinopathy, Neuropathy, and Foot Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G142",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Inpatient Glycemic Target for Critically Ill Patients",
+      "stem": "A 66-year-old man with type 2 diabetes is admitted to the medical ICU with septic shock and persistent blood glucose readings of 220–260 mg/dL. Based on NICE-SUGAR and ADA guidelines, what is the recommended target blood glucose range?",
+      "options": [
+        {
+          "text": "80 to 110 mg/dL using intensive insulin infusion",
+          "rationale": "Incorrect. NICE-SUGAR proved that tight control (81–108 mg/dL) increases severe hypoglycemia and 90-day mortality in ICU patients."
+        },
+        {
+          "text": "140 to 180 mg/dL using titrated IV insulin",
+          "rationale": "Correct. ADA recommends initiating insulin for persistent hyperglycemia ≥180 mg/dL and targeting 140–180 mg/dL for most critically ill patients."
+        },
+        {
+          "text": "200 to 250 mg/dL to avoid all hypoglycemia",
+          "rationale": "Incorrect. Persistent hyperglycemia >180 mg/dL increases nosocomial infections and ICU mortality."
+        },
+        {
+          "text": "Sliding-scale subcutaneous insulin alone without basal coverage",
+          "rationale": "Incorrect. Sliding-scale insulin alone is discouraged in hospitalized patients; IV insulin is preferred in critical illness."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Diabetes Care in the Hospital",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G143",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Postpartum Thyroiditis Classic Triphasic Course",
+      "stem": "A 29-year-old woman 3 months postpartum presents with palpitations, heat intolerance, painless small goiter, suppressed TSH, elevated free T4, positive anti-TPO antibodies, and low RAIU. How should she be managed?",
+      "options": [
+        {
+          "text": "Oral methimazole 20 mg daily for 18 months",
+          "rationale": "Incorrect. Postpartum thyroiditis is a destructive thyroiditis with low RAIU; antithyroid drugs do not stop release of preformed hormone."
+        },
+        {
+          "text": "Radioactive iodine ablation while pausing breastfeeding",
+          "rationale": "Incorrect. RAI is contraindicated during breastfeeding and unnecessary for self-limiting postpartum thyroiditis."
+        },
+        {
+          "text": "Propranolol for symptoms and serial TFTs for hypothyroid phase",
+          "rationale": "Correct. Beta-blockers (propranolol, safe in breastfeeding) manage the transient thyrotoxic phase, followed by monitoring for the subsequent hypothyroid phase (4–8 months postpartum)."
+        },
+        {
+          "text": "Immediate total thyroidectomy to prevent thyroid storm",
+          "rationale": "Incorrect. Surgery is never indicated for uncomplicated postpartum thyroiditis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Postpartum Thyroiditis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G144",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Follicular Thyroid Carcinoma vs Adenoma Diagnosis",
+      "stem": "A 46-year-old woman undergoes FNA of a 3 cm thyroid nodule, which returns Bethesda IV ('follicular neoplasm'). Why can FNA cytology alone NOT definitively distinguish follicular carcinoma from follicular adenoma?",
+      "options": [
+        {
+          "text": "Follicular cells cannot be stained with standard Papanicolaou stain",
+          "rationale": "Incorrect. Follicular cells stain readily on FNA smears."
+        },
+        {
+          "text": "Calcitonin immunohistochemistry is required for all follicular lesions",
+          "rationale": "Incorrect. Calcitonin identifies medullary thyroid carcinoma, not follicular carcinoma."
+        },
+        {
+          "text": "Psammoma bodies are only visible on frozen section",
+          "rationale": "Incorrect. Psammoma bodies are characteristic of papillary, not follicular, thyroid carcinoma."
+        },
+        {
+          "text": "Diagnosis requires demonstrating capsular or vascular invasion on histology",
+          "rationale": "Correct. Follicular carcinoma is defined by full-thickness capsular or lymphovascular invasion, which can only be evaluated on surgical excision specimens (or molecular testing for risk stratification)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Thyroid Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G145",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tirzepatide Dual Mechanism of Action",
+      "stem": "A 53-year-old man with type 2 diabetes and BMI 36 kg/m² is started on once-weekly subcutaneous tirzepatide, achieving a 2.1% HbA1c drop and 15% weight reduction. Which two incretin receptors does tirzepatide activate?",
+      "options": [
+        {
+          "text": "GIP and GLP-1 receptors as a dual agonist",
+          "rationale": "Correct. Tirzepatide is a dual glucose-dependent insulinotropic polypeptide (GIP) and glucagon-like peptide-1 (GLP-1) receptor agonist."
+        },
+        {
+          "text": "SGLT1 and SGLT2 cotransporters in the nephron",
+          "rationale": "Incorrect. Dual SGLT1/SGLT2 inhibition describes sotagliflozin, not tirzepatide."
+        },
+        {
+          "text": "PPAR-alpha and PPAR-gamma nuclear receptors",
+          "rationale": "Incorrect. Dual PPAR-alpha/gamma agonism describes saroglitazar, not tirzepatide."
+        },
+        {
+          "text": "DPP-4 enzyme and amylin receptors",
+          "rationale": "Incorrect. Tirzepatide does not inhibit DPP-4 or activate amylin receptors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes—2026",
+          "url": "https://diabetesjournals.org/care/issue/49/Supplement_1",
+          "locator": "Pharmacologic Approaches to Glycemic Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G146",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Diabetic Ketoacidosis Anion Gap Calculation and Ketone Assay",
+      "stem": "A 20-year-old man recovering from DKA has improving clinical status and venous pH 7.33, yet his bedside urine nitroprusside ketone test remains strongly positive (3+). Why does the urine nitroprusside test remain positive during DKA recovery?",
+      "options": [
+        {
+          "text": "It detects only beta-hydroxybutyrate which rises during recovery",
+          "rationale": "Incorrect. Nitroprusside does NOT detect beta-hydroxybutyrate; beta-hydroxybutyrate falls during recovery."
+        },
+        {
+          "text": "Beta-hydroxybutyrate converts to acetoacetate which nitroprusside detects",
+          "rationale": "Correct. During DKA resolution, beta-hydroxybutyrate is oxidized to acetoacetate; because nitroprusside reacts with acetoacetate/acetone (not beta-hydroxybutyrate), urine ketones may transiently appear worse."
+        },
+        {
+          "text": "Insulin infusion directly cross-reacts with nitroprusside strips",
+          "rationale": "Incorrect. Insulin does not cross-react with nitroprusside."
+        },
+        {
+          "text": "Normal saline causes false-positive urine nitroprusside reactions",
+          "rationale": "Incorrect. Normal saline does not cause false-positive urine ketones."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Adult Diabetic Ketoacidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560723/",
+          "locator": "Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G147",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Struma Ovarii Ectopic Hyperthyroidism",
+      "stem": "A 41-year-old woman presents with clinical hyperthyroidism, suppressed TSH, elevated free T4, elevated serum thyroglobulin, and near-zero neck RAIU. Pelvic ultrasound shows a 6 cm right ovarian mass that concentrates iodine-123 on whole-body scan. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Factitious thyrotoxicosis with incidental ovarian cyst",
+          "rationale": "Incorrect. Factitious thyrotoxicosis shows suppressed thyroglobulin and no ectopic radioiodine uptake."
+        },
+        {
+          "text": "Metastatic medullary thyroid carcinoma to the ovary",
+          "rationale": "Incorrect. Medullary thyroid carcinoma does not concentrate radioiodine or secrete thyroid hormone."
+        },
+        {
+          "text": "Struma ovarii (thyroid tissue within an ovarian teratoma)",
+          "rationale": "Correct. Struma ovarii is a monodermal ovarian teratoma composed predominantly of functional thyroid tissue causing low neck RAIU, high thyroglobulin, and pelvic radioiodine uptake."
+        },
+        {
+          "text": "Choriocarcinoma causing hCG-mediated Graves disease",
+          "rationale": "Incorrect. Choriocarcinoma stimulates the native thyroid gland, yielding HIGH neck RAIU."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Hyperthyroidism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G148",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Wolff-Chaikoff vs Jod-Basedow Phenomenon",
+      "stem": "A 72-year-old woman with a long-standing multinodular goiter receives iodinated IV contrast for coronary angiography. Three weeks later she develops atrial fibrillation, weight loss, suppressed TSH, and elevated free T4. What is this phenomenon called?",
+      "options": [
+        {
+          "text": "Wolff-Chaikoff effect of transient thyroid inhibition",
+          "rationale": "Incorrect. The Wolff-Chaikoff effect is temporary inhibition of thyroid hormone synthesis after an acute iodine load."
+        },
+        {
+          "text": "Pendred syndrome of impaired iodine organification",
+          "rationale": "Incorrect. Pendred syndrome is a congenital disorder causing sensorineural deafness and goitrous hypothyroidism."
+        },
+        {
+          "text": "Marine-Lenhart syndrome of Graves with cold nodule",
+          "rationale": "Incorrect. Marine-Lenhart syndrome refers to coexisting Graves disease and autonomous functioning nodules."
+        },
+        {
+          "text": "Jod-Basedow phenomenon of iodine-induced hyperthyroidism",
+          "rationale": "Correct. Excess iodine load (contrast dye or amiodarone) in a patient with autonomous nodular thyroid tissue triggers uncontrolled hormone synthesis (Jod-Basedow effect)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Iodine and the Thyroid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G149",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diabetic Amyotrophy (Lumbosacral Radiculoplexus Neuropathy)",
+      "stem": "A 64-year-old man with recently tightened type 2 diabetes control develops severe asymmetric burning pain in his right anterior thigh followed by marked quadriceps weakness, wasting, weight loss, and an absent right knee jerk. MRI lumbar spine is normal. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Diabetic amyotrophy from lumbosacral plexopathy",
+          "rationale": "Correct. Diabetic amyotrophy (Bruns-Garland syndrome) presents with acute/subacute asymmetric painful proximal thigh weakness, quadriceps atrophy, and weight loss, usually improving over months with supportive care."
+        },
+        {
+          "text": "Distal symmetric diabetic sensorimotor polyneuropathy",
+          "rationale": "Incorrect. Distal symmetric polyneuropathy presents insidiously with symmetric stocking-glove sensory loss, not acute asymmetric thigh wasting."
+        },
+        {
+          "text": "Cauda equina compression from lumbar disc herniation",
+          "rationale": "Incorrect. Normal lumbar MRI excludes cauda equina compression."
+        },
+        {
+          "text": "Guillain-Barré syndrome with lower-limb onset",
+          "rationale": "Incorrect. GBS is symmetric and ascending with generalized areflexia rather than isolated unilateral femoral/proximal thigh wasting."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ADA — Standards of Care in Diabetes",
+          "url": "https://professional.diabetes.org/standards-of-care",
+          "locator": "Neuropathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G150",
+      "unitId": "W5G-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Teprotumumab Mechanism in Active Thyroid Eye Disease",
+      "stem": "A 47-year-old woman with moderate-to-severe active Graves orbitopathy with 5 mm proptosis and diplopia is treated with intravenous teprotumumab. Which receptor does teprotumumab inhibit on orbital fibroblasts?",
+      "options": [
+        {
+          "text": "Interleukin-17A cytokine receptor",
+          "rationale": "Incorrect. IL-17A inhibitors (secukinumab) are used for psoriasis and ankylosing spondylitis."
+        },
+        {
+          "text": "Insulin-like growth factor-1 receptor (IGF-1R)",
+          "rationale": "Correct. Teprotumumab is a human monoclonal antibody blocking IGF-1R on orbital fibroblasts, which forms a signaling complex with TSHR to drive hyaluronan accumulation and proptosis."
+        },
+        {
+          "text": "Vascular endothelial growth factor receptor",
+          "rationale": "Incorrect. Anti-VEGF agents treat diabetic macular edema and wet AMD, not Graves proptosis."
+        },
+        {
+          "text": "Tumor necrosis factor-alpha receptor",
+          "rationale": "Incorrect. TNF-alpha inhibitors are not standard targeted therapy for Graves orbitopathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrine Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613062/",
+          "locator": "Graves Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

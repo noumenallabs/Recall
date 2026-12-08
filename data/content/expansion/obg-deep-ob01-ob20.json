@@ -1,0 +1,2205 @@
+{
+  "module": "obg-deep",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "OB01-N",
+      "unitId": "OB01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Preeclampsia, Eclampsia & HELLP Syndrome",
+      "note": "Preeclampsia: new-onset HTN >=140/90 after 20 weeks + proteinuria (>=300 mg/24h or PCR >=0.3) OR severe features (BP >=160/110, platelets <100k, Cr >1.1, AST/ALT >2x, pulmonary edema, visual/cerebral symptoms). Prevention: low-dose aspirin (81–150 mg/day) from 12–16 weeks in high-risk women. Acute severe HTN: IV labetalol, IV hydralazine, or oral nifedipine. Seizure prophylaxis/treatment: MAGNESIUM SULFATE (Pritchard/Zuspan; monitor patellar reflexes, RR >=12, urine >=30 mL/h; antidote = IV CALCIUM GLUCONATE). Definitive cure: delivery (37w without severe features; 34w with severe features; immediately for eclampsia/HELLP).",
+      "reviewTrap": "Trap: Loss of deep tendon (patellar) reflexes is the earliest clinical sign of magnesium sulfate toxicity; stop MgSO4 and give IV calcium gluconate.",
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Severe features, MgSO4, delivery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB02-N",
+      "unitId": "OB02",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Postpartum Hemorrhage (PPH): 4 Ts & Uterotonic Ladder",
+      "note": "PPH: blood loss >=1,000 mL (or >=500 mL vaginal with hypovolemia) within 24h (primary). 4 Ts: Tone (uterine atony = #1 cause, 70–80% — boggy soft uterus), Trauma (lacerations — firm contracted uterus with ongoing bleeding), Tissue (retained placenta), Thrombin (coagulopathy). Uterotonic ladder: (1) IV oxytocin first-line + bimanual massage + IV tranexamic acid (within 3h); (2) Methylergonovine (CONTRAINDICATED in HTN/preeclampsia!); (3) Carboprost (15-methyl PGF2-alpha — CONTRAINDICATED in ASTHMA!); (4) Misoprostol (PGE1). Refractory -> Bakri balloon tamponade, B-Lynch suture, uterine artery ligation, hysterectomy.",
+      "reviewTrap": "Trap: Methylergonovine is contraindicated in hypertension/preeclampsia, and carboprost (PGF2-alpha) is contraindicated in bronchial asthma.",
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "4 Ts and uterotonic contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB03-N",
+      "unitId": "OB03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Antepartum Hemorrhage: Placenta Previa vs Abruptio Placentae vs Vasa Previa",
+      "note": "Placenta previa: PAINLESS bright-red vaginal bleeding in 2nd/3rd trimester, soft non-tender uterus, normal FHR -> NEVER perform digital vaginal exam until USG excludes previa! Abruptio placentae (risk: HTN, cocaine, trauma): PAINFUL dark bleeding, rigid woody tender uterus, fetal distress, DIC risk -> stabilize + urgent delivery. Vasa previa (velamentous cord insertion crossing internal os): sudden painless bleeding IMMEDIATELY AFTER membrane rupture with acute fetal bradycardia/sinusoidal tracing (fetal blood — positive Apt test) -> emergency cesarean.",
+      "reviewTrap": "Trap: Digital pelvic examination is strictly contraindicated in late-pregnancy vaginal bleeding until ultrasound rules out placenta previa.",
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum & Obstetric Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Previa vs abruption",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB04-N",
+      "unitId": "OB04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Ectopic Pregnancy: Discriminatory Zone & Methotrexate Criteria",
+      "note": "95% tubal (ampulla #1; isthmus ruptures earliest). Risk factors: prior ectopic, PID/Chlamydia, tubal surgery, IUD failure. Triad: amenorrhea, abdominal pain, vaginal bleeding; serum beta-hCG fails to rise by >=53% in 48h and transvaginal USG shows empty uterus above discriminatory zone (~1,500–3,500 mIU/mL). Stable unruptured (<3.5–4 cm, no fetal cardiac activity, beta-hCG <5,000, normal LFT/RFT/CBC) -> IM methotrexate (monitor day 4 vs day 7 beta-hCG drop >=15%). Hemodynamically unstable or ruptured -> emergency laparoscopic salpingectomy.",
+      "reviewTrap": "Trap: In a hemodynamically stable unruptured ectopic pregnancy treated with single-dose methotrexate, serum beta-hCG must fall by at least 15% between DAY 4 and DAY 7.",
+      "anchors": [
+        {
+          "label": "StatPearls · Ectopic Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+          "locator": "Ampulla, methotrexate, day 4-7",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB05-N",
+      "unitId": "OB05",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Gestational Trophoblastic Disease: Complete vs Partial Mole & Choriocarcinoma",
+      "note": "Complete hydatidiform mole: 46,XX (empty ovum fertilized by duplicated haploid sperm — 100% paternal), NO fetal parts, markedly high beta-hCG (>100,000), 'snowstorm' USG, bilateral theca-lutein cysts, hyperemesis/early preeclampsia (<20w), 15–20% risk of gestational trophoblastic neoplasia (GTN). Partial mole: 69,XXY (triploid), fetal parts present, lower GTN risk (<5%). Treatment: suction D&C + weekly serial beta-hCG monitoring (strict contraception 6–12 mo). Choriocarcinoma (cytotrophoblast + syncytiotrophoblast, NO chorionic villi, hematogenous lung 'cannonball' mets) -> extremely chemosensitive (methotrexate for low-risk; EMA-CO for high-risk).",
+      "reviewTrap": "Trap: Preeclampsia developing BEFORE 20 weeks of gestation is pathognomonic of a molar pregnancy (or antiphospholipid syndrome).",
+      "anchors": [
+        {
+          "label": "StatPearls · Ectopic & Early Pregnancy Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+          "locator": "Trophoblastic hCG surveillance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB06-N",
+      "unitId": "OB06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Gestational Diabetes Mellitus (GDM) & Rh Isoimmunization",
+      "note": "GDM screening: 24–28 weeks (50g GCT -> 100g OGTT, or 75g DIPSI/IADPSG single-step). First-line therapy: diet/exercise -> INSULIN (does not cross placenta; metformin/glyburide second-line). Fetal risks: macrosomia, shoulder dystocia, neonatal hypoglycemia, RDS (delayed surfactant), caudal regression (pregestational DM). Rh-negative unsensitized mother (indirect Coombs negative): give Anti-D Ig (300 mcg IM) routinely at 28 weeks AND within 72 hours of delivering an Rh-positive baby (plus after miscarriage, ectopic, amniocentesis, trauma); Kleihauer-Betke test quantifies fetomaternal hemorrhage for extra doses.",
+      "reviewTrap": "Trap: Anti-D immunoglobulin (RhoGAM) is ONLY effective for unsensitized (indirect Coombs NEGATIVE) Rh-negative women; once sensitized, monitor fetal anemia via MCA peak systolic velocity Doppler.",
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia & Antenatal Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Antenatal surveillance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB07-N",
+      "unitId": "OB07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Normal Labor, Bishop Score & Intrapartum CTG Decelerations",
+      "note": "Stages of labor: Stage 1 (latent -> active >=6 cm to 10 cm), Stage 2 (10 cm to delivery), Stage 3 (delivery to placenta, active management with oxytocin prevents PPH). Bishop score (5 factors: dilation, effacement, station, consistency, position; >=8 favorable for oxytocin; <6 needs cervical ripening with dinoprostone/misoprostol/Foley). CTG ('VEAL CHOP'): Variable = Cord compression (amnioinfusion/reposition); Early = Head compression (benign); Accelerations = Okay (reassuring); Late = Placental insufficiency (reposition left lateral, O2, IV fluids, stop oxytocin, expedited delivery).",
+      "reviewTrap": "Trap: Never use misoprostol (PGE1) for labor induction in a woman with a prior cesarean scar (VBAC/TOLAC) due to high risk of uterine rupture.",
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs in Labor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "Cervical ripening and TOLAC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB08-N",
+      "unitId": "OB08",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Obstetric Emergencies: Shoulder Dystocia, Cord Prolapse & Uterine Rupture",
+      "note": "Shoulder dystocia ('turtle sign' — head retracts against perineum; macrosomia/GDM): NEVER apply fundal pressure or excessive downward neck traction (Erb palsy C5–C6)! Sequence: McRoberts maneuver (sharp maternal hip hyperflexion) + suprapubic pressure -> Woods corkscrew / Rubin / posterior arm delivery -> Zavanelli. Umbilical cord prolapse: immediate manual elevation of presenting part off the cord (knee-chest/Trendelenburg) + emergency C-section (never push cord back into uterus). Uterine rupture (prior classical C-section highest risk): sudden severe abdominal pain, loss of fetal station, acute fetal bradycardia, cessation of contractions -> emergency laparotomy.",
+      "reviewTrap": "Trap: Fundal pressure is strictly CONTRAINDICATED in shoulder dystocia because it further impacts the anterior shoulder behind the pubic symphysis and risks uterine rupture.",
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum & Intrapartum Emergencies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Shoulder dystocia and rupture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB09-N",
+      "unitId": "OB09",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Preterm Labor, Antenatal Corticosteroids & Tocolytics",
+      "note": "Preterm labor (regular contractions + cervical change at 20–36+6 weeks). Antenatal corticosteroids (betamethasone 12 mg IM q24h x2 or dexamethasone 6 mg IM q12h x4 between 24–34 weeks) reduce neonatal RDS, IVH, NEC, and mortality. Neuroprotection (<32 weeks): IV magnesium sulfate reduces cerebral palsy. Short-term tocolysis (48h to allow steroid effect): nifedipine (first-line CCB) or indomethacin (<32 weeks only — >32w causes premature PDA closure and oligohydramnios). PPROM: erythromycin + ampicillin latency antibiotics + steroids (deliver if chorioamnionitis).",
+      "reviewTrap": "Trap: Indomethacin tocolysis must NOT be used after 32 weeks of gestation because it causes premature closure of the fetal ductus arteriosus.",
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs & Tocolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "Steroids and indomethacin cutoff",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB10-N",
+      "unitId": "OB10",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Twin Gestation: Chorionicity, Lambda/T-Sign & TTTS",
+      "note": "Monozygotic twin timing: days 1–3 = dichorionic diamniotic (DCDA); days 4–8 = monochorionic diamniotic (MCDA — most common MZ); days 9–12 = monochorionic monoamniotic (MCMA — cord entanglement); >=13 days = conjoined. First-trimester USG determines chorionicity: Lambda (twin-peak) sign = DCDA; T-sign = MCDA. Twin-to-Twin Transfusion Syndrome (TTTS, exclusively in MCDA via arteriovenous anastomoses): donor twin = oligohydramnios ('stuck twin') + anemia + growth restriction; recipient twin = polyhydramnios + hydrops + polycythemia -> fetoscopic laser photocoagulation of placental anastomoses.",
+      "reviewTrap": "Trap: Twin-to-twin transfusion syndrome occurs in monochorionic (MCDA) twins ('T-sign' on first-trimester USG) and is definitively treated by fetoscopic laser ablation of anastomoses.",
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia & Multiple Gestation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Chorionicity and TTTS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB11-N",
+      "unitId": "OB11",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Endometriosis vs Adenomyosis",
+      "note": "Endometriosis: functional endometrial glands/stroma OUTSIDE the uterus (ovary = #1 site forming 'chocolate' endometrioma, pouch of Douglas/uterosacral ligaments -> fixed retroverted uterus, tender nodularity). Presents with dysmenorrhea, dyspareunia, dyschezia, and subfertility; gold standard diagnosis = laparoscopy ('powder-burn' lesions); first-line medical = NSAIDs + combined OCPs/progestins (GnRH agonists/danazol second-line). Adenomyosis: endometrial tissue INSIDE the myometrium -> multiparous woman >40y with uniformly enlarged, soft, globular, boggy tender uterus + heavy painful periods -> MRI/USG diagnosis; definitive cure = hysterectomy (or LNG-IUS).",
+      "reviewTrap": "Trap: Adenomyosis causes a uniformly enlarged, globular, boggy tender uterus in a multiparous woman >40y, whereas fibroids cause an asymmetric, firm, nodular uterus.",
+      "anchors": [
+        {
+          "label": "StatPearls · Endometriosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567777/",
+          "locator": "Laparoscopy and chocolate cyst",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Uterine Fibroids & Adenomyosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Globular uterus vs fibroids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB12-N",
+      "unitId": "OB12",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Polycystic Ovary Syndrome (PCOS): Rotterdam Criteria & Management",
+      "note": "Rotterdam criteria (2 of 3, after excluding thyroid/prolactin/NCCAH): (1) oligo/anovulation, (2) clinical/biochemical hyperandrogenism, (3) polycystic ovaries on USG ('string of pearls', >=12–20 follicles). Elevated LH:FSH ratio (>2:1), insulin resistance, low SHBG, acanthosis nigricans, and unopposed estrogen -> endometrial hyperplasia/cancer risk. Management: weight loss first-line; combined OCPs (cycle regulation, lowers free androgens, protects endometrium) + spironolactone (hirsutism); for ovulation induction in infertility, LETROZOLE (aromatase inhibitor) is first-line over clomiphene.",
+      "reviewTrap": "Trap: Letrozole (aromatase inhibitor) is now preferred first-line over clomiphene citrate for ovulation induction in women with PCOS.",
+      "anchors": [
+        {
+          "label": "StatPearls · PCOS & Gynecologic Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Rotterdam and letrozole",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB13-N",
+      "unitId": "OB13",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Cervical Cancer Screening, HPV & FIGO Staging/Management",
+      "note": "High-risk HPV 16 (#1 squamous cell carcinoma) and HPV 18 (adenocarcinoma) produce E6 (degrades p53) and E7 (inactivates Rb). Screening: Pap cytology q3y age 21–29; co-testing (Pap + hrHPV) q5y or primary hrHPV q5y age 30–65. Abnormal HSIL / persistent HPV 16/18 -> colposcopy + directed biopsy (acetowhite epithelium, punctation/mosaicism) -> LEEP/conization for CIN 2/3. Early invasive (FIGO IA1 -> conization/simple hysterectomy; IA2–IB2 -> radical Wertheim hysterectomy + pelvic lymphadenectomy); locally advanced (>=IB3 / IIB parametrial invasion) -> concurrent CISPLATIN-BASED CHEMORADIATION (never radical surgery).",
+      "reviewTrap": "Trap: Once cervical cancer invades the parametrium (FIGO Stage IIB or above) or tumor exceeds 4 cm (IB3), concurrent cisplatin chemoradiation — NOT radical hysterectomy — is standard of care.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "HPV E6/E7, screening, FIGO IIB",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB14-N",
+      "unitId": "OB14",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Endometrial Carcinoma & Postmenopausal Bleeding",
+      "note": "Postmenopausal bleeding MUST be evaluated as endometrial cancer until proven otherwise! Initial test: transvaginal ultrasound (endometrial stripe <=4 mm has >99% negative predictive value; >4 mm -> endometrial Pipelle biopsy). Type I (80%, endometrioid, PTEN mutation, estrogen-driven: obesity, PCOS, nulliparity, tamoxifen, unopposed estrogen; good prognosis). Type II (20%, serous/clear cell, TP53 mutation, atrophic endometrium, aggressive). Lynch syndrome (HNPCC, MMR defect) carries 40–60% lifetime endometrial cancer risk. Treatment: surgical staging (total hysterectomy + BSO + lymph node assessment).",
+      "reviewTrap": "Trap: Tamoxifen acts as an estrogen ANTAGONIST in the breast but an AGONIST in the endometrium, increasing the risk of endometrial hyperplasia and carcinoma.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical & Uterine Malignancies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Postmenopausal bleeding stripe 4mm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB15-N",
+      "unitId": "OB15",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Ovarian Tumors: Epithelial, Germ Cell & Sex Cord-Stromal Markers",
+      "note": "Epithelial (most common overall, postmenopausal; high-grade serous = #1 lethal, psammoma bodies, BRCA1/2, CA-125; protective: OCPs, multiparity, tubal ligation). Germ cell (young women <30y): mature cystic teratoma (dermoid — #1 benign ovarian tumor in reproductive age, Rokitansky protuberance, torsion risk), dysgerminoma (LDH, radiosensitive, 'fried-egg' cells), yolk sac/endodermal sinus (AFP, Schiller-Duval bodies), choriocarcinoma (beta-hCG). Sex cord-stromal: granulosa cell tumor (estrogen -> precocious puberty/postmenopausal bleeding, inhibin, Call-Exner bodies); Sertoli-Leydig (testosterone -> virilization, Reinke crystals). Meigs syndrome: ovarian fibroma + ascites + right pleural effusion.",
+      "reviewTrap": "Trap: Yolk sac tumor produces AFP with Schiller-Duval bodies, dysgerminoma elevates LDH, and granulosa cell tumor produces estrogen/inhibin with Call-Exner bodies.",
+      "anchors": [
+        {
+          "label": "StatPearls · Gynecologic Masses & Markers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Ovarian tumor markers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB16-N",
+      "unitId": "OB16",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Uterine Leiomyomas (Fibroids) & Red Degeneration in Pregnancy",
+      "note": "Most common benign uterine tumor; estrogen/progesterone responsive (shrink after menopause). Locations: submucosal (heaviest menorrhagia + infertility/miscarriage), intramural (most common), subserosal (pressure symptoms/pedunculated torsion). Red (carneous) degeneration occurs during 2nd/3rd trimester of pregnancy due to venous thrombosis/ischemia -> acute localized pain, low-grade fever, leukocytosis -> CONSERVATIVE management (analgesia/IV fluids; NEVER myomectomy during pregnancy due to catastrophic hemorrhage!). Medical: LNG-IUS, tranexamic acid, GnRH analogs; surgical: myomectomy (fertility) or hysterectomy.",
+      "reviewTrap": "Trap: Red degeneration of a fibroid during pregnancy is treated conservatively with analgesics and hydration — NEVER emergency myomectomy.",
+      "anchors": [
+        {
+          "label": "StatPearls · Uterine Fibroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Submucosal bleeding and red degeneration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB17-N",
+      "unitId": "OB17",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Contraception: MEC Category 4 Contraindications & Emergency Contraception",
+      "note": "Combined OCPs (inhibit LH surge/ovulation; reduce ovarian & endometrial cancer): absolute contraindications (WHO MEC 4) = migraine WITH aura, age >=35 smoking >=15 cig/day, history of VTE/DVT/PE, uncontrolled HTN (>=160/100), active breast cancer, <21 days postpartum. Copper-T IUD (380A, 10y): MOST EFFECTIVE emergency contraception (within 5 days/120h of unprotected sex), followed by ulipristal acetate (within 5d) and levonorgestrel 1.5 mg (within 72h). Progestin-only pills / DMPA / LNG-IUS are safe in breastfeeding and migraine with aura.",
+      "reviewTrap": "Trap: A copper IUD inserted within 5 days is the single most effective form of emergency contraception (even in obese women where oral levonorgestrel loses efficacy).",
+      "anchors": [
+        {
+          "label": "StatPearls · Contraception & Breastfeeding",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534767/",
+          "locator": "MEC 4 and emergency contraception",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB18-N",
+      "unitId": "OB18",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Primary Amenorrhea: Mullerian Agenesis vs AIS vs Turner vs Imperforate Hymen",
+      "note": "Imperforate hymen: cyclic pelvic pain, bluish bulging hymen, hematocolpos, normal breasts/uterus -> cruciate incision. Mullerian agenesis (MRKH syndrome, 46,XX): normal breasts, normal pubic/axillary hair, normal ovaries/testosterone, ABSENT uterus and upper 2/3 vagina, renal anomalies. Complete Androgen Insensitivity Syndrome (CAIS, 46,XY, AR mutation): normal breasts (peripheral aromatization), ABSENT/sparse pubic & axillary hair, blind vaginal pouch, absent uterus, male-range testosterone, intra-abdominal testes (remove AFTER puberty to prevent gonadoblastoma). Turner (45,XO): absent breasts, high FSH, streak ovaries, uterus present.",
+      "reviewTrap": "Trap: Both MRKH (46,XX) and CAIS (46,XY) have normal breasts and an absent uterus, but MRKH has NORMAL pubic/axillary hair and female testosterone whereas CAIS has ABSENT/sparse pubic/axillary hair and male-range testosterone.",
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Amenorrhea & Reproductive Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "MRKH vs CAIS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB19-N",
+      "unitId": "OB19",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Pelvic Anatomy: Ureter ('Water Under the Bridge'), Pudendal Block & Prolapse",
+      "note": "The ureter passes POSTERIOR/INFERIOR to the uterine artery ('water under the bridge') ~1.5–2 cm lateral to the cervix — the #1 site of iatrogenic ureteric injury during hysterectomy (other high-risk site: infundibulopelvic ligament containing ovarian vessels). Pudendal nerve (S2–S4) block uses the ISCHIAL SPINE as the transvaginal palpation landmark. Uterine prolapse primary supports: cardinal (Mackenrodt) and uterosacral ligaments (DeLancey Level I). Stress urinary incontinence (urethral hypermobility) -> pelvic floor Kegels -> mid-urethral sling; urge incontinence (detrusor overactivity) -> oxybutynin/mirabegron.",
+      "reviewTrap": "Trap: During hysterectomy, the ureter is most frequently injured where it passes directly UNDER the uterine artery ('water under the bridge') near the lateral cervix.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pudendal Nerve & Pelvic Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554736/",
+          "locator": "Ischial spine and ureteral course",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB20-N",
+      "unitId": "OB20",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Recurrent Pregnancy Loss, APS & Vulvovaginitis Differential",
+      "note": "Antiphospholipid syndrome (APS): >=3 consecutive early losses (<10w) OR >=1 unexplained fetal death >=10w OR severe preeclampsia <34w + persistent lupus anticoagulant / anticardiolipin / anti-beta2-GP1 (>=12w apart) -> prophylactic LMWH + low-dose aspirin in pregnancy (NEVER warfarin — teratogenic!). Vulvovaginitis: Bacterial vaginosis (Gardnerella, pH >4.5, clue cells, fishy whiff test -> metronidazole); Trichomoniasis (pH >4.5, motile flagellates, strawberry cervix -> oral metronidazole + treat partner); Candida (pH 4.0–4.5 normal, curdy discharge, pseudohyphae -> fluconazole/clotrimazole).",
+      "reviewTrap": "Trap: Vaginal pH stays NORMAL (4.0–4.5) in vulvovaginal candidiasis, whereas pH is ELEVATED (>4.5) in both bacterial vaginosis and trichomoniasis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Antiphospholipid Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430980/",
+          "locator": "LMWH + aspirin in pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "OB01-Q1",
+      "unitId": "OB01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Earliest sign and antidote of magnesium sulfate toxicity",
+      "stem": "A 29-year-old primigravida receiving IV magnesium sulfate for severe preeclampsia develops absent bilateral patellar reflexes and respiratory rate 10/min (serum Mg2+ 9.4 mg/dL). What is the immediate next step?",
+      "options": [
+        {
+          "text": "Switch to IV phenytoin immediately",
+          "rationale": "Does not reverse acute magnesium neuromuscular toxicity."
+        },
+        {
+          "text": "Give IV potassium chloride bolus",
+          "rationale": "Not an antidote for hypermagnesemia."
+        },
+        {
+          "text": "Continue MgSO4 and administer IV labetalol",
+          "rationale": "Continuing MgSO4 risks respiratory and cardiac arrest."
+        },
+        {
+          "text": "Stop MgSO4 infusion and give IV calcium gluconate",
+          "rationale": "Loss of DTRs is the earliest clinical sign of MgSO4 toxicity followed by respiratory depression; IV calcium gluconate is the rapid physiological antidote."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "MgSO4 toxicity antidote",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB01-Q2",
+      "unitId": "OB01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Preeclampsia prophylaxis in high-risk pregnancy",
+      "stem": "A 33-year-old woman with chronic hypertension and a prior pregnancy complicated by severe preeclampsia at 32 weeks presents at 12 weeks gestation. Which daily medication reduces her risk of recurrent preeclampsia?",
+      "options": [
+        {
+          "text": "Oral enalapril 10 mg daily",
+          "rationale": "ACE inhibitors are teratogenic (fetal renal dysgenesis/oligohydramnios)."
+        },
+        {
+          "text": "High-dose vitamin C and E",
+          "rationale": "RCTs showed no benefit in preventing preeclampsia."
+        },
+        {
+          "text": "Oral magnesium oxide throughout pregnancy",
+          "rationale": "Does not prevent preeclampsia."
+        },
+        {
+          "text": "Low-dose aspirin (81–150 mg/day) starting at 12–16 weeks",
+          "rationale": "Low-dose aspirin shifts prostacyclin/thromboxane balance to improve spiral artery remodeling and cut preterm preeclampsia risk."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Low-dose aspirin prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB01-Q3",
+      "unitId": "OB01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Management of HELLP syndrome at 31 weeks",
+      "stem": "A 30-year-old woman at 31 weeks gestation presents with RUQ epigastric pain, BP 166/108 mmHg, AST 340 U/L, platelets 58,000/mm3, LDH 920 U/L, and schistocytes on smear. After stabilizing BP and starting MgSO4, what is the definitive treatment?",
+      "options": [
+        {
+          "text": "Expectant management until 37 weeks",
+          "rationale": "Risks hepatic rupture, DIC, eclampsia, and maternal death."
+        },
+        {
+          "text": "High-dose IV cyclophosphamide",
+          "rationale": "Not indicated for HELLP."
+        },
+        {
+          "text": "Prompt delivery of the fetus and placenta",
+          "rationale": "HELLP syndrome (Hemolysis, Elevated Liver enzymes, Low Platelets) is a life-threatening maternal/fetal emergency cured only by delivery."
+        },
+        {
+          "text": "Therapeutic plasma exchange alone without delivery",
+          "rationale": "Delivery is mandatory; plasmapheresis is for TTP."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "HELLP delivery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB02-Q1",
+      "unitId": "OB02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Uterotonic contraindication in bronchial asthma",
+      "stem": "A 27-year-old woman with moderate persistent asthma develops uterine atony and heavy postpartum hemorrhage unresponsive to IV oxytocin and uterine massage. Which uterotonic agent MUST BE AVOIDED?",
+      "options": [
+        {
+          "text": "IV tranexamic acid",
+          "rationale": "Safe antifibrinolytic that reduces PPH mortality when given within 3 hours."
+        },
+        {
+          "text": "Methylergonovine",
+          "rationale": "Contraindicated in hypertension/preeclampsia, not asthma."
+        },
+        {
+          "text": "Carboprost (15-methyl PGF2-alpha)",
+          "rationale": "PGF2-alpha is a potent bronchoconstrictor that precipitates severe life-threatening status asthmaticus."
+        },
+        {
+          "text": "Misoprostol (PGE1)",
+          "rationale": "Safe in asthma (PGE1 is mildly bronchodilatory)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Carboprost asthma contraindication",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB02-Q2",
+      "unitId": "OB02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Differentiating laceration trauma from uterine atony in PPH",
+      "stem": "Ten minutes after a vacuum-assisted vaginal delivery of a 4.3-kg infant, a woman has brisk continuous bright-red vaginal bleeding; on abdominal exam the uterine fundus is rock-hard, midline, and well-contracted below the umbilicus. What is the most likely cause?",
+      "options": [
+        {
+          "text": "Uterine atony",
+          "rationale": "Atony presents with a soft, boggy, high uterine fundus."
+        },
+        {
+          "text": "Placenta accreta",
+          "rationale": "Presents with failure of placental separation."
+        },
+        {
+          "text": "Cervical or vaginal laceration",
+          "rationale": "Brisk bleeding despite a firm, well-contracted uterus points to obstetric trauma (cervical/vaginal tears) requiring thorough speculum inspection."
+        },
+        {
+          "text": "Late-onset endometritis",
+          "rationale": "Presents days postpartum with fever and foul lochia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Firm uterus laceration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB02-Q3",
+      "unitId": "OB02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Uterotonic contraindication in preeclampsia",
+      "stem": "A woman with severe preeclampsia (BP 168/104 mmHg) has persistent uterine atony after vaginal delivery despite oxytocin infusion. Which second-line uterotonic is STRICTLY CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "IV tranexamic acid",
+          "rationale": "Safe adjunct in PPH."
+        },
+        {
+          "text": "Carboprost (PGF2-alpha)",
+          "rationale": "Avoided in asthma; hypertension is the classic ergot contraindication."
+        },
+        {
+          "text": "Misoprostol (PGE1)",
+          "rationale": "Safe in hypertensive women."
+        },
+        {
+          "text": "Methylergonovine (ergometrine)",
+          "rationale": "Ergot alkaloids cause intense systemic vasoconstriction, precipitating hypertensive crisis, stroke, and eclampsia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Methylergonovine HTN contraindication",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB03-Q1",
+      "unitId": "OB03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Initial evaluation of painless third-trimester bleeding",
+      "stem": "A 32-year-old G3P2 with two prior cesarean deliveries presents at 33 weeks with sudden painless bright-red vaginal bleeding. Vitals are stable, uterus is soft and non-tender, and fetal heart tracing is reactive. What is the FIRST diagnostic step?",
+      "options": [
+        {
+          "text": "Discharge home if bleeding slows",
+          "rationale": "Requires placental localization and inpatient observation."
+        },
+        {
+          "text": "Immediate digital bimanual pelvic examination",
+          "rationale": "Strictly contraindicated until placenta previa is excluded."
+        },
+        {
+          "text": "Transabdominal/transvaginal ultrasound to localize placenta",
+          "rationale": "Always rule out placenta previa by ultrasound BEFORE any digital cervical exam to avoid catastrophic hemorrhage."
+        },
+        {
+          "text": "Immediate amniotomy to induce labor",
+          "rationale": "Contraindicated in placenta previa."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum & Obstetric Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Placenta previa USG first",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB03-Q2",
+      "unitId": "OB03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vasa previa acute presentation upon amniotomy",
+      "stem": "Immediately after artificial rupture of membranes in a woman at 38 weeks, painless bright-red bleeding begins and the fetal heart rate abruptly plunges to 60 bpm (sinusoidal pattern) while maternal BP remains normal. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Marginal placenta previa",
+          "rationale": "Causes maternal bleeding, not instantaneous fetal exsanguination upon ROM."
+        },
+        {
+          "text": "Ruptured vasa previa",
+          "rationale": "Unprotected fetal vessels crossing the internal os tear during ROM, causing rapid fetal exsanguination requiring emergency cesarean."
+        },
+        {
+          "text": "Bloody show of normal labor",
+          "rationale": "Never causes acute profound fetal bradycardia."
+        },
+        {
+          "text": "Cervical ectropion bleeding",
+          "rationale": "Benign spotting with normal fetal tracing."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum & Obstetric Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Vasa previa",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB03-Q3",
+      "unitId": "OB03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Abruptio placentae clinical hallmarks",
+      "stem": "A 36-year-old smoker with chronic hypertension at 34 weeks presents with sudden severe constant abdominal pain, dark vaginal bleeding, a rigid board-like tender uterus with high-frequency contractions, and fetal late decelerations. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Placental abruption",
+          "rationale": "Painful bleeding + rigid hypertonic uterus + fetal distress + HTN/smoking risk = premature separation of a normally implanted placenta."
+        },
+        {
+          "text": "Complete placenta previa",
+          "rationale": "Classically painless bright-red bleeding with a soft non-tender uterus."
+        },
+        {
+          "text": "Braxton Hicks contractions",
+          "rationale": "Irregular, painless, without bleeding or fetal distress."
+        },
+        {
+          "text": "Round ligament pain",
+          "rationale": "Brief sharp groin pain without bleeding or uterine rigidity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum & Obstetric Hemorrhage",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Abruptio placentae",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB04-Q1",
+      "unitId": "OB04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Methotrexate success criterion in unruptured ectopic pregnancy",
+      "stem": "A hemodynamically stable 26-year-old woman with a 2.5-cm unruptured left ampullary ectopic pregnancy (no fetal heartbeat, initial beta-hCG 2,800 mIU/mL) receives single-dose IM methotrexate. Which beta-hCG trend confirms successful medical response?",
+      "options": [
+        {
+          "text": "Any rise between Day 1 and Day 4 means failure",
+          "rationale": "A transient rise from Day 1 to Day 4 is completely normal."
+        },
+        {
+          "text": "Undetectable beta-hCG by Day 3",
+          "rationale": "Complete clearance typically takes several weeks."
+        },
+        {
+          "text": ">=15% decrease in beta-hCG from Day 4 to Day 7",
+          "rationale": "Beta-hCG often rises slightly between Day 1 and Day 4 due to trophoblast lysis; a >=15% fall from Day 4 to Day 7 confirms response."
+        },
+        {
+          "text": ">=50% decrease in beta-hCG within 24 hours",
+          "rationale": "Too early; Day 4 levels frequently exceed Day 1."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Ectopic Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+          "locator": "Day 4 to Day 7 hCG drop",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB04-Q2",
+      "unitId": "OB04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Most common anatomical site of ectopic pregnancy",
+      "stem": "Which segment of the fallopian tube is the MOST COMMON site of implantation in ectopic pregnancy?",
+      "options": [
+        {
+          "text": "Interstitial (cornual) segment",
+          "rationale": "Rare (<3%) but causes catastrophic late rupture."
+        },
+        {
+          "text": "Fimbrial segment",
+          "rationale": "Accounts for only ~5–10%."
+        },
+        {
+          "text": "Cervical canal",
+          "rationale": "Very rare (<1%)."
+        },
+        {
+          "text": "Ampullary segment",
+          "rationale": "Approximately 70–80% of ectopic pregnancies implant in the tubal ampulla (while the narrower isthmus ruptures earliest)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Ectopic Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+          "locator": "Ampullary site",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB04-Q3",
+      "unitId": "OB04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Contraindication to methotrexate in ectopic pregnancy",
+      "stem": "A 31-year-old woman with an unruptured 3-cm tubal ectopic pregnancy has BP 112/70 mmHg, serum beta-hCG 4,200 mIU/mL, and transvaginal ultrasound showing an embryo with VISIBLE FETAL CARDIAC ACTIVITY. What is the preferred treatment?",
+      "options": [
+        {
+          "text": "Expectant management with weekly hCG",
+          "rationale": "Unacceptable risk of tubal rupture."
+        },
+        {
+          "text": "Single-dose IM methotrexate",
+          "rationale": "High failure rate when fetal cardiac activity is present."
+        },
+        {
+          "text": "Laparoscopic salpingectomy",
+          "rationale": "Visible embryonic cardiac activity is a relative/strong contraindication to methotrexate due to high medical failure and rupture risk; surgery is preferred."
+        },
+        {
+          "text": "Oral mifepristone monotherapy",
+          "rationale": "Ineffective for tubal ectopic pregnancy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Ectopic Pregnancy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+          "locator": "Methotrexate contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB05-Q1",
+      "unitId": "OB05",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Complete hydatidiform mole karyotype and presentation",
+      "stem": "A 22-year-old woman at 13 weeks gestation has a uterus measuring 20 weeks, BP 152/96 mmHg with 2+ proteinuria, beta-hCG 240,000 mIU/mL, and a 'snowstorm' ultrasound with no fetus. What is the typical karyotype?",
+      "options": [
+        {
+          "text": "46,XX (paternal diploid)",
+          "rationale": "Complete mole results from fertilization of an empty ovum by one haploid sperm that duplicates (46,XX diploid, 100% paternal)."
+        },
+        {
+          "text": "47,XX,+21 (trisomy 21)",
+          "rationale": "Down syndrome."
+        },
+        {
+          "text": "69,XXY (triploid)",
+          "rationale": "Karyotype of a PARTIAL mole (which contains fetal parts)."
+        },
+        {
+          "text": "45,XO (monosomy X)",
+          "rationale": "Turner syndrome (cystic hygroma)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Ectopic & Early Pregnancy Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+          "locator": "Complete vs partial mole",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB05-Q2",
+      "unitId": "OB05",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Post-evacuation surveillance of molar pregnancy",
+      "stem": "After suction evacuation of a complete hydatidiform mole, why is reliable contraception (e.g., OCPs) strongly recommended during 6–12 months of serial beta-hCG surveillance?",
+      "options": [
+        {
+          "text": "Suction D&C causes permanent ovarian failure",
+          "rationale": "Fertility returns rapidly after evacuation."
+        },
+        {
+          "text": "OCPs directly kill residual choriocarcinoma cells",
+          "rationale": "OCPs provide contraception, not chemotherapy."
+        },
+        {
+          "text": "Pregnancy within 6 months always causes uterine rupture",
+          "rationale": "Masking malignant hCG rise is the primary reason."
+        },
+        {
+          "text": "A new pregnancy raises beta-hCG and masks gestational trophoblastic neoplasia",
+          "rationale": "Rising beta-hCG is the key marker of persistent GTN/choriocarcinoma; a new pregnancy confounds surveillance."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Ectopic & Early Pregnancy Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+          "locator": "Post-mole contraception",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB05-Q3",
+      "unitId": "OB05",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Histologic hallmark of gestational choriocarcinoma",
+      "stem": "Which microscopic feature definitively distinguishes malignant gestational choriocarcinoma from a benign hydatidiform mole or invasive mole?",
+      "options": [
+        {
+          "text": "Fetal nucleated red blood cells inside villous capillaries",
+          "rationale": "Seen in partial hydatidiform mole."
+        },
+        {
+          "text": "Decidualized stroma with Arias-Stella reaction",
+          "rationale": "Normal/ectopic pregnancy endometrial change."
+        },
+        {
+          "text": "Malignant cytotrophoblasts and syncytiotrophoblasts with ABSENT chorionic villi",
+          "rationale": "Complete absence of chorionic villi with extensive hemorrhage/necrosis distinguishes choriocarcinoma from molar disease."
+        },
+        {
+          "text": "Edematous hydropic chorionic villi with cisterns",
+          "rationale": "Characteristic of hydatidiform mole."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Ectopic & Early Pregnancy Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539860/",
+          "locator": "Choriocarcinoma absent villi",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB06-Q1",
+      "unitId": "OB06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Rh alloimmunization prophylaxis schedule",
+      "stem": "A 25-year-old G1P0 woman is O-negative with a negative indirect Coombs test at 28 weeks; her partner is O-positive. When should she receive 300 mcg IM Anti-D immunoglobulin (RhoGAM)?",
+      "options": [
+        {
+          "text": "Monthly throughout all three trimesters",
+          "rationale": "Standard prophylaxis is 28 weeks + postpartum (plus sensitizing events)."
+        },
+        {
+          "text": "At 28 weeks AND within 72 hours after delivering an Rh-positive newborn",
+          "rationale": "Routine antenatal dose at 28 weeks plus postnatal dose within 72 hours of Rh+ birth prevents >99% of RhD sensitization."
+        },
+        {
+          "text": "Only if her indirect Coombs test turns positive",
+          "rationale": "Anti-D is useless once the mother is already sensitized (Coombs positive)."
+        },
+        {
+          "text": "Only after delivery; antenatal doses are unnecessary",
+          "rationale": "Omitting the 28-week dose leaves ~1–2% risk of third-trimester sensitization."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia & Antenatal Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Anti-D schedule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB06-Q2",
+      "unitId": "OB06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line pharmacotherapy for gestational diabetes",
+      "stem": "A 30-year-old woman diagnosed with gestational diabetes at 26 weeks continues to have fasting glucose 108 mg/dL and 2-hour postprandial glucose 146 mg/dL despite 2 weeks of diet and exercise. What is the first-line pharmacologic agent?",
+      "options": [
+        {
+          "text": "Subcutaneous insulin",
+          "rationale": "Insulin does not cross the placenta and provides the safest, most titratable glycemic control in GDM."
+        },
+        {
+          "text": "Subcutaneous semaglutide (GLP-1 agonist)",
+          "rationale": "Contraindicated in pregnancy."
+        },
+        {
+          "text": "Oral pioglitazone",
+          "rationale": "Thiazolidinediones cross the placenta and are not recommended in pregnancy."
+        },
+        {
+          "text": "Oral empagliflozin (SGLT2 inhibitor)",
+          "rationale": "Contraindicated in pregnancy (fetal renal toxicity)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia & Antenatal Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "GDM insulin first-line",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB06-Q3",
+      "unitId": "OB06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Non-invasive monitoring of fetal anemia in Rh-sensitized pregnancy",
+      "stem": "In an already Rh-sensitized pregnant woman with critical anti-D titer (1:32), which non-invasive ultrasound Doppler measurement best detects moderate-to-severe fetal anemia?",
+      "options": [
+        {
+          "text": "Serial maternal indirect Coombs titers every week",
+          "rationale": "Once titer exceeds critical threshold, titers no longer correlate reliably with fetal hemoglobin."
+        },
+        {
+          "text": "Maternal uterine artery notching",
+          "rationale": "Predicts preeclampsia/IUGR, not fetal hemolytic anemia."
+        },
+        {
+          "text": "Fetal femur length-to-biparietal diameter ratio",
+          "rationale": "Evaluates skeletal dysplasia, not anemia."
+        },
+        {
+          "text": "Fetal middle cerebral artery peak systolic velocity (MCA-PSV)",
+          "rationale": "Anemic fetal blood has lower viscosity and higher cardiac output, raising MCA-PSV (>1.5 MoM indicates need for cordocentesis/transfusion)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia & Antenatal Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "MCA-PSV Doppler",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB07-Q1",
+      "unitId": "OB07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Contraindicated induction agent in prior cesarean scar",
+      "stem": "A 30-year-old G2P1 with one prior low-transverse cesarean section desires trial of labor (TOLAC) at 40+5 weeks with a Bishop score of 3. Which cervical ripening agent is STRICTLY CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Membrane sweeping",
+          "rationale": "Safe mechanical adjunct."
+        },
+        {
+          "text": "Misoprostol (PGE1)",
+          "rationale": "Misoprostol carries an unacceptably high (~4–6%) risk of uterine rupture in a scarred uterus; use mechanical Foley balloon instead."
+        },
+        {
+          "text": "Expectant management with NST",
+          "rationale": "Safe if maternal/fetal status is reassuring."
+        },
+        {
+          "text": "Transcervical Foley catheter balloon",
+          "rationale": "Mechanical ripening is the safest option in TOLAC."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs in Labor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "Misoprostol TOLAC contraindication",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB07-Q2",
+      "unitId": "OB07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Intrapartum late decelerations management",
+      "stem": "During oxytocin-augmented labor at 7 cm dilation, the cardiotocogram shows recurrent gradual fetal heart rate drops whose nadir occurs AFTER the peak of each uterine contraction (late decelerations) with minimal variability. What is the immediate first-line bundle?",
+      "options": [
+        {
+          "text": "Reassure; late decelerations indicate normal head compression",
+          "rationale": "Early decelerations indicate benign head compression, not late decelerations."
+        },
+        {
+          "text": "Increase oxytocin rate to speed delivery",
+          "rationale": "Worsens tachysystole and fetal hypoxemia."
+        },
+        {
+          "text": "Perform immediate forceps delivery at 7 cm dilation",
+          "rationale": "Operative vaginal delivery requires FULL (10 cm) cervical dilation."
+        },
+        {
+          "text": "Stop oxytocin, left lateral decubitus, IV fluid bolus, O2",
+          "rationale": "Late decelerations reflect uteroplacental insufficiency; immediate intrauterine resuscitation restores placental perfusion before deciding on delivery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs in Labor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "Late decelerations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB07-Q3",
+      "unitId": "OB07",
+      "format": "match",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "CTG tracing patterns and physiological causes (VEAL CHOP)",
+      "stem": "Match the fetal heart rate pattern to its primary mechanism:\n1. Variable decelerations — (a) Umbilical cord compression\n2. Early decelerations — (b) Fetal head compression\n3. Accelerations — (c) Reassuring fetal oxygenation\n4. Late decelerations — (d) Uteroplacental insufficiency",
+      "options": [
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps variable and late decelerations."
+        },
+        {
+          "text": "1-a, 2-d, 3-c, 4-b",
+          "rationale": "Swaps early and late decelerations."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "VEAL CHOP mnemonic accurately maps all four CTG patterns."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps variable and early decelerations."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs in Labor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "CTG interpretation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB08-Q1",
+      "unitId": "OB08",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "First-line maneuvers for shoulder dystocia",
+      "stem": "After delivery of the fetal head in a diabetic mother, the head retracts tightly against the perineum ('turtle sign') and the anterior shoulder fails to deliver with gentle traction. What are the immediate first-line maneuvers?",
+      "options": [
+        {
+          "text": "McRoberts hip hyperflexion and suprapubic pressure",
+          "rationale": "McRoberts flattens the sacral promontory and rotates the symphysis anteriorly; suprapubic pressure adducts the anterior shoulder."
+        },
+        {
+          "text": "Administer IV ergometrine to strengthen pushing",
+          "rationale": "Increases uterine contraction against an obstructed shoulder."
+        },
+        {
+          "text": "Immediate vacuum extraction on the delivered head",
+          "rationale": "Completely inappropriate once the head is already out."
+        },
+        {
+          "text": "Forceful fundal pressure and downward head traction",
+          "rationale": "Fundal pressure impacts the shoulder further and risks uterine rupture and Erb palsy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum & Intrapartum Emergencies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "McRoberts maneuver",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB08-Q2",
+      "unitId": "OB08",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Immediate bedside action in umbilical cord prolapse",
+      "stem": "Following spontaneous rupture of membranes at 6 cm dilation with an unengaged breech fetus, a pulsating loop of umbilical cord prolapses into the vagina and fetal heart rate drops to 70 bpm. While mobilizing emergency cesarean, what must the clinician do IMMEDIATELY?",
+      "options": [
+        {
+          "text": "Start high-dose oxytocin to accelerate vaginal delivery",
+          "rationale": "Worsens cord compression."
+        },
+        {
+          "text": "Push the prolapsed cord loop firmly back into the uterus",
+          "rationale": "Handling the cord triggers severe umbilical vasospasm."
+        },
+        {
+          "text": "Keep a sterile hand in the vagina elevating the presenting part off the cord",
+          "rationale": "Continuous manual elevation of the presenting part relieves cord compression until cesarean delivery."
+        },
+        {
+          "text": "Place the mother upright in high-Fowler position",
+          "rationale": "Gravity worsens cord compression; use knee-chest or Trendelenburg."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum & Intrapartum Emergencies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Cord prolapse elevation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB08-Q3",
+      "unitId": "OB08",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Recognition of intrapartum uterine rupture",
+      "stem": "A woman attempting VBAC at 8 cm dilation suddenly screams with tearing abdominal pain, uterine contractions abruptly cease, the previously engaged fetal head is no longer palpable vaginally (loss of station), and FHR drops to 50 bpm. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Normal second stage transition",
+          "rationale": "Contractions intensify and station descends in normal transition."
+        },
+        {
+          "text": "Placenta previa",
+          "rationale": "Presents with painless bleeding, not loss of station in active labor."
+        },
+        {
+          "text": "Uterine rupture",
+          "rationale": "Acute pain + loss of fetal station + cessation of contractions + sudden fetal bradycardia in a scarred uterus = uterine rupture requiring emergency laparotomy."
+        },
+        {
+          "text": "Amniotic fluid embolism",
+          "rationale": "Presents with sudden maternal hypoxia, hypotension, and DIC."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Postpartum & Intrapartum Emergencies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499988/",
+          "locator": "Uterine rupture signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB09-Q1",
+      "unitId": "OB09",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Indomethacin tocolysis gestational age cutoff",
+      "stem": "A woman at 33+4 weeks gestation presents in preterm labor. Why is indomethacin AVOIDED as a tocolytic at this gestational age (preferring nifedipine instead)?",
+      "options": [
+        {
+          "text": "Causes maternal severe hypermagnesemia",
+          "rationale": "Magnesium sulfate, not indomethacin, causes hypermagnesemia."
+        },
+        {
+          "text": "Induces severe maternal hypoglycemia",
+          "rationale": "Not an indomethacin adverse effect."
+        },
+        {
+          "text": "Ineffective on uterine smooth muscle",
+          "rationale": "It is an effective tocolytic <32 weeks; fetal ductal closure limits later use."
+        },
+        {
+          "text": "Causes premature closure of the fetal ductus arteriosus",
+          "rationale": "After 32 weeks, NSAID prostaglandin inhibition rapidly constricts the fetal ductus arteriosus and causes oligohydramnios."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs & Tocolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "Indomethacin 32-week limit",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB09-Q2",
+      "unitId": "OB09",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fetal neuroprotection in imminent delivery before 32 weeks",
+      "stem": "A woman at 29 weeks gestation has inevitable preterm labor at 6 cm dilation despite betamethasone administration. Which IV infusion is given specifically to reduce the infant's risk of cerebral palsy?",
+      "options": [
+        {
+          "text": "IV magnesium sulfate",
+          "rationale": "Antenatal MgSO4 given for imminent preterm delivery <32 weeks provides proven fetal neuroprotection against cerebral palsy."
+        },
+        {
+          "text": "IV oxytocin",
+          "rationale": "Stimulates contractions."
+        },
+        {
+          "text": "IV ampicillin-sulbactam alone",
+          "rationale": "Provides GBS/latency coverage, not direct neuroprotection."
+        },
+        {
+          "text": "IV calcium gluconate",
+          "rationale": "Antidote for magnesium toxicity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs & Tocolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "MgSO4 neuroprotection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB09-Q3",
+      "unitId": "OB09",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Antenatal betamethasone benefits in preterm birth",
+      "stem": "Administering two doses of IM betamethasone (12 mg q24h) to a mother in preterm labor at 28 weeks reduces which cluster of neonatal complications?",
+      "options": [
+        {
+          "text": "Respiratory distress syndrome, intraventricular hemorrhage, and NEC",
+          "rationale": "Antenatal corticosteroids accelerate fetal lung surfactant maturation and stabilize germinal matrix/gut integrity."
+        },
+        {
+          "text": "Neonatal hyperbilirubinemia only",
+          "rationale": "Major benefits are RDS, IVH, NEC, and neonatal mortality."
+        },
+        {
+          "text": "Congenital heart block and Ebstein anomaly",
+          "rationale": "Structural/autoimmune anomalies are unaffected by betamethasone."
+        },
+        {
+          "text": "Meconium aspiration syndrome",
+          "rationale": "Occurs in term/post-term infants, not 28-week preterms."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs & Tocolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "Antenatal corticosteroids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB10-Q1",
+      "unitId": "OB10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Twin-to-twin transfusion syndrome definitive therapy",
+      "stem": "A 22-week monochorionic diamniotic (MCDA) twin pregnancy shows Twin A with deepest vertical pocket 1.2 cm and absent bladder ('stuck twin') while Twin B has polyhydramnios (DVP 11 cm) and cardiomegaly. What is the definitive treatment?",
+      "options": [
+        {
+          "text": "Maternal IV magnesium sulfate alone",
+          "rationale": "Does not treat TTTS."
+        },
+        {
+          "text": "Oral maternal aspirin monotherapy",
+          "rationale": "Does not close placental arteriovenous shunts."
+        },
+        {
+          "text": "Immediate cesarean delivery at 22 weeks",
+          "rationale": "22 weeks is pre-viable/periviable; laser therapy rescues both twins in utero."
+        },
+        {
+          "text": "Fetoscopic laser photocoagulation of placental anastomoses",
+          "rationale": "Laser ablation of the shared vascular anastomoses on the chorionic plate is the definitive standard for Stage II–IV TTTS."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia & Multiple Gestation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "TTTS laser ablation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB10-Q2",
+      "unitId": "OB10",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "First-trimester ultrasound chorionicity signs",
+      "stem": "At 11 weeks gestation, ultrasound of a twin pregnancy reveals a thick intertwin membrane with a triangular projection of placental tissue extending into the base of the membrane ('lambda' or 'twin-peak' sign). What is the chorionicity?",
+      "options": [
+        {
+          "text": "Conjoined twins",
+          "rationale": "Monochorionic monoamniotic with fused fetal anatomy."
+        },
+        {
+          "text": "Monochorionic monoamniotic (MCMA)",
+          "rationale": "Has no dividing intertwin membrane at all."
+        },
+        {
+          "text": "Dichorionic diamniotic (DCDA)",
+          "rationale": "The lambda (twin-peak) sign confirms two separate chorions (DCDA); a thin perpendicular 'T-sign' indicates monochorionic diamniotic (MCDA)."
+        },
+        {
+          "text": "Monochorionic diamniotic (MCDA)",
+          "rationale": "MCDA displays the 'T-sign' without chorionic tissue projection."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia & Multiple Gestation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "Lambda vs T-sign",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB10-Q3",
+      "unitId": "OB10",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Embryologic timing of monozygotic twin cleavage",
+      "stem": "Cleavage of a single fertilized zygote between days 4 and 8 after fertilization (blastocyst stage) results in which type of twin pregnancy?",
+      "options": [
+        {
+          "text": "Monochorionic monoamniotic (MCMA)",
+          "rationale": "Occurs on days 9–12 after amnion formation."
+        },
+        {
+          "text": "Monochorionic diamniotic (MCDA)",
+          "rationale": "Days 1–3 = DCDA; Days 4–8 = MCDA (most common MZ); Days 9–12 = MCMA; >=13 days = conjoined."
+        },
+        {
+          "text": "Conjoined twins",
+          "rationale": "Occurs from incomplete cleavage at >=13 days."
+        },
+        {
+          "text": "Dichorionic diamniotic (DCDA)",
+          "rationale": "Occurs when cleavage happens on days 1–3 (morula stage)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Preeclampsia & Multiple Gestation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570611/",
+          "locator": "MZ twin timing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB11-Q1",
+      "unitId": "OB11",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Endometriosis clinical exam and diagnostic gold standard",
+      "stem": "A 29-year-old nulliparous woman has severe progressive dysmenorrhea, deep dyspareunia, and dyschezia. Pelvic exam shows a fixed retroverted uterus and tender uterosacral nodularity. What is the gold standard for definitive diagnosis?",
+      "options": [
+        {
+          "text": "Endometrial Pipelle biopsy",
+          "rationale": "Samples intrauterine lining, not ectopic pelvic implants."
+        },
+        {
+          "text": "Hysterosalpingography",
+          "rationale": "Evaluates tubal patency and uterine cavity, not peritoneal implants."
+        },
+        {
+          "text": "Serum CA-125 level alone",
+          "rationale": "Nonspecific and lacks sensitivity/specificity to diagnose endometriosis."
+        },
+        {
+          "text": "Diagnostic laparoscopy with biopsy of lesions",
+          "rationale": "Direct visualization of powder-burn implants/endometriomas and histologic confirmation via laparoscopy is the diagnostic gold standard."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Endometriosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567777/",
+          "locator": "Laparoscopy gold standard",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB11-Q2",
+      "unitId": "OB11",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Adenomyosis classic presentation",
+      "stem": "A 44-year-old G4P4 woman has worsening heavy menstrual bleeding and severe menstrual cramps; bimanual exam reveals a uniformly enlarged (10-week size), symmetric, soft, boggy, tender uterus. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Subserosal uterine leiomyomas",
+          "rationale": "Cause an asymmetric, firm, nodular, non-tender uterus."
+        },
+        {
+          "text": "Ovarian dermoid cyst",
+          "rationale": "Presents as an adnexal mass, not uterine enlargement."
+        },
+        {
+          "text": "Adenomyosis",
+          "rationale": "Ectopic endometrial glands/stroma within the myometrium cause a symmetrically enlarged, globular, boggy tender uterus in multiparous women >40y."
+        },
+        {
+          "text": "Endometrial polyp",
+          "rationale": "Does not cause uniform globular uterine enlargement."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Uterine Fibroids & Adenomyosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Adenomyosis globular uterus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB12-Q1",
+      "unitId": "OB12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line ovulation induction agent in PCOS",
+      "stem": "A 27-year-old woman with PCOS (BMI 29, oligomenorrhea, hirsutism, patent tubes, normal partner semen analysis) wants to conceive after lifestyle weight loss. Which oral agent is FIRST-LINE for ovulation induction?",
+      "options": [
+        {
+          "text": "Combined estrogen-progestin pills",
+          "rationale": "Suppress ovulation (contraceptive)."
+        },
+        {
+          "text": "Oral finasteride",
+          "rationale": "Teratogenic 5-alpha-reductase inhibitor contraindicated in women."
+        },
+        {
+          "text": "Letrozole (aromatase inhibitor)",
+          "rationale": "Letrozole yields higher live-birth and ovulation rates than clomiphene citrate with lower multiple-gestation risk in PCOS."
+        },
+        {
+          "text": "Oral spironolactone",
+          "rationale": "Teratogenic antiandrogen contraindicated when attempting pregnancy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · PCOS & Gynecologic Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Letrozole first-line",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB12-Q2",
+      "unitId": "OB12",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Long-term malignancy risk of untreated PCOS",
+      "stem": "Chronic anovulation in untreated PCOS exposes the endometrium to continuous unopposed estrogen without luteal progesterone, significantly elevating the lifetime risk of which malignancy?",
+      "options": [
+        {
+          "text": "Endometrial (endometrioid) adenocarcinoma",
+          "rationale": "Unopposed estrogen drives endometrial hyperplasia and Type I endometrioid carcinoma; cyclic progestins or OCPs protect the endometrium."
+        },
+        {
+          "text": "Vaginal clear cell carcinoma",
+          "rationale": "Classically linked to in-utero DES exposure."
+        },
+        {
+          "text": "Squamous cell cervical carcinoma",
+          "rationale": "Driven by persistent high-risk HPV infection, not unopposed estrogen."
+        },
+        {
+          "text": "Ovarian dysgerminoma",
+          "rationale": "Germ cell tumor unrelated to PCOS."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · PCOS & Gynecologic Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Unopposed estrogen risk",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB13-Q1",
+      "unitId": "OB13",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Treatment of FIGO Stage IIB cervical cancer",
+      "stem": "A 46-year-old woman with postcoital bleeding is diagnosed with squamous cell carcinoma of the cervix; rectovaginal exam and pelvic MRI confirm tumor extension into the right parametrium without reaching the pelvic sidewall (FIGO Stage IIB). What is the standard curative treatment?",
+      "options": [
+        {
+          "text": "Radical Wertheim hysterectomy alone",
+          "rationale": "Surgery is reserved for early disease (IA2–IB2) without parametrial spread."
+        },
+        {
+          "text": "Simple total abdominal hysterectomy",
+          "rationale": "Leaves gross parametrial tumor behind."
+        },
+        {
+          "text": "Loop electrosurgical excision procedure (LEEP)",
+          "rationale": "Used for CIN 2/3 or microinvasive IA1 only."
+        },
+        {
+          "text": "Concurrent cisplatin-based chemoradiation plus brachytherapy",
+          "rationale": "Parametrial invasion (Stage IIB and above) is treated definitively with concurrent cisplatin chemoradiation + intracavitary brachytherapy, NOT surgery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Stage IIB chemoradiation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB13-Q2",
+      "unitId": "OB13",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "HPV E6 and E7 oncogenic mechanism",
+      "stem": "High-risk HPV types 16 and 18 drive cervical carcinogenesis by expressing two viral oncoproteins (E6 and E7) that inactivate which respective host tumor suppressor proteins?",
+      "options": [
+        {
+          "text": "E6 degrades Rb; E7 inactivates p53",
+          "rationale": "HPV E6 protein promotes p53 degradation, whereas E7 binds and inactivates the Rb tumor suppressor protein."
+        },
+        {
+          "text": "E6 activates BRCA1; E7 activates PTEN",
+          "rationale": "Incorrect targets."
+        },
+        {
+          "text": "E6 degrades APC; E7 inactivates NF1",
+          "rationale": "Incorrect tumor suppressors."
+        },
+        {
+          "text": "E6 degrades p53; E7 inactivates Rb",
+          "rationale": "Mnemonic: E6 inhibits p53 (six -> five-three) and E7 inhibits Rb (seven -> Rb), driving uncontrolled cell-cycle progression."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "HPV E6/E7 oncogenes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB14-Q1",
+      "unitId": "OB14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Evaluation of postmenopausal vaginal bleeding",
+      "stem": "A 61-year-old obese diabetic woman who went through menopause 8 years ago presents with 3 days of painless vaginal spotting. Transvaginal ultrasound shows an endometrial thickness of 9 mm. What is the mandatory next step?",
+      "options": [
+        {
+          "text": "Start cyclic oral progesterone without biopsy",
+          "rationale": "Never treat empirically without excluding cancer."
+        },
+        {
+          "text": "Office endometrial Pipelle biopsy",
+          "rationale": "Any postmenopausal bleeding with endometrial stripe >4 mm requires tissue sampling (endometrial biopsy) to rule out endometrial carcinoma."
+        },
+        {
+          "text": "Reassure and repeat ultrasound in 1 year",
+          "rationale": "9 mm is markedly thickened and carries high malignancy risk."
+        },
+        {
+          "text": "Perform Pap smear alone",
+          "rationale": "Pap smear screens the cervix and misses most endometrial cancers."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical & Uterine Malignancies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Endometrial stripe >4mm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB14-Q2",
+      "unitId": "OB14",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tamoxifen effect on the endometrium",
+      "stem": "Why must postmenopausal women taking adjuvant tamoxifen for ER-positive breast cancer promptly report any vaginal spotting?",
+      "options": [
+        {
+          "text": "Tamoxifen is a partial estrogen agonist in the endometrium",
+          "rationale": "SERMs act as antagonists in breast tissue but agonists in the endometrium, increasing endometrial hyperplasia/carcinoma risk."
+        },
+        {
+          "text": "Tamoxifen directly ulcerates the cervical canal",
+          "rationale": "Endometrial hyperplasia/cancer is the key risk."
+        },
+        {
+          "text": "Tamoxifen causes severe thrombocytopenia",
+          "rationale": "Endometrial proliferation, not thrombocytopenia, drives the bleeding."
+        },
+        {
+          "text": "Tamoxifen induces ovarian germ cell tumors",
+          "rationale": "Not associated with germ cell tumors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cervical & Uterine Malignancies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Tamoxifen SERM action",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB15-Q1",
+      "unitId": "OB15",
+      "format": "match",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ovarian tumor histological hallmarks and serum markers",
+      "stem": "Match the ovarian neoplasm with its signature pathology and marker:\n1. Yolk sac tumor — (a) Schiller-Duval bodies; elevated AFP\n2. Granulosa cell tumor — (b) Call-Exner bodies; estrogen/inhibin\n3. Dysgerminoma — (c) Fried-egg cells; elevated LDH\n4. Sertoli-Leydig tumor — (d) Reinke crystals; elevated testosterone",
+      "options": [
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps granulosa cell tumor and dysgerminoma."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps yolk sac and Sertoli-Leydig tumor."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four high-yield ovarian tumor markers and histologies match accurately."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps yolk sac and granulosa cell tumor."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Gynecologic Masses & Markers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Ovarian tumor markers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB15-Q2",
+      "unitId": "OB15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Meigs syndrome triad",
+      "stem": "A 56-year-old woman presents with a solid benign ovarian fibroma, moderate ascites, and a right-sided pleural effusion; cytology of both fluids is negative for malignancy. What is this syndrome and how do the effusions resolve?",
+      "options": [
+        {
+          "text": "Asherman syndrome; requires hysteroscopic adhesiolysis",
+          "rationale": "Intrauterine synechiae causing secondary amenorrhea."
+        },
+        {
+          "text": "Meigs syndrome; resolves completely after tumor resection",
+          "rationale": "Triad of benign ovarian fibroma + ascites + right hydrothorax; surgical removal of the fibroma cures the effusions."
+        },
+        {
+          "text": "Krukenberg syndrome; requires systemic chemotherapy",
+          "rationale": "Krukenberg tumor is bilateral signet-ring gastric metastasis to ovaries."
+        },
+        {
+          "text": "Sheehan syndrome; requires lifelong hormone replacement",
+          "rationale": "Postpartum pituitary infarction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Gynecologic Masses & Markers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Meigs syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB16-Q1",
+      "unitId": "OB16",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Red degeneration of uterine fibroid in pregnancy",
+      "stem": "A 31-year-old woman at 22 weeks gestation with a known 7-cm intramural leiomyoma develops acute localized uterine tenderness, low-grade fever (38.0°C), and mild leukocytosis; fetal status is normal. What is the appropriate management?",
+      "options": [
+        {
+          "text": "Emergency abdominal myomectomy",
+          "rationale": "Carries catastrophic risk of uncontrollable hemorrhage and pregnancy loss."
+        },
+        {
+          "text": "Conservative analgesia, hydration, and observation",
+          "rationale": "Red (carneous) degeneration is self-limiting hemorrhagic infarction of a fibroid; NEVER perform myomectomy during pregnancy due to massive hemorrhage."
+        },
+        {
+          "text": "Emergency cesarean hysterectomy at 22 weeks",
+          "rationale": "Completely inappropriate for benign red degeneration."
+        },
+        {
+          "text": "Immediate uterine artery embolization",
+          "rationale": "Contraindicated in pregnancy (causes placental ischemia)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Uterine Fibroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Red degeneration conservative care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB16-Q2",
+      "unitId": "OB16",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Fibroid location causing heaviest menstrual bleeding",
+      "stem": "Which anatomical location of a uterine leiomyoma is most strongly associated with severe menorrhagia (heavy menstrual bleeding) and recurrent early miscarriage?",
+      "options": [
+        {
+          "text": "Submucosal leiomyoma",
+          "rationale": "Submucosal fibroids distort the endometrial cavity and increase bleeding surface area, causing the heaviest menorrhagia and implantation failure."
+        },
+        {
+          "text": "Broad ligament (intraligamentous)",
+          "rationale": "May compress the ureter rather than distort the endometrium."
+        },
+        {
+          "text": "Pedunculated subserosal",
+          "rationale": "Causes bulk/pressure symptoms or acute torsion rather than heavy bleeding."
+        },
+        {
+          "text": "Cervical external os fibroid",
+          "rationale": "Less common cause of menorrhagia than submucosal."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Uterine Fibroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "Submucosal fibroids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB17-Q1",
+      "unitId": "OB17",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "WHO MEC Category 4 contraindication to combined OCPs",
+      "stem": "A 28-year-old non-smoking woman requests combined oral contraceptive pills; her history is notable for recurrent migraines preceded by shimmering zigzag visual aura. Which contraceptive choice is safest?",
+      "options": [
+        {
+          "text": "Standard 35-mcg ethinyl estradiol combined OCP",
+          "rationale": "Contraindicated in migraine with aura."
+        },
+        {
+          "text": "Progestin-only method or copper IUD",
+          "rationale": "Migraine WITH aura is an absolute (WHO MEC 4) contraindication to estrogen-containing contraceptives due to ischemic stroke risk."
+        },
+        {
+          "text": "Transdermal estrogen-progestin patch",
+          "rationale": "Contains estrogen and is equally contraindicated."
+        },
+        {
+          "text": "Combined estrogen-progestin vaginal ring",
+          "rationale": "Contains estrogen and carries the same stroke contraindication."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Contraception & Breastfeeding",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534767/",
+          "locator": "Migraine with aura MEC 4",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB17-Q2",
+      "unitId": "OB17",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Most effective emergency contraception within 5 days",
+      "stem": "A 24-year-old woman (BMI 33 kg/m2) had unprotected intercourse 4 days (96 hours) ago and wants the single most reliable emergency contraception. Which method is MOST effective?",
+      "options": [
+        {
+          "text": "Yuzpe combined OCP regimen",
+          "rationale": "Lowest efficacy and highest nausea."
+        },
+        {
+          "text": "Depot medroxyprogesterone acetate (DMPA) injection",
+          "rationale": "Not an emergency contraceptive."
+        },
+        {
+          "text": "Oral levonorgestrel 1.5 mg",
+          "rationale": "Less effective after 72h and significantly less effective in BMI >30."
+        },
+        {
+          "text": "Copper-T intrauterine device (Cu-IUD) insertion",
+          "rationale": "Copper IUD inserted within 5 days (120h) is >99% effective regardless of BMI and provides ongoing contraception (oral levonorgestrel is ineffective past 72h and reduced in obesity)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Contraception & Breastfeeding",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534767/",
+          "locator": "Copper IUD emergency contraception",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB18-Q1",
+      "unitId": "OB18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Distinguishing CAIS from MRKH syndrome in primary amenorrhea",
+      "stem": "A 17-year-old phenotypic female presents with primary amenorrhea, Tanner stage 5 breasts, completely ABSENT axillary and pubic hair, a short blind-ending vagina, absent uterus on USG, and serum testosterone in the normal adult male range. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Turner syndrome (45,XO)",
+          "rationale": "Presents with absent breast development, short stature, and present uterus."
+        },
+        {
+          "text": "Complete androgen insensitivity (46,XY)",
+          "rationale": "Mutated androgen receptor prevents virilization (absent pubic/axillary hair), AMH from testes regresses Mullerian ducts (no uterus), and aromatized testosterone develops breasts."
+        },
+        {
+          "text": "Mullerian agenesis / MRKH syndrome (46,XX)",
+          "rationale": "MRKH has NORMAL pubic/axillary hair and female-range testosterone."
+        },
+        {
+          "text": "Imperforate hymen (46,XX)",
+          "rationale": "Presents with cyclic abdominal pain, normal uterus, and bulging bluish hymen."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Amenorrhea & Reproductive Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "CAIS vs MRKH",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB18-Q2",
+      "unitId": "OB18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Timing of gonadectomy in complete androgen insensitivity",
+      "stem": "Once 46,XY complete androgen insensitivity syndrome (CAIS) is confirmed in a 14-year-old girl with bilateral intra-abdominal testes, when should prophylactic bilateral gonadectomy be performed?",
+      "options": [
+        {
+          "text": "Never; abdominal testes carry zero cancer risk",
+          "rationale": "Cryptorchid Y-bearing gonads carry significant postpubertal germ cell tumor risk."
+        },
+        {
+          "text": "Only after menopause (age 50)",
+          "rationale": "Malignancy risk rises substantially through early adulthood."
+        },
+        {
+          "text": "After completion of spontaneous puberty",
+          "rationale": "Malignancy (gonadoblastoma) risk is very low before puberty; delaying gonadectomy until puberty completes allows natural breast/bone maturation from aromatized testosterone."
+        },
+        {
+          "text": "Immediately in infancy before age 1",
+          "rationale": "Unnecessary early surgery deprives the patient of natural pubertal estrogens."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Amenorrhea & Reproductive Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624092/",
+          "locator": "CAIS gonadectomy timing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB19-Q1",
+      "unitId": "OB19",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Most common site of ureteric injury during hysterectomy",
+      "stem": "During abdominal hysterectomy, where is the ureter MOST frequently injured relative to the uterine vasculature?",
+      "options": [
+        {
+          "text": "Inferior to the uterine artery ('water under the bridge') near the cervix",
+          "rationale": "The ureter passes directly beneath the uterine artery 1.5–2 cm lateral to the internal os, making clamping the uterine vessels the highest-risk step."
+        },
+        {
+          "text": "Anterior to the round ligament at the inguinal ring",
+          "rationale": "The ureter does not course with the round ligament."
+        },
+        {
+          "text": "Within the rectovaginal septum",
+          "rationale": "The ureter lies lateral in the cardinal ligament, not in the posterior rectovaginal septum."
+        },
+        {
+          "text": "Superior to the fundal serosa",
+          "rationale": "Incorrect anatomical relationship."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Pudendal Nerve & Pelvic Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554736/",
+          "locator": "Water under the bridge",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB19-Q2",
+      "unitId": "OB19",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Bony landmark for obstetric pudendal nerve block",
+      "stem": "When administering a transvaginal pudendal nerve block for second-stage perineal analgesia, which bony pelvic landmark is palpated to guide needle placement?",
+      "options": [
+        {
+          "text": "Sacral promontory",
+          "rationale": "Lies far superiorly at the pelvic inlet."
+        },
+        {
+          "text": "Pubic symphysis superior border",
+          "rationale": "Anterior landmark; pudendal nerve runs posterolaterally at the ischial spine."
+        },
+        {
+          "text": "Ischial spine (and sacrospinous ligament)",
+          "rationale": "The pudendal nerve (S2–S4) wraps immediately posterior to the ischial spine and sacrospinous ligament before entering Alcock canal."
+        },
+        {
+          "text": "Anterior superior iliac spine (ASIS)",
+          "rationale": "External abdominal landmark unrelated to pudendal block."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pudendal Nerve & Pelvic Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554736/",
+          "locator": "Ischial spine landmark",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB20-Q1",
+      "unitId": "OB20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Antiphospholipid syndrome management in pregnancy",
+      "stem": "A 31-year-old woman with three consecutive first-trimester miscarriages and persistently positive lupus anticoagulant and anticardiolipin IgG antibodies has a positive pregnancy test at 5 weeks. Which regimen maximizes live-birth rate?",
+      "options": [
+        {
+          "text": "Oral warfarin throughout all three trimesters",
+          "rationale": "Warfarin crosses the placenta causing nasal hypoplasia/stippled epiphyses and fetal hemorrhage."
+        },
+        {
+          "text": "High-dose oral prednisolone monotherapy",
+          "rationale": "Steroids increase gestational diabetes/preterm birth without replacing heparin + aspirin."
+        },
+        {
+          "text": "Subcutaneous LMWH plus low-dose oral aspirin",
+          "rationale": "Prophylactic low-molecular-weight heparin + low-dose aspirin is the standard regimen for obstetric APS (warfarin is teratogenic)."
+        },
+        {
+          "text": "Oral apixaban monotherapy",
+          "rationale": "DOACs are contraindicated in both APS and pregnancy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Antiphospholipid Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430980/",
+          "locator": "Obstetric APS LMWH + aspirin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "OB20-Q2",
+      "unitId": "OB20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vaginal pH differentiating candidiasis from BV and trichomoniasis",
+      "stem": "A 24-year-old woman after a course of amoxicillin presents with intense vulvar itching and thick white cottage-cheese vaginal discharge; vaginal pH is 4.2 and 10% KOH shows budding yeast and pseudohyphae. Which vaginal infection uniquely preserves a NORMAL vaginal pH (4.0–4.5)?",
+      "options": [
+        {
+          "text": "Vulvovaginal candidiasis",
+          "rationale": "Candida albicans thrives in normal acidic vaginal pH (4.0–4.5), whereas bacterial vaginosis and trichomoniasis elevate pH >4.5."
+        },
+        {
+          "text": "Bacterial vaginosis (Gardnerella)",
+          "rationale": "Elevates vaginal pH >4.5 with clue cells and positive whiff test."
+        },
+        {
+          "text": "Trichomonas vaginalis vaginitis",
+          "rationale": "Elevates vaginal pH >4.5 with frothy yellow-green discharge and motile flagellates."
+        },
+        {
+          "text": "Atrophic vaginitis",
+          "rationale": "Estrogen deficiency raises vaginal pH >5.0."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Antiphospholipid Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430980/",
+          "locator": "Vaginal pH differential",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pharmacology-part09",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5D401",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Cyclophosphamide Hemorrhagic Cystitis Prevention",
+      "stem": "A 42-year-old woman with diffuse large B-cell lymphoma receives high-dose IV cyclophosphamide (or ifosfamide). Which toxic urinary metabolite causes hemorrhagic cystitis, and what is the specific uroprotective antidote?",
+      "options": [
+        {
+          "text": "NAPQI metabolite; IV N-acetylcysteine",
+          "rationale": "NAPQI is the hepatotoxic metabolite of acetaminophen."
+        },
+        {
+          "text": "Acrolein metabolite; IV mesna sulfhydryl donor",
+          "rationale": "Hepatic CYP450 converts cyclophosphamide to phosphoramide mustard (active) and acrolein (urotoxic); mesna concentrates in urine and binds acrolein's double bond to detoxify it."
+        },
+        {
+          "text": "Uric acid crystals; IV rasburicase",
+          "rationale": "Rasburicase treats tumor lysis hyperuricemia, not acrolein hemorrhagic cystitis."
+        },
+        {
+          "text": "Oxalate crystals; IV leucovorin calcium",
+          "rationale": "Leucovorin rescues methotrexate toxicity, not acrolein urotoxicity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Chemotherapy Rescue Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D402",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "High-Dose Methotrexate Leucovorin Rescue",
+      "stem": "A teenager with osteosarcoma receives high-dose IV methotrexate (12 g/m2) followed 24 hours later by scheduled leucovorin (folinic acid) rescue and urine alkalinization. Why does leucovorin rescue normal cells?",
+      "options": [
+        {
+          "text": "Inhibits cellular uptake of methotrexate selectively",
+          "rationale": "Leucovorin restores reduced folate pools rather than merely blocking transport."
+        },
+        {
+          "text": "Induces hepatic CYP3A4 clearance of methotrexate",
+          "rationale": "Methotrexate is eliminated primarily by renal excretion, not CYP3A4."
+        },
+        {
+          "text": "5-Formyl-THF bypasses inhibited dihydrofolate reductase",
+          "rationale": "Leucovorin supplies reduced tetrahydrofolate directly downstream of DHFR, rescuing normal marrow and GI mucosa while alkaline urine prevents methotrexate crystal precipitation."
+        },
+        {
+          "text": "Directly binds and neutralizes methotrexate in plasma",
+          "rationale": "Glucarpidase (carboxypeptidase G2) cleaves plasma methotrexate directly in renal failure; leucovorin bypasses DHFR biochemically."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Methotrexate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556114/",
+          "locator": "High-Dose Methotrexate Rescue",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D403",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "5-Fluorouracil Thymidylate Synthase Mechanism",
+      "stem": "A patient with stage III colorectal cancer receives FOLFOX chemotherapy (5-fluorouracil, leucovorin, oxaliplatin). Why does leucovorin POTENTIATE (not rescue) 5-fluorouracil cytotoxicity?",
+      "options": [
+        {
+          "text": "Converts 5-FU into active cisplatin analog",
+          "rationale": "Leucovorin does not chemically convert 5-FU into a platinum compound."
+        },
+        {
+          "text": "Blocks renal excretion of 5-fluorouracil",
+          "rationale": "Leucovorin enhances 5-FU pharmacodynamically at thymidylate synthase."
+        },
+        {
+          "text": "Prevents 5-FU breakdown by DPD enzyme",
+          "rationale": "Dihydropyrimidine dehydrogenase (DPD) deficiency causes lethal 5-FU toxicity; leucovorin does not inhibit DPD."
+        },
+        {
+          "text": "Stabilizes ternary complex of FdUMP and thymidylate synthase",
+          "rationale": "5-FU converts to FdUMP, which forms a covalent ternary complex with thymidylate synthase and reduced folate (5,10-methylene-THF supplied by leucovorin), causing 'thymineless death'."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Methotrexate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556114/",
+          "locator": "Antimetabolites",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D404",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Capecitabine Hand-Foot Syndrome and DPD Deficiency",
+      "stem": "A patient taking oral capecitabine for metastatic breast cancer develops painful erythema and desquamation of the palms and soles (palmar-plantar erythrodysesthesia). Which enzyme deficiency causes life-threatening 5-FU/capecitabine toxicity?",
+      "options": [
+        {
+          "text": "Dihydropyrimidine dehydrogenase (DPD) deficiency",
+          "rationale": "Capecitabine is an oral prodrug converted to 5-FU in tumors via thymidine phosphorylase; >80% of 5-FU is degraded by DPD, so DPD deficiency causes fatal mucositis and pancytopenia."
+        },
+        {
+          "text": "Thiopurine methyltransferase (TPMT) deficiency",
+          "rationale": "TPMT deficiency causes severe toxicity with 6-mercaptopurine and azathioprine."
+        },
+        {
+          "text": "UDP-glucuronosyltransferase 1A1 deficiency",
+          "rationale": "UGT1A1*28 deficiency causes severe toxicity with irinotecan."
+        },
+        {
+          "text": "Glucose-6-phosphate dehydrogenase deficiency",
+          "rationale": "G6PD deficiency causes oxidative hemolysis with rasburicase and primaquine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Fluoropyrimidine Pharmacogenetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D405",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cytarabine (Ara-C) Cerebellar Toxicity",
+      "stem": "A 52-year-old man with acute myeloid leukemia receives high-dose cytarabine (HiDAC) consolidation and develops acute dysarthria, nystagmus, and severe truncal ataxia. What is cytarabine's cell-cycle phase and target?",
+      "options": [
+        {
+          "text": "G2-phase specific; generates DNA strand breaks",
+          "rationale": "Bleomycin acts primarily in G2 phase."
+        },
+        {
+          "text": "S-phase specific; inhibits DNA polymerase",
+          "rationale": "Cytarabine is a pyrimidine nucleoside analog converted to Ara-CTP that inhibits DNA polymerase and causes chain termination; high doses cause Purkinje cell cerebellar toxicity and conjunctivitis."
+        },
+        {
+          "text": "Cell-cycle non-specific; cross-links guanine N7",
+          "rationale": "Alkylating agents and platinum drugs are cell-cycle non-specific."
+        },
+        {
+          "text": "M-phase specific; stabilizes beta-tubulin",
+          "rationale": "Taxanes (paclitaxel, docetaxel) stabilize microtubules in M-phase."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Pyrimidine Analogs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D406",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "6-Mercaptopurine and TPMT Pharmacogenetics",
+      "stem": "A child with acute lymphoblastic leukemia on maintenance 6-mercaptopurine develops severe prolonged neutropenia at standard doses. Deficiency of which enzyme requires a 90% dose reduction?",
+      "options": [
+        {
+          "text": "Thymidine kinase (TK1)",
+          "rationale": "Thymidine kinase phosphorylates nucleoside analogs."
+        },
+        {
+          "text": "Dihydrofolate reductase (DHFR)",
+          "rationale": "DHFR is the target of methotrexate."
+        },
+        {
+          "text": "Thiopurine S-methyltransferase (TPMT) or NUDT15",
+          "rationale": "TPMT and NUDT15 inactivate thiopurines; genetic deficiency shunts 6-MP into excessive cytotoxic 6-thioguanine nucleotides causing severe myelosuppression."
+        },
+        {
+          "text": "Aldehyde dehydrogenase (ALDH1)",
+          "rationale": "ALDH1 inactivates cyclophosphamide in normal stem cells."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Pharmacokinetics and Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK595006/",
+          "locator": "Oncology Pharmacogenetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D407",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Doxorubicin Cardiotoxicity and Dexrazoxane",
+      "stem": "A 56-year-old woman with breast cancer approaches a cumulative doxorubicin dose of 450 mg/m2 and develops reduced LVEF (dilated cardiomyopathy). What mechanism causes this toxicity, and which cardioprotectant prevents it?",
+      "options": [
+        {
+          "text": "Coronary vasospasm; sublingual nitroglycerin",
+          "rationale": "5-FU and capecitabine classically cause coronary vasospasm."
+        },
+        {
+          "text": "Direct HER2 receptor blockade; stop trastuzumab",
+          "rationale": "Trastuzumab causes REVERSIBLE type II cardiotoxicity without myocyte necrosis, whereas doxorubicin causes irreversible dose-dependent type I injury."
+        },
+        {
+          "text": "Myocardial amyloid deposition; tafamidis",
+          "rationale": "Doxorubicin causes free-radical myocyte apoptosis, not amyloid deposition."
+        },
+        {
+          "text": "Iron-dependent free radicals; dexrazoxane iron chelator",
+          "rationale": "Anthracyclines intercalate DNA/inhibit topoisomerase II and complex with Fe3+ to generate reactive oxygen species damaging cardiomyocytes; dexrazoxane chelates intracellular iron to protect myocardium."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Anthracycline Cardiotoxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D408",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bleomycin Pulmonary Fibrosis and Marrow Sparing",
+      "stem": "A 29-year-old man receiving ABVD chemotherapy for Hodgkin lymphoma develops dry cough, bibasilar crackles, and markedly reduced DLCO without neutropenia. Which agent caused this, and why are lungs and skin uniquely vulnerable?",
+      "options": [
+        {
+          "text": "Bleomycin; low bleomycin hydrolase in lungs and skin",
+          "rationale": "Bleomycin chelates iron to generate free radicals causing G2 DNA breaks; lungs and skin lack bleomycin hydrolase, predisposing to pulmonary fibrosis (worsened by high FiO2) and flagellate hyperpigmentation while sparing bone marrow."
+        },
+        {
+          "text": "Dacarbazine; inhibits surfactant synthesis",
+          "rationale": "Dacarbazine causes severe emesis and myelosuppression."
+        },
+        {
+          "text": "Doxorubicin; causes isolated pulmonary fibrosis",
+          "rationale": "Doxorubicin's hallmark cumulative toxicity is dilated cardiomyopathy plus myelosuppression."
+        },
+        {
+          "text": "Vinblastine; accumulates in alveolar macrophages",
+          "rationale": "Vinblastine causes prominent bone marrow suppression, not pulmonary fibrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Antitumor Antibiotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D409",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Vincristine vs Vinblastine Toxicity Distinction",
+      "stem": "Both vincristine and vinblastine inhibit microtubule polymerization in M-phase, yet their dose-limiting toxicities differ sharply. How do you distinguish them clinically?",
+      "options": [
+        {
+          "text": "Both are given intrathecally for CNS leukemia",
+          "rationale": "Intrathecal vincristine is UNIVERSALLY FATAL and strictly contraindicated (must only be given IV)."
+        },
+        {
+          "text": "Vincristine causes peripheral neuropathy/SIADH; vinblastine blasts marrow",
+          "rationale": "Vincristine is marrow-sparing with dose-limiting sensorimotor/autonomic neuropathy (areflexia, paralytic ileus) and SIADH; vinblastine causes severe myelosuppression."
+        },
+        {
+          "text": "Vincristine causes severe neutropenia; vinblastine causes neuropathy",
+          "rationale": "This reverses the classic toxicity profiles of vincristine and vinblastine."
+        },
+        {
+          "text": "Both cause fatal hemorrhagic cystitis",
+          "rationale": "Hemorrhagic cystitis is caused by cyclophosphamide and ifosfamide."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Vinca Alkaloids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D410",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Paclitaxel Mechanism and Hypersensitivity",
+      "stem": "How does paclitaxel (a taxane) arrest tumor cells in M-phase, and what are its two signature adverse effects?",
+      "options": [
+        {
+          "text": "Depolymerizes mitotic spindles; hemorrhagic cystitis",
+          "rationale": "Vinca alkaloids inhibit polymerization; cyclophosphamide causes cystitis."
+        },
+        {
+          "text": "Inhibits topoisomerase I; cholinergic diarrhea",
+          "rationale": "Irinotecan inhibits topoisomerase I and causes cholinergic diarrhea."
+        },
+        {
+          "text": "Hyperstabilizes polymerized microtubules; neuropathy and hypersensitivity",
+          "rationale": "Taxanes bind beta-tubulin and prevent microtubule depolymerization (unlike vincas which block polymerization), causing peripheral neuropathy, myelosuppression, and Cremophor-EL hypersensitivity requiring steroid/antihistamine premedication."
+        },
+        {
+          "text": "Intercalates DNA base pairs; pulmonary fibrosis",
+          "rationale": "Bleomycin causes pulmonary fibrosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Taxanes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D411",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Irinotecan Early vs Late Diarrhea and UGT1A1",
+      "stem": "A patient receiving irinotecan (topoisomerase I inhibitor) for colon cancer develops acute cramping, diaphoresis, and watery diarrhea during the infusion, followed by severe late diarrhea on day 6. How are early and late diarrhea treated?",
+      "options": [
+        {
+          "text": "Early: IV mesna; Late: IV leucovorin",
+          "rationale": "Mesna and leucovorin are for cyclophosphamide and methotrexate."
+        },
+        {
+          "text": "Early: oral vancomycin; Late: IV steroids",
+          "rationale": "Irinotecan diarrhea is pharmacological/mucosal rather than C. difficile."
+        },
+        {
+          "text": "Early: loperamide; Late: IV physostigmine",
+          "rationale": "This reverses the mechanisms; physostigmine would worsen cholinergic diarrhea."
+        },
+        {
+          "text": "Early: IV atropine (cholinergic); Late: high-dose loperamide",
+          "rationale": "Irinotecan inhibits acetylcholinesterase causing early cholinergic diarrhea (atropine), whereas its active metabolite SN-38 (cleared by UGT1A1) causes direct mucosal injury and late diarrhea (loperamide)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Topoisomerase I Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D412",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Etoposide Mechanism and Secondary Leukemia",
+      "stem": "A patient cured of testicular cancer with BEP (bleomycin, etoposide, cisplatin) develops secondary AML 3 years later with an 11q23 (MLL/KMT2A) translocation. What is etoposide's target?",
+      "options": [
+        {
+          "text": "Topoisomerase II causing double-strand DNA breaks",
+          "rationale": "Etoposide (epipodophyllotoxin) stabilizes the DNA-topoisomerase II cleavable complex in late S/G2 phase, classically linked to early-onset (2–3 yr) 11q23-rearranged secondary AML."
+        },
+        {
+          "text": "Microtubule kinesin spindle protein",
+          "rationale": "Etoposide targets topoisomerase II, not mitotic spindles."
+        },
+        {
+          "text": "Topoisomerase I causing single-strand breaks",
+          "rationale": "Topotecan and irinotecan inhibit topoisomerase I."
+        },
+        {
+          "text": "Ribonucleotide reductase depleting dNTPs",
+          "rationale": "Hydroxyurea inhibits ribonucleotide reductase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Topoisomerase II Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D413",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Cisplatin Nephrotoxicity and Amifostine",
+      "stem": "A patient receiving high-dose cisplatin for head and neck cancer requires aggressive IV normal saline hydration and mannitol diuresis. Which triad of toxicities is classic for cisplatin, and what cytoprotectant reduces nephrotoxicity?",
+      "options": [
+        {
+          "text": "Cardiotoxicity, alopecia, cystitis; dexrazoxane",
+          "rationale": "These are toxicities of doxorubicin and cyclophosphamide."
+        },
+        {
+          "text": "Nephrotoxicity, ototoxicity, severe emesis; amifostine",
+          "rationale": "Cisplatin causes proximal tubular nephrotoxicity (with Mg2+ wasting), high-frequency sensorineural hearing loss, neuropathy, and extreme emetogenicity; amifostine (free-radical scavenger) reduces nephrotoxicity."
+        },
+        {
+          "text": "Severe myelosuppression, cold neuropathy; leucovorin",
+          "rationale": "Carboplatin causes more myelosuppression (less nephrotoxicity), while oxaliplatin causes classic cold-triggered acute peripheral neuropathy."
+        },
+        {
+          "text": "Pulmonary fibrosis, skin pigmentation; mesna",
+          "rationale": "These are toxicities of bleomycin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Platinum Compounds",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D414",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Oxaliplatin Cold-Induced Neuropathy",
+      "stem": "A patient receiving FOLFOX for colon cancer reports acute electric-shock paresthesias in his hands and laryngopharyngeal dysesthesia whenever he drinks cold water. Which platinum drug causes this?",
+      "options": [
+        {
+          "text": "Carboplatin second-generation platinum analog",
+          "rationale": "Carboplatin's primary dose-limiting toxicity is thrombocytopenia/myelosuppression."
+        },
+        {
+          "text": "Busulfan alkyl sulfonate",
+          "rationale": "Busulfan causes pulmonary fibrosis, skin hyperpigmentation, and hepatic veno-occlusive disease."
+        },
+        {
+          "text": "Oxaliplatin third-generation platinum analog",
+          "rationale": "Oxaliplatin causes unique acute cold-aggravated sensory neuropathy (via voltage-gated Na+ channel modulation by oxalate) plus cumulative neuropathy, with minimal nephrotoxicity or ototoxicity."
+        },
+        {
+          "text": "Cisplatin first-generation platinum analog",
+          "rationale": "Cisplatin causes severe nephrotoxicity, ototoxicity, and chronic neuropathy, not acute cold dysesthesia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Platinum Analogs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D415",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "L-Asparaginase in Acute Lymphoblastic Leukemia",
+      "stem": "A child with ALL receiving pegaspargase develops severe epigastric pain (elevated lipase) and sagittal sinus thrombosis without bone marrow suppression. How does L-asparaginase selectively kill ALL lymphoblasts?",
+      "options": [
+        {
+          "text": "Blocks BCR-ABL tyrosine kinase activity",
+          "rationale": "Imatinib and dasatinib block BCR-ABL."
+        },
+        {
+          "text": "Inhibits thymidylate synthase in lymphoblasts",
+          "rationale": "5-FU inhibits thymidylate synthase."
+        },
+        {
+          "text": "Cross-links purine bases in bone marrow",
+          "rationale": "Alkylating agents cross-link DNA and cause heavy myelosuppression."
+        },
+        {
+          "text": "Depletes circulating L-asparagine needed by leukemic blasts",
+          "rationale": "ALL lymphoblasts lack asparagine synthetase and depend on exogenous plasma asparagine; depleting it causes blast apoptosis, while sparing marrow but risking hypersensitivity, pancreatitis, and thrombosis (antithrombin depletion)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Enzyme Antineoplastics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D416",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "All-Trans Retinoic Acid (ATRA) in APL",
+      "stem": "A 35-year-old woman with acute promyelocytic leukemia (t(15;17), PML-RARA) starts ATRA plus arsenic trioxide and develops fever, dyspnea, weight gain, and pulmonary infiltrates (differentiation syndrome). How does ATRA work, and how is differentiation syndrome treated?",
+      "options": [
+        {
+          "text": "Induces promyelocyte maturation; IV dexamethasone",
+          "rationale": "ATRA binds PML-RARA to force malignant promyelocytes to differentiate into mature neutrophils; rapid leukocyte maturation triggers cytokine-mediated differentiation syndrome treated urgently with IV dexamethasone."
+        },
+        {
+          "text": "Directly lyses promyelocytes; IV allopurinol only",
+          "rationale": "ATRA induces terminal differentiation rather than immediate cytolysis."
+        },
+        {
+          "text": "Inhibits BCR-ABL kinase; IV rituximab",
+          "rationale": "APL is driven by PML-RARA, not BCR-ABL."
+        },
+        {
+          "text": "Blocks CD20 on B-cells; IV tocilizumab only",
+          "rationale": "IV dexamethasone is the immediate first-line treatment for APL differentiation syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554612/",
+          "locator": "Differentiation Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D417",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Imatinib Mechanism in CML and GIST",
+      "stem": "A 50-year-old man with chronic myeloid leukemia (Philadelphia chromosome t(9;22)) achieves complete molecular remission on oral imatinib. Which tyrosine kinases does imatinib inhibit, enabling its use in BOTH CML and GIST?",
+      "options": [
+        {
+          "text": "BRAF V600E and MEK1/2 kinases",
+          "rationale": "Vemurafenib/dabrafenib target BRAF V600E and trametinib targets MEK."
+        },
+        {
+          "text": "BCR-ABL, c-KIT (CD117), and PDGFR",
+          "rationale": "Imatinib competitively blocks the ATP-binding pocket of BCR-ABL (CML), c-KIT (gastrointestinal stromal tumors), and PDGFR; periorbital/fluid edema is a classic side effect."
+        },
+        {
+          "text": "Bruton tyrosine kinase (BTK) and BCL-2",
+          "rationale": "Ibrutinib targets BTK and venetoclax targets BCL-2."
+        },
+        {
+          "text": "EGFR (HER1) and ALK fusion kinase",
+          "rationale": "Osimertinib targets EGFR and alectinib targets ALK in NSCLC."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Targeted Tyrosine Kinase Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D418",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "T315I Resistance Mutation in CML",
+      "stem": "A CML patient on dasatinib relapses with the gatekeeper BCR-ABL T315I mutation, conferring resistance to imatinib, nilotinib, and dasatinib. Which third-generation TKI or allosteric inhibitor remains effective?",
+      "options": [
+        {
+          "text": "Sunitinib multi-targeted VEGF TKI",
+          "rationale": "Sunitinib targets VEGFR/PDGFR in renal cell carcinoma and GIST."
+        },
+        {
+          "text": "Bosutinib second-generation TKI",
+          "rationale": "Bosutinib is ineffective against the T315I mutation."
+        },
+        {
+          "text": "Ponatinib (or asciminib STAMP inhibitor)",
+          "rationale": "Ponatinib (ATP-site TKI) and asciminib (allosteric myristoyl-pocket inhibitor) overcome the T315I gatekeeper mutation; ponatinib carries arterial occlusive/thrombotic risk."
+        },
+        {
+          "text": "Erlotinib first-generation EGFR TKI",
+          "rationale": "Erlotinib targets EGFR in lung cancer, not BCR-ABL."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "CML Targeted Resistance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D419",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Trastuzumab Cardiotoxicity vs Anthracyclines",
+      "stem": "A woman with HER2-positive breast cancer receives trastuzumab (anti-HER2 monoclonal antibody). Why is trastuzumab NOT given concurrently with doxorubicin, and how does its cardiotoxicity differ?",
+      "options": [
+        {
+          "text": "Doxorubicin blocks trastuzumab binding to HER2",
+          "rationale": "The concern is synergistic cardiotoxicity, not steric interference."
+        },
+        {
+          "text": "Trastuzumab causes irreversible myocyte necrosis",
+          "rationale": "Anthracyclines cause irreversible type I necrosis; trastuzumab causes reversible type II stunning."
+        },
+        {
+          "text": "Trastuzumab causes coronary vasospasm like 5-FU",
+          "rationale": "Trastuzumab impairs myocardial repair signaling rather than causing coronary spasm."
+        },
+        {
+          "text": "Synergistic HF risk; trastuzumab injury is dose-independent and reversible",
+          "rationale": "HER2 signaling supports cardiomyocyte survival; combining trastuzumab with doxorubicin causes severe heart failure, whereas trastuzumab alone causes reversible, non-dose-dependent LV dysfunction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Monoclonal Antibodies in Oncology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D420",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Rituximab Mechanism and Reactivation Risk",
+      "stem": "A patient with follicular B-cell lymphoma receives rituximab. What is rituximab's target antigen, and which chronic viral infection MUST be screened before therapy to prevent fulminant reactivation?",
+      "options": [
+        {
+          "text": "CD20 on mature B cells; Hepatitis B virus (HBV)",
+          "rationale": "Rituximab depletes CD20+ B cells (sparing stem cells and plasma cells) via ADCC/CDC, carrying a boxed warning for fatal HBV reactivation (screen HBsAg and anti-HBc) and PML."
+        },
+        {
+          "text": "CD30 on Reed-Sternberg cells; Cytomegalovirus",
+          "rationale": "Brentuximab vedotin is an anti-CD30 antibody-drug conjugate."
+        },
+        {
+          "text": "CD38 on myeloma plasma cells; Hepatitis C virus",
+          "rationale": "Daratumumab targets CD38 in multiple myeloma."
+        },
+        {
+          "text": "CD52 on T and B cells; Herpes simplex virus",
+          "rationale": "Alemtuzumab targets CD52."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Anti-CD20 Immunotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D421",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Immune Checkpoint Inhibitors Mechanism",
+      "stem": "A patient with metastatic melanoma receives nivolumab plus ipilimumab and develops severe autoimmune colitis and hypophysitis. What are the respective immune checkpoint targets of ipilimumab and nivolumab?",
+      "options": [
+        {
+          "text": "Ipilimumab blocks VEGF; nivolumab blocks EGFR",
+          "rationale": "Bevacizumab blocks VEGF and cetuximab blocks EGFR."
+        },
+        {
+          "text": "Ipilimumab blocks CTLA-4; nivolumab blocks PD-1",
+          "rationale": "Blocking CTLA-4 (ipilimumab) and PD-1 (nivolumab, pembrolizumab) or PD-L1 (atezolizumab, durvalumab) removes T-cell inhibitory brakes, triggering antitumor immunity and immune-related adverse events treated with corticosteroids."
+        },
+        {
+          "text": "Ipilimumab blocks PD-L1; nivolumab blocks CD28",
+          "rationale": "This misassigns both targets."
+        },
+        {
+          "text": "Both directly lyse melanoma BRAF V600E cells",
+          "rationale": "Checkpoint inhibitors activate host cytotoxic T cells rather than directly inhibiting BRAF."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Immune Checkpoint Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D422",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bevacizumab Anti-Angiogenesis Adverse Effects",
+      "stem": "A patient with metastatic colorectal cancer receiving bevacizumab develops severe hypertension (182/106 mmHg), nephrotic-range proteinuria, and delayed surgical wound healing. What is bevacizumab's target?",
+      "options": [
+        {
+          "text": "Epidermal growth factor receptor (EGFR)",
+          "rationale": "Cetuximab and panitumumab target EGFR and cause an acneiform rash (correlating with response)."
+        },
+        {
+          "text": "Human epidermal growth factor receptor 2 (HER2)",
+          "rationale": "Trastuzumab and pertuzumab target HER2."
+        },
+        {
+          "text": "Circulating vascular endothelial growth factor-A (VEGF-A)",
+          "rationale": "Bevacizumab neutralizes VEGF-A to starve tumor angiogenesis, classically causing hypertension (reduced endothelial NO), proteinuria, bleeding/arterial thrombosis, GI perforation, and impaired wound healing."
+        },
+        {
+          "text": "Platelet-derived growth factor receptor (PDGFR)",
+          "rationale": "Bevacizumab selectively neutralizes VEGF-A."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Anti-VEGF Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D423",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cetuximab and KRAS Mutation Rule",
+      "stem": "Before starting cetuximab or panitumumab (anti-EGFR monoclonal antibodies) in metastatic colorectal cancer, why is tumor KRAS/NRAS mutational testing mandatory?",
+      "options": [
+        {
+          "text": "Cetuximab works ONLY when KRAS is mutated",
+          "rationale": "Anti-EGFR antibodies work ONLY in RAS wild-type tumors."
+        },
+        {
+          "text": "KRAS mutations degrade cetuximab in the liver",
+          "rationale": "KRAS is an intracellular signaling GTPase, not a hepatic metabolizing enzyme."
+        },
+        {
+          "text": "KRAS mutations cause fatal cetuximab anaphylaxis",
+          "rationale": "Alpha-gal IgE allergy (not KRAS) drives severe cetuximab infusion reactions."
+        },
+        {
+          "text": "KRAS mutations constitutively activate downstream signaling bypassing EGFR",
+          "rationale": "If KRAS/NRAS is mutated, RAS remains permanently active downstream of EGFR, rendering upstream EGFR blockade completely ineffective."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "EGFR Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D424",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bortezomib in Multiple Myeloma",
+      "stem": "A 66-year-old man with multiple myeloma starts bortezomib, lenalidomide, and dexamethasone. What is bortezomib's molecular target, and which viral prophylaxis is mandatory alongside it?",
+      "options": [
+        {
+          "text": "26S proteasome inhibitor; acyclovir for herpes zoster",
+          "rationale": "Bortezomib blocks the 26S proteasome, stabilizing I-kappa-B to suppress NF-kB and trigger myeloma apoptosis; it causes peripheral neuropathy and high rates of varicella-zoster reactivation requiring acyclovir prophylaxis."
+        },
+        {
+          "text": "BCL-2 anti-apoptotic protein; allopurinol prophylaxis",
+          "rationale": "Venetoclax inhibits BCL-2 and causes rapid tumor lysis syndrome."
+        },
+        {
+          "text": "Cereblon E3 ubiquitin ligase; fluconazole prophylaxis",
+          "rationale": "Lenalidomide/thalidomide bind cereblon to degrade IKZF1/3 and require VTE prophylaxis."
+        },
+        {
+          "text": "CD38 surface glycoprotein; trimethoprim-sulfamethoxazole",
+          "rationale": "Daratumumab targets CD38 and interferes with blood bank crossmatching."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Proteasome Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D425",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ibrutinib BTK Inhibitor Adverse Effects",
+      "stem": "A 70-year-old man with chronic lymphocytic leukemia taking oral ibrutinib develops new-onset atrial fibrillation and spontaneous ecchymoses. What is ibrutinib's target?",
+      "options": [
+        {
+          "text": "Selective BCL-2 apoptosis inhibitor",
+          "rationale": "Venetoclax inhibits BCL-2."
+        },
+        {
+          "text": "Irreversible Bruton tyrosine kinase (BTK) inhibitor",
+          "rationale": "Ibrutinib covalently inhibits BTK in B-cell receptor signaling; off-target kinase inhibition causes atrial fibrillation, hypertension, and platelet dysfunction bleeding (reduced with newer acalabrutinib/zanubrutinib)."
+        },
+        {
+          "text": "PI3K-delta kinase inhibitor",
+          "rationale": "Idelalisib inhibits PI3K-delta and causes severe colitis and transaminitis."
+        },
+        {
+          "text": "BCR-ABL tyrosine kinase inhibitor",
+          "rationale": "Imatinib inhibits BCR-ABL."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "BTK Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D426",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Olaparib PARP Inhibitor Synthetic Lethality",
+      "stem": "A woman with BRCA1-mutated ovarian cancer receives maintenance oral olaparib. How does PARP inhibition achieve selective 'synthetic lethality' in BRCA1/2-deficient tumors?",
+      "options": [
+        {
+          "text": "Inhibits estrogen receptor transcription selectively",
+          "rationale": "Tamoxifen and fulvestrant target estrogen receptors."
+        },
+        {
+          "text": "Induces immune checkpoint PD-L1 expression",
+          "rationale": "Synthetic lethality arises from dual DNA repair failure, not checkpoint induction."
+        },
+        {
+          "text": "Blocks single-strand repair causing lethal double-strand breaks in HRD cells",
+          "rationale": "PARP repairs single-strand DNA breaks; inhibiting PARP converts them into double-strand breaks during replication, which BRCA-deficient cells (lacking homologous recombination) cannot repair."
+        },
+        {
+          "text": "Directly alkylates BRCA1 mutant proteins",
+          "rationale": "Olaparib inhibits PARP enzymes rather than alkylating BRCA proteins."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "PARP Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D427",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tamoxifen vs Aromatase Inhibitors in Breast Cancer",
+      "stem": "A 62-year-old postmenopausal woman with ER-positive breast cancer starts anastrozole instead of tamoxifen. How do their mechanisms and endometrial cancer risks compare?",
+      "options": [
+        {
+          "text": "Tamoxifen completely eliminates thromboembolic risk",
+          "rationale": "Tamoxifen increases DVT/PE risk."
+        },
+        {
+          "text": "Anastrozole is a uterine ER agonist; higher endometrial risk",
+          "rationale": "Tamoxifen (not anastrozole) acts as an ER agonist in the endometrium."
+        },
+        {
+          "text": "Anastrozole is first-line monotherapy in premenopausal women",
+          "rationale": "Aromatase inhibitors are ineffective alone in premenopausal women because ovarian feedback surges LH/FSH unless paired with ovarian suppression."
+        },
+        {
+          "text": "Anastrozole blocks peripheral estrogen synthesis; no endometrial cancer risk",
+          "rationale": "Aromatase inhibitors (anastrozole, letrozole, exemestane) block peripheral conversion of androgens to estrogens (causing arthralgias/osteoporosis, no endometrial cancer), whereas tamoxifen is an ER agonist in uterus (endometrial cancer/VTE risk)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Hormonal Oncology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D428",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Leuprolide Flare Phenomenon in Prostate Cancer",
+      "stem": "A 72-year-old man with metastatic prostate cancer to the lumbar spine is starting depot leuprolide (GnRH agonist). Why must an antiandrogen (bicalutamide) be given for the first 2–4 weeks?",
+      "options": [
+        {
+          "text": "Blocks initial LH/testosterone surge preventing spinal cord compression",
+          "rationale": "Continuous GnRH agonists initially stimulate pituitary LH/FSH for 1–2 weeks before down-regulating receptors; blocking androgen receptors prevents a painful bone/cord compression 'tumor flare'."
+        },
+        {
+          "text": "Enhances pituitary LH secretion to kill tumor cells",
+          "rationale": "Raising testosterone stimulates prostate cancer growth."
+        },
+        {
+          "text": "Prevents leuprolide-induced adrenal insufficiency",
+          "rationale": "Leuprolide suppresses gonadal steroids, not adrenal cortisol."
+        },
+        {
+          "text": "Reverses leuprolide-induced hemolytic anemia",
+          "rationale": "Leuprolide does not cause hemolytic anemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Prostate Cancer Hormonal Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D429",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Abiraterone and Prednisone Co-Administration",
+      "stem": "A patient with metastatic castration-resistant prostate cancer starts abiraterone acetate. Which steroidogenic enzyme does abiraterone inhibit, and why MUST low-dose prednisone be co-prescribed?",
+      "options": [
+        {
+          "text": "Blocks androgen receptor nuclear entry; prednisone prevents seizures",
+          "rationale": "Enzalutamide blocks androgen receptor translocation and lowers seizure threshold."
+        },
+        {
+          "text": "Inhibits CYP17A1; prednisone prevents ACTH-driven mineralocorticoid excess",
+          "rationale": "Blocking CYP17A1 halts androgen AND cortisol synthesis; low cortisol triggers high ACTH, driving excess 11-deoxycorticosterone (hypertension, hypokalemia, edema) unless suppressed by low-dose prednisone."
+        },
+        {
+          "text": "Inhibits aromatase; prednisone prevents bone pain",
+          "rationale": "Abiraterone inhibits CYP17A1 (17-alpha-hydroxylase/17,20-lyase)."
+        },
+        {
+          "text": "Inhibits 5-alpha-reductase; prednisone prevents gynecomastia",
+          "rationale": "Finasteride inhibits 5-alpha-reductase."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554612/",
+          "locator": "Abiraterone Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D430",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "CAR-T Cell Cytokine Release Syndrome Antidote",
+      "stem": "Three days after receiving CD19-directed CAR-T cell therapy (tisagenlecleucel) for relapsed B-ALL, a patient develops fever 40°C, hypotension, and hypoxia (Grade 3 Cytokine Release Syndrome). What is the specific first-line biologic antidote?",
+      "options": [
+        {
+          "text": "Intravenous basiliximab (anti-IL-2R antibody)",
+          "rationale": "Tocilizumab is the FDA-approved first-line antidote for CAR-T CRS."
+        },
+        {
+          "text": "Intravenous rituximab (anti-CD20 antibody)",
+          "rationale": "Rituximab targets B cells and does not neutralize IL-6-driven CRS."
+        },
+        {
+          "text": "Intravenous tocilizumab (anti-IL-6 receptor antibody)",
+          "rationale": "CAR-T activation triggers massive macrophage IL-6 release; tocilizumab rapidly reverses CRS without destroying the therapeutic CAR-T cells (steroids added for refractory CRS or ICANS neurotoxicity)."
+        },
+        {
+          "text": "Intravenous filgrastim (G-CSF)",
+          "rationale": "GM-CSF/G-CSF may actually exacerbate myeloid cytokine release during CRS."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "CAR-T Cell Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D431",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Filgrastim (G-CSF) Mechanism and Side Effect",
+      "stem": "A patient receiving dose-dense chemotherapy for breast cancer receives pegfilgrastim 24 hours post-chemo to prevent febrile neutropenia. What is its mechanism and most common adverse effect?",
+      "options": [
+        {
+          "text": "Stimulates erythropoiesis; severe hypertension",
+          "rationale": "Epoetin alfa stimulates RBC production and causes hypertension/thrombosis."
+        },
+        {
+          "text": "Stimulates thrombopoietin receptors; hepatic fibrosis",
+          "rationale": "Eltrombopag and romiplostim activate TPO receptors for ITP."
+        },
+        {
+          "text": "Blocks neutrophil apoptosis via steroids; hyperglycemia",
+          "rationale": "G-CSF acts directly on myeloid G-CSF receptors via JAK-STAT."
+        },
+        {
+          "text": "Stimulates marrow neutrophil proliferation; bone pain",
+          "rationale": "Recombinant G-CSF promotes myeloid progenitor maturation and release, shortening severe neutropenia; medullary expansion causes throbbing bone pain (often relieved with loratadine/NSAIDs)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Filgrastim",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559282/",
+          "locator": "Mechanism and Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D432",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cyclosporine and Tacrolimus Calcineurin Mechanism",
+      "stem": "A renal transplant recipient takes tacrolimus as maintenance immunosuppression. Which immunophilin does tacrolimus bind, and which cytokine gene transcription does calcineurin inhibition block?",
+      "options": [
+        {
+          "text": "Binds FKBP12; blocks NFAT-driven IL-2 transcription",
+          "rationale": "Tacrolimus binds FKBP12 (whereas cyclosporine binds cyclophilin); both inhibit calcineurin phosphatase, preventing NFAT dephosphorylation and halting T-cell IL-2 gene transcription."
+        },
+        {
+          "text": "Binds CD25 directly; blocks IL-2 receptor binding",
+          "rationale": "Basiliximab binds CD25 (IL-2 receptor alpha chain)."
+        },
+        {
+          "text": "Binds IMPDH; blocks de novo guanine synthesis",
+          "rationale": "Mycophenolate mofetil inhibits IMPDH."
+        },
+        {
+          "text": "Binds cyclophilin; blocks mTOR kinase signaling",
+          "rationale": "Cyclosporine binds cyclophilin, while sirolimus binds FKBP12 to inhibit mTOR."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Calcineurin Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D433",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Cyclosporine vs Tacrolimus Adverse Effects",
+      "stem": "Both cyclosporine and tacrolimus cause afferent arteriolar nephrotoxicity, hypertension, hyperkalemia, and neurotoxicity (tremor). Which adverse effects distinguish cyclosporine from tacrolimus?",
+      "options": [
+        {
+          "text": "Both cause zero nephrotoxicity at high trough levels",
+          "rationale": "Dose-dependent nephrotoxicity (afferent arteriolar vasoconstriction) is the major limiting toxicity of both."
+        },
+        {
+          "text": "Cyclosporine: gingival hyperplasia/hirsutism; Tacrolimus: higher diabetes risk",
+          "rationale": "Cyclosporine classically causes gingival hyperplasia, hirsutism, and hyperlipidemia, whereas tacrolimus has higher rates of new-onset post-transplant diabetes mellitus (NODAT) and alopecia."
+        },
+        {
+          "text": "Cyclosporine: severe myelosuppression; Tacrolimus: hemorrhagic cystitis",
+          "rationale": "Both calcineurin inhibitors are notably MARROW-SPARING (minimal myelosuppression)."
+        },
+        {
+          "text": "Cyclosporine: alopecia and diabetes; Tacrolimus: gingival hyperplasia",
+          "rationale": "This swaps the distinguishing cosmetic and metabolic profiles."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Transplant Immunosuppressants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D434",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Sirolimus (Rapamycin) mTOR Mechanism",
+      "stem": "A kidney transplant patient develops biopsy-proven calcineurin-inhibitor nephrotoxicity and is switched to sirolimus. How does sirolimus work, and what surgical/metabolic toxicities occur?",
+      "options": [
+        {
+          "text": "Inhibits calcineurin; causes severe nephrotoxicity",
+          "rationale": "Sirolimus binds FKBP12 like tacrolimus, but inhibits mTOR rather than calcineurin and spares renal arterioles."
+        },
+        {
+          "text": "Depletes T cells via complement; causes CRS",
+          "rationale": "Antithymocyte globulin (ATG) depletes T cells and causes cytokine release."
+        },
+        {
+          "text": "Binds FKBP12 inhibiting mTOR; hyperlipidemia and poor wound healing",
+          "rationale": "Sirolimus blocks T-cell proliferation in response to IL-2 (G1->S arrest) via mTOR inhibition; it is NOT nephrotoxic but causes severe hyperlipidemia, thrombocytopenia, mouth ulcers, pneumonitis, and impaired wound healing."
+        },
+        {
+          "text": "Blocks CD80/86 costimulation; causes EBV PTLD",
+          "rationale": "Belatacept blocks CD80/86 costimulation and is contraindicated in EBV-seronegative recipients."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "mTOR Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D435",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mycophenolate Mofetil Lymphocyte Selectivity",
+      "stem": "Why does mycophenolate mofetil (MMF) selectively inhibit B and T lymphocyte proliferation while largely sparing neutrophils and other rapidly dividing tissues?",
+      "options": [
+        {
+          "text": "Binds selectively to lymphocyte CD20 receptors",
+          "rationale": "MMF is a small-molecule antimetabolite, not an anti-CD20 antibody."
+        },
+        {
+          "text": "Requires lymphocyte-specific CYP3A4 activation",
+          "rationale": "MMF is hydrolyzed to active mycophenolic acid by plasma/liver esterases."
+        },
+        {
+          "text": "Blocks folate reduction only in T-cell nuclei",
+          "rationale": "Methotrexate blocks DHFR across all dividing cells."
+        },
+        {
+          "text": "Inhibits IMPDH blocking de novo purine synthesis",
+          "rationale": "Lymphocytes depend almost exclusively on de novo guanine synthesis via inosine monophosphate dehydrogenase (IMPDH), whereas other cells use the HGPRT salvage pathway; MMF causes GI diarrhea and teratogenicity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Antimetabolite Immunosuppressants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D436",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Basiliximab Transplant Induction",
+      "stem": "A patient undergoing deceased-donor kidney transplantation receives two IV doses of basiliximab (day 0 and day 4) as induction therapy. What is basiliximab's target?",
+      "options": [
+        {
+          "text": "CD25 (alpha subunit of activated T-cell IL-2 receptor)",
+          "rationale": "Basiliximab is a chimeric monoclonal antibody that blocks IL-2 binding to CD25 on activated T cells, preventing acute rejection with minimal cytokine release or marrow suppression."
+        },
+        {
+          "text": "C5 complement protein blocking MAC",
+          "rationale": "Eculizumab targets complement C5 in PNH and atypical HUS."
+        },
+        {
+          "text": "CD3 epsilon chain on all T lymphocytes",
+          "rationale": "Muromonab-CD3 (OKT3) targeted CD3 and caused severe cytokine release syndrome."
+        },
+        {
+          "text": "CD52 on T, B, and NK lymphocytes",
+          "rationale": "Alemtuzumab targets CD52."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Transplant Induction Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D437",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Belatacept EBV Serostatus Contraindication",
+      "stem": "A renal transplant recipient is considered for calcineurin-sparing maintenance therapy with belatacept (CTLA-4-Ig fusion protein). Why is belatacept strictly contraindicated in EBV-seronegative recipients?",
+      "options": [
+        {
+          "text": "Triggers immediate hyperacute antibody rejection",
+          "rationale": "Belatacept prevents T-cell activation; EBV-associated PTLD is its boxed contraindication."
+        },
+        {
+          "text": "High risk of CNS post-transplant lymphoproliferative disorder (PTLD)",
+          "rationale": "Blocking CD80/86 T-cell costimulation in EBV-naive recipients impairs primary cytotoxic T-cell control of EBV, causing high rates of fatal CNS PTLD."
+        },
+        {
+          "text": "Causes severe nephrotoxicity in EBV-negative patients",
+          "rationale": "Belatacept is completely non-nephrotoxic."
+        },
+        {
+          "text": "Inactivated by circulating anti-EBV antibodies",
+          "rationale": "EBV-POSITIVE recipients are the ones who CAN safely receive belatacept."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Costimulation Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D438",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Eculizumab Complement C5 Inhibition",
+      "stem": "A patient with paroxysmal nocturnal hemoglobinuria (PNH) starts IV eculizumab to halt intravascular hemolysis. Which encapsulated bacterial vaccine is MANDATORY before starting eculizumab?",
+      "options": [
+        {
+          "text": "BCG tuberculosis vaccine",
+          "rationale": "Complement MAC deficiency specifically predisposes to Neisseria infections, not TB."
+        },
+        {
+          "text": "Hepatitis A inactivated vaccine",
+          "rationale": "Neisseria meningitidis vaccination (MenACWY and MenB) is the mandatory boxed requirement."
+        },
+        {
+          "text": "Meningococcal vaccine",
+          "rationale": "Eculizumab blocks C5 cleavage (preventing C5b-9 membrane attack complex formation), conferring a >1,000-fold increased risk of invasive meningococcal disease."
+        },
+        {
+          "text": "Yellow fever live-attenuated vaccine",
+          "rationale": "Live vaccines are generally avoided in immunosuppressed patients."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Complement Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D439",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Hydroxyurea in Sickle Cell Disease and Polycythemia Vera",
+      "stem": "How does oral hydroxyurea reduce vaso-occlusive pain crises in sickle cell disease and lower blood counts in polycythemia vera?",
+      "options": [
+        {
+          "text": "Activates erythrocyte pyruvate kinase",
+          "rationale": "Mitapivat activates pyruvate kinase."
+        },
+        {
+          "text": "Inhibits JAK2 V617F tyrosine kinase directly",
+          "rationale": "Ruxolitinib is the JAK1/JAK2 inhibitor used in myelofibrosis and hydroxyurea-resistant polycythemia vera."
+        },
+        {
+          "text": "Chelates excess splenic iron stores",
+          "rationale": "Deferasirox and deferoxamine chelate iron."
+        },
+        {
+          "text": "Inhibits ribonucleotide reductase and increases fetal hemoglobin (HbF)",
+          "rationale": "Hydroxyurea blocks ribonucleotide reductase (S-phase arrest), inducing stress erythropoiesis that raises HbF (preventing HbS polymerization) and reducing leukocyte/platelet counts."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Hydroxyurea",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D440",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Temozolomide in Glioblastoma Multiforme",
+      "stem": "A 58-year-old man with newly diagnosed glioblastoma multiforme receives oral temozolomide concurrently with radiation. Which tumor DNA repair enzyme predicts resistance if UNMETHYLATED?",
+      "options": [
+        {
+          "text": "MGMT (O6-methylguanine-DNA methyltransferase)",
+          "rationale": "Temozolomide is an oral BBB-penetrating alkylator that methylates guanine O6; epigenetic silencing (methylation) of the MGMT promoter disables repair and strongly predicts temozolomide sensitivity."
+        },
+        {
+          "text": "TPMT (thiopurine methyltransferase)",
+          "rationale": "TPMT metabolizes 6-MP and azathioprine."
+        },
+        {
+          "text": "DPD (dihydropyrimidine dehydrogenase)",
+          "rationale": "DPD degrades 5-fluorouracil."
+        },
+        {
+          "text": "UGT1A1 (glucuronosyltransferase)",
+          "rationale": "UGT1A1 detoxifies irinotecan's SN-38 metabolite."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "CNS Alkylating Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D441",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Nitrosoureas (Carmustine/Lomustine) CNS Penetration",
+      "stem": "Why are nitrosoureas such as carmustine (BCNU) and lomustine (CCNU) effective for primary brain tumors, and what is their unusual hematologic toxicity pattern?",
+      "options": [
+        {
+          "text": "Administered solely via intrathecal route; cause immediate lysis",
+          "rationale": "Lomustine is oral and carmustine is IV/wafer implant."
+        },
+        {
+          "text": "Highly lipophilic crossing BBB; delayed nadir at 4–6 weeks",
+          "rationale": "Lipophilic nitrosoureas readily cross the BBB to alkylate DNA and carbamoylate proteins, uniquely producing a delayed, prolonged myelosuppression nadir at 4–6 weeks (vs 7–14 days for most chemo)."
+        },
+        {
+          "text": "Selectively inhibit brain topoisomerase I",
+          "rationale": "Nitrosoureas are alkylating agents, not topoisomerase inhibitors."
+        },
+        {
+          "text": "Water-soluble active transport; zero bone marrow toxicity",
+          "rationale": "Nitrosoureas are highly lipophilic and cause severe delayed cumulative myelosuppression."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Nitrosoureas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D442",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Busulfan Conditioning Toxicity",
+      "stem": "A patient undergoing myeloablative busulfan conditioning prior to allogeneic hematopoietic stem cell transplant receives prophylactic levetiracetam. Why is seizure prophylaxis given, and what hepatic complication is classic?",
+      "options": [
+        {
+          "text": "Busulfan causes acute autoimmune hepatitis",
+          "rationale": "The classic hepatic injury is sinusoidal obstruction syndrome (veno-occlusive disease)."
+        },
+        {
+          "text": "Busulfan causes severe hypocalcemic tetany",
+          "rationale": "Busulfan causes direct CNS neurotoxicity seizures, not hypocalcemic tetany."
+        },
+        {
+          "text": "High-dose busulfan causes seizures and hepatic sinusoidal obstruction (VOD)",
+          "rationale": "Busulfan readily crosses the BBB triggering seizures, and causes hepatic veno-occlusive disease (treated with defibrotide), pulmonary fibrosis ('busulfan lung'), and Addison-like skin hyperpigmentation."
+        },
+        {
+          "text": "Busulfan triggers acute serotonin syndrome",
+          "rationale": "Busulfan has no serotonergic activity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Alkylating Conditioning Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D443",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Dactinomycin and Mitomycin C Mechanisms",
+      "stem": "Which antitumor antibiotic is a cornerstone of pediatric Wilms tumor and Ewing sarcoma (intercalating G-C pairs to block RNA polymerase), and which bioreductive alkylator is used intravesically for bladder cancer and linked to HUS?",
+      "options": [
+        {
+          "text": "Bleomycin (Wilms); doxorubicin (bladder/HUS)",
+          "rationale": "Bleomycin is used in Hodgkin/testicular cancer; mitomycin C is the classic HUS-linked bioreductive alkylator."
+        },
+        {
+          "text": "Daunorubicin (Wilms); idarubicin (bladder/HUS)",
+          "rationale": "Daunorubicin and idarubicin are AML anthracyclines."
+        },
+        {
+          "text": "Plicamycin (Wilms); streptozocin (bladder/HUS)",
+          "rationale": "Streptozocin targets pancreatic islet cell tumors."
+        },
+        {
+          "text": "Dactinomycin (Wilms); mitomycin C (bladder/HUS)",
+          "rationale": "Dactinomycin (actinomycin D) intercalates DNA blocking RNA synthesis and causes radiation recall; mitomycin C is activated in hypoxic cells to cross-link DNA and can cause thrombotic microangiopathy/HUS."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Antitumor Antibiotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D444",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Streptozocin Selectivity for Insulinoma",
+      "stem": "Why is the nitrosourea streptozocin uniquely effective for metastatic pancreatic neuroendocrine tumors (insulinomas)?",
+      "options": [
+        {
+          "text": "Contains a glucose moiety taken up via beta-cell GLUT2",
+          "rationale": "Streptozocin is a glucosamine-nitrosourea that enters pancreatic beta cells selectively via GLUT2 transporters, causing targeted DNA alkylation with minimal bone marrow suppression."
+        },
+        {
+          "text": "Inhibits insulin receptor tyrosine kinase",
+          "rationale": "Streptozocin destroys islet tumor cells directly via GLUT2-mediated uptake."
+        },
+        {
+          "text": "Stimulates autoimmune T-cell infiltration of pancreas",
+          "rationale": "Streptozocin acts as a direct cytotoxic alkylator."
+        },
+        {
+          "text": "Blocks somatostatin receptors on islet cells",
+          "rationale": "Octreotide and lanreotide activate somatostatin receptors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Pancreatic Neuroendocrine Chemotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D445",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Venetoclax Tumor Lysis Syndrome Risk",
+      "stem": "A patient with relapsed CLL starts oral venetoclax using a strict 5-week gradual dose ramp-up with hydration and allopurinol. What is venetoclax's molecular target?",
+      "options": [
+        {
+          "text": "Selective proteasome chymotrypsin-like inhibitor",
+          "rationale": "Bortezomib and carfilzomib inhibit the proteasome."
+        },
+        {
+          "text": "Selective BCL-2 anti-apoptotic protein inhibitor",
+          "rationale": "Venetoclax mimics BH3-only proteins to displace pro-apoptotic BAX/BAK from BCL-2, inducing such rapid CLL apoptosis that sudden severe tumor lysis syndrome occurs without slow ramp-up."
+        },
+        {
+          "text": "Selective BTK kinase inhibitor",
+          "rationale": "Ibrutinib and acalabrutinib inhibit BTK."
+        },
+        {
+          "text": "Selective CD20 B-cell depleter",
+          "rationale": "Rituximab and obinutuzumab target CD20."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Apoptosis Inducers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D446",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "BRAF Plus MEK Inhibitor Combination Rationale",
+      "stem": "Why is a MEK inhibitor (trametinib) combined with a BRAF V600E inhibitor (dabrafenib) in metastatic BRAF-mutant melanoma rather than giving a BRAF inhibitor alone?",
+      "options": [
+        {
+          "text": "Prevents dabrafenib-induced bone marrow aplasia",
+          "rationale": "Combining BRAF+MEK improves MAPK blockade and reduces cutaneous SCCs, not marrow aplasia."
+        },
+        {
+          "text": "Blocks hepatic CYP3A4 clearance of dabrafenib",
+          "rationale": "The synergy is vertical pharmacodynamic pathway blockade, not CYP3A4 boosting."
+        },
+        {
+          "text": "Delays resistance and reduces paradoxical squamous cell carcinomas",
+          "rationale": "BRAF monotherapy causes paradoxical MAPK activation in wild-type keratinocytes (causing keratoacanthomas/cutaneous SCCs); adding a downstream MEK inhibitor blocks this toxicity and prolongs survival."
+        },
+        {
+          "text": "Eliminates need for BRAF mutation testing",
+          "rationale": "BRAF V600E/K mutation confirmation is strictly required before therapy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "MAPK Pathway Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D447",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Fingolimod Mechanism in Multiple Sclerosis",
+      "stem": "A 31-year-old woman with relapsing-remitting multiple sclerosis starts oral fingolimod and undergoes 6 hours of ECG monitoring after her first dose. What is its mechanism and first-dose cardiac effect?",
+      "options": [
+        {
+          "text": "Inhibits DHODH pyrimidine synthesis; first-dose QT shortening",
+          "rationale": "Teriflunomide inhibits DHODH."
+        },
+        {
+          "text": "Depletes CD20 B cells; first-dose anaphylaxis",
+          "rationale": "Ocrelizumab depletes CD20+ B cells in MS."
+        },
+        {
+          "text": "Blocks alpha-4 integrin; first-dose hypertension",
+          "rationale": "Natalizumab blocks alpha-4 integrin."
+        },
+        {
+          "text": "S1P receptor modulator sequestering lymphocytes; first-dose bradycardia",
+          "rationale": "Fingolimod internalizes sphingosine-1-phosphate (S1P1) receptors, trapping autoreactive lymphocytes inside lymph nodes; initial agonism of cardiac S1P1/3 receptors causes transient first-dose bradycardia/AV block."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Multiple Sclerosis Immunomodulators",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D448",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Pemetrexed Vitamin Supplementation",
+      "stem": "A patient with non-squamous non-small cell lung cancer or malignant pleural mesothelioma receives pemetrexed. Which two vitamins MUST be started 1 week before therapy to prevent severe myelosuppression?",
+      "options": [
+        {
+          "text": "Folic acid and vitamin B12",
+          "rationale": "Pemetrexed is a multi-targeted antifolate (inhibiting TS, DHFR, and GARFT); mandatory folic acid and B12 supplementation markedly lowers fatal hematologic and GI toxicity without reducing efficacy."
+        },
+        {
+          "text": "Vitamin K1 and ascorbic acid",
+          "rationale": "Vitamin K reverses warfarin, not pemetrexed."
+        },
+        {
+          "text": "Vitamin B6 and thiamine",
+          "rationale": "B6 prevents INH neuropathy; thiamine prevents Wernicke encephalopathy."
+        },
+        {
+          "text": "Vitamin D and calcium carbonate",
+          "rationale": "These support bone health, not pemetrexed marrow protection."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Methotrexate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556114/",
+          "locator": "Multi-Targeted Antifolates",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D449",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Antibody-Drug Conjugate Trastuzumab Deruxtecan",
+      "stem": "A patient with HER2-low metastatic breast cancer receives trastuzumab deruxtecan (T-DXd). What is the cytotoxic payload conjugated to the anti-HER2 antibody, and what serious pulmonary toxicity requires vigilant monitoring?",
+      "options": [
+        {
+          "text": "Vinca alkaloid; severe hemorrhagic cystitis",
+          "rationale": "Brentuximab vedotin and polatuzumab vedotin deliver MMAE (microtubule inhibitor), not T-DXd."
+        },
+        {
+          "text": "Alkylating mustard; acute renal failure",
+          "rationale": "T-DXd's payload is a topoisomerase I inhibitor (deruxtecan), not a nitrogen mustard."
+        },
+        {
+          "text": "Topoisomerase I inhibitor; interstitial lung disease/pneumonitis",
+          "rationale": "T-DXd delivers a potent membrane-permeable topoisomerase I inhibitor payload (with bystander killing) and carries a boxed warning for potentially fatal interstitial lung disease (ILD)."
+        },
+        {
+          "text": "Proteasome inhibitor; severe QT prolongation",
+          "rationale": "T-DXd does not carry a proteasome inhibitor payload."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Antibody-Drug Conjugates",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D450",
+      "unitId": "W5D-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Procarbazine MAOI Interaction in Hodgkin Lymphoma",
+      "stem": "A patient receiving procarbazine (in BEACOPP or PCV chemotherapy) eats aged cheese and drinks beer, developing severe hypertension, flushing, and vomiting. What dual enzyme inhibition explains this?",
+      "options": [
+        {
+          "text": "Weak MAO inhibition and disulfiram-like ALDH inhibition",
+          "rationale": "Procarbazine is a BBB-penetrating alkylating agent that weakly inhibits MAO (tyramine hypertensive crisis and SSRI serotonin syndrome) and aldehyde dehydrogenase (disulfiram reaction with alcohol)."
+        },
+        {
+          "text": "Inhibition of xanthine oxidase and TPMT",
+          "rationale": "Allopurinol inhibits xanthine oxidase."
+        },
+        {
+          "text": "Direct alpha-1 receptor stimulation",
+          "rationale": "Hypertension is precipitated by dietary tyramine due to MAO inhibition."
+        },
+        {
+          "text": "Potent CYP3A4 inhibition and P-gp blockade",
+          "rationale": "The food and alcohol reactions are mediated by MAO and ALDH inhibition."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Procarbazine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

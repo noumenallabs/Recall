@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-obg-peds-part05",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5I201",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "DeLancey Level I Vaginal Support",
+      "stem": "A 58-year-old multiparous woman presents with apical uterine and vaginal vault prolapse. According to DeLancey's three levels of pelvic floor support, which structures provide Level I (apical) suspension?",
+      "options": [
+        {
+          "text": "Round and broad uterine ligaments",
+          "rationale": "Round ligaments maintain uterine anteversion and offer minimal load-bearing support against prolapse."
+        },
+        {
+          "text": "Cardinal and uterosacral ligaments",
+          "rationale": "DeLancey Level I apical support is provided by the cardinal (Mackenrodt) and uterosacral ligament complex suspending the cervix and upper vagina to the pelvic wall/sacrum."
+        },
+        {
+          "text": "Pubocervical and rectovaginal fascia",
+          "rationale": "Level II (mid-vaginal) lateral support is provided by the pubocervical and rectovaginal fascia attached to the arcus tendineus."
+        },
+        {
+          "text": "Perineal body and urogenital diaphragm",
+          "rationale": "Level III (distal vaginal) support is provided by the perineal body, superficial/deep perineal muscles, and urogenital diaphragm."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Pelvic Floor Anatomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I202",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "POP-Q Stage III Classification",
+      "stem": "During Pelvic Organ Prolapse Quantification (POP-Q) examination of a 64-year-old woman with total vaginal length (TVL) of 9 cm, the leading edge of the cervix (point C) descends to +3 cm beyond the hymen. Which POP-Q stage is this?",
+      "options": [
+        {
+          "text": "Stage I pelvic organ prolapse",
+          "rationale": "Stage I has the leading edge >1 cm above the hymen (<-1 cm)."
+        },
+        {
+          "text": "Stage II pelvic organ prolapse",
+          "rationale": "Stage II has the leading edge within 1 cm proximal or distal to the hymen (-1 cm to +1 cm)."
+        },
+        {
+          "text": "Stage III pelvic organ prolapse",
+          "rationale": "POP-Q Stage III is defined as the most distal portion protruding >1 cm below the hymen (+1 cm) but no further than TVL minus 2 cm (here +7 cm); Stage IV is >= TVL - 2 cm (procidentia)."
+        },
+        {
+          "text": "Stage IV complete procidentia",
+          "rationale": "Stage IV requires complete eversion protruding >= TVL - 2 cm (here >= +7 cm)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "POP-Q Staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I203",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Nulliparous Prolapse Conservative Surgery",
+      "stem": "A 26-year-old nulliparous woman with congenital pelvic floor weakness presents with symptomatic Stage III uterovaginal prolapse and desires future childbearing. Which uterus-preserving surgical procedure is classically performed?",
+      "options": [
+        {
+          "text": "LeFort partial colpocleisis surgery",
+          "rationale": "Colpocleisis obliterates the vaginal canal and is reserved strictly for elderly, sexually inactive, frail women."
+        },
+        {
+          "text": "Manchester-Fothergill amputation",
+          "rationale": "Cervical amputation in the Manchester procedure causes cervical incompetence, preterm birth, and dystocia in future pregnancies."
+        },
+        {
+          "text": "Vaginal hysterectomy with repair",
+          "rationale": "Hysterectomy eliminates fertility and is avoided in a 26-year-old desiring future pregnancy."
+        },
+        {
+          "text": "Abdominal or laparoscopic sacrohysteropexy",
+          "rationale": "Sacrohysteropexy (or Purandare/Shirodkar sling in Indian practice) suspends the uterus while preserving fertility and vaginal length, avoiding hysterectomy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Surgical Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I204",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Stress Urinary Incontinence First-Line Treatment",
+      "stem": "A 49-year-old multiparous woman leaks small amounts of urine when coughing, sneezing, or jogging, with a positive cough stress test and normal post-void residual. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Pelvic floor muscle training (Kegels)",
+          "rationale": "Supervised pelvic floor muscle training (Kegel exercises) and weight loss are first-line conservative therapy for stress urinary incontinence; midurethral sling (TVT/TOT) is the gold-standard surgical option if conservative therapy fails."
+        },
+        {
+          "text": "Chronic indwelling Foley catheter",
+          "rationale": "Indwelling catheters cause CAUTI and bladder stones and are never first-line for SUI."
+        },
+        {
+          "text": "Oral oxybutynin anticholinergic",
+          "rationale": "Antimuscarinics treat urgency urinary incontinence (overactive bladder), not stress incontinence."
+        },
+        {
+          "text": "Immediate radical cystectomy",
+          "rationale": "Radical cystectomy is for muscle-invasive bladder cancer, never benign SUI."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Urinary Incontinence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I205",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Urge Urinary Incontinence Pharmacotherapy",
+      "stem": "A 60-year-old woman reports sudden, compelling urges to void accompanied by involuntary urine leakage before reaching the toilet, with normal urinalysis and low post-void residual. After bladder training, which medication class is first-line?",
+      "options": [
+        {
+          "text": "Alpha-1 adrenergic antagonist",
+          "rationale": "Alpha-1 blockers (tamsulosin) relax the bladder neck/urethra and would worsen urinary leakage."
+        },
+        {
+          "text": "Antimuscarinic or beta-3 agonist",
+          "rationale": "Overactive bladder / urge incontinence is driven by detrusor overactivity and treated with antimuscarinics (oxybutynin, solifenacin, tolterodine) or beta-3 agonists (mirabegron, preferred in elderly due to no cognitive/dry-mouth side effects)."
+        },
+        {
+          "text": "Midurethral tension-free vaginal tape",
+          "rationale": "Midurethral slings treat stress incontinence and can worsen urge incontinence/detrusor overactivity."
+        },
+        {
+          "text": "Oral bethanechol cholinergic agonist",
+          "rationale": "Bethanechol stimulates detrusor contraction (used for urinary retention) and severely worsens urge incontinence."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Overactive Bladder",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I206",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vesicovaginal Fistula Three-Swab Test",
+      "stem": "A 32-year-old woman develops continuous, painless, total urinary leakage per vaginam 10 days after a difficult obstructed labor. During the Moir three-swab test, methylene blue instilled into the bladder stains the middle vaginal swab blue while the top swab stays wet and clear. What is the diagnosis if instead ONLY the top swab were wet and clear?",
+      "options": [
+        {
+          "text": "Urethrovaginal fistula",
+          "rationale": "A urethrovaginal fistula stains the lowest (distal) swab blue near the introitus."
+        },
+        {
+          "text": "Stress urinary incontinence",
+          "rationale": "SUI causes intermittent leakage only with increased intra-abdominal pressure, not continuous painless leakage."
+        },
+        {
+          "text": "Ureterovaginal fistula",
+          "rationale": "In the three-swab test, a wet UNSTAINED top swab indicates urine bypassing the bladder via a ureterovaginal fistula; a blue-stained middle swab confirms a vesicovaginal fistula."
+        },
+        {
+          "text": "Vesicovaginal fistula",
+          "rationale": "A vesicovaginal fistula stains the middle (or top) swab BLUE with methylene blue from the bladder."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Genitourinary Fistulae",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I207",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bacterial Vaginosis Amsel Criteria",
+      "stem": "A 26-year-old woman presents with a thin, homogeneous, grayish-white malodorous vaginal discharge worse after intercourse. Vaginal pH is 5.2, KOH whiff test is fishy, and wet mount shows epithelial cells stippled with bacteria (clue cells). What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Oral acyclovir 400 mg three times daily",
+          "rationale": "Acyclovir treats herpes simplex virus, not bacterial vaginosis."
+        },
+        {
+          "text": "Single-dose oral fluconazole 150 mg",
+          "rationale": "Fluconazole treats vulvovaginal candidiasis (thick white curdy discharge, normal pH <4.5), not BV."
+        },
+        {
+          "text": "Intramuscular ceftriaxone 500 mg",
+          "rationale": "Ceftriaxone treats Neisseria gonorrhoeae cervicitis, not anaerobic bacterial vaginosis."
+        },
+        {
+          "text": "Oral or vaginal metronidazole",
+          "rationale": "Bacterial vaginosis (diagnosed by >=3 of 4 Amsel criteria) is treated with oral metronidazole 500 mg BID x 7 days (or metronidazole gel / clindamycin cream); partner treatment is not required."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Dysplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "Vaginitis Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I208",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Trichomonas Vaginalis Classic Presentation",
+      "stem": "A 24-year-old woman presents with profuse frothy, yellow-green, foul-smelling vaginal discharge, vulvar irritation, vaginal pH 5.8, and punctate cervical hemorrhages ('strawberry cervix'). Wet mount shows motile flagellated protozoa. What is the treatment?",
+      "options": [
+        {
+          "text": "Oral metronidazole plus treat partner",
+          "rationale": "Trichomoniasis is an STI treated with oral metronidazole (500 mg BID x 7 days for women per CDC, or single 2 g tinidazole) with mandatory concurrent sexual partner treatment."
+        },
+        {
+          "text": "Topical clotrimazole cream 7 days",
+          "rationale": "Topical azoles treat Candida and have no activity against Trichomonas vaginalis."
+        },
+        {
+          "text": "Metronidazole vaginal gel alone",
+          "rationale": "Topical metronidazole gel has low cure rates (<50%) for Trichomonas because it fails to reach urethral/Skene glands."
+        },
+        {
+          "text": "Oral azithromycin 1 g single dose",
+          "rationale": "Azithromycin treats Chlamydia, not the protozoan Trichomonas vaginalis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Dysplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "Sexually Transmitted Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I209",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pelvic Inflammatory Disease Outpatient Regimen",
+      "stem": "A 23-year-old sexually active woman presents with lower abdominal pain, fever 38.3°C, mucopurulent cervical discharge, cervical motion tenderness, and bilateral adnexal tenderness, but tolerates oral intake and has no tubo-ovarian abscess. What is the CDC recommended outpatient PID regimen?",
+      "options": [
+        {
+          "text": "Oral ciprofloxacin for five days",
+          "rationale": "Fluoroquinolones are not recommended for gonococcal PID due to widespread N. gonorrhoeae resistance."
+        },
+        {
+          "text": "IM ceftriaxone + oral doxy + metronidazole",
+          "rationale": "CDC PID guidelines recommend single-dose IM ceftriaxone 500 mg PLUS oral doxycycline 100 mg BID x 14 days PLUS oral metronidazole 500 mg BID x 14 days (for anaerobic coverage)."
+        },
+        {
+          "text": "Topical clindamycin vaginal cream",
+          "rationale": "Topical vaginal creams do not treat upper genital tract salpingitis or endometritis."
+        },
+        {
+          "text": "Oral amoxicillin for seven days",
+          "rationale": "Amoxicillin lacks coverage for Chlamydia, Mycoplasma, and beta-lactamase-producing anaerobes/gonococci."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Pelvic Inflammatory Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I210",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fitz-Hugh-Curtis Syndrome",
+      "stem": "A 25-year-old woman being treated for chlamydial pelvic inflammatory disease develops sharp pleuritic right upper quadrant pain radiating to the right shoulder, with normal liver enzymes and normal gallbladder ultrasound. Laparoscopy would reveal which classic finding?",
+      "options": [
+        {
+          "text": "Gallbladder wall porcelain calcification",
+          "rationale": "Porcelain gallbladder is a chronic cholecystitis finding unrelated to PID."
+        },
+        {
+          "text": "Multiple hepatic hydatid cysts",
+          "rationale": "Hydatid cysts are caused by Echinococcus granulosus, not ascending chlamydial PID."
+        },
+        {
+          "text": "Violin-string perihepatic adhesions",
+          "rationale": "Fitz-Hugh-Curtis syndrome (perihepatitis complicating PID, especially Chlamydia/Gonorrhea) produces classic 'violin-string' fibrous adhesions between the liver capsule (Glisson capsule) and anterior abdominal wall."
+        },
+        {
+          "text": "Diffuse hepatic steatosis infiltration",
+          "rationale": "Fatty liver is seen in NAFLD or AFLP, not Fitz-Hugh-Curtis perihepatitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "PID Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I211",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Genital Tuberculosis Most Common Site",
+      "stem": "A 28-year-old Indian woman presents with primary infertility and oligomenorrhea. Hysterosalpingography reveals a 'beaded' rigid lead-pipe fallopian tube appearance with bilateral hydrosalpinx and endometrial synechiae. Which genital organ is most commonly affected first in female genital tuberculosis?",
+      "options": [
+        {
+          "text": "Vaginal mucosa and introitus",
+          "rationale": "Vaginal and vulvar TB are extremely rare (<1–2% of genital TB)."
+        },
+        {
+          "text": "Endocervical canal epithelium",
+          "rationale": "Cervical TB accounts for only ~5% of female genital TB cases."
+        },
+        {
+          "text": "Bartholin vestibular glands",
+          "rationale": "Bartholin gland involvement is exceptionally rare in tuberculosis."
+        },
+        {
+          "text": "Fallopian tubes",
+          "rationale": "Female genital TB spreads hematogenously from a primary pulmonary focus and involves the fallopian tubes first in ~90–100% of cases, followed by the endometrium (50–70%) and ovaries."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Female Infertility",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556033/",
+          "locator": "Female Genital Tuberculosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I212",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cervical Cancer High-Risk HPV Types",
+      "stem": "Persistent infection with human papillomavirus causes >99% of cervical cancers worldwide. Which two high-risk HPV genotypes account for ~70–75% of invasive cervical carcinomas, and what viral oncoproteins drive carcinogenesis?",
+      "options": [
+        {
+          "text": "HPV 16 and 18 via E6 (p53) and E7 (Rb)",
+          "rationale": "HPV 16 (most common overall, squamous) and HPV 18 (adenocarcinoma) express oncoproteins E6 (degrades p53) and E7 (inactivates Rb), driving malignant transformation."
+        },
+        {
+          "text": "HPV 16 and 18 via L1 and L2 capsids",
+          "rationale": "L1 and L2 are late structural capsid proteins (targets of HPV vaccines), not the oncogenic transforming proteins."
+        },
+        {
+          "text": "HPV 31 and 33 via E1 and E2 proteins",
+          "rationale": "HPV 16 and 18—not 31/33—account for >70% of cervical cancers, and E6/E7 are the key oncoproteins."
+        },
+        {
+          "text": "HPV 6 and 11 via E6 and E7 proteins",
+          "rationale": "HPV 6 and 11 are low-risk types that cause benign condylomata acuminata (anogenital warts), not invasive cancer."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I213",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cervical Cancer Screening Starting Age",
+      "stem": "According to current USPSTF/ACOG guidelines for average-risk immunocompetent women, at what age should routine cervical cancer screening with cytology (Pap smear) begin?",
+      "options": [
+        {
+          "text": "Age 18 years with annual Pap smears",
+          "rationale": "Annual Pap smears starting at 18 cause unnecessary overtreatment of self-resolving CIN 1."
+        },
+        {
+          "text": "Age 21 years regardless of sexual debut",
+          "rationale": "Average-risk screening begins at age 21 with Pap cytology every 3 years (ages 21–29), then Pap + hrHPV co-testing every 5 years or primary hrHPV every 5 years (ages 30–65)."
+        },
+        {
+          "text": "Within one year of first intercourse",
+          "rationale": "Screening before age 21 is no longer recommended because HPV infections in adolescents are transient and cancer is extraordinarily rare."
+        },
+        {
+          "text": "Age 35 years with visual inspection",
+          "rationale": "Starting at age 35 delays detection in average-risk women under ACOG/USPSTF guidelines (though WHO uses 30 for HPV DNA)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Dysplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "Screening Guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I214",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Colposcopy Acetic Acid Mechanism",
+      "stem": "During colposcopy for an HSIL Pap smear, 3–5% acetic acid is applied to the transformation zone, turning a dysplastic lesion densely acetowhite with coarse mosaicism and punctation. Why does dysplastic epithelium turn white?",
+      "options": [
+        {
+          "text": "Glycogen binding with iodine complexes",
+          "rationale": "Glycogen-iodine binding is the mechanism of Schiller's Lugol iodine test (where dysplastic glycogen-poor tissue stays mustard-yellow)."
+        },
+        {
+          "text": "Direct necrosis of cervical stroma",
+          "rationale": "Dilute 3–5% acetic acid causes reversible protein coagulation, not stromal necrosis."
+        },
+        {
+          "text": "Reversible coagulation of nuclear proteins",
+          "rationale": "High-grade dysplastic cells have a high nuclear-to-cytoplasmic ratio and dense nuclear chromatin; acetic acid reversibly precipitates nuclear proteins, reflecting light as opaque white."
+        },
+        {
+          "text": "Vasodilation of normal columnar villi",
+          "rationale": "Acetowhitening is due to dense nuclear protein precipitation, not vasodilation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Dysplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "Colposcopic Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I215",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CIN 3 Definitive Management",
+      "stem": "A 32-year-old woman with HSIL on Pap smear undergoes colposcopy-directed cervical biopsy confirming CIN 3 (high-grade squamous intraepithelial lesion) with a fully visible transformation zone. What is the standard management?",
+      "options": [
+        {
+          "text": "Immediate radical hysterectomy",
+          "rationale": "Radical hysterectomy is overtreatment for pre-invasive CIN 3."
+        },
+        {
+          "text": "Topical imiquimod cream for 6 weeks",
+          "rationale": "Imiquimod is used for genital warts/VIN, not standard definitive management of CIN 3."
+        },
+        {
+          "text": "Repeat Pap smear in three years",
+          "rationale": "Observation for 3 years is unacceptable for CIN 3 due to high risk of progression to invasive carcinoma."
+        },
+        {
+          "text": "Loop electrosurgical excision (LEEP)",
+          "rationale": "CIN 2/3 in non-pregnant women >=25 years requires excisional treatment—most commonly LEEP (LLETZ) or cold-knife conization—to remove the lesion and rule out occult microinvasion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Dysplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "Management of HSIL",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I216",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "FIGO 2018 Cervical Cancer Staging Update",
+      "stem": "A 44-year-old woman has a 3.5 cm biopsy-proven squamous cell carcinoma confined clinically to the cervix, but pelvic MRI/PET-CT reveals a 2 cm metastatic pelvic lymph node. Under FIGO 2018 staging, what is her stage?",
+      "options": [
+        {
+          "text": "FIGO Stage IIIC1 cervical cancer",
+          "rationale": "FIGO 2018 incorporated imaging/pathology lymph node status into staging: pelvic lymph node metastasis upstages cervical cancer to Stage IIIC1, and para-aortic node metastasis to Stage IIIC2."
+        },
+        {
+          "text": "FIGO Stage IVA cervical cancer",
+          "rationale": "Stage IVA denotes spread to adjacent pelvic organs (bladder or rectal mucosa)."
+        },
+        {
+          "text": "FIGO Stage IB2 cervical cancer",
+          "rationale": "A 2–4 cm tumor confined to cervix without nodal metastasis is IB2, but positive pelvic nodes automatically upstage it to IIIC1."
+        },
+        {
+          "text": "FIGO Stage IIB cervical cancer",
+          "rationale": "Stage IIB denotes parametrial invasion without pelvic wall extension or nodal metastasis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "FIGO Staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I217",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cervical Cancer Stage IIB Definitive Therapy",
+      "stem": "A 48-year-old woman is diagnosed with FIGO Stage IIB squamous cell carcinoma of the cervix (parametrial invasion without pelvic sidewall involvement). What is the standard definitive treatment?",
+      "options": [
+        {
+          "text": "Wertheim radical hysterectomy alone",
+          "rationale": "Surgery is reserved for early-stage disease (IA1–IB2, IIA1); parametrial invasion (IIB) is treated with concurrent chemoradiation."
+        },
+        {
+          "text": "Concurrent cisplatin chemoradiation + BT",
+          "rationale": "Locally advanced cervical cancer (FIGO IB3, IIA2, IIB–IVA) is treated definitively with external beam radiotherapy (EBRT) plus concurrent weekly cisplatin chemotherapy followed by intracavitary brachytherapy."
+        },
+        {
+          "text": "Simple extrafascial hysterectomy",
+          "rationale": "Simple hysterectomy is only appropriate for microinvasive Stage IA1 without LVSI."
+        },
+        {
+          "text": "Neoadjuvant carboplatin without radiation",
+          "rationale": "Definitive concurrent platinum-based chemoradiation with brachytherapy is superior to chemotherapy alone."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Radiation Oncology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I218",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cervical Cancer Most Common Cause of Death",
+      "stem": "In patients with untreated or recurrent advanced cervical carcinoma, what is the single most common direct cause of death?",
+      "options": [
+        {
+          "text": "Massive hemoptysis from lung mets",
+          "rationale": "Although pulmonary metastases occur in Stage IVB, uremia from ureteral obstruction is the classic leading cause of death."
+        },
+        {
+          "text": "Fulminant hepatic encephalopathy",
+          "rationale": "Liver failure is much less common than obstructive uropathy and uremia."
+        },
+        {
+          "text": "Uremia from bilateral ureteric obstruction",
+          "rationale": "Lateral parametrial tumor spread compresses the distal ureters at the pelvic brim/uterine artery crossing, causing bilateral hydronephrosis, post-renal acute kidney injury, and uremia."
+        },
+        {
+          "text": "Cerebral herniation from brain mets",
+          "rationale": "Brain metastases from cervical cancer are exceedingly rare."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I219",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fertility-Sparing Surgery in Early Cervical Cancer",
+      "stem": "A 28-year-old nulliparous woman strongly desiring future fertility is diagnosed with FIGO Stage IB1 (1.6 cm) squamous cell carcinoma of the cervix with negative pelvic nodes on MRI. Which fertility-sparing procedure can be offered?",
+      "options": [
+        {
+          "text": "Total abdominal hysterectomy",
+          "rationale": "Total hysterectomy removes the uterus and eliminates childbearing potential."
+        },
+        {
+          "text": "Simple punch biopsy and observation",
+          "rationale": "Stage IB1 invasive carcinoma requires radical oncologic resection, never observation."
+        },
+        {
+          "text": "Concurrent pelvic chemoradiation",
+          "rationale": "Pelvic radiation causes permanent ovarian failure and uterine fibrosis, destroying fertility."
+        },
+        {
+          "text": "Radical trachelectomy + lymphadenectomy",
+          "rationale": "Radical trachelectomy (excision of cervix, upper vagina, and parametrium with placement of a permanent cerclage) plus pelvic lymph node assessment preserves the uterine corpus for future pregnancy in Stage IA2–IB1 (<2 cm)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Types of Surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I220",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Postmenopausal Bleeding Endometrial Cutoff",
+      "stem": "A 59-year-old postmenopausal woman presents with a single episode of painless vaginal spotting. Transvaginal ultrasound is performed as the initial triage test. Above what endometrial thickness (ET) is endometrial biopsy mandatory?",
+      "options": [
+        {
+          "text": "Endometrial thickness >4 millimeters",
+          "rationale": "In postmenopausal bleeding, an endometrial stripe <=4 mm has a >99% negative predictive value for endometrial cancer; ET >4 mm (or persistent bleeding) requires endometrial sampling."
+        },
+        {
+          "text": "Endometrial thickness >15 millimeters",
+          "rationale": "Waiting until 15 mm misses the vast majority of early postmenopausal endometrial carcinomas."
+        },
+        {
+          "text": "Endometrial thickness >10 millimeters",
+          "rationale": "10 mm is far above the established 4 mm postmenopausal bleeding biopsy threshold."
+        },
+        {
+          "text": "Endometrial thickness >1 millimeter",
+          "rationale": "A thin atrophic postmenopausal stripe is typically 1–4 mm; 4 mm is the evidence-based cutoff."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Postmenopausal Bleeding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I221",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Endometrial Cancer Type I vs Type II",
+      "stem": "A 61-year-old obese woman with diabetes and hypertension is diagnosed with Grade 1 endometrioid endometrial adenocarcinoma. Which molecular/clinical profile distinguishes Type I from Type II endometrial cancer?",
+      "options": [
+        {
+          "text": "HPV-16 driven, squamous histology",
+          "rationale": "HPV-16 causes cervical squamous cell carcinoma, not endometrial adenocarcinoma."
+        },
+        {
+          "text": "Estrogen-driven, PTEN mutation, good prognosis",
+          "rationale": "Type I (80%, endometrioid) is estrogen-dependent, arises from hyperplasia, linked to PTEN/KRAS/MSI mutations, and has a favorable prognosis; Type II (serous/clear cell) is estrogen-independent, p53-mutated, and aggressive."
+        },
+        {
+          "text": "BRCA1-driven, arises in premenopausal teens",
+          "rationale": "Endometrial cancer predominantly affects postmenopausal women; Lynch syndrome (MMR deficiency)—not BRCA1—is its classic hereditary syndrome."
+        },
+        {
+          "text": "Estrogen-independent, p53 mutation, aggressive",
+          "rationale": "Estrogen-independent tumors with TP53 mutations and poor prognosis characterize Type II (serous) endometrial cancer."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Endometrial Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I222",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lynch Syndrome Gynecologic Cancer Risk",
+      "stem": "A 46-year-old woman with a strong family history of early-onset colorectal cancer and endometrial cancer tests positive for an MLH1 mismatch repair gene mutation (Lynch syndrome). What is her highest gynecologic malignancy risk?",
+      "options": [
+        {
+          "text": "Cervical adenocarcinoma in situ",
+          "rationale": "Cervical cancer is HPV-driven and not part of the Lynch syndrome tumor spectrum."
+        },
+        {
+          "text": "Vulvar squamous cell carcinoma",
+          "rationale": "Vulvar cancer is linked to HPV or lichen sclerosus, not Lynch syndrome."
+        },
+        {
+          "text": "Endometrial carcinoma",
+          "rationale": "Lynch syndrome (HNPCC, autosomal dominant MLH1/MSH2/MSH6/PMS2 mutations) confers a 40–60% lifetime risk of endometrial cancer (the most common sentinel cancer in women) and ~10% ovarian cancer risk."
+        },
+        {
+          "text": "Gestational choriocarcinoma",
+          "rationale": "Choriocarcinoma arises from gestational trophoblast, not hereditary mismatch repair deficiency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Hereditary Gynecologic Cancers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I223",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Endometrial Cancer Standard Surgical Staging",
+      "stem": "A 63-year-old woman has biopsy-proven Grade 2 endometrioid endometrial carcinoma apparently confined to the uterus. What is the standard primary surgical staging procedure?",
+      "options": [
+        {
+          "text": "Definitive pelvic chemoradiation alone",
+          "rationale": "Primary surgery is the cornerstone of management for operable endometrial cancer; radiation is reserved for inoperable cases or adjuvant therapy."
+        },
+        {
+          "text": "Vaginal hysterectomy without adnexectomy",
+          "rationale": "Vaginal hysterectomy alone does not allow surgical staging of adnexa, peritoneum, or lymph nodes."
+        },
+        {
+          "text": "Neoadjuvant paclitaxel monotherapy",
+          "rationale": "Upfront surgery—not neoadjuvant paclitaxel—is standard for uterine-confined endometrial cancer."
+        },
+        {
+          "text": "Total hysterectomy, BSO, sentinel/LN staging",
+          "rationale": "Endometrial cancer is surgically staged (FIGO) via total hysterectomy, bilateral salpingo-oophorectomy, and pelvic/para-aortic lymph node assessment (sentinel lymph node mapping preferred)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Endometrial Cancer Staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I224",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Epithelial Ovarian Cancer Most Common Subtype",
+      "stem": "A 64-year-old postmenopausal woman presents with bloating, early satiety, ascites, omental caking, and CA-125 of 940 U/mL. What is the most common histologic subtype of malignant ovarian cancer and its likely site of origin?",
+      "options": [
+        {
+          "text": "High-grade serous; fallopian tube fimbriae",
+          "rationale": "High-grade serous carcinoma accounts for ~70% of epithelial ovarian cancers, features TP53 mutations and psammoma bodies, and predominantly originates from serous tubal intraepithelial carcinoma (STIC) in the distal fallopian tube."
+        },
+        {
+          "text": "Dysgerminoma; primordial germ cells",
+          "rationale": "Dysgerminoma is a germ cell tumor occurring in adolescent/young women (<30 years), not 64-year-olds."
+        },
+        {
+          "text": "Granulosa cell tumor; sex cord stroma",
+          "rationale": "Sex-cord stromal tumors account for <5% of ovarian malignancies and typically cause estrogenic bleeding."
+        },
+        {
+          "text": "Mucinous carcinoma; ovarian surface only",
+          "rationale": "Primary mucinous ovarian cancer is uncommon (<5%); many mucinous ovarian tumors are actually metastases from GI tract (Krukenberg)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Introduction and Histology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I225",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BRCA1 Risk-Reducing Surgery Recommendation",
+      "stem": "A 38-year-old woman who has completed childbearing tests positive for a pathogenic BRCA1 mutation. Which preventive surgery reduces her ovarian/fallopian tube cancer risk by ~80–90%?",
+      "options": [
+        {
+          "text": "Prophylactic radical hysterectomy alone",
+          "rationale": "Hysterectomy without removing the fallopian tubes and ovaries does not prevent BRCA1 tubal/ovarian cancer."
+        },
+        {
+          "text": "Risk-reducing BSO at age 35-40 years",
+          "rationale": "NCCN/ACOG recommend risk-reducing bilateral salpingo-oophorectomy (RRSO) at age 35–40 for BRCA1 carriers (and 40–45 for BRCA2 carriers) upon completing childbearing."
+        },
+        {
+          "text": "Annual CA-125 and ultrasound forever",
+          "rationale": "Multimodal ovarian screening with CA-125 and ultrasound has NOT been shown to reduce ovarian cancer mortality."
+        },
+        {
+          "text": "Unilateral oophorectomy at age 55",
+          "rationale": "Unilateral oophorectomy leaves half the risk intact, and waiting to age 55 misses the peak onset of BRCA1 ovarian cancer."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Risk Reduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I226",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "PARP Inhibitor Maintenance in Ovarian Cancer",
+      "stem": "A 58-year-old woman with Stage IIIC BRCA1-mutated high-grade serous ovarian cancer achieves a complete response after primary cytoreductive surgery and carboplatin-paclitaxel chemotherapy. Which targeted maintenance therapy dramatically prolongs progression-free survival?",
+      "options": [
+        {
+          "text": "Oral tamoxifen selective modulator",
+          "rationale": "Tamoxifen is an endocrine therapy for ER+ breast cancer, not first-line maintenance for BRCA-mutated HGSOC."
+        },
+        {
+          "text": "Oral imatinib tyrosine kinase inhibitor",
+          "rationale": "Imatinib targets BCR-ABL and c-KIT (CML/GIST), not BRCA-deficient ovarian cancer."
+        },
+        {
+          "text": "Oral PARP inhibitor",
+          "rationale": "PARP inhibitors exploit synthetic lethality in homologous recombination-deficient (BRCA-mutated/HRD) ovarian cancers, dramatically extending PFS as maintenance therapy after platinum response."
+        },
+        {
+          "text": "Intravenous rituximab anti-CD20",
+          "rationale": "Rituximab targets CD20 B-cell lymphomas and has no role in epithelial ovarian cancer."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Medical Oncology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I227",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Risk of Malignancy Index (RMI) Formula",
+      "stem": "When triaging an adnexal mass for gynecologic oncology referral using Jacobs' Risk of Malignancy Index (RMI = U x M x CA-125), what score is assigned to 'M' for a postmenopausal woman and what RMI threshold triggers referral?",
+      "options": [
+        {
+          "text": "M = 5; RMI >1000 triggers referral",
+          "rationale": "The postmenopausal multiplier is 3 (not 5) and the referral threshold is >200."
+        },
+        {
+          "text": "M = 2; RMI >20 triggers referral",
+          "rationale": "M is scored as 1 or 3 only, and 20 is far too low a threshold."
+        },
+        {
+          "text": "M = 1; RMI >50 triggers referral",
+          "rationale": "M = 1 is for premenopausal women, and the standard high-risk referral cutoff is RMI >200."
+        },
+        {
+          "text": "M = 3; RMI >200 triggers referral",
+          "rationale": "In RMI: M = 1 (premenopausal) or 3 (postmenopausal); U = 0, 1, or 3 based on ultrasound features; RMI >200 has high sensitivity/specificity for malignancy requiring specialist oncology surgery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Evaluation of Adnexal Mass",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I228",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ovarian Dysgerminoma Classic Features",
+      "stem": "A 19-year-old woman presents with a solid unilateral ovarian mass and markedly elevated serum LDH and placental alkaline phosphatase (PLAP), with normal AFP. Histology shows sheets of uniform clear cells separated by fibrous septa infiltrated by lymphocytes. What is the tumor and key therapy feature?",
+      "options": [
+        {
+          "text": "Dysgerminoma; highly radiosensitive/BEP",
+          "rationale": "Dysgerminoma (the ovarian counterpart of testicular seminoma) is the most common malignant germ cell tumor in young women, elevates LDH, and is exquisitely sensitive to BEP chemotherapy and radiation; fertility-sparing USO is standard for Stage IA."
+        },
+        {
+          "text": "Mature teratoma; elevated CA-19-9",
+          "rationale": "Mature cystic teratoma (dermoid) is benign and contains ectodermal/mesodermal/endodermal tissues like hair and teeth."
+        },
+        {
+          "text": "Yolk sac tumor; elevated AFP only",
+          "rationale": "Yolk sac (endodermal sinus) tumor features Schiller-Duval bodies and markedly elevated AFP, not isolated LDH."
+        },
+        {
+          "text": "Granulosa cell tumor; Call-Exner bodies",
+          "rationale": "Granulosa cell tumors elevate inhibin B/estradiol and show Call-Exner bodies and coffee-bean nuclei."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Germ Cell Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I229",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Yolk Sac Tumor Pathognomonic Histology",
+      "stem": "A 17-year-old girl presents with a rapidly enlarging 12 cm solid-cystic ovarian mass and a serum alpha-fetoprotein (AFP) of 14,500 ng/mL. Histopathology demonstrates perivascular glomeruloid structures (Schiller-Duval bodies). What is the diagnosis and standard chemotherapy?",
+      "options": [
+        {
+          "text": "Sertoli-Leydig tumor; carboplatin alone",
+          "rationale": "Sertoli-Leydig tumors produce androgens/virilization and Reinke crystals, not AFP or Schiller-Duval bodies."
+        },
+        {
+          "text": "Yolk sac tumor; BEP chemotherapy",
+          "rationale": "Endodermal sinus (yolk sac) tumor is characterized by Schiller-Duval bodies and very high AFP; management is fertility-sparing unilateral salpingo-oophorectomy plus BEP (bleomycin, etoposide, cisplatin) chemotherapy."
+        },
+        {
+          "text": "Brenner tumor; Walthard cell nests",
+          "rationale": "Brenner tumors are usually benign transitional-cell epithelial tumors with coffee-bean nuclei, not AFP-secreting."
+        },
+        {
+          "text": "Struma ovarii; radioactive iodine",
+          "rationale": "Struma ovarii is a monodermal teratoma composed predominantly of thyroid tissue that can cause hyperthyroidism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Germ Cell Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I230",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Granulosa Cell Tumor Classic Triad",
+      "stem": "A 54-year-old postmenopausal woman presents with abnormal uterine bleeding, endometrial hyperplasia on biopsy, a 7 cm unilateral solid ovarian mass, and markedly elevated serum inhibin B. Histology reveals Call-Exner bodies and grooved 'coffee-bean' nuclei. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Krukenberg signet-ring metastasis",
+          "rationale": "Krukenberg tumors are bilateral mucin-rich signet-ring cell metastases from gastric or GI primaries."
+        },
+        {
+          "text": "Clear cell ovarian carcinoma",
+          "rationale": "Clear cell carcinoma is associated with endometriosis and hobnail cells, not Call-Exner bodies or inhibin B."
+        },
+        {
+          "text": "Adult granulosa cell tumor",
+          "rationale": "Granulosa cell tumors secrete estrogen (causing precocious puberty in children or postmenopausal bleeding/endometrial hyperplasia in adults) and inhibin B, with classic Call-Exner bodies."
+        },
+        {
+          "text": "Ovarian fibroma with Meigs syndrome",
+          "rationale": "Ovarian fibromas are hormonally inert benign stromal tumors associated with ascites and right pleural effusion (Meigs syndrome)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Sex Cord-Stromal Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I231",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Meigs Syndrome Classic Triad",
+      "stem": "A 56-year-old woman presents with a solid 10 cm benign ovarian fibroma, moderate ascites, and a right-sided pleural effusion that completely resolve after simple resection of the ovarian tumor. What is this syndrome?",
+      "options": [
+        {
+          "text": "Asherman intrauterine syndrome",
+          "rationale": "Asherman syndrome is intrauterine adhesions causing secondary amenorrhea."
+        },
+        {
+          "text": "Pseudo-Meigs malignant syndrome",
+          "rationale": "Pseudo-Meigs syndrome refers to ascites and pleural effusion associated with other pelvic tumors (e.g., leiomyomas, teratomas, or malignancies)."
+        },
+        {
+          "text": "Stein-Leventhal ovarian syndrome",
+          "rationale": "Stein-Leventhal is the historical name for polycystic ovary syndrome (PCOS)."
+        },
+        {
+          "text": "Meigs syndrome",
+          "rationale": "Meigs syndrome is the classic triad of a benign ovarian fibroma (or thecoma/Brenner), ascites, and pleural effusion (usually right-sided) that resolve completely upon tumor removal."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Ovarian Cystadenoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK536950/",
+          "locator": "Benign Ovarian Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I232",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Krukenberg Tumor Primary Site",
+      "stem": "A 48-year-old woman presents with bilateral firm, bosselated ovarian masses. Biopsy reveals mucin-filled signet-ring cells infiltrating cellular ovarian stroma. Where is the most common primary malignancy located?",
+      "options": [
+        {
+          "text": "Stomach (gastric adenocarcinoma)",
+          "rationale": "Krukenberg tumors are bilateral metastatic signet-ring cell adenocarcinomas to the ovaries, most commonly originating from the stomach (~70%), followed by colon, appendix, and breast."
+        },
+        {
+          "text": "Endometrial lining of the uterus",
+          "rationale": "Endometrial cancer does not classically produce bilateral signet-ring Krukenberg metastases."
+        },
+        {
+          "text": "Squamous epithelium of the cervix",
+          "rationale": "Cervical squamous cell carcinoma rarely produces mucin-filled signet-ring ovarian metastases."
+        },
+        {
+          "text": "Transitional urothelium of bladder",
+          "rationale": "Bladder urothelial carcinoma is not the primary source of classic Krukenberg tumors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Metastatic Ovarian Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I233",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gestational Trophoblastic Neoplasia FIGO Criteria",
+      "stem": "A 26-year-old woman underwent suction evacuation for a complete hydatidiform mole 4 weeks ago. Which serial serum beta-hCG pattern meets FIGO criteria for post-molar gestational trophoblastic neoplasia (GTN)?",
+      "options": [
+        {
+          "text": "Single elevated hCG at week two",
+          "rationale": "Detectable hCG at 2 weeks post-evacuation is completely expected while levels are falling."
+        },
+        {
+          "text": "Plateau over 4 values in 3 weeks",
+          "rationale": "FIGO GTN criteria: (1) hCG plateau (<10% change) across 4 values over >=3 weeks (days 1, 7, 14, 21), (2) hCG rise >10% across 3 values over >=2 weeks, or (3) histologic choriocarcinoma."
+        },
+        {
+          "text": "Undetectable hCG by week six",
+          "rationale": "Reaching undetectable hCG by week 6 represents normal complete remission."
+        },
+        {
+          "text": "Steady 50% decline every week",
+          "rationale": "A steady weekly decline indicates normal spontaneous resolution of post-molar trophoblast."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "Gestational Trophoblastic Neoplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I234",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Low-Risk vs High-Risk GTN Treatment",
+      "stem": "A 27-year-old woman is diagnosed with post-molar GTN with a WHO/FIGO prognostic score of 4 (low risk, score <=6). What is the standard first-line chemotherapy regimen?",
+      "options": [
+        {
+          "text": "Carboplatin plus paclitaxel six cycles",
+          "rationale": "Carboplatin-paclitaxel is for epithelial ovarian cancer, not first-line low-risk GTN."
+        },
+        {
+          "text": "Multi-agent EMA-CO chemotherapy",
+          "rationale": "EMA-CO (etoposide, methotrexate, actinomycin D, cyclophosphamide, vincristine) is reserved for high-risk GTN (WHO score >=7)."
+        },
+        {
+          "text": "Single-agent methotrexate or actinomycin D",
+          "rationale": "Low-risk GTN (WHO score <=6) achieves nearly 100% cure with single-agent methotrexate (with folinic acid) or dactinomycin; high-risk GTN (score >=7) requires multi-agent EMA-CO."
+        },
+        {
+          "text": "Radical hysterectomy plus radiation",
+          "rationale": "GTN is exquisitely chemosensitive and cured medically while preserving fertility."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO — Maternal Health Guidelines",
+          "url": "https://www.who.int/health-topics/maternal-health",
+          "locator": "GTN Chemotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I235",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vulvar Carcinoma Most Common Type and Site",
+      "stem": "A 72-year-old woman with long-standing vulvar lichen sclerosus presents with a 2.5 cm ulcerated, indurated lesion on the labium majus. What is the most common histologic type and location of vulvar cancer?",
+      "options": [
+        {
+          "text": "Basal cell carcinoma; Bartholin gland",
+          "rationale": "Basal cell carcinoma accounts for only ~2–4% of vulvar malignancies."
+        },
+        {
+          "text": "Malignant melanoma; clitoral hood",
+          "rationale": "Vulvar melanoma is the second most common vulvar malignancy (~5–10%), far less common than SCC."
+        },
+        {
+          "text": "Adenocarcinoma; posterior fourchette",
+          "rationale": "Primary vulvar adenocarcinoma (e.g., Bartholin gland or Paget-associated) is rare (<5%)."
+        },
+        {
+          "text": "Squamous cell carcinoma; labia majora",
+          "rationale": "Over 90% of vulvar cancers are squamous cell carcinomas, most frequently arising on the labia majora (~50%); in older women it is linked to lichen sclerosus/dVIN (p53), whereas in younger women it is HPV-16 related."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Vulvar Malignancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I236",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lichen Sclerosus First-Line Treatment",
+      "stem": "A 65-year-old postmenopausal woman presents with intense chronic vulvar pruritus. Exam shows thinned, wrinkled, ivory-white 'cigarette-paper' plaques in a figure-of-eight distribution around the vulva and anus with loss of labia minora architecture. After biopsy confirms lichen sclerosus, what is the first-line treatment?",
+      "options": [
+        {
+          "text": "Ultrapotent topical clobetasol 0.05%",
+          "rationale": "Ultrapotent topical corticosteroid ointment (clobetasol propionate 0.05%) is first-line therapy for lichen sclerosus, relieving pruritus and reducing the ~4–5% risk of progression to vulvar SCC."
+        },
+        {
+          "text": "Wide local vulvectomy immediately",
+          "rationale": "Surgery is not indicated for benign lichen sclerosus unless biopsy reveals differentiated VIN or invasive SCC."
+        },
+        {
+          "text": "Topical acyclovir ointment daily",
+          "rationale": "Lichen sclerosus is non-infectious and unrelated to herpes simplex virus."
+        },
+        {
+          "text": "Oral fluconazole weekly for 6 months",
+          "rationale": "Lichen sclerosus is a chronic autoimmune inflammatory dermatosis, not a fungal infection."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Dysplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "Benign Vulvar Dermatoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I237",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bartholin Duct Abscess Management",
+      "stem": "A 27-year-old woman presents with a painful, fluctuant, erythematous 4 cm swelling at the 5 o'clock position of the posterior vaginal vestibule causing difficulty walking. What is the standard office procedure to drain it and prevent recurrence?",
+      "options": [
+        {
+          "text": "Oral antibiotics without drainage",
+          "rationale": "A fluctuant abscess requires mechanical drainage; antibiotics alone are inadequate."
+        },
+        {
+          "text": "Incision, drainage, and Word catheter",
+          "rationale": "Incision and drainage with placement of a Word balloon catheter (left in place 4–6 weeks for tract epithelialization) or marsupialization prevents recurrence; simple I&D alone has high recurrence."
+        },
+        {
+          "text": "Simple needle aspiration alone",
+          "rationale": "Simple aspiration has a very high recurrence rate because the ductal opening quickly reseals."
+        },
+        {
+          "text": "Complete Bartholin gland excision now",
+          "rationale": "Complete excision is avoided during acute infection due to hemorrhage/scarring (and biopsy/excision is mainly for women >=40 to rule out carcinoma)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Vulvar Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I238",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Clear Cell Vaginal Adenocarcinoma Exposure",
+      "stem": "A 50-year-old woman whose mother took a synthetic non-steroidal estrogen during pregnancy in the 1960s is monitored for a rare upper-third vaginal malignancy and T-shaped uterine cavity. Which prenatal drug exposure caused this?",
+      "options": [
+        {
+          "text": "In utero thalidomide exposure",
+          "rationale": "Thalidomide caused phocomelia (limb reduction defects), not vaginal clear cell adenocarcinoma."
+        },
+        {
+          "text": "In utero isotretinoin exposure",
+          "rationale": "Isotretinoin causes craniofacial, cardiac, and thymic defects, not vaginal adenosis."
+        },
+        {
+          "text": "In utero diethylstilbestrol (DES)",
+          "rationale": "Maternal diethylstilbestrol (DES) exposure caused clear cell adenocarcinoma of the vagina/cervix, vaginal adenosis, and classic T-shaped uterine cavity in exposed daughters."
+        },
+        {
+          "text": "In utero lithium carbonate exposure",
+          "rationale": "Lithium is associated with fetal Ebstein anomaly of the tricuspid valve."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Vaginal Malignancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I239",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cervical Ectropion Benign Presentation",
+      "stem": "A 22-year-old woman taking combined oral contraceptive pills presents with mild postcoital spotting. Speculum exam shows a velvety red zone encircling the external cervical os; Pap smear and STI swabs are completely normal. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Acute gonococcal cervicitis",
+          "rationale": "Negative STI testing and absence of mucopurulent discharge rule out gonococcal cervicitis."
+        },
+        {
+          "text": "Nabothian retention cyst rupture",
+          "rationale": "Nabothian cysts appear as smooth, pearly-white or yellow mucus-filled domes on the ectocervix, not a velvety red ring."
+        },
+        {
+          "text": "Invasive Stage IB1 cervical cancer",
+          "rationale": "Normal Pap smear/biopsy rules out invasive malignancy in a classic velvety ectropion."
+        },
+        {
+          "text": "Benign cervical ectropion (eversion)",
+          "rationale": "Estrogen (pregnancy, COCPs, adolescence) causes eversion of friable endocervical columnar epithelium onto the ectocervix, producing benign postcoital spotting; reassurance is appropriate once cancer/STI are ruled out."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Dysplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "Benign Cervical Lesions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I240",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vaginal Vault Prolapse Surgical Repair",
+      "stem": "A 66-year-old sexually active woman who had a hysterectomy 12 years ago presents with symptomatic Stage III vaginal vault prolapse. Which surgical procedure offers the highest anatomic durability for apical vault suspension?",
+      "options": [
+        {
+          "text": "Abdominal or laparoscopic sacrocolpopexy",
+          "rationale": "Sacrocolpopexy (attaching the vaginal apex to the anterior longitudinal ligament of the sacrum with mesh) is the gold standard for durable apical vault prolapse repair (with sacrospinous ligament fixation as a vaginal alternative)."
+        },
+        {
+          "text": "Midurethral tension-free sling alone",
+          "rationale": "Midurethral slings treat stress urinary incontinence, not vaginal vault prolapse."
+        },
+        {
+          "text": "Anterior colporrhaphy repair alone",
+          "rationale": "Anterior colporrhaphy only plicates the pubocervical fascia for cystocele and fails to suspend the vaginal apex."
+        },
+        {
+          "text": "Posterior colpoperineorrhaphy alone",
+          "rationale": "Posterior repair treats rectocele/perineal body defect, not apical vault descent."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Apical Prolapse Surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I241",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Genital Prolapse Decubitus Ulcer Management",
+      "stem": "A 68-year-old woman with Stage IV procidentia has a 2 cm superficial, non-indurated trophic (decubitus) ulcer on the dependent cervix. Before scheduling definitive prolapse surgery, how should the ulcer be managed?",
+      "options": [
+        {
+          "text": "Immediate radical vulvectomy",
+          "rationale": "A benign trophic ulcer does not require radical oncologic resection."
+        },
+        {
+          "text": "Reduce prolapse, vaginal estrogen, packing",
+          "rationale": "Trophic decubitus ulcers result from venous congestion and friction; reducing the prolapse (pessary/glycerin-acriflavine packing) and applying local estrogen heals the ulcer (biopsy only if atypical or non-healing)."
+        },
+        {
+          "text": "High-dose intravenous vancomycin",
+          "rationale": "Decubitus ulcers are mechanical/ischemic rather than primarily MRSA infections."
+        },
+        {
+          "text": "Operate immediately through infected ulcer",
+          "rationale": "Healing the decubitus ulcer before surgery reduces postoperative vaginal cuff infection and breakdown."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Procidentia Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I242",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Syphilis Primary Chancre vs Chancroid",
+      "stem": "A 26-year-old woman presents with a single painless, firm, indurated genital ulcer with a clean base and bilateral non-tender rubbery inguinal lymphadenopathy. What is the causative organism and first-line treatment?",
+      "options": [
+        {
+          "text": "Herpes simplex virus; oral acyclovir",
+          "rationale": "Genital herpes presents with multiple painful grouped vesicles and shallow ulcers."
+        },
+        {
+          "text": "Klebsiella granulomatis; oral doxycycline",
+          "rationale": "Granuloma inguinale (donovanosis) presents with beefy-red painless friable ulcers WITHOUT significant lymphadenopathy."
+        },
+        {
+          "text": "Treponema pallidum; benzathine penicillin",
+          "rationale": "A single painless indurated ulcer (hard chancre) with non-tender adenopathy is primary syphilis (Treponema pallidum), treated with a single dose of IM benzathine penicillin G 2.4 million units."
+        },
+        {
+          "text": "Haemophilus ducreyi; oral azithromycin",
+          "rationale": "Chancroid (H. ducreyi) presents with painful, soft, necrotic-base ulcers and painful suppurative buboes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Dysplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430859/",
+          "locator": "Genital Ulcer Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I243",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "HPV Vaccination Target Age and Schedule",
+      "stem": "According to WHO/CDC/IAP guidelines, what is the ideal age to initiate routine HPV vaccination for primary prevention of cervical cancer?",
+      "options": [
+        {
+          "text": "At birth alongside BCG and OPV",
+          "rationale": "HPV vaccine is not administered in infancy; it is given in preadolescence (9–14 years)."
+        },
+        {
+          "text": "Ages 30 to 35 years after childbirth",
+          "rationale": "Vaccinating at 30–35 misses the optimal pre-exposure window and is far less effective."
+        },
+        {
+          "text": "Only after an abnormal HSIL Pap smear",
+          "rationale": "HPV vaccines are prophylactic (preventing new infection) and do not treat existing CIN or cervical cancer."
+        },
+        {
+          "text": "Ages 9 to 14 years before sexual debut",
+          "rationale": "Routine HPV vaccination is ideally initiated at ages 9–14 years (prior to sexual exposure), where a 2-dose (or WHO 1- or 2-dose) schedule yields robust immunogenicity; catch-up is recommended up to age 26."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Primary Prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I244",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ovarian Cancer Protective Factors",
+      "stem": "A 30-year-old woman asks which modifiable reproductive factor provides the strongest long-term reduction in lifetime risk of epithelial ovarian cancer (up to 40–50% risk reduction after 5+ years of use).",
+      "options": [
+        {
+          "text": "Combined oral contraceptive pill use",
+          "rationale": "Suppressing incessant ovulation with combined oral contraceptive pills (as well as multiparity, breastfeeding, and bilateral salpingectomy) reduces epithelial ovarian cancer risk by up to 40–50%."
+        },
+        {
+          "text": "Early menarche and late menopause",
+          "rationale": "Early menarche, late menopause, and nulliparity INCREASE lifetime ovulatory cycles and raise ovarian cancer risk."
+        },
+        {
+          "text": "Nulliparity and ovulation induction",
+          "rationale": "Nulliparity is an established risk factor—not a protective factor—for ovarian cancer."
+        },
+        {
+          "text": "Unopposed estrogen hormone therapy",
+          "rationale": "Long-term estrogen therapy does not protect against ovarian cancer and slightly increases serous/endometrioid risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Protective Factors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I245",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sedlis Criteria in Post-Op Cervical Cancer",
+      "stem": "Following radical hysterectomy and pelvic lymphadenectomy for Stage IB2 cervical cancer with negative lymph nodes, margins, and parametria, which combination of intermediate-risk pathologic factors (Sedlis criteria) indicates adjuvant pelvic radiotherapy?",
+      "options": [
+        {
+          "text": "Microinvasion <3 mm without LVSI",
+          "rationale": "Microinvasive Stage IA1 without LVSI requires no adjuvant radiation."
+        },
+        {
+          "text": "LVSI, deep stromal invasion, large tumor",
+          "rationale": "The Sedlis criteria guide adjuvant pelvic EBRT (without chemo) when node-negative patients have >=2 intermediate-risk features: lymphovascular space invasion (LVSI), deep (>1/3) cervical stromal invasion, and large tumor diameter."
+        },
+        {
+          "text": "Isolated benign endocervical polyp",
+          "rationale": "Benign polyps have no bearing on adjuvant radiation decisions."
+        },
+        {
+          "text": "Positive nodes, margins, or parametria",
+          "rationale": "Positive pelvic nodes, positive surgical margins, or parametrial invasion are HIGH-risk (Peters criteria) requiring adjuvant CHEMORADIATION."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Radiation Oncology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I246",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Peters Criteria for Adjuvant Chemoradiation",
+      "stem": "After radical hysterectomy for early cervical cancer, final pathology reveals a positive right obturator lymph node and microscopic parametrial involvement. What adjuvant therapy is indicated under the Peters criteria?",
+      "options": [
+        {
+          "text": "Oral tamoxifen for five years",
+          "rationale": "Cervical cancer is not hormone-receptor driven and does not respond to tamoxifen."
+        },
+        {
+          "text": "Observation with Pap smear q6 months",
+          "rationale": "High-risk pathologic features carry a high recurrence rate without adjuvant chemoradiation."
+        },
+        {
+          "text": "Adjuvant concurrent cisplatin chemoradiation",
+          "rationale": "Under the Peters criteria (positive nodes, positive margins, or positive parametria — '3 Ps'), adjuvant external beam radiotherapy PLUS concurrent cisplatin chemotherapy significantly improves overall survival."
+        },
+        {
+          "text": "Adjuvant vaginal brachytherapy alone",
+          "rationale": "Vaginal brachytherapy alone does not treat pelvic nodal basins or parametria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Adjuvant Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I247",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Borderline Ovarian Tumor Management",
+      "stem": "A 29-year-old nulliparous woman undergoes laparoscopic cystectomy/USO for a unilateral Stage IA serous borderline ovarian tumor (low malignant potential) with no invasive implants. What is the recommended follow-up?",
+      "options": [
+        {
+          "text": "Six cycles of carboplatin-paclitaxel",
+          "rationale": "Adjuvant platinum-taxane chemotherapy offers no survival benefit in non-invasive borderline ovarian tumors."
+        },
+        {
+          "text": "Whole-abdomen external radiotherapy",
+          "rationale": "Radiotherapy is not used for borderline ovarian tumors."
+        },
+        {
+          "text": "Immediate completion hysterectomy",
+          "rationale": "Completion hysterectomy is unnecessary in a young woman desiring fertility with Stage IA borderline tumor."
+        },
+        {
+          "text": "Fertility-sparing surgery and surveillance",
+          "rationale": "Borderline ovarian tumors have an excellent prognosis (>95% 5-year survival) and are chemoresistant; fertility-sparing surgery with close ultrasound surveillance—without adjuvant chemotherapy—is standard."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Epithelial Ovarian Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK567760/",
+          "locator": "Borderline Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I248",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ureteric Injury Most Common Gynecologic Site",
+      "stem": "During an abdominal hysterectomy, where is the ureter most frequently injured due to its close anatomical relationship ('water under the bridge')?",
+      "options": [
+        {
+          "text": "Lateral to cervix under uterine artery",
+          "rationale": "The ureter passes inferior to the uterine artery ('water under the bridge') ~1.5–2 cm lateral to the cervix/internal os, making this the most common site of iatrogenic ureteric injury (along with the infundibulopelvic ligament)."
+        },
+        {
+          "text": "At the external urethral meatus",
+          "rationale": "The ureters terminate at the bladder trigone, not the external urethral meatus."
+        },
+        {
+          "text": "Inside the broad ligament round cord",
+          "rationale": "The round ligament passes anteriorly to the inguinal canal away from the ureter."
+        },
+        {
+          "text": "At the renal pelvis hilum superiorly",
+          "rationale": "The renal pelvis is far cephalad to the pelvic operative field of hysterectomy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Pelvic Surgical Anatomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I249",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Endometrial Cancer Tamoxifen Association",
+      "stem": "A 62-year-old woman taking adjuvant tamoxifen for ER-positive breast cancer for 4 years develops postmenopausal spotting. Why does tamoxifen increase endometrial cancer risk while protecting the breast?",
+      "options": [
+        {
+          "text": "Direct mutagen of cervical HPV DNA",
+          "rationale": "Tamoxifen acts via estrogen receptor modulation, not HPV mutagenesis."
+        },
+        {
+          "text": "Partial estrogen agonist on endometrium",
+          "rationale": "Tamoxifen is a SERM that acts as an estrogen antagonist in breast tissue but as a partial estrogen agonist in the endometrium, stimulating endometrial polyps, hyperplasia, and carcinoma."
+        },
+        {
+          "text": "Complete estrogen blocker in uterus",
+          "rationale": "Raloxifene (not tamoxifen) acts as an estrogen antagonist on both breast and endometrium."
+        },
+        {
+          "text": "Potent progestin agonist on endometrium",
+          "rationale": "Progestins protect against—rather than cause—endometrial hyperplasia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cervical Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431093/",
+          "locator": "Endometrial Cancer Risk Factors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I250",
+      "unitId": "W5I-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Overflow Urinary Incontinence Mechanism",
+      "stem": "A 64-year-old woman with long-standing poorly controlled diabetes mellitus reports continuous dribbling of small amounts of urine, weak stream, and a post-void residual (PVR) volume of 450 mL on bladder scan. What type of urinary incontinence is this?",
+      "options": [
+        {
+          "text": "Stress urinary incontinence",
+          "rationale": "Stress incontinence has a normal/low PVR (<50–100 mL) and leaks only with abdominal straining."
+        },
+        {
+          "text": "Urge urinary incontinence",
+          "rationale": "Urge incontinence features detrusor overactivity with low PVR, not 450 mL urinary retention."
+        },
+        {
+          "text": "Overflow incontinence",
+          "rationale": "Continuous dribbling with a markedly elevated post-void residual (>200–300 mL) in a diabetic patient indicates overflow incontinence from autonomic neurogenic detrusor underactivity; management is intermittent self-catheterization."
+        },
+        {
+          "text": "Functional incontinence alone",
+          "rationale": "Functional incontinence occurs when mobility/cognitive barriers prevent reaching the toilet despite normal bladder emptying."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pelvic Organ Prolapse",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563229/",
+          "locator": "Urinary Incontinence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

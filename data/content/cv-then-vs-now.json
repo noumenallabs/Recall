@@ -1,0 +1,127 @@
+{
+  "state": "UNAPPROVED PRIVATE REVIEW MATERIAL",
+  "checkedOn": "2026-12-07",
+  "count": 15,
+  "deltas": [
+    {
+      "unitId": "CV22",
+      "topic": "Hypertension Risk Stratification & Initial Workup",
+      "examConvention": "Framingham / Pooled Cohort Equations (ASCVD >=10%) for Stage 1 HTN treatment threshold; 'hypertensive urgency' for severe asymptomatic BP >=180/120 mmHg.",
+      "currentGuidance": "2025 AHA/ACC High Blood Pressure Guideline adopts the PREVENT risk equation (>=7.5% 10-year CVD risk for Stage 1 pharmacotherapy), adds urine albumin-to-creatinine ratio (uACR) to routine initial labs, and replaces 'hypertensive urgency' with 'severe hypertension' (managed orally without routine IV lowering).",
+      "dated": "2025 AHA/ACC HBP Guideline",
+      "url": "https://www.ccjm.org/content/93/12/724"
+    },
+    {
+      "unitId": "CV47",
+      "topic": "European Blood Pressure Classification & SBP Target",
+      "examConvention": "2018 ESC/ESH 4-tier BP categories (Optimal, Normal, High-Normal, Hypertension) with initial SBP target <140 mmHg then <130 mmHg.",
+      "currentGuidance": "2024 ESC BP Guideline simplifies classification into 3 categories (Non-elevated <120/70, Elevated 120–139/70–89, Hypertension >=140/90 mmHg) and targets treated SBP of 120–129 mmHg for most adults if tolerated.",
+      "dated": "2024 ESC BP Guideline",
+      "url": "https://academic.oup.com/eurheartj/article/45/38/3912/7741010"
+    },
+    {
+      "unitId": "CV45",
+      "topic": "Atrial Fibrillation Stroke Risk Scoring",
+      "examConvention": "CHA2DS2-VASc score awarding 1 point for female sex (threshold >=2 in men, >=3 in women) and ABC pathway.",
+      "currentGuidance": "2024 ESC AF Guideline introduces the sex-neutral CHA2DS2-VA score (removing female sex as a standalone point; anticoagulation recommended at >=2, considered at 1) and replaces ABC with the AF-CARE framework.",
+      "dated": "2024 ESC AF Guideline",
+      "url": "https://academic.oup.com/eurheartj/advance-article/doi/10.1093/eurheartj/ehae176/7738779"
+    },
+    {
+      "unitId": "CV27",
+      "topic": "Infective Endocarditis Diagnostic Criteria",
+      "examConvention": "2000 Modified Duke Criteria relying solely on echocardiography for imaging major criteria and requiring sustained bacteremia timing rules.",
+      "currentGuidance": "2023 Duke-ISCVID Criteria add cardiac CT and 18F-FDG PET/CT as Major Imaging Criteria, add intraoperative inspection as a Major Surgical Criterion, and expand typical pathogens (including Enterococcus faecalis regardless of primary source).",
+      "dated": "2023 Duke-ISCVID IE Criteria",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10681650/"
+    },
+    {
+      "unitId": "CV28",
+      "topic": "Endocarditis Prophylaxis & Step-Down Therapy",
+      "examConvention": "Clindamycin as alternative dental prophylaxis in penicillin allergy; full 4–6 weeks of inpatient IV antibiotics for all left-sided IE.",
+      "currentGuidance": "2023 ESC Endocarditis Guideline removes clindamycin from prophylaxis (due to C. difficile risk; use cephalexin, azithromycin, clarithromycin, or doxycycline) and endorses partial oral step-down therapy (POET criteria) in clinically stable patients after >=10 days of IV therapy.",
+      "dated": "2023 ESC Endocarditis Guideline",
+      "url": "https://academic.oup.com/eurheartj/article/44/39/3948/7243107?login=false"
+    },
+    {
+      "unitId": "CV38",
+      "topic": "Acute Coronary Syndromes Access & Antiplatelet De-escalation",
+      "examConvention": "Femoral or radial access at operator discretion; mandatory 12 months of dual antiplatelet therapy (DAPT) for all ACS patients.",
+      "currentGuidance": "2025 ACC/AHA ACS Guideline gives Class I preference to radial-first access to cut bleeding and mortality, and endorses ticagrelor monotherapy after >=1 month of DAPT in selected PCI patients to reduce bleeding.",
+      "dated": "2025 ACC/AHA ACS Guideline",
+      "url": "https://professional.heart.org/en/science-news/2025-guideline-for-the-management-of-patients-with-acute-coronary-syndromes/top-things-to-know"
+    },
+    {
+      "unitId": "CV50",
+      "topic": "Chronic Coronary Syndromes Diagnostic & Antiplatelet Strategy",
+      "examConvention": "Diamond-Forrester pretest probability, exercise ECG first-line, and lifelong aspirin monotherapy as the sole default.",
+      "currentGuidance": "2024 ESC Chronic Coronary Syndromes Guideline adopts Risk Factor-weighted Clinical Likelihood (RF-CL), elevates coronary CTA as first-line anatomical imaging in low-to-moderate likelihood, and gives Class I endorsement to clopidogrel monotherapy as an equal/preferred alternative to aspirin in prior MI/PCI.",
+      "dated": "2024 ESC CCS Guideline",
+      "url": "https://academic.oup.com/eurheartj/article/45/36/3415/7743115"
+    },
+    {
+      "unitId": "CV39",
+      "topic": "Heart Failure LVEF Classification & Foundational Therapy",
+      "examConvention": "Three-tier LVEF split (HFrEF <=40%, HFmrEF 41–49%, HFpEF >=50%) with stepwise sequential drug titration.",
+      "currentGuidance": "2026 ESC Heart Failure Guidelines streamline LVEF phenotypes by removing HFmrEF (HFrEF <50% vs HFpEF >=50%) and structure rapid Foundational Medical Therapy (FMT) alongside Additional Medical Therapy (AMT) including SGLT2 inhibitors across the LVEF spectrum.",
+      "dated": "2026 ESC Heart Failure Guidelines",
+      "url": "https://academic.oup.com/eurheartj/article/47/38/5346/8766302"
+    },
+    {
+      "unitId": "CV37",
+      "topic": "Dyslipidaemia Risk Estimation & Non-Statin Lipid Lowering",
+      "examConvention": "SCORE 10-year fatal CVD risk; statins + ezetimibe only, reserving PCSK9 mAbs for rare cases; selective Lp(a) testing.",
+      "currentGuidance": "2025 ESC/EAS Dyslipidaemias Focused Update uses SCORE2/SCORE2-OP (fatal + non-fatal CVD), recommends universal once-in-a-lifetime Lp(a) measurement, and integrates bempedoic acid and inclisiran alongside ezetimibe and PCSK9 mAbs.",
+      "dated": "2025 ESC/EAS Dyslipidaemias Update",
+      "url": "https://academic.oup.com/eurheartj/article/46/42/4359/8234482"
+    },
+    {
+      "unitId": "CV26",
+      "topic": "Rheumatic Fever & RHD Secondary Prophylaxis",
+      "examConvention": "Reliance on clinical auscultation alone for RHD screening and older prophylaxis intervals without echocardiographic risk stratification.",
+      "currentGuidance": "2024 WHO Guideline on Prevention and Diagnosis of Rheumatic Fever and RHD standardizes echocardiographic screening criteria and updates benzathine penicillin G secondary prophylaxis and sore-throat management protocols for endemic regions.",
+      "dated": "2024 WHO RF/RHD Guideline",
+      "url": "https://www.who.int/publications/i/item/9789240100077"
+    },
+    {
+      "unitId": "CV41",
+      "topic": "Severe Aortic Stenosis TAVI Age Threshold",
+      "examConvention": "2021 ESC/EACTS Valvular HD threshold recommending TAVI primarily for patients >=75 years and SAVR for <75 years at low surgical risk.",
+      "currentGuidance": "2025 ESC/EACTS Valvular Heart Disease Guidelines lower the TAVI age threshold to >=70 years for suitable tricuspid severe aortic stenosis (with Heart Team individualized decision-making).",
+      "dated": "2025 ESC/EACTS Valvular HD Guideline",
+      "url": "https://academic.oup.com/eurheartj/advance-article/doi/10.1093/eurheartj/ehaf194/8234488"
+    },
+    {
+      "unitId": "CV43",
+      "topic": "Atrial Fibrillation Staging & First-Line Catheter Ablation",
+      "examConvention": "Paroxysmal/persistent/permanent duration labels only; antiarrhythmic drug trial required before catheter ablation.",
+      "currentGuidance": "2023 ACC/AHA AF Guideline introduces a 4-stage disease continuum (At Risk, Pre-AF, AF, Permanent AF) and upgrades catheter ablation to Class I first-line rhythm-control therapy in selected younger/symptomatic paroxysmal AF patients.",
+      "dated": "2023 ACC/AHA AF Guideline",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11104284/"
+    },
+    {
+      "unitId": "CV44",
+      "topic": "Cardiac Physiologic Pacing in AV Block & Heart Failure",
+      "examConvention": "Standard right ventricular apical pacing for AV block and conventional biventricular CRT only for LVEF <=35% with LBBB.",
+      "currentGuidance": "2023 HRS/APHRS/LAHRS Physiologic Pacing Guideline endorses conduction system pacing (Left Bundle Branch Area Pacing [LBBAP] and His-bundle pacing) to prevent pacing-induced cardiomyopathy when high ventricular pacing burden is expected.",
+      "dated": "2023 HRS Physiologic Pacing Guideline",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10549836/"
+    },
+    {
+      "unitId": "CV35",
+      "topic": "Hypertrophic Cardiomyopathy Pharmacotherapy & Exercise",
+      "examConvention": "Blanket prohibition of competitive/vigorous exercise and beta-blockers/verapamil/disopyramide as the only medical options for obstructive HCM.",
+      "currentGuidance": "2024 AHA/ACC HCM Guideline integrates cardiac myosin inhibitors (mavacamten) for symptomatic obstructive HCM and replaces blanket exercise bans with shared decision-making supporting mild-to-moderate (and selected vigorous) physical activity.",
+      "dated": "2024 AHA/ACC HCM Guideline",
+      "url": "https://www.heart.org/-/media/PHD-Files/Education/2024_HCM_Guideline_for_the_Management_of_HCM_Slide_Deck.pdf"
+    },
+    {
+      "unitId": "CV46",
+      "topic": "Myocarditis & Pericarditis Diagnostic Spectrum & Biologics",
+      "examConvention": "Endomyocardial biopsy as sole gold standard for myocarditis; corticosteroids as default second-line for recurrent pericarditis.",
+      "currentGuidance": "2025 ESC Myocarditis & Pericarditis Guidelines introduce the unified Inflammatory Myopericardial Syndrome (IMPS) umbrella, establish cardiac MRI (Lake Louise criteria) as the noninvasive diagnostic cornerstone, and elevate IL-1 blockers (anakinra, rilonacept) for corticosteroid-dependent/colchicine-resistant recurrent pericarditis.",
+      "dated": "2025 ESC Myocarditis & Pericarditis Guideline",
+      "url": "https://academic.oup.com/eurheartj/article/46/40/3952/8234483"
+    }
+  ]
+}

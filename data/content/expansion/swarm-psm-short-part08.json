@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-psm-short-part08",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5J351",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Schizophrenia: DSM-5-TR Duration Criteria",
+      "stem": "A 23-year-old man has experienced continuous auditory hallucinations, persecutory delusions, and avolition with marked social decline for the past 8 months. How do DSM-5-TR duration thresholds distinguish Brief Psychotic Disorder, Schizophreniform Disorder, and Schizophrenia?",
+      "options": [
+        {
+          "text": "Brief psychotic <2 weeks, schizophreniform 2 weeks to 2 months, and schizophrenia ≥2 months",
+          "rationale": "These thresholds do not match DSM-5-TR psychotic disorder criteria."
+        },
+        {
+          "text": "Brief psychotic <1 month, schizophreniform 1 to 6 months, and schizophrenia ≥6 months",
+          "rationale": "DSM-5-TR requires ≥6 months of continuous disturbance (with at least 1 month of active-phase symptoms) for schizophrenia; 1–6 months = schizophreniform; 1 day to <1 month = brief psychotic disorder."
+        },
+        {
+          "text": "Brief psychotic <1 week, schizophreniform 1 week to 1 month, and schizophrenia ≥1 month",
+          "rationale": "1 month is the ICD-10/ICD-11 duration for schizophrenia, whereas DSM-5-TR requires 6 months total."
+        },
+        {
+          "text": "Brief psychotic <3 months, schizophreniform 3 to 12 months, and schizophrenia ≥12 months",
+          "rationale": "DSM-5-TR cutoffs are 1 month and 6 months, not 3 and 12 months."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J352",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dopamine Pathways in Schizophrenia and Antipsychotic Side Effects",
+      "stem": "A patient started on haloperidol shows marked improvement in auditory hallucinations and delusions, but develops galactorrhea, amenorrhea, and parkinsonian rigidity. Which dopamine pathway mediates therapeutic efficacy versus hyperprolactinemia?",
+      "options": [
+        {
+          "text": "Mesocortical D2 blockade reduces positive symptoms; nigrostriatal blockade causes galactorrhea",
+          "rationale": "Positive symptoms arise from mesolimbic hyperdopaminergia, and galactorrhea from tuberoinfundibular blockade."
+        },
+        {
+          "text": "Mesolimbic D2 blockade reduces positive symptoms; tuberoinfundibular D2 blockade raises prolactin",
+          "rationale": "The 4 dopamine pathways: Mesolimbic (hyperactive → positive symptoms); Mesocortical (hypoactive → negative/cognitive symptoms); Nigrostriatal (blockade → EPS/parkinsonism); Tuberoinfundibular (blockade → hyperprolactinemia/galactorrhea)."
+        },
+        {
+          "text": "Nigrostriatal D2 blockade reduces positive symptoms; mesocortical blockade raises prolactin",
+          "rationale": "Nigrostriatal blockade causes EPS, and mesocortical hypofunction causes negative symptoms."
+        },
+        {
+          "text": "Tuberoinfundibular D2 blockade reduces positive symptoms; mesolimbic blockade causes rigidity",
+          "rationale": "This reverses the therapeutic and endocrine pathways."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J353",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Clozapine: Indication and Mandatory Monitoring",
+      "stem": "A 30-year-old man with schizophrenia has failed adequate trials of risperidone and olanzapine. Clozapine is initiated as the gold standard for treatment-resistant schizophrenia. What life-threatening hematologic adverse effect requires strict ANC monitoring?",
+      "options": [
+        {
+          "text": "Agranulocytosis (neutropenia) alongside risk of myocarditis, seizures, and sialorrhea",
+          "rationale": "Clozapine is uniquely effective in treatment-resistant schizophrenia and reduces suicide risk, but carries ~1% risk of idiosyncratic agranulocytosis (mandatory weekly/biweekly/monthly ANC monitoring), plus sialorrhea, weight gain, seizures, and myocarditis—with virtually zero EPS."
+        },
+        {
+          "text": "Severe tardive dyskinesia and acute dystonia requiring routine benztropine prophylaxis",
+          "rationale": "Clozapine has the LOWEST risk of EPS and tardive dyskinesia of any antipsychotic."
+        },
+        {
+          "text": "Marked hyperprolactinemia causing bilateral galactorrhea in ninety percent of patients",
+          "rationale": "Clozapine is prolactin-sparing (risperidone/paliperidone and haloperidol cause the highest prolactin elevation)."
+        },
+        {
+          "text": "Irreversible nephrogenic diabetes insipidus requiring monthly serum sodium checks",
+          "rationale": "Nephrogenic diabetes insipidus is a classic adverse effect of lithium, not clozapine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J354",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Neuroleptic Malignant Syndrome (NMS) vs Serotonin Syndrome",
+      "stem": "Five days after escalating intramuscular haloperidol, a 34-year-old man develops fever of 40.5°C, severe generalized 'lead-pipe' rigidity, autonomic instability, delirium, and serum creatine kinase of 18,000 U/L. How does this differ clinically from serotonin syndrome?",
+      "options": [
+        {
+          "text": "NMS occurs exclusively after SSRI monotherapy; treat with immediate haloperidol escalation",
+          "rationale": "NMS is triggered by dopamine antagonists (antipsychotics/metoclopramide), and continuing haloperidol is fatal."
+        },
+        {
+          "text": "NMS presents with hypothermia and flaccid paralysis; treat with physostigmine",
+          "rationale": "NMS presents with extreme hyperthermia and severe lead-pipe rigidity; physostigmine is for anticholinergic toxicity."
+        },
+        {
+          "text": "NMS features lead-pipe rigidity, bradyreflexia, and days-long onset; treat with dantrolene or bromocriptine",
+          "rationale": "NMS (dopamine D2 blockade) develops over days with lead-pipe rigidity, hyporeflexia, high CK, and leukocytosis (treat: stop antipsychotic, supportive cooling, dantrolene/bromocriptine); Serotonin syndrome develops within hours with hyperreflexia, inducible clonus, and diarrhea (treat: cyproheptadine)."
+        },
+        {
+          "text": "NMS features hyperreflexia, ankle clonus, and onset within two hours; treat with cyproheptadine",
+          "rationale": "Hyperreflexia, clonus, and rapid onset define serotonin syndrome, treated with cyproheptadine (5-HT2A antagonist)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J355",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Dystonia vs Akathisia Management",
+      "stem": "Two weeks after starting risperidone, a 28-year-old man complains of intense inner restlessness and an irresistible urge to pace the ward constantly, unable to sit still for 2 minutes. What is this EPS and its first-line treatment?",
+      "options": [
+        {
+          "text": "Tardive dyskinesia treated first-line with intramuscular haloperidol",
+          "rationale": "Tardive dyskinesia causes involuntary choreoathetoid lip-smacking/tongue protrusion after months/years and is treated with VMAT2 inhibitors (valbenazine/deutetrabenazine)."
+        },
+        {
+          "text": "Neuroleptic malignant syndrome treated immediately with intravenous dantrolene",
+          "rationale": "Absence of fever, rigidity, and delirium rules out NMS."
+        },
+        {
+          "text": "Acute dystonia treated exclusively with escalating the risperidone dose",
+          "rationale": "Acute dystonia presents with sustained muscle spasms (oculogyric crisis, torticollis) within hours/days and responds rapidly to IV/IM diphenhydramine or benztropine."
+        },
+        {
+          "text": "Akathisia treated first-line with propranolol (beta-blocker) or benzodiazepines",
+          "rationale": "Akathisia (subjective restlessness + objective pacing) is the most common EPS and increases suicide risk; propranolol (central beta-blocker) is first-line (benzodiazepines/mirtazapine are alternatives; anticholinergics are less effective than in dystonia)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J356",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Schneider's First-Rank Symptoms of Schizophrenia",
+      "stem": "A 25-year-old patient reports that his private thoughts are being broadcast over the city radio so strangers can hear them, and hears two voices arguing about his actions in the third person. Which classic diagnostic group do these symptoms belong to?",
+      "options": [
+        {
+          "text": "Bleuler's 4 A's representing exclusively negative symptoms of schizophrenia",
+          "rationale": "Bleuler's 4 A's are Association loosening, Affect blunting, Ambivalence, and Autism."
+        },
+        {
+          "text": "Overvalued ideas characteristic of obsessive-compulsive personality disorder",
+          "rationale": "Patients with OCD recognize thoughts as their own and intrusive (ego-dystonic), unlike psychotic thought broadcasting."
+        },
+        {
+          "text": "Schneider's First-Rank Symptoms",
+          "rationale": "Schneider's First-Rank Symptoms (FRS) include audible thoughts, voices arguing/commenting, thought withdrawal/insertion/broadcasting, made feelings/impulses/volitions, somatic passivity, and delusional perception."
+        },
+        {
+          "text": "Depersonalization-derealization symptoms pathognomonic for panic disorder",
+          "rationale": "Thought broadcasting and third-person running commentary are psychotic FRS, not dissociative anxiety."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J357",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Delusional Disorder: Erotomania (de Clerambault Syndrome) and Capgras",
+      "stem": "A 44-year-old man is convinced that his wife has been secretly replaced by an identical-looking impostor despite recognizing her physical appearance accurately. Which delusional misidentification syndrome is this?",
+      "options": [
+        {
+          "text": "Cotard syndrome where the patient believes he is dead or missing internal organs",
+          "rationale": "Cotard is a nihilistic delusion seen in severe psychotic depression or schizophrenia."
+        },
+        {
+          "text": "Fregoli syndrome where multiple strangers are believed to be one persecutor in disguise",
+          "rationale": "Fregoli is hyper-identification of strangers as one disguised familiar person, the opposite of Capgras."
+        },
+        {
+          "text": "Othello syndrome where the patient holds a fixed delusion of spousal infidelity",
+          "rationale": "Othello syndrome is delusional jealousy (often associated with chronic alcoholism)."
+        },
+        {
+          "text": "Capgras syndrome (delusion of doubles) where a familiar person is believed replaced by an impostor",
+          "rationale": "Capgras = familiar person replaced by identical impostor; Fregoli = different strangers are actually the same persecutor in disguise; Cotard = nihilistic delusion of being dead/rotting; Othello = morbid delusional jealousy; de Clerambault = erotomania."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J358",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bipolar I vs Bipolar II Disorder Diagnostic Distinction",
+      "stem": "A 29-year-old woman has a history of three severe major depressive episodes and two 5-day periods of elevated mood, decreased need for sleep, talkativeness, and increased productivity without psychosis, hospitalization, or marked functional impairment. What is her diagnosis?",
+      "options": [
+        {
+          "text": "Cyclothymic disorder because hypomanic symptoms lasted fewer than seven days",
+          "rationale": "Cyclothymia consists of ≥2 years of subsyndromal hypomanic and depressive symptoms NEVER meeting full MDE or manic criteria."
+        },
+        {
+          "text": "Bipolar I disorder because any elevated mood lasting four days defines mania",
+          "rationale": "Mania requires ≥7 days (or hospitalization/psychosis) with marked functional impairment; 5 days without impairment is hypomania."
+        },
+        {
+          "text": "Major depressive disorder with anxious distress requiring SSRI monotherapy",
+          "rationale": "A history of hypomania rules out unipolar MDD, and SSRI monotherapy risks triggering manic switching."
+        },
+        {
+          "text": "Bipolar II disorder requiring at least one hypomanic episode and one major depressive episode",
+          "rationale": "Bipolar I requires ≥1 full manic episode (≥7 days or any duration if hospitalized/psychotic; depression not strictly required); Bipolar II requires ≥1 hypomanic episode (≥4 days, no psychosis, no marked impairment/hospitalization) PLUS ≥1 major depressive episode."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Bipolar Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558998/",
+          "locator": "Mood disorders, mania & mood stabilizers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J359",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lithium Therapeutic Range, Toxicity Triggers, and Dialysis",
+      "stem": "A 46-year-old woman stable on lithium carbonate for Bipolar I disorder starts hydrochlorothiazide and ibuprofen for hypertension and knee pain. Ten days later she develops coarse hand tremor, ataxia, slurred speech, vomiting, and confusion, with serum lithium of 3.2 mEq/L. What caused this toxicity?",
+      "options": [
+        {
+          "text": "Thiazides and NSAIDs reduce renal lithium clearance by increasing proximal tubular reabsorption",
+          "rationale": "Therapeutic lithium range is 0.6–1.2 mEq/L (0.8–1.2 acute mania); dehydration, low-salt diet, thiazides, ACE inhibitors/ARBs, and NSAIDs reduce renal clearance and precipitate toxicity (coarse tremor, ataxia, seizures). Hemodialysis is indicated for severe neurotoxicity or levels >4.0–5.0 mEq/L."
+        },
+        {
+          "text": "Thiazides and NSAIDs induce hepatic CYP450 enzymes forming toxic lithium metabolites",
+          "rationale": "Lithium is a monovalent cation NOT metabolized by the liver; it is 100% renally excreted."
+        },
+        {
+          "text": "Fine tremor and polyuria alone confirm severe life-threatening lithium overdose",
+          "rationale": "Fine postural tremor and nephrogenic DI can occur at normal therapeutic levels; COARSE tremor, ataxia, and confusion signal toxicity."
+        },
+        {
+          "text": "Oral N-acetylcysteine is the specific chelating antidote for acute lithium overdose",
+          "rationale": "Lithium has no specific antidote; IV normal saline and hemodialysis (when indicated) are the treatments."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Lithium Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499992/",
+          "locator": "Therapeutic monitoring & mood stabilizer toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J360",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lithium Teratogenicity: Ebstein Anomaly",
+      "stem": "A 27-year-old woman taking lithium for Bipolar I disorder discovers she is 6 weeks pregnant. First-trimester lithium exposure is classically associated with an increased risk of which fetal congenital cardiac malformation?",
+      "options": [
+        {
+          "text": "Neural tube defects (myelomeningocele) occurring in up to ten percent of pregnancies",
+          "rationale": "Neural tube defects are the classic high-risk teratogenic effect of sodium valproate and carbamazepine, not lithium."
+        },
+        {
+          "text": "Complete transposition of the great arteries with mandatory pregnancy termination",
+          "rationale": "Ebstein anomaly (tricuspid displacement) is the classic lithium association, not TGA."
+        },
+        {
+          "text": "Ebstein anomaly characterized by apical displacement of the tricuspid valve",
+          "rationale": "First-trimester lithium carries a modest absolute increase in Ebstein anomaly (screened via fetal echocardiography at 16–20 weeks); valproate carries a much higher risk of neural tube defects (spina bifida) and neurodevelopmental delay."
+        },
+        {
+          "text": "Isolated cleft palate with total sparing of fetal cardiac structures",
+          "rationale": "Cleft lip/palate is linked to topiramate/phenytoin, whereas lithium is classically linked to Ebstein anomaly."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Lithium Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499992/",
+          "locator": "Therapeutic monitoring & mood stabilizer toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J361",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Major Depressive Disorder: SIGECAPS and Duration",
+      "stem": "To diagnose a Major Depressive Episode under DSM-5-TR, how many symptoms must be present nearly every day for at least 2 weeks, and which core symptom must be included?",
+      "options": [
+        {
+          "text": "At least 7 symptoms including mandatory visual hallucinations or delusions",
+          "rationale": "Psychotic features are a specifier, not a requirement for MDD."
+        },
+        {
+          "text": "At least 5 symptoms present for at least 4 consecutive days",
+          "rationale": "4 days is the duration threshold for hypomania, not major depression."
+        },
+        {
+          "text": "At least 5 symptoms including either depressed mood or anhedonia (loss of interest/pleasure)",
+          "rationale": "DSM-5-TR requires ≥5 of 9 symptoms (SIGECAPS + depressed mood) for ≥2 weeks, with at least one being depressed mood or anhedonia."
+        },
+        {
+          "text": "At least 3 symptoms present continuously for at least 6 months",
+          "rationale": "3 symptoms for 6 months does not meet MDE criteria (Persistent Depressive Disorder/Dysthymia requires ≥2 years of ≥2 symptoms + depressed mood)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Bipolar Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558998/",
+          "locator": "Mood disorders, mania & mood stabilizers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J362",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Serotonin Syndrome: Hunter Criteria and Antidote",
+      "stem": "A 38-year-old woman taking fluoxetine is prescribed linezolid for an MRSA skin abscess. Twelve hours later she develops agitation, fever (39.5°C), diaphoresis, diarrhea, ocular clonus, and brisk lower-limb hyperreflexia. What is the diagnosis and specific pharmacologic antidote?",
+      "options": [
+        {
+          "text": "Serotonin syndrome (SSRI + MAOI-like linezolid) treated with cyproheptadine",
+          "rationale": "Linezolid is a reversible non-selective MAO inhibitor; combining it with an SSRI triggers serotonin syndrome (autonomic instability + mental status change + neuromuscular excitation with clonus/hyperreflexia). Stop serotonergic drugs, give benzodiazepines, and administer cyproheptadine (5-HT2A antagonist)."
+        },
+        {
+          "text": "Anticholinergic toxidrome treated with slow intravenous physostigmine",
+          "rationale": "Anticholinergic toxicity causes dry skin ('dry as a bone'), anhidrosis, urinary retention, and absent bowel sounds—NOT diaphoresis, diarrhea, and clonus."
+        },
+        {
+          "text": "Malignant hyperthermia treated with intravenous sodium bicarbonate",
+          "rationale": "MH is triggered by volatile anesthetics/succinylcholine with masseter spasm and high ETCO2."
+        },
+        {
+          "text": "Neuroleptic malignant syndrome treated with intravenous bromocriptine and dantrolene",
+          "rationale": "Clonus, hyperreflexia, diarrhea, and rapid onset within 12 hours after SSRI + linezolid point to serotonin syndrome, not NMS."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J363",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MAOI Hypertensive Crisis (Cheese Reaction)",
+      "stem": "A patient taking tranylcypromine for refractory atypical depression eats aged cheddar cheese and red wine, then develops a severe throbbing occipital headache, blood pressure of 220/130 mmHg, and diaphoresis. What biochemical mechanism caused this crisis?",
+      "options": [
+        {
+          "text": "Dietary tyramine escapes gut MAO-A breakdown and triggers massive sympathetic norepinephrine release",
+          "rationale": "Irreversible MAO inhibitors block intestinal MAO-A, allowing dietary tyramine (aged cheese, cured meats, soy sauce, red wine) to enter circulation and displace norepinephrine from sympathetic nerve terminals; treat with IV phentolamine or nicardipine."
+        },
+        {
+          "text": "Acute renal artery thrombosis induced by tranylcypromine crystals",
+          "rationale": "The crisis is pharmacologic sympathomimetic vasospasm, not thrombosis."
+        },
+        {
+          "text": "Direct histamine toxicity from fermented cheese causing anaphylactic hypertension",
+          "rationale": "Histamine causes vasodilation and hypotension, not severe hypertensive crisis."
+        },
+        {
+          "text": "Excess dietary tryptophan directly activates peripheral vascular 5-HT1B receptors",
+          "rationale": "The cheese reaction is mediated by tyramine-induced norepinephrine surge, not tryptophan."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J364",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Alcohol Withdrawal Timeline: Delirium Tremens",
+      "stem": "A 48-year-old man with heavy daily alcohol use is admitted for a tibial fracture. Seventy-two hours after his last drink, he becomes severely confused, agitated, febrile (38.8°C), tachycardic (132/min), drenched in sweat, and terrified by vivid visual hallucinations of insects crawling on the sheets. What is the diagnosis and first-line treatment?",
+      "options": [
+        {
+          "text": "Delirium tremens (alcohol withdrawal delirium) treated with intravenous benzodiazepines",
+          "rationale": "Alcohol withdrawal timeline: 6–12 h = tremor/anxiety; 12–24 h = alcoholic hallucinosis (intact orientation); 8–48 h = withdrawal seizures; 48–96 h = Delirium Tremens (confusion + autonomic storm + visual/tactile hallucinations). Benzodiazepines (lorazepam preferred in liver cirrhosis) + IV thiamine are life-saving."
+        },
+        {
+          "text": "Korsakoff psychosis characterized by irreversible confabulation without autonomic instability",
+          "rationale": "Korsakoff syndrome is a chronic amnestic disorder with confabulation and intact alertness, not an acute febrile autonomic storm."
+        },
+        {
+          "text": "Alcoholic hallucinosis treated with haloperidol monotherapy avoiding benzodiazepines",
+          "rationale": "Alcoholic hallucinosis occurs earlier (12–24 h) with CLEAR sensorium and normal vital signs; haloperidol lowers seizure threshold and fails to treat GABA-withdrawal autonomic storm."
+        },
+        {
+          "text": "Wernicke encephalopathy treated solely with high-dose intravenous dextrose bolus",
+          "rationale": "Giving IV dextrose BEFORE IV thiamine precipitates or worsens Wernicke encephalopathy!"
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Alcohol Withdrawal Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+          "locator": "Substance use, withdrawal & Wernicke-Korsakoff",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J365",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Wernicke Encephalopathy vs Korsakoff Syndrome",
+      "stem": "A chronically malnourished alcoholic man presents with confusion, broad-based gait ataxia, and horizontal nystagmus with bilateral lateral rectus palsy. Which brain structures are classically affected, and what is the immediate mandatory order of emergency treatment?",
+      "options": [
+        {
+          "text": "Substantia nigra and caudate nucleus; administer 50% dextrose BEFORE thiamine",
+          "rationale": "Administering glucose before thiamine accelerates pyruvate dehydrogenase blockade and worsens neuronal necrosis."
+        },
+        {
+          "text": "Mammillary bodies and dorsomedial thalamus; administer intravenous thiamine BEFORE glucose",
+          "rationale": "Wernicke encephalopathy (acute reversible triad: Confusion, Ataxia, Ophthalmoplegia) involves hemorrhagic necrosis of mammillary bodies and periaqueductal gray/thalamus; always give high-dose IV thiamine BEFORE IV dextrose to avoid depleting residual thiamine."
+        },
+        {
+          "text": "Hippocampal CA1 neurons alone; administer oral disulfiram immediately",
+          "rationale": "Disulfiram is an aversion drug for relapse prevention, never an acute Wernicke treatment."
+        },
+        {
+          "text": "Pontine basis alone; rapidly infuse hypertonic 3% saline over one hour",
+          "rationale": "Rapid sodium overcorrection causes osmotic demyelination syndrome (central pontine myelinolysis)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Alcohol Withdrawal Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+          "locator": "Substance use, withdrawal & Wernicke-Korsakoff",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J366",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Alcohol Use Disorder Relapse Prevention Drugs",
+      "stem": "A 45-year-old man with Alcohol Use Disorder and Child-Pugh Class C decompensated cirrhosis achieves sobriety and asks for an anti-craving medication safe for his severely damaged liver. Which FDA-approved agent is renally excreted and preferred in hepatic failure?",
+      "options": [
+        {
+          "text": "Acamprosate (NMDA/GABA modulator) which is exclusively renally excreted and liver-safe",
+          "rationale": "Three main relapse-prevention drugs: Acamprosate (renally cleared, safe in liver failure); Naltrexone (mu-opioid antagonist reducing reward/craving, hepatotoxic warning in acute hepatitis/failure and contraindicated with opioids); Disulfiram (aldehyde dehydrogenase inhibitor, aversive)."
+        },
+        {
+          "text": "Oral naltrexone 100 mg daily which requires zero hepatic metabolism",
+          "rationale": "Naltrexone undergoes extensive hepatic metabolism and is avoided in acute hepatitis or liver failure."
+        },
+        {
+          "text": "Varenicline which is the first-line FDA-approved anti-craving agent for alcohol",
+          "rationale": "Varenicline is a partial alpha4-beta2 nicotinic agonist approved for smoking cessation, not primary AUD."
+        },
+        {
+          "text": "Disulfiram which is uniquely safe in decompensated cirrhosis and coronary disease",
+          "rationale": "Disulfiram carries risk of severe hepatotoxicity and life-threatening cardiovascular collapse if alcohol is ingested."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Alcohol Withdrawal Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+          "locator": "Substance use, withdrawal & Wernicke-Korsakoff",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J367",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Opioid Overdose vs Opioid Withdrawal",
+      "stem": "A 26-year-old man is brought to the emergency room unresponsive with respiratory rate 5/min, cyanosis, and pinpoint pupils. After receiving intravenous naloxone, he wakes up violently agitated with lacrimation, rhinorrhea, yawning, gooseflesh (piloerection), dilated pupils, and abdominal cramps. What explains both presentations?",
+      "options": [
+        {
+          "text": "Organophosphate poisoning reversed by naloxone precipitating atropine psychosis",
+          "rationale": "Organophosphate poisoning is reversed by atropine and pralidoxime, not naloxone."
+        },
+        {
+          "text": "Benzodiazepine overdose reversed by flumazenil precipitating status epilepticus",
+          "rationale": "Benzodiazepines do not cause pinpoint pupils, and flumazenil (not naloxone) reverses benzodiazepines."
+        },
+        {
+          "text": "Opioid intoxication reversed by competitive mu-antagonist naloxone precipitating acute withdrawal",
+          "rationale": "Opioid overdose triad: CNS depression, respiratory depression, pinpoint miosis; naloxone (IV/IN) rapidly reverses it and can precipitate acute withdrawal (lacrimation, rhinorrhea, yawning, piloerection, mydriasis, diarrhea—miserable but rarely fatal in adults, managed with buprenorphine/methadone/clonidine)."
+        },
+        {
+          "text": "Cocaine intoxication reversed by naloxone precipitating hypertensive stroke",
+          "rationale": "Cocaine causes mydriasis, tachycardia, and hyperthermia, not pinpoint pupils and bradypnea."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Alcohol Withdrawal Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+          "locator": "Substance use, withdrawal & Wernicke-Korsakoff",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J368",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Obsessive-Compulsive Disorder (OCD): First-Line Treatment",
+      "stem": "A 24-year-old woman spends 4 hours daily repeatedly checking stove knobs and washing her hands until they bleed, recognizing the thoughts as irrational and distressing (ego-dystonic) yet unable to stop. What are the first-line psychotherapy and pharmacotherapy?",
+      "options": [
+        {
+          "text": "Psychoanalytic free association plus low-dose alprazolam monotherapy",
+          "rationale": "Benzodiazepines do not treat core OCD symptoms and carry dependence risk."
+        },
+        {
+          "text": "Aversion therapy plus haloperidol monotherapy as initial outpatient care",
+          "rationale": "Antipsychotics are used only as low-dose augmentation in SSRI-refractory OCD, never first-line monotherapy."
+        },
+        {
+          "text": "Electroconvulsive therapy as first-line intervention before trying medications",
+          "rationale": "ECT is not a first-line treatment for uncomplicated OCD."
+        },
+        {
+          "text": "Exposure and Response Prevention (ERP) CBT plus high-dose SSRIs",
+          "rationale": "OCD requires higher SSRI doses and longer trials (8–12 weeks) than MDD, combined with Exposure and Response Prevention (ERP); clomipramine (serotonergic TCA) is a potent second-line drug."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J369",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "OCD vs Obsessive-Compulsive Personality Disorder (OCPD)",
+      "stem": "A 40-year-old accountant is rigidly perfectionistic, obsessed with lists and rules, refuses to delegate work, and hoards worn-out receipts, insisting his strict habits are completely sensible and blaming coworkers for being sloppy. How does OCPD differ from OCD?",
+      "options": [
+        {
+          "text": "OCPD resolves spontaneously within six months without personality rigidity",
+          "rationale": "Personality disorders are pervasive, inflexible, lifelong patterns beginning by early adulthood."
+        },
+        {
+          "text": "OCPD belongs to Cluster A odd-eccentric personality disorders",
+          "rationale": "OCPD belongs to Cluster C (anxious/fearful: Avoidant, Dependent, Obsessive-Compulsive)."
+        },
+        {
+          "text": "OCPD is ego-dystonic and involves vivid auditory command hallucinations",
+          "rationale": "Hallucinations occur in psychotic disorders, and OCPD is ego-syntonic."
+        },
+        {
+          "text": "OCPD is ego-syntonic without true intrusive obsessions or neutralizing compulsions",
+          "rationale": "OCPD (Cluster C personality disorder) is ego-syntonic—the person views their rigidity and perfectionism as rational and desirable—whereas OCD is ego-dystonic (distressing intrusive thoughts and rituals)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J370",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Post-Traumatic Stress Disorder (PTSD) vs Acute Stress Disorder",
+      "stem": "Two months after surviving a highway bus crash, a 31-year-old man experiences intrusive flashbacks, recurrent nightmares, avoidance of highways, hypervigilance, and exaggerated startle response. What duration distinguishes PTSD from Acute Stress Disorder, and which drug specifically reduces PTSD nightmares?",
+      "options": [
+        {
+          "text": "Symptoms persisting >6 months define PTSD; propranolol cures flashbacks permanently",
+          "rationale": "PTSD threshold is >1 month (not 6 months), and prazosin is the classic alpha-1 blocker for nightmares."
+        },
+        {
+          "text": "Symptoms persisting >1 week define PTSD; alprazolam is first-line long-term therapy",
+          "rationale": "Benzodiazepines are generally AVOIDED in PTSD because they impair extinction learning and worsen long-term outcomes."
+        },
+        {
+          "text": "Symptoms persisting >1 month define PTSD (ASD is 3 days to 1 month); prazosin reduces nightmares",
+          "rationale": "PTSD requires symptoms >1 month after trauma (3 days–1 month = Acute Stress Disorder); trauma-focused CBT/EMDR + SSRIs (sertraline/paroxetine) are first-line, and prazosin (central alpha-1 blocker) specifically targets trauma nightmares."
+        },
+        {
+          "text": "Symptoms persisting >2 years define PTSD; haloperidol is first-line for nightmares",
+          "rationale": "Antipsychotics are not first-line for PTSD nightmares."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J371",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Panic Disorder: Acute Attack vs Long-Term Prevention",
+      "stem": "A 27-year-old woman has recurrent unexpected 15-minute surges of intense fear, palpitations, chest tightness, paresthesias, and fear of dying, now avoiding crowded metros for fear of another episode. What is the first-line long-term maintenance pharmacotherapy?",
+      "options": [
+        {
+          "text": "Buspirone monotherapy for immediate rescue during an active panic attack",
+          "rationale": "Buspirone takes 2–4 weeks to work and is effective for GAD, NOT acute or chronic panic disorder."
+        },
+        {
+          "text": "SSRIs (such as sertraline or escitalopram) combined with cognitive behavioral therapy",
+          "rationale": "SSRIs (and SNRIs like venlafaxine) plus CBT are first-line maintenance therapy for panic disorder (started at low dose to avoid initial jitteriness); short-term benzodiazepines may bridge acute severe anxiety but are not preferred long-term monotherapy."
+        },
+        {
+          "text": "Propranolol monotherapy as definitive cure for spontaneous panic attacks",
+          "rationale": "Beta-blockers treat performance-only social anxiety (stage fright), not spontaneous panic disorder."
+        },
+        {
+          "text": "Daily oral olanzapine monotherapy to prevent future metro avoidance",
+          "rationale": "Atypical antipsychotics are not first-line for uncomplicated panic disorder."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J372",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anorexia Nervosa vs Bulimia Nervosa",
+      "stem": "A 19-year-old college student with BMI of 15.2 kg/m² restricts calories severely, exercises 3 hours daily, has lanugo hair, bradycardia, and amenorrhea, yet insists she looks 'fat' in the mirror. Which key feature separates Anorexia Nervosa from Bulimia Nervosa?",
+      "options": [
+        {
+          "text": "Significantly low body weight in anorexia versus normal or elevated BMI in bulimia",
+          "rationale": "Both can involve binging/purging and body-shape concern, but significantly low BMI (<18.5 kg/m²) defines Anorexia Nervosa (restricting or binge-purge subtype), whereas Bulimia Nervosa patients have normal or overweight BMI (parotid swelling, Russell sign on knuckles, hypokalemic hypochloremic metabolic alkalosis; fluoxetine is FDA-approved for bulimia)."
+        },
+        {
+          "text": "Bupropion is the first-line medication of choice for both eating disorders",
+          "rationale": "Bupropion is strictly CONTRAINDICATED in both anorexia and bulimia due to markedly increased seizure risk."
+        },
+        {
+          "text": "Amenorrhea is mandatory in DSM-5-TR to diagnose anorexia nervosa",
+          "rationale": "DSM-5 removed amenorrhea as a mandatory criterion so males and premenarchal/contraceptive-using females can be diagnosed."
+        },
+        {
+          "text": "Presence of self-induced vomiting occurs exclusively in bulimia nervosa",
+          "rationale": "Anorexia nervosa has a binge-eating/purging subtype that also involves vomiting/laxatives."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Bipolar Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558998/",
+          "locator": "Mood disorders, mania & mood stabilizers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J373",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Somatic Symptom vs Illness Anxiety vs Conversion vs Factitious vs Malingering",
+      "stem": "A 32-year-old nurse repeatedly injects herself with insulin to induce hypoglycemia and gain hospital admission and medical attention, without seeking any financial compensation or legal avoidance. How is this classified?",
+      "options": [
+        {
+          "text": "Illness anxiety disorder characterized by excessive worry with minimal somatic symptoms",
+          "rationale": "Illness anxiety disorder (hypochondriasis) involves genuine fear of having a serious disease without intentional self-harm."
+        },
+        {
+          "text": "Malingering because she intentionally fabricated illness for financial disability payout",
+          "rationale": "She has no external financial/legal gain—motivation is solely assuming the sick role."
+        },
+        {
+          "text": "Conversion disorder (functional neurological symptom disorder) occurring unconsciously",
+          "rationale": "Conversion disorder is unconscious and involves neurological deficits (blindness, paralysis, nonepileptic seizures), not deliberate insulin injection."
+        },
+        {
+          "text": "Factitious disorder imposed on self (Munchausen syndrome) driven by internal sick-role motivation",
+          "rationale": "Factitious disorder = intentional symptom fabrication for internal psychological gain (sick role); Malingering = intentional fabrication for external/secondary gain (money, avoiding work/jail); Conversion/FND = UNCONSCIOUS neurological deficit incompatible with anatomy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J374",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Narcolepsy: Pathophysiology and Classic Tetrad",
+      "stem": "A 22-year-old man experiences irresistible daytime sleep attacks, sudden brief loss of knee and jaw muscle tone triggered by hearty laughter (cataplexy), sleep paralysis, and vivid dream-like hallucinations while falling asleep (hypnagogic). What neuropeptide is deficient?",
+      "options": [
+        {
+          "text": "Melatonin produced by the pineal gland during dark nocturnal hours",
+          "rationale": "Melatonin regulates circadian phase, not orexin-mediated REM/cataplexy gating."
+        },
+        {
+          "text": "Histamine produced by the tuberomammillary nucleus causing cataplexy",
+          "rationale": "Orexin/hypocretin deficiency in CSF (<110 pg/mL) is the specific hallmark of Type 1 narcolepsy."
+        },
+        {
+          "text": "Orexin (hypocretin) produced by the lateral hypothalamus",
+          "rationale": "Narcolepsy Type 1 results from autoimmune loss of orexin/hypocretin neurons in the lateral hypothalamus (HLA-DQB1*06:02), showing sleep-onset REM periods (SOREMPs) on MSLT; treated with modafinil/armodafinil for daytime sleepiness and sodium oxybate/SSRIs/venlafaxine for cataplexy."
+        },
+        {
+          "text": "Serotonin produced exclusively by the cerebellar Purkinje layer",
+          "rationale": "Cerebellar Purkinje cells are GABAergic and unrelated to narcolepsy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J375",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sleep Stages: Nightmares vs Sleep Terrors (Pavor Nocturnus)",
+      "stem": "A 6-year-old boy sits bolt upright screaming in terror 90 minutes after falling asleep, tachycardic and sweating, inconsolable for 5 minutes, and falls back asleep with complete amnesia the next morning. In which sleep stage does this occur?",
+      "options": [
+        {
+          "text": "REM sleep during the final third of the night with vivid dream recall",
+          "rationale": "That describes nightmares, not NREM sleep terrors."
+        },
+        {
+          "text": "N3 slow-wave (deep NREM) sleep during the first third of the night",
+          "rationale": "Sleep terrors and sleepwalking (somnambulism) are NREM N3 parasomnias occurring in the first third of the night with autonomic arousal and total morning amnesia; nightmares occur in REM sleep during the last third of the night with vivid recall and immediate orientation."
+        },
+        {
+          "text": "N2 sleep characterized exclusively by sleep spindles and K-complexes",
+          "rationale": "Sleep terrors arise from N3 delta-wave deep sleep."
+        },
+        {
+          "text": "N1 light transition sleep immediately upon closing the eyes",
+          "rationale": "N1 features hypnic jerks and theta waves, not classic deep slow-wave sleep terrors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J376",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Personality Disorder Clusters (A, B, C)",
+      "stem": "A 25-year-old woman has a lifelong pattern of frantic fear of abandonment, unstable intense relationships alternating between idealization and devaluation ('splitting'), chronic feelings of emptiness, and recurrent non-suicidal self-cutting. Which personality disorder and first-line therapy apply?",
+      "options": [
+        {
+          "text": "Antisocial personality disorder (Cluster B) requiring diagnosis before age 15",
+          "rationale": "Antisocial personality disorder requires age ≥18 (with conduct disorder before age 15) and features callous violation of others' rights."
+        },
+        {
+          "text": "Dependent personality disorder (Cluster C) treated first-line with lithium",
+          "rationale": "Dependent personality disorder (Cluster C) shows submissive clinginess without volatile splitting or recurrent self-harm."
+        },
+        {
+          "text": "Schizotypal personality disorder (Cluster A) treated first-line with clozapine",
+          "rationale": "Cluster A (Paranoid, Schizoid, Schizotypal) is odd/eccentric without splitting and abandonment crises."
+        },
+        {
+          "text": "Borderline personality disorder (Cluster B) treated first-line with Dialectical Behavior Therapy (DBT)",
+          "rationale": "Borderline personality disorder (Cluster B: dramatic/erratic, alongside Antisocial, Histrionic, Narcissistic) uses splitting as its hallmark immature defense; DBT (developed by Marsha Linehan) is the evidence-based first-line psychotherapy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Bipolar Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558998/",
+          "locator": "Mood disorders, mania & mood stabilizers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J377",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Defense Mechanisms: Mature vs Immature",
+      "stem": "A surgeon who has strong aggressive impulses channels them constructively into performing intricate trauma surgeries and competitive boxing. According to psychodynamic theory, which mature defense mechanism is he utilizing?",
+      "options": [
+        {
+          "text": "Sublimation channeling unacceptable impulses into socially valued constructive activities",
+          "rationale": "The 4 mature defenses (SASH): Sublimation, Altruism, Suppression (conscious postponement), Humor. Reaction formation reverses an impulse to its opposite; projection attributes one's own feeling to others."
+        },
+        {
+          "text": "Displacement yelling angrily at a junior nurse after being criticized by the chief",
+          "rationale": "Displacement redirects anger onto a safer, unrelated target."
+        },
+        {
+          "text": "Projection attributing his own aggressive urges onto his surgical colleagues",
+          "rationale": "Projection blames others for one's own unacceptable impulses."
+        },
+        {
+          "text": "Reaction formation adopting exaggerated passive pacifism to hide aggression",
+          "rationale": "Reaction formation replaces an unacceptable urge with its polar opposite rather than constructively channeling it."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J378",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Autism Spectrum Disorder (ASD) Core Domains",
+      "stem": "A 3-year-old boy makes poor eye contact, does not respond to his name, lacks pointing/shared attention, speaks only repetitive echoed phrases (echolalia), and has severe meltdowns if his toy cars are moved out of a strict line. Which two core symptom domains define ASD in DSM-5-TR?",
+      "options": [
+        {
+          "text": "Normal development until age two followed by hand-wringing and microcephaly",
+          "rationale": "Regression with hand-wringing stereotypy and acquired microcephaly in girls defines Rett syndrome (MECP2 mutation)."
+        },
+        {
+          "text": "Motor and vocal tics persisting continuously for more than one year",
+          "rationale": "Multiple motor tics + ≥1 vocal tic for >1 year define Tourette syndrome."
+        },
+        {
+          "text": "Severe inattention in school plus hyperactive impulsivity across two settings",
+          "rationale": "Inattention and hyperactivity/impulsivity define ADHD, not ASD."
+        },
+        {
+          "text": "Persistent deficits in social communication/interaction plus restricted, repetitive behaviors/interests",
+          "rationale": "DSM-5-TR consolidated autism, Asperger, and PDD-NOS into Autism Spectrum Disorder defined by these 2 core domains; early intensive Applied Behavior Analysis (ABA) is mainstay, and risperidone/aripiprazole are approved strictly for severe irritability/aggression."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J379",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Attention-Deficit/Hyperactivity Disorder (ADHD) Pharmacotherapy",
+      "stem": "An 8-year-old boy is consistently distracted, loses homework, fidgets constantly, and interrupts classmates both at school and at home for over 1 year. What is the first-line pharmacologic class and its mechanism of action?",
+      "options": [
+        {
+          "text": "Stimulants (methylphenidate or amphetamines) increasing synaptic dopamine and norepinephrine in prefrontal cortex",
+          "rationale": "ADHD (onset before age 12, ≥2 settings, ≥6 months) is treated first-line in children ≥6 years with stimulants (methylphenidate blocks DAT/NET); atomoxetine (selective NET inhibitor) and guanfacine/clonidine are non-stimulant alternatives."
+        },
+        {
+          "text": "Tricyclic antidepressants (amitriptyline) as first-line monotherapy in all children",
+          "rationale": "TCAs carry cardiac toxicity and are not first-line for ADHD."
+        },
+        {
+          "text": "Benzodiazepines (diazepam) enhancing GABA-A chloride influx to calm hyperactivity",
+          "rationale": "Benzodiazepines cause sedation/paradoxical disinhibition and worsen attention."
+        },
+        {
+          "text": "First-generation antipsychotics (haloperidol) blocking mesolimbic dopamine D2 receptors",
+          "rationale": "Antipsychotics are not used for uncomplicated ADHD."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J380",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tourette Syndrome Diagnostic Criteria and Treatment",
+      "stem": "A 10-year-old boy has had frequent eye blinking and shoulder shrugging along with involuntary throat clearing and grunting for 18 months. What is the diagnosis and first-line behavioral/pharmacologic options?",
+      "options": [
+        {
+          "text": "Sydenham chorea requiring urgent lifelong intramuscular benzathine penicillin",
+          "rationale": "Chorea consists of irregular flowing dance-like movements without suppressible premonitory urges or vocal tics."
+        },
+        {
+          "text": "Juvenile myoclonic epilepsy treated first-line with oral sodium valproate",
+          "rationale": "Myoclonic jerks are brief electric-shock seizures without vocal grunting or voluntary suppressibility."
+        },
+        {
+          "text": "Tourette syndrome (≥2 motor tics + ≥1 vocal tic for >1 year); CBIT, alpha-2 agonists, or antipsychotics",
+          "rationale": "Tourette syndrome requires onset <18 years, multiple motor tics + ≥1 vocal tic (not necessarily simultaneously) lasting >1 year; first-line treatments include Comprehensive Behavioral Intervention for Tics (CBIT), clonidine/guanfacine, or D2 blockers (aripiprazole, risperidone, haloperidol, tetrabenazine)."
+        },
+        {
+          "text": "Provisional tic disorder because coprolalia is absent from his presentation",
+          "rationale": "Coprolalia (obscene words) occurs in only ~10% of Tourette patients and is NOT required for diagnosis; >1 year duration rules out provisional tic disorder."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J381",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Electroconvulsive Therapy (ECT): Absolute Contraindications and Side Effects",
+      "stem": "A 65-year-old woman with severe psychotic depression refuses food and fluids, has active suicidal intent, and exhibits catatonic stupor. Modified ECT is planned. Which statement regarding ECT indications, contraindications, and side effects is accurate?",
+      "options": [
+        {
+          "text": "No absolute contraindications exist; retrograde/anterograde amnesia is the commonest side effect",
+          "rationale": "ECT is the most rapid, effective treatment for severe suicidal/psychotic depression and refractory catatonia (safe even in pregnancy); there are NO absolute contraindications (raised ICP/space-occupying lesion is a relative contraindication), and transient memory loss is the most common side effect."
+        },
+        {
+          "text": "Cardiac pacemaker presence is an absolute contraindication to unilateral ECT",
+          "rationale": "Modern pacemakers are safe with proper grounding and cardiology precautions."
+        },
+        {
+          "text": "Unmodified ECT without anesthesia or succinylcholine is preferred for higher efficacy",
+          "rationale": "Modified ECT (short-acting IV anesthetic + succinylcholine + oxygenation) is the mandatory standard (unmodified ECT is banned under India's Mental Healthcare Act 2017)."
+        },
+        {
+          "text": "Pregnancy in any trimester is an absolute contraindication to modified ECT",
+          "rationale": "ECT is actually one of the safest options for severe psychotic or suicidal depression during pregnancy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Bipolar Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558998/",
+          "locator": "Mood disorders, mania & mood stabilizers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J382",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Catatonia: Lorazepam Challenge Test",
+      "stem": "A 26-year-old patient is admitted mute, immobile, staring fixedly, maintaining uncomfortable limb postures placed by the examiner ('waxy flexibility'), and echoing the examiner's words (echolalia). What is the immediate diagnostic and first-line therapeutic intervention?",
+      "options": [
+        {
+          "text": "Intravenous naloxone 2 mg to reverse suspected opiate rigidity",
+          "rationale": "Waxy flexibility, mutism, and echolalia are catatonia, not opioid overdose."
+        },
+        {
+          "text": "Intravenous lorazepam challenge (1–2 mg) producing dramatic rapid resolution of catatonia",
+          "rationale": "Catatonia (associated more commonly with mood disorders than schizophrenia) responds dramatically within minutes to the lorazepam challenge test (GABA-A agonist); refractory or malignant catatonia is treated with ECT."
+        },
+        {
+          "text": "High-dose intramuscular haloperidol 10 mg to break psychotic mutism",
+          "rationale": "First-generation antipsychotics can WORSEN catatonia and precipitate fatal malignant catatonia / NMS."
+        },
+        {
+          "text": "Oral fluoxetine 20 mg daily with watchful waiting for four weeks",
+          "rationale": "Waiting 4 weeks risks dehydration, DVT, aspiration, and lethal malignant catatonia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J383",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Delirium vs Dementia Differentiation",
+      "stem": "An 80-year-old hospitalized man with a urinary tract infection becomes abruptly disoriented at night ('sundowning'), with fluctuating attention, disorganized speech, and visual hallucinations over 24 hours. How does his EEG typically compare with Alzheimer dementia?",
+      "options": [
+        {
+          "text": "Delirium is strictly irreversible whereas Alzheimer dementia reverses with antibiotics",
+          "rationale": "Delirium is typically reversible once the underlying medical cause (UTI, hypoxia, drugs) is treated."
+        },
+        {
+          "text": "Delirium shows acute fluctuating attention and diffuse EEG slowing",
+          "rationale": "Delirium has acute onset (hours–days), fluctuating course, impaired attention/arousal, and diffuse generalized EEG slowing (except fast low-voltage beta activity in alcohol/sedative withdrawal); dementia has insidious progression with intact early attention."
+        },
+        {
+          "text": "Delirium has insidious onset over years with preserved nighttime alertness",
+          "rationale": "Insidious multi-year decline with preserved early alertness characterizes dementia."
+        },
+        {
+          "text": "Delirium shows normal alpha rhythm while early Alzheimer shows burst suppression",
+          "rationale": "Delirium classically shows diffuse generalized slowing, whereas early Alzheimer often has normal or mild background slowing."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Alcohol Withdrawal Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+          "locator": "Substance use, withdrawal & Wernicke-Korsakoff",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J384",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Mental Healthcare Act (MHCA) 2017 of India: Key Provisions",
+      "stem": "Under India's Mental Healthcare Act (MHCA) 2017, which landmark legal provision replaced the older presumption of criminal culpability under Section 309 IPC for a person who attempts suicide?",
+      "options": [
+        {
+          "text": "Presumes severe stress in suicide attempt survivors, decriminalizing attempts and mandating care",
+          "rationale": "Section 115 of MHCA 2017 presumes any person attempting suicide is under severe stress and shall not be tried/punished under IPC 309; MHCA 2017 also introduced Advance Directives, Nominated Representatives, and banned unmodified ECT and ECT in minors (except with Mental Health Review Board approval)."
+        },
+        {
+          "text": "Mandates automatic 30-day police detention before psychiatric evaluation",
+          "rationale": "MHCA 2017 explicitly shifts suicide attempts from criminal punishment to compassionate rehabilitation."
+        },
+        {
+          "text": "Abolishes informed consent and advance directives for all psychiatric admissions",
+          "rationale": "MHCA 2017 specifically empowers patients with Advance Directives and Nominated Representatives."
+        },
+        {
+          "text": "Permits unmodified ECT without anesthesia in rural district hospitals",
+          "rationale": "MHCA 2017 strictly PROHIBITS unmodified ECT everywhere in India."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J385",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mini-Mental State Examination (MMSE) vs MoCA",
+      "stem": "A 72-year-old retired professor scores 28/30 on the Mini-Mental State Examination (MMSE) yet struggles with complex bill-paying and executive planning. Why is the Montreal Cognitive Assessment (MoCA) more sensitive for Mild Cognitive Impairment (MCI)?",
+      "options": [
+        {
+          "text": "MoCA is validated solely for diagnosing acute delirium tremens in the ICU",
+          "rationale": "CAM-ICU and CIWA-Ar assess ICU delirium and alcohol withdrawal, not MoCA."
+        },
+        {
+          "text": "MoCA requires two hours of MRI spectroscopy rather than bedside paper testing",
+          "rationale": "MoCA is a rapid 10-minute 30-point bedside cognitive screening tool."
+        },
+        {
+          "text": "MMSE tests exclusively motor reflexes and cranial nerve strength",
+          "rationale": "MMSE tests orientation, registration, attention/calculation, recall, and language—not motor reflexes."
+        },
+        {
+          "text": "MoCA includes executive function, visuospatial clock-drawing, and delayed recall tasks absent in MMSE",
+          "rationale": "MMSE has a ceiling effect in highly educated individuals and poorly tests executive function; MoCA (cutoff <26/30) adds Trail Making B, cube copy, clock drawing, and 5-word delayed recall, making it superior for MCI and vascular cognitive impairment."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J386",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Postpartum Blues vs Postpartum Depression vs Postpartum Psychosis",
+      "stem": "Five days after delivering her first child, a 28-year-old woman becomes acutely agitated, sleepless, confused, and believes her newborn is possessed by demons commanding her to harm the baby. What is the diagnosis and urgency?",
+      "options": [
+        {
+          "text": "Normal maternal sleep deprivation requiring only outpatient iron supplementation",
+          "rationale": "This is a life-threatening psychiatric emergency requiring immediate inpatient safety and pharmacotherapy."
+        },
+        {
+          "text": "Postpartum psychosis—a psychiatric emergency carrying high infanticide/suicide risk requiring hospitalization",
+          "rationale": "Postpartum blues (50–80%, mild tearfulness resolving by 2 weeks); Postpartum depression (10–15%, ≥2 weeks MDE); Postpartum psychosis (0.1–0.2%, rapid onset within 2 weeks, often bipolar spectrum, hallucinations/delusions—emergency admission + antipsychotics/mood stabilizers/ECT)."
+        },
+        {
+          "text": "Postpartum blues requiring simple reassurance as it always resolves by day fourteen",
+          "rationale": "Psychotic delusions and command hallucinations about harming the baby are NEVER benign postpartum blues."
+        },
+        {
+          "text": "Uncomplicated postpartum depression managed safely with routine monthly counseling alone",
+          "rationale": "Delusions and infanticidal commands require emergency inpatient psychiatric intervention."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Bipolar Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558998/",
+          "locator": "Mood disorders, mania & mood stabilizers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J387",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tricyclic Antidepressant (TCA) Overdose: ECG Sign and Antidote",
+      "stem": "A 30-year-old man ingests 2 grams of amitriptyline in a suicide attempt and arrives somnolent, hypotensive, with dilated pupils, dry flushed skin, and an ECG showing sinus tachycardia and QRS duration of 136 ms. What is the immediate life-saving treatment?",
+      "options": [
+        {
+          "text": "Intravenous sodium bicarbonate to overcome cardiac fast sodium-channel blockade",
+          "rationale": "TCA overdose causes anticholinergic toxicity, alpha-1 hypotension, seizures, and quinidine-like cardiac Na+ channel blockade (QRS >100 ms predicts seizures/ventricular arrhythmias, terminal R wave in aVR >3 mm); IV sodium bicarbonate alkalinizes serum and supplies Na+ to narrow QRS."
+        },
+        {
+          "text": "Intravenous physostigmine to rapidly reverse cardiac QRS widening",
+          "rationale": "Physostigmine is strictly CONTRAINDICATED in TCA overdose because it precipitates asystole and refractory seizures."
+        },
+        {
+          "text": "Intravenous flumazenil to awaken the somnolent patient immediately",
+          "rationale": "Flumazenil triggers refractory seizures in TCA co-ingestion and has no effect on TCAs."
+        },
+        {
+          "text": "Intravenous procainamide to suppress ventricular ectopy from amitriptyline",
+          "rationale": "Class IA/IC antiarrhythmics (procainamide, quinidine) worsen Na+ channel blockade and are contraindicated."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J388",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bupropion Mechanism and Clinical Pearls",
+      "stem": "A 36-year-old smoker with Major Depressive Disorder wants an antidepressant that will NOT cause sexual dysfunction or weight gain and will also help him quit smoking. Which medication fits best?",
+      "options": [
+        {
+          "text": "Mirtazapine (alpha-2 antagonist) which causes marked weight loss and insomnia",
+          "rationale": "Mirtazapine causes significant weight gain and sedation (useful in cachectic/insomniac depressed patients)."
+        },
+        {
+          "text": "Paroxetine (SSRI) which has the lowest sexual dysfunction and weight gain",
+          "rationale": "Paroxetine has among the HIGHEST rates of sexual dysfunction, weight gain, and anticholinergic/discontinuation effects."
+        },
+        {
+          "text": "Bupropion (norepinephrine-dopamine reuptake inhibitor) with minimal sexual side effects",
+          "rationale": "Bupropion (NDRI) treats MDD and smoking cessation, avoids SSRI-induced sexual dysfunction and weight gain, and is contraindicated in seizure disorders or eating disorders (anorexia/bulimia)."
+        },
+        {
+          "text": "Amitriptyline (TCA) which is FDA-approved first-line for smoking cessation",
+          "rationale": "Amitriptyline causes weight gain, sedation, and anticholinergic effects, and is not a smoking-cessation drug."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J389",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mirtazapine Dual Action in Elderly Depressed Patients",
+      "stem": "A 74-year-old widower with Major Depressive Disorder has lost 8 kg from severe anorexia and suffers from persistent insomnia. Which antidepressant's side-effect profile is therapeutically advantageous for his appetite and sleep?",
+      "options": [
+        {
+          "text": "Bupropion which causes pronounced sedation and rapid weight gain",
+          "rationale": "Bupropion is activating and weight-neutral/anorexigenic."
+        },
+        {
+          "text": "Fluoxetine which strongly stimulates appetite and induces immediate sleep",
+          "rationale": "Fluoxetine is activating (can worsen insomnia) and initially suppresses appetite."
+        },
+        {
+          "text": "Tranylcypromine which requires no dietary precautions in elderly patients",
+          "rationale": "MAOIs require strict low-tyramine diets and carry orthostatic hypotension risks in the elderly."
+        },
+        {
+          "text": "Mirtazapine (central alpha-2 antagonist and potent H1 blocker) promoting sleep and appetite",
+          "rationale": "Mirtazapine increases NE and 5-HT release via presynaptic alpha-2 blockade while blocking 5-HT2/5-HT3 (less nausea/sexual dysfunction) and H1 receptors (sedation and weight gain—ideal for insomniac, underweight elderly patients)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J390",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atypical Antipsychotics: Highest Metabolic Risk vs Weight-Neutral",
+      "stem": "Among second-generation (atypical) antipsychotics, which two drugs carry the HIGHEST risk of severe weight gain, hyperglycemia, and dyslipidemia (metabolic syndrome)?",
+      "options": [
+        {
+          "text": "Lurasidone and cariprazine carrying the highest risk of hypertriglyceridemia",
+          "rationale": "Lurasidone and cariprazine are among the most metabolically favorable atypicals."
+        },
+        {
+          "text": "Ziprasidone and aripiprazole carrying the highest weight-gain liability",
+          "rationale": "Ziprasidone and aripiprazole have the LOWEST metabolic/weight-gain risk (ziprasidone requires monitoring for QTc prolongation)."
+        },
+        {
+          "text": "Haloperidol and fluphenazine carrying the highest risk of diabetic ketoacidosis",
+          "rationale": "Haloperidol and fluphenazine are first-generation typical antipsychotics with high EPS rather than peak metabolic risk."
+        },
+        {
+          "text": "Olanzapine and clozapine carrying the highest metabolic and weight-gain liability",
+          "rationale": "Metabolic risk ranking: Clozapine & Olanzapine (highest) > Quetiapine & Risperidone (moderate) > Aripiprazole, Ziprasidone, & Lurasidone (lowest/weight-neutral)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J391",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Cognitive Behavioral Therapy (CBT): Aaron Beck's Cognitive Triad",
+      "stem": "According to Aaron Beck's cognitive model of depression, the 'negative cognitive triad' consists of pervasive negative automatic thoughts directed toward which three targets?",
+      "options": [
+        {
+          "text": "Dopamine, serotonin, and norepinephrine synaptic cleft concentrations",
+          "rationale": "That is the monoamine hypothesis of depression, not Beck's cognitive triad."
+        },
+        {
+          "text": "The id, the ego, and the superego during childhood psychosexual stages",
+          "rationale": "Id, ego, and superego are Sigmund Freud's structural psychoanalytic model, not Beck's CBT triad."
+        },
+        {
+          "text": "The self (worthless), the world/environment (hostile/demanding), and the future (hopeless)",
+          "rationale": "Beck's negative cognitive triad in depression is negative views of Self, World, and Future—targeted directly by cognitive restructuring in CBT."
+        },
+        {
+          "text": "Past trauma, current medication, and genetic family history",
+          "rationale": "Beck's triad specifically encompasses Self, World, and Future."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Bipolar Disorder",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558998/",
+          "locator": "Mood disorders, mania & mood stabilizers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J392",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Systematic Desensitization for Specific Phobias",
+      "stem": "A 25-year-old man with severe needle phobia is taught deep progressive muscle relaxation and then gradually exposed to a ranked hierarchy of needle imagery until he can tolerate blood draws calmly. Who developed this behavioral technique based on reciprocal inhibition?",
+      "options": [
+        {
+          "text": "Aversion therapy pairing needle exposure with painful electric shocks",
+          "rationale": "Aversion therapy pairs an unwanted behavior (e.g., alcohol/paraphilia) with an unpleasant stimulus."
+        },
+        {
+          "text": "Joseph Wolpe's systematic desensitization pairing relaxation with graded fear hierarchy",
+          "rationale": "Systematic desensitization (Joseph Wolpe) uses reciprocal inhibition—relaxation physiologically opposes anxiety—progressing step-by-step up an anxiety hierarchy (contrast with flooding, which uses immediate maximal exposure)."
+        },
+        {
+          "text": "Token economy rewarding ward chores with plastic chips exchangeable for privileges",
+          "rationale": "Token economy is an operant conditioning reinforcement system used in institutional rehabilitation."
+        },
+        {
+          "text": "Implosion flooding exposing the patient immediately to maximal fear without relaxation",
+          "rationale": "Flooding skips graded hierarchies and relaxation, confronting the highest fear directly."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J393",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Formal Thought Disorders: Tangentiality vs Circumstantiality",
+      "stem": "During a psychiatric interview, a patient asked 'Where did you grow up?' launches into a long digression about railway timetables, weather, and his uncle's bicycle, and NEVER returns to answer the original question. Which thought form abnormality is this?",
+      "options": [
+        {
+          "text": "Clang associations (choosing words based on rhyming sounds rather than meaning)",
+          "rationale": "Clang associations are driven by rhyme/pun ('I'm mad, sad, glad, plaid'), common in mania."
+        },
+        {
+          "text": "Tangentiality (veering off topic without ever returning to the original goal)",
+          "rationale": "Circumstantiality includes excessive unnecessary detail but EVENTUALLY returns to answer the question; tangentiality veers off and never reaches the goal; loosening of associations/derailment jumps between unrelated ideas."
+        },
+        {
+          "text": "Circumstantiality (over-inclusive detail that eventually answers the question)",
+          "rationale": "Here the patient never returned to answer where he grew up, defining tangentiality."
+        },
+        {
+          "text": "Thought blocking (abrupt mid-sentence silence as if the mind went completely blank)",
+          "rationale": "Thought blocking is sudden cessation of speech/thought flow, classic in schizophrenia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J394",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hallucination vs Illusion vs Delusion",
+      "stem": "In a dimly lit room at dusk, a feverish elderly patient looks at an IV pole draped with a white coat and momentarily perceives it as a tall ghost standing beside his bed. What perceptual phenomenon is this?",
+      "options": [
+        {
+          "text": "Pseudohallucination perceived strictly within inner subjective mind space",
+          "rationale": "Pseudohallucinations arise in inner subjective space without an external stimulus."
+        },
+        {
+          "text": "Illusion representing misperception of an actual external sensory stimulus",
+          "rationale": "Illusion = misinterpretation of a real external stimulus (IV pole → ghost); Hallucination = perception WITHOUT any external stimulus; Delusion = fixed false belief unshakeable by evidence and out of keeping with culture."
+        },
+        {
+          "text": "Primary bizarre delusion arising completely independently of sensory input",
+          "rationale": "Delusions are disorders of thought content, not sensory misperceptions."
+        },
+        {
+          "text": "Visual hallucination occurring in the complete absence of any external object",
+          "rationale": "Because a real IV pole and coat triggered the misperception, it is an illusion rather than a true hallucination."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J395",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Conduct Disorder vs Oppositional Defiant Disorder (ODD)",
+      "stem": "A 14-year-old boy repeatedly sets fires, shoplifts, truants from school, and cruelly injures neighborhood stray animals. Which feature separates Conduct Disorder from Oppositional Defiant Disorder (ODD)?",
+      "options": [
+        {
+          "text": "Presence of chronic argumentativeness toward parents without harming others",
+          "rationale": "Argumentativeness without major rights violations characterizes ODD."
+        },
+        {
+          "text": "Onset strictly after 18 years of age following a manic episode",
+          "rationale": "Conduct disorder is diagnosed in youth (<18); at ≥18 with prior conduct disorder it becomes Antisocial Personality Disorder."
+        },
+        {
+          "text": "Complete absence of comorbid ADHD or substance misuse in adolescence",
+          "rationale": "Conduct disorder has very high comorbidity with ADHD and substance use."
+        },
+        {
+          "text": "Serious violation of basic rights of others, aggression, and destruction of property",
+          "rationale": "ODD features an angry/irritable, argumentative, defiant pattern toward authority WITHOUT severe physical aggression, cruelty to animals, theft, or major societal rule violations that define Conduct Disorder."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J396",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dissociative Identity Disorder vs Dissociative Amnesia",
+      "stem": "A 30-year-old man is found wandering in a distant city 500 km from home with no memory of his name, address, or how he traveled there, having started a new job under a different name after a sudden family bankruptcy. What specific specifier applies?",
+      "options": [
+        {
+          "text": "Depersonalization disorder characterized by intact reality testing and memory",
+          "rationale": "Depersonalization is feeling detached from one's own body/mind while memory and identity remain fully intact."
+        },
+        {
+          "text": "Dissociative amnesia with dissociative fugue",
+          "rationale": "Dissociative fugue is a specifier of dissociative amnesia featuring sudden unexpected travel away from home plus inability to recall one's past/identity, typically triggered by severe psychological stress."
+        },
+        {
+          "text": "Transient global amnesia lasting strictly under 24 hours without travel",
+          "rationale": "TGA is a benign self-limited hippocampal vascular/migraine event (<24 h) where personal identity is preserved."
+        },
+        {
+          "text": "Korsakoff amnestic syndrome caused by acute alcohol-induced wandering",
+          "rationale": "Korsakoff causes anterograde amnesia and confabulation from chronic thiamine deficiency, not sudden purposeful identity fugue."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J397",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cannabis-Induced Acute Psychosis and Amotivational Syndrome",
+      "stem": "A 20-year-old college student with heavy daily cannabis use presents with conjunctival injection, dry mouth, tachycardia, heightened appetite, and acute persecutory paranoia. Which receptor mediates the psychoactive effects of delta-9-THC?",
+      "options": [
+        {
+          "text": "NMDA glutamate receptors causing vertical nystagmus and dissociative analgesia",
+          "rationale": "NMDA antagonism with vertical/rotatory nystagmus and extreme agitation characterizes phencyclidine (PCP) and ketamine."
+        },
+        {
+          "text": "Alpha-4 beta-2 nicotinic acetylcholine receptors causing tremors on cessation",
+          "rationale": "Those are the target receptors of nicotine and varenicline."
+        },
+        {
+          "text": "Central cannabinoid CB1 receptors concentrated in basal ganglia, hippocampus, and cortex",
+          "rationale": "Delta-9-THC is a partial agonist at CNS CB1 receptors (CB2 is predominantly peripheral/immune), causing conjunctival redness, dry mouth, tachycardia, munchies, impaired short-term memory, and increased risk of triggering schizophrenia in vulnerable youth."
+        },
+        {
+          "text": "5-HT2A serotonin receptors causing synesthesia ('hearing colors') and mydriasis",
+          "rationale": "5-HT2A agonism with synesthesia characterizes classic hallucinogens like LSD and psilocybin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Alcohol Withdrawal Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+          "locator": "Substance use, withdrawal & Wernicke-Korsakoff",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J398",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Benzodiazepine Overdose Antidote and Precaution",
+      "stem": "A 29-year-old woman intentionally ingests 60 tablets of diazepam and arrives sedated with slurred speech, ataxia, and normal pupils. While flumazenil is the competitive GABA-A benzodiazepine-site antagonist, why is its routine use often avoided in chronic users or mixed overdoses?",
+      "options": [
+        {
+          "text": "Induces fatal malignant hyperthermia by opening skeletal ryanodine channels",
+          "rationale": "Volatile anesthetics and succinylcholine trigger MH, not flumazenil."
+        },
+        {
+          "text": "Produces irreversible methemoglobinemia requiring intravenous methylene blue",
+          "rationale": "Local anesthetics (benzocaine/prilocaine) and dapsone cause methemoglobinemia, not flumazenil."
+        },
+        {
+          "text": "Causes immediate severe metabolic acidosis and permanent optic nerve blindness",
+          "rationale": "Methanol causes formic acid metabolic acidosis and optic blindness, not flumazenil."
+        },
+        {
+          "text": "Can precipitate intractable withdrawal seizures and status epilepticus especially with TCA co-ingestion",
+          "rationale": "Flumazenil reverses pure iatrogenic benzodiazepine sedation safely, but in chronic benzodiazepine-dependent patients or mixed TCA overdoses it removes GABA seizure protection and triggers severe refractory seizures."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J399",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CAGE Questionnaire for Alcohol Screening",
+      "stem": "In primary care screening for Alcohol Use Disorder using the 4-item CAGE questionnaire, what do the four letters C, A, G, and E stand for?",
+      "options": [
+        {
+          "text": "Cut down, Annoyed by criticism, Guilty about drinking, and Eye-opener morning drink",
+          "rationale": "CAGE (≥2 'yes' responses is clinically significant) stands for Cut down, Annoyed, Guilty, Eye-opener; AUDIT is the WHO 10-item tool that also detects hazardous/harmful drinking earlier."
+        },
+        {
+          "text": "Cirrhosis, Ascites, Gamma-GT elevation, and Esophageal varices",
+          "rationale": "Those are late physical/lab complications of alcoholic liver disease."
+        },
+        {
+          "text": "Confusion, Agitation, Grand-mal seizure, and Elevated blood pressure",
+          "rationale": "Those are signs of acute alcohol withdrawal/DTs."
+        },
+        {
+          "text": "Craving, Abstinence, Gait ataxia, and Encephalopathy on physical exam",
+          "rationale": "CAGE is a 4-question patient interview screen, not a physical exam checklist."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Alcohol Withdrawal Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+          "locator": "Substance use, withdrawal & Wernicke-Korsakoff",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J400",
+      "unitId": "W5J-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Premature Ejaculation: First-Line Behavioral and Drug Therapy",
+      "stem": "A 30-year-old healthy married man reports persistent ejaculation within 30 seconds of vaginal penetration causing marked distress. What behavioral technique and pharmacologic class are first-line treatments?",
+      "options": [
+        {
+          "text": "Oral sildenafil monotherapy which selectively delays ejaculatory latency without erection effect",
+          "rationale": "PDE-5 inhibitors (sildenafil) treat erectile dysfunction, not primary premature ejaculation."
+        },
+        {
+          "text": "Oral haloperidol daily to block spinal sympathetic ejaculatory pathways",
+          "rationale": "Antipsychotics are never used for premature ejaculation."
+        },
+        {
+          "text": "Start-stop / squeeze technique (Masters & Johnson) plus SSRIs",
+          "rationale": "Premature ejaculation (<1 minute intravaginal latency) is treated with behavioral stop-start / squeeze techniques and SSRIs (on-demand short-acting dapoxetine or daily paroxetine/sertraline, leveraging SSRI-induced ejaculatory delay) or topical lidocaine-prilocaine spray."
+        },
+        {
+          "text": "Intramuscular testosterone enanthate injections weekly to suppress libido",
+          "rationale": "Exogenous testosterone does not treat premature ejaculation and suppresses endogenous spermatogenesis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Antidepressant pharmacology & neuropsychiatric emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

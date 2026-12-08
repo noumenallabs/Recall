@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-psm-short-part09",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5J401",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Malignant Hyperthermia: Earliest Sign and Definitive Antidote",
+      "stem": "Twenty minutes after induction with sevoflurane and succinylcholine, a 22-year-old man develops masseter muscle rigidity, rapidly rising end-tidal CO2 (from 36 to 74 mmHg) despite increased ventilation, sinus tachycardia, and later hyperthermia (40.8°C). What is the genetic defect and specific life-saving drug?",
+      "options": [
+        {
+          "text": "Ryanodine receptor (RYR1) mutation causing sarcoplasmic calcium surge; give IV dantrolene",
+          "rationale": "Malignant hyperthermia (autosomal dominant RYR1 mutation) presents EARLIEST with unexplained hypercarbia (rising ETCO2) and tachycardia (hyperthermia is a late sign); immediately stop volatile agents, hyperventilate with 100% O2, and give IV dantrolene 2.5 mg/kg."
+        },
+        {
+          "text": "Voltage-gated sodium channel blockade; give 20% intravenous lipid emulsion bolus",
+          "rationale": "20% Intralipid is the rescue antidote for Local Anesthetic Systemic Toxicity (LAST), not malignant hyperthermia."
+        },
+        {
+          "text": "Dopamine D2 receptor hypersensitivity; give oral bromocriptine via nasogastric tube",
+          "rationale": "Bromocriptine is used for Neuroleptic Malignant Syndrome, not acute intraoperative malignant hyperthermia."
+        },
+        {
+          "text": "Pseudocholinesterase deficiency causing prolonged apnea; give IV neostigmine",
+          "rationale": "Butyrylcholinesterase deficiency causes prolonged flaccid paralysis after succinylcholine, not hypermetabolic hypercarbia and rigidity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Malignant Hyperthermia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430828/",
+          "locator": "Inhalational anesthetics & perioperative crises",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J402",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Blood:Gas Partition Coefficient and Speed of Inhalational Induction",
+      "stem": "Which property of an inhalational anesthetic primarily determines its speed of induction and emergence, and which agent has the fastest onset among modern volatile anesthetics?",
+      "options": [
+        {
+          "text": "Higher blood:gas partition coefficient yields faster onset; halothane (2.5) is fastest",
+          "rationale": "High blood:gas solubility acts like a sponge, delaying alveolar equilibrium and slowing induction/emergence."
+        },
+        {
+          "text": "Lower oil:gas partition coefficient yields highest potency; nitrous oxide is most potent",
+          "rationale": "Higher oil:gas solubility = higher potency (lower MAC); N2O has MAC >100% (lowest potency)."
+        },
+        {
+          "text": "Lower blood:gas partition coefficient yields faster onset; desflurane (0.42) and sevoflurane (0.65)",
+          "rationale": "Low blood:gas solubility means arterial tension equilibrates rapidly with inspired tension (fast induction/recovery). Oil:gas solubility determines potency (inversely proportional to MAC). Desflurane is fastest (0.42), though sevoflurane (0.65, non-pungent) is preferred for pediatric inhalational induction."
+        },
+        {
+          "text": "Higher Minimum Alveolar Concentration (MAC) indicates greater anesthetic potency",
+          "rationale": "Potency is INVERSELY proportional to MAC—lower MAC means a more potent volatile agent."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Malignant Hyperthermia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430828/",
+          "locator": "Inhalational anesthetics & perioperative crises",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J403",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Nitrous Oxide: Diffusion Hypoxia and Closed-Space Contraindications",
+      "stem": "Why must nitrous oxide (N2O) be avoided in patients with pneumothorax, bowel obstruction, or middle ear surgery, and what causes Fink's diffusion hypoxia at emergence?",
+      "options": [
+        {
+          "text": "N2O is 34 times more blood-soluble than nitrogen so it rapidly expands air spaces and dilutes alveolar O2 on washout",
+          "rationale": "N2O diffuses into closed nitrogen-filled cavities far faster than N2 leaves, doubling pneumothorax volume; at emergence, rapid N2O outpouring into alveoli dilutes alveolar oxygen (prevented by giving 100% O2 for 5–10 minutes)."
+        },
+        {
+          "text": "N2O causes severe hepatic necrosis via trifluoroacetylated protein adducts",
+          "rationale": "Immune-mediated hepatotoxicity via trifluoroacetylated adducts is classic for halothane."
+        },
+        {
+          "text": "N2O triggers malignant hyperthermia in every patient with thoracic air collections",
+          "rationale": "Nitrous oxide is NOT a trigger for malignant hyperthermia (volatile halogenated agents and succinylcholine are)."
+        },
+        {
+          "text": "N2O irreversibly binds hemoglobin forming carboxyhemoglobin inside closed cavities",
+          "rationale": "Carbon monoxide (not N2O) forms carboxyhemoglobin; desflurane/isoflurane with dry soda lime can generate CO."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Malignant Hyperthermia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430828/",
+          "locator": "Inhalational anesthetics & perioperative crises",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J404",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Propofol: Pharmacology and Propofol Infusion Syndrome (PRIS)",
+      "stem": "Propofol is the most widely used IV induction agent due to rapid clear-headed recovery and intrinsic antiemetic action. What is its most common minor side effect on injection, and what characterizes lethal Propofol Infusion Syndrome (PRIS) in ICU sedation?",
+      "options": [
+        {
+          "text": "Severe postoperative nausea and vomiting; PRIS presents with isolated reversible green urine",
+          "rationale": "Propofol is actually ANTIEMETIC, and green urine from phenolic metabolites is completely benign (not PRIS)."
+        },
+        {
+          "text": "Emergence hallucinations and bronchodilation; PRIS presents with isolated hyperglycemia",
+          "rationale": "Emergence delirium and bronchodilation are hallmarks of ketamine."
+        },
+        {
+          "text": "Pain on IV injection; PRIS presents with refractory lactic acidosis, rhabdomyolysis, hyperkalemia, and cardiac failure",
+          "rationale": "Propofol acts on GABA-A receptors, lowers ICP/BP, causes injection pain (reduced by IV lidocaine), and rarely causes PRIS during prolonged high-dose (>4 mg/kg/h for >48 h) ICU infusions via mitochondrial fatty acid oxidation failure."
+        },
+        {
+          "text": "Marked adrenal cortisol suppression after one bolus; PRIS presents with severe hypertension",
+          "rationale": "Single-dose adrenal suppression (11-beta hydroxylase inhibition) is the hallmark of etomidate, not propofol."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J405",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ketamine vs Etomidate in Hemodynamic Instability",
+      "stem": "A 34-year-old asthmatic trauma patient in hemorrhagic shock requires rapid sequence intubation. Which IV induction agent provides bronchodilation and preserves blood pressure via sympathetic stimulation, and which agent is most cardiostable without sympathetic surge?",
+      "options": [
+        {
+          "text": "Thiopentone for bronchodilation in asthma; propofol for severe hemorrhagic shock",
+          "rationale": "Thiopentone can precipitate bronchospasm/laryngospasm, and propofol causes marked vasodilation/hypotension in shock."
+        },
+        {
+          "text": "Ketamine (NMDA antagonist) for bronchodilation/shock; etomidate for pure hemodynamic cardiostability",
+          "rationale": "Ketamine causes dissociative anesthesia, profound analgesia, bronchodilation, and sympathomimetic BP support (avoid in raised ICP/coronary ischemia); etomidate is the most hemodynamically neutral induction agent (caution: inhibits 11-beta-hydroxylase causing transient adrenal suppression)."
+        },
+        {
+          "text": "Midazolam for rapid analgesia; dexmedetomidine as sole rapid-sequence induction bolus",
+          "rationale": "Neither midazolam nor dexmedetomidine is a standard standalone RSI induction agent."
+        },
+        {
+          "text": "Halothane for rapid IV induction; succinylcholine as sole hypnotic anesthetic",
+          "rationale": "Halothane is inhalational, and succinylcholine is a paralytic with zero hypnotic/analgesic effect."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J406",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Succinylcholine: Absolute Contraindications (Hyperkalemia)",
+      "stem": "Ten days after suffering 45% total body surface area burns, a 30-year-old man requires urgent intubation for debridement. Why is succinylcholine strictly CONTRAINDICATED in this patient?",
+      "options": [
+        {
+          "text": "Succinylcholine produces severe hypotension due to massive mast-cell histamine release",
+          "rationale": "Histamine release is classic for atracurium/mivacurium/d-tubocurarine, not the lethal burn risk of succinylcholine."
+        },
+        {
+          "text": "Burn injury permanently destroys plasma pseudocholinesterase causing lifelong apnea",
+          "rationale": "While burns may lower pseudocholinesterase slightly, the lethal contraindication is sudden massive hyperkalemia."
+        },
+        {
+          "text": "Succinylcholine binds directly to burn eschar preventing neuromuscular paralysis",
+          "rationale": "The mechanism is massive intracellular K+ efflux through upregulated extrajunctional nicotinic receptors."
+        },
+        {
+          "text": "Upregulation of extrajunctional nicotinic receptors causes massive lethal potassium efflux",
+          "rationale": "In burns (>24–48 h old), crush injury, denervation/spinal cord injury, prolonged ICU immobility, and Duchenne muscular dystrophy, extrajunctional ACh receptors proliferate along the entire muscle membrane; succinylcholine opens them all, causing sudden fatal hyperkalemic cardiac arrest."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Neuromuscular Blocking Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537168/",
+          "locator": "Depolarizing & non-depolarizing relaxants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J407",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atracurium and Cisatracurium: Hofmann Elimination",
+      "stem": "A 65-year-old man with combined end-stage renal disease and Child-Pugh Class C cirrhosis requires general anesthesia with muscle relaxation. Which non-depolarizing neuromuscular blocker is safest because it undergoes organ-independent spontaneous degradation?",
+      "options": [
+        {
+          "text": "Cisatracurium (or atracurium) eliminated by non-enzymatic Hofmann elimination at body pH and temperature",
+          "rationale": "Atracurium and cisatracurium degrade spontaneously in plasma via Hofmann elimination (temperature- and pH-dependent) plus ester hydrolysis—completely independent of liver and kidney function; cisatracurium causes less histamine release and less laudanosine than atracurium."
+        },
+        {
+          "text": "Vecuronium which undergoes zero hepatic or renal elimination",
+          "rationale": "Vecuronium relies heavily on biliary/hepatic clearance and has an active metabolite cleared by the kidney."
+        },
+        {
+          "text": "Rocuronium which is metabolized solely by plasma pseudocholinesterase",
+          "rationale": "Rocuronium is predominantly cleared unchanged by the liver/bile (though it can be rapidly reversed by sugammadex)."
+        },
+        {
+          "text": "Pancuronium which is eliminated exclusively via spontaneous plasma hydrolysis",
+          "rationale": "Pancuronium is 80% renally excreted and causes prolonged blockade in renal failure (plus vagolytic tachycardia)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Neuromuscular Blocking Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537168/",
+          "locator": "Depolarizing & non-depolarizing relaxants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J408",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sugammadex Mechanism of Reversal",
+      "stem": "Following rapid sequence intubation with high-dose rocuronium (1.2 mg/kg), an anesthesiologist must immediately reverse profound neuromuscular blockade. How does sugammadex achieve rapid reversal without muscarinic side effects?",
+      "options": [
+        {
+          "text": "Irreversibly inhibits acetylcholinesterase at the neuromuscular junction requiring atropine",
+          "rationale": "That is the mechanism of neostigmine/edrophonium, not sugammadex."
+        },
+        {
+          "text": "Modified gamma-cyclodextrin that selectively encapsulates aminosteroid NMBAs",
+          "rationale": "Sugammadex irreversibly chelates/encapsulates free rocuronium (and vecuronium) in plasma, pulling it off the NMJ without inhibiting acetylcholinesterase—eliminating the need for glycopyrrolate/atropine (ineffective against benzylisoquinoliniums like atracurium/cisatracurium)."
+        },
+        {
+          "text": "Selectively encapsulates benzylisoquinolinium agents such as atracurium and cisatracurium",
+          "rationale": "Sugammadex ONLY reverses aminosteroid relaxants (rocuronium > vecuronium), NOT atracurium or succinylcholine."
+        },
+        {
+          "text": "Directly opens presynaptic calcium channels to flood the cleft with acetylcholine",
+          "rationale": "Sugammadex acts purely by physical molecular encapsulation in plasma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Neuromuscular Blocking Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537168/",
+          "locator": "Depolarizing & non-depolarizing relaxants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J409",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Local Anesthetic Systemic Toxicity (LAST): Bupivacaine and Intralipid",
+      "stem": "Two minutes after an axillary brachial plexus block with bupivacaine, a patient reports metallic taste, circumoral numbness, and tinnitus, followed by generalized tonic-clonic seizures and ventricular fibrillation. What is the specific rescue therapy?",
+      "options": [
+        {
+          "text": "20% intravenous lipid emulsion (Intralipid) bolus plus infusion alongside ACLS",
+          "rationale": "Bupivacaine is the most cardiotoxic local anesthetic (tightly binds cardiac Na+ channels); LAST progresses from CNS excitation (perioral numbness, tinnitus, seizures) to refractory cardiovascular collapse, rescued by 20% IV lipid emulsion (1.5 mL/kg bolus then 0.25 mL/kg/min) and modified ACLS (avoid vasopressin/calcium blockers/lidocaine; use small epinephrine doses <1 mcg/kg)."
+        },
+        {
+          "text": "Intravenous methylene blue 2 mg/kg as definitive cardiac Na+-channel rescue",
+          "rationale": "Methylene blue treats methemoglobinemia (e.g., from prilocaine/benzocaine), not bupivacaine cardiac arrest."
+        },
+        {
+          "text": "Intravenous lidocaine 1.5 mg/kg bolus to terminate bupivacaine-induced ventricular fibrillation",
+          "rationale": "Lidocaine is itself a sodium-channel-blocking local anesthetic and is strictly CONTRAINDICATED in LAST (use amiodarone for arrhythmias)."
+        },
+        {
+          "text": "Intravenous dantrolene 2.5 mg/kg to halt skeletal muscle calcium release",
+          "rationale": "Dantrolene treats malignant hyperthermia, not local anesthetic systemic toxicity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Local Anesthetic Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499964/",
+          "locator": "Local anesthetics, LAST & lipid emulsion rescue",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J410",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Local Anesthetics: Ester vs Amide and Methemoglobinemia",
+      "stem": "Which local anesthetic is notorious for causing dose-dependent methemoglobinemia (chocolate-brown blood, SpO2 fixed near 85% unresponsive to oxygen) via its o-toluidine metabolite, and what is the antidote?",
+      "options": [
+        {
+          "text": "Prilocaine (and topical benzocaine) treated with intravenous methylene blue 1 to 2 mg/kg",
+          "rationale": "Prilocaine is metabolized to o-toluidine which oxidizes Fe2+ to Fe3+ (methemoglobin); topical benzocaine also causes methemoglobinemia. Treat with IV methylene blue (unless G6PD-deficient, where IV vitamin C is used)."
+        },
+        {
+          "text": "Ropivacaine treated with intravenous sodium thiosulfate",
+          "rationale": "Ropivacaine is a pure S-enantiomer amide designed for lower cardiotoxicity."
+        },
+        {
+          "text": "Bupivacaine treated with intravenous hydroxocobalamin infusion",
+          "rationale": "Bupivacaine causes cardiotoxicity (LAST), not methemoglobinemia; hydroxocobalamin is for cyanide."
+        },
+        {
+          "text": "Tetracaine treated with intravenous flumazenil bolus",
+          "rationale": "Tetracaine is an ester local anesthetic metabolized by pseudocholinesterase; flumazenil reverses benzodiazepines."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Local Anesthetic Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499964/",
+          "locator": "Local anesthetics, LAST & lipid emulsion rescue",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J411",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Spinal Anesthesia: Order of Nerve Fiber Blockade and Level of Puncture",
+      "stem": "In adults, the spinal cord terminates at the lower border of L1 (L3 in infants), so lumbar spinal puncture is performed at L3–L4 or L4–L5. In what sequence are nerve modalities blocked after intrathecal bupivacaine?",
+      "options": [
+        {
+          "text": "All sensory, motor, and autonomic fibers block simultaneously at identical levels",
+          "rationale": "Differential blockade occurs because fiber diameter and myelination govern local anesthetic sensitivity."
+        },
+        {
+          "text": "Proprioception first, followed by motor, then sympathetic vasodilation last",
+          "rationale": "Sympathetic block occurs earliest, explaining why hypotension precedes complete motor block."
+        },
+        {
+          "text": "Sympathetic (autonomic B fibers) first, then temperature/pain, touch, and motor last",
+          "rationale": "Small preganglionic sympathetic B fibers are blocked earliest (and ~2 dermatomes higher than sensory block), followed by temperature/pain (A-delta/C), touch/pressure, and large myelinated motor/proprioception (A-alpha) last."
+        },
+        {
+          "text": "Motor paralysis first, followed by proprioception, then pain, and sympathetic last",
+          "rationale": "Motor fibers are large heavily myelinated A-alpha fibers and are blocked LAST (and recover first)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Spinal Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537299/",
+          "locator": "Neuraxial blocks, levels & complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J412",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Post-Dural Puncture Headache (PDPH): Classic Feature and Definitive Treatment",
+      "stem": "Thirty-six hours after spinal anesthesia for a cesarean section using a 22G cutting Quincke needle, a 27-year-old woman develops a severe throbbing fronto-occipital headache that worsens dramatically upon sitting upright and resolves completely when lying flat. What needle design prevents this, and what is the definitive treatment for refractory PDPH?",
+      "options": [
+        {
+          "text": "Large-bore 18G cutting Quincke needles prevent PDPH; intravenous mannitol is definitive",
+          "rationale": "Larger cutting needles dramatically INCREASE CSF leak and PDPH; mannitol further lowers CSF pressure."
+        },
+        {
+          "text": "Immediate lumbar puncture at a higher thoracic level to equalize CSF pressure",
+          "rationale": "Additional dural puncture worsens CSF leakage."
+        },
+        {
+          "text": "Prophylactic bed rest for 48 hours flat after every spinal reliably prevents PDPH",
+          "rationale": "Prophylactic bed rest does NOT prevent PDPH; needle gauge and pencil-point tip design do."
+        },
+        {
+          "text": "Pencil-point non-cutting needles (Whitacre/Sprotte) prevent PDPH; epidural blood patch is definitive",
+          "rationale": "PDPH is a postural low-CSF-pressure headache (worse upright, relieved supine); small-gauge pencil-point needles (25G–27G Whitacre/Sprotte) separate dural fibers rather than cutting them. Conservative care (hydration, caffeine, analgesics) is first-line, and autologous epidural blood patch (15–20 mL) is the gold-standard definitive cure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Spinal Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537299/",
+          "locator": "Neuraxial blocks, levels & complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J413",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Spinal Anesthesia: Structures Pierced in Midline Approach",
+      "stem": "During midline lumbar spinal anesthesia at L3–L4, what is the exact anatomical order of ligaments traversed by the spinal needle from superficial to deep before piercing the dura mater?",
+      "options": [
+        {
+          "text": "Interspinous ligament, supraspinous ligament, and dura mater directly",
+          "rationale": "Supraspinous is superficial to interspinous, and ligamentum flavum lies between interspinous and epidural space."
+        },
+        {
+          "text": "Posterior longitudinal ligament, interspinous ligament, and ligamentum flavum",
+          "rationale": "Posterior longitudinal ligament lies on the anterior wall of the spinal canal (posterior vertebral bodies) and is never pierced in spinal anesthesia."
+        },
+        {
+          "text": "Ligamentum flavum, supraspinous ligament, and anterior longitudinal ligament",
+          "rationale": "Ligamentum flavum is the DEEPEST ligament before the epidural space, and anterior longitudinal ligament lies in front of the vertebral bodies."
+        },
+        {
+          "text": "Supraspinous ligament, interspinous ligament, and ligamentum flavum",
+          "rationale": "Midline sequence: Skin → Subcutaneous tissue → Supraspinous ligament → Interspinous ligament → Ligamentum flavum (distinctive 'give/pop' in epidural) → Epidural space → Dura mater → Arachnoid mater → Subarachnoid space (CSF)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Spinal Anesthesia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537299/",
+          "locator": "Neuraxial blocks, levels & complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J414",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Capnography: Shark-Fin Waveform and Esophageal Intubation",
+      "stem": "Immediately after endotracheal intubation in an asthmatic patient, the capnograph displays a sustained waveform with a markedly upsloping Phase III alveolar plateau resembling a 'shark fin'. What does this waveform indicate, and what confirms tracheal vs esophageal placement?",
+      "options": [
+        {
+          "text": "Shark-fin pattern indicates spontaneous breathing efforts ('curare cleft') during paralysis",
+          "rationale": "Curare cleft is a sharp downward notch in Phase III indicating returning diaphragmatic effort."
+        },
+        {
+          "text": "Shark-fin pattern indicates bronchospasm/airway obstruction; sustained waveform over ≥6 breaths confirms tracheal intubation",
+          "rationale": "Capnography (ETCO2) is the GOLD STANDARD to confirm endotracheal intubation (esophageal intubation gives a flat line or rapid washout to zero); a sloped 'shark-fin' Phase III plateau indicates uneven alveolar emptying (asthma, COPD, kinked ETT)."
+        },
+        {
+          "text": "Shark-fin pattern confirms esophageal intubation requiring immediate extubation",
+          "rationale": "Esophageal intubation produces absent/flat capnography, not a sustained rhythmic shark-fin waveform."
+        },
+        {
+          "text": "Shark-fin pattern indicates accidental venous air embolism with sudden ETCO2 drop",
+          "rationale": "Venous air embolism or pulmonary embolism causes an abrupt DROP in ETCO2, not a shark-fin upslope."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J415",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Modified Mallampati Classification of Airway",
+      "stem": "During preoperative airway assessment with the patient sitting upright, mouth wide open, and tongue maximally protruded without phonation, only the soft palate and base of the uvula are visible (tonsillar pillars and uvula tip are obscured). Which Mallampati class is this?",
+      "options": [
+        {
+          "text": "Mallampati Class III predicting potentially difficult direct laryngoscopy",
+          "rationale": "Modified Mallampati (Samsoon & Young): Class I = soft palate, uvula, fauces, pillars visible; Class II = soft palate, fauces, uvula visible (pillars hidden); Class III = soft palate and base of uvula only; Class IV = hard palate only."
+        },
+        {
+          "text": "Mallampati Class I predicting an unobstructed straightforward intubation",
+          "rationale": "Class I visualizes the entire uvula, fauces, and anterior/posterior tonsillar pillars."
+        },
+        {
+          "text": "Mallampati Class IV where only the hard palate is visible",
+          "rationale": "In Class IV even the soft palate is completely invisible."
+        },
+        {
+          "text": "Mallampati Class II where the entire uvula and fauces remain clearly visible",
+          "rationale": "In Class II the full uvula is visible; seeing only the base of the uvula is Class III."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J416",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mapleson Breathing Circuits: Best for Spontaneous vs Controlled Ventilation",
+      "stem": "Among Mapleson semi-open anesthesia breathing circuits (A through F), which circuit is most efficient for spontaneous ventilation, which is best for controlled ventilation, and which is specifically used in pediatric anesthesia?",
+      "options": [
+        {
+          "text": "Mapleson C for spontaneous, Mapleson F for controlled, and Mapleson A for neonates",
+          "rationale": "Mapleson C (Waters to-and-fro without canister) is mainly for brief resuscitation/transfer, not pediatric surgery."
+        },
+        {
+          "text": "Mapleson A (Magill) for spontaneous, Mapleson D (Bain) for controlled, and Mapleson F (Jackson-Rees) for pediatrics",
+          "rationale": "Classic exam triad: Spontaneous = Mapleson A (Magill, FGF = 1×MV); Controlled = Mapleson D (Bain coaxial, FGF = 1.5–2×MV); Pediatric (<20 kg) = Mapleson E (Ayre T-piece) / Mapleson F (Jackson-Rees modification with open-tail bag)."
+        },
+        {
+          "text": "Mapleson D for spontaneous, Mapleson A for controlled, and Mapleson B for pediatrics",
+          "rationale": "Mapleson A is inefficient for controlled ventilation (requires very high FGF), whereas D excels for controlled ventilation."
+        },
+        {
+          "text": "Mapleson F for adult spontaneous, Mapleson B for controlled, and Mapleson C for neonates",
+          "rationale": "Jackson-Rees (Mapleson F) is the classic pediatric circuit."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J417",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Medical Gas Cylinder Color Coding and Pin Index Safety System (PISS)",
+      "stem": "In the operating room, an anesthesiologist checks the cylinder color code and Pin Index Safety System (PISS) before mounting a gas cylinder. Which color code and PISS pin positions belong to Oxygen (O2) and Nitrous Oxide (N2O) in India (ISO)?",
+      "options": [
+        {
+          "text": "Oxygen: yellow body (pins 1, 5); Nitrous oxide: grey body (pins 2, 6)",
+          "rationale": "Pins 1, 5 are Medical Air (grey body with black-white shoulder), and pins 1, 6 are CO2."
+        },
+        {
+          "text": "Oxygen: black body with white shoulder (pins 2, 5); Nitrous oxide: French blue (pins 3, 5)",
+          "rationale": "Standard Indian/ISO cylinder colors and PISS: O2 = Black body/White shoulder (pins 2, 5; US uses green); N2O = Blue (pins 3, 5); Air = Grey body/Black-White shoulder (pins 1, 5); Entonox = Blue body/Blue-White shoulder (pin 7)."
+        },
+        {
+          "text": "Oxygen: brown body (pins 4, 6); Nitrous oxide: orange body (pins 1, 4)",
+          "rationale": "Helium is brown; cyclopropane was orange."
+        },
+        {
+          "text": "Oxygen: French blue body (pins 3, 5); Nitrous oxide: black body with white shoulder (pins 2, 5)",
+          "rationale": "This swaps oxygen and nitrous oxide completely."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J418",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Soda Lime Composition and Compound A Risk",
+      "stem": "In a circle closed-circuit anesthesia system, soda lime absorbs exhaled CO2. What is the main chemical component of soda lime, and which volatile anesthetic reacts with desiccated soda lime to form nephrotoxic Compound A?",
+      "options": [
+        {
+          "text": "Calcium hydroxide (~80%) with small NaOH/KOH; sevoflurane generates nephrotoxic Compound A",
+          "rationale": "Soda lime is ~80% Ca(OH)2, ~4% NaOH/KOH, ~15% water, plus silica/ethyl violet indicator; sevoflurane reacts with strong bases in soda lime to produce Compound A (avoid fresh gas flow <1–2 L/min), while desflurane/isoflurane with dry soda lime produce carbon monoxide."
+        },
+        {
+          "text": "Sodium bicarbonate (~80%) with calcium chloride; nitrous oxide generates Compound A",
+          "rationale": "Soda lime is predominantly Ca(OH)2, and N2O does not form Compound A."
+        },
+        {
+          "text": "Potassium permanganate (~80%); propofol generates nephrotoxic Compound A",
+          "rationale": "Propofol is an IV agent and does not pass through the CO2 absorber."
+        },
+        {
+          "text": "Barium hydroxide (~80%); xenon generates nephrotoxic Compound A",
+          "rationale": "Baralyme contained Ba(OH)2 (phased out due to heat/fire risk), and xenon is an inert noble gas."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Malignant Hyperthermia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430828/",
+          "locator": "Inhalational anesthetics & perioperative crises",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J419",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "ASA Preoperative Fasting (NPO) Guidelines",
+      "stem": "According to American Society of Anesthesiologists (ASA) fasting guidelines for healthy patients undergoing elective surgery, what are the minimum fasting intervals for clear liquids, breast milk, and light solid meals/infant formula?",
+      "options": [
+        {
+          "text": "1 hour for clear liquids, 2 hours for infant formula, and 4 hours for fatty meals",
+          "rationale": "2 h for formula and 4 h for fatty meals risk catastrophic pulmonary aspiration."
+        },
+        {
+          "text": "6 hours for clear liquids, 8 hours for breast milk, and 12 hours for light meals",
+          "rationale": "Prolonged fasting causes dehydration and hypoglycemia, especially in children; clear liquids need only 2 h and breast milk 4 h."
+        },
+        {
+          "text": "2 hours for clear liquids, 4 hours for breast milk, and 6 hours for light meals or infant formula",
+          "rationale": "ASA 2-4-6-8 rule: Clear liquids = 2 h; Breast milk = 4 h; Infant formula/non-human milk/light meal = 6 h; Fried/fatty meal or meat = 8 h."
+        },
+        {
+          "text": "4 hours for clear liquids, 6 hours for breast milk, and 8 hours for light meals",
+          "rationale": "Each interval here is shifted up by 2 hours from the standard 2-4-6 rule."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J420",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Venturi Mask vs Nasal Cannula Oxygen Delivery",
+      "stem": "A 68-year-old man with severe COPD and chronic CO2 retention requires precisely controlled low-flow oxygen at FiO2 28% to avoid blunting his hypoxic ventilatory drive and worsening hypercapnia. Which oxygen delivery device guarantees a fixed, accurate FiO2 independent of his breathing pattern?",
+      "options": [
+        {
+          "text": "Venturi (air-entrainment) mask using color-coded jets for fixed predictable FiO2",
+          "rationale": "Venturi mask is a high-flow fixed-performance device (24% blue, 28% white, 31% orange, 35% yellow, 40% red, 60% green) that delivers precise FiO2 regardless of patient minute ventilation; nasal cannula and simple masks are variable-performance devices."
+        },
+        {
+          "text": "Simple Hudson face mask at 2 L/min providing exact 28% FiO2 without CO2 rebreathing",
+          "rationale": "Simple masks must NEVER be run below 5 L/min because low flow causes CO2 rebreathing inside the mask."
+        },
+        {
+          "text": "Non-rebreather mask with reservoir bag delivering fixed 28% oxygen",
+          "rationale": "Non-rebreather masks deliver high FiO2 (60%–90%), not 28%."
+        },
+        {
+          "text": "Standard nasal cannula delivering fixed FiO2 unaffected by mouth breathing",
+          "rationale": "Nasal cannula FiO2 fluctuates widely with respiratory rate, tidal volume, and mouth breathing."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J421",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pulse Oximetry Limitation: Carbon Monoxide and Methemoglobin",
+      "stem": "A firefighter rescued from a house fire arrives confused with cherry-red mucosae, yet his standard two-wavelength finger pulse oximeter reads 99%. Why does standard pulse oximetry fail in carbon monoxide poisoning?",
+      "options": [
+        {
+          "text": "Carboxyhemoglobin locks pulse oximetry readings rigidly at 85% regardless of PaO2",
+          "rationale": "A fixed SpO2 near 85% is classic for METHEMOGLOBINEMIA (absorbs both 660 and 940 nm equally), whereas COHb reads falsely high (>95%)."
+        },
+        {
+          "text": "Standard pulse oximeters measure dissolved plasma oxygen PaO2 rather than hemoglobin saturation",
+          "rationale": "Pulse oximeters measure optical hemoglobin saturation (SpO2), not dissolved PaO2."
+        },
+        {
+          "text": "Carbon monoxide causes peripheral vasodilation that prevents any plethysmograph signal",
+          "rationale": "CO poisoning still produces a strong pulse signal with deceptively high SpO2."
+        },
+        {
+          "text": "Carboxyhemoglobin absorbs 660 nm red light similarly to oxyhemoglobin causing falsely high SpO2",
+          "rationale": "Standard 2-wavelength pulse oximeters (660 nm red, 940 nm infrared) cannot distinguish carboxyhemoglobin from oxyhemoglobin, reading falsely normal/high; CO-oximetry on an ABG is required to measure true carboxyhemoglobin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cyanide Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507796/",
+          "locator": "Cellular asphyxiants & hydroxocobalamin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J422",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "High-Quality Adult CPR Parameters (AHA Guidelines)",
+      "stem": "During in-hospital cardiopulmonary resuscitation of an adult in witnessed ventricular fibrillation, what are the target chest compression rate, depth, and compression-to-ventilation ratio before an advanced airway is placed?",
+      "options": [
+        {
+          "text": "140 to 160 compressions/min, depth 8 to 10 cm, ratio 5:1 with rapid hyperventilation",
+          "rationale": "Excessive rate (>120/min) impairs diastolic coronary filling, and hyperventilation raises intrathoracic pressure reducing venous return."
+        },
+        {
+          "text": "100 to 120 compressions/min, depth 5 to 6 cm (2–2.4 in), ratio 30:2 with full recoil",
+          "rationale": "AHA high-quality adult CPR: Rate 100–120/min, depth 5–6 cm, full chest recoil, minimal interruptions (<10 s), 30:2 without advanced airway (once intubated: continuous compressions + 1 breath every 6 seconds = 10/min)."
+        },
+        {
+          "text": "60 to 80 compressions/min, depth 2 to 3 cm, ratio 15:2 for all single-rescuer adults",
+          "rationale": "60–80/min and 2–3 cm are too slow and shallow; 15:2 is for 2-rescuer pediatric CPR."
+        },
+        {
+          "text": "100 to 120 compressions/min, depth 5 to 6 cm, with 30 breaths per minute after intubation",
+          "rationale": "After advanced airway placement, ventilate at 10 breaths/min (1 every 6 s) to avoid hyperventilation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J423",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Shockable vs Non-Shockable Cardiac Arrest Rhythms",
+      "stem": "A monitor attached to an unresponsive, pulseless patient shows a regular narrow-complex sinus rhythm at 75 bpm despite complete absence of carotid or femoral pulses. How is this rhythm classified and managed?",
+      "options": [
+        {
+          "text": "Shockable ventricular tachycardia; deliver immediate 200 J unsynchronized biphasic defibrillation",
+          "rationale": "PEA is strictly NON-shockable; defibrillating PEA wastes hands-off CPR time and causes myocardial stunning."
+        },
+        {
+          "text": "Pulseless Electrical Activity (PEA)—non-shockable; continue CPR, give epinephrine, and treat reversible H's & T's",
+          "rationale": "Shockable rhythms = Ventricular Fibrillation (VF) and Pulseless Ventricular Tachycardia (pVT). Non-shockable = Asystole and PEA (immediate CPR + IV epinephrine 1 mg every 3–5 min + identify reversible causes: Hypovolemia, Hypoxia, H+ acidosis, Hypo/Hyperkalemia, Hypothermia, Tension PTX, Tamponade, Toxins, Thrombosis)."
+        },
+        {
+          "text": "Synchronized cardioversion at 50 J followed by intravenous adenosine 6 mg",
+          "rationale": "Adenosine and synchronized cardioversion are for perfusing SVT/tachycardia, not pulseless cardiac arrest."
+        },
+        {
+          "text": "Third-degree heart block; stop chest compressions to insert a temporary transvenous pacer",
+          "rationale": "Never stop CPR in a pulseless arrest for pacing; treat as PEA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J424",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "ASA Physical Status Classification",
+      "stem": "A 55-year-old man with well-controlled essential hypertension and mild obesity (BMI 32 kg/m²) without functional limitation is scheduled for elective laparoscopic cholecystectomy. What is his ASA Physical Status class?",
+      "options": [
+        {
+          "text": "ASA Class IV representing severe systemic disease that is a constant threat to life",
+          "rationale": "Class IV applies to acute MI/stroke <3 months, ongoing cardiac ischemia, sepsis, or DIC."
+        },
+        {
+          "text": "ASA Class III representing severe systemic disease with marked functional limitation",
+          "rationale": "Well-controlled HTN without end-organ damage is Class II, not Class III."
+        },
+        {
+          "text": "ASA Class I representing a completely healthy patient with zero medical comorbidities",
+          "rationale": "Controlled hypertension and BMI 32 place him in ASA II, not ASA I."
+        },
+        {
+          "text": "ASA Class II representing mild systemic disease without substantive functional limitations",
+          "rationale": "ASA PS: I = normal healthy; II = mild systemic disease (controlled HTN/DM, smoker, BMI 30–40, pregnancy); III = severe systemic disease (poorly controlled HTN/DM, COPD, ESRD on dialysis, BMI ≥40); IV = constant threat to life; V = moribund; VI = brain-dead organ donor; add 'E' for emergency."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J425",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Analgesic Ladder for Cancer Pain",
+      "stem": "A patient with metastatic bone cancer has severe pain (8/10) poorly controlled by paracetamol plus tramadol (Step 2). According to the WHO three-step analgesic ladder, what is the next appropriate pharmacologic step?",
+      "options": [
+        {
+          "text": "Switching exclusively to intramuscular meperidine (pethidine) as needed",
+          "rationale": "Pethidine is avoided in chronic cancer pain due to neurotoxic normeperidine accumulation and short half-life, and PRN dosing is inferior to scheduled 'by the clock' dosing."
+        },
+        {
+          "text": "Combining two weak opioids (tramadol plus codeine) with high-dose ibuprofen",
+          "rationale": "Combining two weak opioids adds toxicity without achieving Step 3 strong-opioid efficacy."
+        },
+        {
+          "text": "Step 3 strong opioid (oral morphine, oxycodone, or fentanyl) plus non-opioid and adjuvants",
+          "rationale": "WHO Analgesic Ladder: Step 1 (mild) = Non-opioid (paracetamol/NSAIDs) ± adjuvant; Step 2 (moderate) = Weak opioid (tramadol/codeine) + non-opioid ± adjuvant; Step 3 (severe) = Strong opioid (morphine/fentanyl/hydromorphone) + non-opioid ± adjuvant ('by the mouth, by the clock, by the ladder')."
+        },
+        {
+          "text": "Discontinuing all non-opioids and prescribing oral diazepam monotherapy",
+          "rationale": "Benzodiazepines are not analgesics and do not replace Step 3 opioids."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Propofol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430884/",
+          "locator": "Intravenous induction agents & airway pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J426",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tension Pneumothorax: Chest X-Ray and Ultrasound Signs",
+      "stem": "A hypotensive trauma patient has absent right breath sounds and distended neck veins. Bedside lung ultrasound shows absence of lung sliding and a 'barcode/stratosphere' sign on M-mode. What chest X-ray sign is classic for pneumothorax in a SUPINE patient?",
+      "options": [
+        {
+          "text": "Westermark sign showing an abnormally deep lucent costophrenic angle",
+          "rationale": "Westermark sign is focal peripheral pulmonary oligemia seen in acute pulmonary embolism."
+        },
+        {
+          "text": "Deep sulcus sign showing an abnormally deep, lucent lateral costophrenic sulcus",
+          "rationale": "On a supine CXR, air collects anteromedially and inferiorly, deepening and sharpening the costophrenic angle ('deep sulcus sign'); on M-mode lung USG, normal lung shows 'seashore sign' while pneumothorax shows 'barcode/stratosphere sign' and absent lung sliding (do NOT delay needle decompression for CXR in unstable tension PTX!)."
+        },
+        {
+          "text": "Golden S sign showing a sharp hyperlucent lateral pleural edge",
+          "rationale": "Golden S sign represents right upper lobe collapse caused by a central hilar lung carcinoma."
+        },
+        {
+          "text": "Seashore sign on M-mode ultrasound confirming air trapped in the pleural space",
+          "rationale": "Seashore sign represents NORMAL sliding lung parenchyma, whereas barcode/stratosphere sign indicates pneumothorax."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tension Pneumothorax",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559090/",
+          "locator": "Emergency chest radiology & decompression",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J427",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Aortic Dissection: Gold-Standard Imaging and Stanford Classification",
+      "stem": "A 62-year-old hypertensive man develops sudden tearing chest pain radiating to his interscapular back with a 30 mmHg blood pressure difference between arms. Chest X-ray shows a widened mediastinum (>8 cm). What is the gold-standard rapid diagnostic modality and Stanford Type A management?",
+      "options": [
+        {
+          "text": "CT angiography showing an intimal flap; Stanford Type A (involving ascending aorta) requires emergency surgery",
+          "rationale": "CT angiography (CTA) is the rapid gold standard (TEE if unstable/renal failure); Stanford Type A involves the ascending aorta (surgical emergency to prevent tamponade/aortic regurgitation), whereas Type B is confined distal to the left subclavian artery (medical IV beta-blocker/esmolol first)."
+        },
+        {
+          "text": "Non-contrast chest CT alone; Stanford Type A is managed conservatively with oral beta-blockers",
+          "rationale": "Non-contrast CT cannot reliably delineate the intimal flap/true-false lumens, and Type A dissection has >50% 48-hour mortality without emergency surgery."
+        },
+        {
+          "text": "Transthoracic chest X-ray alone; normal mediastinal width rules out aortic dissection",
+          "rationale": "Up to 15–20% of aortic dissections have a normal initial chest X-ray."
+        },
+        {
+          "text": "Ventilation-perfusion (V/Q) scan; Stanford Type B always requires immediate sternotomy",
+          "rationale": "V/Q scan evaluates pulmonary embolism, and uncomplicated Type B dissection is managed medically first."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Dissection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441963/",
+          "locator": "Cardiovascular CT angiography & mediastinal signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J428",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Epidural vs Subdural Hematoma on Non-Contrast Head CT",
+      "stem": "After a motorcycle accident, a 28-year-old man has a brief loss of consciousness, recovers completely ('lucid interval'), and then deteriorates into coma with a dilated right pupil. Non-contrast head CT shows a bright hyperdense biconvex (lentiform) extra-axial collection that does NOT cross cranial sutures. Which vessel tore?",
+      "options": [
+        {
+          "text": "Anterior communicating artery berry aneurysm causing star-shaped basal cistern blood",
+          "rationale": "Aneurysmal rupture causes subarachnoid hemorrhage filling the basal cisterns and Sylvian fissures."
+        },
+        {
+          "text": "Middle meningeal artery causing an acute epidural hematoma (EDH)",
+          "rationale": "EDH is arterial (middle meningeal artery under pterion), biconvex/lens-shaped, limited by cranial sutures (but CAN cross falx/tentorium); SDH is venous (bridging veins), crescent-shaped/concavo-convex, crosses sutures, and is limited by falx/tentorium."
+        },
+        {
+          "text": "Lenticulostriate arteries causing a deep putaminal intraparenchymal hemorrhage",
+          "rationale": "Charcot-Bouchard lenticulostriate rupture causes deep hypertensive basal ganglia bleed."
+        },
+        {
+          "text": "Cortical bridging veins causing an acute crescent-shaped subdural hematoma",
+          "rationale": "Bridging vein rupture produces a crescentic subdural hematoma that crosses suture lines."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Subdural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532970/",
+          "locator": "Neuroradiology, CT hemorrhage & herniation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J429",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Subdural Hematoma CT Density Evolution Over Time",
+      "stem": "An 78-year-old man on warfarin presents 3 weeks after a minor fall with progressive confusion and mild left hemiparesis. On non-contrast head CT, what attenuation does a CHRONIC subdural hematoma classically exhibit?",
+      "options": [
+        {
+          "text": "Bright calcified ring-enhancing parenchymal nodule inside the temporal lobe",
+          "rationale": "Chronic SDH is an extra-axial crescentic hypodense fluid collection."
+        },
+        {
+          "text": "Always completely invisible on MRI because chronic blood lacks water protons",
+          "rationale": "MRI is extremely sensitive for chronic SDH (bright on FLAIR/T2)."
+        },
+        {
+          "text": "Uniformly bright hyperdense biconvex lens collection bounded by sutures",
+          "rationale": "Bright hyperdense biconvex collection is an acute epidural hematoma."
+        },
+        {
+          "text": "Hypodense (darker than brain cortex) crescentic collection along the cerebral convexity",
+          "rationale": "SDH CT attenuation evolves: Acute (0–3 days) = Hyperdense (white); Subacute (1–3 weeks) = Isodense (can be subtly missed—look for sulcal effacement/midline shift); Chronic (>3 weeks) = Hypodense (dark, CSF-like)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Subdural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532970/",
+          "locator": "Neuroradiology, CT hemorrhage & herniation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J430",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Ischemic Stroke: Earliest CT and MRI Signs",
+      "stem": "A 64-year-old man arrives 70 minutes after sudden onset of right hemiplegia and aphasia. Non-contrast CT head is done immediately to exclude hemorrhage and shows a bright tubular density in the left Sylvian fissure ('hyperdense MCA sign'). Which MRI sequence detects acute cytotoxic edema earliest (within minutes)?",
+      "options": [
+        {
+          "text": "Contrast-enhanced CT perfusion as the mandatory first test before non-contrast CT",
+          "rationale": "Non-contrast CT is always the immediate first test to rapidly rule out hemorrhage before thrombolysis."
+        },
+        {
+          "text": "Standard T2-weighted sequence which detects acute ischemia earlier than DWI",
+          "rationale": "Conventional T2/FLAIR takes 4–6 hours to turn bright (DWI-FLAIR mismatch is actually used to estimate wake-up stroke onset <4.5 h!)."
+        },
+        {
+          "text": "Diffusion-Weighted Imaging (DWI) showing bright hyperintensity with corresponding dark ADC map",
+          "rationale": "DWI/ADC is the single most sensitive imaging modality for hyperacute ischemic stroke (detects restricted water diffusion from cytotoxic edema within minutes; bright on DWI, dark on ADC)."
+        },
+        {
+          "text": "T1-weighted spin-echo sequence which turns brightly hyperintense within five minutes",
+          "rationale": "T1 changes appear late (hours to days) and ischemic infarct appears dark (hypointense), not bright."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Subdural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532970/",
+          "locator": "Neuroradiology, CT hemorrhage & herniation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J431",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Congenital Heart Disease Classic Chest X-Ray Silhouettes",
+      "stem": "A cyanotic 6-month-old infant with Tetralogy of Fallot undergoes a frontal chest radiograph showing an upturned cardiac apex, a concave main pulmonary artery bay, and decreased pulmonary vascular markings. What is this classic radiographic silhouette called?",
+      "options": [
+        {
+          "text": "Figure-of-8 (snowman) heart classic for supracardiac TAPVC",
+          "rationale": "Snowman/figure-of-8 sign is classic for supracardiac Total Anomalous Pulmonary Venous Connection."
+        },
+        {
+          "text": "Box-shaped massive cardiomegaly classic for Ebstein tricuspid anomaly",
+          "rationale": "Box-shaped heart with right atrial enlargement characterizes Ebstein anomaly."
+        },
+        {
+          "text": "Egg-on-a-string heart classic for complete transposition of the great arteries",
+          "rationale": "Egg-on-a-string with narrow mediastinum characterizes D-TGA."
+        },
+        {
+          "text": "Boot-shaped heart (coeur en sabot) classic for Tetralogy of Fallot",
+          "rationale": "Classic CHD CXR signs: TOF = Boot-shaped heart (coeur en sabot); Supracardiac TAPVC = Snowman / Figure-of-8 sign; Transposition of Great Arteries (TGA) = Egg-on-a-string; Ebstein anomaly = Box-shaped heart; Coarctation of aorta = Figure-of-3 sign + inferior rib notching (Roesler sign)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Aortic Dissection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441963/",
+          "locator": "Cardiovascular CT angiography & mediastinal signs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J432",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pulmonary Embolism Chest X-Ray Signs",
+      "stem": "Although CT pulmonary angiography (CTPA) is the diagnostic gold standard for acute pulmonary embolism, which classic plain chest radiograph triad represents a peripheral wedge-shaped infarct, focal distal oligemia, and an enlarged central pulmonary artery?",
+      "options": [
+        {
+          "text": "Hampton hump (wedge infarct), Westermark sign (oligemia), and Fleischner sign",
+          "rationale": "Classic PE CXR signs: Hampton hump = pleural-based wedge opacity; Westermark sign = focal oligemia distal to embolus; Fleischner/Palla sign = enlarged central/descending pulmonary artery (most common CXR finding overall is normal!)."
+        },
+        {
+          "text": "Water-lily sign, meniscus sign, and calcified peripheral cyst rim",
+          "rationale": "Water-lily (camalote) sign is classic for a ruptured pulmonary hydatid cyst."
+        },
+        {
+          "text": "Air crescent sign, halo sign, and monad sign in an apical cavity",
+          "rationale": "Halo sign and air crescent sign occur in invasive aspergillosis / aspergilloma."
+        },
+        {
+          "text": "Kerley B lines, bat-wing perihilar edema, and upper-lobe venous cephalization",
+          "rationale": "Those are classic radiographic signs of left heart failure / pulmonary edema."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pneumothorax Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538316/",
+          "locator": "Thoracic imaging & lung ultrasound",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J433",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Pneumoperitoneum: Best View and Supine Rigler Sign",
+      "stem": "A 45-year-old man with perforated duodenal ulcer is too unstable to stand for an erect chest X-ray. What is the single best alternative radiographic view to detect small amounts of free intraperitoneal air, and what does Rigler's sign show on a supine abdominal X-ray?",
+      "options": [
+        {
+          "text": "Right lateral decubitus X-ray (air rises over spleen); Rigler sign shows gallstone ileus triad",
+          "rationale": "Right lateral decubitus places the stomach bubble on top, confusing free air with gastric fundus; Rigler's TRIAD (not Rigler's sign) is pneumobilia + bowel obstruction + ectopic gallstone."
+        },
+        {
+          "text": "Left lateral decubitus X-ray (air rises over liver); Rigler sign shows both inner and outer bowel walls",
+          "rationale": "Erect CXR detects as little as 1–2 mL free air under the right hemidiaphragm; if unable to stand, LEFT lateral decubitus (right side up) lets air rise between liver and abdominal wall. Rigler's (double-wall) sign occurs on supine films when air outlines both mucosal and serosal bowel surfaces."
+        },
+        {
+          "text": "Prone abdominal X-ray; Rigler sign shows coffee-bean loop of sigmoid volvulus",
+          "rationale": "Coffee-bean / bent inner-tube sign characterizes sigmoid volvulus."
+        },
+        {
+          "text": "Water's occipitomental view; Rigler sign shows double-bubble duodenal atresia",
+          "rationale": "Double-bubble sign characterizes neonatal duodenal atresia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J434",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Pediatric Intussusception: Ultrasound Target Sign",
+      "stem": "A 9-month-old boy presents with intermittent screaming episodes drawing his legs up, bilious vomiting, and 'currant jelly' stools. What is the diagnostic modality of choice, its classic imaging sign, and the first-line therapeutic procedure?",
+      "options": [
+        {
+          "text": "Contrast-enhanced abdominal CT showing 'whirlpool' sign; immediate laparotomy for all cases",
+          "rationale": "CT exposes infants to unnecessary radiation, and stable uncomplicated cases are cured non-operatively by air/saline enema."
+        },
+        {
+          "text": "Plain supine X-ray showing 'double-bubble' sign; urgent Kasai portoenterostomy",
+          "rationale": "Double-bubble is duodenal atresia, and Kasai is for biliary atresia."
+        },
+        {
+          "text": "Abdominal ultrasound showing 'target/doughnut' and 'pseudokidney' signs; pneumatic/hydrostatic enema reduction",
+          "rationale": "Ultrasound is the radiation-free gold standard for pediatric ileocolic intussusception (~100% sensitivity), showing target/doughnut sign transversely and pseudokidney longitudinally; fluoroscopic/USG-guided air (pneumatic) or saline enema is first-line treatment unless peritonitis/perforation is present."
+        },
+        {
+          "text": "Upper GI barium follow-through showing 'string sign'; oral erythromycin therapy",
+          "rationale": "String sign / double-track sign on barium and muscle thickness >3 mm on USG characterize hypertrophic pyloric stenosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J435",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypertrophic Pyloric Stenosis: Ultrasound Diagnostic Criteria",
+      "stem": "A 5-week-old male infant develops progressive non-bilious projectile vomiting after every feed with hypochloremic hypokalemic metabolic alkalosis. What abdominal ultrasound measurements confirm hypertrophic pyloric stenosis?",
+      "options": [
+        {
+          "text": "Free air outlining the falciform ligament ('football sign') on supine film",
+          "rationale": "Football sign indicates massive neonatal pneumoperitoneum from gastric/bowel perforation."
+        },
+        {
+          "text": "Pyloric muscle wall thickness <1 mm with massive duodenal air-fluid dilation",
+          "rationale": "IHPS involves muscular HYPERTROPHY (≥3 mm), not thinning."
+        },
+        {
+          "text": "Superior mesenteric vein positioned to the left of the superior mesenteric artery",
+          "rationale": "Inverted SMV/SMA relationship with corkscrew duodenum indicates midgut malrotation/volvulus."
+        },
+        {
+          "text": "Pyloric muscle wall thickness ≥3 mm and pyloric channel length ≥15 to 17 mm ('cervix/target sign')",
+          "rationale": "Ultrasound is the investigation of choice for IHPS: single muscle wall thickness ≥3 mm, channel length ≥15–17 mm, and failure of fluid to pass through the elongated canal ('cervix sign' longitudinally, 'target sign' transversely)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J436",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Achalasia Cardia vs Diffuse Esophageal Spasm on Barium Swallow",
+      "stem": "A 38-year-old woman reports progressive dysphagia to both solids and liquids with regurgitation of undigested food. Barium swallow shows a dilated esophagus tapering smoothly at the gastroesophageal junction like a 'bird's beak'. How does this differ from diffuse esophageal spasm?",
+      "options": [
+        {
+          "text": "Achalasia shows irregular 'apple-core' shouldering; diffuse spasm shows smooth bird-beak",
+          "rationale": "Irregular apple-core/rat-tail shouldering with mucosal destruction is classic for esophageal carcinoma."
+        },
+        {
+          "text": "Achalasia shows smooth 'bird-beak' tapering; diffuse esophageal spasm shows 'corkscrew/rosary-bead' esophagus",
+          "rationale": "Achalasia (loss of Auerbach myenteric inhibitory neurons → incomplete LES relaxation) produces smooth bird-beak/rat-tail tapering; diffuse esophageal spasm produces simultaneous uncoordinated contractions ('corkscrew' esophagus); esophageal carcinoma produces irregular 'apple-core' shouldering."
+        },
+        {
+          "text": "Achalasia shows 'thumbprinting' along the mid-esophagus; diffuse spasm shows Zenker pouch",
+          "rationale": "Thumbprinting is a colonic mucosal edema sign of ischemic colitis."
+        },
+        {
+          "text": "Achalasia shows 'corkscrew' contractions; diffuse spasm shows an anterior post-cricoid web",
+          "rationale": "Anterior post-cricoid web is Plummer-Vinson syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J437",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Sigmoid Volvulus vs Cecal Volvulus on Abdominal X-Ray",
+      "stem": "A 70-year-old bedridden nursing home resident develops marked abdominal distension and obstipation. Supine abdominal radiograph reveals a massively dilated, ahaustral bowel loop arising from the pelvis and pointing toward the right upper quadrant ('coffee-bean' or 'omega' sign). What is the diagnosis and initial management if stable?",
+      "options": [
+        {
+          "text": "Cecal volvulus managed reliably by routine flexible sigmoidoscopic decompression",
+          "rationale": "Cecal volvulus points toward the LUQ, retains haustra, and requires surgical resection rather than sigmoidoscopy."
+        },
+        {
+          "text": "Small bowel obstruction showing central valvulae conniventes ('stack of coins')",
+          "rationale": "Central loops with complete valvulae conniventes characterize small bowel obstruction, not a large pelvic coffee-bean loop."
+        },
+        {
+          "text": "Sigmoid volvulus managed initially with flexible sigmoidoscopic decompression and rectal tube",
+          "rationale": "Sigmoid volvulus produces the classic coffee-bean/bent inner-tube sign pointing toward the RUQ with 'bird-beak' on contrast enema; if no peritonitis/gangrene, endoscopic detorsion is first-line (followed by elective resection). Cecal volvulus points toward the LUQ and requires surgery."
+        },
+        {
+          "text": "Toxic megacolon managed with high-pressure barium enema decompression",
+          "rationale": "Barium enema is strictly contraindicated in toxic megacolon due to perforation risk."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J438",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteosarcoma vs Ewing Sarcoma Periosteal Reactions",
+      "stem": "A 15-year-old boy presents with persistent knee pain and swelling. Distal femoral radiograph shows an aggressive metaphyseal sclerotic-lytic lesion with spiculated 'sunburst' periosteal reaction and triangular cortical elevation (Codman triangle). How does Ewing sarcoma classically differ radiologically?",
+      "options": [
+        {
+          "text": "Osteosarcoma is diaphyseal with onion-skinning; Ewing sarcoma shows a <1.5 cm radiolucent nidus",
+          "rationale": "A <1.5 cm radiolucent nidus surrounded by reactive sclerosis with night pain relieved by NSAIDs is Osteoid Osteoma."
+        },
+        {
+          "text": "Both osteosarcoma and Ewing sarcoma are strictly benign cortical lesions without periosteal reaction",
+          "rationale": "Both are aggressive malignant primary bone tumors with prominent aggressive periosteal reactions."
+        },
+        {
+          "text": "Osteosarcoma is metaphyseal with sunburst/Codman triangle; Ewing sarcoma is diaphyseal with 'onion-skin' lamellation",
+          "rationale": "Osteosarcoma favors the metaphysis around the knee (distal femur/proximal tibia) with sunburst spiculation and Codman triangle; Ewing sarcoma (t(11;22) EWS-FLI1) favors the diaphysis of long bones/pelvis with laminated 'onion-skin' periosteal reaction and moth-eaten osteolysis."
+        },
+        {
+          "text": "Osteosarcoma is epiphyseal with soap-bubble expansion; Ewing sarcoma is metaphyseal with sunburst",
+          "rationale": "Eccentric epiphyseal 'soap-bubble' lytic lesion in a skeletally mature young adult (20–40 y) is Giant Cell Tumor (osteoclastoma)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J439",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Giant Cell Tumor vs Simple Bone Cyst vs Osteoid Osteoma",
+      "stem": "A 26-year-old woman with closed growth plates presents with knee pain. X-ray of the distal femur shows a well-defined, eccentric, purely lytic, expansile 'soap-bubble' lesion extending right up to the subchondral articular surface of the epiphysis. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Osteochondroma showing a stalked bony exostosis growing away from the joint",
+          "rationale": "Osteochondroma is a metaphyseal exostosis with cortex and medulla continuous with the parent bone, pointing away from the joint."
+        },
+        {
+          "text": "Simple (unicameral) bone cyst showing a 'fallen fragment' sign in the proximal humeral metaphysis",
+          "rationale": "Simple bone cysts occur in children's metaphyses (proximal humerus/femur) and show the 'fallen leaf/fragment' sign after pathologic fracture."
+        },
+        {
+          "text": "Multiple myeloma showing strictly solitary epiphyseal sclerosis in young adults",
+          "rationale": "Multiple myeloma occurs in older adults (>50 y) with multiple 'punched-out' lytic skull/axial lesions ('raindrop skull')."
+        },
+        {
+          "text": "Giant cell tumor (osteoclastoma) characteristically involving the epiphysis after physeal closure",
+          "rationale": "GCT occurs in skeletally mature adults (20–40 yrs), is classically epiphyseal-metaphyseal abutting the articular cartilage, eccentric, lytic, and shows a 'soap-bubble' multiloculated appearance (in children with open physes, an epiphyseal lesion is chondroblastoma)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J440",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ankylosing Spondylitis: Classic Spine Radiographic Signs",
+      "stem": "A 32-year-old man with chronic inflammatory low back pain improving with exercise undergoes pelvic and lumbar radiographs showing bilateral symmetric sacroiliitis, squared lumbar vertebral bodies with shiny corners (Romanus lesions), and bridging vertical syndesmophytes. What is the end-stage spine appearance called?",
+      "options": [
+        {
+          "text": "Rugger-jersey spine with dense alternating sclerotic vertebral endplates",
+          "rationale": "Rugger-jersey spine is classic for secondary hyperparathyroidism / renal osteodystrophy."
+        },
+        {
+          "text": "Picture-frame vertebra with thickened cortical margins and trabecular coarsening",
+          "rationale": "Picture-frame (or ivory) vertebra is classic for Paget disease of bone."
+        },
+        {
+          "text": "Corduroy cloth / polka-dot vertebra on axial CT from thickened vertical trabeculae",
+          "rationale": "Corduroy/polka-dot sign is classic for a benign vertebral hemangioma."
+        },
+        {
+          "text": "Bamboo spine with 'dagger sign' from ossification of interspinous/supraspinous ligaments",
+          "rationale": "Ankylosing spondylitis progresses from Romanus 'shiny corners' and vertebral squaring to thin vertical marginal syndesmophytes ('bamboo spine'), ossified supraspinous/interspinous ligaments ('dagger sign'), and calcified facet/interspinous tracks ('trolley-track sign')."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J441",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Ureterocele and Ureteric Calculus Signs on IVU / CT",
+      "stem": "On an Intravenous Urogram (IVU), a smooth round filling defect surrounded by a thin radiolucent halo protrudes into the contrast-filled urinary bladder ('cobra-head' or 'adder-head' sign). What congenital anomaly does this represent?",
+      "options": [
+        {
+          "text": "Genitourinary tuberculosis showing 'putty kidney' and 'golf-hole' ureteric orifice",
+          "rationale": "Putty kidney (autonephrectomy), moth-eaten calyces, and thimble bladder characterize renal TB."
+        },
+        {
+          "text": "Medullary sponge kidney showing 'bouquet of flowers' papillary contrast striations",
+          "rationale": "Paintbrush / bouquet-of-flowers appearance in renal pyramids characterizes medullary sponge kidney."
+        },
+        {
+          "text": "Horseshoe kidney showing bilateral lower poles fused anterior to the abdominal aorta",
+          "rationale": "Horseshoe kidney shows malrotated inferiorly pointing calyces ('flower-vase' ureters) fused across midline."
+        },
+        {
+          "text": "Simple orthotopic ureterocele (cystic dilatation of the intravesical distal ureter)",
+          "rationale": "Cobra-head / spring-onion sign on IVU is pathognomonic for an orthotopic ureterocele; non-contrast helical CT KUB is the overall gold standard for detecting renal/ureteric calculi (detects even radiolucent uric acid stones, missing only pure indinavir/matrix stones)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J442",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CT Hounsfield Units (HU) Reference Scale",
+      "stem": "On a standard Computed Tomography (CT) scan calibrated to the Hounsfield Unit (HU) scale, which set accurately matches Air, Fat, Water, and Acute Blood?",
+      "options": [
+        {
+          "text": "Air −100 HU, Fat 0 HU, Water +50 HU, and Acute Blood +1,000 HU",
+          "rationale": "+1,000 HU is dense cortical bone/metal, not acute hemorrhage."
+        },
+        {
+          "text": "Air +1,000 HU, Fat +50 HU, Water 0 HU, and Acute Blood −100 HU",
+          "rationale": "Air is −1,000 HU (blackest) and bone is +1,000 HU (whitest)."
+        },
+        {
+          "text": "Air −1,000 HU, Fat −100 to −50 HU, Water 0 HU, and Acute Blood +50 to +80 HU",
+          "rationale": "Hounsfield calibration anchors: Air = −1,000 HU; Lung = −500 to −700 HU; Fat = −50 to −100 HU; Water = 0 HU; Soft tissue = +30 to +60 HU; Acute clot = +50 to +80 HU; Compact bone = +1,000 HU."
+        },
+        {
+          "text": "Air 0 HU, Fat +100 HU, Water −1,000 HU, and Acute Blood −50 HU",
+          "rationale": "Water is ALWAYS 0 HU and air is −1,000 HU; fat is negative (darker than water) and acute blood is hyperdense (+50 to +80 HU)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Subdural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532970/",
+          "locator": "Neuroradiology, CT hemorrhage & herniation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J443",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MRI T1 vs T2 Signal Characteristics",
+      "stem": "On standard brain MRI without contrast, cerebrospinal fluid (CSF) appears dark on T1-weighted images and bright on T2-weighted images. Which normal or pathologic substances appear BRIGHT (hyperintense) on T1-weighted MRI?",
+      "options": [
+        {
+          "text": "Pure air inside paranasal sinuses and dense calcified meningiomas",
+          "rationale": "Air and dense calcification appear dark (signal void) on standard T1 and T2."
+        },
+        {
+          "text": "Fat, subacute blood (methemoglobin), melanin, gadolinium contrast, and proteinaceous fluid",
+          "rationale": "High-yield T1-bright mnemonic: Fat, Methemoglobin (subacute blood), Melanin, Minerals (calcium/manganese/copper), Protein-rich fluid, Gadolinium. On T2, water/CSF/edema/inflammation are bright (WW2 = Water is White on T2)."
+        },
+        {
+          "text": "Acute cytotoxic ischemic edema within thirty minutes of vessel occlusion",
+          "rationale": "Edema is dark on T1 and bright on T2/FLAIR/DWI."
+        },
+        {
+          "text": "Pure cerebrospinal fluid, cortical bone, and rapidly flowing arterial blood",
+          "rationale": "CSF, dense cortical bone (no mobile protons), air, and fast flow voids are all DARK on T1."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Subdural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532970/",
+          "locator": "Neuroradiology, CT hemorrhage & herniation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J444",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MRI Absolute Contraindications and Gadolinium Toxicity",
+      "stem": "A 60-year-old man with end-stage renal disease (eGFR 12 mL/min) requires contrast-enhanced MRI. Exposure to older linear gadolinium-based contrast agents in severe renal failure is specifically linked to which fibrosing systemic complication?",
+      "options": [
+        {
+          "text": "Nephrogenic Systemic Fibrosis (NSF) causing woody skin thickening and internal organ fibrosis",
+          "rationale": "Unstable linear gadolinium chelates release free Gd3+ in severe renal failure (eGFR <30), triggering Nephrogenic Systemic Fibrosis (NSF); modern macrocyclic Group II gadolinium agents carry virtually zero NSF risk. Ferromagnetic intracranial aneurysm clips and metallic intraocular foreign bodies remain classic MRI hazards."
+        },
+        {
+          "text": "Immediate hemolytic uremic syndrome caused by magnetic field heating of red cells",
+          "rationale": "MRI radiofrequency energy does not induce hemolytic uremic syndrome."
+        },
+        {
+          "text": "Contrast-induced acute tubular necrosis exclusive to gadolinium rather than iodinated dyes",
+          "rationale": "Contrast-associated AKI is primarily associated with iodinated CT/angiography contrast, whereas NSF is the classic gadolinium complication."
+        },
+        {
+          "text": "Thyroid storm (Jod-Basedow phenomenon) triggered by free iodine inside gadolinium",
+          "rationale": "Jod-Basedow hyperthyroidism is triggered by IODINATED CT contrast in multinodular goiter, not gadolinium."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Subdural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532970/",
+          "locator": "Neuroradiology, CT hemorrhage & herniation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J445",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Radiation Biology: Deterministic vs Stochastic Effects",
+      "stem": "In radiation protection physics, how do deterministic (tissue reaction) effects such as radiation cataracts and skin erythema differ fundamentally from stochastic effects such as radiation-induced leukemia and carcinogenesis?",
+      "options": [
+        {
+          "text": "Deterministic effects have no threshold dose; stochastic effects require a minimum 5 Gy threshold",
+          "rationale": "This completely reverses deterministic and stochastic definitions."
+        },
+        {
+          "text": "Deterministic effects occur exclusively from diagnostic ultrasound and MRI scanners",
+          "rationale": "Ultrasound and MRI use non-ionizing energy and do not cause ionizing radiation injury."
+        },
+        {
+          "text": "Deterministic effects have a dose threshold and severity rises with dose; stochastic effects have no threshold and probability rises with dose",
+          "rationale": "Deterministic (non-stochastic): threshold dose exists (e.g., erythema ~2 Gy, cataract ~0.5–2 Gy, sterility), severity increases with dose. Stochastic (probabilistic): linear no-threshold model (cancer, hereditary mutations), probability increases with dose while severity is independent of dose."
+        },
+        {
+          "text": "Stochastic effects include acute skin desquamation and bone marrow aplasia above 4 Gy",
+          "rationale": "Acute radiation syndrome, skin burns, and marrow aplasia are deterministic tissue reactions."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J446",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most Radiosensitive Cell, Tissue, and Cell-Cycle Phase (Bergonié-Tribondeau Law)",
+      "stem": "According to the Law of Bergonié and Tribondeau, actively dividing undifferentiated cells are most radiosensitive. Which phase of the cell cycle is MOST radiosensitive, and which phase is MOST radioresistant?",
+      "options": [
+        {
+          "text": "G2/M (mitosis) phase is most radiosensitive; late S (DNA synthesis) phase is most radioresistant",
+          "rationale": "Cell-cycle radiosensitivity: M/G2 (most sensitive) > G1 > early S > late S (most resistant). Among blood cells, lymphocytes are paradoxically the most radiosensitive (apoptosis); among tissues, bone marrow/gonads/GI mucosa are highly sensitive while mature neurons/muscle are radioresistant."
+        },
+        {
+          "text": "Early G1 phase is universally immune to ionizing double-strand DNA breaks",
+          "rationale": "No phase is immune; late S is simply the most resistant and M/G2 the most sensitive."
+        },
+        {
+          "text": "G0 quiescent phase is most radiosensitive; G2 checkpoint is most radioresistant",
+          "rationale": "Quiescent G0 cells (neurons, mature myocytes) are highly radioresistant."
+        },
+        {
+          "text": "Late S phase is most radiosensitive; M (mitosis) phase is most radioresistant",
+          "rationale": "This reverses the two phases: DNA repair enzymes peak in late S phase, making it most resistant."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J447",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Radiation Protection: ALARA, Occupational Dose Limit, and TLD Badge",
+      "stem": "Under ICRP and AERB (India) radiation safety norms, what is the maximum permissible whole-body occupational effective dose limit for radiation workers averaged over 5 years, and which device is worn beneath the lead apron (at chest level) for routine personal dosimetry?",
+      "options": [
+        {
+          "text": "500 mSv/year whole-body limit; standard film badge unchanged since 1950",
+          "rationale": "500 mSv/year applies strictly to skin/hands/feet extremity equivalent dose, not whole-body effective dose."
+        },
+        {
+          "text": "1 mSv/year for all interventional radiologists; pocket ionization pen worn outside lead",
+          "rationale": "1 mSv/year is the limit for the general PUBLIC, not occupational radiation workers."
+        },
+        {
+          "text": "20 mSv/year averaged over 5 years (max 50 mSv in any single year); TLD badge (CaSO4:Dy)",
+          "rationale": "ICRP occupational limit = 20 mSv/year averaged over 5 years (never >50 mSv in 1 year; public limit = 1 mSv/year; pregnant worker fetus limit = 1 mSv for remainder of pregnancy). India uses CaSO4:Dy Thermoluminescent Dosimeter (TLD) badges, plus ALARA (Time, Distance—inverse square law, Shielding—0.5 mm lead apron)."
+        },
+        {
+          "text": "100 mSv/year every single year indefinitely; Geiger-Müller counter worn on the wrist",
+          "rationale": "100 mSv/year is 5× the ICRP occupational limit; TLD/OSL badges (not bulky Geiger counters) monitor personal cumulative dose."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J448",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ultrasound Physics: Piezoelectric Effect and Probe Frequency Trade-Off",
+      "stem": "When performing point-of-care ultrasound, why does a clinician choose a high-frequency linear probe (7–15 MHz) for thyroid/carotid imaging versus a low-frequency curvilinear probe (2–5 MHz) for deep abdominal/obstetric imaging?",
+      "options": [
+        {
+          "text": "Higher frequency penetrates deeper into obese abdomens with zero tissue attenuation",
+          "rationale": "Attenuation increases linearly with frequency, restricting high-frequency probes to superficial structures."
+        },
+        {
+          "text": "Higher frequency gives superior axial resolution but poorer depth penetration due to greater attenuation",
+          "rationale": "Ultrasound transducers use Lead Zirconate Titanate (PZT) piezoelectric crystals; higher frequency = shorter wavelength = better resolution but rapid attenuation (shallow structures); lower frequency = deeper penetration with lower resolution."
+        },
+        {
+          "text": "Low-frequency probes use ionizing X-ray photons to penetrate deep pelvic bones",
+          "rationale": "Ultrasound uses mechanical acoustic sound waves (2–20 MHz), completely free of ionizing radiation."
+        },
+        {
+          "text": "Linear probes generate exclusively Doppler flow without any grayscale B-mode image",
+          "rationale": "Linear probes produce high-resolution B-mode grayscale as well as color/spectral Doppler."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Pneumothorax Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538316/",
+          "locator": "Thoracic imaging & lung ultrasound",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J449",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "FAST Ultrasound Views in Blunt Abdominal Trauma",
+      "stem": "A hemodynamically unstable patient arrives after blunt abdominal trauma. In the Focused Assessment with Sonography for Trauma (FAST) examination, which four anatomical acoustic windows are scanned to detect free intraperitoneal or pericardial blood?",
+      "options": [
+        {
+          "text": "Hepatorenal (Morison pouch), splenorenal, pelvic (rectovesical/Douglas pouch), and subxiphoid pericardial",
+          "rationale": "FAST scans RUQ (Morison pouch—most sensitive single site in supine patients), LUQ (splenorenal), Suprapubic/Pelvis (pouch of Douglas/rectovesical), and Subxiphoid/Pericardial; Extended FAST (eFAST) adds bilateral anterior thoracic views for pneumothorax/hemothorax."
+        },
+        {
+          "text": "Bilateral carotid bifurcations, thyroid isthmus, aortic arch, and popliteal fossae",
+          "rationale": "Those are vascular/neck exams, not trauma FAST windows."
+        },
+        {
+          "text": "Pancreatic tail, renal arteries, portal vein Doppler, and gallbladder wall alone",
+          "rationale": "FAST is a rapid free-fluid/hemoperitoneum/tamponade screen, not a detailed Doppler organ study."
+        },
+        {
+          "text": "Transcranial temporal window, orbital globe, maxillary sinus, and cervical spine",
+          "rationale": "FAST specifically assesses intraperitoneal, pericardial, and (in eFAST) pleural free fluid/air."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J450",
+      "unitId": "W5J-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Obstetric Ultrasound: Earliest Gestational Landmarks and Anencephaly",
+      "stem": "On transvaginal ultrasound (TVS) in early first-trimester pregnancy, what is the correct chronological order of appearance of the gestational sac, yolk sac, and fetal pole with cardiac activity, and what is the most accurate parameter for first-trimester dating?",
+      "options": [
+        {
+          "text": "Gestational sac alone without yolk sac definitively rules out pseudogestational sac of ectopic",
+          "rationale": "A yolk sac inside the sac (double decidual sac sign + yolk sac) is required to definitively confirm true intrauterine pregnancy."
+        },
+        {
+          "text": "Yolk sac appears at 9 weeks after cardiac activity; biparietal diameter is best at 7 weeks",
+          "rationale": "Yolk sac precedes the fetal pole/heartbeat (appearing around 5–5.5 weeks)."
+        },
+        {
+          "text": "Fetal pole appears at 3 weeks before the gestational sac; femur length is most accurate in first trimester",
+          "rationale": "Gestational sac always appears first, and femur length is used in 2nd/3rd trimesters (CRL is gold standard in 1st trimester)."
+        },
+        {
+          "text": "Gestational sac (~4.5 wk), yolk sac (~5–5.5 wk), fetal pole/heartbeat (~6 wk); Crown-Rump Length (CRL) is most accurate",
+          "rationale": "TVS detects gestational sac at 4.5–5 wk (hCG ~1,000–1,500), yolk sac at 5–5.5 wk (definitively confirms intrauterine pregnancy), and fetal pole with cardiac activity at ~6 wk; Crown-Rump Length (CRL) in the first trimester is the single most accurate dating measurement (±3–5 days)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Trauma radiology & cross-sectional imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

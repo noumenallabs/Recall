@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-microbiology-part07",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5E301",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "HSV-1 Sporadic Viral Encephalitis",
+      "stem": "A 45-year-old man presents with acute fever, personality changes, olfactory hallucinations, and focal seizures. Brain MRI shows asymmetric T2 hyperintensity and hemorrhage in the medial temporal lobe. What is the diagnostic test of choice and immediate empiric treatment?",
+      "options": [
+        {
+          "text": "CSF viral culture; oral valacyclovir",
+          "rationale": "CSF viral culture has <5% sensitivity in HSV encephalitis, and oral valacyclovir does not achieve adequate CNS levels."
+        },
+        {
+          "text": "Brain biopsy; intravenous ganciclovir",
+          "rationale": "Brain biopsy was replaced by CSF PCR, and acyclovir (not ganciclovir) is first-line for HSV."
+        },
+        {
+          "text": "Serum HSV IgG; intravenous foscarnet",
+          "rationale": "Serum IgG is ubiquitous in adults and non-diagnostic for acute encephalitis; foscarnet is reserved for acyclovir-resistant HSV."
+        },
+        {
+          "text": "CSF HSV PCR; immediate IV acyclovir",
+          "rationale": "HSV-1 is the most common cause of sporadic fatal necrotizing encephalitis, characteristically targeting the inferior frontal and medial temporal lobes; CSF PCR is the gold standard, and IV acyclovir must be started immediately."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E302",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HSV Latency & Tzanck Smear Findings",
+      "stem": "A 26-year-old woman develops painful grouped vesicles on an erythematous base on the labia. Scraping the ulcer base for a Tzanck smear demonstrates multinucleated giant cells and eosinophilic intranuclear Cowdry type A inclusions. Where does HSV-2 establish lifelong latency?",
+      "options": [
+        {
+          "text": "Sacral dorsal root sensory ganglia",
+          "rationale": "HSV-1 establishes latency primarily in the trigeminal sensory ganglion, whereas HSV-2 establishes latency primarily in the sacral dorsal root ganglia (S2–S4); both produce Cowdry A (Lipschutz) bodies and multinucleated giant cells on Tzanck smear."
+        },
+        {
+          "text": "Peripheral B lymphocytes in tonsils",
+          "rationale": "Memory B lymphocytes are the latency reservoir for Epstein-Barr virus (HHV-4)."
+        },
+        {
+          "text": "Bone marrow myeloid progenitor monocytes",
+          "rationale": "CD34+ myeloid progenitors and monocytes are the latency reservoir for Cytomegalovirus (HHV-5)."
+        },
+        {
+          "text": "Spinal anterior horn motor neurons",
+          "rationale": "Herpesviruses establish latency in sensory dorsal root/cranial ganglia, not motor anterior horn cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E303",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Acyclovir Resistance Mechanism in HSV",
+      "stem": "An HIV-positive patient with chronic refractory mucocutaneous HSV-2 ulcers fails to improve despite high-dose intravenous acyclovir. What is the most common viral mutation conferring acyclovir resistance, and what is the alternative drug?",
+      "options": [
+        {
+          "text": "Host cellular guanylate kinase mutation; oral famciclovir",
+          "rationale": "Famciclovir also requires viral TK activation and shares cross-resistance with acyclovir."
+        },
+        {
+          "text": "Viral thymidine kinase (UL23) deficiency; IV foscarnet",
+          "rationale": "Acyclovir requires monophosphorylation by viral thymidine kinase (TK) for activation; TK-deficient mutants resist acyclovir/valacyclovir/famciclovir. Foscarnet directly inhibits viral DNA polymerase without needing TK activation."
+        },
+        {
+          "text": "Viral reverse transcriptase M184V mutation; tenofovir",
+          "rationale": "HSV is a dsDNA virus without reverse transcriptase; M184V confers lamivudine resistance in HIV."
+        },
+        {
+          "text": "Viral neuraminidase H275Y mutation; zanamivir",
+          "rationale": "H275Y confers oseltamivir resistance in Influenza A virus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E304",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Varicella-Zoster Virus Dewdrop Rash",
+      "stem": "A 7-year-old unvaccinated boy develops fever and a centripetal pruritic rash where macules, papules, vesicles ('dewdrops on a rose petal'), and crusted lesions are simultaneously present on the trunk. What differentiates chickenpox from smallpox?",
+      "options": [
+        {
+          "text": "Synchronous deep pustules predominantly on palms/soles",
+          "rationale": "Synchronous centrifugal deep pustules involving palms and soles were classic for variola (smallpox)."
+        },
+        {
+          "text": "Maculopapular rash spreading cephalocaudally from hairline",
+          "rationale": "A cephalocaudal maculopapular rash with Koplik spots characterizes measles (rubeola)."
+        },
+        {
+          "text": "Pleomorphic asynchronous crops sparing palms and soles",
+          "rationale": "Varicella lesions appear in successive crops so all stages coexist simultaneously (pleomorphic), are superficial/unilocular, and are centripetal (trunk > extremities, sparing palms/soles), whereas smallpox lesions were deep, synchronous, and centrifugal."
+        },
+        {
+          "text": "Lacy reticular rash following slapped-cheek erythema",
+          "rationale": "Slapped-cheek erythema followed by a lacy reticular rash is classic for Parvovirus B19."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E305",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Herpes Zoster Ophthalmicus (Hutchinson Sign)",
+      "stem": "A 68-year-old man develops painful grouped vesicles along the right forehead and tip of the nose (Hutchinson sign). Involvement of which cranial nerve branch predicts high risk of corneal ulceration and uveitis?",
+      "options": [
+        {
+          "text": "Mandibular branch of trigeminal nerve (V3)",
+          "rationale": "CN V3 innervates the lower jaw and anterior tongue, not the nasal tip or cornea."
+        },
+        {
+          "text": "Geniculate ganglion of facial nerve (CN VII)",
+          "rationale": "VZV reactivation in the geniculate ganglion causes Ramsay Hunt syndrome (ipsilateral facial palsy + ear canal vesicles)."
+        },
+        {
+          "text": "Glossopharyngeal nerve sensory branch (CN IX)",
+          "rationale": "CN IX innervates the posterior third of the tongue and pharynx, not the nasal tip."
+        },
+        {
+          "text": "Nasociliary branch of ophthalmic nerve (V1)",
+          "rationale": "Vesicles on the tip or side of the nose (Hutchinson sign) indicate reactivation of VZV in the nasociliary branch of CN V1, which also innervates the cornea—strongly predicting ocular involvement (herpes zoster ophthalmicus)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E306",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Epstein-Barr Virus Receptor & Downey Cells",
+      "stem": "A 19-year-old college student presents with fever, exudative pharyngitis, posterior cervical lymphadenopathy, and splenomegaly. Peripheral smear shows abundant large atypical lymphocytes (Downey cells). Which surface receptor does EBV use to infect B cells, and what are Downey cells?",
+      "options": [
+        {
+          "text": "CD21 (CR2) on B cells; reactive CD8 cytotoxic T cells",
+          "rationale": "EBV gp350 binds CD21 (complement receptor 2) on B lymphocytes; the atypical lymphocytes (Downey cells) seen on peripheral smear are NOT infected B cells, but rather reactive activated CD8+ cytotoxic T cells attacking EBV-infected B cells."
+        },
+        {
+          "text": "CD4 receptor on T cells; infected plasma blasts",
+          "rationale": "CD4 is the HIV receptor; Downey cells are reactive CD8+ T cells, not infected B cells."
+        },
+        {
+          "text": "ICAM-1 on epithelium; immature B-cell lymphoblasts",
+          "rationale": "ICAM-1 is the receptor for major-group rhinoviruses, not EBV."
+        },
+        {
+          "text": "Globoside P antigen on RBCs; giant pronormoblasts",
+          "rationale": "Globoside P antigen is the erythrocyte receptor for Parvovirus B19."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E307",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "EBV Heterophile Test & Ampicillin Rash",
+      "stem": "A teenager with EBV infectious mononucleosis is mistakenly prescribed amoxicillin for presumed streptococcal pharyngitis and develops a diffuse non-allergic maculopapular rash. Which serologic marker differentiates acute primary EBV from past infection?",
+      "options": [
+        {
+          "text": "Negative VCA-IgM with positive anti-EBNA IgG",
+          "rationale": "Positive anti-EBNA IgG with negative VCA-IgM indicates past resolved EBV infection."
+        },
+        {
+          "text": "Positive VCA-IgM with negative anti-EBNA IgG",
+          "rationale": "In acute primary EBV, anti-VCA IgM and heterophile (Monospot/Paul-Bunnell) antibodies are positive while anti-EBNA IgG is NEGATIVE (EBNA IgG appears 6–12 weeks later and persists for life)."
+        },
+        {
+          "text": "Negative VCA-IgM with negative VCA-IgG",
+          "rationale": "Negative VCA-IgM and VCA-IgG indicate an EBV-naive susceptible individual."
+        },
+        {
+          "text": "Positive anti-HBs with negative anti-HBc",
+          "rationale": "Isolated anti-HBs indicates Hepatitis B vaccination, unrelated to EBV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E308",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "EBV-Associated Malignancies",
+      "stem": "Epstein-Barr virus encodes latent membrane protein-1 (LMP-1), which mimics a constitutively active CD40 receptor to drive B-cell proliferation. Which pair of malignancies is most classically linked to EBV?",
+      "options": [
+        {
+          "text": "Kaposi sarcoma and primary effusion lymphoma",
+          "rationale": "Kaposi sarcoma and primary effusion lymphoma are driven by HHV-8 (KSHV), not EBV alone."
+        },
+        {
+          "text": "Adult T-cell leukemia and tropical spastic paraparesis",
+          "rationale": "Adult T-cell leukemia/lymphoma is caused by the retrovirus HTLV-1."
+        },
+        {
+          "text": "Endemic Burkitt lymphoma and nasopharyngeal carcinoma",
+          "rationale": "EBV is strongly associated with endemic Burkitt lymphoma (t(8;14) c-myc translocation), undifferentiated nasopharyngeal carcinoma, Hodgkin lymphoma (mixed cellularity), primary CNS lymphoma in AIDS, and oral hairy leukoplakia."
+        },
+        {
+          "text": "Merkel cell carcinoma and cervical adenocarcinoma",
+          "rationale": "Merkel cell carcinoma is linked to Merkel cell polyomavirus; cervical cancer is linked to high-risk HPV 16/18."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E309",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Cytomegalovirus (CMV) Histopathology & Retinitis",
+      "stem": "An HIV-positive man with a CD4 count of 30/mm³ reports painless floaters and blurred vision. Fundoscopy reveals yellow-white retinal necrosis with hemorrhage ('pizza-pie' or 'cottage cheese and ketchup' appearance). What is the biopsy hallmark and first-line drug?",
+      "options": [
+        {
+          "text": "Negri cytoplasmic inclusions; oral ribavirin",
+          "rationale": "Negri bodies are pathognomonic for rabies virus in Purkinje and hippocampal neurons."
+        },
+        {
+          "text": "Guarnieri cytoplasmic bodies; oral acyclovir",
+          "rationale": "Guarnieri bodies occur in poxviruses (smallpox/vaccinia), and acyclovir is ineffective against CMV."
+        },
+        {
+          "text": "Warthin-Finkeldey giant cells; oral oseltamivir",
+          "rationale": "Warthin-Finkeldey giant cells are seen in measles lymphoid tissue."
+        },
+        {
+          "text": "Owl's-eye intranuclear inclusions; IV ganciclovir or oral valganciclovir",
+          "rationale": "CMV (HHV-5) causes cytomegalic cells with basophilic 'owl's-eye' intranuclear inclusions; CMV retinitis occurs at CD4 <50/mm³ and is treated with oral valganciclovir or IV ganciclovir (phosphorylated by viral UL97 kinase)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E310",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Congenital CMV vs Congenital Toxoplasmosis",
+      "stem": "A newborn has microcephaly, blueberry-muffin petechial rash, hepatosplenomegaly, chorioretinitis, and sensorineural hearing loss. Head CT shows PERIVENTRICULAR intracranial calcifications. Which congenital infection is most likely?",
+      "options": [
+        {
+          "text": "Congenital Cytomegalovirus (CMV)",
+          "rationale": "CMV is the most common congenital viral infection and leading non-genetic cause of sensorineural hearing loss; it classically produces PERIVENTRICULAR calcifications (whereas congenital toxoplasmosis produces DIFFUSE parenchymal calcifications and hydrocephalus)."
+        },
+        {
+          "text": "Congenital Toxoplasma gondii infection",
+          "rationale": "Congenital toxoplasmosis typically causes diffuse scattered parenchymal calcifications, hydrocephalus, and chorioretinitis without classic periventricular lining."
+        },
+        {
+          "text": "Congenital Parvovirus B19 infection",
+          "rationale": "Parvovirus B19 causes severe fetal anemia and non-immune hydrops fetalis, not periventricular calcifications."
+        },
+        {
+          "text": "Congenital Herpes simplex virus type 2",
+          "rationale": "Neonatal HSV-2 is typically acquired intrapartum and causes vesicular skin/eye/mouth disease or temporal encephalitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E311",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HHV-6 Roseola Infantum (Exanthem Subitum)",
+      "stem": "A 10-month-old infant has 3 days of high fever (40 °C) while remaining playful, complicated by a brief febrile seizure. On day 4, the fever abruptly breaks and a blanching rose-pink maculopapular rash appears on the trunk and spreads outward. What is the virus?",
+      "options": [
+        {
+          "text": "Parvovirus B19 (erythema infectiosum)",
+          "rationale": "Parvovirus B19 causes fifth disease with bright red slapped cheeks and a lacy reticular body rash."
+        },
+        {
+          "text": "Human herpesvirus 6 (HHV-6)",
+          "rationale": "Roseola infantum (sixth disease / exanthem subitum) is caused by HHV-6 (less commonly HHV-7), uniquely characterized by 3–5 days of high fever that resolves abruptly right as a truncal maculopapular rash erupts."
+        },
+        {
+          "text": "Measles morbillivirus (rubeola)",
+          "rationale": "Measles rash begins at the hairline while fever is still peaking, accompanied by cough, coryza, conjunctivitis, and Koplik spots."
+        },
+        {
+          "text": "Coxsackievirus A16 (hand-foot-mouth)",
+          "rationale": "Coxsackievirus A16 causes painful oral ulcers and vesicles on the palms and soles."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E312",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HHV-8 Kaposi Sarcoma Pathogenesis",
+      "stem": "An HIV-positive man with a CD4 count of 90/mm³ presents with violaceous, non-blanching plaques on his hard palate and shins. Biopsy shows proliferating spindle cells, slit-like vascular spaces, and extravasated RBCs. Which virus drives this angioproliferative tumor?",
+      "options": [
+        {
+          "text": "Human papillomavirus type 16 (HPV-16)",
+          "rationale": "HPV-16 drives squamous cell carcinoma of the cervix, anus, and oropharynx via E6/E7."
+        },
+        {
+          "text": "Human T-lymphotropic virus 1 (HTLV-1)",
+          "rationale": "HTLV-1 causes adult T-cell leukemia/lymphoma with flower-shaped lymphocytes and hypercalcemia."
+        },
+        {
+          "text": "Human herpesvirus 8 (KSHV)",
+          "rationale": "HHV-8 (Kaposi sarcoma-associated herpesvirus) causes Kaposi sarcoma, primary effusion lymphoma, and multicentric Castleman disease via viral VEGF/IL-6 homologs driving endothelial spindle-cell proliferation."
+        },
+        {
+          "text": "Epstein-Barr virus (HHV-4)",
+          "rationale": "EBV causes Burkitt lymphoma and nasopharyngeal carcinoma, not spindle-cell Kaposi sarcoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E313",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Parvovirus B19 Aplastic Crisis & Receptor",
+      "stem": "A 9-year-old boy with hereditary spherocytosis develops sudden severe anemia (Hb 4.5 g/dL) with a reticulocyte count of 0.1%. Bone marrow shows giant pronormoblasts with intranuclear inclusions. Which unique genomic property and RBC receptor define Parvovirus B19?",
+      "options": [
+        {
+          "text": "Double-stranded DNA virus; CD46 complement receptor",
+          "rationale": "CD46 is used by measles virus and HHV-6, and Parvovirus is ssDNA (not dsDNA)."
+        },
+        {
+          "text": "Negative-sense RNA virus; sialic acid receptor",
+          "rationale": "Sialic acid is the receptor for influenza orthomyxoviruses."
+        },
+        {
+          "text": "Circular dsDNA virus; heparan sulfate receptor",
+          "rationale": "Parvovirus B19 has a linear ssDNA genome and binds erythrocyte P antigen."
+        },
+        {
+          "text": "Single-stranded DNA virus; globoside (P blood group) antigen",
+          "rationale": "Parvovirus B19 is the ONLY medically important single-stranded DNA (ssDNA) human virus (non-enveloped, icosahedral); it binds the P blood group antigen (globoside) on erythroid precursors, causing transient aplastic crisis in hemolytic anemias and hydrops fetalis in pregnancy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Parvovirus B19 Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482245/",
+          "locator": "Clinical Presentations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E314",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HPV E6 and E7 Oncoproteins",
+      "stem": "High-risk human papillomaviruses (HPV 16 and 18) integrate into host cervical epithelial DNA and drive malignant transformation to squamous cell carcinoma. Which two host tumor suppressor proteins are inactivated by viral E6 and E7 respectively?",
+      "options": [
+        {
+          "text": "E6 degrades p53; E7 inhibits Rb protein",
+          "rationale": "HPV E6 promotes ubiquitin-mediated degradation of p53 (blocking apoptosis/cell-cycle arrest), while E7 binds and inactivates retinoblastoma protein (Rb), releasing E2F to drive uncontrolled S-phase progression (mnemonic: E6-p53, E7-Rb)."
+        },
+        {
+          "text": "E6 inhibits Rb; E7 degrades p53",
+          "rationale": "The targets are reversed: E6 targets p53 and E7 targets Rb."
+        },
+        {
+          "text": "E6 activates BRCA1; E7 degrades APC",
+          "rationale": "HPV oncoproteins specifically neutralize p53 and Rb, not BRCA1 or APC."
+        },
+        {
+          "text": "E6 cleaves Bcl-2; E7 activates c-myc",
+          "rationale": "E6/E7 act by disabling p53 and Rb tumor suppressors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Diagnostic Virology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E315",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HPV Serotypes: Warts vs Carcinoma",
+      "stem": "A 24-year-old man presents with cauliflower-like, flesh-colored perianal condylomata acuminata (anogenital warts). Which HPV serotypes account for >90% of benign anogenital warts and recurrent respiratory papillomatosis?",
+      "options": [
+        {
+          "text": "High-risk HPV types 16 and 18",
+          "rationale": "HPV 16 and 18 cause ~70% of cervical and oropharyngeal cancers rather than benign condylomata."
+        },
+        {
+          "text": "Low-risk HPV types 6 and 11",
+          "rationale": "Low-risk HPV-6 and HPV-11 remain episomal and cause >90% of benign condylomata acuminata and laryngeal papillomatosis; high-risk HPV-16, 18, 31, 33, 45 integrate into host DNA to cause anogenital and oropharyngeal cancers."
+        },
+        {
+          "text": "Cutaneous HPV types 1, 2, and 4",
+          "rationale": "HPV 1, 2, and 4 cause common plantar and palmar skin warts (verruca vulgaris)."
+        },
+        {
+          "text": "Epidermodysplasia HPV types 5 and 8",
+          "rationale": "HPV 5 and 8 cause squamous cell carcinoma in epidermodysplasia verruciformis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Diagnostic Virology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E316",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "JC Polyomavirus & Progressive Multifocal Leukoencephalopathy",
+      "stem": "An HIV-positive woman (CD4 45/mm³) or a multiple sclerosis patient on natalizumab develops subacute hemiparesis, visual field cuts, and cognitive decline. Brain MRI shows non-enhancing, asymmetric multifocal white matter T2 hyperintensities without mass effect. Which virus causes this?",
+      "options": [
+        {
+          "text": "BK polyomavirus causing hemorrhagic cystitis",
+          "rationale": "BK polyomavirus reactivates in renal/HSCT transplant recipients to cause ureteral stenosis, nephropathy, and hemorrhagic cystitis."
+        },
+        {
+          "text": "Toxoplasma gondii causing ring-enhancing lesions",
+          "rationale": "CNS toxoplasmosis produces multiple RING-ENHANCING lesions with surrounding edema and mass effect."
+        },
+        {
+          "text": "JC polyomavirus infecting oligodendrocytes (PML)",
+          "rationale": "Reactivation of latent JC polyomavirus in severely immunocompromised or natalizumab-treated patients causes lytic infection of oligodendrocytes, leading to demyelinating Progressive Multifocal Leukoencephalopathy (PML)."
+        },
+        {
+          "text": "Cytomegalovirus causing periventricular ventriculitis",
+          "rationale": "CMV causes periventricular enhancement/ventriculitis, not asymmetric non-enhancing white matter PML."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E317",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "BK Polyomavirus in Renal Transplant",
+      "stem": "Six months after a kidney transplant, a patient develops rising serum creatinine. Urine cytology reveals 'decoy cells' with large basophilic intranuclear viral inclusions, and biopsy confirms tubulointerstitial nephritis. Which DNA virus is responsible?",
+      "options": [
+        {
+          "text": "Adenovirus type 40 and 41",
+          "rationale": "Adenovirus 40/41 cause infantile gastroenteritis (though AdV 11/21 can cause hemorrhagic cystitis, decoy cells + renal transplant nephropathy are classic for BK virus)."
+        },
+        {
+          "text": "Human herpesvirus 8 (HHV-8)",
+          "rationale": "HHV-8 causes Kaposi sarcoma, not tubular decoy-cell nephropathy."
+        },
+        {
+          "text": "Parvovirus B19",
+          "rationale": "Parvovirus B19 causes pure red cell aplasia in transplant recipients, not urothelial decoy cells."
+        },
+        {
+          "text": "BK polyomavirus",
+          "rationale": "BK polyomavirus (naked circular dsDNA virus) remains latent in urothelium and reactivates under immunosuppression, causing BK nephropathy in kidney transplants (decoy cells in urine) and hemorrhagic cystitis in HSCT recipients; manage by reducing immunosuppression."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E318",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Adenovirus Clinical Syndromes",
+      "stem": "A military boot camp experiences an outbreak of acute febrile pharyngitis, follicular conjunctivitis, and pneumonia; separately, a child develops hemorrhagic cystitis. Which non-enveloped dsDNA virus with penton-base fiber spikes causes these syndromes?",
+      "options": [
+        {
+          "text": "Adenovirus (serotypes 4/7 respiratory; 11/21 cystitis)",
+          "rationale": "Adenovirus is a non-enveloped icosahedral dsDNA virus with characteristic vertex fiber projections; it causes military acute respiratory disease (4, 7), pharyngoconjunctival fever (3, 7), epidemic keratoconjunctivitis (8, 19, 37), hemorrhagic cystitis (11, 21), and infantile diarrhea (40, 41)."
+        },
+        {
+          "text": "Respiratory syncytial virus (Paramyxoviridae)",
+          "rationale": "RSV is an enveloped RNA virus causing bronchiolitis in infants, not military keratoconjunctivitis and hemorrhagic cystitis."
+        },
+        {
+          "text": "Rhinovirus (Picornaviridae)",
+          "rationale": "Rhinovirus is an acid-labile RNA virus restricted to the upper respiratory tract (common cold)."
+        },
+        {
+          "text": "Molluscum contagiosum virus (Poxviridae)",
+          "rationale": "Molluscum contagiosum causes pearly umbilicated skin papules, not febrile pharyngoconjunctivitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Diagnostic Virology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E319",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Poxviruses: Cytoplasmic Replication & Molluscum",
+      "stem": "A 6-year-old boy who attends swimming classes presents with multiple discrete, 3-mm flesh-colored, dome-shaped papules with central umbilication on his trunk. Biopsy shows large eosinophilic cytoplasmic inclusions (Henderson-Paterson bodies). What unique replication site do all Poxviruses share?",
+      "options": [
+        {
+          "text": "Replicate inside host nucleoli via reverse transcriptase",
+          "rationale": "Poxviruses do not use reverse transcriptase or enter the nucleus."
+        },
+        {
+          "text": "Replicate entirely in host cytoplasm using viral RNA polymerase",
+          "rationale": "Unlike all other DNA viruses (which replicate in the host nucleus), Poxviruses (variola, mpox, vaccinia, molluscum contagiosum) are large brick-shaped dsDNA viruses that carry their own DNA-dependent RNA polymerase and replicate exclusively in the cytoplasm."
+        },
+        {
+          "text": "Replicate via segmented RNA intermediates in ER",
+          "rationale": "Poxviruses have a single linear dsDNA genome, not segmented RNA."
+        },
+        {
+          "text": "Integrate permanently into host nuclear chromosomes",
+          "rationale": "Poxviruses remain strictly cytoplasmic and do not integrate into host chromosomal DNA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Diagnostic Virology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E320",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mpox (Monkeypox) Clinical Distinction",
+      "stem": "A 33-year-old traveler develops fever, prominent cervical and inguinal lymphadenopathy, followed by deep-seated, well-circumscribed umbilicated vesiculopustular lesions in the same stage of development. What clinical feature classically distinguished mpox from smallpox?",
+      "options": [
+        {
+          "text": "Asynchronous crops of superficial dewdrops",
+          "rationale": "Asynchronous superficial crops are characteristic of varicella (chickenpox), not mpox."
+        },
+        {
+          "text": "Absence of any systemic febrile prodrome",
+          "rationale": "Classic mpox typically has a febrile prodrome with headache, myalgia, and lymphadenopathy."
+        },
+        {
+          "text": "Prominent lymphadenopathy during the febrile prodrome",
+          "rationale": "Mpox (Orthopoxvirus) closely resembles smallpox with synchronous deep umbilicated pustules, but prominent lymphadenopathy (submandibular, cervical, inguinal) is a key clinical hallmark of mpox that was absent in smallpox."
+        },
+        {
+          "text": "Presence of Koplik spots on buccal mucosa",
+          "rationale": "Koplik spots are pathognomonic for measles, not orthopoxviruses."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Diagnostic Virology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E321",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B Unique Replication Cycle",
+      "stem": "Hepatitis B virus (Hepadnaviridae) is the only human DNA virus that replicates through an RNA intermediate. Which viral enzyme converts pregenomic RNA back into partially double-stranded circular DNA inside the maturing core?",
+      "options": [
+        {
+          "text": "Host cellular telomerase reverse transcriptase",
+          "rationale": "HBV encodes its own viral reverse transcriptase/DNA polymerase."
+        },
+        {
+          "text": "Viral RNA-dependent RNA polymerase (NS5B)",
+          "rationale": "NS5B is the RNA-dependent RNA polymerase of Hepatitis C virus (an RNA virus)."
+        },
+        {
+          "text": "Viral thymidine kinase phosphotransferase",
+          "rationale": "Thymidine kinase is encoded by herpesviruses (HSV/VZV), not HBV."
+        },
+        {
+          "text": "HBV DNA polymerase with reverse transcriptase activity",
+          "rationale": "After host RNA polymerase II transcribes nuclear cccDNA into pregenomic RNA, HBV's own multifunctional DNA polymerase acts as a reverse transcriptase to synthesize negative-strand DNA and then partial positive-strand DNA—explaining why nucleos(t)ide analogs like tenofovir/entecavir suppress HBV."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology and Chronic Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E322",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B Window Period Serology",
+      "stem": "A 30-year-old healthcare worker recovering from acute icteric Hepatitis B has the following serology: HBsAg negative, Anti-HBs negative, Anti-HBc IgM positive, Anti-HBe positive. What phase of infection does this represent?",
+      "options": [
+        {
+          "text": "Acute Hepatitis B window period",
+          "rationale": "During the 'window period' between clearance of HBsAg and the rise of detectable neutralizing Anti-HBs, Anti-HBc IgM is the ONLY positive marker proving acute HBV infection."
+        },
+        {
+          "text": "Immunity following recombinant HBV vaccination",
+          "rationale": "Vaccination produces isolated Anti-HBs (+) with ALL other markers (HBsAg, Anti-HBc) negative."
+        },
+        {
+          "text": "Resolved past Hepatitis B infection",
+          "rationale": "Resolved infection shows HBsAg (-), Anti-HBs (+), and Anti-HBc IgG (+) (not IgM)."
+        },
+        {
+          "text": "High-infectivity chronic active Hepatitis B",
+          "rationale": "Chronic active HBV shows HBsAg (+) for >6 months, HBeAg (+), and Anti-HBc IgG (+)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology and Chronic Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E323",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B Vaccination Serologic Profile",
+      "stem": "A medical student undergoes pre-clinical serologic screening after completing the 3-dose recombinant Hepatitis B vaccine series. Which serologic profile confirms vaccine-induced immunity without prior natural infection?",
+      "options": [
+        {
+          "text": "Anti-HBs positive AND Anti-HBc IgG positive",
+          "rationale": "Both Anti-HBs and Anti-HBc IgG positivity indicates immunity from PAST NATURAL HBV infection."
+        },
+        {
+          "text": "Anti-HBs positive; HBsAg and Anti-HBc both negative",
+          "rationale": "The recombinant HBV vaccine contains only purified HBsAg (no HBcAg core protein); therefore vaccinated individuals develop isolated Anti-HBs positivity (>10 mIU/mL) while remaining strictly Anti-HBc negative."
+        },
+        {
+          "text": "HBsAg positive AND Anti-HBs positive",
+          "rationale": "HBsAg positivity indicates active infection, not routine vaccine immunity."
+        },
+        {
+          "text": "Isolated Anti-HBc IgM positive alone",
+          "rationale": "Isolated Anti-HBc IgM indicates the acute HBV window period."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Viral Hepatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "Hepatitis A through E",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E324",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B High-Infectivity Marker (HBeAg)",
+      "stem": "A pregnant woman tests HBsAg-positive during antenatal screening. Which additional serologic marker best correlates with high circulating HBV DNA levels, active viral replication, and ~90% risk of vertical perinatal transmission if no prophylaxis is given?",
+      "options": [
+        {
+          "text": "Hepatitis B core antigen (HBcAg) in serum",
+          "rationale": "HBcAg remains inside hepatocytes/virions and does NOT circulate freely in serum."
+        },
+        {
+          "text": "Anti-HBe antibody positivity",
+          "rationale": "Seroconversion to Anti-HBe generally correlates with lower infectivity (except in precore mutant strains)."
+        },
+        {
+          "text": "Hepatitis B e antigen (HBeAg)",
+          "rationale": "HBeAg is a soluble secretory protein processed from the precore/core gene that indicates active viral replication and high infectivity (high HBV DNA); HBsAg+/HBeAg+ mothers carry ~90% vertical transmission risk without birth-dose HBIG + vaccine."
+        },
+        {
+          "text": "Anti-HBs protective antibody titer",
+          "rationale": "Anti-HBs is a neutralizing protective antibody indicating immunity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology and Chronic Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E325",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B Precore Mutant Paradox",
+      "stem": "A chronic Hepatitis B patient has persistently elevated ALT, high HBV DNA viral load (10^7 IU/mL), and HBsAg positivity, yet tests NEGATIVE for HBeAg and positive for Anti-HBe. What viral mutation explains this?",
+      "options": [
+        {
+          "text": "Surface gene deletion eliminating HBsAg expression",
+          "rationale": "HBsAg is still positive in this patient; surface escape mutants affect Anti-HBs recognition."
+        },
+        {
+          "text": "Superinfection with Hepatitis A picornavirus",
+          "rationale": "HAV coinfection does not account for high HBV DNA with negative HBeAg."
+        },
+        {
+          "text": "Spontaneous clearance of hepatic cccDNA",
+          "rationale": "High HBV DNA (10^7 IU/mL) confirms active replication rather than viral clearance."
+        },
+        {
+          "text": "Precore stop-codon mutation abolishing HBeAg synthesis",
+          "rationale": "A G1896A stop-codon mutation in the precore region prevents secretion of HBeAg while permitting continued viral replication and hepatic inflammation (HBeAg-negative chronic Hepatitis B)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology and Chronic Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E326",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B Chronicity Age Risk",
+      "stem": "What is the approximate risk of progressing to chronic Hepatitis B infection following perinatal (vertical) transmission to a newborn compared to acute infection in an immunocompetent adult?",
+      "options": [
+        {
+          "text": "~90% in neonates versus <5% in adults",
+          "rationale": "Due to neonatal immune tolerance, >90% of perinatally infected infants develop chronic HBV, whereas >95% of immunocompetent adults spontaneously clear acute HBV (<5% become chronic)."
+        },
+        {
+          "text": "<5% in neonates versus ~90% in adults",
+          "rationale": "The age relationship is the exact inverse: younger age at infection yields much higher chronicity."
+        },
+        {
+          "text": "~50% equally in both neonates and adults",
+          "rationale": "Chronicity drops sharply with age (~90% neonate, ~25–30% young child, <5% adult)."
+        },
+        {
+          "text": "~80% in both neonates and adults like HCV",
+          "rationale": "High adult chronicity (~75–85%) is characteristic of Hepatitis C, not Hepatitis B."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology and Chronic Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E327",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B Extrahepatic Manifestations",
+      "stem": "A 48-year-old man with chronic Hepatitis B presents with hypertension, mononeuritis multiplex, abdominal angina, and renal microaneurysms on angiography. Which systemic vasculitis is classically associated with chronic HBV?",
+      "options": [
+        {
+          "text": "Mixed essential cryoglobulinemia vasculitis",
+          "rationale": "Type II/III mixed cryoglobulinemia is classically associated with chronic Hepatitis C virus."
+        },
+        {
+          "text": "Polyarteritis nodosa (PAN)",
+          "rationale": "Chronic HBV is classically associated with Polyarteritis Nodosa (Type III immune-complex medium-vessel vasculitis sparing the lungs) and membranous nephropathy, whereas chronic HCV is linked to mixed essential cryoglobulinemia and membranoproliferative GN."
+        },
+        {
+          "text": "Granulomatosis with polyangiitis (c-ANCA)",
+          "rationale": "GPA is an ANCA-associated small-vessel vasculitis unrelated to chronic HBV."
+        },
+        {
+          "text": "Temporal giant cell arteritis",
+          "rationale": "Giant cell arteritis affects elderly patients' large cranial arteries without HBV association."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology and Chronic Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E328",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis D Virus Coinfection vs Superinfection",
+      "stem": "A patient with known chronic HBsAg-positive Hepatitis B suddenly develops fulminant hepatic failure with a high risk of rapid progression to cirrhosis. Serology reveals positive Anti-HDV IgM. Why does HDV require HBV to replicate?",
+      "options": [
+        {
+          "text": "Requires HBV reverse transcriptase to replicate RNA",
+          "rationale": "HDV replicates its RNA via host cellular RNA polymerase II, borrowing ONLY HBsAg from HBV."
+        },
+        {
+          "text": "Requires HAV capsid proteins for fecal-oral spread",
+          "rationale": "HDV is parenterally transmitted and depends exclusively on HBV, not HAV."
+        },
+        {
+          "text": "Defective RNA virus requiring HBV HBsAg envelope",
+          "rationale": "Hepatitis D virus (delta agent) is a defective, circular ssRNA viroid-like virus that cannot assemble its outer envelope without borrowing HBV's HBsAg coat; HDV SUPERINFECTION of a chronic HBV carrier carries the highest risk of fulminant hepatitis and cirrhosis."
+        },
+        {
+          "text": "Requires HCV NS3 protease for polyprotein cleavage",
+          "rationale": "HDV has no dependence on Hepatitis C virus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Viral Hepatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "Hepatitis A through E",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E329",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis C High Chronicity & Diagnosis",
+      "stem": "A 50-year-old man who received a blood transfusion in 1990 tests reactive on a routine Anti-HCV ELISA screening test. Why does Hepatitis C progress to chronic infection in 75–85% of adults, and what confirms active infection?",
+      "options": [
+        {
+          "text": "Integration into host DNA; recombinant immunoblot",
+          "rationale": "HCV is a cytoplasmic positive-sense RNA flavivirus that NEVER integrates into host chromosomal DNA."
+        },
+        {
+          "text": "Lifelong latency in dorsal root ganglia; liver biopsy",
+          "rationale": "HCV does not establish neuronal latency; HCV RNA PCR is the standard confirmatory test."
+        },
+        {
+          "text": "Complete absence of host antibody response; Anti-HCV IgM",
+          "rationale": "Patients do mount Anti-HCV antibodies, which are non-neutralizing; PCR is required to confirm active viremia."
+        },
+        {
+          "text": "Error-prone RNA polymerase causing quasispecies; HCV RNA PCR",
+          "rationale": "HCV's RNA-dependent RNA polymerase lacks 3'-to-5' proofreading, generating hypervariable E2 envelope quasispecies that constantly evade host antibodies; because Anti-HCV persists even after spontaneous/treated clearance, quantitative HCV RNA PCR confirms active infection."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Viral Hepatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "Hepatitis A through E",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E330",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis C Direct-Acting Antiviral Targets",
+      "stem": "A patient with chronic Hepatitis C (any genotype 1–6) is cured in 12 weeks with sofosbuvir plus velpatasvir (SVR12 >95%). Which two non-structural HCV proteins are inhibited by the '-buvir' and '-asvir' drug classes?",
+      "options": [
+        {
+          "text": "NS5B RNA polymerase and NS5A replication protein",
+          "rationale": "HCV DAA suffix targets: '-previr' (glecaprevir, grazoprevir) = NS3/4A protease inhibitor; '-asvir' (velpatasvir, ledipasvir, pibrentasvir) = NS5A inhibitor; '-buvir' (sofosbuvir) = NS5B RNA-dependent RNA polymerase inhibitor."
+        },
+        {
+          "text": "NS3/4A protease and E2 viral entry glycoprotein",
+          "rationale": "NS3/4A protease inhibitors end in '-previr', not '-buvir' or '-asvir'."
+        },
+        {
+          "text": "Viral reverse transcriptase and integrase enzyme",
+          "rationale": "Reverse transcriptase and integrase are HIV retroviral targets, not HCV targets."
+        },
+        {
+          "text": "HBV cccDNA helicase and viral thymidine kinase",
+          "rationale": "HCV is an RNA virus lacking cccDNA and thymidine kinase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Viral Hepatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "Hepatitis A through E",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E331",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis E Fulminant Failure in Pregnancy",
+      "stem": "During a municipal water-pipe contamination outbreak in northern India, a 26-year-old woman in her third trimester of pregnancy develops acute jaundice, coagulopathy (INR 3.4), and hepatic encephalopathy (case fatality ~20–25%). Which virus is classically responsible?",
+      "options": [
+        {
+          "text": "Hepatitis A virus (Picornaviridae, naked ssRNA)",
+          "rationale": "HAV also spreads via contaminated water, but does NOT cause the uniquely high 20–25% third-trimester maternal mortality seen with HEV."
+        },
+        {
+          "text": "Hepatitis E virus (Hepeviridae, naked ssRNA)",
+          "rationale": "Hepatitis E virus (fecal-oral, waterborne outbreaks in India/Asia; genotype 1/2) is a non-enveloped ssRNA virus that causes self-limited acute hepatitis in most adults but carries a ~20–25% mortality from fulminant hepatic failure in third-trimester pregnant women."
+        },
+        {
+          "text": "Hepatitis B virus (Hepadnaviridae, dsDNA)",
+          "rationale": "HBV is bloodborne/sexual/vertical, not a waterborne municipal outbreak agent."
+        },
+        {
+          "text": "Hepatitis C virus (Flaviviridae, enveloped ssRNA)",
+          "rationale": "HCV is bloodborne and rarely causes acute fulminant hepatic failure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Viral Hepatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "Hepatitis A through E",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E332",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis A Transmission & Diagnosis",
+      "stem": "Three weeks after eating raw shellfish at a coastal restaurant, a 22-year-old man develops acute fever, anorexia, dark urine, tender hepatomegaly, and ALT of 2,400 U/L. Which serologic test confirms acute Hepatitis A, and what is the risk of chronic hepatitis?",
+      "options": [
+        {
+          "text": "Serum Anti-HAV IgG; 15% risk of chronicity",
+          "rationale": "Anti-HAV IgG indicates past infection or vaccination immunity, and HAV never becomes chronic."
+        },
+        {
+          "text": "Fecal HAV antigen; 50% progression to cirrhosis",
+          "rationale": "HAV does not progress to chronic hepatitis or cirrhosis."
+        },
+        {
+          "text": "Serum Anti-HAV IgM; zero risk of chronicity",
+          "rationale": "HAV (non-enveloped positive-sense ssRNA Picornavirus) spreads fecal-orally (shellfish, contaminated water), is diagnosed by serum Anti-HAV IgM, and NEVER causes chronic hepatitis or a carrier state."
+        },
+        {
+          "text": "Serum HBsAg; 5% risk of chronicity",
+          "rationale": "HBsAg diagnoses Hepatitis B, not Hepatitis A."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Viral Hepatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "Hepatitis A through E",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E333",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B Antiviral First-Line Therapy",
+      "stem": "A 42-year-old man with chronic Hepatitis B, elevated ALT, cirrhosis, and HBV DNA of 10^6 IU/mL requires long-term oral antiviral therapy with the highest barrier to viral resistance. Which agents are first-line?",
+      "options": [
+        {
+          "text": "Lamivudine monotherapy for 5 years",
+          "rationale": "Lamivudine rapidly selects for rtM204V/I (YMDD) resistance mutations in up to 70% of patients over 5 years."
+        },
+        {
+          "text": "Oral acyclovir three times daily",
+          "rationale": "Acyclovir has no clinically useful activity against HBV reverse transcriptase."
+        },
+        {
+          "text": "Sofosbuvir plus velpatasvir for 12 weeks",
+          "rationale": "Sofosbuvir/velpatasvir is a Hepatitis C DAA regimen with zero activity against HBV."
+        },
+        {
+          "text": "Tenofovir (TDF/TAF) or entecavir",
+          "rationale": "Tenofovir (TDF or TAF) and entecavir are nucleos(t)ide reverse transcriptase inhibitors with extremely high genetic barriers to resistance, making them first-line chronic HBV therapy (replacing lamivudine, which has high YMDD resistance)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology and Chronic Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E334",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "DNA Virus Symmetry & Envelopes",
+      "stem": "All medically important DNA viruses have icosahedral capsid symmetry EXCEPT one large brick-shaped family with complex symmetry, and all are double-stranded EXCEPT one small family. Which two families are these exceptions?",
+      "options": [
+        {
+          "text": "Poxviridae (complex brick) and Parvoviridae (ssDNA)",
+          "rationale": "High-yield virology rule: All DNA viruses are dsDNA EXCEPT Parvoviridae (ssDNA); all have icosahedral symmetry EXCEPT Poxviridae (complex brick-shaped); all replicate in the nucleus EXCEPT Poxviridae (cytoplasm)."
+        },
+        {
+          "text": "Herpesviridae (helical) and Adenoviridae (ssDNA)",
+          "rationale": "Both Herpesviridae and Adenoviridae are icosahedral dsDNA viruses."
+        },
+        {
+          "text": "Hepadnaviridae (complex) and Papillomaviridae (ssDNA)",
+          "rationale": "Both Hepadnaviridae and Papillomaviridae are icosahedral dsDNA viruses (HBV is partially dsDNA)."
+        },
+        {
+          "text": "Polyomaviridae (helical) and Herpesviridae (ssDNA)",
+          "rationale": "Both Polyomaviridae and Herpesviridae are icosahedral dsDNA viruses."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Diagnostic Virology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E335",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Non-Enveloped (Naked) DNA Viruses",
+      "stem": "Naked (non-enveloped) viruses lack a lipid bilayer and therefore resist drying, gastric acid, detergents, and alcohol hand rubs. Which mnemonic groups all three medically important naked DNA virus families?",
+      "options": [
+        {
+          "text": "HHP: Herpesvirus, Hepadnavirus, Poxvirus",
+          "rationale": "Herpesviruses, Hepadnaviruses, and Poxviruses are the ENVELOPED DNA virus families."
+        },
+        {
+          "text": "PAP: Parvovirus, Adenovirus, Papillomavirus/Polyomavirus",
+          "rationale": "Naked DNA viruses = Parvoviridae, Adenoviridae, Papillomaviridae, and Polyomaviridae (all other DNA viruses—Herpesviridae, Hepadnaviridae, Poxviridae—are enveloped)."
+        },
+        {
+          "text": "CPR: Coronavirus, Paramyxovirus, Retrovirus",
+          "rationale": "Coronaviruses, Paramyxoviruses, and Retroviruses are enveloped RNA viruses."
+        },
+        {
+          "text": "PFR: Picornavirus, Flavivirus, Rhabdovirus",
+          "rationale": "Flaviviruses and Rhabdoviruses are enveloped RNA viruses."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Diagnostic Virology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E336",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Herpes Simplex Keratitis Dendritic Ulcer",
+      "stem": "A 38-year-old man presents with a painful red eye, photophobia, and decreased corneal sensation. Slit-lamp examination with fluorescein dye reveals a branching 'dendritic' corneal ulcer with terminal bulbs. What topical treatment is strictly CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Oral valacyclovir antiviral therapy",
+          "rationale": "Oral acyclovir or valacyclovir is safe and effective for HSV epithelial keratitis."
+        },
+        {
+          "text": "Topical ganciclovir ophthalmic gel",
+          "rationale": "Topical ganciclovir 0.15% gel is a first-line topical antiviral for HSV dendritic keratitis."
+        },
+        {
+          "text": "Topical ophthalmic corticosteroids alone",
+          "rationale": "HSV-1 epithelial dendritic keratitis is treated with topical ganciclovir/trifluridine or oral acyclovir/valacyclovir; topical steroids promote unchecked viral replication and can worsen a dendritic ulcer into a deep geographic ulcer or corneal perforation."
+        },
+        {
+          "text": "Gentle mechanical epithelial debridement",
+          "rationale": "Gentle debridement can be used as an adjunct alongside antiviral therapy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E337",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Herpes B Virus (Macacine alphaherpesvirus 1)",
+      "stem": "A primate research technician is bitten on the forearm by a captive rhesus macaque monkey and 10 days later develops vesicles at the bite site followed by rapidly progressive ascending myelitis and fatal encephalomyelitis. Which zoonotic herpesvirus is responsible?",
+      "options": [
+        {
+          "text": "Human herpesvirus 6 (Roseolovirus)",
+          "rationale": "HHV-6 causes benign childhood roseola infantum, not macaque-bite encephalomyelitis."
+        },
+        {
+          "text": "Varicella-zoster virus (HHV-3)",
+          "rationale": "VZV is strictly a human pathogen without a macaque reservoir."
+        },
+        {
+          "text": "Epstein-Barr virus (HHV-4)",
+          "rationale": "EBV is transmitted via human saliva and causes infectious mononucleosis."
+        },
+        {
+          "text": "Herpes B virus (Cercopithecine herpesvirus 1)",
+          "rationale": "Herpes B virus (Macacine alphaherpesvirus 1) is benign in macaques (like HSV in humans) but causes >70% fatal ascending encephalomyelitis in humans after bites/scratches; immediate wound scrubbing and prophylactic valacyclovir (or IV acyclovir/ganciclovir if symptomatic) are critical."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E338",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ramsay Hunt Syndrome (Herpes Zoster Oticus)",
+      "stem": "A 60-year-old man presents with acute unilateral lower motor neuron facial paralysis, severe otalgia, loss of taste on the anterior two-thirds of the tongue, and painful vesicles in the external auditory canal and pinna. Where did VZV reactivate?",
+      "options": [
+        {
+          "text": "Geniculate ganglion of facial nerve (CN VII)",
+          "rationale": "Ramsay Hunt syndrome (herpes zoster oticus) is caused by VZV reactivation in the geniculate ganglion of CN VII, causing ipsilateral facial palsy, auricular vesicles, and often vestibulocochlear symptoms (tinnitus/vertigo); treat with valacyclovir plus prednisone."
+        },
+        {
+          "text": "Trigeminal ganglion of fifth nerve (CN V)",
+          "rationale": "Trigeminal ganglion reactivation causes facial/ophthalmic zoster without CN VII paralysis."
+        },
+        {
+          "text": "Nodose ganglion of vagus nerve (CN X)",
+          "rationale": "Vagal ganglion involvement does not produce classic facial palsy and external ear canal vesicles."
+        },
+        {
+          "text": "Spiral ganglion of cochlear nerve (CN VIII)",
+          "rationale": "The facial motor palsy and pinna vesicles localize primary reactivation to the CN VII geniculate ganglion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E339",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "CMV Prophylaxis in Solid Organ Transplant",
+      "stem": "Which donor (D) and recipient (R) CMV serostatus pairing carries the HIGHEST risk of severe tissue-invasive CMV disease after kidney or liver transplantation, requiring universal valganciclovir prophylaxis?",
+      "options": [
+        {
+          "text": "CMV-seronegative donor into seronegative recipient (D-/R-)",
+          "rationale": "D-/R- carries the lowest risk of CMV infection post-transplant."
+        },
+        {
+          "text": "CMV-seropositive donor into seronegative recipient (D+/R-)",
+          "rationale": "A CMV-naive recipient receiving an organ harboring latent CMV from a seropositive donor (D+/R-) lacks preexisting CMV-specific T-cell immunity and faces the highest risk of primary severe CMV disease."
+        },
+        {
+          "text": "CMV-seronegative donor into seropositive recipient (D-/R+)",
+          "rationale": "D-/R+ carries moderate risk of endogenous reactivation, lower than primary D+/R- mismatch."
+        },
+        {
+          "text": "CMV-seropositive donor into seropositive recipient (D+/R+)",
+          "rationale": "D+/R+ recipients have preexisting immunity and lower risk than D+/R-."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E340",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "CMV Ganciclovir Resistance Mutation",
+      "stem": "A lung transplant recipient on prolonged valganciclovir develops rising CMV DNAemia. Sequencing reveals a mutation in the viral UL97 gene. Why does a UL97 mutation cause ganciclovir resistance while leaving foscarnet and cidofovir active?",
+      "options": [
+        {
+          "text": "UL97 encodes viral reverse transcriptase enzyme",
+          "rationale": "CMV is a dsDNA herpesvirus and has no reverse transcriptase."
+        },
+        {
+          "text": "UL97 encodes the viral capsid penton fiber",
+          "rationale": "Penton fibers are structural proteins of Adenovirus, not CMV."
+        },
+        {
+          "text": "UL97 protein kinase phosphorylates ganciclovir to active form",
+          "rationale": "Ganciclovir requires initial phosphorylation by CMV's UL97 phosphotransferase (protein kinase); UL97 mutations confer ganciclovir resistance, whereas foscarnet and cidofovir bypass UL97 (though UL54 DNA polymerase mutations can confer cross-resistance)."
+        },
+        {
+          "text": "UL97 cleaves host MHC class II invariant chain",
+          "rationale": "UL97 is the viral protein kinase responsible for monophosphorylating ganciclovir."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E341",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "EBV Oral Hairy Leukoplakia",
+      "stem": "An untreated HIV-positive man (CD4 120/mm³) has asymptomatic, corrugated, white vertical plaques along the lateral borders of his tongue that CANNOT be scraped off with a tongue depressor. What virus causes this benign lesion?",
+      "options": [
+        {
+          "text": "Candida albicans pseudohyphal overgrowth",
+          "rationale": "Oral thrush plaques scrape off easily revealing an erythematous bleeding base."
+        },
+        {
+          "text": "Human papillomavirus type 16 dysplasia",
+          "rationale": "HPV-16 causes oropharyngeal squamous cell carcinoma, not lateral-tongue hairy leukoplakia."
+        },
+        {
+          "text": "Herpes simplex virus type 1 ulceration",
+          "rationale": "HSV-1 causes painful punched-out mucosal ulcers, not painless corrugated non-scrapable white plaques."
+        },
+        {
+          "text": "Epstein-Barr virus (EBV) productive epithelial replication",
+          "rationale": "Oral hairy leukoplakia is caused by active EBV replication in lateral tongue squamous epithelium in immunocompromised hosts; unlike oral candidiasis (thrush), it cannot be scraped off and is NOT premalignant."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E342",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Parvovirus B19 Adult Presentation",
+      "stem": "A 32-year-old kindergarten teacher develops acute-onset symmetric pain and swelling of the small joints of her hands, wrists, and knees lasting 3 weeks, without a facial rash, shortly after a 'fifth disease' outbreak at her school. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Parvovirus B19 immune-complex polyarthropathy",
+          "rationale": "In adults (especially women), acute Parvovirus B19 infection frequently presents without the classic slapped-cheek rash, instead causing symmetric small-joint polyarthralgia/arthritis mimicking acute rheumatoid arthritis (IgM anti-B19 positive, self-limited)."
+        },
+        {
+          "text": "Chikungunya alphavirus chronic arthritis",
+          "rationale": "While chikungunya causes severe polyarthralgia, the kindergarten fifth-disease outbreak directly points to Parvovirus B19."
+        },
+        {
+          "text": "Neisseria gonorrhoeae septic monoarthritis",
+          "rationale": "Gonococcal arthritis presents as asymmetric tenosynovitis/monoarthritis with distal pustules."
+        },
+        {
+          "text": "Acute rheumatic fever migratory large-joint arthritis",
+          "rationale": "ARF causes migratory large-joint arthritis after GAS pharyngitis, not symmetric small-joint arthropathy after fifth disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Parvovirus B19 Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482245/",
+          "locator": "Clinical Presentations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E343",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Parvovirus B19 Hydrops Fetalis",
+      "stem": "A pregnant woman at 18 weeks' gestation is exposed to her son with erythema infectiosum. Fetal ultrasound 4 weeks later shows ascites, pleural effusion, skin edema, and elevated middle cerebral artery peak systolic velocity. What is the mechanism of fetal hydrops?",
+      "options": [
+        {
+          "text": "Direct viral destruction of fetal myocardium alone",
+          "rationale": "While myocarditis can contribute, the primary driver of B19 hydrops is profound aplastic fetal anemia."
+        },
+        {
+          "text": "Lysis of fetal erythroid precursors causing severe anemia",
+          "rationale": "Parvovirus B19 crosses the placenta and destroys rapidly dividing fetal erythroid progenitors in the liver/bone marrow, causing profound fetal anemia, high-output cardiac failure, and non-immune hydrops fetalis (treated with intrauterine RBC transfusion)."
+        },
+        {
+          "text": "Maternal anti-D IgG hemolysis of fetal RBCs",
+          "rationale": "Anti-D IgG causes immune hydrops (erythroblastosis fetalis), whereas B19 causes non-immune hydrops."
+        },
+        {
+          "text": "Obstruction of fetal portal vein by granulomas",
+          "rationale": "Parvovirus B19 does not produce hepatic granulomas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Parvovirus B19 Infection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482245/",
+          "locator": "Clinical Presentations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E344",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B Occupational Needlestick PEP",
+      "stem": "An unvaccinated medical intern sustains a deep percutaneous needlestick injury from a patient known to be HBsAg-positive. What is the recommended post-exposure prophylaxis (PEP) within 24 hours?",
+      "options": [
+        {
+          "text": "Reassurance only without HBIG or vaccine",
+          "rationale": "Unvaccinated exposure to HBsAg+ blood carries up to 30% transmission risk and requires immediate active-passive PEP."
+        },
+        {
+          "text": "Oral tenofovir for 28 days without vaccine",
+          "rationale": "28-day antiretroviral PEP is for HIV exposure; HBV PEP relies on HBIG plus HBV vaccination."
+        },
+        {
+          "text": "Both HBIG and full 3-dose HBV vaccine series",
+          "rationale": "An unvaccinated (or known non-responder) healthcare worker exposed to HBsAg-positive blood must receive both Hepatitis B immune globulin (HBIG) immediately and initiate the 3-dose HBV vaccine series at a separate site."
+        },
+        {
+          "text": "Single dose of HBV vaccine without HBIG",
+          "rationale": "Vaccine alone acts too slowly to prevent infection in an unvaccinated individual after percutaneous HBsAg+ exposure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology and Chronic Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E345",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B Ground-Glass Hepatocytes",
+      "stem": "Liver biopsy from a patient with chronic Hepatitis B reveals hepatocytes with finely granular, pale eosinophilic, homogeneous cytoplasm ('ground-glass hepatocytes') that stain positive with Shikata orcein stain. What accumulates inside the endoplasmic reticulum?",
+      "options": [
+        {
+          "text": "Polymerized hepatitis C viral RNA strands",
+          "rationale": "Chronic HCV shows lymphoid aggregates in portal tracts and macrovesicular steatosis, not ground-glass hepatocytes."
+        },
+        {
+          "text": "Accumulated iron hemosiderin granules",
+          "rationale": "Hemosiderin stains blue with Prussian blue in hemochromatosis, not Shikata orcein ground-glass cytoplasm."
+        },
+        {
+          "text": "Misfolded alpha-1 antitrypsin PAS globules",
+          "rationale": "Alpha-1 antitrypsin deficiency produces PAS-positive, diastase-resistant eosinophilic globules."
+        },
+        {
+          "text": "Abundant hepatitis B surface antigen (HBsAg) filaments",
+          "rationale": "Ground-glass hepatocytes are the histologic hallmark of chronic HBV infection, caused by massive accumulation of HBsAg spheres and tubules within dilated smooth endoplasmic reticulum."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology and Chronic Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E346",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis E Chronic Infection in Transplant",
+      "stem": "While Hepatitis E genotype 1 causes waterborne epidemics in developing countries, which Hepatitis E genotype is a zoonosis acquired from undercooked pork/wild boar that can cause CHRONIC hepatitis and rapid cirrhosis in solid-organ transplant recipients?",
+      "options": [
+        {
+          "text": "Hepatitis E virus genotype 3",
+          "rationale": "HEV genotypes 3 and 4 are zoonotic (swine/deer reservoir) and uniquely capable of establishing chronic infection with rapid progression to cirrhosis in immunosuppressed transplant recipients (treated by lowering immunosuppression and oral ribavirin)."
+        },
+        {
+          "text": "Hepatitis E virus genotype 1 exclusively",
+          "rationale": "Genotype 1 is strictly human-to-human waterborne in South Asia/Africa and causes acute/fulminant pregnancy disease, not chronic zoonotic transplant hepatitis."
+        },
+        {
+          "text": "Hepatitis A virus genotype IA",
+          "rationale": "Hepatitis A never causes chronic hepatitis in any host."
+        },
+        {
+          "text": "Hepatitis D virus genotype 1",
+          "rationale": "HDV requires HBV coinfection and is not acquired from undercooked pork."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Viral Hepatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554549/",
+          "locator": "Hepatitis A through E",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E347",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Vaccinia vs Smallpox Eradication Reasons",
+      "stem": "Why was Smallpox (Variola virus) successfully eradicated globally in 1980 via ring vaccination, whereas Influenza and Yellow Fever remain impossible to eradicate with current vaccines?",
+      "options": [
+        {
+          "text": "Variola was an RNA virus cured by antibiotics",
+          "rationale": "Variola was a dsDNA orthopoxvirus unaffected by antibiotics."
+        },
+        {
+          "text": "Strictly human reservoir, single serotype, no asymptomatic carriers",
+          "rationale": "Smallpox eradication succeeded because Variola had ONLY a human host (no animal/vector reservoir), a single antigenically stable serotype, unmistakable clinical rash (no subclinical/chronic carriers), and a heat-stable single-dose freeze-dried vaccine."
+        },
+        {
+          "text": "Variola had an obligate mosquito vector eliminated by DDT",
+          "rationale": "Smallpox spread directly person-to-person via respiratory droplets and fomites, not mosquitoes."
+        },
+        {
+          "text": "Variola had 12 distinct serotypes covered by oral drops",
+          "rationale": "Variola had only a single serotype and was prevented by intradermal bifurcated-needle vaccinia inoculation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Diagnostic Virology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E348",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HPV 9-Valent Vaccine Composition",
+      "stem": "The nonavalent HPV vaccine (Gardasil 9) prevents ~90% of cervical cancers and anogenital warts. What viral structural component is assembled into non-infectious virus-like particles (VLPs) in this vaccine?",
+      "options": [
+        {
+          "text": "Live attenuated E6 and E7 oncoproteins",
+          "rationale": "E6 and E7 are oncogenic transforming proteins and are NEVER included in prophylactic HPV vaccines."
+        },
+        {
+          "text": "Heat-inactivated whole cervical papilloma virions",
+          "rationale": "HPV cannot be grown in conventional cell culture to make killed whole-virion vaccines."
+        },
+        {
+          "text": "Recombinant L1 major capsid protein",
+          "rationale": "All licensed HPV vaccines consist of recombinant L1 major capsid proteins that self-assemble into empty, non-infectious virus-like particles (VLPs) containing zero viral DNA, eliciting potent neutralizing IgG antibodies."
+        },
+        {
+          "text": "Recombinant viral reverse transcriptase enzyme",
+          "rationale": "HPV is a dsDNA virus and does not encode reverse transcriptase."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Laboratory Diagnosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK570615/",
+          "locator": "Diagnostic Virology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E349",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Herpes Simplex Encephalitis vs Autoimmune Relapse",
+      "stem": "Four weeks after completing IV acyclovir for PCR-confirmed HSV-1 encephalitis, a 22-year-old woman develops new choreoathetosis, behavioral psychosis, and autonomic instability with NEGATIVE repeat CSF HSV PCR. What post-infectious complication has developed?",
+      "options": [
+        {
+          "text": "Anti-NMDA receptor autoimmune encephalitis",
+          "rationale": "HSV-1 encephalitis triggers secondary anti-NMDA receptor antibody-mediated autoimmune encephalitis in ~20–27% of patients within weeks of recovery, presenting with movement disorders/psychosis and negative HSV PCR; treat with immunotherapy (steroids/IVIG/plasmapheresis)."
+        },
+        {
+          "text": "Subacute sclerosing panencephalitis (SSPE)",
+          "rationale": "SSPE is a fatal late complication of measles virus occurring 7–10 years after primary infection."
+        },
+        {
+          "text": "Progressive multifocal leukoencephalopathy (PML)",
+          "rationale": "PML is caused by JC polyomavirus reactivation in severely immunocompromised hosts."
+        },
+        {
+          "text": "Acyclovir-resistant HSV-1 viral meningitis",
+          "rationale": "Repeat CSF HSV PCR is negative, excluding active viral relapse."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Cytomegalovirus Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459185/",
+          "locator": "Pathogenesis and Clinical Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E350",
+      "unitId": "W5E-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hepatitis B Screening & Core-Only Positivity",
+      "stem": "A 55-year-old man scheduled to receive rituximab (anti-CD20) for diffuse large B-cell lymphoma has the following baseline HBV panel: HBsAg negative, Anti-HBs negative, Anti-HBc total IgG positive. Why is prophylactic entecavir or tenofovir mandatory before rituximab?",
+      "options": [
+        {
+          "text": "Anti-HBc IgG indicates acute window-period infection",
+          "rationale": "Acute window period is marked by Anti-HBc IgM, whereas Anti-HBc IgG indicates past/occult infection."
+        },
+        {
+          "text": "High risk of occult HBV reactivation from hepatic cccDNA",
+          "rationale": "Isolated Anti-HBc IgG positivity indicates past HBV infection with persistent nuclear cccDNA in hepatocytes; potent B-cell depletion with rituximab can trigger severe, potentially fatal HBV reactivation (reverse seroconversion to HBsAg+), requiring antiviral prophylaxis."
+        },
+        {
+          "text": "Rituximab directly converts HBV into Hepatitis D",
+          "rationale": "Rituximab depletes CD20+ B cells and impairs humoral/immune control of latent HBV cccDNA, not conversion to HDV."
+        },
+        {
+          "text": "Anti-HBc IgG proves prior recombinant HBV vaccination",
+          "rationale": "Vaccination produces isolated Anti-HBs (+) and NEVER causes Anti-HBc positivity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Hepatitis B",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Serology and Chronic Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

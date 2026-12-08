@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-psm-short-part01",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5J001",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prevalence vs Incidence With New Life-Prolonging Therapy",
+      "stem": "A novel antiretroviral regimen significantly prolongs survival in HIV-positive adults without achieving cure or altering transmission rates. What is the expected long-term effect on population prevalence and incidence?",
+      "options": [
+        {
+          "text": "Prevalence increases while incidence remains unchanged",
+          "rationale": "Prolonged duration of disease without cure increases the pool of existing cases (P ≈ I × D) while new case occurrence stays steady."
+        },
+        {
+          "text": "Both prevalence and incidence decrease simultaneously",
+          "rationale": "Neither new cases nor existing cases fall when a drug extends life without curing."
+        },
+        {
+          "text": "Prevalence decreases while incidence remains unchanged",
+          "rationale": "Reduced mortality increases rather than decreases the number of living cases."
+        },
+        {
+          "text": "Both prevalence and incidence increase simultaneously",
+          "rationale": "A therapy that does not alter transmission does not increase the rate of new infections."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Prevalence",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430867/",
+          "locator": "Incidence, prevalence & screening impact",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J002",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Positive Predictive Value and Disease Prevalence",
+      "stem": "A rapid dengue NS1 assay with 90% sensitivity and 95% specificity is deployed first in a monsoon outbreak ward (prevalence 40%) and later in a winter screening clinic (prevalence 2%). How does test performance change in winter?",
+      "options": [
+        {
+          "text": "Sensitivity drops sharply while positive predictive value stays constant",
+          "rationale": "Sensitivity does not depend on prevalence, whereas PPV is strongly prevalence-dependent."
+        },
+        {
+          "text": "Positive predictive value drops sharply while sensitivity stays constant",
+          "rationale": "Sensitivity and specificity are intrinsic test properties, whereas PPV falls markedly as disease prevalence decreases."
+        },
+        {
+          "text": "Both sensitivity and specificity decline proportionally with prevalence",
+          "rationale": "Intrinsic validity metrics remain unchanged across populations with different prevalence."
+        },
+        {
+          "text": "Specificity increases sharply while negative predictive value falls",
+          "rationale": "Specificity is fixed by the assay, and NPV actually rises when prevalence falls."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Sensitivity, specificity, predictive values & likelihood ratios",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J003",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Positive Likelihood Ratio Calculation",
+      "stem": "A novel biomarker for ovarian carcinoma demonstrates 80% sensitivity and 90% specificity against histopathology. What is the positive likelihood ratio (LR+) of this diagnostic test?",
+      "options": [
+        {
+          "text": "4.0 indicating a small increase in post-test probability",
+          "rationale": "4.0 results from miscalculating 1 − specificity as 0.20 instead of 0.10."
+        },
+        {
+          "text": "0.89 indicating minimal change in post-test probability",
+          "rationale": "Dividing sensitivity by specificity (0.80 / 0.90) is not a valid likelihood ratio formula."
+        },
+        {
+          "text": "8.0 indicating a moderate-to-large increase in disease odds",
+          "rationale": "LR+ = Sensitivity / (1 − Specificity) = 0.80 / (1 − 0.90) = 0.80 / 0.10 = 8.0."
+        },
+        {
+          "text": "0.22 indicating a substantial decrease in disease odds",
+          "rationale": "0.22 is the negative likelihood ratio: (1 − 0.80) / 0.90 = 0.22."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Sensitivity, specificity, predictive values & likelihood ratios",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J004",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Series vs Parallel Diagnostic Testing",
+      "stem": "To confirm HIV infection before starting lifelong therapy, a clinic requires both an initial ELISA and a subsequent confirmatory immunoassay to be positive. Compared with either test alone, this serial testing strategy yields what net effect?",
+      "options": [
+        {
+          "text": "Higher net specificity and positive predictive value with lower net sensitivity",
+          "rationale": "Requiring both tests to be positive reduces false positives (raising specificity and PPV) at the cost of missing more true cases (lowering sensitivity)."
+        },
+        {
+          "text": "Higher net sensitivity and negative predictive value with lower net specificity",
+          "rationale": "That pattern describes parallel testing, where a positive result on either test classifies the patient as positive."
+        },
+        {
+          "text": "Lower positive predictive value with unchanged net sensitivity",
+          "rationale": "Serial testing raises PPV by filtering out false positives and decreases net sensitivity."
+        },
+        {
+          "text": "Simultaneous increase in both net sensitivity and net specificity",
+          "rationale": "Serial and parallel testing trade off sensitivity against specificity rather than raising both."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Sensitivity, specificity, predictive values & likelihood ratios",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J005",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Lead-Time Bias in Cancer Screening",
+      "stem": "A community screening program detects asymptomatic pancreatic adenocarcinoma 14 months earlier than usual clinical presentation. Screened patients appear to survive 14 months longer after diagnosis, yet age-specific mortality is identical. Which bias explains this?",
+      "options": [
+        {
+          "text": "Berkson bias from differential hospital admission rates among screened patients",
+          "rationale": "Berkson bias is a selection bias in hospital-based case-control studies, not a screening survival artifact."
+        },
+        {
+          "text": "Lead-time bias from advancing the date of diagnosis without delaying death",
+          "rationale": "Lead-time bias artificially inflates measured survival duration simply by starting the clock earlier during the preclinical phase."
+        },
+        {
+          "text": "Recall bias from differential symptom reporting in the screened cohort",
+          "rationale": "Recall bias occurs in retrospective exposure assessment, not in survival measurement after screening."
+        },
+        {
+          "text": "Length-time bias from selectively detecting slower-growing indolent tumors",
+          "rationale": "Length-time bias reflects preferential capture of indolent cases with longer preclinical phases rather than a uniform shift in diagnosis date."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Prevalence",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430867/",
+          "locator": "Incidence, prevalence & screening impact",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J006",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Length-Time Bias in Screening Programs",
+      "stem": "Periodic annual mammography disproportionately identifies slow-growing luminal A breast cancers while fast-growing triple-negative tumors often present clinically between scheduled screens. Which phenomenon does this illustrate?",
+      "options": [
+        {
+          "text": "Hawthorne effect caused by behavior modification during trial observation",
+          "rationale": "The Hawthorne effect is altered participant behavior due to awareness of being studied."
+        },
+        {
+          "text": "Length-time bias favoring detection of indolent tumors with long preclinical phases",
+          "rationale": "Screening at fixed intervals preferentially samples diseases with longer asymptomatic detectable periods, making screen-detected cases appear to have better prognosis."
+        },
+        {
+          "text": "Neyman incidence-prevalence bias caused by missing rapidly fatal cases in surveys",
+          "rationale": "Neyman bias affects cross-sectional or prevalent case-control studies rather than periodic screening cohorts."
+        },
+        {
+          "text": "Lead-time bias caused by shifting diagnosis earlier without altering natural history",
+          "rationale": "Lead-time bias shifts the time of diagnosis earlier for all cases rather than selectively sampling slower-growing tumors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Prevalence",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430867/",
+          "locator": "Incidence, prevalence & screening impact",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J007",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Case-Control Study and Odds Ratio",
+      "stem": "Investigators recruit 120 patients with mesothelioma and 240 matched healthy controls to evaluate prior occupational asbestos exposure from 30 years ago. Which measure of association is most appropriate to calculate directly?",
+      "options": [
+        {
+          "text": "Relative risk comparing cumulative incidence in exposed versus unexposed",
+          "rationale": "Direct incidence calculation requires a cohort followed forward from exposure status."
+        },
+        {
+          "text": "Attributable risk subtracting unexposed incidence from exposed incidence",
+          "rationale": "Attributable risk requires knowing absolute incidence rates in exposed and unexposed groups."
+        },
+        {
+          "text": "Hazard ratio derived from time-to-event survival curves across groups",
+          "rationale": "Hazard ratios require longitudinal follow-up with time-to-event data as in cohort studies or RCTs."
+        },
+        {
+          "text": "Odds ratio comparing exposure odds in cases versus controls",
+          "rationale": "Case-control studies sample by disease status, so incidence and relative risk cannot be directly calculated; the odds ratio is the primary measure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Case-Control Studies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448143/",
+          "locator": "Odds ratio, bias & control selection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J008",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Rare Disease Assumption for Odds Ratio",
+      "stem": "Under what epidemiologic condition does the odds ratio obtained from a case-control study closely approximate the true relative risk in the source population?",
+      "options": [
+        {
+          "text": "When the exposure prevalence in the control group exceeds fifty percent",
+          "rationale": "High exposure prevalence does not govern the mathematical convergence of OR to RR."
+        },
+        {
+          "text": "When the study enrolls equal numbers of exposed and unexposed participants",
+          "rationale": "Case-control studies sample by outcome status, not exposure status."
+        },
+        {
+          "text": "When the follow-up duration exceeds twice the disease incubation period",
+          "rationale": "Case-control studies are retrospective and do not depend on follow-up length for OR approximation."
+        },
+        {
+          "text": "When the disease prevalence in the population is very low under ten percent",
+          "rationale": "When outcome probability is small, (a/(a+b)) / (c/(c+d)) approximates (a/b) / (c/d) = ad/bc."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Case-Control Studies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448143/",
+          "locator": "Odds ratio, bias & control selection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J009",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Berkson Selection Bias",
+      "stem": "A hospital-based case-control study finds a spurious positive association between cholecystitis and diabetes mellitus because patients having both conditions are far more likely to be admitted than patients with either condition alone. Name this bias.",
+      "options": [
+        {
+          "text": "Berkson bias due to differential hospitalization rates across exposure-outcome groups",
+          "rationale": "Berkson bias is a classic selection bias occurring when both cases and controls are drawn exclusively from hospitalized patients."
+        },
+        {
+          "text": "Ecological fallacy due to inferring individual risk from aggregate population data",
+          "rationale": "Ecological fallacy arises in group-level ecological studies, not hospital case-control studies."
+        },
+        {
+          "text": "Interviewer bias due to unblinded probing of exposure history in cases",
+          "rationale": "Interviewer bias is an information bias caused by non-uniform data collection."
+        },
+        {
+          "text": "Attrition bias due to differential loss to follow-up in longitudinal cohorts",
+          "rationale": "Attrition bias affects prospective cohorts and RCTs with incomplete follow-up."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Case-Control Studies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448143/",
+          "locator": "Odds ratio, bias & control selection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J010",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Neyman Prevalence-Incidence Bias",
+      "stem": "A cross-sectional study of myocardial infarction survivors finds that smoking appears unrelated to infarction because heavy smokers disproportionately died suddenly before reaching the hospital. Which bias is responsible?",
+      "options": [
+        {
+          "text": "Verification bias from selective application of gold-standard angiography",
+          "rationale": "Verification bias occurs in diagnostic accuracy studies when test positives preferentially get the reference standard."
+        },
+        {
+          "text": "Neyman bias from excluding rapidly fatal or rapidly recovering cases",
+          "rationale": "Prevalence-incidence (Neyman) bias distorts associations when prevalent rather than incident cases are sampled and early mortality is linked to exposure."
+        },
+        {
+          "text": "Lead-time bias from earlier detection of subclinical coronary atherosclerosis",
+          "rationale": "Lead-time bias affects survival time estimates in screening programs."
+        },
+        {
+          "text": "Pygmalion bias from investigator expectations altering patient performance",
+          "rationale": "Pygmalion bias involves observer expectations influencing subject behavior."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epidemiology of Study Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470342/",
+          "locator": "Cohort, case-control, cross-sectional & ecological designs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J011",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ecological Fallacy in Public Health",
+      "stem": "A national study reports that districts with higher per-capita dietary fat sales have higher breast cancer mortality rates, and concludes that any woman eating a high-fat diet has elevated breast cancer risk. What methodological error is committed?",
+      "options": [
+        {
+          "text": "Regression to the mean from extreme baseline measurements normalizing later",
+          "rationale": "Regression to the mean is a statistical artifact of repeated measurements on extreme outliers."
+        },
+        {
+          "text": "Ecological fallacy from extrapolating group-level correlations to individuals",
+          "rationale": "Ecological studies use aggregate data and cannot establish individual-level exposure-outcome associations."
+        },
+        {
+          "text": "Hawthorne effect from district residents altering diets during surveillance",
+          "rationale": "The Hawthorne effect is behavioral change due to awareness of observation."
+        },
+        {
+          "text": "Confounding by indication from sicker patients receiving more intensive therapy",
+          "rationale": "Confounding by indication occurs in pharmacoepidemiology when treatment choice depends on baseline severity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epidemiology of Study Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470342/",
+          "locator": "Cohort, case-control, cross-sectional & ecological designs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J012",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Nested Case-Control Study Design",
+      "stem": "Within an ongoing 15-year prospective cohort of 50,000 nurses whose baseline serum was frozen, investigators assay expensive inflammatory biomarkers only in the 200 women who developed stroke and 400 matched stroke-free cohort members. What design is this?",
+      "options": [
+        {
+          "text": "Case-crossover study using each patient as her own historical control",
+          "rationale": "Case-crossover designs compare hazard and control time windows within the same individual for transient triggers."
+        },
+        {
+          "text": "Cross-sectional prevalence survey measuring biomarkers and stroke simultaneously",
+          "rationale": "Cross-sectional surveys lack longitudinal follow-up and cannot establish temporality."
+        },
+        {
+          "text": "Retrospective cohort study reconstructing past exposure from medical records",
+          "rationale": "A retrospective cohort analyzes all exposed and unexposed members rather than sampling cases and controls."
+        },
+        {
+          "text": "Nested case-control study combining prospective temporality with cost efficiency",
+          "rationale": "Sampling cases and controls from a defined cohort with stored baseline specimens preserves temporality while avoiding costly assays on the entire cohort."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Epidemiology of Study Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470342/",
+          "locator": "Cohort, case-control, cross-sectional & ecological designs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J013",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Case-Crossover Study for Transient Triggers",
+      "stem": "To test whether vigorous physical exertion in the preceding hour triggers acute myocardial infarction, researchers compare each MI patient's exertion during the hour before symptom onset with their own usual exertion during the prior year. Identify the design.",
+      "options": [
+        {
+          "text": "Matched case-control study pairing each patient with an external healthy neighbor",
+          "rationale": "Case-crossover uses internal self-controls rather than separate external control subjects."
+        },
+        {
+          "text": "Crossover randomized trial assigning participants sequentially to exercise or rest",
+          "rationale": "This is an observational study of acute MI cases, not an interventional randomized trial."
+        },
+        {
+          "text": "Case-crossover study evaluating acute transient triggers using self-matching",
+          "rationale": "Each case serves as their own control across different time windows, eliminating fixed individual confounders like genetics and baseline comorbidities."
+        },
+        {
+          "text": "Prospective cohort study tracking incidence among runners and sedentary adults",
+          "rationale": "No exposure-defined cohort is followed forward over time here."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Epidemiology of Study Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470342/",
+          "locator": "Cohort, case-control, cross-sectional & ecological designs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J014",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Confounding vs Effect Modification",
+      "stem": "In a cohort study of coffee drinking and lung cancer, the crude relative risk is 2.2. After stratifying by smoking status, the relative risk is 1.0 among smokers and 1.0 among nonsmokers. How should smoking be classified?",
+      "options": [
+        {
+          "text": "Mediator because coffee drinking causally induces cigarette smoking behavior",
+          "rationale": "Smoking is an independent risk factor associated with coffee intake, not a biological intermediate caused by coffee."
+        },
+        {
+          "text": "Confounder because stratified estimates are uniform and differ from crude risk",
+          "rationale": "When stratum-specific measures are equal to each other (1.0 and 1.0) but differ from the crude measure (2.2), the stratification variable is a confounder."
+        },
+        {
+          "text": "Collider because adjusting for smoking creates a spurious new association",
+          "rationale": "Adjusting for a collider induces bias; here stratification removes the spurious crude association."
+        },
+        {
+          "text": "Effect modifier because the association varies dramatically across strata",
+          "rationale": "Effect modification shows markedly different stratum-specific risks (e.g., 1.0 vs 4.5) rather than identical null values."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Epidemiology of Study Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470342/",
+          "locator": "Cohort, case-control, cross-sectional & ecological designs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J015",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Effect Modification Recognition",
+      "stem": "In a study of asbestos exposure and lung cancer, the relative risk for asbestos is 5.0 among nonsmokers and 50.0 among smokers. What epidemiologic phenomenon does smoking demonstrate in this relationship?",
+      "options": [
+        {
+          "text": "Selection bias resulting from under-enrollment of nonsmoking factory workers",
+          "rationale": "Selection bias distorts sampling representativeness rather than producing genuine biological synergy."
+        },
+        {
+          "text": "Confounding that should be eliminated by pooling a single adjusted risk",
+          "rationale": "Pooling hides true biological interaction; effect modification is reported stratified rather than adjusted away."
+        },
+        {
+          "text": "Effect modification because the magnitude of association differs across strata",
+          "rationale": "When stratum-specific measures of effect differ substantially from one another, the third variable is an effect modifier (interaction) and should be reported separately."
+        },
+        {
+          "text": "Information bias arising from inaccurate recall of occupational dust exposure",
+          "rationale": "Differential risk across smoking strata reflects biological synergy, not measurement error."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Epidemiology of Study Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470342/",
+          "locator": "Cohort, case-control, cross-sectional & ecological designs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J016",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Control of Confounding at Design vs Analysis Stage",
+      "stem": "Which method controls for both known and unknown confounding variables simultaneously at the design stage of an epidemiologic investigation?",
+      "options": [
+        {
+          "text": "Individual matching of controls to cases on age and sex",
+          "rationale": "Matching only controls for the specific known variables selected for matching."
+        },
+        {
+          "text": "Randomization of participants into intervention and control arms",
+          "rationale": "Random allocation balances both measured and unmeasured confounders across groups in expectation, unlike matching, restriction, or regression."
+        },
+        {
+          "text": "Stratified Mantel-Haenszel analysis after data collection is complete",
+          "rationale": "Stratification is an analysis-stage method and only adjusts for measured confounders."
+        },
+        {
+          "text": "Multivariable logistic regression modeling during statistical analysis",
+          "rationale": "Regression adjusts only for known, accurately measured covariates in the dataset."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J017",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intention-to-Treat Analysis in RCTs",
+      "stem": "In a randomized trial comparing angioplasty versus medical therapy, 15% of patients assigned to medical therapy cross over to angioplasty. Analyzing all patients strictly in their originally assigned groups achieves what primary purpose?",
+      "options": [
+        {
+          "text": "Increases statistical power by excluding non-compliant trial participants",
+          "rationale": "ITT retains all randomized participants and typically dilutes effect size toward the null."
+        },
+        {
+          "text": "Maximizes estimated biological efficacy among strictly adherent patients",
+          "rationale": "That describes per-protocol analysis, which sacrifices randomization balance."
+        },
+        {
+          "text": "Preserves baseline randomization balance and reflects real-world effectiveness",
+          "rationale": "Intention-to-treat (ITT) analysis prevents attrition/crossover selection bias and provides a conservative estimate of treatment effectiveness."
+        },
+        {
+          "text": "Eliminates measurement error caused by unblinded outcome adjudicators",
+          "rationale": "Blinding, not ITT analysis, prevents ascertainment or observer bias."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J018",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Number Needed to Treat Calculation",
+      "stem": "In a 5-year randomized trial of a new statin, myocardial infarction occurs in 6% of the statin arm versus 10% of the placebo arm. What is the number needed to treat (NNT) to prevent one myocardial infarction over 5 years?",
+      "options": [
+        {
+          "text": "25 patients treated for five years to prevent one event",
+          "rationale": "ARR = 10% − 6% = 4% (0.04). NNT = 1 / ARR = 1 / 0.04 = 25."
+        },
+        {
+          "text": "16 patients treated for five years to prevent one event",
+          "rationale": "16 corresponds to 1/0.06, mistakenly using the treatment event rate instead of ARR."
+        },
+        {
+          "text": "40 patients treated for five years to prevent one event",
+          "rationale": "40% is the relative risk reduction (4%/10%), not the NNT."
+        },
+        {
+          "text": "10 patients treated for five years to prevent one event",
+          "rationale": "10 corresponds to 1/0.10, mistakenly using the control event rate instead of ARR."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J019",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Attributable Risk Percent Calculation",
+      "stem": "In a prospective cohort study, the annual incidence of chronic bronchitis is 40 per 1,000 in smokers and 10 per 1,000 in nonsmokers. What is the attributable risk percent (etiologic fraction among exposed) due to smoking?",
+      "options": [
+        {
+          "text": "75% of bronchitis cases among smokers are attributable to smoking",
+          "rationale": "AR% = [(Ie − Iu) / Ie] × 100 = [(40 − 10) / 40] × 100 = (30 / 40) × 100 = 75%."
+        },
+        {
+          "text": "30% of bronchitis cases among smokers are attributable to smoking",
+          "rationale": "30 per 1,000 is the absolute attributable risk (Ie − Iu), not the attributable risk percent."
+        },
+        {
+          "text": "25% of bronchitis cases among smokers are attributable to smoking",
+          "rationale": "25% represents the baseline unexposed fraction (10/40), not the excess attributable fraction."
+        },
+        {
+          "text": "60% of bronchitis cases among smokers are attributable to smoking",
+          "rationale": "60% results from dividing by the sum (40+10) rather than the exposed incidence (40)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J020",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Population Attributable Risk Percent",
+      "stem": "In a city where hypertension incidence is 20 per 1,000 overall and 12 per 1,000 among individuals with normal salt intake, what is the population attributable risk percent (PAR%) for excess salt intake?",
+      "options": [
+        {
+          "text": "60% of total population hypertension could be prevented by eliminating excess salt",
+          "rationale": "60% is the baseline fraction (12/20) remaining even without excess salt exposure."
+        },
+        {
+          "text": "67% of total population hypertension could be prevented by eliminating excess salt",
+          "rationale": "67% divides the difference (8) by unexposed incidence (12) instead of total population incidence (20)."
+        },
+        {
+          "text": "8% of total population hypertension could be prevented by eliminating excess salt",
+          "rationale": "8 per 1,000 is the absolute population attributable risk, not the percentage."
+        },
+        {
+          "text": "40% of total population hypertension could be prevented by eliminating excess salt",
+          "rationale": "PAR% = [(Itotal − Iunexposed) / Itotal] × 100 = [(20 − 12) / 20] × 100 = 40%."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J021",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Point-Source Epidemic Curve Characteristics",
+      "stem": "Following a wedding banquet, 85 guests develop acute gastroenteritis. The epidemic curve shows a sharp rise, a single prominent peak, and a slightly slower decline, with all cases occurring within one incubation period. What outbreak pattern is this?",
+      "options": [
+        {
+          "text": "Propagated epidemic driven by ongoing person-to-person transmission",
+          "rationale": "Propagated epidemics display progressively taller successive peaks separated by one incubation period."
+        },
+        {
+          "text": "Continuous common-source epidemic from persistent water contamination",
+          "rationale": "Continuous common-source outbreaks produce a broad plateau rather than a brief single-incubation-period peak."
+        },
+        {
+          "text": "Common point-source epidemic with simultaneous brief exposure",
+          "rationale": "A single sharp peak confined within one incubation period without secondary waves characterizes a common point-source outbreak."
+        },
+        {
+          "text": "Secular trend reflecting gradual multi-year shift in disease frequency",
+          "rationale": "Secular trends span decades rather than an acute single-event outbreak."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology, Lesson 1",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/lesson1/section1.html",
+          "locator": "Distribution, determinants & outbreak patterns",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J022",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Secondary Attack Rate Definition",
+      "stem": "A child develops measles in a household of 6 people. Both parents are already immune from prior infection, and 2 of the remaining 3 susceptible siblings develop measles within one incubation period. What is the secondary attack rate?",
+      "options": [
+        {
+          "text": "50.0% calculated by including the index case in numerator and denominator",
+          "rationale": "The primary (index) case is excluded from both numerator and denominator in SAR."
+        },
+        {
+          "text": "33.3% calculated using the total household size of six as denominator",
+          "rationale": "Total household size includes the primary case and two immune parents, underestimating true communicability."
+        },
+        {
+          "text": "66.7% calculated among susceptible household contacts excluding the primary case",
+          "rationale": "SAR = (Secondary cases / Total susceptible contacts) × 100 = (2 / 3) × 100 = 66.7%; primary case and immune individuals are excluded from the denominator."
+        },
+        {
+          "text": "40.0% calculated across all five household contacts including immune parents",
+          "rationale": "Immune contacts cannot acquire measles and must be excluded from the SAR denominator."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J023",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Generation Time vs Serial Interval",
+      "stem": "In infectious disease epidemiology, what distinguishes the serial interval from the generation time?",
+      "options": [
+        {
+          "text": "Generation time applies exclusively to vector-borne parasitic infections",
+          "rationale": "Generation time applies broadly to person-to-person infections (including subclinical ones); extrinsic incubation period is for vectors."
+        },
+        {
+          "text": "Serial interval measures onset of symptoms between primary and secondary cases",
+          "rationale": "Serial interval is the clinically observable time between symptom onset in primary and secondary cases, whereas generation time is the time between receipt of infection and maximal infectivity."
+        },
+        {
+          "text": "Serial interval measures time from exposure to shedding in an asymptomatic carrier",
+          "rationale": "That describes the latent period rather than the serial interval."
+        },
+        {
+          "text": "Generation time is always strictly shorter than the disease incubation period",
+          "rationale": "Generation time can be shorter, equal to, or longer than the incubation period depending on pre-symptomatic shedding."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J024",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Extrinsic Incubation Period in Vector-Borne Disease",
+      "stem": "After a female Aedes aegypti mosquito takes a blood meal from a viremic dengue patient, 8 to 10 days elapse before the mosquito can transmit the virus to another human. What is this interval called?",
+      "options": [
+        {
+          "text": "Extrinsic incubation period required for viral replication within the vector",
+          "rationale": "The extrinsic incubation period is the time required for a pathogen to develop or multiply inside an arthropod vector until the vector becomes infective."
+        },
+        {
+          "text": "Intrinsic incubation period occurring inside the newly infected human host",
+          "rationale": "Intrinsic incubation period is the interval from human infection to onset of clinical symptoms."
+        },
+        {
+          "text": "Prepatent period preceding detection of parasites in human peripheral blood",
+          "rationale": "Prepatent period is the interval between human infection and first laboratory detectability of the parasite."
+        },
+        {
+          "text": "Communicable period during which the infected human remains viremic",
+          "rationale": "Communicable period refers to the duration a host can transmit infection to others or to vectors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J025",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bradford Hill Criterion Essential for Causality",
+      "stem": "Among Bradford Hill's criteria for assessing whether an epidemiologic association is causal, which single criterion is considered strictly necessary (sine qua non) for causation?",
+      "options": [
+        {
+          "text": "Biological gradient showing a monotonic dose-response relationship",
+          "rationale": "Threshold effects exist where causation occurs without a linear dose-response curve."
+        },
+        {
+          "text": "Specificity requiring one single exposure to produce one single disease",
+          "rationale": "Many true causes (like smoking) produce multiple diseases, so specificity is neither necessary nor sufficient."
+        },
+        {
+          "text": "Strength of association demonstrated by a large relative risk or odds ratio",
+          "rationale": "Weak associations can still be causal, so large magnitude is supportive but not mandatory."
+        },
+        {
+          "text": "Temporality requiring exposure to precede onset of the outcome",
+          "rationale": "Cause must precede effect; temporality is the only indispensable Bradford Hill criterion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J026",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Levels of Prevention: Primordial Prevention",
+      "stem": "A municipal health policy bans marketing of ultra-processed snacks near schools and builds safe bicycle lanes to stop children from ever adopting sedentary habits or obesogenic diets. Which level of prevention is this?",
+      "options": [
+        {
+          "text": "Primary prevention modifying established risk factors before disease onset",
+          "rationale": "Primary prevention targets individuals who already have exposure/risk (e.g., immunization or smoking cessation)."
+        },
+        {
+          "text": "Tertiary prevention limiting disability and restoring function after illness",
+          "rationale": "Tertiary prevention involves disability limitation and rehabilitation in established disease."
+        },
+        {
+          "text": "Secondary prevention detecting subclinical disease through early screening",
+          "rationale": "Secondary prevention focuses on early diagnosis and prompt treatment of existing disease."
+        },
+        {
+          "text": "Primordial prevention preventing the emergence of underlying risk factors",
+          "rationale": "Primordial prevention targets social, economic, and environmental conditions to prevent risk factors themselves from developing."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J027",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Quaternary Prevention Concept",
+      "stem": "A primary care physician declines to order annual whole-body CT scans for an asymptomatic 35-year-old to avoid incidentalomas, radiation exposure, and unnecessary invasive biopsies. Which prevention level does this exemplify?",
+      "options": [
+        {
+          "text": "Quaternary prevention protecting patients from overmedicalization and unnecessary harm",
+          "rationale": "Quaternary prevention identifies patients at risk of overdiagnosis or overtreatment and protects them from ethically unacceptable medical interventions."
+        },
+        {
+          "text": "Tertiary prevention rehabilitating patients with chronic iatrogenic complications",
+          "rationale": "Tertiary prevention restores function after disease or complication has already occurred."
+        },
+        {
+          "text": "Primordial prevention preventing upstream lifestyle risk factor emergence",
+          "rationale": "Primordial prevention addresses societal risk-factor formation rather than iatrogenic overtesting."
+        },
+        {
+          "text": "Secondary prevention identifying early asymptomatic organ pathology",
+          "rationale": "Secondary prevention promotes validated screening rather than avoiding harmful overtesting."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J028",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sentinel Surveillance Purpose",
+      "stem": "Under India's HIV surveillance framework, selected antenatal clinics and STI clinics systematically test consecutive attendees to monitor trends over time and identify missing cases. What type of surveillance is this?",
+      "options": [
+        {
+          "text": "Passive surveillance relying solely on routine voluntary physician notifications",
+          "rationale": "Passive surveillance waits for routine reports from all facilities and suffers from substantial underreporting."
+        },
+        {
+          "text": "Sentinel surveillance using designated sites to track trends and detect hidden burden",
+          "rationale": "Sentinel surveillance collects high-quality data from selected reporting sites to monitor disease trends and uncover the submerged portion of the iceberg."
+        },
+        {
+          "text": "Zero reporting confirming absence of notifiable cases across every district",
+          "rationale": "Zero reporting explicitly logs zero cases when none occur (as in acute flaccid paralysis surveillance)."
+        },
+        {
+          "text": "Syndromic surveillance tracking nonspecific emergency department chief complaints",
+          "rationale": "Syndromic surveillance monitors pre-diagnostic symptom clusters (like fever-rash) for early outbreak alerts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — HIV and AIDS Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/hiv-aids",
+          "locator": "Prevention, testing & ART guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J029",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Iceberg Phenomenon Exceptions",
+      "stem": "In the epidemiologic iceberg phenomenon, the submerged portion represents asymptomatic, subclinical, and undiagnosed cases. Which infectious disease is a classic exception with virtually no submerged asymptomatic portion?",
+      "options": [
+        {
+          "text": "Essential hypertension because most affected adults remain asymptomatic for years",
+          "rationale": "Hypertension is a quintessential chronic disease demonstrating the iceberg phenomenon."
+        },
+        {
+          "text": "Hepatitis B because most adult and neonatal infections are initially anicteric",
+          "rationale": "Hepatitis B has a massive submerged pool of asymptomatic carriers."
+        },
+        {
+          "text": "Rabies because clinically infected cases are almost universally overt and fatal",
+          "rationale": "Rabies, tetanus, and measles are classic exceptions where nearly all infected individuals manifest recognizable clinical disease."
+        },
+        {
+          "text": "Poliomyelitis because over ninety percent of infections remain subclinical",
+          "rationale": "Polio is a classic example OF the iceberg phenomenon, with <1% developing paralytic disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J030",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Direct vs Indirect Age Standardization",
+      "stem": "A district epidemiologist wants to compare mortality in a small industrial town (population 4,000, where age-specific death rates are unstable) against national mortality rates. Which standardization method is preferred?",
+      "options": [
+        {
+          "text": "Direct standardization applying local age-specific rates to a standard population",
+          "rationale": "Direct standardization requires reliable, stable age-specific rates in the study population."
+        },
+        {
+          "text": "Crude mortality comparison adjusting only for total district population size",
+          "rationale": "Crude rates remain confounded by differences in age distribution between populations."
+        },
+        {
+          "text": "Indirect standardization calculating the Standardized Mortality Ratio",
+          "rationale": "When local age-specific death rates are unavailable or unstable due to small numbers, indirect standardization applies standard population rates to local age strata to compute SMR."
+        },
+        {
+          "text": "Proportional mortality ratio dividing local deaths by total national deaths",
+          "rationale": "PMR measures the share of deaths from one cause within a group and cannot replace age-adjusted rates."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J031",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Standardized Mortality Ratio Interpretation",
+      "stem": "In an occupational cohort of foundry workers, 60 deaths from lung cancer are observed over 10 years, while 40 deaths were expected based on national age-specific rates. What is the Standardized Mortality Ratio (SMR)?",
+      "options": [
+        {
+          "text": "20 indicating twenty excess deaths per hundred thousand person-years",
+          "rationale": "20 is the raw difference (60 − 40), not the Standardized Mortality Ratio."
+        },
+        {
+          "text": "150 indicating fifty percent excess mortality compared with the standard population",
+          "rationale": "SMR = (Observed deaths / Expected deaths) × 100 = (60 / 40) × 100 = 150."
+        },
+        {
+          "text": "120 indicating twenty percent excess mortality above national baseline",
+          "rationale": "120 miscalculates 60/40 as 1.2 instead of 1.5."
+        },
+        {
+          "text": "67 indicating thirty-three percent lower mortality than the standard population",
+          "rationale": "67 inverts the formula (Expected / Observed × 100)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J032",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "DALY Components in Global Burden of Disease",
+      "stem": "In the Global Burden of Disease framework, one Disability-Adjusted Life Year (DALY) represents one lost year of healthy life. How is DALY mathematically defined?",
+      "options": [
+        {
+          "text": "Product of Case Fatality Rate and Median Age at Disease Onset",
+          "rationale": "DALY is a sum of mortality and morbidity years, not a product of CFR and age."
+        },
+        {
+          "text": "Ratio of Years Lived with Disability to Total Quality-Adjusted Life Years",
+          "rationale": "QALY measures healthy years gained (used in cost-utility), whereas DALY sums YLL + YLD."
+        },
+        {
+          "text": "Difference between Life Expectancy at Birth and Years Lived with Disability",
+          "rationale": "Subtracting YLD from life expectancy approximates HALE (Health-Adjusted Life Expectancy), not DALY."
+        },
+        {
+          "text": "Sum of Years of Life Lost plus Years Lived with Disability",
+          "rationale": "DALY = YLL (premature mortality) + YLD (non-fatal morbidity weighted by disability severity)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J033",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Sullivan Index Definition",
+      "stem": "Which health indicator is calculated by subtracting the probable duration of bed-disability and inability to perform major activities from total life expectancy at birth?",
+      "options": [
+        {
+          "text": "Swaroop index measuring proportion of all deaths occurring at age fifty or above",
+          "rationale": "Swaroop index is the proportional mortality indicator for deaths aged ≥50 years."
+        },
+        {
+          "text": "Physical Quality of Life Index averaging literacy, IMR, and life expectancy at age one",
+          "rationale": "PQLI (scale 0–100) uses infant mortality, life expectancy at age 1, and literacy."
+        },
+        {
+          "text": "Human Development Index combining longevity, education, and per-capita income",
+          "rationale": "HDI is a composite socioeconomic index (scale 0–1) using life expectancy, schooling, and GNI per capita."
+        },
+        {
+          "text": "Sullivan index measuring disability-free life expectancy in a population",
+          "rationale": "Sullivan's index = Life expectancy − Duration of disability, representing expectation of life free of disability."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J034",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Human Development Index (HDI) Components",
+      "stem": "Which three indicators are combined by the UNDP to compute the Human Development Index (HDI) for a country?",
+      "options": [
+        {
+          "text": "Life expectancy at birth, mean and expected years of schooling, and GNI per capita",
+          "rationale": "HDI aggregates a health dimension (life expectancy at birth), an education dimension (mean & expected years of schooling), and standard of living (GNI per capita PPP)."
+        },
+        {
+          "text": "Maternal mortality ratio, total fertility rate, and gross domestic product",
+          "rationale": "MMR and TFR are reproductive health indicators, not components of HDI."
+        },
+        {
+          "text": "Infant mortality rate, adult literacy rate, and life expectancy at age one",
+          "rationale": "Those three are the components of the Physical Quality of Life Index (PQLI), not HDI."
+        },
+        {
+          "text": "Under-five mortality rate, primary school enrollment, and Gini coefficient",
+          "rationale": "Gini coefficient measures income inequality and is not part of standard HDI."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J035",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Phase of Clinical Trial Determining Maximum Tolerated Dose",
+      "stem": "A novel kinase inhibitor is administered in escalating doses to 24 healthy volunteers to evaluate human pharmacokinetics, safety profile, and maximum tolerated dose. Which clinical trial phase is this?",
+      "options": [
+        {
+          "text": "Phase I trial assessing safety, pharmacokinetics, and maximum tolerated dose",
+          "rationale": "Phase I trials are small, typically non-randomized human pharmacology studies establishing safety and dosing."
+        },
+        {
+          "text": "Phase IV trial conducting post-marketing pharmacovigilance for rare adverse events",
+          "rationale": "Phase IV occurs after regulatory approval to detect rare or long-term side effects."
+        },
+        {
+          "text": "Phase II trial evaluating preliminary therapeutic efficacy in affected patients",
+          "rationale": "Phase II enrolls 100–300 patients with the target disease to assess efficacy and dose-response."
+        },
+        {
+          "text": "Phase III trial comparing effectiveness against standard therapy in large cohorts",
+          "rationale": "Phase III involves large randomized controlled comparisons to confirm clinical benefit."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J036",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Triple Blinding in Randomized Trials",
+      "stem": "In a randomized placebo-controlled drug trial, the study participants, the treating clinicians, and the biostatistician analyzing the coded dataset are all unaware of treatment allocation. What level of blinding is this?",
+      "options": [
+        {
+          "text": "Allocation concealment preventing prediction of the next enrollment assignment",
+          "rationale": "Allocation concealment occurs before enrollment (e.g., SNOSE/central randomization) and is distinct from post-enrollment blinding."
+        },
+        {
+          "text": "Open-label blinding with independent third-party radiologic review only",
+          "rationale": "Open-label trials leave participants and clinicians unblinded."
+        },
+        {
+          "text": "Triple blinding masking participants, investigators, and data analysts",
+          "rationale": "Single blinds participants; double blinds participants and investigators/assessors; triple additionally blinds the statistician/data analyst."
+        },
+        {
+          "text": "Double blinding masking participants and clinical outcome adjudicators only",
+          "rationale": "Double blinding does not include masking the data analyst."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J037",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Allocation Concealment vs Blinding",
+      "stem": "Before enrolling each eligible patient into a surgical trial, the coordinator calls a central computerized randomization service that reveals the group assignment only after eligibility is locked. What bias does this step specifically prevent?",
+      "options": [
+        {
+          "text": "Recall bias during retrospective history taking of preoperative symptoms",
+          "rationale": "Recall bias occurs in retrospective observational studies, not prospective trial enrollment."
+        },
+        {
+          "text": "Performance bias during postoperative nursing care and follow-up",
+          "rationale": "Performance bias is prevented by blinding after allocation, which is often impossible for surgery."
+        },
+        {
+          "text": "Publication bias from selective journal submission of positive trials",
+          "rationale": "Publication bias is mitigated by prospective trial registries, not allocation concealment."
+        },
+        {
+          "text": "Selection bias at enrollment through proper allocation concealment",
+          "rationale": "Allocation concealment prevents investigators from subconsciously steering sicker or healthier patients into a preferred arm before randomization."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J038",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Crossover Randomized Trial Limitation",
+      "stem": "Why is a crossover randomized controlled trial design unsuitable for evaluating a curative antibiotic regimen for acute bacterial pneumonia?",
+      "options": [
+        {
+          "text": "Carryover effect and cure in the first period eliminate disease for the second period",
+          "rationale": "Crossover trials require chronic, stable, reversible conditions so patients return to baseline during a washout period before switching treatments."
+        },
+        {
+          "text": "Crossover trials prohibit use of paired statistical tests for continuous outcomes",
+          "rationale": "Crossover trials specifically leverage paired analyses to increase precision."
+        },
+        {
+          "text": "Crossover designs require twice the sample size of parallel-group trials",
+          "rationale": "Crossover trials actually require smaller sample sizes because each subject serves as their own control."
+        },
+        {
+          "text": "Crossover trials cannot incorporate placebo control or double blinding",
+          "rationale": "Double-blind placebo-controlled crossover trials are standard in chronic diseases like asthma or migraine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J039",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Wilson and Jungner Screening Criteria",
+      "stem": "Before launching a nationwide newborn screening test for an inborn error of metabolism, public health authorities apply Wilson and Jungner criteria. Which condition is mandatory for justifying population screening?",
+      "options": [
+        {
+          "text": "The screening test must serve simultaneously as the definitive diagnostic gold standard",
+          "rationale": "Screening tests are typically rapid, sensitive, and inexpensive, followed by a separate confirmatory diagnostic test."
+        },
+        {
+          "text": "The target disease must have a population prevalence exceeding five percent",
+          "rationale": "Many successful newborn screening programs (e.g., PKU, congenital hypothyroidism) target rare conditions."
+        },
+        {
+          "text": "The condition must be exclusively infectious and transmissible by aerosols",
+          "rationale": "Screening applies widely to non-communicable and genetic diseases as well."
+        },
+        {
+          "text": "An accepted effective treatment exists that improves outcome when started early",
+          "rationale": "Wilson-Jungner requires an important health problem, recognizable latent stage, valid/acceptable test, and an effective treatment where early intervention improves prognosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Prevalence",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430867/",
+          "locator": "Incidence, prevalence & screening impact",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J040",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Case Fatality Rate vs Mortality Rate",
+      "stem": "During an Ebola outbreak in a district of 100,000 people, 50 individuals contract the virus and 30 of them die. What is the case fatality rate (CFR) of this outbreak?",
+      "options": [
+        {
+          "text": "60% measuring the proportion of diagnosed cases that result in death",
+          "rationale": "CFR = (Deaths from disease / Total cases of disease) × 100 = (30 / 50) × 100 = 60%, reflecting virulence/severity."
+        },
+        {
+          "text": "50 per 100,000 measuring the cumulative attack rate in the district",
+          "rationale": "50 / 100,000 is the cumulative incidence or attack rate, not CFR."
+        },
+        {
+          "text": "30 per 100,000 measuring the cause-specific mortality rate in the district",
+          "rationale": "30 / 100,000 is the cause-specific mortality rate, which uses the whole population as denominator."
+        },
+        {
+          "text": "40% measuring the proportion of diagnosed cases who survived the illness",
+          "rationale": "40% is the case survival rate (20 / 50), the complement of CFR."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J041",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Attack Rate in Foodborne Outbreak Investigation",
+      "stem": "At a hostel dinner, 40 of 50 students who ate custard developed vomiting, whereas 5 of 50 students who did not eat custard fell ill. What is the relative risk associated with eating custard?",
+      "options": [
+        {
+          "text": "4.0 calculated by dividing total ill students by total unexposed students",
+          "rationale": "Dividing total cases by unexposed count is not a valid epidemiologic risk measure."
+        },
+        {
+          "text": "36.0 calculated as the cross-product odds ratio from the contingency table",
+          "rationale": "OR = (40×45)/(10×5) = 36.0, which overestimates RR when the outcome is common."
+        },
+        {
+          "text": "8.0 calculated by dividing attack rate in exposed by attack rate in unexposed",
+          "rationale": "AR(exposed) = 40/50 = 80%; AR(unexposed) = 5/50 = 10%; RR = 80% / 10% = 8.0."
+        },
+        {
+          "text": "70.0% calculated by subtracting unexposed attack rate from exposed attack rate",
+          "rationale": "70% is the risk difference (attributable risk), not the relative risk."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J042",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Quarantine vs Isolation",
+      "stem": "During a pneumonic plague outbreak, asymptomatic close contacts of a confirmed patient are restricted to a facility for 7 days (the maximum incubation period) while confirmed cases are treated in negative-pressure wards. Which term applies to the contacts?",
+      "options": [
+        {
+          "text": "Reverse isolation protecting immunocompromised hosts from environmental flora",
+          "rationale": "Reverse (protective) isolation shields neutropenic or burn patients from external pathogens."
+        },
+        {
+          "text": "Quarantine applied to healthy exposed contacts for the longest incubation period",
+          "rationale": "Quarantine restricts well persons who have been exposed to a communicable disease for the maximum incubation period; isolation separates already-ill cases for the period of communicability."
+        },
+        {
+          "text": "Ring vaccination immunizing contacts without restricting their movement",
+          "rationale": "Ring vaccination is an active immunization strategy, not movement restriction."
+        },
+        {
+          "text": "Isolation applied to healthy contacts until negative sputum cultures return",
+          "rationale": "Isolation applies to infected/diseased individuals, not healthy exposed contacts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J043",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Disease Elimination vs Eradication",
+      "stem": "India has interrupted indigenous wild poliovirus transmission while continuing routine immunization because wild poliovirus still circulates elsewhere in the world. What is the precise epidemiologic status of polio in India?",
+      "options": [
+        {
+          "text": "Elimination because local transmission ceased but global reservoirs persist",
+          "rationale": "Elimination is reduction to zero incidence in a defined geographical area with continued control measures; eradication is permanent global reduction to zero requiring no further intervention."
+        },
+        {
+          "text": "Extinction because the virus no longer exists even in laboratory freezers",
+          "rationale": "Extinction means the infectious agent no longer exists in nature or laboratories."
+        },
+        {
+          "text": "Eradication because indigenous transmission has been zero for over three years",
+          "rationale": "Eradication is strictly global (achieved only for smallpox in humans)."
+        },
+        {
+          "text": "Control because endemic transmission continues at an acceptable low threshold",
+          "rationale": "Control reduces incidence to a locally acceptable level without achieving zero transmission."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J044",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Herd Immunity Threshold Formula",
+      "stem": "An airborne viral pathogen has a basic reproduction number ($R_0$) of 5 in a fully susceptible population. Assuming a vaccine with 100% efficacy, what minimum proportion of the population must be immunized to achieve herd immunity?",
+      "options": [
+        {
+          "text": "95% required universally for every respiratory virus regardless of transmissibility",
+          "rationale": "95% corresponds to R0 ≈ 20 (such as measles), not R0 = 5."
+        },
+        {
+          "text": "80% calculated using one minus the reciprocal of basic reproduction number",
+          "rationale": "Herd immunity threshold HIT = 1 − (1 / R0) = 1 − (1 / 5) = 0.80 (80%)."
+        },
+        {
+          "text": "50% calculated by dividing the reproduction number by ten",
+          "rationale": "HIT is non-linear in R0 and equals 1 − 1/R0."
+        },
+        {
+          "text": "20% calculated directly as the reciprocal of basic reproduction number",
+          "rationale": "1 / R0 (20%) is the maximum fraction that can remain susceptible, not the fraction needing immunity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J045",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Disease Without Herd Immunity",
+      "stem": "Despite achieving over 95% childhood immunization coverage in a district, an unvaccinated farmer who steps on a rusty nail still carries full risk of developing which disease?",
+      "options": [
+        {
+          "text": "Tetanus because Clostridium tetani is acquired from soil rather than human transmission",
+          "rationale": "Herd immunity protects unvaccinated individuals only against person-to-person transmitted infections; tetanus is acquired from environmental spores."
+        },
+        {
+          "text": "Pertussis because Bordetella pertussis is transmitted exclusively by biting arthropods",
+          "rationale": "Pertussis spreads person-to-person via droplets and benefits from herd immunity."
+        },
+        {
+          "text": "Measles because paramyxovirus persists indefinitely in agricultural groundwater",
+          "rationale": "Measles is strictly human-to-human and exhibits classic herd immunity."
+        },
+        {
+          "text": "Diphtheria because Corynebacterium diphtheriae spreads exclusively via contaminated soil",
+          "rationale": "Diphtheria spreads person-to-person via respiratory droplets and exhibits strong herd immunity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J046",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Healthy Worker Effect",
+      "stem": "An occupational cohort study finds that active steel-plant employees have a lower all-cause mortality rate (SMR = 82) than the general population. Which selection phenomenon best accounts for this finding?",
+      "options": [
+        {
+          "text": "Berkson bias from comparing hospitalized factory workers with outpatient clinics",
+          "rationale": "Berkson bias involves hospital admission probabilities, not workforce selection."
+        },
+        {
+          "text": "Ecological fallacy from analyzing plant-wide mortality rather than job titles",
+          "rationale": "Ecological fallacy concerns inferring individual risk from aggregate group data."
+        },
+        {
+          "text": "Attrition bias from sick retired workers returning to active plant duty",
+          "rationale": "Sick workers tend to leave employment, reinforcing rather than reversing the healthy worker effect."
+        },
+        {
+          "text": "Healthy worker effect because employed individuals are healthier than general population",
+          "rationale": "Individuals entering and remaining in the workforce have lower baseline morbidity and mortality than the general population, which includes chronically ill and disabled persons."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Epidemiology of Study Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470342/",
+          "locator": "Cohort, case-control, cross-sectional & ecological designs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J047",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Recall Bias in Congenital Anomaly Studies",
+      "stem": "In a case-control study of maternal antiemetic use and neural tube defects, mothers of affected newborns remember first-trimester medications far more thoroughly than mothers of healthy newborns. How can investigators best minimize this bias?",
+      "options": [
+        {
+          "text": "Increase the sample size of healthy controls to ten per affected case",
+          "rationale": "Increasing sample size reduces random error, not systematic recall bias."
+        },
+        {
+          "text": "Apply multivariable logistic regression to adjust for maternal age at delivery",
+          "rationale": "Regression adjusts for measured confounders, not differential exposure misclassification."
+        },
+        {
+          "text": "Verify medication exposure using prospective antenatal clinic pharmacy records",
+          "rationale": "Objective pre-outcome records (or using controls with another congenital anomaly) eliminate differential maternal recall."
+        },
+        {
+          "text": "Exclude all mothers who took any prescription medication during pregnancy",
+          "rationale": "Excluding exposed subjects destroys the ability to evaluate the exposure of interest."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Case-Control Studies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448143/",
+          "locator": "Odds ratio, bias & control selection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J048",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Reliability vs Validity of a Screening Test",
+      "stem": "A digital sphygmomanometer consistently reads 14 mmHg higher than a calibrated mercury standard across five consecutive measurements on the same arm. How is this device characterized?",
+      "options": [
+        {
+          "text": "Both low reliability and low validity because readings exceed the true value",
+          "rationale": "Because all five readings cluster tightly together, reliability is high."
+        },
+        {
+          "text": "High validity with low reliability due to random measurement fluctuation",
+          "rationale": "High validity requires readings centered on the true value; low reliability would show wide scatter."
+        },
+        {
+          "text": "High reliability with low validity due to systematic calibration error",
+          "rationale": "Consistent repeated readings indicate high precision/reliability, while systematic deviation from the true value indicates low accuracy/validity."
+        },
+        {
+          "text": "Both high reliability and high validity because readings are reproducible",
+          "rationale": "Reproducibility alone guarantees reliability, not validity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Sensitivity, specificity, predictive values & likelihood ratios",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J049",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cohen Kappa Statistic for Inter-Rater Agreement",
+      "stem": "Two radiologists independently grade 200 chest radiographs for silicosis. Which statistic quantifies their inter-observer agreement while specifically correcting for agreement expected by chance alone?",
+      "options": [
+        {
+          "text": "Cronbach alpha coefficient measuring internal consistency across survey items",
+          "rationale": "Cronbach alpha evaluates internal consistency of multi-item psychometric scales, not inter-rater agreement."
+        },
+        {
+          "text": "Bland-Altman plot evaluating agreement exclusively for binary categorical outcomes",
+          "rationale": "Bland-Altman plots assess agreement between two continuous measurement methods, not binary categories."
+        },
+        {
+          "text": "Pearson correlation coefficient measuring linear association of continuous variables",
+          "rationale": "Pearson r measures linear correlation of continuous variables and misses systematic offset between raters."
+        },
+        {
+          "text": "Cohen kappa statistic comparing observed agreement against chance-expected agreement",
+          "rationale": "Kappa = (Po − Pe) / (1 − Pe), measuring reproducibility beyond chance agreement."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Sensitivity, specificity, predictive values & likelihood ratios",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J050",
+      "unitId": "W5J-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First Step in Outbreak Investigation",
+      "stem": "A district surveillance officer receives a report from a rural primary health center of 18 cases of suspected acute viral hepatitis in one village over 10 days. What is the immediate first step in investigating this outbreak?",
+      "options": [
+        {
+          "text": "Close all village schools and markets until laboratory serology results return",
+          "rationale": "Broad closures without confirming the outbreak or transmission route are premature and unjustified."
+        },
+        {
+          "text": "Verify the diagnosis and confirm whether an actual epidemic exists",
+          "rationale": "Outbreak investigation begins by verifying clinical/lab diagnoses and confirming that observed cases truly exceed expected endemic baseline."
+        },
+        {
+          "text": "Immediately launch mass hepatitis A vaccination across the entire district",
+          "rationale": "Mass intervention precedes neither diagnosis confirmation nor source identification."
+        },
+        {
+          "text": "Conduct a matched case-control study before establishing a working case definition",
+          "rationale": "Analytic studies require a clear case definition and descriptive epidemiology first."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

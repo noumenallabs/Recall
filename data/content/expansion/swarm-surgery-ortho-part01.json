@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-surgery-ortho-part01",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5H001",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tension Pneumothorax Immediate Decompression",
+      "stem": "A 28-year-old motorcyclist arrives after a high-speed collision with severe dyspnea, BP 74/46 mm Hg, HR 136/min, SpO2 82%, distended neck veins, absent breath sounds on the right, and tracheal shift to the left. What is the immediate life-saving intervention?",
+      "options": [
+        {
+          "text": "Immediate needle thoracostomy decompression",
+          "rationale": "Tension pneumothorax is a clinical diagnosis requiring immediate needle decompression at the 4th/5th intercostal space midaxillary line (or 2nd ICS MCL) followed by tube thoracostomy."
+        },
+        {
+          "text": "Portable anteroposterior chest radiograph",
+          "rationale": "Imaging must never delay decompression in clinically evident tension pneumothorax because obstructive shock can rapidly progress to cardiac arrest."
+        },
+        {
+          "text": "Subxiphoid pericardiocentesis with ultrasound",
+          "rationale": "Beck's triad can mimic tension pneumothorax, but absent unilateral breath sounds and contralateral tracheal deviation point away from tamponade."
+        },
+        {
+          "text": "Emergent endotracheal intubation and ventilation",
+          "rationale": "Positive-pressure ventilation before pleural decompression worsens intrathoracic pressure and precipitates cardiovascular collapse."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Tension Pneumothorax Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H002",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Massive Hemothorax Thoracotomy Threshold",
+      "stem": "A 34-year-old man sustains a stab wound to the left fifth intercostal space. After left tube thoracostomy, 1,650 mL of dark blood drains immediately and his systolic blood pressure remains 80 mm Hg despite two units of packed RBCs. What is the definitive next step?",
+      "options": [
+        {
+          "text": "Contrast-enhanced computed tomography of the chest",
+          "rationale": "Transporting a hemodynamically unstable patient with massive hemothorax to the CT scanner is unsafe and delays surgical hemostasis."
+        },
+        {
+          "text": "Urgent anterolateral or posterolateral thoracotomy",
+          "rationale": "ATLS criteria for urgent thoracotomy in massive hemothorax include initial drainage >=1,500 mL or ongoing bleeding >200 mL/hr for 2-4 hours."
+        },
+        {
+          "text": "High-dose intravenous tranexamic acid and observation",
+          "rationale": "Tranexamic acid is an adjunct in trauma hemorrhage but cannot substitute for operative control of massive intrathoracic bleeding."
+        },
+        {
+          "text": "Second large-bore ipsilateral chest tube insertion",
+          "rationale": "Adding another chest tube does not control active intrathoracic arterial or hilar hemorrhage when massive hemothorax criteria are met."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Indications for Urgent Thoracotomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H003",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Open Pneumothorax Initial Field Dressing",
+      "stem": "A 22-year-old soldier has a 4-cm sucking chest wound over the right anterior thorax with air audibly moving through the defect during respiration. What is the most appropriate immediate prehospital or emergency measure before tube thoracostomy?",
+      "options": [
+        {
+          "text": "Direct chest tube placement through the open wound",
+          "rationale": "Tube thoracostomy must be inserted through a separate clean site rather than through the contaminated traumatic defect."
+        },
+        {
+          "text": "Sterile occlusive dressing taped on all four sides",
+          "rationale": "Taping all four sides converts an open pneumothorax into a life-threatening tension pneumothorax by trapping air inside the pleural cavity."
+        },
+        {
+          "text": "Sterile occlusive dressing taped on three sides",
+          "rationale": "A three-sided occlusive dressing acts as a flutter valve, preventing air entry on inspiration while allowing trapped pleural air to escape on expiration."
+        },
+        {
+          "text": "Immediate gauze packing deep into the chest defect",
+          "rationale": "Packing the pleural defect obstructs air egress, risks visceral injury, and fails to restore negative intrapleural mechanics."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Pneumothorax Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538316/",
+          "locator": "Open Pneumothorax Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H004",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Flail Chest Primary Pathophysiology",
+      "stem": "A 51-year-old unrestrained driver sustains fractures of ribs 4 through 8 in two places on the left side, showing paradoxical chest wall motion and SpO2 86% despite supplemental oxygen. What is the primary cause of hypoxia in this condition?",
+      "options": [
+        {
+          "text": "Paradoxical mediastinal flutter impairing venous return",
+          "rationale": "While paradoxical motion increases work of breathing, impaired gas exchange from lung parenchymal contusion is the main driver of hypoxemia."
+        },
+        {
+          "text": "Reflex diaphragmatic paralysis from intercostal nerve injury",
+          "rationale": "Intercostal nerve irritation causes splinting and pain, not true bilateral diaphragmatic paralysis."
+        },
+        {
+          "text": "Acute fat microembolism obstructing pulmonary arterioles",
+          "rationale": "Fat embolism typically presents 24-72 hours after long-bone fractures rather than immediately after blunt thoracic rib trauma."
+        },
+        {
+          "text": "Underlying pulmonary contusion and ventilation-perfusion mismatch",
+          "rationale": "In flail chest, severe hypoxia is primarily driven by underlying pulmonary contusion causing alveolar hemorrhage, edema, and shunting."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Flail Chest and Pulmonary Contusion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H005",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Blunt Aortic Injury Most Common Site",
+      "stem": "A 40-year-old passenger survives a head-on motor vehicle collision at 100 km/h. Chest radiograph shows a widened mediastinum (>8 cm), obliteration of the aortic knob, and apical capping. Where is the aortic tear most commonly located in survivors?",
+      "options": [
+        {
+          "text": "Transverse aortic arch between innominate and carotid arteries",
+          "rationale": "Arch branch avulsions are less common than isthmic tears at the ligamentum arteriosum in patients reaching the hospital alive."
+        },
+        {
+          "text": "Distal to the left subclavian artery at the ligamentum arteriosum",
+          "rationale": "Rapid deceleration shears the mobile descending aorta against the fixed aortic isthmus just distal to the left subclavian artery."
+        },
+        {
+          "text": "Descending thoracic aorta at the diaphragmatic hiatus",
+          "rationale": "Diaphragmatic hiatus tears are rare compared with the classic shearing site at the aortic isthmus."
+        },
+        {
+          "text": "Ascending aorta immediately above the coronary ostia",
+          "rationale": "Ascending aortic tears occur in blunt trauma but are usually immediately fatal at the scene due to intrapericardial tamponade."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Blunt Thoracic Aortic Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H006",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cardiac Tamponade Beck's Triad and FAST",
+      "stem": "A 26-year-old man is stabbed in the left parasternal fourth intercostal space. He is agitated with BP 78/52 mm Hg, HR 132/min, distended neck veins, muffled heart sounds, and clear bilateral breath sounds. FAST shows pericardial fluid. What is the definitive management?",
+      "options": [
+        {
+          "text": "Emergent surgical pericardial window or median sternotomy",
+          "rationale": "Penetrating cardiac injury with tamponade requires definitive operative repair via median sternotomy or left anterolateral thoracotomy."
+        },
+        {
+          "text": "Intravenous beta-blockade to reduce myocardial wall stress",
+          "rationale": "Beta-blockers abolish compensatory tachycardia in obstructive shock and precipitate immediate cardiovascular collapse."
+        },
+        {
+          "text": "High-volume crystalloid infusion and serial echocardiography",
+          "rationale": "Fluid boluses are only a brief bridge; definitive surgical decompression and myocardial repair are mandatory in penetrating tamponade."
+        },
+        {
+          "text": "Immediate bilateral tube thoracostomy before imaging",
+          "rationale": "Clear bilateral breath sounds and positive pericardial FAST localize the pathology to the pericardial sac rather than the pleural spaces."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Cardiac Tamponade",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H007",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "ATLS Hemorrhagic Shock Class III",
+      "stem": "A 70-kg trauma patient arrives with HR 128/min, BP 88/62 mm Hg, respiratory rate 34/min, urine output 12 mL/hr, and anxious confusion. According to ATLS classification, what is his estimated blood volume loss and class of hemorrhagic shock?",
+      "options": [
+        {
+          "text": "Class II shock with 15% to 30% blood volume loss",
+          "rationale": "Class II shock typically maintains normal systolic blood pressure with narrowed pulse pressure and HR 100-120/min."
+        },
+        {
+          "text": "Class IV shock with greater than 40% blood volume loss",
+          "rationale": "Class IV shock presents with HR >140/min, negligible urine output, and lethargy or obtundation."
+        },
+        {
+          "text": "Class I shock with less than 15% blood volume loss",
+          "rationale": "Class I hemorrhage (<750 mL) produces minimal tachycardia and normal blood pressure, mental status, and urine output."
+        },
+        {
+          "text": "Class III shock with 30% to 40% blood volume loss",
+          "rationale": "Class III hemorrhagic shock (1,500-2,000 mL or 30-40% loss) is the earliest class showing a definite drop in systolic blood pressure with HR >120 and confusion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "ATLS Classification of Hemorrhagic Shock",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H008",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "ATLS Initial Resuscitation Balanced Transfusion",
+      "stem": "A 32-year-old polytrauma patient remains hypotensive (BP 76/44 mm Hg) after 1 liter of warmed isotonic crystalloid and has free fluid on FAST. What is the recommended blood product resuscitation strategy?",
+      "options": [
+        {
+          "text": "Packed RBCs alone until hemoglobin exceeds 12 g/dL",
+          "rationale": "Transfusing PRBCs without plasma and platelets exacerbates dilutional coagulopathy and increases mortality in massive hemorrhage."
+        },
+        {
+          "text": "Albumin 5% colloid bolus combined with cryoprecipitate",
+          "rationale": "Routine colloid resuscitation offers no survival benefit in hemorrhagic shock and does not replace oxygen-carrying capacity."
+        },
+        {
+          "text": "Balanced 1:1:1 ratio of packed RBCs, plasma, and platelets",
+          "rationale": "ATLS 10th edition emphasizes early massive transfusion with a balanced 1:1:1 ratio of PRBCs, FFP, and platelets to prevent trauma-induced coagulopathy."
+        },
+        {
+          "text": "Infusion of four additional liters of normal saline first",
+          "rationale": "Excessive crystalloid resuscitation (>1-2 L) causes dilutional coagulopathy, hypothermia, and hyperchloremic acidosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Massive Transfusion Protocol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H009",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tranexamic Acid Timing in Trauma",
+      "stem": "A 38-year-old man with severe blunt abdominal trauma and hemorrhagic shock arrives 70 minutes after injury. Based on the CRASH-2 trial and ATLS guidelines, what is the optimal administration window for intravenous tranexamic acid?",
+      "options": [
+        {
+          "text": "Only after fibrinogen falls below 100 mg/dL on labs",
+          "rationale": "Waiting for laboratory fibrinogen levels delays antifibrinolytic therapy past the critical early benefit window."
+        },
+        {
+          "text": "Between 4 and 6 hours post-injury after CT confirmation",
+          "rationale": "Administering TXA more than 3 hours after trauma is associated with increased mortality due to bleeding."
+        },
+        {
+          "text": "Within 3 hours of injury as 1 g bolus then 1 g over 8 hours",
+          "rationale": "CRASH-2 demonstrated reduced bleeding mortality when TXA (1 g over 10 min, then 1 g over 8 hr) is started within 3 hours of injury; giving it >3 hours increases death from bleeding."
+        },
+        {
+          "text": "As a single 500 mg intramuscular dose before transfer",
+          "rationale": "Standard trauma TXA dosing is intravenous 1 g loading followed by 1 g infusion over 8 hours, not 500 mg IM."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Antifibrinolytic Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H010",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Permissive Hypotension Contraindication",
+      "stem": "A 29-year-old man sustains a penetrating abdominal wound alongside a severe blunt head injury with GCS 6 and anisocoria. Why is permissive hypotension contraindicated in this patient?",
+      "options": [
+        {
+          "text": "Hypotension accelerates fibrinolysis inside cerebral venous sinuses",
+          "rationale": "The primary hazard of hypotension in TBI is cerebral ischemia from low perfusion pressure, not venous sinus fibrinolysis."
+        },
+        {
+          "text": "Low arterial pressure causes immediate herniation of cerebellar tonsils",
+          "rationale": "Herniation is driven by elevated intracranial pressure; hypotension worsens secondary ischemic damage rather than directly causing herniation."
+        },
+        {
+          "text": "Permissive hypotension prevents accurate FAST ultrasound imaging",
+          "rationale": "Blood pressure does not prevent ultrasound visualization of free intraperitoneal fluid on FAST."
+        },
+        {
+          "text": "Maintaining cerebral perfusion pressure prevents secondary brain injury",
+          "rationale": "In traumatic brain injury, hypotension sharply increases mortality; ATLS targets systolic BP >=100-110 mm Hg to preserve cerebral perfusion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Resuscitation in Concomitant TBI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H011",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Unstable Blunt Abdominal Trauma Positive FAST",
+      "stem": "A 45-year-old pedestrian struck by a truck has BP 78/48 mm Hg, HR 134/min, abdominal distension, and free fluid in Morison's pouch and the splenorenal recess on FAST. He does not respond to blood products. What is the next step?",
+      "options": [
+        {
+          "text": "Immediate exploratory laparotomy in the operating room",
+          "rationale": "Hemodynamic instability with a positive FAST in blunt abdominal trauma is an absolute indication for immediate exploratory laparotomy."
+        },
+        {
+          "text": "Diagnostic peritoneal lavage to confirm hemoperitoneum",
+          "rationale": "A positive FAST already establishes significant hemoperitoneum in an unstable patient, making DPL redundant and time-wasting."
+        },
+        {
+          "text": "Selective splenic artery angioembolization in radiology",
+          "rationale": "Angioembolization is reserved for hemodynamically stable patients or transient responders with contrast blush on CT."
+        },
+        {
+          "text": "Contrast-enhanced abdominal CT to grade splenic injury",
+          "rationale": "Unstable trauma patients must never be taken to the CT scanner; CT is reserved for hemodynamically stable patients."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Blunt Abdominal Trauma Algorithm",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H012",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Blunt Splenic Injury Nonoperative Management",
+      "stem": "A 24-year-old man falls from a bicycle and has left upper quadrant pain. BP is 122/76 mm Hg and HR is 84/min. Contrast CT reveals a Grade III splenic laceration without active contrast extravasation or other visceral injury. What is the preferred management?",
+      "options": [
+        {
+          "text": "Immediate discharge home with oral analgesics and rest",
+          "rationale": "Grade III splenic lacerations require inpatient observation with serial hemoglobin checks and abdominal exams for delayed rupture."
+        },
+        {
+          "text": "Nonoperative management with ICU monitoring and serial exams",
+          "rationale": "Hemodynamically stable patients with blunt splenic injury (even Grade III-IV) without peritonitis are managed nonoperatively with close monitoring."
+        },
+        {
+          "text": "Immediate emergency splenectomy via midline laparotomy",
+          "rationale": "Operative splenectomy is reserved for hemodynamic instability, peritonitis, or failure of nonoperative management."
+        },
+        {
+          "text": "Prophylactic splenic artery ligation via laparoscopy",
+          "rationale": "Laparoscopic splenic artery ligation is not standard for stable Grade III splenic injury without active blush."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Blunt Splenic Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H013",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Damage Control Laparotomy Lethal Triad",
+      "stem": "During laparotomy for a Grade V hepatic injury, a patient develops core temperature 34.1 C, arterial pH 7.16, and diffuse nonsurgical oozing with INR 2.3. What is the appropriate operative strategy?",
+      "options": [
+        {
+          "text": "Formal anatomic right hepatectomy with primary fascial closure",
+          "rationale": "Prolonged definitive hepatic resection in an acidotic, hypothermic, coagulopathic patient carries prohibitive mortality."
+        },
+        {
+          "text": "Total vascular isolation of the liver with primary vena cava repair",
+          "rationale": "Complex vascular reconstruction should be deferred once physiological exhaustion develops unless needed for immediate exsanguination."
+        },
+        {
+          "text": "Intraperitoneal topical thrombin alone with layered wound closure",
+          "rationale": "Topical agents alone cannot control Grade V hepatic hemorrhage, and primary fascial closure risks abdominal compartment syndrome."
+        },
+        {
+          "text": "Perihepatic packing, temporary abdominal closure, and ICU resuscitation",
+          "rationale": "The lethal triad (hypothermia, acidosis, coagulopathy) mandates damage control surgery: rapid hemorrhage/contamination control, packing, temporary closure, and ICU correction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Damage Control Surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H014",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Abdominal Compartment Syndrome Diagnosis",
+      "stem": "Forty-eight hours after massive resuscitation for severe polytrauma, an intubated patient has peak airway pressures of 44 cm H2O, urine output 10 mL/hr, BP 84/50 mm Hg, and bladder pressure of 26 mm Hg. What is the definitive treatment?",
+      "options": [
+        {
+          "text": "Increasing positive end-expiratory pressure on the ventilator",
+          "rationale": "Higher PEEP further reduces venous return and worsens hemodynamic compromise in abdominal compartment syndrome."
+        },
+        {
+          "text": "Percutaneous bilateral nephrostomy tube placement",
+          "rationale": "Oliguria in ACS is caused by renal parenchymal and venous compression, not ureteral obstruction."
+        },
+        {
+          "text": "Emergent decompressive laparotomy with temporary abdominal closure",
+          "rationale": "Sustained intra-abdominal pressure >20 mm Hg with new organ dysfunction defines abdominal compartment syndrome, requiring urgent surgical decompression."
+        },
+        {
+          "text": "High-dose intravenous loop diuretics and fluid restriction",
+          "rationale": "Diuretics do not relieve mechanical compression of the renal veins and inferior vena cava once overt ACS develops."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Abdominal Compartment Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H015",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Retroperitoneal Hematoma Zones Management",
+      "stem": "During exploratory laparotomy for blunt abdominal trauma, a surgeon identifies a non-expanding retroperitoneal hematoma confined to the right perirenal area (Zone II) with a normal preoperative CT showing intact renal pedicle. What is the correct intraoperative action?",
+      "options": [
+        {
+          "text": "Pack the perirenal space after mobilizing the right colon",
+          "rationale": "Mobilizing the colon and entering a stable Zone II hematoma disrupts natural retroperitoneal tamponade."
+        },
+        {
+          "text": "Leave the hematoma undisturbed and avoid exploration",
+          "rationale": "In blunt trauma, stable, non-expanding Zone II (perirenal) and Zone III (pelvic) hematomas should NOT be explored; Zone I (central) hematomas always require exploration."
+        },
+        {
+          "text": "Open Gerota fascia immediately to inspect the renal cortex",
+          "rationale": "Unroofing a contained blunt Zone II hematoma releases tamponade and often forces an unnecessary nephrectomy."
+        },
+        {
+          "text": "Perform immediate prophylactic right radical nephrectomy",
+          "rationale": "Removing a viable kidney with an intact pedicle and stable hematoma is unwarranted."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Retroperitoneal Hematoma Zones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H016",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pelvic Fracture Hemorrhage Initial Control",
+      "stem": "A 52-year-old motorcyclist has an open-book pelvic fracture on AP pelvic X-ray, BP 74/42 mm Hg, HR 138/min, and a negative FAST exam. What is the immediate bedside maneuver to reduce pelvic bleeding?",
+      "options": [
+        {
+          "text": "Apply a pelvic binder centered over the greater trochanters",
+          "rationale": "A circumferential pelvic binder centered over the greater trochanters closes the pelvic volume and tamponades venous plexus hemorrhage."
+        },
+        {
+          "text": "Apply a pelvic binder tightly across the iliac crests",
+          "rationale": "Placement over the iliac crests fails to close the symphyseal diastasis and may actually worsen pelvic deformity."
+        },
+        {
+          "text": "Perform immediate exploratory laparotomy for pelvic packing",
+          "rationale": "External pelvic stabilization via binder is the immediate bedside priority before preperitoneal packing or angioembolization."
+        },
+        {
+          "text": "Insert a Foley catheter immediately to assess hematuria",
+          "rationale": "In pelvic fracture, urethral injury must first be excluded before blind Foley catheterization, and it does not control hemorrhage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Pelvic Fracture Stabilization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H017",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Urethral Injury Retrograde Urethrogram",
+      "stem": "A 31-year-old man with an anterior pelvic ring fracture has blood at the urethral meatus, scrotal ecchymosis, and a high-riding prostate on examination. What is the next diagnostic step before bladder drainage?",
+      "options": [
+        {
+          "text": "Perform a retrograde urethrogram to evaluate urethral integrity",
+          "rationale": "Blood at the meatus or perineal hematoma mandates a retrograde urethrogram before any attempt at transurethral catheterization."
+        },
+        {
+          "text": "Perform an intravenous urogram to inspect the renal calyces",
+          "rationale": "IVU evaluates the upper tracts and does not delineate anterior or posterior urethral disruption."
+        },
+        {
+          "text": "Order a non-contrast pelvic MRI to visualize the sphincter",
+          "rationale": "MRI is impractical in acute trauma resuscitation; retrograde urethrogram is fast and diagnostic."
+        },
+        {
+          "text": "Insert a lubricated 16-Fr Foley catheter gently into the bladder",
+          "rationale": "Blind catheterization can convert a partial urethral tear into a complete disruption and introduce infection into the pelvic hematoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Traumatic Urethral Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H018",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Extraperitoneal vs Intraperitoneal Bladder Rupture",
+      "stem": "A 36-year-old man with a pelvic fracture undergoes CT cystography showing contrast extravasation confined to the perivesical space of Retzius with a flame-shaped appearance, without free intraperitoneal contrast. What is the standard management?",
+      "options": [
+        {
+          "text": "Endoscopic fulguration of the bladder wall defect via cystoscopy",
+          "rationale": "Cystoscopic fulguration has no role in closing traumatic bladder lacerations."
+        },
+        {
+          "text": "Immediate exploratory laparotomy and two-layer bladder closure",
+          "rationale": "Operative repair is mandatory for intraperitoneal bladder rupture, bladder neck involvement, or bony spicules protruding into the bladder."
+        },
+        {
+          "text": "Nonoperative drainage with an indwelling Foley catheter for 10 to 14 days",
+          "rationale": "Uncomplicated extraperitoneal bladder ruptures heal reliably with Foley catheter drainage alone, followed by repeat cystography."
+        },
+        {
+          "text": "Bilateral percutaneous nephrostomy tubes without bladder drainage",
+          "rationale": "Upper tract diversion is unnecessary for uncomplicated extraperitoneal bladder rupture."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Bladder Trauma Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H019",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Epidural Hematoma Classic Presentation",
+      "stem": "A 23-year-old cricket player is struck on the right temple by a ball, briefly loses consciousness, regains full alertness for 45 minutes, and then rapidly becomes drowsy with a dilated right pupil. CT shows a biconvex hyperdense lesion. Which vessel is torn?",
+      "options": [
+        {
+          "text": "Right cortical bridging veins entering the sagittal sinus",
+          "rationale": "Tearing of bridging veins produces a crescentic subdural hematoma that crosses suture lines."
+        },
+        {
+          "text": "Right middle meningeal artery beneath the pterion",
+          "rationale": "Epidural hematoma classically results from temporal bone fracture lacerating the middle meningeal artery, forming a biconvex (lentiform) clot limited by sutures."
+        },
+        {
+          "text": "Right anterior communicating artery at the circle of Willis",
+          "rationale": "Rupture of an anterior communicating artery aneurysm causes subarachnoid hemorrhage in the basal cisterns."
+        },
+        {
+          "text": "Right posterior inferior cerebellar artery in the fossa",
+          "rationale": "PICA injury affects the lateral medulla and cerebellum rather than producing a supratentorial biconvex hematoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Epidural Hematoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H020",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Subdural Hematoma Imaging Feature",
+      "stem": "A 74-year-old man on warfarin falls and presents 6 hours later with progressive left hemiparesis and GCS 10. Non-contrast head CT shows a right-sided hyperdense extra-axial collection. Which radiographic feature distinguishes subdural from epidural hematoma?",
+      "options": [
+        {
+          "text": "Hyperdensity filling the Sylvian fissure and basal cisterns",
+          "rationale": "Blood in the basal cisterns and Sylvian fissures indicates subarachnoid hemorrhage."
+        },
+        {
+          "text": "Ring-enhancing intraparenchymal lesion with surrounding edema",
+          "rationale": "Ring enhancement suggests abscess or necrotic neoplasm rather than acute extra-axial trauma."
+        },
+        {
+          "text": "Biconvex lentiform shape restricted by cranial suture lines",
+          "rationale": "A biconvex lens-shaped lesion bounded by sutures is classic for epidural hematoma, not subdural hematoma."
+        },
+        {
+          "text": "Crescentic shape crossing cranial sutures but not the falx",
+          "rationale": "Subdural hematomas spread freely in the subdural space across suture lines but are bounded by dural reflections like the falx cerebri and tentorium."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Subdural Hematoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H021",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Cushing Reflex in Elevated ICP",
+      "stem": "A 30-year-old man with severe traumatic brain injury develops BP 192/108 mm Hg, HR 46/min, and irregular Cheyne-Stokes respirations. What does this triad indicate?",
+      "options": [
+        {
+          "text": "Autonomic dysreflexia from bladder distension below T6",
+          "rationale": "Autonomic dysreflexia occurs chronically in spinal cord injury patients, not acutely in isolated severe TBI."
+        },
+        {
+          "text": "Critically elevated intracranial pressure with impending herniation",
+          "rationale": "Cushing's triad (hypertension with widened pulse pressure, bradycardia, irregular respirations) signals severe intracranial hypertension and brainstem compression."
+        },
+        {
+          "text": "Acute neurogenic shock from high cervical cord transection",
+          "rationale": "Neurogenic shock presents with hypotension and bradycardia, not severe hypertension."
+        },
+        {
+          "text": "Early hypovolemic shock with compensatory vagal overactivity",
+          "rationale": "Hypovolemic shock presents with tachycardia and hypotension rather than hypertension and bradycardia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Intracranial Hypertension",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H022",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Severe TBI First-Line Osmotic Therapy",
+      "stem": "A 27-year-old man with severe TBI (GCS 7, BP 118/74 mm Hg) develops acute right pupillary dilation and extensor posturing in the trauma bay. After securing the airway and elevating the head of bed to 30 degrees, what is the immediate medical therapy?",
+      "options": [
+        {
+          "text": "High-dose intravenous dexamethasone infusion",
+          "rationale": "Corticosteroids are contraindicated in traumatic brain injury (CRASH trial showed increased mortality)."
+        },
+        {
+          "text": "Aggressive hyperventilation targeting PaCO2 below 20 mm Hg",
+          "rationale": "Profound hyperventilation causes severe cerebral vasoconstriction and ischemia; only brief mild hyperventilation (PaCO2 30-35) is used as a rescue bridge."
+        },
+        {
+          "text": "Intravenous nitroprusside to lower systolic BP below 100 mm Hg",
+          "rationale": "Lowering blood pressure reduces cerebral perfusion pressure and worsens secondary brain injury."
+        },
+        {
+          "text": "Intravenous mannitol or hypertonic saline bolus",
+          "rationale": "Osmotic therapy (mannitol 0.25-1 g/kg or 3% hypertonic saline) rapidly draws fluid from brain parenchyma to lower ICP during acute herniation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Traumatic Brain Injury Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H023",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Basilar Skull Fracture Contraindication",
+      "stem": "A 41-year-old man after a motorcycle crash has bilateral periorbital ecchymoses (raccoon eyes), mastoid bruising (Battle sign), and clear fluid dripping from his right nostril. Which intervention is strictly contraindicated?",
+      "options": [
+        {
+          "text": "Blind nasogastric tube insertion through the nares",
+          "rationale": "In suspected basilar skull fracture with cribriform plate disruption, blind nasal intubation or NG tube placement risks intracranial penetration; use an orogastric tube."
+        },
+        {
+          "text": "Non-contrast thin-slice CT scan of the head and skull base",
+          "rationale": "Thin-slice CT is the standard imaging modality to detect basilar fractures and intracranial injury."
+        },
+        {
+          "text": "Head-of-bed elevation to 30 degrees with spine precautions",
+          "rationale": "Head elevation reduces ICP and CSF leak pressure while maintaining spinal alignment."
+        },
+        {
+          "text": "Orogastric tube placement after endotracheal intubation",
+          "rationale": "Orogastric tube insertion is the safe, preferred route for gastric decompression in basilar skull fracture."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Basilar Skull Fracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H024",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "ATLS Definitive Airway Indication",
+      "stem": "A 35-year-old man arrives after a motor vehicle crash with GCS 7 (E1V2M4), gurgling respirations, and SpO2 88% on non-rebreather mask. What is the most appropriate airway intervention?",
+      "options": [
+        {
+          "text": "Immediate surgical tracheostomy in the emergency department",
+          "rationale": "Surgical tracheostomy is slow and reserved for elective or complex airway control; RSI orotracheal intubation is first-line."
+        },
+        {
+          "text": "Insertion of a nasopharyngeal airway with bag-mask ventilation",
+          "rationale": "A nasopharyngeal airway does not protect against aspiration and is not a definitive airway in a comatose patient."
+        },
+        {
+          "text": "Rapid-sequence endotracheal intubation with inline cervical stabilization",
+          "rationale": "GCS <=8 is an absolute ATLS indication for a definitive cuffed airway (endotracheal tube) with manual inline stabilization."
+        },
+        {
+          "text": "High-flow nasal cannula oxygen with close neurological observation",
+          "rationale": "High-flow oxygen does not secure the airway or prevent aspiration in a patient with GCS 7."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "ATLS Airway Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H025",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Can't Intubate Can't Oxygenate Emergency Airway",
+      "stem": "A 44-year-old man with severe maxillofacial fractures and expanding laryngeal edema cannot be intubated orally or ventilated with a bag-valve mask; SpO2 drops to 68%. What is the emergent surgical airway of choice in an adult?",
+      "options": [
+        {
+          "text": "Formal open tracheostomy between the second and third tracheal rings",
+          "rationale": "Open tracheostomy is deeper, slower, and more hemorrhagic than cricothyroidotomy in an acute hypoxic emergency."
+        },
+        {
+          "text": "Fiberoptic nasotracheal intubation under local anesthesia",
+          "rationale": "Fiberoptic intubation is too slow and obscured by blood in severe maxillofacial trauma with acute desaturation."
+        },
+        {
+          "text": "Surgical cricothyroidotomy through the cricothyroid membrane",
+          "rationale": "Surgical cricothyroidotomy is the fastest, most reliable emergency surgical airway in adults during a cannot-intubate, cannot-oxygenate scenario."
+        },
+        {
+          "text": "Needle cricothyroidotomy as permanent definitive ventilation",
+          "rationale": "Needle cricothyroidotomy provides only temporary jet oxygenation (30-45 min) and causes hypercapnia; surgical cricothyroidotomy is preferred in adults."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Emergency Surgical Airway",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H026",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric Surgical Airway Under Age 12",
+      "stem": "A 6-year-old boy sustains severe blunt laryngeal trauma with complete airway obstruction; oral intubation and supraglottic rescue fail. Why is needle cricothyroidotomy preferred over surgical cricothyroidotomy in young children?",
+      "options": [
+        {
+          "text": "Surgical cricothyroidotomy risks injuring the narrow cricoid cartilage ring",
+          "rationale": "In children under 10-12 years, the cricothyroid membrane is tiny and the cricoid ring is the sole circumferential airway support; needle cricothyroidotomy avoids subglottic stenosis."
+        },
+        {
+          "text": "Needle cricothyroidotomy allows full carbon dioxide clearance indefinitely",
+          "rationale": "Jet insufflation via needle cricothyroidotomy oxygenates effectively but retains CO2, serving only as a 30-45 minute bridge."
+        },
+        {
+          "text": "Pediatric vocal cords lie inferior to the cricoid cartilage ring",
+          "rationale": "The vocal cords lie superior to the cricoid cartilage in both children and adults."
+        },
+        {
+          "text": "Children lack a true anatomical cricothyroid membrane before puberty",
+          "rationale": "The membrane is present in children, though much smaller and closer to the cricoid cartilage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pediatric Trauma Airway",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H027",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Penetrating Neck Trauma Hard Signs",
+      "stem": "A 29-year-old man is stabbed in Zone II of the neck (between the cricoid cartilage and angle of the mandible). He has an expanding pulsatile hematoma and active arterial hemorrhage. What is the immediate management?",
+      "options": [
+        {
+          "text": "Direct pressure and observation in the surgical step-down unit",
+          "rationale": "Expanding pulsatile hematoma risks imminent airway loss and exsanguination; observation is unsafe."
+        },
+        {
+          "text": "CT angiography of the neck followed by esophagography",
+          "rationale": "CT angiography is used for hemodynamically stable patients with soft signs or no hard signs, not active pulsatile hemorrhage."
+        },
+        {
+          "text": "Local wound probing in the emergency room to check platysma breach",
+          "rationale": "Probing neck wounds in the ED can dislodge a clot and trigger catastrophic exsanguination."
+        },
+        {
+          "text": "Immediate operative neck exploration in the operating room",
+          "rationale": "Hard signs of vascular or aerodigestive injury (expanding hematoma, active hemorrhage, bruit, airway compromise, massive subcutaneous emphysema) mandate immediate surgical exploration."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Penetrating Neck Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H028",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Penetrating Neck Trauma Zone Boundaries",
+      "stem": "A 33-year-old man suffers a gunshot wound just above the clavicles and below the cricoid cartilage. Which neck zone is involved, and what makes it surgically challenging?",
+      "options": [
+        {
+          "text": "Zone II, containing the carotid bifurcation and internal jugular vein",
+          "rationale": "Zone II lies between the cricoid cartilage and the angle of the mandible and is the most accessible surgically."
+        },
+        {
+          "text": "Zone I, containing great vessels, thoracic duct, and lung apices",
+          "rationale": "Zone I extends from the clavicles/sternal notch to the cricoid cartilage; exposure often requires median sternotomy or thoracotomy."
+        },
+        {
+          "text": "Zone III, containing the distal internal carotid at the skull base",
+          "rationale": "Zone III lies superior to the angle of the mandible up to the skull base."
+        },
+        {
+          "text": "Zone IV, containing the brachial plexus roots and subclavian vein",
+          "rationale": "Penetrating neck trauma is classically divided into Zones I, II, and III, not Zone IV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Anatomical Zones of the Neck",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H029",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tracheobronchial Tree Injury Classic Sign",
+      "stem": "A 39-year-old man in a high-speed blunt chest collision has a right chest tube placed for pneumothorax. Despite functioning suction, there is a massive continuous air leak and the lung fails to re-expand. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Isolated diaphragmatic rupture with gastric herniation",
+          "rationale": "Diaphragmatic rupture causes bowel sounds in the chest and elevated NG tube on X-ray, not a massive continuous air leak."
+        },
+        {
+          "text": "Traumatic chylothorax from thoracic duct disruption",
+          "rationale": "Thoracic duct injury produces milky pleural effusion, not a massive air leak."
+        },
+        {
+          "text": "Simple rib fracture lacerating the visceral pleura",
+          "rationale": "Simple parenchymal lacerations usually seal or allow lung re-expansion once tube thoracostomy is applied."
+        },
+        {
+          "text": "Major tracheobronchial tree tear near the carina",
+          "rationale": "Persistent massive air leak with failure of lung re-expansion after properly placed chest tube strongly suggests tracheobronchial injury, confirmed by bronchoscopy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Tracheobronchial Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H030",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Blunt Diaphragmatic Rupture Diagnosis",
+      "stem": "A 47-year-old man sustains blunt thoracoabdominal trauma. Chest radiograph shows the tip of his nasogastric tube coiled in the left hemithorax with loss of the left diaphragmatic contour. Which side is more commonly affected and why?",
+      "options": [
+        {
+          "text": "Anterior sternocostal triangle due to congenital Morgagni weakness",
+          "rationale": "Traumatic rupture typically tears the posterolateral tendinous/muscular dome rather than the anterior foramen of Morgagni."
+        },
+        {
+          "text": "Left side, because the liver buffers the right hemidiaphragm",
+          "rationale": "Blunt diaphragmatic rupture occurs on the left in ~70-80% of cases because the liver provides a protective cushion on the right."
+        },
+        {
+          "text": "Right side, because the caval hiatus weakens the central tendon",
+          "rationale": "The right hemidiaphragm is protected by the liver and ruptures much less frequently in blunt trauma."
+        },
+        {
+          "text": "Bilateral equally, because intra-abdominal pressure distributes evenly",
+          "rationale": "Despite uniform pressure rise, hepatic buffering makes left-sided rupture far more common clinically."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Blunt Diaphragmatic Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H031",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Duodenal Hematoma vs Perforation",
+      "stem": "A 12-year-old boy hits his abdomen on bicycle handlebars and develops bilious vomiting 24 hours later. CT with oral contrast shows a thickened second part of the duodenum with luminal narrowing but no free air or contrast extravasation. What is the initial treatment?",
+      "options": [
+        {
+          "text": "Immediate pancreaticoduodenectomy to prevent duodenal necrosis",
+          "rationale": "Whipple resection is reserved only for massive combined pancreatic head and duodenal destruction."
+        },
+        {
+          "text": "Urgent gastrojejunostomy to bypass the obstructed duodenum",
+          "rationale": "Surgical bypass is unnecessary unless obstruction persists beyond 2-3 weeks of conservative therapy."
+        },
+        {
+          "text": "Nonoperative nasogastric decompression and parenteral nutrition",
+          "rationale": "Intramural duodenal hematoma without perforation resolves spontaneously in 1-2 weeks with NG decompression and TPN."
+        },
+        {
+          "text": "Endoscopic balloon dilation of the second part of duodenum",
+          "rationale": "Endoscopic dilation risks perforating the edematous, hemorrhagic duodenal wall."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Blunt Duodenal Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H032",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pancreatic Trauma Main Duct Disruption",
+      "stem": "A 26-year-old driver strikes the steering wheel and presents with epigastric tenderness and elevated serum lipase. Contrast CT and MRCP show a full-thickness laceration of the pancreatic tail with main pancreatic duct disruption (AAST Grade III). What is the definitive treatment?",
+      "options": [
+        {
+          "text": "Distal pancreatectomy with or without splenectomy",
+          "rationale": "Grade III pancreatic injuries (distal transection with main duct injury to the left of the superior mesenteric vessels) are treated with distal pancreatectomy."
+        },
+        {
+          "text": "Total pancreatectomy with autologous islet cell transplant",
+          "rationale": "Total pancreatectomy causes brittle diabetes and exocrine insufficiency and is not indicated for isolated distal injury."
+        },
+        {
+          "text": "Conservative observation with octreotide infusion alone",
+          "rationale": "Main pancreatic duct transection in the tail requires operative resection to prevent severe necrotizing pancreatitis and pseudocyst."
+        },
+        {
+          "text": "Simple closed-suction external drainage without resection",
+          "rationale": "Simple drainage alone is appropriate for Grade I-II injuries without main duct disruption, but leads to persistent fistula in Grade III tears."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Traumatic Pancreatic Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H033",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hard Signs of Extremity Vascular Trauma",
+      "stem": "A 25-year-old man sustains a gunshot wound to the mid-thigh. He has a cold, pale foot with absent dorsalis pedis and posterior tibial pulses and a palpable thrill over the femoral canal. What is the next step?",
+      "options": [
+        {
+          "text": "Immediate operative surgical exploration and vascular repair",
+          "rationale": "Hard signs of arterial injury (pulselessness, active hemorrhage, expanding hematoma, thrill/bruit, distal ischemia) mandate immediate surgical exploration."
+        },
+        {
+          "text": "Initiate systemic heparin infusion and repeat Doppler in 6 hours",
+          "rationale": "Anticoagulation alone does not restore arterial continuity in an acute traumatic femoral artery disruption."
+        },
+        {
+          "text": "Measure ankle-brachial index and observe if above 0.7",
+          "rationale": "ABI screening is for patients without hard signs; an ischemic, pulseless limb with a thrill needs immediate surgery."
+        },
+        {
+          "text": "Order formal catheter arteriography before entering the OR",
+          "rationale": "Preoperative arteriography delays revascularization beyond the 6-hour warm ischemia window when hard signs clearly localize the lesion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Peripheral Vascular Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H034",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Ankle-Brachial Index in Soft-Sign Vascular Trauma",
+      "stem": "A 31-year-old man has a stab wound near the superficial femoral artery without hard signs of vascular injury. His injured limb ankle-brachial index (ABI) is 0.78. What is the appropriate next step?",
+      "options": [
+        {
+          "text": "Discharge home with wound care and clinic follow-up",
+          "rationale": "An abnormal ABI (<0.9) cannot be safely discharged without vascular imaging to rule out intimal flap or pseudoaneurysm."
+        },
+        {
+          "text": "Perform CT angiography of the injured lower extremity",
+          "rationale": "An ABI <0.9 in proximity extremity trauma indicates potential occult arterial injury and warrants CT angiography."
+        },
+        {
+          "text": "Proceed directly to above-knee amputation for ischemia",
+          "rationale": "Amputation is never indicated for a viable limb with soft signs and ABI 0.78."
+        },
+        {
+          "text": "Perform prophylactic four-compartment fasciotomy immediately",
+          "rationale": "Fasciotomy is indicated for compartment syndrome or prolonged ischemia (>4-6 hr) after revascularization, not isolated ABI 0.78."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Extremity Vascular Trauma Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H035",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rhabdomyolysis and Crush Syndrome Management",
+      "stem": "A 40-year-old construction worker is extricated after being pinned under concrete for 5 hours. Serum potassium is 6.4 mEq/L, CK is 48,000 U/L, and urine is tea-colored and dipstick-positive for blood without RBCs on microscopy. What is the cornerstone of preventing acute kidney injury?",
+      "options": [
+        {
+          "text": "Strict fluid restriction to prevent pulmonary edema from AKI",
+          "rationale": "Fluid restriction accelerates oliguric acute tubular necrosis in rhabdomyolysis."
+        },
+        {
+          "text": "Oral N-acetylcysteine and low-dose dopamine infusion",
+          "rationale": "Neither N-acetylcysteine nor low-dose dopamine prevents myoglobin-induced acute kidney injury."
+        },
+        {
+          "text": "Immediate loop diuretic bolus before restoring intravascular volume",
+          "rationale": "Diuretics in a volume-depleted crush patient worsen renal hypoperfusion and tubular myoglobin precipitation."
+        },
+        {
+          "text": "Aggressive isotonic crystalloid resuscitation targeting high urine output",
+          "rationale": "Aggressive IV isotonic saline resuscitation targeting urine output 200-300 mL/hr prevents myoglobin cast nephropathy; potassium must be stabilized concurrently."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Acute Compartment Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556153/",
+          "locator": "Crush Syndrome and Rhabdomyolysis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H036",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Neurogenic Shock Hemodynamic Profile",
+      "stem": "A 22-year-old diver strikes his head on the pool bottom and arrives with flaccid quadriplegia, BP 76/44 mm Hg, HR 50/min, and warm dry extremities. FAST and chest X-ray are normal. What is the underlying mechanism?",
+      "options": [
+        {
+          "text": "Excessive catecholamine surge causing myocardial stunning",
+          "rationale": "Neurogenic shock is characterized by sympathetic failure, not catecholamine excess."
+        },
+        {
+          "text": "Massive occult hemorrhage into the retroperitoneal space",
+          "rationale": "Hemorrhagic shock causes cool, clammy skin and reflex tachycardia rather than warm skin and bradycardia."
+        },
+        {
+          "text": "Loss of sympathetic vasomotor tone with unopposed vagal activity",
+          "rationale": "Spinal cord injury above T6 disrupts descending sympathetic fibers, causing peripheral vasodilation (warm skin, hypotension) and unopposed vagal bradycardia."
+        },
+        {
+          "text": "Acute tension pneumothorax compressing the inferior vena cava",
+          "rationale": "Tension pneumothorax causes tachycardia, hypoxia, and unilateral absent breath sounds."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Neurogenic vs Spinal Shock",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H037",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Spinal Shock Definition",
+      "stem": "Two hours after a T4 burst fracture, a 30-year-old man has complete loss of motor power, sensation, and all deep tendon reflexes below the lesion, including an absent bulbocavernosus reflex. When can the neurological injury be declared complete?",
+      "options": [
+        {
+          "text": "Immediately upon noting flaccid paralysis on initial trauma exam",
+          "rationale": "Transient spinal shock can mimic a complete cord transection during the first 24-48 hours."
+        },
+        {
+          "text": "Only after return of the bulbocavernosus reflex signals resolution of spinal shock",
+          "rationale": "Spinal shock is transient physiological areflexia; its resolution is marked by return of the bulbocavernosus reflex (usually within 24-48 hr), after which completeness is assessed."
+        },
+        {
+          "text": "After 72 hours of high-dose intravenous methylprednisolone",
+          "rationale": "Steroids are no longer routinely recommended in acute SCI and do not define spinal shock resolution."
+        },
+        {
+          "text": "When blood pressure normalizes without vasopressor support",
+          "rationale": "Hemodynamic recovery reflects neurogenic shock stabilization, not resolution of spinal shock."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Spinal Shock Assessment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H038",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Seatbelt Sign Associated Injuries",
+      "stem": "A 19-year-old rear-seat passenger wearing only a lap belt arrives after a head-on crash with horizontal ecchymosis across the lower abdomen (seatbelt sign). Which pair of injuries must be actively ruled out?",
+      "options": [
+        {
+          "text": "Ascending aortic rupture and bilateral clavicular fractures",
+          "rationale": "Ascending aortic rupture and clavicular trauma are associated with upper thoracic impact, not a lower abdominal lap belt."
+        },
+        {
+          "text": "Isolated splenic subcapsular hematoma and left rib fractures",
+          "rationale": "Upper abdominal/thoracic blunt impact causes splenic and rib injuries rather than the classic lap-belt triad."
+        },
+        {
+          "text": "Hollow viscus bowel perforation and Chance flexion-distraction fracture",
+          "rationale": "Lap-belt deceleration classically causes mesenteric/small bowel injury and a Chance fracture of the thoracolumbar spine (L1-L3)."
+        },
+        {
+          "text": "Posterior hip dislocation and sciatic nerve neurapraxia",
+          "rationale": "Posterior hip dislocation is classically a dashboard injury from axial load on a flexed knee."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Seatbelt Sign Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H039",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Evisceration Management in Penetrating Abdominal Trauma",
+      "stem": "A 32-year-old man is stabbed in the periumbilical region and arrives with a loop of viable small bowel protruding through the wound. What is the immediate preoperative wound care?",
+      "options": [
+        {
+          "text": "Cover the exposed bowel with warm sterile saline-soaked gauze and proceed to laparotomy",
+          "rationale": "Evisceration is an absolute indication for exploratory laparotomy; bowel should be protected with moist sterile dressings without attempting bedside reduction."
+        },
+        {
+          "text": "Obtain a triple-contrast CT scan before deciding on surgery",
+          "rationale": "Omental or bowel evisceration requires operative exploration rather than CT delay."
+        },
+        {
+          "text": "Gently push the bowel back into the abdomen and suture the skin",
+          "rationale": "Reducing eviscerated bowel in the ED introduces contamination and misses underlying intestinal perforations."
+        },
+        {
+          "text": "Apply dry povidone-iodine gauze tightly over the bowel loops",
+          "rationale": "Dry or cytotoxic antiseptic gauze causes serosal desiccation and ischemic injury to exposed bowel."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Penetrating Abdominal Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H040",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Trauma in Pregnancy Positioning",
+      "stem": "A 28-year-old woman at 30 weeks' gestation is brought in after a motor vehicle crash with BP 86/54 mm Hg and HR 118/min while supine on a backboard. What immediate positioning maneuver improves maternal venous return?",
+      "options": [
+        {
+          "text": "Placing the patient in steep Trendelenburg position supine",
+          "rationale": "Trendelenburg positioning does not relieve IVC compression by the gravid uterus and impairs diaphragmatic excursion."
+        },
+        {
+          "text": "Tilting the backboard 30 degrees to the right side",
+          "rationale": "Right tilt worsens compression of the inferior vena cava, which lies to the right of the midline."
+        },
+        {
+          "text": "Flexing both hips and knees while keeping the uterus midline",
+          "rationale": "Flexing the lower limbs does not displace the gravid uterus off the inferior vena cava."
+        },
+        {
+          "text": "Manual left uterine displacement or 15 to 30 degree left lateral tilt",
+          "rationale": "After 20 weeks' gestation, the gravid uterus compresses the IVC when supine; left uterine displacement relieves aortocaval compression and restores cardiac output."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Trauma in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H041",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NEXUS Criteria Cervical Spine Clearance",
+      "stem": "A 26-year-old man after a minor rear-end collision is fully alert (GCS 15), sober, has no midline cervical tenderness, no focal neurological deficit, and no painful distracting injury. What is the appropriate next step?",
+      "options": [
+        {
+          "text": "Keep the rigid cervical collar on until outpatient MRI",
+          "rationale": "Prolonged unnecessary collar immobilization causes pressure ulcers and airway difficulty without clinical benefit."
+        },
+        {
+          "text": "Perform flexion-extension cervical radiographs immediately",
+          "rationale": "Dynamic flexion-extension films are not indicated in a low-risk asymptomatic patient."
+        },
+        {
+          "text": "Clear the cervical spine clinically without cervical radiography",
+          "rationale": "Meeting all five NEXUS low-risk criteria allows safe clinical clearance of the cervical spine without imaging."
+        },
+        {
+          "text": "Order a mandatory three-view cervical spine X-ray series",
+          "rationale": "Routine radiographs are unnecessary when all NEXUS clinical clearance criteria are satisfied."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Cervical Spine Clearance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H042",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Traumatic Esophageal Perforation Diagnosis",
+      "stem": "A 38-year-old man presents 8 hours after penetrating posterior thoracic trauma with severe retrosternal pain, fever, and pneumomediastinum on chest X-ray. What is the preferred initial contrast study to confirm esophageal perforation?",
+      "options": [
+        {
+          "text": "Technetium-99m sulfur colloid scintigraphy of the chest",
+          "rationale": "Nuclear scintigraphy is not used for acute traumatic esophageal perforation."
+        },
+        {
+          "text": "Thick barium swallow as the sole initial contrast agent",
+          "rationale": "Extravasated barium into the mediastinum provokes severe granulomatous mediastinitis."
+        },
+        {
+          "text": "Blind nasogastric tube aspiration for occult blood",
+          "rationale": "Blind NG tube insertion can worsen an esophageal tear and has poor diagnostic sensitivity."
+        },
+        {
+          "text": "Water-soluble contrast esophagogram followed by dilute barium if negative",
+          "rationale": "Water-soluble contrast (Gastrografin) avoids barium mediastinitis; if negative despite high suspicion, dilute barium increases sensitivity for small leaks."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Esophageal Trauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H043",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Resuscitative ED Thoracotomy Indication",
+      "stem": "A 24-year-old man arrives after a stab wound to the left chest. He had palpable femoral pulses in the ambulance 4 minutes ago but loses pulses on arrival to the trauma bay with PEA on monitor. What is the most appropriate intervention?",
+      "options": [
+        {
+          "text": "Standard closed-chest CPR with epinephrine for 20 minutes",
+          "rationale": "Closed-chest compressions are ineffective in traumatic cardiac tamponade or exsanguination."
+        },
+        {
+          "text": "Emergent left anterolateral resuscitative thoracotomy",
+          "rationale": "Penetrating thoracic trauma with witnessed loss of signs of life (<15 min) is the classic indication for ED resuscitative thoracotomy to relieve tamponade and control hemorrhage."
+        },
+        {
+          "text": "Immediate transfer to CT angiography after fluid bolus",
+          "rationale": "A pulseless trauma patient cannot be transported for imaging."
+        },
+        {
+          "text": "Declaration of death without attempting resuscitation",
+          "rationale": "Witnessed arrest in penetrating chest trauma carries the highest salvage rate (~15-30%) with resuscitative thoracotomy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Resuscitative Thoracotomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H044",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Subclavian Artery Injury Exposure",
+      "stem": "A 35-year-old man has a penetrating injury to the proximal left subclavian artery with ongoing massive hemothorax. Which surgical incision provides optimal proximal vascular control?",
+      "options": [
+        {
+          "text": "High left anterolateral thoracotomy or trap-door incision",
+          "rationale": "The proximal left subclavian artery arises posteriorly from the aortic arch; proximal control is best achieved via a high left anterolateral thoracotomy (3rd-4th ICS)."
+        },
+        {
+          "text": "Right posterolateral thoracotomy through the fifth space",
+          "rationale": "A right thoracotomy cannot access the left subclavian artery origin."
+        },
+        {
+          "text": "Midline laparotomy extended into the xiphoid process",
+          "rationale": "An abdominal incision provides no exposure of the superior mediastinum or subclavian vessels."
+        },
+        {
+          "text": "Isolated transverse supraclavicular neck incision alone",
+          "rationale": "A supraclavicular incision alone cannot achieve safe proximal control of the intrathoracic origin of the left subclavian artery."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Great Vessel Trauma Exposure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H045",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Traumatic Fat Embolism vs Pulmonary Thromboembolism",
+      "stem": "A 27-year-old man with a closed femoral shaft fracture develops hypoxia (SpO2 84%), confusion, and petechiae over the conjunctiva and axillae 36 hours after injury. What is the cornerstone of management?",
+      "options": [
+        {
+          "text": "Emergent surgical embolectomy on cardiopulmonary bypass",
+          "rationale": "Fat emboli are microscopic and diffuse across pulmonary and systemic capillaries, not amenable to surgical embolectomy."
+        },
+        {
+          "text": "Systemic thrombolysis with intravenous tissue plasminogen activator",
+          "rationale": "Thrombolytics are ineffective for fat globules and cause catastrophic bleeding at the fracture site."
+        },
+        {
+          "text": "High-dose therapeutic unfractionated heparin infusion",
+          "rationale": "Heparin does not treat fat embolism and increases fracture hematoma hemorrhage."
+        },
+        {
+          "text": "Supportive respiratory care and early definitive fracture fixation",
+          "rationale": "Fat embolism syndrome (classic triad: hypoxia, neurologic changes, petechial rash) is managed with oxygenation/ventilation and early stabilization of the long-bone fracture."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Fat Embolism Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H046",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Blunt Cardiac Injury Screening",
+      "stem": "A 49-year-old man strikes the steering wheel and sustains a sternal fracture. He is hemodynamically stable. What are the recommended initial screening tests for blunt cardiac injury?",
+      "options": [
+        {
+          "text": "12-lead electrocardiogram and serum cardiac troponin I",
+          "rationale": "A normal 12-lead ECG and negative cardiac troponin effectively rule out clinically significant blunt cardiac injury."
+        },
+        {
+          "text": "Emergent coronary angiography and cardiac MRI",
+          "rationale": "Invasive angiography and MRI are not first-line screening tools in stable blunt chest trauma."
+        },
+        {
+          "text": "Routine transesophageal echocardiography in every patient",
+          "rationale": "Echocardiography is reserved for patients with hemodynamic instability, new arrhythmias, or elevated troponin."
+        },
+        {
+          "text": "Serial creatine kinase-MB levels without electrocardiography",
+          "rationale": "CK-MB lacks specificity in skeletal muscle trauma and cannot replace ECG screening."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Thoracic Trauma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482194/",
+          "locator": "Blunt Cardiac Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H047",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lethal Triad Coagulopathy Assessment",
+      "stem": "A 33-year-old polytrauma patient undergoing massive transfusion has diffuse microvascular bleeding. Which bedside viscoelastic test provides the fastest comprehensive assessment of clot initiation, strength, and fibrinolysis?",
+      "options": [
+        {
+          "text": "Serum D-dimer and peripheral blood smear",
+          "rationale": "D-dimer is nonspecifically elevated in all trauma patients and does not guide specific component replacement."
+        },
+        {
+          "text": "Activated partial thromboplastin time alone",
+          "rationale": "aPTT measures only intrinsic pathway initiation and misses platelet dysfunction and hyperfibrinolysis."
+        },
+        {
+          "text": "Thromboelastography or rotational thromboelastometry",
+          "rationale": "TEG/ROTEM rapidly evaluates clot initiation (R time), fibrin cross-linking (alpha angle), platelet function (MA), and fibrinolysis (LY30) to guide targeted transfusion."
+        },
+        {
+          "text": "Standard bleeding time using a forearm lancet",
+          "rationale": "Bleeding time is obsolete, poorly reproducible, and unsuited for acute trauma resuscitation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Trauma-Induced Coagulopathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H048",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bowel Injury CT Findings in Blunt Trauma",
+      "stem": "A 42-year-old hemodynamically stable man has blunt abdominal trauma. Contrast CT shows free intraperitoneal fluid without solid organ injury, focal small bowel wall thickening, and mesenteric stranding. What is the safest management?",
+      "options": [
+        {
+          "text": "Immediate diagnostic colonoscopy to inspect the ileum",
+          "rationale": "Colonoscopy cannot inspect the jejunum/proximal ileum and risks exacerbating perforation with insufflation."
+        },
+        {
+          "text": "Exploratory laparotomy to exclude hollow viscus perforation",
+          "rationale": "Isolated free fluid without liver or splenic injury alongside bowel wall thickening/mesenteric stranding strongly suggests hollow viscus injury requiring operative exploration."
+        },
+        {
+          "text": "Routine discharge with outpatient primary care follow-up",
+          "rationale": "Missed small bowel perforation leads to delayed peritonitis, sepsis, and high mortality."
+        },
+        {
+          "text": "Empirical broad-spectrum antibiotics and oral diet advancement",
+          "rationale": "Advancing diet in suspected bowel perforation worsens peritoneal contamination."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Blunt Hollow Viscus Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H049",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Traumatic Hemobilia Classic Triad",
+      "stem": "Three weeks after nonoperative management of a Grade IV liver laceration, a 34-year-old man presents with right upper quadrant pain, obstructive jaundice, and melena. What is the diagnosis and first-line treatment?",
+      "options": [
+        {
+          "text": "Hemobilia managed with hepatic artery angiography and embolization",
+          "rationale": "Quincke's triad (RUQ pain, jaundice, GI bleeding) indicates hemobilia from a hepatic artery-biliary fistula; transcatheter arterial embolization is first-line."
+        },
+        {
+          "text": "Stress gastritis managed with proton pump inhibitor infusion",
+          "rationale": "Stress ulceration does not produce obstructive jaundice and biliary colic."
+        },
+        {
+          "text": "Acute calculous cholecystitis managed with cholecystectomy",
+          "rationale": "Cholecystitis does not typically present with significant upper GI bleeding (melena)."
+        },
+        {
+          "text": "Portal vein thrombosis managed with systemic anticoagulation",
+          "rationale": "Portal vein thrombosis causes variceal bleeding or ascites rather than classic Quincke's triad."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Post-Traumatic Hemobilia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H050",
+      "unitId": "W5H-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tourniquet Application in Extremity Exsanguination",
+      "stem": "A 29-year-old industrial worker suffers a traumatic below-knee amputation with bright red pulsatile arterial bleeding uncontrolled by direct pressure. What is the correct immediate hemorrhage control measure?",
+      "options": [
+        {
+          "text": "Elevate the limb alone and wait for vascular surgery arrival",
+          "rationale": "Elevation alone cannot stop major arterial exsanguination."
+        },
+        {
+          "text": "Apply a commercial windlass tourniquet proximal to the wound until bleeding stops",
+          "rationale": "ATLS and Stop the Bleed guidelines mandate immediate proximal tourniquet application (2-3 inches above the wound, avoiding joints) for life-threatening extremity hemorrhage."
+        },
+        {
+          "text": "Apply a loose venous tourniquet distal to the bleeding site",
+          "rationale": "A loose or distal tourniquet worsens venous congestion and bleeding without occluding arterial inflow."
+        },
+        {
+          "text": "Attempt blind hemostat clamping deep inside the mangled stump",
+          "rationale": "Blind clamping damages adjacent nerves and veins and fails to reliably control retracted arteries."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "External Hemorrhage Control",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

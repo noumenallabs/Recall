@@ -1,0 +1,2217 @@
+{
+  "module": "surgery-deep",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "SG01-N",
+      "unitId": "SG01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute Appendicitis: Alvarado Score, Signs & Appendicular Mass",
+      "note": "Migratory periumbilical -> RLQ pain (McBurney point), anorexia, fever, leukocytosis; Rovsing (LLQ palpation -> RLQ pain), Psoas (retrocecal), Obturator (pelvic). Alvarado score (MANTRELS, max 10: tenderness 2, leukocytosis 2, others 1). Imaging: graded-compression USG first in children/pregnancy; contrast CT in adults. Uncomplicated -> laparoscopic appendectomy; walled-off appendicular mass (phlegmon) without diffuse peritonitis -> Ochsner-Sherren conservative regimen (IV fluids, antibiotics, NPO) + interval colonoscopy in >40y.",
+      "reviewTrap": "Trap: An uncomplicated walled-off appendicular mass (phlegmon) is managed conservatively with the Ochsner-Sherren regimen, NOT immediate emergency laparotomy.",
+      "anchors": [
+        {
+          "label": "StatPearls · Appendicitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+          "locator": "Alvarado and management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Pediatric Appendicitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+          "locator": "USG first in children",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG02-N",
+      "unitId": "SG02",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Small Bowel Obstruction (SBO): Adhesions vs Strangulation",
+      "note": "Most common cause of SBO overall: postoperative adhesions (#1), followed by incarcerated hernias (#2; #1 in virgin abdomen without prior surgery) and malignancy. Colicky pain, bilious vomiting, distension, obstipation, high-pitched tinkling bowel sounds; X-ray: central dilated loops (>3 cm), valvulae conniventes (complete rings), multiple step-ladder air-fluid levels. Strangulation red flags (continuous severe pain, fever, tachycardia, leukocytosis, metabolic acidosis/lactate, peritonitis) mandate IMMEDIATE laparotomy; uncomplicated adhesive SBO gets NG decompression, IV resuscitation, and Gastrografin challenge.",
+      "reviewTrap": "Trap: In a patient with NO prior abdominal surgery ('virgin abdomen'), incarcerated hernia — not adhesions — is the most common cause of small bowel obstruction.",
+      "anchors": [
+        {
+          "label": "StatPearls · Small Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+          "locator": "Etiology and strangulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG03-N",
+      "unitId": "SG03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Intussusception: Pediatric Pneumatic Reduction vs Adult Lead Point",
+      "note": "Most common cause of intestinal obstruction in children 6–36 months (ileocolic #1; Peyer patch hypertrophy after viral illness/rotavirus vaccine). Triad: intermittent colicky pain (drawing knees to chest), sausage-shaped RUQ mass (empty RLQ = Dance sign), and late 'currant-jelly' stools (mucosal ischemia). Diagnosis: USG shows 'target' / 'doughnut' sign. Stable child without peritonitis -> pneumatic (air) or hydrostatic enema reduction (both diagnostic & therapeutic). In ADULTS, >90% have a pathologic lead point (malignancy/polyp) -> surgical resection.",
+      "reviewTrap": "Trap: Currant-jelly stool is a LATE sign indicating mucosal ischemia in intussusception; never wait for bloody stools to order an abdominal ultrasound.",
+      "anchors": [
+        {
+          "label": "StatPearls · Intussusception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545264/",
+          "locator": "Target sign and air enema",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG04-N",
+      "unitId": "SG04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Colonic Volvulus: Sigmoid vs Cecal Management",
+      "note": "Sigmoid volvulus (elderly, chronic constipation, neuropsychiatric meds): massive distension, 'coffee-bean' or 'omega' sign pointing to RUQ on X-ray; barium enema shows 'bird-beak' cutoff. Stable WITHOUT gangrene/peritonitis -> flexible sigmoidoscopic decompression + rectal tube, followed by elective sigmoidectomy during the same admission (high recurrence). Gangrene/perforation -> Hartmann procedure. Cecal volvulus (younger adults, mobile cecum, kidney-bean pointing to LUQ): endoscopic detorsion fails/risks perforation -> immediate surgical right hemicolectomy.",
+      "reviewTrap": "Trap: Sigmoid volvulus without ischemia is first decompressed endoscopically, whereas cecal volvulus requires immediate surgery (right hemicolectomy) without endoscopic detorsion.",
+      "anchors": [
+        {
+          "label": "StatPearls · Sigmoid & Cecal Volvulus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441836/",
+          "locator": "Coffee-bean and decompression",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG05-N",
+      "unitId": "SG05",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Groin Hernias: Indirect, Direct & Femoral Anatomy",
+      "note": "Hesselbach triangle: inferior epigastric vessels (lateral), rectus abdominis lateral border (medial), inguinal ligament (inferior). Indirect inguinal hernia (most common in BOTH men and women): passes LATERAL to inferior epigastric vessels through deep inguinal ring (patent processus vaginalis). Direct inguinal hernia: protrudes MEDIAL to inferior epigastric vessels through Hesselbach triangle (acquired weakness). Femoral hernia: passes BELOW inguinal ligament and medial to femoral vein through femoral ring — highest risk of strangulation -> urgent repair. Tension-free Lichtenstein polypropylene mesh is standard open repair.",
+      "reviewTrap": "Trap: Indirect inguinal hernia is still the most common groin hernia in women, even though femoral hernias are more common in women than in men and carry the highest strangulation risk.",
+      "anchors": [
+        {
+          "label": "StatPearls · Inguinal Hernia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Hesselbach triangle",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Femoral Hernia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535449/",
+          "locator": "Strangulation risk",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG06-N",
+      "unitId": "SG06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute Cholecystitis, Ascending Cholangitis & Tokyo Guidelines",
+      "note": "Acute calculous cholecystitis: persistent RUQ pain >6h, fever, positive Murphy sign (inspiratory arrest), USG shows gallstones + wall thickening >4 mm + pericholecystic fluid (HIDA scan most accurate if USG equivocal) -> early laparoscopic cholecystectomy within 72 hours (Critical View of Safety in Calot triangle: cystic duct, common hepatic duct, inferior liver edge). Ascending cholangitis: Charcot triad (fever, jaundice, RUQ pain) + Reynolds pentad (+ shock, altered mentation) -> IV antibiotics + URGENT ERCP biliary decompression.",
+      "reviewTrap": "Trap: Urgent ERCP biliary decompression (not immediate cholecystectomy) is the life-saving intervention in severe ascending cholangitis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Murphy sign, USG, early lap chole",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG07-N",
+      "unitId": "SG07",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Breast Carcinoma: Triple Assessment, Subtypes & Targeted Therapy",
+      "note": "Triple assessment: clinical exam + imaging (USG <35y, mammogram >=40y) + core needle biopsy (preferred over FNAC to determine invasion and ER/PR/HER2). Invasive ductal carcinoma (75%) #1; invasive lobular (10%, E-cadherin loss, single-file cells, bilateral/multicentric). Subtypes: ER/PR+ -> tamoxifen (premenopausal) or aromatase inhibitor (postmenopausal); HER2+ -> trastuzumab (monitor LVEF for reversible cardiotoxicity); Triple-negative (BRCA1-linked) -> chemotherapy + immunotherapy. Sentinel lymph node biopsy (SLNB) replaces axillary dissection in clinically node-negative early breast cancer.",
+      "reviewTrap": "Trap: Core needle biopsy — not FNAC — is mandatory before breast cancer surgery because FNAC cannot reliably distinguish DCIS from invasive carcinoma or run full ER/PR/HER2.",
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Subtypes, SLNB, trastuzumab",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG08-N",
+      "unitId": "SG08",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Endocrine Surgery: Parathyroidectomy & Post-Thyroidectomy Emergencies",
+      "note": "Primary hyperparathyroidism (85% single adenoma): localized by Tc-99m sestamibi scan + neck USG; intraoperative PTH drops >50% at 10 min post-excision (Miami criterion). Post-thyroidectomy emergencies: (1) Expanding neck hematoma causing stridor -> IMMEDIATELY open the incision at the bedside before OR; (2) Hypocalcemia (parathyroid stunning/removal) -> perioral paresthesias, Chvostek & Trousseau signs -> IV calcium gluconate; (3) Bilateral RLN injury -> stridor.",
+      "reviewTrap": "Trap: For an expanding post-thyroidectomy hematoma causing acute airway distress, open the surgical wound immediately at the bedside to evacuate the clot — do not delay for imaging or OR transfer.",
+      "anchors": [
+        {
+          "label": "StatPearls · Parathyroidectomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563274/",
+          "locator": "Sestamibi and Miami criterion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG09-N",
+      "unitId": "SG09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Testicular Torsion vs Epididymo-Orchitis",
+      "note": "Testicular torsion (adolescent males, 'bell-clapper' deformity): sudden severe unilateral scrotal pain, nausea/vomiting, high-riding horizontal testis, ABSENT cremasteric reflex, negative Prehn sign (elevation does NOT relieve pain). High clinical suspicion -> IMMEDIATE surgical exploration and bilateral orchiopexy within 6 hours (do NOT delay for Doppler USG if classic!). Epididymo-orchitis: gradual pain, fever/dysuria, preserved cremasteric reflex, positive Prehn sign, increased flow on Doppler -> ceftriaxone + doxycycline (<35y) or levofloxacin (>35y).",
+      "reviewTrap": "Trap: When clinical suspicion for testicular torsion is high, proceed straight to emergency surgical exploration and bilateral orchiopexy — never delay past the 6-hour salvage window for ultrasound.",
+      "anchors": [
+        {
+          "label": "StatPearls · Testicular Torsion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448199/",
+          "locator": "Cremasteric reflex and 6-hour window",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG10-N",
+      "unitId": "SG10",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Benign Prostatic Hyperplasia (BPH) & Prostate Cancer",
+      "note": "BPH: hyperplasia of the TRANSITIONAL (periurethral) zone -> obstructive/irritative LUTS; smooth, symmetric, rubbery enlarged prostate. Medical therapy: alpha-1A blockers (tamsulosin — fast symptom relief, retrograde ejaculation) + 5-alpha-reductase inhibitors (finasteride — shrinks prostate >30–40 g over 6 months, halves serum PSA!). Gold standard surgery: TURP (watch for TURP syndrome: dilutional hyponatremia from glycine absorption -> confusion, visual changes). Prostate adenocarcinoma arises in the PERIPHERAL zone (hard, nodular on DRE); Gleason score grades architecture; bone metastases are classically OSTEOBLASTIC.",
+      "reviewTrap": "Trap: 5-alpha-reductase inhibitors (finasteride/dutasteride) reduce serum PSA by ~50% after 6 months — always double the measured PSA when screening for prostate cancer.",
+      "anchors": [
+        {
+          "label": "StatPearls · Benign Prostatic Hyperplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558920/",
+          "locator": "Transitional zone, finasteride, TURP",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG11-N",
+      "unitId": "SG11",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Wound Healing, Keloids & Surgical Site Classification",
+      "note": "Phases of wound healing: hemostasis -> inflammation (neutrophils 24h, macrophages 48–72h = key orchestrator) -> proliferation (granulation tissue, Type III collagen, myofibroblasts) -> remodeling (Type III replaced by stronger Type I collagen; max tensile strength reaches ~80% of normal skin). Hypertrophic scar stays WITHIN wound borders and regresses; keloid extends BEYOND original borders (Type III/I disorganized collagen, earlobes/sternum) -> intralesional triamcinolone. Vitamin C deficiency impairs collagen hydroxylation; zinc deficiency impairs metalloproteinase/re-epithelialization.",
+      "reviewTrap": "Trap: Remodeled scar tissue never regains 100% tensile strength — it plateaus at ~80% of uninjured skin as Type III collagen is replaced by Type I.",
+      "anchors": [
+        {
+          "label": "StatPearls · Wound Healing",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Phases and Type I/III collagen",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG12-N",
+      "unitId": "SG12",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "ATLS Trauma Primary Survey & Hemorrhagic Shock Classes",
+      "note": "ATLS ABCDE: Airway (+ C-spine protection), Breathing (treat tension pneumothorax immediately via needle/finger thoracostomy before X-ray), Circulation (2 large-bore IVs, control hemorrhage, balanced 1:1:1 pRBC:FFP:platelets + TXA within 3h), Disability (GCS, pupils), Exposure (prevent hypothermia). Hemorrhagic shock classes: Class I (<15% blood loss, normal HR/BP), Class II (15–30%, tachycardia, narrowed pulse pressure, normal SBP), Class III (30–40%, hypotension SBP drops, confusion), Class IV (>40%, severe shock/lethargy). Unstable blunt abdominal trauma with positive FAST -> IMMEDIATE laparotomy (never CT!).",
+      "reviewTrap": "Trap: Never send a hemodynamically unstable blunt trauma patient with a positive FAST exam to the CT scanner — take them directly to the operating room for laparotomy.",
+      "anchors": [
+        {
+          "label": "StatPearls · Trauma & Shock Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "ATLS shock classes and FAST",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG13-N",
+      "unitId": "SG13",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Burns: Parkland Formula, Inhalation Injury & Escharotomy",
+      "note": "Rule of 9s (adults: head 9%, each arm 9%, anterior trunk 18%, posterior trunk 18%, each leg 18%, perineum 1%; include ONLY partial-thickness 2nd and full-thickness 3rd degree burns). Parkland formula: 4 mL x weight (kg) x %TBSA of Ringer's lactate over 24h — give HALF in the first 8 hours FROM TIME OF BURN, and half over the next 16 hours; titrate to urine output 0.5–1 mL/kg/h. Singed nasal hairs, carbonaceous sputum, hoarseness -> early endotracheal intubation. Circumferential full-thickness limb/chest burn compromising circulation/ventilation -> urgent bedside escharotomy.",
+      "reviewTrap": "Trap: The first 8-hour half of Parkland fluid resuscitation is calculated from the TIME OF THE BURN INJURY, not the time of hospital arrival.",
+      "anchors": [
+        {
+          "label": "StatPearls · Wound & Burn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Parkland and escharotomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG14-N",
+      "unitId": "SG14",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Urethral Trauma & Bladder Rupture",
+      "note": "Blood at the urethral meatus, perineal butterfly hematoma, scrotal swelling, or high-riding prostate after pelvic fracture or straddle injury -> DO NOT insert a Foley catheter! Perform RETROGRADE URETHROGRAM (RUG) first; if urethral tear confirmed, place a suprapubic cystostomy. Posterior urethral injury (membranous urethra) = pelvic fracture; anterior urethral injury (bulbar urethra) = straddle injury. Extraperitoneal bladder rupture (pelvic fracture, flame-shaped contrast extravasation) -> Foley catheter drainage alone; intraperitoneal bladder rupture (dome tear, contrast outlining bowel loops) -> surgical laparotomy repair.",
+      "reviewTrap": "Trap: Extraperitoneal bladder rupture heals with Foley drainage alone, whereas intraperitoneal bladder rupture (at the dome) requires urgent surgical repair.",
+      "anchors": [
+        {
+          "label": "StatPearls · Urethral Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525966/",
+          "locator": "RUG before Foley",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG15-N",
+      "unitId": "SG15",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Urolithiasis Surgical Intervention & Obstructing Pyelonephritis",
+      "note": "Non-contrast CT KUB is the gold standard for kidney stones (detects all stones EXCEPT indinavir/protease inhibitor stones). Stones <5 mm usually pass spontaneously (medical expulsive therapy: tamsulosin for distal ureteral stones 5–10 mm). Urgent decompression (ureteral DJ stent or percutaneous nephrostomy) is a TRUE UROLOGIC EMERGENCY for an obstructing stone with fever/infection (obstructing pyelonephritis), solitary kidney AKI, or intractable pain. Staghorn calculi (struvite, Proteus/Klebsiella urease+) require percutaneous nephrolithotomy (PCNL).",
+      "reviewTrap": "Trap: An obstructing ureteral stone accompanied by fever and chills (obstructing pyelonephritis) requires immediate ureteral stenting or percutaneous nephrostomy + IV antibiotics — NEVER lithotripsy or observation.",
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442014/",
+          "locator": "Urgent decompression and PCNL",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG16-N",
+      "unitId": "SG16",
+      "subject": "Pathology",
+      "tier": "B",
+      "title": "Renal Cell Carcinoma & Pediatric Wilms Tumor (Nephroblastoma)",
+      "note": "RCC (clear cell #1, proximal tubule, VHL 3p deletion): classic triad (hematuria, flank pain, mass — <10%), left-sided varicocele (left renal vein invasion blocking gonadal vein), paraneoplastic EPO/PTHrP/Stauffer syndrome; localized -> partial/radical nephrectomy. Wilms tumor (age 2–5y, WT1 11p13, WAGR/Denys-Drash/Beckwith-Wiedemann): painless smooth abdominal mass that does NOT cross the midline (vs neuroblastoma: crosses midline, calcifications, opsoclonus-myoclonus, elevated urine VMA/HVA).",
+      "reviewTrap": "Trap: A new-onset, non-reducible left-sided varicocele in an older man mandates renal imaging to exclude left renal cell carcinoma invading the left renal vein.",
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Left varicocele and VHL",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Wilms Tumor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442004/",
+          "locator": "Wilms vs neuroblastoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG17-N",
+      "unitId": "SG17",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Acute Mesenteric Ischemia & Ischemic Colitis",
+      "note": "Acute mesenteric ischemia (SMA embolism from atrial fibrillation #1): 'pain out of proportion to physical exam', bloody diarrhea, rising serum lactate, metabolic acidosis -> CT angiography (CTA) is diagnostic gold standard -> immediate IV heparin + surgical embolectomy/revascularization (resect necrotic bowel). Ischemic colitis (watershed zones: splenic flexure = Griffith point; rectosigmoid = Sudeck point): elderly with hypotension, LLQ pain, hematochezia, 'thumbprinting' (submucosal edema) on CT -> usually conservative (bowel rest, IV fluids, antibiotics) unless transmural necrosis.",
+      "reviewTrap": "Trap: The splenic flexure (Griffith point, SMA-IMA border) is the most vulnerable watershed zone in ischemic colitis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Small Bowel Obstruction & Ischemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+          "locator": "Mesenteric ischemia CTA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG18-N",
+      "unitId": "SG18",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Acute Limb Ischemia (6 Ps) & Compartment Syndrome",
+      "note": "Acute limb ischemia (cardioembolic AF #1): 6 Ps (pain, pallor, pulselessness, poikilothermia, paresthesias, paralysis) -> immediate IV unfractionated heparin + urgent revascularization (embolectomy/thrombolysis) within 6 hours (irreversible muscle/nerve necrosis after 6h). Acute compartment syndrome (tibial shaft fracture, reperfusion): pain out of proportion exacerbated by PASSIVE STRETCH of compartment muscles; pulses are often STILL PRESENT early -> immediate 4-compartment fasciotomy (delta pressure = DBP - compartment pressure <30 mmHg).",
+      "reviewTrap": "Trap: Intact distal pulses do NOT rule out acute compartment syndrome — pain on passive stretch is the earliest reliable clinical sign.",
+      "anchors": [
+        {
+          "label": "StatPearls · Trauma & Vascular Emergencies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Compartment syndrome fasciotomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG19-N",
+      "unitId": "SG19",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Perforated Peptic Ulcer & Gastric Outlet Obstruction",
+      "note": "Perforated duodenal/gastric ulcer: sudden-onset severe epigastric pain, board-like abdominal rigidity, absent bowel sounds, free air under right hemidiaphragm on erect CXR -> NPO, IV resuscitation, IV PPI + broad-spectrum antibiotics, and emergency laparoscopic/open Graham omental patch repair. Gastric outlet obstruction (chronic PUD scarring or antral carcinoma): non-bilious projectile vomiting, succussion splash, and hypokalemic, hypochloremic metabolic alkalosis with paradoxical aciduria -> NG decompression + IV 0.9% NaCl with KCl.",
+      "reviewTrap": "Trap: Correct hypokalemic hypochloremic metabolic alkalosis in gastric outlet obstruction with IV normal saline (0.9% NaCl) + KCl before surgery.",
+      "anchors": [
+        {
+          "label": "StatPearls · Small Bowel Obstruction & Perforation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+          "locator": "Pneumoperitoneum and Graham patch",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG20-N",
+      "unitId": "SG20",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Anorectal Surgery: Hemorrhoids, Anal Fissure & Goodsall Rule",
+      "note": "Above dentate line: visceral innervation (painless), columnar epithelium, drains to internal iliac nodes (internal hemorrhoids: painless bright red bleeding; grade I-II banding/sclerotherapy, grade III-IV hemorrhoidectomy). Below dentate line: somatic pudendal nerve (painful), squamous epithelium, drains to superficial inguinal nodes (thrombosed external hemorrhoid <72h -> excision). Anal fissure (90% posterior midline; multiple/lateral fissures -> suspect Crohn/TB/HIV): tearing pain on defecation -> sitz baths, fiber, topical GTN/diltiazem. Goodsall rule for fistula-in-ano: anterior external opening (<3 cm) -> straight radial tract; posterior external opening -> curved tract to posterior midline.",
+      "reviewTrap": "Trap: An anal fissure located laterally (off the midline) or multiple painless fissures should prompt workup for Crohn disease, tuberculosis, syphilis, or HIV.",
+      "anchors": [
+        {
+          "label": "StatPearls · Surgical Anatomy & Anorectal Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Dentate line and Goodsall rule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "SG01-Q1",
+      "unitId": "SG01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Management of a walled-off appendicular mass",
+      "stem": "A 46-year-old man presents 6 days after onset of RLQ pain with low-grade fever, stable vitals, and a firm, non-fluctuant 5-cm tender RLQ mass without diffuse guarding. CT confirms a walled-off appendicular phlegmon without free air. What is the best initial management?",
+      "options": [
+        {
+          "text": "Immediate barium enema",
+          "rationale": "Contraindicated in acute appendiceal inflammation."
+        },
+        {
+          "text": "Emergency exploratory laparotomy and right hemicolectomy",
+          "rationale": "Unnecessary and high-morbidity when there is no diffuse peritonitis."
+        },
+        {
+          "text": "Oral analgesics and discharge home",
+          "rationale": "Requires inpatient IV antibiotics and close monitoring for abscess."
+        },
+        {
+          "text": "Ochsner-Sherren conservative therapy",
+          "rationale": "Immediate laparotomy in an inflamed phlegmon risks fecal fistula and cecal resection; conservative therapy + colonoscopy >40y is standard."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Appendicitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+          "locator": "Appendicular phlegmon",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG01-Q2",
+      "unitId": "SG01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line imaging for pediatric appendicitis",
+      "stem": "An 8-year-old girl presents with 18 hours of migratory RLQ pain, anorexia, fever 38.2°C, and WBC 14,500/mm3. What is the preferred initial imaging modality to confirm appendicitis?",
+      "options": [
+        {
+          "text": "Diagnostic laparoscopy before any imaging",
+          "rationale": "USG is fast, non-invasive, and first-line."
+        },
+        {
+          "text": "Graded-compression abdominal ultrasonography",
+          "rationale": "Avoids ionizing radiation in children (non-compressible blind-ending tubular structure >6 mm)."
+        },
+        {
+          "text": "Contrast-enhanced abdominal CT",
+          "rationale": "Reserved for equivocal ultrasound findings to minimize pediatric radiation."
+        },
+        {
+          "text": "Plain erect abdominal X-ray",
+          "rationale": "Low sensitivity and specificity for appendicitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pediatric Appendicitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441864/",
+          "locator": "Graded-compression USG",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG01-Q3",
+      "unitId": "SG01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Clinical signs localizing appendiceal position",
+      "stem": "A patient with suspected appendicitis has severe RLQ pain elicited specifically on passive internal rotation of the flexed right hip. Which anatomical position of the appendix does this sign suggest?",
+      "options": [
+        {
+          "text": "Subhepatic appendix",
+          "rationale": "Mimics acute cholecystitis in the RUQ."
+        },
+        {
+          "text": "Pre-ileal appendix",
+          "rationale": "Causes early peritoneal signs without obturator irritation."
+        },
+        {
+          "text": "Pelvic appendix (positive obturator sign)",
+          "rationale": "An inflamed pelvic appendix irritates the obturator internus muscle during passive internal hip rotation."
+        },
+        {
+          "text": "Retrocecal appendix (positive psoas sign)",
+          "rationale": "Retrocecal appendix causes pain on right hip extension (psoas sign)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Appendicitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493193/",
+          "locator": "Obturator sign",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG02-Q1",
+      "unitId": "SG02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Strangulated SBO surgical emergency",
+      "stem": "A 62-year-old woman with prior hysterectomy admitted for adhesive small bowel obstruction develops continuous severe abdominal pain, temperature 38.8°C, HR 122/min, WBC 19,200/mm3, lactate 4.8 mmol/L, and localized guarding. What is the mandatory next step?",
+      "options": [
+        {
+          "text": "Continue NG suction and repeat X-ray in 12 hours",
+          "rationale": "Delaying surgery in strangulation leads to bowel gangrene, perforation, and septic shock."
+        },
+        {
+          "text": "Perform colonoscopy to decompress the small bowel",
+          "rationale": "Colonoscopy cannot reach or treat strangulated small bowel."
+        },
+        {
+          "text": "Immediate emergency surgical exploration",
+          "rationale": "Fever, tachycardia, continuous pain, lactic acidosis, and guarding indicate bowel strangulation/ischemia requiring urgent laparotomy."
+        },
+        {
+          "text": "Administer oral Gastrografin challenge",
+          "rationale": "Water-soluble contrast is only for stable, non-strangulated adhesive SBO."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Small Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+          "locator": "Strangulation red flags",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG02-Q2",
+      "unitId": "SG02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Most common cause of SBO in a virgin abdomen",
+      "stem": "A 55-year-old man who has NEVER had any prior abdominal surgery presents with acute small bowel obstruction. What is the most likely underlying cause to examine first?",
+      "options": [
+        {
+          "text": "Incarcerated groin or ventral hernia",
+          "rationale": "Post-op adhesions are #1 overall, but in an unoperated ('virgin') abdomen, incarcerated hernia is #1."
+        },
+        {
+          "text": "Meckel diverticulum",
+          "rationale": "Less common than incarcerated groin/ventral hernia in adults."
+        },
+        {
+          "text": "Gallstone ileus",
+          "rationale": "Rare cause (Rigler triad: pneumobilia, SBO, ectopic gallstone)."
+        },
+        {
+          "text": "Postoperative fibrous adhesions",
+          "rationale": "Unlikely without prior abdominal surgery or peritonitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Small Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+          "locator": "Virgin abdomen etiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG02-Q3",
+      "unitId": "SG02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Radiographic distinction of small vs large bowel obstruction",
+      "stem": "On a supine abdominal radiograph, which feature reliably identifies dilated central loops as SMALL bowel rather than large bowel?",
+      "options": [
+        {
+          "text": "Lumen diameter exceeding 9 cm in the cecum",
+          "rationale": "Indicates impending cecal perforation in large bowel obstruction."
+        },
+        {
+          "text": "Peripheral haustral markings sparing the center",
+          "rationale": "Defines large bowel (colon)."
+        },
+        {
+          "text": "Valvulae conniventes crossing the entire lumen",
+          "rationale": "Small bowel plicae circulares completely traverse the lumen centrally, whereas colonic haustra are peripheral and incomplete."
+        },
+        {
+          "text": "Complete absence of mucosal folds",
+          "rationale": "Not the classic small bowel feature."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Small Bowel Obstruction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+          "locator": "Valvulae conniventes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG03-Q1",
+      "unitId": "SG03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line treatment of uncomplicated pediatric intussusception",
+      "stem": "A 10-month-old boy has episodes of inconsolable crying while drawing his legs up, followed by lethargy. Abdominal ultrasound shows a 3-cm 'target sign' in the RUQ; he is afebrile with a soft abdomen and no free air. What is the treatment of choice?",
+      "options": [
+        {
+          "text": "Fluoroscopic pneumatic (air) enema reduction",
+          "rationale": "Air (or hydrostatic saline) enema is safe and achieves >80–90% non-operative reduction in stable children without peritonitis."
+        },
+        {
+          "text": "Oral polyethylene glycol laxative",
+          "rationale": "Contraindicated in mechanical bowel obstruction."
+        },
+        {
+          "text": "Observation for 48 hours for spontaneous resolution",
+          "rationale": "Delay risks bowel ischemia, necrosis, and perforation."
+        },
+        {
+          "text": "Immediate open laparotomy and bowel resection",
+          "rationale": "Reserved for peritonitis, perforation, shock, or failed enema reduction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Intussusception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545264/",
+          "locator": "Pneumatic enema",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG03-Q2",
+      "unitId": "SG03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Adult intussusception management difference",
+      "stem": "A 58-year-old man undergoing CT for intermittent cramping and weight loss is found to have a colocolic intussusception. Why is surgical resection preferred over pneumatic enema in adults?",
+      "options": [
+        {
+          "text": "Pneumatic enema cannot reach the colon",
+          "rationale": "Enemas reach the colon readily; they fail to treat the tumor."
+        },
+        {
+          "text": "Over 90% of adult cases have a pathologic lead point",
+          "rationale": "Unlike idiopathic pediatric Peyer patch hypertrophy, adult intussusception is usually driven by a malignancy or polyp requiring resection."
+        },
+        {
+          "text": "Adult colon walls cannot tolerate air insufflation",
+          "rationale": "Underlying malignancy, not insufflation tolerance, drives surgical resection."
+        },
+        {
+          "text": "Adult intussusception is always caused by Meckel diverticulum",
+          "rationale": "Colonic adenocarcinoma is the leading cause of adult colocolic intussusception."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Intussusception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545264/",
+          "locator": "Adult pathologic lead point",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG03-Q3",
+      "unitId": "SG03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Dance sign in ileocolic intussusception",
+      "stem": "During abdominal palpation of a toddler with ileocolic intussusception, what does a positive 'Dance sign' represent?",
+      "options": [
+        {
+          "text": "Feeling of emptiness in the right iliac fossa",
+          "rationale": "As the cecum and terminal ileum telescope upward into the transverse colon, the RLQ feels empty (Dance sign)."
+        },
+        {
+          "text": "Rebound tenderness in the left lower quadrant",
+          "rationale": "Indicates sigmoid diverticulitis."
+        },
+        {
+          "text": "Periumbilical ecchymosis",
+          "rationale": "Cullen sign of retroperitoneal hemorrhage."
+        },
+        {
+          "text": "Visible peristalsis moving left to right in epigastrium",
+          "rationale": "Seen in hypertrophic pyloric stenosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Intussusception",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545264/",
+          "locator": "Dance sign",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG04-Q1",
+      "unitId": "SG04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Initial management of stable sigmoid volvulus",
+      "stem": "A 78-year-old nursing home resident with chronic constipation has massive tympanitic abdominal distension, no fever, no guarding, and an abdominal X-ray showing a giant 'coffee-bean' loop pointing toward the RUQ. What is the first-line intervention?",
+      "options": [
+        {
+          "text": "Flexible sigmoidoscopic detorsion and rectal tube placement",
+          "rationale": "Endoscopic decompression rapidly relieves viable sigmoid volvulus, followed by elective sigmoidectomy during the same admission."
+        },
+        {
+          "text": "Oral lactulose and observation",
+          "rationale": "Laxatives worsen closed-loop obstruction and risk perforation."
+        },
+        {
+          "text": "Immediate emergency total proctocolectomy",
+          "rationale": "Excessive and unnecessary in a viable non-gangrenous sigmoid volvulus."
+        },
+        {
+          "text": "Diagnostic paracentesis",
+          "rationale": "Not indicated for colonic volvulus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Sigmoid & Cecal Volvulus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441836/",
+          "locator": "Endoscopic detorsion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG04-Q2",
+      "unitId": "SG04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Management of cecal volvulus vs sigmoid volvulus",
+      "stem": "A 44-year-old woman presents with acute abdominal pain and distension; CT confirms cecal volvulus with the dilated cecum displaced into the left upper quadrant. What is the definitive management?",
+      "options": [
+        {
+          "text": "Urgent surgical right hemicolectomy",
+          "rationale": "Colonoscopic decompression fails in >75% of cecal volvulus and carries high perforation risk; immediate surgery is mandatory."
+        },
+        {
+          "text": "Conservative NG suction for 72 hours",
+          "rationale": "Closed-loop cecal obstruction rapidly progresses to gangrene."
+        },
+        {
+          "text": "Barium enema hydrostatic reduction",
+          "rationale": "Contraindicated in cecal volvulus."
+        },
+        {
+          "text": "Flexible sigmoidoscopy and rectal tube",
+          "rationale": "Effective for sigmoid volvulus, NOT cecal volvulus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Sigmoid & Cecal Volvulus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441836/",
+          "locator": "Cecal volvulus surgery",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG04-Q3",
+      "unitId": "SG04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Surgical operation for gangrenous sigmoid volvulus",
+      "stem": "During flexible sigmoidoscopy for sigmoid volvulus, the endoscopist sees dusky, necrotic, ulcerated mucosa. The scope is withdrawn immediately. What operation is indicated?",
+      "options": [
+        {
+          "text": "Percutaneous cecostomy tube",
+          "rationale": "Does not remove necrotic sigmoid colon."
+        },
+        {
+          "text": "Simple sigmoidopexy without resection",
+          "rationale": "Leaving necrotic bowel causes fatal peritonitis."
+        },
+        {
+          "text": "Resection of gangrenous sigmoid with end colostomy (Hartmann)",
+          "rationale": "Gangrenous/perforated sigmoid requires resection without primary anastomosis (Hartmann procedure) due to high leak risk."
+        },
+        {
+          "text": "Repeat sigmoidoscopy in 6 hours",
+          "rationale": "Mucosal necrosis mandates immediate laparotomy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Sigmoid & Cecal Volvulus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441836/",
+          "locator": "Hartmann procedure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG05-Q1",
+      "unitId": "SG05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Anatomical landmark distinguishing direct vs indirect inguinal hernia",
+      "stem": "During laparoscopic inguinal hernia repair, which vascular structure strictly separates an indirect inguinal hernia (lateral) from a direct inguinal hernia (medial)?",
+      "options": [
+        {
+          "text": "External iliac vein",
+          "rationale": "Lies posterior to the inguinal ligament, lateral to the femoral ring."
+        },
+        {
+          "text": "Testicular (gonadal) artery",
+          "rationale": "Travels within the spermatic cord inside the canal."
+        },
+        {
+          "text": "Inferior epigastric vessels",
+          "rationale": "Indirect hernias enter the deep ring LATERAL to the inferior epigastric vessels; direct hernias bulge MEDIAL through Hesselbach triangle."
+        },
+        {
+          "text": "Obturator artery",
+          "rationale": "Exits via the obturator canal."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Inguinal Hernia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Inferior epigastric vessels",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG05-Q2",
+      "unitId": "SG05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Femoral hernia strangulation risk and location",
+      "stem": "A 66-year-old multiparous woman presents with a tender, irreducible 3-cm bulge located BELOW and LATERAL to the pubic tubercle (below the inguinal ligament), accompanied by vomiting. Which hernia is this and why is urgent repair mandatory?",
+      "options": [
+        {
+          "text": "Spigelian hernia; semilunar line defect",
+          "rationale": "Spigelian hernias occur along the lateral border of rectus abdominis."
+        },
+        {
+          "text": "Femoral hernia; rigid femoral ring causes high strangulation risk",
+          "rationale": "Femoral hernias pass below the inguinal ligament through the narrow rigid femoral canal, carrying up to 30–40% strangulation risk."
+        },
+        {
+          "text": "Indirect inguinal hernia; below inguinal ligament",
+          "rationale": "Inguinal hernias emerge above and medial to the pubic tubercle."
+        },
+        {
+          "text": "Direct inguinal hernia; high strangulation risk",
+          "rationale": "Direct hernias bulge above the inguinal ligament and rarely strangulate."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Femoral Hernia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535449/",
+          "locator": "Below inguinal ligament",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG05-Q3",
+      "unitId": "SG05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Most common groin hernia in women",
+      "stem": "Across all adult women presenting with a groin hernia, which type is statistically the MOST COMMON?",
+      "options": [
+        {
+          "text": "Direct inguinal hernia",
+          "rationale": "Rare in women."
+        },
+        {
+          "text": "Obturator hernia",
+          "rationale": "Rare ('Howship-Romberg sign' in thin elderly women)."
+        },
+        {
+          "text": "Indirect inguinal hernia",
+          "rationale": "Although femoral hernias occur disproportionately in women compared to men, indirect inguinal hernia is still #1 overall in both sexes."
+        },
+        {
+          "text": "Femoral hernia",
+          "rationale": "Classic exam trap — more common in women than men, yet still less common overall than indirect inguinal hernia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Inguinal Hernia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Female groin hernia epidemiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG06-Q1",
+      "unitId": "SG06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Urgent decompression in ascending cholangitis",
+      "stem": "A 64-year-old man presents with fever 39.8°C, scleral icterus, RUQ tenderness, BP 82/50 mmHg, and confusion (Reynolds pentad). USG shows an 11-mm dilated CBD with an impacted stone. After IV fluids and broad-spectrum antibiotics, what is the life-saving next step?",
+      "options": [
+        {
+          "text": "Immediate laparoscopic cholecystectomy",
+          "rationale": "Cholecystectomy does not decompress an obstructed CBD and carries high mortality in septic shock."
+        },
+        {
+          "text": "Oral ursodeoxycholic acid",
+          "rationale": "Completely ineffective in acute septic cholangitis."
+        },
+        {
+          "text": "HIDA cholescintigraphy",
+          "rationale": "Delays urgent biliary drainage."
+        },
+        {
+          "text": "Urgent ERCP with sphincterotomy and biliary drainage",
+          "rationale": "Severe suppurative cholangitis requires urgent endoscopic biliary decompression (ERCP) to control source sepsis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Cholangitis ERCP",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG06-Q2",
+      "unitId": "SG06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Optimal timing of laparoscopic cholecystectomy in acute cholecystitis",
+      "stem": "A 45-year-old woman has 24 hours of persistent RUQ pain, positive Murphy sign, fever 38.1°C, and USG showing gallstones, 6-mm gallbladder wall thickening, and pericholecystic fluid. When should laparoscopic cholecystectomy be performed?",
+      "options": [
+        {
+          "text": "Delay routinely for 12 weeks in all patients",
+          "rationale": "Delayed interval surgery increases recurrent gallstone complications."
+        },
+        {
+          "text": "Percutaneous cholecystostomy for all young healthy patients",
+          "rationale": "Reserved for critically ill patients unfit for general anesthesia."
+        },
+        {
+          "text": "Never operate; treat with lifelong antibiotics",
+          "rationale": "Definitive surgical removal is required."
+        },
+        {
+          "text": "Early during the same admission",
+          "rationale": "Early laparoscopic cholecystectomy within 72h reduces hospital stay, recurrent attacks, and biliary complications compared with delayed surgery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Early laparoscopic cholecystectomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG06-Q3",
+      "unitId": "SG06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Boundaries of Calot (hepatocystic) triangle",
+      "stem": "To achieve the Critical View of Safety during laparoscopic cholecystectomy, the surgeon dissects the hepatocystic triangle bounded by which three structures?",
+      "options": [
+        {
+          "text": "Common bile duct, portal vein, and duodenum",
+          "rationale": "Describes the hepatoduodenal ligament, not the hepatocystic triangle."
+        },
+        {
+          "text": "Pancreatic duct, splenic vein, and aorta",
+          "rationale": "Unrelated retroperitoneal structures."
+        },
+        {
+          "text": "Cystic artery, right hepatic vein, and IVC",
+          "rationale": "Incorrect boundaries."
+        },
+        {
+          "text": "Cystic duct, common hepatic duct, and inferior liver edge",
+          "rationale": "The hepatocystic triangle contains the cystic artery and Lund lymph node; clearing it prevents CBD injury."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Cholecystitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459171/",
+          "locator": "Calot triangle",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG07-Q1",
+      "unitId": "SG07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Core needle biopsy vs FNAC in breast mass",
+      "stem": "A 52-year-old woman has a 2-cm spiculated BI-RADS 5 mass on mammography. Why is image-guided core needle biopsy preferred over fine-needle aspiration cytology (FNAC)?",
+      "options": [
+        {
+          "text": "Core biopsy completely excises the tumor",
+          "rationale": "Core biopsy is diagnostic, not therapeutic excision."
+        },
+        {
+          "text": "Distinguishes invasive cancer from DCIS and allows ER/PR/HER2",
+          "rationale": "Core biopsy preserves tissue architecture to prove stromal invasion and reliably stain receptor status before planning therapy."
+        },
+        {
+          "text": "FNAC is strictly contraindicated due to chest wall seeding",
+          "rationale": "Lack of architecture/invasion assessment, not seeding, is why core biopsy is preferred."
+        },
+        {
+          "text": "FNAC cannot sample palpable breast lumps",
+          "rationale": "FNAC can sample palpable lumps but provides cytology only."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Core needle biopsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG07-Q2",
+      "unitId": "SG07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Trastuzumab toxicity monitoring in HER2+ breast cancer",
+      "stem": "A 49-year-old woman with HER2-positive invasive ductal carcinoma is starting adjuvant trastuzumab. Which baseline and serial organ-function test is mandatory during therapy?",
+      "options": [
+        {
+          "text": "Pulmonary DLCO for interstitial fibrosis",
+          "rationale": "Classic toxicity of bleomycin, not trastuzumab."
+        },
+        {
+          "text": "Echocardiography / MUGA for LVEF",
+          "rationale": "HER2 signaling supports cardiomyocytes; trastuzumab causes dose-independent, typically reversible systolic heart failure."
+        },
+        {
+          "text": "Serum amylase for pancreatitis",
+          "rationale": "Not a routine trastuzumab screen."
+        },
+        {
+          "text": "Pure-tone audiometry for ototoxicity",
+          "rationale": "Classic toxicity of cisplatin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Trastuzumab cardiotoxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG07-Q3",
+      "unitId": "SG07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Histologic hallmark of invasive lobular carcinoma",
+      "stem": "Breast biopsy shows uniform small tumor cells infiltrating the stroma in single-file ('Indian file') linear strands with complete loss of E-cadherin staining. Which breast cancer subtype is this?",
+      "options": [
+        {
+          "text": "Medullary carcinoma",
+          "rationale": "Syncytial sheets of high-grade cells with dense lymphoplasmacytic infiltrate."
+        },
+        {
+          "text": "Phyllodes tumor",
+          "rationale": "Leaf-like fibroepithelial stromal proliferation."
+        },
+        {
+          "text": "Invasive lobular carcinoma",
+          "rationale": "CDH1 (E-cadherin) loss prevents cell cohesion, producing single-file infiltration and higher bilateral/multicentricity."
+        },
+        {
+          "text": "Invasive ductal carcinoma (NST)",
+          "rationale": "Retains E-cadherin and forms cohesive nests/tubules."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Lobular carcinoma E-cadherin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG08-Q1",
+      "unitId": "SG08",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bedside emergency for post-thyroidectomy neck hematoma",
+      "stem": "Four hours after total thyroidectomy, a 44-year-old woman becomes agitated with a tense, rapidly expanding anterior neck swelling, inspiratory stridor, and SpO2 falling to 86%. What is the IMMEDIATE life-saving action?",
+      "options": [
+        {
+          "text": "Open the neck incision at the bedside to evacuate the clot",
+          "rationale": "Immediate bedside wound decompression (SCOOP: skin/strap opening) relieves tracheal compression before securing the airway and returning to OR."
+        },
+        {
+          "text": "Give racemic epinephrine nebulizer and observe",
+          "rationale": "Does not relieve mechanical tracheal compression."
+        },
+        {
+          "text": "Administer IV calcium gluconate first",
+          "rationale": "Tense neck swelling + stridor at 4 hours is a compressive hematoma, not hypocalcemia."
+        },
+        {
+          "text": "Order an urgent CT angiogram of the neck",
+          "rationale": "Sending an obstructing airway to CT is fatal."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Parathyroidectomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563274/",
+          "locator": "Post-op neck hematoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG08-Q2",
+      "unitId": "SG08",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intraoperative Miami criterion in parathyroidectomy",
+      "stem": "During minimally invasive parathyroidectomy for a localized single parathyroid adenoma, what intraoperative PTH result confirms biochemical cure (Miami criterion)?",
+      "options": [
+        {
+          "text": "Undetectable PTH (<1 pg/mL) at 60 minutes",
+          "rationale": "Residual normal glands keep PTH detectable."
+        },
+        {
+          "text": "Doubling of serum phosphate intraoperatively",
+          "rationale": "Not an intraoperative cure criterion."
+        },
+        {
+          "text": "10% drop in serum calcium within 5 minutes",
+          "rationale": "Serum calcium falls over 24–48 hours, not 5 minutes."
+        },
+        {
+          "text": ">50% drop in PTH from highest baseline at 10 minutes post-excision",
+          "rationale": "PTH has a 3–5 minute half-life; a >50% fall at 10 minutes confirms removal of the hyperfunctioning adenoma."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Parathyroidectomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563274/",
+          "locator": "Miami PTH criterion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG08-Q3",
+      "unitId": "SG08",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Post-thyroidectomy symptomatic hypocalcemia",
+      "stem": "Twenty-four hours after total thyroidectomy for papillary cancer, a patient develops tingling around the lips, carpopedal spasm on BP cuff inflation (Trousseau sign), and QT prolongation. What is the immediate treatment?",
+      "options": [
+        {
+          "text": "IV furosemide",
+          "rationale": "Loop diuretics worsen calciuria and hypocalcemia."
+        },
+        {
+          "text": "IV calcium gluconate",
+          "rationale": "Symptomatic post-op hypocalcemia (tetany, QT prolongation) requires immediate slow IV calcium gluconate followed by oral calcium + calcitriol."
+        },
+        {
+          "text": "Oral levothyroxine loading",
+          "rationale": "Does not correct acute parathyroid-related hypocalcemia."
+        },
+        {
+          "text": "IV magnesium sulfate monotherapy",
+          "rationale": "Check/replete Mg if low, but IV calcium gluconate is immediately required."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Parathyroidectomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563274/",
+          "locator": "Hypocalcemia management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG09-Q1",
+      "unitId": "SG09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "High-suspicion testicular torsion immediate action",
+      "stem": "A 15-year-old boy wakes at 3 AM with sudden severe right scrotal pain and two episodes of vomiting. Exam shows a high-riding, horizontally oriented, exquisitely tender right testis with an ABSENT right cremasteric reflex. What is the best next step?",
+      "options": [
+        {
+          "text": "Wait 4 hours for morning Doppler ultrasound",
+          "rationale": "Unacceptable delay past the critical ischemia window."
+        },
+        {
+          "text": "Immediate surgical exploration and bilateral orchiopexy",
+          "rationale": "Classic torsion requires emergency detorsion within 6 hours (salvage >90%) and bilateral orchiopexy (bell-clapper is bilateral); do not delay for imaging."
+        },
+        {
+          "text": "Needle aspiration of the tunica vaginalis",
+          "rationale": "Contraindicated in acute torsion."
+        },
+        {
+          "text": "Start oral doxycycline and re-evaluate in 24 hours",
+          "rationale": "Treats epididymitis; delaying torsion >12h causes testicular necrosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Testicular Torsion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448199/",
+          "locator": "Immediate exploration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG09-Q2",
+      "unitId": "SG09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Reason for bilateral orchiopexy in testicular torsion",
+      "stem": "After successfully detorsing a viable right testis in an adolescent with intravaginal testicular torsion, why does the surgeon ALWAYS fix the unaffected contralateral left testis as well?",
+      "options": [
+        {
+          "text": "To reduce future prostate hyperplasia",
+          "rationale": "Unrelated."
+        },
+        {
+          "text": "To prevent sympathetic autoimmune orchitis",
+          "rationale": "Preventing contralateral torsion, not autoimmunity, is the reason."
+        },
+        {
+          "text": "The underlying bell-clapper deformity is usually bilateral",
+          "rationale": "High attachment of the tunica vaginalis is bilateral in ~80% of cases, putting the contralateral testis at high future torsion risk."
+        },
+        {
+          "text": "To equalize scrotal blood pressure",
+          "rationale": "Anatomical fixation prevents twisting."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Testicular Torsion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448199/",
+          "locator": "Bell-clapper bilateral",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG09-Q3",
+      "unitId": "SG09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Blue dot sign in pediatric acute scrotum",
+      "stem": "A 10-year-old boy has localized upper-pole scrotal tenderness, a preserved cremasteric reflex, normal testicular lie, and a small tender bluish nodule visible through the upper scrotal skin ('blue dot sign'). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Acute spermatic cord torsion",
+          "rationale": "Presents with diffuse severe pain, high-riding testis, and absent cremasteric reflex."
+        },
+        {
+          "text": "Torsion of the appendix testis",
+          "rationale": "Infarcted vestigial Mullerian remnant (appendix testis) produces the 'blue dot sign' and is managed conservatively with NSAIDs/rest."
+        },
+        {
+          "text": "Incarcerated indirect inguinal hernia",
+          "rationale": "Presents with inguinoscrotal mass extending into the canal."
+        },
+        {
+          "text": "Testicular seminoma",
+          "rationale": "Painless solid intratesticular mass in young adults."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Testicular Torsion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448199/",
+          "locator": "Appendix testis blue dot",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG10-Q1",
+      "unitId": "SG10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "PSA adjustment in patients taking finasteride",
+      "stem": "A 66-year-old man with BPH has been taking finasteride for 18 months. His routine serum PSA returns as 3.2 ng/mL. How should this PSA value be interpreted?",
+      "options": [
+        {
+          "text": "Halve the value (~1.6 ng/mL) because finasteride raises PSA",
+          "rationale": "Finasteride lowers PSA, not raises it."
+        },
+        {
+          "text": "Double the value (~6.4 ng/mL) — warrants prostate cancer evaluation",
+          "rationale": "5-alpha-reductase inhibitors cut PSA by ~50% after 6 months; doubling reveals an elevated true PSA of ~6.4 ng/mL."
+        },
+        {
+          "text": "Finasteride makes PSA permanently uninterpretable",
+          "rationale": "The 2x correction rule restores clinical utility."
+        },
+        {
+          "text": "Normal low-risk PSA; no further action needed",
+          "rationale": "Failing to adjust for finasteride misses prostate cancer."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Benign Prostatic Hyperplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558920/",
+          "locator": "Finasteride PSA effect",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG10-Q2",
+      "unitId": "SG10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "TURP syndrome pathophysiology",
+      "stem": "Near the end of a prolonged monopolar TURP using 1.5% glycine irrigant under spinal anesthesia, a 71-year-old man becomes confused, nauseated, and complains of blurred vision; serum Na+ is 118 mEq/L. What is this complication?",
+      "options": [
+        {
+          "text": "Spinal anesthesia high block",
+          "rationale": "Causes hypotension and apnea, not Na+ 118 mEq/L."
+        },
+        {
+          "text": "TURP syndrome",
+          "rationale": "Absorption of hypotonic glycine irrigant into open prostatic venous sinuses causes dilutional hyponatremia and retinal/CNS glycine toxicity."
+        },
+        {
+          "text": "Malignant hyperthermia",
+          "rationale": "Triggered by volatile anesthetics/succinylcholine, not spinal TURP."
+        },
+        {
+          "text": "Acute pulmonary embolism",
+          "rationale": "Causes hypoxia and tachycardia, not acute hyponatremia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Benign Prostatic Hyperplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558920/",
+          "locator": "TURP syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG10-Q3",
+      "unitId": "SG10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Prostatic zones of origin for BPH vs adenocarcinoma",
+      "stem": "From which anatomical zones of the prostate do benign prostatic hyperplasia (BPH) and prostate adenocarcinoma predominantly arise, respectively?",
+      "options": [
+        {
+          "text": "Transitional zone (BPH); peripheral zone (adenocarcinoma)",
+          "rationale": "Periurethral transitional zone hyperplasia causes early LUTS, while posterior peripheral zone cancers are palpable on DRE."
+        },
+        {
+          "text": "Central zone (BPH); anterior fibromuscular stroma (cancer)",
+          "rationale": "Neither is the predominant site."
+        },
+        {
+          "text": "Peripheral zone (BPH); transitional zone (adenocarcinoma)",
+          "rationale": "Benign prostatic hyperplasia arises in the transitional zone, whereas prostatic adenocarcinoma predominantly arises in the peripheral zone."
+        },
+        {
+          "text": "Both arise equally from the central zone",
+          "rationale": "Incorrect zonal anatomy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Benign Prostatic Hyperplasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558920/",
+          "locator": "Prostatic zones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG11-Q1",
+      "unitId": "SG11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Keloid vs hypertrophic scar differentiation",
+      "stem": "Six months after ear piercing, a 22-year-old woman develops a firm, raised, glossy nodule that grows far beyond the original puncture borders and continues enlarging. Which histologic and clinical distinction defines this lesion?",
+      "options": [
+        {
+          "text": "Hypertrophic scar: contains exclusively elastin fibers",
+          "rationale": "Both scars are collagen-rich."
+        },
+        {
+          "text": "Keloid: always regresses spontaneously within 1 year",
+          "rationale": "Hypertrophic scars tend to regress; keloids persist and recur after simple excision."
+        },
+        {
+          "text": "Hypertrophic scar: extends beyond wound margins",
+          "rationale": "Hypertrophic scars remain strictly confined to the original wound boundaries."
+        },
+        {
+          "text": "Keloid: extends beyond wound margins, disorganized collagen",
+          "rationale": "Keloids invade beyond the original incision and rarely regress spontaneously, whereas hypertrophic scars stay within margins."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Wound Healing",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Keloid vs hypertrophic scar",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG11-Q2",
+      "unitId": "SG11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Maximum tensile strength and collagen remodeling in wounds",
+      "stem": "During the remodeling phase of cutaneous wound healing, which collagen transition occurs and what is the maximum tensile strength achieved relative to uninjured skin?",
+      "options": [
+        {
+          "text": "Type II replaced by Type III collagen; max 50% strength",
+          "rationale": "Type II is cartilage collagen."
+        },
+        {
+          "text": "Type III persists permanently; max 120% strength",
+          "rationale": "Incorrect remodeling biology."
+        },
+        {
+          "text": "Type III replaced by Type I collagen; max ~80% strength",
+          "rationale": "Provisional Type III collagen is remodeled by MMPs into cross-linked Type I collagen, plateauing at ~80% of normal skin strength."
+        },
+        {
+          "text": "Type I replaced by Type IV collagen; max 100% strength",
+          "rationale": "Type IV is basement membrane collagen; scars never reach 100%."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Wound Healing",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Collagen remodeling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG12-Q1",
+      "unitId": "SG12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Unstable blunt abdominal trauma with positive FAST",
+      "stem": "A 30-year-old motorcyclist arrives after blunt abdominal trauma with BP 78/46 mmHg, HR 132/min, and a bedside FAST ultrasound showing large free fluid in Morison pouch. After initiating massive transfusion, what is the next step?",
+      "options": [
+        {
+          "text": "Contrast-enhanced CT abdomen and pelvis",
+          "rationale": "The 'donut of death' — CT is contraindicated in unstable trauma patients."
+        },
+        {
+          "text": "Immediate transfer to OR for exploratory laparotomy",
+          "rationale": "Hemodynamic instability + positive FAST is an absolute indication for immediate laparotomy; never go to CT."
+        },
+        {
+          "text": "Diagnostic peritoneal lavage",
+          "rationale": "Redundant once FAST is already clearly positive."
+        },
+        {
+          "text": "Serial hemoglobin checks in the ICU",
+          "rationale": "Non-operative management applies only to hemodynamically stable patients."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Trauma & Shock Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Unstable FAST laparotomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG12-Q2",
+      "unitId": "SG12",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "ATLS hemorrhagic shock class when systolic BP first falls",
+      "stem": "According to ATLS hemorrhagic shock classification, at what minimum percentage of acute blood volume loss does systolic blood pressure typically BEGIN to drop (Class III shock)?",
+      "options": [
+        {
+          "text": "5–10% blood volume loss (Class I)",
+          "rationale": "Vitals remain completely normal in Class I."
+        },
+        {
+          "text": "30–40% blood volume loss (Class III)",
+          "rationale": "In Class II (15–30%), vasoconstriction maintains SBP (narrowing pulse pressure); SBP falls once loss reaches 30–40% (Class III)."
+        },
+        {
+          "text": ">50% blood volume loss (Class IV)",
+          "rationale": "Hypotension begins earlier, at Class III (30–40%)."
+        },
+        {
+          "text": "15–20% blood volume loss (Class II)",
+          "rationale": "Tachycardia and narrowed pulse pressure occur, but SBP stays normal."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Trauma & Shock Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "ATLS Class III shock",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG13-Q1",
+      "unitId": "SG13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Parkland burn fluid calculation and timing",
+      "stem": "A 70-kg man suffers 30% TBSA deep partial-thickness burns in a house fire and arrives at the ED 2 hours after the injury. Using the Parkland formula (4 mL/kg/%TBSA), how much Ringer's lactate should be infused over the NEXT 6 hours?",
+      "options": [
+        {
+          "text": "4,200 mL of 5% dextrose over 16 hours",
+          "rationale": "Use isotonic crystalloid (Ringer's lactate), not D5W."
+        },
+        {
+          "text": "2,100 mL over the next 8 hours",
+          "rationale": "Under-resuscitates by half."
+        },
+        {
+          "text": "8,400 mL over the next 8 hours",
+          "rationale": "8,400 mL is the entire 24-hour volume, not the first 8 hours."
+        },
+        {
+          "text": "4,200 mL (half of 8,400 mL, finishing by hour 8 post-burn)",
+          "rationale": "Total 24h = 4 x 70 x 30 = 8,400 mL; first half (4,200 mL) must be completed within 8 hours FROM TIME OF BURN (6 hours remaining)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Wound & Burn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Parkland formula calculation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG13-Q2",
+      "unitId": "SG13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bedside escharotomy for circumferential chest burn",
+      "stem": "A patient with circumferential full-thickness (3rd-degree) burns of the entire thorax on mechanical ventilation develops rapidly rising peak airway pressures and falling tidal volumes. What is the immediate bedside procedure?",
+      "options": [
+        {
+          "text": "Bilateral anterior-axillary chest wall escharotomy",
+          "rationale": "Inelastic charred eschar acts like a vise preventing chest wall expansion; bedside escharotomy (painless in 3rd-degree burns) restores ventilation."
+        },
+        {
+          "text": "Immediate bilateral chest tube thoracostomy",
+          "rationale": "No pneumothorax is described; thoracic eschar restriction is the cause."
+        },
+        {
+          "text": "Topical silver sulfadiazine dressing",
+          "rationale": "Does not relieve acute mechanical ventilatory restriction."
+        },
+        {
+          "text": "Increase PEEP to 20 cmH2O",
+          "rationale": "Worsens barotrauma without releasing chest constriction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Wound & Burn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Thoracic escharotomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG14-Q1",
+      "unitId": "SG14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Suspected urethral injury after pelvic fracture",
+      "stem": "A 32-year-old man with an open-book pelvic fracture has bright red blood at the urethral meatus, scrotal bruising, and inability to void. What is the mandatory next diagnostic step BEFORE any bladder catheterization?",
+      "options": [
+        {
+          "text": "Renal Doppler ultrasound",
+          "rationale": "Does not image urethral disruption."
+        },
+        {
+          "text": "Intravenous pyelography (IVP)",
+          "rationale": "Evaluates upper tracts, not urethral integrity."
+        },
+        {
+          "text": "Gentle insertion of a 16-Fr Foley catheter",
+          "rationale": "Strictly contraindicated when meatal blood indicates urethral injury."
+        },
+        {
+          "text": "Retrograde urethrogram (RUG)",
+          "rationale": "Blind Foley insertion can convert a partial urethral tear into a complete transection; perform RUG first."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Urethral Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525966/",
+          "locator": "RUG prior to Foley",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG14-Q2",
+      "unitId": "SG14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intraperitoneal vs extraperitoneal bladder rupture management",
+      "stem": "After a seatbelt-restrained MVC with a full bladder, CT cystography shows contrast leaking from the bladder dome and outlining loops of small bowel in the peritoneal cavity. What is the required treatment?",
+      "options": [
+        {
+          "text": "Oral antibiotics and observation",
+          "rationale": "Leads to uroperitoneum and sepsis."
+        },
+        {
+          "text": "Foley catheter drainage alone for 14 days",
+          "rationale": "Catheter drainage alone is the treatment for EXTRAPERITONEAL rupture."
+        },
+        {
+          "text": "Urgent surgical laparotomy and bladder repair",
+          "rationale": "Intraperitoneal bladder rupture causes chemical peritonitis and never heals reliably with catheter drainage alone."
+        },
+        {
+          "text": "Bilateral percutaneous nephrostomy only",
+          "rationale": "Does not repair the intraperitoneal dome tear."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Urethral Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525966/",
+          "locator": "Intraperitoneal bladder rupture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG15-Q1",
+      "unitId": "SG15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Obstructing infected ureteral stone emergency",
+      "stem": "A 50-year-old diabetic woman presents with left flank pain, fever 39.6°C, rigors, BP 88/54 mmHg, and non-contrast CT showing an 8-mm stone impacted in the proximal left ureter with hydronephrosis. Along with IV fluids and antibiotics, what is the IMMEDIATE urologic intervention?",
+      "options": [
+        {
+          "text": "Oral tamsulosin and outpatient follow-up",
+          "rationale": "Medical expulsive therapy is fatal in septic obstruction."
+        },
+        {
+          "text": "Immediate percutaneous nephrolithotomy (PCNL)",
+          "rationale": "Definitive stone extraction is deferred until sepsis resolves."
+        },
+        {
+          "text": "Urgent ureteral DJ stent or percutaneous nephrostomy",
+          "rationale": "Obstructing pyelonephritis is pus under pressure; immediate upper-tract drainage is life-saving (defer definitive stone removal until infection clears)."
+        },
+        {
+          "text": "Immediate shock wave lithotripsy (ESWL)",
+          "rationale": "Lithotripsy in an infected obstructed kidney precipitates lethal urosepsis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442014/",
+          "locator": "Obstructing pyelonephritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG15-Q2",
+      "unitId": "SG15",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Stone type invisible on non-contrast CT KUB",
+      "stem": "Non-contrast CT KUB detects >99% of urinary tract calculi (including radiolucent uric acid stones), EXCEPT which rare medication-induced stone?",
+      "options": [
+        {
+          "text": "Uric acid stones",
+          "rationale": "Radiolucent on plain X-ray, but clearly visible on CT KUB."
+        },
+        {
+          "text": "Indinavir protease-inhibitor stones",
+          "rationale": "Pure indinavir crystal stones are radiolucent even on non-contrast CT KUB."
+        },
+        {
+          "text": "Struvite staghorn stones",
+          "rationale": "Strongly radiopaque on both X-ray and CT."
+        },
+        {
+          "text": "Cystine stones",
+          "rationale": "Faintly radiopaque on X-ray and easily visible on CT."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Nephrolithiasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442014/",
+          "locator": "CT KUB indinavir",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG16-Q1",
+      "unitId": "SG16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "New left varicocele in an older male",
+      "stem": "A 61-year-old smoker presents with a new-onset left scrotal varicocele that fails to collapse when he lies supine. What malignancy must be excluded urgently?",
+      "options": [
+        {
+          "text": "Right-sided hepatocellular carcinoma",
+          "rationale": "Does not obstruct the left gonadal vein."
+        },
+        {
+          "text": "Left renal cell carcinoma invading the left renal vein",
+          "rationale": "The left gonadal vein drains at 90° into the left renal vein; RCC tumor thrombus obstructs outflow causing a non-reducible left varicocele."
+        },
+        {
+          "text": "Sigmoid colon adenocarcinoma",
+          "rationale": "Does not invade the left renal vein."
+        },
+        {
+          "text": "Transitional cell carcinoma of the bladder",
+          "rationale": "Presents with painless gross hematuria, not left varicocele."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Cell Carcinoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558975/",
+          "locator": "Left varicocele RCC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG16-Q2",
+      "unitId": "SG16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Differentiating Wilms tumor from neuroblastoma",
+      "stem": "A healthy-appearing 3-year-old girl has a smooth, firm, painless right flank mass discovered by her mother during a bath; CT shows an intrarenal mass that does NOT cross the midline and lacks calcifications. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Adrenal neuroblastoma",
+          "rationale": "Irregular calcified suprarenal mass crossing the midline in an ill-appearing child."
+        },
+        {
+          "text": "Sacrococcygeal teratoma",
+          "rationale": "Presents as a neonatal sacral mass."
+        },
+        {
+          "text": "Wilms tumor",
+          "rationale": "Smooth unilateral renal mass that does not cross the midline in a well-appearing 2–5y child = Wilms tumor (vs midline-crossing calcified neuroblastoma)."
+        },
+        {
+          "text": "Hepatoblastoma",
+          "rationale": "Hepatic mass with markedly elevated AFP."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Wilms Tumor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442004/",
+          "locator": "Wilms vs neuroblastoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG17-Q1",
+      "unitId": "SG17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute mesenteric ischemia presentation and gold-standard test",
+      "stem": "A 72-year-old man with atrial fibrillation (off anticoagulation) has sudden agonizing periumbilical pain, yet his abdomen is soft with minimal tenderness ('pain out of proportion to exam'); lactate is 5.2 mmol/L. What is the diagnostic test of choice?",
+      "options": [
+        {
+          "text": "CT angiography (CTA) of the abdomen",
+          "rationale": "CTA rapidly identifies superior mesenteric artery (SMA) embolic occlusion and guides urgent revascularization."
+        },
+        {
+          "text": "Plain erect abdominal X-ray",
+          "rationale": "Usually normal in early acute mesenteric ischemia."
+        },
+        {
+          "text": "Serum lipase and HIDA scan",
+          "rationale": "Evaluates pancreatitis/biliary disease, not SMA embolism."
+        },
+        {
+          "text": "Upper GI endoscopy",
+          "rationale": "Cannot visualize the SMA or midgut jejunum/ileum."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Small Bowel Obstruction & Ischemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+          "locator": "Acute mesenteric ischemia CTA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG17-Q2",
+      "unitId": "SG17",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most vulnerable watershed area in ischemic colitis",
+      "stem": "Which colonic anatomical site represents Griffith point (the watershed border between SMA and IMA) and is most frequently affected by non-occlusive ischemic colitis?",
+      "options": [
+        {
+          "text": "Splenic flexure",
+          "rationale": "Griffith point at the splenic flexure lies at the terminal border of middle colic (SMA) and left colic (IMA) arteries."
+        },
+        {
+          "text": "Mid-transverse colon",
+          "rationale": "Supplied directly by the middle colic artery."
+        },
+        {
+          "text": "Lower rectum",
+          "rationale": "Dual supply from IMA and internal iliac arteries makes rectal ischemia rare."
+        },
+        {
+          "text": "Proximal cecum",
+          "rationale": "Richly supplied by ileocolic branch of SMA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Small Bowel Obstruction & Ischemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+          "locator": "Griffith point splenic flexure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG18-Q1",
+      "unitId": "SG18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Early recognition of acute compartment syndrome",
+      "stem": "Eight hours after closed tibial shaft fracture casting, a 28-year-old man has escalating leg pain unresponsive to morphine, tense calf swelling, and excruciating pain on passive dorsiflexion of the great toe; dorsalis pedis pulse is 2+. What is the immediate action?",
+      "options": [
+        {
+          "text": "Elevate leg high above the heart and apply ice",
+          "rationale": "Excessive elevation reduces arterial perfusion pressure; keep limb at heart level."
+        },
+        {
+          "text": "Reassure because dorsalis pedis pulse is intact",
+          "rationale": "Pulselessness is a late, irreversible sign of compartment syndrome."
+        },
+        {
+          "text": "Bivalve/remove cast immediately and perform urgent fasciotomy",
+          "rationale": "Pain out of proportion + pain on passive stretch = acute compartment syndrome (pulses remain intact early); split cast and do emergency 4-compartment fasciotomy."
+        },
+        {
+          "text": "Order venous duplex ultrasound for DVT",
+          "rationale": "Dangerous delay risking myonecrosis and limb loss."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Trauma & Vascular Emergencies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Compartment syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG18-Q2",
+      "unitId": "SG18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Immediate pharmacotherapy in acute limb ischemia",
+      "stem": "A 69-year-old woman with atrial fibrillation develops sudden right foot pain, pallor, coolness, absent pedal pulses, and mild toe numbness 2 hours ago. While preparing urgent vascular embolectomy, what medication is given IMMEDIATELY?",
+      "options": [
+        {
+          "text": "Oral warfarin loading",
+          "rationale": "Slow onset and transiently prothrombotic."
+        },
+        {
+          "text": "Oral cilostazol",
+          "rationale": "Used for chronic claudication, not acute limb ischemia."
+        },
+        {
+          "text": "IV nitroglycerin",
+          "rationale": "Does not treat thromboembolic arterial occlusion."
+        },
+        {
+          "text": "IV unfractionated heparin",
+          "rationale": "Immediate systemic anticoagulation with IV UFH halts distal thrombus propagation and protects collateral circulation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Trauma & Vascular Emergencies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531492/",
+          "locator": "Acute limb ischemia heparin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG19-Q1",
+      "unitId": "SG19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Metabolic derangement in gastric outlet obstruction",
+      "stem": "A 58-year-old man with chronic duodenal ulcer disease presents with 2 weeks of copious non-bilious projectile vomiting and an epigastric succussion splash. Which acid-base and electrolyte pattern is expected?",
+      "options": [
+        {
+          "text": "High-anion-gap metabolic acidosis",
+          "rationale": "Seen in DKA, lactic acidosis, or uremia."
+        },
+        {
+          "text": "Respiratory acidosis with hyperkalemia",
+          "rationale": "Seen in hypoventilation."
+        },
+        {
+          "text": "Hyperkalemic, hyperchloremic metabolic acidosis",
+          "rationale": "Pattern of Type 4 RTA or diarrhea, not gastric vomiting."
+        },
+        {
+          "text": "Hypokalemic, hypochloremic metabolic alkalosis with paradoxical aciduria",
+          "rationale": "Loss of gastric HCl causes metabolic alkalosis; aldosterone-driven Na+ retention excretes K+ and H+ in urine (paradoxical aciduria)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Small Bowel Obstruction & Perforation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+          "locator": "Gastric outlet alkalosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG19-Q2",
+      "unitId": "SG19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Perforated duodenal ulcer surgical repair",
+      "stem": "A 48-year-old chronic NSAID user presents with sudden board-like abdominal rigidity and free air under the right hemidiaphragm on erect chest X-ray. After resuscitation and IV antibiotics, what is the standard emergency operation for a small anterior duodenal perforation?",
+      "options": [
+        {
+          "text": "Total gastrectomy with Roux-en-Y esophagojejunostomy",
+          "rationale": "Reserved for gastric malignancy, not benign duodenal perforation."
+        },
+        {
+          "text": "Truncal vagotomy and Billroth II in all emergencies",
+          "rationale": "Definitive acid-reducing surgery is rarely needed in the PPI/H. pylori era."
+        },
+        {
+          "text": "Graham omental patch repair with peritoneal lavage",
+          "rationale": "Closure with a vascularized omental pedicle (Graham patch) plus H. pylori eradication/PPI therapy is the gold standard."
+        },
+        {
+          "text": "Endoscopic clipping alone in diffuse peritonitis",
+          "rationale": "Diffuse peritonitis requires surgical lavage and patch repair."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Small Bowel Obstruction & Perforation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448079/",
+          "locator": "Graham patch repair",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG20-Q1",
+      "unitId": "SG20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Red-flag location of anal fissure",
+      "stem": "A 29-year-old man presents with multiple, relatively painless anal fissures located at the 3 o'clock and 9 o'clock (lateral) positions rather than the posterior midline. Which underlying condition should be investigated?",
+      "options": [
+        {
+          "text": "Simple chronic constipation alone",
+          "rationale": "Constipation causes solitary posterior (or anterior) midline fissures."
+        },
+        {
+          "text": "Grade I internal hemorrhoids",
+          "rationale": "Present with painless bleeding, not lateral fissures."
+        },
+        {
+          "text": "Crohn disease",
+          "rationale": "90% of idiopathic benign fissures are posterior midline; lateral or multiple fissures strongly suggest Crohn disease or chronic infection."
+        },
+        {
+          "text": "Pilonidal sinus",
+          "rationale": "Occurs in the natal cleft superior to the anus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Surgical Anatomy & Anorectal Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Lateral anal fissures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "SG20-Q2",
+      "unitId": "SG20",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Goodsall rule for fistula-in-ano tract prediction",
+      "stem": "According to Goodsall rule, if a perianal fistula has its external opening located in the POSTERIOR half of the perineum (behind the transverse anal line), how does the tract typically course to the internal opening?",
+      "options": [
+        {
+          "text": "Curved tract opening into the anterior midline",
+          "rationale": "Posterior tracts drain to the posterior midline."
+        },
+        {
+          "text": "Straight radial tract to the nearest crypt",
+          "rationale": "Applies to anterior external openings within 3 cm of the anal verge."
+        },
+        {
+          "text": "Curved tract opening into the posterior midline",
+          "rationale": "Posterior openings curve to the posterior midline (6 o'clock), whereas anterior openings (<3 cm from verge) run radially straight."
+        },
+        {
+          "text": "Superiorly into the sigmoid colon",
+          "rationale": "Fistula-in-ano opens at the dentate line crypts."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Surgical Anatomy & Anorectal Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535406/",
+          "locator": "Goodsall rule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

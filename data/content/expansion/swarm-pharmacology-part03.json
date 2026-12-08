@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pharmacology-part03",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5D101",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Second-Generation Antihistamine Advantage",
+      "stem": "A commercial airline pilot with seasonal allergic rhinitis needs an oral H1 antihistamine that will not impair alertness or flight performance. Which agent is preferred and why?",
+      "options": [
+        {
+          "text": "Diphenhydramine; selective M1 stimulation",
+          "rationale": "Diphenhydramine readily crosses the BBB and causes marked sedation and anticholinergic impairment."
+        },
+        {
+          "text": "Promethazine; zero central receptor binding",
+          "rationale": "Promethazine is a highly sedating phenothiazine first-generation antihistamine."
+        },
+        {
+          "text": "Hydroxyzine; pure peripheral H2 blockade",
+          "rationale": "Hydroxyzine is a sedating first-generation H1 blocker used for anxiety and pruritus."
+        },
+        {
+          "text": "Fexofenadine; P-gp limits BBB penetration",
+          "rationale": "Second-generation H1 blockers like fexofenadine are polar P-gp substrates with minimal CNS sedation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Antihistamine CNS Selectivity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D102",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Cyproheptadine in Serotonin Syndrome",
+      "stem": "A 31-year-old woman taking fluoxetine and linezolid presents with fever 39.8°C, ocular clonus, hyperreflexia, and diaphoresis. Beyond supportive cooling and benzodiazepines, which specific antagonist is indicated?",
+      "options": [
+        {
+          "text": "Cyproheptadine 5-HT2A receptor antagonist",
+          "rationale": "Cyproheptadine is an H1 and 5-HT2A antagonist used as the specific antidote in moderate-to-severe serotonin syndrome."
+        },
+        {
+          "text": "Bromocriptine dopamine D2 agonist",
+          "rationale": "Bromocriptine is used in neuroleptic malignant syndrome and can worsen serotonin syndrome."
+        },
+        {
+          "text": "Ondansetron selective 5-HT3 antagonist",
+          "rationale": "5-HT3 blockade treats nausea and does not reverse 5-HT2A-mediated hyperthermia and clonus."
+        },
+        {
+          "text": "Dantrolene ryanodine channel blocker",
+          "rationale": "Dantrolene treats malignant hyperthermia, not serotonin-mediated neuromuscular excitability."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Serotonin Syndrome Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D103",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Sumatriptan Contraindication",
+      "stem": "A 52-year-old man with Prinzmetal vasospastic angina and migraines asks for sumatriptan to abort acute headaches. Why is sumatriptan contraindicated in this patient?",
+      "options": [
+        {
+          "text": "Inhibition of platelet COX-1 causes bleeding",
+          "rationale": "Triptans have no antiplatelet or cyclooxygenase-inhibiting activity."
+        },
+        {
+          "text": "5-HT1B/1D agonism triggers coronary vasospasm",
+          "rationale": "Triptans activate vascular 5-HT1B receptors, which can precipitate coronary artery vasospasm and myocardial ischemia."
+        },
+        {
+          "text": "5-HT2A antagonism causes severe bradycardia",
+          "rationale": "Sumatriptan is a 5-HT1B/1D agonist, not a 5-HT2A antagonist."
+        },
+        {
+          "text": "Direct alpha-1 blockade causes hypotension",
+          "rationale": "Triptans cause vasoconstriction rather than alpha-1 mediated hypotension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "Migraine Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D104",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "CGRP Monoclonal Antibodies in Migraine",
+      "stem": "A 36-year-old woman with 14 migraine days per month fails topiramate and propranolol and is started on monthly subcutaneous erenumab. What is erenumab's molecular target?",
+      "options": [
+        {
+          "text": "Serotonin 5-HT1F presynaptic receptor",
+          "rationale": "Lasmiditan is a selective 5-HT1F agonist (ditan) for acute migraine abortion."
+        },
+        {
+          "text": "Substance P neurokinin-1 receptor",
+          "rationale": "Aprepitant blocks NK1 receptors to prevent chemotherapy-induced nausea and vomiting."
+        },
+        {
+          "text": "Calcitonin gene-related peptide receptor",
+          "rationale": "Erenumab is a monoclonal antibody that blocks the CGRP receptor, preventing trigeminovascular neurogenic inflammation."
+        },
+        {
+          "text": "Histamine H3 presynaptic autoreceptor",
+          "rationale": "Pitolisant acts on H3 receptors to treat narcolepsy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Monoclonal Antibodies in Migraine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D105",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ergotamine Adverse Effect",
+      "stem": "A patient overusing ergotamine tablets for chronic daily headaches develops cold, cyanotic fingers with absent radial pulses and severe claudication. What is the mechanism of this toxicity?",
+      "options": [
+        {
+          "text": "Direct endothelial nitric oxide overproduction",
+          "rationale": "Excess nitric oxide causes vasodilation, not ischemic acrocyanosis."
+        },
+        {
+          "text": "Platelet aggregation via ADP activation",
+          "rationale": "Vasospasm is the primary insult; sodium nitroprusside is used to reverse ergot-induced ischemia."
+        },
+        {
+          "text": "Immune-mediated small vessel vasculitis",
+          "rationale": "Ergotism is a direct pharmacological vasospasm, not an immune complex vasculitis."
+        },
+        {
+          "text": "Prolonged alpha-1 and 5-HT2 vasoconstriction",
+          "rationale": "Ergot alkaloids cause intense, sustained peripheral arterial vasospasm (ergotism) that can progress to gangrene."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Ergot Alkaloid Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D106",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Misoprostol Dual Clinical Uses",
+      "stem": "A 64-year-old man with osteoarthritis requires chronic naproxen therapy and has a history of duodenal ulcer bleeding. Misoprostol is prescribed. Which prostaglandin receptor class does it mimic?",
+      "options": [
+        {
+          "text": "Prostaglandin E1 analog protecting mucosa",
+          "rationale": "Misoprostol (PGE1 analog) increases gastric mucus/bicarbonate and reduces acid secretion; it is contraindicated in pregnancy."
+        },
+        {
+          "text": "Thromboxane A2 analog promoting clotting",
+          "rationale": "TXA2 promotes vasoconstriction and platelet aggregation, not gastroprotection."
+        },
+        {
+          "text": "Prostaglandin F2-alpha analog reducing acid",
+          "rationale": "PGF2-alpha analogs (carboprost, latanoprost) contract uterine smooth muscle or lower IOP."
+        },
+        {
+          "text": "Prostacyclin PGI2 analog dilating vessels",
+          "rationale": "Epoprostenol and iloprost are PGI2 analogs used in pulmonary arterial hypertension."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "NSAID Ulcer Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D107",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Alprostadil in Ductus-Dependent CHD",
+      "stem": "A 2-day-old neonate with transposition of the great arteries develops profound cyanosis as the ductus arteriosus begins to close. Which prostaglandin infusion maintains ductal patency?",
+      "options": [
+        {
+          "text": "Indomethacin intravenous COX inhibitor",
+          "rationale": "Indomethacin inhibits PGE2 synthesis and is used to CLOSE a patent ductus arteriosus."
+        },
+        {
+          "text": "Alprostadil intravenous PGE1 infusion",
+          "rationale": "PGE1 keeps the ductus arteriosus open prior to corrective surgery; apnea is a key adverse effect."
+        },
+        {
+          "text": "Carboprost intramuscular PGF2-alpha analog",
+          "rationale": "Carboprost is a uterotonic for postpartum hemorrhage and causes bronchospasm."
+        },
+        {
+          "text": "Dinoprostone vaginal PGE2 gel",
+          "rationale": "Dinoprostone is used for cervical ripening in obstetrics rather than neonatal ductal maintenance."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — COX Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549795/",
+          "locator": "Prostaglandin Therapeutics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D108",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Indomethacin for Patent Ductus Arteriosus",
+      "stem": "A preterm neonate born at 27 weeks gestation has a hemodynamically significant patent ductus arteriosus causing pulmonary overcirculation. Which pharmacologic agent promotes ductal closure?",
+      "options": [
+        {
+          "text": "Intravenous epoprostenol PGI2 infusion",
+          "rationale": "Prostacyclin dilates vessels and does not close a patent ductus arteriosus."
+        },
+        {
+          "text": "Oral misoprostol PGE1 tablet",
+          "rationale": "Misoprostol is a PGE1 analog that promotes ductal relaxation rather than closure."
+        },
+        {
+          "text": "Intravenous indomethacin or ibuprofen",
+          "rationale": "COX inhibition reduces vasodilatory PGE2, allowing functional and anatomical closure of the ductus arteriosus."
+        },
+        {
+          "text": "Intravenous alprostadil PGE1 infusion",
+          "rationale": "Alprostadil maintains ductal patency and would worsen left-to-right shunting."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — COX Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549795/",
+          "locator": "Mechanism and Neonatal Uses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D109",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Epoprostenol in Pulmonary Hypertension",
+      "stem": "A 38-year-old woman with severe idiopathic pulmonary arterial hypertension (WHO class IV) receives continuous IV epoprostenol. What is its mechanism of action?",
+      "options": [
+        {
+          "text": "Phosphodiesterase-5 selective inhibitor",
+          "rationale": "Sildenafil and tadalafil inhibit PDE-5 to preserve cGMP."
+        },
+        {
+          "text": "Endothelin-A receptor competitive blocker",
+          "rationale": "Bosentan and ambrisentan block endothelin receptors."
+        },
+        {
+          "text": "Soluble guanylyl cyclase direct stimulator",
+          "rationale": "Riociguat directly stimulates soluble guanylyl cyclase to increase cGMP."
+        },
+        {
+          "text": "Prostacyclin PGI2 analog raising cAMP",
+          "rationale": "Epoprostenol activates IP receptors on pulmonary vascular smooth muscle and platelets, raising cAMP to vasodilate and inhibit aggregation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — COX Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549795/",
+          "locator": "Eicosanoid Therapeutics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D110",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Aspirin Dose-Dependent Uric Acid Effect",
+      "stem": "A patient with gout takes low-dose aspirin (75 mg/day) for cardiovascular protection and develops worsening hyperuricemia. How does low-dose aspirin affect renal uric acid handling?",
+      "options": [
+        {
+          "text": "Inhibits proximal tubular urate secretion",
+          "rationale": "Low-dose aspirin (<2 g/day) blocks OAT-mediated tubular secretion of uric acid, causing hyperuricemia."
+        },
+        {
+          "text": "Inhibits xanthine oxidase in liver",
+          "rationale": "Allopurinol and febuxostat inhibit xanthine oxidase, lowering uric acid."
+        },
+        {
+          "text": "Blocks proximal tubular urate reabsorption",
+          "rationale": "High-dose aspirin (>4 g/day) blocks URAT1 reabsorption and is uricosuric, unlike low-dose aspirin."
+        },
+        {
+          "text": "Increases hepatic purine nucleotide synthesis",
+          "rationale": "Aspirin alters renal tubular transport rather than hepatic de novo purine synthesis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — COX Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549795/",
+          "locator": "Salicylate Renal Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D111",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Aspirin Acid-Base Disturbance in Overdose",
+      "stem": "A 20-year-old woman presents 4 hours after ingesting 30 grams of aspirin with hyperventilation, tinnitus, and nausea. Which arterial blood gas pattern is classic in adult salicylate toxicity?",
+      "options": [
+        {
+          "text": "Pure metabolic alkalosis with hypokalemia",
+          "rationale": "Metabolic alkalosis occurs with vomiting or loop/thiazide diuretic overuse."
+        },
+        {
+          "text": "Mixed respiratory alkalosis and HAGMA",
+          "rationale": "Salicylates directly stimulate the medullary respiratory center (respiratory alkalosis) and uncouple oxidative phosphorylation (high anion gap metabolic acidosis)."
+        },
+        {
+          "text": "Normal anion gap hyperchloremic acidosis",
+          "rationale": "NAGMA occurs with acetazolamide or renal tubular acidosis rather than salicylate toxicity."
+        },
+        {
+          "text": "Pure respiratory acidosis with hypercapnia",
+          "rationale": "Respiratory acidosis occurs in opioid or sedative overdose, not early salicylate toxicity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — NSAID Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526006/",
+          "locator": "Salicylate Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D112",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Reye Syndrome and Aspirin",
+      "stem": "An 8-year-old boy recovering from varicella is given aspirin for fever and develops persistent vomiting, lethargy, elevated transaminases, and hyperammonemia without jaundice. Which organelle injury characterizes this syndrome?",
+      "options": [
+        {
+          "text": "Lysosomal storage of unmetabolized salicylate",
+          "rationale": "Reye syndrome is a mitochondrial fatty acid oxidation defect, not a lysosomal storage disorder."
+        },
+        {
+          "text": "Immune-mediated biliary ductal destruction",
+          "rationale": "Reye syndrome causes non-inflammatory mitochondrial injury rather than autoimmune cholangitis."
+        },
+        {
+          "text": "Acute hepatic mitochondrial microvesicular steatosis",
+          "rationale": "Aspirin in pediatric viral illness (influenza/varicella) triggers Reye syndrome with hepatic mitochondrial dysfunction and encephalopathy."
+        },
+        {
+          "text": "Centrilobular necrosis from NAPQI depletion",
+          "rationale": "Centrilobular hepatic necrosis from NAPQI is classic for acetaminophen overdose."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "Pediatric Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D113",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Aspirin-Exacerbated Respiratory Disease",
+      "stem": "A 45-year-old man with asthma and nasal polyps develops severe wheezing 45 minutes after taking ibuprofen for a headache. What biochemical shift precipitates this bronchospasm?",
+      "options": [
+        {
+          "text": "IgE-mediated anaphylaxis to propionic acid",
+          "rationale": "AERD is a non-IgE pharmacological cross-reactivity shared by all COX-1 inhibitors."
+        },
+        {
+          "text": "Direct blockade of bronchial beta-2 receptors",
+          "rationale": "NSAIDs do not block adrenergic beta-2 receptors."
+        },
+        {
+          "text": "Excessive synthesis of vasodilatory PGI2",
+          "rationale": "NSAIDs suppress rather than increase prostacyclin synthesis."
+        },
+        {
+          "text": "Shunting arachidonic acid toward leukotrienes",
+          "rationale": "COX-1 inhibition diverts arachidonic acid into the 5-lipoxygenase pathway, generating bronchoconstrictor cysteinyl leukotrienes (LTC4/D4/E4)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "Adverse Effects and Hypersensitivity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D114",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Celecoxib Cardiovascular Risk Mechanism",
+      "stem": "Why do selective COX-2 inhibitors such as celecoxib carry a higher prothrombotic cardiovascular risk than non-selective agents like naproxen?",
+      "options": [
+        {
+          "text": "Suppresses endothelial PGI2 sparing platelet TXA2",
+          "rationale": "COX-2 inhibition reduces antithrombotic endothelial prostacyclin while leaving platelet COX-1 thromboxane A2 unopposed."
+        },
+        {
+          "text": "Directly activates hepatic factor VII synthesis",
+          "rationale": "Celecoxib does not stimulate hepatic synthesis of coagulation factors."
+        },
+        {
+          "text": "Triggers heparin-induced thrombocytopenia",
+          "rationale": "COX-2 inhibitors do not induce anti-PF4 platelet-activating antibodies."
+        },
+        {
+          "text": "Irreversibly acetylates platelet COX-1",
+          "rationale": "Aspirin, not celecoxib, irreversibly acetylates platelet COX-1."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — COX Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549795/",
+          "locator": "COX-2 Selective Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D115",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "NSAID Nephrotoxicity Triple Whammy",
+      "stem": "An elderly man taking lisinopril and furosemide starts daily diclofenac for knee pain and develops acute kidney injury (creatinine rises from 1.1 to 2.9 mg/dL). How does diclofenac reduce GFR?",
+      "options": [
+        {
+          "text": "Inhibits tubular NKCC2 cotransporters",
+          "rationale": "Loop diuretics inhibit NKCC2; NSAIDs actually blunt loop diuretic natriuresis."
+        },
+        {
+          "text": "Blocks afferent arteriolar prostaglandin vasodilation",
+          "rationale": "NSAIDs inhibit vasodilatory PGE2/PGI2 at the afferent arteriole; combined with ACEi efferent dilation and diuretic hypovolemia, GFR plummets."
+        },
+        {
+          "text": "Constricts the efferent glomerular arteriole",
+          "rationale": "Efferent constriction increases filtration fraction; ACE inhibitors dilate the efferent arteriole."
+        },
+        {
+          "text": "Directly precipitates crystals in collecting ducts",
+          "rationale": "Crystalluria is typical of acyclovir, methotrexate, or sulfonamides, not diclofenac."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "Renal Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D116",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ketorolac Clinical Restriction",
+      "stem": "A postoperative surgical patient receives IV ketorolac for severe pain instead of opioids. Why is ketorolac therapy strictly limited to a maximum of 5 days?",
+      "options": [
+        {
+          "text": "Rapid development of opioid-like physical dependence",
+          "rationale": "Ketorolac is a non-opioid NSAID and does not cause opioid dependence."
+        },
+        {
+          "text": "Irreversible bone marrow aplasia after 5 days",
+          "rationale": "Ketorolac does not routinely cause aplastic anemia."
+        },
+        {
+          "text": "High risk of GI bleeding and AKI",
+          "rationale": "Ketorolac is a potent COX-1 inhibitor with pronounced risk of peptic ulcer hemorrhage and acute renal failure beyond 5 days."
+        },
+        {
+          "text": "Cumulative hepatotoxicity via NAPQI formation",
+          "rationale": "NAPQI hepatotoxicity occurs with acetaminophen, not ketorolac."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "Administration and Safety",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D117",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Acetaminophen Mechanism and Toxicity",
+      "stem": "A 24-year-old woman ingests 18 grams of acetaminophen (paracetamol) and presents 6 hours later. Which reactive metabolite depletes hepatic glutathione and causes centrilobular necrosis?",
+      "options": [
+        {
+          "text": "Oxalic acid via alcohol dehydrogenase",
+          "rationale": "Oxalic acid is the nephrotoxic metabolite of ethylene glycol."
+        },
+        {
+          "text": "Formic acid via aldehyde dehydrogenase",
+          "rationale": "Formic acid is the retinotoxic metabolite of methanol."
+        },
+        {
+          "text": "Acrolein via CYP2B6 oxidation",
+          "rationale": "Acrolein is the urotoxic metabolite of cyclophosphamide."
+        },
+        {
+          "text": "N-acetyl-p-benzoquinone imine via CYP2E1",
+          "rationale": "CYP2E1 oxidizes excess acetaminophen to NAPQI, which binds hepatic proteins once glutathione is exhausted."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Acetaminophen Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D118",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "N-Acetylcysteine Mechanism in Paracetamol Overdose",
+      "stem": "How does intravenous N-acetylcysteine prevent fulminant hepatic failure when given within 8 hours of a massive acetaminophen overdose?",
+      "options": [
+        {
+          "text": "Replenishes hepatic glutathione to detoxify NAPQI",
+          "rationale": "NAC supplies cysteine precursors to restore glutathione stores, conjugating NAPQI into non-toxic mercapturic acid."
+        },
+        {
+          "text": "Alkalinizes urine to trap acetaminophen",
+          "rationale": "Urine alkalinization enhances salicylate, not acetaminophen, elimination."
+        },
+        {
+          "text": "Competitively inhibits hepatic CYP2E1 directly",
+          "rationale": "Fomepizole inhibits ADH/CYP2E1; NAC works primarily by replenishing glutathione."
+        },
+        {
+          "text": "Chelates acetaminophen in gastric lumen",
+          "rationale": "Activated charcoal adsorbs drug in the gut; NAC acts hepatically."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "N-Acetylcysteine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D119",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ibuprofen-Aspirin Pharmacodynamic Interaction",
+      "stem": "A patient taking low-dose aspirin (81 mg) for coronary artery disease takes ibuprofen 30 minutes before aspirin each morning. Why can this blunt aspirin's cardioprotective effect?",
+      "options": [
+        {
+          "text": "Ibuprofen induces hepatic CYP2C9 clearance",
+          "rationale": "Aspirin is hydrolyzed by esterases, not cleared via CYP2C9 induction."
+        },
+        {
+          "text": "Ibuprofen blocks aspirin access to COX-1",
+          "rationale": "Reversible ibuprofen occupies the platelet COX-1 active site, preventing irreversible serine acetylation by aspirin."
+        },
+        {
+          "text": "Ibuprofen chelates aspirin in the stomach",
+          "rationale": "This is a receptor-site steric interaction on platelet COX-1, not gastric chelation."
+        },
+        {
+          "text": "Ibuprofen stimulates platelet thromboxane synthase",
+          "rationale": "Ibuprofen inhibits COX rather than stimulating thromboxane synthase."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — COX Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549795/",
+          "locator": "Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D120",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Colchicine Mechanism in Acute Gout",
+      "stem": "A 58-year-old man with chronic kidney disease and peptic ulcer disease presents with an acute gout flare of the first metatarsophalangeal joint. Low-dose colchicine is prescribed. What is its mechanism?",
+      "options": [
+        {
+          "text": "Blocks renal URAT1 increasing urate excretion",
+          "rationale": "Probenecid blocks URAT1; colchicine is strictly anti-inflammatory."
+        },
+        {
+          "text": "Directly degrades monosodium urate crystals",
+          "rationale": "Pegloticase and rasburicase enzymatically convert uric acid to allantoin."
+        },
+        {
+          "text": "Binds tubulin blocking neutrophil migration",
+          "rationale": "Colchicine inhibits microtubule polymerization, blocking neutrophil chemotaxis and NLRP3 inflammasome activation."
+        },
+        {
+          "text": "Inhibits xanthine oxidase lowering serum urate",
+          "rationale": "Colchicine has no effect on serum uric acid synthesis or excretion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "Gout Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D121",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Colchicine Toxicity Presentation",
+      "stem": "A patient with renal impairment taking clarithromycin and colchicine develops severe watery diarrhea, abdominal pain, and later pancytopenia and alopecia. Why did colchicine toxicity occur?",
+      "options": [
+        {
+          "text": "Clarithromycin blocks hepatic glucuronidation",
+          "rationale": "Colchicine clearance depends primarily on CYP3A4 and P-gp efflux."
+        },
+        {
+          "text": "Clarithromycin displaces colchicine from urate",
+          "rationale": "Colchicine does not bind urate crystals in plasma."
+        },
+        {
+          "text": "Clarithromycin induces colchicine prodrug activation",
+          "rationale": "Colchicine is not a prodrug requiring CYP activation."
+        },
+        {
+          "text": "Clarithromycin inhibits CYP3A4 and P-gp",
+          "rationale": "Clarithromycin strongly inhibits CYP3A4 and P-gp, causing massive colchicine accumulation and antimitotic toxicity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "CYP3A4 and P-gp Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D122",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Allopurinol Mechanism and Active Metabolite",
+      "stem": "A patient with recurrent tophaceous gout starts allopurinol 100 mg daily. Which active metabolite of allopurinol provides prolonged inhibition of xanthine oxidase?",
+      "options": [
+        {
+          "text": "Oxypurinol (alloxanthine) long-acting inhibitor",
+          "rationale": "Allopurinol is converted by xanthine oxidase into oxypurinol (t1/2 ~18–30 h), which non-competitively inhibits the enzyme."
+        },
+        {
+          "text": "Allantoin water-soluble purine product",
+          "rationale": "Allantoin is the soluble end-product generated by uricase (rasburicase/pegloticase)."
+        },
+        {
+          "text": "Febuxostat non-purine xanthine blocker",
+          "rationale": "Febuxostat is a distinct non-purine xanthine oxidase inhibitor, not a metabolite of allopurinol."
+        },
+        {
+          "text": "6-Mercaptopurine thiopurine antimetabolite",
+          "rationale": "6-MP is metabolized by xanthine oxidase, causing severe toxicity if combined with allopurinol."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Xanthine Oxidase Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D123",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Allopurinol-Azathioprine Lethal Interaction",
+      "stem": "A renal transplant recipient taking azathioprine is started on allopurinol for hyperuricemia and develops profound pancytopenia 3 weeks later. What caused this bone marrow failure?",
+      "options": [
+        {
+          "text": "Direct immune destruction of megakaryocytes",
+          "rationale": "The interaction is pharmacokinetic enzymatic inhibition, not immune megakaryocyte lysis."
+        },
+        {
+          "text": "Inhibition of xanthine oxidase blocks 6-MP breakdown",
+          "rationale": "Azathioprine converts to 6-mercaptopurine, which requires xanthine oxidase for inactivation; allopurinol causes toxic 6-MP accumulation."
+        },
+        {
+          "text": "Chelation of folic acid in bone marrow",
+          "rationale": "Neither azathioprine nor allopurinol chelates folate."
+        },
+        {
+          "text": "Induction of TPMT depletes active drug",
+          "rationale": "TPMT induction would decrease toxicity rather than cause pancytopenia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Drug-Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D124",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Febuxostat Advantage in Renal Failure",
+      "stem": "A 66-year-old man with gout and stage 4 CKD (eGFR 22 mL/min) tests positive for HLA-B*5801. Which xanthine oxidase inhibitor is non-purine, hepatically metabolized, and avoids HLA-B*5801 SCAR risk?",
+      "options": [
+        {
+          "text": "Benzbromarone hepatic uricosuric drug",
+          "rationale": "Benzbromarone carries severe hepatotoxicity risk and is not a xanthine oxidase inhibitor."
+        },
+        {
+          "text": "Probenecid uricosuric OAT inhibitor",
+          "rationale": "Probenecid is ineffective when eGFR <30–50 mL/min and increases nephrolithiasis risk."
+        },
+        {
+          "text": "Febuxostat non-purine xanthine oxidase blocker",
+          "rationale": "Febuxostat is metabolized hepatically via UGT/CYP and does not share allopurinol's HLA-B*5801 hypersensitivity risk."
+        },
+        {
+          "text": "High-dose aspirin uricosuric therapy",
+          "rationale": "High-dose salicylates are unsafe in CKD and cause GI/renal toxicity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Gout Urate-Lowering Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D125",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Rasburicase in Tumor Lysis Syndrome",
+      "stem": "A child with Burkitt lymphoma starts induction chemotherapy and develops uric acid of 14.2 mg/dL. IV rasburicase is ordered, but first a G6PD screen is checked. Why is rasburicase contraindicated in G6PD deficiency?",
+      "options": [
+        {
+          "text": "Depletes hepatic glutathione causing liver failure",
+          "rationale": "The acute crisis in G6PD deficiency is oxidative red cell hemolysis, not hepatic failure."
+        },
+        {
+          "text": "Binds hemoglobin irreversibly blocking oxygen",
+          "rationale": "H2O2 oxidizes Fe2+ to Fe3+ (methemoglobinemia) rather than rasburicase binding hemoglobin directly."
+        },
+        {
+          "text": "Precipitates xanthine crystals in renal tubules",
+          "rationale": "Allopurinol can raise xanthine levels; rasburicase lowers uric acid directly to soluble allantoin."
+        },
+        {
+          "text": "Hydrogen peroxide byproduct causes hemolysis",
+          "rationale": "Rasburicase (recombinant urate oxidase) converts uric acid to allantoin plus H2O2, triggering hemolysis and methemoglobinemia in G6PD deficiency."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Tumor Lysis Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D126",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Probenecid Contraindication in Nephrolithiasis",
+      "stem": "Why is probenecid avoided in a gout patient with a history of uric acid kidney stones and 24-hour urinary uric acid excretion of 1,100 mg (overproducer)?",
+      "options": [
+        {
+          "text": "Increases urinary urate causing stone precipitation",
+          "rationale": "Probenecid inhibits proximal tubular URAT1 reabsorption, flooding the urine with uric acid and worsening urolithiasis."
+        },
+        {
+          "text": "Acidifies urine pH below 4.5 directly",
+          "rationale": "Probenecid does not directly acidify urine; alkalinization is used to dissolve urate stones."
+        },
+        {
+          "text": "Causes severe hyperkalemic renal tubular acidosis",
+          "rationale": "Probenecid does not cause type 4 hyperkalemic RTA."
+        },
+        {
+          "text": "Inhibits xanthine oxidase causing xanthine stones",
+          "rationale": "Probenecid has no effect on xanthine oxidase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Uricosuric Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D127",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Methotrexate First-Line DMARD in RA",
+      "stem": "A 44-year-old woman with newly diagnosed seropositive rheumatoid arthritis is started on weekly oral methotrexate 15 mg. Which vitamin supplement is co-prescribed to reduce mucositis and hepatotoxicity?",
+      "options": [
+        {
+          "text": "Vitamin K1 (phytonadione) weekly",
+          "rationale": "Vitamin K reverses warfarin anticoagulation, not methotrexate antifolate effects."
+        },
+        {
+          "text": "Folic acid supplementation",
+          "rationale": "Folic acid (1 mg daily or 5 mg weekly) reduces methotrexate-induced stomatitis, cytopenias, and liver enzyme elevation without impairing RA efficacy."
+        },
+        {
+          "text": "Pyridoxine (vitamin B6) daily",
+          "rationale": "Pyridoxine prevents peripheral neuropathy from isoniazid, not methotrexate toxicity."
+        },
+        {
+          "text": "Thiamine (vitamin B1) daily",
+          "rationale": "Thiamine prevents Wernicke encephalopathy in alcohol use disorder."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Methotrexate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556114/",
+          "locator": "Rheumatoid Arthritis Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D128",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Methotrexate Mechanism in Rheumatoid Arthritis",
+      "stem": "At low weekly anti-inflammatory doses used in rheumatoid arthritis, which additional pathway beyond dihydrofolate reductase inhibition contributes significantly to methotrexate's anti-inflammatory effect?",
+      "options": [
+        {
+          "text": "Direct blockade of TNF-alpha soluble trimers",
+          "rationale": "Monoclonal antibodies like adalimumab and infliximab directly neutralize TNF-alpha."
+        },
+        {
+          "text": "Inhibition of pyrimidine synthesis via DHODH",
+          "rationale": "Dihydroorotate dehydrogenase inhibition is the mechanism of leflunomide."
+        },
+        {
+          "text": "Inhibition of AICAR transformylase raising adenosine",
+          "rationale": "Inhibiting AICAR transformylase elevates extracellular adenosine, which suppresses neutrophil and macrophage inflammatory cytokines."
+        },
+        {
+          "text": "Blockade of T-cell CD80/CD86 costimulation",
+          "rationale": "Abatacept (CTLA-4-Ig) blocks CD80/CD86 costimulation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Methotrexate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556114/",
+          "locator": "Mechanism of Action",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D129",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Leflunomide Mechanism and Washout",
+      "stem": "A 30-year-old woman with rheumatoid arthritis taking leflunomide wishes to conceive. Because its active metabolite teriflunomide undergoes extensive enterohepatic recirculation (t1/2 ~2 weeks), which washout agent is required?",
+      "options": [
+        {
+          "text": "Oral N-acetylcysteine for 3 days",
+          "rationale": "N-acetylcysteine detoxifies NAPQI in acetaminophen overdose."
+        },
+        {
+          "text": "Intravenous sodium bicarbonate alkalinization",
+          "rationale": "Urine alkalinization enhances salicylate and methotrexate clearance, not leflunomide."
+        },
+        {
+          "text": "Intravenous leucovorin calcium rescue",
+          "rationale": "Leucovorin rescues methotrexate toxicity, not leflunomide teratogenicity."
+        },
+        {
+          "text": "Oral cholestyramine resin for 11 days",
+          "rationale": "Cholestyramine binds teriflunomide in the gut lumen, interrupting enterohepatic recirculation to achieve safe undetectable levels."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "DMARD Pharmacokinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D130",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Hydroxychloroquine Ocular Toxicity",
+      "stem": "A 39-year-old woman with systemic lupus erythematosus has been taking hydroxychloroquine 400 mg daily for 6 years. Which routine screening test is required to detect its classic irreversible toxicity?",
+      "options": [
+        {
+          "text": "Ophthalmologic screening for bull's-eye maculopathy",
+          "rationale": "Cumulative hydroxychloroquine exposure damages retinal pigment epithelium, causing irreversible bull's-eye maculopathy."
+        },
+        {
+          "text": "Echocardiography for dilated cardiomyopathy",
+          "rationale": "Dilated cardiomyopathy is classic for anthracyclines like doxorubicin."
+        },
+        {
+          "text": "Serial audiometry for cochlear ototoxicity",
+          "rationale": "Irreversible cochlear ototoxicity is characteristic of aminoglycosides and cisplatin."
+        },
+        {
+          "text": "Pulmonary function tests for interstitial fibrosis",
+          "rationale": "Pulmonary fibrosis is associated with methotrexate, amiodarone, and bleomycin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antimalarial DMARDs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D131",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Sulfasalazine Metabolites in RA and IBD",
+      "stem": "Sulfasalazine is cleaved by colonic bacteria into two active moieties: 5-aminosalicylic acid (mesalamine) and sulfapyridine. Which moiety mediates the therapeutic benefit in rheumatoid arthritis?",
+      "options": [
+        {
+          "text": "5-Aminosalicylic acid acting in synovium",
+          "rationale": "5-ASA acts topically on colonic mucosa in ulcerative colitis with minimal systemic anti-arthritic effect."
+        },
+        {
+          "text": "Sulfapyridine absorbed systemically",
+          "rationale": "Sulfapyridine is absorbed systemically and provides the main DMARD activity in RA (and most sulfa adverse effects), whereas 5-ASA acts locally in IBD."
+        },
+        {
+          "text": "Unchanged intact sulfasalazine in plasma",
+          "rationale": "Intact sulfasalazine is poorly absorbed and acts primarily as a prodrug."
+        },
+        {
+          "text": "N-acetyl-5-ASA excreted in urine",
+          "rationale": "N-acetyl-5-ASA is an inactive hepatic/mucosal metabolite."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "DMARD Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D132",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "TNF-Alpha Inhibitor Pre-Treatment Screening",
+      "stem": "A 48-year-old man with severe rheumatoid arthritis unresponsive to methotrexate is scheduled to start adalimumab. Which latent infection MUST be screened for before initiating therapy?",
+      "options": [
+        {
+          "text": "Asymptomatic Epstein-Barr virus seropositivity",
+          "rationale": "EBV serology is not a mandatory pre-TNF screening barrier."
+        },
+        {
+          "text": "Colonization with nasal Staphylococcus aureus",
+          "rationale": "Routine nasal MRSA screening is not required prior to starting adalimumab."
+        },
+        {
+          "text": "Latent Mycobacterium tuberculosis infection",
+          "rationale": "TNF-alpha maintains granuloma integrity; anti-TNF agents carry a high risk of reactivating latent TB (and hepatitis B)."
+        },
+        {
+          "text": "Latent Helicobacter pylori gastritis",
+          "rationale": "H. pylori does not require mandatory screening before anti-TNF initiation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Biologic DMARD Safety",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D133",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Etanercept Structure vs Monoclonal Antibodies",
+      "stem": "Unlike infliximab and adalimumab (monoclonal antibodies against TNF-alpha), what is the molecular structure of etanercept, and why is it ineffective in Crohn disease?",
+      "options": [
+        {
+          "text": "Small-molecule oral JAK1/JAK3 inhibitor",
+          "rationale": "Tofacitinib is an oral small-molecule Janus kinase inhibitor."
+        },
+        {
+          "text": "Chimeric anti-CD20 B-cell antibody",
+          "rationale": "Rituximab is a chimeric monoclonal antibody targeting CD20 on B cells."
+        },
+        {
+          "text": "Humanized anti-IL-6 receptor antibody",
+          "rationale": "Tocilizumab and sarilumab block the interleukin-6 receptor."
+        },
+        {
+          "text": "Soluble TNF receptor-Fc fusion protein",
+          "rationale": "Etanercept is a recombinant TNFR2-IgG1 Fc decoy receptor that binds soluble TNF-alpha but does not induce T-cell apoptosis in Crohn granulomas."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "TNF-Alpha Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D134",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tocilizumab Mechanism in Giant Cell Arteritis",
+      "stem": "A 71-year-old woman with steroid-refractory giant cell arteritis is started on tocilizumab. Which cytokine receptor does tocilizumab block?",
+      "options": [
+        {
+          "text": "Interleukin-6 receptor (IL-6R)",
+          "rationale": "Tocilizumab is a humanized monoclonal antibody against soluble and membrane-bound IL-6 receptors, rapidly lowering CRP."
+        },
+        {
+          "text": "Interleukin-1 beta receptor",
+          "rationale": "Anakinra (IL-1Ra) and canakinumab (anti-IL-1beta) target the IL-1 pathway."
+        },
+        {
+          "text": "Interleukin-17A cytokine",
+          "rationale": "Secukinumab and ixekizumab neutralize IL-17A in psoriasis and ankylosing spondylitis."
+        },
+        {
+          "text": "Interleukin-4 and IL-13 receptor alpha",
+          "rationale": "Dupilumab blocks IL-4R-alpha in atopic dermatitis and eosinophilic asthma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Cytokine Receptor Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D135",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Tofacitinib Mechanism and Safety",
+      "stem": "A patient with moderate-to-severe rheumatoid arthritis prefers an oral targeted synthetic DMARD and starts tofacitinib. What is its intracellular target and notable viral reactivation risk?",
+      "options": [
+        {
+          "text": "Inosine monophosphate dehydrogenase; PML",
+          "rationale": "Mycophenolate inhibits IMPDH; natalizumab carries high PML risk."
+        },
+        {
+          "text": "Janus kinase (JAK1/3); herpes zoster",
+          "rationale": "Tofacitinib inhibits JAK-STAT signaling, impairing interferon responses and increasing herpes zoster reactivation and VTE risk."
+        },
+        {
+          "text": "Bruton tyrosine kinase; atrial fibrillation",
+          "rationale": "Ibrutinib inhibits BTK in CLL and causes atrial fibrillation and bleeding."
+        },
+        {
+          "text": "Calcineurin phosphatase; BK virus nephropathy",
+          "rationale": "Tacrolimus and cyclosporine inhibit calcineurin and predispose transplant patients to BK virus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "JAK Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D136",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Abatacept T-Cell Costimulation Blockade",
+      "stem": "How does abatacept suppress autoimmune joint inflammation in refractory rheumatoid arthritis?",
+      "options": [
+        {
+          "text": "Neutralizes circulating BAFF/BLyS protein",
+          "rationale": "Belimumab neutralizes B-lymphocyte stimulator (BLyS) in SLE."
+        },
+        {
+          "text": "Depletes CD20-positive mature B lymphocytes",
+          "rationale": "Rituximab depletes CD20+ B cells via complement and ADCC."
+        },
+        {
+          "text": "CTLA-4-Ig blocks CD80/CD86 T-cell costimulation",
+          "rationale": "Abatacept binds CD80/CD86 on antigen-presenting cells, preventing CD28-mediated second-signal activation of T cells."
+        },
+        {
+          "text": "Inhibits dihydrofolate reductase in synoviocytes",
+          "rationale": "Methotrexate inhibits dihydrofolate reductase."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Biologic DMARDs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D137",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Anakinra in Refractory Gout and Still Disease",
+      "stem": "A patient with adult-onset Still disease refractory to steroids responds dramatically to daily subcutaneous anakinra. What is anakinra?",
+      "options": [
+        {
+          "text": "Monoclonal antibody against IL-12/IL-23 p40",
+          "rationale": "Ustekinumab targets the shared p40 subunit of IL-12 and IL-23."
+        },
+        {
+          "text": "Soluble decoy receptor for RANK ligand",
+          "rationale": "Denosumab is a monoclonal antibody targeting RANKL."
+        },
+        {
+          "text": "Recombinant interferon-gamma cytokine",
+          "rationale": "Interferon-gamma is used in chronic granulomatous disease and osteopetrosis."
+        },
+        {
+          "text": "Recombinant human IL-1 receptor antagonist",
+          "rationale": "Anakinra competitively inhibits IL-1alpha and IL-1beta binding to the IL-1 type I receptor."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Cytokine Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D138",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Secukinumab in Ankylosing Spondylitis",
+      "stem": "A 33-year-old man with severe plaque psoriasis and ankylosing spondylitis is started on secukinumab. Which cytokine does it neutralize, and what opportunistic infection is most characteristic?",
+      "options": [
+        {
+          "text": "Interleukin-17A; mucocutaneous candidiasis",
+          "rationale": "IL-17A is essential for mucosal defense against Candida; blocking it treats psoriasis/SpA but increases oral/esophageal candidiasis."
+        },
+        {
+          "text": "TNF-alpha; progressive multifocal leukoencephalopathy",
+          "rationale": "Anti-TNF primarily risks TB reactivation; natalizumab carries highest PML risk."
+        },
+        {
+          "text": "Interleukin-2; Pneumocystis pneumonia",
+          "rationale": "Basiliximab blocks IL-2R (CD25) for transplant induction."
+        },
+        {
+          "text": "Interleukin-5; helminthic hyperinfection",
+          "rationale": "Mepolizumab and benralizumab target IL-5/IL-5R in eosinophilic asthma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "IL-17 Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D139",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bradykinin-Mediated Angioedema Mechanism",
+      "stem": "A 55-year-old man taking enalapril develops acute lip and tongue swelling without urticaria or pruritus. Which autacoid accumulates due to ACE inhibition, and what receptor antagonist treats hereditary angioedema?",
+      "options": [
+        {
+          "text": "Leukotriene D4; montelukast CysLT1 blocker",
+          "rationale": "Cysteinyl leukotrienes mediate bronchospasm rather than ACEi angioedema."
+        },
+        {
+          "text": "Bradykinin; icatibant B2 receptor antagonist",
+          "rationale": "ACE normally degrades bradykinin; icatibant selectively blocks bradykinin B2 receptors to abort angioedema."
+        },
+        {
+          "text": "Histamine; loratadine H1 receptor antagonist",
+          "rationale": "Bradykinin-mediated angioedema lacks urticaria and responds poorly to antihistamines."
+        },
+        {
+          "text": "Serotonin; ondansetron 5-HT3 antagonist",
+          "rationale": "Serotonin does not mediate ACE-inhibitor angioedema."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Angioedema Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D140",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "H1 Antihistamine in Vertigo",
+      "stem": "A 46-year-old woman with Meniere disease experiences recurrent vertigo and tinnitus. Which oral histamine H1 agonist/H3 antagonist improves labyrinthine microcirculation to reduce vertigo frequency?",
+      "options": [
+        {
+          "text": "Cetirizine peripheral H1 blocker",
+          "rationale": "Cetirizine does not penetrate vestibular pathways effectively for Meniere prophylaxis."
+        },
+        {
+          "text": "Famotidine gastric H2 receptor blocker",
+          "rationale": "Famotidine inhibits parietal cell acid secretion without vestibular effects."
+        },
+        {
+          "text": "Betahistine H1 agonist and H3 antagonist",
+          "rationale": "Betahistine acts as a weak H1 agonist and potent H3 antagonist, enhancing vestibular blood flow and central compensation."
+        },
+        {
+          "text": "Cromolyn sodium mast cell stabilizer",
+          "rationale": "Cromolyn prevents mast cell degranulation in allergic asthma and rhinitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Histamine Analogs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D141",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cinnarizine Adverse Effect in Elderly",
+      "stem": "A 74-year-old man taking cinnarizine daily for 18 months for chronic dizziness develops resting hand tremor, bradykinesia, and cogwheel rigidity. Why did this occur?",
+      "options": [
+        {
+          "text": "Direct neurotoxicity to cerebellar Purkinje cells",
+          "rationale": "Cerebellar toxicity causes ataxia rather than cogwheel rigidity and bradykinesia."
+        },
+        {
+          "text": "Inhibition of peripheral DOPA decarboxylase",
+          "rationale": "Carbidopa inhibits peripheral DOPA decarboxylase to aid levodopa therapy."
+        },
+        {
+          "text": "Depletion of central acetylcholine stores",
+          "rationale": "Anticholinergic effects reduce rather than cause parkinsonian tremor."
+        },
+        {
+          "text": "Striatal dopamine D2 receptor blockade",
+          "rationale": "Cinnarizine and flunarizine are piperazine antihistamine/calcium blockers that also block striatal D2 receptors, causing drug-induced parkinsonism."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antipsychotic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519503/",
+          "locator": "Drug-Induced Parkinsonism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D142",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Omalizumab in Chronic Spontaneous Urticaria",
+      "stem": "A 29-year-old woman with refractory chronic spontaneous urticaria unresponsive to high-dose H1 antihistamines responds to omalizumab. What is its mechanism of action?",
+      "options": [
+        {
+          "text": "Binds free IgE blocking Fc-epsilon-RI",
+          "rationale": "Omalizumab neutralizes circulating IgE, preventing binding to mast cell and basophil Fc-epsilon-RI receptors."
+        },
+        {
+          "text": "Inhibits 5-lipoxygenase enzyme in neutrophils",
+          "rationale": "Zileuton inhibits 5-lipoxygenase."
+        },
+        {
+          "text": "Blocks histamine H4 receptors on eosinophils",
+          "rationale": "Omalizumab is an anti-IgE antibody, not a histamine receptor antagonist."
+        },
+        {
+          "text": "Directly destroys dermal mast cells",
+          "rationale": "Omalizumab downregulates IgE receptors without lysing mast cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Anti-IgE Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D143",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ketotifen Dual Anti-Allergic Action",
+      "stem": "Which oral or ophthalmic anti-allergic agent combines histamine H1 receptor antagonism with mast cell membrane stabilization?",
+      "options": [
+        {
+          "text": "Ranitidine selective H2 receptor blocker",
+          "rationale": "Ranitidine blocks gastric H2 receptors."
+        },
+        {
+          "text": "Ketotifen H1 blocker and mast stabilizer",
+          "rationale": "Ketotifen blocks H1 receptors and inhibits release of histamine and leukotrienes from mast cells."
+        },
+        {
+          "text": "Montelukast leukotriene receptor blocker",
+          "rationale": "Montelukast selectively antagonizes CysLT1 receptors."
+        },
+        {
+          "text": "Zileuton 5-lipoxygenase enzyme inhibitor",
+          "rationale": "Zileuton inhibits leukotriene synthesis via 5-LOX blockade."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Antihistamines and Mast Cell Stabilizers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D144",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "NSAID Contraindication in Third Trimester",
+      "stem": "Why are systemic NSAIDs such as ibuprofen and naproxen contraindicated after 30 weeks of gestation (third trimester)?",
+      "options": [
+        {
+          "text": "Gray baby syndrome from UGT immaturity",
+          "rationale": "Gray baby syndrome is caused by chloramphenicol."
+        },
+        {
+          "text": "Permanent fetal tooth enamel discoloration",
+          "rationale": "Tooth discoloration is caused by tetracyclines."
+        },
+        {
+          "text": "Premature closure of fetal ductus arteriosus",
+          "rationale": "Inhibiting fetal PGE2 causes premature ductal constriction, persistent pulmonary hypertension of the newborn, and oligohydramnios."
+        },
+        {
+          "text": "Severe neural tube defects in fetus",
+          "rationale": "Neural tube defects occur in the first trimester (weeks 3–4), not the third trimester."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "Contraindications in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D145",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Selective COX-2 Inhibitor and Sulfonamide Allergy",
+      "stem": "A patient with a documented history of severe Stevens-Johnson syndrome to sulfamethoxazole requires an anti-inflammatory drug. Which NSAID should be avoided due to its sulfonamide moiety?",
+      "options": [
+        {
+          "text": "Indomethacin indole acetic acid derivative",
+          "rationale": "Indomethacin lacks a sulfonamide group."
+        },
+        {
+          "text": "Naproxen propionic acid derivative",
+          "rationale": "Naproxen contains no sulfonamide moiety."
+        },
+        {
+          "text": "Ibuprofen propionic acid derivative",
+          "rationale": "Ibuprofen is structurally unrelated to sulfonamides."
+        },
+        {
+          "text": "Celecoxib diaryl-substituted pyrazole sulfonamide",
+          "rationale": "Celecoxib contains a sulfonamide group and is contraindicated in patients with severe sulfonamide hypersensitivity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — COX Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549795/",
+          "locator": "Celecoxib Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D146",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Sulindac Prodrug Hepatic Activation",
+      "stem": "Which NSAID is administered as an inactive sulfoxide prodrug that is reversibly reduced to its active sulfide metabolite, giving it a slightly lower rate of renal prostaglandin suppression?",
+      "options": [
+        {
+          "text": "Sulindac indene acetic acid prodrug",
+          "rationale": "Sulindac is reduced to an active sulfide; renal enzymes oxidize the sulfide back to inactive sulfoxide, partially sparing renal COX."
+        },
+        {
+          "text": "Diclofenac phenylacetic acid active drug",
+          "rationale": "Diclofenac is administered as an active drug, not a sulfoxide prodrug."
+        },
+        {
+          "text": "Piroxicam long-acting oxicam active drug",
+          "rationale": "Piroxicam is active directly and carries a high risk of GI ulceration."
+        },
+        {
+          "text": "Ketorolac pyrrolizine carboxylic acid",
+          "rationale": "Ketorolac is active as administered and carries significant renal toxicity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nonsteroidal Anti-Inflammatory Drugs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547742/",
+          "locator": "NSAID Pharmacokinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D147",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Nimesulide Safety Restriction",
+      "stem": "Why has nimesulide (a preferential COX-2 inhibitor) been banned in pediatric populations and restricted in several countries?",
+      "options": [
+        {
+          "text": "Severe optic neuritis and blindness",
+          "rationale": "Optic neuritis is associated with ethambutol and methanol."
+        },
+        {
+          "text": "Risk of idiosyncratic fulminant hepatotoxicity",
+          "rationale": "Nimesulide carries a disproportionate risk of severe, potentially fatal idiosyncratic liver injury."
+        },
+        {
+          "text": "Permanent bone marrow aplasia",
+          "rationale": "Aplastic anemia is associated with chloramphenicol and phenylbutazone."
+        },
+        {
+          "text": "High incidence of irreversible agranulocytosis",
+          "rationale": "Irreversible agranulocytosis is classically associated with metamizole (dipyrone) and clozapine."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — NSAID Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526006/",
+          "locator": "Hepatic Toxicity of NSAIDs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D148",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Serotonin 5-HT3 Receptor Unique Class",
+      "stem": "Among all serotonin receptor subtypes (5-HT1 through 5-HT7), which subtype is uniquely a ligand-gated cation ion channel rather than a G-protein coupled receptor?",
+      "options": [
+        {
+          "text": "5-HT4 enteric prokinetic receptor",
+          "rationale": "5-HT4 is a Gs-coupled receptor stimulated by prucalopride."
+        },
+        {
+          "text": "5-HT1A somatodendritic autoreceptor",
+          "rationale": "5-HT1A is a Gi-coupled metabotropic receptor targeted by buspirone."
+        },
+        {
+          "text": "5-HT3 receptor in area postrema and vagus",
+          "rationale": "5-HT3 is the only ionotropic serotonin receptor (Na+/K+ channel), targeted by ondansetron for emesis."
+        },
+        {
+          "text": "5-HT2A cortical and vascular receptor",
+          "rationale": "5-HT2A is a Gq-coupled receptor blocked by atypical antipsychotics and cyproheptadine."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Serotonin Receptor Subtypes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D149",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Buspirone in Generalized Anxiety Disorder",
+      "stem": "A 35-year-old teacher with generalized anxiety disorder wants a non-sedating, non-habit-forming anxiolytic that does not potentiate alcohol. Buspirone is prescribed. What is its mechanism and onset?",
+      "options": [
+        {
+          "text": "5-HT1A partial agonist; takes 2–4 weeks",
+          "rationale": "Buspirone acts as a 5-HT1A partial agonist with no GABAergic sedation or dependence, but requires 2–4 weeks for full effect."
+        },
+        {
+          "text": "GABA-A allosteric modulator; immediate onset",
+          "rationale": "Benzodiazepines act immediately on GABA-A receptors but cause sedation and dependence."
+        },
+        {
+          "text": "5-HT3 receptor antagonist; acts in 30 minutes",
+          "rationale": "Ondansetron blocks 5-HT3 receptors for nausea, not generalized anxiety."
+        },
+        {
+          "text": "Alpha-2 adrenergic blocker; acts in 1 hour",
+          "rationale": "Alpha-2 blockers like yohimbine actually provoke anxiety."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidepressants",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538182/",
+          "locator": "Anxiolytics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D150",
+      "unitId": "W5D-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Prucalopride in Chronic Idiopathic Constipation",
+      "stem": "A 49-year-old woman with severe chronic idiopathic constipation unresponsive to osmotic laxatives is started on prucalopride. Unlike older cisapride, why does prucalopride have minimal QT prolongation risk?",
+      "options": [
+        {
+          "text": "Acts purely as a non-absorbed osmotic sugar",
+          "rationale": "Lactulose and polyethylene glycol are non-absorbed osmotic laxatives."
+        },
+        {
+          "text": "Stimulates colonic guanylate cyclase-C",
+          "rationale": "Linaclotide and plecanatide activate guanylate cyclase-C to increase chloride secretion."
+        },
+        {
+          "text": "High selectivity for 5-HT4 sparing hERG channels",
+          "rationale": "Prucalopride selectively activates enteric 5-HT4 receptors to stimulate peristalsis without blocking cardiac hERG potassium channels."
+        },
+        {
+          "text": "Blocks colonic 5-HT3 receptors exclusively",
+          "rationale": "Alosetron blocks 5-HT3 receptors to treat diarrhea-predominant IBS, causing constipation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Serotonin Prokinetic Agonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

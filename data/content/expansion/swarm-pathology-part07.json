@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pathology-part07",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5C301",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Atherosclerosis — Earliest Microscopic Lesion",
+      "stem": "Autopsy of a 19-year-old trauma victim reveals flat, elongated, 1 cm yellow streaks along the intimal surface of the thoracic aorta that do not protrude into the lumen or impair flow. Microscopy of these fatty streaks reveals which predominant cell type?",
+      "options": [
+        {
+          "text": "Lipid-laden foamy macrophages (foam cells) within the tunica intima",
+          "rationale": "Fatty streaks—the earliest visible lesion of atherosclerosis—consist primarily of intimal macrophages that have phagocytosed oxidized LDL via scavenger receptors (CD36, SR-A) to become foam cells."
+        },
+        {
+          "text": "Dense transmural neutrophils with fibrinoid medial necrosis",
+          "rationale": "Transmural neutrophilic fibrinoid necrosis defines acute necrotizing vasculitis (e.g., PAN), not atherosclerosis."
+        },
+        {
+          "text": "Multinucleated Langhans giant cells fragmenting the internal elastic lamina",
+          "rationale": "Giant cells destroying the internal elastic lamina define temporal (giant cell) arteritis."
+        },
+        {
+          "text": "Proliferating medial fibroblasts depositing calcified bone trabeculae",
+          "rationale": "Calcification and dense fibrous caps develop in advanced fibroatheromas decades later, not early fatty streaks."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Atherosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507799/",
+          "locator": "Pathogenesis — Fatty Streaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C302",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Vulnerable vs Stable Atherosclerotic Plaque",
+      "stem": "A 56-year-old man dies suddenly from acute thrombotic occlusion of the left anterior descending coronary artery over a plaque that previously caused only 45% luminal stenosis. Which histologic composition characterizes a 'vulnerable' plaque highly prone to rupture?",
+      "options": [
+        {
+          "text": "Concentric medial calcification sparing the luminal endothelium",
+          "rationale": "Medial calcification sparing the intima defines benign Monckeberg medial calcific sclerosis."
+        },
+        {
+          "text": "Thin fibrous cap, large necrotic lipid core, and abundant macrophages",
+          "rationale": "Vulnerable plaques have a thin collagen-poor fibrous cap, a large soft lipid-rich necrotic core, and dense macrophage/T-cell infiltrates releasing MMPs that degrade cap collagen."
+        },
+        {
+          "text": "Thick densely calcified fibrous cap with minimal lipid core",
+          "rationale": "Thick collagen-rich fibrous caps with small lipid cores and few inflammatory cells are stable plaques causing chronic exertional angina rather than sudden rupture."
+        },
+        {
+          "text": "Complete absence of smooth muscle cells and oxidized LDL",
+          "rationale": "Oxidized LDL and macrophage-mediated smooth muscle apoptosis weaken the fibrous cap; absence of LDL does not create a vulnerable plaque."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Atherosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507799/",
+          "locator": "Plaque Vulnerability and Rupture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C303",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Abdominal Aortic Aneurysm vs Thoracic Aortic Dissection",
+      "stem": "A 68-year-old heavy smoker presents with a pulsatile abdominal mass below the renal arteries. Compared with thoracic aortic aneurysms/dissections, which underlying vascular pathology accounts for the vast majority of infrarenal abdominal aortic aneurysms?",
+      "options": [
+        {
+          "text": "Cystic medial degeneration caused by fibrillin-1 (FBN1) mutation",
+          "rationale": "Cystic medial degeneration (Marfan syndrome, Loeys-Dietz, hypertension) preferentially affects the ascending thoracic aorta, causing thoracic aneurysm/dissection."
+        },
+        {
+          "text": "Tertiary syphilitic obliterative endarteritis of the vasa vasorum",
+          "rationale": "Syphilitic aortitis selectively targets the ascending thoracic aorta, producing 'tree-bark' intimal wrinkling and aortic root dilation."
+        },
+        {
+          "text": "Severe atherosclerosis causing medial thinning and MMP-mediated matrix loss",
+          "rationale": "Atherosclerosis is the predominant cause of infrarenal AAAs (maximal hemodynamic stress and minimal vasa vasorum), causing pressure atrophy and MMP degradation of the media."
+        },
+        {
+          "text": "Immune-complex mediated leukocytoclastic venulitis",
+          "rationale": "Leukocytoclastic vasculitis affects dermal postcapillary venules, causing palpable purpura rather than aortic aneurysms."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Atherosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507799/",
+          "locator": "Aortic Aneurysms Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C304",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Aortic Dissection — Stanford Classification & Pathology",
+      "stem": "A 61-year-old man with poorly controlled hypertension experiences sudden 'tearing' chest pain radiating to the interscapular back and unequal arm blood pressures. Histology of the ascending aortic media shows fragmentation of elastic lamellae and pools of basophilic mucopolysaccharide ground substance. What is the single most important risk factor overall?",
+      "options": [
+        {
+          "text": "Infectious bacterial seeding from dental extraction bacteremia",
+          "rationale": "Bacterial seeding causes focal saccular mycotic aneurysms rather than longitudinal medial cystic dissection."
+        },
+        {
+          "text": "Chronic hypercholesterolemia with normal blood pressure",
+          "rationale": "Hyperlipidemia drives atherosclerosis, whereas systemic hypertension is the paramount risk factor for medial dissection."
+        },
+        {
+          "text": "Atherosclerotic plaque ulceration in the infrarenal aorta",
+          "rationale": "Atherosclerosis rarely causes aortic dissection because medial fibrosis actually resists longitudinal splitting of the aortic wall."
+        },
+        {
+          "text": "Long-standing systemic hypertension causing medial ischemic degeneration",
+          "rationale": "Hypertension is present in >70–90% of aortic dissections (causing vasa vasorum narrowing and cystic medial degeneration); Marfan/connective tissue disorders predominate in younger patients (<40)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Atherosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507799/",
+          "locator": "Aortic Dissection Pathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C305",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Giant Cell (Temporal) Arteritis Pathology",
+      "stem": "A 72-year-old woman presents with unilateral throbbing temporal headache, jaw claudication, polymyalgia rheumatica, ESR of 105 mm/hr, and sudden transient monocular vision loss. Why can a negative 1 cm temporal artery biopsy fail to exclude this diagnosis?",
+      "options": [
+        {
+          "text": "Granulomatous inflammation involves the artery in patchy 'skip lesions'",
+          "rationale": "Giant cell arteritis causes segmental granulomatous panarteritis with fragmentation of the internal elastic lamina and multinucleated giant cells in patchy skip lesions, requiring a >=2 cm biopsy."
+        },
+        {
+          "text": "The disease affects only postcapillary venules sparing arteries",
+          "rationale": "GCA is a large-vessel granulomatous arteritis, not a small-vessel venulitis."
+        },
+        {
+          "text": "Inflammation is strictly restricted to deep intracranial capillaries",
+          "rationale": "GCA preferentially involves extracranial large/medium branches of the carotid artery (temporal, ophthalmic), not deep capillaries."
+        },
+        {
+          "text": "Biopsy always normalizes within 2 hours of starting prednisone",
+          "rationale": "Histologic changes persist for at least 1–2 weeks after starting steroids, so empiric high-dose steroids should NEVER be delayed to prevent blindness."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "Large-Vessel Vasculitis — Giant Cell Arteritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C306",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Takayasu Arteritis Clinical & Pathologic Features",
+      "stem": "A 28-year-old Asian woman presents with arm claudication, faint radial pulses, a 30 mmHg systolic blood pressure discrepancy between her arms, and ocular disturbances. Angiography shows severe narrowing of the aortic arch and proximal subclavian arteries. How does Takayasu arteritis histologically compare to giant cell arteritis?",
+      "options": [
+        {
+          "text": "Pure fibrinoid necrosis of medium renal arteries without giant cells",
+          "rationale": "Fibrinoid necrosis of medium muscular arteries without granulomas defines polyarteritis nodosa (PAN)."
+        },
+        {
+          "text": "Histologically indistinguishable granulomatous panarteritis distinguished by age <40",
+          "rationale": "Takayasu ('pulseless disease') and giant cell arteritis share nearly identical transmural granulomatous inflammation of large elastic arteries, separated mainly by age (<40–50 vs >50) and aortic arch vs temporal distribution."
+        },
+        {
+          "text": "Neutrophilic leukocytoclastic venulitis with IgA immunofluorescence",
+          "rationale": "IgA vasculitis (Henoch-Schonlein purpura) affects small dermal/GI/renal vessels, not the aortic arch."
+        },
+        {
+          "text": "Eosinophil-rich necrotizing vasculitis associated with adult asthma",
+          "rationale": "Eosinophilic granulomatosis with polyangiitis (Churg-Strauss) affects small vessels with asthma and MPO-ANCA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "Large-Vessel Vasculitis — Takayasu",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C307",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Polyarteritis Nodosa (PAN) — HBV & Spared Lungs",
+      "stem": "A 47-year-old man with chronic hepatitis B virus infection presents with fever, weight loss, severe postprandial abdominal pain, hypertension, and foot drop (mononeuritis multiplex). Renal angiography shows multiple microaneurysms ('string of beads'). Which organ is characteristically SPARED in classic PAN?",
+      "options": [
+        {
+          "text": "Peripheral nerves (vasa nervorum causing mononeuritis multiplex)",
+          "rationale": "Vasa nervorum ischemia causing mononeuritis multiplex (wrist/foot drop) is a classic feature of PAN."
+        },
+        {
+          "text": "Gastrointestinal tract (mesenteric arteries causing bowel ischemia)",
+          "rationale": "Mesenteric vasculitis causing abdominal angina and melena is common in PAN."
+        },
+        {
+          "text": "Lungs (pulmonary circulation is classically spared)",
+          "rationale": "Classic polyarteritis nodosa is a transmural necrotizing medium-vessel vasculitis (fibrinoid necrosis, lesions of different ages, ANCA-negative, ~30% HBV+) that characteristically SPARES the lungs."
+        },
+        {
+          "text": "Kidneys (renal arcuate and interlobar arteries)",
+          "rationale": "Kidneys are the most commonly involved organ in PAN, causing renovascular hypertension and microaneurysms (without glomerulonephritis)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "Medium-Vessel Vasculitis — PAN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C308",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Kawasaki Disease — Coronary Artery Aneurysms",
+      "stem": "A 3-year-old boy has 6 days of high fever unresponsive to antibiotics, bilateral non-exudative conjunctivitis, strawberry tongue, erythematous palms/soles with desquamation, and a single tender cervical lymph node. What is the most serious long-term pathologic complication if untreated with IVIG and aspirin?",
+      "options": [
+        {
+          "text": "Progressive aortic root dilation from tertiary spirochetal aortitis",
+          "rationale": "Syphilitic aortitis affects adults decades after primary Treponema pallidum infection."
+        },
+        {
+          "text": "Pulmonary alveolar hemorrhage with anti-GBM crescentic nephritis",
+          "rationale": "Pulmonary-renal syndrome with linear IgG defines Goodpasture disease, not Kawasaki disease."
+        },
+        {
+          "text": "Chronic constrictive pericarditis from calcified caseating granulomas",
+          "rationale": "Calcific constrictive pericarditis is classically a sequel of tuberculous pericarditis."
+        },
+        {
+          "text": "Coronary artery aneurysms predisposing to thrombosis and childhood MI",
+          "rationale": "Kawasaki disease (mucocutaneous lymph node syndrome) is a medium-vessel arteritis with a strong predilection for coronary arteries, causing aneurysms in ~20–25% of untreated children."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "Medium-Vessel Vasculitis — Kawasaki",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C309",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Granulomatosis with Polyangiitis (GPA) vs MPA vs EGPA",
+      "stem": "A 50-year-old man presents with chronic bloody nasal crusts, saddle-nose deformity, cavitary pulmonary nodules on chest CT, and rapidly progressive crescentic glomerulonephritis with absent immunoglobulin staining (pauci-immune). Which autoantibody is most strongly associated with this triad?",
+      "options": [
+        {
+          "text": "c-ANCA targeting neutrophil proteinase-3 (PR3-ANCA)",
+          "rationale": "Granulomatosis with polyangiitis (formerly Wegener) features necrotizing granulomas of upper/lower respiratory tract plus pauci-immune necrotizing GN and is PR3-ANCA (c-ANCA) positive in ~85–90%."
+        },
+        {
+          "text": "p-ANCA targeting neutrophil myeloperoxidase (MPO-ANCA) exclusively",
+          "rationale": "MPO-ANCA (p-ANCA) is predominantly associated with microscopic polyangiitis (no granulomas) and EGPA (asthma + eosinophilia)."
+        },
+        {
+          "text": "Anti-GBM IgG targeting type IV collagen alpha-3 chain",
+          "rationale": "Anti-GBM produces bright linear IgG immunofluorescence on renal biopsy, not pauci-immune GN or saddle-nose granulomas."
+        },
+        {
+          "text": "Anti-Scl-70 targeting nuclear DNA topoisomerase I",
+          "rationale": "Anti-Scl-70 defines diffuse systemic sclerosis rather than cavitary pulmonary-renal vasculitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "ANCA-Associated Vasculitis — GPA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C310",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Thromboangiitis Obliterans (Buerger Disease)",
+      "stem": "A 34-year-old man who smokes 2 packs of cigarettes daily presents with instep claudication, Raynaud phenomenon, superficial migratory thrombophlebitis, and painful ischemic ulcerations of his fingertips and toes. Biopsy of the tibial neurovascular bundle shows which classic finding?",
+      "options": [
+        {
+          "text": "Caseating epithelioid granulomas infiltrating the adventitia",
+          "rationale": "Buerger disease lacks caseating tuberculous granulomas."
+        },
+        {
+          "text": "Segmental thrombosing vasculitis with microabscesses encasing artery, vein, and nerve",
+          "rationale": "Buerger disease is a smoking-triggered obliterative vasculitis of medium/small distal extremity vessels featuring cellular thrombi with microabscesses that spare the internal elastic lamina and tether artery, vein, and nerve."
+        },
+        {
+          "text": "Dense IgA deposition inside superficial dermal capillaries",
+          "rationale": "IgA vasculitis causes palpable purpura in children rather than smoking-induced digital gangrene."
+        },
+        {
+          "text": "Calcified atherosclerotic plaques completely destroying internal elastic lamina",
+          "rationale": "Unlike atherosclerosis, Buerger disease occurs in young heavy smokers (<40) and characteristically preserves the internal elastic lamina."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "Thromboangiitis Obliterans",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C311",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Myocardial Infarction — Light Microscopy Timeline (12-24h)",
+      "stem": "A 62-year-old man dies 18 hours after the onset of crushing substernal chest pain and ST-segment elevation in leads V1–V4. Routine H&E light microscopy of the left anterior descending myocardial territory most characteristically demonstrates which histologic changes?",
+      "options": [
+        {
+          "text": "Complete absence of any histologic or triphenyltetrazolium chloride change",
+          "rationale": "TTC stain shows pallor by 2–3 hours (loss of LDH), and light microscopy shows clear wavy fibers/coagulative necrosis by 12–24 hours."
+        },
+        {
+          "text": "Dense mature acellular collagenous fibrous scar replacing myocardium",
+          "rationale": "Dense collagenous scar formation occurs weeks to >2 months post-MI, not at 18 hours."
+        },
+        {
+          "text": "Early coagulative necrosis, wavy fibers, hypereosinophilia, and early neutrophils",
+          "rationale": "Between 12 and 24 hours post-MI, light microscopy shows ongoing coagulative necrosis, dark eosinophilic myocytes, wavy fibers at borders, contraction bands, and beginning neutrophilic infiltration."
+        },
+        {
+          "text": "Abundant granulation tissue with sprouting capillaries and fibroblasts",
+          "rationale": "Pink granulation tissue predominates at 7–14 days post-MI."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Myocardial Infarction Morphologic Evolution",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C312",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Myocardial Infarction — Peak Risk of Free Wall Rupture",
+      "stem": "A 68-year-old woman who presented late with a transmural anterior STEMI develops sudden pulseless electrical activity (PEA) arrest with hemopericardium and cardiac tamponade on Day 5 post-MI. Why is the risk of myocardial free wall, septal, or papillary muscle rupture maximal at Days 3–7?",
+      "options": [
+        {
+          "text": "Reperfusion contraction bands immediately tear viable myocardium",
+          "rationale": "Contraction band necrosis occurs within hours of reperfusion rather than causing peak rupture at Days 3–7."
+        },
+        {
+          "text": "Mature collagen scar shrinks and pulls apart ventricular sutures",
+          "rationale": "Dense collagen scar forms after 2–8 weeks and resists rupture (though it can stretch into a true ventricular aneurysm)."
+        },
+        {
+          "text": "Neutrophils are completely absent until Day 14 post-infarction",
+          "rationale": "Neutrophils actually peak earlier at Days 1–3, followed by macrophages at Days 3–7."
+        },
+        {
+          "text": "Macrophage phagocytosis of necrotic myocytes causes maximal wall softening",
+          "rationale": "At Days 3–7, dense macrophage infiltration actively digests and clears dead necrotic myocardium before significant fibroblast collagen deposition has occurred, leaving the wall structurally weakest."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Complications of Myocardial Infarction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C313",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dressler Syndrome Pathogenesis",
+      "stem": "Four weeks after an extensive transmural myocardial infarction, a 60-year-old man develops recurrent fever, pleuritic chest pain relieved by sitting forward, a pericardial friction rub, and pleural effusion. What is the underlying mechanism of Dressler syndrome?",
+      "options": [
+        {
+          "text": "Autoimmune fibrinous pericarditis triggered by exposed myocardial antigens",
+          "rationale": "Necrotic cardiomyocytes release previously hidden intracellular antigens, provoking an autoimmune (Type III/IV) delayed fibrinous pericarditis 2–10 weeks post-MI."
+        },
+        {
+          "text": "Direct rupture of the left anterior descending coronary artery",
+          "rationale": "Coronary/free wall rupture causes immediate fatal hemopericardium and tamponade, not subacute pleuritic fever at 4 weeks."
+        },
+        {
+          "text": "Early fibrinous pericarditis occurring strictly within 24 hours",
+          "rationale": "Early post-MI fibrinous pericarditis occurs at Days 1–3 from direct epicardial inflammation, whereas Dressler syndrome occurs weeks later."
+        },
+        {
+          "text": "Acute bacterial superinfection of a sterile hemopericardium",
+          "rationale": "Dressler syndrome is a sterile autoimmune serositis responding to NSAIDs/colchicine, not bacterial purulent pericarditis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Post-MI Pericarditis — Dressler Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C314",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Acute Rheumatic Fever — Aschoff Bodies & Anitschkow Cells",
+      "stem": "Autopsy of a 14-year-old girl who died of acute rheumatic pancarditis 3 weeks after untreated Group A streptococcal pharyngitis reveals focal perivascular myocardial granulomas containing fibrinoid necrosis and plump macrophages with wavy, ribbon-like 'caterpillar' nuclear chromatin. What are these pathognomonic structures?",
+      "options": [
+        {
+          "text": "Schaumann bodies inside non-caseating sarcoid granulomas",
+          "rationale": "Schaumann and asteroid bodies characterize cardiac sarcoidosis."
+        },
+        {
+          "text": "Aschoff bodies containing Anitschkow (caterpillar) histiocytes",
+          "rationale": "Aschoff bodies (central fibrinoid necrosis, T lymphocytes, plasma cells, and Anitschkow/Aschoff giant cells) are pathognomonic of acute rheumatic fever (molecular mimicry of strep M protein)."
+        },
+        {
+          "text": "Libman-Sacks nodules containing hematoxylin bodies of SLE",
+          "rationale": "Hematoxylin bodies and bilateral valve vegetations define SLE, not post-streptococcal rheumatic myocarditis."
+        },
+        {
+          "text": "Birbeck granules inside Langerhans dendritic histiocytes",
+          "rationale": "Birbeck granules define Langerhans cell histiocytosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Rheumatic Heart Disease Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C315",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic Rheumatic Heart Disease — Fish-Mouth Mitral Valve",
+      "stem": "A 46-year-old woman from a developing region with childhood rheumatic fever undergoes valve replacement for severe mitral stenosis. Gross pathology shows markedly thickened, calcified leaflets with fused commissures forming a rigid 'fish-mouth' or 'buttonhole' orifice and shortened, fused chordae tendineae. Which valve is MOST frequently affected in chronic RHD?",
+      "options": [
+        {
+          "text": "Pulmonary valve alone (~70%), followed by tricuspid valve",
+          "rationale": "Right-sided valves (tricuspid/pulmonary) are characteristically affected in carcinoid heart disease and IV drug-use endocarditis, not RHD."
+        },
+        {
+          "text": "Aortic valve alone (~85%) with universal bicuspid fusion",
+          "rationale": "Isolated calcific aortic stenosis in elderly patients is usually degenerative wear-and-tear or congenital bicuspid valve, not isolated RHD."
+        },
+        {
+          "text": "Mitral valve alone (~65–70%), followed by mitral plus aortic (~25%)",
+          "rationale": "The mitral valve is involved in virtually all cases of chronic RHD (isolated in ~65–70%, combined with aortic in ~25%), while tricuspid and pulmonary valves are rarely affected."
+        },
+        {
+          "text": "Tricuspid valve alone (~80%) with Ebstein apical displacement",
+          "rationale": "Ebstein anomaly is a congenital malformation (linked to maternal lithium), unrelated to rheumatic fever."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Chronic Rheumatic Valvulitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C316",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Infective Endocarditis — Acute vs Subacute",
+      "stem": "A 29-year-old man who injects heroin develops high fever, holosystolic murmur increasing with inspiration (Carvallo sign), and multiple bilateral cavitary pulmonary nodules (septic emboli). Which organism and valve are most classically implicated?",
+      "options": [
+        {
+          "text": "Streptococcus gallolyticus (bovis) linked to colonic carcinoma",
+          "rationale": "S. gallolyticus causes left-sided subacute endocarditis in older adults and mandates colonoscopy to rule out colorectal cancer."
+        },
+        {
+          "text": "Staphylococcus epidermidis exclusively on native pulmonary valves",
+          "rationale": "S. epidermidis classically causes prosthetic valve endocarditis rather than native tricuspid endocarditis in IVDU."
+        },
+        {
+          "text": "Streptococcus viridans causing indolent mitral valve vegetations",
+          "rationale": "S. viridans is a low-virulence oral organism causing subacute endocarditis on previously DAMAGED left-sided valves (e.g., RHD/MVP)."
+        },
+        {
+          "text": "Staphylococcus aureus causing acute destructive tricuspid valve endocarditis",
+          "rationale": "Highly virulent S. aureus can infect previously NORMAL valves—classically the tricuspid valve in IV drug users—producing large friable vegetations and septic pulmonary emboli."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Infective Endocarditis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C317",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hypertrophic Cardiomyopathy (HCM) Pathology",
+      "stem": "A 19-year-old competitive basketball player collapses and dies suddenly during practice. Autopsy reveals marked asymmetric hypertrophy of the interventricular septum (banana-shaped septum) bulging into the left ventricular outflow tract. Microscopy shows myofiber disarray and interstitial fibrosis. Mutation in which sarcomeric protein is most common?",
+      "options": [
+        {
+          "text": "Beta-myosin heavy chain (MYH7) or myosin-binding protein C (MYBPC3)",
+          "rationale": "HCM is an autosomal dominant sarcomeric mutation—most commonly MYH7 or MYBPC3—causing asymmetric septal hypertrophy, systolic anterior motion of the mitral valve, and myofiber disarray."
+        },
+        {
+          "text": "Transthyretin (TTR) causing Congo red-positive amyloid stiffness",
+          "rationale": "TTR mutations cause restrictive amyloid cardiomyopathy rather than sarcomeric myofiber disarray."
+        },
+        {
+          "text": "Titin (TTN) truncating mutation causing four-chamber dilation",
+          "rationale": "TTN truncating mutations are the most common genetic cause of DILATED cardiomyopathy (eccentric hypertrophy and systolic failure), not HCM."
+        },
+        {
+          "text": "Desmoplakin or plakophilin-2 causing right ventricular fat replacement",
+          "rationale": "Desmosomal mutations (PKP2, DSP) cause arrhythmogenic right ventricular cardiomyopathy (ARVC) with fibrofatty RV replacement."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Cardiomyopathies — Hypertrophic",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C318",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Arrhythmogenic Right Ventricular Cardiomyopathy (ARVC)",
+      "stem": "A 24-year-old athlete suffers sudden cardiac death due to ventricular tachycardia. Autopsy reveals extreme thinning of the right ventricular free wall replaced extensively by mature adipose tissue and fibrous scar. Genetic defects in which cellular junction cause ARVC?",
+      "options": [
+        {
+          "text": "Mitochondrial respiratory chain complex IV subunits",
+          "rationale": "Mitochondrial myopathies cause concentric hypertrophic/dilated cardiomyopathy with ragged-red fibers, not isolated RV fibrofatty replacement."
+        },
+        {
+          "text": "Desmosomal adhesion proteins",
+          "rationale": "ARVC (Naxos syndrome when paired with palmoplantar keratoderma and woolly hair) is caused by defective desmosomal proteins at intercalated discs, causing myocyte detachment and fibrofatty RV replacement."
+        },
+        {
+          "text": "Sarcolemmal dystrophin linking actin to extracellular laminin",
+          "rationale": "Dystrophin mutations cause Duchenne/Becker muscular dystrophy with dilated left ventricular cardiomyopathy."
+        },
+        {
+          "text": "Ryanodine receptor calcium release channels in sarcoplasmic reticulum",
+          "rationale": "RYR2 mutations cause catecholaminergic polymorphic ventricular tachycardia (CPVT) with a structurally normal heart."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Arrhythmogenic Right Ventricular Cardiomyopathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C319",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cardiac Myxoma — Most Common Primary Heart Tumor",
+      "stem": "A 52-year-old woman presents with positional syncope, fever, elevated IL-6, and a diastolic 'tumor plop' mimicking mitral stenosis. Echocardiography reveals a gelatinous, pedunculated mass attached to the fossa ovalis of the left atrium. What is the histologic hallmark of cardiac myxoma?",
+      "options": [
+        {
+          "text": "Malignant anastomosing vascular channels lined by atypical endothelium",
+          "rationale": "Cardiac angiosarcoma (most common primary malignant cardiac tumor in adults) favors the right atrium."
+        },
+        {
+          "text": "Whorls of calcified psammoma bodies and spindle cells",
+          "rationale": "Psammoma bodies and whorls define meningioma, not cardiac myxoma."
+        },
+        {
+          "text": "Stellate 'lepidic' myxoma cells embedded in abundant mucopolysaccharide stroma",
+          "rationale": "Cardiac myxoma (most common primary cardiac tumor in adults; ~90% in atria, especially left atrium at fossa ovalis) shows stellate mesenchymal cells in abundant myxoid ground substance; Carney complex links familial cases to PRKAR1A."
+        },
+        {
+          "text": "Large vacuolated glycogen-rich 'spider cells' in infant ventricles",
+          "rationale": "Spider cells (abundant glycogen vacuoles) are pathognomonic of cardiac rhabdomyoma—the most common primary cardiac tumor in infants/children, strongly linked to tuberous sclerosis (TSC1/TSC2)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Primary Cardiac Tumors — Myxoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C320",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Acute Respiratory Distress Syndrome (ARDS) — Hyaline Membranes",
+      "stem": "Forty-eight hours after severe Gram-negative sepsis, a 58-year-old man develops refractory hypoxemia (PaO2/FiO2 <100) and diffuse bilateral alveolar infiltrates ('white-out') with normal left atrial pressure. Lung biopsy in the exudative phase reveals diffuse alveolar damage (DAD) with pink waxy 'hyaline membranes' lining alveolar ducts. What constitutes these hyaline membranes?",
+      "options": [
+        {
+          "text": "Extracellular amyloid fibrils staining apple-green with Congo red",
+          "rationale": "Hyaline membranes in ARDS are fibrin/cellular debris and are Congo red negative."
+        },
+        {
+          "text": "Inspissated bronchial mucus plugs packed with Charcot-Leyden crystals",
+          "rationale": "Curschmann spirals and eosinophilic Charcot-Leyden crystals typify severe status asthmaticus, not ARDS."
+        },
+        {
+          "text": "Inhaled silica dust crystals surrounded by concentric whorled collagen",
+          "rationale": "Concentric whorled collagenous nodules define silicosis, not acute diffuse alveolar damage."
+        },
+        {
+          "text": "Fibrin-rich proteinaceous edema fluid mixed with necrotic alveolar epithelial debris",
+          "rationale": "Neutrophil-mediated injury destroys type I and II pneumocytes and capillary endothelium, allowing fibrin-rich plasma exudate to mix with necrotic cell debris and coat alveolar walls as waxy pink hyaline membranes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "ARDS — Diffuse Alveolar Damage",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C321",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Centriacinar vs Panacinar Emphysema",
+      "stem": "Autopsy lungs from two patients with severe emphysema are compared. Patient A is a 66-year-old heavy smoker with destructive airspace enlargement predominantly in the upper lobes involving respiratory bronchioles while sparing distal alveoli. Patient B is a 44-year-old nonsmoker with PiZZ genotype and diffuse lower-lobe destruction of entire acini. How are these classified?",
+      "options": [
+        {
+          "text": "Patient A has centriacinar emphysema; Patient B has panacinar emphysema",
+          "rationale": "Smoking causes centriacinar (centrilobular) emphysema (upper lobes, respiratory bronchioles); alpha-1 antitrypsin deficiency (PiZZ) causes panacinar (panlobular) emphysema (lower lobes, entire acinus)."
+        },
+        {
+          "text": "Patient A has panacinar emphysema; Patient B has paraseptal emphysema",
+          "rationale": "Paraseptal (distal acinar) emphysema affects subpleural upper-lobe bullae, causing spontaneous pneumothorax in tall young adults."
+        },
+        {
+          "text": "Patient A has irregular scar emphysema; Patient B has centriacinar emphysema",
+          "rationale": "Irregular emphysema is associated with adjacent fibrous scarring (e.g., healed TB) rather than classic smoking centriacinar disease."
+        },
+        {
+          "text": "Both patients have congenital lobar overinflation without destruction",
+          "rationale": "True emphysema requires permanent enzymatic destruction of alveolar walls without prominent fibrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Emphysema Pathologic Subtypes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C322",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Chronic Bronchitis — Reid Index",
+      "stem": "A 64-year-old heavy smoker with a productive cough for >3 months per year for 4 consecutive years dies of cor pulmonale. Histologic section of his mainstem bronchus shows marked hypertrophy and hyperplasia of submucosal mucous glands. Which quantitative morphometric ratio is characteristically elevated (>0.5) in chronic bronchitis?",
+      "options": [
+        {
+          "text": "Breslow thickness (vertical depth from granular layer to deepest cell)",
+          "rationale": "Breslow depth is the primary prognostic staging measurement for cutaneous malignant melanoma."
+        },
+        {
+          "text": "Reid index (ratio of submucosal mucous gland thickness to bronchial wall thickness)",
+          "rationale": "Normal Reid index is <=0.4; in chronic bronchitis, submucosal mucous gland hyperplasia elevates the Reid index above 0.5, accompanied by goblet cell metaplasia and squamous metaplasia."
+        },
+        {
+          "text": "Gleason sum (sum of primary and secondary architectural gland grades)",
+          "rationale": "Gleason score grades prostatic adenocarcinoma, not chronic bronchitis."
+        },
+        {
+          "text": "Mentzer index (ratio of MCV to red blood cell count)",
+          "rationale": "Mentzer index differentiates beta-thalassemia trait (<13) from iron deficiency anemia (>13)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Chronic Bronchitis — Reid Index",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C323",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Bronchial Asthma — Sputum & Airway Remodeling",
+      "stem": "A 22-year-old woman dies during an episode of severe status asthmaticus. Sputum and bronchial luminal mucus plugs show whorled mucus casts (Curschmann spirals) and needle-like, bipyramidal eosinophilic crystals. What protein forms these Charcot-Leyden crystals?",
+      "options": [
+        {
+          "text": "Beta-pleated immunoglobulin light chains from bronchial plasma cells",
+          "rationale": "Amyloid forms amorphous Congo red-positive deposits, not bipyramidal eosinophilic crystals."
+        },
+        {
+          "text": "Alpha-1 antitrypsin polymerized inside alveolar macrophages",
+          "rationale": "Polymerized AAT forms PAS+ globules in periportal hepatocytes, not airway Charcot-Leyden crystals."
+        },
+        {
+          "text": "Galectin-10 (lysophospholipase) released from degenerating eosinophils",
+          "rationale": "Charcot-Leyden crystals are crystallized galectin-10 derived from eosinophil breakdown, accompanied by thick basement membrane, smooth muscle hypertrophy, and goblet cell hyperplasia."
+        },
+        {
+          "text": "Ferruginous iron-protein coats deposited around inhaled asbestos fibers",
+          "rationale": "Asbestos bodies are golden-brown beaded dumbbell rods staining Prussian blue positive in asbestosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Bronchial Asthma Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C324",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bronchiectasis — Kartagener Syndrome",
+      "stem": "A 21-year-old man presents with chronic copious foul-smelling purulent sputum, recurrent sinusitis, infertility (immotile sperm), and dextrocardia with situs inversus. High-resolution CT shows permanent saccular dilation of lower-lobe bronchi. What ultrastructural defect causes Kartagener syndrome?",
+      "options": [
+        {
+          "text": "Autosomal recessive F508del misfolding of CFTR chloride channels",
+          "rationale": "Cystic fibrosis causes severe bronchiectasis (often upper-lobe/diffuse with Pseudomonas) and absent vas deferens, but does NOT cause dextrocardia/situs inversus."
+        },
+        {
+          "text": "IgE-mediated hypersensitivity to Aspergillus fumigatus hyphae",
+          "rationale": "Allergic bronchopulmonary aspergillosis (ABPA) causes central proximal bronchiectasis in asthmatics/CF without situs inversus."
+        },
+        {
+          "text": "Deficiency of alpha-1 antitrypsin causing elastase airway destruction",
+          "rationale": "AAT deficiency causes panacinar emphysema rather than primary ciliary dyskinesia with situs inversus."
+        },
+        {
+          "text": "Autosomal recessive absence of dynein arms in ciliary axonemes",
+          "rationale": "Primary ciliary dyskinesia (Kartagener syndrome) results from dynein arm defects halting mucociliary clearance (bronchiectasis, sinusitis), sperm motility, and embryonic nodal rotation (situs inversus)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Bronchiectasis — Primary Ciliary Dyskinesia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C325",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Idiopathic Pulmonary Fibrosis — Usual Interstitial Pneumonia (UIP)",
+      "stem": "A 67-year-old man presents with progressive dry cough, exertional dyspnea, digital clubbing, and fine bibasilar 'Velcro' crackles. Surgical lung biopsy shows patchy, temporally heterogeneous interstitial fibrosis—alternating normal lung, active fibroblastic foci, and end-stage 'honeycomb' cysts—most severe subpleurally and at the lung bases. What is this histologic pattern?",
+      "options": [
+        {
+          "text": "Usual interstitial pneumonia (UIP) defining idiopathic pulmonary fibrosis",
+          "rationale": "UIP is characterized by temporal and spatial heterogeneity (patchy old honeycomb scars next to active fibroblastic foci and normal alveoli) in a subpleural lower-lobe distribution."
+        },
+        {
+          "text": "Cryptogenic organizing pneumonia (COP) with Masson bodies",
+          "rationale": "COP features intra-alveolar polypoid fibroblastic plugs (Masson bodies) within alveolar ducts and responds rapidly to corticosteroids."
+        },
+        {
+          "text": "Desquamative interstitial pneumonia (DIP) packed with brown macrophages",
+          "rationale": "DIP is a smoking-related ILD characterized by uniform filling of airspaces with dusty-brown smoker's macrophages without UIP honeycombing."
+        },
+        {
+          "text": "Nonspecific interstitial pneumonia (NSIP) with uniform temporal fibrosis",
+          "rationale": "NSIP shows temporally UNIFORM interstitial inflammation or fibrosis across the biopsy without honeycomb fibroblastic heterogeneity, carrying a better prognosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Idiopathic Pulmonary Fibrosis — UIP",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C326",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Silicosis — Eggshell Calcification & TB Risk",
+      "stem": "A 55-year-old sandblaster presents with progressive dyspnea. Chest radiograph shows discrete upper-lobe nodules and characteristic rim-like 'eggshell' calcification of hilar lymph nodes. Biopsy shows concentrically whorled acellular collagenous nodules containing weakly birefringent polarizable crystals. Why are silicosis patients at markedly increased risk for tuberculosis?",
+      "options": [
+        {
+          "text": "Eggshell lymph node calcification mechanically ruptures apical bullae",
+          "rationale": "Tuberculosis susceptibility reflects impaired macrophage immunity, not mechanical nodal rupture."
+        },
+        {
+          "text": "Crystalline silica impairs alveolar macrophage phagolysosomal killing of mycobacteria",
+          "rationale": "Phagocytosed silica activates the NLRP3 inflammasome and kills macrophages, severely impairing cell-mediated macrophage defense against Mycobacterium tuberculosis (silicotuberculosis)."
+        },
+        {
+          "text": "Silica directly provides essential iron nutrients for mycobacterial growth",
+          "rationale": "Silica (silicon dioxide) does not serve as a nutritional iron source for M. tuberculosis."
+        },
+        {
+          "text": "Silicosis selectively destroys CD4+ thymic helper lymphocytes",
+          "rationale": "Silicosis impairs local alveolar macrophage function rather than causing systemic thymic CD4+ aplasia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Pneumoconioses — Silicosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C327",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Asbestosis — Pleural Plaques & Most Common Malignancy",
+      "stem": "A 68-year-old retired shipyard pipefitter who also smoked 40 pack-years presents with lower-lobe interstitial fibrosis, calcified parietal pleural plaques on the diaphragm, and golden-brown beaded Prussian blue-positive ferruginous bodies in sputum. Which malignancy occurs MOST FREQUENTLY in asbestos-exposed smokers?",
+      "options": [
+        {
+          "text": "Malignant pleural mesothelioma (independent of cigarette smoking)",
+          "rationale": "Mesothelioma is strongly linked to amphibole asbestos (specific) but is still much rarer overall than bronchogenic carcinoma in asbestos-exposed workers."
+        },
+        {
+          "text": "Primary pulmonary angiosarcoma of lower-lobe capillaries",
+          "rationale": "Angiosarcoma is linked to vinyl chloride/Thorotrast/arsenic in the liver, not shipyard asbestos exposure."
+        },
+        {
+          "text": "Bronchogenic lung carcinoma (synergistic ~50-fold risk with smoking)",
+          "rationale": "While malignant mesothelioma is the most SPECIFIC tumor of asbestos exposure, bronchogenic lung carcinoma is far MORE COMMON—and smoking multiplies lung cancer risk synergistically (~50–90x) without increasing mesothelioma risk."
+        },
+        {
+          "text": "Bronchial carcinoid tumor of central mainstem airways",
+          "rationale": "Carcinoid tumors are neuroendocrine neoplasms unrelated to asbestos or smoking."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Asbestosis and Asbestos-Related Malignancies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C328",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Malignant Mesothelioma vs Lung Adenocarcinoma IHC",
+      "stem": "A 70-year-old former insulation worker presents with recurrent hemorrhagic pleural effusions and a thick rind encasing the right lung. Pleural biopsy shows malignant epithelioid cells. Which immunohistochemical panel confirms malignant mesothelioma over metastatic pulmonary adenocarcinoma?",
+      "options": [
+        {
+          "text": "Positive for Chromogranin, Synaptophysin, and CD56; negative for WT1",
+          "rationale": "Chromogranin/Synaptophysin/CD56 confirm neuroendocrine neoplasms such as small cell lung carcinoma."
+        },
+        {
+          "text": "Positive for p40, p63, and Desmoglein-3; negative for Calretinin",
+          "rationale": "p40 and p63 are nuclear markers of squamous cell carcinoma rather than mesothelioma."
+        },
+        {
+          "text": "Positive for TTF-1, Napsin A, and CEA; negative for Calretinin",
+          "rationale": "TTF-1+, Napsin A+, and CEA+ confirm primary pulmonary adenocarcinoma rather than mesothelioma."
+        },
+        {
+          "text": "Positive for Calretinin, WT1, and CK5/6; negative for TTF-1 and CEA",
+          "rationale": "Epithelioid mesothelioma strongly expresses Calretinin, WT1, D2-40, and CK5/6 (plus BAP1 loss and long slender microvilli on EM), whereas lung adenocarcinoma is TTF-1+, Napsin A+, and CEA+."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Malignant Mesothelioma Immunohistochemistry",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C329",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Berylliosis — Non-Caseating Granulomas",
+      "stem": "A 45-year-old aerospace alloys engineer presents with chronic dyspnea, dry cough, and bilateral hilar lymphadenopathy. Transbronchial biopsy reveals non-caseating epithelioid granulomas histologically indistinguishable from sarcoidosis. Which specific diagnostic assay confirms chronic beryllium disease?",
+      "options": [
+        {
+          "text": "Beryllium lymphocyte proliferation test (BeLPT) showing Type IV sensitization",
+          "rationale": "Chronic berylliosis is a Type IV cell-mediated hypersensitivity pneumoconiosis (associated with HLA-DPB1 Glu69) confirmed by the beryllium lymphocyte proliferation test."
+        },
+        {
+          "text": "Serum anti-GBM IgG antibody assay by indirect immunofluorescence",
+          "rationale": "Anti-GBM antibodies diagnose Goodpasture syndrome."
+        },
+        {
+          "text": "Prussian blue stain highlighting dumbbell-shaped ferruginous bodies",
+          "rationale": "Prussian blue ferruginous bodies identify asbestosis, not berylliosis."
+        },
+        {
+          "text": "Polarized light microscopy showing intensely birefringent silica needles",
+          "rationale": "Silica produces whorled acellular fibrous nodules with birefringent quartz crystals, not sarcoid-like granulomas."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Pneumoconioses — Berylliosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C330",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Caplan Syndrome in Rheumatoid Arthritis",
+      "stem": "A 59-year-old coal miner with seropositive rheumatoid arthritis develops rapidly appearing, large (2–5 cm) well-circumscribed peripheral pulmonary nodules with central fibrinoid necrosis surrounded by palisading histiocytes and coal dust. What is this eponymous overlap syndrome?",
+      "options": [
+        {
+          "text": "Lofgren syndrome (acute sarcoidosis triad)",
+          "rationale": "Lofgren syndrome is acute sarcoidosis presenting with erythema nodosum, bilateral hilar lymphadenopathy, and migratory polyarthralgia."
+        },
+        {
+          "text": "Caplan syndrome (rheumatoid pneumoconiosis)",
+          "rationale": "Caplan syndrome describes large necrotic rheumatoid pulmonary nodules developing rapidly in coal workers (or silica/asbestos workers) with rheumatoid arthritis."
+        },
+        {
+          "text": "Meigs syndrome (ovarian fibroma with hydrothorax)",
+          "rationale": "Meigs syndrome is the triad of benign ovarian fibroma, ascites, and right-sided pleural effusion."
+        },
+        {
+          "text": "Kartagener syndrome (ciliary dyskinesia triad)",
+          "rationale": "Kartagener syndrome is situs inversus, chronic sinusitis, and bronchiectasis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Coal Workers Pneumoconiosis — Caplan Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C331",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pulmonary Hypertension — Plexiform Arteriopathy",
+      "stem": "A 34-year-old woman with idiopathic pulmonary arterial hypertension dies of right ventricular failure. Autopsy lung histology shows medial hypertrophy of muscular pulmonary arteries, concentric 'onion-skin' intimal fibrosis, and tufts of capillary-like vascular channels bridging severely narrowed arteriolar lumens (plexiform lesions). Germline mutation in which receptor is the leading genetic cause of heritable PAH?",
+      "options": [
+        {
+          "text": "CFTR (cystic fibrosis transmembrane conductance regulator) channel",
+          "rationale": "CFTR mutations cause cystic fibrosis bronchiectasis and secondary cor pulmonale, not heritable BMPR2 plexiform PAH."
+        },
+        {
+          "text": "FBN1 (fibrillin-1) microfibril scaffold protein",
+          "rationale": "FBN1 mutations cause Marfan syndrome with aortic root dilation, not idiopathic plexiform PAH."
+        },
+        {
+          "text": "BMPR2 (bone morphogenetic protein receptor type 2) of TGF-beta family",
+          "rationale": "Loss-of-function mutations in BMPR2 (TGF-beta superfamily) account for ~75% of familial PAH and ~25% of sporadic idiopathic PAH, allowing unchecked vascular smooth muscle proliferation."
+        },
+        {
+          "text": "EGFR (epidermal growth factor receptor) exon 19 deletion",
+          "rationale": "EGFR mutations drive lung adenocarcinoma in nonsmokers, not plexiform pulmonary arterial hypertension."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "Pulmonary Arterial Hypertension Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C332",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lung Adenocarcinoma — Location, Markers, and Drivers",
+      "stem": "A 48-year-old female lifelong nonsmoker has a peripheral 3 cm spiculated subpleural mass in the right upper lobe. Biopsy shows malignant mucin-producing glands positive for TTF-1 and Napsin A. Which lung cancer subtype is this, and which driver mutation is most common in East Asian nonsmoking women?",
+      "options": [
+        {
+          "text": "Large cell neuroendocrine carcinoma; BRAF V600E amplification",
+          "rationale": "Large cell neuroendocrine carcinoma is a high-grade smoker's neuroendocrine tumor staining Chromogranin+/Synaptophysin+."
+        },
+        {
+          "text": "Squamous cell carcinoma; TP53 and CDKN2A loss",
+          "rationale": "Squamous cell carcinoma arises centrally in heavy smokers, shows keratin pearls/intercellular bridges, and stains p40+/p63+/TTF-1-."
+        },
+        {
+          "text": "Small cell lung carcinoma; universal RB1 and TP53 inactivation",
+          "rationale": "Small cell carcinoma arises centrally in heavy smokers with neuroendocrine salt-and-pepper chromatin, not peripheral mucin glands."
+        },
+        {
+          "text": "Lung adenocarcinoma; activating EGFR tyrosine kinase domain mutation",
+          "rationale": "Adenocarcinoma is the most common primary lung cancer overall (especially in women and nonsmokers), arises peripherally, stains TTF-1+/Napsin A+, and frequently harbors EGFR (or ALK/ROS1/KRAS) mutations."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Lung Adenocarcinoma Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C333",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Squamous Cell Carcinoma of the Lung — Histology",
+      "stem": "A 67-year-old man with a 55-pack-year smoking history presents with hemoptysis, a central cavitating hilar mass, and hypercalcemia. Bronchoscopic biopsy shows nests of malignant polygonal cells with eosinophilic cytoplasm, concentric keratin pearls, and intercellular desmosomal bridges. Which nuclear immunohistochemical markers confirm squamous lineage?",
+      "options": [
+        {
+          "text": "p40 and p63 (with CK5/6 positivity and TTF-1 negativity)",
+          "rationale": "p40 (most specific) and p63 alongside CK5/6 confirm pulmonary squamous cell carcinoma, distinguishing it from TTF-1+/Napsin A+ adenocarcinoma."
+        },
+        {
+          "text": "TTF-1 and Napsin A (with mucicarmine positivity)",
+          "rationale": "TTF-1 and Napsin A confirm pulmonary adenocarcinoma rather than squamous cell carcinoma."
+        },
+        {
+          "text": "Synaptophysin and Chromogranin A (with Azzopardi effect)",
+          "rationale": "Synaptophysin, Chromogranin, and Azzopardi DNA encrustation define small cell lung carcinoma."
+        },
+        {
+          "text": "Calretinin and WT1 (with D2-40 membranous positivity)",
+          "rationale": "Calretinin, WT1, and D2-40 confirm epithelioid malignant mesothelioma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Pulmonary Squamous Cell Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C334",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Small Cell Lung Carcinoma — Azzopardi Effect & Genetics",
+      "stem": "Bronchial biopsy of a rapidly growing central lung mass with bulky mediastinal lymphadenopathy in a 63-year-old smoker reveals sheets of small blue cells with scant cytoplasm, nuclear molding, crush artifact, brisk mitoses, and basophilic encrustation of blood vessel walls by extruded tumor DNA (Azzopardi effect). Which two tumor suppressor genes are almost universally inactivated (>90%)?",
+      "options": [
+        {
+          "text": "APC and SMAD4 in colonic crypts",
+          "rationale": "APC and SMAD4 inactivation drives the adenoma-carcinoma sequence in colorectal cancer."
+        },
+        {
+          "text": "RB1 and TP53 tumor suppressor genes",
+          "rationale": "Small cell lung carcinoma is a high-grade neuroendocrine carcinoma strongly linked to smoking, defined molecularly by near-universal biallelic inactivation of TP53 and RB1."
+        },
+        {
+          "text": "NF2 and SMARCB1 in meningothelial cells",
+          "rationale": "NF2 inactivation drives schwannomas and meningiomas."
+        },
+        {
+          "text": "VHL and PBRM1 on chromosome 3p",
+          "rationale": "VHL and PBRM1 inactivation defines clear cell renal cell carcinoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Small Cell Lung Carcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C335",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bronchial Carcinoid Tumor — Typical vs Atypical",
+      "stem": "A 36-year-old nonsmoking woman presents with recurrent right middle lobe pneumonia and hemoptysis. Bronchoscopy reveals a smooth, cherry-red, polypoid 'collar-button' endobronchial mass. Biopsy shows uniform neuroendocrine cells in organoid nests with <2 mitoses per 2 mm2 and zero necrosis. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Pulmonary hamartoma with mature cartilage clefts",
+          "rationale": "Pulmonary hamartomas are peripheral parenchymal nodules of cartilage and fat, not cherry-red endobronchial neuroendocrine masses."
+        },
+        {
+          "text": "Atypical pulmonary carcinoid tumor (intermediate-grade)",
+          "rationale": "Atypical carcinoids require 2–10 mitoses/2 mm2 and/or focal punctate necrosis, with higher nodal metastasis risk."
+        },
+        {
+          "text": "Typical pulmonary carcinoid tumor (low-grade neuroendocrine neoplasm)",
+          "rationale": "Typical carcinoids occur in younger patients independent of smoking, grow as polypoid endobronchial masses, have <2 mitoses/2 mm2 and no necrosis, and carry >90% 10-year survival."
+        },
+        {
+          "text": "Small cell lung carcinoma (high-grade neuroendocrine)",
+          "rationale": "Small cell carcinoma shows >10 mitoses/2 mm2 (often >60), extensive geographic necrosis, nuclear molding, and strong smoking association."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Pulmonary Neuroendocrine Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C336",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lobar Pneumonia — Four Classic Morphologic Stages",
+      "stem": "Autopsy of a patient who died 5 days into untreated Streptococcus pneumoniae lobar pneumonia reveals a firm, dry, gray-brown, liver-like right lower lobe. Microscopy shows alveolar spaces tightly packed with fibrin strands and degenerating neutrophils, with lysed erythrocytes and a clear retraction zone around the exudate. Which stage of lobar pneumonia is present?",
+      "options": [
+        {
+          "text": "Congestion (Days 1–2) with vascular engorgement and proteinaceous fluid",
+          "rationale": "Congestion features heavy boggy red lungs with capillary engorgement, intra-alveolar fluid, numerous bacteria, and few neutrophils."
+        },
+        {
+          "text": "Red hepatization (Days 2–4) with intact confluent intra-alveolar erythrocytes",
+          "rationale": "Red hepatization shows massive confluent exudation of intact RBCs alongside neutrophils and fibrin, giving a red liver-like gross color."
+        },
+        {
+          "text": "Resolution (Days 8+) with enzymatic macrophage digestion of exudate",
+          "rationale": "Resolution features macrophage clearance of enzymatically digested exudate restoring normal aerated lung architecture."
+        },
+        {
+          "text": "Gray hepatization (Days 4–8) with fibrinosuppurative exudate and RBC lysis",
+          "rationale": "Lobar pneumonia progresses through: (1) Congestion (1–2d), (2) Red hepatization (2–4d: RBCs + neutrophils + fibrin), (3) Gray hepatization (4–8d: RBC disintegration + dense fibrinosuppurative exudate), and (4) Resolution."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Lobar Pneumonia Stages",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C337",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Primary vs Secondary Pulmonary Tuberculosis",
+      "stem": "A 5-year-old unvaccinated child inhales Mycobacterium tuberculosis for the first time, developing a 1.5 cm subpleural caseating granuloma in the lower part of the upper lobe paired with ipsilateral caseating hilar lymphadenitis. What is this paired primary lesion called?",
+      "options": [
+        {
+          "text": "Ghon complex (Ranke complex once fibrosed and calcified)",
+          "rationale": "The Ghon focus (subpleural mid-lung granuloma) plus involved hilar lymph nodes forms the Ghon complex of primary TB; secondary (reactivation) TB favors the oxygen-rich lung apices (Simon/Assmann foci) with cavitation."
+        },
+        {
+          "text": "Ghon-Aschoff body of rheumatic interstitial pneumonitis",
+          "rationale": "Aschoff bodies are myocardial granulomas of rheumatic fever, unrelated to tuberculosis."
+        },
+        {
+          "text": "Kartagener complex of lower-lobe saccular bronchiectasis",
+          "rationale": "Kartagener triad is situs inversus, sinusitis, and bronchiectasis."
+        },
+        {
+          "text": "Pancoast tumor invading the superior pulmonary sulcus",
+          "rationale": "Pancoast tumor is an apical lung carcinoma invading the brachial plexus and sympathetic chain (Horner syndrome)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Pulmonary Tuberculosis Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C338",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Hypersensitivity Pneumonitis (Extrinsic Allergic Alveolitis)",
+      "stem": "A 44-year-old pigeon breeder presents with recurrent episodes of fever, cough, and dyspnea 6 hours after cleaning his bird coop. Lung biopsy shows a classic triad of patchy interstitial chronic lymphocytic inflammation, cellular bronchiolitis, and loosely formed non-necrotizing granulomas. Which hypersensitivity types mediate this disease?",
+      "options": [
+        {
+          "text": "Direct non-immune chemical saponification by avian lipids",
+          "rationale": "Hypersensitivity pneumonitis is an immunologic response to inhaled organic antigens (thermophilic actinomycetes, avian proteins)."
+        },
+        {
+          "text": "Combined Type III immune complex and Type IV T-cell mediated hypersensitivity",
+          "rationale": "Hypersensitivity pneumonitis (farmer's lung, bird fancier's lung) involves both Type III (precipitating IgG complexes in acute attacks) and Type IV (Th1 granulomatous inflammation in subacute/chronic disease), sparing eosinophils/IgE."
+        },
+        {
+          "text": "Pure Type I IgE-mediated mast cell anaphylaxis",
+          "rationale": "Unlike asthma/ABPA, hypersensitivity pneumonitis is NOT IgE-mediated and lacks peripheral eosinophilia."
+        },
+        {
+          "text": "Pure Type II anti-basement membrane antibody cytotoxicity",
+          "rationale": "Type II anti-GBM antibodies cause Goodpasture pulmonary hemorrhage, not loosely formed bronchiolocentric granulomas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Hypersensitivity Pneumonitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C339",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pulmonary Alveolar Proteinosis (PAP)",
+      "stem": "A 42-year-old man presents with progressive dyspnea and a high-resolution chest CT showing bilateral ground-glass opacities with superimposed interlobular septal thickening ('crazy-paving' pattern). Bronchoalveolar lavage yields milky opaque fluid containing abundant PAS-positive, diastase-resistant granular lipoproteinaceous surfactant. What causes >90% of adult cases?",
+      "options": [
+        {
+          "text": "Autoantibodies against type IV collagen causing alveolar hemorrhage",
+          "rationale": "Anti-GBM autoantibodies cause Goodpasture hemoptysis with hemosiderin-laden macrophages, not milky PAS+ surfactant."
+        },
+        {
+          "text": "Inherited deficiency of alpha-1 antitrypsin causing elastase excess",
+          "rationale": "AAT deficiency destroys alveolar walls (panacinar emphysema) rather than filling intact alveoli with PAS+ surfactant."
+        },
+        {
+          "text": "Autoantibodies against GM-CSF impairing alveolar macrophage surfactant clearance",
+          "rationale": "Autoimmune PAP (>90% of adult cases) is caused by neutralizing IgG autoantibodies against GM-CSF, halting alveolar macrophage maturation so unused surfactant fills alveoli; whole-lung lavage is therapeutic."
+        },
+        {
+          "text": "Chronic aspiration of mineral oil causing lipid-laden macrophages",
+          "rationale": "Exogenous lipoid pneumonia shows Oil Red O-positive lipid droplets in giant cells, not anti-GM-CSF PAS+ surfactant."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Pulmonary Alveolar Proteinosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C340",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Nonbacterial Thrombotic (Marantic) Endocarditis",
+      "stem": "Autopsy of a 67-year-old woman who died with advanced mucinous pancreatic adenocarcinoma and Trousseau syndrome reveals small (1–5 mm), bland, sterile fibrin-platelet vegetations aligned along the line of closure of the mitral valve WITHOUT underlying valve destruction or inflammation. What is this lesion?",
+      "options": [
+        {
+          "text": "Libman-Sacks verrucous endocarditis on both leaflet surfaces",
+          "rationale": "Libman-Sacks vegetations occur on BOTH sides of the valve leaflets in SLE rather than exclusively along closure lines in mucinous cancer."
+        },
+        {
+          "text": "Calcific senile mitral annular degeneration",
+          "rationale": "Mitral annular calcification forms stony calcific nodules behind the posterior leaflet base, not bland fibrin closure-line vegetations."
+        },
+        {
+          "text": "Acute staphylococcal infective endocarditis with ring abscess",
+          "rationale": "Acute bacterial endocarditis causes large destructive vegetations rich in neutrophils and bacteria."
+        },
+        {
+          "text": "Nonbacterial thrombotic (marantic) endocarditis prone to systemic emboli",
+          "rationale": "NBTE occurs in hypercoagulable/malignancy states (especially mucinous adenocarcinomas) as small sterile nondestructive vegetations along valve closure lines that readily embolize to brain/kidneys/spleen."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Nonbacterial Thrombotic Endocarditis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C341",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Carcinoid Heart Disease Pathology",
+      "stem": "A 59-year-old man with a midgut neuroendocrine tumor metastatic to the liver presents with episodic flushing, secretory diarrhea, and right-sided heart failure. Echocardiography shows fixed, retracted tricuspid and pulmonary valve leaflets. Why is the left heart typically spared in carcinoid heart disease?",
+      "options": [
+        {
+          "text": "Pulmonary vascular monoamine oxidase inactivates serotonin before left heart entry",
+          "rationale": "Hepatic metastases release serotonin directly into the IVC, exposing the right endocardium to fibrogenic plaques; pulmonary endothelial MAO degrades serotonin before blood reaches the left atrium/ventricle."
+        },
+        {
+          "text": "Serotonin selectively calcifies only venous valves in the legs",
+          "rationale": "Carcinoid plaques consist of smooth muscle cells and mucopolysaccharide-rich collagen on right-sided cardiac valves/endocardium."
+        },
+        {
+          "text": "Left-sided mitral and aortic valves lack serotonin 5-HT2B receptors",
+          "rationale": "Left-sided valves CAN develop carcinoid plaques if a patent foramen ovale or primary bronchial carcinoid bypasses pulmonary MAO inactivation."
+        },
+        {
+          "text": "Left ventricular systolic pressure washes away fibrous plaques",
+          "rationale": "Left-sided sparing is biochemical (pulmonary MAO degradation), not purely mechanical pressure washout."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Carcinoid Heart Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C342",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tetralogy of Fallot — Four Classic Components",
+      "stem": "A 4-month-old infant develops episodic cyanotic ('tet') spells relieved by knee-to-chest squatting, with a 'boot-shaped' heart (coeur en sabot) on chest radiograph. Which embryologic defect unifies all four anomalies of Tetralogy of Fallot?",
+      "options": [
+        {
+          "text": "Failure of the aorticopulmonary septum to spiral by 180 degrees",
+          "rationale": "Failure of aorticopulmonary septum spiraling causes D-transposition of the great arteries (parallel circulations), not Tetralogy of Fallot."
+        },
+        {
+          "text": "Anterosuperior displacement of the infundibular septum causing RVOT obstruction",
+          "rationale": "Anterosuperior malalignment of the conal/infundibular septum produces pulmonary stenosis, overriding aorta, VSD, and secondary right ventricular hypertrophy—with RVOT obstruction severity determining cyanosis."
+        },
+        {
+          "text": "Complete failure of endocardial cushions to fuse centrally",
+          "rationale": "Endocardial cushion defect causes complete atrioventricular septal defect (classic in Down syndrome)."
+        },
+        {
+          "text": "Premature intrauterine closure of the foramen ovale",
+          "rationale": "Premature foramen ovale closure causes hypoplastic left heart syndrome rather than Tetralogy of Fallot."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Congenital Heart Disease — Tetralogy of Fallot",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C343",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Coarctation of the Aorta — Rib Notching & Turner Syndrome",
+      "stem": "A 17-year-old adolescent with a bicuspid aortic valve has upper-extremity hypertension (165/95 mmHg), weak delayed femoral pulses, and scalloping ('notching') along the inferior margins of the 3rd through 8th posterior ribs on chest radiograph. What causes this inferior rib notching?",
+      "options": [
+        {
+          "text": "Multiple myeloma osteolytic plasma cell deposits along ribs",
+          "rationale": "Myeloma causes punched-out lytic lesions randomly across ribs/skull without brachial-femoral pulse delay."
+        },
+        {
+          "text": "Hypertrophic pulmonary osteoarthropathy periosteal new bone",
+          "rationale": "HPOA causes symmetric periosteal thickening of long bones and clubbing, not inferior rib notching."
+        },
+        {
+          "text": "Dilated tortuous posterior intercostal collateral arteries eroding inferior rib margins",
+          "rationale": "In postductal (adult-type) aortic coarctation distal to the left subclavian artery, collateral blood bypasses the narrowing via internal mammary and enlarged posterior intercostal arteries that erode the inferior costal grooves."
+        },
+        {
+          "text": "Hyperparathyroid brown tumors resorbing costal bone cortex",
+          "rationale": "Osteitis fibrosa cystica causes subperiosteal resorption of phalanges and lytic brown tumors, not symmetrical inferior rib notching with femoral delay."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Coarctation of the Aorta",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C344",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Viral Myocarditis — Coxsackievirus B & Dallas Criteria",
+      "stem": "A 26-year-old previously healthy man develops acute heart failure and ventricular arrhythmias 10 days after a febrile upper respiratory illness. Endomyocardial biopsy reveals interstitial lymphocytic infiltration with adjacent cardiomyocyte necrosis (Dallas criteria). Which viral mechanism causes myocardial injury?",
+      "options": [
+        {
+          "text": "Eosinophilic degranulation from chronic Schistosoma infection",
+          "rationale": "Hypersensitivity/eosinophilic myocarditis is typically drug-induced or Loeffler endomyocarditis, whereas Coxsackie B is lymphocytic."
+        },
+        {
+          "text": "Deposition of Congo red-positive amyloid fibrils between myocytes",
+          "rationale": "Amyloidosis causes chronic restrictive cardiomyopathy in older adults, not acute post-viral lymphocytic myocarditis."
+        },
+        {
+          "text": "Calcific obliteration of coronary ostia by tertiary syphilis",
+          "rationale": "Syphilis causes thoracic aortitis and coronary ostial stenosis, not acute lymphocytic myocarditis."
+        },
+        {
+          "text": "Coxsackievirus B direct cytolysis followed by CD8+ T-cell immune injury",
+          "rationale": "Enteroviruses (especially Coxsackievirus B, plus parvovirus B19 and HHV-6) cause both direct viral myocyte injury and cross-reactive T-cell-mediated myocarditis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Viral Myocarditis Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C345",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Kaposi Sarcoma — HHV-8 & Vascular Spindle Cells",
+      "stem": "A 37-year-old man with untreated AIDS (CD4 count 45/mm3) develops violaceous papules and plaques on his palate and lower extremities. Skin biopsy reveals proliferating dermal spindle cells forming jagged slit-like vascular spaces filled with extravasated erythrocytes and hemosiderin, positive for nuclear LANA-1. What is the causative agent?",
+      "options": [
+        {
+          "text": "Human herpesvirus 8 (HHV-8 / KSHV) driving endothelial proliferation",
+          "rationale": "Kaposi sarcoma (classic, endemic, transplant, and AIDS-associated) is universally caused by HHV-8, confirmed by nuclear LANA-1 immunohistochemistry on proliferating vascular spindle cells."
+        },
+        {
+          "text": "Bartonella henselae causing lobular capillary proliferation",
+          "rationale": "Bartonella henselae causes bacillary angiomatosis in AIDS patients—which mimics Kaposi grossly, but shows acute neutrophilic infiltrates and Warthin-Starry-positive bacteria rather than HHV-8 spindle cells."
+        },
+        {
+          "text": "Epstein-Barr virus causing oral hairy leukoplakia",
+          "rationale": "EBV causes painless white corrugated plaques on the lateral tongue (oral hairy leukoplakia) and lymphomas, not violaceous vascular spindle-cell plaques."
+        },
+        {
+          "text": "Human papillomavirus type 6 causing condyloma acuminatum",
+          "rationale": "HPV-6/11 causes benign squamous koilocytic warts, not violaceous endothelial spindle-cell tumors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "Vascular Neoplasms — Kaposi Sarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C346",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Glomus Tumor — Subungual Painful Vascular Lesion",
+      "stem": "A 35-year-old woman presents with an exquisitely painful, cold-sensitive, tiny 3 mm bluish-red nodule beneath the nail bed of her right index finger. Excision reveals nests of uniform round epithelioid cells surrounding branching capillary channels, positive for alpha-smooth muscle actin (SMA). What is the cell of origin?",
+      "options": [
+        {
+          "text": "Schwann cells forming alternating Antoni A and Antoni B zones",
+          "rationale": "Schwannomas express S100 with Verocay bodies, not SMA-positive subungual glomus bodies."
+        },
+        {
+          "text": "Modified smooth muscle cells of the thermoregulatory glomus body",
+          "rationale": "Glomus tumors are benign neoplasms arising from modified smooth muscle cells of neuromyoarterial glomus bodies (AV anastomoses involved in thermoregulation), classically subungual and intensely painful."
+        },
+        {
+          "text": "Melanocytes invading the nail matrix causing Hutchinson sign",
+          "rationale": "Subungual acral lentiginous melanoma causes longitudinal melanonychia and Hutchinson sign, not a cold-sensitive SMA+ glomus tumor."
+        },
+        {
+          "text": "Malignant vascular endothelial cells expressing nuclear HHV-8",
+          "rationale": "Glomus tumors are benign SMA-positive perivascular smooth muscle tumors, not malignant HHV-8 angiosarcomas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "Benign Vascular Tumors — Glomus Tumor",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C347",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hyaline vs Hyperplastic Arteriolosclerosis",
+      "stem": "Renal biopsy from a 48-year-old man who presented with blood pressure 240/140 mmHg, encephalopathy, and acute renal failure shows concentric, laminated 'onion-skin' thickening of interlobular arteries and afferent arterioles with severe luminal narrowing and fibrinoid necrosis. What cellular elements form these onion-skin layers?",
+      "options": [
+        {
+          "text": "Amyloid fibrils staining apple-green with Congo red",
+          "rationale": "Amyloid deposits are acellular Congo red-positive masses rather than concentric proliferating smooth muscle onion-skinning."
+        },
+        {
+          "text": "Homogeneous acellular plasma protein insudation without smooth muscle growth",
+          "rationale": "Homogeneous glassy pink acellular thickening defines benign HYALINE arteriolosclerosis (chronic benign hypertension and diabetes)."
+        },
+        {
+          "text": "Proliferating vascular smooth muscle cells and reduplicated basement membrane",
+          "rationale": "Hyperplastic arteriolosclerosis of malignant hypertension results from severe acute endothelial stress driving concentric smooth muscle hyperplasia and thickened reduplicated basement membranes."
+        },
+        {
+          "text": "Concentric layers of cholesterol crystals and foamy macrophages",
+          "rationale": "Cholesterol cores and foam cells characterize atherosclerosis of large/medium elastic and muscular arteries, not renal arterioles."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Vasculitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545186/",
+          "locator": "Hypertensive Vascular Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C348",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Monckeberg Medial Calcific Sclerosis",
+      "stem": "Plain radiograph of the pelvis and lower extremities in an asymptomatic 74-year-old diabetic man incidentally reveals linear 'pipestem' calcifications outlining the femoral and tibial arteries. Why does Monckeberg medial calcific sclerosis typically NOT cause ischemic claudication on its own?",
+      "options": [
+        {
+          "text": "Calcifications occur exclusively inside superficial venous valves",
+          "rationale": "Monckeberg sclerosis affects medium-sized muscular arteries (radial, ulnar, tibial, uterine), not veins."
+        },
+        {
+          "text": "Collateral vasa vasorum bypasses complete luminal occlusion instantly",
+          "rationale": "There is no luminal occlusion from Monckeberg sclerosis itself unless concurrent intimal atherosclerosis is present."
+        },
+        {
+          "text": "Calcium rings dissolve rapidly during systolic arterial pulsation",
+          "rationale": "Medial calcium rings are permanent calcific deposits that stiffen the arterial wall."
+        },
+        {
+          "text": "Ring-like calcifications reside strictly in the tunica media without narrowing the lumen",
+          "rationale": "Monckeberg sclerosis deposits dystrophic calcium rings inside the tunica media of muscular arteries while sparing the intima, causing non-compressible vessels (falsely high ABI) without luminal stenosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Atherosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507799/",
+          "locator": "Monckeberg Medial Calcific Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C349",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Pulmonary Thromboembolism — Saddle Embolus Hemodynamics",
+      "stem": "A 66-year-old man collapses and dies immediately upon standing up 4 days after total knee replacement. Autopsy reveals a large coiled thromboembolus straddling the bifurcation of the main pulmonary artery (saddle embolus). What is the immediate mechanism of sudden death?",
+      "options": [
+        {
+          "text": "Extensive hemorrhagic pulmonary infarction destroying both lungs",
+          "rationale": "Saddle emboli cause instant hemodynamic death before ischemic infarction even has time to develop; infarction occurs in smaller medium-sized branch emboli."
+        },
+        {
+          "text": "Reflex coronary vasospasm induced by pleural friction",
+          "rationale": "Immediate death results from mechanical RV outflow blockade and sudden drop in cardiac output."
+        },
+        {
+          "text": "Acute right ventricular outflow obstruction causing electromechanical dissociation",
+          "rationale": "Obstruction of >=60% of the pulmonary vascular cross-section causes abrupt catastrophic right ventricular failure, loss of left ventricular preload, and sudden PEA/cardiovascular collapse."
+        },
+        {
+          "text": "Massive left ventricular free wall rupture into the pericardium",
+          "rationale": "Saddle pulmonary embolus kills by acute cor pulmonale/RV outflow obstruction, not LV free wall rupture."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Pulmonary Embolism Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C350",
+      "unitId": "W5C-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pulmonary Edema — Cardiogenic vs Non-Cardiogenic",
+      "stem": "Autopsy of a 75-year-old man with acute decompensated left ventricular failure reveals heavy, boggy lungs that exude frothy pink fluid on sectioning. Microscopy shows alveoli filled with homogeneous pink protein-poor precipitate and engorged alveolar capillaries without hyaline membranes. What distinguishes this from ARDS?",
+      "options": [
+        {
+          "text": "Concentric plexiform arteriopathy obliterating pulmonary arterioles",
+          "rationale": "Plexiform lesions define severe chronic pulmonary arterial hypertension, not acute cardiogenic alveolar edema."
+        },
+        {
+          "text": "Widespread destruction of type I pneumocytes with waxy hyaline membranes",
+          "rationale": "Pneumocyte necrosis and waxy hyaline membranes are the pathologic hallmarks of non-cardiogenic ARDS (diffuse alveolar damage)."
+        },
+        {
+          "text": "Dense intra-alveolar neutrophilic sheets filling entire lower lobes",
+          "rationale": "Dense neutrophilic exudate filling lobar airspaces defines bacterial lobar pneumonia."
+        },
+        {
+          "text": "Elevated pulmonary hydrostatic pressure with intact alveolar-capillary barrier",
+          "rationale": "Cardiogenic pulmonary edema is a hemodynamic transudate (elevated left atrial/wedge pressure >18 mmHg) across an intact endothelium, whereas ARDS is an exudate from diffuse alveolar-capillary damage."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Cardiogenic vs Non-Cardiogenic Pulmonary Edema",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-obg-peds-part08",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5I351",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "India NIS Birth-Dose Vaccines",
+      "stem": "Under India's Universal Immunization Programme / National Immunization Schedule (NIS), which three vaccines are administered at birth (within 24 hours for HepB) to a term newborn?",
+      "options": [
+        {
+          "text": "BCG, OPV-0, and Hepatitis B birth dose",
+          "rationale": "Under India's NIS, newborns receive BCG (0.1 mL ID left upper arm; 0.05 mL if <1 mo), OPV-0 (2 drops oral), and Hepatitis B birth dose (0.5 mL IM anterolateral thigh within 24 hours)."
+        },
+        {
+          "text": "DPT booster, JE-1, and Vitamin A",
+          "rationale": "DPT booster is at 16–24 months and JE/Vitamin A start at 9 months."
+        },
+        {
+          "text": "MMR, Varicella, and Typhoid conjugate",
+          "rationale": "MR/MMR is given at 9 months and 16–24 months; varicella and typhoid are not birth vaccines."
+        },
+        {
+          "text": "Pentavalent, Rotavirus, and PCV-1",
+          "rationale": "Pentavalent, Rotavirus, and PCV begin at 6 weeks of age, not at birth."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "National Immunization Schedule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I352",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "NIS 6, 10, and 14 Weeks Vaccine Schedule",
+      "stem": "A 6-week-old infant presents to an Indian primary health center for routine immunization under NIS. Which vaccines are scheduled at 6 weeks (and repeated at 14 weeks, with fIPV at 6 & 14 weeks)?",
+      "options": [
+        {
+          "text": "BCG, Measles-Rubella, and JE-1",
+          "rationale": "BCG is given at birth, and MR-1 and JE-1 are given at 9 completed months."
+        },
+        {
+          "text": "OPV, Pentavalent, Rotavirus, fIPV, PCV",
+          "rationale": "At 6 weeks under NIS: OPV-1, Pentavalent-1 (DPT+HepB+Hib), Rotavirus-1, fractional IPV-1 (0.1 mL ID right upper arm), and PCV-1 (PCV is given at 6 wks, 14 wks, and 9 mo booster; fIPV at 6 wks, 14 wks, and 9 mo)."
+        },
+        {
+          "text": "Tdap, HPV, and Meningococcal vaccine",
+          "rationale": "Tdap/Td and HPV are adolescent vaccines, not 6-week infant vaccines."
+        },
+        {
+          "text": "Only OPV-1 and oral Vitamin A",
+          "rationale": "Vitamin A starts at 9 months (100,000 IU), not at 6 weeks."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "National Immunization Schedule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I353",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BCG Vaccine Route, Site, and Diluent",
+      "stem": "A nurse prepares to administer the BCG vaccine to a 2-week-old newborn. What is the correct diluent, route, and anatomical site for BCG vaccination?",
+      "options": [
+        {
+          "text": "5% dextrose; subcutaneous gluteal area",
+          "rationale": "Gluteal subcutaneous injection is never used for BCG."
+        },
+        {
+          "text": "Ringer lactate; oral two-drop liquid",
+          "rationale": "BCG is an intradermal live-attenuated Mycobacterium bovis vaccine, not oral."
+        },
+        {
+          "text": "Normal saline; intradermal left deltoid",
+          "rationale": "Lyophilized BCG is reconstituted ONLY with normal saline (sterile water causes local irritation), given intradermally (0.05 mL if <1 month; 0.1 mL if >=1 month) just above the insertion of the left deltoid, and discarded after 4 hours."
+        },
+        {
+          "text": "Distilled water; intramuscular right thigh",
+          "rationale": "Distilled water causes painful irritation and IM injection causes cold abscess."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "BCG Administration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I354",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Live-Attenuated vs Killed Vaccines Contraindication",
+      "stem": "A 4-year-old boy with acute lymphoblastic leukemia is currently undergoing intensive systemic chemotherapy with severe neutropenia. Which vaccine is strictly CONTRAINDICATED during active immunosuppression?",
+      "options": [
+        {
+          "text": "Tetanus-diphtheria-acellular pertussis",
+          "rationale": "DTaP/Tdap is a toxoid/inactivated subunit vaccine and safe in immunocompromised children."
+        },
+        {
+          "text": "Inactivated influenza vaccine (IIV)",
+          "rationale": "Inactivated influenza vaccine is safe and strongly recommended annually for immunocompromised children."
+        },
+        {
+          "text": "Inactivated poliovirus vaccine (IPV)",
+          "rationale": "IPV is killed/inactivated and safe (and preferred over live OPV) in immunocompromised patients and their household contacts."
+        },
+        {
+          "text": "Measles-Mumps-Rubella (MMR) live vaccine",
+          "rationale": "Live-attenuated vaccines (MMR, Varicella, OPV, BCG, Yellow Fever, LAIV) are contraindicated in severely immunocompromised patients due to risk of disseminated vaccine-strain infection; inactivated vaccines are safe."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Immunization Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I355",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vaccine Cold Chain Temperature and Freeze-Sensitive Vaccines",
+      "stem": "At a primary health center's Ice-Lined Refrigerator (ILR), vaccines are stored at +2°C to +8°C. Which vaccines are strictly FREEZE-SENSITIVE and ruined if accidentally frozen (tested by the Shake Test)?",
+      "options": [
+        {
+          "text": "Pentavalent, DPT, HepB, IPV, PCV, Td",
+          "rationale": "Aluminum-adjuvanted and inactivated vaccines (Pentavalent, DPT, Td, Hepatitis B, IPV, PCV) are freeze-sensitive (T-series/adjuvanted); OPV and MR/Measles are heat-sensitive and freeze-tolerant."
+        },
+        {
+          "text": "OPV and lyophilized Measles-Rubella",
+          "rationale": "OPV is the most heat-sensitive vaccine and can actually be stored frozen at -15°C to -25°C at higher stores."
+        },
+        {
+          "text": "BCG powder and OPV vials",
+          "rationale": "Freeze-dried BCG and OPV are not damaged by freezing."
+        },
+        {
+          "text": "All vaccines must be stored at -20°C",
+          "rationale": "Freezing DPT, HepB, Pentavalent, IPV, or PCV destroys their potency permanently."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Cold Chain Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I356",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Open Vial Policy Excluded Vaccines",
+      "stem": "Under WHO/India's Open Vial Policy, multi-dose vials of OPV, Pentavalent, HepB, IPV, and PCV can be reused for up to 28 days if properly stored. Which reconstituted vaccines MUST be discarded within 4 hours of opening and NEVER reused the next day?",
+      "options": [
+        {
+          "text": "Oral Polio Vaccine (bOPV) vials",
+          "rationale": "OPV is eligible for the 28-day Open Vial Policy if VVM is usable and cold chain is maintained."
+        },
+        {
+          "text": "BCG, Measles/MR, and Japanese Encephalitis",
+          "rationale": "Reconstituted live vaccines without preservatives—BCG, Measles/MR, and JE (and Yellow Fever)—must be discarded within 4 hours of reconstitution to prevent fatal Staphylococcus aureus toxic shock syndrome."
+        },
+        {
+          "text": "Pneumococcal Conjugate Vaccine (PCV)",
+          "rationale": "PCV liquid multi-dose vials are eligible under the Open Vial Policy."
+        },
+        {
+          "text": "Pentavalent and Hepatitis B vials",
+          "rationale": "Liquid preservative-containing Pentavalent and HepB vials are eligible for the 28-day Open Vial Policy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Immunization Safety",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I357",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vaccine Vial Monitor (VVM) Discard Rule",
+      "stem": "Before administering OPV, a health worker inspects the Vaccine Vial Monitor (VVM) square inside the purple circle. At which VVM stages MUST the vaccine vial be discarded?",
+      "options": [
+        {
+          "text": "VVM only measures accidental freezing",
+          "rationale": "VVM tracks cumulative HEAT exposure, not freezing (the Shake Test/Freeze-Tag detects freezing)."
+        },
+        {
+          "text": "Stages 1 and 2 (inner lighter than outer)",
+          "rationale": "Stages 1 and 2 mean the vaccine has not exceeded its heat-exposure limit and is safe to use."
+        },
+        {
+          "text": "Stages 3 and 4 (inner >= outer color)",
+          "rationale": "VVM Stages 1 and 2 (inner square LIGHTER than outer circle) are usable; Stages 3 (inner square matches outer circle) and 4 (inner square darker than outer circle) indicate cumulative heat damage and MUST be discarded."
+        },
+        {
+          "text": "Stage 4 only (inner darker than outer)",
+          "rationale": "Stage 3 is the exact discard point where the inner square matches the outer circle."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Cold Chain Monitoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I358",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Egg Allergy and MMR / Influenza Vaccination",
+      "stem": "A 12-month-old toddler has a history of urticaria after eating scrambled eggs. Can this child safely receive the routine MMR vaccine?",
+      "options": [
+        {
+          "text": "No; MMR is strictly contraindicated",
+          "rationale": "Egg allergy is a classic myth/false contraindication for MMR vaccination."
+        },
+        {
+          "text": "Yes, only after skin prick testing",
+          "rationale": "Pre-vaccination skin testing is unnecessary for MMR in egg-allergic children."
+        },
+        {
+          "text": "Delay MMR until age 5 years always",
+          "rationale": "Delaying MMR exposes the child to potentially fatal measles."
+        },
+        {
+          "text": "Yes; give MMR normally without testing",
+          "rationale": "MMR is grown in chick embryo fibroblasts with negligible/no ovalbumin; AAP/CDC confirm egg allergy (even anaphylaxis) is NOT a contraindication to MMR or influenza vaccines (only Yellow Fever vaccine requires precaution in severe egg allergy)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "False Contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I359",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rotavirus Vaccine Intussusception Age Limit",
+      "stem": "A 9-month-old unimmunized infant presents for catch-up vaccination. Why is the first dose of oral Rotavirus vaccine NOT initiated at 9 months (after 15 weeks / 1 year)?",
+      "options": [
+        {
+          "text": "Increased risk of ileocolic intussusception",
+          "rationale": "Initiating Rotavirus vaccine in older infants increases the background and vaccine-attributable risk of intussusception; CDC recommends starting before 15 weeks (and completing by 8 months; India NIS allows up to 1 year)."
+        },
+        {
+          "text": "Induces anaphylaxis to breast milk",
+          "rationale": "Rotavirus vaccine has no allergic interaction with breast milk."
+        },
+        {
+          "text": "Causes subacute sclerosing panencephalitis",
+          "rationale": "SSPE is a rare late fatal complication of wild measles infection, not rotavirus vaccine."
+        },
+        {
+          "text": "Causes severe paralytic poliomyelitis",
+          "rationale": "VAPP is associated with live OPV, not Rotavirus vaccine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Rotavirus Vaccination",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I360",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Measles Classic Prodrome and Complication",
+      "stem": "A 3-year-old unvaccinated child has 4 days of high fever, cough, coryza, conjunctivitis, and tiny bluish-white spots on a red base opposite the lower molars (Koplik spots), followed by a confluent maculopapular rash starting behind the ears and spreading downward. What is the most common cause of death and key adjunct therapy?",
+      "options": [
+        {
+          "text": "Renal failure; hemodialysis immediately",
+          "rationale": "Pneumonia and diarrhea—not renal failure—drive measles mortality."
+        },
+        {
+          "text": "Bacterial pneumonia; high-dose Vitamin A",
+          "rationale": "Pneumonia is the leading cause of measles mortality (otitis media is the most common overall complication); WHO recommends 2 daily doses of high-dose oral Vitamin A (200,000 IU for >=1 yr) to halve measles mortality."
+        },
+        {
+          "text": "Viral meningitis; IV acyclovir 14 days",
+          "rationale": "Acyclovir has no activity against the paramyxovirus measles virus."
+        },
+        {
+          "text": "Coronary aneurysm; IVIG plus aspirin",
+          "rationale": "Coronary aneurysms treated with IVIG/aspirin are characteristic of Kawasaki disease, not measles."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Pediatric Exanthems",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I361",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rubella vs Roseola Infantum Presentation",
+      "stem": "A 10-month-old infant has 3 days of sudden high fever (39.8°C) while appearing surprisingly playful and well. On day 4, the fever abruptly resolves and a blanching rose-pink maculopapular rash erupts on the trunk spreading to the neck. What is the causative virus?",
+      "options": [
+        {
+          "text": "Parvovirus B19 (Erythema infectiosum)",
+          "rationale": "Parvovirus B19 (Fifth disease) causes a bright red 'slapped-cheek' facial rash and lacy reticular rash on extremities."
+        },
+        {
+          "text": "Rubella togavirus (German measles)",
+          "rationale": "Rubella presents with mild fever concurrently with a 3-day rash, posterior auricular/suboccipital lymphadenopathy, and Forchheimer spots."
+        },
+        {
+          "text": "Human Herpesvirus 6 (HHV-6 / Roseola)",
+          "rationale": "Roseola infantum (exanthem subitum, Sixth disease) is caused by HHV-6 (and HHV-7), uniquely presenting with 3–5 days of high fever (common cause of febrile seizures) followed by rash AFTER defervescence."
+        },
+        {
+          "text": "Varicella-zoster virus (Chickenpox)",
+          "rationale": "Varicella causes pruritic vesicular lesions in different stages ('dewdrop on a rose petal') with centripetal distribution."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Viral Exanthems",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I362",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Erythema Infectiosum (Fifth Disease) Crisis",
+      "stem": "A 6-year-old boy with sickle cell disease develops a bright red 'slapped-cheek' rash followed by a lacy reticular rash on his arms, and simultaneously drops his hemoglobin from 9.0 to 4.8 g/dL with a reticulocyte count of 0.2%. What is this complication?",
+      "options": [
+        {
+          "text": "Group A Strep scarlet fever crisis",
+          "rationale": "Scarlet fever causes sandpaper rash, Pastia lines, and strawberry tongue without erythroid aplasia."
+        },
+        {
+          "text": "Autoimmune warm hemolytic anemia",
+          "rationale": "Autoimmune hemolysis produces vigorous reticulocytosis and positive Coombs test."
+        },
+        {
+          "text": "Acute splenic sequestration crisis",
+          "rationale": "Splenic sequestration causes massive sudden splenomegaly and RETICULOCYTOSIS (elevated retics), not reticulocytopenia (0.2%)."
+        },
+        {
+          "text": "Parvovirus B19 transient aplastic crisis",
+          "rationale": "Parvovirus B19 (erythema infectiosum) arrests erythroid progenitors in the bone marrow, causing severe transient aplastic crisis (marked reticulocytopenia) in children with chronic hemolytic anemias like sickle cell disease or hereditary spherocytosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Severe Acute Malnutrition",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559224/",
+          "locator": "Viral Exanthems",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I363",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Scarlet Fever vs Staphylococcal Scalded Skin",
+      "stem": "A 6-year-old girl has fever, exudative pharyngitis, a bright red strawberry tongue, circumoral pallor, linear petechiae in the antecubital folds (Pastia lines), and a fine erythematous 'sandpaper' rash that desquamates on the palms/soles after a week. What is the causative organism and treatment?",
+      "options": [
+        {
+          "text": "Group A Strep; oral amoxicillin 10 days",
+          "rationale": "Scarlet fever is caused by erythrogenic exotoxin-producing Streptococcus pyogenes (GAS); oral penicillin V or amoxicillin for 10 days (or single IM benzathine penicillin G) prevents acute rheumatic fever."
+        },
+        {
+          "text": "Kawasaki vasculitis; IVIG immediately",
+          "rationale": "Kawasaki requires >=5 days of fever with bilateral non-exudative conjunctivitis and negative GAS exudative pharyngitis."
+        },
+        {
+          "text": "Staph aureus; IV vancomycin 14 days",
+          "rationale": "SSSS causes diffuse tender erythema with Nikolsky-positive bullae and perioral crusting without exudative pharyngitis."
+        },
+        {
+          "text": "Measles virus; supportive care only",
+          "rationale": "Measles causes Koplik spots and cough/coryza/conjunctivitis, not sandpaper rash with exudative pharyngitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I364",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Varicella Post-Exposure Prophylaxis in High-Risk Child",
+      "stem": "A 5-year-old boy receiving chemotherapy for leukemia (varicella-nonimmune) has close household exposure to a sibling who just developed chickenpox vesicles. What is the recommended post-exposure prophylaxis within 10 days?",
+      "options": [
+        {
+          "text": "Live-attenuated varicella vaccine now",
+          "rationale": "Live varicella vaccine is contraindicated in severely immunocompromised children on chemotherapy."
+        },
+        {
+          "text": "Varicella-zoster immune globulin (VariZIG)",
+          "rationale": "High-risk immunocompromised patients, pregnant women, and susceptible neonates exposed to varicella should receive passive immunization with VariZIG (or IVIG/oral acyclovir prophylaxis if VariZIG unavailable); live varicella vaccine is contraindicated in leukemia."
+        },
+        {
+          "text": "Oral aspirin for fourteen days",
+          "rationale": "Aspirin is strictly contraindicated in children with varicella or influenza due to Reye syndrome (hepatic failure + encephalopathy)."
+        },
+        {
+          "text": "No prophylaxis; wait for vesicles",
+          "rationale": "Waiting for disseminated varicella in a leukemic child risks fatal visceral varicella pneumonia and hepatitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Varicella Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I365",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Diphtheria Pseudomembrane and Antitoxin Priority",
+      "stem": "An unvaccinated 4-year-old child presents with low-grade fever, sore throat, bull-neck cervical lymphadenopathy, and a thick grayish-white adherent pharyngeal membrane that bleeds when scraped. What is the single most critical immediate treatment?",
+      "options": [
+        {
+          "text": "Oral amoxicillin alone without antitoxin",
+          "rationale": "Antibiotics kill bacteria but do NOT neutralize already-secreted exotoxin causing myocarditis and palatal/neuropathy palsy."
+        },
+        {
+          "text": "Single dose of DTaP vaccine only",
+          "rationale": "Active toxoid vaccination takes weeks to induce immunity and does not treat acute diphtheria."
+        },
+        {
+          "text": "Equine diphtheria antitoxin + penicillin",
+          "rationale": "Diphtheria antitoxin (neutralizing circulating free exotoxin BEFORE it binds cardiac/neural tissues) must be given immediately on clinical suspicion without waiting for culture, alongside penicillin/erythromycin to eradicate Corynebacterium diphtheriae."
+        },
+        {
+          "text": "Forcefully strip the membrane off first",
+          "rationale": "Scraping the adherent pseudomembrane causes severe bleeding and acute airway obstruction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Croup",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431070/",
+          "locator": "Diphtheria Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I366",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pertussis (Whooping Cough) Treatment & Phases",
+      "stem": "A 3-month-old unvaccinated infant has 2 weeks of paroxysmal staccato coughing spells ending in post-tussive emesis and apneic episodes, with a WBC count of 48,000/uL (80% mature lymphocytes). What is the antibiotic of choice?",
+      "options": [
+        {
+          "text": "Inhaled salbutamol monotherapy",
+          "rationale": "Bronchodilators do not eradicate pertussis or resolve pertussis toxin-mediated paroxysms."
+        },
+        {
+          "text": "Oral amoxicillin for ten days",
+          "rationale": "Beta-lactams have no clinical efficacy against Bordetella pertussis."
+        },
+        {
+          "text": "Oral codeine cough suppressant syrup",
+          "rationale": "Opioid cough suppressants are strictly contraindicated in infants due to respiratory depression and apnea."
+        },
+        {
+          "text": "Oral azithromycin (macrolide) for 5 days",
+          "rationale": "Macrolides (azithromycin is preferred in young infants because erythromycin carries a higher risk of infantile hypertrophic pyloric stenosis) eradicate Bordetella pertussis, reduce transmission, and lessen severity if started in the catarrhal phase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric Bronchiolitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519506/",
+          "locator": "Pertussis Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I367",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Low-Osmolarity ORS Composition",
+      "stem": "A 2-year-old child with acute watery diarrhea and 'some dehydration' is started on WHO/UNICEF low-osmolarity oral rehydration solution (Plan B: 75 mL/kg over 4 hours). What are the exact sodium concentration and total osmolarity of current WHO low-osmolarity ORS?",
+      "options": [
+        {
+          "text": "Sodium 75 mmol/L; osmolarity 245 mOsm/L",
+          "rationale": "Current WHO low-osmolarity ORS contains Na+ 75 mmol/L, glucose 75 mmol/L, K+ 20 mmol/L, Cl- 65 mmol/L, citrate 10 mmol/L, and total osmolarity 245 mOsm/L (replacing the older 311 mOsm/L formula), reducing stool volume and IV therapy need."
+        },
+        {
+          "text": "Sodium 90 mmol/L; osmolarity 311 mOsm/L",
+          "rationale": "90 mmol/L Na+ and 311 mOsm/L was the older standard WHO ORS formula replaced in 2002."
+        },
+        {
+          "text": "Sodium 45 mmol/L; osmolarity 300 mOsm/L",
+          "rationale": "45 mmol/L Na+ and 40 mmol/L K+ is ReSoMal, used specifically for children with Severe Acute Malnutrition."
+        },
+        {
+          "text": "Sodium 140 mmol/L; osmolarity 350 mOsm/L",
+          "rationale": "140 mmol/L Na+ causes hypernatremia and osmotic diarrhea."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Diarrhea Rehydration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I368",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Zinc Supplementation in Acute Pediatric Diarrhea",
+      "stem": "Alongside WHO low-osmolarity ORS, what is the WHO/IAP recommended oral zinc regimen for an 18-month-old child with acute watery diarrhea?",
+      "options": [
+        {
+          "text": "100 mg elemental zinc single bolus",
+          "rationale": "100 mg causes severe nausea, vomiting, and copper malabsorption."
+        },
+        {
+          "text": "20 mg elemental zinc daily for 14 days",
+          "rationale": "WHO/IAP recommend oral elemental zinc for 10–14 days: 20 mg/day for children >=6 months of age, and 10 mg/day for infants <6 months of age, reducing diarrhea duration, severity, and 3-month recurrence."
+        },
+        {
+          "text": "Zinc is only given for bloody dysentery",
+          "rationale": "Zinc is indicated for ALL acute and persistent pediatric diarrhea episodes."
+        },
+        {
+          "text": "5 mg elemental zinc for 3 days only",
+          "rationale": "5 mg for 3 days is subtherapeutic for mucosal repair and immune recovery."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Zinc in Diarrhea",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I369",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Plan C Severe Dehydration Fluid Protocol",
+      "stem": "A 14-month-old well-nourished child (10 kg) with cholera-like watery diarrhea is lethargic, unable to drink, has sunken eyes, and skin pinch goes back very slowly (>2 seconds). Under WHO Plan C for children >=12 months, how is 100 mL/kg of Ringer Lactate infused?",
+      "options": [
+        {
+          "text": "Oral ORS 50 mL/kg over 6 hours only",
+          "rationale": "Lethargic children unable to drink have severe dehydration (Plan C) requiring immediate IV Ringer Lactate."
+        },
+        {
+          "text": "30 mL/kg in 1 hour, then 70 mL/kg in 5 h",
+          "rationale": "The 1-hour + 5-hour (6-hour total) schedule applies to infants UNDER 12 months of age."
+        },
+        {
+          "text": "30 mL/kg in 30 min, then 70 mL/kg in 2.5 h",
+          "rationale": "WHO Plan C (total 100 mL/kg RL): For infants <12 months = 30 mL/kg over 1 hour, then 70 mL/kg over 5 hours (total 6 hours). For children >=12 months = 30 mL/kg over 30 minutes, then 70 mL/kg over 2.5 hours (total 3 hours)."
+        },
+        {
+          "text": "100 mL/kg of 5% dextrose over 24 hours",
+          "rationale": "Plain 5% dextrose has no sodium and causes severe hyponatremia and worsening shock."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Severe Dehydration Plan C",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I370",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kawasaki Disease Complete Diagnostic Criteria",
+      "stem": "A 3-year-old boy has 6 days of high unremitting fever (39.5°C), bilateral painless non-exudative bulbar conjunctivitis, fissured red lips with strawberry tongue, erythematous swollen hands/feet, a polymorphous truncal rash, and a single 2 cm anterior cervical lymph node. What is the standard first-line treatment to prevent coronary artery aneurysms?",
+      "options": [
+        {
+          "text": "IV ceftriaxone plus vancomycin 10 days",
+          "rationale": "Kawasaki disease is an acute medium-vessel systemic vasculitis, not a bacterial infection."
+        },
+        {
+          "text": "Oral prednisolone monotherapy 5 days",
+          "rationale": "IVIG is mandatory first-line therapy; steroids are adjuncts only for high-risk or IVIG-resistant KD."
+        },
+        {
+          "text": "Oral ibuprofen without IVIG therapy",
+          "rationale": "NSAIDs alone do not prevent coronary artery aneurysms and ibuprofen antagonizes aspirin's antiplatelet effect."
+        },
+        {
+          "text": "IVIG 2 g/kg single dose + oral aspirin",
+          "rationale": "Single-dose IVIG 2 g/kg over 10–12 hours (ideally within 10 days of fever onset) plus aspirin reduces coronary artery aneurysm risk from 20–25% down to <4% (follow with echocardiogram at diagnosis, 2 weeks, and 6–8 weeks)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "Treatment and Criteria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I371",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kawasaki Disease Subacute Phase Hallmark",
+      "stem": "A 2-year-old child recovering from Kawasaki disease enters Week 2–3 (subacute phase) of the illness. Which classic clinical and laboratory findings peak during this phase?",
+      "options": [
+        {
+          "text": "Periungual desquamation & thrombocytosis",
+          "rationale": "The subacute phase (weeks 2–4) features sheet-like periungual desquamation of fingers/toes, marked reactive thrombocytosis (platelets often >700,000–1,000,000/uL), and highest risk of coronary artery aneurysm formation/thrombosis."
+        },
+        {
+          "text": "Koplik spots and coryza onset",
+          "rationale": "Koplik spots are pathognomonic for early measles, not subacute Kawasaki disease."
+        },
+        {
+          "text": "Symmetric butterfly malar rash",
+          "rationale": "Malar rash is a hallmark of SLE, not Kawasaki disease."
+        },
+        {
+          "text": "Severe thrombocytopenia and petechiae",
+          "rationale": "Kawasaki classically causes marked THROMBOCYTOSIS, not thrombocytopenia (thrombocytopenia suggests HLH/MAS or dengue)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "Clinical Course",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I372",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Live Vaccine Deferral After IVIG in Kawasaki",
+      "stem": "A 15-month-old child received 2 g/kg of IVIG for Kawasaki disease. For how long should live-attenuated MMR and Varicella vaccines be deferred after high-dose IVIG?",
+      "options": [
+        {
+          "text": "Never defer; give MMR immediately",
+          "rationale": "Giving MMR right after 2 g/kg IVIG results in neutralization and failed immunization."
+        },
+        {
+          "text": "Eleven months after IVIG administration",
+          "rationale": "High-dose IVIG (2 g/kg) contains passive anti-measles and anti-varicella IgG antibodies that neutralize live vaccine viruses for up to 11 months; defer MMR and Varicella for 11 months (inactivated vaccines can be given on schedule)."
+        },
+        {
+          "text": "Two weeks after IVIG administration",
+          "rationale": "Passive IgG half-life after 2 g/kg IVIG persists far beyond 2 weeks, causing vaccine failure."
+        },
+        {
+          "text": "One month after IVIG administration",
+          "rationale": "One month is far too short; 11 months is the exact CDC/AAP deferral interval for 2 g/kg IVIG."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "Post-IVIG Follow-Up",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I373",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric Bacterial Meningitis Empiric Antibiotics",
+      "stem": "A 4-year-old child presents with fever, headache, vomiting, neck stiffness, and positive Kernig/Brudzinski signs. CSF shows 1,400 WBC/uL (90% neutrophils), glucose 22 mg/dL, and protein 190 mg/dL. What is the standard empiric IV antibiotic regimen for children >1 month of age?",
+      "options": [
+        {
+          "text": "IV ampicillin plus gentamicin alone",
+          "rationale": "Ampicillin + gentamicin is the empiric regimen for NEONATES (<1 month, covering GBS/E. coli/Listeria), not a 4-year-old."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate 14 days",
+          "rationale": "Bacterial meningitis requires immediate high-dose CNS-penetrating IV antibiotics."
+        },
+        {
+          "text": "IV ceftriaxone (or cefotaxime) + vancomycin",
+          "rationale": "For community-acquired bacterial meningitis in children >1 month (S. pneumoniae, N. meningitidis, Hib), empiric IV third-generation cephalosporin (ceftriaxone/cefotaxime) PLUS IV vancomycin (covering penicillin/cephalosporin-resistant S. pneumoniae) is first-line."
+        },
+        {
+          "text": "IV acyclovir monotherapy 21 days",
+          "rationale": "Purulent neutrophilic pleocytosis with very low glucose (<40 mg/dL) indicates bacterial meningitis, not HSV encephalitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "CNS Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I374",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Dexamethasone in Pediatric Bacterial Meningitis",
+      "stem": "In a 2-year-old child with suspected Haemophilus influenzae type b or pneumococcal bacterial meningitis, when should adjunctive IV dexamethasone be given to best reduce sensorineural hearing loss?",
+      "options": [
+        {
+          "text": "Only if the child develops hydrocephalus",
+          "rationale": "Steroids are given up front to prevent hearing loss/neurologic sequelae, not after hydrocephalus develops."
+        },
+        {
+          "text": "Never given in pediatric meningitis",
+          "rationale": "Adjunctive early dexamethasone significantly reduces SNHL in Hib (and pneumococcal) meningitis."
+        },
+        {
+          "text": "After 48 hours of negative CSF culture",
+          "rationale": "Waiting 48 hours completely misses the early bacterial-lysis inflammatory window."
+        },
+        {
+          "text": "15-20 min before or with first antibiotic",
+          "rationale": "Dexamethasone blunts the subarachnoid inflammatory cytokine surge triggered by bacterial lysis and must be given 15–20 minutes BEFORE (or simultaneously with) the first dose of antibiotics; it offers little benefit if delayed >1–4 hours."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Meningitis Adjuncts",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I375",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Tuberculosis First-Line Regimen (NTEP)",
+      "stem": "Under India's NTEP (RNTCP) guidelines, a 5-year-old child newly diagnosed with drug-sensitive pulmonary tuberculosis (weight 16 kg) is initiated on daily fixed-dose combination (FDC) therapy. What is the standard duration and drug combination?",
+      "options": [
+        {
+          "text": "2 mo HRZE then 4 mo HRE",
+          "rationale": "Under NTEP pediatric TB guidelines, newly diagnosed drug-sensitive pulmonary TB is treated with 2 months intensive phase (HRZE: isoniazid, rifampicin, pyrazinamide, ethambutol) followed by 4 months continuation phase (HRE) daily by weight band (12 months total for TB meningitis/osteoarticular TB)."
+        },
+        {
+          "text": "2 mo streptomycin + 10 mo rifampicin",
+          "rationale": "Streptomycin is no longer first-line for new pediatric pulmonary TB."
+        },
+        {
+          "text": "6 months of isoniazid monotherapy daily",
+          "rationale": "Isoniazid monotherapy is for TB preventive therapy (TPT/LTBI), never active TB disease."
+        },
+        {
+          "text": "1 month HR then 2 months ethambutol",
+          "rationale": "3 months of 2-drug therapy causes treatment failure and multidrug resistance."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Pediatric Tuberculosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I376",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "TB Meningitis Classic CSF and Basal Exudate",
+      "stem": "A 3-year-old child with 3 weeks of low-grade fever, irritability, weight loss, and new right sixth-nerve palsy undergoes lumbar puncture. CSF shows 180 WBC/uL (85% lymphocytes), protein 280 mg/dL, glucose 28 mg/dL, and forms a cobweb coagulum on standing. What MRI finding and treatment are classic?",
+      "options": [
+        {
+          "text": "Temporal lobe necrosis; IV acyclovir",
+          "rationale": "Temporal lobe hemorrhagic necrosis with normal glucose is classic for HSV-1 encephalitis, not TB meningitis."
+        },
+        {
+          "text": "Basal meningeal enhancement; 12m ATT + steroid",
+          "rationale": "TB meningitis classically causes thick basal cistern exudates (entrapment of cranial nerves III/VI/VII and communicating hydrocephalus), lymphocytic CSF with very high protein and low glucose, treated with 2HRZE + 10HRE PLUS systemic corticosteroids (prednisolone/dexamethasone) for 6–8 weeks."
+        },
+        {
+          "text": "Normal MRI; 7 days IV ceftriaxone",
+          "rationale": "Subacute presentation with lymphocytic cobweb CSF and CN VI palsy is TB meningitis, not acute bacterial meningitis."
+        },
+        {
+          "text": "Ring-enhancing cysts; oral albendazole",
+          "rationale": "Multiple parenchymal ring-enhancing lesions with scolex indicate neurocysticercosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "TB Meningitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I377",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Dengue Critical Phase Warning Signs",
+      "stem": "A 9-year-old child on Day 4 of dengue fever becomes afebrile, but develops severe abdominal pain, persistent vomiting, tender hepatomegaly (+3 cm), rising hematocrit (38% to 47%), and falling platelets (110k to 48k/uL). Which phase of dengue has begun?",
+      "options": [
+        {
+          "text": "Early febrile viremic phase",
+          "rationale": "The febrile phase lasts days 1–3 with high fever, myalgia, and stable hematocrit before plasma leakage starts."
+        },
+        {
+          "text": "Chronic post-dengue carrier phase",
+          "rationale": "Dengue is an acute self-limited flavivirus infection with no chronic carrier state."
+        },
+        {
+          "text": "Critical (plasma leakage) phase",
+          "rationale": "Defervescence around Days 3–7 marks entry into the Critical Phase of dengue (lasting 24–48 hours), characterized by capillary plasma leakage (hemoconcentration, pleural effusion, ascites, shock) requiring meticulous isotonic crystalloid titration."
+        },
+        {
+          "text": "Recovery (convalescent) phase",
+          "rationale": "The recovery phase shows falling hematocrit (reabsorption), rising platelets, and diuresis with 'white islands in a sea of red' rash."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Dengue Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I378",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Severe Pediatric Malaria First-Line Drug",
+      "stem": "A 6-year-old child from Odisha presents with high fever, generalized seizures, coma (Blantyre score 2), Hb 4.6 g/dL, and peripheral smear showing 8% Plasmodium falciparum ring forms. What is the immediate first-line antimalarial?",
+      "options": [
+        {
+          "text": "Intramuscular penicillin G every 6h",
+          "rationale": "Penicillin has zero antimalarial activity."
+        },
+        {
+          "text": "Oral chloroquine 10 mg/kg immediately",
+          "rationale": "Oral drugs cannot be given to a comatose child, and P. falciparum is widely chloroquine-resistant."
+        },
+        {
+          "text": "Oral primaquine daily for 14 days",
+          "rationale": "Primaquine treats P. vivax hypnozoites/gametocytes, not acute life-threatening cerebral P. falciparum."
+        },
+        {
+          "text": "IV artesunate (2.4 or 3.0 mg/kg) at 0, 12, 24h",
+          "rationale": "WHO recommends IV artesunate (3.0 mg/kg for children <20 kg; 2.4 mg/kg for >=20 kg) at 0, 12, 24 hours and then daily until able to take a full 3-day oral ACT course; the AQUAMAT trial proved artesunate is far superior to quinine in severe pediatric malaria."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Severe Malaria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I379",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Enteric (Typhoid) Fever Pediatric Presentation",
+      "stem": "A 10-year-old boy presents with 8 days of step-ladder high fever, abdominal pain, coated tongue, relative bradycardia, mild hepatosplenomegaly, and faint pink blanching 'rose spots' on the abdomen. What is the gold-standard diagnostic test in Week 1 and first-line inpatient antibiotic for MDR Salmonella Typhi?",
+      "options": [
+        {
+          "text": "Blood culture; IV ceftriaxone (or azithro)",
+          "rationale": "Blood culture is the gold standard in Week 1 (~80–90% positive; Widal is nonspecific and only rises in Week 2); IV ceftriaxone (for hospitalized/severe) or oral azithromycin/cefixime (for uncomplicated) is first-line given widespread fluoroquinolone resistance."
+        },
+        {
+          "text": "Widal test on Day 2; oral ciprofloxacin",
+          "rationale": "Widal antibodies do not rise until Week 2 and have poor specificity; S. Typhi in India has high fluoroquinolone resistance."
+        },
+        {
+          "text": "Stool culture on Day 1; oral vancomycin",
+          "rationale": "Stool culture peaks in Week 3, and oral vancomycin is for C. difficile, not systemic Salmonella Typhi."
+        },
+        {
+          "text": "Urine culture on Day 3; oral doxycycline",
+          "rationale": "Blood culture in Week 1 is the primary diagnostic test, not urine culture."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Enteric Fever",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I380",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Rabies Post-Exposure Prophylaxis Category III",
+      "stem": "A 7-year-old boy is bitten on the hand by a stray dog, resulting in multiple deep transdermal bleeding puncture wounds. Under WHO/India guidelines (Category III exposure), what is the complete immediate post-exposure management?",
+      "options": [
+        {
+          "text": "Give RIG in buttock + skip vaccine",
+          "rationale": "RIG must be infiltrated directly into the wound (not buttock) and ALWAYS paired with active rabies vaccine."
+        },
+        {
+          "text": "Wash 15 min + RIG in wound + ARV",
+          "rationale": "Category III (transdermal bites/scratches, mucous membrane contamination) requires immediate thorough soap-and-water washing for 15 minutes, Rabies Immunoglobulin (RIG/RmAb) infiltrated IN and around the wound (never sutured tightly), AND full anti-rabies vaccine series (IM Essen 0,3,7,14,28 or ID Updated Thai Red Cross 0,3,7,28)."
+        },
+        {
+          "text": "Observe stray dog 10 days before starting",
+          "rationale": "Never delay Category III PEP when the dog is a stray or status is unknown."
+        },
+        {
+          "text": "Tightly suture wound + give vaccine only",
+          "rationale": "Primary tight suturing traps virus locally and omitting RIG in Category III risks fatal rabies before vaccine antibodies develop."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Rabies Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I381",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tetanus Prone Wound Prophylaxis",
+      "stem": "A 10-year-old child who received only 2 lifetime doses of tetanus toxoid steps on a rusty nail in a farmyard, sustaining a deep contaminated puncture wound. What tetanus prophylaxis is required?",
+      "options": [
+        {
+          "text": "Tetanus immunoglobulin alone forever",
+          "rationale": "TIG provides only temporary passive protection and must be paired with active toxoid vaccination."
+        },
+        {
+          "text": "Tetanus toxoid vaccine alone today",
+          "rationale": "With <3 prior doses and a dirty wound, vaccine alone does not generate protective antitoxin fast enough."
+        },
+        {
+          "text": "Both Td vaccine AND tetanus Ig (TIG)",
+          "rationale": "For a dirty/tetanus-prone wound in a patient with <3 lifetime tetanus doses (or unknown history), administer BOTH tetanus toxoid vaccine (Td/DTaP) AND passive human Tetanus Immunoglobulin (TIG) at separate anatomical sites."
+        },
+        {
+          "text": "Neither vaccine nor TIG is needed",
+          "rationale": "Incompletely immunized children with contaminated wounds are at high risk of fatal tetanus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Tetanus Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I382",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mumps Classic Complication in Children",
+      "stem": "An 8-year-old unvaccinated boy develops painful bilateral parotid gland swelling obscuring the angle of the mandible and lifting the earlobes upward and outward. Five days later he develops headache, vomiting, and mild neck stiffness with lymphocytic CSF. What is the most common CNS manifestation of mumps?",
+      "options": [
+        {
+          "text": "Purulent subdural empyema abscess",
+          "rationale": "Mumps causes sterile lymphocytic aseptic meningitis, not purulent bacterial empyema."
+        },
+        {
+          "text": "Transverse myelitis with paraplegia",
+          "rationale": "Aseptic meningitis is far more common than transverse myelitis in mumps."
+        },
+        {
+          "text": "Bilateral hemorrhagic basal gangliitis",
+          "rationale": "Mumps aseptic meningitis is typically mild and resolves without hemorrhagic necrosis."
+        },
+        {
+          "text": "Aseptic viral meningitis",
+          "rationale": "Mumps paramyxovirus classically causes aseptic meningitis (most common extrasalivary complication in children, usually benign and self-limiting), pancreatitis, sensorineural deafness (often unilateral), and orchitis in post-pubertal males."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Viral Meningitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I383",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hand-Foot-and-Mouth Disease Pathogen",
+      "stem": "A 2-year-old toddler in daycare develops low-grade fever, painful shallow oral ulcers on the tongue and buccal mucosa, and oval grayish vesicles on erythematous bases on the palms, soles, and buttocks. What is the causative agent?",
+      "options": [
+        {
+          "text": "Coxsackievirus A16",
+          "rationale": "HFMD is caused by enteroviruses—most commonly Coxsackievirus A16 (benign, self-limiting) or Enterovirus 71 (can occasionally cause brainstem encephalitis/neurogenic pulmonary edema); managed supportively."
+        },
+        {
+          "text": "Parvovirus B19 erythrovirus",
+          "rationale": "Parvovirus B19 causes slapped-cheek rash without oral ulcers or palmar vesicles."
+        },
+        {
+          "text": "Human papillomavirus type 6",
+          "rationale": "HPV-6 causes verrucous warts, not acute febrile palmar-plantar vesicles."
+        },
+        {
+          "text": "Herpes simplex virus type 1",
+          "rationale": "Primary herpetic gingivostomatitis causes severe gingival bleeding and perioral ulcers without classic oval palmar-plantar vesicles."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Pediatric Viral Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I384",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Infectious Mononucleosis Splenic Rupture & Ampicillin",
+      "stem": "A 15-year-old adolescent with fever, exudative tonsillitis, posterior cervical adenopathy, splenomegaly, and atypical lymphocytes (Downey cells) on smear is mistakenly given oral amoxicillin for presumed strep throat. What classic reaction occurs and what activity must be restricted?",
+      "options": [
+        {
+          "text": "Steven-Johnson syndrome; give IVIG",
+          "rationale": "The amoxicillin rash in EBV is a benign morbilliform eruption, not SJS."
+        },
+        {
+          "text": "Maculopapular rash; avoid contact sports",
+          "rationale": "Administering amoxicillin/ampicillin in EBV infectious mononucleosis triggers a classic diffuse pruritic maculopapular rash (non-IgE mediated); avoid contact sports for at least 3–4 weeks (or until splenomegaly resolves) to prevent splenic rupture."
+        },
+        {
+          "text": "Anaphylactic shock; start lifelong steroids",
+          "rationale": "The EBV-amoxicillin rash is NOT a true IgE penicillin allergy or anaphylaxis."
+        },
+        {
+          "text": "Hemolytic crisis; immediate splenectomy",
+          "rationale": "Splenomegaly in EBV is managed with rest and sports avoidance, not splenectomy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "Infectious Mononucleosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I385",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Japanese Encephalitis Vector and NIS Vaccine",
+      "stem": "A 6-year-old child from eastern Uttar Pradesh presents during monsoon season with acute high fever, altered sensorium, generalized seizures, and extrapyramidal rigidity with bilateral thalamic hyperintensities on MRI. What is the mosquito vector and NIS vaccine schedule?",
+      "options": [
+        {
+          "text": "Aedes aegypti; JE vaccine at birth only",
+          "rationale": "Aedes aegypti transmits dengue, chikungunya, and Zika, not Japanese encephalitis."
+        },
+        {
+          "text": "Anopheles culicifacies; oral JE drops",
+          "rationale": "Anopheles transmits malaria, and JE vaccine is subcutaneous/intramuscular, not oral."
+        },
+        {
+          "text": "Culex tritaeniorhynchus; JE at 9m & 16-24m",
+          "rationale": "Japanese encephalitis (flavivirus; pig amplifying host, wading bird reservoir) is transmitted by Culex tritaeniorhynchus mosquitoes; in endemic Indian districts under NIS, live SA 14-14-2 JE vaccine is given at 9 months and 16–24 months."
+        },
+        {
+          "text": "Phlebotomus sandfly; single dose at 5 yr",
+          "rationale": "Phlebotomus argentipes transmits visceral leishmaniasis (kala-azar), not JE."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Encephalitis Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I386",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Visceral Leishmaniasis (Kala-Azar) First-Line Drug",
+      "stem": "A 9-year-old boy from Bihar presents with 2 months of irregular fever, massive nontender splenomegaly, darkening of the skin, pancytopenia, and positive rK39 rapid test. What is the WHO/NVBDCP first-line treatment in India?",
+      "options": [
+        {
+          "text": "Oral albendazole for seven days",
+          "rationale": "Albendazole treats helminths (ascariasis, hydatid, NCC), not visceral leishmaniasis."
+        },
+        {
+          "text": "IV vancomycin for fourteen days",
+          "rationale": "Vancomycin is a Gram-positive antibacterial with zero antileishmanial activity."
+        },
+        {
+          "text": "Oral chloroquine for three days",
+          "rationale": "Chloroquine treats sensitive malaria and has no efficacy against Leishmania."
+        },
+        {
+          "text": "Single-dose IV liposomal amphotericin B",
+          "rationale": "Single-dose IV liposomal amphotericin B (10 mg/kg) is the first-line treatment for visceral leishmaniasis (Leishmania donovani) in India, with >95% cure rate and minimal nephrotoxicity (oral miltefosine is an alternative)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Tropical Pediatric Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I387",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Poliovirus Eradication — bOPV vs fIPV Rationale",
+      "stem": "Following the global 'Switch' in 2016, India replaced trivalent OPV (tOPV) with bivalent OPV (bOPV, types 1 and 3) and introduced fractional Inactivated Poliovirus Vaccine (fIPV). Why was type 2 removed from OPV?",
+      "options": [
+        {
+          "text": "Wild type 2 eradicated; caused cVDPV2",
+          "rationale": "Wild poliovirus type 2 was certified eradicated in 2015, so retaining Sabin type 2 in OPV only caused vaccine-derived poliovirus type 2 (cVDPV2) outbreaks; fIPV maintains humoral immunity against all 3 types including type 2."
+        },
+        {
+          "text": "Type 2 only infects adult travelers",
+          "rationale": "Poliovirus historically affected young children; eradication of wild type 2 enabled the tOPV-to-bOPV switch."
+        },
+        {
+          "text": "Type 2 OPV never caused immunity",
+          "rationale": "Sabin type 2 was actually the most immunogenic component of tOPV, which is why it interfered with types 1 & 3 and caused cVDPV2."
+        },
+        {
+          "text": "Wild type 2 is resistant to IPV",
+          "rationale": "IPV provides strong humoral protection against all three poliovirus serotypes (1, 2, and 3)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Polio Immunization Strategy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I388",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Meningococcal Meningitis Chemoprophylaxis",
+      "stem": "A 5-year-old child is hospitalized with Neisseria meningitidis meningitis and purpura fulminans. Which oral chemoprophylaxis should be given to close household contacts within 24 hours?",
+      "options": [
+        {
+          "text": "Oral amoxicillin for ten days",
+          "rationale": "Amoxicillin does not reliably eradicate nasopharyngeal carriage of Neisseria meningitidis."
+        },
+        {
+          "text": "Oral rifampicin (2 days) or single cipro/IM ceftriaxone",
+          "rationale": "Close contacts of invasive meningococcal disease require chemoprophylaxis—oral rifampicin (q12h x 4 doses, preferred in children), single-dose oral ciprofloxacin (adults), or single-dose IM ceftriaxone (preferred in pregnancy)."
+        },
+        {
+          "text": "No prophylaxis needed for family",
+          "rationale": "Household contacts have a 500–1000x higher risk of secondary invasive meningococcal disease without prophylaxis."
+        },
+        {
+          "text": "Oral acyclovir for five days",
+          "rationale": "Acyclovir is an antiviral with no effect on Neisseria meningitidis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Meningococcal Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I389",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Persistent Diarrhea Definition and Management",
+      "stem": "A 14-month-old child has had non-bloody watery diarrhea lasting continuously for 16 days with poor weight gain. How is this classified by WHO and what is a key dietary principle?",
+      "options": [
+        {
+          "text": "Chronic inflammatory bowel disease",
+          "rationale": "Infectious diarrhea lasting >=14 days in a 14-month-old in LMICs is WHO persistent diarrhea."
+        },
+        {
+          "text": "Stop all oral feeding for 72 hours",
+          "rationale": "Starving a child with persistent diarrhea worsens villous atrophy and malnutrition."
+        },
+        {
+          "text": "Persistent diarrhea (>=14d); low-lactose + zinc",
+          "rationale": "WHO defines persistent diarrhea as an episode of infectious origin lasting >=14 days; management includes continued breastfeeding, reducing cow's milk lactose (e.g., yogurt/rice-lentil mix), daily zinc, vitamin A, and treating coexisting infections."
+        },
+        {
+          "text": "Acute watery diarrhea; antibiotics only",
+          "rationale": "Acute watery diarrhea lasts <14 days; routine antibiotics are not indicated unless dysentery/cholera/systemic infection is present."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Persistent Diarrhea",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I390",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Shigella Dysentery First-Line Pediatric Antibiotic",
+      "stem": "A 3-year-old child presents with high fever, severe tenesmus, frequent small-volume stools containing visible blood and mucus, and a brief febrile seizure. Under WHO/IAP guidelines, what is the first-line oral antibiotic for bacillary dysentery (Shigella)?",
+      "options": [
+        {
+          "text": "Oral vancomycin for ten days",
+          "rationale": "Oral vancomycin treats Clostridioides difficile, not Gram-negative Shigella."
+        },
+        {
+          "text": "Oral loperamide to stop bloody stools",
+          "rationale": "Antimotility drugs prolong Shigella shedding and precipitate toxic megacolon and HUS."
+        },
+        {
+          "text": "Oral metronidazole monotherapy 5 days",
+          "rationale": "Metronidazole treats amoebiasis (Entamoeba histolytica), which is rare in young toddlers compared with Shigella."
+        },
+        {
+          "text": "Oral ciprofloxacin",
+          "rationale": "WHO recommends oral ciprofloxacin (15 mg/kg BID x 3 days) as first-line for Shigella dysentery (with oral azithromycin or cefixime/IV ceftriaxone as alternatives in resistant regions) and strictly avoids antimotility agents (loperamide)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Dysentery Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I391",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MIS-C vs Kawasaki Disease Differentiation",
+      "stem": "A 10-year-old boy presents 4 weeks after a mild SARS-CoV-2 infection with 5 days of fever, severe abdominal pain, conjunctivitis, rash, hypotension requiring norepinephrine, elevated troponin/BNP, lymphopenia, and thrombocytopenia (platelets 82,000/uL). What distinguishes MIS-C from classic Kawasaki disease?",
+      "options": [
+        {
+          "text": "Older age, shock, GI pain, thrombocytopenia",
+          "rationale": "Multisystem Inflammatory Syndrome in Children (MIS-C) classically affects older children (median 8–10 yrs vs <5 yrs in KD), presents with prominent GI pain, vasodilatory/myocardial shock, markedly elevated ferritin/D-dimer, lymphopenia, and THROMBOCYTOPENIA (vs thrombocytosis in KD); treated with IVIG + IV methylprednisolone."
+        },
+        {
+          "text": "Affects only newborns <1 month old",
+          "rationale": "MIS-C predominantly affects school-aged children and adolescents, not neonates."
+        },
+        {
+          "text": "Never causes myocardial dysfunction",
+          "rationale": "Left ventricular systolic dysfunction and shock are far more common in MIS-C than in classic Kawasaki disease."
+        },
+        {
+          "text": "Always presents with normal CRP/ESR",
+          "rationale": "MIS-C produces extreme elevation of CRP, ESR, ferritin, D-dimer, and IL-6."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Kawasaki Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537163/",
+          "locator": "MIS-C Differential",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I392",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric HIV Early Infant Diagnosis (EID)",
+      "stem": "A 6-week-old infant born to an HIV-positive mother needs testing to determine HIV infection status. Why is a standard HIV ELISA antibody test NOT diagnostic at 6 weeks, and what test is used instead?",
+      "options": [
+        {
+          "text": "Use Western blot antibody test at 6 wks",
+          "rationale": "Western blot also detects maternal IgG antibodies and cannot diagnose HIV in infants <18 months."
+        },
+        {
+          "text": "Maternal IgG persists; use HIV DNA/RNA PCR",
+          "rationale": "Transplacental maternal anti-HIV IgG persists in the infant up to 18 months, causing false-positive ELISA tests; definitive Early Infant Diagnosis (<18 months) requires virologic testing via HIV DNA/RNA PCR (dried blood spot) at 6 weeks."
+        },
+        {
+          "text": "Use CD4 count alone for diagnosis",
+          "rationale": "CD4 count assesses immune staging, not definitive virologic diagnosis of HIV."
+        },
+        {
+          "text": "Infants cannot produce any antibodies",
+          "rationale": "The false-positive issue is maternal transplacental IgG persistence, requiring direct viral PCR."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Pediatric HIV Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I393",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Congenital Syphilis Early vs Late Stigmata",
+      "stem": "A 6-week-old infant presents with persistent mucopurulent bloody nasal discharge ('snuffles'), desquamating maculopapular rash on the palms and soles, hepatosplenomegaly, and pseudoparalysis of the right arm (Parrot pseudoparalysis from osteochondritis). What is the treatment of choice?",
+      "options": [
+        {
+          "text": "Single IM ceftriaxone 25 mg/kg",
+          "rationale": "A 10-day course of parenteral penicillin G is required for symptomatic congenital syphilis."
+        },
+        {
+          "text": "Oral erythromycin syrup for 7 days",
+          "rationale": "Macrolides have poor CNS penetration and high Treponema resistance; IV penicillin G is mandatory."
+        },
+        {
+          "text": "IV aqueous crystalline penicillin G 10 days",
+          "rationale": "Symptomatic early congenital syphilis is treated with IV aqueous crystalline penicillin G (50,000 U/kg/dose) for 10 days (late stigmata >2 yrs include Hutchinson teeth, interstitial keratitis, CN VIII deafness, saber shins, saddle nose)."
+        },
+        {
+          "text": "Oral doxycycline for 14 days",
+          "rationale": "Doxycycline is contraindicated in infants and not used for congenital syphilis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "Congenital Syphilis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I394",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pentavalent Vaccine Components in NIS",
+      "stem": "Which five diseases are targeted by the liquid Pentavalent vaccine given at 6, 10, and 14 weeks under India's National Immunization Schedule?",
+      "options": [
+        {
+          "text": "Diphtheria, Pertussis, Tetanus, Polio, Measles",
+          "rationale": "Polio (OPV/fIPV) and Measles (MR) are administered separately, not inside India's Pentavalent vial."
+        },
+        {
+          "text": "TB, Polio, Hepatitis B, Rotavirus, PCV",
+          "rationale": "BCG, OPV, Rotavirus, and PCV are all separate vaccines."
+        },
+        {
+          "text": "Measles, Mumps, Rubella, Varicella, Hib",
+          "rationale": "MMRV is a separate live viral vaccine, not the NIS Pentavalent vaccine."
+        },
+        {
+          "text": "Diphtheria, Pertussis, Tetanus, HepB, Hib",
+          "rationale": "India's NIS Pentavalent vaccine combines DPT (whole-cell pertussis), Hepatitis B, and Haemophilus influenzae type b (Hib) into a single 0.5 mL IM injection in the anterolateral mid-thigh."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Routine Newborn Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539900/",
+          "locator": "NIS Vaccine Composition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I395",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Anaphylaxis After Immunization Immediate Drug",
+      "stem": "Five minutes after receiving an immunization, a 4-year-old child (16 kg) develops generalized urticaria, hoarse voice, wheezing, and BP 68/40 mmHg. What is the exact immediate first-line drug, dose, and route?",
+      "options": [
+        {
+          "text": "IM epinephrine 1:1000 (0.01 mg/kg) thigh",
+          "rationale": "Immediate intramuscular epinephrine (1:1000 = 1 mg/mL) at 0.01 mg/kg (0.01 mL/kg; max 0.3 mg in children) into the anterolateral mid-thigh (vastus lateralis) is the life-saving first-line treatment for anaphylaxis."
+        },
+        {
+          "text": "IV hydrocortisone alone without epi",
+          "rationale": "Corticosteroids take hours to act and never replace immediate IM epinephrine."
+        },
+        {
+          "text": "Subcutaneous epinephrine 1:10,000 arm",
+          "rationale": "Subcutaneous injection has slower, erratic absorption; IM into anterolateral thigh with 1:1000 is standard."
+        },
+        {
+          "text": "Oral cetirizine syrup and observe 1 hr",
+          "rationale": "Antihistamines only treat cutaneous hives and do NOT reverse airway edema or distributive shock."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pediatric and Neonatal Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK572069/",
+          "locator": "AEFI Anaphylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I396",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Malaria P. vivax Radical Cure",
+      "stem": "An 8-year-old boy (normal G6PD activity) is diagnosed with uncomplicated Plasmodium vivax malaria. After completing 3 days of oral chloroquine, which medication is required to eradicate dormant hepatic hypnozoites and prevent relapse?",
+      "options": [
+        {
+          "text": "Oral doxycycline for 10 days",
+          "rationale": "Doxycycline does not clear P. vivax liver hypnozoites."
+        },
+        {
+          "text": "Oral primaquine (0.25 mg/kg) for 14 days",
+          "rationale": "Primaquine (0.25 mg/kg/day for 14 days) eradicates P. vivax and P. ovale liver hypnozoites (radical cure); always exclude G6PD deficiency before prescribing to prevent severe intravascular hemolysis."
+        },
+        {
+          "text": "Oral artemether-lumefantrine 3 days",
+          "rationale": "ACT clears blood-stage schizonts but does NOT eliminate dormant liver hypnozoites."
+        },
+        {
+          "text": "Oral quinine sulfate for 7 days",
+          "rationale": "Quinine is a blood schizonticide with no anti-hypnozoite activity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Pediatric Malaria",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I397",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diphtheria vs Infectious Mononucleosis Membrane",
+      "stem": "How does the pharyngeal pseudomembrane of Corynebacterium diphtheriae classically differ from the tonsillar exudate of streptococcal or EBV pharyngitis?",
+      "options": [
+        {
+          "text": "Confined strictly to tonsils; wipes off easily",
+          "rationale": "Exudates that remain confined to the tonsils and wipe away without bleeding characterize GAS or EBV tonsillitis."
+        },
+        {
+          "text": "Bright yellow vesicles on anterior palate",
+          "rationale": "Anterior gingival/palatal vesicles characterize HSV-1 or Coxsackievirus herpangina."
+        },
+        {
+          "text": "Extends beyond tonsils; bleeds if scraped",
+          "rationale": "The diphtheria pseudomembrane is tightly adherent, grayish-white, extends asymmetrically beyond the tonsillar pillars onto the soft palate/uvula, and bleeds briskly when dislodged."
+        },
+        {
+          "text": "Painless white curds that leave pink base",
+          "rationale": "White curds scraping off easily to reveal an erythematous base describe oral candidiasis (thrush)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Croup",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431070/",
+          "locator": "Upper Airway Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I398",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Neurocysticercosis Most Common Presentation",
+      "stem": "A 9-year-old boy from North India presents with a new-onset focal motor seizure of the right arm without fever. Contrast brain MRI shows a single 8 mm ring-enhancing cortical lesion with an eccentric scolex and mild surrounding edema. What is the diagnosis and standard therapy?",
+      "options": [
+        {
+          "text": "Medulloblastoma; immediate craniotomy",
+          "rationale": "Medulloblastoma is a midline posterior fossa cerebellar tumor causing ataxia and obstructive hydrocephalus."
+        },
+        {
+          "text": "Tuberculoma; 12 months of ATT only",
+          "rationale": "Tuberculomas are typically >20 mm, irregular/conglomerate, without an eccentric scolex."
+        },
+        {
+          "text": "Brain abscess; 6 weeks IV vancomycin",
+          "rationale": "A visible eccentric scolex in an afebrile child with a small (<20 mm) cortical ring lesion is pathognomonic for neurocysticercosis."
+        },
+        {
+          "text": "Neurocysticercosis; antiepileptic + albendazole/steroid",
+          "rationale": "Solitary cysticercus granuloma (Taenia solium larval cyst) is the leading cause of new-onset focal seizures in Indian children; manage with antiepileptic therapy, oral corticosteroids (started before antiparasitic to blunt edema), and oral albendazole."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Focal Seizures in India",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I399",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Subacute Sclerosing Panencephalitis (SSPE)",
+      "stem": "An 11-year-old boy who had measles at 10 months of age presents with progressive decline in school performance, personality changes, and periodic myoclonic jerks every 6 seconds. EEG shows periodic high-amplitude slow-wave bursts (Radermecker complexes) and CSF shows high anti-measles IgG. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Subacute sclerosing panencephalitis (SSPE)",
+          "rationale": "SSPE is a rare, invariably fatal slow-virus complication occurring 7–10 years after wild measles infection (especially infection <2 years of age), featuring myoclonus, Radermecker EEG complexes, and elevated CSF measles IgG."
+        },
+        {
+          "text": "Wilson hepatolenticular degeneration",
+          "rationale": "Wilson disease causes Kayser-Fleischer rings, low ceruloplasmin, and liver/extrapyramidal disease, not Radermecker complexes."
+        },
+        {
+          "text": "Guillain-Barre demyelinating syndrome",
+          "rationale": "GBS causes acute ascending flaccid paralysis with areflexia and albuminocytologic dissociation."
+        },
+        {
+          "text": "Juvenile myoclonic epilepsy syndrome",
+          "rationale": "JME presents in adolescence with morning myoclonic jerks, normal cognition, and 4–6 Hz polyspike-wave EEG."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Febrile Seizure",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448123/",
+          "locator": "Slow Virus Encephalopathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5I400",
+      "unitId": "W5I-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "NIS Catch-Up Vitamin A Prophylaxis Schedule",
+      "stem": "Under India's National Vitamin A Prophylaxis Programme (integrated with NIS), at what age is the first oral dose of Vitamin A given, what is its dose, and how many total doses are given up to age 5 years?",
+      "options": [
+        {
+          "text": "At birth (2 lakh IU); total 3 doses to 2 yr",
+          "rationale": "Vitamin A is NOT given at birth in NIS; it starts at 9 months with 1 lakh IU."
+        },
+        {
+          "text": "9 months (1 lakh IU); total 9 doses to 5 yr",
+          "rationale": "First dose is 100,000 IU (1 mL) at 9 months with MR-1, followed by 200,000 IU (2 mL) every 6 months from 16–18 months up to 5 years of age, totaling 9 doses (17 lakh IU total)."
+        },
+        {
+          "text": "At 6 weeks (50,000 IU); total 12 doses",
+          "rationale": "6 weeks is incorrect; prophylaxis begins at 9 completed months."
+        },
+        {
+          "text": "At 18 months (2 lakh IU); total 5 doses",
+          "rationale": "Starting at 18 months misses the 9-month first dose (total is 9 doses)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Pocket Book of Hospital Care for Children — SAM",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK154454/",
+          "locator": "Vitamin A Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

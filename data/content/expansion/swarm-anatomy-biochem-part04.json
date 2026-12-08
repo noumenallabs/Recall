@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-anatomy-biochem-part04",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5A151",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Cavernous Sinus First Cranial Nerve Affected",
+      "stem": "A 38-year-old man with severe ethmoid sinusitis develops fever, proptosis, chemosis, and isolated inability to abduct his right eye before other extraocular palsies appear. Why is the abducens nerve (CN VI) typically affected earliest in cavernous sinus thrombosis?",
+      "options": [
+        {
+          "text": "Runs most superiorly in lateral wall",
+          "rationale": "Incorrect. The oculomotor nerve (CN III) occupies the most superior position in the lateral wall."
+        },
+        {
+          "text": "Courses freely inside sinus beside ICA",
+          "rationale": "Correct. Unlike CN III, IV, V1, and V2 embedded in the dural lateral wall, CN VI traverses the venous lumen of the cavernous sinus directly inferolateral to the internal carotid artery."
+        },
+        {
+          "text": "Exits skull via foramen ovale directly",
+          "rationale": "Incorrect. Foramen ovale transmits V3 (mandibular nerve); CN VI exits through the superior orbital fissure."
+        },
+        {
+          "text": "Receives direct tributary from pterygoids",
+          "rationale": "Incorrect. While infection spreads from facial/pterygoid veins, CN VI's vulnerability stems from its intraluminal position beside the ICA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A152",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Bell Palsy vs UMN Facial Nerve Lesion",
+      "stem": "A 58-year-old man with a left middle cerebral artery stroke has right lower facial droop with flattened nasolabial fold, yet can wrinkle his forehead and close both eyes tightly. Why is the upper face spared in an upper motor neuron lesion?",
+      "options": [
+        {
+          "text": "Upper facial muscles receive trigeminal fibers",
+          "rationale": "Incorrect. All muscles of facial expression are innervated by CN VII, not CN V."
+        },
+        {
+          "text": "Facial nucleus lies entirely in midbrain",
+          "rationale": "Incorrect. The facial motor nucleus is located in the caudal pons."
+        },
+        {
+          "text": "Dorsal facial subnucleus gets bilateral input",
+          "rationale": "Correct. The dorsal subnucleus of CN VII supplying the upper face receives bilateral corticobulbar fibers, whereas the ventral/lateral subnucleus for the lower face receives only contralateral input."
+        },
+        {
+          "text": "Chorda tympani bypasses corticobulbar tract",
+          "rationale": "Incorrect. Chorda tympani carries taste and parasympathetic fibers, not voluntary facial motor fibers."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A153",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Facial Nerve Localization: Hyperacusis and Dry Eye",
+      "stem": "A 40-year-old woman develops complete right hemifacial paralysis, painful sensitivity to loud sounds (hyperacusis), loss of taste on the right anterior two-thirds of the tongue, and markedly reduced right tear production on Schirmer test. Where is the CN VII lesion located?",
+      "options": [
+        {
+          "text": "Distal to stylomastoid foramen exit",
+          "rationale": "Incorrect. A lesion at or distal to the stylomastoid foramen causes pure facial motor paralysis with normal taste, hearing, and tearing."
+        },
+        {
+          "text": "Distal to chorda tympani origin",
+          "rationale": "Incorrect. A lesion distal to chorda tympani spares taste, stapedius, and lacrimation."
+        },
+        {
+          "text": "Between nerve to stapedius and chorda",
+          "rationale": "Incorrect. That lesion impairs taste and facial movement but spares stapedius (no hyperacusis) and lacrimation."
+        },
+        {
+          "text": "At or proximal to geniculate ganglion",
+          "rationale": "Correct. Loss of lacrimation (greater petrosal nerve), hyperacusis (nerve to stapedius), and taste (chorda tympani) localizes the lesion to or proximal to the geniculate ganglion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A154",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Sole Abductor of the Vocal Folds",
+      "stem": "After total thyroidectomy, a 45-year-old woman develops severe inspiratory stridor due to bilateral recurrent laryngeal nerve injury causing both vocal cords to lie in the paramedian position. Which intrinsic laryngeal muscle is the ONLY abductor of the vocal folds?",
+      "options": [
+        {
+          "text": "Posterior cricoarytenoid muscle",
+          "rationale": "Correct. The posterior cricoarytenoid is the sole abductor of the vocal cords (opens the rima glottidis for breathing); paralysis leads to airway obstruction."
+        },
+        {
+          "text": "Lateral cricoarytenoid muscle",
+          "rationale": "Incorrect. Lateral cricoarytenoid adducts the vocal folds."
+        },
+        {
+          "text": "Cricothyroid external tensor muscle",
+          "rationale": "Incorrect. Cricothyroid tenses and lengthens the vocal folds to raise pitch and is supplied by the external laryngeal nerve."
+        },
+        {
+          "text": "Transverse arytenoid unpaired muscle",
+          "rationale": "Incorrect. Transverse arytenoid (the only unpaired intrinsic laryngeal muscle) adducts the arytenoids."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Muscles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A155",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "External Laryngeal Nerve Injury During Thyroidectomy",
+      "stem": "A soprano singer undergoes thyroidectomy and reports inability to hit high-pitched notes and early vocal fatigue, though her airway and speaking voice are clear. Which nerve was inadvertently ligated alongside the superior thyroid artery?",
+      "options": [
+        {
+          "text": "Internal branch of superior laryngeal",
+          "rationale": "Incorrect. The internal laryngeal nerve is purely sensory to the laryngeal mucosa above the vocal folds."
+        },
+        {
+          "text": "External branch of superior laryngeal",
+          "rationale": "Correct. The external laryngeal nerve runs closely with the superior thyroid artery and innervates the cricothyroid muscle (chief vocal fold tensor for high pitch)."
+        },
+        {
+          "text": "Recurrent laryngeal motor branch",
+          "rationale": "Incorrect. Recurrent laryngeal nerve runs with the inferior thyroid artery and causes hoarseness/stridor."
+        },
+        {
+          "text": "Ansa cervicalis inferior root",
+          "rationale": "Incorrect. Ansa cervicalis supplies strap muscles (sternohyoid, sternothyroid, omohyoid), not intrinsic laryngeal tensors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx Muscles",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545231/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A156",
+      "unitId": "W5A-U04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "First Pharyngeal Arch Cartilage and Derivatives",
+      "stem": "Treacher Collins syndrome results from defective neural crest migration into the first pharyngeal arch. Which pair of middle ear ossicles develops from Meckel cartilage of the first pharyngeal arch?",
+      "options": [
+        {
+          "text": "Stapes and styloid process",
+          "rationale": "Incorrect. Stapes and styloid process derive from Reichert cartilage of the second pharyngeal arch."
+        },
+        {
+          "text": "Malleus and stapes footplate",
+          "rationale": "Incorrect. The stapes derives from the second pharyngeal arch, not the first."
+        },
+        {
+          "text": "Malleus and incus ossicles",
+          "rationale": "Correct. Meckel cartilage (first pharyngeal arch, CN V3) gives rise to the malleus, incus, anterior ligament of malleus, and sphenomandibular ligament."
+        },
+        {
+          "text": "Incus and stapes suprastructure",
+          "rationale": "Incorrect. Only malleus and incus derive from the first arch; stapes is second arch."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A157",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "DiGeorge Syndrome Third and Fourth Pharyngeal Pouches",
+      "stem": "A neonate with 22q11.2 deletion presents with tetany from hypocalcemia, absent thymic shadow on chest X-ray, and truncus arteriosus. Failure of development of which pharyngeal pouches explains the absent thymus and inferior parathyroids?",
+      "options": [
+        {
+          "text": "First and second pharyngeal pouches",
+          "rationale": "Incorrect. The 1st pouch forms the middle ear/auditory tube and the 2nd forms the palatine tonsillar fossa."
+        },
+        {
+          "text": "Second and third pharyngeal clefts",
+          "rationale": "Incorrect. Pharyngeal clefts are ectodermal; the 2nd–4th clefts obliterate to form the cervical sinus."
+        },
+        {
+          "text": "First and second pharyngeal arches",
+          "rationale": "Incorrect. The 1st and 2nd arches form jaw, ossicles, and facial muscles, not thymus or parathyroids."
+        },
+        {
+          "text": "Third and fourth pharyngeal pouches",
+          "rationale": "Correct. The 3rd pouch forms the thymus and inferior parathyroids; the 4th pouch forms the superior parathyroids and ultimobranchial body (parafollicular C cells)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A158",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Branchial Cleft Cyst vs Thyroglossal Duct Cyst",
+      "stem": "A 19-year-old man presents with a painless, fluctuant, lateral neck mass located along the anterior border of the sternocleidomastoid muscle that does NOT move on swallowing or tongue protrusion. Which embryological anomaly is most likely?",
+      "options": [
+        {
+          "text": "Second branchial cleft cyst remnant",
+          "rationale": "Correct. Persistent cervical sinus from incomplete obliteration of the second branchial cleft/groove produces a lateral neck cyst anterior to SCM."
+        },
+        {
+          "text": "Thyroglossal duct cyst remnant",
+          "rationale": "Incorrect. Thyroglossal duct cysts are midline and classically elevate on swallowing and tongue protrusion."
+        },
+        {
+          "text": "First branchial cleft duplication",
+          "rationale": "Incorrect. First branchial cleft anomalies occur near the external auditory canal and parotid gland."
+        },
+        {
+          "text": "Cystic hygroma of jugular sac",
+          "rationale": "Incorrect. Cystic hygroma typically presents in infancy in the posterior triangle and brightly transilluminates."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A159",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pterion Trauma and Epidural Hematoma",
+      "stem": "A 25-year-old cricketer is struck on the temple by a fast ball, loses consciousness briefly, regains alertness for 2 hours, and then rapidly deteriorates with a blown ipsilateral pupil. Which artery beneath the pterion was lacerated?",
+      "options": [
+        {
+          "text": "Middle cerebral artery M1 trunk",
+          "rationale": "Incorrect. MCA rupture causes subarachnoid or intracerebral hemorrhage, not an extradural hematoma."
+        },
+        {
+          "text": "Middle meningeal artery anterior branch",
+          "rationale": "Correct. The anterior division of the middle meningeal artery (branch of maxillary artery via foramen spinosum) runs directly deep to the thin pterion, causing a biconvex epidural hematoma."
+        },
+        {
+          "text": "Superficial temporal scalp artery",
+          "rationale": "Incorrect. Superficial temporal artery lies extracranially in the scalp."
+        },
+        {
+          "text": "Cortical bridging veins to sinus",
+          "rationale": "Incorrect. Tearing of bridging veins produces a crescent-shaped subdural hematoma, not a lucid-interval epidural hematoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A160",
+      "unitId": "W5A-U04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Skull Base Foramina: Foramen Ovale Contents",
+      "stem": "Which combination of structures passes through the foramen ovale in the greater wing of the sphenoid bone (mnemonic MALE)?",
+      "options": [
+        {
+          "text": "Maxillary nerve and middle meningeal",
+          "rationale": "Incorrect. Maxillary nerve (V2) exits foramen rotundum, and middle meningeal artery enters foramen spinosum."
+        },
+        {
+          "text": "Facial nerve and vestibulocochlear nerve",
+          "rationale": "Incorrect. CN VII and CN VIII traverse the internal acoustic meatus."
+        },
+        {
+          "text": "Mandibular nerve, accessory meningeal, lesser petrosal",
+          "rationale": "Correct. Foramen ovale transmits Mandibular nerve (V3), Accessory meningeal artery, Lesser petrosal nerve, and Emissary vein (MALE)."
+        },
+        {
+          "text": "Glossopharyngeal, vagus, and accessory nerves",
+          "rationale": "Incorrect. CN IX, X, and XI exit the skull base through the jugular foramen."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Nerves",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A161",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Posterior Triangle Lymph Node Biopsy Nerve Injury",
+      "stem": "After excisional biopsy of a posterior triangle cervical lymph node, a 32-year-old man cannot shrug his right shoulder or abduct his arm above 90 degrees, with drooping of the shoulder. Which nerve crossing the floor of the posterior triangle was injured?",
+      "options": [
+        {
+          "text": "Phrenic nerve on anterior scalene",
+          "rationale": "Incorrect. Phrenic nerve lies deep on anterior scalene and causes hemidiaphragmatic paralysis."
+        },
+        {
+          "text": "Hypoglossal nerve in carotid triangle",
+          "rationale": "Incorrect. Hypoglossal nerve lies in the anterior (carotid/submandibular) triangle and causes tongue deviation."
+        },
+        {
+          "text": "Vagus nerve inside carotid sheath",
+          "rationale": "Incorrect. Vagus nerve lies deep inside the carotid sheath in the anterior neck."
+        },
+        {
+          "text": "Spinal accessory nerve (CN XI)",
+          "rationale": "Correct. The spinal accessory nerve runs superficially across the posterior triangle on levator scapulae to innervate trapezius; injury causes shoulder droop and weak shrug."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531473/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A162",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Frey Syndrome (Auriculotemporal Syndrome) Mechanism",
+      "stem": "Six months after superficial parotidectomy, a 52-year-old man develops flushing and profuse sweating over his cheek whenever he eats sour foods. Aberrant regeneration of parasympathetic secretomotor fibers originally destined for the parotid gland connects them to sweat glands via which nerve?",
+      "options": [
+        {
+          "text": "Auriculotemporal nerve (branch of V3)",
+          "rationale": "Correct. Postganglionic parasympathetic fibers from the otic ganglion (CN IX) hitchhike along the auriculotemporal nerve; aberrant regeneration into sympathetic cholinergic sweat glands causes gustatory sweating."
+        },
+        {
+          "text": "Greater auricular nerve (C2–C3)",
+          "rationale": "Incorrect. Greater auricular nerve provides cutaneous sensation to the earlobe and angle of mandible, not parotid secretomotor fibers."
+        },
+        {
+          "text": "Buccal branch of facial nerve",
+          "rationale": "Incorrect. Facial nerve branches inside the parotid are purely motor to facial expression muscles."
+        },
+        {
+          "text": "Lingual nerve (branch of V3)",
+          "rationale": "Incorrect. Lingual nerve carries submandibular/sublingual parasympathetic fibers from chorda tympani, not parotid fibers."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A163",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Danger Area of the Scalp Anatomical Layer",
+      "stem": "A 28-year-old man sustains a scalp laceration that becomes infected and rapidly spreads across the cranial vault into the eyelids ('black eyes') and potentially into the dural venous sinuses via emissary veins. Which layer of the scalp is the 'danger area'?",
+      "options": [
+        {
+          "text": "Dense subcutaneous connective tissue",
+          "rationale": "Incorrect. The dense connective tissue layer (Layer 2) holds vessels open causing profuse bleeding, but septa restrict infection spread."
+        },
+        {
+          "text": "Loose areolar subaponeurotic tissue",
+          "rationale": "Correct. Layer 4 (loose areolar tissue) allows free spread of blood/pus beneath the epicranial aponeurosis into the eyelids and communicates via valveless emissary veins with dural sinuses."
+        },
+        {
+          "text": "Epicranial aponeurosis (galea)",
+          "rationale": "Incorrect. Galea aponeurotica (Layer 3) is a tough fibrous sheet; lacerating it causes wounds to gape."
+        },
+        {
+          "text": "Pericranium over outer calvarium",
+          "rationale": "Incorrect. Fluid beneath pericranium (cephalhematoma) is tightly bounded by cranial suture lines."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A164",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Hypoglossal Nerve Palsy Tongue Deviation",
+      "stem": "Following carotid endarterectomy, a 66-year-old man protrudes his tongue and it deviates sharply to the right side, with right-sided tongue fasciculations. Which muscle is responsible for pushing the tongue toward the paralyzed side?",
+      "options": [
+        {
+          "text": "Right styloglossus muscle unopposed",
+          "rationale": "Incorrect. Styloglossus retracts and elevates the tongue rather than protruding it."
+        },
+        {
+          "text": "Right palatoglossus muscle intact",
+          "rationale": "Incorrect. Palatoglossus (CN X) elevates the posterior tongue and does not protrude the tongue."
+        },
+        {
+          "text": "Left genioglossus muscle unopposed",
+          "rationale": "Correct. Genioglossus protrudes the tongue anteriorly and medially; when the right CN XII is injured, the intact left genioglossus pushes the tongue toward the weak right side ('licks the lesion')."
+        },
+        {
+          "text": "Left hyoglossus muscle unopposed",
+          "rationale": "Incorrect. Hyoglossus depresses and retracts the tongue."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A165",
+      "unitId": "W5A-U04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Cranial Nerve Supply of Tongue Sensation and Taste",
+      "stem": "A patient loses both general sensation and taste over the posterior one-third of the tongue, along with an absent afferent limb of the gag reflex. Which single cranial nerve supplies both general sensation and taste to the posterior one-third of the tongue?",
+      "options": [
+        {
+          "text": "Lingual nerve (CN V3 branch)",
+          "rationale": "Incorrect. Lingual nerve supplies general sensation to the anterior two-thirds of the tongue."
+        },
+        {
+          "text": "Chorda tympani (CN VII branch)",
+          "rationale": "Incorrect. Chorda tympani supplies taste to the anterior two-thirds of the tongue."
+        },
+        {
+          "text": "Internal laryngeal nerve (CN X)",
+          "rationale": "Incorrect. Internal laryngeal nerve supplies the extreme base of the tongue near the epiglottis."
+        },
+        {
+          "text": "Glossopharyngeal nerve (CN IX)",
+          "rationale": "Correct. CN IX supplies both general sensation and taste to the posterior one-third of the tongue (including circumvallate papillae) and forms the afferent limb of the gag reflex."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A166",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Vocal Fold Lymphatic Drainage and Glottic Carcinoma",
+      "stem": "A 60-year-old smoker with early-stage T1 squamous cell carcinoma strictly confined to the true vocal fold (glottis) has a remarkably low rate of cervical lymph node metastasis (<2%). What anatomical feature explains this?",
+      "options": [
+        {
+          "text": "True vocal folds lack lymphatic vessels",
+          "rationale": "Correct. Reinke space beneath the stratified squamous epithelium of the true vocal folds is virtually devoid of lymphatics, delaying nodal spread in early glottic cancer."
+        },
+        {
+          "text": "Glottis drains only to mediastinal nodes",
+          "rationale": "Incorrect. Subglottic cancer drains to paratracheal/pretracheal nodes; true vocal folds themselves lack lymphatics."
+        },
+        {
+          "text": "Thyroid cartilage blocks all venous outflow",
+          "rationale": "Incorrect. Venous drainage is normal; it is the absence of mucosal lymphatics that prevents early nodal spread."
+        },
+        {
+          "text": "Supraglottic lymphatics drain only to brain",
+          "rationale": "Incorrect. Supraglottic larynx actually has rich lymphatics draining to upper deep cervical nodes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A167",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Oculomotor Nerve Compression: Surgical vs Medical Palsy",
+      "stem": "A 55-year-old woman presents with sudden severe headache, right ptosis, a 'down-and-out' eye, and a fixed, dilated 7 mm pupil. Why does a posterior communicating artery aneurysm cause early pupillary dilation whereas diabetic CN III palsy typically spares the pupil?",
+      "options": [
+        {
+          "text": "Parasympathetic fibers run deep in nerve core",
+          "rationale": "Incorrect. Somatic motor fibers lie centrally in the core (vulnerable to microvascular ischemia), while parasympathetic fibers are superficial."
+        },
+        {
+          "text": "Parasympathetic fibers lie superficially on nerve",
+          "rationale": "Correct. Pupillomotor parasympathetic fibers travel in the superficial dorsomedial periphery of CN III, making them the first fibers compressed by an external PCom aneurysm."
+        },
+        {
+          "text": "Sympathetic fibers run inside CN III core",
+          "rationale": "Incorrect. Sympathetic fibers travel along the ICA plexus, not inside the oculomotor nerve core."
+        },
+        {
+          "text": "Aneurysms selectively spare levator palpebrae",
+          "rationale": "Incorrect. Complete CN III compression causes marked ptosis as well as mydriasis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cavernous Sinus Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532976/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A168",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Trochlear Nerve (CN IV) Unique Anatomical Features",
+      "stem": "After closed head trauma, a 30-year-old man complains of vertical diplopia while walking downstairs and tilts his head to the opposite shoulder to compensate. Which unique anatomical property characterizes the injured cranial nerve?",
+      "options": [
+        {
+          "text": "Only nerve supplying medial rectus muscle",
+          "rationale": "Incorrect. Medial rectus is supplied by CN III; CN IV supplies superior oblique."
+        },
+        {
+          "text": "Shortest intracranial course of all nerves",
+          "rationale": "Incorrect. CN IV has the longest intracranial course, making it prone to blunt trauma."
+        },
+        {
+          "text": "Only nerve exiting dorsal brainstem surface",
+          "rationale": "Correct. The trochlear nerve (CN IV) is the only cranial nerve to emerge from the dorsal aspect of the brainstem (below inferior colliculi) and decussates completely before exiting."
+        },
+        {
+          "text": "Only nerve traversing foramen rotundum",
+          "rationale": "Incorrect. CN IV enters the orbit through the superior orbital fissure outside the common tendinous ring."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cavernous Sinus Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532976/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A169",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Muscles of Mastication: Sole Jaw Opener",
+      "stem": "A patient with a mandibular condylar neck fracture cannot depress (open) or protrude his jaw smoothly, and his jaw deviates toward the injured side on opening. Which muscle of mastication is the primary depressor and protruder of the mandible?",
+      "options": [
+        {
+          "text": "Masseter superficial and deep heads",
+          "rationale": "Incorrect. Masseter is a powerful elevator (closer) of the mandible."
+        },
+        {
+          "text": "Temporalis anterior and posterior fibers",
+          "rationale": "Incorrect. Temporalis elevates and retracts the mandible."
+        },
+        {
+          "text": "Medial pterygoid deep to ramus",
+          "rationale": "Incorrect. Medial pterygoid elevates the mandible and assists side-to-side grinding."
+        },
+        {
+          "text": "Lateral pterygoid inserting on neck",
+          "rationale": "Correct. Lateral pterygoid (CN V3) is the only muscle of mastication that opens (depresses) the jaw by pulling the mandibular condyle and articular disc anteriorly."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A170",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Emergency Cricothyroidotomy Anatomical Plane",
+      "stem": "In a 'cannot intubate, cannot oxygenate' trauma scenario, an emergency physician performs a surgical cricothyroidotomy. Which membrane is incised between the inferior border of the thyroid cartilage and the cricoid cartilage?",
+      "options": [
+        {
+          "text": "Median cricothyroid ligament (membrane)",
+          "rationale": "Correct. The cricothyroid membrane lies superficially in the midline between the thyroid and cricoid cartilages, providing the fastest avascular surgical airway."
+        },
+        {
+          "text": "Thyrohyoid membrane above thyroid",
+          "rationale": "Incorrect. Incising the thyrohyoid membrane enters above the vocal folds and risks the internal laryngeal nerve and superior laryngeal vessels."
+        },
+        {
+          "text": "Cricotracheal ligament below cricoid",
+          "rationale": "Incorrect. The cricotracheal ligament lies inferior to the cricoid cartilage near the thyroid isthmus."
+        },
+        {
+          "text": "Quadrangular membrane inside larynx",
+          "rationale": "Incorrect. The quadrangular membrane is an internal submucosal sheet between epiglottis and arytenoids."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A171",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Cricoid Cartilage Unique Complete Ring",
+      "stem": "During rapid sequence intubation, the Sellick maneuver applies backward pressure on a laryngeal cartilage at the C6 vertebral level to occlude the esophagus. Which laryngeal cartilage is the ONLY complete signet-ring cartilage encircling the airway?",
+      "options": [
+        {
+          "text": "Thyroid cartilage with laryngeal prominence",
+          "rationale": "Incorrect. The thyroid cartilage is open posteriorly."
+        },
+        {
+          "text": "Cricoid cartilage at C6 level",
+          "rationale": "Correct. The cricoid cartilage (hyaline cartilage at C6) forms the only complete circumferential ring in the respiratory tract."
+        },
+        {
+          "text": "Epiglottis elastic leaf-shaped cartilage",
+          "rationale": "Incorrect. The epiglottis is a single elastic cartilage projecting superiorly behind the tongue."
+        },
+        {
+          "text": "Arytenoid paired pyramidal cartilages",
+          "rationale": "Incorrect. Arytenoids are paired small cartilages sitting atop the posterior lamina of the cricoid."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A172",
+      "unitId": "W5A-U04",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Four Cranial Parasympathetic Ganglia Match",
+      "stem": "Which pairing of cranial parasympathetic ganglion, preganglionic cranial nerve, and target organ is completely accurate?",
+      "options": [
+        {
+          "text": "Otic ganglion — CN VII — parotid gland",
+          "rationale": "Incorrect. The otic ganglion receives preganglionic fibers from CN IX (via lesser petrosal nerve), not CN VII."
+        },
+        {
+          "text": "Pterygopalatine ganglion — CN IX — lacrimal gland",
+          "rationale": "Incorrect. Pterygopalatine ganglion receives preganglionic fibers from CN VII (via greater petrosal nerve)."
+        },
+        {
+          "text": "Submandibular ganglion — CN VII — sublingual gland",
+          "rationale": "Correct. Preganglionic fibers from CN VII (superior salivatory nucleus via chorda tympani) synapse in the submandibular ganglion to innervate submandibular and sublingual glands."
+        },
+        {
+          "text": "Ciliary ganglion — CN IV — pupillary sphincter",
+          "rationale": "Incorrect. Ciliary ganglion receives preganglionic fibers from CN III (Edinger-Westphal nucleus), not CN IV."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A173",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Retropharyngeal vs Danger Space Infection Spread",
+      "stem": "A 5-year-old boy with untreated retropharyngeal abscess develops rapidly progressive posterior mediastinitis reaching the diaphragm. Through which fascial plane between the alar fascia and prevertebral fascia does infection descend all the way to the posterior mediastinum?",
+      "options": [
+        {
+          "text": "Pretracheal space anterior to trachea",
+          "rationale": "Incorrect. The pretracheal space descends only to the anterior/superior mediastinum (pericardium)."
+        },
+        {
+          "text": "Carotid sheath along internal jugular",
+          "rationale": "Incorrect. The carotid sheath is a dense vascular investment, not the classic midline retropharyngeal danger space."
+        },
+        {
+          "text": "Submandibular space above mylohyoid",
+          "rationale": "Incorrect. Ludwig angina involves the submandibular and sublingual spaces in the floor of the mouth."
+        },
+        {
+          "text": "Danger space behind alar fascia",
+          "rationale": "Correct. The danger space lies between the alar fascia anteriorly and prevertebral fascia posteriorly, extending uninterrupted from the skull base to the diaphragm (posterior mediastinum)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Thorax, Mediastinum",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A174",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Submandibular Duct and Lingual Nerve Relationship",
+      "stem": "During transoral removal of a sialolith from Wharton (submandibular) duct, the surgeon carefully identifies a sensory nerve that loops twice around the duct—first laterally, then inferiorly, and finally medially into the tongue. Which nerve is this?",
+      "options": [
+        {
+          "text": "Lingual nerve (branch of V3)",
+          "rationale": "Correct. The lingual nerve double-crosses Wharton duct (lateral, then inferior, then medial), making it vulnerable during floor-of-mouth stone extraction."
+        },
+        {
+          "text": "Hypoglossal nerve (CN XII)",
+          "rationale": "Incorrect. The hypoglossal nerve lies deeper on the hyoglossus muscle, inferior to the duct."
+        },
+        {
+          "text": "Glossopharyngeal nerve (CN IX)",
+          "rationale": "Incorrect. CN IX enters the posterior pharynx and posterior tongue, far behind Wharton duct."
+        },
+        {
+          "text": "Marginal mandibular nerve (CN VII)",
+          "rationale": "Incorrect. Marginal mandibular nerve runs superficially near the inferior border of the mandible."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A175",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Killian Dehiscence and Zenker Diverticulum",
+      "stem": "A 72-year-old man complains of dysphagia, halitosis, and regurgitation of undigested food hours after meals. Barium swallow reveals a posterior pharyngeal pouch herniating through Killian dehiscence. Which two parts of the inferior pharyngeal constrictor bound Killian triangle?",
+      "options": [
+        {
+          "text": "Stylopharyngeus and middle constrictor",
+          "rationale": "Incorrect. Stylopharyngeus passes between the superior and middle pharyngeal constrictors."
+        },
+        {
+          "text": "Thyropharyngeus and cricopharyngeus",
+          "rationale": "Correct. Killian dehiscence is a triangular weak zone posteriorly between the oblique thyropharyngeus and horizontal cricopharyngeus parts of the inferior constrictor."
+        },
+        {
+          "text": "Superior constrictor and buccinator",
+          "rationale": "Incorrect. Superior constrictor and buccinator meet at the pterygomandibular raphe."
+        },
+        {
+          "text": "Palatopharyngeus and salpingopharyngeus",
+          "rationale": "Incorrect. These are longitudinal elevators of the pharynx, not boundaries of Killian triangle."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A176",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Kiesselbach Plexus Anterior Epistaxis Vessels",
+      "stem": "A 10-year-old boy presents with recurrent anterior nosebleeds from Little area (Kiesselbach plexus) on the anteroinferior nasal septum. Which artery does NOT contribute to Kiesselbach plexus?",
+      "options": [
+        {
+          "text": "Anterior ethmoidal artery (ICA branch)",
+          "rationale": "Incorrect. Anterior ethmoidal artery (from ophthalmic/ICA) is a core contributor to Kiesselbach plexus."
+        },
+        {
+          "text": "Sphenopalatine artery (maxillary branch)",
+          "rationale": "Incorrect. Sphenopalatine artery is a major contributor to both anterior and posterior epistaxis."
+        },
+        {
+          "text": "Posterior ethmoidal artery (ICA branch)",
+          "rationale": "Correct. Kiesselbach plexus is formed by anterior ethmoidal, sphenopalatine, greater palatine, and superior labial arteries—NOT the posterior ethmoidal artery."
+        },
+        {
+          "text": "Superior labial septal branch (facial)",
+          "rationale": "Incorrect. The septal branch of the superior labial artery supplies the anteroinferior septum."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A177",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Carotid Sheath Contents Inside Neck",
+      "stem": "During radical neck dissection, the surgeon carefully preserves the contents of the carotid sheath. Which structures reside inside the carotid sheath?",
+      "options": [
+        {
+          "text": "External carotid, internal jugular, phrenic",
+          "rationale": "Incorrect. External carotid exits the sheath, and phrenic nerve lies behind it on anterior scalene."
+        },
+        {
+          "text": "Common carotid, external jugular, vagus",
+          "rationale": "Incorrect. External jugular vein runs superficially over SCM, outside the carotid sheath."
+        },
+        {
+          "text": "Internal carotid, sympathetic chain, hypoglossal",
+          "rationale": "Incorrect. The sympathetic trunk lies embedded in the prevertebral fascia posterior to the carotid sheath."
+        },
+        {
+          "text": "Common/internal carotid, internal jugular, vagus",
+          "rationale": "Correct. The carotid sheath contains the common and internal carotid arteries (medial), internal jugular vein (lateral), vagus nerve (posterior between them), and deep cervical nodes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A178",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Paranasal Sinus Drainage into Middle Meatus",
+      "stem": "A 34-year-old woman with chronic sinusitis undergoes functional endoscopic sinus surgery to clear the ostiomeatal complex in the middle nasal meatus. Which paranasal sinus does NOT drain into the middle meatus?",
+      "options": [
+        {
+          "text": "Sphenoid sinus into sphenoethmoidal recess",
+          "rationale": "Correct. The sphenoid sinus drains into the sphenoethmoidal recess, and posterior ethmoids drain into the superior meatus; frontal, maxillary, and anterior/middle ethmoids drain into the middle meatus."
+        },
+        {
+          "text": "Maxillary sinus via hiatus semilunaris",
+          "rationale": "Incorrect. The maxillary sinus opens high on its medial wall into the hiatus semilunaris of the middle meatus."
+        },
+        {
+          "text": "Frontal sinus via frontonasal duct",
+          "rationale": "Incorrect. The frontal sinus drains into the anterior middle meatus via the infundibulum."
+        },
+        {
+          "text": "Anterior ethmoidal air cells",
+          "rationale": "Incorrect. Anterior ethmoidal cells drain into the infundibulum of the middle meatus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A179",
+      "unitId": "W5A-U04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pharyngeal Arch Nerve Supply Summary",
+      "stem": "Which single skeletal muscle of the pharynx is derived from the third pharyngeal arch and uniquely innervated by the glossopharyngeal nerve (CN IX)?",
+      "options": [
+        {
+          "text": "Palatopharyngeus longitudinal muscle",
+          "rationale": "Incorrect. Palatopharyngeus is derived from the 4th/6th arch and supplied by the pharyngeal plexus (CN X)."
+        },
+        {
+          "text": "Stylopharyngeus longitudinal muscle",
+          "rationale": "Correct. Stylopharyngeus is the sole muscle derived from the third pharyngeal arch and the only muscle innervated by CN IX."
+        },
+        {
+          "text": "Tensor veli palatini palatal muscle",
+          "rationale": "Incorrect. Tensor veli palatini is derived from the first pharyngeal arch and supplied by CN V3."
+        },
+        {
+          "text": "Stylohyoid suprahyoid neck muscle",
+          "rationale": "Incorrect. Stylohyoid is derived from the second pharyngeal arch and supplied by CN VII."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A180",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Stensen Parotid Duct Anatomical Opening",
+      "stem": "A 9-year-old boy with mumps parotitis has erythematous swelling around the intraoral opening of Stensen (parotid) duct. Opposite which tooth does Stensen duct pierce the buccinator to open into the oral vestibule?",
+      "options": [
+        {
+          "text": "Lower second molar tooth",
+          "rationale": "Incorrect. Stensen duct opens opposite an upper tooth, not a mandibular molar."
+        },
+        {
+          "text": "Upper second premolar tooth",
+          "rationale": "Incorrect. It opens further posteriorly opposite the upper second molar."
+        },
+        {
+          "text": "Upper second molar tooth",
+          "rationale": "Correct. The parotid (Stensen) duct crosses the masseter, pierces buccinator, and opens into the vestibule opposite the crown of the maxillary second molar."
+        },
+        {
+          "text": "Sublingual caruncle near frenulum",
+          "rationale": "Incorrect. Wharton (submandibular) duct opens at the sublingual caruncle beside the lingual frenulum."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A181",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Jugular Foramen Syndrome (Vernet Syndrome)",
+      "stem": "A 55-year-old woman with a glomus jugulare tumor presents with dysphagia, hoarseness, loss of gag reflex, and ipsilateral trapezius/SCM weakness, while tongue protrusion remains midline. Which cranial nerves exit through the jugular foramen?",
+      "options": [
+        {
+          "text": "CN VII, CN VIII, and CN IX",
+          "rationale": "Incorrect. CN VII and CN VIII enter the internal acoustic meatus, not the jugular foramen."
+        },
+        {
+          "text": "CN IX, CN X, and CN XII",
+          "rationale": "Incorrect. CN XII exits through its own separate hypoglossal canal."
+        },
+        {
+          "text": "CN V, CN VII, and CN IX",
+          "rationale": "Incorrect. CN V exits via superior orbital fissure, foramen rotundum, and foramen ovale."
+        },
+        {
+          "text": "CN IX, CN X, and CN XI",
+          "rationale": "Correct. The jugular foramen transmits CN IX, CN X, and CN XI along with the internal jugular vein; sparing of CN XII distinguishes Vernet syndrome from Collet-Sicard syndrome."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A182",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Corneal Blink Reflex Afferent and Efferent Limbs",
+      "stem": "When lightly touching the right cornea of a patient with a right acoustic neuroma (vestibular schwannoma), neither eye blinks, whereas touching the left cornea causes only the left eye to blink. Which cranial nerves mediate the afferent and efferent limbs of the corneal reflex?",
+      "options": [
+        {
+          "text": "Afferent CN V1; efferent CN VII",
+          "rationale": "Correct. The nasociliary branch of CN V1 carries corneal sensory afferents, and CN VII (orbicularis oculi) mediates bilateral blinking; a cerebellopontine angle tumor can compress both CN V and CN VII."
+        },
+        {
+          "text": "Afferent CN II; efferent CN III",
+          "rationale": "Incorrect. CN II and CN III mediate the pupillary light reflex, not the corneal blink reflex."
+        },
+        {
+          "text": "Afferent CN V2; efferent CN III",
+          "rationale": "Incorrect. V2 supplies the lower eyelid and cheek, and CN III opens (not closes) the eye via levator palpebrae."
+        },
+        {
+          "text": "Afferent CN VII; efferent CN V3",
+          "rationale": "Incorrect. CN VII is motor (efferent) for eyelid closure, and V3 supplies muscles of mastication."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A183",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Extraocular Muscle Isolated Actions (Superior Oblique)",
+      "stem": "To clinically isolate the action of the right superior oblique muscle (CN IV) during an eye exam, in which gaze position must the patient look?",
+      "options": [
+        {
+          "text": "Abducted and elevated (up and out)",
+          "rationale": "Incorrect. Up and out isolates the superior rectus muscle."
+        },
+        {
+          "text": "Adducted and depressed (down and in)",
+          "rationale": "Correct. Because the superior oblique tendon pulls from the anteromedial trochlea posteriorly, it acts as a pure depressor when the eye is adducted (looking down and in)."
+        },
+        {
+          "text": "Adducted and elevated (up and in)",
+          "rationale": "Incorrect. Up and in isolates the inferior oblique muscle."
+        },
+        {
+          "text": "Abducted and depressed (down and out)",
+          "rationale": "Incorrect. Down and out isolates the inferior rectus muscle."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cavernous Sinus Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532976/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A184",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Palatal Muscle Innervation Exception",
+      "stem": "All muscles of the soft palate are innervated by the vagus nerve (via the pharyngeal plexus) EXCEPT one muscle derived from the first pharyngeal arch. Which muscle is the exception, and what is its nerve supply?",
+      "options": [
+        {
+          "text": "Levator veli palatini via CN IX",
+          "rationale": "Incorrect. Levator veli palatini is supplied by the vagus nerve (CN X)."
+        },
+        {
+          "text": "Musculus uvulae via CN VII",
+          "rationale": "Incorrect. Musculus uvulae is supplied by CN X."
+        },
+        {
+          "text": "Tensor veli palatini via CN V3",
+          "rationale": "Correct. Tensor veli palatini tenses the soft palate and opens the Eustachian tube; it derives from the 1st arch and is supplied by the mandibular nerve (CN V3)."
+        },
+        {
+          "text": "Palatoglossus via CN XII",
+          "rationale": "Incorrect. Palatoglossus is the sole tongue muscle supplied by CN X (not CN XII)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A185",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Waldeyer Lymphatic Ring and Tonsillar Bed Artery",
+      "stem": "A 16-year-old boy develops brisk arterial bleeding after a palatine tonsillectomy. Which artery is the principal blood supply to the palatine tonsil?",
+      "options": [
+        {
+          "text": "Superior thyroid artery descending branch",
+          "rationale": "Incorrect. Superior thyroid artery supplies the upper thyroid gland and larynx."
+        },
+        {
+          "text": "Internal carotid artery directly",
+          "rationale": "Incorrect. The ICA lies ~2.5 cm posterolateral to the tonsil and is not its normal blood supply, though an aberrant loop is dangerous."
+        },
+        {
+          "text": "Superficial temporal terminal branch",
+          "rationale": "Incorrect. Superficial temporal artery supplies the scalp and parotid region."
+        },
+        {
+          "text": "Tonsillar branch of facial artery",
+          "rationale": "Correct. The tonsillar branch of the facial artery is the main arterial supply to the palatine tonsil (while venous hemorrhage commonly comes from the paratonsillar vein)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A186",
+      "unitId": "W5A-U04",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Danger Triangle of the Face Venous Pathway",
+      "stem": "A furuncle on the upper lip or nasal vestibule ('danger triangle of the face') can trigger septic cavernous sinus thrombosis. Through which valveless venous pathway does infection travel directly into the cavernous sinus?",
+      "options": [
+        {
+          "text": "Facial vein via angular and superior ophthalmic",
+          "rationale": "Correct. The facial vein communicates superiorly with the angular vein and valveless superior ophthalmic vein (and deeply via deep facial vein to pterygoid plexus), draining directly into the cavernous sinus."
+        },
+        {
+          "text": "Retromandibular vein via external jugular",
+          "rationale": "Incorrect. External jugular vein drains inferiorly into the subclavian vein."
+        },
+        {
+          "text": "Occipital vein via suboccipital plexus",
+          "rationale": "Incorrect. Occipital veins drain the posterior scalp into the vertebral/internal jugular systems."
+        },
+        {
+          "text": "Anterior jugular vein via jugular arch",
+          "rationale": "Incorrect. Anterior jugular veins drain the submental neck downward into the subclavian vein."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A187",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Non-Recurrent Right Laryngeal Nerve Embryology",
+      "stem": "During thyroid surgery, the surgeon encounters a rare right non-recurrent laryngeal nerve entering the larynx directly from the cervical vagus. Which congenital vascular anomaly is almost universally associated with a right non-recurrent laryngeal nerve?",
+      "options": [
+        {
+          "text": "Persistent left superior vena cava",
+          "rationale": "Incorrect. Persistent left SVC is a venous anomaly unrelated to the fourth aortic arch."
+        },
+        {
+          "text": "Aberrant retroesophageal right subclavian",
+          "rationale": "Correct. Failure of the right 4th aortic arch produces an aberrant right subclavian artery (arteria lusoria) arising from the descending aorta, leaving no vessel to hook the right RLN downward."
+        },
+        {
+          "text": "Coarctation of descending thoracic aorta",
+          "rationale": "Incorrect. Coarctation occurs near the ductus arteriosus and does not alter the right 4th arch."
+        },
+        {
+          "text": "Double aortic arch vascular ring",
+          "rationale": "Incorrect. A double aortic arch retains both fourth arches and hooks both recurrent laryngeal nerves."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx Muscles",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545231/",
+          "locator": "Embryology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A188",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Ansa Cervicalis Innervation Exception",
+      "stem": "Three of the four infrahyoid (strap) muscles are innervated by the ansa cervicalis (C1–C3). Which infrahyoid muscle is NOT innervated by the ansa cervicalis, and how do its C1 fibers reach it?",
+      "options": [
+        {
+          "text": "Sternohyoid via vagus nerve",
+          "rationale": "Incorrect. Sternohyoid is innervated directly by the loop of ansa cervicalis."
+        },
+        {
+          "text": "Omohyoid via spinal accessory",
+          "rationale": "Incorrect. Both bellies of omohyoid are innervated by ansa cervicalis."
+        },
+        {
+          "text": "Thyrohyoid via C1 hitchhiking CN XII",
+          "rationale": "Correct. Thyrohyoid (and geniohyoid) are innervated by C1 ventral ramus fibers that hitchhike along the hypoglossal nerve (CN XII) without entering the loop of ansa cervicalis."
+        },
+        {
+          "text": "Sternothyroid via phrenic nerve",
+          "rationale": "Incorrect. Sternothyroid is innervated by the ansa cervicalis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Muscles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A189",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Internal Laryngeal Nerve and Piriform Fossa",
+      "stem": "A 55-year-old man swallows a sharp fishbone that lodges in the piriform recess (fossa) of the laryngopharynx. During endoscopic extraction, mucosal anesthesia or injury in the piriform fossa affects which nerve lying directly beneath its mucosa?",
+      "options": [
+        {
+          "text": "Recurrent laryngeal motor nerve",
+          "rationale": "Incorrect. The RLN enters posteriorly behind the cricothyroid joint, deep to the inferior constrictor."
+        },
+        {
+          "text": "External laryngeal nerve to cricothyroid",
+          "rationale": "Incorrect. External laryngeal nerve descends externally along the inferior constrictor to cricothyroid."
+        },
+        {
+          "text": "Glossopharyngeal nerve tonsillar twig",
+          "rationale": "Incorrect. CN IX lies higher in the oropharynx and tonsillar bed."
+        },
+        {
+          "text": "Internal branch of superior laryngeal",
+          "rationale": "Correct. The internal laryngeal nerve pierces the thyrohyoid membrane and runs directly beneath the mucosa of the piriform fossa, providing sensory innervation above the vocal folds (cough reflex)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A190",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Marginal Mandibular Nerve Injury in Submandibular Surgery",
+      "stem": "After excision of a submandibular salivary gland via a high cervical incision just below the angle of the mandible, a patient cannot depress his ipsilateral lower lip when smiling. Which nerve was injured?",
+      "options": [
+        {
+          "text": "Marginal mandibular branch of CN VII",
+          "rationale": "Correct. The marginal mandibular branch loops up to 1–2 cm below the inferior border of the mandible and supplies depressor anguli oris and depressor labii inferioris."
+        },
+        {
+          "text": "Mental sensory branch of CN V3",
+          "rationale": "Incorrect. The mental nerve is purely sensory to the chin and lower lip."
+        },
+        {
+          "text": "Cervical branch of CN VII to platysma",
+          "rationale": "Incorrect. The cervical branch innervates platysma in the neck."
+        },
+        {
+          "text": "Buccal branch of CN VII to buccinator",
+          "rationale": "Incorrect. Buccal branch runs higher across the cheek to buccinator and upper lip elevators."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A191",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Superior Orbital Fissure Tendinous Ring Contents",
+      "stem": "A patient with orbital apex syndrome develops ophthalmoplegia and vision loss. Which cranial nerves pass INSIDE the common tendinous ring (annulus of Zinn) through the superior orbital fissure?",
+      "options": [
+        {
+          "text": "Trochlear, frontal, and lacrimal nerves",
+          "rationale": "Incorrect. Lacrimal, frontal, and trochlear nerves pass OUTSIDE (lateral to) the common tendinous ring ('Lazy French Tarts')."
+        },
+        {
+          "text": "Oculomotor, abducens, and nasociliary",
+          "rationale": "Correct. Superior and inferior divisions of CN III, CN VI, and the nasociliary branch of V1 pass inside the annulus of Zinn (while CN II + ophthalmic artery traverse the optic canal)."
+        },
+        {
+          "text": "Maxillary, zygomatic, and infraorbital",
+          "rationale": "Incorrect. V2 branches enter the orbit via the inferior orbital fissure, not the superior orbital fissure."
+        },
+        {
+          "text": "Optic, trochlear, and ophthalmic vein",
+          "rationale": "Incorrect. CN II traverses the optic canal, and CN IV lies outside the tendinous ring."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cavernous Sinus Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532976/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A192",
+      "unitId": "W5A-U04",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Tympanic Membrane Sensory Innervation",
+      "stem": "Insertion of an otoscope speculum into the external auditory canal triggers an involuntary cough reflex (Arnold reflex) in some patients. Which cranial nerve supplies the posterior external auditory canal and outer tympanic membrane responsible for this reflex?",
+      "options": [
+        {
+          "text": "Auriculotemporal nerve (CN V3)",
+          "rationale": "Incorrect. Auriculotemporal supplies the anterior wall of the EAC and anterior outer drum, not the cough reflex."
+        },
+        {
+          "text": "Tympanic nerve of Jacobson (CN IX)",
+          "rationale": "Incorrect. Jacobson nerve supplies the inner (mucosal) surface of the tympanic membrane and middle ear."
+        },
+        {
+          "text": "Auricular branch of vagus (CN X)",
+          "rationale": "Correct. Arnold nerve (auricular branch of CN X) supplies the posterior EAC and posteroinferior outer tympanic membrane; stimulation triggers reflex coughing."
+        },
+        {
+          "text": "Greater auricular nerve (C2–C3)",
+          "rationale": "Incorrect. Greater auricular nerve supplies the lobule and lower auricle externally."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A193",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Internal Jugular Vein Central Line Landmark",
+      "stem": "During right internal jugular vein central line insertion via the anterior approach, the needle is inserted at the apex of Sedillot triangle. Which two heads of a neck muscle form the lateral and medial borders of Sedillot triangle?",
+      "options": [
+        {
+          "text": "Anterior and middle scalene muscles",
+          "rationale": "Incorrect. Anterior and middle scalenes form the interscalene triangle for the brachial plexus."
+        },
+        {
+          "text": "Anterior and posterior digastric bellies",
+          "rationale": "Incorrect. Digastric bellies bound the submandibular triangle."
+        },
+        {
+          "text": "Superior and inferior omohyoid bellies",
+          "rationale": "Incorrect. Omohyoid subdivides the anterior and posterior triangles."
+        },
+        {
+          "text": "Sternal and clavicular heads of SCM",
+          "rationale": "Correct. Sedillot triangle is bounded by the sternal and clavicular heads of sternocleidomastoid and the clavicle inferiorly; the IJV lies directly beneath its apex."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531473/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A194",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Ludwig Angina Floor of Mouth Anatomical Spread",
+      "stem": "A 38-year-old man with an infected mandibular second molar develops rapidly progressive, brawny bilateral submandibular swelling elevating the tongue posteriorly and threatening the airway. Why do infections of the 2nd and 3rd mandibular molars spread preferentially into the submandibular space rather than the sublingual space?",
+      "options": [
+        {
+          "text": "Their roots extend below mylohyoid line",
+          "rationale": "Correct. The root apices of the 2nd and 3rd mandibular molars lie inferior to the mylohyoid attachment on the mandible, draining pus directly into the submandibular space."
+        },
+        {
+          "text": "Their roots pierce the hyoglossus muscle",
+          "rationale": "Incorrect. Molar roots relate to the mylohyoid line on the mandible, not the hyoglossus."
+        },
+        {
+          "text": "Their lymphatics bypass deep cervical nodes",
+          "rationale": "Incorrect. Direct fascial continuity beneath the mylohyoid muscle, not lymphatic bypass, drives Ludwig angina."
+        },
+        {
+          "text": "They lie anterior to genioglossus origin",
+          "rationale": "Incorrect. Incisors and premolars lie anteriorly above the mylohyoid line."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Embryology, Branchial Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A195",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Thyroid Gland Isthmus Vertebral and Tracheal Level",
+      "stem": "During a tracheostomy, the surgeon retracts or divides the thyroid isthmus to expose the anterior tracheal wall. Over which tracheal rings does the thyroid isthmus classically lie?",
+      "options": [
+        {
+          "text": "First and second tracheal rings",
+          "rationale": "Incorrect. The first tracheal ring lies just below the cricoid cartilage, usually superior to the isthmus."
+        },
+        {
+          "text": "Second, third, and fourth tracheal rings",
+          "rationale": "Correct. The isthmus of the thyroid gland classically overlies the 2nd, 3rd, and 4th tracheal rings."
+        },
+        {
+          "text": "Fifth, sixth, and seventh tracheal rings",
+          "rationale": "Incorrect. Those lower rings lie near the suprasternal notch and inferior thyroid veins."
+        },
+        {
+          "text": "Cricoid cartilage and cricothyroid membrane",
+          "rationale": "Incorrect. The thyroid isthmus lies below the cricoid cartilage (though a pyramidal lobe may ascend over it)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Larynx",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538202/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A196",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Orbital Blowout Fracture Entrapped Muscle",
+      "stem": "A 22-year-old man is struck in the eye by a squash ball and develops enophthalmos, diplopia on upward gaze, and numbness over the ipsilateral cheek and upper lip. Which orbital wall fractured and which nerve was injured?",
+      "options": [
+        {
+          "text": "Medial ethmoid wall and optic nerve",
+          "rationale": "Incorrect. Medial wall fracture traps medial rectus and causes subcutaneous emphysema, not cheek numbness."
+        },
+        {
+          "text": "Lateral zygomatic wall and lacrimal nerve",
+          "rationale": "Incorrect. The lateral wall is the strongest orbital wall and rarely sustains an isolated blowout."
+        },
+        {
+          "text": "Inferior maxillary floor and infraorbital nerve",
+          "rationale": "Correct. Blowout fracture of the thin orbital floor traps the inferior rectus (limiting upward gaze) and injures the infraorbital nerve (V2) running in the infraorbital groove."
+        },
+        {
+          "text": "Superior frontal roof and supraorbital nerve",
+          "rationale": "Incorrect. Roof fractures affect forehead sensation and superior rectus/levator, not the cheek."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Cavernous Sinus Syndromes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532976/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A197",
+      "unitId": "W5A-U04",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Middle Ear Boundaries: Tegmen Tympani and Jugular Bulb",
+      "stem": "Severe acute otitis media can spread superiorly into the middle cranial fossa (temporal lobe abscess) or inferiorly causing jugular bulb thrombosis. Which structures form the roof and floor of the tympanic cavity respectively?",
+      "options": [
+        {
+          "text": "Promontory as roof; carotid canal as floor",
+          "rationale": "Incorrect. The promontory forms the medial wall, and the carotid canal forms the anterior wall."
+        },
+        {
+          "text": "Mastoid antrum as roof; oval window as floor",
+          "rationale": "Incorrect. Mastoid aditus lies posteriorly, and the oval window lies on the medial wall."
+        },
+        {
+          "text": "Tympanic membrane as roof; tegmen as floor",
+          "rationale": "Incorrect. The tympanic membrane forms the lateral wall, and tegmen tympani forms the roof."
+        },
+        {
+          "text": "Tegmen tympani as roof; jugular wall as floor",
+          "rationale": "Correct. The thin bony tegmen tympani forms the roof separating the middle ear from the middle cranial fossa, and the jugular wall (superior bulb of IJV) forms the floor."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A198",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Foramen Spinosum and Meningeal Hemorrhage",
+      "stem": "A neurosurgeon clips the middle meningeal artery at the skull base to control intractable extradural bleeding. Through which small foramen located posterolateral to the foramen ovale does the middle meningeal artery enter the middle cranial fossa?",
+      "options": [
+        {
+          "text": "Foramen spinosum in sphenoid wing",
+          "rationale": "Correct. Foramen spinosum transmits the middle meningeal artery and meningeal branch of V3 (nervus spinosus)."
+        },
+        {
+          "text": "Foramen lacerum beneath carotid canal",
+          "rationale": "Incorrect. Foramen lacerum is filled with fibrocartilage in life; the ICA passes superiorly across it without piercing it from below."
+        },
+        {
+          "text": "Foramen rotundum into pterygopalatine",
+          "rationale": "Incorrect. Foramen rotundum transmits only the maxillary nerve (V2)."
+        },
+        {
+          "text": "Stylomastoid foramen behind styloid",
+          "rationale": "Incorrect. Stylomastoid foramen transmits the facial nerve (CN VII) out of the temporal bone."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A199",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Dorello Canal Abducens Nerve Vulnerability",
+      "stem": "A child with acute mastoiditis develops petrous apicitis presenting with retro-orbital pain, otorrhea, and lateral rectus palsy (Gradenigo syndrome). Under which ligament at the petrous apex does CN VI pass through Dorello canal?",
+      "options": [
+        {
+          "text": "Sphenomandibular ligament medially",
+          "rationale": "Incorrect. Sphenomandibular ligament runs from the sphenoid spine to the lingula of the mandible."
+        },
+        {
+          "text": "Petrosphenoidal ligament of Gruber",
+          "rationale": "Correct. CN VI passes beneath Gruber (petrosphenoidal) ligament inside Dorello canal at the petrous apex, explaining abducens palsy in Gradenigo syndrome and raised ICP."
+        },
+        {
+          "text": "Stylohyoid ligament inferiorly",
+          "rationale": "Incorrect. Stylohyoid ligament connects the styloid process to the lesser horn of the hyoid."
+        },
+        {
+          "text": "Pterygomandibular raphe anteriorly",
+          "rationale": "Incorrect. Pterygomandibular raphe is a fibrous band in the oral/pharyngeal wall."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Neuroanatomy, Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A200",
+      "unitId": "W5A-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Parotid Gland Superficial-to-Deep Structures",
+      "stem": "During a total parotidectomy for pleomorphic adenoma, the surgeon identifies three major structures traversing the parotid parenchyma. What is their exact order from superficial to deep?",
+      "options": [
+        {
+          "text": "External carotid, retromandibular vein, CN VII",
+          "rationale": "Incorrect. That is the deep-to-superficial order."
+        },
+        {
+          "text": "Retromandibular vein, CN VII, external carotid",
+          "rationale": "Incorrect. The facial nerve lies superficial to the retromandibular vein."
+        },
+        {
+          "text": "CN VII, retromandibular vein, external carotid",
+          "rationale": "Correct. From superficial to deep inside the parotid gland, structures run Facial nerve (most superficial), Retromandibular vein (middle), External carotid artery (deepest)."
+        },
+        {
+          "text": "CN VII, external carotid, retromandibular vein",
+          "rationale": "Incorrect. The external carotid artery is the deepest of the three structures."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Facial Nerve Anatomy and Clinical Applications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554569/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

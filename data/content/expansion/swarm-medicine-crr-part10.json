@@ -1,0 +1,1991 @@
+{
+  "module": "swarm-medicine-crr-part10",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5F451",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Sepsis-3 Clinical Criteria for Sepsis & Septic Shock",
+      "stem": "A 66-year-old man with perforated diverticulitis has a rise in SOFA score by 4 points, persistent hypotension requiring norepinephrine to maintain MAP >= 65 mmHg despite adequate fluid resuscitation, and serum lactate 4.4 mmol/L. Under Sepsis-3 definitions, how is this classified?",
+      "options": [
+        {
+          "text": "Severe sepsis (obsolete Sepsis-2 category)",
+          "rationale": "Sepsis-3 eliminated the redundant 'severe sepsis' category."
+        },
+        {
+          "text": "Uncomplicated SIRS without organ dysfunction",
+          "rationale": "SIRS criteria were replaced by SOFA-based organ dysfunction in Sepsis-3."
+        },
+        {
+          "text": "Simple sepsis without shock physiology",
+          "rationale": "Requiring vasopressors for MAP >= 65 mmHg plus lactate > 2 mmol/L defines septic shock (mortality > 40%)."
+        },
+        {
+          "text": "Septic shock (vasopressors for MAP >= 65 + lactate > 2)",
+          "rationale": "Sepsis-3 defines sepsis as life-threatening organ dysfunction (acute SOFA increase >= 2) due to infection, and septic shock as sepsis requiring vasopressors to maintain MAP >= 65 mmHg AND serum lactate > 2 mmol/L despite adequate volume resuscitation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F452",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Surviving Sepsis Campaign First-Line Vasopressor",
+      "stem": "A 70-year-old woman with urosepsis remains hypotensive (BP 76/44 mmHg, MAP 55 mmHg) after initial crystalloid resuscitation. Which vasoactive agent is the Surviving Sepsis Campaign strong first-line recommendation?",
+      "options": [
+        {
+          "text": "Intravenous dobutamine monotherapy first-line",
+          "rationale": "Dobutamine causes beta-2 vasodilation and worsens hypotension in distributive shock unless combined with a vasopressor for low cardiac output."
+        },
+        {
+          "text": "Intravenous norepinephrine targeting MAP >= 65 mmHg",
+          "rationale": "Norepinephrine (potent alpha-1 vasoconstriction with modest beta-1 inotropy) is first-line over dopamine (SOAP II showed higher arrhythmias and mortality with dopamine) targeting an initial MAP >= 65 mmHg."
+        },
+        {
+          "text": "Intravenous dopamine continuous infusion",
+          "rationale": "Dopamine increases tachyarrhythmias and mortality in septic shock and is avoided."
+        },
+        {
+          "text": "Intravenous phenylephrine as first-line monotherapy",
+          "rationale": "Pure alpha-1 agonism increases afterload without inotropy and can reduce cardiac output and splanchnic perfusion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F453",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Second-Line Vasopressor in Refractory Septic Shock",
+      "stem": "A 64-year-old man with pneumonia-induced septic shock requires norepinephrine escalating to 0.35 mcg/kg/min to hold MAP at 65 mmHg. According to Surviving Sepsis Campaign guidelines, which second-line vasopressor should be added rather than escalating norepinephrine further?",
+      "options": [
+        {
+          "text": "Intravenous isoproterenol continuous infusion",
+          "rationale": "Isoproterenol is a pure beta-agonist that causes severe vasodilation and hypotension."
+        },
+        {
+          "text": "Fixed-dose intravenous vasopressin",
+          "rationale": "Adding vasopressin (up to 0.03 units/min) restores endogenous vasopressin deficiency via V1 receptors, reduces norepinephrine requirements and atrial fibrillation risk, and is preferred over escalating norepinephrine to extreme doses."
+        },
+        {
+          "text": "High-dose intravenous dopamine infusion",
+          "rationale": "Dopamine is proarrhythmic and inferior as a second-line agent."
+        },
+        {
+          "text": "Intravenous nitroglycerin infusion",
+          "rationale": "Vasodilators worsen distributive shock hypotension."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F454",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Antibiotic Timing in Septic Shock",
+      "stem": "A 58-year-old man arrives in the ED in septic shock (BP 72/40 mmHg, temp 39.2 C, lactate 5.1 mmol/L) from suspected cholangitis. What is the Surviving Sepsis Campaign target window for administering broad-spectrum intravenous antimicrobials?",
+      "options": [
+        {
+          "text": "Administer oral antibiotics after ICU transfer",
+          "rationale": "Septic shock requires immediate broad-spectrum intravenous therapy in the ED."
+        },
+        {
+          "text": "Wait up to 12 hours for blood culture results",
+          "rationale": "Each hour of antibiotic delay in septic shock increases mortality by ~7–8%."
+        },
+        {
+          "text": "Immediately, ideally within 1 hour of recognition",
+          "rationale": "In septic shock (or high likelihood of sepsis), broad-spectrum IV antimicrobials must be administered immediately—within 1 hour of recognition—after drawing blood cultures (without delaying antibiotics > 45 min for cultures)."
+        },
+        {
+          "text": "Wait 6 hours until procalcitonin returns",
+          "rationale": "Procalcitonin should NEVER be used to delay initial empiric antimicrobials in septic shock."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F455",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Balanced Crystalloids vs Normal Saline in Sepsis",
+      "stem": "A 62-year-old man with septic shock receives initial fluid resuscitation. Based on SMART, SALT-ED, and Surviving Sepsis Campaign guidelines, why are balanced crystalloids (Lactated Ringer's or Plasma-Lyte) preferred over 0.9% normal saline?",
+      "options": [
+        {
+          "text": "Lower risk of hyperchloremic acidosis and AKI",
+          "rationale": "Large volumes of 0.9% NaCl (chloride 154 mEq/L) induce hyperchloremic non-anion-gap metabolic acidosis and renal afferent vasoconstriction, increasing AKI and renal replacement therapy risk compared with balanced crystalloids."
+        },
+        {
+          "text": "Balanced crystalloids eliminate need for vasopressors",
+          "rationale": "Many septic shock patients still require norepinephrine despite balanced fluid resuscitation."
+        },
+        {
+          "text": "Hydroxyethyl starch is preferred over crystalloids",
+          "rationale": "Hydroxyethyl starches (HES) increase AKI, dialysis, and mortality and are strictly contraindicated in sepsis."
+        },
+        {
+          "text": "Normal saline is hypotonic and causes brain edema",
+          "rationale": "0.9% NaCl is isotonic/slightly hypertonic (308 mOsm/L), not hypotonic."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F456",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Corticosteroids in Refractory Septic Shock",
+      "stem": "A 68-year-old man with septic shock remains on norepinephrine (0.4 mcg/kg/min) and vasopressin (0.03 U/min) for 8 hours with ongoing hemodynamic instability. What is the Surviving Sepsis Campaign recommendation regarding corticosteroids?",
+      "options": [
+        {
+          "text": "High-dose IV methylprednisolone 1 g daily",
+          "rationale": "Pulse-dose steroids increase superinfection and hyperglycemia without benefit in septic shock."
+        },
+        {
+          "text": "Order cosyntropin stimulation test before steroids",
+          "rationale": "ACTH stimulation testing is no longer recommended to decide steroid initiation in refractory septic shock."
+        },
+        {
+          "text": "Intravenous hydrocortisone 200 mg/day (50 mg q6h)",
+          "rationale": "In adults with septic shock and ongoing high-dose vasopressor requirement, IV hydrocortisone 200 mg/day (with or without fludrocortisone, per ADRENAL/APROCCHSS) accelerates shock reversal and may reduce mortality without requiring an ACTH stimulation test."
+        },
+        {
+          "text": "Corticosteroids are strictly contraindicated in sepsis",
+          "rationale": "Low-dose IV hydrocortisone is specifically recommended for vasopressor-refractory septic shock."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F457",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ARDS Berlin Definition Diagnostic Criteria",
+      "stem": "A 54-year-old woman with severe pancreatitis develops acute hypoxemic respiratory failure on day 3. She is intubated on PEEP 10 cm H2O with PaO2/FiO2 ratio of 88 mmHg, bilateral diffuse alveolar opacities on chest X-ray, and normal LVEF/left atrial pressure on echo. How is her ARDS severity graded?",
+      "options": [
+        {
+          "text": "Severe ARDS (PaO2/FiO2 <= 100 on PEEP >= 5)",
+          "rationale": "Berlin ARDS criteria: acute onset <= 1 week of insult, bilateral opacities not fully explained by effusions/collapse, non-cardiogenic edema, and oxygenation on PEEP/CPAP >= 5 cm H2O: Mild 201–300, Moderate 101–200, Severe <= 100 mmHg."
+        },
+        {
+          "text": "Moderate ARDS (PaO2/FiO2 101–200 mmHg)",
+          "rationale": "Moderate ARDS is defined as PaO2/FiO2 101–200 mmHg."
+        },
+        {
+          "text": "Not ARDS because pulmonary wedge wasn't measured",
+          "rationale": "The Berlin definition eliminated mandatory pulmonary artery catheter (PCWP) measurement."
+        },
+        {
+          "text": "Mild ARDS (PaO2/FiO2 201–300 mmHg)",
+          "rationale": "A PaO2/FiO2 ratio of 88 mmHg falls into the Severe category (<= 100 mmHg)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F458",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ARDS Lung-Protective Ventilation (ARDSNet)",
+      "stem": "A 59-year-old man (height 175 cm, actual weight 110 kg, predicted body weight 70 kg) is intubated for moderate ARDS. Which tidal volume and plateau pressure target has the strongest randomized mortality benefit?",
+      "options": [
+        {
+          "text": "Tidal volume 420 mL (6 mL/kg PBW), Pplat <= 30",
+          "rationale": "The ARMA (ARDSNet) trial proved a ~9% absolute mortality reduction using low tidal volume (6 mL/kg of PREDICTED body weight based on height/sex, NEVER actual obese weight) and maintaining plateau pressure <= 30 cm H2O."
+        },
+        {
+          "text": "Tidal volume 660 mL (6 mL/kg actual weight)",
+          "rationale": "Dosing tidal volume on actual obese body weight (110 kg) causes severe volutrauma because lung size correlates with height, not adipose mass."
+        },
+        {
+          "text": "Tidal volume 1,000 mL to normalize PaCO2 to 40",
+          "rationale": "Normalizing PaCO2 at the expense of high tidal volumes and Pplat > 30 kills ARDS patients."
+        },
+        {
+          "text": "Tidal volume 840 mL (12 mL/kg PBW), Pplat <= 45",
+          "rationale": "Traditional high tidal volumes (12 mL/kg) significantly increase barotrauma and mortality in ARDS."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F459",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prone Positioning Mortality Benefit in Severe ARDS",
+      "stem": "A 52-year-old man with severe pneumonia-induced ARDS has PaO2/FiO2 of 92 mmHg despite lung-protective ventilation (6 mL/kg PBW) and optimized PEEP. Based on the PROSEVA trial, which intervention significantly reduces 28- and 90-day mortality?",
+      "options": [
+        {
+          "text": "Aggressive positive fluid balance (+4 L/day)",
+          "rationale": "Conservative fluid management (FACTT trial) improves oxygenation and ventilator-free days in ARDS."
+        },
+        {
+          "text": "High-frequency oscillatory ventilation (HFOV)",
+          "rationale": "OSCAR and OSCILLATE trials showed HFOV had no benefit or increased mortality in adult ARDS."
+        },
+        {
+          "text": "Early prone positioning >= 16 hours per day",
+          "rationale": "The PROSEVA trial demonstrated a dramatic mortality reduction (~50% relative reduction) with early prolonged prone positioning (>= 12–16 hours/day) in moderate-to-severe ARDS (PaO2/FiO2 < 150 mmHg) by recruiting dorsal atelectatic alveoli and homogenizing V/Q matching."
+        },
+        {
+          "text": "Routine inhaled nitric oxide for 14 days",
+          "rationale": "Inhaled nitric oxide transiently improves PaO2 but does NOT reduce mortality in ARDS and increases AKI."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F460",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Shock Differentiation via Pulmonary Artery Catheter",
+      "stem": "A critically ill hypotensive patient undergoes hemodynamic assessment showing cardiac index 4.8 L/min/m2 (high), systemic vascular resistance 480 dyn*s/cm5 (very low), PCWP 6 mmHg (low), and mixed venous oxygen saturation (SvO2) 82% (high). Which shock type is present?",
+      "options": [
+        {
+          "text": "Hypovolemic shock from hemorrhagic trauma",
+          "rationale": "Hypovolemic shock shows LOW cardiac index, HIGH SVR, LOW PCWP, and LOW SvO2."
+        },
+        {
+          "text": "Distributive shock",
+          "rationale": "Distributive shock (sepsis, anaphylaxis, neurogenic, adrenal crisis) uniquely exhibits LOW SVR, HIGH/normal cardiac output, low/normal preload, and HIGH SvO2 (impaired peripheral O2 extraction/shunting)."
+        },
+        {
+          "text": "Cardiogenic shock from acute massive MI",
+          "rationale": "Cardiogenic shock shows LOW cardiac index, HIGH SVR, HIGH PCWP, and LOW SvO2."
+        },
+        {
+          "text": "Obstructive shock from cardiac tamponade",
+          "rationale": "Obstructive shock shows LOW cardiac index, HIGH SVR, HIGH CVP/PCWP, and LOW SvO2."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure and Ejection Fraction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553115/",
+          "locator": "Classification and Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F461",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Neurogenic vs Spinal Shock Distinction",
+      "stem": "A 30-year-old man sustains a C5 cervical spinal cord transection in a motor vehicle crash. His BP is 74/42 mmHg, HR is 46/min (bradycardia), and extremities are warm and dry. What explains the combination of hypotension and bradycardia?",
+      "options": [
+        {
+          "text": "Anaphylactic shock from IV contrast",
+          "rationale": "Anaphylaxis presents with urticaria, bronchospasm, and compensatory tachycardia."
+        },
+        {
+          "text": "Massive occult intra-abdominal hemorrhage",
+          "rationale": "Hemorrhagic shock presents with compensatory TACHYCARDIA and cool, clammy vasoconstricted skin."
+        },
+        {
+          "text": "Loss of sympathetic outflow; unopposed vagal tone",
+          "rationale": "High thoracic/cervical cord injury (above T6) disrupts descending sympathetic tracts (causing vasodilation/hypotension) AND cardiac accelerator fibers (T1–T4), leaving parasympathetic vagal tone unopposed (bradycardia)."
+        },
+        {
+          "text": "Acute tension pneumothorax on the left",
+          "rationale": "Tension pneumothorax causes tachycardia, elevated JVP, and absent breath sounds."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F462",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Anaphylactic Shock First-Line Drug & Route",
+      "stem": "A 34-year-old woman develops sudden diffuse urticaria, stridor, wheezing, and BP 68/40 mmHg 5 minutes after an IV beta-lactam infusion. What is the immediate first-line life-saving medication and route?",
+      "options": [
+        {
+          "text": "Intravenous diphenhydramine 50 mg monotherapy",
+          "rationale": "H1 antihistamines relieve itching/hives but do not reverse distributive shock or airway obstruction."
+        },
+        {
+          "text": "Subcutaneous epinephrine 0.1 mg into forearm",
+          "rationale": "Subcutaneous absorption is erratic and delayed compared with intramuscular vastus lateralis injection."
+        },
+        {
+          "text": "Intramuscular epinephrine 0.3–0.5 mg",
+          "rationale": "IM epinephrine (1:1,000, 0.3–0.5 mg in the vastus lateralis) rapidly reverses vasodilation, bronchospasm, laryngeal edema, and mast-cell degranulation; antihistamines and steroids are secondary adjuncts and never replace epinephrine (IV epinephrine infusion if refractory shock)."
+        },
+        {
+          "text": "Intravenous hydrocortisone 100 mg monotherapy",
+          "rationale": "Corticosteroids take hours to act and do not treat acute anaphylactic collapse."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F463",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Adrenal Crisis Refractory Shock Presentation",
+      "stem": "A 46-year-old woman with rheumatoid arthritis taking chronic prednisone 15 mg daily abruptly stops it before emergency appendectomy. Postoperatively she develops BP 70/40 mmHg refractory to fluids and norepinephrine, hyponatremia (Na 126), hypoglycemia, and mild eosinophilia. What is the immediate treatment?",
+      "options": [
+        {
+          "text": "Administer high-dose IV furosemide for Na 126",
+          "rationale": "Adrenal crisis patients are volume-depleted and require isotonic saline plus glucocorticoids."
+        },
+        {
+          "text": "Wait 24 hours for morning ACTH and cortisol",
+          "rationale": "Delaying hydrocortisone in adrenal crisis is rapidly fatal."
+        },
+        {
+          "text": "Intravenous hydrocortisone 100 mg bolus + IV saline",
+          "rationale": "Acute adrenal crisis (HPA suppression from chronic steroids) causes catecholamine-refractory distributive shock; administer IV hydrocortisone 100 mg immediately (followed by 50 mg q6h) and IV isotonic saline/dextrose without waiting for serum cortisol results."
+        },
+        {
+          "text": "Escalate norepinephrine alone to 2 mcg/kg/min",
+          "rationale": "Vascular smooth muscle requires permissive glucocorticoids to respond to catecholamines."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Evaluation and Correction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F464",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Restrictive RBC Transfusion Threshold (TRICC)",
+      "stem": "A 64-year-old man in the ICU with septic shock (no active hemorrhage and no acute myocardial ischemia) has hemoglobin 7.6 g/dL. Based on TRICC and TRISS trials, should packed red blood cells be transfused?",
+      "options": [
+        {
+          "text": "No: transfuse only if hemoglobin falls < 7.0 g/dL",
+          "rationale": "TRICC and TRISS trials established a restrictive transfusion threshold of Hb < 7.0 g/dL in critically ill and septic shock patients (target 7–9 g/dL), avoiding TRALI/TACO without increasing mortality."
+        },
+        {
+          "text": "Yes: transfuse whenever hemoglobin < 9.0 g/dL",
+          "rationale": "A threshold of 7.0 g/dL is standard unless active ACS or uncontrolled hemorrhage is present."
+        },
+        {
+          "text": "No: withhold blood until hemoglobin < 5.0 g/dL",
+          "rationale": "Allowing Hb to fall below 7.0 g/dL risks critical oxygen delivery failure in septic shock."
+        },
+        {
+          "text": "Yes: target hemoglobin > 10.0 g/dL in all sepsis",
+          "rationale": "Liberal transfusion (>= 9–10 g/dL) showed no survival benefit and increased volume overload and complications."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F465",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "ICU Glycemic Control Target (NICE-SUGAR)",
+      "stem": "A 68-year-old woman in the medical ICU with septic shock has persistent blood glucose readings of 210–230 mg/dL. Based on the NICE-SUGAR trial, what blood glucose target range should an IV insulin infusion maintain?",
+      "options": [
+        {
+          "text": "Target blood glucose 140 to 180 mg/dL",
+          "rationale": "NICE-SUGAR demonstrated that intensive tight glycemic control (81–108 mg/dL) caused severe hypoglycemia and significantly INCREASED 90-day mortality compared with conventional moderate control (140–180 mg/dL)."
+        },
+        {
+          "text": "Tight target 80 to 110 mg/dL strictly",
+          "rationale": "Tight ICU glucose control increases severe hypoglycemia and all-cause mortality."
+        },
+        {
+          "text": "Avoid all insulin unless glucose > 400 mg/dL",
+          "rationale": "Insulin protocol is initiated when two consecutive glucose levels exceed 180 mg/dL."
+        },
+        {
+          "text": "Permissive target 250 to 300 mg/dL",
+          "rationale": "Severe hyperglycemia (> 180–200 mg/dL) impairs neutrophil function, promotes osmotic diuresis, and worsens ICU outcomes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F466",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Stress Ulcer Prophylaxis True ICU Indications",
+      "stem": "Which ICU patient has a clear evidence-based indication for pharmacological stress ulcer prophylaxis (PPI or H2RA) to prevent clinically important GI bleeding?",
+      "options": [
+        {
+          "text": "Asymptomatic patient with mild stage 1 HTN",
+          "rationale": "Uncomplicated hypertension is not an indication for stress ulcer prophylaxis."
+        },
+        {
+          "text": "Mechanical ventilation > 48h or coagulopathy",
+          "rationale": "The two strongest independent risk factors mandating ICU stress ulcer prophylaxis are mechanical ventilation > 48 hours and coagulopathy (platelets < 50k, INR > 1.5, or aPTT > 2x normal), plus history of GI bleeding/ulcer, shock, or TBI/burns."
+        },
+        {
+          "text": "Any hospitalized ward patient on oral diet",
+          "rationale": "Routine prophylaxis in low-risk non-ICU patients increases C. difficile infection and pneumonia without benefit."
+        },
+        {
+          "text": "Healthy postoperative patient extubated in PACU",
+          "rationale": "Short-stay extubated patients eating orally do not require stress ulcer prophylaxis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F467",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ICU Delirium Prevention & ABCDEF Bundle",
+      "stem": "A 74-year-old intubated man in the ICU develops acute fluctuating inattention and disorganized thinking (CAM-ICU positive). Which sedative class is MOST strongly associated with precipitating ICU delirium and prolonged mechanical ventilation?",
+      "options": [
+        {
+          "text": "Dexmedetomidine alpha-2 agonist infusion",
+          "rationale": "Dexmedetomidine produces cooperative light sedation with lower delirium rates than benzodiazepines."
+        },
+        {
+          "text": "Daily spontaneous awakening trials (SAT)",
+          "rationale": "Daily awakening/breathing trials shorten ventilation and reduce delirium."
+        },
+        {
+          "text": "Scheduled non-pharmacologic reorientation",
+          "rationale": "Sleep hygiene, glasses/hearing aids, and early mobility actively prevent ICU delirium."
+        },
+        {
+          "text": "Benzodiazepines (midazolam/lorazepam infusions)",
+          "rationale": "Benzodiazepines strongly increase ICU delirium, coma duration, and mortality; PADIS guidelines recommend light sedation using non-benzodiazepines (propofol or dexmedetomidine) plus the ABCDEF bundle (early mobility, daily SBT/SAT)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F468",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Propofol Infusion Syndrome (PRIS) Hallmarks",
+      "stem": "A 36-year-old trauma patient sedated with high-dose propofol (6 mg/kg/hr) for 4 days develops sudden severe high-anion-gap lactic acidosis, rhabdomyolysis (CK 35,000 U/L), hyperkalemia, lipemic serum, Brugada-like ECG changes, and refractory bradycardia/cardiac failure. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Malignant hyperthermia from propofol",
+          "rationale": "Propofol is a safe trigger-free agent in malignant hyperthermia (triggered by succinylcholine/volatile anesthetics)."
+        },
+        {
+          "text": "Propofol infusion syndrome",
+          "rationale": "PRIS is a rare fatal complication of high-dose (> 4–5 mg/kg/hr) prolonged (> 48h) propofol impairing mitochondrial fatty acid oxidation; immediately stop propofol, switch sedatives, and provide supportive/ECMO/CRRT care."
+        },
+        {
+          "text": "Neuroleptic malignant syndrome alone",
+          "rationale": "NMS presents with lead-pipe rigidity and hyperthermia after dopamine antagonists."
+        },
+        {
+          "text": "Acute benzodiazepine withdrawal syndrome",
+          "rationale": "Benzodiazepine withdrawal causes agitation, tremor, and seizures, not lipemia and Brugada-like cardiogenic collapse."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG Findings and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F469",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Passive Leg Raise (PLR) Fluid Responsiveness Test",
+      "stem": "A 65-year-old woman in septic shock on norepinephrine has already received 30 mL/kg crystalloids. Why is a Passive Leg Raise (PLR) with real-time stroke volume tracking superior to static Central Venous Pressure (CVP) for guiding further fluid boluses?",
+      "options": [
+        {
+          "text": "Dynamic reversible preload challenge predicting CO rise",
+          "rationale": "Static CVP poorly predicts fluid responsiveness (area under ROC ~0.56); PLR reversibly autotransfuses ~300 mL of venous blood from the legs—a >= 10–15% rise in stroke volume/cardiac output proves she sits on the steep ascending limb of the Frank-Starling curve without risking fluid overload."
+        },
+        {
+          "text": "PLR works only in patients with severe leg edema",
+          "rationale": "PLR works across ventilated and spontaneously breathing patients regardless of arrhythmia."
+        },
+        {
+          "text": "PLR permanently expands intravascular plasma volume",
+          "rationale": "PLR is a temporary, completely reversible endogenous fluid challenge."
+        },
+        {
+          "text": "CVP > 8 mmHg proves 100% fluid responsiveness",
+          "rationale": "Static pressures like CVP and PCWP fail to predict whether additional fluid will increase stroke volume."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F470",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pulse Pressure Variation (PPV) Validity Prerequisites",
+      "stem": "An ICU resident uses arterial line Pulse Pressure Variation (PPV = 18%) to assess fluid responsiveness. Which condition renders PPV UNRELIABLE for predicting fluid responsiveness?",
+      "options": [
+        {
+          "text": "Atrial fibrillation or spontaneous breathing efforts",
+          "rationale": "PPV and SVV require controlled mechanical ventilation with NO spontaneous breathing, regular SINUS rhythm (no AF/arrhythmias), tidal volume >= 8 mL/kg, and intact chest wall/normal intra-abdominal pressure."
+        },
+        {
+          "text": "Regular sinus rhythm on controlled ventilation",
+          "rationale": "Regular sinus rhythm and full mechanical control are the exact prerequisites that make PPV valid."
+        },
+        {
+          "text": "Core body temperature of 37.2 degrees Celsius",
+          "rationale": "Normothermia does not invalidate pulse pressure variation."
+        },
+        {
+          "text": "Presence of a radial arterial line catheter",
+          "rationale": "An arterial catheter is required to measure pulse pressure variation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F471",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lactate Clearance vs Central Venous Oxygen (ScvO2)",
+      "stem": "Based on the ANDROMEDA-SHOCK and ProCESS/ARISE/ProMISe trials, what bedside perfusion markers are recommended by Surviving Sepsis Campaign guidelines to guide ongoing resuscitation in septic shock?",
+      "options": [
+        {
+          "text": "Isolated urine specific gravity every 12 hours",
+          "rationale": "Urine specific gravity is far too slow and nonspecific to guide septic shock resuscitation."
+        },
+        {
+          "text": "Mandatory central line ScvO2 > 70% protocol only",
+          "rationale": "ProCESS, ARISE, and ProMISe proved protocolized central-line ScvO2/CVP EGDT is not superior to usual clinical care."
+        },
+        {
+          "text": "Serial serum lactate and capillary refill time",
+          "rationale": "Modern SSC guidelines recommend guiding resuscitation to decrease serum lactate AND monitoring peripheral perfusion via capillary refill time (ANDROMEDA-SHOCK showed CRT-guided resuscitation was equal or superior to lactate-guided, while routine mandatory CVP/ScvO2 EGDT catheters showed no survival advantage)."
+        },
+        {
+          "text": "Mandatory pulmonary artery catheter for every case",
+          "rationale": "Routine PAC placement in septic shock does not reduce mortality and increases procedural complications."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F472",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Source Control Urgency in Necrotizing Sepsis",
+      "stem": "A 58-year-old diabetic man with septic shock has severe perineal pain out of proportion to exam, crepitus, bullae, and dusky skin (Fournier gangrene). Broad-spectrum vancomycin, piperacillin-tazobactam, and clindamycin are started. What is the single most decisive intervention for survival?",
+      "options": [
+        {
+          "text": "Hyperbaric oxygen chamber before any surgery",
+          "rationale": "Hyperbaric oxygen must never delay emergent surgical debridement."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate outpatient therapy",
+          "rationale": "Fournier gangrene is an extreme surgical and ICU emergency."
+        },
+        {
+          "text": "Observe 48 hours on IV antibiotics alone",
+          "rationale": "Delaying surgical debridement in necrotizing soft-tissue infection is uniformly fatal."
+        },
+        {
+          "text": "Emergent surgical debridement",
+          "rationale": "Antibiotics cannot penetrate necrotic avascular fascia; immediate emergent surgical debridement (source control within hours) plus antitoxin clindamycin is mandatory to prevent near-100% mortality in necrotizing fasciitis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F473",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Clindamycin Role in Toxic Shock & Necrotizing Strep",
+      "stem": "Why is intravenous clindamycin (or linezolid) added alongside beta-lactam antibiotics in Group A Streptococcal toxic shock syndrome and necrotizing fasciitis?",
+      "options": [
+        {
+          "text": "Suppresses bacterial ribosomal exotoxin synthesis",
+          "rationale": "Clindamycin (50S ribosomal inhibitor) halts superantigen/exotoxin production and overcomes the 'Eagle effect' (stationary-phase beta-lactam failure when bacterial inoculum is massive)."
+        },
+        {
+          "text": "Directly neutralizes circulating serum endotoxin",
+          "rationale": "Clindamycin inhibits ribosomal protein synthesis rather than binding gram-negative LPS endotoxin."
+        },
+        {
+          "text": "Acts as an alpha-1 adrenergic vasopressor",
+          "rationale": "Clindamycin has no vasopressor activity."
+        },
+        {
+          "text": "Provides superior gram-negative Pseudomonas coverage",
+          "rationale": "Clindamycin has zero activity against Pseudomonas or aerobic gram-negative rods."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F474",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "TRALI vs TACO Differentiation",
+      "stem": "Three hours after receiving 2 units of fresh frozen plasma, a 58-year-old ICU patient develops acute fever, hypotension, bilateral pulmonary infiltrates, and PaO2/FiO2 110. JVP is flat, BNP is low (90 pg/mL), and echo shows normal LV filling pressures. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Transfusion-related acute lung injury (TRALI)",
+          "rationale": "TRALI is non-cardiogenic pulmonary edema (ARDS) occurring within 6 hours of plasma-containing blood products due to donor anti-HLA/anti-neutrophil antibodies (hypotension, fever, low BNP, normal JVP), whereas TACO causes hypertension, elevated JVP, high BNP, and responds to diuretics."
+        },
+        {
+          "text": "Anaphylactic IgA deficiency shock alone",
+          "rationale": "IgA anaphylaxis occurs within minutes with urticaria and bronchospasm."
+        },
+        {
+          "text": "Transfusion-associated circulatory overload (TACO)",
+          "rationale": "TACO presents with hypertension, elevated JVP, high BNP, and volume overload responding to furosemide."
+        },
+        {
+          "text": "Acute hemolytic ABO incompatibility alone",
+          "rationale": "Acute hemolytic reaction causes flank pain, hemoglobinuria, and DIC rather than isolated low-BNP TRALI."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F475",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Abdominal Compartment Syndrome Definition & Treatment",
+      "stem": "A 54-year-old man with severe necrotizing pancreatitis who received 12 liters of IV fluids develops a tense distended abdomen, oliguria (UOP 10 mL/hr), rising plateau airway pressures (38 cm H2O), and hypotension. Bladder pressure (intra-abdominal pressure) is 26 mmHg. What is the diagnosis and definitive treatment?",
+      "options": [
+        {
+          "text": "Simple paralytic ileus; give 4 L more saline",
+          "rationale": "Additional crystalloid worsens bowel edema and catastrophically raises intra-abdominal pressure."
+        },
+        {
+          "text": "Acute renal artery thrombosis; start heparin",
+          "rationale": "IAP 26 mmHg with oliguria and elevated plateau pressures is classic ACS."
+        },
+        {
+          "text": "Abdominal compartment syndrome; decompressive laparotomy",
+          "rationale": "ACS is defined as sustained intra-abdominal pressure > 20 mmHg WITH new end-organ dysfunction (oliguria, high airway pressures, shock from IVC compression); refractory ACS requires emergent surgical decompressive laparotomy."
+        },
+        {
+          "text": "Isolated tension pneumothorax; chest tube",
+          "rationale": "Chest tube does not relieve 26 mmHg intra-abdominal hypertension."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F476",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "VV-ECMO vs VA-ECMO Indication",
+      "stem": "A 40-year-old man with severe influenza ARDS has refractory hypoxemia (PaO2/FiO2 55 mmHg) and uncompensated respiratory acidosis (pH 7.12) despite low tidal volumes, high PEEP, neuromuscular blockade, and prone positioning. His cardiac function is completely normal (LVEF 60%, minimal vasopressors). Which ECMO configuration is indicated?",
+      "options": [
+        {
+          "text": "Impella percutaneous LV assist device",
+          "rationale": "Impella supports LV output in cardiogenic shock and provides no oxygenation."
+        },
+        {
+          "text": "Intra-aortic balloon pump (IABP) alone",
+          "rationale": "IABP provides no gas exchange for refractory hypoxemic ARDS."
+        },
+        {
+          "text": "Venoarterial ECMO (VA-ECMO) for isolated ARDS",
+          "rationale": "VA-ECMO carries higher limb ischemia, stroke, and LV afterload risks and is reserved for refractory cardiac/cardiopulmonary failure."
+        },
+        {
+          "text": "Venovenous ECMO (VV-ECMO) for respiratory failure",
+          "rationale": "VV-ECMO drains deoxygenated venous blood, oxygenates and removes CO2 across a membrane lung, and returns it to the venous system—ideal for severe refractory ARDS with preserved cardiac function (EOLIA trial), whereas VA-ECMO is required for refractory cardiogenic shock/cardiac arrest."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F477",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Targeted Temperature Management Post-Cardiac Arrest",
+      "stem": "A 60-year-old man achieves return of spontaneous circulation (ROSC) after out-of-hospital VF cardiac arrest and remains comatose (does not follow commands). Based on TTM2 and current AHA guidelines, what is the post-arrest temperature management goal?",
+      "options": [
+        {
+          "text": "Cool aggressively to 28 degrees Celsius",
+          "rationale": "Deep hypothermia (< 32 C) causes severe coagulopathy, bradyarrhythmias, and VF."
+        },
+        {
+          "text": "Allow permissive hyperthermia up to 39.5 C",
+          "rationale": "Post-arrest fever severely worsens secondary anoxic brain injury and mortality."
+        },
+        {
+          "text": "Withdraw life support automatically at 12 hours",
+          "rationale": "Accurate neuroprognostication must wait >= 72 hours after ROSC/normothermia once sedatives clear."
+        },
+        {
+          "text": "Active fever prevention",
+          "rationale": "The TTM2 trial showed that active prevention of fever (<= 37.5 C) achieved identical survival and neurologic outcomes to 33 C hypothermia with fewer arrhythmias; AHA guidelines recommend selecting a constant target between 32 C and 37.5 C and strictly preventing fever for >= 72 hours."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Coronary Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459157/",
+          "locator": "Treatment and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F478",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ICU Enteral vs Parenteral Nutrition Principle",
+      "stem": "A 62-year-old intubated man with severe pneumonia is hemodynamically stable on low-dose norepinephrine with a functional gastrointestinal tract. When and by what route should nutritional support be initiated?",
+      "options": [
+        {
+          "text": "Keep strictly NPO for the first 10 ICU days",
+          "rationale": "Prolonged starvation causes severe catabolism and gut villous atrophy."
+        },
+        {
+          "text": "Early enteral nutrition within 24–48 hours",
+          "rationale": "Early enteral feeding (within 24–48 hours once resuscitated) preserves gut mucosal integrity, reduces bacterial translocation and infections, and is superior to early parenteral nutrition (EPaNIC trial showed early TPN increased infections and ICU stay)."
+        },
+        {
+          "text": "Immediate total parenteral nutrition on hour 1",
+          "rationale": "Early TPN in patients with a functional gut increases bloodstream infections and ICU length of stay."
+        },
+        {
+          "text": "Give high-dose IV albumin as sole nutrition",
+          "rationale": "Albumin is a colloid, not a balanced nutritional source."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F479",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Critical Illness Polyneuropathy vs Myopathy (ICUAW)",
+      "stem": "A 68-year-old man recovering from 3 weeks of septic shock, ARDS, corticosteroids, and neuromuscular blockade fails multiple weaning trials due to symmetric flaccid quadriparesis with preserved facial/extraocular muscles and reduced deep tendon reflexes. What is this syndrome?",
+      "options": [
+        {
+          "text": "Acute myasthenic crisis of ocular muscles",
+          "rationale": "Myasthenia gravis prominently involves ocular/bulbar muscles (ptosis, diplopia), which are spared in ICUAW."
+        },
+        {
+          "text": "Botulism descending cranial nerve paralysis",
+          "rationale": "Botulism starts with descending cranial nerve palsies (diplopia, dysarthria, fixed pupils)."
+        },
+        {
+          "text": "ICU-acquired weakness",
+          "rationale": "ICUAW presents with symmetric limb and diaphragmatic weakness sparing cranial nerves after prolonged sepsis/steroids/paralytics; prevention via early mobility, minimizing sedation/paralytics, and avoiding hyperglycemia is key."
+        },
+        {
+          "text": "Bilateral middle cerebral artery strokes",
+          "rationale": "Bilateral MCA strokes cause upper motor neuron signs, aphasia/neglect, and cortical deficits."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F480",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Venous Thromboembolism Prophylaxis in ICU",
+      "stem": "A 64-year-old man in the ICU with septic shock has creatinine clearance 55 mL/min, platelets 180,000/uL, and no active bleeding. What is the Surviving Sepsis Campaign recommended VTE prophylaxis?",
+      "options": [
+        {
+          "text": "Prophylactic inferior vena cava filter",
+          "rationale": "Routine prophylactic IVC filters are not indicated in medical ICU patients."
+        },
+        {
+          "text": "Graduated compression stockings monotherapy only",
+          "rationale": "Mechanical prophylaxis alone is inferior to LMWH when pharmacologic prophylaxis is safe."
+        },
+        {
+          "text": "Oral aspirin 81 mg once daily alone",
+          "rationale": "Aspirin is inadequate for VTE prophylaxis in critically ill ICU patients."
+        },
+        {
+          "text": "Daily low-molecular-weight heparin (enoxaparin)",
+          "rationale": "Pharmacologic VTE prophylaxis with LMWH is strongly preferred over UFH (PROTECT trial showed lower PE rates and less HIT with LMWH) when CrCl > 30 mL/min; mechanical IPC is added or used alone if bleeding/severe thrombocytopenia precludes heparin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F481",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Central Line-Associated Bloodstream Infection (CLABSI) Prevention",
+      "stem": "A 60-year-old septic patient needs a non-tunneled central venous catheter for norepinephrine infusion. Which anatomic insertion site carries the LOWEST risk of catheter-related bloodstream infection (and which carries the highest)?",
+      "options": [
+        {
+          "text": "Subclavian lowest infection; femoral highest infection",
+          "rationale": "The 3SITES trial confirmed subclavian insertion has the lowest CLABSI and thrombosis risk (though slightly higher pneumothorax risk), while femoral insertion carries the highest infection/DVT risk (chlorhexidine skin prep, maximal sterile barrier, and prompt removal are mandatory)."
+        },
+        {
+          "text": "All three sites have identical infection rates",
+          "rationale": "Large RCTs demonstrated clear site-specific differences in infection and mechanical risk."
+        },
+        {
+          "text": "Femoral lowest infection; subclavian highest",
+          "rationale": "Femoral lines in the groin have the highest colonization and CLABSI risk."
+        },
+        {
+          "text": "Routine weekly guidewire exchange prevents CLABSI",
+          "rationale": "Scheduled guidewire catheter exchange does NOT prevent CLABSI and is discouraged."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F482",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Heparin-Induced Thrombocytopenia (HIT) Acute Action",
+      "stem": "Seven days after starting unfractionated heparin for ICU DVT prophylaxis, a 66-year-old man's platelet count drops from 240,000 to 95,000/uL (> 50% fall) and he develops a new right femoral DVT (4Ts score = 7, high probability). What is the immediate management?",
+      "options": [
+        {
+          "text": "Transfuse 2 units of platelets and start warfarin",
+          "rationale": "Platelet transfusion fuels thrombosis, and starting warfarin acutely precipitates warfarin-induced skin necrosis/limb gangrene."
+        },
+        {
+          "text": "Stop heparin and observe with no anticoagulant",
+          "rationale": "Stopping heparin alone leaves a ~50% risk of catastrophic thrombosis over the next 30 days."
+        },
+        {
+          "text": "Switch unfractionated heparin to enoxaparin",
+          "rationale": "LMWH cross-reacts heavily with HIT antibodies and is strictly contraindicated."
+        },
+        {
+          "text": "Stop all heparin; start non-heparin anticoagulant (argatroban)",
+          "rationale": "High-probability HIT (4Ts >= 6) is a prothrombotic emergency mediated by anti-PF4/heparin IgG antibodies; immediately stop ALL heparin (including flushes/LMWH), initiate a direct thrombin inhibitor (argatroban/bivalirudin) or fondaparinux without waiting for SRA, and AVOID warfarin until platelets recover > 150k (warfarin causes venous limb gangrene)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F483",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Disseminated Intravascular Coagulation (DIC) Lab Pattern",
+      "stem": "A 61-year-old woman with gram-negative urosepsis develops oozing from IV sites and venipunctures. Which laboratory profile confirms overt consumptive DIC?",
+      "options": [
+        {
+          "text": "Normal PT/aPTT, normal fibrinogen, ADAMTS13 < 10%",
+          "rationale": "Normal coagulation times and fibrinogen with MAHA/thrombocytopenia characterize TTP/HUS, not DIC."
+        },
+        {
+          "text": "Low platelets, prolonged PT/aPTT, low fibrinogen, high D-dimer",
+          "rationale": "Widespread microvascular fibrin deposition consumes platelets and clotting factors (prolonging PT and aPTT, depleting fibrinogen < 100–150 mg/dL) while triggering secondary fibrinolysis (markedly elevated D-dimer/FDPs) and schistocytes; primary therapy is treating the underlying sepsis."
+        },
+        {
+          "text": "Prolonged aPTT alone, normal PT, normal D-dimer",
+          "rationale": "Isolated aPTT prolongation indicates hemophilia A/B, lupus anticoagulant, or heparin."
+        },
+        {
+          "text": "Prolonged PT alone, normal platelets, high fibrinogen",
+          "rationale": "Isolated PT elevation suggests vitamin K deficiency, warfarin, or Factor VII deficiency."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F484",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acetaminophen Overdose Rumack-Matthew Antidote",
+      "stem": "A 23-year-old woman presents 6 hours after ingesting 20 g of acetaminophen. Serum acetaminophen level plots above the treatment line on the Rumack-Matthew nomogram. How does intravenous N-acetylcysteine (NAC) prevent hepatic necrosis?",
+      "options": [
+        {
+          "text": "Replenishes glutathione to detoxify toxic NAPQI",
+          "rationale": "In overdose, hepatic glutathione is depleted and CYP2E1 generates hepatotoxic NAPQI; NAC provides cysteine to regenerate glutathione and directly conjugates NAPQI, achieving near-100% protection if started within 8 hours."
+        },
+        {
+          "text": "Directly inhibits hepatic alcohol dehydrogenase",
+          "rationale": "Inhibiting alcohol dehydrogenase is the mechanism of fomepizole for methanol/ethylene glycol."
+        },
+        {
+          "text": "Blocks central mu-opioid receptors in brainstem",
+          "rationale": "Opioid receptor antagonism is the mechanism of naloxone."
+        },
+        {
+          "text": "Chelates acetaminophen in the renal tubules",
+          "rationale": "NAC works via hepatic glutathione replenishment rather than renal chelation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F485",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tricyclic Antidepressant Overdose ECG & Antidote",
+      "stem": "A 34-year-old man presents somnolent with dilated pupils, flushed dry skin, BP 82/48 mmHg, and ECG showing sinus tachycardia, QRS duration 136 ms, and a terminal R wave > 3 mm in lead aVR. What is the immediate life-saving antidote?",
+      "options": [
+        {
+          "text": "Intravenous physostigmine acetylcholinesterase inhibitor",
+          "rationale": "Physostigmine is strictly contraindicated in TCA overdose because it precipitates seizures and fatal asystole."
+        },
+        {
+          "text": "Intravenous procainamide class IA antiarrhythmic",
+          "rationale": "Class IA/IC sodium channel blockers synergistically worsen TCA cardiac toxicity."
+        },
+        {
+          "text": "Intravenous flumazenil benzodiazepine antagonist",
+          "rationale": "Flumazenil precipitates refractory seizures in mixed TCA/benzodiazepine overdoses."
+        },
+        {
+          "text": "Intravenous sodium bicarbonate bolus infusion",
+          "rationale": "TCA blockade of cardiac fast sodium channels widens QRS (> 100 ms predicts seizures/arrhythmias; terminal R in aVR); IV sodium bicarbonate provides a high sodium load and serum alkalinization (pH 7.50–7.55) to displace TCA from Na+ channels and narrow the QRS."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F486",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Beta-Blocker Overdose Refractory Shock Antidote",
+      "stem": "A 45-year-old man ingests 40 tablets of propranolol and presents with HR 36/min, BP 66/38 mmHg, and hypoglycemia refractory to atropine and IV fluids. Which two specific antidotes bypass beta-adrenergic receptors to restore cardiac contractility?",
+      "options": [
+        {
+          "text": "Intravenous dantrolene and bromocriptine",
+          "rationale": "Dantrolene treats malignant hyperthermia and bromocriptine treats NMS."
+        },
+        {
+          "text": "High-dose IV glucagon and high-dose insulin-euglycemia",
+          "rationale": "Glucagon activates myocardial adenylyl cyclase independent of beta-receptors (raising cAMP), while high-dose insulin-euglycemia therapy (HIET: 1 U/kg/hr insulin + dextrose) enhances myocardial glucose uptake and inotropy in severe beta-blocker and CCB poisoning."
+        },
+        {
+          "text": "Intravenous protamine sulfate and vitamin K",
+          "rationale": "Protamine reverses heparin and vitamin K reverses warfarin."
+        },
+        {
+          "text": "Intravenous naloxone and oral activated charcoal only",
+          "rationale": "Naloxone reverses opioid respiratory depression, not beta-blocker cardiogenic shock."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F487",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Organophosphate Poisoning Dual Antidote Roles",
+      "stem": "A 38-year-old farmer presents with pinpoint pupils, profuse bronchorrhea, wheezing, diaphoresis, bradycardia (HR 44/min), and skeletal muscle fasciculations after insecticide exposure. What are the distinct roles of atropine and pralidoxime (2-PAM)?",
+      "options": [
+        {
+          "text": "Atropine reverses paralysis; 2-PAM dries bronchorrhea",
+          "rationale": "This reverses their receptor specificities; atropine has zero effect on nicotinic neuromuscular junction paralysis."
+        },
+        {
+          "text": "Atropine dries muscarinic secretions; 2-PAM rescues nicotinic",
+          "rationale": "Atropine competitively blocks MUSCARINIC receptors (titrated aggressively until lung secretions dry—bronchorrhea kills acutely), whereas pralidoxime (2-PAM) reactivates acetylcholinesterase before 'aging' to reverse NICOTINIC neuromuscular paralysis."
+        },
+        {
+          "text": "Both drugs act strictly on central GABA receptors",
+          "rationale": "Benzodiazepines act on GABA receptors to control seizures; atropine/2-PAM target cholinergic toxicity."
+        },
+        {
+          "text": "Atropine is contraindicated until 2-PAM finishes",
+          "rationale": "Atropine MUST be given immediately first to stop fatal muscarinic bronchorrhea and bradycardia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F488",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Serotonin Syndrome vs Neuroleptic Malignant Syndrome",
+      "stem": "A 40-year-old man on fluoxetine who was given IV linezolid in the ICU develops fever 39.8 C, agitation, diaphoresis, tachycardia, hyperreflexia, and inducible ankle clonus. How does this differ from NMS, and what is the specific antagonist?",
+      "options": [
+        {
+          "text": "Anticholinergic toxidrome; IV atropine",
+          "rationale": "Anticholinergic toxicity presents with dry flushed skin ('dry as a bone') without clonus or diaphoresis."
+        },
+        {
+          "text": "Neuroleptic malignant syndrome; IV dantrolene",
+          "rationale": "NMS presents with diffuse lead-pipe rigidity and bradyreflexia, not brisk clonus and hyperreflexia."
+        },
+        {
+          "text": "Serotonin syndrome (clonus/hyperreflexia); cyproheptadine",
+          "rationale": "Serotonin syndrome (SSRI + linezolid/MAOI/tramadol) develops rapidly (< 24h) with hyperreflexia and CLONUS (vs NMS: days-to-weeks, dopamine blocker, 'lead-pipe' rigidity, hyporeflexia); stop offending agents, give benzodiazepines, and use cyproheptadine (5-HT2A antagonist)."
+        },
+        {
+          "text": "Malignant hyperthermia; IV physostigmine",
+          "rationale": "Malignant hyperthermia is triggered by volatile anesthetics/succinylcholine and treated with dantrolene."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F489",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Malignant Hyperthermia Trigger & Specific Antidote",
+      "stem": "Twenty minutes after induction with succinylcholine and sevoflurane, a 28-year-old man develops a rapid spike in end-tidal CO2 (78 mmHg), masseter muscle rigidity, tachycardia, core temperature 40.6 C, and hyperkalemia. What is the underlying receptor mutation and immediate antidote?",
+      "options": [
+        {
+          "text": "RYR1 calcium channel mutation; IV dantrolene",
+          "rationale": "Malignant hyperthermia is caused by autosomal-dominant RYR1 mutations causing uncontrolled sarcoplasmic reticulum Ca2+ release; stop triggering agents, hyperventilate with 100% O2, cool actively, and give immediate IV dantrolene (2.5 mg/kg) to block RYR1."
+        },
+        {
+          "text": "Acetylcholinesterase inhibition; IV atropine",
+          "rationale": "Organophosphates cause cholinergic bronchorrhea and bradycardia."
+        },
+        {
+          "text": "SCN5A sodium channel mutation; IV lidocaine",
+          "rationale": "SCN5A causes Brugada/LQT3, not intraoperative hypermetabolic rigidity."
+        },
+        {
+          "text": "Dopamine D2 receptor blockade; oral bromocriptine",
+          "rationale": "D2 blockade causes neuroleptic malignant syndrome, not volatile-anesthetic MH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyperkalemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470284/",
+          "locator": "ECG Findings and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F490",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Brain Death Clinical Prerequisites & Apnea Test",
+      "stem": "A 48-year-old man with catastrophic anoxic brain injury has absent brainstem reflexes (no pupillary, corneal, oculocephalic, vestibulo-ocular, gag, or cough reflexes) and GCS 3. Before performing a formal apnea test to declare brain death, which prerequisites MUST be fulfilled?",
+      "options": [
+        {
+          "text": "Core temperature 32 C and propofol drip running",
+          "rationale": "Hypothermia and residual sedatives mimic coma and strictly invalidate brain death testing."
+        },
+        {
+          "text": "Absence of spinal deep tendon reflexes required",
+          "rationale": "Spinal reflexes (e.g., triple flexion, Lazarus sign) originate in the spinal cord and are compatible with brain death."
+        },
+        {
+          "text": "Routine 24-hour waiting period without apnea test",
+          "rationale": "An apnea test (or ancillary cerebral blood flow test if apnea test cannot be completed) is mandatory."
+        },
+        {
+          "text": "Normothermia (>= 36 C), SBP >= 100, no sedatives/paralytics",
+          "rationale": "Brain death determination requires an established irreversible structural cause, exclusion of confounders (core temp >= 36 C, normotension SBP >= 100 / MAP >= 60, cleared sedatives/neuromuscular blockers, normal electrolytes/acid-base), followed by absent respiratory effort on apnea testing (PaCO2 >= 60 mmHg or >= 20 mmHg rise)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F491",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Hyperammonemic Encephalopathy in Cirrhosis/ICU",
+      "stem": "A 56-year-old man with acute liver failure (acetaminophen toxicity) develops Grade IV hepatic encephalopathy with dilated sluggish pupils and impending cerebral herniation. Beyond ICU airway protection and mannitol/hypertonic saline, what renal replacement modality rapidly clears ammonia?",
+      "options": [
+        {
+          "text": "High-dose oral lactulose enemas alone",
+          "rationale": "In fulminant acute liver failure with herniation risk, lactulose alone is insufficient and risks bowel distension."
+        },
+        {
+          "text": "Continuous renal replacement therapy (CRRT)",
+          "rationale": "In acute liver failure with severe hyperammonemia (> 150–200 umol/L) and cerebral edema risk, early CRRT provides continuous, hemodynamically gentle ammonia clearance without the abrupt intracranial pressure spikes seen with intermittent hemodialysis."
+        },
+        {
+          "text": "High-dose oral protein supplementation",
+          "rationale": "Excessive protein load does not lower acute toxic hyperammonemia in fulminant ALF."
+        },
+        {
+          "text": "Intravenous 5% dextrose hypotonic infusion",
+          "rationale": "Hypotonic fluids worsen cerebral edema and brain herniation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Kidney Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441896/",
+          "locator": "Classification and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F492",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tumor Lysis vs Septic Shock Vasoplegia: Methylene Blue",
+      "stem": "A 62-year-old man after cardiopulmonary bypass develops severe catecholamine-refractory vasoplegic shock (high CO, very low SVR despite high-dose norepinephrine and vasopressin). Which rescue agent inhibits nitric oxide-mediated guanylate cyclase to restore vascular tone?",
+      "options": [
+        {
+          "text": "Intravenous nitroprusside continuous infusion",
+          "rationale": "Nitroprusside donates nitric oxide and catastrophically worsens vasoplegia."
+        },
+        {
+          "text": "Intravenous milrinone PDE-3 inhibitor",
+          "rationale": "Milrinone is an inodilator that further lowers systemic vascular resistance."
+        },
+        {
+          "text": "Intravenous adenosine rapid push",
+          "rationale": "Adenosine causes transient AV block and vasodilation."
+        },
+        {
+          "text": "Intravenous methylene blue (1–2 mg/kg)",
+          "rationale": "Post-cardiopulmonary bypass and refractory septic vasoplegia involve excessive NO-cGMP vasodilation; IV methylene blue inhibits inducible nitric oxide synthase and soluble guanylate cyclase, restoring SVR (avoid in patients on SSRIs due to serotonin syndrome risk)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F493",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Catheter-Related Thrombosis vs Septic Thrombophlebitis",
+      "stem": "A 52-year-old ICU patient with an internal jugular central line develops persistent MRSA bacteremia despite 72 hours of therapeutic vancomycin, along with neck tenderness and a non-occlusive internal jugular thrombus on Doppler ultrasound. What is the mandatory management?",
+      "options": [
+        {
+          "text": "Perform immediate surgical carotid endarterectomy",
+          "rationale": "The lesion is internal jugular venous thrombophlebitis, not carotid arterial plaque."
+        },
+        {
+          "text": "Remove infected catheter, IV antibiotics, anticoagulation",
+          "rationale": "Suppurative (septic) central vein thrombophlebitis requires immediate removal of the infected catheter, prolonged targeted IV antimicrobials (4–6 weeks for S. aureus), and systemic anticoagulation if thrombus extends or fails to resolve."
+        },
+        {
+          "text": "Leave catheter in place and add oral aspirin",
+          "rationale": "Retaining an infected central line in S. aureus bacteremia guarantees persistent sepsis and endocarditis."
+        },
+        {
+          "text": "Remove catheter and stop all antibiotics immediately",
+          "rationale": "MRSA suppurative thrombophlebitis requires prolonged bactericidal IV therapy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F494",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ARDS Neuromuscular Blockade Evidence (ROSE Trial)",
+      "stem": "A 58-year-old man with moderate-to-severe ARDS (PaO2/FiO2 120) is comfortably synchronous with lung-protective ventilation under light sedation. Based on the ROSE trial, should routine continuous cisatracurium paralysis for 48 hours be initiated?",
+      "options": [
+        {
+          "text": "Yes: continuous succinylcholine infusion for 72h",
+          "rationale": "Succinylcholine is a depolarizing agent causing fatal hyperkalemia in ICU patients and is never infused continuously."
+        },
+        {
+          "text": "Yes: mandatory 48-hour paralysis in all ARDS",
+          "rationale": "Routine continuous paralysis in synchronous ARDS patients increases ICU-acquired weakness without survival benefit."
+        },
+        {
+          "text": "No: reserve paralytics for severe ventilator dyssynchrony",
+          "rationale": "Unlike the older ACURASYS trial, the larger ROSE trial showed routine early continuous neuromuscular blockade did NOT reduce 90-day mortality compared with light sedation; reserve paralytics for severe refractory ventilator dyssynchrony or refractory hypoxemia."
+        },
+        {
+          "text": "No: paralytics are absolutely contraindicated in ARDS",
+          "rationale": "Short-term cisatracurium remains useful for severe refractory dyssynchrony or profound hypoxemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F495",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ARDS Conservative Fluid Strategy (FACTT Trial)",
+      "stem": "A 61-year-old woman with ARDS is now off vasopressors and hemodynamically stable on day 3, with a cumulative +5 liter positive fluid balance and PaO2/FiO2 140. Based on the FACTT trial, what fluid strategy improves ventilator-free days?",
+      "options": [
+        {
+          "text": "Routine daily 25% albumin infusions without diuretics",
+          "rationale": "Albumin alone without net fluid removal does not clear alveolar edema."
+        },
+        {
+          "text": "Withhold all diuretics until extubated for 7 days",
+          "rationale": "Achieving negative fluid balance facilitates successful weaning and extubation."
+        },
+        {
+          "text": "Liberal fluid boluses targeting CVP 14–18 mmHg",
+          "rationale": "Excess positive fluid balance worsens extravascular lung water and prolongs mechanical ventilation."
+        },
+        {
+          "text": "Conservative diuresis targeting neutral/negative balance",
+          "rationale": "The FACTT trial demonstrated that a conservative fluid strategy (diuretics once off shock/vasopressors targeting lower CVP) significantly improved oxygenation and increased ventilator-free and ICU-free days without increasing renal failure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F496",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SIRS vs qSOFA Limitations in Sepsis Screening",
+      "stem": "According to the Surviving Sepsis Campaign guidelines, why is qSOFA (RR >= 22, altered mentation, SBP <= 100) NOT recommended as a single standalone screening tool for sepsis?",
+      "options": [
+        {
+          "text": "Only validated in pediatric neonatal ICUs",
+          "rationale": "qSOFA was derived in adult cohorts; its limitation is low sensitivity for early sepsis screening."
+        },
+        {
+          "text": "Takes 48 hours of laboratory turnaround time",
+          "rationale": "qSOFA is calculated instantly at the bedside."
+        },
+        {
+          "text": "Requires invasive pulmonary artery catheterization",
+          "rationale": "qSOFA uses only three simple bedside clinical variables with no lab or invasive tests."
+        },
+        {
+          "text": "Poor sensitivity (misses many early sepsis cases)",
+          "rationale": "While qSOFA has high specificity for mortality, it has poor sensitivity for early sepsis detection; SSC recommends against using qSOFA as a single screening tool compared with SIRS, NEWS, or MEWS."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "Surviving Sepsis Campaign — International Guidelines for Management of Sepsis and Septic Shock 2026",
+          "url": "https://www.sccm.org/clinical-resources/guidelines/guidelines/surviving-sepsis-campaign-international-guidelines-for-management-of-sepsis-and-septic-shock-2026",
+          "locator": "Initial Resuscitation and Hemodynamic Support",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F497",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hypothermia Trauma Lethal Triad & Massive Transfusion",
+      "stem": "A 32-year-old man with severe blunt abdominal trauma receives 8 units of packed red blood cells alone without plasma or platelets. He develops diffuse microvascular oozing, pH 7.18, and core temperature 34.4 C. What is the 'lethal triad' of trauma and the optimal resuscitation ratio?",
+      "options": [
+        {
+          "text": "Hypertension, bradycardia, bradypnea; mannitol",
+          "rationale": "Hypertension, bradycardia, and irregular breathing define Cushing triad of elevated ICP."
+        },
+        {
+          "text": "Hypothermia, acidosis, coagulopathy; 1:1:1 RBC:FFP:Plt",
+          "rationale": "Hypothermia, metabolic acidosis, and dilutional/consumptive coagulopathy form a self-reinforcing lethal triad; balanced massive transfusion (1:1:1 packed RBC:FFP:platelets, PROPPR trial) plus early tranexamic acid (within 3h, CRASH-2) and active warming improves hemostasis and survival."
+        },
+        {
+          "text": "Hypocalcemia, hyperkalemia, hyperglycemia; saline",
+          "rationale": "Large crystalloid volumes worsen dilutional coagulopathy and hypothermia."
+        },
+        {
+          "text": "Hyperthermia, alkalosis, thrombosis; 10:1 RBC:FFP",
+          "rationale": "Trauma shock causes hypothermia, acidosis, and bleeding coagulopathy, not alkalosis and thrombosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F498",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Citrate Toxicity During Massive Blood Transfusion",
+      "stem": "During massive transfusion of 12 units of packed RBCs and FFP in a trauma ICU patient, his ECG develops a markedly prolonged QTc (540 ms) and worsening hypotension despite adequate volume. Which electrolyte abnormality is caused by the blood-bank citrate anticoagulant?",
+      "options": [
+        {
+          "text": "Severe hypermagnesemia from red cells",
+          "rationale": "Citrate also binds magnesium (causing hypomagnesemia), not hypermagnesemia."
+        },
+        {
+          "text": "Severe hypercalcemia from bone release",
+          "rationale": "Citrate chelates and acutely LOWERS ionized calcium."
+        },
+        {
+          "text": "Severe ionized hypocalcemia",
+          "rationale": "Citrate preservative in banked blood (especially FFP) chelates serum ionized calcium; when massive transfusion exceeds hepatic citrate clearance, severe ionized hypocalcemia causes QTc prolongation, tetany, myocardial depression, and coagulopathy—treat with IV calcium chloride/gluconate."
+        },
+        {
+          "text": "Severe hypernatremia from FFP preservative",
+          "rationale": "Ionized hypocalcemia is the classic life-threatening citrate toxicity causing QTc prolongation and shock."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F499",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Refractory Status Epilepticus ICU Escalation",
+      "stem": "A 46-year-old man in generalized convulsive status epilepticus continues seizing despite IV lorazepam (two doses) and IV levetiracetam (60 mg/kg loading). What is the third-line ICU anesthetic management?",
+      "options": [
+        {
+          "text": "Intubate and start continuous midazolam or propofol",
+          "rationale": "Refractory status epilepticus (failing first-line benzodiazepines and second-line IV levetiracetam/fosphenytoin/valproate per ESETT) requires endotracheal intubation, continuous IV anesthetic infusion (midazolam, propofol, or ketamine), and continuous EEG monitoring targeting seizure or burst suppression."
+        },
+        {
+          "text": "Observe 2 hours to see if seizures self-terminate",
+          "rationale": "Ongoing status epilepticus causes permanent excitotoxic neuronal death and rhabdomyolysis within minutes."
+        },
+        {
+          "text": "Administer IV flumazenil to reset receptors",
+          "rationale": "Flumazenil antagonizes benzodiazepines and catastrophically worsens status epilepticus."
+        },
+        {
+          "text": "Give oral phenytoin via nasogastric tube",
+          "rationale": "Oral antiepileptics are far too slow and erratic for refractory convulsive status epilepticus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F500",
+      "unitId": "W5F-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cushing Triad & Osmotherapy in Impending Herniation",
+      "stem": "A 55-year-old man with a large right subdural hematoma develops sudden BP 208/110 mmHg, HR 44/min, irregular Cheyne-Stokes respirations, and a fixed dilated right pupil (4 mm -> 8 mm). What is the immediate bedside medical therapy while rushing to the operating room?",
+      "options": [
+        {
+          "text": "Infuse 2 liters of hypotonic D5W rapidly",
+          "rationale": "Hypotonic fluids flood brain tissue and precipitate immediate fatal herniation."
+        },
+        {
+          "text": "IV mannitol (0.5–1 g/kg) or 23.4% hypertonic saline",
+          "rationale": "Cushing triad (hypertension, bradycardia, irregular respirations) with a blown ipsilateral pupil indicates uncal herniation from extreme ICP; elevate HOB 30 deg, briefly hyperventilate (PaCO2 30–35 mmHg), and administer immediate IV osmotherapy (mannitol or hypertonic saline) as a bridge to emergent neurosurgical decompression."
+        },
+        {
+          "text": "Lower BP immediately to 100/60 with nitroprusside",
+          "rationale": "Cerebral vasodilators like nitroprusside raise ICP and dropping MAP collapses cerebral perfusion pressure (CPP = MAP - ICP)."
+        },
+        {
+          "text": "Administer IV atropine 1 mg for bradycardia",
+          "rationale": "Bradycardia is a reflex response to severe ICP; treat the intracranial hypertension, not the heart rate."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Hyponatremia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470386/",
+          "locator": "Evaluation and Correction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

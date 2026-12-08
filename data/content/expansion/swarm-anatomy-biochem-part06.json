@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-anatomy-biochem-part06",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5A251",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Von Gierke Disease (GSD Type Ia) Biochemical Profile",
+      "stem": "A 5-month-old infant presents with doll-like facies, massive hepatomegaly, severe fasting hypoglycemia, lactic acidosis, hyperuricemia, and hypertriglyceridemia. Intravenous glucagon fails to raise blood glucose. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Lysosomal acid alpha-1,4-glucosidase",
+          "rationale": "Incorrect. Acid maltase deficiency causes Pompe disease (GSD II) with cardiomegaly and hypotonia, not severe fasting hypoglycemia."
+        },
+        {
+          "text": "Glucose-6-phosphatase in endoplasmic reticulum",
+          "rationale": "Correct. Deficiency of glucose-6-phosphatase (GSD Ia, Von Gierke disease) blocks free glucose release from both glycogenolysis and gluconeogenesis, shunting G6P to lactate, triglycerides, and uric acid."
+        },
+        {
+          "text": "Glycogen debranching enzyme (amylo-1,6)",
+          "rationale": "Incorrect. Debranching enzyme deficiency (Cori disease, GSD III) has normal lactate because gluconeogenesis remains intact."
+        },
+        {
+          "text": "Skeletal muscle glycogen phosphorylase",
+          "rationale": "Incorrect. Muscle phosphorylase deficiency (McArdle disease, GSD V) causes exercise cramps and myoglobinuria without hepatomegaly or hypoglycemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glycogen Storage Disease Type I",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534196/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A252",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "McArdle Disease (GSD Type V) Second Wind Phenomenon",
+      "stem": "A 22-year-old man experiences painful muscle cramps and burgundy-colored urine after sprinting, followed by improved exercise tolerance after a brief rest ('second wind'). Forearm ischemic exercise testing shows a flat venous lactate curve with elevated ammonia. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Liver glycogen phosphorylase (Hers)",
+          "rationale": "Incorrect. Hers disease (GSD VI) affects the liver causing mild fasting hypoglycemia and hepatomegaly, not exercise-induced rhabdomyolysis."
+        },
+        {
+          "text": "Muscle phosphofructokinase (Tarui)",
+          "rationale": "Incorrect. Tarui disease (GSD VII) causes similar cramps plus hemolysis, and classically worsens (rather than improves) after carbohydrate meals."
+        },
+        {
+          "text": "Muscle glycogen phosphorylase (McArdle)",
+          "rationale": "Correct. Myophosphorylase deficiency (GSD V) prevents skeletal muscle glycogenolysis during anaerobic bursts; the second wind occurs as free fatty acids and blood glucose take over."
+        },
+        {
+          "text": "Glycogen branching enzyme (Andersen)",
+          "rationale": "Incorrect. Andersen disease (GSD IV) causes childhood cirrhosis and hepatosplenomegaly."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glycogen Storage Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459277/",
+          "locator": "Classification of Glycogen Storage Disorder",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A253",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Pompe Disease (GSD Type II) Lysosomal Pathology",
+      "stem": "A 4-month-old infant presents with profound hypotonia ('floppy baby'), macroglossia, feeding difficulty, and massive concentric hypertrophic cardiomyopathy with a short PR interval on ECG. Which organelle accumulates glycogen in this disorder?",
+      "options": [
+        {
+          "text": "Mitochondrial matrix of myocytes",
+          "rationale": "Incorrect. Glycogen is not stored inside mitochondria."
+        },
+        {
+          "text": "Smooth endoplasmic reticulum cisternae",
+          "rationale": "Incorrect. Glucose-6-phosphatase resides in the ER membrane, but Pompe disease is a lysosomal storage disorder."
+        },
+        {
+          "text": "Cytoplasmic lipid droplets exclusively",
+          "rationale": "Incorrect. Cytosolic glycogen accumulates in most other GSDs, not lipid droplets."
+        },
+        {
+          "text": "Lysosomes due to acid maltase loss",
+          "rationale": "Correct. Pompe disease (GSD II) is the classic lysosomal GSD caused by deficiency of lysosomal acid alpha-1,4-glucosidase (acid maltase), causing 'Pompe trashes the Pump'."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glycogen Storage Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459277/",
+          "locator": "Classification of Glycogen Storage Disorder",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A254",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Rate-Limiting Step of Glycolysis and Allosteric Control",
+      "stem": "Which enzyme catalyzes the committed, rate-limiting step of glycolysis, and what is its single most potent allosteric activator in hepatocytes during the fed state?",
+      "options": [
+        {
+          "text": "PFK-1 activated by fructose-2,6-bisphosphate",
+          "rationale": "Correct. Phosphofructokinase-1 (PFK-1) converts F6P to F1,6BP and is potently activated by insulin-stimulated fructose-2,6-bisphosphate (via PFK-2) and AMP."
+        },
+        {
+          "text": "Hexokinase activated by glucose-6-phosphate",
+          "rationale": "Incorrect. Hexokinase is inhibited (not activated) by its product glucose-6-phosphate."
+        },
+        {
+          "text": "Pyruvate kinase activated by ATP and alanine",
+          "rationale": "Incorrect. Pyruvate kinase is inhibited by ATP and alanine and activated feed-forward by fructose-1,6-bisphosphate."
+        },
+        {
+          "text": "Glucokinase activated by high citrate levels",
+          "rationale": "Incorrect. Citrate inhibits PFK-1; glucokinase is induced by insulin and sequestered by GKRP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A255",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Hexokinase vs Glucokinase Kinetic Comparison",
+      "stem": "Following a carbohydrate-rich meal, pancreatic beta cells and hepatocytes rapidly phosphorylate large loads of glucose. How do the kinetic properties of glucokinase (hexokinase IV) compare with hexokinase I–III?",
+      "options": [
+        {
+          "text": "Low Km (high affinity) and low Vmax",
+          "rationale": "Incorrect. Low Km and low Vmax describe hexokinase I–III in peripheral tissues."
+        },
+        {
+          "text": "High Km (low affinity) and high Vmax",
+          "rationale": "Correct. Glucokinase has a high Km (~10 mM, acting as a glucose sensor) and high Vmax (high capacity), is induced by insulin, and is NOT feedback-inhibited by G6P."
+        },
+        {
+          "text": "Low Km and strongly inhibited by G6P",
+          "rationale": "Incorrect. Strong G6P feedback inhibition is a feature of hexokinase, not glucokinase."
+        },
+        {
+          "text": "High Km and inhibited by insulin signaling",
+          "rationale": "Incorrect. Insulin induces glucokinase expression rather than inhibiting it."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A256",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "G6PD Deficiency and HMP Shunt NADPH Generation",
+      "stem": "A 24-year-old man develops acute hemolytic anemia with bite cells and Heinz bodies three days after starting primaquine for malaria prophylaxis. Failure to generate which cofactor in the rate-limiting step of the HMP shunt causes erythrocyte oxidative damage?",
+      "options": [
+        {
+          "text": "NADH for cytochrome b5 reductase",
+          "rationale": "Incorrect. NADH is generated in glycolysis and prevents methemoglobinemia, whereas G6PD generates NADPH."
+        },
+        {
+          "text": "FADH2 for glutathione peroxidase",
+          "rationale": "Incorrect. Glutathione reductase uses NADPH (with FAD prosthetic group), and G6PD produces NADPH directly."
+        },
+        {
+          "text": "NADPH to keep glutathione reduced",
+          "rationale": "Correct. Glucose-6-phosphate dehydrogenase (G6PD) is the rate-limiting enzyme of the HMP shunt and is the sole source of NADPH in mature RBCs to regenerate reduced glutathione (GSH)."
+        },
+        {
+          "text": "ATP for sodium-potassium pump",
+          "rationale": "Incorrect. The HMP shunt generates zero ATP; RBC ATP comes from anaerobic glycolysis (pyruvate kinase)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Hexose Monophosphate Pathway",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551687/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A257",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Michaelis-Menten Kinetics: Competitive vs Noncompetitive Inhibition",
+      "stem": "When evaluating a new reversible competitive enzyme inhibitor on a Lineweaver-Burk (1/v vs 1/[S]) double-reciprocal plot, how do the apparent Km and Vmax change?",
+      "options": [
+        {
+          "text": "Km unchanged; Vmax decreases markedly",
+          "rationale": "Incorrect. Unchanged Km with decreased Vmax defines pure noncompetitive inhibition."
+        },
+        {
+          "text": "Both Km and Vmax decrease proportionally",
+          "rationale": "Incorrect. Equal decrease in both Km and Vmax (parallel lines on Lineweaver-Burk) defines uncompetitive inhibition."
+        },
+        {
+          "text": "Km decreases; Vmax increases markedly",
+          "rationale": "Incorrect. Inhibitors never increase Vmax."
+        },
+        {
+          "text": "Apparent Km increases; Vmax unchanged",
+          "rationale": "Correct. Competitive inhibitors compete at the active site (overcome by high [S]), increasing apparent Km (decreasing affinity) while leaving Vmax unchanged (lines intersect on the y-axis)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A258",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Cyanide Poisoning Electron Transport Chain Target",
+      "stem": "A fire victim rescued from burning polyurethane foam presents with severe lactic acidosis, venous blood hyperoxia ('cherry-red' venous blood), and cardiovascular collapse. Which electron transport chain complex is directly inhibited by cyanide and carbon monoxide?",
+      "options": [
+        {
+          "text": "Complex IV (cytochrome c oxidase)",
+          "rationale": "Correct. Cyanide (binding Fe3+) and CO inhibit Complex IV (cytochrome a+a3), halting O2 reduction to H2O and preventing cellular oxygen extraction."
+        },
+        {
+          "text": "Complex I (NADH dehydrogenase)",
+          "rationale": "Incorrect. Complex I is inhibited by rotenone, barbiturates (amobarbital), and piericidin A."
+        },
+        {
+          "text": "Complex III (cytochrome bc1 complex)",
+          "rationale": "Incorrect. Complex III is inhibited by antimycin A and dimercaprol (BAL)."
+        },
+        {
+          "text": "Complex V (F0-F1 ATP synthase)",
+          "rationale": "Incorrect. Complex V (ATP synthase) is inhibited by oligomycin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Oxidative Phosphorylation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A259",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Uncouplers of Oxidative Phosphorylation Mechanism",
+      "stem": "A 29-year-old man who ingested an illicit weight-loss compound (2,4-dinitrophenol) presents with extreme hyperthermia (41.5°C), profuse diaphoresis, tachycardia, and markedly elevated oxygen consumption despite falling cellular ATP levels. How do uncouplers produce these effects?",
+      "options": [
+        {
+          "text": "Block electron flow through Complex IV",
+          "rationale": "Incorrect. Complex IV blockade decreases oxygen consumption rather than increasing it."
+        },
+        {
+          "text": "Dissipate inner mitochondrial proton gradient",
+          "rationale": "Correct. Uncouplers (2,4-DNP, high-dose aspirin, brown fat UCP-1/thermogenin) allow protons to bypass ATP synthase across the inner mitochondrial membrane, releasing energy as heat while accelerating O2 consumption."
+        },
+        {
+          "text": "Directly block F0 proton channel",
+          "rationale": "Incorrect. Oligomycin blocks F0 ATP synthase, which decreases both ATP production and O2 consumption."
+        },
+        {
+          "text": "Inhibit pyruvate entry into mitochondria",
+          "rationale": "Incorrect. Blocking pyruvate transport reduces TCA flux and oxygen uptake."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Oxidative Phosphorylation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A260",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Five Cofactors of Pyruvate Dehydrogenase Complex",
+      "stem": "Both the pyruvate dehydrogenase complex (PDC) and alpha-ketoglutarate dehydrogenase require the exact same five cofactors (derived from four B vitamins plus lipoic acid). Which set lists all five cofactors?",
+      "options": [
+        {
+          "text": "Biotin, B6, B12, folate, and NAD+",
+          "rationale": "Incorrect. Biotin is used by carboxylases (like pyruvate carboxylase), not dehydrogenases."
+        },
+        {
+          "text": "TPP, biotin, FAD, CoA, and vitamin C",
+          "rationale": "Incorrect. Neither biotin nor vitamin C is a cofactor of PDC."
+        },
+        {
+          "text": "TPP, lipoate, CoA, FAD, and NAD+",
+          "rationale": "Correct. PDC, alpha-KGDH, and branched-chain alpha-ketoacid dehydrogenase all require TPP (B1), Lipoic acid, CoA (B5), FAD (B2), and NAD+ (B3) — 'Tender Loving Care For Nancy'."
+        },
+        {
+          "text": "PLP, SAM, THF, NADP+, and heme",
+          "rationale": "Incorrect. These cofactors belong to transamination, methylation, one-carbon transfer, and cytochrome reactions."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Molecular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A261",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Arsenic Poisoning Biochemical Target",
+      "stem": "A rural well-water consumer presents with garlic breath, Mee lines on fingernails, vomiting, and severe lactic acidosis. Arsenite (As3+) inhibits PDC and alpha-ketoglutarate dehydrogenase by binding sulfhydryl groups on which cofactor?",
+      "options": [
+        {
+          "text": "Thiamine pyrophosphate (vitamin B1)",
+          "rationale": "Incorrect. Thiamine deficiency impairs E1 decarboxylation, whereas arsenic binds dithiol groups on lipoic acid."
+        },
+        {
+          "text": "Flavin adenine dinucleotide (B2)",
+          "rationale": "Incorrect. FAD is not the dithiol target of arsenite."
+        },
+        {
+          "text": "Nicotinamide adenine dinucleotide",
+          "rationale": "Incorrect. NAD+ lacks vicinal sulfhydryl groups."
+        },
+        {
+          "text": "Lipoic acid (dihydrolipoate dithiol)",
+          "rationale": "Correct. Trivalent arsenic binds the vicinal sulfhydryl groups of lipoic acid (E2 subunit), halting PDC and alpha-KGDH and causing severe lactic acidosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A262",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Fluoride Blood Collection Tube Glycolysis Inhibition",
+      "stem": "Why are gray-top blood collection tubes containing sodium fluoride used when measuring fasting plasma glucose?",
+      "options": [
+        {
+          "text": "Fluoride inhibits enolase in RBC glycolysis",
+          "rationale": "Correct. Fluoride ions complex with Mg2+ and phosphate to inhibit enolase (2-phosphoglycerate -> PEP), preventing ex vivo glucose consumption by blood cells."
+        },
+        {
+          "text": "Fluoride inhibits hexokinase permanently",
+          "rationale": "Incorrect. Fluoride acts distally at enolase, not hexokinase."
+        },
+        {
+          "text": "Fluoride stimulates RBC gluconeogenesis",
+          "rationale": "Incorrect. Mature RBCs lack mitochondria and cannot perform gluconeogenesis."
+        },
+        {
+          "text": "Fluoride blocks glucose-6-phosphate dehydrogenase",
+          "rationale": "Incorrect. Fluoride specifically targets enolase in glycolysis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A263",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "TCA Cycle Rate-Limiting Enzyme and ATP Yield",
+      "stem": "Which enzyme is the primary rate-limiting regulatory step of the citric acid (TCA) cycle, and how many total ATP equivalents are generated per molecule of acetyl-CoA oxidized through one turn of the TCA cycle (using modern 2.5 ATP/NADH and 1.5 ATP/FADH2)?",
+      "options": [
+        {
+          "text": "Citrate synthase; 12 ATP per acetyl-CoA",
+          "rationale": "Incorrect. 12 ATP uses the outdated 3/2 P:O ratios, and isocitrate dehydrogenase is the primary rate-limiting step."
+        },
+        {
+          "text": "Isocitrate dehydrogenase; 10 ATP per acetyl-CoA",
+          "rationale": "Correct. Isocitrate dehydrogenase is the rate-limiting enzyme; one turn yields 3 NADH (7.5) + 1 FADH2 (1.5) + 1 GTP (1) = 10 ATP per acetyl-CoA."
+        },
+        {
+          "text": "Succinate dehydrogenase; 15 ATP per acetyl-CoA",
+          "rationale": "Incorrect. Succinate dehydrogenase is Complex II and yields FADH2; 10 ATP is produced per acetyl-CoA."
+        },
+        {
+          "text": "Malate dehydrogenase; 32 ATP per acetyl-CoA",
+          "rationale": "Incorrect. 32 ATP is the total yield from one complete molecule of glucose via malate-aspartate shuttle, not one acetyl-CoA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Molecular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A264",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Only Inner Mitochondrial Membrane-Bound TCA Enzyme",
+      "stem": "Seven of the eight enzymes of the citric acid cycle are soluble in the mitochondrial matrix. Which single TCA cycle enzyme is embedded in the inner mitochondrial membrane and directly participates in the electron transport chain?",
+      "options": [
+        {
+          "text": "Aconitase with iron-sulfur cluster",
+          "rationale": "Incorrect. Aconitase is a soluble matrix enzyme inhibited by fluoroacetate."
+        },
+        {
+          "text": "Fumarase hydrating fumarate to malate",
+          "rationale": "Incorrect. Fumarase is a soluble mitochondrial matrix enzyme."
+        },
+        {
+          "text": "Succinate dehydrogenase (Complex II)",
+          "rationale": "Correct. Succinate dehydrogenase is embedded in the inner mitochondrial membrane as Complex II of the ETC, passing electrons via FAD to Coenzyme Q without pumping protons."
+        },
+        {
+          "text": "Succinyl-CoA synthetase making GTP",
+          "rationale": "Incorrect. Succinyl-CoA synthetase (thiokinase) is a soluble matrix enzyme mediating substrate-level phosphorylation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Molecular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A265",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Pyruvate Kinase Deficiency Hemolytic Anemia",
+      "stem": "A 6-year-old boy presents with lifelong nonspherocytic hemolytic anemia, splenomegaly, and elevated erythrocyte 2,3-bisphosphoglycerate (2,3-BPG) with right-shifted oxygen dissociation curve, but NO Heinz bodies. Which glycolytic enzyme is deficient?",
+      "options": [
+        {
+          "text": "Glucose-6-phosphate dehydrogenase",
+          "rationale": "Incorrect. G6PD deficiency produces episodic oxidative hemolysis with Heinz bodies and bite cells."
+        },
+        {
+          "text": "Phosphofructokinase-1 in RBCs",
+          "rationale": "Incorrect. PFK-1 deficiency lowers 2,3-BPG (left-shifting the curve) and causes muscle cramps."
+        },
+        {
+          "text": "Hexokinase I in erythrocytes",
+          "rationale": "Incorrect. Hexokinase deficiency decreases all downstream intermediates including 2,3-BPG."
+        },
+        {
+          "text": "Pyruvate kinase in erythrocytes",
+          "rationale": "Correct. Pyruvate kinase deficiency (2nd most common RBC enzymopathy) impairs terminal ATP generation causing echinocytes/hemolysis while backing up upstream intermediates to elevate 2,3-BPG."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Anaerobic Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546695/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A266",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Rapoport-Luebering Shunt in Erythrocytes",
+      "stem": "At high altitude, erythrocytes increase synthesis of 2,3-BPG via the Rapoport-Luebering shunt to enhance tissue oxygen unloading. Which ATP-generating step of glycolysis is bypassed by this shunt, resulting in zero net ATP gain per glucose routed through it?",
+      "options": [
+        {
+          "text": "Phosphoglycerate kinase step",
+          "rationale": "Correct. Bisphosphoglycerate mutase converts 1,3-BPG to 2,3-BPG, bypassing the substrate-level ATP-generating phosphoglycerate kinase reaction."
+        },
+        {
+          "text": "Pyruvate kinase terminal step",
+          "rationale": "Incorrect. 2,3-BPG re-enters glycolysis as 3-phosphoglycerate and still traverses pyruvate kinase."
+        },
+        {
+          "text": "Hexokinase initial priming step",
+          "rationale": "Incorrect. Hexokinase consumes ATP rather than generating it."
+        },
+        {
+          "text": "Aldolase cleavage reaction step",
+          "rationale": "Incorrect. Aldolase neither consumes nor generates ATP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A267",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Classic Galactosemia vs Galactokinase Deficiency",
+      "stem": "A 10-day-old breastfed newborn develops vomiting, jaundice, hepatomegaly, bilateral cataracts, reducing substances in urine (negative glucose oxidase), and E. coli neonatal sepsis. Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Galactokinase (GALK) first step",
+          "rationale": "Incorrect. Galactokinase deficiency causes isolated juvenile cataracts (from galactitol) without liver failure, jaundice, or sepsis."
+        },
+        {
+          "text": "Galactose-1-phosphate uridyltransferase (GALT)",
+          "rationale": "Correct. GALT deficiency (classic galactosemia) causes toxic accumulation of galactose-1-phosphate (liver/brain damage) and galactitol (cataracts), predisposing to E. coli sepsis."
+        },
+        {
+          "text": "Aldolase B in hepatic fructose pathway",
+          "rationale": "Incorrect. Aldolase B deficiency (hereditary fructose intolerance) presents after weaning onto fruit/sucrose, not on breastmilk (lactose)."
+        },
+        {
+          "text": "Fructokinase in hepatic cytosol",
+          "rationale": "Incorrect. Essential fructosuria (fructokinase deficiency) is completely benign and asymptomatic."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A268",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Hereditary Fructose Intolerance Hypoglycemia Mechanism",
+      "stem": "A 6-month-old infant develops severe hypoglycemia, vomiting, and hepatomegaly shortly after fruit juices and honey are introduced into his diet. Deficiency of aldolase B causes intracellular accumulation of fructose-1-phosphate, which induces hypoglycemia by:",
+      "options": [
+        {
+          "text": "Stimulating pancreatic insulin hypersecretion",
+          "rationale": "Incorrect. Hypoglycemia is caused by hepatic phosphate depletion, not hyperinsulinemia."
+        },
+        {
+          "text": "Directly inhibiting intestinal GLUT5 uptake",
+          "rationale": "Incorrect. Fructose enters hepatocytes normally and is phosphorylated by fructokinase."
+        },
+        {
+          "text": "Trapping inorganic phosphate and blocking glycogenolysis",
+          "rationale": "Correct. Accumulation of fructose-1-phosphate sequesters intracellular inorganic phosphate (Pi), depleting ATP and inhibiting both glycogenolysis and gluconeogenesis."
+        },
+        {
+          "text": "Activating hepatic glucose-6-phosphatase",
+          "rationale": "Incorrect. Activating G6Pase would release glucose rather than cause hypoglycemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A269",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Four Unique Irreversible Bypass Enzymes of Gluconeogenesis",
+      "stem": "To bypass the three irreversible steps of glycolysis during fasting, hepatic gluconeogenesis uses four dedicated enzymes. Which enzyme converts mitochondrial oxaloacetate to phosphoenolpyruvate (PEP) using GTP?",
+      "options": [
+        {
+          "text": "Pyruvate carboxylase (biotin-dependent)",
+          "rationale": "Incorrect. Pyruvate carboxylase converts pyruvate to oxaloacetate using ATP and biotin."
+        },
+        {
+          "text": "Fructose-1,6-bisphosphatase (rate-limiting)",
+          "rationale": "Incorrect. FBPase-1 converts F1,6BP to F6P and is the rate-limiting step of gluconeogenesis."
+        },
+        {
+          "text": "Glucose-6-phosphatase (ER membrane)",
+          "rationale": "Incorrect. G6Pase catalyzes the final dephosphorylation of G6P to free glucose."
+        },
+        {
+          "text": "Phosphoenolpyruvate carboxykinase (PEPCK)",
+          "rationale": "Correct. PEPCK converts oxaloacetate to PEP consuming GTP (and releasing CO2); its transcription is strongly induced by glucagon and cortisol."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A270",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Alcohol-Induced Fasting Hypoglycemia Mechanism",
+      "stem": "A malnourished chronic alcoholic is brought to the emergency department with severe hypoglycemia and lactic acidosis after a binge without food. How does acute ethanol metabolism directly impair hepatic gluconeogenesis?",
+      "options": [
+        {
+          "text": "High NADH/NAD+ ratio shifts OAA to malate",
+          "rationale": "Correct. Alcohol and aldehyde dehydrogenases generate excess NADH, driving pyruvate to lactate and oxaloacetate to malate—depleting the substrates needed for gluconeogenesis."
+        },
+        {
+          "text": "Ethanol directly destroys pancreatic alpha cells",
+          "rationale": "Incorrect. Ethanol inhibits gluconeogenesis biochemically via redox imbalance, not by destroying alpha cells."
+        },
+        {
+          "text": "Acetaldehyde activates hepatic glycogen synthase",
+          "rationale": "Incorrect. Glycogen stores are already depleted in fasting alcoholics."
+        },
+        {
+          "text": "Low NADH/NAD+ ratio halts beta-oxidation",
+          "rationale": "Incorrect. Ethanol creates a HIGH (not low) NADH/NAD+ ratio, which also impairs fatty acid oxidation and causes steatosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Anaerobic Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546695/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A271",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Transketolase Cofactor in Non-Oxidative HMP Shunt",
+      "stem": "To assess functional thiamine (vitamin B1) nutritional status in a patient suspected of Wernicke encephalopathy, clinicians measure the activity of which red blood cell enzyme before and after adding thiamine pyrophosphate?",
+      "options": [
+        {
+          "text": "Erythrocyte glutathione reductase",
+          "rationale": "Incorrect. RBC glutathione reductase activation coefficient tests riboflavin (vitamin B2 / FAD) status."
+        },
+        {
+          "text": "Erythrocyte transketolase activity",
+          "rationale": "Correct. Transketolase catalyzes two-carbon transfers in the non-oxidative phase of the HMP shunt and strictly requires TPP (vitamin B1)."
+        },
+        {
+          "text": "Erythrocyte transaldolase activity",
+          "rationale": "Incorrect. Transaldolase transfers three-carbon units and does NOT require thiamine pyrophosphate."
+        },
+        {
+          "text": "Erythrocyte alanine transaminase",
+          "rationale": "Incorrect. Transaminases require pyridoxal phosphate (vitamin B6), not thiamine."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Hexose Monophosphate Pathway",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551687/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A272",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cori Cycle vs Cahill (Glucose-Alanine) Cycle",
+      "stem": "During intense anaerobic sprinting, skeletal muscle exports lactate to the liver, where it is reconverted to glucose via gluconeogenesis and returned to muscle (Cori cycle). What is the net energetic cost of one complete turn of the Cori cycle?",
+      "options": [
+        {
+          "text": "Net gain of 2 ATP per cycle",
+          "rationale": "Incorrect. Gluconeogenesis consumes 6 ATP equivalents while glycolysis yields 2 ATP, creating a net energy deficit."
+        },
+        {
+          "text": "Net cost of 2 ATP per cycle",
+          "rationale": "Incorrect. 6 ATP consumed minus 2 ATP gained equals a net cost of 4 ATP, not 2."
+        },
+        {
+          "text": "Net cost of 4 ATP per cycle",
+          "rationale": "Correct. Muscle glycolysis produces 2 ATP, whereas hepatic gluconeogenesis consumes 6 ATP equivalents (4 ATP + 2 GTP), shifting the metabolic burden to the liver at a net cost of 4 ATP."
+        },
+        {
+          "text": "Zero net ATP change per cycle",
+          "rationale": "Incorrect. The Cori cycle is energetically expensive overall, costing 4 high-energy phosphate bonds."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Anaerobic Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546695/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A273",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Pyruvate Carboxylase Obligate Allosteric Activator",
+      "stem": "During prolonged fasting, rising fatty acid beta-oxidation floods hepatocyte mitochondria with acetyl-CoA. Acetyl-CoA cannot be converted directly into glucose, yet it strongly drives gluconeogenesis by serving as the obligate allosteric activator of which enzyme?",
+      "options": [
+        {
+          "text": "Pyruvate dehydrogenase complex",
+          "rationale": "Incorrect. Acetyl-CoA inhibits (not activates) pyruvate dehydrogenase complex."
+        },
+        {
+          "text": "Phosphofructokinase-1 in cytosol",
+          "rationale": "Incorrect. Citrate (from acetyl-CoA) inhibits PFK-1 to slow glycolysis."
+        },
+        {
+          "text": "Glycogen synthase in hepatocytes",
+          "rationale": "Incorrect. Glycogen synthase is activated by glucose-6-phosphate and insulin, not acetyl-CoA."
+        },
+        {
+          "text": "Pyruvate carboxylase in mitochondria",
+          "rationale": "Correct. Acetyl-CoA is the obligate allosteric activator of pyruvate carboxylase (pyruvate -> oxaloacetate), diverting pyruvate toward gluconeogenesis while inhibiting PDH."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Molecular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A274",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Malate-Aspartate vs Glycerol-3-Phosphate Shuttle ATP Yield",
+      "stem": "Because the inner mitochondrial membrane is impermeable to cytosolic NADH, cells use shuttles to transfer reducing equivalents. Why does aerobic oxidation of one glucose yield 32 ATP in heart/liver versus 30 ATP in skeletal muscle/brain?",
+      "options": [
+        {
+          "text": "Malate-aspartate regenerates mitochondrial NADH",
+          "rationale": "Correct. Heart and liver use the malate-aspartate shuttle to produce mitochondrial NADH (2.5 ATP each -> 32 total), whereas skeletal muscle/brain use glycerol-3-phosphate shuttle producing FADH2 (1.5 ATP each -> 30 total)."
+        },
+        {
+          "text": "Glycerol-3-phosphate bypasses Complex IV",
+          "rationale": "Incorrect. Glycerol-3-phosphate shuttle delivers electrons to CoQ (bypassing Complex I, not Complex IV)."
+        },
+        {
+          "text": "Heart muscle performs extra substrate phosphorylation",
+          "rationale": "Incorrect. Substrate-level phosphorylation steps in glycolysis and TCA are identical in all tissues."
+        },
+        {
+          "text": "Brain lacks pyruvate dehydrogenase complex",
+          "rationale": "Incorrect. The brain relies heavily on PDH and aerobic TCA oxidation of glucose."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Oxidative Phosphorylation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A275",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Sorbitol (Polyol) Pathway Diabetic Complications",
+      "stem": "A 55-year-old man with poorly controlled diabetes develops bilateral cortical cataracts and peripheral neuropathy due to osmotic swelling of lens fibers and Schwann cells. Which enzyme reduces excess glucose to sorbitol using NADPH, and why do lens and Schwann cells trap sorbitol?",
+      "options": [
+        {
+          "text": "Hexokinase; they lack glucose-6-phosphatase",
+          "rationale": "Incorrect. Sorbitol is generated by aldose reductase, not hexokinase."
+        },
+        {
+          "text": "Aldose reductase; they lack sorbitol dehydrogenase",
+          "rationale": "Correct. Aldose reductase converts glucose to sorbitol (consuming NADPH); lens, retina, kidney, and Schwann cells have very low/absent sorbitol dehydrogenase, trapping osmotically active sorbitol."
+        },
+        {
+          "text": "Sorbitol dehydrogenase; they lack aldose reductase",
+          "rationale": "Incorrect. Seminal vesicles and liver possess sorbitol dehydrogenase to convert sorbitol into fructose."
+        },
+        {
+          "text": "Aldolase B; they lack fructokinase activity",
+          "rationale": "Incorrect. Aldolase B is involved in dietary fructose cleavage in liver/kidney, not the polyol pathway."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Hexose Monophosphate Pathway",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551687/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A276",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "GLUT Transporters Tissue Specificity and Insulin Dependence",
+      "stem": "Which glucose transporter is stored in intracellular vesicles of skeletal muscle and adipose tissue and translocates to the plasma membrane strictly in response to insulin signaling?",
+      "options": [
+        {
+          "text": "GLUT-1 in erythrocytes and BBB",
+          "rationale": "Incorrect. GLUT-1 is insulin-independent and mediates basal glucose uptake in RBCs and brain."
+        },
+        {
+          "text": "GLUT-2 in liver and beta cells",
+          "rationale": "Incorrect. GLUT-2 is a high-Km, bidirectional, insulin-independent transporter in liver, pancreas, and kidney."
+        },
+        {
+          "text": "GLUT-4 in skeletal muscle and fat",
+          "rationale": "Correct. GLUT-4 is the classic insulin-dependent (and exercise-stimulated) glucose transporter in skeletal muscle, cardiac muscle, and adipose tissue."
+        },
+        {
+          "text": "GLUT-5 in small intestine and sperm",
+          "rationale": "Incorrect. GLUT-5 is an insulin-independent fructose transporter."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A277",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Glycogen Storage Disease Type Ib Neutropenia",
+      "stem": "A 1-year-old child has fasting hypoglycemia, lactic acidosis, hepatomegaly, and additionally suffers recurrent severe bacterial abscesses, oral ulcers, and inflammatory bowel disease due to neutropenia. Which defect distinguishes GSD Ib from GSD Ia?",
+      "options": [
+        {
+          "text": "Deficiency of glycogenin primer protein",
+          "rationale": "Incorrect. Glycogenin deficiency (GSD XV) causes cardiomyopathy and muscle weakness."
+        },
+        {
+          "text": "Deficiency of lysosomal LAMP-2 protein",
+          "rationale": "Incorrect. LAMP-2 deficiency causes Danon disease (GSD IIb) with cardiomyopathy and intellectual disability."
+        },
+        {
+          "text": "Deficiency of liver glycogen synthase",
+          "rationale": "Incorrect. Liver glycogen synthase deficiency (GSD 0) causes fasting ketotic hypoglycemia without hepatomegaly."
+        },
+        {
+          "text": "Deficiency of G6P translocase (SLC37A4)",
+          "rationale": "Correct. GSD Ib is caused by deficiency of the ER glucose-6-phosphate transporter (translocase), producing Von Gierke metabolic signs PLUS neutropenia and neutrophil dysfunction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glycogen Storage Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459277/",
+          "locator": "Prognosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A278",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Glycogen Synthesis Primer and Rate-Limiting Enzyme",
+      "stem": "De novo glycogen synthesis begins with autoglycosylation of a tyrosine residue on the primer protein glycogenin, followed by chain elongation forming alpha-1,4-glycosidic bonds. Which enzyme catalyzes the rate-limiting step of glycogenesis, and what is its active glucose donor?",
+      "options": [
+        {
+          "text": "Glycogen synthase using UDP-glucose",
+          "rationale": "Correct. Glycogen synthase transfers glucose from UDP-glucose to form alpha-1,4 linkages; it is activated by insulin (dephosphorylation via protein phosphatase-1) and G6P."
+        },
+        {
+          "text": "Glycogen phosphorylase using glucose-1-P",
+          "rationale": "Incorrect. Glycogen phosphorylase catalyzes glycogen breakdown (glycogenolysis), not synthesis."
+        },
+        {
+          "text": "Branching enzyme using ADP-glucose",
+          "rationale": "Incorrect. Branching enzyme transfers alpha-1,4 oligosaccharide blocks to create alpha-1,6 branches without using ADP-glucose."
+        },
+        {
+          "text": "Hexokinase IV using free ATP-glucose",
+          "rationale": "Incorrect. Glucokinase phosphorylates glucose to G6P, not directly onto glycogen."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glycogen Storage Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459277/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A279",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pyruvate Dehydrogenase Complex Deficiency Treatment",
+      "stem": "An infant presents with congenital lactic acidosis, developmental delay, and elevated serum pyruvate and alanine with a normal lactate-to-pyruvate ratio. Which dietary strategy is recommended for pyruvate dehydrogenase complex (PDC) deficiency?",
+      "options": [
+        {
+          "text": "High-carbohydrate diet with frequent sucrose",
+          "rationale": "Incorrect. Carbohydrates generate more pyruvate, worsening lactic acidosis."
+        },
+        {
+          "text": "Ketogenic diet rich in lysine and leucine",
+          "rationale": "Correct. A high-fat ketogenic diet plus purely ketogenic amino acids (lysine, leucine) generates acetyl-CoA directly, bypassing the defective PDC."
+        },
+        {
+          "text": "High-protein diet rich in alanine",
+          "rationale": "Incorrect. Alanine transaminates directly into pyruvate, worsening lactic acidosis."
+        },
+        {
+          "text": "Strict fat-free diet with medium-chain carbs",
+          "rationale": "Incorrect. Avoiding fat removes the only clean acetyl-CoA energy source."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A280",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Hormonal Regulation of Bifunctional PFK-2/FBPase-2",
+      "stem": "During fasting, glucagon elevates hepatocyte cAMP and activates protein kinase A (PKA), which phosphorylates the bifunctional enzyme PFK-2/FBPase-2. What is the immediate metabolic consequence?",
+      "options": [
+        {
+          "text": "PFK-2 activated; fructose-2,6-BP rises",
+          "rationale": "Incorrect. Dephosphorylation (insulin), not phosphorylation (glucagon), activates PFK-2."
+        },
+        {
+          "text": "Glycolysis accelerates; gluconeogenesis halts",
+          "rationale": "Incorrect. Glucagon inhibits hepatic glycolysis and stimulates gluconeogenesis."
+        },
+        {
+          "text": "FBPase-2 activated; fructose-2,6-BP falls",
+          "rationale": "Correct. PKA phosphorylation activates FBPase-2 and inhibits PFK-2, lowering fructose-2,6-bisphosphate, thereby inhibiting PFK-1 (glycolysis) and releasing FBPase-1 (gluconeogenesis)."
+        },
+        {
+          "text": "Pyruvate kinase activated; PEP depletes",
+          "rationale": "Incorrect. PKA phosphorylates and INHIBITS hepatic pyruvate kinase during fasting."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A281",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Electron Transport Chain Proton-Pumping Complexes",
+      "stem": "Which electron transport chain complexes pump protons (H+) from the mitochondrial matrix into the intermembrane space to establish the electrochemical proton-motive force?",
+      "options": [
+        {
+          "text": "Complexes I, II, III, and IV",
+          "rationale": "Incorrect. Complex II (succinate dehydrogenase) does NOT pump protons."
+        },
+        {
+          "text": "Complexes II, III, and IV only",
+          "rationale": "Incorrect. Complex I pumps 4 H+, while Complex II pumps 0 H+."
+        },
+        {
+          "text": "Complexes I, II, and V only",
+          "rationale": "Incorrect. Complex V allows protons to flow back down their gradient to synthesize ATP."
+        },
+        {
+          "text": "Complexes I, III, and IV only",
+          "rationale": "Correct. Only Complexes I (4 H+), III (4 H+), and IV (2 H+) pump protons across the inner mitochondrial membrane; Complex II pumps none (explaining why FADH2 yields 1.5 ATP vs 2.5 ATP for NADH)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Oxidative Phosphorylation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A282",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Suicide Inhibition vs Allosteric Enzyme Regulation",
+      "stem": "Allopurinol is converted by xanthine oxidase into oxypurinol, which then binds tightly to the enzyme's active site and irreversibly inactivates it. Similarly, aspirin irreversibly acetylates a serine residue in COX-1/COX-2. What term describes an inhibitor that must be catalytically activated by its target enzyme before irreversibly binding it?",
+      "options": [
+        {
+          "text": "Suicide (mechanism-based) inhibition",
+          "rationale": "Correct. Suicide inhibitors (e.g., allopurinol, 5-FU/FdUMP, clavulanate, selegiline, omeprazole) are unreactive substrates until the target enzyme's own catalytic mechanism converts them into a covalent/tight-binding inactivator."
+        },
+        {
+          "text": "Pure competitive reversible inhibition",
+          "rationale": "Incorrect. Pure competitive inhibitors bind reversibly without catalytic conversion."
+        },
+        {
+          "text": "Feedback allosteric heterotropic inhibition",
+          "rationale": "Incorrect. Allosteric inhibitors bind non-covalently at an allosteric site distinct from the active site."
+        },
+        {
+          "text": "Uncompetitive enzyme-substrate trapping",
+          "rationale": "Incorrect. Uncompetitive inhibitors bind reversibly to the ES complex without catalytic activation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A283",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "IDH1/IDH2 Gain-of-Function Mutation in Glioma and AML",
+      "stem": "A 38-year-old patient with secondary glioblastoma carries an IDH1/IDH2 mutation. Instead of oxidizing isocitrate to alpha-ketoglutarate, the mutant enzyme reduces alpha-ketoglutarate into which oncometabolite that inhibits DNA/histone demethylases?",
+      "options": [
+        {
+          "text": "Succinate accumulating in matrix",
+          "rationale": "Incorrect. Succinate accumulates in SDH-mutant paragangliomas/pheochromocytomas."
+        },
+        {
+          "text": "2-Hydroxyglutarate (2-HG) oncometabolite",
+          "rationale": "Correct. Mutant IDH1/IDH2 converts alpha-ketoglutarate into 2-hydroxyglutarate (2-HG), competitively inhibiting TET DNA demethylases and causing a CpG island methylator phenotype."
+        },
+        {
+          "text": "Fumarate accumulating in cytosol",
+          "rationale": "Incorrect. Fumarate accumulates in fumarate hydratase deficiency (HLRCC)."
+        },
+        {
+          "text": "Citrate exported to cytoplasm",
+          "rationale": "Incorrect. Citrate is a normal TCA intermediate for fatty acid synthesis, not the IDH mutant product."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A284",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "IUBMB Enzyme Classification Six Major Classes",
+      "stem": "Pyruvate carboxylase joins pyruvate and bicarbonate using ATP hydrolysis to form oxaloacetate. Under the International Union of Biochemistry and Molecular Biology (IUBMB) classification, which enzyme class catalyzes bond formation coupled to ATP hydrolysis?",
+      "options": [
+        {
+          "text": "Lyases (non-hydrolytic cleavage/addition)",
+          "rationale": "Incorrect. Lyases (Class 4, e.g., aldolase, fumarase) cleave or form bonds WITHOUT water or ATP hydrolysis."
+        },
+        {
+          "text": "Transferases (functional group transfer)",
+          "rationale": "Incorrect. Transferases (Class 2, e.g., kinases, transaminases) transfer a group from one molecule to another."
+        },
+        {
+          "text": "Ligases (synthetases/carboxylases with ATP)",
+          "rationale": "Correct. Ligases (Class 6, e.g., pyruvate carboxylase, DNA ligase, fatty acyl-CoA synthetase) join two molecules coupled to ATP/NTP hydrolysis."
+        },
+        {
+          "text": "Isomerases (intramolecular rearrangement)",
+          "rationale": "Incorrect. Isomerases (Class 5, e.g., mutases, epimerases) rearrange atoms within a single molecule."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A285",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cori Disease (GSD Type III) vs Von Gierke Disease",
+      "stem": "A 2-year-old child presents with fasting ketotic hypoglycemia, hepatomegaly, mild myopathy, and normal serum lactate levels. Liver biopsy reveals accumulation of abnormally short outer glycogen chains (limit dextrins). Which enzyme is deficient?",
+      "options": [
+        {
+          "text": "Glucose-6-phosphatase (GSD Ia)",
+          "rationale": "Incorrect. Von Gierke disease shows normal glycogen structure and severe lactic acidosis."
+        },
+        {
+          "text": "Glycogen branching enzyme (GSD IV)",
+          "rationale": "Incorrect. Andersen disease (GSD IV) accumulates very long, unbranched amylopectin-like chains."
+        },
+        {
+          "text": "Liver phosphorylase kinase (GSD IX)",
+          "rationale": "Incorrect. Phosphorylase kinase deficiency causes mild hepatomegaly without limit dextrin accumulation."
+        },
+        {
+          "text": "Glycogen debranching enzyme (GSD III)",
+          "rationale": "Correct. Cori disease (GSD III) is caused by alpha-1,6-glucosidase (debranching enzyme) deficiency, leaving short-branched limit dextrins while sparing gluconeogenesis (normal lactate)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glycogen Storage Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459277/",
+          "locator": "Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A286",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Anaplerotic Reactions Replenishing TCA Intermediates",
+      "stem": "When TCA cycle intermediates are siphoned off for amino acid or heme biosynthesis, anaplerotic reactions replenish them. Which reaction is the single most important anaplerotic reaction in human liver and kidney?",
+      "options": [
+        {
+          "text": "Pyruvate carboxylase forming oxaloacetate",
+          "rationale": "Correct. Pyruvate carboxylase converts pyruvate + CO2 + ATP into oxaloacetate, directly replenishing the TCA cycle."
+        },
+        {
+          "text": "Citrate synthase forming six-carbon citrate",
+          "rationale": "Incorrect. Citrate synthase consumes oxaloacetate and is a core cycle reaction, not anaplerotic."
+        },
+        {
+          "text": "Pyruvate dehydrogenase forming acetyl-CoA",
+          "rationale": "Incorrect. Acetyl-CoA carbons are lost as 2 CO2 per turn and cannot produce net synthesis of TCA intermediates."
+        },
+        {
+          "text": "Lactate dehydrogenase forming L-lactate",
+          "rationale": "Incorrect. LDH regenerates NAD+ in anaerobic glycolysis without replenishing TCA intermediates."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Molecular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A287",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Fluoroacetate Rodenticide Lethal Synthesis",
+      "stem": "Ingestion of the rodenticide sodium fluoroacetate inhibits the citric acid cycle after the cell converts it into fluorocitrate ('lethal synthesis'). Which TCA cycle enzyme is directly inhibited by fluorocitrate?",
+      "options": [
+        {
+          "text": "Isocitrate dehydrogenase (NAD+-linked)",
+          "rationale": "Incorrect. Fluorocitrate acts one step upstream on aconitase."
+        },
+        {
+          "text": "Aconitase (citrate to isocitrate)",
+          "rationale": "Correct. Fluorocitrate potently and irreversibly inhibits aconitase, causing massive citrate accumulation and halting the TCA cycle."
+        },
+        {
+          "text": "Succinate dehydrogenase (Complex II)",
+          "rationale": "Incorrect. Succinate dehydrogenase is competitively inhibited by malonate, not fluorocitrate."
+        },
+        {
+          "text": "Malate dehydrogenase (final step)",
+          "rationale": "Incorrect. Malate dehydrogenase is not the target of fluorocitrate."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Molecular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A288",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Calcium Activation of Muscle Glycogenolysis",
+      "stem": "During voluntary skeletal muscle contraction, glycogenolysis accelerates instantly even before epinephrine levels rise. How does sarcoplasmic Ca2+ directly activate glycogenolysis in skeletal muscle?",
+      "options": [
+        {
+          "text": "Activates glucagon receptors on sarcolemma",
+          "rationale": "Incorrect. Skeletal muscle completely lacks glucagon receptors."
+        },
+        {
+          "text": "Directly phosphorylates glycogen synthase",
+          "rationale": "Incorrect. Ca2+ is not a kinase; it acts via calmodulin."
+        },
+        {
+          "text": "Binds calmodulin subunit of phosphorylase kinase",
+          "rationale": "Correct. Calmodulin is the delta subunit of phosphorylase kinase; Ca2+ binding partially activates phosphorylase kinase even without PKA phosphorylation, coupling contraction to glycogen breakdown."
+        },
+        {
+          "text": "Inhibits phosphodiesterase to raise cGMP",
+          "rationale": "Incorrect. Muscle glycogenolysis is coupled via Ca2+-calmodulin and AMP, not cGMP."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glycogen Storage Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459277/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A289",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Standard Free Energy (Delta G) and Reaction Spontaneity",
+      "stem": "In cellular bioenergetics, an endergonic biosynthetic reaction with a positive standard free energy change (+15 kJ/mol) can proceed spontaneously in vivo when coupled to ATP hydrolysis (-30.5 kJ/mol) because:",
+      "options": [
+        {
+          "text": "Enzymes lower the overall Delta G",
+          "rationale": "Incorrect. Enzymes lower activation energy (Ea) to speed up equilibrium, but NEVER alter the thermodynamic Delta G."
+        },
+        {
+          "text": "Entropy of the cell decreases to zero",
+          "rationale": "Incorrect. Spontaneity requires negative net Delta G (Delta H - T Delta S < 0)."
+        },
+        {
+          "text": "ATP directly lowers the Michaelis Km",
+          "rationale": "Incorrect. Thermodynamic coupling changes net Delta G, not merely Km."
+        },
+        {
+          "text": "Free energy changes are additive overall",
+          "rationale": "Correct. Because Delta G is a state function, coupling an endergonic step (+15) to exergonic ATP hydrolysis (-30.5) yields a negative net Delta G (-15.5 kJ/mol), driving the pathway forward."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Oxidative Phosphorylation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A290",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Chronic Granulomatous Disease and NADPH Oxidase",
+      "stem": "A 3-year-old boy suffers recurrent catalase-positive bacterial and fungal infections (Staphylococcus aureus, Aspergillus) with a negative nitroblue tetrazolium (NBT) / dihydrorhodamine (DHR) respiratory burst test. Which HMP shunt product is required by neutrophil NADPH oxidase?",
+      "options": [
+        {
+          "text": "NADPH for superoxide radical generation",
+          "rationale": "Correct. Phagocyte NADPH oxidase transfers electrons from HMP shunt-derived NADPH to molecular oxygen to generate superoxide (O2•-) during the respiratory burst."
+        },
+        {
+          "text": "Ribose-5-phosphate for DNA replication",
+          "rationale": "Incorrect. Ribose-5-phosphate is used for nucleotide synthesis, not the phagocytic respiratory burst."
+        },
+        {
+          "text": "NADH for myeloperoxidase bleach formation",
+          "rationale": "Incorrect. Myeloperoxidase uses H2O2 + Cl- to make HOCl, driven initially by NADPH oxidase."
+        },
+        {
+          "text": "FADH2 for nitric oxide synthase",
+          "rationale": "Incorrect. Respiratory burst superoxide generation specifically requires NADPH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Hexose Monophosphate Pathway",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551687/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A291",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Glycogen Phosphorylase Vitamin B6 Requirement",
+      "stem": "Over 75% of the total vitamin B6 (pyridoxal phosphate, PLP) stored in the human body resides in skeletal muscle bound to a single enzyme. Which enzyme requires PLP as a covalently bound prosthetic group (acting as an acid-base phosphate catalyst)?",
+      "options": [
+        {
+          "text": "Glycogen synthase in muscle",
+          "rationale": "Incorrect. Glycogen synthase does not require pyridoxal phosphate."
+        },
+        {
+          "text": "Glycogen phosphorylase in muscle",
+          "rationale": "Correct. Glycogen phosphorylase uniquely requires PLP (vitamin B6), using the phosphate group of PLP (rather than the aldehyde group used by transaminases) for phosphorolysis."
+        },
+        {
+          "text": "Pyruvate kinase in muscle",
+          "rationale": "Incorrect. Pyruvate kinase requires Mg2+ and K+, not PLP."
+        },
+        {
+          "text": "Creatine kinase in muscle",
+          "rationale": "Incorrect. Creatine kinase requires Mg2+, not vitamin B6."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Glycogen Storage Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459277/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A292",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Warburg Effect in Rapidly Proliferating Tumor Cells",
+      "stem": "FDG-PET imaging detects solid malignancies because cancer cells avidly take up glucose and convert it predominantly to lactate even in the presence of abundant oxygen (aerobic glycolysis / Warburg effect). What is the primary selective advantage of the Warburg effect for tumor cells?",
+      "options": [
+        {
+          "text": "Produces more ATP per glucose than ETC",
+          "rationale": "Incorrect. Anaerobic/aerobic glycolysis yields only 2 ATP/glucose versus 30–32 ATP via oxidative phosphorylation."
+        },
+        {
+          "text": "Eliminates all need for glutamine uptake",
+          "rationale": "Incorrect. Tumor cells also heavily utilize glutamine for anaplerosis and nitrogen."
+        },
+        {
+          "text": "Supplies glycolytic intermediates for biosynthesis",
+          "rationale": "Correct. High glycolytic flux diverts intermediates into the HMP shunt (ribose, NADPH), serine/glycine synthesis, and lipid precursors needed for rapid cell division."
+        },
+        {
+          "text": "Prevents extracellular tumor microenvironment acidosis",
+          "rationale": "Incorrect. Lactate export actually acidifies the tumor microenvironment, promoting invasion and immune evasion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Anaerobic Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546695/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A293",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Substrate-Level Phosphorylation Steps in Glucose Oxidation",
+      "stem": "Which three enzymes catalyze substrate-level phosphorylation (direct formation of ATP or GTP without the electron transport chain) during complete aerobic oxidation of glucose?",
+      "options": [
+        {
+          "text": "Hexokinase, PFK-1, and citrate synthase",
+          "rationale": "Incorrect. Hexokinase and PFK-1 consume ATP rather than generate it."
+        },
+        {
+          "text": "GAPDH, isocitrate DH, and malate DH",
+          "rationale": "Incorrect. Those three enzymes generate NADH, not direct ATP/GTP."
+        },
+        {
+          "text": "Enolase, aldolase, and fumarase",
+          "rationale": "Incorrect. None of those three enzymes synthesize ATP or GTP."
+        },
+        {
+          "text": "Phosphoglycerate kinase, pyruvate kinase, succinyl-CoA synthetase",
+          "rationale": "Correct. Phosphoglycerate kinase and pyruvate kinase (glycolysis) generate ATP, and succinyl-CoA synthetase (TCA) generates GTP via substrate-level phosphorylation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A294",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Cardiac Troponin vs CK-MB Isoenzyme Kinetics",
+      "stem": "A 58-year-old man experiences chest pain 4 days after an initial acute myocardial infarction. Which cardiac biomarker is most useful for detecting reinfarction at day 4 because it returns to baseline within 48–72 hours whereas troponin remains elevated for 7–10 days?",
+      "options": [
+        {
+          "text": "Creatine kinase-MB (CK-MB)",
+          "rationale": "Correct. CK-MB rises in 4–6 h, peaks at 24 h, and normalizes by 48–72 h, making a second spike diagnostic of early reinfarction."
+        },
+        {
+          "text": "Cardiac troponin I (cTnI)",
+          "rationale": "Incorrect. Troponin I remains elevated for 7–10 days, making it harder to distinguish reinfarction from the initial event without serial trending."
+        },
+        {
+          "text": "Lactate dehydrogenase-1 (LDH-1)",
+          "rationale": "Incorrect. LDH rises late (24–48 h) and stays elevated for 7–14 days."
+        },
+        {
+          "text": "Serum myoglobin alone",
+          "rationale": "Incorrect. Myoglobin is rapid but completely non-specific for cardiac versus skeletal muscle injury."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A295",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Mitochondrial DNA Inheritance and ETC Subunits",
+      "stem": "In Leber hereditary optic neuropathy (LHON), a maternal mitochondrial DNA (mtDNA) point mutation impairs Complex I. Which single ETC complex is encoded ENTIRELY by nuclear DNA with zero subunits encoded by mtDNA?",
+      "options": [
+        {
+          "text": "Complex I (NADH dehydrogenase)",
+          "rationale": "Incorrect. Complex I contains 7 mtDNA-encoded subunits (common site of LHON mutations)."
+        },
+        {
+          "text": "Complex II (succinate dehydrogenase)",
+          "rationale": "Correct. Complex II is the ONLY oxidative phosphorylation complex encoded 100% by nuclear DNA; Complexes I, III, IV, and V all contain both nuclear and mtDNA subunits."
+        },
+        {
+          "text": "Complex IV (cytochrome c oxidase)",
+          "rationale": "Incorrect. Complex IV contains 3 core catalytic subunits encoded by mtDNA."
+        },
+        {
+          "text": "Complex V (F0-F1 ATP synthase)",
+          "rationale": "Incorrect. Complex V contains 2 mtDNA-encoded subunits (ATP6 and ATP8)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Oxidative Phosphorylation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Molecular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A296",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Oligomycin vs Atractyloside Mechanism in ETC",
+      "stem": "In an isolated mitochondrial respiration assay with excess ADP, Pi, and succinate, adding oligomycin halts both ATP synthesis and oxygen consumption. Subsequent addition of 2,4-dinitrophenol immediately restores rapid oxygen consumption while ATP synthesis remains zero. What does oligomycin directly inhibit?",
+      "options": [
+        {
+          "text": "Adenine nucleotide translocase (ANT)",
+          "rationale": "Incorrect. Atractyloside and bongkrekic acid inhibit ANT (ATP/ADP antiporter), not oligomycin."
+        },
+        {
+          "text": "Coenzyme Q ubiquinone electron pool",
+          "rationale": "Incorrect. CoQ blockade would prevent DNP from restoring oxygen consumption."
+        },
+        {
+          "text": "F0 proton channel of ATP synthase",
+          "rationale": "Correct. Oligomycin blocks the F0 proton channel of Complex V; the resulting high proton gradient backs up the ETC until DNP dissipates the gradient and restores O2 uptake."
+        },
+        {
+          "text": "Cytochrome c mobile electron carrier",
+          "rationale": "Incorrect. Blocking cytochrome c would prevent DNP-stimulated oxygen consumption."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Oxidative Phosphorylation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553192/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A297",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Essential Pentosuria vs Essential Fructosuria",
+      "stem": "A healthy 25-year-old Ashkenazi Jewish man has a positive urine Benedict reducing-sugar test but a negative glucose oxidase dipstick test on routine insurance screening, with normal liver function and no symptoms. Deficiency of L-xylulose reductase in the uronic acid pathway causes which benign condition?",
+      "options": [
+        {
+          "text": "Classic galactosemia (GALT loss)",
+          "rationale": "Incorrect. Classic galactosemia causes severe neonatal liver failure and cataracts."
+        },
+        {
+          "text": "Hereditary fructose intolerance",
+          "rationale": "Incorrect. Aldolase B deficiency causes severe postprandial hypoglycemia and hepatotoxicity."
+        },
+        {
+          "text": "Renal glycosuria (SGLT2 defect)",
+          "rationale": "Incorrect. Renal glycosuria produces a POSITIVE glucose oxidase dipstick test."
+        },
+        {
+          "text": "Essential pentosuria (L-xylulose)",
+          "rationale": "Correct. Deficiency of xylitol dehydrogenase (L-xylulose reductase) in the uronic acid pathway causes benign essential pentosuria with a positive Benedict test and negative glucose oxidase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Hexose Monophosphate Pathway",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK551687/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A298",
+      "unitId": "W5A-U06",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Allosteric Enzymes Sigmoidal Kinetics (Hill Curve)",
+      "stem": "Unlike classic Michaelis-Menten enzymes that display a hyperbolic velocity-versus-substrate curve, multi-subunit allosteric enzymes like PFK-1 and aspartate transcarbamoylase display a sigmoidal curve. What causes this sigmoidal shape?",
+      "options": [
+        {
+          "text": "Positive cooperativity between subunits",
+          "rationale": "Correct. Binding of substrate to one subunit shifts the equilibrium from the low-affinity T (tense) state to the high-affinity R (relaxed) state across subunits (positive cooperativity, Hill coefficient > 1)."
+        },
+        {
+          "text": "Covalent phosphorylation at active site",
+          "rationale": "Incorrect. Covalent modification shifts activity states but does not by itself produce sigmoidal cooperativity."
+        },
+        {
+          "text": "Irreversible substrate denaturation",
+          "rationale": "Incorrect. Denaturation destroys enzyme activity rather than yielding cooperative binding."
+        },
+        {
+          "text": "Presence of single monomeric polypeptide",
+          "rationale": "Incorrect. Classic allosteric cooperativity requires quaternary structure (multiple interacting subunits)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482303/",
+          "locator": "Regulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A299",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pasteur Effect vs Crabtree Effect in Metabolism",
+      "stem": "When hypoxic skeletal muscle or yeast is re-exposed to abundant oxygen, the rate of glucose consumption and lactate production drops sharply because oxidative phosphorylation generates ample ATP and citrate that inhibit PFK-1. What is this phenomenon called?",
+      "options": [
+        {
+          "text": "Crabtree effect of high glucose",
+          "rationale": "Incorrect. The Crabtree effect is inhibition of cellular respiration (ETC) by high glucose concentrations."
+        },
+        {
+          "text": "Pasteur effect of oxygen availability",
+          "rationale": "Correct. The Pasteur effect is the inhibition of glycolysis by oxygen as aerobic ATP and citrate accumulate and allosterically inhibit PFK-1."
+        },
+        {
+          "text": "Bohr effect of acidic pH",
+          "rationale": "Incorrect. The Bohr effect describes decreased hemoglobin O2 affinity at low pH/high CO2."
+        },
+        {
+          "text": "Haldane effect of deoxygenation",
+          "rationale": "Incorrect. The Haldane effect describes increased CO2 carrying capacity of deoxygenated hemoglobin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Anaerobic Glycolysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546695/",
+          "locator": "Fundamentals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A300",
+      "unitId": "W5A-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Odd-Chain Fatty Acids and Gluconeogenesis Entry",
+      "stem": "Even-chain fatty acids cannot yield net glucose in humans because acetyl-CoA carbons are lost as CO2 in the TCA cycle. By contrast, the final 3-carbon propionyl-CoA from odd-chain fatty acids IS gluconeogenic because it enters the TCA cycle as which intermediate?",
+      "options": [
+        {
+          "text": "Citrate via citrate synthase",
+          "rationale": "Incorrect. Citrate is formed from acetyl-CoA and oxaloacetate."
+        },
+        {
+          "text": "Alpha-ketoglutarate via glutamate",
+          "rationale": "Incorrect. Alpha-ketoglutarate is formed from glutamate/isocitrate, not propionyl-CoA."
+        },
+        {
+          "text": "Succinyl-CoA via B12-dependent mutase",
+          "rationale": "Correct. Propionyl-CoA is carboxylated (biotin) to methylmalonyl-CoA and isomerized (vitamin B12-dependent methylmalonyl-CoA mutase) into succinyl-CoA, which yields net oxaloacetate for gluconeogenesis."
+        },
+        {
+          "text": "Pyruvate via malic enzyme directly",
+          "rationale": "Incorrect. Propionyl-CoA enters the TCA cycle at succinyl-CoA, not directly at pyruvate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Biochemistry, Citric Acid Cycle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541072/",
+          "locator": "Molecular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

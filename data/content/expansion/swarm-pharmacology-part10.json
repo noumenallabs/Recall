@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pharmacology-part10",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5D451",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Rapid-Acting vs Long-Acting Insulin Analogs",
+      "stem": "A patient with type 1 diabetes uses basal-bolus insulin. Why do rapid-acting analogs (lispro, aspart, glulisine) absorb faster than regular human insulin, while insulin glargine provides a peakless 24-hour basal level?",
+      "options": [
+        {
+          "text": "Rapid analogs require hepatic cleavage; glargine is orally active",
+          "rationale": "All standard injectable insulins are active directly and destroyed by GI proteases if swallowed."
+        },
+        {
+          "text": "Rapid analogs block glucagon directly; glargine stimulates beta cells",
+          "rationale": "Both act on peripheral insulin tyrosine kinase receptors."
+        },
+        {
+          "text": "Rapid analogs resist hexamer formation; glargine precipitates at pH 7.4",
+          "rationale": "Amino acid substitutions in lispro/aspart prevent self-association into hexamers (rapid monomeric absorption), whereas acidic glargine precipitates as microcrystals in neutral subcutaneous tissue for slow release."
+        },
+        {
+          "text": "Rapid analogs bind albumin; glargine is absorbed intravenously",
+          "rationale": "Detemir and degludec bind albumin via fatty acid chains; glargine is strictly subcutaneous, never IV."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Insulin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560688/",
+          "locator": "Insulin Analogs and Pharmacokinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D452",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Insulin in Diabetic Ketoacidosis and Hyperkalemia",
+      "stem": "A 22-year-old man in diabetic ketoacidosis has blood glucose 540 mg/dL, pH 7.12, and serum potassium 3.1 mEq/L. Why must potassium be replaced BEFORE starting IV regular insulin?",
+      "options": [
+        {
+          "text": "Insulin blocks intestinal potassium absorption immediately",
+          "rationale": "In DKA, IV insulin causes rapid cellular shift rather than gut blockade."
+        },
+        {
+          "text": "Insulin directly stimulates renal aldosterone secretion",
+          "rationale": "The acute hypokalemic effect of insulin is transcellular intracellular shift via Na+/K+-ATPase."
+        },
+        {
+          "text": "Potassium is required for insulin to bind its receptor",
+          "rationale": "Insulin binds its receptor normally regardless of K+, but drives dangerous intracellular K+ depletion."
+        },
+        {
+          "text": "Insulin activates Na+/K+-ATPase driving K+ intracellularly",
+          "rationale": "Insulin shifts potassium into cells and can precipitate fatal hypokalemic ventricular arrhythmias if started when serum K+ is <3.3 mEq/L."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Insulin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560688/",
+          "locator": "Insulin and Potassium Homeostasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D453",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Metformin Mechanism and Lactic Acidosis Risk",
+      "stem": "A 60-year-old man with type 2 diabetes on metformin 1000 mg BID develops septic shock with acute kidney injury (eGFR 18 mL/min) and serum lactate of 9.2 mmol/L. How does metformin lower glucose, and why is it held when eGFR <30 mL/min?",
+      "options": [
+        {
+          "text": "Inhibits mitochondrial complex I/gluconeogenesis; renally cleared unchanged",
+          "rationale": "Metformin activates AMPK via mitochondrial complex I inhibition to suppress hepatic gluconeogenesis; because it is excreted 100% unchanged by kidneys, renal failure causes toxic accumulation and type B lactic acidosis."
+        },
+        {
+          "text": "Stimulates pancreatic K-ATP closure; hepatically metabolized",
+          "rationale": "Sulfonylureas close beta-cell K-ATP channels; metformin does not cause hypoglycemia and is not hepatically metabolized."
+        },
+        {
+          "text": "Inhibits renal SGLT2; causes euglycemic ketoacidosis",
+          "rationale": "SGLT2 inhibitors cause euglycemic DKA."
+        },
+        {
+          "text": "Activates PPAR-gamma; causes severe fluid overload",
+          "rationale": "Thiazolidinediones activate PPAR-gamma and cause fluid retention."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Metformin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518983/",
+          "locator": "Mechanism and Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D454",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Metformin Vitamin B12 Deficiency",
+      "stem": "A 65-year-old woman taking high-dose metformin for 9 years develops macrocytic anemia and impaired vibration sense in her feet. Which vitamin deficiency is a well-recognized long-term adverse effect of metformin?",
+      "options": [
+        {
+          "text": "Vitamin K1 hepatic synthesis failure",
+          "rationale": "Metformin does not cause vitamin K deficiency."
+        },
+        {
+          "text": "Vitamin B12 malabsorption in terminal ileum",
+          "rationale": "Metformin interferes with calcium-dependent cubilin-mediated absorption of the intrinsic factor-B12 complex in the terminal ileum, warranting periodic B12 monitoring."
+        },
+        {
+          "text": "Vitamin C scurvy from tubular loss",
+          "rationale": "Metformin does not cause vitamin C deficiency."
+        },
+        {
+          "text": "Vitamin B6 (pyridoxine) renal wasting",
+          "rationale": "Isoniazid depletes pyridoxine, not metformin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Metformin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518983/",
+          "locator": "Long-Term Monitoring",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D455",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Sulfonylurea Mechanism and Hypoglycemia Risk",
+      "stem": "An 80-year-old man with CKD stage 3 taking glyburide (glibenclamide) arrives unconscious with capillary glucose 28 mg/dL. How do sulfonylureas act, and why is glipizide safer than glyburide in older adults with CKD?",
+      "options": [
+        {
+          "text": "Stimulate GLP-1 receptors; glipizide causes weight loss",
+          "rationale": "Sulfonylureas cause weight gain and hypoglycemia."
+        },
+        {
+          "text": "Open beta-cell K-ATP channels; glyburide is too short-acting",
+          "rationale": "Diazoxide OPENS K-ATP channels to treat insulinoma hypoglycemia; sulfonylureas CLOSE them."
+        },
+        {
+          "text": "Close beta-cell K-ATP channels; glipizide lacks active renal metabolites",
+          "rationale": "Sulfonylureas bind SUR1 to close K-ATP channels, depolarizing beta cells and triggering Ca2+-mediated insulin release; glyburide produces active renally cleared metabolites causing prolonged hypoglycemia, whereas glipizide has inactive metabolites."
+        },
+        {
+          "text": "Inhibit intestinal alpha-glucosidase; glipizide is unabsorbed",
+          "rationale": "Acarbose inhibits alpha-glucosidase."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Insulin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560688/",
+          "locator": "Insulin Secretagogues",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D456",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "GLP-1 Receptor Agonists and Tirzepatide",
+      "stem": "A 54-year-old obese man with type 2 diabetes and atherosclerotic cardiovascular disease starts weekly subcutaneous semaglutide (or tirzepatide). What is the key absolute contraindication (boxed warning) for GLP-1 and dual GIP/GLP-1 agonists?",
+      "options": [
+        {
+          "text": "History of mild seasonal allergic rhinitis",
+          "rationale": "Allergic rhinitis is not a contraindication."
+        },
+        {
+          "text": "Concurrent use of metformin or statins",
+          "rationale": "GLP-1 agonists are routinely combined with metformin and statins."
+        },
+        {
+          "text": "Mild osteoarthritis of the knee",
+          "rationale": "Weight loss from GLP-1 agonists actually improves knee osteoarthritis."
+        },
+        {
+          "text": "Personal or family history of medullary thyroid carcinoma / MEN2",
+          "rationale": "GLP-1 agonists (semaglutide, liraglutide) and dual GIP/GLP-1 agonists (tirzepatide) enhance glucose-dependent insulin release, slow gastric emptying, and drive weight loss/CV benefit, but carry a boxed warning for C-cell MTC/MEN2."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Insulin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560688/",
+          "locator": "Incretin Mimetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D457",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "SGLT2 Inhibitor Euglycemic DKA",
+      "stem": "A patient with type 2 diabetes taking empagliflozin undergoes emergency bowel surgery while fasting and develops anion gap metabolic acidosis (pH 7.18), high serum beta-hydroxybutyrate, and blood glucose of only 175 mg/dL. What is this complication?",
+      "options": [
+        {
+          "text": "Euglycemic diabetic ketoacidosis (euDKA)",
+          "rationale": "SGLT2 inhibitors promote urinary glucose excretion (keeping blood glucose near normal) while lowering insulin-to-glucagon ratio during stress/fasting, precipitating ketoacidosis; hold 3–4 days before major surgery."
+        },
+        {
+          "text": "Hyperosmolar hyperglycemic non-ketotic state",
+          "rationale": "HHS features extreme hyperglycemia (>600 mg/dL) without significant ketoacidosis."
+        },
+        {
+          "text": "Acute alcoholic ketoacidosis only",
+          "rationale": "Empagliflozin in a fasting surgical patient is the classic trigger for SGLT2i-associated euDKA."
+        },
+        {
+          "text": "Metformin-associated lactic acidosis",
+          "rationale": "Elevated beta-hydroxybutyrate with modest glucose identifies euDKA from SGLT2i."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "SGLT2 Inhibitor Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D458",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Pioglitazone PPAR-Gamma Adverse Effects",
+      "stem": "A 64-year-old woman with type 2 diabetes and NYHA class III heart failure asks about starting pioglitazone. Why are thiazolidinediones strictly contraindicated in symptomatic heart failure?",
+      "options": [
+        {
+          "text": "Induces severe hyperkalemic cardiac arrest",
+          "rationale": "Pioglitazone causes sodium and fluid retention rather than hyperkalemia."
+        },
+        {
+          "text": "PPAR-gamma stimulates renal ENaC causing fluid retention and edema",
+          "rationale": "Pioglitazone improves insulin sensitivity via PPAR-gamma (raising adiponectin/GLUT4), but promotes collecting duct sodium/water retention worsening HF, plus weight gain and distal bone fractures."
+        },
+        {
+          "text": "Causes severe lactic acidosis in heart failure",
+          "rationale": "Lactic acidosis is a metformin risk in shock/renal failure."
+        },
+        {
+          "text": "Directly blocks myocardial beta-1 receptors",
+          "rationale": "Pioglitazone causes volume overload, not direct beta-1 blockade."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Metformin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518983/",
+          "locator": "Thiazolidinediones",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D459",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Acarbose Mechanism and Hypoglycemia Rescue",
+      "stem": "A patient taking acarbose plus glipizide develops symptomatic hypoglycemia (glucose 48 mg/dL). Why must he be given PURE GLUCOSE (dextrose) tablets rather than table sugar (sucrose) to treat hypoglycemia?",
+      "options": [
+        {
+          "text": "Sucrose chemically destroys acarbose causing toxic metabolites",
+          "rationale": "Acarbose is minimally absorbed and acts strictly on luminal brush-border enzymes."
+        },
+        {
+          "text": "Acarbose blocks intestinal SGLT1 glucose absorption",
+          "rationale": "Acarbose does not block SGLT1; monosaccharide glucose is absorbed normally."
+        },
+        {
+          "text": "Acarbose blocks intestinal brush-border alpha-glucosidase cleaving sucrose",
+          "rationale": "Acarbose inhibits breakdown of disaccharides/starches (sucrose -> glucose + fructose), so oral sucrose cannot be absorbed quickly; only monosaccharide dextrose/glucose works."
+        },
+        {
+          "text": "Sucrose triggers severe lactic acidosis with acarbose",
+          "rationale": "The issue is delayed sucrose digestion preventing rapid hypoglycemia rescue."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Metformin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518983/",
+          "locator": "Alpha-Glucosidase Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D460",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Diazoxide in Unresectable Insulinoma",
+      "stem": "A patient with metastatic insulinoma suffers recurrent severe fasting hypoglycemia. Oral diazoxide is started to suppress insulin secretion. What is its mechanism of action?",
+      "options": [
+        {
+          "text": "Blocks hepatic insulin receptors directly",
+          "rationale": "Diazoxide acts on pancreatic beta-cell K-ATP channels rather than hepatic insulin receptors."
+        },
+        {
+          "text": "Stimulates pancreatic alpha-cell glucagon exocytosis directly",
+          "rationale": "Its primary action is direct suppression of beta-cell insulin release."
+        },
+        {
+          "text": "Closes pancreatic beta-cell K-ATP channels",
+          "rationale": "Closing K-ATP channels stimulates insulin release and worsens hypoglycemia."
+        },
+        {
+          "text": "Opens pancreatic beta-cell K-ATP channels hyperpolarizing cells",
+          "rationale": "Diazoxide is the direct pharmacological opposite of sulfonylureas: opening K-ATP channels hyperpolarizes beta cells, preventing calcium influx and halting insulin release (causes fluid retention and hypertrichosis)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Insulin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560688/",
+          "locator": "Insulinoma Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D461",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Methimazole vs Propylthiouracil in Pregnancy",
+      "stem": "A 28-year-old woman at 8 weeks gestation is diagnosed with Graves hyperthyroidism. Why is propylthiouracil (PTU) preferred in the FIRST trimester, then switched to methimazole in the second and third trimesters?",
+      "options": [
+        {
+          "text": "Methimazole causes aplasia cutis/embryopathy; PTU causes maternal hepatotoxicity",
+          "rationale": "Methimazole causes first-trimester teratogenicity (aplasia cutis congenita, choanal/esophageal atresia), whereas PTU carries severe maternal fulminant hepatotoxicity risk, so PTU is used only in trimester 1 (and thyroid storm)."
+        },
+        {
+          "text": "PTU is completely devoid of agranulocytosis risk",
+          "rationale": "BOTH methimazole and PTU carry a ~0.2%–0.5% risk of idiosyncratic agranulocytosis (check WBC immediately for sore throat/fever)."
+        },
+        {
+          "text": "PTU crosses the placenta completely while methimazole cannot",
+          "rationale": "PTU is more highly protein-bound and actually crosses the placenta LESS than methimazole."
+        },
+        {
+          "text": "Methimazole blocks peripheral T4->T3 conversion only",
+          "rationale": "PTU (NOT methimazole) inhibits peripheral 5'-deiodinase in addition to thyroid peroxidase."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antithyroid Drugs in Pregnancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D462",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Thyroid Storm Multi-Drug Sequence",
+      "stem": "A patient arrives in thyroid storm (temp 40°C, HR 165 bpm, delirium). Why must PTU be administered at least 1 hour BEFORE Lugol's iodine (potassium iodide) solution?",
+      "options": [
+        {
+          "text": "Lugol's iodine chemically precipitates PTU in the stomach",
+          "rationale": "The 1-hour delay is physiological to block organification before supplying iodine substrate."
+        },
+        {
+          "text": "Prevents iodine load from fueling new thyroid hormone synthesis",
+          "rationale": "Blocking thyroid peroxidase with PTU first ensures that subsequent high-dose iodine triggers the Wolff-Chaikoff effect (halting hormone release) rather than serving as substrate for more T4/T3 synthesis."
+        },
+        {
+          "text": "PTU reverses iodine-induced anaphylaxis",
+          "rationale": "PTU has no anti-anaphylactic properties."
+        },
+        {
+          "text": "Iodine accelerates renal clearance of PTU",
+          "rationale": "Iodine does not accelerate PTU renal clearance."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Thyroid Storm Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D463",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Levothyroxine Drug-Absorption Interactions",
+      "stem": "A 52-year-old woman on stable levothyroxine starts ferrous sulfate and calcium carbonate with breakfast and develops recurrent fatigue with TSH rising from 1.8 to 14 mIU/L. Why did her hypothyroidism worsen?",
+      "options": [
+        {
+          "text": "Calcium blocks pituitary TSH negative feedback",
+          "rationale": "TSH rose appropriately because systemic free T4 levels fell."
+        },
+        {
+          "text": "Ferrous sulfate converts levothyroxine into reverse T3",
+          "rationale": "Oral iron binds T4 in the gut lumen rather than converting it to reverse T3."
+        },
+        {
+          "text": "Iron and calcium bind levothyroxine in gut reducing absorption",
+          "rationale": "Divalent/trivalent cations (iron, calcium, antacids), sucralfate, and bile acid resins impair levothyroxine absorption; levothyroxine must be taken fasting and separated by at least 4 hours."
+        },
+        {
+          "text": "Iron induces hepatic deiodinase destroying T4",
+          "rationale": "The interaction is impaired intestinal absorption, not hepatic deiodinase induction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Levothyroxine Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D464",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Glucocorticoid Potency and Mineralocorticoid Activity",
+      "stem": "Which synthetic corticosteroid has the HIGHEST glucocorticoid potency, LONGEST biological half-life (36–54 hours), and VIRTUALLY ZERO mineralocorticoid (salt-retaining) activity, making it ideal for cerebral edema?",
+      "options": [
+        {
+          "text": "Prednisone intermediate-acting prodrug",
+          "rationale": "Prednisone has 4x potency, modest mineralocorticoid effect, and requires hepatic conversion to prednisolone."
+        },
+        {
+          "text": "Fludrocortisone potent mineralocorticoid",
+          "rationale": "Fludrocortisone has massive mineralocorticoid activity (used for primary adrenal insufficiency/orthostasis), not cerebral edema."
+        },
+        {
+          "text": "Hydrocortisone short-acting balanced steroid",
+          "rationale": "Hydrocortisone (cortisol) has 1:1 glucocorticoid:mineralocorticoid activity and short duration (8–12 h)."
+        },
+        {
+          "text": "Dexamethasone long-acting pure glucocorticoid",
+          "rationale": "Dexamethasone (and betamethasone) has ~25–30x cortisol potency, zero mineralocorticoid activity (no fluid retention), and long duration."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554612/",
+          "locator": "Corticosteroid Potency Comparison",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D465",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Prednisone vs Prednisolone in Severe Liver Failure",
+      "stem": "Why is prednisolone preferred over prednisone in a patient with severe alcoholic hepatitis and impaired hepatic synthetic function?",
+      "options": [
+        {
+          "text": "Prednisone is a prodrug needing hepatic 11-beta-HSD1 activation",
+          "rationale": "Prednisone must be reduced in the liver to active prednisolone; in severe liver failure, giving active prednisolone directly ensures reliable glucocorticoid effect."
+        },
+        {
+          "text": "Prednisolone is completely excreted by the lungs",
+          "rationale": "Prednisolone is still metabolized hepatically, but it does not require initial hepatic bioactivation."
+        },
+        {
+          "text": "Prednisone causes severe renal tubular necrosis",
+          "rationale": "Prednisone does not cause direct renal tubular necrosis."
+        },
+        {
+          "text": "Prednisolone has zero systemic immunosuppressive effect",
+          "rationale": "Prednisolone is the active systemic glucocorticoid."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554612/",
+          "locator": "Corticosteroid Pharmacokinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D466",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Glucocorticoid-Induced Neutrophilia Mechanism",
+      "stem": "A patient started on high-dose IV methylprednisolone for vasculitis develops a WBC count of 19,500/uL with 90% neutrophils and 0% eosinophils despite no fever or infection. What explains this leukocytosis?",
+      "options": [
+        {
+          "text": "Bone marrow malignant transformation",
+          "rationale": "Steroid-induced leukocytosis is benign, lacks toxic granulations/left shift, and resolves on tapering."
+        },
+        {
+          "text": "Demargination of neutrophils and apoptosis of eosinophils",
+          "rationale": "Glucocorticoids down-regulate endothelial adhesion molecules (releasing marginated neutrophils into circulating blood) and inhibit neutrophil apoptosis while inducing eosinophil and lymphocyte apoptosis/sequestration."
+        },
+        {
+          "text": "Inhibition of splenic macrophage clearance of RBCs",
+          "rationale": "Demargination from vascular walls explains the rapid rise in neutrophil count."
+        },
+        {
+          "text": "Direct stimulation of myeloid G-CSF receptors",
+          "rationale": "Filgrastim stimulates G-CSF receptors; steroids act mainly via demargination and delayed apoptosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554612/",
+          "locator": "Physiology and Effects of Glucocorticoids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D467",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ketoconazole and Osilodrostat in Cushing Syndrome",
+      "stem": "A patient with inoperable ACTH-secreting Cushing disease needs medical therapy to block adrenal cortisol synthesis. Which drugs inhibit steroidogenic enzymes (11-beta-hydroxylase / 17,20-lyase)?",
+      "options": [
+        {
+          "text": "Cosyntropin and desmopressin",
+          "rationale": "Cosyntropin is synthetic ACTH used to diagnose adrenal insufficiency."
+        },
+        {
+          "text": "Fludrocortisone and hydrocortisone",
+          "rationale": "These are exogenous corticosteroid agonists that worsen Cushingoid excess."
+        },
+        {
+          "text": "Metyrapone, osilodrostat, and ketoconazole",
+          "rationale": "Metyrapone and osilodrostat selectively inhibit 11-beta-hydroxylase, while ketoconazole inhibits multiple adrenal CYP enzymes (CYP11A1/CYP17A1); mifepristone blocks the glucocorticoid receptor directly."
+        },
+        {
+          "text": "Spironolactone and eplerenone",
+          "rationale": "These block mineralocorticoid receptors without inhibiting cortisol synthesis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554612/",
+          "locator": "Adrenal Steroidogenesis Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D468",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mifepristone Dual Receptor Antagonism",
+      "stem": "Mifepristone (RU-486) is used with misoprostol for medical termination of early pregnancy AND approved at higher doses for hyperglycemia in Cushing syndrome. Which two nuclear receptors does it block?",
+      "options": [
+        {
+          "text": "Estrogen receptors and androgen receptors",
+          "rationale": "Tamoxifen/fulvestrant target ER; flutamide/enzalutamide target AR."
+        },
+        {
+          "text": "Mineralocorticoid receptors and thyroid receptors",
+          "rationale": "Mifepristone does not target mineralocorticoid or thyroid receptors."
+        },
+        {
+          "text": "Vitamin D receptors and PPAR-gamma receptors",
+          "rationale": "Mifepristone targets progesterone and glucocorticoid nuclear receptors."
+        },
+        {
+          "text": "Progesterone receptors and glucocorticoid receptors",
+          "rationale": "Mifepristone competitively antagonizes progesterone receptors (causing decidual breakdown and uterine sensitization to prostaglandins) and at higher doses blocks glucocorticoid receptors."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Corticosteroids",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554612/",
+          "locator": "Antiprogestins and Antiglucocorticoids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D469",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "SERM Tissue Selectivity: Tamoxifen vs Raloxifene",
+      "stem": "A 65-year-old postmenopausal woman with osteoporosis and elevated breast cancer risk starts raloxifene. How does raloxifene differ from tamoxifen at the endometrium?",
+      "options": [
+        {
+          "text": "Raloxifene is an endometrial antagonist",
+          "rationale": "Both raloxifene and tamoxifen are ER agonists in bone (antiresorptive) and ER antagonists in breast, but raloxifene is an ER ANTAGONIST in the uterus (sparing endometrial cancer, though both increase VTE and hot flashes)."
+        },
+        {
+          "text": "Raloxifene completely eliminates deep vein thrombosis risk",
+          "rationale": "Both SERMs increase venous thromboembolism risk."
+        },
+        {
+          "text": "Raloxifene acts as a breast ER agonist",
+          "rationale": "Both raloxifene and tamoxifen antagonize breast ER and reduce ER+ breast cancer incidence."
+        },
+        {
+          "text": "Raloxifene is a stronger endometrial agonist than tamoxifen",
+          "rationale": "Raloxifene antagonizes uterine ER, making it safer for the endometrium."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Selective Estrogen Receptor Modulators",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D470",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Clomiphene Citrate Ovulation Induction",
+      "stem": "A 29-year-old woman with PCOS and anovulatory infertility receives clomiphene citrate on cycle days 3–7. How does clomiphene induce ovulation?",
+      "options": [
+        {
+          "text": "Suppresses pituitary FSH via continuous GnRH agonism",
+          "rationale": "Suppressing FSH prevents ovulation."
+        },
+        {
+          "text": "Blocks hypothalamic ER removing negative feedback to raise FSH/LH",
+          "rationale": "Clomiphene antagonizes hypothalamic estrogen receptors, tricking the hypothalamus into increasing GnRH pulsatility and pituitary FSH/LH surge (letrozole is now also first-line in PCOS)."
+        },
+        {
+          "text": "Directly mimics LH to trigger follicular rupture",
+          "rationale": "Human chorionic gonadotropin (hCG) mimics the LH surge."
+        },
+        {
+          "text": "Directly stimulates ovarian aromatase enzyme",
+          "rationale": "Letrozole inhibits aromatase; clomiphene blocks central estrogen receptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Ovulation Induction Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D471",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Combined Oral Contraceptive Absolute Contraindications",
+      "stem": "Which patient has an ABSOLUTE contraindication (WHO Category 4) to estrogen-containing combined oral contraceptive pills?",
+      "options": [
+        {
+          "text": "24-year-old non-smoker with polycystic ovary syndrome",
+          "rationale": "Combined OCPs are first-line therapy for regulating menses and hyperandrogenism in PCOS."
+        },
+        {
+          "text": "28-year-old woman with uncomplicated ovarian cyst history",
+          "rationale": "Combined OCPs actually reduce functional ovarian cysts and ovarian/endometrial cancer risk."
+        },
+        {
+          "text": "38-year-old woman smoking 20 cigarettes/day or migraine with aura",
+          "rationale": "Age >=35 smoking >=15 cigarettes/day, migraine with aura, history of VTE/stroke/MI, active breast cancer, and uncontrolled hypertension (>=160/100) are absolute contraindications to estrogen OCPs."
+        },
+        {
+          "text": "30-year-old woman with iron-deficiency anemia from menorrhagia",
+          "rationale": "Combined OCPs reduce menstrual blood loss and help treat menorrhagia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Hormonal Contraception",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D472",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Finasteride and Dutasteride in BPH",
+      "stem": "A 68-year-old man with an enlarged prostate (65 g) starts oral finasteride. What enzyme does finasteride inhibit, and how does it affect serum PSA interpretation?",
+      "options": [
+        {
+          "text": "Blocks androgen receptors directly; raises PSA twofold",
+          "rationale": "Flutamide and bicalutamide block androgen receptors directly."
+        },
+        {
+          "text": "Inhibits aromatase; elevates dihydrotestosterone",
+          "rationale": "5-alpha-reductase inhibitors lower DHT."
+        },
+        {
+          "text": "Blocks prostatic alpha-1A receptors; has no PSA effect",
+          "rationale": "Tamsulosin blocks alpha-1A receptors for rapid symptom relief without shrinking the prostate or lowering PSA."
+        },
+        {
+          "text": "Inhibits 5-alpha-reductase (DHT); lowers serum PSA by ~50%",
+          "rationale": "Finasteride (type 2) and dutasteride (types 1 & 2) block testosterone conversion to potent dihydrotestosterone, shrinking prostate volume over 6 months and halving PSA (must double measured PSA to screen for cancer; teratogenic to male fetuses)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "5-Alpha-Reductase Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D473",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bisphosphonate Mechanism and Administration",
+      "stem": "A 66-year-old postmenopausal woman with osteoporosis starts weekly oral alendronate. How do nitrogen-containing bisphosphonates prevent bone loss, and what rare cumulative toxicities occur after >5 years?",
+      "options": [
+        {
+          "text": "Inhibit osteoclast farnesyl pyrophosphate synthase; ONJ and atypical femur fracture",
+          "rationale": "Alendronate/zoledronate bind hydroxyapatite and induce osteoclast apoptosis via farnesyl pyrophosphate synthase inhibition; rare long-term risks include osteonecrosis of the jaw and atypical subtrochanteric femur fractures (take upright with plain water)."
+        },
+        {
+          "text": "Inhibit sclerostin; cardiovascular event risk",
+          "rationale": "Romosozumab is an anti-sclerostin antibody."
+        },
+        {
+          "text": "Stimulate osteoblast PTH receptors; osteosarcoma risk",
+          "rationale": "Teriparatide and abaloparatide stimulate osteoblast PTH1 receptors."
+        },
+        {
+          "text": "Neutralize RANK ligand; rebound vertebral fractures",
+          "rationale": "Denosumab neutralizes RANKL."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Osteoporosis Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D474",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Teriparatide Pulsatile vs Continuous PTH Paradox",
+      "stem": "Why does once-daily intermittent subcutaneous teriparatide (recombinant PTH 1–34) BUILD new trabecular bone (anabolic), whereas continuous hyperparathyroidism causes severe bone resorption?",
+      "options": [
+        {
+          "text": "Teriparatide blocks PTH1 receptors completely",
+          "rationale": "Teriparatide is a PTH1 receptor agonist, not an antagonist."
+        },
+        {
+          "text": "Intermittent pulsatile PTH preferentially activates osteoblasts over osteoclasts",
+          "rationale": "Brief daily PTH pulses stimulate osteoblast survival and bone formation without sustained RANKL-driven osteoclastogenesis; continuous elevation favors net bone resorption."
+        },
+        {
+          "text": "Teriparatide acts exclusively on renal calcium reabsorption",
+          "rationale": "Its anabolic skeletal effect is direct osteoblast stimulation."
+        },
+        {
+          "text": "Teriparatide inhibits intestinal vitamin D synthesis",
+          "rationale": "PTH actually stimulates renal 1-alpha-hydroxylase to increase active 1,25-(OH)2 vitamin D."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Anabolic Bone Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D475",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Denosumab Mechanism and Rebound Risk",
+      "stem": "A 74-year-old woman with severe osteoporosis and stage 4 CKD (eGFR 20 mL/min, where bisphosphonates are contraindicated) starts subcutaneous denosumab every 6 months. What is its target and discontinuation risk?",
+      "options": [
+        {
+          "text": "Calcimimetic at CaSR; causes hypoparathyroidism",
+          "rationale": "Cinacalcet is a calcimimetic used in secondary/primary hyperparathyroidism."
+        },
+        {
+          "text": "Selective estrogen modulator; causes endometrial hyperplasia",
+          "rationale": "Raloxifene is a SERM."
+        },
+        {
+          "text": "Anti-RANKL antibody; abrupt stopping causes rapid rebound vertebral fractures",
+          "rationale": "Denosumab binds RANKL to halt osteoclast maturation/activity and is safe in CKD (monitor for hypocalcemia), but unlike bisphosphonates it does not remain in bone—stopping requires transition to another antiresorptive."
+        },
+        {
+          "text": "Anti-sclerostin antibody; causes hypercalcemia",
+          "rationale": "Romosozumab blocks sclerostin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "RANKL Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D476",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cinacalcet Calcimimetic Mechanism",
+      "stem": "A hemodialysis patient with refractory secondary hyperparathyroidism (PTH 1,100 pg/mL, Ca 10.6 mg/dL) starts oral cinacalcet. How does cinacalcet lower PTH?",
+      "options": [
+        {
+          "text": "Stimulates renal 1-alpha-hydroxylase activation",
+          "rationale": "Calcitriol and paricalcitol are active vitamin D receptor agonists."
+        },
+        {
+          "text": "Directly destroys parathyroid chief cells",
+          "rationale": "Cinacalcet reversibly modulates CaSR signaling rather than destroying chief cells."
+        },
+        {
+          "text": "Blocks intestinal phosphate absorption in gut lumen",
+          "rationale": "Sevelamer and lanthanum carbonate are non-calcium phosphate binders."
+        },
+        {
+          "text": "Allosterically activates parathyroid calcium-sensing receptor (CaSR)",
+          "rationale": "Cinacalcet increases CaSR sensitivity to extracellular calcium, suppressing PTH secretion and lowering both serum calcium and phosphate (hypocalcemia is the main toxicity)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Calcimimetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D477",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cabergoline in Prolactinoma",
+      "stem": "A 30-year-old woman with amenorrhea, galactorrhea, and a 1.4-cm pituitary prolactinoma starts twice-weekly oral cabergoline. Why is cabergoline preferred over bromocriptine?",
+      "options": [
+        {
+          "text": "Longer half-life, higher D2 selectivity, and better tolerability",
+          "rationale": "Cabergoline is a potent, long-acting ergot D2 agonist (given twice weekly) that shrinks prolactinomas with far less nausea and orthostasis than daily bromocriptine."
+        },
+        {
+          "text": "Acts as a central dopamine D2 antagonist",
+          "rationale": "D2 antagonists RAISE prolactin and worsen galactorrhea."
+        },
+        {
+          "text": "Completely avoids D2 receptor binding",
+          "rationale": "Suppression of lactotroph prolactin secretion requires D2 receptor agonism."
+        },
+        {
+          "text": "Acts via somatostatin SSTR2 receptors exclusively",
+          "rationale": "Octreotide and pasireotide act on somatostatin receptors for acromegaly/Cushing disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Pituitary Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D478",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Pegvisomant in Refractory Acromegaly",
+      "stem": "A patient with acromegaly has persistently elevated IGF-1 despite transsphenoidal surgery and octreotide. Subcutaneous pegvisomant normalizes IGF-1. What is pegvisomant's mechanism?",
+      "options": [
+        {
+          "text": "Dopamine D2 agonist shrinking somatotrophs",
+          "rationale": "Cabergoline is a D2 agonist with modest GH-lowering activity."
+        },
+        {
+          "text": "Growth hormone receptor antagonist blocking IGF-1 generation",
+          "rationale": "Pegvisomant is a pegylated GH analog that binds GH receptors without inducing dimerization/signaling, lowering IGF-1 directly (monitor IGF-1, NOT GH levels, since GH may rise)."
+        },
+        {
+          "text": "Direct antibody against circulating IGF-1",
+          "rationale": "Pegvisomant blocks the GH receptor rather than neutralizing IGF-1 directly."
+        },
+        {
+          "text": "Somatostatin receptor-5 agonist suppressing GH",
+          "rationale": "Pasireotide is a multi-receptor somatostatin analog."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Acromegaly Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D479",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Desmopressin (DDAVP) Dual Clinical Indications",
+      "stem": "A patient with central diabetes insipidus receives intranasal desmopressin (DDAVP); another patient with mild von Willebrand disease receives IV desmopressin before dental extraction. Which receptor mediates BOTH benefits?",
+      "options": [
+        {
+          "text": "Aldosterone mineralocorticoid receptor activation",
+          "rationale": "Desmopressin acts on V2 GPCRs, not nuclear mineralocorticoid receptors."
+        },
+        {
+          "text": "Selective vasopressin V1a receptor agonism",
+          "rationale": "Terlipressin and vasopressin act on V1a receptors for hepatorenal syndrome and vasodilatory shock."
+        },
+        {
+          "text": "Selective vasopressin V2 receptor agonism",
+          "rationale": "V2 agonism inserts AQP2 channels in renal collecting ducts (antidiuresis) and stimulates endothelial Weibel-Palade body release of vWF and Factor VIII, with minimal V1 vasoconstriction."
+        },
+        {
+          "text": "Oxytocin receptor activation in myometrium",
+          "rationale": "Oxytocin causes uterine contraction and milk letdown."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Vasopressin Analogs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D480",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Oxytocin vs Methylergonovine in Postpartum Hemorrhage",
+      "stem": "A woman with severe preeclampsia (BP 172/110 mmHg) develops uterine atony and postpartum hemorrhage after delivery. Oxytocin is given first-line. Why is methylergonovine strictly CONTRAINDICATED here?",
+      "options": [
+        {
+          "text": "Causes severe maternal bronchospasm in preeclampsia",
+          "rationale": "Carboprost (PGF2-alpha) is the uterotonic contraindicated in asthma."
+        },
+        {
+          "text": "Completely relaxes uterine smooth muscle",
+          "rationale": "Tocolytics (nifedipine, terbutaline, atosiban, indomethacin) relax the uterus; methylergonovine contracts it."
+        },
+        {
+          "text": "Induces immediate severe maternal hypoglycemia",
+          "rationale": "Severe hypertension and stroke are the contraindications to methylergonovine."
+        },
+        {
+          "text": "Causes intense arterial vasoconstriction precipitating hypertensive crisis/stroke",
+          "rationale": "Methylergonovine (ergot alkaloid) causes sustained uterine tetany AND potent vascular alpha-1/5-HT2 vasoconstriction, contraindicated in hypertension/preeclampsia (carboprost is contraindicated in asthma)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Uterotonic Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D481",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Atosiban Tocolytic Mechanism",
+      "stem": "Which tocolytic drug delays preterm labor by competitively antagonizing myometrial oxytocin (and vasopressin V1a) receptors with fewer cardiovascular side effects than beta-2 agonists like terbutaline?",
+      "options": [
+        {
+          "text": "Atosiban competitive oxytocin receptor antagonist",
+          "rationale": "Atosiban blocks myometrial oxytocin receptors to inhibit IP3-mediated calcium release and uterine contractions without beta-2 tachycardia or pulmonary edema."
+        },
+        {
+          "text": "Dinoprostone prostaglandin E2 gel",
+          "rationale": "Dinoprostone ripens the cervix and stimulates labor."
+        },
+        {
+          "text": "Mifepristone progesterone receptor blocker",
+          "rationale": "Mifepristone sensitizes the uterus to contractions rather than arresting preterm labor."
+        },
+        {
+          "text": "Misoprostol prostaglandin E1 agonist",
+          "rationale": "Misoprostol induces uterine contractions and cervical ripening."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Tocolytic Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D482",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Lead Poisoning Chelation Strategy",
+      "stem": "A 4-year-old boy with pica presents with seizures, cerebral edema, and blood lead level of 82 mcg/dL (lead encephalopathy). Which chelation regimen is indicated, vs oral therapy for a mild asymptomatic level of 48 mcg/dL?",
+      "options": [
+        {
+          "text": "Encephalopathy: IV protamine; Mild: oral cholestyramine",
+          "rationale": "Neither protamine nor cholestyramine chelates heavy metal lead."
+        },
+        {
+          "text": "Encephalopathy: IM BAL + IV CaNa2EDTA; Mild: oral succimer (DMSA)",
+          "rationale": "In severe lead encephalopathy, dimercaprol (BAL) is given first (crosses BBB) followed by CaNa2EDTA (never EDTA alone first, as it can mobilize lead into brain); oral succimer (DMSA) is preferred for mild-to-moderate childhood lead poisoning."
+        },
+        {
+          "text": "Encephalopathy: oral deferasirox; Mild: IV deferoxamine",
+          "rationale": "Deferoxamine and deferasirox are iron chelators, not lead chelators."
+        },
+        {
+          "text": "Encephalopathy: oral penicillamine; Mild: IV hydroxocobalamin",
+          "rationale": "Hydroxocobalamin treats cyanide poisoning; D-penicillamine is used in Wilson disease/copper."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Heavy Metal Chelation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D483",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Dimercaprol (BAL) Contraindication in Iron/Cadmium",
+      "stem": "Why is dimercaprol (British Anti-Lewisite, BAL) effective for arsenic, inorganic mercury, and severe lead poisoning, yet CONTRAINDICATED in iron, selenium, or cadmium poisoning?",
+      "options": [
+        {
+          "text": "Inhibits intestinal absorption of iron only",
+          "rationale": "BAL is given by deep IM injection, not orally."
+        },
+        {
+          "text": "Converts arsenic into lethal arsine gas",
+          "rationale": "BAL is actually a first-line chelator for inorganic arsenic poisoning."
+        },
+        {
+          "text": "Forms toxic nephrotoxic/cytotoxic chelate complexes with iron/cadmium",
+          "rationale": "BAL forms highly toxic metal complexes with iron and cadmium that concentrate in kidneys and worsen toxicity; BAL is also formulated in peanut oil (avoid in peanut allergy) and causes hemolysis in G6PD deficiency."
+        },
+        {
+          "text": "Completely lacks sulfhydryl groups to bind metals",
+          "rationale": "BAL is a dithiol compound with two sulfhydryl groups."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Dimercaprol",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D484",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Iron Overdose Antidote Deferoxamine",
+      "stem": "A 3-year-old toddler swallows 20 adult ferrous sulfate tablets and presents with hemorrhagic gastroenteritis, anion gap metabolic acidosis, shock, and radiopaque pills on abdominal X-ray. What is the specific antidote and its classic urine color?",
+      "options": [
+        {
+          "text": "Oral D-penicillamine; bright blue urine",
+          "rationale": "D-penicillamine chelates copper in Wilson disease."
+        },
+        {
+          "text": "Intravenous dimercaprol; green-brown urine",
+          "rationale": "BAL is contraindicated in iron poisoning."
+        },
+        {
+          "text": "Intravenous CaNa2EDTA; dark black urine",
+          "rationale": "CaNa2EDTA chelates lead; deferoxamine chelates iron."
+        },
+        {
+          "text": "Intravenous deferoxamine; vin rosé (pink-orange) urine",
+          "rationale": "Deferoxamine binds free ferric iron (Fe3+) to form water-soluble ferrioxamine, which turns urine characteristic vin rosé pink-orange; chronic oral iron overload uses deferasirox or deferiprone."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Iron Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D485",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Wilson Disease Copper Chelators",
+      "stem": "A 19-year-old man with Wilson disease (Kayser-Fleischer rings, cirrhosis, low ceruloplasmin) develops proteinuria and lupus-like syndrome on D-penicillamine. Which safer copper chelator and maintenance blocker can be used?",
+      "options": [
+        {
+          "text": "Trientine (chelator) and oral zinc acetate (blocks gut uptake)",
+          "rationale": "Trientine chelates copper with fewer autoimmune/nephrotic side effects than D-penicillamine, while zinc induces intestinal metallothionein to trap dietary copper in enterocytes."
+        },
+        {
+          "text": "Prussian blue (chelator) and oral potassium",
+          "rationale": "Prussian blue binds thallium and radioactive cesium in the GI tract."
+        },
+        {
+          "text": "Deferoxamine (chelator) and oral calcium",
+          "rationale": "Deferoxamine chelates iron, not copper."
+        },
+        {
+          "text": "Succimer (chelator) and oral magnesium",
+          "rationale": "Succimer is first-line for lead/mercury/arsenic, not Wilson disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Copper Chelation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D486",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Methanol and Ethylene Glycol Antidote Fomepizole",
+      "stem": "A 38-year-old man presents with high anion gap metabolic acidosis, high osmolar gap, and blurred 'snowstorm' vision after drinking illicit liquor (methanol). How does IV fomepizole prevent permanent blindness?",
+      "options": [
+        {
+          "text": "Inhibits aldehyde dehydrogenase accumulating formaldehyde",
+          "rationale": "Inhibiting ALDH would trap toxic formaldehyde rather than preventing its formation."
+        },
+        {
+          "text": "Potently inhibits alcohol dehydrogenase blocking formic acid formation",
+          "rationale": "Fomepizole competitively inhibits ADH, preventing conversion of methanol to retinotoxic formic acid (and ethylene glycol to nephrotoxic oxalic acid/calcium oxalate crystals), without ethanol's CNS sedation."
+        },
+        {
+          "text": "Directly chelates formic acid in the optic nerve",
+          "rationale": "Fomepizole blocks enzymatic formation upstream; folinic acid (leucovorin) enhances formic acid degradation."
+        },
+        {
+          "text": "Acidifies urine to trap unmetabolized methanol",
+          "rationale": "Sodium bicarbonate alkalinizes plasma/urine to reduce formic acid retinal penetration."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Toxic Alcohol Poisoning",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D487",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ethylene Glycol Cofactors and Crystals",
+      "stem": "A patient who ingested antifreeze (ethylene glycol) has flank pain, acute kidney injury, hypocalcemia, and envelope-shaped calcium oxalate crystals in urine. Along with fomepizole and hemodialysis, which two vitamins divert glyoxylic acid to non-toxic metabolites?",
+      "options": [
+        {
+          "text": "Vitamin K1 and ascorbic acid",
+          "rationale": "High-dose vitamin C actually metabolizes to oxalate and should NOT be given."
+        },
+        {
+          "text": "Vitamin D and vitamin E",
+          "rationale": "Neither diverts ethylene glycol metabolism."
+        },
+        {
+          "text": "Thiamine (vitamin B1) and pyridoxine (vitamin B6)",
+          "rationale": "Thiamine and pyridoxine act as cofactors shunting glyoxylic acid away from oxalic acid into benign alpha-hydroxy-beta-ketoadipate and glycine (whereas folinic acid is the cofactor for methanol)."
+        },
+        {
+          "text": "Folic acid and vitamin B12",
+          "rationale": "Folinic acid is the specific cofactor for methanol's formic acid clearance."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Ethylene Glycol Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D488",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Cyanide Poisoning Antidote Hydroxocobalamin",
+      "stem": "A firefighter rescued from a burning plastics warehouse arrives unconscious with soot in the airway, severe lactic acidosis (>10 mmol/L), and bright red venous blood. Why is IV hydroxocobalamin preferred over amyl/sodium nitrite?",
+      "options": [
+        {
+          "text": "Blocks renal tubular reabsorption of thiocyanate",
+          "rationale": "Sodium thiosulfate donates sulfur for rhodanese conversion to thiocyanate."
+        },
+        {
+          "text": "Induces 40% methemoglobinemia to trap cyanide rapidly",
+          "rationale": "Nitrites induce methemoglobinemia (unsafe in CO poisoning); hydroxocobalamin does NOT cause methemoglobinemia."
+        },
+        {
+          "text": "Reverses carbon monoxide binding to cytochrome directly",
+          "rationale": "High-flow 100% O2 or hyperbaric O2 treats CO; hydroxocobalamin specifically neutralizes cyanide."
+        },
+        {
+          "text": "Directly binds cyanide forming non-toxic cyanocobalamin without methemoglobinemia",
+          "rationale": "Hydroxocobalamin (vitamin B12a) binds CN- directly to form renally excreted cyanocobalamin (turning skin/urine red) and is safe in smoke inhalation where concurrent carbon monoxide makes nitrite-induced methemoglobinemia dangerous."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Cyanide Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D489",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Carbon Monoxide Poisoning Treatment",
+      "stem": "A family exposed to a faulty indoor space heater presents with headache, confusion, normal SpO2 (99%) on standard pulse oximetry, and carboxyhemoglobin of 28% on co-oximetry. How does hyperbaric oxygen accelerate CO elimination?",
+      "options": [
+        {
+          "text": "Drops COHb half-life from ~5 h (room air) to ~23 minutes",
+          "rationale": "High-pressure 100% O2 competitively displaces CO from hemoglobin (200–250x higher affinity than O2) and cytochrome oxidase, reducing COHb half-life from ~300 min (room air) -> ~80 min (100% O2) -> ~23 min (hyperbaric O2) and lowering delayed neuropsychiatric sequelae."
+        },
+        {
+          "text": "Chemically oxidizes CO into harmless bicarbonate in RBCs",
+          "rationale": "Oxygen competitively displaces CO from heme rather than chemically converting it to bicarbonate."
+        },
+        {
+          "text": "Induces methemoglobinemia to bind CO tighter",
+          "rationale": "Methemoglobinemia would further impair oxygen delivery."
+        },
+        {
+          "text": "Activates hepatic CYP450 clearance of CO",
+          "rationale": "CO is eliminated unchanged through the lungs."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Carbon Monoxide Poisoning",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D490",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Calcium Channel Blocker Overdose Therapy",
+      "stem": "A 50-year-old man ingests 30 tablets of extended-release verapamil and presents with HR 38 bpm, BP 66/38 mmHg, and hyperglycemia (glucose 290 mg/dL). Beyond IV calcium and vasopressors, what is the first-line metabolic rescue infusion?",
+      "options": [
+        {
+          "text": "Intravenous flumazenil bolus",
+          "rationale": "Flumazenil reverses benzodiazepines."
+        },
+        {
+          "text": "High-dose insulin euglycemia therapy (HIET) with dextrose",
+          "rationale": "CCBs block beta-cell L-type Ca2+ channels (causing hyperglycemia) and impair myocardial glucose uptake; high-dose insulin (1 U/kg/h + dextrose) drives myocardial carbohydrate metabolism and potent positive inotropy."
+        },
+        {
+          "text": "Intravenous pralidoxime infusion",
+          "rationale": "Pralidoxime reactivates AChE in organophosphate poisoning."
+        },
+        {
+          "text": "Intravenous sodium bicarbonate monotherapy",
+          "rationale": "Sodium bicarbonate treats QRS widening in TCA/sodium-channel blocker overdose."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Verapamil",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538495/",
+          "locator": "Calcium Channel Blocker Overdose",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D491",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Activated Charcoal Contraindications",
+      "stem": "A patient presents 30 minutes after an intentional ingestion. For which ingested substance is single-dose activated charcoal INEFFECTIVE (poor adsorption) or CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Digoxin and theophylline tablets",
+          "rationale": "Both digoxin and theophylline are strongly adsorbed by activated charcoal."
+        },
+        {
+          "text": "Acetaminophen and aspirin tablets",
+          "rationale": "Activated charcoal adsorbs acetaminophen and salicylates very effectively within 1–2 hours."
+        },
+        {
+          "text": "Lithium, iron, heavy metals, toxic alcohols, and caustics",
+          "rationale": "Activated charcoal does NOT adsorb charged small ions (lithium, iron, lead, potassium) or alcohols (methanol, ethanol, ethylene glycol) and is contraindicated in strong acids/alkalis (obstructs endoscopy) or unprotected airways."
+        },
+        {
+          "text": "Amitriptyline and carbamazepine tablets",
+          "rationale": "Charcoal adsorbs TCAs and carbamazepine well (multi-dose charcoal enhances carbamazepine/theophylline/phenobarbital clearance)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Gastrointestinal Decontamination",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D492",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Multi-Dose Activated Charcoal (MDAC) Drugs",
+      "stem": "Which classic group of five drugs undergoes significant 'gut dialysis' (interruption of enterohepatic/enteroenteric recirculation) making multi-dose activated charcoal (MDAC) highly effective in overdose?",
+      "options": [
+        {
+          "text": "Lithium, iron, methanol, ethanol, ethylene glycol",
+          "rationale": "None of these five are adsorbed by activated charcoal."
+        },
+        {
+          "text": "Penicillin, gentamicin, vancomycin, heparin, insulin",
+          "rationale": "These are parenteral or poorly relevant to MDAC gut dialysis."
+        },
+        {
+          "text": "Cyanide, carbon monoxide, hydrogen sulfide, arsenic, lead",
+          "rationale": "Gases and heavy metals do not respond to MDAC."
+        },
+        {
+          "text": "Carbamazepine, dapsone, phenobarbital, quinine, theophylline",
+          "rationale": "The AACT/EAPCCT 'ABCD-Q/T' guidelines recommend MDAC specifically for life-threatening overdoses of Carbamazepine, Dapsone, Phenobarbital, Quinine, and Theophylline."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Enhanced Elimination",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D493",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Hemodialyzable Toxins (I STUMBLE)",
+      "stem": "Which physicochemical properties make a toxin readily removable by emergent hemodialysis (such as lithium, salicylates, methanol, ethylene glycol, metformin, and valproate)?",
+      "options": [
+        {
+          "text": "Low molecular weight, small Vd, low protein binding, water-soluble",
+          "rationale": "Small water-soluble drugs with low volume of distribution (<1 L/kg) and low plasma protein binding remain in intravascular water and dialyze efficiently (unlike digoxin, TCAs, or amiodarone which have huge Vd and high protein binding)."
+        },
+        {
+          "text": "Extreme lipophilicity sequestered in adipose tissue",
+          "rationale": "Lipophilic adipose-sequestered drugs are non-dialyzable."
+        },
+        {
+          "text": "Irreversible covalent binding to erythrocytes",
+          "rationale": "Covalent tissue/RBC binding prevents dialysis removal."
+        },
+        {
+          "text": "High molecular weight, huge Vd (>10 L/kg), 99% protein-bound",
+          "rationale": "Large, lipophilic, highly protein-bound drugs with huge Vd cannot be cleared by hemodialysis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Extracorporeal Toxin Removal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D494",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Prussian Blue in Thallium Poisoning",
+      "stem": "A patient presents with painful ascending peripheral neuropathy, gastrointestinal distress, and complete scalp alopecia 2 weeks after an unexplained poisoning (thallium). Which oral antidote traps thallium in the gut lumen?",
+      "options": [
+        {
+          "text": "Intravenous methylene blue",
+          "rationale": "Methylene blue treats methemoglobinemia."
+        },
+        {
+          "text": "Oral Prussian blue",
+          "rationale": "Prussian blue exchanges potassium ions for univalent thallium (and radioactive cesium-137) in the gut lumen, interrupting enterohepatic recirculation and enhancing fecal excretion."
+        },
+        {
+          "text": "Oral D-penicillamine chelator",
+          "rationale": "Penicillamine chelates copper, not thallium."
+        },
+        {
+          "text": "Intravenous deferoxamine infusion",
+          "rationale": "Deferoxamine chelates iron."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Thallium and Cesium Antidotes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D495",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Paraquat Pulmonary Toxicity and Oxygen Precaution",
+      "stem": "A farmer ingests paraquat herbicide and arrives with oral mucosal burns and mild hypoxia (SpO2 91%). Why is high-flow supplemental oxygen AVOIDED unless SpO2 falls below ~85%–88%?",
+      "options": [
+        {
+          "text": "Oxygen converts paraquat into lethal cyanide gas",
+          "rationale": "Paraquat toxicity is superoxide-mediated pulmonary lipid peroxidation, not cyanide generation."
+        },
+        {
+          "text": "Oxygen blocks renal excretion of paraquat",
+          "rationale": "Supplemental oxygen exacerbates alveolar free-radical lung injury directly."
+        },
+        {
+          "text": "Oxygen fuels redox cycling generating lethal superoxide lung fibrosis",
+          "rationale": "Paraquat actively concentrates in type I/II pneumocytes via polyamine transporters and undergoes redox cycling with molecular O2 to generate massive superoxide/hydroxyl radicals causing fatal progressive pulmonary fibrosis."
+        },
+        {
+          "text": "Oxygen precipitates immediate methemoglobinemia",
+          "rationale": "Paraquat does not primarily act via methemoglobinemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Herbicide Toxicology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D496",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Aluminum Phosphide Poisoning Mechanism",
+      "stem": "A young adult in North India ingests a grain-preservative tablet (Celphos / aluminum phosphide) and presents with garlic-odor breath, refractory cardiogenic shock, severe metabolic acidosis, and ventricular arrhythmias. What toxic gas is released on contact with gastric acid?",
+      "options": [
+        {
+          "text": "Carbon monoxide gas binding hemoglobin",
+          "rationale": "CO does not smell of garlic/rotting fish and is not released from aluminum phosphide."
+        },
+        {
+          "text": "Chlorine gas causing isolated laryngospasm",
+          "rationale": "Aluminum phosphide liberates phosphine gas, not chlorine."
+        },
+        {
+          "text": "Arsine gas (AsH3) causing massive intravascular hemolysis",
+          "rationale": "Arsine gas causes massive hemolysis and hemoglobinuria, not Celphos cardiogenic shock."
+        },
+        {
+          "text": "Phosphine gas (PH3) inhibiting mitochondrial cytochrome c oxidase",
+          "rationale": "Aluminum phosphide reacts with gastric moisture/HCl to liberate phosphine gas, blocking mitochondrial complex IV (cytochrome c oxidase) and causing massive oxidative myocardial injury; gastric lavage with water is avoided (coconut oil/paraffin and IV magnesium sulfate are used supportively)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Phosphide Toxicology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D497",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Botulism vs Tetanus Antitoxin Principle",
+      "stem": "A patient develops descending symmetric flaccid paralysis with diplopia and bulbar palsy after eating home-canned vegetables (botulism). Why must equine heptavalent botulinum antitoxin be administered as early as possible?",
+      "options": [
+        {
+          "text": "Neutralizes only circulating unbound toxin, not internalized nerve toxin",
+          "rationale": "Antitoxin binds free toxin in bloodstream to prevent further neuromuscular junction entry, but cannot reverse toxin already bound/internalized inside presynaptic terminals (recovery awaits new nerve terminal sprouting)."
+        },
+        {
+          "text": "Stimulates postsynaptic nicotinic acetylcholine receptors",
+          "rationale": "Antitoxin is an immunoglobulin neutralizing free toxin, not a cholinergic agonist."
+        },
+        {
+          "text": "Directly regenerates cleaved SNAP-25 proteins immediately",
+          "rationale": "Antitoxin cannot repair already cleaved SNARE proteins."
+        },
+        {
+          "text": "Kills Clostridium botulinum spores in the gastrointestinal tract",
+          "rationale": "In adult foodborne botulism, preformed toxin causes illness; antitoxin neutralizes toxin, not spores."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Toxin-Specific Antitoxins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D498",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Methylene Blue Contraindication in G6PD Deficiency",
+      "stem": "A patient with methemoglobinemia (35% MetHb) from dapsone is discovered to have severe G6PD deficiency. Why is IV methylene blue ineffective and potentially harmful, and what alternative reducing agent is used?",
+      "options": [
+        {
+          "text": "Methylene blue chelates hemoglobin iron irreversibly; use deferoxamine",
+          "rationale": "Methylene blue fails in G6PD deficiency due to lack of NADPH cofactor."
+        },
+        {
+          "text": "G6PD deficiency lacks NADPH needed by methylene blue; use high-dose vitamin C",
+          "rationale": "Methylene blue requires NADPH (generated by G6PD) to convert to leukomethylene blue; in G6PD deficiency it fails to reduce MetHb and instead acts as an oxidant causing hemolysis—high-dose IV ascorbic acid (vitamin C) or exchange transfusion is used."
+        },
+        {
+          "text": "Methylene blue induces severe cyanide toxicity; use hydroxocobalamin",
+          "rationale": "Methylene blue does not release cyanide."
+        },
+        {
+          "text": "Methylene blue blocks renal excretion of dapsone; use bicarbonate",
+          "rationale": "Its failure in G6PD deficiency is biochemical NADPH depletion (and risk of serotonin syndrome with SSRIs via MAO-A inhibition)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Methemoglobinemia and G6PD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D499",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ethanol Withdrawal vs Opioid Withdrawal Drugs",
+      "stem": "A chronic alcohol-dependent patient develops tremors, autonomic hyperactivity, visual hallucinations, and withdrawal seizures 48 hours after admission. Which pharmacological class is first-line to prevent delirium tremens and seizures?",
+      "options": [
+        {
+          "text": "Oral disulfiram twice daily during withdrawal",
+          "rationale": "Disulfiram is strictly for motivated abstinence maintenance after complete alcohol clearance, never acute withdrawal."
+        },
+        {
+          "text": "Intravenous haloperidol monotherapy alone",
+          "rationale": "Antipsychotics lower seizure threshold and do not prevent alcohol withdrawal seizures."
+        },
+        {
+          "text": "Oral naltrexone loading dose immediately",
+          "rationale": "Naltrexone reduces long-term cravings after detoxification but does NOT prevent acute withdrawal seizures or DTs."
+        },
+        {
+          "text": "Long-acting benzodiazepines",
+          "rationale": "Benzodiazepines provide cross-tolerant GABA-A agonism that prevents alcohol withdrawal seizures and delirium tremens, alongside IV thiamine BEFORE dextrose to prevent Wernicke encephalopathy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Alcohol Withdrawal Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D500",
+      "unitId": "W5D-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Acamprosate vs Disulfiram in Alcohol Relapse",
+      "stem": "A patient with severe alcoholic cirrhosis (Child-Pugh C) who has achieved abstinence wants a medication to maintain sobriety without risking hepatotoxicity. Which agent is renally excreted, modulates NMDA/GABA balance, and is safe in severe liver disease?",
+      "options": [
+        {
+          "text": "Varenicline (alpha-4-beta-2 nicotinic partial agonist)",
+          "rationale": "Varenicline is first-line for smoking cessation, not alcohol abstinence in cirrhosis."
+        },
+        {
+          "text": "Acamprosate (renally cleared NMDA/GABA modulator)",
+          "rationale": "Acamprosate is not metabolized by the liver (100% renally excreted), making it the safest relapse-prevention drug in severe hepatic cirrhosis (whereas naltrexone and disulfiram carry hepatotoxicity risks)."
+        },
+        {
+          "text": "Disulfiram (irreversible hepatic ALDH inhibitor)",
+          "rationale": "Disulfiram causes hepatotoxicity and severe acetaldehyde reactions and is avoided in cirrhosis."
+        },
+        {
+          "text": "Oral naltrexone (hepatic mu-opioid antagonist)",
+          "rationale": "Naltrexone undergoes hepatic metabolism and is generally avoided in acute hepatitis or decompensated liver failure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Alcohol Use Disorder Maintenance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

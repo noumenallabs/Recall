@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-surgery-ortho-part02",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5H051",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Parkland Formula Burn Fluid Calculation",
+      "stem": "A 75-kg adult sustains partial- and full-thickness flame burns over 40% TBSA and arrives 2 hours post-burn without prior IV fluids. Using the Parkland formula (4 mL/kg/%TBSA), how much Lactated Ringer's should be infused over the next 6 hours?",
+      "options": [
+        {
+          "text": "6,000 mL given at 1,000 mL per hour",
+          "rationale": "Total 24-hr volume = 4 x 75 x 40 = 12,000 mL. Half (6,000 mL) must be given in the first 8 hours from the TIME OF BURN; since 2 hours elapsed, 6,000 mL is given over the remaining 6 hours."
+        },
+        {
+          "text": "12,000 mL given at 2,000 mL per hour",
+          "rationale": "12,000 mL is the entire 24-hour Parkland volume, not the first 8-hour half."
+        },
+        {
+          "text": "6,000 mL given at 750 mL per hour",
+          "rationale": "Dividing 6,000 mL over 8 hours from arrival ignores the 2 hours already elapsed since the burn occurred."
+        },
+        {
+          "text": "3,000 mL given at 500 mL per hour",
+          "rationale": "3,000 mL represents only 25% of the calculated 24-hour volume and would severely under-resuscitate the patient."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Parkland Formula",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537190/",
+          "locator": "Parkland Formula Calculation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H052",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Burn Resuscitation Primary Titration Endpoint",
+      "stem": "A 45-year-old man with 45% TBSA thermal burns is receiving Lactated Ringer's per the Parkland formula. Which clinical parameter is the most reliable bedside guide to titrate his hourly fluid infusion rate?",
+      "options": [
+        {
+          "text": "Normalization of serum hematocrit below 35 percent",
+          "rationale": "Hemoconcentration fluctuates with capillary leak and is less reliable than hourly urine output for minute-to-minute titration."
+        },
+        {
+          "text": "Hourly urine output targeting 0.5 to 1.0 mL/kg/hr",
+          "rationale": "Urine output (0.5 mL/kg/hr in adults, 1.0 mL/kg/hr in children or electrical burns with myoglobinuria) is the primary titration endpoint for burn resuscitation."
+        },
+        {
+          "text": "Resolution of tachycardia to below 70 beats/min",
+          "rationale": "Burn patients remain hypermetabolic and tachycardic even when adequately resuscitated."
+        },
+        {
+          "text": "Central venous pressure maintained above 15 mm Hg",
+          "rationale": "CVP correlates poorly with intravascular volume and pushing CVP >15 mm Hg promotes fluid creep and compartment syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Burn Fluid Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534227/",
+          "locator": "Monitoring Burn Resuscitation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H053",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Wallace Rule of Nines Adult TBSA",
+      "stem": "An adult man sustains deep partial-thickness burns involving the entire anterior trunk, the entire right upper limb, and the anterior surface of the right lower limb. What is his estimated TBSA burned?",
+      "options": [
+        {
+          "text": "31.5 percent total body surface area",
+          "rationale": "31.5% incorrectly assigns 4.5% to the entire right arm instead of 9%."
+        },
+        {
+          "text": "27 percent total body surface area",
+          "rationale": "27% omits either the entire right arm (9%) or the anterior right leg (9%)."
+        },
+        {
+          "text": "36 percent total body surface area",
+          "rationale": "Anterior trunk = 18%, entire right upper limb = 9%, anterior right lower limb = 9%; total = 18 + 9 + 9 = 36% TBSA."
+        },
+        {
+          "text": "45 percent total body surface area",
+          "rationale": "45% overcounts the right lower limb as 18% instead of 9% for the anterior surface alone."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Burn Fluid Resuscitation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534227/",
+          "locator": "Rule of Nines Estimation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H054",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pediatric Burn Assessment Chart",
+      "stem": "A 2-year-old child sustains scalding burns over the head and neck. Why is the Lund-Browder chart preferred over the adult Rule of Nines in children?",
+      "options": [
+        {
+          "text": "Children have a thicker dermis that resists thermal injury",
+          "rationale": "Children actually have thinner skin than adults, making them prone to deeper burns at lower temperatures."
+        },
+        {
+          "text": "The adult Rule of Nines omits the perineal surface area",
+          "rationale": "Both the Rule of Nines (1%) and Lund-Browder chart account for the perineum."
+        },
+        {
+          "text": "Lund-Browder directly calculates colloid volume requirements",
+          "rationale": "Lund-Browder estimates TBSA percentage; fluid volume is then calculated separately using a resuscitation formula."
+        },
+        {
+          "text": "Children have a larger head-to-body surface area ratio",
+          "rationale": "In infants and young children, the head accounts for ~18-19% TBSA (vs 9% in adults) while lower limbs account for less; the Lund-Browder chart adjusts by age."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Thermal Burn Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
+          "locator": "Pediatric TBSA Estimation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H055",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Inhalation Injury Early Airway Management",
+      "stem": "A 38-year-old woman rescued from a house fire has singed nasal vibrissae, carbonaceous sputum, facial burns, and progressive hoarseness. SpO2 is 97% on room air. What is the most urgent next step?",
+      "options": [
+        {
+          "text": "Immediate prophylactic hyperbaric oxygen chamber transfer",
+          "rationale": "Airway protection always precedes hyperbaric oxygen therapy, which is only for severe carbon monoxide poisoning."
+        },
+        {
+          "text": "Early elective endotracheal intubation before airway edema worsens",
+          "rationale": "Hoarseness, stridor, carbonaceous sputum, and facial burns herald supraglottic thermal edema that can rapidly occlude the airway; early intubation is mandatory."
+        },
+        {
+          "text": "Fiberoptic bronchoscopy after 24 hours of humidified oxygen",
+          "rationale": "Waiting 24 hours risks complete airway obstruction and a fatal cannot-intubate crisis."
+        },
+        {
+          "text": "High-dose nebulized racemic epinephrine and observation",
+          "rationale": "Racemic epinephrine does not prevent progressive thermal airway edema in inhalation injury."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Thermal Burn Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
+          "locator": "Inhalation Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H056",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Carbon Monoxide Poisoning Pulse Oximetry Pitfall",
+      "stem": "A firefighter rescued from an enclosed smoke-filled room is confused and lethargic with cherry-red lips, yet standard pulse oximetry reads 99%. What diagnostic test confirms carbon monoxide poisoning?",
+      "options": [
+        {
+          "text": "Arterial blood gas with co-oximetry for carboxyhemoglobin",
+          "rationale": "Standard pulse oximetry cannot distinguish oxyhemoglobin from carboxyhemoglobin and reads falsely normal; co-oximetry directly measures carboxyhemoglobin levels."
+        },
+        {
+          "text": "Serum lactate dehydrogenase and methemoglobin strip",
+          "rationale": "Methemoglobinemia produces low SpO2 (~85%) and chocolate-brown blood, unlike CO poisoning."
+        },
+        {
+          "text": "Routine venous blood gas with calculated oxygen saturation",
+          "rationale": "Calculated oxygen saturation from PaO2 assumes normal hemoglobin binding and misses carboxyhemoglobin."
+        },
+        {
+          "text": "Capnography showing elevated end-tidal carbon dioxide",
+          "rationale": "End-tidal CO2 reflects ventilation rather than carboxyhemoglobin binding."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Thermal Burn Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
+          "locator": "Carbon Monoxide Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H057",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Circumferential Full-Thickness Burn Escharotomy",
+      "stem": "A 50-year-old man has circumferential third-degree burns of the right forearm and hand. Four hours later, Doppler signals in the palmar arch disappear and fingers are cool and tense. What is the immediate surgical procedure?",
+      "options": [
+        {
+          "text": "Formal four-compartment fasciotomy in the operating room",
+          "rationale": "Fasciotomy is required for deep electrical burns or subfascial compartment syndrome, whereas superficial constriction from thermal eschar responds first to escharotomy."
+        },
+        {
+          "text": "Topical silver sulfadiazine dressing with limb elevation",
+          "rationale": "Topical antimicrobials and elevation cannot mechanically release a constricting circumferential eschar."
+        },
+        {
+          "text": "Systemic intravenous heparin infusion and warm compresses",
+          "rationale": "Anticoagulation does not relieve extrinsic mechanical compression from burn eschar."
+        },
+        {
+          "text": "Bedside longitudinal escharotomy along medial and lateral axes",
+          "rationale": "Inelastic circumferential burn eschar constricts perfusion as edema develops; immediate bedside longitudinal escharotomy through the insensate eschar restores circulation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Thermal Burn Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
+          "locator": "Escharotomy Indications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H058",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Burn Wound Topical Antimicrobial Mafenide",
+      "stem": "A 30-year-old man sustains deep burns involving both auricular cartilages. Which topical antimicrobial agent is uniquely preferred over the ears because it penetrates eschar and cartilage, despite causing pain and metabolic acidosis?",
+      "options": [
+        {
+          "text": "Silver nitrate 0.5 percent wet-to-dry gauze soaks",
+          "rationale": "Silver nitrate penetrates eschar poorly, stains tissues black, and causes hyponatremia/hypochloremia."
+        },
+        {
+          "text": "Bacitracin ointment applied over exposed cartilage",
+          "rationale": "Bacitracin has narrow gram-positive coverage and does not penetrate eschar or cover Pseudomonas."
+        },
+        {
+          "text": "Mafenide acetate cream applied to the burned auricles",
+          "rationale": "Mafenide acetate (Sulfamylon) penetrates burn eschar and cartilage to prevent suppurative chondritis; its carbonic anhydrase inhibition can cause hyperchloremic metabolic acidosis."
+        },
+        {
+          "text": "Silver sulfadiazine cream applied thickly twice daily",
+          "rationale": "Silver sulfadiazine is painless and widely used, but penetrates eschar poorly and can cause transient neutropenia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Thermal Burn Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
+          "locator": "Topical Burn Antimicrobials",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H059",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "High-Voltage Electrical Burn Hidden Injury",
+      "stem": "A 26-year-old lineman grasps a 15,000-volt cable, showing only a 2-cm entry burn on the right palm and a 3-cm exit burn on the left foot, yet his urine turns dark mahogany. Why do electrical burns cause disproportionate internal injury?",
+      "options": [
+        {
+          "text": "Skin resistance completely shields deep skeletal muscles",
+          "rationale": "Once high voltage breaks down skin resistance, current passes directly through deep tissues."
+        },
+        {
+          "text": "Thermal radiation selectively destroys only the epidermis",
+          "rationale": "Superficial cutaneous burns underestimate total tissue destruction in electrical injury."
+        },
+        {
+          "text": "Deep current flow along bone and muscle causes hidden myonecrosis",
+          "rationale": "High-voltage current travels along low-resistance neurovascular bundles and heats high-resistance bone, causing extensive hidden deep muscle necrosis, compartment syndrome, and myoglobinuria."
+        },
+        {
+          "text": "Electrical current causes isolated hepatic hemolysis",
+          "rationale": "Dark urine in electrical burns is myoglobinuria from rhabdomyolysis, not primary hepatic hemolysis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Thermal Burn Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
+          "locator": "Electrical Burn Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H060",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Curling Ulcer vs Cushing Ulcer",
+      "stem": "A 40-year-old man with 55% TBSA burns develops painless upper gastrointestinal bleeding on hospital day 10. What is the eponymous stress ulcer associated with severe burns and its mechanism?",
+      "options": [
+        {
+          "text": "Cushing ulcer caused by vagal hyperstimulation from raised ICP",
+          "rationale": "Cushing ulcers are associated with traumatic brain injury and elevated intracranial pressure, causing acid hypersecretion."
+        },
+        {
+          "text": "Dieulafoy lesion caused by congenital submucosal arterial malformation",
+          "rationale": "Dieulafoy lesion is a congenital caliber-persistent submucosal artery, not a burn stress ulcer."
+        },
+        {
+          "text": "Cameron ulcer caused by mechanical friction in a hiatal hernia",
+          "rationale": "Cameron ulcers occur at the diaphragmatic pinch of a large hiatal hernia."
+        },
+        {
+          "text": "Curling ulcer caused by splanchnic hypoperfusion and mucosal ischemia",
+          "rationale": "Curling ulcers occur in severe burns due to hypovolemia and splanchnic vasoconstriction causing gastric/duodenal mucosal ischemia; PPI prophylaxis reduces risk."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Thermal Burn Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
+          "locator": "Burn Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H061",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Marjolin Ulcer Malignant Transformation",
+      "stem": "A 58-year-old man who suffered a severe childhood flame burn over his lower leg presents 35 years later with a non-healing, everted, foul-smelling ulcer arising within the old burn scar. Biopsy is most likely to reveal which malignancy?",
+      "options": [
+        {
+          "text": "Well-differentiated squamous cell carcinoma with aggressive behavior",
+          "rationale": "Marjolin ulcer is a squamous cell carcinoma arising in chronic burn scars, osteomyelitis sinuses, or venous ulcers; it has higher metastatic potential than sun-induced SCC."
+        },
+        {
+          "text": "Acral lentiginous melanoma arising from scar melanocytes",
+          "rationale": "Melanoma rarely arises in burn scars compared with squamous cell carcinoma."
+        },
+        {
+          "text": "Cutaneous angiosarcoma originating from scar lymphatics",
+          "rationale": "Angiosarcoma arises in chronic lymphedema (Stewart-Treves syndrome) or irradiated skin, not typical burn scars."
+        },
+        {
+          "text": "Nodular basal cell carcinoma with pearly rolled borders",
+          "rationale": "Basal cell carcinoma is far less common than squamous cell carcinoma in chronic burn scars."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Thermal Burn Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
+          "locator": "Late Burn Scar Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H062",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Septic Shock Vasopressor of Choice",
+      "stem": "A 64-year-old man with perforated diverticulitis remains hypotensive (MAP 54 mm Hg) after 30 mL/kg crystalloid resuscitation, with warm extremities and serum lactate 4.8 mmol/L. What is the first-line vasopressor per Surviving Sepsis guidelines?",
+      "options": [
+        {
+          "text": "Dobutamine monotherapy to increase systemic vascular resistance",
+          "rationale": "Dobutamine is a beta-1 inotrope that causes vasodilation and can worsen hypotension if used alone."
+        },
+        {
+          "text": "Norepinephrine infusion titrated to MAP at least 65 mm Hg",
+          "rationale": "Norepinephrine is the first-line vasopressor in septic shock because its potent alpha-1 vasoconstriction restores MAP with less arrhythmia risk than dopamine."
+        },
+        {
+          "text": "Dopamine infusion started at renal-protective low doses",
+          "rationale": "Dopamine causes more tachyarrhythmias and higher mortality than norepinephrine in septic shock and offers no renal protection."
+        },
+        {
+          "text": "Phenylephrine monotherapy to avoid any beta stimulation",
+          "rationale": "Phenylephrine is not first-line because pure alpha-1 agonism can reduce stroke volume and splanchnic perfusion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Distributive and Septic Shock",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H063",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cardiogenic vs Hypovolemic Shock Hemodynamics",
+      "stem": "A 68-year-old postoperative patient is hypotensive with cool clammy skin. Pulmonary artery catheterization reveals low cardiac index, high systemic vascular resistance (SVR), and high pulmonary capillary wedge pressure (PCWP 24 mm Hg). Which shock state is present?",
+      "options": [
+        {
+          "text": "Hypovolemic shock with depleted intravascular preload",
+          "rationale": "Hypovolemic shock shows low CO and high SVR, but LOW PCWP and CVP."
+        },
+        {
+          "text": "Early distributive septic shock with peripheral vasodilation",
+          "rationale": "Early septic shock classically shows high/normal CO, LOW SVR, and low-to-normal PCWP."
+        },
+        {
+          "text": "Neurogenic shock with loss of sympathetic vasomotor tone",
+          "rationale": "Neurogenic shock presents with low SVR, bradycardia, and low-to-normal filling pressures."
+        },
+        {
+          "text": "Cardiogenic shock with elevated left ventricular filling pressures",
+          "rationale": "Cardiogenic shock shows low CO/CI, high compensatory SVR, and high PCWP (>18 mm Hg) due to pump failure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Shock Hemodynamic Profiles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H064",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Necrotizing Fasciitis LRINEC and Management",
+      "stem": "A 56-year-old diabetic man has rapidly spreading erythema of the perineum with severe pain out of proportion to skin findings, wooden induration, hemorrhagic bullae, subcutaneous crepitus, and BP 82/48 mm Hg. What is the most critical intervention?",
+      "options": [
+        {
+          "text": "Intravenous broad-spectrum antibiotics alone for 48 hours",
+          "rationale": "Antibiotics cannot penetrate thrombosed, necrotic fascia; nonoperative management is nearly uniformly fatal."
+        },
+        {
+          "text": "Hyperbaric oxygen therapy prior to any wound incision",
+          "rationale": "Hyperbaric oxygen is at best an optional postoperative adjunct and must never delay surgical debridement."
+        },
+        {
+          "text": "Emergent radical surgical debridement plus broad-spectrum IV antibiotics",
+          "rationale": "Fournier gangrene / necrotizing fasciitis is a surgical emergency; immediate aggressive debridement of all necrotic tissue plus broad-spectrum antibiotics (including clindamycin for antitoxin effect) is life-saving."
+        },
+        {
+          "text": "MRI of the pelvis to map fascial planes before surgery",
+          "rationale": "Imaging must never delay operative debridement when necrotizing fasciitis is clinically evident."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Necrotizing Soft Tissue Infections",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H065",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Clostridial Myonecrosis Gas Gangrene",
+      "stem": "Forty-eight hours after a contaminated farm injury to the thigh, a 39-year-old man develops excruciating pain, bronze skin discoloration, sweet foul-smelling dishwater exudate, and intramuscular gas on X-ray. Which antibiotic combination is classically paired with surgical debridement?",
+      "options": [
+        {
+          "text": "Topical mupirocin ointment with closed dressing",
+          "rationale": "Topical therapy has no role in life-threatening deep clostridial myonecrosis."
+        },
+        {
+          "text": "High-dose intravenous penicillin G plus clindamycin",
+          "rationale": "Clostridium perfringens alpha-toxin causes myonecrosis; penicillin kills the organism while clindamycin halts ribosomal exotoxin synthesis."
+        },
+        {
+          "text": "Oral ciprofloxacin monotherapy for gram-negative rods",
+          "rationale": "Fluoroquinolones do not reliably cover Clostridium perfringens or inhibit alpha-toxin production."
+        },
+        {
+          "text": "Intravenous gentamicin monotherapy for aerobic synergy",
+          "rationale": "Aminoglycosides are completely inactive against obligate anaerobes like Clostridium."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gas Gangrene",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H066",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Surgical Wound Classification Clean-Contaminated",
+      "stem": "A 52-year-old woman undergoes an elective laparoscopic cholecystectomy for symptomatic gallstones without bile spillage or acute inflammation. How is this surgical wound classified?",
+      "options": [
+        {
+          "text": "Class II clean-contaminated surgical wound",
+          "rationale": "Controlled entry into the biliary, GI, respiratory, or genitourinary tract without unusual spillage or active infection defines a Class II (clean-contaminated) wound."
+        },
+        {
+          "text": "Class I clean surgical wound without tract entry",
+          "rationale": "Class I (clean) wounds do not enter the GI, biliary, respiratory, or GU tracts (e.g., hernia repair, thyroidectomy)."
+        },
+        {
+          "text": "Class III contaminated surgical wound with gross spill",
+          "rationale": "Class III (contaminated) involves major breaks in sterile technique, gross GI spillage, or acute non-purulent inflammation."
+        },
+        {
+          "text": "Class IV dirty-infected surgical wound with pus",
+          "rationale": "Class IV (dirty) involves perforated viscera, frank pus, or devitalized traumatic wounds >4 hours old."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "CDC Surgical Wound Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H067",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Surgical Antibiotic Prophylaxis Timing",
+      "stem": "A 60-year-old man is scheduled for an elective open colectomy. When should intravenous prophylactic antibiotics (e.g., cefazolin plus metronidazole) be administered to minimize surgical site infection?",
+      "options": [
+        {
+          "text": "Within 60 minutes before the surgical skin incision",
+          "rationale": "SCIP/WHO guidelines mandate IV prophylactic antibiotics within 60 minutes prior to incision (120 min for vancomycin/fluoroquinolones) to achieve peak tissue levels at incision."
+        },
+        {
+          "text": "Twenty-four hours before surgery as a loading regimen",
+          "rationale": "Starting IV antibiotics 24 hours early promotes resistance and C. difficile without reducing SSI."
+        },
+        {
+          "text": "Only if intraoperative cultures grow enteric bacteria",
+          "rationale": "Prophylaxis must precede contamination; waiting for culture results defeats its purpose."
+        },
+        {
+          "text": "Immediately after fascial closure in the recovery room",
+          "rationale": "Postoperative administration fails to achieve bactericidal tissue concentrations during operative contamination."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Surgical Site Infection Prevention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H068",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Postoperative Fever 5 Ws Timing",
+      "stem": "A 55-year-old man develops a fever of 39.1 C on postoperative day 5 after an open sigmoid colectomy, accompanied by erythema, warmth, and purulent drainage from the midline incision. What is the most likely cause?",
+      "options": [
+        {
+          "text": "Group A streptococcal toxic shock within 24 hours",
+          "rationale": "Clostridial or Group A strep wound infections present dramatically within 24-48 hours, whereas typical SSI peaks on days 5-7."
+        },
+        {
+          "text": "Immediate postoperative atelectasis of the lung bases",
+          "rationale": "Atelectasis typically occurs within the first 24-48 hours postoperatively."
+        },
+        {
+          "text": "Surgical site wound infection requiring opening and drainage",
+          "rationale": "Postoperative wound infection classically manifests on days 5-7 (Wind: day 1-2, Water: day 3-5, Walking/DVT: day 4-6, Wound: day 5-7, Wonder drugs: >day 7)."
+        },
+        {
+          "text": "Malignant hyperthermia from volatile anesthetic exposure",
+          "rationale": "Malignant hyperthermia occurs intraoperatively or within the first few hours after anesthesia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Postoperative Fever Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H069",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Wound Dehiscence Classic Warning Sign",
+      "stem": "On postoperative day 7 after an emergency laparotomy, a 66-year-old malnourished smoker has sudden copious salmon-colored serosanguinous fluid soaking his abdominal dressing after a bout of coughing. What does this signify?",
+      "options": [
+        {
+          "text": "Benign subcutaneous seroma needing needle aspiration",
+          "rationale": "A simple seroma does not typically present with sudden copious salmon-colored peritoneal fluid after coughing."
+        },
+        {
+          "text": "Impending or complete fascial wound dehiscence",
+          "rationale": "Sudden profuse salmon-colored serosanguinous drainage on POD 5-10 is the pathognomonic warning sign of fascial dehiscence risking evisceration."
+        },
+        {
+          "text": "Superficial stitch abscess limited to the epidermis",
+          "rationale": "A stitch abscess causes localized erythema and tiny pustules, not copious serosanguinous peritoneal fluid."
+        },
+        {
+          "text": "Normal lymphatic drainage during granulation phase",
+          "rationale": "Healthy healing wounds do not suddenly discharge large volumes of serosanguinous fluid on day 7."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Abdominal Wound Dehiscence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H070",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Phases of Wound Healing Collagen Remodeling",
+      "stem": "During normal cutaneous wound healing, which collagen type predominates early in the proliferative phase before being replaced by a stronger collagen type during maturation, and what is the maximum tensile strength achieved?",
+      "options": [
+        {
+          "text": "Type IV replaced by Type II reaching 50 percent strength",
+          "rationale": "Type IV is basement membrane collagen and Type II is hyaline cartilage collagen."
+        },
+        {
+          "text": "Type V replaced by Type I reaching 95 percent strength",
+          "rationale": "Skin wound remodeling centers on the Type III to Type I transition, maxing out near 80%."
+        },
+        {
+          "text": "Type I replaced by Type III reaching 100 percent strength",
+          "rationale": "Type III is laid down first and replaced by Type I, and scars never regain 100% of original tensile strength."
+        },
+        {
+          "text": "Type III replaced by Type I reaching 80 percent strength",
+          "rationale": "Early granulation tissue contains Type III collagen, which is remodeled into stronger Type I collagen; healed scars plateau at ~80% of unwounded skin tensile strength."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Physiology of Wound Healing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H071",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Keloid vs Hypertrophic Scar Differentiation",
+      "stem": "A 24-year-old man develops a firm, pruritic, raised scar over his sternum 6 months after median sternotomy. It extends well beyond the original incision margins and continues to enlarge. How is this distinguished from a hypertrophic scar?",
+      "options": [
+        {
+          "text": "Hypertrophic scar occurs exclusively over the earlobes and sternum",
+          "rationale": "Earlobes, sternum, and deltoid regions are classic predilection sites for keloids."
+        },
+        {
+          "text": "Keloid extends beyond original wound borders and rarely regresses",
+          "rationale": "Keloids grow beyond the boundaries of the original wound, contain thick disorganized hyalinized collagen bundles, rarely regress, and recur frequently after simple excision."
+        },
+        {
+          "text": "Keloid remains strictly confined within the original incision line",
+          "rationale": "Scars confined strictly to the original wound borders that tend to regress over time are hypertrophic scars."
+        },
+        {
+          "text": "Keloid responds completely to simple surgical excision alone",
+          "rationale": "Simple excision of a keloid carries a 50-80% recurrence rate without adjuvant intralesional triamcinolone or radiation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Keloids and Hypertrophic Scars",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H072",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Refeeding Syndrome Electrolyte Hallmark",
+      "stem": "A severely malnourished 58-year-old man with esophageal cancer is started on high-calorie total parenteral nutrition. Two days later he develops weakness, arrhythmias, and respiratory failure. Which electrolyte shift is the hallmark of refeeding syndrome?",
+      "options": [
+        {
+          "text": "Severe hyperphosphatemia with hyperkalemia and metabolic acidosis",
+          "rationale": "Refeeding causes intracellular uptake and serum depletion, not hyperphosphatemia or hyperkalemia."
+        },
+        {
+          "text": "Isolated hypercalcemia with suppressed parathyroid hormone",
+          "rationale": "Hypercalcemia is not the pathognomonic driver of refeeding syndrome."
+        },
+        {
+          "text": "Severe hypernatremia with hyperosmolar nonketotic coma",
+          "rationale": "Refeeding syndrome is characterized by intracellular shift of phosphate, potassium, and magnesium, plus thiamine depletion."
+        },
+        {
+          "text": "Severe hypophosphatemia along with hypokalemia and hypomagnesemia",
+          "rationale": "Sudden carbohydrate load triggers an insulin surge that drives phosphate, potassium, and magnesium intracellularly, causing severe hypophosphatemia and ATP depletion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Refeeding Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H073",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Enteral vs Parenteral Nutrition Principle",
+      "stem": "A 48-year-old man undergoes subtotal gastrectomy and will be unable to eat orally for 10 days, but his distal small bowel is intact and functional. Why is enteral nutrition via jejunostomy preferred over TPN?",
+      "options": [
+        {
+          "text": "Preserves gut mucosal integrity and reduces infectious complications",
+          "rationale": "Enteral nutrition maintains enterocyte trophism, gut-associated lymphoid tissue, and mucosal barrier function, reducing bacterial translocation and septic complications compared with TPN."
+        },
+        {
+          "text": "Completely eliminates any risk of refeeding syndrome",
+          "rationale": "Refeeding syndrome can occur with either aggressive enteral or parenteral nutrition."
+        },
+        {
+          "text": "Requires no monitoring of electrolytes or blood glucose",
+          "rationale": "Both enteral and parenteral nutrition require electrolyte and glycemic monitoring."
+        },
+        {
+          "text": "Provides higher daily caloric density per milliliter than TPN",
+          "rationale": "TPN can deliver high osmolar caloric solutions centrally, so caloric density is not the primary advantage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Surgical Nutrition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H074",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Hyperkalemia Immediate Cardioprotection",
+      "stem": "A 62-year-old postoperative patient with acute kidney injury has serum potassium 7.1 mEq/L and an ECG showing peaked T waves and widened QRS complexes. What is the immediate first medication to administer?",
+      "options": [
+        {
+          "text": "Intravenous furosemide bolus to promote kaliuresis",
+          "rationale": "Loop diuretics act slowly and are unreliable in oliguric acute kidney injury."
+        },
+        {
+          "text": "Oral sodium polystyrene sulfonate resin for gut excretion",
+          "rationale": "Enteral potassium binders take hours to act and cannot protect against imminent ventricular fibrillation."
+        },
+        {
+          "text": "Intravenous calcium gluconate to stabilize cardiac membranes",
+          "rationale": "IV calcium gluconate acts within 1-3 minutes to antagonize potassium-induced cardiac membrane excitability; it does not lower serum K+, so insulin/dextrose follows immediately."
+        },
+        {
+          "text": "Intravenous regular insulin with dextrose as sole first step",
+          "rationale": "Insulin/dextrose takes 15-30 minutes to shift potassium; with QRS widening, membrane stabilization with IV calcium must come first."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Perioperative Electrolyte Emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H075",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hyponatremia Overcorrection Complication",
+      "stem": "A 67-year-old woman with chronic SIADH (serum Na 114 mEq/L) receives rapid 3% hypertonic saline infusion, raising her sodium to 132 mEq/L within 18 hours. Four days later she develops dysarthria, dysphagia, and quadriparesis. What is the complication?",
+      "options": [
+        {
+          "text": "Acute cerebral edema with uncal transtentorial herniation",
+          "rationale": "Cerebral edema is caused by acute hyponatremia itself, not rapid overcorrection."
+        },
+        {
+          "text": "Wernicke encephalopathy from acute thiamine depletion",
+          "rationale": "Wernicke encephalopathy causes ophthalmoplegia, ataxia, and confusion rather than locked-in pontine demyelination after sodium overcorrection."
+        },
+        {
+          "text": "Osmotic demyelination syndrome affecting the central pons",
+          "rationale": "Correcting chronic hyponatremia faster than 8-10 mEq/L per 24 hours causes osmotic water exit from adapted astrocytes, leading to central pontine myelinolysis."
+        },
+        {
+          "text": "Cerebral venous sinus thrombosis from hyperviscosity",
+          "rationale": "Rapid sodium correction causes osmotic demyelination rather than venous sinus thrombosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Hyponatremia Correction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H076",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gastric Outlet Obstruction Metabolic Derangement",
+      "stem": "A 54-year-old man with chronic duodenal ulcer disease presents with persistent non-bilious vomiting for 10 days. What classic acid-base and electrolyte abnormality is expected?",
+      "options": [
+        {
+          "text": "Hypochloremic hypokalemic metabolic alkalosis with paradoxical aciduria",
+          "rationale": "Loss of gastric HCl causes hypochloremic metabolic alkalosis; volume depletion activates aldosterone, causing renal K+ and H+ wasting (paradoxical aciduria)."
+        },
+        {
+          "text": "High-anion-gap metabolic acidosis with hyperchloremia",
+          "rationale": "High-anion-gap acidosis reflects lactate, ketones, or uremia rather than isolated gastric HCl loss."
+        },
+        {
+          "text": "Primary respiratory alkalosis with hyperkalemic hyperchloremia",
+          "rationale": "Vomiting causes a primary metabolic alkalosis with compensatory hypoventilation, not respiratory alkalosis."
+        },
+        {
+          "text": "Hyperchloremic non-anion-gap metabolic acidosis with hyperkalemia",
+          "rationale": "Hyperchloremic metabolic acidosis occurs with lower GI losses like diarrhea or pancreatic/biliary fistulas, not gastric vomiting."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Hypertrophic Pyloric Stenosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555931/",
+          "locator": "Metabolic Derangements of Vomiting",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H077",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "High-Output Enterocutaneous Fistula Acid-Base",
+      "stem": "A 49-year-old man develops a high-output proximal jejunal enterocutaneous fistula draining 1,500 mL/day of bilious pancreatic-rich fluid. Which acid-base disturbance is most likely?",
+      "options": [
+        {
+          "text": "Isolated lactic acidosis with normal bicarbonate",
+          "rationale": "Bicarbonate loss lowers serum HCO3 directly without primarily driving lactate elevation."
+        },
+        {
+          "text": "Hypochloremic hypokalemic metabolic alkalosis",
+          "rationale": "Metabolic alkalosis results from loss of acid-rich gastric juice above the pylorus."
+        },
+        {
+          "text": "Chronic respiratory acidosis with elevated bicarbonate",
+          "rationale": "Intestinal fistula fluid loss produces a primary metabolic rather than respiratory acid-base disturbance."
+        },
+        {
+          "text": "Hyperchloremic normal-anion-gap metabolic acidosis",
+          "rationale": "Pancreatic and biliary secretions are rich in bicarbonate; high-output loss causes bicarbonate depletion and hyperchloremic metabolic acidosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Enterocutaneous Fistula Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H078",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Enterocutaneous Fistula Non-Closure Factors",
+      "stem": "A postoperative enterocutaneous fistula fails to close after 6 weeks of optimal nutrition and sepsis control. Which classic mnemonic summarizes the anatomical and pathological factors preventing spontaneous fistula closure?",
+      "options": [
+        {
+          "text": "CRASH: Coagulopathy, Renal failure, Anemia, Steroids, Hypothermia",
+          "rationale": "While systemic factors impair healing, FRIENDS is the established surgical framework for local non-closure factors."
+        },
+        {
+          "text": "FRIENDS: Foreign body, Radiation, Infection, Epithelialization, Neoplasm, Distal obstruction, Short tract",
+          "rationale": "Spontaneous closure is prevented by Foreign body, Radiation, Infection/IBD, Epithelialization of tract, Neoplasm, Distal obstruction, and Short tract (<2 cm) or high output."
+        },
+        {
+          "text": "AMPLE: Allergies, Medications, Past history, Last meal, Events",
+          "rationale": "AMPLE is the ATLS trauma history mnemonic, not fistula non-closure factors."
+        },
+        {
+          "text": "RANSOM: Renal, Age, Neutrophils, Sugar, Oxygen, Metabolic",
+          "rationale": "Ranson criteria assess acute pancreatitis severity, not enterocutaneous fistulas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Enterocutaneous Fistula Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H079",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Massive Blood Transfusion Electrolyte Complications",
+      "stem": "A trauma patient receives 12 units of packed red blood cells in 3 hours. He develops carpopedal spasm, QT prolongation, and worsening hypotension despite adequate volume. What is the cause?",
+      "options": [
+        {
+          "text": "Severe hypokalemia from red cell lysis in storage",
+          "rationale": "Stored RBCs actually leak potassium over time, risking hyperkalemia rather than hypokalemia."
+        },
+        {
+          "text": "Hypermagnesemia from plasma preservative toxicity",
+          "rationale": "Citrate chelates divalent cations (calcium and magnesium), lowering rather than raising their ionized levels."
+        },
+        {
+          "text": "Acute hypercalcemia from bone marrow release",
+          "rationale": "Massive transfusion lowers ionized calcium via citrate chelation rather than raising it."
+        },
+        {
+          "text": "Citrate-induced hypocalcemia from stored blood preservative",
+          "rationale": "Citrate anticoagulant in stored blood chelates ionized serum calcium during rapid massive transfusion, causing hypocalcemia, myocardial depression, and coagulopathy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Complications of Massive Transfusion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H080",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "TRALI vs TACO Differentiation",
+      "stem": "Three hours after receiving 2 units of fresh frozen plasma, a 44-year-old man develops acute hypoxemia, bilateral pulmonary infiltrates on chest X-ray, fever, hypotension, and normal BNP and PCWP (<18 mm Hg). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Delayed hemolytic reaction from Kidd antibodies",
+          "rationale": "Delayed hemolytic reactions occur 5-14 days post-transfusion with mild jaundice and falling hemoglobin."
+        },
+        {
+          "text": "Transfusion-related acute lung injury (TRALI)",
+          "rationale": "TRALI presents within 6 hours of transfusion with non-cardiogenic pulmonary edema (normal PCWP/BNP, hypotension, fever) caused by donor anti-HLA/HNA antibodies."
+        },
+        {
+          "text": "Transfusion-associated circulatory overload (TACO)",
+          "rationale": "TACO presents with cardiogenic volume overload: hypertension, elevated JVP, high BNP, and elevated PCWP."
+        },
+        {
+          "text": "Acute hemolytic transfusion reaction from ABO mismatch",
+          "rationale": "ABO incompatibility causes flank pain, hemoglobinuria, DIC, and positive direct Coombs test."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Transfusion Reactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H081",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Venous vs Arterial Leg Ulcer Features",
+      "stem": "A 62-year-old woman has a large, shallow, painless ulcer with sloping edges and granulation tissue just superior to the medial malleolus, surrounded by hemosiderin hyperpigmentation and lipodermatosclerosis. Pedal pulses are strong. What is the primary etiology?",
+      "options": [
+        {
+          "text": "Severe peripheral arterial occlusive disease",
+          "rationale": "Arterial ulcers are deep, punched-out, very painful, located on toes/lateral malleolus, with absent pulses."
+        },
+        {
+          "text": "Diabetic peripheral sensory neuropathy",
+          "rationale": "Neuropathic ulcers occur over pressure-bearing plantar points (metatarsal heads, heel) with surrounding callus."
+        },
+        {
+          "text": "Chronic venous insufficiency in the gaiter area",
+          "rationale": "Venous ulcers classically occur in the gaiter area (especially above the medial malleolus), have sloping edges, strong pulses, and lipodermatosclerosis; compression therapy is key."
+        },
+        {
+          "text": "Pyoderma gangrenosum associated with colitis",
+          "rationale": "Pyoderma gangrenosum has painful, rapidly expanding violaceous undermined borders."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Venous Stasis Ulcers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H082",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tetanus Prophylaxis Dirty Wound",
+      "stem": "A 45-year-old farmer sustains a deep soil-contaminated laceration. He completed only one tetanus toxoid dose in his lifetime. What is the correct tetanus prophylaxis?",
+      "options": [
+        {
+          "text": "Both tetanus toxoid vaccine and human tetanus immunoglobulin",
+          "rationale": "For a dirty/tetanus-prone wound in a patient with <3 lifetime doses or unknown status, BOTH tetanus toxoid (Tdap/Td) and TIG (at separate sites) are required."
+        },
+        {
+          "text": "Human tetanus immunoglobulin alone without toxoid",
+          "rationale": "TIG provides immediate passive immunity but does not induce active immunity; both must be given."
+        },
+        {
+          "text": "Oral metronidazole alone without active immunization",
+          "rationale": "Antibiotics do not replace passive and active immunoprophylaxis against tetanospasmin."
+        },
+        {
+          "text": "Tetanus toxoid booster alone without immunoglobulin",
+          "rationale": "Toxoid alone suffices for clean minor wounds or dirty wounds only if >=3 prior doses were received (and >5 years ago)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Tetanus Prophylaxis Guidelines",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H083",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Malignant Hyperthermia Trigger and Antidote",
+      "stem": "Twenty minutes after induction with succinylcholine and sevoflurane for an elective hernia repair, a 28-year-old man develops a sharp rise in end-tidal CO2, masseter muscle rigidity, tachycardia, and temperature 40.2 C. What is the specific antidote?",
+      "options": [
+        {
+          "text": "Intravenous dantrolene sodium blocking ryanodine receptors",
+          "rationale": "Malignant hyperthermia (RYR1 mutation) is treated by stopping triggers, cooling, and giving IV dantrolene (2.5 mg/kg), which blocks Ca2+ release from the sarcoplasmic reticulum."
+        },
+        {
+          "text": "Intravenous lipid emulsion reversing local anesthetic toxicity",
+          "rationale": "20% lipid emulsion is the antidote for local anesthetic systemic toxicity (LAST), not malignant hyperthermia."
+        },
+        {
+          "text": "Intravenous physostigmine reversing central anticholinergic block",
+          "rationale": "Physostigmine treats central anticholinergic toxicity, not malignant hyperthermia."
+        },
+        {
+          "text": "Intravenous bromocriptine restoring nigrostriatal dopamine",
+          "rationale": "Bromocriptine is used in neuroleptic malignant syndrome, not anesthetic-triggered malignant hyperthermia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Malignant Hyperthermia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H084",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Local Anesthetic Systemic Toxicity Antidote",
+      "stem": "Immediately after an axillary brachial plexus block using bupivacaine, a 35-year-old man reports metallic taste and perioral numbness, then develops generalized seizures and ventricular fibrillation. What is the specific rescue therapy?",
+      "options": [
+        {
+          "text": "Intravenous lidocaine loading dose for arrhythmia",
+          "rationale": "Lidocaine is itself a local anesthetic and is strictly contraindicated in LAST."
+        },
+        {
+          "text": "Intravenous 20 percent lipid emulsion infusion bolus",
+          "rationale": "LAST (especially from cardiotoxic bupivacaine) is treated with airway support, ACLS (avoiding vasopressin/lidocaine), and IV 20% lipid emulsion (Intralipid) to sequester lipophilic anesthetic."
+        },
+        {
+          "text": "High-dose intravenous flumazenil to abort seizures",
+          "rationale": "Benzodiazepines treat LAST seizures; flumazenil reverses benzodiazepines and lowers seizure threshold."
+        },
+        {
+          "text": "Intravenous methylene blue to restore hemoglobin",
+          "rationale": "Methylene blue treats methemoglobinemia (e.g., from prilocaine/benzocaine), not bupivacaine cardiac arrest."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Local Anesthetic Systemic Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H085",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Caprini Score Perioperative DVT Prophylaxis",
+      "stem": "A 66-year-old obese woman with colon cancer undergoes open right hemicolectomy. Which perioperative venous thromboembolism prophylaxis regimen is recommended?",
+      "options": [
+        {
+          "text": "Prophylactic inferior vena cava filter placement preoperatively",
+          "rationale": "Routine prophylactic IVC filters are not indicated when anticoagulation is not contraindicated."
+        },
+        {
+          "text": "Low-dose aspirin monotherapy starting on postoperative day 7",
+          "rationale": "Aspirin alone is inferior to LMWH/UFH for high-risk abdominal oncology surgery."
+        },
+        {
+          "text": "Early ambulation alone without pharmacologic anticoagulation",
+          "rationale": "Ambulation alone is adequate only for very low-risk patients (Caprini 0), not major cancer surgery."
+        },
+        {
+          "text": "Mechanical pneumatic compression plus extended low-molecular-weight heparin",
+          "rationale": "High-risk abdominopelvic cancer surgery patients require combined mechanical and pharmacologic prophylaxis, with extended LMWH prophylaxis for 4 weeks postoperatively."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Perioperative VTE Prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H086",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Surgical Suture Material Absorbable Monofilament",
+      "stem": "A surgeon wants an absorbable monofilament suture with prolonged tensile strength (~6 weeks) for midline abdominal fascial closure to minimize bacterial harboring. Which suture fits this description?",
+      "options": [
+        {
+          "text": "Braided silk natural non-absorbable multifilament",
+          "rationale": "Silk is natural, braided, non-absorbable (functionally loses strength over 1-2 years), and evokes strong tissue reactivity."
+        },
+        {
+          "text": "Polyglactin 910 (Vicryl) braided absorbable suture",
+          "rationale": "Vicryl is a braided multifilament suture with shorter tensile strength (~2-3 weeks)."
+        },
+        {
+          "text": "Polydioxanone (PDS) synthetic absorbable monofilament",
+          "rationale": "PDS is a synthetic absorbable monofilament retaining ~50% tensile strength at 4-6 weeks and fully absorbed in ~180 days, ideal for fascial closure."
+        },
+        {
+          "text": "Polypropylene (Prolene) synthetic non-absorbable monofilament",
+          "rationale": "Prolene is a non-absorbable monofilament suture, not an absorbable suture."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Surgical Sutures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H087",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diabetic Foot Ulcer Wagner Grade 3",
+      "stem": "A 61-year-old man with uncontrolled diabetes has a deep plantar ulcer probing directly to the first metatarsal head with surrounding abscess and radiographic osteomyelitis, but no forefoot gangrene. What is the Wagner grade?",
+      "options": [
+        {
+          "text": "Wagner Grade 1 superficial ulcer limited to dermis",
+          "rationale": "Grade 1 involves only superficial skin without deep tissue or bone involvement."
+        },
+        {
+          "text": "Wagner Grade 3 deep ulcer with osteomyelitis or abscess",
+          "rationale": "Wagner grading: 0 = intact skin/pre-ulcer, 1 = superficial ulcer, 2 = deep ulcer to tendon/capsule, 3 = deep ulcer with abscess/osteomyelitis, 4 = localized gangrene, 5 = whole-foot gangrene."
+        },
+        {
+          "text": "Wagner Grade 2 deep ulcer without infection or bone",
+          "rationale": "Grade 2 penetrates to tendon or joint capsule without abscess or osteomyelitis."
+        },
+        {
+          "text": "Wagner Grade 4 localized gangrene of toes or forefoot",
+          "rationale": "Grade 4 requires localized ischemic gangrene of digits or forefoot."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Osteomyelitis Imaging and Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Wagner Diabetic Foot Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H088",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Negative Pressure Wound Therapy Contraindication",
+      "stem": "A 58-year-old man has a complex non-healing abdominal wall wound. In which clinical scenario is negative pressure wound therapy (VAC dressing) strictly contraindicated?",
+      "options": [
+        {
+          "text": "Open diabetic foot wound after complete debridement",
+          "rationale": "Debrided diabetic foot wounds without untreated osteomyelitis benefit significantly from NPWT."
+        },
+        {
+          "text": "Split-thickness skin graft bolster over a thigh defect",
+          "rationale": "NPWT is frequently used as an effective bolster dressing over split-thickness skin grafts."
+        },
+        {
+          "text": "Malignancy in the wound bed or exposed major blood vessels",
+          "rationale": "NPWT is contraindicated over malignancy in the wound, untreated osteomyelitis, necrotic eschar, non-enteric unexplored fistulas, and directly over exposed vessels or nerves."
+        },
+        {
+          "text": "Clean granulating sternal wound after debridement",
+          "rationale": "Clean debrided sternal or abdominal wounds with healthy granulation tissue are prime indications for NPWT."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Negative Pressure Wound Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H089",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Split-Thickness vs Full-Thickness Skin Graft",
+      "stem": "A plastic surgeon needs to cover a large 25% TBSA granulating burn wound on the back versus a small 2-cm defect on the nasal tip. Which principle correctly contrasts split-thickness (STSG) and full-thickness (FTSG) skin grafts?",
+      "options": [
+        {
+          "text": "STSG has better take and larger coverage, FTSG contracts less",
+          "rationale": "STSGs survive on less vascular beds and can be meshed for large areas (donor site re-epithelializes), whereas FTSGs have less secondary contraction and superior cosmesis for facial defects."
+        },
+        {
+          "text": "FTSG donor sites heal spontaneously by adnexal re-epithelialization",
+          "rationale": "FTSG removes the entire dermis and adnexa, so its donor site must be closed primarily or grafted."
+        },
+        {
+          "text": "FTSG survives better on poorly vascularized beds than STSG",
+          "rationale": "FTSGs have higher metabolic demand and lower take rates than thin STSGs."
+        },
+        {
+          "text": "STSG undergoes less secondary contraction than FTSG",
+          "rationale": "Thinner STSGs undergo significantly more secondary contraction than FTSGs."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Thermal Burn Evaluation and Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430730/",
+          "locator": "Skin Grafting Principles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H090",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Reconstructive Ladder Order",
+      "stem": "A patient has a traumatic forearm wound with exposed bare radial bone stripped of periosteum. Why will a simple split-thickness skin graft fail here, and what is required?",
+      "options": [
+        {
+          "text": "Bone produces collagenase that dissolves epidermal cells",
+          "rationale": "Graft failure over bare cortical bone is due to avascularity preventing plasmatic imbibition and inosculation."
+        },
+        {
+          "text": "Negative pressure dressing alone converts cortex into dermis",
+          "rationale": "Without periosteum, bare cortical bone cannot reliably support a skin graft without flap coverage or cortical decortication."
+        },
+        {
+          "text": "Full-thickness skin graft succeeds where split-thickness fails",
+          "rationale": "FTSG requires an even richer vascular bed than STSG and will also fail on bare bone."
+        },
+        {
+          "text": "Bare bone lacks vascularity for graft take; vascularized flap needed",
+          "rationale": "Skin grafts require a vascularized recipient bed (muscle, fascia, periosteum, peritenon); exposed bare bone or tendon stripped of paratenon requires a local or free vascularized flap."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Reconstructive Surgery Principles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H091",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Enhanced Recovery After Surgery ERAS Fasting",
+      "stem": "Under modern ERAS protocols for elective colorectal surgery, what is the recommended preoperative fasting guideline for clear carbohydrate-rich liquids?",
+      "options": [
+        {
+          "text": "Solid high-fat meal permitted up to 2 hours before surgery",
+          "rationale": "Solid meals require at least 6-8 hours of fasting before general anesthesia."
+        },
+        {
+          "text": "Routine mechanical bowel preparation for all right colectomies",
+          "rationale": "ERAS discourages routine mechanical bowel preparation alone for colonic resections unless combined with oral antibiotics where indicated."
+        },
+        {
+          "text": "Clear liquids permitted up to 2 hours before anesthesia induction",
+          "rationale": "ERAS and ASA guidelines allow clear liquids (including carbohydrate drinks) up to 2 hours and light solid meals up to 6 hours before anesthesia, reducing insulin resistance."
+        },
+        {
+          "text": "Strict nil per os for all liquids from midnight prior",
+          "rationale": "Prolonged overnight fasting increases catabolism, thirst, and postoperative insulin resistance without reducing aspiration risk."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "ERAS Perioperative Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H092",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Fluid Maintenance Holliday-Segar 4-2-1 Rule",
+      "stem": "A 25-kg child is NPO awaiting an elective surgical procedure. Using the Holliday-Segar (4-2-1) rule, what is his hourly maintenance intravenous fluid rate?",
+      "options": [
+        {
+          "text": "100 mL per hour of isotonic maintenance fluid",
+          "rationale": "100 mL/hr corresponds to a 60-kg patient (40 + 20 + 40), not a 25-kg child."
+        },
+        {
+          "text": "55 mL per hour of isotonic maintenance fluid",
+          "rationale": "55 mL/hr miscalculates the weight tiers (correct sum is 40 + 20 + 5 = 65 mL/hr)."
+        },
+        {
+          "text": "75 mL per hour of isotonic maintenance fluid",
+          "rationale": "75 mL/hr overestimates the final 5 kg tier."
+        },
+        {
+          "text": "65 mL per hour of isotonic maintenance fluid",
+          "rationale": "First 10 kg x 4 = 40 mL/hr; next 10 kg x 2 = 20 mL/hr; remaining 5 kg x 1 = 5 mL/hr; total = 65 mL/hr."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pediatric Fluid Maintenance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H093",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hyperchloremic Acidosis from Normal Saline",
+      "stem": "A 42-year-old man receives 7 liters of 0.9% sodium chloride during an extensive trauma laparotomy. Postoperative ABG shows pH 7.26, PaCO2 38 mm Hg, HCO3 17 mEq/L, Na 142 mEq/L, and Cl 116 mEq/L. What caused this acidosis?",
+      "options": [
+        {
+          "text": "Lactic acidosis from occult mesenteric ischemia",
+          "rationale": "Anion gap is normal (9 mEq/L), arguing against high-anion-gap lactic acidosis as the primary driver."
+        },
+        {
+          "text": "Hyperchloremic non-anion-gap acidosis from high chloride load",
+          "rationale": "0.9% NaCl contains 154 mEq/L of chloride (pH ~5.5); large volumes lower the strong ion difference, causing hyperchloremic normal-anion-gap metabolic acidosis (AG = 142 - 116 - 17 = 9)."
+        },
+        {
+          "text": "Metabolic alkalosis from lactate metabolism in Ringer's",
+          "rationale": "The patient received 0.9% NaCl, not Lactated Ringer's, and has metabolic acidosis."
+        },
+        {
+          "text": "Primary respiratory acidosis from opioid hypoventilation",
+          "rationale": "PaCO2 is normal (38 mm Hg) with low HCO3, confirming primary metabolic acidosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Crystalloid Resuscitation Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H094",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Crystalloid Choice in Severe Traumatic Brain Injury",
+      "stem": "A 31-year-old man with isolated severe traumatic brain injury (GCS 6) requires intravenous fluid resuscitation. Why is 0.9% normal saline generally preferred over Lactated Ringer's in severe TBI?",
+      "options": [
+        {
+          "text": "Normal saline is slightly hyperosmolar and avoids worsening cerebral edema",
+          "rationale": "0.9% NaCl has osmolarity ~308 mOsm/L vs Lactated Ringer's ~273 mOsm/L (slightly hypotonic); hypotonic fluids can worsen cerebral edema and ICP in TBI."
+        },
+        {
+          "text": "Normal saline directly buffers cerebrospinal fluid acidosis",
+          "rationale": "Normal saline is slightly acidic and does not buffer CSF; its advantage in TBI is higher osmolarity."
+        },
+        {
+          "text": "Lactated Ringer's precipitates with intravenous mannitol",
+          "rationale": "The preference for isotonic/hypertonic saline in TBI is osmotic protection against brain swelling, not mannitol incompatibility."
+        },
+        {
+          "text": "Lactated Ringer's contains high potassium that causes seizures",
+          "rationale": "The 4 mEq/L potassium in LR does not cause seizures; the concern in TBI is its relative hypotonicity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Fluids in Neurotrauma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H095",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Central Line Placement Pneumothorax Prevention",
+      "stem": "A surgical resident prepares to insert a central venous catheter in an ICU patient with severe COPD and coagulopathy. Which insertion site has the lowest risk of iatrogenic pneumothorax and allows direct compression?",
+      "options": [
+        {
+          "text": "External jugular cutdown without ultrasound guidance",
+          "rationale": "External jugular cannulation frequently fails to advance past the subclavian valve and is not preferred over US-guided IJ or femoral access."
+        },
+        {
+          "text": "Blind landmark-guided left subclavian vein puncture",
+          "rationale": "Subclavian puncture has the highest pneumothorax risk, is non-compressible in coagulopathy, and left-sided approach risks thoracic duct injury."
+        },
+        {
+          "text": "Blind landmark-guided right subclavian vein puncture",
+          "rationale": "Subclavian vessels lie beneath the clavicle and cannot be compressed if arterial puncture occurs in a coagulopathic patient."
+        },
+        {
+          "text": "Ultrasound-guided internal jugular or femoral vein approach",
+          "rationale": "The femoral vein carries zero pneumothorax risk and is easily compressible in coagulopathy; ultrasound-guided IJ has much lower pneumothorax risk than subclavian."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Pneumothorax Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538316/",
+          "locator": "Central Venous Access Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H096",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Air Embolism During Central Line Removal",
+      "stem": "Immediately after a central venous catheter is pulled while the patient is sitting upright, he gasps, becomes acutely hypoxic and hypotensive, and a loud mill-wheel murmur is heard over the precordium. What is the immediate positioning maneuver?",
+      "options": [
+        {
+          "text": "Place patient in left lateral decubitus Trendelenburg (Durant) position",
+          "rationale": "Durant's maneuver (left lateral decubitus, head down) traps the air embolus in the right atrium/apex of the right ventricle away from the pulmonary outflow tract."
+        },
+        {
+          "text": "Place patient upright at 90 degrees to let air rise",
+          "rationale": "Sitting upright allows venous air to rise into cerebral veins or obstruct the pulmonary artery outflow tract."
+        },
+        {
+          "text": "Place patient in right lateral decubitus reverse Trendelenburg",
+          "rationale": "Right lateral positioning directs air straight into the right ventricular outflow tract and pulmonary artery."
+        },
+        {
+          "text": "Place patient prone with legs elevated 45 degrees",
+          "rationale": "Prone positioning does not trap air away from the RV outflow tract and impedes resuscitation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Venous Air Embolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H097",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Surgical Hand Scrub and Chlorhexidine Prep",
+      "stem": "Before an abdominal laparotomy, the surgical team prepares the patient's skin. Which skin antiseptic preparation has been shown in randomized trials to most effectively reduce surgical site infections?",
+      "options": [
+        {
+          "text": "Plain sterile normal saline irrigation alone",
+          "rationale": "Normal saline has no antimicrobial activity for preoperative skin antisepsis."
+        },
+        {
+          "text": "Hydrogen peroxide 3 percent followed by dry gauze",
+          "rationale": "Hydrogen peroxide is cytotoxic to tissues and ineffective as a preoperative surgical skin prep."
+        },
+        {
+          "text": "Chlorhexidine gluconate combined with isopropyl alcohol",
+          "rationale": "Chlorhexidine-alcohol provides rapid bactericidal action plus persistent residual activity, demonstrating lower SSI rates than aqueous povidone-iodine."
+        },
+        {
+          "text": "Aqueous povidone-iodine without alcohol base",
+          "rationale": "Aqueous povidone-iodine has higher SSI rates than chlorhexidine-alcohol in clean-contaminated surgery."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Preoperative Skin Antisepsis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H098",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SIRS vs qSOFA Sepsis Screening",
+      "stem": "A 70-year-old postoperative woman has respiratory rate 24/min, systolic BP 94 mm Hg, and new confusion (GCS 14). What is her qSOFA score and clinical implication?",
+      "options": [
+        {
+          "text": "qSOFA cannot be calculated without white blood cell count",
+          "rationale": "qSOFA is a purely bedside clinical score requiring no laboratory values."
+        },
+        {
+          "text": "qSOFA score of 3 indicating high risk of poor sepsis outcome",
+          "rationale": "qSOFA assigns 1 point each for RR >=22/min, SBP <=100 mm Hg, and altered mentation (GCS <15); a score >=2 signals high risk of ICU stay or mortality."
+        },
+        {
+          "text": "qSOFA score of 1 indicating low risk requiring routine care",
+          "rationale": "She meets all three criteria (RR >=22, SBP <=100, altered mentation), giving a score of 3, not 1."
+        },
+        {
+          "text": "qSOFA score of 2 because fever is absent on examination",
+          "rationale": "Temperature is part of SIRS criteria, not qSOFA."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Sepsis-3 Definitions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H099",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pressure Injury Stage 3 vs Stage 4",
+      "stem": "A bedridden 78-year-old postoperative patient has a sacral pressure ulcer with full-thickness skin loss exposing subcutaneous adipose tissue and slough, but no visible bone, tendon, or muscle. What is the stage?",
+      "options": [
+        {
+          "text": "Stage 3 full-thickness skin loss into subcutaneous fat",
+          "rationale": "Stage 3 involves full-thickness skin loss with visible adipose tissue, without exposed fascia, muscle, tendon, or bone (which defines Stage 4)."
+        },
+        {
+          "text": "Stage 2 partial-thickness dermis loss with pink bed",
+          "rationale": "Stage 2 involves partial-thickness loss of dermis without exposed subcutaneous fat or slough."
+        },
+        {
+          "text": "Stage 4 full-thickness tissue loss exposing sacral bone",
+          "rationale": "Stage 4 requires exposed or directly palpable fascia, muscle, tendon, ligament, cartilage, or bone."
+        },
+        {
+          "text": "Stage 1 non-blanchable erythema of intact skin",
+          "rationale": "Stage 1 has intact skin with localized non-blanchable erythema."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pressure Ulcer Staging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H100",
+      "unitId": "W5H-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Osteomyelitis Sinus Marjolin Risk",
+      "stem": "A 60-year-old man with a 20-year history of a draining osteomyelitis sinus tract on his tibia develops increasing serosanguinous discharge, friable granulation tissue, and bone destruction on X-ray. What is the mandatory next diagnostic step?",
+      "options": [
+        {
+          "text": "Empiric 6-week oral ciprofloxacin trial without biopsy",
+          "rationale": "Delaying biopsy in a suspicious chronic sinus tract risks progression and nodal metastasis of squamous cell carcinoma."
+        },
+        {
+          "text": "Multiple deep incisional biopsies from ulcer edge and base",
+          "rationale": "Any chronic non-healing sinus tract or ulcer with changing morphology requires deep incisional biopsies from multiple sites to rule out Marjolin squamous cell carcinoma."
+        },
+        {
+          "text": "Immediate simple curettage and primary skin closure",
+          "rationale": "Closing a potentially malignant or infected chronic sinus tract without histopathology is contraindicated."
+        },
+        {
+          "text": "Surface swab culture for Pseudomonas antibiotic sensitivity",
+          "rationale": "Surface swabs only reflect colonizing flora and completely miss underlying malignant transformation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Osteomyelitis Imaging and Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Chronic Sinus Tract Malignancy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

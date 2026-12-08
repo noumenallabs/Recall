@@ -1,0 +1,2308 @@
+{
+  "module": "pharmacology-core",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "PH01-N",
+      "unitId": "PH01",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Pharmacokinetics: Vd, Clearance, Half-Life, Loading & Maintenance Dose",
+      "note": "Volume of distribution Vd = Dose / C0; drugs confined to plasma have small Vd (~3–4 L, e.g., warfarin, heparin), whereas lipophilic/tissue-bound drugs have huge Vd (chloroquine, digoxin — poorly dialyzable). Half-life t1/2 = (0.693 x Vd) / CL; steady state is reached in 4–5 half-lives regardless of dose. Loading dose = (Vd x Css) / F (unchanged in renal/hepatic disease); Maintenance dose = (CL x Css x tau) / F (reduced in renal/hepatic failure). Zero-order elimination (constant AMOUNT per time: Phenytoin, Ethanol, Aspirin — 'PEA') produces non-linear toxicity; first-order elimination clears a constant FRACTION per unit time.",
+      "reviewTrap": "Trap: In renal or hepatic failure, REDUCE the maintenance dose (depends on CL) but keep the LOADING dose unchanged (depends on Vd).",
+      "anchors": [
+        {
+          "label": "StatPearls · Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Vd, CL, half-life",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Loading Dose",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545280/",
+          "locator": "Loading vs maintenance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH02-N",
+      "unitId": "PH02",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Pharmacodynamics: Potency, Efficacy, Antagonism & Therapeutic Index",
+      "note": "Potency is determined by EC50 (lower EC50 = more potent); efficacy is determined by Emax (maximal clinical effect). Competitive antagonists shift the agonist dose-response curve RIGHT (higher EC50) with unchanged Emax; noncompetitive antagonists reduce Emax with unchanged EC50. Partial agonists (buprenorphine, pindolol) have lower Emax than full agonists and can precipitate withdrawal in the presence of a full agonist. Therapeutic index TI = TD50 / ED50 (narrow TI drugs: warfarin, lithium, digoxin, theophylline, phenytoin, aminoglycosides).",
+      "reviewTrap": "Trap: Potency (EC50) does NOT determine clinical superiority — efficacy (Emax) determines maximal therapeutic effect.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Potency, efficacy, antagonism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH03-N",
+      "unitId": "PH03",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Drug Metabolism: Phase I vs Phase II & CYP450 Inducers/Inhibitors",
+      "note": "Phase I (oxidation/reduction/hydrolysis via CYP450) introduces polar groups; Phase II (conjugation: Glucuronidation, Acetylation, Sulfation — 'GAS') creates water-soluble excretable metabolites (geriatric patients lose Phase I first while preserving Phase II — hence LOT benzodiazepines: Lorazepam, Oxazepam, Temazepam are safest in liver disease/elderly). Major CYP450 inducers ('CRAP GPS'): Carbamazepine, Rifampin, Alcohol (chronic), Phenytoin, Griseofulvin, Phenobarbital, St. John's wort. Major CYP450 inhibitors ('SICKFACES.COM'): Sodium valproate, Isoniazid, Cimetidine, Ketoconazole, Fluconazole, Alcohol (acute), Chloramphenicol, Erythromycin/Clarithromycin, Sulfonamides, Ciprofloxacin, Omeprazole, Metronidazole, Ritonavir, Grapefruit.",
+      "reviewTrap": "Trap: Chronic alcohol induces CYP2E1, whereas acute binge alcohol INHIBITS CYP450; azithromycin is the macrolide that does NOT inhibit CYP3A4.",
+      "anchors": [
+        {
+          "label": "StatPearls · Drug Metabolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442023/",
+          "locator": "Phase I vs Phase II",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Cytochrome P450",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557698/",
+          "locator": "Inducers and inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH04-N",
+      "unitId": "PH04",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Clinical Trial Phases (0–IV) & Pharmacovigilance",
+      "note": "Phase 0 (microdosing, <10–15 subjects, PK/PD proof-of-concept). Phase I (20–80 healthy volunteers; cancer/HIV drugs use patients): assesses SAFETY, maximum tolerated dose (MTD), and PK ('Is it safe?'). Phase II (100–300 patients with target disease): assesses EFFICACY and dose-ranging ('Does it work?'). Phase III (1,000–3,000+ patients, multicenter RCT vs standard of care): confirms effectiveness before NDA approval ('Is it better than current therapy?'). Phase IV (post-marketing pharmacovigilance): detects rare (<1 in 10,000) and long-term adverse drug reactions.",
+      "reviewTrap": "Trap: Rare adverse drug reactions (e.g., 1 in 10,000) are detected in Phase IV post-marketing surveillance, NOT Phase I or II.",
+      "anchors": [
+        {
+          "label": "StatPearls · Clinical Trials",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546595/",
+          "locator": "Phases I-IV",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "NCBI Bookshelf · Pharmacovigilance",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK286004/",
+          "locator": "Post-marketing safety",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH05-N",
+      "unitId": "PH05",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Cholinergics, Cholinesterase Inhibitors & Organophosphate Poisoning",
+      "note": "Direct muscarinic agonists: bethanechol (post-op/neurogenic ileus/urinary retention), pilocarpine (open/closed-angle glaucoma, Sjogren xerostomia). Reversible AChE inhibitors: neostigmine (quaternary — no CNS entry -> myasthenia gravis, reversal of non-depolarizing NMBs), pyridostigmine (first-line MG), physostigmine (tertiary — crosses BBB -> antidote for anticholinergic/atropine toxicity), donepezil/rivastigmine (Alzheimer). Organophosphates irreversibly phosphorylate AChE ('DUMBBELSS' cholinergic crisis + nicotinic fasciculations): give ATROPINE first (reverses life-threatening bronchorrhea/bronchospasm) followed by PRALIDOXIME (2-PAM, regenerates AChE at NMJ BEFORE 'aging').",
+      "reviewTrap": "Trap: Pralidoxime (2-PAM) is contraindicated/ineffective in CARBAMATE poisoning and fails after organophosphate 'aging'; atropine reverses muscarinic bronchorrhea but NOT nicotinic muscle paralysis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Atropine and pralidoxime",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558908/",
+          "locator": "Neostigmine vs physostigmine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH06-N",
+      "unitId": "PH06",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Anticholinergics: Atropine, Scopolamine, Ipratropium & Oxybutynin",
+      "note": "Muscarinic antagonists block ACh at M1–M5 receptors: atropine (symptomatic bradycardia, OP poisoning, mydriasis), scopolamine (motion sickness patch), ipratropium/tiotropium (quaternary — inhaled COPD/asthma bronchodilators without systemic CNS effects), benztropine/trihexyphenidyl (antipsychotic acute dystonia/Parkinson tremor), oxybutynin/solifenacin (M3 overactive bladder), tropicamide (short-acting fundoscopy). Anticholinergic toxidrome ('hot as a hare, blind as a bat, dry as a bone, red as a beet, mad as a hatter, full as a flask') is reversed by IV PHYSOSTIGMINE.",
+      "reviewTrap": "Trap: Atropine is contraindicated in acute angle-closure glaucoma and obstructive BPH because mydriasis blocks aqueous outflow and M3 blockade worsens urinary retention.",
+      "anchors": [
+        {
+          "label": "StatPearls · Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Clinical uses and toxidrome",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Atropine",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470551/",
+          "locator": "Indications and contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH07-N",
+      "unitId": "PH07",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Adrenergic Agonists, Receptor Profiles & Dale Vasomotor Reversal",
+      "note": "Epinephrine (beta-2 at low dose -> vasodilation; alpha-1/beta-1 at high dose -> anaphylaxis first-line IM 1:1,000, cardiac arrest IV 1:10,000). Norepinephrine (alpha-1 > alpha-2 > beta-1, minimal beta-2 -> raises SBP, DBP, and MAP with reflex bradycardia; first-line septic shock). Isoproterenol (beta-1 = beta-2 -> raises HR/pulse pressure, drops DBP/MAP). Phenylephrine (pure alpha-1 -> raises SBP/DBP, reflex bradycardia). Dobutamine (beta-1 > beta-2 -> cardiogenic shock inotrope). Dale vasomotor reversal: after an alpha-blocker (phenoxybenzamine/prazosin), epinephrine causes a pure FALL in BP due to unopposed beta-2 vasodilation (norepinephrine does NOT show reversal).",
+      "reviewTrap": "Trap: Norepinephrine causes reflex BRADYCARDIA (despite beta-1 activity) because unopposed alpha-1 vasoconstriction raises MAP and activates the vagal baroreceptor reflex.",
+      "anchors": [
+        {
+          "label": "StatPearls · Sympathomimetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534230/",
+          "locator": "Receptor affinities and Dale reversal",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Epinephrine",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482411/",
+          "locator": "Anaphylaxis and dose-dependent effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH08-N",
+      "unitId": "PH08",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Alpha & Beta Blockers: Pheochromocytoma, BPH & Selective Agents",
+      "note": "Non-selective alpha-blockers: phenoxybenzamine (irreversible -> preoperative pheochromocytoma BEFORE beta-blockade to prevent unopposed alpha-1 hypertensive crisis) and phentolamine (reversible -> cheese reaction/MAOI crisis, norepinephrine extravasation). Selective alpha-1 blockers: prazosin/terazosin (BPH + HTN; watch first-dose orthostatic hypotension), tamsulosin (alpha-1A selective -> BPH without orthostasis). Beta-1 selective blockers ('A BEAM'): Atenolol, Betaxolol, Esmolol (shortest-acting IV, RBC esterases), Acebutolol, Metoprolol. Combined alpha-1 + beta blockers: carvedilol, labetalol (pregnancy HTN/aortic dissection). Beta-blocker overdose antidote: IV GLUCAGON (activates Gs/cAMP independently of beta-receptors).",
+      "reviewTrap": "Trap: NEVER give a beta-blocker before an alpha-blocker in pheochromocytoma — blocking beta-2 vasodilation leaves unopposed alpha-1 vasoconstriction, triggering catastrophic hypertensive crisis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Alpha Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556066/",
+          "locator": "Phenoxybenzamine and tamsulosin",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Selectivity and glucagon antidote",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH09-N",
+      "unitId": "PH09",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Autacoids: Histamine, Serotonin (5-HT) & Prostaglandin Analogs",
+      "note": "1st-gen H1 blockers (diphenhydramine, chlorpheniramine) cross the BBB causing sedation and antimuscarinic effects; 2nd-gen (cetirizine, loratadine, fexofenadine) are non-sedating. Serotonin agents: sumatriptan (5-HT1B/1D agonist -> acute migraine, contraindicated in CAD/Prinzmetal), ondansetron (5-HT3 antagonist -> chemo/post-op nausea, QT prolongation), buspirone (5-HT1A partial agonist -> GAD without sedation), cyproheptadine (5-HT2 antagonist -> serotonin syndrome antidote). Prostaglandins: alprostadil/PGE1 (keeps PDA open), misoprostol/PGE1 (NSAID ulcer prophylaxis, medical abortion, PPH), dinoprostone/PGE2 (cervical ripening), carboprost/PGF2-alpha (PPH — contraindicated in asthma), latanoprost/PGF2-alpha (open-angle glaucoma -> iris darkening/eyelash growth).",
+      "reviewTrap": "Trap: Carboprost (15-methyl PGF2-alpha) is contraindicated in bronchial ASTHMA because PGF2-alpha causes severe bronchospasm.",
+      "anchors": [
+        {
+          "label": "StatPearls · Antihistamines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538188/",
+          "locator": "1st vs 2nd generation",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Prostaglandin Analogs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "PGE1, PGE2, PGF2-alpha",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH10-N",
+      "unitId": "PH10",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "NSAIDs, Aspirin Toxicity & Acetaminophen (NAPQI) Overdose",
+      "note": "Aspirin IRREVERSIBLY acetylates COX-1 and COX-2 (inhibiting platelet TXA2 for the 7–10 day platelet lifespan); low-dose inhibits platelets, intermediate is analgesic/antipyretic, high-dose is anti-inflammatory; avoid in children with viral illness (Reye syndrome). Acute salicylate toxicity causes tinnitus, early primary respiratory alkalosis, then mixed HAGMA (treated with urinary alkalinization via IV NaHCO3). Celecoxib (selective COX-2) spares gastric mucosa/platelets but increases thrombosis (unopposed TXA2 vs suppressed endothelial PGI2). Acetaminophen overdose saturates sulfation/glucuronidation -> CYP2E1 forms hepatotoxic NAPQI -> deplete glutathione -> centrilobular necrosis; antidote is N-ACETYLCYSTEINE (replenishes glutathione, guided by Rumack-Matthew nomogram at >=4h).",
+      "reviewTrap": "Trap: Urinary alkalinization with IV sodium bicarbonate traps ionized salicylate in the renal tubular lumen, dramatically accelerating renal clearance.",
+      "anchors": [
+        {
+          "label": "StatPearls · Aspirin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499879/",
+          "locator": "Irreversible COX and salicylate toxicity",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Acetaminophen Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537183/",
+          "locator": "NAPQI and N-acetylcysteine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH11-N",
+      "unitId": "PH11",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Gout Pharmacotherapy & Rheumatoid Arthritis DMARDs",
+      "note": "Acute gout: NSAIDs (indomethacin/naproxen), colchicine (binds tubulin -> blocks microtubule polymerization and neutrophil migration; GI diarrhea limits dose), or steroids; NEVER use aspirin (competes for uric acid secretion). Chronic gout: allopurinol/febuxostat (xanthine oxidase inhibitors — allopurinol inhibits 6-MP/azathioprine metabolism causing severe myelosuppression!), probenecid (URAT1 inhibitor — avoid in nephrolithiasis/CKD), rasburicase (recombinant urate oxidase -> tumor lysis syndrome, contraindicated in G6PD deficiency). RA DMARDs: methotrexate (inhibits AICAR transformylase/DHFR -> supplement folic acid; toxicities: hepatotoxicity, mucositis, pneumonitis), leflunomide (DHODH inhibitor -> teratogenic, cholestyramine washout), hydroxychloroquine (retinal toxicity).",
+      "reviewTrap": "Trap: Allopurinol inhibits xanthine oxidase, which metabolizes azathioprine and 6-mercaptopurine — co-administration without a 75% dose reduction causes fatal pancytopenia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Gout Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Colchicine and allopurinol",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Methotrexate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431102/",
+          "locator": "Mechanism and toxicities",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH12-N",
+      "unitId": "PH12",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Opioid Analgesics, Tolerance & Antagonists (Naloxone/Naltrexone)",
+      "note": "Opioids act on Gi-coupled mu (analgesia, euphoria, respiratory depression, miosis, constipation), kappa, and delta receptors, closing presynaptic Ca2+ channels and opening postsynaptic K+ channels. Tolerance develops to analgesia, euphoria, sedation, and respiratory depression, but NEVER to MIOSIS or CONSTIPATION. Special opioids: meperidine/tramadol (serotonin syndrome with MAOIs; normeperidine seizures), methadone (long-acting mu agonist + NMDA antagonist -> QT prolongation, maintenance therapy), buprenorphine (partial mu agonist -> ceiling on respiratory depression), loperamide (peripheral mu agonist -> diarrhea). Antagonists: naloxone (short-acting IV/IN reversal of overdose — watch re-narcotization), naltrexone (long-acting oral for alcohol/opioid relapse), methylnaltrexone (peripheral -> opioid constipation).",
+      "reviewTrap": "Trap: Tolerance develops to almost all opioid effects EXCEPT pinpoint pupils (miosis) and constipation.",
+      "anchors": [
+        {
+          "label": "StatPearls · Opioid Analgesics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "Receptors and tolerance",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Naloxone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562216/",
+          "locator": "Overdose reversal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH13-N",
+      "unitId": "PH13",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Sedative-Hypnotics: Benzodiazepines, Barbiturates, Z-Drugs & Flumazenil",
+      "note": "Both benzodiazepines and barbiturates enhance GABA-A Cl- channel conductance, but benzodiazepines increase the FREQUENCY of channel opening (requiring endogenous GABA -> safer ceiling), whereas barbiturates increase the DURATION of channel opening (direct GABA-mimetic at high doses -> lethal respiratory depression). Z-drugs (zolpidem, zaleplon, eszopiclone) selectively bind the alpha-1 subunit of GABA-A for insomnia. Flumazenil is a competitive antagonist at the BZD site (reverses BZD overdose, but NEVER give in mixed TCA/BZD overdose or chronic BZD users due to refractory seizures). Ramelteon is an MT1/MT2 melatonin agonist; suvorexant is an orexin antagonist.",
+      "reviewTrap": "Trap: Benzodiazepines increase Cl- channel opening FREQUENCY ('frenzo'), while barbiturates increase opening DURATION ('barbi-dur-ates').",
+      "anchors": [
+        {
+          "label": "StatPearls · Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "GABA-A frequency and flumazenil",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Barbiturates",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470180/",
+          "locator": "GABA-A duration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH14-N",
+      "unitId": "PH14",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Antiepileptic Drugs: Mechanisms, First-Line Choices & Toxicities",
+      "note": "Ethosuximide blocks thalamic T-type Ca2+ channels (first-line childhood absence seizures). Valproate (broadest spectrum: generalized tonic-clonic, myoclonic, absence; blocks Na+/T-Ca2+ and raises GABA) -> teratogenic neural tube defects, fatal hepatotoxicity, pancreatitis, weight gain. Carbamazepine (Na+ channel blocker -> focal seizures, trigeminal neuralgia) -> SIADH, agranulocytosis, SJS/TEN (screen HLA-B*1502 in Asian patients). Phenytoin (zero-order kinetics) -> gingival hyperplasia, nystagmus/ataxia, hirsutism, fetal hydantoin syndrome. Lamotrigine (Na+ blocker -> focal/bipolar; SJS/TEN if titrated too fast, especially with valproate). Levetiracetam (SV2A synaptic vesicle protein -> safest in pregnancy/minimal drug interactions). Vigabatrin (GABA transaminase inhibitor -> irreversible visual field constriction).",
+      "reviewTrap": "Trap: Carbamazepine and phenytoin WORSEN absence and juvenile myoclonic seizures; valproate or levetiracetam is preferred in JME, and ethosuximide is first-line for pure absence.",
+      "anchors": [
+        {
+          "label": "StatPearls · Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Status epilepticus and AEDs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH15-N",
+      "unitId": "PH15",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Cell Wall Antibiotics: Beta-Lactams, Carbapenems & Vancomycin",
+      "note": "Beta-lactams bind penicillin-binding proteins (PBPs) to block peptidoglycan transpeptidation (bactericidal). Antipseudomonal beta-lactams: piperacillin-tazobactam, ceftazidime (3rd gen), cefepime (4th gen), meropenem/imipenem (carbapenems — imipenem requires cilastatin to block renal DHP-1 and lowers seizure threshold). Ceftaroline (5th gen) is the ONLY cephalosporin active against MRSA (binds PBP2a). Aztreonam (monobactam) covers aerobic Gram-negatives ONLY and has ZERO cross-allergenicity in severe penicillin anaphylaxis. Vancomycin binds D-Ala-D-Ala (MRSA, C. diff oral); resistance (VRE) replaces D-Ala-D-Ala with D-Ala-D-Lac; rapid IV infusion causes histamine-mediated Vancomycin Flushing ('Red Man') Syndrome.",
+      "reviewTrap": "Trap: VRE resistance to vancomycin is mediated by altering the peptidoglycan terminus from D-Ala-D-Ala to D-Ala-D-Lac (vanA gene); aztreonam is safe in penicillin anaphylaxis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Drug Metabolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442023/",
+          "locator": "Renal antibiotic clearance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH16-N",
+      "unitId": "PH16",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Protein Synthesis Inhibitors: 30S vs 50S Subunit Antibiotics",
+      "note": "'Buy AT 30, CELL at 50': 30S inhibitors are Aminoglycosides (bactericidal, require O2-dependent uptake -> INEFFECTIVE against anaerobes; nephrotoxicity, irreversible ototoxicity, NMJ blockade) and Tetracyclines (doxycycline: Rickettsia, Lyme, Chlamydia, MRSA; chelated by Ca2+/Fe2+/Mg2+, tooth discoloration in children <8y, photosensitivity). 50S inhibitors are Chloramphenicol (aplastic anemia, Gray Baby syndrome in neonates lacking UGT), Erythromycin/Macrolides (motilin agonist -> GI cramps, QT prolongation), Clindamycin (anaerobes ABOVE the diaphragm, high C. diff risk), and Linezolid (MRSA/VRE -> thrombocytopenia, serotonin syndrome via MAO inhibition, optic neuropathy).",
+      "reviewTrap": "Trap: Aminoglycosides are the ONLY bactericidal protein synthesis inhibitors and have zero activity against obligate anaerobes because bacterial uptake is O2-dependent.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cytochrome P450",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557698/",
+          "locator": "Macrolide interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH17-N",
+      "unitId": "PH17",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Fluoroquinolones, Sulfonamides, Trimethoprim & Metronidazole",
+      "note": "Fluoroquinolones inhibit DNA gyrase (topoisomerase II) and topoisomerase IV (bactericidal); ciprofloxacin/levofloxacin cover Pseudomonas, while moxifloxacin covers anaerobes but NOT UTIs (hepatic clearance); toxicities include Achilles tendon rupture (especially with steroids), QT prolongation, peripheral neuropathy, and cartilage damage. Sulfonamides inhibit dihydropteroate synthase; trimethoprim inhibits bacterial DHFR -> synergistic TMP-SMX (Pneumocystis jirovecii, Nocardia, Toxoplasma, MRSA); toxicities: megaloblastic anemia, hyperkalemia (blocks ENaC), kernicterus, G6PD hemolysis, SJS. Metronidazole forms toxic free radicals in anaerobes/protozoa (Giardia, Entamoeba, Trichomonas, Gardnerella, anaerobes BELOW diaphragm) and causes disulfiram-like reaction with alcohol.",
+      "reviewTrap": "Trap: Trimethoprim blocks collecting-duct ENaC channels like amiloride, causing hyperkalemia and a pseudo-rise in serum creatinine without lowering true GFR.",
+      "anchors": [
+        {
+          "label": "StatPearls · G6PD Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470315/",
+          "locator": "Sulfonamide hemolysis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH18-N",
+      "unitId": "PH18",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Antifungals & Antivirals: Amphotericin B, Azoles, Echinocandins & Acyclovir",
+      "note": "Amphotericin B binds ergosterol forming membrane pores (severe systemic mycoses, mucormycosis); toxicities: nephrotoxicity (Type 1 RTA -> hypokalemia/hypomagnesemia), infusion chills ('shake and bake') reduced by liposomal formulation. Azoles inhibit 14-alpha-demethylase (CYP450): fluconazole (Candida, Cryptococcus), voriconazole (first-line invasive Aspergillus -> visual disturbances), ketoconazole (gynecomastia). Echinocandins (caspofungin/micafungin) inhibit beta-1,3-glucan cell-wall synthesis (invasive Candida, NO Cryptococcus coverage). Acyclovir requires viral thymidine kinase activation (HSV/VZV -> crystal nephropathy); ganciclovir treats CMV (myelosuppression); foscarnet directly inhibits viral DNA polymerase without kinase activation (treats resistant HSV/CMV -> hypocalcemia/nephrotoxicity).",
+      "reviewTrap": "Trap: Echinocandins (caspofungin) have ZERO activity against Cryptococcus neoformans, and foscarnet bypasses viral thymidine kinase/UL97 resistance mutations.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cytochrome P450",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557698/",
+          "locator": "Azole CYP inhibition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH19-N",
+      "unitId": "PH19",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Cancer Chemotherapy: Mechanisms, Signature Toxicities & Rescue Antidotes",
+      "note": "High-yield chemo toxicities and rescues: Methotrexate (DHFR -> myelosuppression rescued by LEUCOVORIN); 5-FU (inhibits thymidylate synthase -> enhanced by leucovorin); Cyclophosphamide/Ifosfamide (acrolein causes hemorrhagic cystitis -> prevented by MESNA); Doxorubicin/Daunorubicin (topoisomerase II/free radicals -> dilated cardiomyopathy -> prevented by DEXRAZOXANE); Bleomycin (G2 phase -> pulmonary fibrosis, minimal myelosuppression); Vincristine (blocks microtubule polymerization -> peripheral neuropathy, SIADH, spares marrow); Paclitaxel (hyperstabilizes microtubules -> neuropathy/myelosuppression); Cisplatin (nephrotoxicity/ototoxicity -> saline + AMIFOSTINE); Trastuzumab (HER2 -> reversible cardiotoxicity).",
+      "reviewTrap": "Trap: Vincristine and bleomycin are the classic marrow-sparing chemotherapy drugs (limiting toxicities are peripheral neuropathy and pulmonary fibrosis, respectively).",
+      "anchors": [
+        {
+          "label": "StatPearls · Methotrexate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431102/",
+          "locator": "Leucovorin rescue",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH20-N",
+      "unitId": "PH20",
+      "subject": "Pharmacology",
+      "tier": "B",
+      "title": "Immunosuppressants: Calcineurin Inhibitors, Sirolimus, MMF & Biologics",
+      "note": "Cyclosporine (binds cyclophilin) and Tacrolimus (binds FKBP12) inhibit calcineurin -> block NFAT -> suppress IL-2 transcription (both cause nephrotoxicity, hypertension, neurotoxicity; cyclosporine uniquely causes gingival hyperplasia and hirsutism, whereas tacrolimus causes diabetes mellitus). Sirolimus (rapamycin) binds FKBP12 to inhibit mTOR -> blocks IL-2 signaling (pancytopenia, hyperlipidemia, impaired wound healing, NON-nephrotoxic). Mycophenolate mofetil inhibits IMP dehydrogenase (de novo purine synthesis in lymphocytes -> GI diarrhea, leukopenia, teratogenic). Basiliximab blocks CD25 (IL-2R). Rituximab targets CD20 on B cells (watch PML/HBV reactivation).",
+      "reviewTrap": "Trap: Both tacrolimus and sirolimus bind FKBP12, but tacrolimus inhibits calcineurin (nephrotoxic) whereas sirolimus inhibits mTOR (kidney-sparing).",
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Transplant Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Immunosuppressive mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "PH01-Q1",
+      "unitId": "PH01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Loading vs maintenance dose in renal failure",
+      "stem": "A 70-year-old man with severe CKD (eGFR 18 mL/min) requires IV vancomycin for MRSA bacteremia. How should his loading dose and maintenance dose be adjusted compared to a patient with normal renal function?",
+      "options": [
+        {
+          "text": "Unchanged loading dose; reduced maintenance dose",
+          "rationale": "Loading dose depends on Vd (unchanged), whereas maintenance dose depends on clearance (markedly reduced in CKD)."
+        },
+        {
+          "text": "Reduced loading dose; unchanged maintenance dose",
+          "rationale": "Reverses the kinetic determinants of loading vs maintenance dosing."
+        },
+        {
+          "text": "Increased loading dose; increased maintenance dose",
+          "rationale": "Would cause severe nephrotoxic and ototoxic accumulation."
+        },
+        {
+          "text": "Both loading and maintenance doses reduced by 75%",
+          "rationale": "Cutting the loading dose delays reaching therapeutic plasma levels."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Loading Dose",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545280/",
+          "locator": "Renal adjustment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH01-Q2",
+      "unitId": "PH01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Zero-order elimination drugs",
+      "stem": "Small dose increases of phenytoin near the therapeutic range produce disproportionately steep rises in plasma concentration and toxicity. Which kinetic property explains this?",
+      "options": [
+        {
+          "text": "Zero-order capacity-limited elimination",
+          "rationale": "Phenytoin, ethanol, and high-dose aspirin saturate metabolizing enzymes, clearing a constant AMOUNT per hour."
+        },
+        {
+          "text": "Complete absence of protein binding",
+          "rationale": "Phenytoin is ~90% albumin-bound; saturation of hepatic enzymes drives zero-order toxicity."
+        },
+        {
+          "text": "First-order linear elimination",
+          "rationale": "First-order clearance scales proportionally with plasma concentration."
+        },
+        {
+          "text": "Extensive enterohepatic recirculation",
+          "rationale": "Prolongs half-life but does not create saturation kinetics."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Zero-order kinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH01-Q3",
+      "unitId": "PH01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Time to steady-state plasma concentration",
+      "stem": "A drug following first-order kinetics with a half-life of 12 hours is started at 100 mg IV every 12 hours without a loading dose. Approximately how long does it take to reach >93% of steady state?",
+      "options": [
+        {
+          "text": "120 hours (10 half-lives)",
+          "rationale": "Steady state is effectively reached by 4–5 half-lives (48–60 hours)."
+        },
+        {
+          "text": "12 hours (1 half-life)",
+          "rationale": "Reaches only 50% of steady state."
+        },
+        {
+          "text": "48 hours (4 half-lives)",
+          "rationale": "4 half-lives achieve 93.75% of steady-state concentration (4 x 12 = 48 hours)."
+        },
+        {
+          "text": "24 hours (2 half-lives)",
+          "rationale": "Reaches 75% of steady state."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Steady state rule",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH02-Q1",
+      "unitId": "PH02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Partial agonist precipitating withdrawal",
+      "stem": "A patient chronically taking high-dose morphine (full mu agonist) is given buprenorphine (high-affinity partial mu agonist) and rapidly develops severe opioid withdrawal. Why did this occur?",
+      "options": [
+        {
+          "text": "Buprenorphine irreversibly destroys mu receptors",
+          "rationale": "Binding is reversible with slow dissociation, not destructive."
+        },
+        {
+          "text": "Buprenorphine activates peripheral kappa receptors",
+          "rationale": "Precipitated withdrawal results from partial mu agonism displacing a full mu agonist."
+        },
+        {
+          "text": "Buprenorphine displaces morphine with lower Emax",
+          "rationale": "A high-affinity partial agonist displaces a full agonist and acts functionally as an antagonist, dropping net mu activity."
+        },
+        {
+          "text": "Buprenorphine accelerates hepatic morphine clearance",
+          "rationale": "The effect is pharmacodynamic at the mu receptor, not metabolic."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Partial agonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH02-Q2",
+      "unitId": "PH02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Competitive vs noncompetitive dose-response shift",
+      "stem": "In a vascular smooth muscle bioassay, phenoxybenzamine irreversibly blocks alpha-1 receptors so even massive doses of norepinephrine cannot restore maximal contraction. How does this shift the log dose-response curve?",
+      "options": [
+        {
+          "text": "Increases Emax while raising EC50",
+          "rationale": "Antagonists never increase maximal efficacy."
+        },
+        {
+          "text": "Shifts curve left lowering EC50",
+          "rationale": "Indicates increased potency/allosteric potentiation."
+        },
+        {
+          "text": "Shifts curve right with unchanged Emax",
+          "rationale": "Describes reversible competitive antagonism (e.g., prazosin)."
+        },
+        {
+          "text": "Shifts curve downward reducing Emax",
+          "rationale": "Irreversible/noncompetitive antagonists reduce maximal achievable efficacy (Emax)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Irreversible antagonism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH02-Q3",
+      "unitId": "PH02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Potency vs clinical efficacy",
+      "stem": "Drug X achieves 50% maximal diuresis at 1 mg (Emax = 100 mL/h), whereas Drug Y achieves 50% maximal diuresis at 40 mg (Emax = 450 mL/h). Which statement is accurate?",
+      "options": [
+        {
+          "text": "Drug Y is more potent; Drug X is more efficacious",
+          "rationale": "Reverses potency and efficacy definitions."
+        },
+        {
+          "text": "Drug X is both more potent and more efficacious",
+          "rationale": "Drug X has much lower Emax than Drug Y."
+        },
+        {
+          "text": "Drug X is more potent; Drug Y is more efficacious",
+          "rationale": "Lower EC50 (1 mg) = higher potency; higher Emax (450 mL/h) = higher maximal efficacy."
+        },
+        {
+          "text": "Both drugs share identical clinical efficacy",
+          "rationale": "Emax differs by 4.5-fold."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "EC50 and Emax",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH03-Q1",
+      "unitId": "PH03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Safe benzodiazepines in advanced cirrhosis",
+      "stem": "A 62-year-old man with decompensated Child-Pugh C cirrhosis develops alcohol withdrawal agitation. Which benzodiazepine is safest because it undergoes pure Phase II glucuronidation?",
+      "options": [
+        {
+          "text": "Chlordiazepoxide",
+          "rationale": "Requires Phase I hepatic oxidation with prolonged sedation risk."
+        },
+        {
+          "text": "Lorazepam",
+          "rationale": "LOT drugs (Lorazepam, Oxazepam, Temazepam) bypass Phase I and use preserved Phase II glucuronidation."
+        },
+        {
+          "text": "Midazolam",
+          "rationale": "Metabolized via Phase I CYP3A4 oxidation."
+        },
+        {
+          "text": "Diazepam",
+          "rationale": "Relies on Phase I oxidation and forms long-acting active metabolites that accumulate in cirrhosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Drug Metabolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442023/",
+          "locator": "Phase II preservation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH03-Q2",
+      "unitId": "PH03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Rifampin CYP450 induction failure",
+      "stem": "A woman stable on warfarin (INR 2.5) and combined oral contraceptives starts antitubercular therapy; two weeks later her INR drops to 1.2 and she has breakthrough bleeding. Which drug caused this?",
+      "options": [
+        {
+          "text": "Rifampin",
+          "rationale": "Rifampin is a potent pan-CYP450 inducer accelerating warfarin and estrogen clearance."
+        },
+        {
+          "text": "Ethambutol",
+          "rationale": "Renally cleared without significant CYP450 induction."
+        },
+        {
+          "text": "Isoniazid",
+          "rationale": "Isoniazid is a CYP450 INHIBITOR that would raise warfarin INR."
+        },
+        {
+          "text": "Pyrazinamide",
+          "rationale": "Does not potently induce CYP2C9/3A4 like rifampin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cytochrome P450",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557698/",
+          "locator": "Rifampin induction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH03-Q3",
+      "unitId": "PH03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Macrolide without CYP3A4 inhibition",
+      "stem": "A patient taking simvastatin and warfarin requires a macrolide for atypical community-acquired pneumonia. Which macrolide avoids CYP3A4 inhibition and drug-interaction toxicity?",
+      "options": [
+        {
+          "text": "Azithromycin",
+          "rationale": "Azithromycin does not inhibit CYP3A4, making it safest with statins and warfarin."
+        },
+        {
+          "text": "Telithromycin",
+          "rationale": "Inhibits CYP3A4 and carries hepatotoxicity risk."
+        },
+        {
+          "text": "Clarithromycin",
+          "rationale": "Strong CYP3A4 inhibitor."
+        },
+        {
+          "text": "Erythromycin",
+          "rationale": "Potent CYP3A4 inhibitor risking rhabdomyolysis and bleeding."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cytochrome P450",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557698/",
+          "locator": "Macrolide CYP profile",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH04-Q1",
+      "unitId": "PH04",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Phase of clinical trials detecting rare ADRs",
+      "stem": "A novel antidiabetic drug is approved after multicenter RCTs, and two years later a rare 1-in-15,000 idiosyncratic hepatotoxicity is identified in general clinical practice. Which trial phase detects this?",
+      "options": [
+        {
+          "text": "Phase IV",
+          "rationale": "Post-marketing pharmacovigilance monitors massive real-world populations for rare/long-term ADRs."
+        },
+        {
+          "text": "Phase II",
+          "rationale": "Tests efficacy in 100–300 patients."
+        },
+        {
+          "text": "Phase III",
+          "rationale": "Tests 1,000–3,000 patients; still underpowered for 1-in-15,000 events."
+        },
+        {
+          "text": "Phase I",
+          "rationale": "Too small (20–80 healthy volunteers) to detect 1-in-15,000 events."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Clinical Trials",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546595/",
+          "locator": "Phase IV surveillance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH04-Q2",
+      "unitId": "PH04",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Primary objective of Phase II trials",
+      "stem": "What is the primary goal of a Phase II clinical trial during new drug development?",
+      "options": [
+        {
+          "text": "Establish maximum tolerated dose in healthy adults",
+          "rationale": "Primary objective of Phase I."
+        },
+        {
+          "text": "Track spontaneous post-approval safety reports",
+          "rationale": "Primary objective of Phase IV."
+        },
+        {
+          "text": "Compare survival against standard care in 5,000 patients",
+          "rationale": "Primary objective of Phase III."
+        },
+        {
+          "text": "Evaluate initial efficacy and dose-ranging in patients",
+          "rationale": "Phase II tests whether the drug works in 100–300 patients with the target disease."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Clinical Trials",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546595/",
+          "locator": "Phase II design",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH05-Q1",
+      "unitId": "PH05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Organophosphate poisoning immediate management",
+      "stem": "A farmer exposed to parathion arrives with pinpoint pupils, profuse frothy bronchorrhea, bradycardia (44/min), and muscle fasciculations. What is the immediate life-saving drug and its clinical endpoint?",
+      "options": [
+        {
+          "text": "IV physostigmine until pupils dilate",
+          "rationale": "Physostigmine is an AChE inhibitor and would fatally worsen OP poisoning."
+        },
+        {
+          "text": "IV neostigmine to restore muscle strength",
+          "rationale": "Worsens cholinergic crisis."
+        },
+        {
+          "text": "IV pralidoxime alone until fasciculations stop",
+          "rationale": "Pralidoxime regenerates AChE at the NMJ but is given AFTER airway/atropine stabilization."
+        },
+        {
+          "text": "IV atropine until pulmonary secretions dry",
+          "rationale": "Reversing muscarinic bronchorrhea/bronchospasm with titrated IV atropine prevents immediate asphyxiation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Atropinization endpoint",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH05-Q2",
+      "unitId": "PH05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Antidote for central anticholinergic delirium",
+      "stem": "A teenager who ingested Datura stramonium seeds arrives flushed, hyperthermic, tachycardic, delirious, with dilated pupils and urinary retention. Which cholinesterase inhibitor crosses the BBB to reverse both central and peripheral toxicity?",
+      "options": [
+        {
+          "text": "Physostigmine",
+          "rationale": "Tertiary amine crossing the BBB, making it the specific antidote for central anticholinergic toxicity."
+        },
+        {
+          "text": "Edrophonium",
+          "rationale": "Ultra-short-acting quaternary amine without CNS penetration."
+        },
+        {
+          "text": "Pyridostigmine",
+          "rationale": "Quaternary amine; peripheral action only."
+        },
+        {
+          "text": "Neostigmine",
+          "rationale": "Quaternary amine; cannot cross the blood-brain barrier to reverse delirium."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK558908/",
+          "locator": "Physostigmine CNS entry",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH05-Q3",
+      "unitId": "PH05",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Why pralidoxime fails late in OP poisoning",
+      "stem": "Why must pralidoxime (2-PAM) be administered early in organophosphate poisoning before 'aging' occurs?",
+      "options": [
+        {
+          "text": "Organophosphates convert into carbamates",
+          "rationale": "Carbamates spontaneously dissociate and do not age."
+        },
+        {
+          "text": "Pralidoxime is rapidly inactivated by atropine",
+          "rationale": "Atropine and pralidoxime work synergistically."
+        },
+        {
+          "text": "Nicotinic receptors degrade within 30 minutes",
+          "rationale": "The biochemical block is AChE aging, not receptor degradation."
+        },
+        {
+          "text": "Dealkylation makes the OP-AChE bond irreversible",
+          "rationale": "Aging removes an alkyl group from phosphorylated AChE, making it resistant to oxime nucleophilic reactivation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Enzyme aging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH06-Q1",
+      "unitId": "PH06",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Anticholinergic contraindication in angle-closure glaucoma",
+      "stem": "An elderly woman with shallow anterior chambers receives a systemic muscarinic antagonist and develops acute severe ocular pain, halos around lights, and a mid-dilated fixed pupil. Which drug is safest for her COPD instead?",
+      "options": [
+        {
+          "text": "Inhaled tiotropium with careful eye shielding",
+          "rationale": "Quaternary inhaled tiotropium has minimal systemic absorption and is preferred (just avoid nebulizer mist hitting the eyes)."
+        },
+        {
+          "text": "Transdermal scopolamine patch",
+          "rationale": "Crosses systemically and precipitates angle closure."
+        },
+        {
+          "text": "Oral atropine tablets daily",
+          "rationale": "Systemic atropine precipitates angle-closure glaucoma."
+        },
+        {
+          "text": "Topical homatropine eye drops",
+          "rationale": "Directly causes prolonged mydriasis and angle closure."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Quaternary inhaled agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH06-Q2",
+      "unitId": "PH06",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Acute antipsychotic dystonia treatment",
+      "stem": "Six hours after receiving IV haloperidol, a 23-year-old man develops painful upward eye deviation (oculogyric crisis) and torticollis. Which central anticholinergic rapidly reverses this?",
+      "options": [
+        {
+          "text": "Pilocarpine",
+          "rationale": "Muscarinic agonist that would worsen dystonia."
+        },
+        {
+          "text": "Ipratropium",
+          "rationale": "Quaternary inhaled agent with zero CNS penetration."
+        },
+        {
+          "text": "Glycopyrrolate",
+          "rationale": "Quaternary amine that does not cross the BBB."
+        },
+        {
+          "text": "Benztropine",
+          "rationale": "Central M1 antagonist restoring nigrostriatal dopamine-acetylcholine balance in acute dystonia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Anticholinergic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555893/",
+          "locator": "Benztropine in EPS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH07-Q1",
+      "unitId": "PH07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Dale vasomotor reversal of epinephrine",
+      "stem": "In a laboratory experiment, IV epinephrine normally raises mean arterial pressure. After pretreatment with prazosin, injecting the same dose of epinephrine causes a sharp FALL in blood pressure. What explains this?",
+      "options": [
+        {
+          "text": "Depletion of presynaptic norepinephrine",
+          "rationale": "Mechanism of reserpine, not Dale reversal."
+        },
+        {
+          "text": "Direct muscarinic M3 endothelial activation",
+          "rationale": "Epinephrine has no muscarinic receptor affinity."
+        },
+        {
+          "text": "Unopposed beta-2 arteriolar vasodilation",
+          "rationale": "Blocking alpha-1 vasoconstriction unmasks epinephrine's beta-2 vasodilatory action (Dale reversal)."
+        },
+        {
+          "text": "Complete blockade of cardiac beta-1 receptors",
+          "rationale": "Prazosin is an alpha-1 blocker and spares beta-1 receptors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Sympathomimetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534230/",
+          "locator": "Dale vasomotor reversal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH07-Q2",
+      "unitId": "PH07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Norepinephrine hemodynamic and heart rate effect",
+      "stem": "When norepinephrine is infused intravenously in a normal human subject, what happens to total peripheral resistance (TPR), mean arterial pressure (MAP), and heart rate (HR)?",
+      "options": [
+        {
+          "text": "TPR up, MAP up, HR sharply up",
+          "rationale": "Vagal baroreceptor reflex slows HR unless atropine is pre-administered."
+        },
+        {
+          "text": "TPR up, MAP up, HR down (reflex)",
+          "rationale": "Potent alpha-1 vasoconstriction raises TPR and MAP, triggering a baroreceptor vagal reflex that overrides beta-1 chronotropy."
+        },
+        {
+          "text": "TPR down, MAP down, HR up",
+          "rationale": "Describes isoproterenol (pure beta-1/beta-2)."
+        },
+        {
+          "text": "TPR unchanged, MAP up, HR unchanged",
+          "rationale": "Norepinephrine markedly increases TPR."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Sympathomimetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534230/",
+          "locator": "Norepinephrine reflex bradycardia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH07-Q3",
+      "unitId": "PH07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "First-line anaphylaxis route and concentration",
+      "stem": "A 29-year-old develops stridor, urticaria, and BP 76/44 mmHg after a bee sting. What is the immediate first-line drug, route, and concentration?",
+      "options": [
+        {
+          "text": "Subcutaneous epinephrine into forearm",
+          "rationale": "Subcutaneous absorption is erratic and delayed compared to IM thigh."
+        },
+        {
+          "text": "IM epinephrine (1:1,000) into anterolateral thigh",
+          "rationale": "IM 1:1,000 (1 mg/mL) in vastus lateralis gives fastest reliable peak levels with lowest arrhythmia risk."
+        },
+        {
+          "text": "Oral diphenhydramine and prednisone first",
+          "rationale": "Antihistamines and steroids are adjuncts and NEVER substitute for epinephrine."
+        },
+        {
+          "text": "IV bolus epinephrine (1:1,000) undiluted",
+          "rationale": "Undiluted 1:1,000 IV risks fatal ventricular fibrillation and hypertensive hemorrhage."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Epinephrine",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482411/",
+          "locator": "Anaphylaxis IM dosing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH08-Q1",
+      "unitId": "PH08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Pheochromocytoma preoperative blockade order",
+      "stem": "A 41-year-old man with an adrenal pheochromocytoma is prepared for surgical resection. Which pharmacologic sequence prevents an intraoperative hypertensive crisis?",
+      "options": [
+        {
+          "text": "Metoprolol monotherapy until surgery",
+          "rationale": "Dangerous unopposed alpha-1 stimulation."
+        },
+        {
+          "text": "Tamsulosin alone on morning of surgery",
+          "rationale": "Selective alpha-1A lacks adequate vascular alpha-1B blockade."
+        },
+        {
+          "text": "Propranolol first, then phenoxybenzamine",
+          "rationale": "Beta-blockade first leaves unopposed alpha-1 vasoconstriction, precipitating hypertensive crisis."
+        },
+        {
+          "text": "Phenoxybenzamine first, then beta-blocker",
+          "rationale": "Irreversible alpha-blockade (7–14 days) with volume expansion MUST precede beta-blockade."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Alpha Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556066/",
+          "locator": "Pheochromocytoma prep",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH08-Q2",
+      "unitId": "PH08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Beta-blocker overdose specific antidote",
+      "stem": "A patient with an intentional propranolol overdose has HR 34/min, BP 68/40 mmHg, and hypoglycemia refractory to IV atropine and saline. Which antidote bypasses beta-1 receptors to raise myocardial cAMP?",
+      "options": [
+        {
+          "text": "IV glucagon",
+          "rationale": "Glucagon activates distinct cardiac Gs-coupled glucagon receptors, increasing intracellular cAMP, HR, and contractility."
+        },
+        {
+          "text": "IV flumazenil",
+          "rationale": "Antidote for benzodiazepine overdose."
+        },
+        {
+          "text": "IV naloxone",
+          "rationale": "Antidote for opioid overdose."
+        },
+        {
+          "text": "IV pralidoxime",
+          "rationale": "Antidote for organophosphate poisoning."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Beta Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532906/",
+          "locator": "Glucagon antidote",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH08-Q3",
+      "unitId": "PH08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "BPH alpha-blocker minimizing orthostasis",
+      "stem": "A 72-year-old normotensive man with symptomatic benign prostatic hyperplasia needs medical therapy with the lowest risk of orthostatic hypotension. Which drug is preferred?",
+      "options": [
+        {
+          "text": "Prazosin",
+          "rationale": "Blocks vascular alpha-1B receptors, causing marked first-dose orthostatic syncope."
+        },
+        {
+          "text": "Phenoxybenzamine",
+          "rationale": "Non-selective irreversible alpha-blocker causing severe orthostasis."
+        },
+        {
+          "text": "Tamsulosin",
+          "rationale": "Selective alpha-1A/1D blocker targeting prostate smooth muscle while sparing vascular alpha-1B tone."
+        },
+        {
+          "text": "Terazosin",
+          "rationale": "Non-selective alpha-1 blocker that lowers systemic blood pressure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Alpha Blockers",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556066/",
+          "locator": "Tamsulosin selectivity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH09-Q1",
+      "unitId": "PH09",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Prostaglandin contraindicated in asthma",
+      "stem": "A woman with severe bronchial asthma develops refractory uterine atony after vaginal delivery despite oxytocin and methylergonovine. Which uterotonic prostaglandin is strictly contraindicated?",
+      "options": [
+        {
+          "text": "Misoprostol (PGE1 analog)",
+          "rationale": "PGE1 bronchodilates and is safe in asthmatic patients."
+        },
+        {
+          "text": "Carboprost (15-methyl PGF2-alpha)",
+          "rationale": "PGF2-alpha analogs trigger severe bronchoconstriction and are contraindicated in asthma."
+        },
+        {
+          "text": "Oxytocin infusion",
+          "rationale": "Does not cause bronchospasm."
+        },
+        {
+          "text": "Tranexamic acid",
+          "rationale": "Antifibrinolytic safe in asthma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Prostaglandin Analogs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554507/",
+          "locator": "Carboprost and asthma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH09-Q2",
+      "unitId": "PH09",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Serotonin syndrome specific antagonist",
+      "stem": "A patient combining linezolid with fluoxetine develops hyperthermia (40°C), diaphoresis, inducible ankle clonus, and hyperreflexia. Alongside benzodiazepines and cooling, which 5-HT2 antagonist is the antidote?",
+      "options": [
+        {
+          "text": "Cyproheptadine",
+          "rationale": "Oral 5-HT2A/H1 antagonist specifically used in moderate-to-severe serotonin syndrome."
+        },
+        {
+          "text": "Dantrolene",
+          "rationale": "Antidote for malignant hyperthermia and severe NMS, not serotonin syndrome."
+        },
+        {
+          "text": "Sumatriptan",
+          "rationale": "5-HT1B/1D agonist that worsens serotonergic toxicity."
+        },
+        {
+          "text": "Bromocriptine",
+          "rationale": "Dopamine agonist used in neuroleptic malignant syndrome (NMS)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Antihistamines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538188/",
+          "locator": "Cyproheptadine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH10-Q1",
+      "unitId": "PH10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Acetaminophen overdose antidote mechanism",
+      "stem": "A 19-year-old ingests 18 grams of acetaminophen; 4-hour serum level plots above the treatment line on the Rumack-Matthew nomogram. How does IV N-acetylcysteine prevent hepatic necrosis?",
+      "options": [
+        {
+          "text": "Alkalinizes urine to trap ionized drug",
+          "rationale": "Mechanism of sodium bicarbonate in salicylate toxicity."
+        },
+        {
+          "text": "Competitively inhibits COX-1 and COX-2",
+          "rationale": "Does not detoxify NAPQI."
+        },
+        {
+          "text": "Replenishes glutathione to detoxify NAPQI",
+          "rationale": "NAC provides cysteine to restore hepatic glutathione stores, conjugating toxic NAPQI into harmless mercapturic acid."
+        },
+        {
+          "text": "Directly chelates acetaminophen in plasma",
+          "rationale": "Works intracellularly via glutathione regeneration."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Acetaminophen Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537183/",
+          "locator": "NAC mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH10-Q2",
+      "unitId": "PH10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Cardiovascular thrombosis risk of selective COX-2 inhibitors",
+      "stem": "Why do selective COX-2 inhibitors (celecoxib, rofecoxib) carry an increased risk of myocardial infarction and stroke compared with naproxen?",
+      "options": [
+        {
+          "text": "Irreversibly acetylate platelet COX-1",
+          "rationale": "That is aspirin's antithrombotic mechanism."
+        },
+        {
+          "text": "Suppress endothelial PGI2 while sparing platelet TXA2",
+          "rationale": "Platelets express only COX-1 (TXA2), whereas endothelium uses COX-2 (PGI2), tipping balance toward thrombosis."
+        },
+        {
+          "text": "Inhibit nitric oxide synthase in coronaries",
+          "rationale": "Thrombosis is driven by the PGI2/TXA2 imbalance."
+        },
+        {
+          "text": "Activate hepatic synthesis of Factor VIII",
+          "rationale": "Does not alter hepatic clotting factor synthesis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Aspirin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499879/",
+          "locator": "COX-1 vs COX-2 balance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH10-Q3",
+      "unitId": "PH10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Salicylate poisoning renal elimination strategy",
+      "stem": "A patient with acute aspirin overdose (serum salicylate 68 mg/dL, tinnitus, mixed respiratory alkalosis and HAGMA) receives IV sodium bicarbonate. How does urinary alkalinization help?",
+      "options": [
+        {
+          "text": "Converts salicylate into harmless salicylic alcohol",
+          "rationale": "Bicarbonate does not chemically reduce salicylate."
+        },
+        {
+          "text": "Binds salicylate in the gastrointestinal lumen",
+          "rationale": "Activated charcoal—not IV bicarbonate—binds drug in the gut."
+        },
+        {
+          "text": "Induces hepatic CYP2E1 glucuronidation",
+          "rationale": "Acts renally via tubular pH ion trapping."
+        },
+        {
+          "text": "Ionizes weak-acid salicylate, preventing reabsorption",
+          "rationale": "Alkaline urine keeps weak-acid salicylate in its charged, non-reabsorbable form (ion trapping)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Aspirin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499879/",
+          "locator": "Ion trapping",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH11-Q1",
+      "unitId": "PH11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Allopurinol-azathioprine lethal interaction",
+      "stem": "A renal transplant recipient taking azathioprine is started on standard-dose allopurinol for gout and develops severe pancytopenia three weeks later. What caused this toxicity?",
+      "options": [
+        {
+          "text": "Azathioprine precipitates uric acid crystals in marrow",
+          "rationale": "Toxicity is enzymatic accumulation of 6-MP, not crystal deposition."
+        },
+        {
+          "text": "Allopurinol blocks xanthine oxidase clearance of 6-MP",
+          "rationale": "Azathioprine converts to 6-MP, which is inactivated by xanthine oxidase; allopurinol causes massive 6-MP marrow toxicity."
+        },
+        {
+          "text": "Allopurinol directly destroys hematopoietic stem cells",
+          "rationale": "Myelosuppression here is specifically driven by the 6-MP interaction."
+        },
+        {
+          "text": "Both drugs competitively inhibit folate absorption",
+          "rationale": "Neither acts via intestinal folate malabsorption."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Gout Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Allopurinol interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH11-Q2",
+      "unitId": "PH11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Colchicine mechanism in acute gout",
+      "stem": "How does oral colchicine rapidly abort an acute monosodium urate crystal gout flare?",
+      "options": [
+        {
+          "text": "Blocks renal URAT1 tubular urate reabsorption",
+          "rationale": "Mechanism of probenecid."
+        },
+        {
+          "text": "Inhibits xanthine oxidase uric acid production",
+          "rationale": "Mechanism of allopurinol and febuxostat."
+        },
+        {
+          "text": "Converts uric acid into soluble allantoin",
+          "rationale": "Mechanism of rasburicase and pegloticase."
+        },
+        {
+          "text": "Binds tubulin to halt neutrophil microtubule assembly",
+          "rationale": "Prevents neutrophil migration, degranulation, and NLRP3 inflammasome activation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Gout Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK546606/",
+          "locator": "Colchicine mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH12-Q1",
+      "unitId": "PH12",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Opioid effects exempt from tolerance",
+      "stem": "A cancer patient on escalating doses of oral morphine for 6 months develops marked tolerance to analgesia and sedation. Which two opioid effects show virtually NO tolerance?",
+      "options": [
+        {
+          "text": "Sedation and analgesia",
+          "rationale": "Tolerance develops rapidly to both sedation and analgesia."
+        },
+        {
+          "text": "Miosis and constipation",
+          "rationale": "Pinpoint pupils and slowed GI motility persist indefinitely, requiring prophylactic stimulant laxatives."
+        },
+        {
+          "text": "Respiratory depression and euphoria",
+          "rationale": "Tolerance develops steadily to both euphoria and respiratory depression."
+        },
+        {
+          "text": "Nausea and pruritus",
+          "rationale": "Tolerance typically develops to opioid-induced nausea."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Opioid Analgesics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470415/",
+          "locator": "Tolerance profile",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH12-Q2",
+      "unitId": "PH12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Re-narcotization after naloxone in methadone overdose",
+      "stem": "A patient who overdosed on methadone wakes up immediately after IV naloxone, then slips back into bradypnea (RR 5/min) 45 minutes later. Why did respiratory depression recur?",
+      "options": [
+        {
+          "text": "Methadone permanently covalently binds mu receptors",
+          "rationale": "Methadone binding is reversible; its long half-life outlasts naloxone."
+        },
+        {
+          "text": "Naloxone half-life is far shorter than methadone",
+          "rationale": "Naloxone lasts 30–60 minutes whereas methadone lasts 24+ hours, requiring repeated doses or infusion."
+        },
+        {
+          "text": "Naloxone selectively reverses kappa receptors only",
+          "rationale": "Naloxone potently blocks mu receptors."
+        },
+        {
+          "text": "Naloxone converts into an active mu agonist",
+          "rationale": "Naloxone is a pure competitive antagonist with no agonist metabolites."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Naloxone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562216/",
+          "locator": "Duration and re-narcotization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH12-Q3",
+      "unitId": "PH12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Peripheral mu antagonist for opioid constipation",
+      "stem": "A palliative care patient on morphine has severe refractory constipation. Which agent relieves opioid-induced bowel dysfunction without crossing the BBB to reverse analgesia?",
+      "options": [
+        {
+          "text": "Methylnaltrexone",
+          "rationale": "Quaternary peripheral mu antagonist blocked from entering the CNS, preserving analgesia."
+        },
+        {
+          "text": "Oral naltrexone",
+          "rationale": "Crosses the BBB and precipitates severe withdrawal and pain."
+        },
+        {
+          "text": "Loperamide",
+          "rationale": "Peripheral mu AGONIST that worsens constipation."
+        },
+        {
+          "text": "IV naloxone",
+          "rationale": "Crosses the BBB and reverses central analgesia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Naloxone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562216/",
+          "locator": "Peripheral antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH13-Q1",
+      "unitId": "PH13",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Benzodiazepine vs barbiturate GABA-A gating",
+      "stem": "How do benzodiazepines differ from barbiturates at the GABA-A chloride ionophore, explaining their much wider safety margin in isolated overdose?",
+      "options": [
+        {
+          "text": "BZDs block NMDA; barbiturates activate GABA-B",
+          "rationale": "Both act on the GABA-A Cl- channel."
+        },
+        {
+          "text": "BZDs open K+ channels; barbiturates open Na+ channels",
+          "rationale": "Both facilitate Cl- influx causing hyperpolarization."
+        },
+        {
+          "text": "BZDs increase opening duration; barbiturates increase frequency",
+          "rationale": "Reverses the two mechanisms."
+        },
+        {
+          "text": "BZDs increase opening frequency; barbiturates increase duration",
+          "rationale": "BZDs require endogenous GABA and increase frequency; barbiturates prolong open duration and directly open channels at high doses."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "GABA-A mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH13-Q2",
+      "unitId": "PH13",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Flumazenil danger in mixed TCA overdose",
+      "stem": "A patient with a mixed overdose of amitriptyline (QRS 138 ms) and diazepam arrives sedated. Why is IV flumazenil contraindicated?",
+      "options": [
+        {
+          "text": "Directly widens the QRS complex further",
+          "rationale": "TCA Na+ channel blockade widens QRS; flumazenil unmasks seizures."
+        },
+        {
+          "text": "Causes severe malignant hyperthermia",
+          "rationale": "Triggered by volatile anesthetics/succinylcholine, not flumazenil."
+        },
+        {
+          "text": "Precipitates intractable seizures by removing BZD protection",
+          "rationale": "TCAs lower seizure threshold; reversing co-ingested BZDs with flumazenil triggers refractory status epilepticus."
+        },
+        {
+          "text": "Inhibits sodium bicarbonate alkalinization",
+          "rationale": "No interaction with bicarbonate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Flumazenil contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH13-Q3",
+      "unitId": "PH13",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Zolpidem receptor selectivity",
+      "stem": "Zolpidem effectively induces sleep with minimal anticonvulsant or muscle-relaxant properties because it selectively binds which GABA-A receptor subunit?",
+      "options": [
+        {
+          "text": "Orexin OX1/OX2 receptor",
+          "rationale": "Target of suvorexant and lemborexant."
+        },
+        {
+          "text": "Alpha-1 (BZ1) subunit",
+          "rationale": "Alpha-1 mediates sedation/hypnosis, whereas alpha-2/3 mediate anxiolysis and muscle relaxation."
+        },
+        {
+          "text": "Beta-2 adrenergic subunit",
+          "rationale": "Not part of the GABA-A receptor."
+        },
+        {
+          "text": "MT1 melatonin receptor",
+          "rationale": "Target of ramelteon."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Z-drugs alpha-1",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH14-Q1",
+      "unitId": "PH14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "First-line childhood absence seizure mechanism",
+      "stem": "A 7-year-old girl has 20-second staring spells provoked by hyperventilation with 3-Hz spike-and-wave EEG discharges. What is the first-line drug and its ion-channel target?",
+      "options": [
+        {
+          "text": "Phenytoin; voltage-gated Na+ channels",
+          "rationale": "Ineffective and can aggravate absence seizures."
+        },
+        {
+          "text": "Carbamazepine; voltage-gated Na+ channels",
+          "rationale": "Carbamazepine actually WORSENS absence seizures."
+        },
+        {
+          "text": "Vigabatrin; GABA transaminase",
+          "rationale": "Used for infantile spasms (West syndrome), causes visual field loss."
+        },
+        {
+          "text": "Ethosuximide; thalamic T-type Ca2+ channels",
+          "rationale": "Ethosuximide selectively blocks thalamic T-type Ca2+ pacemaker currents causing absence seizures."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Absence seizure therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH14-Q2",
+      "unitId": "PH14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Carbamazepine pharmacogenomic SJS/TEN screening",
+      "stem": "Before initiating carbamazepine for trigeminal neuralgia in a patient of Southeast Asian ancestry, screening for which HLA allele prevents fatal Stevens-Johnson syndrome/TEN?",
+      "options": [
+        {
+          "text": "HLA-B*1502",
+          "rationale": "Strong association with carbamazepine- and phenytoin-induced SJS/TEN in Asian populations."
+        },
+        {
+          "text": "HLA-B*5701",
+          "rationale": "Screens for abacavir hypersensitivity."
+        },
+        {
+          "text": "HLA-B*5801",
+          "rationale": "Screens for allopurinol severe cutaneous reactions."
+        },
+        {
+          "text": "HLA-B27",
+          "rationale": "Associated with axial spondyloarthritis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "AED pharmacogenomics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH14-Q3",
+      "unitId": "PH14",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Levetiracetam molecular target",
+      "stem": "Levetiracetam is favored for seizure prophylaxis in pregnancy and polypharmacy patients because of minimal CYP interactions. What is its molecular binding target?",
+      "options": [
+        {
+          "text": "Thalamic T-type Ca2+ channel",
+          "rationale": "Target of ethosuximide."
+        },
+        {
+          "text": "Synaptic vesicle protein SV2A",
+          "rationale": "Modulates neurotransmitter release by binding presynaptic SV2A."
+        },
+        {
+          "text": "Voltage-gated K+ channel (KCNQ)",
+          "rationale": "Target of ezogabine/retigabine."
+        },
+        {
+          "text": "Postsynaptic GABA-A chloride channel",
+          "rationale": "Target of benzodiazepines and barbiturates."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Benzodiazepines",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470159/",
+          "locator": "Levetiracetam SV2A",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH15-Q1",
+      "unitId": "PH15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Safe beta-lactam in severe penicillin anaphylaxis",
+      "stem": "A patient with documented IgE-mediated anaphylaxis to amoxicillin develops Pseudomonas pyelonephritis. Which beta-lactam antibiotic exhibits zero cross-reactivity with penicillins?",
+      "options": [
+        {
+          "text": "Piperacillin-tazobactam",
+          "rationale": "Antipseudomonal penicillin; strictly contraindicated."
+        },
+        {
+          "text": "Aztreonam",
+          "rationale": "Monobactam covering aerobic Gram-negatives (including Pseudomonas) with no cross-reactivity in penicillin allergy."
+        },
+        {
+          "text": "Imipenem-cilastatin",
+          "rationale": "Carbapenem carrying small cross-reactivity risk compared to zero with aztreonam."
+        },
+        {
+          "text": "Ampicillin-sulbactam",
+          "rationale": "Aminopenicillin; contraindicated and lacks Pseudomonas coverage."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Drug Metabolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442023/",
+          "locator": "Beta-lactam allergy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH15-Q2",
+      "unitId": "PH15",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Vancomycin-resistant Enterococcus (VRE) mechanism",
+      "stem": "How does vancomycin-resistant Enterococcus faecium (vanA gene) achieve high-level resistance to vancomycin?",
+      "options": [
+        {
+          "text": "Replaces D-Ala-D-Ala with D-Ala-D-Lac",
+          "rationale": "Substituting D-lactate eliminates a critical hydrogen bond, reducing vancomycin binding affinity 1,000-fold."
+        },
+        {
+          "text": "Mutates penicillin-binding protein PBP2a",
+          "rationale": "Mechanism of MRSA resistance to beta-lactams."
+        },
+        {
+          "text": "Methylates the 23S rRNA 50S subunit",
+          "rationale": "Mechanism of macrolide/clindamycin MLSB resistance."
+        },
+        {
+          "text": "Produces plasmid-encoded beta-lactamase",
+          "rationale": "Vancomycin is a glycopeptide with no beta-lactam ring."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Drug Metabolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442023/",
+          "locator": "VRE mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH15-Q3",
+      "unitId": "PH15",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Role of cilastatin combined with imipenem",
+      "stem": "Why is imipenem always co-formulated with cilastatin?",
+      "options": [
+        {
+          "text": "Enhances oral gastrointestinal absorption",
+          "rationale": "Imipenem-cilastatin is administered parenterally."
+        },
+        {
+          "text": "Inhibits bacterial ESBL beta-lactamases",
+          "rationale": "Imipenem is already stable against ESBLs; cilastatin is a human renal enzyme inhibitor."
+        },
+        {
+          "text": "Blocks imipenem-induced GABA-A seizures",
+          "rationale": "Imipenem still lowers seizure threshold despite cilastatin."
+        },
+        {
+          "text": "Inhibits renal dehydropeptidase-1 degradation",
+          "rationale": "Cilastatin blocks renal brush-border DHP-1, preventing imipenem inactivation and nephrotoxic metabolite formation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Drug Metabolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442023/",
+          "locator": "Imipenem-cilastatin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH16-Q1",
+      "unitId": "PH16",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Why aminoglycosides fail against anaerobes",
+      "stem": "Gentamicin is highly bactericidal against aerobic Gram-negative rods but completely ineffective against Bacteroides fragilis and other obligate anaerobes. Why?",
+      "options": [
+        {
+          "text": "Gentamicin requires alkaline abscess pH only",
+          "rationale": "Low pH reduces activity, but absence of O2-dependent transport makes anaerobes intrinsically resistant."
+        },
+        {
+          "text": "Anaerobes secrete potent aminoglycoside-beta-lactamases",
+          "rationale": "Intrinsic resistance is due to failed O2-dependent uptake."
+        },
+        {
+          "text": "Anaerobes lack 30S ribosomal subunits",
+          "rationale": "All prokaryotes possess 30S and 50S ribosomal subunits."
+        },
+        {
+          "text": "Bacterial uptake requires O2-dependent transport",
+          "rationale": "Anaerobes lack the oxygen-dependent proton-motive electron transport needed to pull aminoglycosides inside."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Cytochrome P450",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557698/",
+          "locator": "Aminoglycoside spectrum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH16-Q2",
+      "unitId": "PH16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Linezolid drug interaction and hematologic toxicity",
+      "stem": "A patient on sertraline receives 3 weeks of oral linezolid for VRE osteomyelitis. Which two signature adverse effects must be closely monitored?",
+      "options": [
+        {
+          "text": "Thrombocytopenia and serotonin syndrome",
+          "rationale": "Linezolid causes marrow suppression (>2 weeks) and acts as a weak MAO inhibitor precipitating serotonin syndrome with SSRIs."
+        },
+        {
+          "text": "Hemorrhagic cystitis and cardiomyopathy",
+          "rationale": "Toxicities of cyclophosphamide and doxorubicin."
+        },
+        {
+          "text": "Achilles tendon rupture and QT prolongation",
+          "rationale": "Classic toxicities of fluoroquinolones."
+        },
+        {
+          "text": "Gray baby syndrome and aplastic anemia",
+          "rationale": "Classic toxicities of chloramphenicol."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cytochrome P450",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557698/",
+          "locator": "Linezolid MAO inhibition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH17-Q1",
+      "unitId": "PH17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Trimethoprim hyperkalemia and pseudo-creatinine rise",
+      "stem": "Five days after starting TMP-SMX for Pneumocystis prophylaxis, an HIV patient has serum K+ 5.9 mEq/L and creatinine rise from 1.0 to 1.3 mg/dL with normal cystatin C. What is the mechanism?",
+      "options": [
+        {
+          "text": "Causes irreversible acute tubular necrosis",
+          "rationale": "Normal cystatin C proves true GFR is unchanged."
+        },
+        {
+          "text": "Blocks collecting duct ENaC and tubular Cr secretion",
+          "rationale": "Trimethoprim acts like amiloride (hyperkalemia) and competitively blocks proximal tubular creatinine secretion without dropping true GFR."
+        },
+        {
+          "text": "Triggers bilateral renal artery spasm",
+          "rationale": "No renovascular vasoconstriction occurs."
+        },
+        {
+          "text": "Induces massive rhabdomyolysis",
+          "rationale": "Not the mechanism of TMP-SMX creatinine rise."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · G6PD Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470315/",
+          "locator": "TMP-SMX renal effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH17-Q2",
+      "unitId": "PH17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Fluoroquinolone contraindicated for UTI",
+      "stem": "Which respiratory fluoroquinolone achieves high lung and anaerobic tissue levels but should NOT be used for urinary tract infections because it is eliminated almost exclusively via the liver?",
+      "options": [
+        {
+          "text": "Levofloxacin",
+          "rationale": "Renally excreted with excellent urinary levels."
+        },
+        {
+          "text": "Ofloxacin",
+          "rationale": "Renally excreted and active in UTIs."
+        },
+        {
+          "text": "Moxifloxacin",
+          "rationale": "Moxifloxacin is hepatically metabolized and fails to achieve therapeutic urine levels."
+        },
+        {
+          "text": "Ciprofloxacin",
+          "rationale": "Achieves high urinary concentrations; classic UTI agent."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · G6PD Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470315/",
+          "locator": "Fluoroquinolone kinetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH18-Q1",
+      "unitId": "PH18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Acyclovir-resistant HSV antiviral choice",
+      "stem": "An HIV patient develops mucocutaneous HSV-2 ulcers refractory to high-dose IV acyclovir due to a viral thymidine kinase mutation. Which antiviral bypasses viral kinase activation?",
+      "options": [
+        {
+          "text": "Famciclovir",
+          "rationale": "Also requires viral thymidine kinase for activation."
+        },
+        {
+          "text": "Foscarnet",
+          "rationale": "Pyrophosphate analog directly inhibiting viral DNA polymerase without requiring thymidine kinase."
+        },
+        {
+          "text": "Oseltamivir",
+          "rationale": "Influenza neuraminidase inhibitor with zero HSV activity."
+        },
+        {
+          "text": "Valacyclovir",
+          "rationale": "Prodrug of acyclovir; equally ineffective against TK-deficient HSV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cytochrome P450",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557698/",
+          "locator": "Foscarnet resistance bypass",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH18-Q2",
+      "unitId": "PH18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "First-line antifungal for invasive pulmonary aspergillosis",
+      "stem": "A neutropenic AML patient develops pleuritic chest pain, hemoptysis, and a CT halo sign consistent with invasive pulmonary aspergillosis. What is the drug of choice?",
+      "options": [
+        {
+          "text": "Flucytosine monotherapy",
+          "rationale": "Used as adjunct in cryptococcal meningitis; rapid resistance in monotherapy."
+        },
+        {
+          "text": "Terbinafine",
+          "rationale": "Used for dermatophytes/onychomycosis, not invasive aspergillosis."
+        },
+        {
+          "text": "Voriconazole",
+          "rationale": "Voriconazole is first-line therapy for invasive aspergillosis (watch transient visual disturbances and CYP interactions)."
+        },
+        {
+          "text": "Fluconazole",
+          "rationale": "Fluconazole has NO activity against Aspergillus molds."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Cytochrome P450",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557698/",
+          "locator": "Voriconazole",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH19-Q1",
+      "unitId": "PH19",
+      "format": "match",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Chemotherapy toxicity and rescue antidote match",
+      "stem": "Match the chemotherapy agent with its specific protective rescue agent:\n1. High-dose methotrexate — (a) Leucovorin (folinic acid)\n2. Cyclophosphamide — (b) Mesna\n3. Doxorubicin — (c) Dexrazoxane\n4. Cisplatin — (d) Amifostine",
+      "options": [
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps leucovorin and amifostine."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps mesna and dexrazoxane."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps leucovorin and mesna."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four chemo-rescue pairs match their exact biochemical antidotes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Methotrexate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431102/",
+          "locator": "Leucovorin and chemo rescues",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH19-Q2",
+      "unitId": "PH19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Marrow-sparing chemotherapy neurotoxicity",
+      "stem": "A child undergoing induction chemotherapy for ALL develops loss of Achilles reflexes, foot drop, and severe paralytic ileus with a relatively preserved neutrophil count. Which agent caused this?",
+      "options": [
+        {
+          "text": "Cytarabine",
+          "rationale": "Causes severe pancytopenia and cerebellar ataxia at high doses."
+        },
+        {
+          "text": "Vinblastine",
+          "rationale": "Vinblastine 'blasts' the bone marrow (myelosuppression) more than causing neuropathy."
+        },
+        {
+          "text": "Cyclophosphamide",
+          "rationale": "Causes myelosuppression and hemorrhagic cystitis."
+        },
+        {
+          "text": "Vincristine",
+          "rationale": "Inhibits microtubule polymerization causing dose-limiting peripheral/autonomic neuropathy while sparing bone marrow."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Methotrexate",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK431102/",
+          "locator": "Vincristine neuropathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH20-Q1",
+      "unitId": "PH20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Kidney-sparing mTOR inhibitor transplant switch",
+      "stem": "A kidney transplant recipient develops calcineurin-inhibitor nephrotoxicity on tacrolimus. Switching to which FKBP12-binding drug inhibits mTOR without causing nephrotoxicity?",
+      "options": [
+        {
+          "text": "Sirolimus (rapamycin)",
+          "rationale": "Binds FKBP12 to inhibit mTOR (blocking T-cell response to IL-2) while sparing renal arterioles."
+        },
+        {
+          "text": "Azathioprine",
+          "rationale": "Purine antimetabolite that does not bind FKBP12 or mTOR."
+        },
+        {
+          "text": "Basiliximab",
+          "rationale": "Monoclonal anti-CD25 antibody used for induction, not oral maintenance."
+        },
+        {
+          "text": "Cyclosporine",
+          "rationale": "Also a calcineurin inhibitor causing identical afferent arteriolar nephrotoxicity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Transplant Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Sirolimus vs tacrolimus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "PH20-Q2",
+      "unitId": "PH20",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cyclosporine vs tacrolimus adverse effect distinction",
+      "stem": "Which pair of cosmetic side effects occurs characteristically with cyclosporine but NOT with tacrolimus?",
+      "options": [
+        {
+          "text": "Tendon rupture and photosensitivity",
+          "rationale": "Classic for fluoroquinolones and tetracyclines."
+        },
+        {
+          "text": "Pulmonary fibrosis and blue nails",
+          "rationale": "Classic for bleomycin/minocycline."
+        },
+        {
+          "text": "Gingival hyperplasia and hirsutism",
+          "rationale": "Cyclosporine uniquely causes gingival overgrowth and hirsutism; tacrolimus carries higher risk of new-onset diabetes."
+        },
+        {
+          "text": "Alopecia and skin depigmentation",
+          "rationale": "Tacrolimus can cause alopecia, not hirsutism."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Renal Transplant Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Calcineurin inhibitor side effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

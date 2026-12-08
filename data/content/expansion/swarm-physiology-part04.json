@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-physiology-part04",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5B151",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Functional Residual Capacity (FRC) Equilibrium",
+      "stem": "At the end of a normal quiet expiration, the respiratory system rests at Functional Residual Capacity (FRC). Which mechanical balance defines this resting volume?",
+      "options": [
+        {
+          "text": "Inward elastic recoil of lung equals outward recoil of chest wall",
+          "rationale": "At FRC (~2.3 L), opposing elastic forces of lung and chest wall cancel out, keeping alveolar pressure at 0 cmH2O and intrapleural pressure at -5 cmH2O."
+        },
+        {
+          "text": "Both lung and chest wall pull inward toward residual volume",
+          "rationale": "At FRC, the chest wall naturally wants to spring outward toward ~70% TLC, opposing inward lung recoil."
+        },
+        {
+          "text": "Alveolar pressure equals intrapleural pressure at -5 cmH2O",
+          "rationale": "Alveolar pressure is 0 cmH2O (atmospheric) at FRC while intrapleural pressure is -5 cmH2O, giving +5 cmH2O transpulmonary pressure."
+        },
+        {
+          "text": "Diaphragm remains tonically contracted against closed glottis",
+          "rationale": "FRC is a passive mechanical equilibrium with respiratory muscles completely relaxed and glottis open."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B152",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Spirometry Limitation: Measuring Residual Volume and FRC",
+      "stem": "A pulmonologist evaluates a 64-year-old smoker for hyperinflation in emphysema. Which lung volume or capacity CANNOT be measured directly by standard spirometry?",
+      "options": [
+        {
+          "text": "Vital capacity (VC), inspiratory capacity (IC), and tidal volume",
+          "rationale": "All volumes that can be inspired or expired through the mouth are directly measurable by simple spirometry."
+        },
+        {
+          "text": "Expiratory reserve volume (ERV) and inspiratory reserve volume (IRV)",
+          "rationale": "Both ERV and IRV are actively displaced during maximal forced maneuvers on standard spirometry."
+        },
+        {
+          "text": "Forced expiratory volume in 1 second (FEV1) and FVC",
+          "rationale": "FEV1 and FVC are the primary diagnostic parameters obtained from routine forced spirometry."
+        },
+        {
+          "text": "Functional residual capacity (FRC), residual volume (RV), and TLC",
+          "rationale": "Because air remaining in the lungs after maximal expiration (RV) cannot be exhaled into a spirometer, RV, FRC, and TLC require helium dilution or plethysmography."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B153",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Helium Dilution Calculation of FRC",
+      "stem": "A patient breathes into a closed spirometer containing 4.0 L of air with 10% helium at end-expiration. After equilibration, helium concentration falls to 6.25%. What is the patient's FRC?",
+      "options": [
+        {
+          "text": "4.0 L",
+          "rationale": "FRC would equal 4.0 L only if helium concentration fell exactly in half to 5.0%."
+        },
+        {
+          "text": "1.6 L",
+          "rationale": "Misapplying the ratio 6.25/10 × 4.0 underestimates FRC."
+        },
+        {
+          "text": "2.4 L",
+          "rationale": "By conservation of helium: C1·V1 = C2·(V1 + FRC) -> 10 × 4.0 = 6.25 × (4.0 + FRC) -> 40/6.25 = 6.4 -> FRC = 6.4 - 4.0 = 2.4 L."
+        },
+        {
+          "text": "6.4 L",
+          "rationale": "6.4 L is the combined spirometer plus lung volume (V1 + FRC); subtracting V1 (4.0 L) gives 2.4 L."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B154",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pulmonary Surfactant and Law of Laplace",
+      "stem": "A premature infant born at 27 weeks gestation develops neonatal respiratory distress syndrome due to insufficient surfactant from Type II pneumocytes. How does dipalmitoylphosphatidylcholine (DPPC) stabilize small alveoli?",
+      "options": [
+        {
+          "text": "Prevents oxygen diffusion across thick Type I pneumocytes",
+          "rationale": "Surfactant facilitates uniform alveolar aeration and gas exchange without blocking O2 diffusion."
+        },
+        {
+          "text": "Reduces surface tension proportionally more in smaller alveoli",
+          "rationale": "By Laplace's law (P = 2T/r), smaller alveoli would collapse into larger ones unless DPPC concentrates at lower radius to lower T, equalizing collapsing pressure."
+        },
+        {
+          "text": "Eliminates pulmonary vascular resistance across alveolar capillaries",
+          "rationale": "Surfactant acts at the alveolar air-liquid interface, not directly on arteriolar smooth muscle."
+        },
+        {
+          "text": "Increases alveolar surface tension to stiffen thin septal walls",
+          "rationale": "Surfactant decreases surface tension and increases lung compliance."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B155",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Compliance Changes in Emphysema vs Pulmonary Fibrosis",
+      "stem": "Pressure-volume curves of the lung are compared between a patient with panacinar emphysema and a patient with idiopathic pulmonary fibrosis (IPF). How do compliance and FRC differ?",
+      "options": [
+        {
+          "text": "Emphysema: high compliance, low FRC; Fibrosis: low compliance, high FRC",
+          "rationale": "Reduced inward lung recoil lets the chest wall spring farther outward, INCREASING FRC in emphysema."
+        },
+        {
+          "text": "Emphysema: high compliance, high FRC; Fibrosis: low compliance, low FRC",
+          "rationale": "Destruction of elastic fibers in emphysema reduces inward recoil (higher compliance, higher FRC); collagen deposition in IPF stiffens the lung (lower compliance, lower FRC)."
+        },
+        {
+          "text": "Both conditions lower compliance while raising residual volume",
+          "rationale": "Only obstructive emphysema raises compliance and RV; restrictive fibrosis lowers all lung volumes."
+        },
+        {
+          "text": "Emphysema: low compliance, high FRC; Fibrosis: high compliance, low FRC",
+          "rationale": "Emphysema increases lung compliance (steep P-V curve), while fibrosis decreases compliance (flat P-V curve)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B156",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Hysteresis of the Lung Pressure-Volume Curve",
+      "stem": "When plotting lung volume against transpulmonary pressure during a slow inflation-deflation cycle, lung volume at any given transpulmonary pressure is greater during deflation than during inflation. What is the main cause of this hysteresis?",
+      "options": [
+        {
+          "text": "Turbulent airflow resistance in the large cartilaginous trachea",
+          "rationale": "Static compliance curves are measured at zero airflow, eliminating airway resistance."
+        },
+        {
+          "text": "Active bronchoconstriction triggered exclusively during inspiration",
+          "rationale": "Airways dilate passively during inspiration due to radial traction."
+        },
+        {
+          "text": "Surface tension forces at the alveolar air-liquid interface",
+          "rationale": "Opening collapsed alveoli and recruiting surfactant molecules requires more pressure during inflation than keeping them open during deflation; saline-filled lungs show minimal hysteresis."
+        },
+        {
+          "text": "Viscoelastic resistance of bony thoracic rib cage articulations",
+          "rationale": "Lung hysteresis is observed even in isolated excised lungs outside the chest wall."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B157",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Site of Highest Airway Resistance",
+      "stem": "In a healthy adult breathing quietly, which anatomical segment of the tracheobronchial tree accounts for the greatest fraction of total airway resistance?",
+      "options": [
+        {
+          "text": "Respiratory bronchioles due to turbulent high-velocity airflow",
+          "rationale": "Airflow velocity is extremely slow and laminar in respiratory bronchioles."
+        },
+        {
+          "text": "Alveolar ducts and sacs due to absence of smooth muscle support",
+          "rationale": "Alveolar ducts have the largest combined cross-sectional area and negligible airflow resistance."
+        },
+        {
+          "text": "Medium-sized bronchi (generations 4–7) due to smaller total area",
+          "rationale": "Although individual terminal bronchioles are tiny, thousands arranged in parallel yield huge total cross-sectional area and low resistance; medium bronchi dominate total resistance."
+        },
+        {
+          "text": "Terminal bronchioles (generation 16) due to tiny individual radii",
+          "rationale": "Small airways (<2 mm) contribute less than 20% of total resistance because of their massive parallel cross-sectional area."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B158",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Equal Pressure Point and Effort-Independent Expiration",
+      "stem": "During a forced vital capacity maneuver, maximal expiratory flow over the last 70% of vital capacity cannot be increased by harder muscular effort. What mechanical phenomenon causes this effort-independent flow limitation?",
+      "options": [
+        {
+          "text": "Reflex vocal cord adduction during high-pressure exhalation",
+          "rationale": "Dynamic compression occurs within intrathoracic airways, not at the glottis."
+        },
+        {
+          "text": "Dynamic airway compression downstream of the equal pressure point",
+          "rationale": "High positive pleural pressure exceeds intraluminal airway pressure distal to the equal pressure point, compressing non-cartilaginous airways."
+        },
+        {
+          "text": "Sudden depletion of alveolar surfactant during rapid deflation",
+          "rationale": "Surfactant remains intact throughout a single forced expiration."
+        },
+        {
+          "text": "Complete fatigue of internal intercostal and abdominal muscles",
+          "rationale": "Flow limitation occurs instantaneously in healthy subjects without muscle fatigue."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B159",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Alveolar Ventilation Calculation",
+      "stem": "A patient has a tidal volume (VT) of 450 mL, respiratory rate of 14 breaths/min, and anatomical dead space (VD) of 150 mL. What is the patient's alveolar ventilation (VA)?",
+      "options": [
+        {
+          "text": "2.1 L/min",
+          "rationale": "2.1 L/min (150 × 14) is dead space ventilation per minute, not alveolar ventilation."
+        },
+        {
+          "text": "6.3 L/min",
+          "rationale": "6.3 L/min (450 × 14) is total minute ventilation (VE), which fails to subtract dead space."
+        },
+        {
+          "text": "5.6 L/min",
+          "rationale": "Subtracting 150 mL from 450 mL yields 300 mL per breath, giving 4.2 L/min."
+        },
+        {
+          "text": "4.2 L/min",
+          "rationale": "VA = (VT - VD) × RR = (450 - 150) × 14 = 300 × 14 = 4,200 mL/min = 4.2 L/min."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B160",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Bohr Equation for Physiological Dead Space",
+      "stem": "An ICU patient on mechanical ventilation has tidal volume 500 mL, arterial PaCO2 40 mmHg, and mixed expired PECO2 24 mmHg. Using the Bohr equation, what is the physiological dead space volume?",
+      "options": [
+        {
+          "text": "120 mL",
+          "rationale": "Dividing 24/40 gives 0.60, not 0.24."
+        },
+        {
+          "text": "150 mL",
+          "rationale": "150 mL is the typical anatomical dead space in a 70-kg adult, not the value calculated from these gas pressures."
+        },
+        {
+          "text": "300 mL",
+          "rationale": "300 mL (0.60 × 500) is the effective alveolar tidal volume, not the dead space volume."
+        },
+        {
+          "text": "200 mL",
+          "rationale": "VD/VT = (PaCO2 - PECO2) / PaCO2 = (40 - 24) / 40 = 16/40 = 0.40; VD = 0.40 × 500 = 200 mL."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B161",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Alveolar Gas Equation and A-a Gradient Calculation",
+      "stem": "At sea level (PB = 760 mmHg, PH2O = 47 mmHg) breathing room air (FiO2 = 0.21, R = 0.8), a patient has PaCO2 = 40 mmHg and PaO2 = 70 mmHg. What are PAO2 and the A-a gradient?",
+      "options": [
+        {
+          "text": "PAO2 = 150 mmHg; A-a gradient = 80 mmHg (elevated)",
+          "rationale": "150 mmHg is inspired tracheal PO2 (PIO2) before subtracting alveolar CO2."
+        },
+        {
+          "text": "PAO2 = 110 mmHg; A-a gradient = 40 mmHg (elevated)",
+          "rationale": "Using 40 instead of 40/0.8 (= 50) omits dividing PaCO2 by the respiratory quotient R = 0.8."
+        },
+        {
+          "text": "PAO2 = 100 mmHg; A-a gradient = 30 mmHg (elevated)",
+          "rationale": "PAO2 = 0.21(760 - 47) - (40 / 0.8) = 149.7 - 50 ≈ 100 mmHg; A-a gradient = 100 - 70 = 30 mmHg (normal <15 mmHg)."
+        },
+        {
+          "text": "PAO2 = 80 mmHg; A-a gradient = 10 mmHg (normal)",
+          "rationale": "PIO2 is 150 mmHg, minus 50 gives 100 mmHg, not 80 mmHg."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B162",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Causes of Hypoxemia with Normal vs Elevated A-a Gradient",
+      "stem": "A 32-year-old man with an opioid overdose has respiratory rate 6/min, PaO2 58 mmHg, PaCO2 68 mmHg, and a normal A-a gradient of 8 mmHg. Which hypoxemia mechanism explains this?",
+      "options": [
+        {
+          "text": "Alveolar-capillary diffusion block from interstitial fibrosis",
+          "rationale": "Diffusion impairment widens the A-a gradient, especially during exercise."
+        },
+        {
+          "text": "Severe ventilation-perfusion (V/Q) mismatch from COPD",
+          "rationale": "V/Q mismatch widens the A-a gradient markedly."
+        },
+        {
+          "text": "Right-to-left intrapulmonary shunt from severe ARDS",
+          "rationale": "Intrapulmonary shunts widen the A-a gradient and respond poorly to 100% O2."
+        },
+        {
+          "text": "Pure alveolar hypoventilation with intact gas exchange membrane",
+          "rationale": "Hypoventilation (and low inspired PiO2 at high altitude) lowers both PAO2 and PaO2 equally, preserving a normal A-a gradient."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B163",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Response to 100% O2 in Right-to-Left Shunt vs V/Q Mismatch",
+      "stem": "A cyanotic patient with PaO2 48 mmHg on room air is placed on 100% FiO2 via non-rebreather mask, yet PaO2 rises only to 54 mmHg. Which mechanism is confirmed?",
+      "options": [
+        {
+          "text": "Mild alveolar-capillary diffusion limitation at rest",
+          "rationale": "Raising the PAO2 gradient with 100% O2 easily overcomes diffusion limitation."
+        },
+        {
+          "text": "Right-to-left shunt (anatomic or intrapulmonary atelectasis)",
+          "rationale": "Shunted venous blood completely bypasses ventilated alveoli; raising alveolar PO2 in open units cannot oxygenate shunted blood because normal Hb is already ~99% saturated."
+        },
+        {
+          "text": "High V/Q dead-space defect from pulmonary embolism",
+          "rationale": "V/Q mismatch improves substantially with 100% O2."
+        },
+        {
+          "text": "Simple alveolar hypoventilation from brainstem depression",
+          "rationale": "Hypoventilation corrects rapidly with supplemental oxygen."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B164",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "West Lung Zones in Upright Posture",
+      "stem": "In an upright healthy person, pulmonary blood flow increases markedly from lung apex to base. Which pressure relationship defines West Zone 2 (mid-lung)?",
+      "options": [
+        {
+          "text": "Venous pressure > Alveolar pressure > Pulmonary arterial pressure",
+          "rationale": "Pulmonary venous pressure does not exceed pulmonary arterial pressure in physiological circulation."
+        },
+        {
+          "text": "Pulmonary arterial pressure > Venous pressure > Alveolar pressure",
+          "rationale": "Pa > Pv > PA_alv defines Zone 3 (lung base), where flow is driven by the Pa - Pv difference."
+        },
+        {
+          "text": "Alveolar pressure > Pulmonary arterial pressure > Venous pressure",
+          "rationale": "PA_alv > Pa > Pv defines Zone 1 (alveolar dead space, absent in normal resting lungs unless hypotensive or on high PEEP)."
+        },
+        {
+          "text": "Pulmonary arterial pressure > Alveolar pressure > Venous pressure",
+          "rationale": "In Zone 2 (PA > PA_alv > Pv), flow is driven by the arterial-alveolar pressure difference (waterfall/Starling resistor effect)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B165",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Regional V/Q Ratio: Apex vs Base of Upright Lung",
+      "stem": "Comparing the apex and base of an upright normal lung, how do absolute ventilation, absolute perfusion, and the resulting V/Q ratio compare?",
+      "options": [
+        {
+          "text": "Ventilation is higher at apex while perfusion is higher at base",
+          "rationale": "Absolute ventilation per unit volume is actually ~50% higher at the base than at the apex."
+        },
+        {
+          "text": "V/Q ratio is identical at 0.8 throughout apex and base",
+          "rationale": "Gravity creates a pronounced vertical V/Q gradient in upright humans."
+        },
+        {
+          "text": "Both V and Q are higher at base, but V/Q ratio is higher at apex",
+          "rationale": "Perfusion drops steeply from base to apex while ventilation drops more gradually, giving V/Q ≈ 3.0 at the apex (higher PO2) vs ≈ 0.6 at the base."
+        },
+        {
+          "text": "Both V and Q are higher at apex, making V/Q highest at base",
+          "rationale": "Intrapleural pressure is less negative at the base, making basal alveoli more compliant and better ventilated as well as better perfused."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B166",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Hypoxic Pulmonary Vasoconstriction (HPV)",
+      "stem": "Unlike systemic arterioles that dilate in hypoxia, pulmonary arterioles constrict in response to low alveolar PO2. What is the primary physiological purpose of hypoxic pulmonary vasoconstriction?",
+      "options": [
+        {
+          "text": "Enhances capillary filtration to clear alveolar fluid exudates",
+          "rationale": "HPV reduces perfusion to hypoxic regions rather than promoting capillary filtration."
+        },
+        {
+          "text": "Raises alveolar PCO2 to stimulate central medullary chemoreceptors",
+          "rationale": "HPV optimizes local V/Q matching rather than raising systemic PCO2."
+        },
+        {
+          "text": "Diverts blood flow away from poorly ventilated alveoli to match V/Q",
+          "rationale": "Local pulmonary vasoconstriction shunts perfusion toward well-ventilated alveoli, preserving systemic arterial oxygenation; globally at altitude it causes pulmonary hypertension."
+        },
+        {
+          "text": "Increases left ventricular preload during severe systemic hypoxia",
+          "rationale": "Pulmonary vasoconstriction increases RV afterload and does not enhance LV preload."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B167",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Perfusion-Limited vs Diffusion-Limited Gas Transfer",
+      "stem": "In a healthy resting lung, nitrous oxide (N2O) and oxygen (O2) equilibrate with pulmonary capillary blood within 0.25 seconds (1/3 of capillary transit time), whereas carbon monoxide (CO) never equilibrates. How are N2O and CO classified?",
+      "options": [
+        {
+          "text": "Both N2O and CO are strictly perfusion-limited at rest",
+          "rationale": "CO never reaches partial pressure equilibrium across the alveolar-capillary barrier."
+        },
+        {
+          "text": "CO is perfusion-limited; N2O is strictly diffusion-limited",
+          "rationale": "N2O does not bind hemoglobin and equilibrates almost instantaneously, making it purely perfusion-limited."
+        },
+        {
+          "text": "Both N2O and CO are strictly diffusion-limited at rest",
+          "rationale": "Only CO (and O2 during heavy exercise or fibrosis) is diffusion-limited."
+        },
+        {
+          "text": "N2O is perfusion-limited; CO is strictly diffusion-limited",
+          "rationale": "Because CO binds hemoglobin with ~210× greater affinity than O2, plasma PCO stays ~0, making CO uptake dependent solely on membrane diffusing capacity (DLCO)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B168",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Factors Increasing vs Decreasing DLCO",
+      "stem": "A 26-year-old man with Goodpasture syndrome presents with hemoptysis and alveolar hemorrhage. How does acute intra-alveolar hemorrhage affect his measured diffusing capacity for carbon monoxide (DLCO)?",
+      "options": [
+        {
+          "text": "Increases DLCO because intra-alveolar RBCs avidly bind inhaled CO",
+          "rationale": "Free hemoglobin inside alveoli acts as a sink for CO, falsely elevating DLCO (also increased in polycythemia, exercise, and early asthma/L-to-R shunts)."
+        },
+        {
+          "text": "Reduces DLCO to zero by blocking nitric oxide production",
+          "rationale": "CO diffusion depends on physical solubility, membrane area/thickness, and Hb binding, not NO."
+        },
+        {
+          "text": "Decreases DLCO markedly due to loss of alveolar surface area",
+          "rationale": "Emphysema, pulmonary fibrosis, anemia, and pulmonary embolism decrease DLCO, whereas alveolar hemorrhage increases it."
+        },
+        {
+          "text": "Leaves DLCO completely unchanged because CO ignores hemoglobin",
+          "rationale": "DLCO depends heavily on pulmonary capillary blood volume and hemoglobin concentration."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B169",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Oxygen Content of Arterial Blood (CaO2) Calculation",
+      "stem": "A patient has hemoglobin 15 g/dL, arterial SaO2 98%, and PaO2 100 mmHg. Using Hb O2-binding capacity of 1.34 mL/g and dissolved O2 solubility 0.003 mL/dL/mmHg, what is CaO2?",
+      "options": [
+        {
+          "text": "Approximately 20.0 mL O2 / dL blood",
+          "rationale": "CaO2 = (1.34 × 15 × 0.98) + (0.003 × 100) = 19.7 + 0.3 = 20.0 mL O2/dL."
+        },
+        {
+          "text": "Approximately 10.0 mL O2 / dL blood",
+          "rationale": "10 mL/dL corresponds to severe anemia (Hb ~7.5 g/dL) or ~50% saturation."
+        },
+        {
+          "text": "Approximately 25.0 mL O2 / dL blood",
+          "rationale": "25 mL/dL corresponds to polycythemia (Hb ~18.5 g/dL)."
+        },
+        {
+          "text": "Approximately 15.0 mL O2 / dL blood",
+          "rationale": "15 mL/dL is typical mixed venous oxygen content (CvO2 at 75% saturation), not arterial."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B170",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Carbon Monoxide Poisoning: PaO2 vs SaO2 vs CaO2",
+      "stem": "A firefighter rescued from an enclosed blaze has carboxyhemoglobin of 45%. On arterial blood gas and co-oximetry while breathing room air, what is the classic pattern of PaO2, O2 saturation, and ODC shift?",
+      "options": [
+        {
+          "text": "Normal PaO2, increased %O2Hb, increased CaO2, unchanged ODC",
+          "rationale": "CO competitively blocks O2 binding, severely reducing O2 content."
+        },
+        {
+          "text": "Low PaO2, normal %O2Hb, normal CaO2, rightward ODC shift",
+          "rationale": "PaO2 remains normal in CO poisoning and the ODC shifts LEFT, not right."
+        },
+        {
+          "text": "Normal PaO2, decreased %O2Hb, decreased CaO2, leftward ODC shift",
+          "rationale": "CO does not alter dissolved O2 (PaO2 stays normal, so carotid bodies barely fire), displaces O2 from heme (low CaO2), and shifts the remaining O2 sites leftward, impairing unloading."
+        },
+        {
+          "text": "Low PaO2, decreased %O2Hb, decreased CaO2, rightward ODC shift",
+          "rationale": "CO stabilizes the high-affinity R-state of remaining heme subunits, shifting the curve LEFT."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Oxyhemoglobin Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499818/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B171",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Oxyhemoglobin Dissociation Curve: Right Shift Factors",
+      "stem": "In vigorously exercising skeletal muscle, local metabolic changes shift the oxyhemoglobin dissociation curve to the right (higher P50) to promote O2 unloading. Which combination shifts the ODC to the RIGHT?",
+      "options": [
+        {
+          "text": "Increased H+ (low pH), increased PCO2, high temperature, high 2,3-BPG",
+          "rationale": "Acidosis (Bohr effect), hypercapnia, hyperthermia, and elevated 2,3-BPG stabilize deoxy-Hb (T-state), raising P50 and facilitating tissue O2 unloading."
+        },
+        {
+          "text": "Decreased PCO2, banked blood transfusion, alkalosis, myoglobin",
+          "rationale": "Stored banked blood is depleted of 2,3-BPG and shifts the curve LEFT."
+        },
+        {
+          "text": "Increased 2,3-BPG, carbon monoxide, methemoglobin, low temperature",
+          "rationale": "CO, methemoglobin, and hypothermia shift the curve to the LEFT."
+        },
+        {
+          "text": "Alkalosis (high pH), low PCO2, hypothermia, fetal hemoglobin (HbF)",
+          "rationale": "All four of these factors shift the ODC to the LEFT (higher O2 affinity, lower P50)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Bohr Effect",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526028/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B172",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Fetal Hemoglobin (HbF) High Oxygen Affinity Mechanism",
+      "stem": "Fetal hemoglobin (alpha2-gamma2) has a P50 of ~19 mmHg compared with adult HbA (alpha2-beta2) P50 of ~27 mmHg, facilitating placental O2 transfer. What structural difference explains HbF's higher O2 affinity?",
+      "options": [
+        {
+          "text": "Fetal red blood cells completely lack carbonic anhydrase",
+          "rationale": "Fetal RBCs contain carbonic anhydrase; the affinity difference is intrinsic to gamma-chain 2,3-BPG binding."
+        },
+        {
+          "text": "Gamma chains contain six heme iron atoms per tetramer",
+          "rationale": "Both HbA and HbF are tetramers containing exactly four heme groups."
+        },
+        {
+          "text": "HbF iron remains permanently in the ferric (Fe3+) state",
+          "rationale": "Ferric iron forms methemoglobin, which cannot bind O2 reversibly."
+        },
+        {
+          "text": "Gamma chains bind 2,3-BPG less avidly than adult beta chains",
+          "rationale": "Replacing positively charged His143 in beta chains with neutral Ser143 in gamma chains reduces 2,3-BPG binding, destabilizing the T-state."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Oxyhemoglobin Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499818/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B173",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Bohr Effect vs Haldane Effect",
+      "stem": "In pulmonary capillaries, oxygenation of hemoglobin promotes the release of H+ and CO2 from red blood cells into the alveoli. What is this physiological effect called?",
+      "options": [
+        {
+          "text": "Haldane pulmonary CO2 unloading effect",
+          "rationale": "The Haldane effect describes how O2 binding to Hb reduces Hb's affinity for CO2 and H+ (making oxy-Hb a stronger acid), driving CO2 unloading in the lungs."
+        },
+        {
+          "text": "Hamburger (chloride) shift",
+          "rationale": "The chloride shift is Cl-/HCO3- exchange via band 3 (AE1) across the RBC membrane to maintain electroneutrality."
+        },
+        {
+          "text": "Hering-Breuer inflation reflex",
+          "rationale": "Hering-Breuer is a vagal pulmonary stretch reflex terminating inspiration upon lung overinflation."
+        },
+        {
+          "text": "Bohr peripheral O2 unloading effect",
+          "rationale": "The Bohr effect describes the converse: how increased H+ and CO2 lower Hb's affinity for O2 in peripheral tissues."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Oxygen Transport And Carbon Dioxide Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539815/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B174",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Carbon Dioxide Transport Forms in Venous Blood",
+      "stem": "In what approximate proportions is carbon dioxide transported in mixed venous blood from peripheral tissues back to the lungs?",
+      "options": [
+        {
+          "text": "Approximately 50% bound to albumin and 50% as carbonic acid",
+          "rationale": "Plasma proteins carry minimal CO2 compared to erythrocyte-generated bicarbonate."
+        },
+        {
+          "text": "Approximately 90% dissolved in plasma and 10% bound to heme iron",
+          "rationale": "CO2 binds N-terminal amino groups of globin (carbamino), NOT heme iron, and dissolved CO2 is only ~7–10%."
+        },
+        {
+          "text": "Approximately 70% as HCO3-, 20–23% as carbamino-Hb, 7–10% dissolved",
+          "rationale": "Most CO2 is hydrated by RBC carbonic anhydrase to H2CO3 -> H+ + HCO3-, exported into plasma in exchange for Cl-."
+        },
+        {
+          "text": "Approximately 70% as carbamino-Hb, 20% dissolved, 10% as HCO3-",
+          "rationale": "Carbaminohemoglobin carries ~20–23% of CO2, far less than bicarbonate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Oxygen Transport And Carbon Dioxide Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539815/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B175",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Chloride Shift (Hamburger Phenomenon) and Venous Hematocrit",
+      "stem": "Why is the hematocrit of systemic venous blood slightly higher (~3%) than that of arterial blood?",
+      "options": [
+        {
+          "text": "Pulmonary capillaries filter plasma water into alveoli during expiration",
+          "rationale": "Alveoli remain dry; pulmonary capillary osmotic filtration is not the cause of higher venous hematocrit."
+        },
+        {
+          "text": "RBCs gain osmotically active Cl- and H+ buffering, drawing water in",
+          "rationale": "In systemic capillaries, CO2 enters RBCs -> forms HCO3- (exported) + Cl- (imported via AE1) + H+ (buffered), increasing intracellular osmolality and mildly swelling venous RBCs."
+        },
+        {
+          "text": "Arterial blood loses red blood cells into tissue lymphatics",
+          "rationale": "RBCs stay intravascular and do not exit into lymphatics."
+        },
+        {
+          "text": "Bone marrow releases fresh reticulocytes solely into venous blood",
+          "rationale": "Reticulocyte release does not alter the arterial-venous hematocrit difference across a single capillary bed."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Oxygen Transport And Carbon Dioxide Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539815/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B176",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Central Chemoreceptors in the Ventrolateral Medulla",
+      "stem": "Central chemoreceptors near the ventral surface of the medulla provide ~70–80% of the resting ventilatory drive. Which chemical species directly stimulates these central chemoreceptors?",
+      "options": [
+        {
+          "text": "Arterial PO2 falling below 90 mmHg inside medullary capillaries",
+          "rationale": "Central chemoreceptors do NOT respond directly to hypoxia (hypoxia actually depresses medullary centers); carotid bodies sense low PaO2."
+        },
+        {
+          "text": "CSF H+ ions generated from arterial CO2 crossing the blood-brain barrier",
+          "rationale": "H+ and HCO3- cross the BBB poorly, whereas lipophilic CO2 diffuses freely into CSF and hydrates to H+ + HCO3-, stimulating central chemoreceptors."
+        },
+        {
+          "text": "Cerebrospinal fluid bicarbonate concentration rising above 28 mEq/L",
+          "rationale": "Elevated CSF HCO3- buffers H+ and reduces central ventilatory drive (as seen in chronic COPD adaptation)."
+        },
+        {
+          "text": "Circulating plasma H+ ions crossing directly through fenestrated BBB",
+          "rationale": "The BBB is tightly impermeable to plasma H+, which is why acute metabolic acidosis initially stimulates peripheral carotid bodies first."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B177",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Peripheral Chemoreceptors (Carotid Body) Hypoxia Sensing",
+      "stem": "Glomus (Type I) cells of the carotid body detect arterial hypoxemia and trigger hyperventilation via CN IX. What is the key molecular trigger inside glomus cells when PaO2 drops below ~60 mmHg?",
+      "options": [
+        {
+          "text": "Closure of O2-sensitive K+ channels causing depolarization and Ca2+ influx",
+          "rationale": "Hypoxia closes background K+ channels -> glomus cell depolarizes -> L-type Ca2+ influx -> dopamine/ATP/ACh release onto CN IX afferents."
+        },
+        {
+          "text": "Direct stimulation by low venous PCO2 arriving from carotid vein",
+          "rationale": "Carotid bodies have extremely high arterial blood flow (~2,000 mL/100g/min) so they sample pure arterial PaO2, PaCO2, and pH."
+        },
+        {
+          "text": "Activation of hemoglobin receptors sensing low arterial O2 content",
+          "rationale": "Carotid bodies sense dissolved arterial PaO2, NOT O2 content or Hb saturation (which is why anemia and CO poisoning do not strongly stimulate them)."
+        },
+        {
+          "text": "Opening of O2-sensitive Cl- channels causing hyperpolarization",
+          "rationale": "Hyperpolarization would silence rather than excite glomus cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B178",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Brainstem Respiratory Centers: Pre-Bötzinger Complex and Pneumotaxic Center",
+      "stem": "A patient with a bilateral pontine lesion develops prolonged inspiratory gasps interrupted by brief expirations (apneustic breathing). Destruction of which pontine center unmasks the apneustic center?",
+      "options": [
+        {
+          "text": "Pre-Bötzinger complex in the rostral ventrolateral medulla",
+          "rationale": "The pre-Bötzinger complex is the primary medullary pacemaker generating basic respiratory rhythm; destroying it causes apnea."
+        },
+        {
+          "text": "Ventral respiratory group (nucleus ambiguus/retroambiguus)",
+          "rationale": "The VRG is active mainly during forced expiration and strenuous inspiration."
+        },
+        {
+          "text": "Pneumotaxic center (nucleus parabrachialis / Kölliker-Fuse) in upper pons",
+          "rationale": "The pneumotaxic center normally inhibits inspiration to switch off the inspiratory ramp and regulate rate; losing it (especially with vagotomy) causes apneusis."
+        },
+        {
+          "text": "Dorsal respiratory group (NTS) in the dorsal medulla",
+          "rationale": "The DRG drives basic inspiration via the phrenic nerve."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B179",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Hering-Breuer Inflation Reflex",
+      "stem": "During marked lung inflation (>1.5 L above FRC in adults, or tidal breathing in neonates), slowly adapting stretch receptors in airway smooth muscle fire via myelinated vagal afferents. What is the reflex effect?",
+      "options": [
+        {
+          "text": "Inhibits inspiratory neurons to terminate inspiration and prevent overinflation",
+          "rationale": "Vagal stretch afferents inhibit the DRG/apneustic drive, shortening inspiration and prolonging expiration."
+        },
+        {
+          "text": "Triggers immediate bronchoconstriction and bradycardia",
+          "rationale": "Irritant receptors trigger cough/bronchoconstriction; J-receptors trigger rapid shallow breathing and bradycardia."
+        },
+        {
+          "text": "Initiates forced expiratory abdominal contraction at low lung volume",
+          "rationale": "The Hering-Breuer inflation reflex is triggered by high lung stretch, not low volume."
+        },
+        {
+          "text": "Stimulates phrenic motor neurons to deepen inspiration further",
+          "rationale": "That would be positive feedback causing barotrauma, not the protective Hering-Breuer reflex."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B180",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "J-Receptors (Juxtacapillary Receptors) in Pulmonary Edema",
+      "stem": "A patient with acute decompensated left heart failure develops interstitial pulmonary edema and presents with rapid, shallow breathing (tachypnea) and dyspnea. Which vagal receptors sense interstitial engorgement?",
+      "options": [
+        {
+          "text": "Slowly adapting stretch receptors in bronchial smooth muscle",
+          "rationale": "Slowly adapting receptors mediate the Hering-Breuer inflation reflex."
+        },
+        {
+          "text": "Unmyelinated C-fiber J-receptors in alveolar capillary walls",
+          "rationale": "J-receptors (Paintal) lie near pulmonary capillaries and fire in pulmonary congestion, edema, or embolism, causing tachypnea, dyspnea, and J-reflex bradycardia."
+        },
+        {
+          "text": "Carotid sinus baroreceptors in the cervical bifurcation",
+          "rationale": "Carotid sinus baroreceptors sense arterial blood pressure, not pulmonary interstitial fluid."
+        },
+        {
+          "text": "Rapidly adapting irritant receptors in tracheal carina",
+          "rationale": "Irritant receptors respond to inhaled dust, smoke, and mucus, triggering cough."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B181",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Oxygen-Induced Hypercapnia in Chronic COPD",
+      "stem": "A 68-year-old man with severe COPD and chronic CO2 retention (baseline PaCO2 58 mmHg) is given high-flow 100% O2 and becomes somnolent with PaCO2 rising to 82 mmHg. What are the primary mechanisms?",
+      "options": [
+        {
+          "text": "Worsened V/Q mismatch (loss of HPV), Haldane effect, and blunted hypoxic drive",
+          "rationale": "High FiO2 abolishes hypoxic pulmonary vasoconstriction (increasing dead space), displaces CO2 from Hb (Haldane effect), and mildly reduces hypoxic ventilatory drive."
+        },
+        {
+          "text": "Direct CO2 production from pulmonary oxidation of excess O2",
+          "rationale": "Supplemental O2 does not chemically generate CO2 in the airways."
+        },
+        {
+          "text": "Inhibition of erythrocyte carbonic anhydrase by high PaO2",
+          "rationale": "Oxygen does not inhibit carbonic anhydrase enzyme activity."
+        },
+        {
+          "text": "Acute bronchospasm triggered by hyperoxic vagal stimulation",
+          "rationale": "Oxygen does not trigger acute vagal bronchospasm."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Oxygen Transport And Carbon Dioxide Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539815/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B182",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pulmonary Vascular Resistance vs Lung Volume (U-Shaped Curve)",
+      "stem": "When plotting total pulmonary vascular resistance (PVR) against lung volume from Residual Volume (RV) to Total Lung Capacity (TLC), at which lung volume is PVR lowest?",
+      "options": [
+        {
+          "text": "PVR remains strictly constant across all lung volumes",
+          "rationale": "Opposing changes in alveolar and extra-alveolar vessel resistance create a classic U-shaped curve."
+        },
+        {
+          "text": "At Residual Volume (RV)",
+          "rationale": "At RV, lack of parenchymal radial traction narrows extra-alveolar vessels and raises PVR."
+        },
+        {
+          "text": "At Total Lung Capacity (TLC)",
+          "rationale": "At TLC, expanded alveoli compress alveolar capillaries, raising PVR."
+        },
+        {
+          "text": "At Functional Residual Capacity (FRC)",
+          "rationale": "At high lung volumes (TLC), alveolar vessels are compressed; at low volumes (RV), extra-alveolar vessels narrow from lost radial traction; total PVR is minimal at FRC."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B183",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Recruitment and Distension in Pulmonary Circulation During Exercise",
+      "stem": "During vigorous aerobic exercise, cardiac output increases 4-fold, yet mean pulmonary arterial pressure rises only slightly (from ~15 to ~20 mmHg). Which two mechanisms lower pulmonary vascular resistance?",
+      "options": [
+        {
+          "text": "Increased intrapleural pressure squeezing capillaries wider",
+          "rationale": "Positive intrapleural pressure compresses rather than dilates pulmonary capillaries."
+        },
+        {
+          "text": "Recruitment of closed apical capillaries and distension of open vessels",
+          "rationale": "Higher inflow pressure opens previously collapsed Zone 1/2 capillaries (recruitment) and widens compliant capillaries (distension), dropping PVR."
+        },
+        {
+          "text": "Sympathetic beta-2 dilation of muscular pulmonary arterioles",
+          "rationale": "Pulmonary vessels have minimal smooth muscle and autonomic control compared to passive mechanical recruitment/distension."
+        },
+        {
+          "text": "Marked drop in left atrial pressure creating suction",
+          "rationale": "Left atrial pressure rises slightly rather than dropping during vigorous exercise."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B184",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Metabolic Functions of Pulmonary Capillary Endothelium",
+      "stem": "The pulmonary vascular bed receives the entire cardiac output and performs vital non-respiratory metabolic conversions. Which pair of vasoactive substances is activated vs inactivated during a single pass through the lungs?",
+      "options": [
+        {
+          "text": "Activates bradykinin; inactivates angiotensin II and epinephrine",
+          "rationale": "ACE inactivates bradykinin and activates angiotensin I to II; epinephrine passes through unchanged."
+        },
+        {
+          "text": "Activates histamine; inactivates dopamine and oxytocin",
+          "rationale": "Histamine, dopamine, and oxytocin pass through the pulmonary circulation largely unaltered."
+        },
+        {
+          "text": "Activates norepinephrine; inactivates prostacyclin (PGI2) and ADH",
+          "rationale": "Norepinephrine is partially cleared (~30%), while PGI2 and ADH pass through unscathed."
+        },
+        {
+          "text": "Activates angiotensin I to II; inactivates bradykinin and serotonin",
+          "rationale": "Endothelial ACE converts Ang I -> Ang II and degrades bradykinin; pulmonary endothelium also clears serotonin, PGE2, PGF2a, and norepinephrine (while sparing epinephrine, PGI2, and ADH)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B185",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Flow-Volume Loop: Fixed Upper Airway Obstruction",
+      "stem": "A patient with post-intubation tracheal stenosis undergoes spirometry with a maximal flow-volume loop. What characteristic loop shape is expected?",
+      "options": [
+        {
+          "text": "Flattening (plateau) of both inspiratory and expiratory limbs",
+          "rationale": "A fixed intrathoracic/extrathoracic lesion restricts airflow equally during both inspiration and expiration, producing a box-like loop."
+        },
+        {
+          "text": "Flattening of only the expiratory limb with normal inspiration",
+          "rationale": "Isolated expiratory flattening indicates a variable INTRAthoracic obstruction (e.g., tracheomalacia)."
+        },
+        {
+          "text": "Scooped-out concave expiratory curve with markedly increased TLC",
+          "rationale": "A scooped-out expiratory curve with high TLC is classic for lower airway obstructive disease (COPD/emphysema)."
+        },
+        {
+          "text": "Flattening of only the inspiratory limb with normal expiration",
+          "rationale": "Isolated inspiratory flattening indicates a variable EXTRAthoracic obstruction (e.g., vocal cord paralysis)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B186",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Closing Volume and Airway Closure in Aging/Obesity",
+      "stem": "In healthy young adults, closing capacity (CC) is below FRC so basal airways stay open throughout tidal breathing. What happens when closing capacity exceeds FRC in elderly or supine obese patients?",
+      "options": [
+        {
+          "text": "Basal airways close during normal tidal breathing, causing low V/Q hypoxemia",
+          "rationale": "Collapse of dependent basal airways during quiet expiration traps air and creates low V/Q units, widening the A-a gradient."
+        },
+        {
+          "text": "Alveolar ventilation increases markedly in the lung bases",
+          "rationale": "Closing basal airways reduces—not increases—basal ventilation."
+        },
+        {
+          "text": "Apical airways hyperinflate and eliminate physiological dead space",
+          "rationale": "Closing capacity affects dependent basal airways first due to less negative basal intrapleural pressure."
+        },
+        {
+          "text": "Pulmonary compliance doubles and FEV1/FVC rises above 95%",
+          "rationale": "Airway closure impairs gas exchange without doubling compliance or raising FEV1/FVC."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B187",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Pneumothorax Mechanics: Ipsilateral Lung and Chest Wall",
+      "stem": "A 22-year-old tall, thin man develops a spontaneous open pneumothorax on the right side. When air enters the right pleural space, how do the right lung and right chest wall move?",
+      "options": [
+        {
+          "text": "Both right lung and right chest wall collapse inward together",
+          "rationale": "At FRC, the chest wall's elastic recoil is outward, so releasing negative pleural pull lets it expand outward."
+        },
+        {
+          "text": "Intrapleural pressure becomes strongly negative (-20 cmH2O)",
+          "rationale": "Air entry neutralizes the negative intrapleural pressure toward 0 cmH2O (or positive in tension pneumothorax)."
+        },
+        {
+          "text": "Right lung collapses inward; right chest wall springs outward",
+          "rationale": "Equilibration of intrapleural pressure to atmospheric (0 cmH2O) uncouples lung and chest wall, letting each recoil toward its natural resting volume."
+        },
+        {
+          "text": "Right lung expands outward; right chest wall collapses inward",
+          "rationale": "The lung's elastic recoil is always inward."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B188",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Spirometry Differentiation: Obstructive vs Restrictive Disease",
+      "stem": "A 55-year-old factory worker with asbestosis has FEV1 2.1 L (62% predicted), FVC 2.4 L (60% predicted), FEV1/FVC ratio 87.5%, and TLC 64% predicted. How is this ventilatory defect classified?",
+      "options": [
+        {
+          "text": "Mixed obstructive and restrictive defect",
+          "rationale": "A mixed defect requires BOTH reduced TLC and reduced FEV1/FVC ratio."
+        },
+        {
+          "text": "Restrictive lung disease",
+          "rationale": "Both FEV1 and FVC fall proportionately (preserving or elevating FEV1/FVC >80%) along with reduced TLC (<80% predicted), diagnostic of restrictive disease."
+        },
+        {
+          "text": "Normal spirometry with isolated diffusion impairment",
+          "rationale": "Normal spirometry has FEV1, FVC, and TLC all >= 80% predicted."
+        },
+        {
+          "text": "Obstructive lung disease",
+          "rationale": "Obstructive disease is defined by a reduced FEV1/FVC ratio (<70%) with normal or elevated TLC."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B189",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Four Types of Hypoxia: Cyanide Poisoning",
+      "stem": "A laboratory worker inhales hydrogen cyanide gas and collapses with bright red venous blood, normal PaO2, normal SaO2, and severe lactic acidosis. Which category of hypoxia is this?",
+      "options": [
+        {
+          "text": "Stagnant (ischemic) hypoxia (inadequate tissue blood flow)",
+          "rationale": "Stagnant hypoxia results from low cardiac output or vascular occlusion, causing high O2 extraction and low venous PO2."
+        },
+        {
+          "text": "Histotoxic hypoxia (inability of tissues to utilize delivered O2)",
+          "rationale": "Cyanide inhibits mitochondrial cytochrome c oxidase (Complex IV), preventing cellular O2 extraction so venous O2 remains anomalously high."
+        },
+        {
+          "text": "Hypoxic hypoxia (reduced arterial PaO2 and SaO2)",
+          "rationale": "Arterial PaO2 and SaO2 are normal in cyanide poisoning."
+        },
+        {
+          "text": "Anemic hypoxia (reduced O2 carrying capacity of blood)",
+          "rationale": "Hemoglobin concentration and O2 binding are normal in cyanide poisoning."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B190",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cyanosis Threshold and Deoxyhemoglobin Concentration",
+      "stem": "Why does a patient with polycythemia vera (Hb 20 g/dL) appear visibly cyanotic at a higher arterial oxygen saturation (~75%) than a severely anemic patient (Hb 6 g/dL)?",
+      "options": [
+        {
+          "text": "Polycythemic blood shifts the ODC leftward, darkening arterial blood",
+          "rationale": "Polycythemia does not shift ODC leftward; the higher total Hb mass hits the 5 g/dL threshold easily."
+        },
+        {
+          "text": "Cyanosis depends solely on arterial PaO2 falling below 60 mmHg",
+          "rationale": "Cyanosis reflects absolute deoxy-Hb concentration (~5 g/dL), not PaO2 alone."
+        },
+        {
+          "text": "Cyanosis appears when absolute capillary deoxy-Hb exceeds ~5 g/dL",
+          "rationale": "At Hb 20 g/dL, 25% desaturation yields 5 g/dL deoxy-Hb (visible cyanosis); at Hb 6 g/dL, even 50% desaturation yields only 3 g/dL deoxy-Hb."
+        },
+        {
+          "text": "Anemic erythrocytes lack the heme pigment that absorbs blue light",
+          "rationale": "Anemic patients have normal hemoglobin molecules, just too few total grams to reach 5 g/dL deoxy-Hb."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Oxyhemoglobin Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499818/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B191",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Respiratory Quotient (RQ) Across Metabolic Substrates",
+      "stem": "During indirect calorimetry, a patient receiving exclusive total parenteral nutrition rich in carbohydrates has a respiratory quotient (VCO2 / VO2) of 1.0, whereas during pure fat oxidation RQ falls to 0.7. What happens to VCO2 if excess carbohydrate causes lipogenesis?",
+      "options": [
+        {
+          "text": "RQ falls below 0.7, reducing minute ventilation requirements",
+          "rationale": "Pure fat oxidation gives RQ 0.7; lipogenesis raises RQ above 1.0."
+        },
+        {
+          "text": "RQ remains fixed at 0.8 regardless of substrate oxidized",
+          "rationale": "0.8 represents a mixed diet; RQ varies from 0.7 (fat) to 0.8 (protein) to 1.0 (carbohydrate) to >1.0 (lipogenesis)."
+        },
+        {
+          "text": "RQ exceeds 1.0, increasing CO2 load and ventilatory demand",
+          "rationale": "De novo lipogenesis from glucose generates excess CO2 without proportional O2 consumption (RQ >1.0), which can hinder ventilator weaning in COPD."
+        },
+        {
+          "text": "RQ drops to 0.0 because anaerobic glycolysis emits no CO2",
+          "rationale": "Carbohydrate oxidation and lipogenesis both generate substantial CO2."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Oxygen Transport And Carbon Dioxide Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539815/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B192",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Work of Breathing: Elastic vs Resistive Components",
+      "stem": "Why do patients with restrictive lung fibrosis breathe rapidly and shallowly, whereas patients with obstructive asthma or COPD breathe slowly and deeply?",
+      "options": [
+        {
+          "text": "Breathing pattern is fixed solely by arterial PaO2 regardless of mechanics",
+          "rationale": "Central controllers optimize breathing frequency and depth to minimize total mechanical work of breathing."
+        },
+        {
+          "text": "Both conditions minimize total work by doubling respiratory rate",
+          "rationale": "Rapid breathing in COPD causes air trapping (auto-PEEP) and spikes resistive work."
+        },
+        {
+          "text": "Fibrosis maximizes tidal volume to overcome dead space; COPD maximizes rate",
+          "rationale": "Large tidal volumes demand huge elastic work in stiff fibrotic lungs."
+        },
+        {
+          "text": "Fibrosis minimizes elastic work (low VT); COPD minimizes airway resistive work (low flow)",
+          "rationale": "Elastic work rises with large tidal volumes (so stiff lungs prefer small VT, fast RR), while turbulent resistive work rises with high flow rates (so obstructed lungs prefer slow, deep breaths)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B193",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Mucociliary Escalator and Primary Ciliary Dyskinesia",
+      "stem": "A 19-year-old man with situs inversus, chronic sinusitis, and bronchiectasis (Kartagener syndrome) has defective respiratory mucociliary clearance. What is the underlying ultrastructural defect?",
+      "options": [
+        {
+          "text": "Defective dynein arms impairing coordinated ciliary beating",
+          "rationale": "Missing inner or outer dynein ATPase arms in the 9+2 axoneme prevent microtubule sliding, halting mucus clearance up to the pharynx."
+        },
+        {
+          "text": "Defective CFTR channels dehydrating airway periciliary fluid",
+          "rationale": "CFTR mutations cause cystic fibrosis, which does not cause situs inversus."
+        },
+        {
+          "text": "Destruction of alveolar macrophages by neutrophil elastase",
+          "rationale": "Alveolar macrophages clear <2 µm particles in alveoli, whereas the mucociliary escalator relies on ciliated epithelium."
+        },
+        {
+          "text": "Absent surfactant protein B causing alveolar collapse",
+          "rationale": "SP-B deficiency causes lethal neonatal respiratory distress syndrome, not Kartagener syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Stress Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK544327/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B194",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Periodic Breathing (Cheyne-Stokes Respiration)",
+      "stem": "A patient with severe systolic heart failure (EF 20%) exhibits cyclical waxing and waning tidal volumes separated by periods of central apnea (Cheyne-Stokes breathing). What physiological abnormality drives this oscillation?",
+      "options": [
+        {
+          "text": "Prolonged lung-to-brain circulation time delaying chemoreceptor feedback",
+          "rationale": "Slow blood transit delays arrival of PaCO2 changes at the medulla, causing feedback phase-lag, overshoot hyperventilation, and post-hyperventilation apnea."
+        },
+        {
+          "text": "Complete destruction of the medullary pre-Bötzinger complex",
+          "rationale": "Destruction of the pre-Bötzinger complex causes permanent apnea rather than rhythmic crescendo-decrescendo cycles."
+        },
+        {
+          "text": "Excessive carotid body ablation eliminating hypoxic drive",
+          "rationale": "Cheyne-Stokes involves heightened loop gain and circulation delay, not absent chemoreceptor sensitivity."
+        },
+        {
+          "text": "Upper airway pharyngeal collapse during REM sleep only",
+          "rationale": "Pharyngeal collapse with continued respiratory effort defines obstructive sleep apnea, not central Cheyne-Stokes respiration."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B195",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Transpulmonary Pressure During Quiet Inspiration",
+      "stem": "During quiet inspiration from FRC, diaphragmatic contraction drops intrapleural pressure from -5 cmH2O to -8 cmH2O while alveolar pressure reaches -1 cmH2O at mid-inspiration. What is the transpulmonary pressure (Ptp) at mid-inspiration?",
+      "options": [
+        {
+          "text": "-9 cmH2O",
+          "rationale": "Adding Palv and Ppl instead of subtracting violates the definition Ptp = Palv - Ppl."
+        },
+        {
+          "text": "+3 cmH2O",
+          "rationale": "Subtracting 5 from 8 gives only the change in pleural pressure, not total Ptp."
+        },
+        {
+          "text": "+5 cmH2O",
+          "rationale": "+5 cmH2O is the transpulmonary pressure at end-expiration (FRC: 0 - (-5)), before inspiration begins."
+        },
+        {
+          "text": "+7 cmH2O",
+          "rationale": "Transpulmonary pressure Ptp = Palv - Ppl = (-1) - (-8) = +7 cmH2O, distending the alveoli."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B196",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pulmonary Edema Prevention: Interstitial Oncotic and Capillary Pressures",
+      "stem": "Normal pulmonary capillary hydrostatic pressure is ~7–10 mmHg, far lower than plasma oncotic pressure (~25 mmHg). Why do alveoli remain dry despite continuous slight net fluid filtration into the pulmonary interstitium?",
+      "options": [
+        {
+          "text": "Pulmonary surfactant makes alveoli completely impermeable to plasma",
+          "rationale": "Surfactant lowers surface tension (which actually reduces suction on capillaries), rather than forming a waterproof membrane."
+        },
+        {
+          "text": "Pulmonary capillary hydrostatic pressure is strictly negative (-5 mmHg)",
+          "rationale": "Pulmonary capillary hydrostatic pressure is positive (+7 to +10 mmHg), not negative."
+        },
+        {
+          "text": "Type II pneumocytes actively pump liquid water out via aquaporin-4",
+          "rationale": "ENaC sodium channels on alveolar epithelium assist fluid clearance, but tight junctions and lymphatics are the primary defense against flooding."
+        },
+        {
+          "text": "Tight alveolar epithelium and abundant pulmonary lymphatics clear filtrate",
+          "rationale": "Pulmonary lymphatics continuously pump filtered fluid away and tight junctions between Type I pneumocytes prevent alveolar flooding until Pc exceeds ~25 mmHg."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Pulmonary Ventilation and Perfusion",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539907/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B197",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Bronchial Smooth Muscle Autonomic Regulation",
+      "stem": "During an acute asthma attack, inhaled albuterol (salbutamol) rapidly relieves bronchospasm, whereas inhaled ipratropium blocks vagal bronchoconstriction. Which receptor and signaling pathway mediate bronchodilation?",
+      "options": [
+        {
+          "text": "Alpha-1 adrenergic (Gq) receptor raising Ca2+ to dilate airways",
+          "rationale": "Alpha-1 receptors constrict vascular smooth muscle and have minimal bronchodilatory effect."
+        },
+        {
+          "text": "Beta-2 adrenergic (Gs) receptor raising cAMP to relax smooth muscle",
+          "rationale": "Circulating epinephrine and beta-2 agonists activate Gs -> cAMP -> PKA -> inhibit MLCK and relax bronchial smooth muscle; M3 vagal receptors (Gq) constrict."
+        },
+        {
+          "text": "Histamine H1 (Gq) receptor raising DAG to widen bronchioles",
+          "rationale": "Histamine via H1 receptors causes potent bronchoconstriction."
+        },
+        {
+          "text": "Muscarinic M3 (Gq) receptor raising IP3 to dilate bronchioles",
+          "rationale": "M3 stimulation causes bronchoconstriction and mucus hypersecretion, which ipratropium blocks."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B198",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Respiratory Effects of Moderate Aerobic Exercise",
+      "stem": "During moderate steady-state aerobic exercise (50% VO2max), minute ventilation increases 5-fold to match CO2 production. How do mean arterial PaO2, PaCO2, and arterial pH typically behave?",
+      "options": [
+        {
+          "text": "PaO2 falls sharply to 65 mmHg while PaCO2 rises to 55 mmHg",
+          "rationale": "Healthy lungs maintain normal PaO2 and PaCO2 during moderate exercise; hypoxemia occurs only in disease or elite extreme exercise."
+        },
+        {
+          "text": "PaO2, PaCO2, and arterial pH remain essentially unchanged from rest",
+          "rationale": "Ventilation rises proportionally to O2 uptake and CO2 output (driven by central command and proprioceptors), keeping mean arterial blood gases remarkably stable until the anaerobic threshold."
+        },
+        {
+          "text": "Arterial pH rises to 7.55 due to uncompensated hyperventilation",
+          "rationale": "Only above the lactate threshold does hyperventilation lower PaCO2 to compensate for metabolic lactic acidosis."
+        },
+        {
+          "text": "PaCO2 rises steadily while venous PO2 rises above 60 mmHg",
+          "rationale": "Mixed venous PO2 FALLS (from 40 to ~20 mmHg) due to greater muscle O2 extraction, while PaCO2 stays ~40 mmHg."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B199",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Single-Breath Nitrogen Washout (Fowler's Method)",
+      "stem": "In Fowler's single-breath N2 washout test, a subject takes one maximal breath of 100% O2 and exhales slowly while expired N2 concentration is plotted against expired volume. What does Phase IV (sharp terminal rise in N2) represent?",
+      "options": [
+        {
+          "text": "Residual volume remaining trapped after maximal forced expiration",
+          "rationale": "Residual volume cannot be exhaled or directly plotted on the expired volume axis."
+        },
+        {
+          "text": "Alveolar plateau representing uniform mixing of all lung units",
+          "rationale": "The flat alveolar plateau is Phase III, before basal airway closure begins."
+        },
+        {
+          "text": "Anatomical dead space containing pure 0% nitrogen oxygen",
+          "rationale": "Pure 100% O2 (0% N2) from anatomical dead space appears in Phase I at the start of expiration."
+        },
+        {
+          "text": "Closing volume, when basal airways close and N2-rich apical air empties",
+          "rationale": "Because apical alveoli received less O2 dilution during inspiration, their higher N2 concentration spikes in Phase IV once dependent basal airways close."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Lung",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545177/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B200",
+      "unitId": "W5B-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Methemoglobinemia and Oxygen Delivery",
+      "stem": "After topical benzocaine spray, a patient develops chocolate-brown blood, SpO2 stuck at 85% on pulse oximetry, and normal PaO2 (95 mmHg) on ABG. What is the pathophysiology of methemoglobinemia?",
+      "options": [
+        {
+          "text": "Heme iron oxidized to Fe3+ cannot bind O2 and shifts ODC leftward",
+          "rationale": "Ferric (Fe3+) heme cannot carry O2 and allosterically shifts remaining Fe2+ subunits leftward, impairing tissue O2 release; treated with methylene blue."
+        },
+        {
+          "text": "2,3-BPG rises 5-fold, collapsing arterial PaO2 below 40 mmHg",
+          "rationale": "Dissolved PaO2 remains normal in methemoglobinemia."
+        },
+        {
+          "text": "Globin chains denature into Heinz bodies blocking alveolar capillaries",
+          "rationale": "Heinz bodies occur in G6PD deficiency hemolysis, not acute benzocaine methemoglobinemia."
+        },
+        {
+          "text": "Heme iron reduced to Fe1+ binds O2 irreversibly and shifts ODC right",
+          "rationale": "Methemoglobin involves oxidation of ferrous (Fe2+) to ferric (Fe3+) iron, not reduction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Oxyhemoglobin Dissociation Curve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499818/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

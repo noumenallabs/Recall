@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-anatomy-biochem-part01",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5A001",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Erb-Duchenne Palsy Root Localization",
+      "stem": "A 4.2 kg newborn delivered after shoulder dystocia holds the right upper limb adducted, internally rotated, with the elbow extended and forearm pronated, while the grasp reflex remains intact. Which brachial plexus component is primarily injured?",
+      "options": [
+        {
+          "text": "Superior trunk formed by C5 and C6",
+          "rationale": "Correct. Lateral traction on the head and neck tears the C5–C6 superior trunk at Erb point, causing waiter's tip deformity."
+        },
+        {
+          "text": "Inferior trunk formed by C8 and T1",
+          "rationale": "Incorrect. Inferior trunk injury causes Klumpke palsy with claw hand and lost grasp reflex."
+        },
+        {
+          "text": "Posterior cord from all three trunks",
+          "rationale": "Incorrect. Posterior cord injury paralyzes deltoid and radial extensors without isolated C5–C6 waiter's tip posture."
+        },
+        {
+          "text": "Medial cord arising from lower trunk",
+          "rationale": "Incorrect. Medial cord injury affects ulnar and C8–T1 median intrinsic hand muscles rather than shoulder abductors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500016/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A002",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Klumpke Palsy with Horner Syndrome",
+      "stem": "A construction worker grabs an overhead beam to break a fall and subsequently develops clawing of all fingers, intrinsic hand wasting, and ipsilateral ptosis with miosis. Damage to which structure explains the ocular signs?",
+      "options": [
+        {
+          "text": "C5 ventral ramus proximal to scalenes",
+          "rationale": "Incorrect. C5 carries somatic fibers for shoulder abduction and no preganglionic ocular sympathetic fibers."
+        },
+        {
+          "text": "T1 sympathetic fibers near stellate ganglion",
+          "rationale": "Correct. Avulsion of the T1 root disrupts preganglionic sympathetic fibers ascending to the superior cervical ganglion, causing Horner syndrome."
+        },
+        {
+          "text": "C7 middle trunk anterior division",
+          "rationale": "Incorrect. C7 contributes to the lateral cord and does not convey preganglionic sympathetic fibers."
+        },
+        {
+          "text": "Long thoracic nerve along thoracic wall",
+          "rationale": "Incorrect. Long thoracic nerve injury causes scapular winging without intrinsic hand paralysis or miosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A003",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Winging of Scapula After Axillary Dissection",
+      "stem": "Two weeks after a modified radical mastectomy with level II axillary lymph node clearance, a 52-year-old woman notices prominence of her medial scapular border when pushing against a wall and cannot abduct her arm above 90 degrees. Which nerve was injured?",
+      "options": [
+        {
+          "text": "Thoracodorsal nerve (C6, C7, C8)",
+          "rationale": "Incorrect. Thoracodorsal nerve supplies latissimus dorsi; injury weakens arm adduction and extension, not scapular protraction."
+        },
+        {
+          "text": "Dorsal scapular nerve (C5 root)",
+          "rationale": "Incorrect. Dorsal scapular nerve supplies rhomboids and levator scapulae; injury causes lateral winging rather than medial winging on wall push."
+        },
+        {
+          "text": "Long thoracic nerve (C5, C6, C7)",
+          "rationale": "Correct. The long thoracic nerve lies superficially on serratus anterior along the medial axillary wall and is vulnerable during axillary dissection."
+        },
+        {
+          "text": "Suprascapular nerve (C5, C6)",
+          "rationale": "Incorrect. Suprascapular nerve innervates supraspinatus and infraspinatus, impairing initiation of abduction and external rotation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500016/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A004",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Surgical Neck of Humerus Fracture Neurovascular Risk",
+      "stem": "A 68-year-old man falls onto his outstretched hand and sustains a displaced fracture of the surgical neck of the humerus. Examination shows flattened shoulder contour, inability to abduct from 15 to 90 degrees, and anesthesia over the regimental badge area. Which artery travels alongside the injured nerve?",
+      "options": [
+        {
+          "text": "Profunda brachii artery in spiral groove",
+          "rationale": "Incorrect. Profunda brachii accompanies the radial nerve in the radial groove of the humeral shaft."
+        },
+        {
+          "text": "Anterior circumflex humeral artery",
+          "rationale": "Incorrect. Anterior circumflex humeral is smaller and passes anteriorly, not with the axillary nerve in the quadrangular space."
+        },
+        {
+          "text": "Circumflex scapular artery in triangle",
+          "rationale": "Incorrect. Circumflex scapular artery traverses the triangular space without the axillary nerve."
+        },
+        {
+          "text": "Posterior circumflex humeral artery",
+          "rationale": "Correct. The axillary nerve and posterior circumflex humeral artery traverse the quadrangular space around the surgical neck of the humerus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Rotator Cuff",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A005",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Midshaft Humeral Fracture Preserved Triceps",
+      "stem": "A 29-year-old motorcyclist suffers a spiral fracture of the midshaft of the humerus and presents with wrist drop, inability to extend the metacarpophalangeal joints, and numbness in the first dorsal web space. Elbow extension against resistance is preserved. Why is triceps strength spared?",
+      "options": [
+        {
+          "text": "Triceps branches arise proximal to spiral groove",
+          "rationale": "Correct. Muscular branches to the long and medial heads of triceps arise in the axilla before the radial nerve enters the radial groove."
+        },
+        {
+          "text": "Anconeus receives dual ulnar innervation",
+          "rationale": "Incorrect. Anconeus is purely radial-innervated and provides minor elbow extension stabilization."
+        },
+        {
+          "text": "Brachioradialis compensates for elbow extension",
+          "rationale": "Incorrect. Brachioradialis is an elbow flexor in midpronation, not an elbow extensor."
+        },
+        {
+          "text": "Posterior interosseous nerve supplies triceps",
+          "rationale": "Incorrect. Posterior interosseous nerve arises distal to the elbow and supplies deep forearm extensors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Radial Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A006",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Posterior Interosseous Nerve Entrapment at Arcade of Frohse",
+      "stem": "A 44-year-old carpenter develops progressive inability to extend his fingers and thumb at the metacarpophalangeal joints without any sensory loss over the dorsal hand. Wrist extension is present but deviates radially. Compression occurs at which site?",
+      "options": [
+        {
+          "text": "Cubital tunnel behind medial epicondyle",
+          "rationale": "Incorrect. Cubital tunnel compresses the ulnar nerve, causing ulnar sensory loss and intrinsic hand weakness."
+        },
+        {
+          "text": "Proximal fibrous arch of supinator muscle",
+          "rationale": "Correct. Entrapment of the posterior interosseous nerve at the arcade of Frohse causes finger drop while sparing ECRL (radial deviation on wrist extension) and superficial radial sensation."
+        },
+        {
+          "text": "Guyon canal between pisiform and hamate",
+          "rationale": "Incorrect. Guyon canal entraps the ulnar nerve at the wrist, affecting hypothenar and interosseous muscles."
+        },
+        {
+          "text": "Pronator teres two heads in forearm",
+          "rationale": "Incorrect. Compression between the heads of pronator teres causes median nerve neuropathy, not finger drop."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Radial Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A007",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Carpal Tunnel Syndrome Spared Palmar Sensation",
+      "stem": "A 48-year-old woman with hypothyroidism reports nocturnal burning paresthesias in her thumb, index, and middle fingers with thenar eminence wasting. Pinprick sensation over the central palm and thenar skin is completely normal. Which nerve branch explains this sparing?",
+      "options": [
+        {
+          "text": "Recurrent motor branch of median nerve",
+          "rationale": "Incorrect. The recurrent motor branch innervates thenar muscles and carries no cutaneous sensation."
+        },
+        {
+          "text": "Anterior interosseous branch in forearm",
+          "rationale": "Incorrect. Anterior interosseous nerve is a pure motor branch supplying FPL, radial FDP, and pronator quadratus."
+        },
+        {
+          "text": "Palmar cutaneous branch of median nerve",
+          "rationale": "Correct. The palmar cutaneous branch arises ~5 cm proximal to the wrist and passes superficial to the flexor retinaculum, escaping carpal tunnel compression."
+        },
+        {
+          "text": "Superficial sensory branch of radial nerve",
+          "rationale": "Incorrect. Superficial radial nerve supplies the dorsolateral hand, not the central palmar skin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carpal Tunnel Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A008",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Ulnar Paradox in Low vs High Ulnar Nerve Lesion",
+      "stem": "A 26-year-old man sustains a deep glass laceration at the volar ulnar wrist severing the ulnar nerve. Compared with an ulnar nerve injury at the medial epicondyle, clawing of the ring and little fingers is markedly more pronounced. What is the anatomical reason?",
+      "options": [
+        {
+          "text": "Third and fourth lumbricals remain intact",
+          "rationale": "Incorrect. Both high and low ulnar lesions paralyze the third and fourth lumbricals."
+        },
+        {
+          "text": "Flexor digitorum superficialis is paralyzed",
+          "rationale": "Incorrect. FDS is innervated by the median nerve and is spared in both high and low ulnar lesions."
+        },
+        {
+          "text": "Dorsal interossei are spared at wrist",
+          "rationale": "Incorrect. All interossei are supplied by the deep branch of the ulnar nerve and are paralyzed in wrist lesions."
+        },
+        {
+          "text": "Ulnar half of FDP remains unopposed",
+          "rationale": "Correct. In a low (wrist) lesion, the medial half of flexor digitorum profundus is spared, strongly flexing the DIP joints and exaggerating claw deformity (ulnar paradox)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A009",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Froment Sign Mechanism in Ulnar Neuropathy",
+      "stem": "When asked to hold a sheet of paper tightly between the thumb and radial side of the index finger, a patient with cubital tunnel syndrome flexes the interphalangeal joint of the thumb. Which muscle is compensating for the paralyzed muscle?",
+      "options": [
+        {
+          "text": "Flexor pollicis longus compensating for adductor pollicis",
+          "rationale": "Correct. Median-innervated flexor pollicis longus flexes the thumb IP joint to compensate for weakness of the ulnar-innervated adductor pollicis."
+        },
+        {
+          "text": "Abductor pollicis brevis compensating for opponens pollicis",
+          "rationale": "Incorrect. Both abductor pollicis brevis and opponens pollicis are median-innervated thenar muscles."
+        },
+        {
+          "text": "Extensor pollicis longus compensating for first dorsal interosseous",
+          "rationale": "Incorrect. EPL extends and adducts the thumb dorsally and does not produce thumb IP flexion."
+        },
+        {
+          "text": "Flexor pollicis brevis compensating for flexor pollicis longus",
+          "rationale": "Incorrect. FPB flexes the MCP joint, whereas Froment sign specifically reflects IP flexion by FPL."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A010",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Rotator Cuff Initiation of Shoulder Abduction",
+      "stem": "A 58-year-old painter presents with painful arc between 60 and 120 degrees and cannot initiate the first 15 degrees of right shoulder abduction against resistance. MRI confirms a full-thickness tear at the superior facet of the greater tubercle. Which muscle is torn?",
+      "options": [
+        {
+          "text": "Subscapularis inserting on lesser tubercle",
+          "rationale": "Incorrect. Subscapularis is an internal rotator inserting on the lesser tubercle of the humerus."
+        },
+        {
+          "text": "Supraspinatus inserting on greater tubercle",
+          "rationale": "Correct. Supraspinatus initiates the first 0–15 degrees of glenohumeral abduction and inserts on the superior facet of the greater tubercle."
+        },
+        {
+          "text": "Infraspinatus inserting on middle facet",
+          "rationale": "Incorrect. Infraspinatus is primarily an external rotator of the shoulder."
+        },
+        {
+          "text": "Teres minor inserting on inferior facet",
+          "rationale": "Incorrect. Teres minor externally rotates and weakly adducts the humerus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Rotator Cuff",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A011",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Anterior Interosseous Nerve Syndrome (Kiloh-Nevin)",
+      "stem": "After a forearm fracture, a 32-year-old woman cannot make an 'OK' sign because the distal phalanges of her thumb and index finger hyperextend during pinch. Sensation across the entire hand is completely intact. Which nerve is affected?",
+      "options": [
+        {
+          "text": "Recurrent motor branch of median nerve",
+          "rationale": "Incorrect. Recurrent motor branch paralysis impairs thumb opposition, not DIP/IP flexion."
+        },
+        {
+          "text": "Posterior interosseous branch of radial",
+          "rationale": "Incorrect. PIN palsy causes finger extension weakness, not loss of thumb IP and index DIP flexion."
+        },
+        {
+          "text": "Anterior interosseous branch of median",
+          "rationale": "Correct. AIN is purely motor and supplies FPL, lateral half of FDP, and pronator quadratus; palsy produces a flat pinch instead of a round OK sign."
+        },
+        {
+          "text": "Deep terminal branch of ulnar nerve",
+          "rationale": "Incorrect. Deep ulnar nerve supplies intrinsic hand muscles and does not innervate FPL or lateral FDP."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carpal Tunnel Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A012",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Scaphoid Fracture Vascular Supply in Anatomical Snuffbox",
+      "stem": "A 22-year-old footballer falls on an outstretched hand and has exquisite tenderness in the anatomical snuffbox. Initial X-rays are normal, but untreated fracture risks avascular necrosis of the proximal pole. Which vessel supplies the scaphoid via retrograde flow?",
+      "options": [
+        {
+          "text": "Ulnar artery dorsal carpal branch",
+          "rationale": "Incorrect. The ulnar artery contributes mainly to the superficial palmar arch and medial carpus."
+        },
+        {
+          "text": "Anterior interosseous terminal twig",
+          "rationale": "Incorrect. Anterior interosseous artery supplies the pronator quadratus and dorsal carpal arch minimally."
+        },
+        {
+          "text": "Superficial palmar arch digital branch",
+          "rationale": "Incorrect. Superficial palmar arch supplies the digits rather than the proximal scaphoid pole."
+        },
+        {
+          "text": "Radial artery dorsal carpal branch",
+          "rationale": "Correct. The dorsal carpal branch of the radial artery enters the scaphoid distally and perfuses the proximal pole retrogradely, predisposing it to AVN."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Radial Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A013",
+      "unitId": "W5A-U01",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Boundaries of the Anatomical Snuffbox",
+      "stem": "During radial artery cannulation at the anatomical snuffbox, the clinician palpates the tendon forming the medial (ulnar) border of the depression when the thumb is extended. Which tendon forms this medial border?",
+      "options": [
+        {
+          "text": "Extensor pollicis longus tendon",
+          "rationale": "Correct. Extensor pollicis longus forms the medial (ulnar) border, while APL and EPB form the lateral (radial) border."
+        },
+        {
+          "text": "Abductor pollicis longus tendon",
+          "rationale": "Incorrect. Abductor pollicis longus forms part of the lateral (radial) border of the snuffbox."
+        },
+        {
+          "text": "Extensor pollicis brevis tendon",
+          "rationale": "Incorrect. Extensor pollicis brevis runs alongside APL to form the lateral border."
+        },
+        {
+          "text": "Extensor carpi radialis longus",
+          "rationale": "Incorrect. ECRL lies deep in the floor/distal aspect and does not form the medial border."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Radial Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A014",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Quadrangular Space Borders and Contents",
+      "stem": "A baseball pitcher develops posterior shoulder pain and paresthesia over the lateral deltoid exacerbated by abduction and external rotation. MRI shows teres minor fatty atrophy. Which muscle forms the inferior border of the compressed space?",
+      "options": [
+        {
+          "text": "Teres minor muscle belly",
+          "rationale": "Incorrect. Teres minor forms the superior border of the quadrangular space posteriorly."
+        },
+        {
+          "text": "Teres major muscle belly",
+          "rationale": "Correct. The quadrangular space is bounded superiorly by teres minor, inferiorly by teres major, medially by long head of triceps, and laterally by the surgical neck of the humerus."
+        },
+        {
+          "text": "Long head of triceps",
+          "rationale": "Incorrect. Long head of triceps forms the medial border of the quadrangular space."
+        },
+        {
+          "text": "Latissimus dorsi tendon",
+          "rationale": "Incorrect. Latissimus dorsi inserts into the intertubercular sulcus and is not a formal boundary of the quadrangular space."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Rotator Cuff",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A015",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Supracondylar Humerus Fracture in a Child",
+      "stem": "A 7-year-old boy falls onto an outstretched arm and presents with a swollen, deformed elbow, absent radial pulse, and inability to flex the thumb IP joint. X-ray shows a posteromedially displaced extension-type supracondylar humeral fracture. Which neurovascular pair is most at risk?",
+      "options": [
+        {
+          "text": "Ulnar artery and ulnar nerve",
+          "rationale": "Incorrect. Ulnar nerve is typically injured in flexion-type supracondylar fractures or medial epicondyle fractures."
+        },
+        {
+          "text": "Radial artery and superficial radial nerve",
+          "rationale": "Incorrect. Radial nerve is injured with posteromedial displacement less frequently than AIN, and brachial artery is above the bifurcation."
+        },
+        {
+          "text": "Brachial artery and anterior interosseous nerve",
+          "rationale": "Correct. The proximal humeral fragment tenting anteriorly threatens the brachial artery and median nerve (most commonly its anterior interosseous branch)."
+        },
+        {
+          "text": "Profunda brachii and musculocutaneous nerve",
+          "rationale": "Incorrect. Both lie higher in the arm and are not classically endangered at the supracondylar level."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531473/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A016",
+      "unitId": "W5A-U01",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Contents of the Carpal Tunnel",
+      "stem": "During open carpal tunnel release, the surgeon divides the transverse carpal ligament and visualizes the structures passing deep to it. Exactly how many tendons traverse the carpal tunnel alongside the median nerve?",
+      "options": [
+        {
+          "text": "Seven flexor tendons total",
+          "rationale": "Incorrect. There are more than seven tendons; FDS and FDP each contribute four tendons plus FPL."
+        },
+        {
+          "text": "Eight flexor tendons total",
+          "rationale": "Incorrect. Counting only FDS (4) and FDP (4) omits flexor pollicis longus."
+        },
+        {
+          "text": "Ten flexor tendons total",
+          "rationale": "Incorrect. Flexor carpi radialis lies in its own separate osteofibrous tunnel in the split flexor retinaculum, not inside the carpal tunnel."
+        },
+        {
+          "text": "Nine flexor tendons total",
+          "rationale": "Correct. The carpal tunnel contains 9 tendons (4 FDS, 4 FDP, and 1 FPL) plus the median nerve."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carpal Tunnel Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Etiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A017",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Riche-Cannieu Anastomosis in Carpal Tunnel Syndrome",
+      "stem": "A 60-year-old woman has severe electrodiagnostic median neuropathy at the wrist with complete loss of median sensory potentials, yet retains full strength of abductor pollicis brevis and opponens pollicis with no thenar wasting. Which anatomical variation explains this finding?",
+      "options": [
+        {
+          "text": "Riche-Cannieu anastomosis in the palm",
+          "rationale": "Correct. Riche-Cannieu anastomosis connects the deep branch of the ulnar nerve to the recurrent motor branch of the median nerve in the palm, preserving thenar motor function."
+        },
+        {
+          "text": "Martin-Gruber anastomosis in the forearm",
+          "rationale": "Incorrect. Martin-Gruber transfers median/AIN fibers to the ulnar nerve in the forearm, typically sparing ulnar intrinsics in high ulnar lesions."
+        },
+        {
+          "text": "Berrettini anastomosis between digital nerves",
+          "rationale": "Incorrect. Berrettini anastomosis is a purely sensory communication between ulnar and median common palmar digital nerves."
+        },
+        {
+          "text": "Accessory pronator teres humeral head",
+          "rationale": "Incorrect. An accessory pronator head causes proximal median compression rather than thenar motor sparing."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Physiologic Variants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A018",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Musculocutaneous Nerve Lesion Clinical Presentation",
+      "stem": "A 35-year-old bodybuilder undergoes coracoid transfer surgery and subsequently develops weak elbow flexion, markedly weakened supination with the elbow flexed, and numbness over the lateral aspect of the forearm. Which muscle does the injured nerve pierce?",
+      "options": [
+        {
+          "text": "Brachialis anterior to humerus",
+          "rationale": "Incorrect. Musculocutaneous nerve lies between biceps and brachialis after piercing coracobrachialis."
+        },
+        {
+          "text": "Coracobrachialis in upper arm",
+          "rationale": "Correct. The musculocutaneous nerve (C5–C7) pierces coracobrachialis, innervates the anterior arm flexors, and continues as the lateral cutaneous nerve of the forearm."
+        },
+        {
+          "text": "Pronator teres at cubital fossa",
+          "rationale": "Incorrect. The median nerve passes between the two heads of pronator teres."
+        },
+        {
+          "text": "Supinator around radial neck",
+          "rationale": "Incorrect. The deep branch of the radial nerve pierces the supinator muscle."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500016/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A019",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Suprascapular Nerve Compression at Spinoglenoid Notch",
+      "stem": "A professional volleyball player has painless wasting of the infraspinous fossa and weak external rotation of the shoulder, while shoulder abduction strength in the first 15 degrees is normal. MRI reveals a paralabral ganglion cyst. Where is the nerve compressed?",
+      "options": [
+        {
+          "text": "Suprascapular notch under transverse ligament",
+          "rationale": "Incorrect. Compression at the suprascapular notch weakens both supraspinatus and infraspinatus."
+        },
+        {
+          "text": "Quadrangular space below teres minor",
+          "rationale": "Incorrect. Quadrangular space compression affects the axillary nerve (deltoid and teres minor)."
+        },
+        {
+          "text": "Spinoglenoid notch lateral to spine",
+          "rationale": "Correct. After supplying supraspinatus, the suprascapular nerve winds around the spinoglenoid notch to supply infraspinatus alone."
+        },
+        {
+          "text": "Interscalene triangle behind anterior scalene",
+          "rationale": "Incorrect. Interscalene compression produces broader brachial plexus symptoms rather than isolated infraspinatus atrophy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Rotator Cuff",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+          "locator": "Nerves",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A020",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Cubital Fossa Medial-to-Lateral Arrangement",
+      "stem": "Before performing a brachial artery blood gas in the cubital fossa, a resident palpates the biceps tendon and positions the needle just medial to it. Which major nerve lies immediately medial to the brachial artery at this level?",
+      "options": [
+        {
+          "text": "Radial nerve under brachioradialis",
+          "rationale": "Incorrect. The radial nerve lies lateral to the biceps tendon in the cubital fossa."
+        },
+        {
+          "text": "Ulnar nerve behind medial epicondyle",
+          "rationale": "Incorrect. The ulnar nerve passes posterior to the medial epicondyle and does not traverse the cubital fossa."
+        },
+        {
+          "text": "Musculocutaneous nerve on brachialis",
+          "rationale": "Incorrect. Its continuation (lateral cutaneous nerve of forearm) emerges lateral to the biceps tendon."
+        },
+        {
+          "text": "Median nerve medial to artery",
+          "rationale": "Correct. From medial to lateral, the cubital fossa contents follow the order Median nerve, Brachial artery, Biceps tendon, Radial nerve (MBBR)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A021",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "De Quervain Tenosynovitis Dorsal Compartment",
+      "stem": "A 30-year-old new mother presents with radial-sided wrist pain aggravated by lifting her infant and a positive Finkelstein test. Which tendons are inflamed within the first dorsal extensor compartment?",
+      "options": [
+        {
+          "text": "Abductor pollicis longus and extensor pollicis brevis",
+          "rationale": "Correct. The first dorsal compartment houses APL and EPB; stenosing tenosynovitis here produces de Quervain disease."
+        },
+        {
+          "text": "Extensor carpi radialis longus and brevis",
+          "rationale": "Incorrect. ECRL and ECRB occupy the second dorsal compartment and are involved in intersection syndrome."
+        },
+        {
+          "text": "Extensor pollicis longus and extensor indicis",
+          "rationale": "Incorrect. EPL occupies the third compartment, while extensor indicis lies in the fourth compartment."
+        },
+        {
+          "text": "Extensor digitorum and extensor digiti minimi",
+          "rationale": "Incorrect. Extensor digitorum lies in the fourth compartment and EDM in the fifth."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Radial Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A022",
+      "unitId": "W5A-U01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Lumbrical Function at Finger Joints",
+      "stem": "While writing with a pen, a student simultaneously flexes the metacarpophalangeal joints and extends the interphalangeal joints of the index and middle fingers. Which muscles produce this combined action, and what is their innervation?",
+      "options": [
+        {
+          "text": "First and second dorsal interossei via ulnar nerve",
+          "rationale": "Incorrect. Interossei assist this motion, but the first two lumbricals are uniquely median-innervated."
+        },
+        {
+          "text": "First and second lumbricals via median nerve",
+          "rationale": "Correct. Lumbricals originate from FDP tendons and insert into the extensor expansion, flexing MCP and extending PIP/DIP joints; the lateral two are supplied by the median nerve."
+        },
+        {
+          "text": "Flexor digitorum superficialis via median nerve",
+          "rationale": "Incorrect. FDS flexes the PIP joint rather than extending the interphalangeal joints."
+        },
+        {
+          "text": "Extensor digitorum via posterior interosseous nerve",
+          "rationale": "Incorrect. Extensor digitorum primarily extends the MCP joints."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A023",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Midpalmar vs Thenar Space Infection",
+      "stem": "A 41-year-old gardener develops a deep puncture wound of the ring finger that spreads proximally into a deep palmar space, causing loss of palmar concavity and severe dorsal hand swelling. Which anatomical septum separates the midpalmar space from the thenar space?",
+      "options": [
+        {
+          "text": "Lateral fibrous septum to first metacarpal",
+          "rationale": "Incorrect. The lateral septum bounds the thenar compartment laterally."
+        },
+        {
+          "text": "Medial fibrous septum to fifth metacarpal",
+          "rationale": "Incorrect. The medial septum separates the midpalmar space from the hypothenar compartment."
+        },
+        {
+          "text": "Oblique fibrous septum to third metacarpal",
+          "rationale": "Correct. The oblique septum extends from the palmar aponeurosis to the shaft of the third metacarpal, dividing the thenar and midpalmar spaces."
+        },
+        {
+          "text": "Transverse carpal ligament across carpus",
+          "rationale": "Incorrect. The transverse carpal ligament forms the roof of the carpal tunnel proximally."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carpal Tunnel Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A024",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Flexor Tendon Sheath Horseshoe Abscess",
+      "stem": "A 36-year-old chef sustains a puncture wound to the pulp of the little finger. Within 48 hours, infection spreads to the wrist and into the thumb flexor sheath, producing a horseshoe abscess. Which anatomical continuity permits this spread?",
+      "options": [
+        {
+          "text": "Subcutaneous lymphatics across dorsum",
+          "rationale": "Incorrect. Dorsal lymphatics cause dorsal edema but do not produce a horseshoe flexor sheath abscess."
+        },
+        {
+          "text": "Guyon canal communication with carpus",
+          "rationale": "Incorrect. Guyon canal contains ulnar vessels and nerve, not flexor tendon synovial sheaths."
+        },
+        {
+          "text": "Common sheath of index and middle",
+          "rationale": "Incorrect. Index, middle, and ring finger sheaths normally terminate blindly at the distal palmar crease."
+        },
+        {
+          "text": "Ulnar bursa communicating with radial bursa",
+          "rationale": "Correct. The little finger synovial sheath is continuous with the ulnar bursa, which communicates with the radial bursa (thumb sheath) in up to 50–80% of individuals via Parona space."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carpal Tunnel Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A025",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Axillary Artery Third Part Ligation Collateral Flow",
+      "stem": "Following penetrating trauma, the third part of the axillary artery is ligated just distal to the subscapular artery. Which anastomotic pathway is the primary collateral route restoring blood flow to the upper limb?",
+      "options": [
+        {
+          "text": "Scapular anastomosis via subscapular artery",
+          "rationale": "Correct. Ligation proximal to subscapular (or involving branches around scapula) relies on the scapular anastomosis linking thyrocervical trunk (suprascapular, dorsal scapular) with subscapular/circumflex scapular arteries."
+        },
+        {
+          "text": "Internal thoracic to lateral thoracic",
+          "rationale": "Incorrect. Intercostal-to-lateral thoracic anastomoses are minor compared with the rich scapular collateral network."
+        },
+        {
+          "text": "Deep palmar arch to superficial arch",
+          "rationale": "Incorrect. Palmar arches are distal in the hand and cannot bypass an axillary occlusion."
+        },
+        {
+          "text": "Radial recurrent to radial collateral",
+          "rationale": "Incorrect. Elbow anastomoses bypass brachial artery occlusions, not axillary occlusions."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500016/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A026",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Guyon Canal Compression in a Cyclist",
+      "stem": "A long-distance cyclist develops weakness of finger abduction and adduction with hypothenar atrophy, but pinprick sensation over the dorsal ulnar aspect of the hand is completely normal. Where is the ulnar nerve compressed?",
+      "options": [
+        {
+          "text": "Arcade of Struthers in medial arm",
+          "rationale": "Incorrect. High ulnar compression above the wrist impairs the dorsal cutaneous branch."
+        },
+        {
+          "text": "Guyon canal at wrist level",
+          "rationale": "Correct. The dorsal cutaneous branch of the ulnar nerve arises 5 cm proximal to the wrist and passes outside Guyon canal, so dorsal ulnar sensation is spared."
+        },
+        {
+          "text": "Cubital tunnel behind medial epicondyle",
+          "rationale": "Incorrect. Cubital tunnel syndrome affects both dorsal and palmar ulnar sensory territories."
+        },
+        {
+          "text": "Thoracic outlet over first rib",
+          "rationale": "Incorrect. Neurogenic TOS affects C8–T1 medial forearm sensation as well as the entire ulnar hand."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A027",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Thoracic Outlet Syndrome Structure Compression",
+      "stem": "A 34-year-old woman with a cervical rib presents with wasting of the thenar and hypothenar eminences, paresthesias along the medial forearm, and a diminished radial pulse on Adson maneuver. Which structures traverse the interscalene triangle?",
+      "options": [
+        {
+          "text": "Subclavian vein and phrenic nerve",
+          "rationale": "Incorrect. Both subclavian vein and phrenic nerve pass anterior to the anterior scalene muscle."
+        },
+        {
+          "text": "Subclavian artery and subclavian vein",
+          "rationale": "Incorrect. The anterior scalene separates the subclavian vein (anterior) from the subclavian artery (posterior)."
+        },
+        {
+          "text": "Subclavian artery and brachial plexus trunks",
+          "rationale": "Correct. The interscalene triangle (between anterior and middle scalenes) transmits the subclavian artery and trunks of the brachial plexus."
+        },
+        {
+          "text": "Axillary artery and cervical sympathetic chain",
+          "rationale": "Incorrect. The axillary artery begins distal to the first rib, and the sympathetic chain lies prevertebrally."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531473/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A028",
+      "unitId": "W5A-U01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Clavipectoral Fascia Piercing Structures",
+      "stem": "During pacemaker implantation via the deltopectoral groove, the surgeon traces the cephalic vein as it pierces the clavipectoral fascia to drain into the axillary vein. Which additional structure pierces this fascia?",
+      "options": [
+        {
+          "text": "Medial pectoral nerve from medial cord",
+          "rationale": "Incorrect. The medial pectoral nerve pierces pectoralis minor itself, not the clavipectoral fascia above it."
+        },
+        {
+          "text": "Long thoracic nerve to serratus anterior",
+          "rationale": "Incorrect. Long thoracic nerve descends along the medial wall of the axilla."
+        },
+        {
+          "text": "Superior thoracic artery from first part",
+          "rationale": "Incorrect. The superior thoracic artery supplies upper intercostal spaces without piercing the clavipectoral fascia."
+        },
+        {
+          "text": "Lateral pectoral nerve and thoracoacromial artery",
+          "rationale": "Correct. Four structures pierce the clavipectoral fascia: cephalic vein, thoracoacromial artery, lateral pectoral nerve, and lymphatics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500016/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A029",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Breast Carcinoma Lymphatic Drainage",
+      "stem": "A 54-year-old woman presents with a firm, painless 2.5 cm mass in the upper outer quadrant of her left breast. Sentinel lymph node biopsy is planned. Which axillary lymph node group is the primary drainage site for over 75% of breast lymph?",
+      "options": [
+        {
+          "text": "Anterior (pectoral) axillary nodes",
+          "rationale": "Correct. Over 75% of breast lymph drains laterally to the anterior (pectoral) group of axillary nodes along the lateral thoracic vessels."
+        },
+        {
+          "text": "Posterior (subscapular) axillary nodes",
+          "rationale": "Incorrect. Subscapular nodes primarily drain the posterior thoracic wall and scapular region."
+        },
+        {
+          "text": "Lateral (humeral) axillary nodes",
+          "rationale": "Incorrect. Lateral axillary nodes drain most of the upper limb rather than the breast."
+        },
+        {
+          "text": "Parasternal internal mammary nodes",
+          "rationale": "Incorrect. Parasternal nodes receive ~20–25% of drainage, mainly from medial quadrants."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500016/",
+          "locator": "Blood Supply and Lymphatics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A030",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pulled Elbow (Nursemaid Elbow) Pathoanatomy",
+      "stem": "A 3-year-old girl refuses to use her left arm and holds it in slight flexion and pronation after her father pulled her up by the wrist to prevent a fall. Which ligament has slipped over the radial head?",
+      "options": [
+        {
+          "text": "Ulnar collateral ligament anterior band",
+          "rationale": "Incorrect. Ulnar collateral ligament stabilizes the medial elbow against valgus stress."
+        },
+        {
+          "text": "Annular ligament of the radius",
+          "rationale": "Correct. Longitudinal traction in pronation pulls the radial head partially out of the annular ligament, trapping the ligament in the radiocapitellar joint."
+        },
+        {
+          "text": "Quadrate ligament of proximal radioulnar",
+          "rationale": "Incorrect. The quadrate ligament limits excessive pronation/supination at the radial neck."
+        },
+        {
+          "text": "Oblique cord of forearm membrane",
+          "rationale": "Incorrect. The oblique cord is a minor fibrous band below the radial tuberosity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Radial Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A031",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Dorsal Interossei vs Palmar Interossei Action",
+      "stem": "A patient with ulnar neuropathy is unable to spread the middle finger radially or ulnarly against resistance. Which anatomical rule governs the attachment of the four dorsal interossei?",
+      "options": [
+        {
+          "text": "Insert onto thumb and fifth digit",
+          "rationale": "Incorrect. Thumb and little finger have their own dedicated abductors (APB and ADM)."
+        },
+        {
+          "text": "Adduct digits toward middle finger axis",
+          "rationale": "Incorrect. Palmar interossei adduct (PAD); dorsal interossei abduct (DAB)."
+        },
+        {
+          "text": "Abduct digits away from middle finger",
+          "rationale": "Correct. Dorsal interossei are bipennate muscles that abduct digits 2–4 away from the midline axis of the middle finger (DAB), with two attaching to the middle finger."
+        },
+        {
+          "text": "Flex DIP joints via flexor retinaculum",
+          "rationale": "Incorrect. Interossei insert into the extensor hood to flex MCP and extend IP joints."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A032",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Wartenberg Syndrome (Cheiralgia Paresthetica)",
+      "stem": "A 28-year-old detainee placed in tight handcuffs develops burning pain and numbness over the dorsoradial hand and dorsal thumb, with completely normal wrist and finger extension strength. Which nerve is compressed?",
+      "options": [
+        {
+          "text": "Posterior interosseous nerve at arcade",
+          "rationale": "Incorrect. PIN is purely motor and causes finger drop without sensory loss."
+        },
+        {
+          "text": "Palmar cutaneous branch of median",
+          "rationale": "Incorrect. Palmar cutaneous branch supplies the central palm, not the dorsoradial hand."
+        },
+        {
+          "text": "Dorsal cutaneous branch of ulnar",
+          "rationale": "Incorrect. Dorsal ulnar cutaneous branch supplies the medial 1.5 dorsal digits."
+        },
+        {
+          "text": "Superficial sensory branch of radial",
+          "rationale": "Correct. The superficial radial nerve exits between brachioradialis and ECRL in the distal forearm and is purely sensory to the dorsoradial hand."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Radial Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A033",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Anterior Glenohumeral Dislocation Bankart Lesion",
+      "stem": "A 24-year-old rugby player suffers a traumatic anterior shoulder dislocation after a fall on an abducted, externally rotated arm. MRI arthrogram reveals avulsion of the anteroinferior glenoid labrum. Which static stabilizer is directly torn?",
+      "options": [
+        {
+          "text": "Inferior glenohumeral ligament complex",
+          "rationale": "Correct. The anterior band of the inferior glenohumeral ligament is the primary static restraint to anterior translation in abduction and external rotation and tears with a Bankart lesion."
+        },
+        {
+          "text": "Coracoacromial ligament superior arch",
+          "rationale": "Incorrect. The coracoacromial ligament prevents superior humeral head migration."
+        },
+        {
+          "text": "Coracoclavicular conoid ligament band",
+          "rationale": "Incorrect. Coracoclavicular ligaments stabilize the acromioclavicular joint, not the glenohumeral joint."
+        },
+        {
+          "text": "Transverse humeral ligament groove",
+          "rationale": "Incorrect. Transverse humeral ligament holds the long head of biceps tendon in the bicipital groove."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Rotator Cuff Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547664/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A034",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Subscapularis Tear Gerber Lift-Off Test",
+      "stem": "A 55-year-old man who sustained a forced external rotation injury to the shoulder has a positive Gerber lift-off test and belly-press test, with increased passive external rotation. Which nerve innervates the torn muscle?",
+      "options": [
+        {
+          "text": "Axillary nerve from posterior cord",
+          "rationale": "Incorrect. Axillary nerve supplies deltoid and teres minor."
+        },
+        {
+          "text": "Upper and lower subscapular nerves",
+          "rationale": "Correct. Subscapularis is the sole anterior rotator cuff internal rotator and is supplied by both upper and lower subscapular nerves from the posterior cord."
+        },
+        {
+          "text": "Suprascapular nerve from upper trunk",
+          "rationale": "Incorrect. Suprascapular nerve supplies supraspinatus and infraspinatus."
+        },
+        {
+          "text": "Thoracodorsal nerve from posterior cord",
+          "rationale": "Incorrect. Thoracodorsal nerve innervates latissimus dorsi."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Rotator Cuff",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+          "locator": "Muscles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A035",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Popeye Deformity of Proximal Biceps Rupture",
+      "stem": "A 61-year-old man feels a sudden pop in his anterior shoulder while lifting a heavy crate and develops a prominent bulge in the distal anterior arm on elbow flexion. Which tendon ruptured, and where does it originate?",
+      "options": [
+        {
+          "text": "Short head from coracoid process",
+          "rationale": "Incorrect. The short head of biceps rarely ruptures and arises from the tip of the coracoid process."
+        },
+        {
+          "text": "Brachialis from distal humeral shaft",
+          "rationale": "Incorrect. Brachialis lies deep to biceps and does not cause a superficial Popeye bulge."
+        },
+        {
+          "text": "Long head from supraglenoid tubercle",
+          "rationale": "Correct. The long head of biceps brachii originates at the supraglenoid tubercle and superior labrum, traverses the bicipital groove, and most commonly ruptures proximally."
+        },
+        {
+          "text": "Long head from infraglenoid tubercle",
+          "rationale": "Incorrect. The infraglenoid tubercle is the origin of the long head of triceps brachii."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Rotator Cuff",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+          "locator": "Introduction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A036",
+      "unitId": "W5A-U01",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Dual Innervation of Deep Forearm Flexors",
+      "stem": "A patient sustains an isolated high median nerve injury in the axilla. When asked to make a fist, the index and middle fingers remain extended while the ring and little fingers flex normally ('hand of benediction'). Which forearm muscle has dual median and ulnar innervation?",
+      "options": [
+        {
+          "text": "Flexor digitorum superficialis muscle",
+          "rationale": "Incorrect. FDS is supplied entirely by the median nerve."
+        },
+        {
+          "text": "Flexor carpi ulnaris muscle belly",
+          "rationale": "Incorrect. FCU is supplied entirely by the ulnar nerve."
+        },
+        {
+          "text": "Flexor pollicis longus muscle belly",
+          "rationale": "Incorrect. FPL is supplied solely by the anterior interosseous branch of the median nerve."
+        },
+        {
+          "text": "Flexor digitorum profundus muscle",
+          "rationale": "Correct. The lateral half of FDP (digits 2–3) is supplied by the AIN (median), while the medial half (digits 4–5) is supplied by the ulnar nerve."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A037",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Lunate Dislocation Median Nerve Compression",
+      "stem": "After a fall onto a hyperextended wrist, a 31-year-old man presents with acute carpal tunnel syndrome. Lateral wrist X-ray shows the 'spilled teacup' sign with a single carpal bone displaced volarly into the carpal tunnel. Which bone is dislocated?",
+      "options": [
+        {
+          "text": "Lunate bone of proximal row",
+          "rationale": "Correct. Volar lunate dislocation tilts into the carpal tunnel like a spilled teacup and acutely compresses the median nerve."
+        },
+        {
+          "text": "Scaphoid bone of proximal row",
+          "rationale": "Incorrect. Scaphoid typically fractures at the waist rather than producing the spilled teacup sign."
+        },
+        {
+          "text": "Capitate bone of distal row",
+          "rationale": "Incorrect. Capitate aligns with the lunate normally and dislocates dorsally in perilunate dislocations."
+        },
+        {
+          "text": "Triquetrum bone of proximal row",
+          "rationale": "Incorrect. Triquetrum commonly sustains dorsal avulsion chip fractures."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carpal Tunnel Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Etiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A038",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Struthers Ligament and Supracondylar Spur",
+      "stem": "A 40-year-old man presents with aching forearm pain, weak pronation, and paresthesias over the lateral 3.5 digits including the palm. Radiograph shows an anomalous bony spur 5 cm proximal to the medial epicondyle. Which structure is entrapped beneath the ligament of Struthers?",
+      "options": [
+        {
+          "text": "Ulnar nerve and superior ulnar collateral",
+          "rationale": "Incorrect. The ulnar nerve is compressed at the arcade of Struthers (a muscular/fascial band), not the bony ligament of Struthers."
+        },
+        {
+          "text": "Median nerve and brachial artery",
+          "rationale": "Correct. The ligament of Struthers bridges a supracondylar process to the medial epicondyle, entrapping the median nerve and brachial artery."
+        },
+        {
+          "text": "Radial nerve and profunda brachii",
+          "rationale": "Incorrect. The radial nerve lies laterally and enters the cubital fossa between brachialis and brachioradialis."
+        },
+        {
+          "text": "Musculocutaneous nerve and basilic vein",
+          "rationale": "Incorrect. Neither structure passes beneath the ligament of Struthers."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531473/",
+          "locator": "Physiologic Variants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A039",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Saturday Night Palsy Axillary Level",
+      "stem": "A 45-year-old man falls asleep with his right arm draped over a hard chair back and wakes with wrist drop, finger drop, and absent triceps reflex. Where is the radial nerve compressed?",
+      "options": [
+        {
+          "text": "Radial groove of midshaft humerus",
+          "rationale": "Incorrect. Spiral groove compression spares the long and medial heads of triceps and usually preserves the triceps reflex."
+        },
+        {
+          "text": "Arcade of Frohse in proximal forearm",
+          "rationale": "Incorrect. PIN entrapment spares triceps, ECRL, and sensory function."
+        },
+        {
+          "text": "Axilla proximal to triceps branches",
+          "rationale": "Correct. Axillary compression (crutch palsy / deep Saturday night palsy) affects all radial branches including triceps, abolishing the triceps reflex."
+        },
+        {
+          "text": "Anatomical snuffbox at distal radius",
+          "rationale": "Incorrect. Snuffbox compression causes pure sensory superficial radial neuropathy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Radial Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A040",
+      "unitId": "W5A-U01",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Superficial vs Deep Palmar Arterial Arch",
+      "stem": "Before radial artery harvesting for coronary artery bypass grafting, a modified Allen test confirms collateral perfusion of the hand. Which artery is the primary contributor to the superficial palmar arch?",
+      "options": [
+        {
+          "text": "Radial artery deep palmar branch",
+          "rationale": "Incorrect. The radial artery is the primary contributor to the deep palmar arch."
+        },
+        {
+          "text": "Anterior interosseous terminal branch",
+          "rationale": "Incorrect. Anterior interosseous contributes to the carpal arches, not the superficial palmar arch."
+        },
+        {
+          "text": "Princeps pollicis digital artery",
+          "rationale": "Incorrect. Princeps pollicis is a branch of the radial artery supplying the thumb."
+        },
+        {
+          "text": "Ulnar artery main continuation",
+          "rationale": "Correct. The superficial palmar arch is formed predominantly by the ulnar artery and completed laterally by the superficial palmar branch of the radial artery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A041",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Jersey Finger Avulsion Tendon",
+      "stem": "A 21-year-old rugby player grabs an opponent's jersey and feels a sudden snap in his ring finger. On examination, he can flex the proximal interphalangeal joint normally but cannot actively flex the distal interphalangeal joint. Which tendon avulsed?",
+      "options": [
+        {
+          "text": "Flexor digitorum profundus tendon",
+          "rationale": "Correct. FDP is the sole flexor of the DIP joint; forced extension during active flexion avulses it from the base of the distal phalanx (jersey finger)."
+        },
+        {
+          "text": "Flexor digitorum superficialis tendon",
+          "rationale": "Incorrect. FDS inserts on the middle phalanx and flexes the PIP joint."
+        },
+        {
+          "text": "Central slip of extensor hood",
+          "rationale": "Incorrect. Central slip rupture causes Boutonniere deformity (PIP flexion, DIP hyperextension)."
+        },
+        {
+          "text": "Terminal extensor tendon slip",
+          "rationale": "Incorrect. Terminal extensor avulsion causes mallet finger (inability to extend DIP)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carpal Tunnel Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A042",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Dupuytren Contracture Anatomical Structure",
+      "stem": "A 62-year-old man with chronic alcohol use presents with painless palmar nodules and progressive flexion contractures of the ring and little fingers at the MCP and PIP joints. Which structure undergoes myofibroblastic proliferation?",
+      "options": [
+        {
+          "text": "Flexor digitorum profundus tendon",
+          "rationale": "Incorrect. Flexor tendons themselves remain normal beneath the thickened fascia."
+        },
+        {
+          "text": "Palmar aponeurosis longitudinal bands",
+          "rationale": "Correct. Dupuytren contracture is fibromatosis of the palmar fascia (aponeurosis), most commonly affecting the fourth and fifth digits."
+        },
+        {
+          "text": "Transverse carpal ligament fibers",
+          "rationale": "Incorrect. Thickening of the transverse carpal ligament causes carpal tunnel syndrome, not palmar cords."
+        },
+        {
+          "text": "A1 annular flexor pulley sheath",
+          "rationale": "Incorrect. A1 pulley thickening causes trigger finger (stenosing tenosynovitis)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carpal Tunnel Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Differential Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A043",
+      "unitId": "W5A-U01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Brachial Plexus Root vs Trunk Origin",
+      "stem": "Which two nerves of the brachial plexus arise directly from the ventral rami (roots) before trunk formation?",
+      "options": [
+        {
+          "text": "Suprascapular and nerve to subclavius",
+          "rationale": "Incorrect. Both suprascapular nerve and nerve to subclavius arise from the superior trunk."
+        },
+        {
+          "text": "Lateral and medial pectoral nerves",
+          "rationale": "Incorrect. Pectoral nerves arise from the lateral and medial cords respectively."
+        },
+        {
+          "text": "Dorsal scapular and long thoracic",
+          "rationale": "Correct. Dorsal scapular nerve (C5) and long thoracic nerve (C5–C7) arise directly from the roots of the brachial plexus."
+        },
+        {
+          "text": "Upper and lower subscapular nerves",
+          "rationale": "Incorrect. Both subscapular nerves arise from the posterior cord."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500016/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A044",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Hook of Hamate Fracture Nerve Injury",
+      "stem": "A 27-year-old golfer strikes the ground during a swing and develops hypothenar pain with weak finger abduction and grip strength. Carpal tunnel view X-ray reveals a fracture of the hook of the hamate. Which nerve is directly adjacent to the fractured hook?",
+      "options": [
+        {
+          "text": "Recurrent branch of median nerve",
+          "rationale": "Incorrect. The recurrent median branch lies radially near the scaphoid tubercle and trapezium."
+        },
+        {
+          "text": "Superficial branch of radial nerve",
+          "rationale": "Incorrect. Superficial radial nerve courses dorsolaterally over the snuffbox."
+        },
+        {
+          "text": "Anterior interosseous motor nerve",
+          "rationale": "Incorrect. AIN terminates in pronator quadratus proximal to the carpus."
+        },
+        {
+          "text": "Deep motor branch of ulnar nerve",
+          "rationale": "Correct. The deep branch of the ulnar nerve hooks closely around the hook of the hamate as it exits Guyon canal into the deep palm."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A045",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Intercostobrachial Nerve Injury in Axillary Surgery",
+      "stem": "Following sentinel lymph node biopsy for breast cancer, a 49-year-old woman reports persistent numbness along the upper medial aspect of her arm and axillary floor, with completely intact motor function. Which nerve was divided?",
+      "options": [
+        {
+          "text": "Intercostobrachial nerve (T2 branch)",
+          "rationale": "Correct. The intercostobrachial nerve is the lateral cutaneous branch of the second intercostal nerve (T2), crossing the axilla to supply the medial upper arm."
+        },
+        {
+          "text": "Medial antebrachial cutaneous nerve",
+          "rationale": "Incorrect. Medial antebrachial cutaneous nerve supplies the medial forearm, not the upper medial arm."
+        },
+        {
+          "text": "Thoracodorsal nerve (C6–C8 branch)",
+          "rationale": "Incorrect. Thoracodorsal nerve is purely motor to latissimus dorsi."
+        },
+        {
+          "text": "Lower subscapular nerve (C5–C6)",
+          "rationale": "Incorrect. Lower subscapular nerve is purely motor to subscapularis and teres major."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531473/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A046",
+      "unitId": "W5A-U01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "First Carpometacarpal Joint Classification",
+      "stem": "Opposition of the thumb across the palm requires flexion, abduction, and medial rotation at the first carpometacarpal joint (trapeziometacarpal joint). What synovial joint type is this?",
+      "options": [
+        {
+          "text": "Ellipsoid (condyloid) synovial joint",
+          "rationale": "Incorrect. The radiocarpal and MCP joints are condyloid, not the first CMC joint."
+        },
+        {
+          "text": "Saddle (sellar) biaxial synovial joint",
+          "rationale": "Correct. The trapeziometacarpal joint is a classic saddle joint allowing biaxial movement plus conjunct rotation for opposition."
+        },
+        {
+          "text": "Ball-and-socket multiaxial synovial joint",
+          "rationale": "Incorrect. Glenohumeral and hip joints are ball-and-socket joints."
+        },
+        {
+          "text": "Plane (gliding) uniaxial synovial joint",
+          "rationale": "Incorrect. Intercarpal and CMC joints 2–5 are plane joints."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carpal Tunnel Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A047",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Clavicle Fracture Displacement Deforming Forces",
+      "stem": "A 19-year-old cyclist falls on his shoulder and fractures the middle third of the clavicle. On radiograph, the medial fragment is elevated superiorly while the lateral fragment is displaced inferiorly and medially. Which muscle elevates the medial fragment?",
+      "options": [
+        {
+          "text": "Pectoralis major clavicular head",
+          "rationale": "Incorrect. Pectoralis major pulls the lateral fragment medially and anteriorly."
+        },
+        {
+          "text": "Subclavius beneath middle third",
+          "rationale": "Incorrect. Subclavius depresses and stabilizes the clavicle inferiorly."
+        },
+        {
+          "text": "Sternocleidomastoid clavicular head",
+          "rationale": "Correct. The sternocleidomastoid pulls the medial fragment superiorly and posteriorly, while limb weight and pectoralis major pull the lateral fragment downward and medially."
+        },
+        {
+          "text": "Trapezius upper descending fibers",
+          "rationale": "Incorrect. Upper trapezius attaches to the lateral third of the clavicle and acromion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Head and Neck: Brachial Plexus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531473/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A048",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Cubital Tunnel Syndrome Most Common Site",
+      "stem": "A 50-year-old office worker who rests his elbows on his desk develops numbness of the little finger and ulnar half of the ring finger, along with weak finger abduction. Between which two heads of a forearm muscle does the ulnar nerve pass just distal to the medial epicondyle?",
+      "options": [
+        {
+          "text": "Pronator teres humeral and ulnar",
+          "rationale": "Incorrect. The median nerve passes between the two heads of pronator teres."
+        },
+        {
+          "text": "Flexor digitorum superficialis arches",
+          "rationale": "Incorrect. The median nerve and ulnar artery pass deep to the fibrous arch of FDS."
+        },
+        {
+          "text": "Supinator superficial and deep heads",
+          "rationale": "Incorrect. The deep branch of the radial nerve passes between the two heads of supinator."
+        },
+        {
+          "text": "Flexor carpi ulnaris humeral and ulnar",
+          "rationale": "Correct. The ulnar nerve enters the anterior forearm between the humeral and ulnar heads of flexor carpi ulnaris beneath Osborne ligament."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Anatomy, Shoulder and Upper Limb, Ulnar Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499892/",
+          "locator": "Structure and Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A049",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Carpal Tunnel Release Safe Incision Landmark",
+      "stem": "During open carpal tunnel release, the surgeon aligns the palmar incision along the radial border of the ring finger to avoid iatrogenic injury to a critical motor nerve that hooks around the distal edge of the flexor retinaculum. Which branch is being protected?",
+      "options": [
+        {
+          "text": "Recurrent motor branch of median",
+          "rationale": "Correct. The recurrent branch of the median nerve lies radially (thenar side) and supplies APB, opponens pollicis, and superficial FPB; an ulnar-shifted incision avoids it."
+        },
+        {
+          "text": "Deep motor branch of ulnar nerve",
+          "rationale": "Incorrect. The deep ulnar branch lies further ulnarly inside Guyon canal near the hook of hamate."
+        },
+        {
+          "text": "Palmar cutaneous branch of ulnar",
+          "rationale": "Incorrect. The palmar cutaneous ulnar branch is sensory, not the key motor branch at the radial edge."
+        },
+        {
+          "text": "Anterior interosseous motor nerve",
+          "rationale": "Incorrect. AIN ends proximal to the wrist in pronator quadratus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carpal Tunnel Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5A050",
+      "unitId": "W5A-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Anatomy",
+      "title": "Subacromial Impingement and Rotator Cuff Critical Zone",
+      "stem": "A 64-year-old retired mason undergoes arthroscopy for chronic shoulder pain and is found to have a degenerative tear 1 cm proximal to the supraspinatus insertion on the greater tubercle. Which anatomical feature explains why this 'critical zone' is prone to tearing?",
+      "options": [
+        {
+          "text": "Direct compression by coracoid process",
+          "rationale": "Incorrect. Subcoracoid impingement affects subscapularis rather than the supraspinatus critical zone."
+        },
+        {
+          "text": "Relative hypovascularity under acromial arch",
+          "rationale": "Correct. The critical zone ~1 cm proximal to the supraspinatus footprint is a watershed area of relative hypovascularity subjected to mechanical impingement beneath the coracoacromial arch."
+        },
+        {
+          "text": "Absence of synovial bursa protection",
+          "rationale": "Incorrect. The subacromial-subdeltoid bursa normally lies directly superior to the supraspinatus tendon."
+        },
+        {
+          "text": "Lack of neural proprioceptive fibers",
+          "rationale": "Incorrect. Degenerative tearing is driven by hypovascularity and mechanical wear, not denervation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Rotator Cuff Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547664/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

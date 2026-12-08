@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pathology-part06",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5C251",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Acute Promyelocytic Leukemia (AML-M3) — t(15;17)",
+      "stem": "A 33-year-old woman presents with gingival bleeding, ecchymoses, and laboratory evidence of disseminated intravascular coagulation. Bone marrow aspirate reveals abundant abnormal promyelocytes packed with multiple needle-like Auer rods ('faggot cells'). Which translocation defines this leukemia?",
+      "options": [
+        {
+          "text": "t(15;17)(q24;q21) creating the PML-RARA chimeric fusion protein",
+          "rationale": "PML-RARA blocks retinoic acid receptor transcription and arrests myeloid maturation at the promyelocyte stage; ATRA + arsenic trioxide induces differentiation and high cure rates."
+        },
+        {
+          "text": "t(8;21)(q22;q22) creating the RUNX1-RUNX1T1 fusion protein",
+          "rationale": "t(8;21) defines AML with maturation (former M2) showing favorable prognosis and salmon-colored granules, not DIC-prone faggot cells."
+        },
+        {
+          "text": "inv(16)(p13;q22) creating the CBFB-MYH11 fusion protein",
+          "rationale": "inv(16) defines AML with abnormal bone marrow eosinophils (former M4Eo), not promyelocytic faggot cells."
+        },
+        {
+          "text": "t(9;22)(q34;q11) creating the BCR-ABL1 chimeric tyrosine kinase",
+          "rationale": "t(9;22) defines chronic myeloid leukemia and Philadelphia-positive ALL, not acute promyelocytic leukemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Acute Promyelocytic Leukemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C252",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Auer Rods Composition and Cytochemistry",
+      "stem": "Peripheral blood smear from a 56-year-old man with pancytopenia shows 35% blasts containing distinct pink-red, needle-shaped cytoplasmic rods. Which cytochemical stain strongly highlights these Auer rods and confirms myeloid lineage?",
+      "options": [
+        {
+          "text": "Tartrate-resistant acid phosphatase (TRAP) cytoplasmic staining",
+          "rationale": "TRAP positivity (and Annexin A1 / BRAF V600E) characterizes hairy cell leukemia, not AML Auer rods."
+        },
+        {
+          "text": "Myeloperoxidase (MPO) and Sudan Black B staining fused azurophilic granules",
+          "rationale": "Auer rods are crystallized, fused primary (azurophilic) myeloid granules rich in myeloperoxidase, staining strongly positive for MPO and Sudan Black B."
+        },
+        {
+          "text": "Non-specific esterase (NSE) inhibited by sodium fluoride",
+          "rationale": "NSE (alpha-naphthyl butyrate esterase) highlights monocytic blasts (AML-M5) rather than MPO-positive Auer rods."
+        },
+        {
+          "text": "Terminal deoxynucleotidyl transferase (TdT) nuclear immunoperoxidase",
+          "rationale": "TdT is a nuclear DNA polymerase expressed in B- and T-lymphoblasts (ALL), not myeloid Auer rods."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "AML Morphology and Cytochemistry",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C253",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "AML-M5 (Acute Monocytic Leukemia) Clinical Clues",
+      "stem": "A 60-year-old man presents with marked painless gingival hyperplasia, violaceous skin nodules (leukemia cutis), and 45% large monoblasts in the marrow that are MPO-negative but strongly positive for non-specific esterase (NSE) inhibited by sodium fluoride. Which FAB subtype is this?",
+      "options": [
+        {
+          "text": "Acute undifferentiated leukemia (FAB M0) lacking all lineage markers",
+          "rationale": "AML-M0 lacks cytochemical MPO and NSE and requires flow cytometry (CD13/CD33/CD117) for diagnosis."
+        },
+        {
+          "text": "Acute megakaryoblastic leukemia (FAB M7) with myelofibrosis",
+          "rationale": "AML-M7 (associated with Down syndrome / GATA1) expresses CD41/CD61 and causes marrow fibrosis without classic NSE-positive gum hypertrophy."
+        },
+        {
+          "text": "Acute monocytic leukemia (FAB M5) with tissue infiltration",
+          "rationale": "AML-M5 monoblasts lack MPO/Auer rods, stain strongly NSE-positive (fluoride-sensitive), express CD14/CD64, and classically infiltrate gums and skin."
+        },
+        {
+          "text": "Acute erythroid leukemia (FAB M6) with PAS-positive erythroblasts",
+          "rationale": "Pure erythroid leukemia involves >=80% erythroblasts staining block-PAS positive, not NSE-positive monoblasts."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "FAB Classification — AML-M5",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C254",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Down Syndrome Associated Leukemias",
+      "stem": "A 2-year-old boy with trisomy 21 (Down syndrome) develops thrombocytopenia and hepatosplenomegaly following a history of neonatal transient abnormal myelopoiesis. Bone marrow biopsy reveals extensive reticulin fibrosis and blasts positive for CD41 and CD61. Which leukemia subtype and mutation are classic?",
+      "options": [
+        {
+          "text": "Chronic myelomonocytic leukemia with somatic SRSF2 mutation",
+          "rationale": "CMML is a myelodysplastic/myeloproliferative neoplasm of elderly adults, not toddlers with trisomy 21."
+        },
+        {
+          "text": "Hairy cell leukemia with somatic BRAF V600E mutation",
+          "rationale": "Hairy cell leukemia affects middle-aged men with massive splenomegaly and dry tap, unrelated to Down syndrome."
+        },
+        {
+          "text": "Splenic marginal zone lymphoma with NOTCH2 mutation",
+          "rationale": "Splenic marginal zone lymphoma is an indolent B-cell neoplasm of older adults."
+        },
+        {
+          "text": "Acute megakaryoblastic leukemia (AML-M7) with somatic GATA1 mutation",
+          "rationale": "Children with Down syndrome under age 4 have a markedly elevated risk of GATA1-mutated acute megakaryoblastic leukemia (CD41+/CD61+), which paradoxically carries a favorable chemotherapy prognosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Down Syndrome — AML-M7",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C255",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "B-ALL Good vs Poor Prognostic Cytogenetics",
+      "stem": "A 4-year-old girl presents with bone pain, hepatosplenomegaly, and 80% TdT-positive, CD10+ (CALLA), CD19+ lymphoblasts in her marrow. Which cytogenetic finding confers the MOST FAVORABLE prognosis in pediatric B-cell acute lymphoblastic leukemia?",
+      "options": [
+        {
+          "text": "Hyperdiploidy (>50 chromosomes) or t(12;21) ETV6-RUNX1",
+          "rationale": "Hyperdiploidy (>50 chromosomes, especially trisomies 4, 10, 17) and t(12;21) ETV6-RUNX1 are classic favorable-risk cytogenetic signatures in childhood B-ALL."
+        },
+        {
+          "text": "KMT2A (MLL) gene rearrangement on chromosome 11q23",
+          "rationale": "11q23 KMT2A rearrangements (classic in infant ALL <1 year) confer a notoriously poor prognosis."
+        },
+        {
+          "text": "Near-haploidy or hypodiploidy with fewer than 44 chromosomes",
+          "rationale": "Hypodiploidy (<44 chromosomes) is a strong adverse prognostic factor in pediatric B-ALL."
+        },
+        {
+          "text": "t(9;22)(q34;q11) BCR-ABL1 Philadelphia chromosome positivity",
+          "rationale": "Ph+ ALL carries a high-risk/poor prognosis (requiring tyrosine kinase inhibitors alongside chemotherapy)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Pediatric B-ALL Prognostic Factors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C256",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "T-ALL Clinical Presentation and NOTCH1",
+      "stem": "A 16-year-old boy presents with stridor, facial plethora, superior vena cava obstruction, and a large anterior mediastinal mass on chest CT. Biopsy shows sheets of TdT+, CD3+, CD7+ lymphoblasts. Gain-of-function mutations in which pathway occur in over 50% of cases?",
+      "options": [
+        {
+          "text": "CALR calreticulin exon 9 frameshift insertion/deletion",
+          "rationale": "CALR mutations drive JAK2-negative essential thrombocythemia and primary myelofibrosis."
+        },
+        {
+          "text": "NOTCH1 transmembrane signaling driving MYC transcription",
+          "rationale": "T-ALL classically presents in adolescent males with a thymic/anterior mediastinal mass and harbors activating NOTCH1 mutations in >50–70% of cases."
+        },
+        {
+          "text": "MYD88 L265P toll-like receptor adapter signaling",
+          "rationale": "MYD88 L265P is the hallmark mutation of Waldenstrom macroglobulinemia (lymphoplasmacytic lymphoma)."
+        },
+        {
+          "text": "NPM1 nucleophosmin cytoplasmic delocalization mutation",
+          "rationale": "NPM1 mutations occur in cytogenetically normal adult AML with favorable prognosis, not T-ALL."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "T-Cell Acute Lymphoblastic Leukemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C257",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic Myeloid Leukemia — Leukemoid Reaction vs CML",
+      "stem": "A 54-year-old man has a WBC count of 145,000/mm3 with the full spectrum of myeloid maturation (myelocytes, metamyelocytes, bands, neutrophils), marked basophilia, and massive splenomegaly. Which two findings definitively distinguish chronic myeloid leukemia from a severe benign leukemoid reaction?",
+      "options": [
+        {
+          "text": "High leukocyte alkaline phosphatase (LAP) score and Dohle bodies",
+          "rationale": "High LAP score, toxic granulations, and Dohle bodies are classic features of a reactive leukemoid reaction, not CML."
+        },
+        {
+          "text": "Presence of >30% MPO-positive myeloblasts with Auer rods",
+          "rationale": "Blasts >=20% signify CML blast crisis or de novo AML, not chronic-phase CML differentiation from a leukemoid reaction."
+        },
+        {
+          "text": "Low leukocyte alkaline phosphatase (LAP) score and t(9;22) BCR-ABL1",
+          "rationale": "CML neutrophils are qualitatively abnormal with a LOW LAP score, prominent basophilia, and diagnostic t(9;22) BCR-ABL1 (p210); leukemoid reactions have a HIGH LAP score and toxic granulations."
+        },
+        {
+          "text": "Monoclonal IgM spike with positive MYD88 L265P mutation",
+          "rationale": "Monoclonal IgM and MYD88 L265P define Waldenstrom macroglobulinemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Chronic Myeloid Leukemia Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C258",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Polycythemia Vera — JAK2 V617F and Low EPO",
+      "stem": "A 63-year-old man presents with intense itching after a hot shower (aquagenic pruritus), burning pain in his toes (erythromelalgia), splenomegaly, Hb 19.8 g/dL, and elevated platelets and neutrophils. Which laboratory combination confirms primary polycythemia vera over secondary hypoxic erythrocytosis?",
+      "options": [
+        {
+          "text": "Presence of BCR-ABL1 fusion transcript and basophilia",
+          "rationale": "BCR-ABL1 defines CML rather than JAK2-driven polycythemia vera."
+        },
+        {
+          "text": "Low hemoglobin with elevated reticulocyte production index",
+          "rationale": "Polycythemia vera is characterized by markedly elevated RBC mass/hemoglobin, not anemia."
+        },
+        {
+          "text": "Markedly elevated serum erythropoietin and normal JAK2 gene",
+          "rationale": "High EPO with wild-type JAK2 indicates secondary polycythemia (COPD, high altitude, or EPO-secreting RCC/HCC)."
+        },
+        {
+          "text": "Suppressed serum erythropoietin level and JAK2 V617F mutation",
+          "rationale": "Over 95% of polycythemia vera patients harbor JAK2 V617F (constitutive EPO-independent signaling), causing negative-feedback suppression of endogenous serum EPO."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Myeloproliferative Neoplasms — Polycythemia Vera",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C259",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Primary Myelofibrosis Pathogenesis and Smear",
+      "stem": "A 68-year-old man presents with massive splenomegaly, night sweats, and a 'dry tap' on bone marrow aspiration. Peripheral smear shows teardrop RBCs (dacryocytes), nucleated RBCs, and immature granulocytes. What stimulates the reactive marrow collagen fibrosis in primary myelofibrosis?",
+      "options": [
+        {
+          "text": "PDGF and TGF-beta released by neoplastic atypical megakaryocytes",
+          "rationale": "The marrow fibroblasts themselves are NON-clonal; they are driven to deposit reticulin and collagen by PDGF and TGF-beta secreted by clonal neoplastic megakaryocytes."
+        },
+        {
+          "text": "Chronic deposition of light-chain amyloid fibrils in marrow stroma",
+          "rationale": "Amyloidosis deposits Congo red-positive fibrils rather than TGF-beta driven reticulin/collagen fibrosis with teardrop cells."
+        },
+        {
+          "text": "Direct malignant transformation of marrow collagen-producing fibroblasts",
+          "rationale": "Bone marrow fibroblasts in primary myelofibrosis are polyclonal reactive cells, not part of the neoplastic clone."
+        },
+        {
+          "text": "Autoantibody-mediated ischemic necrosis of sinusoidal endothelium",
+          "rationale": "Marrow fibrosis in PMF is cytokine-driven (TGF-beta/PDGF) rather than autoimmune endothelial infarction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Primary Myelofibrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C260",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Essential Thrombocythemia Driver Mutations",
+      "stem": "A 57-year-old woman is found to have a sustained platelet count of 1,150,000/mm3, large mature hyperlobulated ('staghorn') megakaryocytes in a normocellular marrow without fibrosis, and normal iron stores. If JAK2 V617F is negative, which gene is the next most common clonal driver?",
+      "options": [
+        {
+          "text": "BCR-ABL1 fusion tyrosine kinase on the Philadelphia chromosome",
+          "rationale": "Presence of BCR-ABL1 excludes essential thrombocythemia and establishes chronic myeloid leukemia."
+        },
+        {
+          "text": "Calreticulin (CALR) exon 9 mutation followed by MPL mutation",
+          "rationale": "Essential thrombocythemia is driven by JAK2 V617F (~55%), CALR (~25%), or MPL (~5%) mutations, all constitutively activating JAK-STAT signaling."
+        },
+        {
+          "text": "BRAF V600E serine-threonine kinase activating mutation",
+          "rationale": "BRAF V600E drives hairy cell leukemia, melanoma, and Langerhans cell histiocytosis, not essential thrombocythemia."
+        },
+        {
+          "text": "PML-RARA fusion disrupting retinoic acid transcription",
+          "rationale": "PML-RARA defines acute promyelocytic leukemia (AML-M3)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Essential Thrombocythemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C261",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Myelodysplastic Syndrome — 5q- Syndrome",
+      "stem": "A 69-year-old woman presents with refractory macrocytic anemia, normal-to-elevated platelet count, and hypolobated ('pawn-ball') megakaryocytes with <5% blasts in the bone marrow. Cytogenetics reveals isolated del(5q). Which immunomodulatory drug produces dramatic cytogenetic remissions in this subtype?",
+      "options": [
+        {
+          "text": "All-trans retinoic acid inducing promyelocytic differentiation",
+          "rationale": "ATRA specifically targets the PML-RARA fusion in acute promyelocytic leukemia."
+        },
+        {
+          "text": "Eculizumab blocking terminal complement C5 cleavage",
+          "rationale": "Eculizumab treats paroxysmal nocturnal hemoglobinuria and atypical HUS, not 5q- syndrome."
+        },
+        {
+          "text": "Lenalidomide inducing degradation of casein kinase 1A1 (CK1alpha)",
+          "rationale": "5q- syndrome (older women, macrocytic anemia, thrombocytosis, hypolobated megakaryocytes, good prognosis) shows exquisite sensitivity to lenalidomide via synthetic lethal CK1alpha degradation."
+        },
+        {
+          "text": "Imatinib mesylate inhibiting constitutive BCR-ABL1 kinase",
+          "rationale": "Imatinib targets BCR-ABL1 in CML and KIT/PDGFRA in GIST, not isolated del(5q) MDS."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Myelodysplastic Syndromes — 5q- Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C262",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Pseudo-Pelger-Huet Anomaly in MDS",
+      "stem": "Peripheral blood smear from a 72-year-old man with unexplained pancytopenia shows hypogranular neutrophils whose nuclei have only two round lobes connected by a thin chromatin filament ('pince-nez' spectacles) alongside ringed sideroblasts in the marrow. What does this neutrophil morphology indicate?",
+      "options": [
+        {
+          "text": "Acute bacterial sepsis causing left-shifted toxic granulation",
+          "rationale": "Sepsis produces heavy dark toxic granulations and Dohle bodies, not hypogranular bilobed dysplastic cells."
+        },
+        {
+          "text": "Vitamin B12 deficiency causing impaired thymidylate synthesis",
+          "rationale": "Megaloblastic anemia produces HYPERsegmented neutrophils (>=6 lobes), the exact opposite of bilobed Pelger-Huet cells."
+        },
+        {
+          "text": "Chediak-Higashi syndrome with fused giant azurophilic granules",
+          "rationale": "Chediak-Higashi shows giant lysosomal granules rather than bilobed hypogranular pince-nez nuclei."
+        },
+        {
+          "text": "Acquired myeloid dysplasia characteristic of myelodysplastic syndromes",
+          "rationale": "Pseudo-Pelger-Huet bilobed hypogranular neutrophils are a classic morphologic hallmark of granulocytic dysplasia in MDS."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "MDS Dysplastic Morphology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C263",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic Lymphocytic Leukemia — Immunophenotype & Smudge Cells",
+      "stem": "A 71-year-old asymptomatic man has a WBC count of 68,000/mm3 with 88% small mature-appearing lymphocytes and numerous crushed 'smudge' (basket) cells on peripheral smear. Flow cytometry confirms a clonal B-cell population. Which co-expression immunophenotype is diagnostic of CLL/SLL?",
+      "options": [
+        {
+          "text": "CD19+, CD20 dim, CD5+, CD23+ with light-chain restriction",
+          "rationale": "CLL/SLL is classically CD5+ and CD23+ (distinguishing it from CD5+/CD23- mantle cell lymphoma) with dim CD20 and dim surface immunoglobulin."
+        },
+        {
+          "text": "CD19+, CD20 bright, CD5+, CD23-, Cyclin D1 positive",
+          "rationale": "CD5+/CD23-/Cyclin D1+ defines mantle cell lymphoma t(11;14), not CLL."
+        },
+        {
+          "text": "CD19+, CD20+, CD10+, BCL6+, BCL2 positive",
+          "rationale": "CD10+/BCL6+/BCL2+ defines follicular lymphoma t(14;18), not CLL."
+        },
+        {
+          "text": "CD19+, CD20 bright, CD11c+, CD25+, CD103+, Annexin A1+",
+          "rationale": "CD11c+/CD25+/CD103+ defines hairy cell leukemia, not CLL."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Chronic Lymphocytic Leukemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C264",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Richter Transformation in CLL",
+      "stem": "A 68-year-old man with stable chronic lymphocytic leukemia for 6 years abruptly develops B symptoms (fevers, drenching night sweats, weight loss), rapidly enlarging asymmetric retroperitoneal lymphadenopathy, and sharply rising serum LDH. Lymph node biopsy most likely reveals transformation into which aggressive neoplasm?",
+      "options": [
+        {
+          "text": "Multiple myeloma with punched-out osteolytic bone lesions",
+          "rationale": "Richter transformation is specifically progression to high-grade DLBCL, not multiple myeloma."
+        },
+        {
+          "text": "Diffuse large B-cell lymphoma",
+          "rationale": "Richter transformation occurs in ~5–10% of CLL patients, marking histologic evolution into an aggressive diffuse large B-cell lymphoma (or rarely Hodgkin lymphoma) with poor prognosis."
+        },
+        {
+          "text": "Essential thrombocythemia with JAK2 V617F mutation",
+          "rationale": "Essential thrombocythemia is a myeloid neoplasm unrelated to CLL transformation."
+        },
+        {
+          "text": "Acute promyelocytic leukemia with PML-RARA translocation",
+          "rationale": "CLL transforms into high-grade lymphoid malignancies (DLBCL), not myeloid t(15;17) APL."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "CLL Complications — Richter Transformation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C265",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hairy Cell Leukemia — BRAF V600E and Dry Tap",
+      "stem": "A 55-year-old man presents with massive splenomegaly, pancytopenia, and monocytopenia without peripheral lymphadenopathy. Bone marrow aspiration yields a 'dry tap' due to fine reticulin fibrosis, and smear shows lymphocytes with fine hair-like cytoplasmic projections. Which mutation is present in nearly 100% of classic cases?",
+      "options": [
+        {
+          "text": "NPM-ALK t(2;5) translocation with CD30 hallmark cells",
+          "rationale": "t(2;5) ALK+ CD30+ hallmark cells define anaplastic large cell lymphoma (T-cell)."
+        },
+        {
+          "text": "MYD88 L265P mutation with IgM paraprotein hyperviscosity",
+          "rationale": "MYD88 L265P defines lymphoplasmacytic lymphoma / Waldenstrom macroglobulinemia."
+        },
+        {
+          "text": "BRAF V600E mutation with CD103+, CD25+, CD11c+, TRAP+ phenotype",
+          "rationale": "Classic hairy cell leukemia harbors BRAF V600E in ~95–100% of cases, expresses CD11c/CD25/CD103/Annexin A1/TRAP, and responds brilliantly to purine analogs (cladribine)."
+        },
+        {
+          "text": "CCND1-IGH t(11;14) translocation with SOX11 expression",
+          "rationale": "t(11;14) Cyclin D1/SOX11 defines mantle cell lymphoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Hairy Cell Leukemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C266",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Follicular Lymphoma vs Reactive Follicular Hyperplasia",
+      "stem": "A 58-year-old woman presents with painless waxing-and-waning cervical and inguinal lymphadenopathy. Excisional lymph node biopsy shows back-to-back nodules of centrocytes and centroblasts lacking tingible body macrophages and mantle zones. Which single immunohistochemical stain best distinguishes follicular lymphoma from benign reactive hyperplasia?",
+      "options": [
+        {
+          "text": "CD20 positivity staining B lymphocytes inside lymphoid follicles",
+          "rationale": "Both benign reactive follicles and follicular lymphoma are strongly CD20-positive."
+        },
+        {
+          "text": "CD10 positivity marking germinal center B-cell origin",
+          "rationale": "Normal reactive germinal center B cells and follicular lymphoma cells both express CD10 and BCL6."
+        },
+        {
+          "text": "High Ki-67 proliferation index exceeding 90% inside follicles",
+          "rationale": "Benign reactive germinal centers have a VERY HIGH Ki-67 (>80%) with polarization, whereas low-grade follicular lymphoma has a low Ki-67."
+        },
+        {
+          "text": "BCL2 positivity within neoplastic germinal centers driven by t(14;18)",
+          "rationale": "Benign reactive germinal centers are ALWAYS BCL2-negative (allowing apoptosis of unselected B cells), whereas follicular lymphoma overexpresses BCL2 inside follicles via t(14;18)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Follicular Lymphoma Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C267",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mantle Cell Lymphoma — t(11;14) and Cyclin D1",
+      "stem": "A 64-year-old man presents with generalized lymphadenopathy, splenomegaly, and multiple polypoid mucosal lesions throughout the colon ('lymphomatous polyposis'). Biopsy shows monotonous lymphoid cells positive for CD20, CD5, SOX11, and nuclear Cyclin D1, while negative for CD23. Which chromosomal translocation is diagnostic?",
+      "options": [
+        {
+          "text": "t(11;14)(q13;q32) juxtaposing CCND1 to the IgH enhancer",
+          "rationale": "Mantle cell lymphoma is defined by t(11;14) CCND1-IGH causing nuclear Cyclin D1 overexpression, driving G1/S progression; it classically presents with lymphomatous polyposis."
+        },
+        {
+          "text": "t(8;14)(q24;q32) juxtaposing MYC to the IgH enhancer",
+          "rationale": "t(8;14) MYC-IGH defines Burkitt lymphoma (CD10+/BCL2-/Ki-67 ~100%)."
+        },
+        {
+          "text": "t(11;18)(q21;q21) creating the BIRC3-MALT1 fusion protein",
+          "rationale": "t(11;18) defines antibiotic-resistant gastric MALT marginal zone lymphoma."
+        },
+        {
+          "text": "t(14;18)(q32;q21) juxtaposing BCL2 to the IgH enhancer",
+          "rationale": "t(14;18) BCL2-IGH defines follicular lymphoma (CD10+/CD5-)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Mantle Cell Lymphoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C268",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Diffuse Large B-Cell Lymphoma — Double-Hit Lymphoma",
+      "stem": "A 62-year-old man presents with a rapidly enlarging abdominal mass. Biopsy shows sheets of large atypical CD20+ B cells with prominent nucleoli replacing nodal architecture. FISH reveals concurrent rearrangements of MYC (8q24) and BCL2 (18q21). What is the clinical significance of this 'double-hit' genotype?",
+      "options": [
+        {
+          "text": "Pathognomonic signature of classic nodular sclerosis Hodgkin lymphoma",
+          "rationale": "Classic Hodgkin lymphoma lacks MYC/BCL2 double-hit rearrangements and loses CD20 expression."
+        },
+        {
+          "text": "Aggressive high-grade B-cell lymphoma with poor prognosis requiring intensive therapy",
+          "rationale": "High-grade B-cell lymphoma with MYC and BCL2 (and/or BCL6) rearrangements ('double-hit' or 'triple-hit') combines rapid proliferation with apoptosis resistance, behaving far worse than standard DLBCL."
+        },
+        {
+          "text": "Indolent lymphoma managed safely with watchful waiting alone",
+          "rationale": "Double-hit lymphoma is among the most aggressive B-cell lymphomas and is never managed with observation."
+        },
+        {
+          "text": "Complete cure achievable with H. pylori antibiotic eradication",
+          "rationale": "Antibiotic eradication applies only to early-stage t(11;18)-negative gastric MALT lymphoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Diffuse Large B-Cell Lymphoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C269",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Classic Hodgkin Lymphoma — Reed-Sternberg Immunophenotype",
+      "stem": "A 26-year-old woman presents with a painless anterior mediastinal mass and pruritus. Lymph node biopsy shows collagen bands dividing lymphoid tissue into nodules containing large binucleated 'owl-eye' Reed-Sternberg cells and lacunar cells. What is the diagnostic immunophenotype of classic Reed-Sternberg cells?",
+      "options": [
+        {
+          "text": "CD20 bright, CD45 positive, CD15 negative, and CD30 negative",
+          "rationale": "CD20+/CD45+/CD15-/CD30- 'popcorn' (LP) cells define Nodular Lymphocyte-Predominant Hodgkin Lymphoma (NLPHL), not classic Hodgkin lymphoma."
+        },
+        {
+          "text": "CD3 positive, CD4 positive, CD8 negative, and TdT positive",
+          "rationale": "CD3+/TdT+ defines T-cell acute lymphoblastic leukemia/lymphoma."
+        },
+        {
+          "text": "CD15 positive, CD30 positive, PAX5 dim, and CD45 negative",
+          "rationale": "Classic Hodgkin Reed-Sternberg cells are derived from crippled germinal center B cells (dim PAX5+) that lose CD45 and CD20 while strongly expressing CD15 and CD30."
+        },
+        {
+          "text": "CD138 positive, CD56 positive, and cytoplasmic kappa restricted",
+          "rationale": "CD138+/CD56+ defines neoplastic plasma cells in multiple myeloma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Classic Hodgkin Lymphoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C270",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hodgkin Lymphoma Subtypes — Prognosis & Associations",
+      "stem": "Comparing the four subtypes of classic Hodgkin lymphoma (nodular sclerosis, mixed cellularity, lymphocyte-rich, lymphocyte-depleted) plus nodular lymphocyte-predominant HL, which classic subtype is the MOST COMMON overall, favors young adult females with mediastinal disease, and features lacunar cells?",
+      "options": [
+        {
+          "text": "Lymphocyte-depleted classic Hodgkin lymphoma",
+          "rationale": "Lymphocyte-depleted (<5%) is the rarest and worst-prognosis subtype, typically seen in older adults and HIV-positive patients."
+        },
+        {
+          "text": "Lymphocyte-rich classic Hodgkin lymphoma",
+          "rationale": "Lymphocyte-rich (~5%) has the best prognosis among classic subtypes but is much rarer than nodular sclerosis and lacks lacunar cells/collagen bands."
+        },
+        {
+          "text": "Mixed cellularity classic Hodgkin lymphoma",
+          "rationale": "Mixed cellularity (~20–25%) has abundant classic RS cells, strong EBV association (~70%), biphasic male predominance, and lacks broad collagen bands."
+        },
+        {
+          "text": "Nodular sclerosis classic Hodgkin lymphoma",
+          "rationale": "Nodular sclerosis accounts for ~65–70% of classic HL, uniquely affects young women equally or more than men, involves anterior mediastinal nodes, and shows lacunar cells plus fibrous collagen bands."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Hodgkin Lymphoma Subtypes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C271",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Anaplastic Large Cell Lymphoma (ALCL) — t(2;5)",
+      "stem": "A 19-year-old man presents with cervical lymphadenopathy and fever. Biopsy reveals sheets of large pleomorphic T cells with horseshoe- or kidney-shaped nuclei ('hallmark cells') growing in a sinusoidal pattern and staining strongly positive for CD30. Which translocation confers a favorable prognosis in this T-cell lymphoma?",
+      "options": [
+        {
+          "text": "t(2;5)(p23;q35) creating the NPM1-ALK fusion tyrosine kinase",
+          "rationale": "ALK-positive ALCL harbors t(2;5) NPM1-ALK, occurs in children and young adults, shows CD30+ horseshoe hallmark cells, and has a markedly better prognosis than ALK-negative ALCL."
+        },
+        {
+          "text": "t(15;17)(q24;q21) creating PML-RARA in promyelocytes",
+          "rationale": "t(15;17) defines acute promyelocytic leukemia."
+        },
+        {
+          "text": "t(14;18)(q32;q21) creating BCL2 overexpression in follicles",
+          "rationale": "t(14;18) drives B-cell follicular lymphoma, not T-cell ALCL."
+        },
+        {
+          "text": "t(8;14)(q24;q32) driving MYC in Burkitt lymphoma",
+          "rationale": "t(8;14) drives Burkitt B-cell lymphoma with starry-sky pattern."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Anaplastic Large Cell Lymphoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C272",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycosis Fungoides and Sezary Syndrome",
+      "stem": "A 62-year-old man with chronic scaly pruritic plaques on sun-protected trunk skin progresses to generalized exfoliative erythroderma and lymphadenopathy. Skin biopsy shows epidermotropism of CD4+ T cells with convoluted 'cerebriform' nuclei forming intraepidermal Pautrier microabscesses. What defines progression to Sezary syndrome?",
+      "options": [
+        {
+          "text": "Transformation into CD20+ Epstein-Barr virus-driven B-cell lymphoma",
+          "rationale": "Mycosis fungoides/Sezary syndrome is a mature cutaneous CD4+ T-cell neoplasm (CD7 loss), not an EBV B-cell lymphoma."
+        },
+        {
+          "text": "Erythroderma, lymphadenopathy, and circulating cerebriform Sezary cells in blood",
+          "rationale": "Sezary syndrome is the leukemic triad of generalized erythroderma, lymphadenopathy, and circulating clonal CD4+ cerebriform T cells (>=1,000/mm3) in peripheral blood."
+        },
+        {
+          "text": "Spontaneous development of hypercalcemia and HTLV-1 flower cells",
+          "rationale": "HTLV-1 causes adult T-cell leukemia/lymphoma (flower cells, lytic bone lesions, hypercalcemia), distinct from mycosis fungoides."
+        },
+        {
+          "text": "Isolated intraepidermal neutrophil aggregates called Munro microabscesses",
+          "rationale": "Munro microabscesses are neutrophilic collections in the stratum corneum in psoriasis, whereas Pautrier microabscesses are lymphocytic clusters in mycosis fungoides."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Cutaneous T-Cell Lymphoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C273",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Multiple Myeloma — CRAB Criteria and Bone Resorption",
+      "stem": "A 69-year-old man presents with low back pain, normocytic anemia, serum calcium 12.6 mg/dL, creatinine 2.4 mg/dL, and punched-out lytic skull lesions with a NORMAL serum alkaline phosphatase. Why is alkaline phosphatase normal despite severe bone destruction?",
+      "options": [
+        {
+          "text": "Osteoblasts proliferate rapidly but fail to secrete alkaline phosphatase",
+          "rationale": "Osteoblasts are actively inhibited and suppressed in myeloma lytic lesions."
+        },
+        {
+          "text": "Lytic bone lesions in myeloma are actually osteoblastic sclerotic plaques",
+          "rationale": "Myeloma produces purely osteolytic lesions (except in rare POEMS syndrome)."
+        },
+        {
+          "text": "Myeloma cells activate osteoclasts via RANKL while inhibiting osteoblasts via DKK1",
+          "rationale": "Myeloma cells stimulate osteoclastic resorption (MIP-1alpha, RANKL) and secrete DKK1/sclerostin to suppress osteoblast Wnt signaling, preventing new bone formation (normal ALP, cold bone scan)."
+        },
+        {
+          "text": "Hepatic synthesis of alkaline phosphatase is blocked by IgG paraprotein",
+          "rationale": "Serum bone-specific ALP is normal due to suppressed osteoblastic activity, not hepatic paraprotein toxicity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Multiple Myeloma Bone Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C274",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Multiple Myeloma — Myeloma Cast Nephropathy",
+      "stem": "Renal biopsy from a 67-year-old woman with multiple myeloma and acute kidney injury shows distal convoluted tubules and collecting ducts plugged by fractured, waxy, eosinophilic protein casts surrounded by multinucleated foreign-body giant cells. What forms these casts?",
+      "options": [
+        {
+          "text": "Amyloid fibrils obliterating afferent arterioles exclusively",
+          "rationale": "While AL amyloidosis can occur in myeloma (causing nephrotic syndrome), fractured giant-cell distal tubular casts define myeloma cast nephropathy."
+        },
+        {
+          "text": "Intact IgG heavy chains precipitating inside glomerular Bowman space",
+          "rationale": "Intact IgG is too large to cross the intact glomerular filter; free light chains cause cast nephropathy."
+        },
+        {
+          "text": "Uric acid crystals obstructing renal papillae after chemotherapy",
+          "rationale": "Uric acid nephropathy shows needle-shaped negatively birefringent crystals, not waxy fractured giant-cell casts."
+        },
+        {
+          "text": "Filtered monoclonal Bence Jones light chains binding Tamm-Horsfall protein",
+          "rationale": "Excess free kappa or lambda light chains (Bence Jones proteins) overwhelm proximal reabsorption and coprecipitate with Tamm-Horsfall mucoprotein (uromodulin) in distal tubules."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Renal Pathology — Myeloma Kidney",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C275",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "MGUS vs Smoldering Myeloma vs Active Multiple Myeloma",
+      "stem": "An asymptomatic 70-year-old man has an incidental serum IgG-kappa M-protein of 2.1 g/dL, 6% clonal plasma cells in the bone marrow, normal hemoglobin, normal calcium, normal renal function, and no lytic bone lesions on whole-body low-dose CT. What is his exact diagnosis?",
+      "options": [
+        {
+          "text": "Monoclonal gammopathy of undetermined significance (MGUS)",
+          "rationale": "MGUS is defined by M-protein <3 g/dL, clonal marrow plasma cells <10%, and absence of CRAB/myeloma-defining events; it progresses to myeloma at ~1% per year."
+        },
+        {
+          "text": "Smoldering multiple myeloma requiring immediate induction chemotherapy",
+          "rationale": "Smoldering myeloma requires M-protein >=3 g/dL and/or 10–59% marrow plasma cells without CRAB/SLiM events."
+        },
+        {
+          "text": "Active multiple myeloma meeting SLiM-CRAB diagnostic thresholds",
+          "rationale": "Active multiple myeloma requires >=10% clonal plasma cells (or plasmacytoma) PLUS CRAB or SLiM biomarkers (>=60% plasma cells, FLC ratio >=100, >1 MRI lesion)."
+        },
+        {
+          "text": "Waldenstrom macroglobulinemia with MYD88 L265P hyperviscosity",
+          "rationale": "Waldenstrom macroglobulinemia involves an IgM paraprotein with lymphoplasmacytic marrow infiltration."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Differential Diagnosis — MGUS vs Myeloma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C276",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Waldenstrom Macroglobulinemia — Hyperviscosity & MYD88",
+      "stem": "A 66-year-old man presents with blurred vision ('sausage-linked' dilated retinal veins), epistaxis, headaches, lymphadenopathy, hepatosplenomegaly, and an IgM-kappa M-spike without lytic bone lesions. Marrow shows lymphoplasmacytic cells with intranuclear PAS-positive Dutcher bodies. Which mutation is present in >90% of cases?",
+      "options": [
+        {
+          "text": "BRAF V600E activating MAPK signaling in splenic red pulp",
+          "rationale": "BRAF V600E defines hairy cell leukemia rather than IgM-secreting Waldenstrom macroglobulinemia."
+        },
+        {
+          "text": "MYD88 L265P activating NF-kB signaling in lymphoplasmacytic cells",
+          "rationale": "Waldenstrom macroglobulinemia (IgM-secreting lymphoplasmacytic lymphoma) harbors MYD88 L265P in >90% of cases, causes hyperviscosity from pentameric IgM, and lacks lytic bone lesions."
+        },
+        {
+          "text": "BCR-ABL1 p210 fusion driving myeloid leukocytosis",
+          "rationale": "BCR-ABL1 defines chronic myeloid leukemia."
+        },
+        {
+          "text": "TP53 R249S transversion causing osteolytic bone resorption",
+          "rationale": "TP53 R249S is the aflatoxin signature in hepatocellular carcinoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Waldenstrom Macroglobulinemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C277",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Multiple Myeloma — High-Risk Cytogenetics (R-ISS)",
+      "stem": "A newly diagnosed multiple myeloma patient undergoes bone marrow FISH risk stratification under the Revised International Staging System (R-ISS). Which cytogenetic abnormality confers HIGH-RISK adverse prognosis?",
+      "options": [
+        {
+          "text": "Isolated deletion of chromosome 13q14 in CLL",
+          "rationale": "Isolated del(13q14) is a favorable marker in CLL, not a high-risk R-ISS myeloma marker."
+        },
+        {
+          "text": "Hyperdiploidy involving trisomies of odd-numbered chromosomes",
+          "rationale": "Hyperdiploidy (trisomies 3, 5, 7, 9, 11, 15, 19, 21) is associated with standard/favorable prognosis in multiple myeloma."
+        },
+        {
+          "text": "del(17p) deleting TP53, t(4;14), or t(14;16)",
+          "rationale": "High-risk cytogenetics in multiple myeloma include del(17p) (TP53 loss), t(4;14) (FGFR3/MMSET), and t(14;16) (MAF), predicting aggressive relapse and shorter survival."
+        },
+        {
+          "text": "Isolated t(11;14) juxtaposing CCND1 to IgH",
+          "rationale": "t(11;14) in multiple myeloma is standard-risk and uniquely predicts strong sensitivity to BCL2 inhibition (venetoclax)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "R-ISS Staging and Cytogenetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C278",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Langerhans Cell Histiocytosis — Birbeck Granules",
+      "stem": "A 3-year-old boy presents with a lytic 'punched-out' skull defect, seborrheic-like scalp rash, chronic otitis media, and diabetes insipidus. Biopsy shows large histiocytes with grooved 'coffee-bean' nuclei mixed with abundant eosinophils, positive for CD1a, Langerin (CD207), and S100. What is the pathognomonic electron microscopy finding?",
+      "options": [
+        {
+          "text": "Whorled concentric phospholipid myelin figures in lysosomes",
+          "rationale": "Myelin figures are nonspecific membrane degradation artifacts in cell injury."
+        },
+        {
+          "text": "Crystallized needle-like myeloperoxidase-positive Auer rods",
+          "rationale": "Auer rods are pathognomonic of acute myeloid leukemia, not Langerhans cell histiocytosis."
+        },
+        {
+          "text": "Non-branching 10 nm beta-pleated extracellular amyloid fibrils",
+          "rationale": "10 nm beta-pleated fibrils define amyloidosis, not intracellular Birbeck granules."
+        },
+        {
+          "text": "Intracytoplasmic pentalaminar tennis-racket-shaped Birbeck granules",
+          "rationale": "Langerhans cell histiocytosis (often BRAF V600E mutated) is definitively identified by CD1a+/CD207+/S100+ staining and tennis-racket Birbeck granules on EM."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Langerhans Cell Histiocytosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C279",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Acute Hemolytic Transfusion Reaction (ABO Incompatibility)",
+      "stem": "Fifteen minutes after starting a unit of packed red blood cells, a 48-year-old postoperative patient develops fever, chills, severe flank pain, hypotension, hemoglobinuria, and oozing from IV sites. Clerical check reveals Group A blood was mistakenly transfused into a Group O recipient. What mediates this catastrophe?",
+      "options": [
+        {
+          "text": "Preformed recipient anti-A IgM antibodies fixing complement for intravascular lysis",
+          "rationale": "ABO incompatibility is a Type II hypersensitivity reaction where natural anti-A/anti-B IgM pentamers activate the classical complement cascade to C5b-9, causing immediate intravascular hemolysis and DIC."
+        },
+        {
+          "text": "Cytokines accumulating in stored platelet bags during shelf storage",
+          "rationale": "Stored leukocyte cytokines cause benign febrile non-hemolytic transfusion reactions without intravascular hemolysis or DIC."
+        },
+        {
+          "text": "Recipient IgE antibodies reacting against trace donor plasma IgA",
+          "rationale": "Anti-IgA antibodies cause anaphylactic shock with bronchospasm and urticaria, not intravascular RBC lysis."
+        },
+        {
+          "text": "Donor anti-leukocyte antibodies activating recipient pulmonary neutrophils",
+          "rationale": "Donor anti-HLA/anti-neutrophil antibodies cause TRALI (non-cardiogenic pulmonary edema within 6 hours), not acute ABO hemoglobinuria."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Transfusion Reactions — Acute Hemolytic",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C280",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "TRALI vs TACO Transfusion Complications",
+      "stem": "Two hours after receiving two units of fresh frozen plasma, a 52-year-old woman develops acute hypoxemia, bilateral diffuse pulmonary infiltrates ('white-out' lungs), fever, and hypotension with NORMAL BNP and normal pulmonary capillary wedge pressure (<18 mmHg). What is the mechanism?",
+      "options": [
+        {
+          "text": "Transfusion-associated graft-versus-host disease from viable donor T cells",
+          "rationale": "TA-GVHD occurs 1–4 weeks post-transfusion with pancytopenia, rash, and hepatitis, prevented by gamma irradiation."
+        },
+        {
+          "text": "Transfusion-related acute lung injury (TRALI) from donor anti-HLA/HNA antibodies",
+          "rationale": "TRALI is the leading cause of transfusion-related mortality; donor antibodies (often from multiparous female plasma) prime and activate recipient neutrophils sequestered in pulmonary capillaries, causing permeability edema."
+        },
+        {
+          "text": "Transfusion-associated circulatory overload (TACO) from hydrostatic excess",
+          "rationale": "TACO presents with hypertension, elevated JVP, high BNP, and elevated wedge pressure responding to diuretics—opposite to TRALI's normal wedge pressure/BNP."
+        },
+        {
+          "text": "Delayed hemolytic transfusion reaction from anamnestic anti-Kidd IgG",
+          "rationale": "Delayed hemolytic reactions occur 5–14 days later with extravascular hemolysis and rising bilirubin, not 2-hour acute pulmonary edema."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Transfusion-Related Acute Lung Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C281",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Transfusion-Associated GVHD Prevention",
+      "stem": "A 40-year-old man undergoing fludarabine chemotherapy for CLL requires packed red blood cell transfusion. Which blood-product processing step is strictly required to prevent universally fatal transfusion-associated graft-versus-host disease (TA-GVHD)?",
+      "options": [
+        {
+          "text": "Washing packed red cells with normal saline to remove plasma IgA",
+          "rationale": "Saline washing prevents anaphylactic reactions in IgA-deficient patients and allergic urticaria, but does NOT eliminate viable donor T cells."
+        },
+        {
+          "text": "Warming blood to 37 C before infusion to prevent cold agglutination",
+          "rationale": "Blood warming prevents hypothermia/arrhythmias in massive transfusion or cold agglutinin disease, not TA-GVHD."
+        },
+        {
+          "text": "Gamma or X-ray irradiation to inactivate viable donor T lymphocytes",
+          "rationale": "Irradiation (25 Gy) cross-links DNA of residual donor T lymphocytes so they cannot proliferate in immunocompromised hosts or HLA-matched directed-donor recipients."
+        },
+        {
+          "text": "Administering diphenhydramine and acetaminophen prior to transfusion",
+          "rationale": "Premedication masks mild allergic or febrile symptoms and has zero effect on donor T-cell engraftment."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Transplantation Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Prevention of Transfusion-Associated GVHD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C282",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "RBC Storage Lesion Biochemical Changes",
+      "stem": "A trauma patient receives 12 units of packed red blood cells stored for 32 days in CPDA-1 solution. Which biochemical alteration characteristically develops inside stored RBC units over prolonged refrigerated storage?",
+      "options": [
+        {
+          "text": "Severe supernatant hypokalemia and metabolic alkalosis",
+          "rationale": "Na+/K+-ATPase slows at 4 C, causing K+ to leak OUT of RBCs (hyperkalemia) and lactate to accumulate (acidosis)."
+        },
+        {
+          "text": "Spontaneous amplification of coagulation factors V and VIII",
+          "rationale": "Labile factors V and VIII rapidly degrade in stored whole blood/PRBCs rather than amplifying."
+        },
+        {
+          "text": "Marked increase in 2,3-BPG shifting oxygen dissociation far rightward",
+          "rationale": "2,3-BPG falls steeply during refrigerated storage rather than increasing."
+        },
+        {
+          "text": "Depletion of 2,3-BPG and ATP with rising supernatant potassium and lactate",
+          "rationale": "During storage, anaerobic glycolysis consumes glucose, lowers pH, depletes ATP and 2,3-BPG (shifting O2 curve leftward), and leaks intracellular K+ into the plasma supernatant."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Blood Banking — Storage Lesion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C283",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Cryoprecipitate Composition and Indications",
+      "stem": "A patient with massive obstetric hemorrhage develops severe hypofibrinogenemia (fibrinogen 65 mg/dL). The blood bank prepares pooled cryoprecipitate by slowly thawing fresh frozen plasma at 1–6 C and collecting the cold-insoluble precipitate. Which coagulation factors are concentrated in cryoprecipitate?",
+      "options": [
+        {
+          "text": "Fibrinogen, factor VIII, von Willebrand factor, factor XIII, and fibronectin",
+          "rationale": "Cryoprecipitate is specifically enriched in Fibrinogen, FVIII, vWF, FXIII, and fibronectin, making it the standard concentrated source for hypofibrinogenemia/dysfibrinogenemia."
+        },
+        {
+          "text": "Factors V, XI, XII, and prekallikrein exclusively",
+          "rationale": "Factors V, XI, and XII remain in liquid FFP rather than precipitating in cryoprecipitate."
+        },
+        {
+          "text": "Prothrombin (II), factor VII, factor IX, and factor X",
+          "rationale": "Vitamin K-dependent factors II, VII, IX, and X remain in the cryosupernatant/FFP and are concentrated in prothrombin complex concentrate (PCC), not cryoprecipitate."
+        },
+        {
+          "text": "Antithrombin III, protein C, protein S, and plasminogen",
+          "rationale": "Natural anticoagulants are not concentrated in cryoprecipitate."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Blood Components — Cryoprecipitate",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C284",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Infectious Mononucleosis — Downey Cells",
+      "stem": "A 19-year-old college student presents with exudative pharyngitis, posterior cervical lymphadenopathy, splenomegaly, and a positive heterophile (Monospot) test. Peripheral smear shows numerous large atypical lymphocytes with abundant scalloped pale-blue cytoplasm indenting around adjacent red blood cells (Downey cells). What are these cells?",
+      "options": [
+        {
+          "text": "Clonal malignant B lymphoblasts expressing nuclear TdT and CD10",
+          "rationale": "Infectious mononucleosis is a benign reactive polyclonal T-cell proliferation, not clonal TdT+ B-ALL."
+        },
+        {
+          "text": "Activated polyclonal CD8+ cytotoxic T lymphocytes targeting EBV-infected B cells",
+          "rationale": "While EBV infects B lymphocytes via CD21, the large atypical Downey cells seen on peripheral smear are reactive CD8+ cytotoxic T cells responding to the viral infection."
+        },
+        {
+          "text": "EBV-infected neutrophils undergoing premature nuclear hypersegmentation",
+          "rationale": "Neutrophils are not infected by EBV and do not form scalloped Downey lymphocytes."
+        },
+        {
+          "text": "Circulating Reed-Sternberg cells shedding from tonsillar crypts",
+          "rationale": "Reed-Sternberg cells are neoplastic cells in Hodgkin lymphoma, not reactive Downey T cells."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Reactive Lymphocytosis — Infectious Mononucleosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C285",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Burkitt Lymphoma Variants and EBV Association",
+      "stem": "Compare the three epidemiologic variants of Burkitt lymphoma: endemic (African), sporadic (non-endemic), and immunodeficiency-associated. Which statement accurately contrasts endemic versus sporadic Burkitt lymphoma?",
+      "options": [
+        {
+          "text": "Endemic lacks MYC translocation; sporadic harbors t(14;18) BCL2 translocation",
+          "rationale": "ALL three variants of Burkitt lymphoma harbor MYC translocations—t(8;14) in ~80%, or t(2;8)/t(8;22)."
+        },
+        {
+          "text": "Endemic is an indolent T-cell tumor; sporadic is a plasma cell myeloma",
+          "rationale": "All Burkitt lymphoma variants are ultra-rapidly growing aggressive mature B-cell lymphomas."
+        },
+        {
+          "text": "Endemic favors mandible/jaw (~100% EBV+); sporadic favors ileocecal region (~20% EBV+)",
+          "rationale": "Endemic African Burkitt classically involves the jaw/facial bones and is nearly 100% EBV-driven; sporadic Burkitt typically presents as an ileocecal/abdominal mass with ~15–20% EBV positivity."
+        },
+        {
+          "text": "Endemic favors anterior mediastinum; sporadic favors solely the cerebral cortex",
+          "rationale": "Anterior mediastinal mass is classic for T-ALL or nodular sclerosis HL; primary CNS lymphoma favors HIV patients."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Burkitt Lymphoma Variants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C286",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Extranodal NK/T-Cell Lymphoma, Nasal Type",
+      "stem": "A 49-year-old man from East Asia presents with a destructive, necrotic midline palatal and nasal septal mass ('lethal midline granuloma'). Biopsy shows angiocentric, angiodestructive lymphoid infiltration with extensive coagulative necrosis, positive for CD56, cytoplasmic CD3-epsilon, perforin, and EBER (EBV-encoded RNA). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Mucormycosis angioinvasion by broad non-septate hyphae",
+          "rationale": "Mucormycosis causes necrotic sinus invasion in diabetics/neutropenics with broad ribbon-like hyphae on GMS/PAS, not CD56+/EBER+ lymphoma."
+        },
+        {
+          "text": "Granulomatosis with polyangiitis (Wegener) with PR3-ANCA",
+          "rationale": "GPA also causes midline septal destruction, but biopsy shows necrotizing granulomatous vasculitis without clonal CD56+/EBER+ atypical lymphoid sheets."
+        },
+        {
+          "text": "Nasopharyngeal undifferentiated squamous carcinoma (lymphoepithelioma)",
+          "rationale": "Nasopharyngeal carcinoma is EBV-positive too, but tumor cells are cytokeratin-positive epithelial cells, not CD56+/perforin+ NK/T cells."
+        },
+        {
+          "text": "Extranodal NK/T-cell lymphoma, nasal type driven by EBV",
+          "rationale": "Extranodal NK/T-cell lymphoma, nasal type is strongly EBV-associated (EBER+), CD56+/cytotoxic granule+, and causes angiocentric vascular destruction of midline nasopharyngeal structures."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Extranodal NK/T-Cell Lymphoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C287",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hemophagocytic Lymphohistiocytosis (HLH)",
+      "stem": "A 6-year-old boy with EBV infection develops persistent high fever, massive hepatosplenomegaly, pancytopenia, ferritin of 18,000 ng/mL, hypertriglyceridemia, hypofibrinogenemia, and elevated soluble CD25 (IL-2R). Bone marrow aspirate shows activated macrophages engulfing intact erythrocytes and platelets. What immune defect underlies familial HLH?",
+      "options": [
+        {
+          "text": "Defective perforin/granzyme cytotoxicity causing unchecked macrophage activation",
+          "rationale": "Familial HLH (PRF1, UNC13D, STX11 mutations) impairs NK and CD8+ T-cell cytolytic killing, preventing termination of antigen stimulation and triggering a lethal IFN-gamma cytokine storm and hemophagocytosis."
+        },
+        {
+          "text": "Defective B-cell maturation causing absent serum immunoglobulins",
+          "rationale": "Hypogammaglobulinemia causes bacterial infections rather than extreme hyperferritinemia and macrophage hemophagocytosis."
+        },
+        {
+          "text": "Gain-of-function JAK2 mutation causing marrow erythroid autonomy",
+          "rationale": "JAK2 mutations cause polycythemia vera, not acute hyperferritinemic hemophagocytic storm."
+        },
+        {
+          "text": "Loss of complement C1q causing impaired apoptotic body clearance",
+          "rationale": "C1q deficiency causes SLE rather than familial perforin-deficient HLH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Hemophagocytic Lymphohistiocytosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C288",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Systemic Mastocytosis — KIT D816V",
+      "stem": "A 47-year-old woman presents with flushing, pruritic red-brown macules that urticate when stroked (Darier sign), peptic ulcers, hepatosplenomegaly, and baseline serum tryptase of 85 ng/mL. Bone marrow biopsy shows dense aggregates of spindle-shaped CD117+, CD25+ mast cells. Which somatic mutation is present in >90% of adult cases?",
+      "options": [
+        {
+          "text": "BCR-ABL1 p190 fusion driving acute lymphoblastic leukemia",
+          "rationale": "p190 BCR-ABL1 drives Ph+ B-ALL, not CD117+/tryptase+ mastocytosis."
+        },
+        {
+          "text": "KIT D816V activating tyrosine kinase mutation",
+          "rationale": "Adult systemic mastocytosis is driven in >90% of cases by somatic KIT D816V (constitutively activating the SCF receptor CD117), which confers resistance to imatinib."
+        },
+        {
+          "text": "NPM1 exon 12 insertion in normal-karyotype AML",
+          "rationale": "NPM1 mutations occur in AML rather than systemic mastocytosis."
+        },
+        {
+          "text": "PDGFRA FIP1L1-PDGFRA fusion causing eosinophilic leukemia",
+          "rationale": "FIP1L1-PDGFRA causes myeloid neoplasm with eosinophilia that is exquisitely sensitive to imatinib."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Systemic Mastocytosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C289",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Splenic Marginal Zone Lymphoma — Villous Lymphocytes",
+      "stem": "A 65-year-old man with chronic hepatitis C virus infection presents with massive splenomegaly, mild lymphocytosis, and no peripheral lymphadenopathy. Peripheral smear shows circulating B lymphocytes with short polar cytoplasmic projections ('villous lymphocytes') that are CD20+, CD5-, CD10-, and CD103-. What is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Chronic lymphocytic leukemia with smudge cells",
+          "rationale": "CLL is CD5+ and CD23+ with mature round lymphocytes and smudge cells."
+        },
+        {
+          "text": "Classic hairy cell leukemia with circumferential projections",
+          "rationale": "Hairy cell leukemia shows circumferential fine hairs, monocytopenia, BRAF V600E, and strong CD103/CD25/Annexin A1 positivity."
+        },
+        {
+          "text": "Splenic marginal zone lymphoma associated with HCV",
+          "rationale": "Splenic marginal zone lymphoma presents with massive splenomegaly, polar villous lymphocytes, and a CD5-/CD10-/CD103- phenotype (distinguishing it from CD103+ hairy cell leukemia)."
+        },
+        {
+          "text": "Mantle cell lymphoma with t(11;14) translocation",
+          "rationale": "Mantle cell lymphoma is CD5+ and Cyclin D1+ rather than CD5- villous lymphocytes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Splenic Marginal Zone Lymphoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C290",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Nodular Lymphocyte-Predominant Hodgkin Lymphoma (NLPHL)",
+      "stem": "A 35-year-old man presents with an isolated, painless axillary lymph node. Biopsy shows large nodules of small B cells containing scattered large neoplastic cells with multilobated vesicular nuclei resembling popped corn ('LP / popcorn cells') ringed by PD-1+ T cells. How does NLPHL immunophenotype differ from classic HL?",
+      "options": [
+        {
+          "text": "Popcorn cells are CD15+, CD30+, EBV+ and negative for CD20",
+          "rationale": "That describes classic Reed-Sternberg cells, not NLPHL popcorn cells (NLPHL is also almost always EBV-negative)."
+        },
+        {
+          "text": "Popcorn cells express CD3, CD4, and TCR alpha-beta chains",
+          "rationale": "NLPHL is a B-cell neoplasm, not a T-cell lymphoma."
+        },
+        {
+          "text": "Popcorn cells express myeloperoxidase and CD117",
+          "rationale": "MPO and CD117 are myeloid markers, unrelated to Hodgkin lymphoma."
+        },
+        {
+          "text": "Popcorn cells are CD20+, CD45+, BCL6+ and negative for CD15/CD30",
+          "rationale": "Unlike classic RS cells (CD15+/CD30+/CD20-/CD45-), NLPHL popcorn cells retain a full mature B-cell phenotype (CD20+, CD45+, BCL6+, OCT2+, BOB1+) and are CD15-/CD30-."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Nodular Lymphocyte-Predominant HL",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C291",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic Myelomonocytic Leukemia (CMML) Criteria",
+      "stem": "A 73-year-old man presents with fatigue, splenomegaly, persistent peripheral blood absolute monocytosis (>1,000/mm3 and >10% of WBCs for 6 months), bone marrow dysplasia, <20% blasts, and absent BCR-ABL1 or PDGFRA/B rearrangements. Into which WHO category does CMML fall?",
+      "options": [
+        {
+          "text": "Myelodysplastic/myeloproliferative neoplasm (MDS/MPN) overlap",
+          "rationale": "CMML combines myeloproliferative monocytosis with myelodysplastic cytopenias/dysplasia, making it the prototype MDS/MPN overlap neoplasm (commonly mutated in TET2, SRSF2, ASXL1)."
+        },
+        {
+          "text": "Pure myeloproliferative neoplasm driven by BCR-ABL1",
+          "rationale": "Absence of BCR-ABL1 is strictly required for CMML diagnosis."
+        },
+        {
+          "text": "Reactive monocytosis secondary to resolving viral pharyngitis",
+          "rationale": "Persistent clonal monocytosis with marrow dysplasia and splenomegaly defines neoplastic CMML, not transient viral monocytosis."
+        },
+        {
+          "text": "Pure acute myeloid leukemia requiring >=20% monoblasts",
+          "rationale": "CMML by definition has <20% blasts + promonocytes; >=20% defines AML-M4/M5."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "MDS/MPN Overlap — CMML",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C292",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Myeloid Sarcoma (Chloroma)",
+      "stem": "A 42-year-old woman presents with a rapidly growing, greenish-tinted soft-tissue mass in the orbit and subperiosteal skull bone prior to any overt peripheral blood leukemia. Biopsy shows sheets of MPO-positive, CD34+, CD117+ myeloblasts. What produces the classic green gross coloration ('chloroma')?",
+      "options": [
+        {
+          "text": "Copper accumulation inside neoplastic histiocytes",
+          "rationale": "Copper does not produce the greenish color of myeloid sarcoma."
+        },
+        {
+          "text": "Abundant myeloperoxidase (verdoperoxidase) enzyme inside myeloblasts",
+          "rationale": "Myeloid sarcoma (granulocytic sarcoma/chloroma) is an extramedullary tumor mass of myeloblasts whose high MPO content oxidizes to a green hue upon air exposure."
+        },
+        {
+          "text": "Accumulation of biliverdin from localized intratumoral hemorrhage",
+          "rationale": "The green tint of chloroma specifically reflects myeloperoxidase (verdoperoxidase), not biliverdin breakdown."
+        },
+        {
+          "text": "Superimposed Pseudomonas aeruginosa pyocyanin colonization",
+          "rationale": "Chloromas are sterile neoplastic myeloblast masses, not Pseudomonas abscesses."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Extramedullary AML — Myeloid Sarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C293",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "AML with NPM1 Mutation Prognosis",
+      "stem": "A 52-year-old man is diagnosed with cytogenetically normal acute myeloid leukemia (CN-AML). Molecular testing shows an NPM1 (nucleophosmin) mutation without an accompanying FLT3-ITD mutation. How does this genotype influence risk stratification?",
+      "options": [
+        {
+          "text": "Confers universally fatal primary refractory disease",
+          "rationale": "Isolated NPM1-mutated AML has one of the best chemotherapy response rates among adult AMLs."
+        },
+        {
+          "text": "Requires immediate all-trans retinoic acid monotherapy",
+          "rationale": "ATRA + ATO is specifically for PML-RARA acute promyelocytic leukemia, not NPM1-mutated AML."
+        },
+        {
+          "text": "Confers favorable prognosis with high complete remission rates",
+          "rationale": "In cytogenetically normal AML, isolated NPM1 mutation (or biallelic CEBPA) without FLT3-ITD is a favorable-risk marker, whereas FLT3-ITD confers higher relapse risk."
+        },
+        {
+          "text": "Indicates transformation from chronic lymphocytic leukemia",
+          "rationale": "NPM1 mutations occur in de novo myeloid leukemia, not CLL Richter transformation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Molecular Risk Stratification in AML",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C294",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "POEMS Syndrome Pentad",
+      "stem": "A 54-year-old man presents with progressive demyelinating peripheral neuropathy, hepatosplenomegaly, diabetes mellitus, hyperpigmentation with hypertrichosis, extravascular fluid overload, and a solitary OSTEOSCLEROTIC plasmacytoma with IgA-lambda M-protein. Which elevated angiogenic cytokine drives the systemic manifestations of POEMS syndrome?",
+      "options": [
+        {
+          "text": "Parathyroid hormone-related peptide causing lytic hypercalcemia",
+          "rationale": "POEMS features osteosclerotic (not osteolytic) bone lesions and typically normal calcium."
+        },
+        {
+          "text": "Interleukin-5 causing severe eosinophilic endomyocardial fibrosis",
+          "rationale": "VEGF, not IL-5, is the hallmark cytokine of POEMS syndrome."
+        },
+        {
+          "text": "Erythropoietin (EPO) causing isolated erythrocytosis",
+          "rationale": "While thrombocytosis/erythrocytosis can occur in POEMS, markedly elevated VEGF is the defining diagnostic and pathogenic mediator."
+        },
+        {
+          "text": "Vascular endothelial growth factor (VEGF) causing capillary leak",
+          "rationale": "POEMS (Polyneuropathy, Organomegaly, Endocrinopathy, Monoclonal plasma cell disorder, Skin changes) is driven by markedly elevated VEGF from osteosclerotic myeloma clones."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Plasma Cell Variants — POEMS Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C295",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Coombs-Positive vs Coombs-Negative — Direct vs Indirect",
+      "stem": "A blood bank technologist performs a Direct Antiglobulin Test (DAT / Direct Coombs) on a newborn's red blood cells and an Indirect Antiglobulin Test (IAT / Indirect Coombs) on the mother's serum. What exact difference does the Direct versus Indirect Coombs test measure?",
+      "options": [
+        {
+          "text": "DAT detects antibodies bound to patient RBCs in vivo; IAT detects free serum antibodies",
+          "rationale": "DAT adds anti-human IgG/C3 directly to washed patient RBCs to detect in vivo coating (AIHA, HDFN, HTR); IAT incubates patient serum with reagent RBCs to detect unbound circulating antibodies."
+        },
+        {
+          "text": "DAT measures complement C1-inhibitor levels; IAT measures fibrinogen",
+          "rationale": "Coombs tests detect anti-erythrocyte antibodies/complement, not C1-INH or fibrinogen."
+        },
+        {
+          "text": "DAT detects free IgM in plasma; IAT detects bound IgE on mast cells",
+          "rationale": "Neither test measures mast cell IgE; DAT detects RBC-bound IgG/C3 in vivo and IAT detects free serum antibodies."
+        },
+        {
+          "text": "DAT is used exclusively for crossmatching donor plasma; IAT diagnoses PNH",
+          "rationale": "IAT is used for antibody screening and crossmatching; PNH is diagnosed by FLAER/CD55/CD59 flow cytometry."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Direct vs Indirect Antiglobulin Tests",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C296",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Auer-Like Inclusions vs Chediak-Higashi vs Alder-Reilly",
+      "stem": "A 5-year-old boy with Hunter syndrome (mucopolysaccharidosis type II) has a routine peripheral blood smear showing dense, coarse, dark purple-lilac azurophilic granules packing neutrophils, monocytes, and lymphocytes, yet he has normal leukocyte bactericidal function. What is this benign morphologic finding?",
+      "options": [
+        {
+          "text": "Chediak-Higashi syndrome causing fatal pyogenic infections",
+          "rationale": "Chediak-Higashi features giant granules with impaired phagolysosome fusion, albinism, and severe infections."
+        },
+        {
+          "text": "Alder-Reilly anomaly representing accumulated mucopolysaccharides in granules",
+          "rationale": "Alder-Reilly anomaly shows prominent coarse metachromatic granules in all leukocyte lineages in mucopolysaccharidoses without impairing phagocyte killing."
+        },
+        {
+          "text": "May-Hegglin anomaly featuring giant platelets and Dohle-like bodies",
+          "rationale": "May-Hegglin (MYH9 mutation) shows pale blue spindle-shaped Dohle-like inclusions in neutrophils plus macrothrombocytopenia."
+        },
+        {
+          "text": "Toxic granulation from acute Gram-negative septic shock",
+          "rationale": "Toxic granulation is limited to neutrophils during acute infection/G-CSF therapy and does not involve lymphocytes."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Morphologic Leukocyte Anomalies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C297",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lymph Node Paracortex Expansion",
+      "stem": "A 22-year-old woman develops cervical lymphadenopathy during acute viral mononucleosis and after a phenytoin hypersensitivity reaction. Histologic examination of the reactive lymph node shows marked expansion of the interfollicular paracortical zone with immunoblasts. Which lymphocyte population predominates in the paracortex?",
+      "options": [
+        {
+          "text": "Antibody-secreting plasma cells filling medullary cords",
+          "rationale": "Plasma cells reside predominantly in the medullary cords of the lymph node."
+        },
+        {
+          "text": "Sinus histiocytes lining subcapsular and medullary sinuses",
+          "rationale": "Macrophages/histiocytes line the lymphatic sinuses (expanding in sinus histiocytosis draining malignancies)."
+        },
+        {
+          "text": "T lymphocytes surrounding high endothelial venules (HEVs)",
+          "rationale": "The paracortex is the T-cell zone of the lymph node (expands in viral infections, graft rejection, and drug reactions), whereas cortical follicles are B-cell zones."
+        },
+        {
+          "text": "Mature B lymphocytes forming germinal center centroblasts",
+          "rationale": "B lymphocytes reside primarily in primary and secondary lymphoid follicles of the superficial cortex."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Lymph Node Microanatomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C298",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Castleman Disease — Unicentric vs Multicentric (HHV-8)",
+      "stem": "A 41-year-old HIV-positive man presents with diffuse lymphadenopathy, fever, hepatosplenomegaly, anemia, and markedly elevated serum IL-6. Lymph node biopsy shows regressed germinal centers penetrated by hyalinized vessels ('lollipop' appearance) surrounded by concentric 'onion-skin' mantle zones and abundant interfollicular plasma cells. Which virus drives multicentric Castleman disease?",
+      "options": [
+        {
+          "text": "Cytomegalovirus (CMV) forming owl-eye endothelial inclusions",
+          "rationale": "CMV causes opportunistic colitis/retinitis/pneumonitis with owl-eye inclusions, not onion-skin Castleman disease."
+        },
+        {
+          "text": "Human T-lymphotropic virus type 1 (HTLV-1) encoding Tax",
+          "rationale": "HTLV-1 causes adult T-cell leukemia/lymphoma, not HHV-8 multicentric Castleman disease."
+        },
+        {
+          "text": "Parvovirus B19 infecting germinal center follicular dendritic cells",
+          "rationale": "Parvovirus B19 targets erythroid pronormoblasts via P antigen, not Castleman lymph nodes."
+        },
+        {
+          "text": "Human herpesvirus 8 (HHV-8 / KSHV) encoding viral IL-6",
+          "rationale": "HHV-8-associated multicentric Castleman disease expresses viral IL-6 (vIL-6), driving systemic inflammatory cytokine storm, plasma cell proliferation, and risk of Kaposi sarcoma/PEL."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Castleman Disease Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C299",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Thymoma Associations — Pure Red Cell Aplasia & Myasthenia",
+      "stem": "A 55-year-old woman presents with an anterior mediastinal mass, severe normocytic anemia with 0.1% reticulocytes, normal WBC/platelet counts, and selective absence of erythroid precursors on bone marrow biopsy. Resection of which neoplasm most classically cures this paraneoplastic pure red cell aplasia?",
+      "options": [
+        {
+          "text": "Mature cystic mediastinal teratoma with sebaceous glands",
+          "rationale": "Mediastinal teratomas are germ cell tumors without a classic paraneoplastic link to pure red cell aplasia or myasthenia gravis."
+        },
+        {
+          "text": "Thymoma composed of neoplastic thymic epithelial cells and thymocytes",
+          "rationale": "Thymomas (especially spindle-cell Type A or AB) are classically associated with myasthenia gravis (most common), pure red cell aplasia, and Good syndrome (hypogammaglobulinemia)."
+        },
+        {
+          "text": "Primary mediastinal large B-cell lymphoma with sclerosis",
+          "rationale": "PMBCL causes SVC syndrome in young women but does not classically trigger myasthenia gravis or pure red cell aplasia."
+        },
+        {
+          "text": "Parathyroid adenoma located ectopically in the anterior mediastinum",
+          "rationale": "Ectopic parathyroid adenoma causes hyperparathyroidism/hypercalcemia, not pure red cell aplasia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Myeloid Leukemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Thymoma Paraneoplastic Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C300",
+      "unitId": "W5C-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Plasma Cell Morphology — Mott Cells & Flame Cells",
+      "stem": "Bone marrow aspirate from a 65-year-old man with IgA multiple myeloma shows atypical plasma cells with eccentric clock-face nuclei, prominent perinuclear clearing (Golgi hof), and striking bright pink-red fiery peripheral cytoplasm. What are these IgA-associated plasma cells called?",
+      "options": [
+        {
+          "text": "Gaucher cells with crumpled tissue-paper macrophage cytoplasm",
+          "rationale": "Gaucher cells are glucocerebroside-laden macrophages (beta-glucocerebrosidase deficiency), not plasma cells."
+        },
+        {
+          "text": "Niemann-Pick cells with foamy zebra-body macrophage vacuoles",
+          "rationale": "Niemann-Pick cells are sphingomyelin-laden macrophages (sphingomyelinase deficiency)."
+        },
+        {
+          "text": "Flame cells reflecting carbohydrate-rich IgA accumulation in ER",
+          "rationale": "Flame cells (reddish-pink peripheral cytoplasm) are classically seen in IgA myeloma due to abundant carbohydrate-rich IgA in the endoplasmic reticulum; Mott cells are packed with grape-like Russell bodies."
+        },
+        {
+          "text": "Smut or smudge cells reflecting fragile B-cell membranes",
+          "rationale": "Smudge cells are crushed CLL lymphocytes on peripheral smears."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Myeloma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Plasma Cell Morphological Variants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

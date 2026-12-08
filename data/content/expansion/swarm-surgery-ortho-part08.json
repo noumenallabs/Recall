@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-surgery-ortho-part08",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5H351",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Compartment Syndrome Earliest Clinical Sign",
+      "stem": "Eight hours after intramedullary nailing of a closed tibial shaft fracture, a 26-year-old man complains of escalating severe leg pain poorly responsive to IV morphine and intense pain on passive dorsiflexion of his toes. Dorsalis pedis pulse is still 2+ palpable. What is the diagnosis and immediate action?",
+      "options": [
+        {
+          "text": "Acute compartment syndrome; remove dressings and perform urgent four-compartment fasciotomy",
+          "rationale": "Pain out of proportion and pain on passive stretch are the earliest signs of acute compartment syndrome (pulses remain intact until very late!); delta-P (DBP - compartment pressure) <=30 mm Hg confirms it—split casts/dressings immediately and perform emergent four-compartment fasciotomy."
+        },
+        {
+          "text": "Normal postoperative fracture pain; increase IV opioid PCA",
+          "rationale": "Masking compartment syndrome with higher opioids while ignoring passive stretch pain leads to Volkmann ischemia and amputation."
+        },
+        {
+          "text": "Acute popliteal artery thrombosis; await CT angiography",
+          "rationale": "A 2+ palpable dorsalis pedis pulse rules out complete arterial occlusion; waiting for CTA delays limb-saving fasciotomy."
+        },
+        {
+          "text": "Deep vein thrombosis; start therapeutic enoxaparin infusion",
+          "rationale": "Anticoagulation increases intracompartmental hematoma and worsens acute compartment syndrome."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Acute Compartment Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556153/",
+          "locator": "Diagnosis and Fasciotomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H352",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Colles Fracture Classic Deformities",
+      "stem": "A 64-year-old postmenopausal woman falls onto an outstretched hand (FOOSH) and presents with a 'dinner-fork' deformity of her right wrist. Which radiographic displacements define a classic Colles fracture?",
+      "options": [
+        {
+          "text": "Intra-articular fracture of the radial styloid process alone",
+          "rationale": "An isolated oblique fracture of the radial styloid is a Chauffeur (Hutchinson) fracture."
+        },
+        {
+          "text": "Extra-articular distal radius fracture with dorsal tilt and dorsal displacement",
+          "rationale": "Colles fracture is an extra-articular distal radius fracture (~2 cm proximal to joint) with dorsal angulation/tilt, dorsal displacement, radial deviation, radial shortening, and supination (producing the dinner-fork deformity)."
+        },
+        {
+          "text": "Intra-articular dorsal or volar rim fracture with carpal subluxation",
+          "rationale": "An intra-articular shear fracture of the distal radius rim with carpal subluxation defines a Barton fracture."
+        },
+        {
+          "text": "Extra-articular distal radius fracture with volar tilt and displacement",
+          "rationale": "Volar displacement/angulation (garden-spade deformity) defines a Smith (reverse Colles) fracture."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Colles Fracture",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553071/",
+          "locator": "Colles Fracture Mechanics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H353",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Colles Fracture Late Tendon Rupture Complication",
+      "stem": "Six weeks after nonoperative cast immobilization of a minimally displaced Colles fracture, a 60-year-old woman suddenly loses the ability to actively extend the interphalangeal joint of her right thumb. Which tendon has ruptured?",
+      "options": [
+        {
+          "text": "Extensor digitorum communis (EDC) to the index finger",
+          "rationale": "EDC extends the MCP joints of fingers 2-5, not the thumb interphalangeal joint."
+        },
+        {
+          "text": "Flexor pollicis longus (FPL) tendon in the carpal tunnel",
+          "rationale": "FPL rupture occurs from prominent volar locking plates (Soong grade 2), not simple nonoperative Colles casting."
+        },
+        {
+          "text": "Extensor pollicis longus (EPL) tendon around Lister tubercle",
+          "rationale": "Attrition/ischemic rupture of the extensor pollicis longus tendon as it courses around Lister's dorsal tubercle is a classic late complication of nondisplaced or minimally displaced distal radius fractures."
+        },
+        {
+          "text": "Abductor pollicis longus (APL) in the first dorsal compartment",
+          "rationale": "APL abducts the thumb metacarpal and is involved in de Quervain tenosynovitis, not thumb IP extension loss."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Colles Fracture",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553071/",
+          "locator": "Complications of Colles Fracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H354",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Scaphoid Fracture Avascular Necrosis Risk",
+      "stem": "A 24-year-old man falls onto an outstretched hand and has tenderness in the anatomical snuffbox and on axial loading of the thumb. Initial wrist X-rays are completely normal. Why is thumb spica immobilization mandatory, and which pole of the scaphoid undergoes AVN?",
+      "options": [
+        {
+          "text": "Antegrade blood supply places the DISTAL pole at high risk of AVN",
+          "rationale": "Scaphoid perfusion is retrograde (distal to proximal), so the proximal pole—not distal pole—develops AVN."
+        },
+        {
+          "text": "Normal initial X-ray completely excludes scaphoid fracture",
+          "rationale": "Up to 15-20% of scaphoid fractures are radiographically occult on day 1 until bone resorption widens the fracture line at 10-14 days."
+        },
+        {
+          "text": "Scaphoid fractures always heal rapidly without immobilization",
+          "rationale": "Unrecognized scaphoid fractures have high nonunion and SNAC wrist osteoarthritis rates."
+        },
+        {
+          "text": "Retrograde blood supply places the PROXIMAL pole at high risk of AVN and nonunion",
+          "rationale": "The scaphoid receives retrograde blood supply from the dorsal carpal branch of the radial artery entering distally; waist/proximal-pole fractures deprive the proximal pole of blood. Normal initial X-rays still require thumb spica splint and repeat X-ray in 10-14 days (or early MRI)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Scaphoid Fracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H355",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Monteggia vs Galeazzi Fracture-Dislocation",
+      "stem": "A 30-year-old man is struck on the forearm with a baton. Radiographs show a fracture of the proximal third of the ulna accompanied by anterior dislocation of the radial head. What is this injury called, and which nerve is most commonly injured?",
+      "options": [
+        {
+          "text": "Essex-Lopresti injury; ulnar nerve at Guyon canal",
+          "rationale": "Essex-Lopresti = radial head fracture + interosseous membrane tear + DRUJ disruption."
+        },
+        {
+          "text": "Monteggia fracture-dislocation; posterior interosseous nerve (PIN)",
+          "rationale": "Monteggia = proximal Ulna fracture + Radial head dislocation (MUGR mnemonic: Monteggia Ulna, Galeazzi Radius); anterior radial head dislocation classically stretches the posterior interosseous nerve (pure motor finger/thumb drop without wrist drop)."
+        },
+        {
+          "text": "Holstein-Lewis fracture; radial nerve in spiral groove",
+          "rationale": "Holstein-Lewis is a distal-third humeral shaft spiral fracture entrapping the radial nerve."
+        },
+        {
+          "text": "Galeazzi fracture-dislocation; anterior interosseous nerve (AIN)",
+          "rationale": "Galeazzi = distal Radius shaft fracture + distal radioulnar joint (DRUJ) dislocation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Monteggia and Galeazzi Injuries",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H356",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Humeral Shaft Fracture Radial Nerve Palsy",
+      "stem": "A 32-year-old man sustains a closed mid-shaft spiral fracture of the humerus and presents with complete wrist drop, inability to extend fingers at the MCP joints, and numbness in the first dorsal web space. What is the initial management of the radial nerve palsy?",
+      "options": [
+        {
+          "text": "Functional bracing/observation; >85% are neurapraxia recovering spontaneously",
+          "rationale": "Radial nerve palsy in closed humeral shaft fractures (spiral groove / Holstein-Lewis) is usually neurapraxia (~85-90% recover spontaneously within 3-4 months); immediate exploration is reserved for OPEN fractures, vascular injury, or palsy appearing AFTER closed reduction."
+        },
+        {
+          "text": "Permanent wrist arthrodesis to prevent flexion contracture",
+          "rationale": "Dynamic wrist-extension splinting maintains joint mobility during spontaneous nerve recovery."
+        },
+        {
+          "text": "Immediate emergency surgical nerve exploration and grafting tonight",
+          "rationale": "Routine immediate exploration of closed humeral shaft radial nerve palsy yields no better recovery than observation and risks iatrogenic injury."
+        },
+        {
+          "text": "Immediate tendon transfers at the time of fracture presentation",
+          "rationale": "Tendon transfers (Brand/Boyes) are reserved only if nerve recovery fails after 6-12 months."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Humeral Shaft Fracture and Radial Nerve",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H357",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anterior Shoulder Dislocation Most Common Nerve",
+      "stem": "A 23-year-old rugby player falls with his right arm abducted and externally rotated, presenting with squared-off shoulder contour, humeral head palpable anteriorly, and loss of sensation over the lateral 'regimental badge' deltoid patch. Which nerve is injured?",
+      "options": [
+        {
+          "text": "Musculocutaneous nerve supplying biceps brachii",
+          "rationale": "Musculocutaneous injury causes weak elbow flexion/supination and lateral forearm numbness, less common than axillary nerve."
+        },
+        {
+          "text": "Suprascapular nerve supplying supraspinatus and infraspinatus",
+          "rationale": "Suprascapular nerve injury affects spinatus muscles without lateral deltoid skin numbness."
+        },
+        {
+          "text": "Radial nerve supplying triceps and wrist extensors",
+          "rationale": "Radial nerve injury occurs in humeral shaft fractures or crutch palsy, not classic anterior shoulder dislocation."
+        },
+        {
+          "text": "Axillary nerve (C5-C6) supplying deltoid and teres minor",
+          "rationale": "Anterior glenohumeral dislocation (>95% of shoulder dislocations) most commonly injures the axillary nerve, causing lateral deltoid anesthesia ('regimental badge') and deltoid weakness."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Anterior Shoulder Dislocation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H358",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Posterior Shoulder Dislocation Classic Triggers and X-Ray",
+      "stem": "A 35-year-old man presents after a generalized tonic-clonic seizure holding his left arm locked in internal rotation and adduction, unable to externally rotate. AP shoulder X-ray shows a symmetric rounded humeral head ('lightbulb sign'). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Anterior subcoracoid shoulder dislocation with abduction",
+          "rationale": "Anterior dislocation holds the arm slightly abducted and externally rotated."
+        },
+        {
+          "text": "Acromioclavicular joint separation with piano-key sign",
+          "rationale": "AC separation causes an elevated distal clavicle (piano-key sign) with preserved glenohumeral rotation."
+        },
+        {
+          "text": "Posterior shoulder dislocation (classic after seizures or electrocution)",
+          "rationale": "Posterior shoulder dislocation (<5% of shoulder dislocations) is classically caused by seizures, electric shock, or direct anterior blow; the arm is locked in internal rotation, AP X-ray shows the 'lightbulb sign' (and vacant glenoid), and axillary/Y-view confirms it."
+        },
+        {
+          "text": "Inferior shoulder dislocation (luxatio erecta) with arm overhead",
+          "rationale": "Luxatio erecta locks the arm hyperabducted straight overhead in a salute position."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Posterior Shoulder Dislocation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H359",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Femoral Neck Fracture Garden Classification and Treatment",
+      "stem": "A 78-year-old sedentary woman slips at home and presents with a shortened, externally rotated right leg. Hip radiograph shows a completely displaced intracapsular femoral neck fracture (Garden Type IV). What is the definitive surgical treatment?",
+      "options": [
+        {
+          "text": "Simple hip spica cast for 8 weeks",
+          "rationale": "Hip spica casting is used in young children with femoral shaft fractures, never elderly femoral neck fractures."
+        },
+        {
+          "text": "Nonoperative skeletal traction for 12 weeks in bed",
+          "rationale": "Prolonged bed rest in elderly hip fractures carries prohibitive mortality from DVT/PE, pneumonia, and decubitus ulcers."
+        },
+        {
+          "text": "Hip hemiarthroplasty",
+          "rationale": "Displaced intracapsular femoral neck fractures (Garden III/IV) disrupt the retinacular branches of the medial femoral circumflex artery, causing high AVN/nonunion rates; elderly patients undergo arthroplasty (hemiarthroplasty if low-demand, THA if active), whereas young patients (<60-65) get urgent anatomical reduction and internal fixation."
+        },
+        {
+          "text": "In-situ cannulated screws without reduction",
+          "rationale": "In-situ screw fixation is indicated for nondisplaced/valgus-impacted fractures (Garden I/II), not completely displaced Garden IV fractures in elderly patients."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Femoral Neck Fractures",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537347/",
+          "locator": "Garden Classification and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H360",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intertrochanteric vs Femoral Neck Fracture Blood Supply",
+      "stem": "An 80-year-old man sustains an unstable intertrochanteric (extracapsular) hip fracture. Why is internal fixation (cephalomedullary nail or sliding hip screw) preferred over hemiarthroplasty here, unlike displaced femoral neck fractures?",
+      "options": [
+        {
+          "text": "Intertrochanteric fractures never cause shortening or rotation",
+          "rationale": "Extracapsular intertrochanteric fractures actually produce GREATER external rotation (>45 deg) and shortening than intracapsular fractures."
+        },
+        {
+          "text": "Hip arthroplasty is technically impossible in patients over 75",
+          "rationale": "Arthroplasty is routinely performed in elderly patients for displaced femoral neck fractures."
+        },
+        {
+          "text": "Intertrochanteric fractures heal without surgery in 2 weeks",
+          "rationale": "Operative internal fixation within 24-48 hours is essential for early mobilization and mortality reduction."
+        },
+        {
+          "text": "Rich extracapsular metaphyseal blood supply gives low AVN and high union rates",
+          "rationale": "Intertrochanteric fractures occur in well-vascularized cancellous bone outside the joint capsule, sparing the retinacular vessels to the femoral head; thus AVN is rare (<2%) and internal fixation (PFNA/cephalomedullary nail or DHS) heals reliably."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Femoral Neck Fractures",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537347/",
+          "locator": "Intracapsular vs Extracapsular Hip Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H361",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Posterior Hip Dislocation Dashboard Injury",
+      "stem": "A 29-year-old unrestrained front-seat passenger strikes his flexed knee against the dashboard in a head-on collision. He presents with his right lower limb flexed, adducted, and internally rotated (FADIR). Which nerve is at highest risk, and what is the timing imperative?",
+      "options": [
+        {
+          "text": "Sciatic nerve (peroneal division); emergent closed reduction within 6 hours",
+          "rationale": "Posterior hip dislocation (~90% of hip dislocations) presents with Flexion, Adduction, Internal Rotation and risks sciatic nerve injury (~10-20%) and femoral head AVN (risk rises sharply if reduction is delayed >6 hours)."
+        },
+        {
+          "text": "Obturator nerve; observation in skin traction for 1 week",
+          "rationale": "Delayed reduction beyond 6-12 hours markedly increases avascular necrosis of the femoral head."
+        },
+        {
+          "text": "Lateral femoral cutaneous nerve; immediate total hip replacement",
+          "rationale": "Urgent closed reduction under sedation (Allis maneuver) is the emergency priority, not immediate THA."
+        },
+        {
+          "text": "Femoral nerve; elective reduction within 48 hours",
+          "rationale": "Anterior hip dislocation presents with flexion, abduction, external rotation (FABER) and risks the femoral neurovascular bundle."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Posterior Hip Dislocation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H362",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Knee Dislocation Popliteal Artery Imperative",
+      "stem": "A 33-year-old man suffers a high-energy multiligamentous knee dislocation (reduced spontaneously at the scene). Even if his dorsalis pedis pulse appears palpable initially, what life- and limb-saving vascular evaluation is mandatory?",
+      "options": [
+        {
+          "text": "Immediate arthroscopic ACL reconstruction within 12 hours",
+          "rationale": "Vascular integrity and soft tissue stability take absolute priority over elective ligament reconstruction."
+        },
+        {
+          "text": "Ankle-brachial index (ABI) and CT angiography for occult popliteal artery injury",
+          "rationale": "Up to 30-40% of knee dislocations injure the tethered popliteal artery (intimal flap can initially preserve pulses before thrombosing); serial vascular exams, ABI (<0.9 mandates immediate CTA), and low threshold for CTA are essential alongside peroneal nerve assessment."
+        },
+        {
+          "text": "Immediate discharge in a hinged knee brace with outpatient MRI",
+          "rationale": "Missing an occult popliteal artery intimal tear leads to delayed thrombosis and >80% amputation rate if ischemic >8 hours."
+        },
+        {
+          "text": "Isolated plain knee radiographs without vascular assessment",
+          "rationale": "Plain X-rays may look normal after spontaneous reduction and cannot exclude popliteal artery injury."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Knee Dislocation Vascular Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H363",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gustilo-Anderson Open Fracture Type IIIB vs IIIC",
+      "stem": "A motorcyclist sustains an open tibial shaft fracture with a 14-cm contaminated wound, extensive periosteal stripping requiring a free latissimus dorsi muscle flap for coverage, and intact distal pulses (ABI 1.0). What is the Gustilo-Anderson grade?",
+      "options": [
+        {
+          "text": "Gustilo-Anderson Type IIIC (arterial injury requiring repair)",
+          "rationale": "Type IIIC is defined specifically by an arterial injury requiring repair to salvage the limb."
+        },
+        {
+          "text": "Gustilo-Anderson Type IIIA (adequate local soft tissue coverage)",
+          "rationale": "Type IIIA allows adequate local soft-tissue coverage without needing a rotational or free flap."
+        },
+        {
+          "text": "Gustilo-Anderson Type II (wound 1-10 cm without stripping)",
+          "rationale": "Type II has a 1-10 cm laceration without extensive soft-tissue damage, flaps, or periosteal stripping."
+        },
+        {
+          "text": "Gustilo-Anderson Type IIIB (extensive soft tissue loss needing flap, intact vessels)",
+          "rationale": "Gustilo IIIA = >10 cm/high-energy with adequate soft tissue for primary closure; IIIB = periosteal stripping/bone exposure requiring flap coverage; IIIC = ANY open fracture with arterial injury requiring vascular repair regardless of wound size."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gustilo-Anderson Open Fracture Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H364",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Open Fracture Antibiotic Prophylaxis",
+      "stem": "A 34-year-old man arrives 45 minutes after a Gustilo Type IIIA open tibial fracture sustained on a highway. What is the single most important early medical intervention shown to reduce deep fracture-related infection?",
+      "options": [
+        {
+          "text": "Topical antibiotic powder alone without systemic IV therapy",
+          "rationale": "Systemic IV antibiotics are mandatory; topical agents alone are inadequate."
+        },
+        {
+          "text": "Oral cephalexin started after definitive intramedullary nailing",
+          "rationale": "Immediate intravenous broad-spectrum prophylaxis in the ED is required, not delayed oral therapy."
+        },
+        {
+          "text": "Immediate IV cefazolin plus aminoglycoside (or piperacillin-tazobactam) within 1 hour",
+          "rationale": "Prompt IV antibiotic administration (<1 hour of arrival) is the single strongest modifiable factor reducing open fracture infection: Type I/II get cefazolin; Type III adds gram-negative coverage (gentamicin or piperacillin-tazobactam), and farm/soil contamination adds penicillin/metronidazole for Clostridium."
+        },
+        {
+          "text": "Delaying antibiotics until intraoperative deep cultures are obtained",
+          "rationale": "Delaying IV antibiotics beyond 1-3 hours dramatically increases deep osteomyelitis and infection rates."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Open Fracture Antibiotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H365",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary vs Secondary Bone Fracture Healing",
+      "stem": "How does primary (direct) bone healing achieved by absolute stability (compression plating) differ from secondary (indirect) bone healing achieved by relative stability (casting or intramedullary nailing)?",
+      "options": [
+        {
+          "text": "Secondary healing occurs exclusively in cranial vault bones",
+          "rationale": "Secondary endochondral healing is the standard pathway for long-bone fractures treated with casts or IM nails."
+        },
+        {
+          "text": "Primary heals via Haversian cutting cones without callus; secondary heals via endochondral callus",
+          "rationale": "Absolute stability (anatomical reduction + lag screw/compression plate) produces direct osteonal (Haversian) remodeling with NO visible callus; relative stability (cast, IM nail, bridge plate) heals via hematoma -> soft cartilaginous callus -> hard woven bone callus -> remodeling."
+        },
+        {
+          "text": "Primary produces massive external callus; secondary produces zero callus",
+          "rationale": "This reverses primary (no callus) and secondary (abundant endochondral callus) fracture healing."
+        },
+        {
+          "text": "Primary healing requires visible fracture gap >5 mm",
+          "rationale": "Primary bone healing requires intimate cortical contact (<0.01 mm) and rigid zero-strain compression."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Fracture Healing Biology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H366",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypertrophic vs Atrophic Nonunion Management",
+      "stem": "Nine months after cast treatment of a tibial shaft fracture, a 45-year-old man has persistent pain and motion at the fracture site. Radiographs show abundant 'elephant-foot' callus around a persistent radiolucent fracture line. What type of nonunion is this, and what is the primary treatment?",
+      "options": [
+        {
+          "text": "Hypertrophic nonunion (viable biology, inadequate stability); rigid mechanical stabilization",
+          "rationale": "Hypertrophic ('elephant-foot') nonunion has good blood supply and osteogenic biology attempting to heal, but fails due to excessive motion—it needs rigid fixation (IM nail/compression plate) without necessarily needing bone graft. Atrophic ('pencil-tip') nonunion lacks biology/vascularity and needs debridement + bone grafting + fixation."
+        },
+        {
+          "text": "Atrophic nonunion (avascular biology); massive vascularized fibular graft",
+          "rationale": "Atrophic nonunion shows tapered, resorbed bone ends with zero callus, not abundant elephant-foot callus."
+        },
+        {
+          "text": "Infected septic nonunion; immediate below-knee amputation",
+          "rationale": "Elephant-foot callus indicates mechanical instability in a viable fracture, not automatic amputation."
+        },
+        {
+          "text": "Normal delayed union; remove all support and allow full running",
+          "rationale": "Removing stability worsens motion and perpetuates a hypertrophic nonunion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Fracture Nonunion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H367",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Seddon Nerve Injury Classification",
+      "stem": "A patient develops radial nerve palsy after a closed humeral fracture. Electrodiagnostic studies show localized focal demyelination with intact axons and intact connective tissue sheaths, predicting complete recovery within 6-12 weeks without Wallerian degeneration. Which Seddon class is this?",
+      "options": [
+        {
+          "text": "Neurapraxia (focal demyelination, intact axon, no Wallerian degeneration)",
+          "rationale": "Seddon classification: Neurapraxia = focal myelin block, intact axon, NO Wallerian degeneration, rapid full recovery; Axonotmesis = axon disrupted with intact endoneurium/epineurium, Wallerian degeneration occurs, regenerates ~1 mm/day; Neurotmesis = complete nerve transection requiring surgical repair."
+        },
+        {
+          "text": "Neurotmesis (complete transection of all nerve sheaths)",
+          "rationale": "Neurotmesis is complete structural division with zero chance of spontaneous functional recovery without surgical repair."
+        },
+        {
+          "text": "Complex regional pain syndrome (sympathetic dystrophy)",
+          "rationale": "CRPS is an autonomic pain disorder, not a Seddon peripheral nerve injury grade."
+        },
+        {
+          "text": "Axonotmesis (axonal disruption with Wallerian degeneration)",
+          "rationale": "Axonotmesis involves axonal rupture and distal Wallerian degeneration, recovering slowly at ~1 mm/day."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Peripheral Nerve Injury Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H368",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ulnar Nerve Paradox High vs Low Lesion",
+      "stem": "Why does a LOW ulnar nerve lesion at the wrist (Guyon canal) produce a MORE pronounced claw hand deformity of the 4th and 5th digits than a HIGH ulnar nerve lesion at the elbow (cubital tunnel)?",
+      "options": [
+        {
+          "text": "Low wrist lesions spare the lumbricals to the ring and little fingers",
+          "rationale": "Low ulnar lesions paralyze the 3rd and 4th lumbricals and all interossei."
+        },
+        {
+          "text": "Low wrist lesions additionally paralyze the median nerve",
+          "rationale": "Guyon canal contains only the ulnar nerve and artery, not the median nerve."
+        },
+        {
+          "text": "Intact flexor digitorum profundus (FDP) in a low lesion pulls the DIP joints into stronger flexion",
+          "rationale": "In a high ulnar lesion (above elbow), the ulnar half of FDP (to ring/little fingers) is ALSO paralyzed, reducing IP flexion force; in a low wrist lesion, FDP remains intact and strongly flexes the IP joints against paralyzed lumbricals/interossei ('ulnar paradox')."
+        },
+        {
+          "text": "High elbow lesions spare the dorsal and palmar interossei",
+          "rationale": "High ulnar lesions paralyze ALL ulnar-innervated intrinsic hand muscles as well as FCU and ulnar FDP."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Ulnar Nerve Paradox",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H369",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Froment Sign Ulnar Nerve Palsy",
+      "stem": "When asked to pinch a sheet of paper flat between his thumb and index finger, a 42-year-old man compensates by strongly flexing his thumb interphalangeal joint (positive Froment sign). Which weak muscle is being compensated for, and by which intact muscle?",
+      "options": [
+        {
+          "text": "Weak median-innervated abductor pollicis brevis compensated by extensor pollicis longus",
+          "rationale": "APB weakness causes flat thenar eminence/ape-thumb deformity in median nerve palsy, not Froment sign."
+        },
+        {
+          "text": "Weak ulnar-innervated adductor pollicis compensated by median-innervated flexor pollicis longus",
+          "rationale": "Positive Froment sign indicates ulnar nerve palsy causing weakness of adductor pollicis; the patient recruits the intact anterior interosseous (median)-innervated flexor pollicis longus to grip the paper."
+        },
+        {
+          "text": "Weak radial-innervated extensor pollicis longus compensated by adductor pollicis",
+          "rationale": "Radial nerve palsy causes loss of thumb extension, not Froment sign."
+        },
+        {
+          "text": "Weak flexor pollicis longus compensated by ulnar-innervated first dorsal interosseous",
+          "rationale": "FPL weakness causes inability to make an 'OK' sign (Kiloh-Nevin AIN palsy), not Froment sign."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Ulnar Nerve Examination",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H370",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Anterior Interosseous Nerve (AIN) Palsy OK Sign",
+      "stem": "A 36-year-old man cannot form a round 'OK' sign with his thumb and index finger; instead, the distal phalanges flatten into a pinch ('Kiloh-Nevin sign'). Sensation in the entire hand is completely normal. Which nerve is injured?",
+      "options": [
+        {
+          "text": "Recurrent motor branch of median nerve in carpal tunnel",
+          "rationale": "Recurrent motor branch supplies thenar muscles (opponens, APB, superficial FPB), not FPL or FDP."
+        },
+        {
+          "text": "Deep motor branch of ulnar nerve in Guyon canal",
+          "rationale": "Deep ulnar motor palsy causes Froment sign and interosseous wasting, sparing FPL and index FDP."
+        },
+        {
+          "text": "Posterior interosseous nerve (pure motor branch of radial nerve)",
+          "rationale": "PIN palsy causes finger drop (loss of MCP extension) and thumb extension loss, not inability to flex thumb IP/index DIP."
+        },
+        {
+          "text": "Anterior interosseous nerve (pure motor branch of median nerve)",
+          "rationale": "AIN (branch of median nerve) is purely motor, innervating FPL, radial half of FDP (index/middle), and pronator quadratus; injury causes inability to flex thumb IP and index DIP (flat pinch) with zero sensory deficit."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Anterior Interosseous Nerve Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H371",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Carpal Tunnel Syndrome Palmar Cutaneous Branch Sparing",
+      "stem": "A 48-year-old woman has nocturnal paresthesias in the thumb, index, middle, and radial half of the ring finger, positive Phalen and Durkan tests, and thenar wasting. Sensation over the central thenar palm is completely SPARED. Why?",
+      "options": [
+        {
+          "text": "Ulnar nerve supplies the entire radial thenar eminence",
+          "rationale": "The ulnar nerve supplies the medial/hypothenar palm and medial 1.5 digits."
+        },
+        {
+          "text": "Palmar cutaneous branch of median nerve passes superficial to transverse carpal ligament",
+          "rationale": "The palmar cutaneous branch branches off ~5 cm proximal to the wrist crease and travels SUPERFICIAL to the flexor retinaculum, so central palm sensation is spared in carpal tunnel syndrome (whereas proximal median lesions lose it)."
+        },
+        {
+          "text": "Central palm skin is innervated exclusively by the radial nerve",
+          "rationale": "The superficial radial nerve supplies the dorsolateral hand, not the palmar thenar eminence."
+        },
+        {
+          "text": "Transverse carpal ligament only compresses motor axons",
+          "rationale": "Carpal tunnel compression affects sensory fibers FIRST (nocturnal numbness) before motor thenar fibers."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Carpal Tunnel Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H372",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Erb-Duchenne vs Klumpke Brachial Plexus Palsy",
+      "stem": "A newborn delivered after shoulder dystocia holds his right arm adducted, internally rotated, elbow extended, and forearm pronated ('waiter's tip' position), with an absent Moro reflex on that side but intact grasp reflex. Which nerve roots are injured?",
+      "options": [
+        {
+          "text": "Lower trunk (C8-T1) injury — Klumpke palsy with Horner syndrome",
+          "rationale": "Lower trunk (C8-T1) traction (upward arm pull) causes total claw hand, absent grasp reflex, and ipsilateral Horner syndrome (T1 sympathetic fibers)."
+        },
+        {
+          "text": "Posterior cord (C5-T1) injury causing isolated wrist drop",
+          "rationale": "Posterior cord injury affects axillary and radial nerves without classic obstetric waiter's tip pattern."
+        },
+        {
+          "text": "Isolated long thoracic nerve (C5-C7) injury",
+          "rationale": "Isolated long thoracic nerve injury causes scapular winging without elbow extension/pronation waiter's tip deformity."
+        },
+        {
+          "text": "Upper trunk (C5-C6) injury — Erb-Duchenne palsy",
+          "rationale": "Traction widening the neck-shoulder angle injures the upper trunk (C5-C6, Erb's point), paralyzing deltoid/supraspinatus/infraspinatus/biceps/brachioradialis ('waiter's tip') while sparing C8-T1 hand grasp."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Brachial Plexus Injuries",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H373",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Common Peroneal Nerve Injury Fibular Neck",
+      "stem": "A 40-year-old man sustains a lateral knee injury fracturing the fibular neck and subsequently develops foot drop (inability to dorsiflex ankle), weak foot eversion, and sensory loss over the dorsum of the foot and first web space, while foot inversion is preserved. Which nerve is injured?",
+      "options": [
+        {
+          "text": "Common peroneal (fibular) nerve wrapping around the fibular neck",
+          "rationale": "The common peroneal nerve winds superficially around the fibular neck; injury paralyzes anterior (dorsiflexion) and lateral (eversion) compartments causing high-stepping foot drop, while SPARING tibial-innervated tibialis posterior (inversion)—unlike an L5 radiculopathy where inversion is also weak."
+        },
+        {
+          "text": "Femoral nerve beneath the inguinal ligament",
+          "rationale": "Femoral nerve injury causes weak knee extension (quadriceps) and absent patellar reflex."
+        },
+        {
+          "text": "Superior gluteal nerve exiting the greater sciatic foramen",
+          "rationale": "Superior gluteal nerve injury causes Trendelenburg gait from gluteus medius/minimus weakness."
+        },
+        {
+          "text": "Tibial nerve passing through the tarsal tunnel",
+          "rationale": "Tibial nerve injury causes loss of plantarflexion and plantar sole anesthesia, not foot drop."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Common Peroneal Nerve Palsy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H374",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Talus Neck Fracture Hawkins Sign",
+      "stem": "Eight weeks after open reduction and internal fixation of a displaced Hawkins Type III talar neck fracture, AP ankle radiograph shows a thin band of subchondral radiolucency (osteopenia) in the talar dome ('Hawkins sign'). What does a POSITIVE Hawkins sign indicate?",
+      "options": [
+        {
+          "text": "Malunion requiring immediate below-knee amputation",
+          "rationale": "A positive Hawkins sign is reassuring and requires no surgical intervention."
+        },
+        {
+          "text": "Complete irreversible avascular necrosis of the talar dome",
+          "rationale": "Dense subchondral sclerosis (ABSENCE of Hawkins sign), not lucency, suggests avascular necrosis."
+        },
+        {
+          "text": "Intact talar dome vascularity and very low risk of avascular necrosis",
+          "rationale": "Subchondral disuse osteopenia (Hawkins sign at 6-8 weeks) requires active blood flow for osteoclastic resorption; thus a POSITIVE Hawkins sign is a GOOD prognostic sign confirming viability and ruling out talar dome AVN."
+        },
+        {
+          "text": "Acute septic arthritis requiring urgent talectomy",
+          "rationale": "Hawkins sign is benign disuse hyperemic resorption, not infection."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Talar Neck Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H375",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Calcaneus Fracture Bohler Angle and Associated Injury",
+      "stem": "A 35-year-old roofer falls 15 feet landing on both heels. Lateral foot X-rays show comminuted bilateral calcaneal fractures with a flattened Bohler angle of 5 degrees (normal 20-40 degrees). Which concomitant distant fracture MUST be screened for?",
+      "options": [
+        {
+          "text": "Mid-shaft clavicle fracture from lateral shoulder impact",
+          "rationale": "Clavicle fractures result from direct shoulder impact or FOOSH, not axial heel landing."
+        },
+        {
+          "text": "Scaphoid waist fracture from wrist hyperextension",
+          "rationale": "Scaphoid fractures follow FOOSH, not axial heel compression."
+        },
+        {
+          "text": "Thoracolumbar spine compression or burst fracture",
+          "rationale": "Axial loading from a fall onto the heels ('lover's fracture' / Don Juan fracture) causes calcaneal fractures with flattened Bohler angle (<20 deg) and is associated with thoracolumbar vertebral fractures in ~10-15% of patients."
+        },
+        {
+          "text": "Posterior shoulder dislocation from internal rotation",
+          "rationale": "Posterior shoulder dislocation follows seizures or electrocution, not axial falls onto feet."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Calcaneus Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H376",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Lisfranc Midfoot Injury Subtle Radiographic Clue",
+      "stem": "A 28-year-old football player sustains an axial load to a plantarflexed foot and has severe midfoot swelling with plantar arch ecchymosis. Weight-bearing radiographs show >2 mm widening between the base of the 1st and 2nd metatarsals and a small 'fleck sign'. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Lisfranc tarsometatarsal joint fracture-dislocation",
+          "rationale": "Plantar ecchymosis and a 'fleck sign' (avulsion of the Lisfranc ligament from the base of the 2nd metatarsal) with diastasis between medial cuneiform and 2nd metatarsal confirm a Lisfranc injury; unstable injuries require anatomic ORIF or primary arthrodesis to prevent disabling midfoot arthritis."
+        },
+        {
+          "text": "March stress fracture of the second metatarsal neck",
+          "rationale": "Stress fractures cause insidious activity pain without acute plantar ecchymosis or 1st-2nd diastasis."
+        },
+        {
+          "text": "Achilles tendon rupture with positive Thompson test",
+          "rationale": "Achilles rupture causes hindfoot weakness and absent plantarflexion on calf squeeze, not midfoot diastasis."
+        },
+        {
+          "text": "Jones fracture of the fifth metatarsal metaphysis",
+          "rationale": "Jones fracture occurs at the metaphyseal-diaphyseal junction of the 5th metatarsal, not the 1st-2nd TMT joint."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Lisfranc Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H377",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Fifth Metatarsal Base Fractures Jones vs Pseudo-Jones",
+      "stem": "A 24-year-old basketball player twists his ankle and has tenderness 1.5 cm distal to the 5th metatarsal tuberosity (Zone 2 metaphyseal-diaphyseal junction). Why does a true Jones fracture have a much higher nonunion rate than a Zone 1 tuberosity avulsion ('pseudo-Jones')?",
+      "options": [
+        {
+          "text": "Zone 2 fractures always disrupt the posterior tibial artery",
+          "rationale": "The posterior tibial artery runs medially behind the medial malleolus, far from the lateral 5th metatarsal."
+        },
+        {
+          "text": "Zone 2 is directly penetrated by the Achilles tendon insertion",
+          "rationale": "The Achilles tendon inserts on the posterior calcaneus, not the 5th metatarsal."
+        },
+        {
+          "text": "Zone 1 fractures are completely avascular and require amputation",
+          "rationale": "Zone 1 pseudo-Jones avulsions have excellent blood supply and heal reliably nonoperatively."
+        },
+        {
+          "text": "Zone 2 lies in a vascular watershed area prone to nonunion",
+          "rationale": "Zone 1 (tuberosity avulsion by peroneus brevis/plantar fascia) has rich cancellous blood supply and heals rapidly in a walking boot; Zone 2 (true Jones fracture) lies in an arterial watershed with high nonunion risk (~15-30%), often treated with intramedullary screw fixation in athletes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Fifth Metatarsal Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H378",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Bennett vs Rolando Thumb Base Fracture",
+      "stem": "A 25-year-old boxer punches a wall and sustains an intra-articular two-part fracture of the base of the first metacarpal, where the volar-ulnar fragment stays anchored by the anterior oblique ligament while the shaft subluxates dorsoradially due to abductor pollicis longus pull. What is this eponym?",
+      "options": [
+        {
+          "text": "Rolando comminuted T-shaped intra-articular thumb fracture",
+          "rationale": "Rolando fracture is a comminuted (3+ part Y/T pattern) fracture, whereas Bennett is a classic two-part fracture."
+        },
+        {
+          "text": "Bennett fracture-dislocation of the first carpometacarpal joint",
+          "rationale": "Bennett fracture is a two-part intra-articular base of 1st metacarpal fracture-subluxation pulled dorsoradially by APL (requiring closed reduction + percutaneous pinning or ORIF); Rolando fracture is a comminuted Y- or T-shaped three-part intra-articular base fracture with worse prognosis."
+        },
+        {
+          "text": "Boxer fracture of the fifth metacarpal neck",
+          "rationale": "Boxer's fracture involves the neck of the 5th metacarpal, not the thumb base."
+        },
+        {
+          "text": "Gamekeeper thumb ulnar collateral ligament rupture",
+          "rationale": "Skier's/Gamekeeper's thumb is an injury to the ulnar collateral ligament of the thumb MCP joint (Stener lesion), not the CMC joint."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Thumb Metacarpal Base Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H379",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Skier Thumb Stener Lesion Surgery",
+      "stem": "A 30-year-old skier falls onto his pole with forced thumb abduction, causing complete ulnar collateral ligament (UCL) tear at the thumb MCP joint. Why does a Stener lesion mandate surgical repair rather than thumb spica casting?",
+      "options": [
+        {
+          "text": "Radial artery passes directly through the ulnar collateral ligament",
+          "rationale": "The radial artery does not pass through the UCL."
+        },
+        {
+          "text": "Thumb spica casting causes immediate thumb avascular necrosis",
+          "rationale": "Partial/nondisplaced UCL tears without a Stener lesion heal well in a thumb spica cast."
+        },
+        {
+          "text": "Flexor pollicis longus tendon ruptures simultaneously in every case",
+          "rationale": "The Stener lesion specifically involves interposition of the adductor pollicis aponeurosis, not FPL rupture."
+        },
+        {
+          "text": "Adductor pollicis aponeurosis interposes between torn UCL and bone, preventing healing",
+          "rationale": "In a Stener lesion, the torn distal UCL flips proximally and superficial to the adductor pollicis aponeurosis, physically blocking contact with its phalangeal insertion so it cannot heal without open surgical repair."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Ulnar Collateral Ligament Injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H380",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mallet Finger vs Jersey Finger vs Boutonniere",
+      "stem": "A baseball player is struck on the tip of an extended ring finger by a ball and cannot actively extend the distal interphalangeal (DIP) joint, which rests in 35 degrees of flexion. Passive DIP extension is full, and X-ray shows no fracture. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Trigger finger (A1 pulley stenosis); corticosteroid injection",
+          "rationale": "Trigger finger causes painful snapping/locking of flexor tendons at the A1 pulley."
+        },
+        {
+          "text": "Mallet finger (terminal extensor tendon rupture); continuous DIP extension splinting 6-8 weeks",
+          "rationale": "Mallet finger results from disruption of the terminal extensor tendon at the distal phalanx; non-bony (and most small bony) mallet fingers are treated with continuous 24/7 Stack extension splinting of the DIP joint (leaving PIP free) for 6-8 weeks without ever letting the DIP drop into flexion."
+        },
+        {
+          "text": "Jersey finger (FDP avulsion); immediate flexor tendon reattachment",
+          "rationale": "Jersey finger is avulsion of the flexor digitorum profundus (most often ring finger), causing inability to FLEX the DIP joint."
+        },
+        {
+          "text": "Boutonniere deformity (central slip tear); PIP flexion splinting",
+          "rationale": "Boutonniere deformity is central slip rupture causing PIP flexion and DIP hyperextension, treated with PIP extension splinting."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Mallet Finger",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H381",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Kanavel Four Cardinal Signs Flexor Tenosynovitis",
+      "stem": "A 38-year-old gardener sustains a rose-thorn puncture to the volar index finger. Two days later he presents with a uniformly fusiform swollen digit held in slight flexion, exquisite tenderness along the entire flexor tendon sheath, and severe pain on passive extension. What is the diagnosis and urgency?",
+      "options": [
+        {
+          "text": "Simple superficial felon of the distal fingertip pulp",
+          "rationale": "A felon is a closed-space infection confined strictly to the distal fingertip pulp pad, not the entire flexor sheath."
+        },
+        {
+          "text": "Acute paronychia along the lateral nail fold",
+          "rationale": "Paronychia is a localized infection of the nail fold/eponychium without fusiform sheath tenderness."
+        },
+        {
+          "text": "Pyogenic flexor tenosynovitis (Kanavel signs); urgent IV antibiotics and surgical sheath irrigation",
+          "rationale": "Kanavel's 4 cardinal signs (fusiform swelling, flexed posture, tenderness along flexor sheath, pain on passive extension) diagnose pyogenic flexor tenosynovitis—a hand surgical emergency requiring IV antibiotics and urgent tendon sheath irrigation/debridement to prevent tendon necrosis."
+        },
+        {
+          "text": "Dupuytren contracture of the palmar fascia",
+          "rationale": "Dupuytren contracture is a chronic painless fibrotic flexion contracture (most often 4th/5th digits), not an acute infection."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pyogenic Flexor Tenosynovitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H382",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "De Quervain Tenosynovitis Finkelstein Test",
+      "stem": "A 31-year-old new mother has radial-sided wrist pain worsened by lifting her infant. Pain is sharply reproduced when she grasps her thumb inside her fist and ulnarly deviates the wrist (positive Finkelstein test). Which two tendons in the first dorsal compartment are inflamed?",
+      "options": [
+        {
+          "text": "Abductor pollicis longus (APL) and extensor pollicis brevis (EPB)",
+          "rationale": "De Quervain tenosynovitis is stenosing tenosynovitis of the 1st dorsal extensor compartment containing APL and EPB; treated with thumb spica splinting, NSAIDs, corticosteroid injection, or surgical release if refractory."
+        },
+        {
+          "text": "Extensor pollicis longus and extensor indicis proprius",
+          "rationale": "EPL occupies the 3rd dorsal compartment and EIP the 4th compartment."
+        },
+        {
+          "text": "Flexor carpi radialis and flexor pollicis longus",
+          "rationale": "FCR and FPL are volar flexor tendons, not part of the 1st dorsal extensor compartment."
+        },
+        {
+          "text": "Extensor carpi radialis longus and extensor carpi radialis brevis",
+          "rationale": "ECRL and ECRB occupy the 2nd dorsal compartment (involved in intersection syndrome proximal to the wrist)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "De Quervain Tenosynovitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H383",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Complex Regional Pain Syndrome (CRPS) Budapest Criteria",
+      "stem": "Eight weeks after cast removal for a distal radius fracture, a 52-year-old woman develops severe burning pain out of proportion to the healed fracture, allodynia, shiny edematous skin, asymmetric sweating, and patchy osteopenia on X-ray (Sudeck atrophy). What is the diagnosis and key treatment?",
+      "options": [
+        {
+          "text": "Complex regional pain syndrome Type I; early physical therapy and neuropathic analgesia",
+          "rationale": "CRPS Type I (reflex sympathetic dystrophy, without major nerve lesion) presents with sensory (allodynia/hyperalgesia), vasomotor, sudomotor/edema, and trophic changes (Sudeck patchy osteopenia); aggressive early physical/occupational therapy, gabapentin/pregabalin, and vitamin C prophylaxis after wrist fractures are key."
+        },
+        {
+          "text": "Malunion; immediate corrective osteotomy without rehabilitation",
+          "rationale": "Unnecessary repeat surgery in active CRPS severely flares symptoms."
+        },
+        {
+          "text": "Acute compartment syndrome; emergent four-compartment fasciotomy",
+          "rationale": "CRPS is a chronic neuropathic/autonomic pain syndrome weeks after injury, not acute compartment syndrome."
+        },
+        {
+          "text": "Chronic osteomyelitis; 6 weeks of IV vancomycin",
+          "rationale": "Patchy periarticular osteopenia without fever, sinus tract, or elevated CRP/ESR reflects CRPS, not osteomyelitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Colles Fracture",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553071/",
+          "locator": "Complex Regional Pain Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H384",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Myositis Ossificans Traumatica Elbow",
+      "stem": "Six weeks after aggressive passive stretching therapy for a pediatric elbow dislocation, a 14-year-old boy develops progressive painful stiffness and a firm anterior elbow mass. X-ray shows peripheral 'eggshell' calcification with a radiolucent center ('zoning phenomenon') separate from the cortex. What is the management?",
+      "options": [
+        {
+          "text": "Immediate radical wide resection for suspected osteosarcoma",
+          "rationale": "Peripheral mature rim calcification separate from cortex is the hallmark of benign myositis ossificans, opposite to osteosarcoma."
+        },
+        {
+          "text": "Rest, NSAIDs (indomethacin), gentle active motion; avoid premature surgical excision",
+          "rationale": "Myositis ossificans (heterotopic ossification, classically in brachialis or quadriceps after trauma/vigorous passive manipulation) shows peripheral-to-central maturation (zoning, distinguishing it from central calcification of osteosarcoma); NEVER excise until fully mature (6-12 months, normal ALP/bone scan) or it recurs aggressively."
+        },
+        {
+          "text": "Vigorous manipulation under general anesthesia tomorrow",
+          "rationale": "Forceful passive manipulation exacerbates bleeding and worsens heterotopic bone formation."
+        },
+        {
+          "text": "High-dose neoadjuvant doxorubicin and cisplatin",
+          "rationale": "Chemotherapy has no role in benign heterotopic myositis ossificans."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Myositis Ossificans",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H385",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Clavicle Fracture Operative Indications",
+      "stem": "A 29-year-old cyclist sustains a closed mid-shaft clavicle fracture. While most nondisplaced mid-shaft clavicle fractures heal well in a sling, which radiographic/clinical finding is a strong indication for ORIF with a plate?",
+      "options": [
+        {
+          "text": "Isolated 5-mm shortening without displacement in a sedentary elder",
+          "rationale": "Minimally displaced mid-shaft fractures heal reliably with simple sling immobilization."
+        },
+        {
+          "text": "Mandatory figure-of-eight bandage for all fractures to prevent shortening",
+          "rationale": "Figure-of-eight bandages offer no alignment benefit over a simple arm sling and cause more discomfort and axillary skin/nerve pressure."
+        },
+        {
+          "text": "Any minimally displaced greenstick fracture in a 6-year-old",
+          "rationale": "Pediatric clavicle fractures have enormous remodeling potential and almost always heal rapidly in a simple sling."
+        },
+        {
+          "text": "Shortening >2 cm, 100% displacement, skin tenting, or floating shoulder",
+          "rationale": "Absolute/strong indications for clavicle ORIF include open fracture, impending skin tenting/compromise, neurovascular injury, floating shoulder (clavicle + glenoid neck), and severely displaced mid-shaft fractures with >2 cm shortening in active adults (reduces nonunion/malunion)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Clavicle Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H386",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Volkmann Ischemic Contracture Primary Cause",
+      "stem": "A 9-year-old boy develops a fixed flexion deformity of the wrist and fingers with forearm atrophy months after an untreated tight cast for a supracondylar humeral fracture. Which muscles are most severely infarcted in Volkmann ischemic contracture?",
+      "options": [
+        {
+          "text": "Biceps brachii and brachioradialis muscles in the arm",
+          "rationale": "The ischemia occurs in the deep volar forearm distal to the brachial artery bifurcation."
+        },
+        {
+          "text": "Dorsal extensor compartment (extensor digitorum communis)",
+          "rationale": "The deep volar flexor compartment—not the dorsal extensors—bears the brunt of Volkmann ischemic necrosis."
+        },
+        {
+          "text": "Deep volar forearm compartment (FDP and flexor pollicis longus)",
+          "rationale": "Volkmann ischemic contracture is the irreversible end-stage sequela of missed forearm compartment syndrome, most severely necrosing the deep volar compartment (FDP and FPL, supplied by the anterior interosseous artery)."
+        },
+        {
+          "text": "Intrinsic hand hypothenar muscles exclusively",
+          "rationale": "Volkmann contracture primarily infarcts the extrinsic forearm flexors, causing secondary finger clawing/flexion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Acute Compartment Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556153/",
+          "locator": "Volkmann Ischemic Contracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H387",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Patella Fracture Extensor Mechanism Integrity",
+      "stem": "A 45-year-old man falls directly onto his flexed right knee and has a transverse patella fracture with 5 mm of articular displacement. He is completely unable to perform a straight leg raise. What does this confirm and what is the treatment?",
+      "options": [
+        {
+          "text": "Intact extensor mechanism; immediate full-squat physiotherapy",
+          "rationale": "Inability to straight-leg raise confirms complete extensor disruption; immediate flexion pulls the fragments further apart."
+        },
+        {
+          "text": "Disrupted extensor mechanism; ORIF with tension band wiring",
+          "rationale": "Inability to perform a straight leg raise (with >2-3 mm articular step-off or >3-4 mm separation) proves extensor retinacular disruption, requiring ORIF (classically figure-of-eight tension band wiring converting tensile forces into compression at the fracture site)."
+        },
+        {
+          "text": "Simple bipartite patella variant; reassurance only",
+          "rationale": "A bipartite patella is a painless incidental superolateral ossification variant with intact straight-leg raise."
+        },
+        {
+          "text": "Isolated medial meniscal tear; arthroscopic partial meniscectomy",
+          "rationale": "A transverse displaced patella fracture with lost straight-leg raise requires open bony fixation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Patella Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H388",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Tibial Plateau Fracture Schatzker Classification",
+      "stem": "A 44-year-old pedestrian is struck on the lateral aspect of his knee by a car bumper ('bumper fracture'), sustaining a lateral tibial plateau split with central articular depression. Which Schatzker type is this (most common overall)?",
+      "options": [
+        {
+          "text": "Schatzker Type VI (bicondylar with shaft dissociation)",
+          "rationale": "Type VI separates the metaphysis completely from the tibial diaphysis."
+        },
+        {
+          "text": "Schatzker Type III (pure central depression without split)",
+          "rationale": "Type III has pure central depression without a lateral cortical split."
+        },
+        {
+          "text": "Schatzker Type II (lateral split-depression fracture)",
+          "rationale": "Schatzker classification: I = pure lateral split; II = lateral split + depression (MOST COMMON); III = pure central lateral depression (elderly osteoporotic); IV = medial plateau (high energy, risks popliteal/peroneal injury); V = bicondylar; VI = metaphyseal-diaphyseal dissociation."
+        },
+        {
+          "text": "Schatzker Type IV (isolated medial condyle fracture)",
+          "rationale": "Type IV involves the medial tibial plateau from varus/high-energy trauma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Tibial Plateau Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H389",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Ankle Fracture Weber Classification Syndesmosis",
+      "stem": "A 34-year-old man twists his ankle and X-ray shows a fibular fracture located ABOVE the level of the tibiofibular syndesmosis (associated with syndesmotic disruption and medial malleolar/deltoid injury). Which Danis-Weber type is this?",
+      "options": [
+        {
+          "text": "Weber Type C (suprasyndesmotic fibula fracture; always unstable)",
+          "rationale": "Danis-Weber: Type A = infrasyndesmotic (below plafond, usually stable); Type B = transsyndesmotic (at plafond, variable stability); Type C = suprasyndesmotic (above syndesmosis, including Maisonneuve proximal fibula fracture—universally unstable, requires ORIF + syndesmotic fixation)."
+        },
+        {
+          "text": "Pilon fracture (intra-articular axial tibial plafond explosion)",
+          "rationale": "Pilon fracture involves comminution of the distal tibial weight-bearing plafond from axial compression."
+        },
+        {
+          "text": "Weber Type A (infrasyndesmotic avulsion fracture)",
+          "rationale": "Weber A occurs below the syndesmosis and is typically stable."
+        },
+        {
+          "text": "Weber Type B (transsyndesmotic spiral fracture)",
+          "rationale": "Weber B occurs directly at the level of the syndesmosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Ankle Fracture Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H390",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Maisonneuve Fracture Hidden Proximal Fibula",
+      "stem": "A 37-year-old man presents with an isolated medial malleolar fracture and widening of the medial clear space on ankle X-ray, without any visible distal fibula fracture. Where must the clinician palpate and radiograph next?",
+      "options": [
+        {
+          "text": "Base of the fifth metatarsal to detect a Jones fracture",
+          "rationale": "While midfoot exam is good practice, the classic hidden companion of an isolated medial ankle injury with syndesmotic widening is a proximal fibular Maisonneuve fracture."
+        },
+        {
+          "text": "Greater trochanter of the ipsilateral femur",
+          "rationale": "External rotation ankle injuries transmit force up the interosseous membrane to the proximal fibula, not the hip."
+        },
+        {
+          "text": "Calcaneal tuberosity for Bohler angle flattening",
+          "rationale": "Calcaneal fractures follow axial falls onto the heel, not pronation-external rotation ankle injuries."
+        },
+        {
+          "text": "Proximal fibula near the knee to detect a Maisonneuve fracture",
+          "rationale": "An isolated medial malleolar fracture or widened medial clear space without a distal fibula fracture indicates energy exited through the interosseous membrane to fracture the PROXIMAL fibula (Maisonneuve fracture, Weber C unstable syndesmotic injury)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Maisonneuve Fracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H391",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Femoral Shaft Fracture Gold Standard Adult Fixation",
+      "stem": "A 26-year-old healthy man sustains an isolated closed mid-shaft femoral fracture in a motorcycle crash. What is the gold-standard definitive surgical treatment?",
+      "options": [
+        {
+          "text": "Immediate total hip arthroplasty with long cemented stem",
+          "rationale": "Arthroplasty is for displaced femoral neck fractures, not mid-shaft femoral fractures."
+        },
+        {
+          "text": "External fixation as permanent definitive treatment",
+          "rationale": "External fixation is used for temporary 'damage control orthopedics' in unstable polytrauma patients before converting to an IM nail."
+        },
+        {
+          "text": "Reamed locked antegrade intramedullary nailing within 24 hours",
+          "rationale": "Reamed statically locked intramedullary nailing within 24 hours is the gold standard for adult femoral shaft fractures, achieving >95% union, early weight-bearing, and reduced fat embolism/ARDS risk."
+        },
+        {
+          "text": "Six weeks of skeletal traction followed by hip spica cast",
+          "rationale": "Prolonged traction causes high rates of malunion, knee stiffness, DVT/PE, and pulmonary complications in adults."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Femoral Shaft Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H392",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Atypical Subtrochanteric Femur Fracture Bisphosphonates",
+      "stem": "A 74-year-old woman taking oral alendronate continuously for 9 years develops dull aching right thigh pain for 3 months, then sustains a low-energy transverse subtrochanteric femur fracture with lateral cortical thickening ('beaking') and a medial spike. What is the cause?",
+      "options": [
+        {
+          "text": "Vitamin C deficiency causing subperiosteal hemorrhage",
+          "rationale": "Scurvy causes bleeding gums and epiphyseal Wimberger ring in children, not atypical adult subtrochanteric fractures."
+        },
+        {
+          "text": "Paget disease of bone with chalk-stick fracture",
+          "rationale": "Paget disease shows thickened trabeculae and bone expansion with high ALP, not isolated bisphosphonate lateral cortical beaking."
+        },
+        {
+          "text": "Primary osteosarcoma arising in the femoral shaft",
+          "rationale": "Osteosarcoma shows an aggressive destructive mass with periosteal Codman triangle/sunburst reaction."
+        },
+        {
+          "text": "Bisphosphonate-associated atypical femoral fracture from suppressed bone remodeling",
+          "rationale": "Long-term bisphosphonates (>5 yr) oversuppress osteoclastic remodeling, allowing lateral cortical microcracks to coalesce into transverse subtrochanteric fractures with lateral beaking; stop bisphosphonate, perform IM nailing, and ALWAYS X-ray the contralateral femur (often bilateral!)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Atypical Femur Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H393",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Achilles Tendon Rupture Thompson Test",
+      "stem": "A 41-year-old recreational badminton player feels a sudden 'kick in the back of the ankle' with an audible pop while pushing off. On prone exam, squeezing his right calf fails to produce passive plantarflexion of the foot. What is this clinical test called?",
+      "options": [
+        {
+          "text": "Positive Lachman test confirming ACL disruption",
+          "rationale": "Lachman test assesses anterior tibial translation in ACL tears."
+        },
+        {
+          "text": "Positive Thompson (Simmonds) test confirming complete Achilles tendon rupture",
+          "rationale": "Absence of passive plantarflexion upon squeezing the calf (positive Thompson test) plus a palpable tendon gap 4-6 cm above the calcaneal insertion (watershed hypovascular zone) clinically confirms Achilles rupture."
+        },
+        {
+          "text": "Positive McMurray test confirming meniscal tear",
+          "rationale": "McMurray test assesses clicking/pain from knee meniscal tears."
+        },
+        {
+          "text": "Positive Phalen test confirming tarsal tunnel syndrome",
+          "rationale": "Phalen test flexes the wrist for carpal tunnel syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Achilles Tendon Rupture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H394",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lateral Epicondylitis Tennis Elbow Primary Tendon",
+      "stem": "A 44-year-old carpenter presents with lateral elbow pain aggravated by gripping tools and resisted wrist extension with the elbow straight (Cozen test). Which specific tendon origin is primarily affected by angiofibroblastic tendinosis?",
+      "options": [
+        {
+          "text": "Extensor carpi radialis brevis (ECRB) at the lateral epicondyle",
+          "rationale": "Tennis elbow (lateral epicondylitis) is a degenerative tendinosis (not acute inflammation) primarily of the ECRB origin; first-line treatment is eccentric strengthening exercises, counterforce bracing, and activity modification (avoid repeated steroid injections, which worsen long-term outcomes)."
+        },
+        {
+          "text": "Distal biceps brachii insertion on the radial tuberosity",
+          "rationale": "Distal biceps tendinopathy/rupture causes anterior antecubital pain and weak forearm supination."
+        },
+        {
+          "text": "Triceps brachii insertion on the posterior olecranon",
+          "rationale": "Triceps tendinopathy causes posterior elbow pain on resisted elbow extension."
+        },
+        {
+          "text": "Flexor carpi ulnaris at the medial epicondyle",
+          "rationale": "Medial epicondylitis (golfer's elbow) involves the pronator teres and flexor carpi radialis at the medial epicondyle."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Lateral Epicondylitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H395",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Biceps Brachii Proximal vs Distal Rupture",
+      "stem": "A 52-year-old man feels a pop in his antecubital fossa while catching a heavy falling sofa, resulting in a proximally retracted muscle belly ('reverse Popeye sign'), bruising at the elbow crease, and marked weakness of forearm SUPINATION. What is the management compared with a proximal long-head rupture?",
+      "options": [
+        {
+          "text": "Complete brachialis avulsion; above-elbow cast for 12 weeks",
+          "rationale": "Brachialis inserts on the coronoid/ulna and does not produce supination weakness or a reverse Popeye sign."
+        },
+        {
+          "text": "Distal biceps rupture; always treated with sling rest alone",
+          "rationale": "Nonoperative treatment of distal biceps rupture leaves permanent supination and flexion weakness in active adults."
+        },
+        {
+          "text": "Proximal long-head rupture; mandatory emergency surgery tonight",
+          "rationale": "Most proximal long-head biceps ruptures are managed nonoperatively with physical therapy."
+        },
+        {
+          "text": "Distal biceps rupture; early surgical reattachment to radial tuberosity",
+          "rationale": "Unlike proximal long-head biceps ruptures (which are usually treated nonoperatively with minimal functional deficit), distal biceps tendon ruptures cause ~40% loss of supination strength and ~30% loss of flexion strength and are best repaired surgically within 2-3 weeks."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Distal Biceps Tendon Rupture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H396",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Trigger Finger Stenosing Tenosynovitis Pulley",
+      "stem": "A 54-year-old diabetic woman reports painful catching and locking of her ring finger in flexion that snaps open suddenly when she forces it straight, with a tender nodule over the distal palmar crease. Which anatomical pulley is thickened?",
+      "options": [
+        {
+          "text": "A1 annular pulley overlying the metacarpophalangeal joint",
+          "rationale": "Trigger finger results from mismatch between the flexor tendon and a thickened A1 pulley at the MCP joint; first-line treatment is corticosteroid injection into the tendon sheath, with surgical A1 pulley release (preserving A2 and A4 to prevent bowstringing) if refractory."
+        },
+        {
+          "text": "A2 annular pulley over the proximal phalanx shaft",
+          "rationale": "A2 and A4 pulleys are biomechanically critical to prevent flexor tendon bowstringing and must NEVER be released."
+        },
+        {
+          "text": "Transverse carpal ligament at the volar wrist",
+          "rationale": "The transverse carpal ligament roofs the carpal tunnel and causes median nerve compression, not finger triggering."
+        },
+        {
+          "text": "Extensor retinaculum over the dorsal wrist",
+          "rationale": "The extensor retinaculum houses dorsal extensor tendons, not volar flexor triggering."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Trigger Finger",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H397",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dupuytren Contracture Most Commonly Affected Digits",
+      "stem": "A 62-year-old man of Northern European descent with diabetes and alcohol use develops painless, firm palmar cords gradually pulling his ring and little fingers into fixed MCP and PIP flexion. Which cell drives this contracture, and what is the clinical threshold for intervention?",
+      "options": [
+        {
+          "text": "Chondrocytes; systemic oral methotrexate for 6 months",
+          "rationale": "Dupuytren is palmar myofibroblast fibrosis, not an inflammatory chondrocyte arthritis."
+        },
+        {
+          "text": "Schwann cells; carpal tunnel release at the wrist",
+          "rationale": "Carpal tunnel release does not treat palmar fascial cords."
+        },
+        {
+          "text": "Myofibroblasts (Type III collagen); positive Hueston tabletop test (MCP >=30 deg or any PIP)",
+          "rationale": "Dupuytren contracture is myofibroblast proliferation of the palmar aponeurosis (most often 4th and 5th digits); intervention (collagenase injection, needle aponeurotomy, or limited fasciectomy) is indicated when the patient cannot lay the palm flat on a table (MCP contracture >=30 deg or any PIP contracture)."
+        },
+        {
+          "text": "Osteoblasts; immediate surgical excision of any painless palmar nodule",
+          "rationale": "Early painless nodules without contracture are simply observed because surgery carries high recurrence."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Dupuytren Contracture",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H398",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Avascular Necrosis Femoral Head Most Sensitive Early Imaging",
+      "stem": "A 36-year-old man with systemic lupus erythematosus on chronic high-dose corticosteroids develops progressive deep right groin pain. Plain AP and frog-leg hip X-rays are completely normal (Ficat Stage I). What is the most sensitive test to diagnose early AVN of the femoral head?",
+      "options": [
+        {
+          "text": "Diagnostic hip arthrocentesis for crystal analysis",
+          "rationale": "Arthrocentesis evaluates septic or crystal arthritis, not early osteonecrosis."
+        },
+        {
+          "text": "Non-contrast MRI of both hips showing double-line sign on T2",
+          "rationale": "MRI is >95% sensitive and specific for early pre-radiographic AVN (Ficat Stage I), showing a serpiginous low-signal band on T1 and the classic 'double-line sign' on T2; always image BOTH hips since >50% of steroid/alcohol AVN is bilateral."
+        },
+        {
+          "text": "Repeat plain anteroposterior hip X-ray in 1 week",
+          "rationale": "Plain radiographs remain normal for months until subchondral collapse ('crescent sign', Ficat III) occurs."
+        },
+        {
+          "text": "Serum alkaline phosphatase and rheumatoid factor",
+          "rationale": "Blood tests cannot diagnose avascular necrosis of the femoral head."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Femoral Neck Fractures",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537347/",
+          "locator": "Avascular Necrosis of Femoral Head",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H399",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pelvic Fracture Young-Burgess Mechanism",
+      "stem": "In the Young-Burgess classification of pelvic ring injuries, which injury pattern results from anteroposterior compression causing pubic symphysis diastasis >2.5 cm ('open-book' pelvis) and tearing of the sacrospinous and anterior sacroiliac ligaments, carrying the highest risk of massive retroperitoneal venous hemorrhage?",
+      "options": [
+        {
+          "text": "Anteroposterior compression (APC) Type II/III open-book injury",
+          "rationale": "APC II/III ('open-book') fractures markedly expand pelvic volume and shear the presacral/pelvic venous plexus and internal iliac branches, causing the highest transfusion requirements and hemodynamic instability."
+        },
+        {
+          "text": "Lateral compression (LC) Type I stable sacral buckle",
+          "rationale": "LC Type I (impaction of anterior sacrum + pubic rami) is the most common pelvic fracture overall and is typically hemodynamically stable."
+        },
+        {
+          "text": "Isolated avulsion of the anterior superior iliac spine",
+          "rationale": "Sartorius avulsion of the ASIS is a benign adolescent apophyseal injury with zero pelvic instability."
+        },
+        {
+          "text": "Isolated coccygeal fracture from sitting fall",
+          "rationale": "Coccyx fractures do not disrupt the pelvic ring or cause massive hemorrhage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ATLS / StatPearls — Hemorrhagic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470382/",
+          "locator": "Pelvic Ring Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H400",
+      "unitId": "W5H-U08",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Radial Head Fracture Mason Classification",
+      "stem": "A 32-year-old woman falls on an outstretched hand and has lateral elbow pain with an isolated radial head fracture showing a 'sail sign' (elevated anterior/posterior fat pad) on lateral elbow X-ray, <2 mm displacement, and NO mechanical block to pronation/supination (Mason Type I). What is the treatment?",
+      "options": [
+        {
+          "text": "Immediate radial head excision in every Type I fracture",
+          "rationale": "Simple nondisplaced Mason I fractures heal excellently without surgery."
+        },
+        {
+          "text": "Brief sling for comfort and early active elbow range of motion within days",
+          "rationale": "Mason Type I nondisplaced radial head fractures are treated nonoperatively with a brief sling (<1 week) and early active motion to prevent elbow stiffness (prolonged casting causes severe elbow contracture); Type II (>2 mm or mechanical block) gets ORIF, Type III (comminuted) gets radial head arthroplasty."
+        },
+        {
+          "text": "Total elbow arthroplasty for a 32-year-old active adult",
+          "rationale": "Total elbow arthroplasty is reserved for elderly low-demand patients with comminuted distal humerus fractures or end-stage rheumatoid arthritis."
+        },
+        {
+          "text": "Long-arm plaster cast immobilization for 8 weeks",
+          "rationale": "Immobilizing an adult elbow for 8 weeks guarantees severe, often permanent flexion/extension contracture."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Radial Head Fractures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

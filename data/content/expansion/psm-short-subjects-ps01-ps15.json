@@ -1,0 +1,1434 @@
+{
+  "module": "psm-short-subjects",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "PS01-N",
+      "unitId": "PS01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Epidemiologic Study Designs, Odds Ratio, Relative Risk & Biases",
+      "note": "Case-control study starts with disease -> looks backward for exposure -> measures Odds Ratio (OR = ad/bc; ideal for rare diseases; vulnerable to recall bias and Berkson hospital-admission bias). Cohort study starts with exposure -> follows forward for disease -> measures Relative Risk (RR), incidence, and Attributable Risk (ideal for rare exposures; vulnerable to loss to follow-up). Cross-sectional study measures prevalence at one time point. RCT minimizes confounding via randomization and observer/measurement bias via blinding (intention-to-treat analysis preserves randomization). Lead-time bias makes screening appear to prolong survival solely through earlier diagnosis without changing true death time; length-time bias preferentially detects slow-growing indolent tumors.",
+      "reviewTrap": "Trap: Case-control studies cannot directly measure incidence or relative risk — they compute Odds Ratio (which approximates RR only when disease prevalence is rare, <10%).",
+      "anchors": [
+        {
+          "label": "StatPearls · Epidemiologic Study Designs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470342/",
+          "locator": "Case-control vs cohort and biases",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Selection & Lead-Time Bias",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574513/",
+          "locator": "Lead-time vs length-time bias",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS02-N",
+      "unitId": "PS02",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Screening Test Metrics: Sensitivity, Specificity, PPV, NPV & ROC",
+      "note": "Sensitivity = TP/(TP+FN) ('SnNout' — high sensitivity rules OUT disease; intrinsic to test, independent of prevalence). Specificity = TN/(TN+FP) ('SpPin' — high specificity rules IN disease; independent of prevalence). Positive Predictive Value PPV = TP/(TP+FP) RISES as disease prevalence increases; Negative Predictive Value NPV = TN/(TN+FN) FALLS as prevalence increases. Likelihood ratios: LR+ = Sens/(1-Spec), LR- = (1-Sens)/Spec (both independent of prevalence). ROC curve plots Sensitivity (y-axis) vs 1 - Specificity (x-axis); AUC = 1.0 is perfect, 0.5 is chance. Serial testing increases net specificity/PPV (lowers sensitivity); parallel testing increases net sensitivity/NPV.",
+      "reviewTrap": "Trap: Changing disease prevalence changes PPV and NPV dramatically, but does NOT change sensitivity, specificity, or likelihood ratios.",
+      "anchors": [
+        {
+          "label": "StatPearls · Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Sensitivity, PPV, LR, and ROC",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS03-N",
+      "unitId": "PS03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Biostatistics: Hypothesis Errors, Power, NNT & Parametric vs Non-Parametric Tests",
+      "note": "Type I error (alpha, false positive) = rejecting a true null hypothesis (usually <=0.05). Type II error (beta, false negative) = failing to reject a false null; Statistical Power = 1 - beta (increased by larger sample size, larger effect size, higher precision). ARR = Control Event Rate - Experimental Event Rate; NNT = 1 / ARR (always round up clinically). Test selection: 2 independent normal means -> unpaired t-test (non-parametric: Mann-Whitney U); 2 paired means -> paired t-test (non-parametric: Wilcoxon signed-rank); >=3 independent means -> one-way ANOVA (non-parametric: Kruskal-Wallis); categorical proportions -> Chi-square (Fisher exact if expected cell <5; McNemar for paired categorical data). Right-skewed distribution: Mean > Median > Mode.",
+      "reviewTrap": "Trap: Use McNemar test (not standard Chi-square) for paired/matched categorical before-and-after proportions.",
+      "anchors": [
+        {
+          "label": "StatPearls · Statistical Tests Selection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459346/",
+          "locator": "Parametric vs non-parametric matrix",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Type I and Type II Errors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560699/",
+          "locator": "Alpha, beta, and power",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS04-N",
+      "unitId": "PS04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Demography & India SRS Vital Statistics (MMR, IMR, NMR, TFR)",
+      "note": "Per official SRS India 2021 / MMR Bulletin 2019–21 (PIB GoI): Maternal Mortality Ratio (MMR) = 93 per 100,000 live births (SDG target <70 by 2030); Infant Mortality Rate (IMR) = 27 per 1,000 live births; Neonatal Mortality Rate (NMR) = 19 per 1,000 live births; Under-5 Mortality Rate (U5MR) = 31 per 1,000 live births; Total Fertility Rate (TFR) = 2.0 (below replacement level 2.1). Pearl Index = (accidental pregnancies x 1,200) / total months of exposure. Demographic transition stages: Stage 1 (high stationary), Stage 2 (early expanding — falling death rate), Stage 3 (late expanding — India currently here: falling birth rate, low death rate), Stage 4 (low stationary), Stage 5 (declining).",
+      "reviewTrap": "Trap: MMR denominator is per 100,000 LIVE BIRTHS (not total births or women of reproductive age), whereas IMR and NMR denominators are per 1,000 LIVE BIRTHS.",
+      "anchors": [
+        {
+          "label": "PIB GoI · SRS 2021 & MMR 2019-21 Release",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2128024",
+          "locator": "MMR 93, IMR 27, NMR 19, TFR 2.0",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "WHO · Maternal Mortality Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/maternal-mortality",
+          "locator": "MMR definition and SDG target",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS05-N",
+      "unitId": "PS05",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Environment, Water Chlorination & Occupational Pneumoconioses",
+      "note": "Water chlorination: breakpoint chlorination ensures free residual chlorine of >=0.5 mg/L after 1 hour contact time (measured by orthotolidine-arsenite [OTA] or DPD test; Horrock apparatus determines chlorine demand). Occupational lung diseases: Silicosis (quartz/sandblasting -> upper lobes, eggshell hilar node calcification, markedly increased TB risk ['silicotuberculosis']); Asbestosis (shipyards/insulation -> lower lobes, calcified pleural plaques, ferruginous/asbestos bodies -> bronchogenic carcinoma is most common cancer, mesothelioma is most specific); Coal workers' pneumoconiosis (upper lobes, Caplan syndrome with RA); Byssinosis (cotton dust -> 'Monday morning fever/chest tightness'); Bagassosis (sugarcane mold Thermoactinomyces sacchari).",
+      "reviewTrap": "Trap: In asbestos-exposed workers (especially smokers), bronchogenic lung carcinoma is MORE COMMON than malignant mesothelioma, though mesothelioma is more specific to asbestos.",
+      "anchors": [
+        {
+          "label": "StatPearls · Asbestosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Pleural plaques, lung cancer vs mesothelioma",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Silicosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537341/",
+          "locator": "Eggshell calcification and TB risk",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS06-N",
+      "unitId": "PS06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "India National Health Programs (NTEP, NCVBDC, RMNCH+A, AB-PMJAY)",
+      "note": "NTEP (National TB Elimination Programme): Nikshay Poshan Yojana provides INR 1,000/month nutritional support (doubled from INR 500 in late 2024) to TB patients; universal DST via CBNAAT/TrueNat. AB-PMJAY (Ayushman Bharat): INR 5 lakh/family/year secondary/tertiary cashless coverage, expanded in 2024 to ALL senior citizens aged >=70 years irrespective of income. NCVBDC covers 6 vector-borne diseases (Malaria, Dengue, Chikungunya, Kala-azar, JE, Lymphatic Filariasis). RMNCH+A includes JSY (institutional delivery cash incentive), JSSK (free transport/delivery/sick-infant care), RBSK (4 Ds screening: Defects at birth, Deficiencies, Diseases, Developmental delays), and SUMAN. ASHA worker covers ~1,000 rural population; Sub-centre ~5,000 (3,000 hilly); PHC ~30,000 (20,000 hilly); CHC ~1,20,000 (80,000 hilly).",
+      "reviewTrap": "Trap: Ayushman Bharat PM-JAY provides INR 5 lakh annual cashless hospital cover and now covers all Indian citizens aged >=70 years regardless of socioeconomic status.",
+      "anchors": [
+        {
+          "label": "DGHS MoHFW · NTEP India",
+          "url": "https://dghs.mohfw.gov.in/national-tuberculosis-elimination-programme.php",
+          "locator": "NTEP strategy and Nikshay",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "India.gov.in · Ayushman Bharat PM-JAY",
+          "url": "https://www.india.gov.in/spotlight/details/ayushman-bharat-pradhan-mantri-jan-arogya-yojana",
+          "locator": "5 lakh cover and 70+ expansion",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS07-N",
+      "unitId": "PS07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Ophthalmology: Glaucoma & Retinal Vascular Emergencies",
+      "note": "Primary open-angle glaucoma (POAG): painless peripheral-to-central vision loss, optic disc cupping (C:D >0.5) -> first-line prostaglandin analogs (latanoprost — increases uveoscleral outflow; causes iris darkening/eyelash growth) or topical beta-blockers (timolol — lowers aqueous production). Acute angle-closure glaucoma (AACG): painful red eye, halos around lights, hazy cornea, mid-dilated fixed pupil, stony-hard globe -> IV acetazolamide + topical pilocarpine + timolol + mannitol, followed by definitive Nd:YAG laser peripheral iridotomy (AVOID atropine/mydriatics!). CRAO: sudden painless monocular blindness + pale retina + cherry-red spot at fovea. CRVO: 'blood and thunder' retina with tortuous veins and hemorrhages in all 4 quadrants.",
+      "reviewTrap": "Trap: Latanoprost lowers IOP by increasing UVEOSCLERAL outflow (causing iris hyperpigmentation and hypertrichosis), whereas pilocarpine increases TRABECULAR outflow.",
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Open-Angle Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441887/",
+          "locator": "Prostaglandin analogs and IOP",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Acute Angle-Closure Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430857/",
+          "locator": "Emergency lowering and YAG PI",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS08-N",
+      "unitId": "PS08",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Ophthalmology: Cataract, Uveitis, Corneal Ulcer & Optic Neuritis",
+      "note": "Cataract: nuclear sclerosis causes index myopia ('second sight'); posterior subcapsular cataract (steroids, diabetes) causes severe glare. Anterior uveitis (HLA-B27 ankylosing spondylitis, JIA, sarcoid): circumcorneal ciliary flush, miotic pupil, keratic precipitates, aqueous cells/flare, hypopyon -> topical corticosteroids + cycloplegics (homatropine/atropine to prevent posterior synechiae). Corneal ulcer: HSV dendritic ulcer stains with fluorescein (treat with acyclovir — NEVER topical steroids on epithelial HSV!); fungal ulcer (vegetative trauma in farmers) shows feathery margins, satellite lesions, immune ring -> topical natamycin 5%; Acanthamoeba (contact lens/tap water) shows severe pain out of proportion and ring infiltrate -> PHMB/chlorhexidine.",
+      "reviewTrap": "Trap: Topical corticosteroids are strictly CONTRAINDICATED in active epithelial HSV dendritic keratitis because they convert it into a destructive geographic ulcer.",
+      "anchors": [
+        {
+          "label": "StatPearls · Anterior Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Keratic precipitates and synechiae",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Herpes Simplex Keratitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545278/",
+          "locator": "Dendritic ulcer and steroid ban",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS09-N",
+      "unitId": "PS09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "ENT: Tuning Fork Tests, Otosclerosis, Meniere & BPPV",
+      "note": "Rinne test (512 Hz): AC > BC (Rinne positive) = normal or SNHL; BC > AC (Rinne negative) = conductive hearing loss (CHL). Weber test: lateralizes TO the affected ear in CHL and AWAY from the affected ear (to the normal ear) in SNHL. Otosclerosis (autosomal dominant stapes footplate fixation, worsens in pregnancy): progressive CHL, paracusis Willisii (hears better in noisy places), flamingo-pink Schwartz sign, Carhart notch (2,000 Hz dip on bone conduction) -> stapedotomy. Meniere disease (endolymphatic hydrops): episodic vertigo (hours), fluctuating low-frequency SNHL, tinnitus, aural fullness -> low-salt diet + betahistine/diuretics. BPPV (posterior semicircular canal otoconia): brief <1 min positional vertigo -> Dix-Hallpike diagnosis + Epley maneuver.",
+      "reviewTrap": "Trap: Carhart notch is a 2,000 Hz dip on BONE conduction audiometry in otosclerosis (a conductive disorder), whereas noise-induced hearing loss causes a 4,000 Hz dip.",
+      "anchors": [
+        {
+          "label": "StatPearls · Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560671/",
+          "locator": "Carhart notch and stapedotomy",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · BPPV",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470308/",
+          "locator": "Dix-Hallpike and Epley maneuver",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS10-N",
+      "unitId": "PS10",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "ENT: CSOM Cholesteatoma, Nasopharyngeal Carcinoma & Laryngeal Stridor",
+      "note": "Atticoantral (unsafe) CSOM with cholesteatoma (keratinizing squamous epithelium in Prussak space): foul-smelling scanty ear discharge, attic/marginal perforation, bone erosion causing facial palsy, labyrinthitis, or brain abscess -> mastoidectomy. Juvenile nasopharyngeal angiofibroma (adolescent males): recurrent severe epistaxis, Holman-Miller antral bowing sign — NEVER biopsy in clinic (massive hemorrhage -> preoperative embolization + excision). Nasopharyngeal carcinoma (EBV, fossa of Rosenmuller): Trotter triad (unilateral serous otitis media/CHL, palatal immobility, V3 facial pain). Pediatric stridor: Croup (parainfluenza -> barking cough, steeple sign -> dexamethasone + nebulized racemic epinephrine); Epiglottitis (Hib -> drooling, tripod position, thumbprint sign -> secure airway in OR first!).",
+      "reviewTrap": "Trap: Never perform an office biopsy of a suspected juvenile nasopharyngeal angiofibroma (adolescent boy with severe epistaxis) — it is intensely vascular and causes life-threatening hemorrhage.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "Unsafe CSOM and attic erosion",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS11-N",
+      "unitId": "PS11",
+      "subject": "Pathology",
+      "tier": "A",
+      "title": "Dermatology: Psoriasis, Pemphigus vs Pemphigoid & SJS/TEN",
+      "note": "Psoriasis: silvery-scale extensor plaques, Auspitz sign (pinpoint bleeding on scraping), Koebner phenomenon, Munro microabscesses, nail pitting/oil-drop. Pemphigus vulgaris (autoantibodies to desmoglein 1/3 — intraepidermal acantholysis): flaccid fragile bullae, painful oral erosions, POSITIVE Nikolsky sign, tombstone basal layer, fish-net intercellular IgG IF. Bullous pemphigoid (autoantibodies to hemidesmosome BP180/BP230 — subepidermal): tense pruritic bullae, spared oral mucosa, NEGATIVE Nikolsky sign, linear basement-membrane IgG/C3 IF. SJS (<10% BSA detachment) / TEN (>30% BSA detachment): triggered by allopurinol, carbamazepine (HLA-B*1502), lamotrigine, sulfonamides -> painful hemorrhagic mucositis + epidermal sloughing -> stop drug + burn-unit supportive care.",
+      "reviewTrap": "Trap: Pemphigus vulgaris has flaccid bullae, oral lesions, positive Nikolsky sign, and fish-net IF; bullous pemphigoid has TENSE bullae, spared mucosa, negative Nikolsky sign, and linear BMZ IF.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Desmoglein, Nikolsky+, fish-net IF",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Stevens-Johnson Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459323/",
+          "locator": "BSA thresholds and culprit drugs",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS12-N",
+      "unitId": "PS12",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Psychiatry: Antipsychotics, Lithium, NMS vs Serotonin Syndrome",
+      "note": "Schizophrenia requires >=6 months total illness (>=1 month active symptoms); treatment-resistant schizophrenia (failed >=2 antipsychotics) -> clozapine (monitor ANC for agranulocytosis; causes myocarditis, seizures, hypersalivation). Bipolar I maintenance + suicide-risk reduction: lithium (narrow therapeutic index 0.6-1.2 mEq/L; causes nephrogenic DI, hypothyroidism, Ebstein anomaly; NSAIDs/thiazides/ACEi raise lithium levels). Neuroleptic Malignant Syndrome (dopamine blockade -> haloperidol): 'lead-pipe' rigidity, fever, high CK, autonomic instability -> stop drug + dantrolene or bromocriptine. Serotonin syndrome (SSRI + MAOI/linezolid/tramadol): hyperreflexia, ankle CLONUS, diaphoresis, agitation -> stop drugs + benzodiazepines + cyproheptadine (5-HT2A antagonist).",
+      "reviewTrap": "Trap: Neuromuscular exam separates NMS ('lead-pipe' rigidity, hyporeflexia) from Serotonin Syndrome (hyperreflexia and inducible ankle/ocular CLONUS).",
+      "anchors": [
+        {
+          "label": "StatPearls · Neuroleptic Malignant Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482282/",
+          "locator": "Lead-pipe rigidity and dantrolene",
+          "checkedOn": "2026-12-07"
+        },
+        {
+          "label": "StatPearls · Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Clonus and cyproheptadine",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS13-N",
+      "unitId": "PS13",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Forensic Medicine & Toxicology: Toxidromes, Antidotes & Postmortem Changes",
+      "note": "Organophosphate poisoning (irreversible AChE inhibition -> DUMBBELLS muscarinic + nicotinic fasciculations): immediate IV atropine (titrate until bronchial secretions clear, NOT pupil dilation!) + IV pralidoxime (2-PAM, regenerates AChE before aging — NEVER use 2-PAM in carbamate poisoning!). Key antidotes: Acetaminophen -> N-acetylcysteine; Opioids -> naloxone; Benzodiazepines -> flumazenil; Beta-blockers -> IV glucagon; Iron -> deferoxamine; Methanol/ethylene glycol -> fomepizole (ADH inhibitor); Cyanide -> hydroxocobalamin; Heparin -> protamine; Lead -> EDTA/succimer. Postmortem changes: Algor mortis (cooling), Livor mortis (fixed by 6-8h; cherry-red in CO/cyanide, chocolate-brown in methemoglobinemia), Rigor mortis (appears 1-2h, peaks 12h, fades 24-36h).",
+      "reviewTrap": "Trap: The therapeutic endpoint for IV atropine in organophosphate poisoning is drying of bronchial secretions (atropinization of lungs), NOT pupil dilation alone.",
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Atropine endpoint and pralidoxime",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS14-N",
+      "unitId": "PS14",
+      "subject": "Pharmacology",
+      "tier": "A",
+      "title": "Anesthesia: Malignant Hyperthermia, Local Anesthetics & Neuromuscular Blockers",
+      "note": "Malignant hyperthermia (AD RYR1 calcium-release channel mutation): triggered by volatile anesthetics (halothane, sevoflurane, desflurane) and succinylcholine -> earliest sign is rising end-tidal CO2 (ETCO2), followed by masseter spasm, tachycardia, hyperkalemia, rhabdomyolysis, and hyperthermia -> stop trigger immediately + IV DANTROLENE (blocks RYR1 Ca2+ release). Local anesthetics (lidocaine, bupivacaine) block inner voltage-gated Na+ channels; bupivacaine carries the highest cardiotoxicity -> treat Local Anesthetic Systemic Toxicity (LAST) with 20% IV LIPID EMULSION. Succinylcholine (depolarizing NMB) causes Phase I block (not reversed by neostigmine) and fatal hyperkalemia in burns/crush/denervation; rocuronium (non-depolarizing) is rapidly reversed by sugammadex.",
+      "reviewTrap": "Trap: Unexplained rapid elevation of end-tidal CO2 (ETCO2) is the earliest sensitive intraoperative sign of malignant hyperthermia — high fever is a LATE sign.",
+      "anchors": [
+        {
+          "label": "StatPearls · Malignant Hyperthermia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430828/",
+          "locator": "RYR1, ETCO2, and dantrolene",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS15-N",
+      "unitId": "PS15",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Radiology: Intracranial Hemorrhage CT & High-Yield Classic Signs",
+      "note": "Epidural hematoma (middle meningeal artery tear at pterion): biconvex/lentiform hyperdensity limited by suture lines, classic lucid interval. Subdural hematoma (bridging veins in elderly/alcoholics): crescentic concave hyperdensity crossing suture lines (does NOT cross falx/tentorium). Subarachnoid hemorrhage (berry aneurysm): star-shaped hyperdensity in basal cisterns/Sylvian fissures. MRI T1 vs T2: water/CSF is DARK on T1 and BRIGHT on T2 ('WW2' = Water White on T2); fat is BRIGHT on T1. High-yield signs: Rigler double-wall sign (pneumoperitoneum); Westermark/Hampton hump (PE); Boot-shaped heart (TOF); Snowman/figure-of-8 (supracardiac TAPVC); Apple-core (colon carcinoma); Bamboo spine (ankylosing spondylitis).",
+      "reviewTrap": "Trap: Epidural hematomas are biconvex and DO NOT cross cranial sutures (periosteal dura attaches at sutures), whereas subdural hematomas are crescentic and DO cross sutures.",
+      "anchors": [
+        {
+          "label": "StatPearls · Epidural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518982/",
+          "locator": "Biconvex CT and MMA",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "PS01-Q1",
+      "unitId": "PS01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Lead-time bias in cancer screening programs",
+      "stem": "A new blood biomarker detects pancreatic cancer 18 months earlier than symptoms, extending average post-diagnosis survival from 8 months to 26 months, yet age at death and disease-specific mortality remain unchanged. Which bias explains this apparent survival gain?",
+      "options": [
+        {
+          "text": "Recall bias",
+          "rationale": "Recall bias occurs in retrospective case-control exposure reporting."
+        },
+        {
+          "text": "Berkson selection bias",
+          "rationale": "Berkson bias stems from differential hospital admission rates."
+        },
+        {
+          "text": "Lead-time bias",
+          "rationale": "Earlier detection shifts the diagnosis clock backward without delaying death, creating an illusion of prolonged survival."
+        },
+        {
+          "text": "Length-time bias",
+          "rationale": "Length-time bias over-samples slow-growing tumors rather than simply shifting the diagnosis clock."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Selection & Lead-Time Bias",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK574513/",
+          "locator": "Lead-time bias",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS01-Q2",
+      "unitId": "PS01",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Appropriate effect measure for case-control studies",
+      "stem": "Researchers compare 80 patients with rare angiosarcoma against 240 matched healthy controls to assess past vinyl chloride exposure. Which measure of association is validly calculated?",
+      "options": [
+        {
+          "text": "Odds ratio (OR)",
+          "rationale": "Case-control studies sample by outcome status and cannot measure true incidence; they compute the Odds Ratio."
+        },
+        {
+          "text": "Relative risk (RR)",
+          "rationale": "Requires prospective incidence from a cohort study or RCT."
+        },
+        {
+          "text": "Number needed to treat",
+          "rationale": "Computed from absolute risk reduction in interventional trials."
+        },
+        {
+          "text": "Attributable risk percent",
+          "rationale": "Requires true incidence rates from exposed and unexposed cohorts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Epidemiologic Study Designs",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470342/",
+          "locator": "Case-control odds ratio",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS02-Q1",
+      "unitId": "PS02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Effect of rising disease prevalence on screening metrics",
+      "stem": "A rapid diagnostic test with 90% sensitivity and 95% specificity is moved from a low-prevalence community clinic (2% prevalence) to a tertiary referral ward (40% prevalence). How do sensitivity and PPV change?",
+      "options": [
+        {
+          "text": "Sensitivity unchanged; PPV increases substantially",
+          "rationale": "Sensitivity and specificity are intrinsic test properties independent of prevalence, whereas PPV rises sharply with higher prevalence."
+        },
+        {
+          "text": "Both sensitivity and PPV decrease",
+          "rationale": "Higher prevalence increases PPV and does not reduce sensitivity."
+        },
+        {
+          "text": "Sensitivity increases; PPV stays unchanged",
+          "rationale": "Reverses the prevalence-dependent and prevalence-independent metrics."
+        },
+        {
+          "text": "Sensitivity unchanged; NPV increases substantially",
+          "rationale": "NPV decreases as disease prevalence rises."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Prevalence impact on PPV/NPV",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS02-Q2",
+      "unitId": "PS02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Axes of a Receiver Operating Characteristic (ROC) curve",
+      "stem": "When evaluating cutoff thresholds for a continuous diagnostic biomarker using an ROC curve, what is plotted on the Y-axis and X-axis respectively?",
+      "options": [
+        {
+          "text": "Prevalence (Y) vs Likelihood Ratio (X)",
+          "rationale": "Not the definition of an ROC curve."
+        },
+        {
+          "text": "Specificity (Y) vs Sensitivity (X)",
+          "rationale": "Inverts the axes and omits false-positive rate."
+        },
+        {
+          "text": "PPV (Y) vs NPV (X)",
+          "rationale": "Predictive values depend on prevalence and are not ROC axes."
+        },
+        {
+          "text": "Sensitivity (Y) vs 1 - Specificity (X)",
+          "rationale": "An ROC curve plots True Positive Rate (Sensitivity) on the Y-axis against False Positive Rate (1 - Specificity) on the X-axis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "ROC curve axes",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS03-Q1",
+      "unitId": "PS03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Number Needed to Treat calculation",
+      "stem": "In a randomized trial, a new drug reduces 1-year stroke incidence from 12% in the placebo group to 7% in the treatment group. What is the Number Needed to Treat (NNT)?",
+      "options": [
+        {
+          "text": "12",
+          "rationale": "12% is the control event rate."
+        },
+        {
+          "text": "42",
+          "rationale": "42% is the relative risk reduction (5/12), not the NNT."
+        },
+        {
+          "text": "5",
+          "rationale": "5% is the absolute risk reduction, not the NNT."
+        },
+        {
+          "text": "20",
+          "rationale": "ARR = 0.12 - 0.07 = 0.05 (5%); NNT = 1 / 0.05 = 20 patients treated to prevent one stroke."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Statistical Tests Selection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459346/",
+          "locator": "ARR and NNT",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS03-Q2",
+      "unitId": "PS03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Choosing the right paired categorical statistical test",
+      "stem": "A study evaluates whether the same 100 medical students pass or fail (binary yes/no) a clinical skill station before and after a simulation workshop. Which statistical test is most appropriate?",
+      "options": [
+        {
+          "text": "Kruskal-Wallis test",
+          "rationale": "Non-parametric comparison of >=3 independent groups."
+        },
+        {
+          "text": "McNemar test",
+          "rationale": "McNemar test compares paired/matched binary categorical proportions measured on the same subjects."
+        },
+        {
+          "text": "One-way ANOVA",
+          "rationale": "Compares continuous means across >=3 independent groups."
+        },
+        {
+          "text": "Unpaired Student t-test",
+          "rationale": "Used for independent continuous normal data, not paired binary outcomes."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Statistical Tests Selection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459346/",
+          "locator": "McNemar paired categorical",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS04-Q1",
+      "unitId": "PS04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Denominator of Maternal Mortality Ratio (MMR)",
+      "stem": "According to WHO and India SRS vital statistics definitions, what is the denominator used to calculate the Maternal Mortality Ratio (MMR)?",
+      "options": [
+        {
+          "text": "1,000 mid-year total population",
+          "rationale": "Denominator for crude birth rate and crude death rate."
+        },
+        {
+          "text": "1,000 live births",
+          "rationale": "1,000 live births is the denominator for IMR and NMR."
+        },
+        {
+          "text": "100,000 live births",
+          "rationale": "MMR = (maternal deaths within 42 days of pregnancy termination / total live births) x 100,000 (India SRS 2019–21 = 93)."
+        },
+        {
+          "text": "100,000 women aged 15–49 years",
+          "rationale": "Defines Maternal Mortality RATE, not Maternal Mortality RATIO."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO · Maternal Mortality Fact Sheet",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/maternal-mortality",
+          "locator": "MMR denominator",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS04-Q2",
+      "unitId": "PS04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "India SRS 2021 Total Fertility Rate and replacement threshold",
+      "stem": "India's SRS 2021 report recorded a national Total Fertility Rate (TFR) of 2.0. How does this compare to the demographic replacement-level fertility rate?",
+      "options": [
+        {
+          "text": "Above replacement level (1.5)",
+          "rationale": "Replacement level is 2.1, not 1.5."
+        },
+        {
+          "text": "Equal to Stage 1 high stationary fertility",
+          "rationale": "Stage 1 has high TFR (>5) and high mortality."
+        },
+        {
+          "text": "Below replacement level (2.1)",
+          "rationale": "Replacement fertility is 2.1 children per woman (accounting for childhood mortality and sex ratio); India's TFR of 2.0 is below replacement."
+        },
+        {
+          "text": "Indicates negative population growth immediately",
+          "rationale": "Population momentum sustains gradual growth for decades even after TFR dips below 2.1."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "PIB GoI · SRS 2021 & MMR 2019-21 Release",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2128024",
+          "locator": "TFR 2.0",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS05-Q1",
+      "unitId": "PS05",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most common malignancy in asbestos-exposed workers",
+      "stem": "A 64-year-old retired shipyard insulation worker with a 35-pack-year smoking history has bibasilar interstitial fibrosis and calcified parietal pleural plaques. Which malignancy is MOST COMMON in this patient?",
+      "options": [
+        {
+          "text": "Malignant pleural mesothelioma",
+          "rationale": "Mesothelioma is the most specific asbestos malignancy, but less common than bronchogenic carcinoma."
+        },
+        {
+          "text": "Bronchogenic lung carcinoma",
+          "rationale": "Asbestos + smoking synergistically raise bronchogenic carcinoma risk (>50x), making lung cancer more common than mesothelioma (which is more specific)."
+        },
+        {
+          "text": "Thymic epithelial carcinoma",
+          "rationale": "Not associated with asbestos exposure."
+        },
+        {
+          "text": "Primary pulmonary angiosarcoma",
+          "rationale": "Not the primary malignancy linked to asbestosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Asbestosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555902/",
+          "locator": "Lung cancer vs mesothelioma",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS05-Q2",
+      "unitId": "PS05",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Silicosis radiology and infectious complication",
+      "stem": "A 48-year-old stone quarry worker has upper-lobe fibrotic nodules and 'eggshell' calcification of hilar lymph nodes on chest X-ray. Which infection is he at dramatically increased risk of developing?",
+      "options": [
+        {
+          "text": "Legionella pneumonia",
+          "rationale": "Not the classic infectious complication of silicosis."
+        },
+        {
+          "text": "Invasive mucormycosis",
+          "rationale": "Primarily associated with DKA and neutropenia, not silicosis."
+        },
+        {
+          "text": "Pulmonary tuberculosis",
+          "rationale": "Silica impairs alveolar macrophage phagolysosome killing, predisposing strongly to silicotuberculosis."
+        },
+        {
+          "text": "Pneumocystis jirovecii pneumonia",
+          "rationale": "Associated with severe CD4 lymphopenia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Silicosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537341/",
+          "locator": "Silicotuberculosis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS06-Q1",
+      "unitId": "PS06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Ayushman Bharat PM-JAY senior citizen eligibility",
+      "stem": "Under the 2024 expansion of India's Ayushman Bharat PM-JAY scheme, which demographic group became universally eligible for INR 5 lakh annual cashless hospital coverage regardless of family income?",
+      "options": [
+        {
+          "text": "All citizens aged 50 years and above",
+          "rationale": "The universal senior expansion applies at age >=70, not 50."
+        },
+        {
+          "text": "All Indian citizens aged 70 years and above",
+          "rationale": "AB-PMJAY was expanded to provide universal INR 5 lakh/year health cover to all senior citizens aged >=70 years irrespective of income."
+        },
+        {
+          "text": "Only central government employees",
+          "rationale": "Central government employees use CGHS, not universal PM-JAY 70+."
+        },
+        {
+          "text": "Only rural BPL farmers under 60 years",
+          "rationale": "The >=70 expansion explicitly removed socioeconomic income barriers."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "India.gov.in · Ayushman Bharat PM-JAY",
+          "url": "https://www.india.gov.in/spotlight/details/ayushman-bharat-pradhan-mantri-jan-arogya-yojana",
+          "locator": "70+ universal cover",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS06-Q2",
+      "unitId": "PS06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Indian rural healthcare tier population norms",
+      "stem": "Under Indian Public Health Standards (IPHS) for plain (non-hilly/non-tribal) rural areas, what population is served by one Primary Health Centre (PHC)?",
+      "options": [
+        {
+          "text": "1,20,000 population",
+          "rationale": "1,20,000 is the Community Health Centre (CHC) norm in plain areas."
+        },
+        {
+          "text": "30,000 population",
+          "rationale": "Plain-area norms: Sub-centre 5,000, PHC 30,000 (20,000 hilly/tribal), CHC 1,20,000 (80,000 hilly/tribal)."
+        },
+        {
+          "text": "5,000 population",
+          "rationale": "5,000 is the Sub-centre norm in plain areas."
+        },
+        {
+          "text": "1,000 population",
+          "rationale": "1,000 is the norm for one ASHA worker."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "DGHS MoHFW · NTEP India",
+          "url": "https://dghs.mohfw.gov.in/national-tuberculosis-elimination-programme.php",
+          "locator": "PHC healthcare delivery",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS07-Q1",
+      "unitId": "PS07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Definitive procedure in acute angle-closure glaucoma",
+      "stem": "A 62-year-old hypermetropic woman develops severe right eye pain, colored halos around lights, hazy cornea, mid-dilated fixed pupil, and IOP 54 mmHg. After emergency IOP lowering with IV acetazolamide, timolol, and pilocarpine, what is the definitive procedure?",
+      "options": [
+        {
+          "text": "Panretinal laser photocoagulation",
+          "rationale": "Used for proliferative diabetic retinopathy, not angle closure."
+        },
+        {
+          "text": "Topical 1% atropine eye drops",
+          "rationale": "Mydriatics worsen pupillary block and are strictly contraindicated."
+        },
+        {
+          "text": "Nd:YAG laser peripheral iridotomy",
+          "rationale": "Laser peripheral iridotomy creates an alternate aqueous pathway between posterior and anterior chambers, relieving pupillary block permanently."
+        },
+        {
+          "text": "Intravitreal anti-VEGF injection",
+          "rationale": "Used for neovascular AMD/diabetic macular edema, not primary AACG."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Angle-Closure Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430857/",
+          "locator": "Laser peripheral iridotomy",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS07-Q2",
+      "unitId": "PS07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Mechanism of prostaglandin analogs in POAG",
+      "stem": "How does topical latanoprost lower intraocular pressure as first-line therapy for primary open-angle glaucoma?",
+      "options": [
+        {
+          "text": "Increases uveoscleral aqueous outflow",
+          "rationale": "PGF2-alpha analogs remodel ciliary muscle extracellular matrix to boost uveoscleral outflow (adverse effects: iris darkening, eyelash growth)."
+        },
+        {
+          "text": "Blocks beta-2 receptors to cut aqueous synthesis",
+          "rationale": "Mechanism of topical timolol."
+        },
+        {
+          "text": "Inhibits carbonic anhydrase in ciliary body",
+          "rationale": "Mechanism of dorzolamide and acetazolamide."
+        },
+        {
+          "text": "Contracts ciliary muscle to open trabecular meshwork",
+          "rationale": "Mechanism of cholinomimetics like pilocarpine."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Open-Angle Glaucoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441887/",
+          "locator": "Latanoprost mechanism",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS08-Q1",
+      "unitId": "PS08",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Contraindicated eye drops in HSV dendritic keratitis",
+      "stem": "A 34-year-old man has a painful red eye with decreased corneal sensation and a branching fluorescein-staining dendritic ulcer with terminal bulbs. Which topical drug MUST BE AVOIDED?",
+      "options": [
+        {
+          "text": "Topical ganciclovir ophthalmic gel",
+          "rationale": "Effective first-line antiviral for HSV dendritic keratitis."
+        },
+        {
+          "text": "Topical prednisolone acetate (steroids)",
+          "rationale": "Topical steroids suppress local immunity in epithelial HSV keratitis, worsening viral replication into a geographic ulcer and perforation."
+        },
+        {
+          "text": "Oral valacyclovir",
+          "rationale": "Effective systemic antiviral option for HSV keratitis."
+        },
+        {
+          "text": "Topical acyclovir 3% eye ointment",
+          "rationale": "First-line antiviral therapy for epithelial HSV keratitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Herpes Simplex Keratitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545278/",
+          "locator": "Steroid contraindication",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS08-Q2",
+      "unitId": "PS08",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fungal corneal ulcer treatment after vegetative injury",
+      "stem": "A 42-year-old paddy farmer develops a dry greyish corneal ulcer with feathery margins, satellite lesions, and a thick hypopyon 5 days after a leaf scratch. What is the first-line topical antifungal?",
+      "options": [
+        {
+          "text": "Topical acyclovir ointment",
+          "rationale": "Treats HSV keratitis, not fungal keratitis."
+        },
+        {
+          "text": "Topical dexamethasone drops",
+          "rationale": "Steroids rapidly worsen fungal corneal perforation."
+        },
+        {
+          "text": "Topical ciprofloxacin monotherapy",
+          "rationale": "Antibacterial drops do not treat fungal keratitis."
+        },
+        {
+          "text": "Topical natamycin 5% suspension",
+          "rationale": "Filamentous fungal keratitis (Fusarium/Aspergillus after vegetative trauma) is treated first-line with topical 5% natamycin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Anterior Uveitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540993/",
+          "locator": "Red eye differential",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS09-Q1",
+      "unitId": "PS09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Otosclerosis tuning fork and Carhart notch",
+      "stem": "A 30-year-old woman notices progressive right-sided hearing loss that worsened during pregnancy and reports hearing conversations better in noisy markets (paracusis Willisii). Right Rinne is negative, Weber lateralizes to the right, and audiometry shows a 2,000 Hz bone-conduction dip. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Otosclerosis",
+          "rationale": "Pregnancy exacerbation, paracusis Willisii, conductive hearing loss, and Carhart notch at 2,000 Hz are classic for stapes footplate otosclerosis."
+        },
+        {
+          "text": "Vestibular schwannoma",
+          "rationale": "Causes asymmetric SNHL (Weber to opposite ear) and poor speech discrimination."
+        },
+        {
+          "text": "Noise-induced hearing loss",
+          "rationale": "Causes bilateral SNHL with a 4,000 Hz dip (not 2,000 Hz) and positive Rinne."
+        },
+        {
+          "text": "Meniere disease",
+          "rationale": "Causes episodic vertigo and fluctuating low-frequency SNHL."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Otosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560671/",
+          "locator": "Carhart notch and paracusis",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS09-Q2",
+      "unitId": "PS09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "BPPV diagnosis and bedside treatment",
+      "stem": "A 55-year-old man experiences 20-second bursts of spinning vertigo whenever he rolls over in bed, with normal hearing. Dix-Hallpike testing provokes delayed fatigable torsional upbeating nystagmus. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Epley canalith repositioning maneuver",
+          "rationale": "Posterior semicircular canal BPPV is cured immediately in most patients by the Epley repositioning maneuver."
+        },
+        {
+          "text": "Intratympanic gentamicin ablation",
+          "rationale": "Reserved for refractory Meniere disease, never BPPV."
+        },
+        {
+          "text": "Emergency posterior fossa decompression",
+          "rationale": "BPPV is a benign peripheral otolith disorder."
+        },
+        {
+          "text": "Long-term oral meclizine therapy",
+          "rationale": "Vestibular suppressants delay central compensation and do not reposition otoconia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · BPPV",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470308/",
+          "locator": "Epley maneuver",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS10-Q1",
+      "unitId": "PS10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Unsafe atticoantral CSOM cholesteatoma",
+      "stem": "A 22-year-old man has 2 years of scanty, foul-smelling right ear discharge and conductive hearing loss. Otoscopy reveals a pearly-white mass protruding through an attic (pars flaccida) perforation. What is the definitive management?",
+      "options": [
+        {
+          "text": "Oral amoxicillin for 5 days alone",
+          "rationale": "Antibiotics cannot eradicate keratinizing squamous cholesteatoma."
+        },
+        {
+          "text": "Surgical mastoidectomy and cholesteatoma eradication",
+          "rationale": "Atticoantral CSOM with cholesteatoma erodes bone and risks meningitis/brain abscess; surgical removal via mastoidectomy is mandatory."
+        },
+        {
+          "text": "Simple office myringotomy tube",
+          "rationale": "Does not remove attic cholesteatoma."
+        },
+        {
+          "text": "Reassurance and water precautions only",
+          "rationale": "Unsafe CSOM risks fatal intracranial complications if left untreated."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "Mastoidectomy for unsafe CSOM",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS10-Q2",
+      "unitId": "PS10",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Juvenile nasopharyngeal angiofibroma biopsy warning",
+      "stem": "A 15-year-old boy presents with progressive unilateral nasal obstruction and recurrent severe profuse epistaxis. Contrast CT shows a hypervascular nasopharyngeal mass bowing the posterior maxillary wall anteriorly (Holman-Miller sign). What action is CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Preoperative angiography and embolization",
+          "rationale": "Standard preparation to cut intraoperative bleeding."
+        },
+        {
+          "text": "Endoscopic surgical resection in OR",
+          "rationale": "Definitive treatment after embolization."
+        },
+        {
+          "text": "Contrast-enhanced CT and MRI staging",
+          "rationale": "Imaging safely establishes diagnosis and extent."
+        },
+        {
+          "text": "Outpatient incisional office biopsy",
+          "rationale": "Juvenile nasopharyngeal angiofibroma is intensely vascular; office biopsy causes catastrophic hemorrhage (diagnose by imaging -> embolization -> excision)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Cholesteatoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448108/",
+          "locator": "ENT surgical safety",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS11-Q1",
+      "unitId": "PS11",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Pemphigus vulgaris vs bullous pemphigoid immunofluorescence",
+      "stem": "A 46-year-old woman has painful oral mucosal erosions and flaccid cutaneous blisters that shear off easily with lateral finger pressure (Nikolsky positive). Direct immunofluorescence of perilesional skin will show which pattern?",
+      "options": [
+        {
+          "text": "Full-house IgG/IgM/IgA/C3 lupus band",
+          "rationale": "Defines systemic lupus erythematosus."
+        },
+        {
+          "text": "Intercellular 'fish-net' IgG around keratinocytes",
+          "rationale": "Pemphigus vulgaris autoantibodies target desmoglein 1/3 between keratinocytes, creating a reticular fish-net intercellular IgG pattern."
+        },
+        {
+          "text": "Granular IgA at tips of dermal papillae",
+          "rationale": "Defines dermatitis herpetiformis (celiac disease)."
+        },
+        {
+          "text": "Linear IgG and C3 along basement membrane",
+          "rationale": "Defines bullous pemphigoid (tense blisters, Nikolsky negative, spared mouth)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pemphigus Vulgaris",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560860/",
+          "locator": "Fish-net intercellular IgG",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS11-Q2",
+      "unitId": "PS11",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SJS vs TEN body surface area cutoff",
+      "stem": "Ten days after starting carbamazepine, a 29-year-old man develops hemorrhagic lip crusts, conjunctivitis, atypical target lesions, and epidermal detachment involving 38% of his total body surface area. How is this classified?",
+      "options": [
+        {
+          "text": "Stevens-Johnson syndrome (SJS)",
+          "rationale": "SJS is defined by <10% BSA epidermal detachment."
+        },
+        {
+          "text": "SJS-TEN overlap syndrome",
+          "rationale": "Overlap spans 10–30% BSA detachment."
+        },
+        {
+          "text": "Erythema multiforme minor",
+          "rationale": "EM minor has typical 3-zone targets without mucosal necrosis or widespread detachment."
+        },
+        {
+          "text": "Toxic epidermal necrolysis (TEN)",
+          "rationale": "Epidermal detachment <10% BSA = SJS; 10–30% = SJS/TEN overlap; >30% BSA = Toxic Epidermal Necrolysis (TEN)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Stevens-Johnson Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459323/",
+          "locator": "SJS vs TEN BSA thresholds",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS12-Q1",
+      "unitId": "PS12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Distinguishing Serotonin Syndrome from NMS",
+      "stem": "A 38-year-old man on fluoxetine receives IV linezolid for MRSA bacteremia and develops agitation, fever 39.5°C, diaphoresis, hyperreflexia, and inducible bilateral ankle clonus. What is the diagnosis and specific receptor antagonist?",
+      "options": [
+        {
+          "text": "Malignant hyperthermia; bromocriptine",
+          "rationale": "Triggered by volatile anesthetics/succinylcholine and treated with dantrolene."
+        },
+        {
+          "text": "Anticholinergic toxidrome; physostigmine",
+          "rationale": "Anticholinergic toxicity causes dry skin and mydriasis, not diaphoresis and clonus."
+        },
+        {
+          "text": "Neuroleptic malignant syndrome; dantrolene",
+          "rationale": "NMS shows lead-pipe rigidity and hyporeflexia after dopamine blockers, not clonus."
+        },
+        {
+          "text": "Serotonin syndrome; cyproheptadine",
+          "rationale": "Linezolid is a weak MAOI; combined with SSRIs it causes serotonin syndrome characterized by hyperreflexia/clonus, treated with benzodiazepines and cyproheptadine (5-HT2A blocker)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Serotonin Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482377/",
+          "locator": "Clonus and cyproheptadine",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS12-Q2",
+      "unitId": "PS12",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Mandatory blood monitoring for clozapine",
+      "stem": "A 29-year-old man with treatment-resistant schizophrenia is initiated on clozapine. Which potentially fatal hematologic adverse effect requires mandatory regular CBC monitoring?",
+      "options": [
+        {
+          "text": "Megaloblastic anemia",
+          "rationale": "Not the mandatory REMS monitoring requirement for clozapine."
+        },
+        {
+          "text": "Agranulocytosis",
+          "rationale": "Clozapine carries a ~1% risk of idiosyncratic agranulocytosis requiring strict absolute neutrophil count (ANC) monitoring."
+        },
+        {
+          "text": "Polycythemia vera",
+          "rationale": "Clozapine causes neutropenia, not erythrocytosis."
+        },
+        {
+          "text": "Thrombotic thrombocytopenic purpura",
+          "rationale": "Not the signature hematologic toxicity of clozapine."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Neuroleptic Malignant Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482282/",
+          "locator": "Antipsychotic safety",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS13-Q1",
+      "unitId": "PS13",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Atropine therapeutic endpoint in organophosphate poisoning",
+      "stem": "A 35-year-old farmer who ingested chlorpyrifos arrives with pinpoint pupils, profuse bronchorrhea, wheezing, HR 46/min, and muscle fasciculations. What clinical endpoint guides IV atropine titration?",
+      "options": [
+        {
+          "text": "Complete disappearance of skeletal fasciculations",
+          "rationale": "Atropine blocks muscarinic receptors only; pralidoxime treats nicotinic fasciculations."
+        },
+        {
+          "text": "Normalization of RBC acetylcholinesterase",
+          "rationale": "Too slow to guide emergency bedside resuscitation."
+        },
+        {
+          "text": "Clear lungs with drying of bronchial secretions",
+          "rationale": "Bronchorrhea/respiratory failure is the primary cause of acute death in OP poisoning; titrate IV atropine until chest auscultation is dry and HR >80."
+        },
+        {
+          "text": "Maximal pupil dilation to 8 mm alone",
+          "rationale": "Pupil size is an unreliable sole endpoint compared to clearing bronchorrhea."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Drying of secretions",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS13-Q2",
+      "unitId": "PS13",
+      "format": "match",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "High-yield toxicology antidotes match",
+      "stem": "Match the poison with its specific antidote:\n1. Methanol / ethylene glycol — (a) Fomepizole\n2. Beta-blocker overdose — (b) IV glucagon\n3. Cyanide poisoning — (c) Hydroxocobalamin\n4. Iron overdose — (d) Deferoxamine",
+      "options": [
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps beta-blocker and cyanide antidotes."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps methanol and beta-blocker antidotes."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps methanol and iron antidotes."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "Fomepizole blocks ADH, glucagon bypasses beta-receptors via cAMP, hydroxocobalamin binds cyanide, deferoxamine chelates iron."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Organophosphate Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Toxicology antidotes",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS14-Q1",
+      "unitId": "PS14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Earliest sign and antidote of malignant hyperthermia",
+      "stem": "Ten minutes after induction with sevoflurane and succinylcholine, a 22-year-old man develops masseter rigidity, tachycardia, and a rapid jump in end-tidal CO2 from 35 to 72 mmHg while core temperature is still 37.6°C. What is the immediate specific treatment?",
+      "options": [
+        {
+          "text": "Wait until core temperature exceeds 40°C",
+          "rationale": "Hyperthermia is a late sign; waiting increases mortality drastically."
+        },
+        {
+          "text": "Administer IV neostigmine and glycopyrrolate",
+          "rationale": "Ineffective for malignant hyperthermia."
+        },
+        {
+          "text": "Stop sevoflurane and give IV dantrolene",
+          "rationale": "Rising ETCO2 is the earliest sensitive sign of RYR1-mediated malignant hyperthermia; immediately discontinue volatile agents and administer IV dantrolene."
+        },
+        {
+          "text": "Administer IV lipid emulsion 20%",
+          "rationale": "Lipid emulsion is the rescue antidote for local anesthetic systemic toxicity (LAST), not MH."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Malignant Hyperthermia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430828/",
+          "locator": "ETCO2 and dantrolene",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS14-Q2",
+      "unitId": "PS14",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Rescue therapy for bupivacaine cardiotoxicity (LAST)",
+      "stem": "During a brachial plexus nerve block with bupivacaine, a patient suddenly develops perioral numbness, tinnitus, generalized seizures, and refractory ventricular tachycardia. What is the specific rescue antidote?",
+      "options": [
+        {
+          "text": "IV 20% lipid emulsion (Intralipid)",
+          "rationale": "IV 20% lipid emulsion acts as a 'lipid sink/shuttle' sequestering lipophilic bupivacaine out of myocardium and CNS."
+        },
+        {
+          "text": "IV dantrolene",
+          "rationale": "Treats malignant hyperthermia and NMS, not LAST."
+        },
+        {
+          "text": "IV lidocaine bolus",
+          "rationale": "Adding another local anesthetic worsens sodium-channel cardiotoxicity."
+        },
+        {
+          "text": "IV flumazenil",
+          "rationale": "Reverses benzodiazepines and can worsen seizures."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Malignant Hyperthermia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430828/",
+          "locator": "Anesthesia emergencies",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS15-Q1",
+      "unitId": "PS15",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Epidural vs subdural hematoma CT morphology",
+      "stem": "A 26-year-old man struck at the right temple loses consciousness briefly, regains lucidity for 40 minutes, then deteriorates with a blown right pupil. Non-contrast head CT shows a biconvex (lens-shaped) hyperdensity bounded by cranial sutures. Which vessel ruptured?",
+      "options": [
+        {
+          "text": "Middle meningeal artery",
+          "rationale": "Pterion trauma tears the middle meningeal artery, causing a biconvex epidural hematoma limited by dural attachments at suture lines."
+        },
+        {
+          "text": "Anterior communicating berry aneurysm",
+          "rationale": "Causes subarachnoid hemorrhage filling basal cisterns."
+        },
+        {
+          "text": "Cortical bridging veins",
+          "rationale": "Bridging vein tears cause crescentic subdural hematomas that cross suture lines."
+        },
+        {
+          "text": "Lenticulostriate arteries",
+          "rationale": "Cause deep hypertensive basal ganglia intracerebral hemorrhage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Epidural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518982/",
+          "locator": "MMA and biconvex CT",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "PS15-Q2",
+      "unitId": "PS15",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Basic MRI T1 vs T2 fluid signal intensity",
+      "stem": "On a standard brain MRI without contrast, how does normal cerebrospinal fluid (CSF) appear on T1-weighted versus T2-weighted images?",
+      "options": [
+        {
+          "text": "Dark (hypointense) on T1; bright (hyperintense) on T2",
+          "rationale": "Remember 'WW2' (Water is White on T2): CSF is dark on T1, bright on T2, and suppressed dark on FLAIR."
+        },
+        {
+          "text": "Bright on T1; dark on T2",
+          "rationale": "Reverses T1 and T2 water signal."
+        },
+        {
+          "text": "Bright on both T1 and T2",
+          "rationale": "Describes fat (not water/CSF)."
+        },
+        {
+          "text": "Dark on both T1 and T2",
+          "rationale": "Describes cortical bone, air, and rapid vascular flow voids."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Epidural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518982/",
+          "locator": "Neuroimaging basics",
+          "checkedOn": "2026-12-07"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-surgery-ortho-part09",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5H401",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteosarcoma Classic Radiographic and Histologic Hallmarks",
+      "stem": "A 16-year-old boy presents with 3 months of progressive distal thigh pain worse at night and a firm metaphyseal swelling above the knee. X-ray shows a destructive mixed lytic-sclerotic distal femoral metaphyseal lesion with periosteal 'sunburst' spicules and a Codman triangle. What confirms osteosarcoma on biopsy?",
+      "options": [
+        {
+          "text": "Malignant pleomorphic spindle cells directly producing osteoid matrix",
+          "rationale": "Osteosarcoma (most common primary malignant bone tumor in adolescents, metaphysis around knee) is defined histologically by malignant cells directly producing lace-like osteoid; treatment is neoadjuvant chemotherapy (MAP: methotrexate, doxorubicin, cisplatin) + wide limb-salvage resection + adjuvant chemotherapy."
+        },
+        {
+          "text": "Sheets of uniform small round blue cells positive for CD99",
+          "rationale": "CD99+ small round blue cells with t(11;22) EWSR1-FLI1 define Ewing sarcoma."
+        },
+        {
+          "text": "Multinucleated osteoclast-like giant cells in a bland stroma",
+          "rationale": "Osteoclast-like giant cells in mononuclear stroma define giant cell tumor of bone (epiphyseal, soap-bubble)."
+        },
+        {
+          "text": "Malignant chondrocytes forming lobules of hyaline cartilage only",
+          "rationale": "Pure hyaline cartilage matrix with malignant chondrocytes defines chondrosarcoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Osteosarcoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563177/",
+          "locator": "Diagnosis and Treatment of Osteosarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H402",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteosarcoma Bimodal Secondary Risk Factors",
+      "stem": "While 75% of osteosarcomas occur in adolescents and young adults, a second peak occurs in adults older than 60 years. Which two underlying conditions classically predispose older adults to secondary osteosarcoma?",
+      "options": [
+        {
+          "text": "Simple bone cyst and acute hematogenous osteomyelitis",
+          "rationale": "Unicameral bone cysts do not transform into osteosarcoma; chronic osteomyelitis sinus tracts transform into squamous cell carcinoma (Marjolin ulcer)."
+        },
+        {
+          "text": "Paget disease of bone and prior therapeutic bone irradiation",
+          "rationale": "Secondary osteosarcoma in older adults most classically arises in bone affected by Paget disease (sudden worsening pain/lytic destruction) or prior high-dose radiation therapy (and in young children with hereditary RB1 retinoblastoma or Li-Fraumeni TP53)."
+        },
+        {
+          "text": "Vitamin D deficiency rickets and primary osteoporosis",
+          "rationale": "Osteoporosis and rickets do not cause sarcomatous transformation into osteosarcoma."
+        },
+        {
+          "text": "Osteoarthritis and chronic gouty tophaceous arthropathy",
+          "rationale": "Degenerative osteoarthritis and gout do not predispose to osteosarcoma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Osteosarcoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563177/",
+          "locator": "Secondary Osteosarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H403",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Ewing Sarcoma Genetics and Radiographic Sign",
+      "stem": "An 11-year-old boy presents with mid-thigh pain, low-grade fever, elevated ESR/WBC mimicking osteomyelitis, and a permeative diaphyseal femoral lesion with multilayered 'onion-skin' periosteal reaction on X-ray. Which chromosomal translocation is diagnostic?",
+      "options": [
+        {
+          "text": "t(12;16)(q13;p11) producing the FUS-DDIT3 fusion protein",
+          "rationale": "t(12;16) is characteristic of myxoid liposarcoma."
+        },
+        {
+          "text": "t(9;22)(q34;q11) producing the BCR-ABL1 tyrosine kinase",
+          "rationale": "t(9;22) Philadelphia chromosome defines chronic myeloid leukemia and some ALL."
+        },
+        {
+          "text": "t(11;22)(q24;q12) producing the EWSR1-FLI1 fusion oncogene",
+          "rationale": "Ewing sarcoma (2nd most common malignant bone tumor in children, diaphysis of long bones/pelvis) mimics osteomyelitis clinically, shows onion-skin periosteal reaction, PAS+ glycogen-rich CD99+ small round blue cells, and t(11;22) EWSR1-FLI1 translocation in >85%; uniquely radiosensitive alongside chemo + surgery."
+        },
+        {
+          "text": "t(X;18)(p11;q11) producing the SS18-SSX fusion protein",
+          "rationale": "t(X;18) is diagnostic of synovial sarcoma (soft tissue), not Ewing sarcoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Ewing Sarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H404",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Giant Cell Tumor of Bone Epiphyseal Location",
+      "stem": "A 29-year-old woman (skeletally mature) has knee pain and an eccentric, expansile, purely osteolytic 'soap-bubble' lesion extending directly to the subchondral articular surface of the distal femoral epiphysis. Which targeted biologic agent inhibits the RANKL-driven giant cells in unresectable GCT?",
+      "options": [
+        {
+          "text": "Imatinib mesylate (tyrosine kinase inhibitor against c-KIT)",
+          "rationale": "Imatinib targets c-KIT/PDGFRA in GIST and BCR-ABL in CML, not RANKL in GCT."
+        },
+        {
+          "text": "Trastuzumab (monoclonal antibody against HER2/neu)",
+          "rationale": "Trastuzumab targets HER2-amplified breast and gastric cancers."
+        },
+        {
+          "text": "Rituximab (monoclonal antibody against CD20 B cells)",
+          "rationale": "Rituximab targets CD20 B-cell lymphomas, not osteoclastoma."
+        },
+        {
+          "text": "Denosumab (monoclonal antibody against RANKL)",
+          "rationale": "Giant cell tumor of bone occurs in skeletally mature adults (20-40 yr) in the EPIPHYSIS (extending to subchondral bone), is locally aggressive with rare benign lung metastases; treated with extended intralesional curettage + adjuvants (phenol/argon/PMMA cement), and denosumab (anti-RANKL) for unresectable/axial tumors."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Giant Cell Tumor of Bone",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H405",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chondrosarcoma Resistance and Treatment",
+      "stem": "A 56-year-old man has progressive deep pelvic pain and a large destructive lesion of the ilium with endosteal scalloping and 'popcorn' / 'rings-and-arcs' calcifications on CT. Why is wide surgical resection with negative margins the sole curative modality for conventional chondrosarcoma?",
+      "options": [
+        {
+          "text": "Radiation therapy converts chondrosarcoma into normal bone",
+          "rationale": "Conventional chondrosarcoma is radioresistant; radiation is only palliative or used in skull-base proton therapy."
+        },
+        {
+          "text": "Conventional chondrosarcoma is notoriously resistant to chemotherapy and radiation",
+          "rationale": "Chondrosarcoma (2nd most common primary malignant bone tumor in adults >40, pelvis/proximal femur, rings-and-arcs calcification) has a hypovascular cartilaginous matrix with low mitotic rate, making it resistant to standard chemotherapy and radiotherapy; wide en bloc R0 resection is mandatory."
+        },
+        {
+          "text": "Bisphosphonates completely eradicate malignant chondrocytes",
+          "rationale": "Bisphosphonates treat osteoporosis, Paget disease, and lytic metastases, not primary chondrosarcoma."
+        },
+        {
+          "text": "Chondrosarcoma always resolves spontaneously after biopsy",
+          "rationale": "Chondrosarcoma is a malignant tumor that progresses and metastasizes to lungs if not widely resected."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Chondrosarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H406",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteoid Osteoma vs Osteoblastoma",
+      "stem": "A 17-year-old boy complains of severe localized shin pain that wakes him up every night and disappears completely within 30 minutes of taking ibuprofen. CT shows a 0.8-cm radiolucent nidus surrounded by dense reactive cortical sclerosis. What is the diagnosis and modern definitive treatment?",
+      "options": [
+        {
+          "text": "Osteoid osteoma (<2 cm nidus); CT-guided radiofrequency ablation",
+          "rationale": "Osteoid osteoma (<1.5-2 cm nidus producing high PGE2 causing nocturnal pain dramatically relieved by NSAIDs/aspirin) is definitively cured (>90%) by percutaneous CT-guided radiofrequency ablation. Osteoblastoma is >2 cm, prefers posterior spine elements, and responds poorly to NSAIDs."
+        },
+        {
+          "text": "Ewing sarcoma; neoadjuvant chemotherapy and radiation",
+          "rationale": "Ewing sarcoma causes a permeative diaphyseal lesion with soft-tissue mass, not a small 0.8-cm benign sclerotic nidus."
+        },
+        {
+          "text": "Osteoblastoma (>2 cm nidus); immediate wide en bloc amputation",
+          "rationale": "Osteoblastoma is >2 cm and typically involves the posterior spinal arch rather than a 0.8-cm tibial cortical nidus."
+        },
+        {
+          "text": "Brodie abscess; 6 weeks of IV vancomycin and open saucerization",
+          "rationale": "Brodie abscess is subacute metaphyseal osteomyelitis with penumbra sign on MRI, not classic dramatic NSAID-relieved cortical nidus pain."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Osteoid Osteoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H407",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Osteochondroma Exostosis Malignant Transformation Sign",
+      "stem": "A 28-year-old man with hereditary multiple exostoses (EXT1/EXT2 mutation) has a long-standing bony stalk growing away from the knee joint with continuous cortex and medullary canal. Which MRI finding raises high suspicion for malignant transformation into secondary chondrosarcoma?",
+      "options": [
+        {
+          "text": "Continuity of cortex and medullary canal with host bone",
+          "rationale": "Medullary and cortical continuity growing away from the epiphysis is the pathognomonic BENIGN radiographic feature of an osteochondroma."
+        },
+        {
+          "text": "Thin 3-mm cartilage cap completely stable since age 15",
+          "rationale": "A thin (<1 cm) stable cartilage cap in an asymptomatic adult confirms a benign osteochondroma."
+        },
+        {
+          "text": "Location pointing away from the adjacent knee physis",
+          "rationale": "Pedunculated osteochondromas classically point away from the nearest joint ('coat-hanger exostosis') due to muscle pull."
+        },
+        {
+          "text": "Cartilage cap thickness >1.5 to 2.0 cm with new pain or growth after skeletal maturity",
+          "rationale": "Osteochondroma (most common benign bone tumor overall) stops growing at skeletal maturity; new pain, growth in adulthood, or a hyaline cartilage cap >1.5-2 cm on MRI heralds malignant transformation to secondary chondrosarcoma (<1% solitary; ~5-10% in hereditary multiple exostoses)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Osteochondroma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H408",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Enchondroma Ollier vs Maffucci Syndrome",
+      "stem": "A 25-year-old woman presents with multiple painless expansile lytic lesions with chondroid calcification inside the phalanges of her hand, accompanied by multiple bluish compressible soft-tissue hemangiomas with phleboliths. What is this syndrome and its malignancy risk?",
+      "options": [
+        {
+          "text": "McCune-Albright syndrome (fibrous dysplasia + precocious puberty)",
+          "rationale": "McCune-Albright features polyostotic fibrous dysplasia ('shepherd's crook' femur), coast-of-Maine cafe-au-lait spots, and endocrine hyperfunction (GNAS mutation)."
+        },
+        {
+          "text": "Gardner syndrome (osteomas + colonic polyposis)",
+          "rationale": "Gardner syndrome produces dense skull/mandible osteomas with FAP colonic polyps."
+        },
+        {
+          "text": "Maffucci syndrome (enchondromatosis + hemangiomas); ~30-50% chondrosarcoma risk",
+          "rationale": "Solitary enchondroma is the most common benign tumor of the small tubular bones of the hand; Ollier disease = multiple enchondromas (non-hereditary); Maffucci syndrome = multiple enchondromas + soft-tissue hemangiomas (carrying the highest risk, ~30-50%, of malignant transformation to chondrosarcoma and visceral malignancies)."
+        },
+        {
+          "text": "Ollier disease (solitary enchondroma + cafe-au-lait macules)",
+          "rationale": "Ollier disease consists of multiple enchondromas WITHOUT soft-tissue hemangiomas."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Enchondroma Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H409",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Simple Bone Cyst Fallen Leaf Sign vs Aneurysmal Bone Cyst",
+      "stem": "A 10-year-old boy sustains a pathologic fracture of the proximal humerus after throwing a ball. X-ray shows a central, symmetric metaphyseal lytic cyst with a cortical bone fragment lying at the bottom of the cyst cavity ('fallen leaf sign'). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Adamantinoma arising in the anterior tibial cortex",
+          "rationale": "Adamantinoma is a rare low-grade malignant 'soap-bubble' tumor of the anterior tibial diaphysis."
+        },
+        {
+          "text": "Aneurysmal bone cyst with multiple blood-filled fluid levels",
+          "rationale": "ABC is classically eccentric and expansile with MRI fluid-fluid levels, not a central unicameral fallen-leaf cyst."
+        },
+        {
+          "text": "Unicameral (simple) bone cyst with pathognomonic fallen leaf sign",
+          "rationale": "Simple (unicameral) bone cyst is a central, fluid-filled metaphyseal lesion (proximal humerus > proximal femur) in children; the 'fallen leaf/fragment sign' is pathognomonic. In contrast, aneurysmal bone cyst (ABC) is ECCENTRIC, expansile ('blown-out'), and shows fluid-fluid levels on MRI (USP6 translocation)."
+        },
+        {
+          "text": "Chondroblastoma confined strictly to the humeral epiphysis",
+          "rationale": "Chondroblastoma (Codman tumor) occurs in the EPIPHYSIS of skeletally immature patients (10-20 yr) with chicken-wire calcification."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Simple vs Aneurysmal Bone Cyst",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H410",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fibrous Dysplasia Shepherd Crook Deformity",
+      "stem": "A 14-year-old girl has progressive painless bowing of the proximal femur. X-ray shows an intramedullary 'ground-glass' matrix lesion with varus bowing of the femoral neck ('shepherd's crook deformity'). Histology shows irregular curved trabeculae of woven bone ('Chinese characters') without osteoblastic rimming. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Osteofibrous dysplasia limited to the anterior tibial cortex",
+          "rationale": "Osteofibrous dysplasia (Campanacci) occurs in children <10 in the anterior tibia and DOES show prominent osteoblastic rimming."
+        },
+        {
+          "text": "Paget disease of bone with mosaic cement lines",
+          "rationale": "Paget disease occurs in older adults (>50 yr) with elevated ALP and thickened trabeculae."
+        },
+        {
+          "text": "Osteogenesis imperfecta with blue sclerae",
+          "rationale": "Osteogenesis imperfecta is a COL1A1/COL1A2 Type I collagen defect causing brittle bones, blue sclerae, and dentinogenesis imperfecta, not ground-glass fibrous lesions."
+        },
+        {
+          "text": "Fibrous dysplasia caused by somatic activating GNAS mutation",
+          "rationale": "Fibrous dysplasia replaces normal bone with fibrous tissue and immature woven bone ('Chinese characters'/'alphabet soup' lacking osteoblastic rimming), producing ground-glass X-ray density and shepherd's crook femur."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Fibrous Dysplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H411",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chordoma Classic Anatomical Sites",
+      "stem": "A 58-year-old man presents with chronic dull sacrococcygeal pain and constipation. MRI shows a midline destructive sacral mass with high T2 signal. Biopsy shows large vacuolated 'physaliphorous' cells staining positive for brachyury and S-100. From what embryologic structure does this tumor arise?",
+      "options": [
+        {
+          "text": "Primitive notochord remnants",
+          "rationale": "Chordoma is a slow-growing, locally destructive malignant tumor arising from embryonic notochord remnants strictly in the axial midline (sacrum > clivus > mobile spine), featuring physaliphorous cells and brachyury positivity."
+        },
+        {
+          "text": "Hematopoietic plasma cells in sacral bone marrow",
+          "rationale": "Plasmacytoma/myeloma shows sheets of CD138+ plasma cells with clock-face chromatin."
+        },
+        {
+          "text": "Synovial lining cells of the sacroiliac joint",
+          "rationale": "Synovial sarcoma is a soft-tissue tumor with t(X;18), not a notochordal brachyury-positive tumor."
+        },
+        {
+          "text": "Neural crest Schwann cells along sacral nerve roots",
+          "rationale": "Schwannomas show Antoni A/B areas and Verocay bodies without physaliphorous cells or brachyury."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Chordoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H412",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Multiple Myeloma Bone Scan Pitfall",
+      "stem": "A 66-year-old man has back pain, anemia, hypercalcemia, renal insufficiency, and multiple 'punched-out' lytic skull lesions on plain X-ray. Why is a technetium-99m bone scan frequently FALSE-NEGATIVE ('cold') in multiple myeloma?",
+      "options": [
+        {
+          "text": "Bence-Jones light chains physically block gamma camera rays",
+          "rationale": "Light chains do not shield gamma radiation; lack of osteoblastic reaction explains cold scans."
+        },
+        {
+          "text": "Myeloma activates osteoclasts while suppressing osteoblastic new bone formation",
+          "rationale": "Tc-99m MDP bone scans detect areas of active OSTEOBLASTIC bone formation; because multiple myeloma produces pure osteolysis with suppressed osteoblast activity (via DKK1), bone scans are often falsely negative—use low-dose whole-body CT, skeletal survey, or PET-CT/MRI instead."
+        },
+        {
+          "text": "Myeloma cells rapidly excrete technetium into the urine",
+          "rationale": "False-negative bone scans result from lack of osteoblastic radiotracer uptake, not urinary excretion of technetium."
+        },
+        {
+          "text": "Myeloma lesions are purely osteoblastic like prostate cancer",
+          "rationale": "Myeloma lesions are purely osteolytic ('punched-out'), the exact opposite of blastic prostate metastases."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Multiple Myeloma Imaging",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H413",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mirels Score Impending Pathologic Fracture",
+      "stem": "A 63-year-old woman with metastatic breast cancer has a painful lytic metastasis in the peritrochanteric right femur involving >2/3 of the cortical diameter (Mirels score = 11 out of 12). What is the recommended orthopedic management?",
+      "options": [
+        {
+          "text": "Observation with crutches until complete fracture occurs",
+          "rationale": "Waiting for a Mirels 11 peritrochanteric lesion to fracture causes severe pain, displacement, and higher surgical mortality."
+        },
+        {
+          "text": "Radiation therapy alone without mechanical stabilization",
+          "rationale": "Radiation kills tumor cells but does not restore immediate structural strength in a Mirels >=9 weight-bearing peritrochanteric lesion."
+        },
+        {
+          "text": "Immediate hip disarticulation amputation",
+          "rationale": "Amputation is unnecessary; prophylactic intramedullary nailing restores immediate painless ambulation."
+        },
+        {
+          "text": "Prophylactic surgical internal fixation (intramedullary nailing) before fracture",
+          "rationale": "Mirels' scoring system (Site, Pain, Lesion type, Size; max 12) predicts impending pathologic fracture: score >=9 mandates prophylactic surgical stabilization (e.g., cephalomedullary nail) followed by adjuvant radiation, which yields far lower morbidity than fixing a completed pathologic fracture."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Metastatic Bone Disease Mirels Score",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H414",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Soft Tissue Sarcoma Biopsy Principle",
+      "stem": "A 49-year-old man has a painless, deep, 7-cm soft-tissue mass in the anterior thigh that MRI suggests is a soft-tissue sarcoma. What is the mandatory principle when performing a diagnostic biopsy?",
+      "options": [
+        {
+          "text": "Immediate open drainage assuming a chronic thigh hematoma",
+          "rationale": "Draining a suspected sarcoma spreads tumor cells across tissue planes and severely compromises local control."
+        },
+        {
+          "text": "Fine-needle aspiration cytology alone without core histology",
+          "rationale": "FNAC rarely provides sufficient tissue architecture for accurate sarcoma subtyping and grading."
+        },
+        {
+          "text": "Longitudinal core needle biopsy aligned with the future definitive incision",
+          "rationale": "Any deep soft-tissue mass >5 cm is sarcoma until proven otherwise; biopsy MUST be done by/in consultation with the orthopedic oncologist using a longitudinal tract (never transverse!) that can be excised en bloc with the definitive specimen, avoiding contamination of uninvolved compartments."
+        },
+        {
+          "text": "Transverse excisional 'shell-out' biopsy in a community clinic",
+          "rationale": "Transverse incisions and unplanned 'whoops' excisions contaminate multiple muscle compartments and can turn a limb-salvageable sarcoma into an amputation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Sarcoma Biopsy Principles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H415",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Paget Disease of Bone Biochemical Profile and Treatment",
+      "stem": "A 69-year-old man notices his hat no longer fits, progressive sensorineural hearing loss, and bowing of his right tibia. Labs show markedly elevated serum alkaline phosphatase (890 U/L) with NORMAL serum calcium, phosphate, and PTH. X-ray shows cortical thickening and 'blade-of-grass' lysis. What is first-line pharmacotherapy?",
+      "options": [
+        {
+          "text": "High-dose oral calcitriol monotherapy",
+          "rationale": "Paget disease is driven by hyperactive osteoclasts, not vitamin D deficiency."
+        },
+        {
+          "text": "Intravenous zoledronic acid (or oral bisphosphonate) to inhibit osteoclasts",
+          "rationale": "Paget disease of bone (osteitis deformans: excessive chaotic osteoclastic resorption followed by disorganized woven bone formation) has markedly high ALP and urinary hydroxyproline/N-telopeptide with normal Ca/PO4/PTH; IV zoledronic acid is the most effective first-line therapy for symptomatic or high-risk-site disease."
+        },
+        {
+          "text": "High-dose teriparatide (recombinant PTH analog)",
+          "rationale": "Teriparatide is strictly CONTRAINDICATED in Paget disease due to risk of precipitating osteosarcoma."
+        },
+        {
+          "text": "Total parathyroidectomy to normalize alkaline phosphatase",
+          "rationale": "PTH and serum calcium are normal in Paget disease; parathyroidectomy has no role."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Paget Bone Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430805/",
+          "locator": "Paget Disease Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H416",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteoporosis DEXA T-Score and First-Line Drug",
+      "stem": "A 67-year-old postmenopausal woman undergoes DEXA bone densitometry showing a femoral neck T-score of -2.8. What is the WHO diagnostic threshold for osteoporosis and first-line pharmacologic agent?",
+      "options": [
+        {
+          "text": "T-score <= -2.5; oral bisphosphonate (alendronate) plus calcium and vitamin D",
+          "rationale": "WHO criteria: Normal >= -1.0; Osteopenia -1.0 to -2.5; Osteoporosis <= -2.5 (or fragility fracture of hip/spine regardless of T-score). Oral bisphosphonates (alendronate/risedronate) inhibiting osteoclast farnesyl pyrophosphate synthase are first-line."
+        },
+        {
+          "text": "T-score <= -1.0; intravenous calcitonin monotherapy",
+          "rationale": "T-score -1.0 to -2.5 is osteopenia, and calcitonin is weak and no longer first-line."
+        },
+        {
+          "text": "T-score <= -3.5; prolonged bed rest to prevent falls",
+          "rationale": "Weight-bearing exercise strengthens bone and reduces fall risk; bed rest accelerates bone loss."
+        },
+        {
+          "text": "Z-score <= -1.0; high-dose oral prednisolone",
+          "rationale": "Glucocorticoids cause severe secondary osteoporosis; Z-scores are used in premenopausal women and men <50."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Osteoporosis Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H417",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteomalacia Looser Zones vs Osteoporosis Labs",
+      "stem": "A 54-year-old housebound woman presents with diffuse bone pain, proximal muscle weakness (waddling gait), and symmetric radiolucent transverse bands ('Looser zones' / Milkman pseudofractures) in the femoral necks and pubic rami. How do her labs differentiate osteomalacia from osteoporosis?",
+      "options": [
+        {
+          "text": "Low calcium/phosphate, low 25-OH vitamin D, high PTH, and high ALP",
+          "rationale": "Osteomalacia (defective mineralization of osteoid) shows low/low-normal Ca and PO4, low 25(OH)D, secondary elevated PTH, and elevated alkaline phosphatase (with normal labs in primary osteoporosis)."
+        },
+        {
+          "text": "Markedly elevated serum calcium with suppressed PTH",
+          "rationale": "Hypercalcemia with low PTH points to malignancy or vitamin D intoxication, not osteomalacia."
+        },
+        {
+          "text": "Isolated elevated alkaline phosphatase with normal vitamin D and PTH",
+          "rationale": "Isolated high ALP with normal Ca/PO4/PTH/Vit D is classic for Paget disease of bone."
+        },
+        {
+          "text": "Completely normal serum calcium, phosphate, PTH, and alkaline phosphatase",
+          "rationale": "Completely normal bone chemistry profiles characterize primary osteoporosis, NOT osteomalacia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Osteomalacia vs Osteoporosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H418",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Nutritional Rickets Radiographic Signs",
+      "stem": "An 18-month-old exclusively breastfed toddler without vitamin D supplementation presents with bowed legs (genu varum), widened wrists, beading along the costochondral junctions ('rachitic rosary'), and craniotabes. Which wrist X-ray findings are classic for rickets?",
+      "options": [
+        {
+          "text": "Diffusely dense 'bone-within-bone' marble bones",
+          "rationale": "Marble bone disease ('Erlenmeyer flask' femur, bone-within-bone) is osteopetrosis (carbonic anhydrase II / osteoclast failure)."
+        },
+        {
+          "text": "Dense white metaphyseal Frankel line with Wimberger ring",
+          "rationale": "White line of Frankel, Trummerfeld zone, Pelkan spurs, and Wimberger ring sign are classic radiographic signs of SCURVY (vitamin C deficiency), not rickets."
+        },
+        {
+          "text": "Widened physis with metaphyseal cupping, fraying, and splaying",
+          "rationale": "Rickets (defective mineralization at the growing epiphyseal growth plate before fusion) produces pathognomonic metaphyseal cupping, fraying ('paintbrush'), splaying, and widened physeal zone on wrist/knee X-rays."
+        },
+        {
+          "text": "Onion-skin diaphyseal periosteal reaction with soft-tissue mass",
+          "rationale": "Onion-skinning is classic for Ewing sarcoma or chronic osteomyelitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Rickets Radiographic Features",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H419",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hyperparathyroidism Bone Changes Osteitis Fibrosa Cystica",
+      "stem": "A 50-year-old man with severe primary hyperparathyroidism has hand radiographs showing pathognomonic subperiosteal bone resorption along the radial aspect of the middle phalanges, a 'salt-and-pepper' skull, and an expansile lytic tibial lesion ('brown tumor'). Why is it called a brown tumor?",
+      "options": [
+        {
+          "text": "Melanin pigment produced by metastatic melanoma cells",
+          "rationale": "Brown tumors are non-neoplastic hyperparathyroid lesions colored by hemosiderin, not melanin."
+        },
+        {
+          "text": "Hemosiderin deposition from microhemorrhage within osteoclastic fibrous stroma",
+          "rationale": "Brown tumors (osteitis fibrosa cystica) are non-neoplastic reactive hypervascular lesions containing multinucleated osteoclasts, fibrous tissue, and abundant brown hemosiderin; they regress spontaneously after curative parathyroidectomy."
+        },
+        {
+          "text": "Bilirubin staining from concomitant obstructive jaundice",
+          "rationale": "Bilirubin does not cause focal osteolytic brown tumors."
+        },
+        {
+          "text": "Necrotic purulent exudate from Staphylococcus aureus",
+          "rationale": "Brown tumors are sterile PTH-driven osteoclastomas, not abscesses."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Primary Hyperparathyroidism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441895/",
+          "locator": "Skeletal Manifestations of PHPT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H420",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Renal Osteodystrophy Rugger-Jersey Spine",
+      "stem": "A 48-year-old man on chronic hemodialysis has lateral thoracic spine X-rays showing alternating horizontal bands of dense sclerosis along the superior and inferior vertebral endplates with a central radiolucent zone ('rugger-jersey spine'). What drives this skeletal pattern?",
+      "options": [
+        {
+          "text": "Primary osteomalacia from isolated dietary calcium lack",
+          "rationale": "Rugger-jersey spine is the radiographic hallmark of secondary hyperparathyroidism in renal osteodystrophy."
+        },
+        {
+          "text": "Ankylosing spondylitis with syndesmophyte bridging",
+          "rationale": "Ankylosing spondylitis produces vertical syndesmophytes ('bamboo spine'), not horizontal rugger-jersey endplate bands."
+        },
+        {
+          "text": "Vitamin C deficiency causing vertebral endplate hemorrhage",
+          "rationale": "Scurvy does not produce a rugger-jersey spine."
+        },
+        {
+          "text": "Secondary hyperparathyroidism and impaired renal 1-alpha-hydroxylation",
+          "rationale": "Chronic kidney disease causes phosphate retention and failure of renal 1-alpha-hydroxylase (low calcitriol), driving severe secondary hyperparathyroidism and osteosclerosis of vertebral endplates ('rugger-jersey spine')."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Parathyroidectomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563274/",
+          "locator": "Renal Osteodystrophy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H421",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteopetrosis Marble Bone Disease Pathophysiology",
+      "stem": "A 5-year-old child presents with hepatosplenomegaly, pancytopenia, cranial nerve palsies (optic atrophy, deafness), and frequent fractures despite X-rays showing diffusely dense 'marble bones' with obliterated medullary canals and 'Erlenmeyer flask' femora. What is the cellular defect?",
+      "options": [
+        {
+          "text": "Failure of chondrocyte proliferation in the growth plate",
+          "rationale": "FGFR3 gain-of-function impairing chondrocyte proliferation causes achondroplasia."
+        },
+        {
+          "text": "Defective osteoclast-mediated bone resorption",
+          "rationale": "Osteopetrosis (Albers-Schonberg disease) results from failure of osteoclasts to acidify and resorb bone (impaired ruffled border/carbonic anhydrase II/TCIRG1); bone is abnormally dense yet brittle and crowds out bone marrow and cranial foramina. Severe infantile autosomal recessive form is cured only by hematopoietic stem cell transplant (since osteoclasts derive from monocytes)."
+        },
+        {
+          "text": "Defective osteoblast synthesis of Type I collagen chains",
+          "rationale": "Defective Type I collagen synthesis causes osteogenesis imperfecta (brittle osteopenic bones), not dense marble bones."
+        },
+        {
+          "text": "Excessive osteoclast activity driven by RANKL overexpression",
+          "rationale": "Excessive osteoclast activity causes bone resorption/osteopenia, not osteopetrosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Osteopetrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H422",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Hematogenous Osteomyelitis Metaphyseal Predilection",
+      "stem": "A 7-year-old boy presents with 3 days of fever 39.2 C, refusal to walk, and exquisite point tenderness over the distal femoral metaphysis. Why does acute hematogenous osteomyelitis in children localize almost exclusively to the metaphysis of long bones?",
+      "options": [
+        {
+          "text": "Direct open communication between metaphysis and skin surface",
+          "rationale": "Hematogenous osteomyelitis seeds via blood vessels from a distant focus, not direct skin tracks."
+        },
+        {
+          "text": "Complete absence of blood vessels in the pediatric metaphysis",
+          "rationale": "The metaphysis is actually richly vascularized with sluggish hairpin capillary loops."
+        },
+        {
+          "text": "High acid concentration in the metaphyseal marrow",
+          "rationale": "Mechanical sluggish blood flow in hairpin loops, not acid concentration, drives metaphyseal bacterial trapping."
+        },
+        {
+          "text": "Sluggish hairpin capillary loops and scarce macrophages in metaphyseal sinusoids",
+          "rationale": "Terminal nutrient arterioles form sharp hairpin loops beneath the avascular physis and empty into wide, slow-flowing metaphyseal venous sinusoids deficient in phagocytes, allowing bacteria (S. aureus #1 overall; Salmonella in sickle cell) to lodge and proliferate."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Osteomyelitis Imaging and Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Pathophysiology of Acute Osteomyelitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H423",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Osteomyelitis Earliest Sensitive Imaging",
+      "stem": "A 9-year-old boy has suspected acute hematogenous osteomyelitis of the proximal tibia for 48 hours. Plain X-rays are completely normal. Which imaging modality is the most sensitive and specific for diagnosing early acute osteomyelitis within the first 24-48 hours?",
+      "options": [
+        {
+          "text": "Contrast-enhanced MRI of the tibia showing marrow edema",
+          "rationale": "Plain radiographs do not show lytic bone destruction or periosteal reaction for 10-14 days (>30-50% bone mineral loss required); MRI is >95% sensitive and specific within 24-48 hours, demonstrating marrow edema, subperiosteal abscess, and physeal involvement."
+        },
+        {
+          "text": "Dual-energy X-ray absorptiometry (DEXA) scan",
+          "rationale": "DEXA measures bone mineral density for osteoporosis, not acute infection."
+        },
+        {
+          "text": "Standard ultrasound of the bone marrow canal",
+          "rationale": "Ultrasound can detect a subperiosteal fluid collection or joint effusion, but cannot penetrate cortex to image intramedullary bone marrow."
+        },
+        {
+          "text": "Repeat plain tibia radiographs every 12 hours",
+          "rationale": "Plain X-rays lag behind acute osteomyelitis by 10-14 days and delay crucial treatment."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Osteomyelitis Imaging and Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Imaging of Acute Osteomyelitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H424",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Osteomyelitis Sequestrum Involucrum Cloaca",
+      "stem": "A 35-year-old man with untreated post-traumatic tibial osteomyelitis has a chronic draining sinus tract. X-ray shows a dense fragment of dead necrotic bone surrounded by a thick sheath of reactive living new bone with a cortical opening. What are these three structures called respectively?",
+      "options": [
+        {
+          "text": "Looser zone, osteophyte, and subchondral geode",
+          "rationale": "These are radiographic features of osteomalacia and osteoarthritis."
+        },
+        {
+          "text": "Involucrum (dead bone), sequestrum (new living bone), and nidus (opening)",
+          "rationale": "This reverses sequestrum (dead bone) and involucrum (new reactive living bone)."
+        },
+        {
+          "text": "Sequestrum (dead bone), involucrum (new living bone), and cloaca (drainage opening)",
+          "rationale": "In chronic osteomyelitis, ischemic dead bone separates as a dense sequestrum (which harbors biofilm and CANNOT be sterilized by antibiotics alone—must be surgically excised), encased by reactive new periosteal bone (involucrum) pierced by a draining defect (cloaca)."
+        },
+        {
+          "text": "Codman triangle, sunburst spicules, and onion-skinning",
+          "rationale": "These are periosteal reactions characteristic of malignant bone tumors (osteosarcoma and Ewing sarcoma)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Osteomyelitis Imaging and Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Chronic Osteomyelitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H425",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Brodie Abscess Subacute Osteomyelitis Penumbra Sign",
+      "stem": "A 19-year-old man has 4 months of dull, aching pain in his distal tibia without fever or systemic illness. X-ray shows a well-circumscribed metaphyseal lytic cavity with a thick sclerotic rim, and T1 MRI shows a hyperintense inner granulation ring ('penumbra sign'). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Osteoid osteoma requiring radiofrequency ablation",
+          "rationale": "Osteoid osteoma has a small cortical nidus (<1.5 cm) with nocturnal NSAID-responsive pain and no MRI penumbra sign."
+        },
+        {
+          "text": "Simple unicameral bone cyst requiring observation",
+          "rationale": "Simple bone cysts lack thick reactive sclerosis and the granulation-tissue penumbra sign."
+        },
+        {
+          "text": "Brodie abscess (localized subacute hematogenous osteomyelitis)",
+          "rationale": "Brodie abscess is a walled-off subacute metaphyseal osteomyelitis (most often S. aureus, distal/proximal tibia) with minimal systemic symptoms; the T1 MRI 'penumbra sign' distinguishes it from osteoid osteoma or malignancy. Treatment is surgical curettage/debridement plus culture-directed antibiotics."
+        },
+        {
+          "text": "Multiple myeloma solitary plasmacytoma",
+          "rationale": "Plasmacytoma occurs in older adults (>50) as a purely lytic lesion without thick reactive sclerosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Osteomyelitis Imaging and Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Brodie Abscess",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H426",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pediatric Septic Hip Kocher Criteria",
+      "stem": "A 4-year-old boy refuses to bear weight on his right leg for 24 hours, holds his hip flexed, abducted, and externally rotated, has temperature 39.1 C, WBC 16,400/uL, and ESR 58 mm/hr (4/4 Kocher criteria). What is the probability of septic arthritis of the hip and the required treatment?",
+      "options": [
+        {
+          "text": "Greater than 93 to 99 percent probability; urgent surgical hip arthrotomy/washout + IV antibiotics",
+          "rationale": "Kocher's 4 criteria (fever >38.5 C, non-weight-bearing, ESR >40, WBC >12,000; plus CRP >20 mg/L) predict >93-99% likelihood of septic hip when all 4 are present; septic hip is an orthopedic emergency requiring urgent surgical irrigation/drainage + IV antibiotics to prevent femoral head AVN and chondrolysis."
+        },
+        {
+          "text": "50 percent probability; observe for 5 days before aspirating",
+          "rationale": "Delaying drainage in pediatric septic hip causes catastrophic cartilage digestion by bacterial/PMN proteases and epiphyseal AVN."
+        },
+        {
+          "text": "Confirmed Perthes disease; outpatient Pavlik harness",
+          "rationale": "Perthes disease is afebrile, insidious, and affects 4-8 yr olds without elevated WBC/ESR/fever."
+        },
+        {
+          "text": "Less than 5 percent probability; oral ibuprofen for transient synovitis",
+          "rationale": "Transient synovitis is afebrile with normal/mildly elevated WBC and ESR (0-1 Kocher criteria); missing septic hip destroys the femoral head within days."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Septic Arthritis of the Pediatric Hip",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459284/",
+          "locator": "Kocher Criteria and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H427",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Adult Septic Arthritis Synovial Fluid Analysis",
+      "stem": "A 58-year-old diabetic man presents with a hot, swollen, exquisitely painful right knee unable to range passively. Arthrocentesis is performed immediately. Which synovial fluid profile confirms acute bacterial septic arthritis?",
+      "options": [
+        {
+          "text": "WBC 12,000/uL with weakly positively birefringent rhomboid crystals",
+          "rationale": "Positively birefringent rhomboid calcium pyrophosphate crystals diagnose pseudogout (CPPD)."
+        },
+        {
+          "text": "WBC 1,500/uL with <25% PMNs and clear viscous fluid",
+          "rationale": "Clear fluid with WBC <2,000/uL is non-inflammatory (e.g., osteoarthritis)."
+        },
+        {
+          "text": "WBC 18,000/uL with strongly negatively birefringent needle crystals",
+          "rationale": "Negatively birefringent needle-shaped monosodium urate crystals diagnose acute gout (though coexisting septic arthritis must still be ruled out by culture)."
+        },
+        {
+          "text": "WBC >50,000/uL with >75-90% PMNs, low glucose, and positive Gram stain/culture",
+          "rationale": "Native joint septic arthritis classically yields turbid/purulent synovial fluid with WBC >50,000/uL (>75-90% neutrophils), glucose <50% of serum, and positive Gram stain/culture (S. aureus #1 overall; N. gonorrhoeae in young sexually active adults); requires urgent arthroscopic/open washout + IV antibiotics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Septic Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538176/",
+          "locator": "Synovial Fluid Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H428",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pott Spine Tuberculous Spondylitis Paradiscal Spread",
+      "stem": "A 34-year-old man presents with 5 months of progressive mid-thoracic back pain, evening fever, weight loss, a sharp angular kyphotic deformity (gibbus), and progressive leg weakness. MRI shows destruction of two adjacent vertebral bodies (T7-T8), loss of the intervening disc space, and a large subligamentous paravertebral cold abscess. What distinguishes Pott's spine from spinal metastasis on MRI?",
+      "options": [
+        {
+          "text": "Complete preservation of the intervertebral disc with isolated pedicle lysis",
+          "rationale": "Disc preservation with pedicle destruction ('winking owl sign') is the hallmark of metastatic carcinoma, NOT Pott's spine."
+        },
+        {
+          "text": "Early intervertebral disc destruction and anterior paradiscal vertebral collapse",
+          "rationale": "Tuberculous spondylitis (Pott's disease, most common in lower thoracic/upper lumbar spine) spreads beneath the anterior longitudinal ligament and destroys the intervening intervertebral disc space early, whereas spinal METASTASES classically spare the avascular disc and involve the posterior pedicles ('winking owl sign')."
+        },
+        {
+          "text": "Involvement strictly limited to the spinous processes only",
+          "rationale": "Pott's spine overwhelmingly affects the anterior paradiscal vertebral body (>90%), not isolated spinous processes."
+        },
+        {
+          "text": "Absence of any paravertebral soft-tissue abscess",
+          "rationale": "Large smooth-walled paravertebral/psoas cold abscesses with rim enhancement are classic for Pott's spine."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Osteomyelitis Imaging and Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Tuberculous Spondylitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H429",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pott Paraplegia Surgical Decompression Indications",
+      "stem": "In a patient with tuberculous spondylitis (Pott's spine) started on standard four-drug antitubercular therapy (Middle Path Regimen of Tuli), which finding is a clear indication for surgical decompression and stabilization?",
+      "options": [
+        {
+          "text": "Isolated radiographic disc narrowing in a neurologically intact patient",
+          "rationale": "Intact patients with stable spines heal reliably with ATT and bracing."
+        },
+        {
+          "text": "Immediate surgery before ever initiating antitubercular medications",
+          "rationale": "ATT is the cornerstone of cure and is always started promptly (after biopsy/culture if feasible)."
+        },
+        {
+          "text": "Any positive Mantoux tuberculin skin test without neurologic deficit",
+          "rationale": "Uncomplicated Pott's spine without deficit or instability is managed medically with ATT."
+        },
+        {
+          "text": "Progressive neurological deficit despite ATT, spinal instability, or severe kyphosis",
+          "rationale": "Most uncomplicated Pott's spine heals with multidrug ATT alone (Middle Path Regimen); surgery (decompression + instrumentation) is indicated for worsening/unimproving neurologic deficit despite 3-4 weeks of ATT, panvertebral instability, severe/progressive kyphosis (>60 deg), or uncertain diagnosis/MDR-TB."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Osteomyelitis Imaging and Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Pott Spine Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H430",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sickle Cell Disease Osteomyelitis Organism",
+      "stem": "An 8-year-old boy with sickle cell disease presents with high fever, severe humeral diaphyseal pain, and an MRI-confirmed subperiosteal abscess. While Staphylococcus aureus remains common, which specific Gram-negative organism has a classic predilection for osteomyelitis in sickle cell patients?",
+      "options": [
+        {
+          "text": "Kingella kingae exclusively in elderly diabetics",
+          "rationale": "Kingella kingae is a common cause of osteomyelitis/septic arthritis in healthy toddlers (<4 years), not specifically sickle cell disease."
+        },
+        {
+          "text": "Salmonella species (non-typhoidal Salmonella)",
+          "rationale": "Bone infarcts and functional asplenia in sickle cell disease strongly predispose to Salmonella osteomyelitis (alongside S. aureus); empiric coverage must include a third-generation cephalosporin (ceftriaxone) plus anti-staphylococcal therapy."
+        },
+        {
+          "text": "Pseudomonas aeruginosa from puncture through rubber sneakers",
+          "rationale": "Pseudomonas aeruginosa classically causes osteomyelitis/chondritis after nail puncture wounds through rubber-soled sneakers."
+        },
+        {
+          "text": "Pasteurella multocida from cat bite trauma",
+          "rationale": "Pasteurella multocida causes rapid-onset soft tissue infection and osteomyelitis following cat or dog bites."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Osteomyelitis Imaging and Care",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK594242/",
+          "locator": "Special Host Pathogens in Osteomyelitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H431",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Prosthetic Joint Infection MSIS Criteria and Management",
+      "stem": "Fourteen months after total knee arthroplasty, a 70-year-old woman develops chronic knee pain, a draining sinus tract communicating with the prosthesis, and elevated CRP/ESR. Culture grows MRSA. What is the gold-standard surgical treatment for chronic (>4 weeks) prosthetic joint infection?",
+      "options": [
+        {
+          "text": "Oral suppressive amoxicillin alone leaving all hardware intact",
+          "rationale": "Antibiotics alone cannot eradicate mature biofilm on metal/polyethylene implants."
+        },
+        {
+          "text": "Simple arthroscopic lavage leaving the cemented components in place",
+          "rationale": "DAIR (debridement, antibiotics, implant retention) is only for acute postoperative/hematogenous PJI (<3-4 weeks) with well-fixed implants and no sinus tract."
+        },
+        {
+          "text": "Two-stage exchange arthroplasty",
+          "rationale": "A sinus tract communicating with the prosthesis is a major diagnostic criterion for PJI; chronic PJI (>3-4 weeks) has mature bacterial biofilm requiring two-stage revision (removal of all hardware + antibiotic-loaded PMMA spacer + 6 weeks IV antibiotics + reimplantation once infection clears)."
+        },
+        {
+          "text": "Immediate above-knee amputation as first-line treatment",
+          "rationale": "Two-stage exchange achieves >80-90% infection eradication and limb salvage."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Septic Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538176/",
+          "locator": "Prosthetic Joint Infection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H432",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Tuberculous Arthritis Phemister Triad",
+      "stem": "A 29-year-old woman has a 6-month history of insidious monoarticular knee swelling, mild boggy synovitis, muscle wasting, and minimal warmth ('cold abscess' joint). What three radiographic findings constitute Phemister's triad of tuberculous arthritis?",
+      "options": [
+        {
+          "text": "Juxta-articular osteopenia, peripheral marginal erosions, and gradual late joint space narrowing",
+          "rationale": "Phemister's triad (juxta-articular osteopenia, peripheral osseous erosions at bare areas, and gradual late preservation/narrowing of joint space—unlike pyogenic septic arthritis which destroys cartilage and narrows joint space rapidly within days) is classic for tuberculous arthritis."
+        },
+        {
+          "text": "Calcified menisci, subchondral cysts, and hook-like osteophytes",
+          "rationale": "Chondrocalcinosis and hook osteophytes indicate CPPD / hemochromatosis."
+        },
+        {
+          "text": "Punched-out rat-bite erosions with overhanging edges and preserved joint space",
+          "rationale": "Overhanging-edge erosions with preserved joint space and soft-tissue tophi define chronic tophaceous gout."
+        },
+        {
+          "text": "Subchondral sclerosis, osteophytes, and asymmetric joint space loss",
+          "rationale": "These three signs define degenerative osteoarthritis, not tuberculous arthritis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Septic Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538176/",
+          "locator": "Tuberculous Arthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H433",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Osteogenesis Imperfecta Sillence Classification",
+      "stem": "A 6-year-old girl has had five long-bone fractures from trivial falls, blue sclerae, dentinogenesis imperfecta (opalescent teeth), and early conductive hearing loss. What is the molecular defect and first-line medical therapy to reduce fracture rates?",
+      "options": [
+        {
+          "text": "COL1A1/COL1A2 Type I collagen mutation; intravenous pamidronate/zoledronate bisphosphonates",
+          "rationale": "Osteogenesis imperfecta (most commonly autosomal dominant COL1A1/COL1A2 defect in Type I collagen) causes brittle bones, blue sclerae, and hearing loss; cyclic IV bisphosphonates increase cortical bone density and dramatically reduce fracture frequency, paired with telescopic intramedullary rodding for severe bowing."
+        },
+        {
+          "text": "FGFR3 mutation; immediate bilateral leg lengthening",
+          "rationale": "FGFR3 mutations cause achondroplasia (rhizomelic dwarfism with normal bone strength)."
+        },
+        {
+          "text": "COL2A1 Type II collagen mutation; high-dose growth hormone",
+          "rationale": "COL2A1 mutations cause spondyloepiphyseal dysplasia and Stickler syndrome, not OI."
+        },
+        {
+          "text": "FBN1 fibrillin-1 mutation; oral losartan therapy",
+          "rationale": "FBN1 mutations cause Marfan syndrome (tall habitus, aortic root dilation, ectopia lentis)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Osteogenesis Imperfecta",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H434",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Achondroplasia Genetics and Spinal Complication",
+      "stem": "A newborn has rhizomelic (proximal) limb shortening, macrocephaly with frontal bossing, midface hypoplasia, and 'trident hands', with normal intelligence. Which receptor mutation causes >98% of cases (80% de novo linked to advanced paternal age), and what is the most dangerous orthopedic complication?",
+      "options": [
+        {
+          "text": "PTH1R loss-of-function mutation; osteosarcoma of the femur",
+          "rationale": "Achondroplasia is caused by FGFR3 gain-of-function and does not predispose to osteosarcoma."
+        },
+        {
+          "text": "FGFR3 gain-of-function mutation; foramen magnum and lumbar spinal stenosis",
+          "rationale": "Achondroplasia is an autosomal dominant activating FGFR3 mutation impairing endochondral ossification (while sparing intramembranous ossification); infants risk sudden death from foramen magnum stenosis, and adults commonly develop symptomatic lumbar spinal stenosis."
+        },
+        {
+          "text": "EXT1 loss-of-function mutation; multiple osteochondromas",
+          "rationale": "EXT1/EXT2 mutations cause hereditary multiple exostoses, not achondroplasia."
+        },
+        {
+          "text": "COL1A1 mutation; recurrent childhood femoral fractures",
+          "rationale": "COL1A1 mutations cause osteogenesis imperfecta; achondroplasia has normal bone mineral density."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Achondroplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H435",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Synovial Sarcoma Classic Misnomer and Imaging",
+      "stem": "A 31-year-old man has a slowly growing deep soft-tissue mass near the knee joint. Plain X-ray shows fine stippled soft-tissue calcifications inside the mass, and biopsy reveals biphasic spindle and epithelial cells with t(X;18) SS18-SSX translocation. Why is 'synovial sarcoma' a misnomer?",
+      "options": [
+        {
+          "text": "It occurs exclusively inside the carpal tunnel synovium",
+          "rationale": "The lower extremity (especially around the knee/thigh) is the most common site, not the carpal tunnel."
+        },
+        {
+          "text": "It originates directly from hyaline articular cartilage",
+          "rationale": "It arises from undifferentiated mesenchymal stem cells, not hyaline cartilage."
+        },
+        {
+          "text": "It is completely benign and never metastasizes to the lungs",
+          "rationale": "Synovial sarcoma is a high-grade malignant soft-tissue sarcoma with high rates of late pulmonary metastasis."
+        },
+        {
+          "text": "Arises from primitive mesenchymal cells near joints/tendons, rarely inside joint synovium",
+          "rationale": "Despite its name, <10% of synovial sarcomas are truly intra-articular; most arise in deep periarticular soft tissues of the lower extremity in young adults (15-40 yr), show stippled calcifications in ~30%, and have characteristic t(X;18)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Synovial Sarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H436",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteosarcoma vs Ewing Sarcoma vs GCT Location Map",
+      "stem": "Which anatomical long-bone region pairing correctly matches the classic epicenter of Giant Cell Tumor, Osteosarcoma, and Ewing Sarcoma respectively?",
+      "options": [
+        {
+          "text": "GCT = Metaphysis; Osteosarcoma = Diaphysis; Ewing Sarcoma = Epiphysis",
+          "rationale": "GCT is classically epiphyseal reaching subchondral bone, while osteosarcoma is metaphyseal and Ewing is diaphyseal."
+        },
+        {
+          "text": "GCT = Diaphysis; Osteosarcoma = Epiphysis; Ewing Sarcoma = Metaphysis",
+          "rationale": "This scrambles the classic epiphyseal (GCT), metaphyseal (osteosarcoma), and diaphyseal (Ewing) locations."
+        },
+        {
+          "text": "GCT = Epiphysis; Osteosarcoma = Metaphysis; Ewing Sarcoma = Diaphysis",
+          "rationale": "High-yield bone tumor geography: Epiphysis = GCT (mature) & Chondroblastoma (immature); Metaphysis = Osteosarcoma, Osteochondroma, SBC, ABC, NOF; Diaphysis = Ewing sarcoma, Osteoid osteoma, Adamantinoma, Fibrous dysplasia."
+        },
+        {
+          "text": "All three occur exclusively in the mid-diaphysis of the femur",
+          "rationale": "Each tumor has a distinct anatomic predilection that is foundational to orthopedic radiography."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Anatomic Distribution of Bone Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H437",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Non-Ossifying Fibroma Leave-Me-Alone Lesion",
+      "stem": "A 12-year-old boy gets a knee X-ray after a minor soccer bruise and is incidentally found to have a 2-cm eccentric, lobulated, well-defined cortical lytic lesion with a scalloped sclerotic border in the distal femoral metaphysis. He has zero pain over the lesion. What is the management?",
+      "options": [
+        {
+          "text": "Immediate open incisional biopsy and wide surgical excision",
+          "rationale": "Unnecessary biopsy or resection of a classic asymptomatic NOF exposes a child to surgical morbidity for a self-resolving lesion."
+        },
+        {
+          "text": "Reassurance and observation",
+          "rationale": "Non-ossifying fibroma (fibrous cortical defect) is the most common benign fibrous bone lesion in children; it is asymptomatic, requires NO biopsy or surgery ('do-not-touch lesion'), and fills in spontaneously with normal bone after skeletal maturity."
+        },
+        {
+          "text": "Neoadjuvant chemotherapy followed by distal femoral endoprosthesis",
+          "rationale": "NOF is completely benign with zero malignant potential."
+        },
+        {
+          "text": "Urgent percutaneous radiofrequency ablation",
+          "rationale": "RFA is used for painful osteoid osteoma, not asymptomatic non-ossifying fibroma."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Benign Do-Not-Touch Bone Lesions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H438",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chondroblastoma Codman Tumor",
+      "stem": "A 15-year-old boy presents with persistent shoulder pain. X-ray reveals a well-defined, round, lytic lesion with fine internal 'chicken-wire' calcifications confined strictly to the proximal humeral EPIPHYSIS while the growth plate is still open. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Ewing sarcoma of the proximal humeral diaphysis",
+          "rationale": "Ewing sarcoma is diaphyseal and permeative, not a well-circumscribed epiphyseal lesion with chicken-wire calcification."
+        },
+        {
+          "text": "Simple unicameral bone cyst with fallen fragment",
+          "rationale": "SBC is a metaphyseal fluid cyst, not an epiphyseal cartilaginous lesion."
+        },
+        {
+          "text": "Chondroblastoma (Codman tumor) of the immature epiphysis",
+          "rationale": "Chondroblastoma is a rare benign but locally aggressive cartilaginous tumor arising in the EPIPHYSIS of skeletally immature patients (10-20 yr), showing chondroblasts with 'coffee-bean' nuclei and chicken-wire calcification; treated with curettage and bone grafting."
+        },
+        {
+          "text": "Giant cell tumor of bone with mature closed physis",
+          "rationale": "GCT occurs almost exclusively in skeletally MATURE adults (20-40 yr) after physeal closure."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Chondroblastoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H439",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteochondritis Dissecans Knee Classic Site",
+      "stem": "A 14-year-old basketball player has chronic aching knee pain and intermittent locking. Tunnel-view knee radiograph shows a focal subchondral osteochondral fragment separating from the LATERAL aspect of the MEDIAL femoral condyle. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Osteochondritis dissecans (OCD) of the classic lateral medial femoral condyle",
+          "rationale": "OCD is localized subchondral bone ischemia/separation affecting the lateral aspect of the medial femoral condyle in ~70-80% of knee cases; stable juvenile lesions (open physis) heal with activity restriction/unloading, while unstable/detached fragments require arthroscopic fixation."
+        },
+        {
+          "text": "Segond avulsion fracture of the lateral tibial plateau",
+          "rationale": "Segond fracture is an acute anterolateral tibial avulsion pathognomonic for ACL tear."
+        },
+        {
+          "text": "Osgood-Schlatter apophysitis of the tibial tubercle",
+          "rationale": "Osgood-Schlatter causes tenderness and prominence over the anterior tibial tuberosity, not a medial femoral condyle articular fragment."
+        },
+        {
+          "text": "Sinding-Larsen-Johansson syndrome of the inferior patella",
+          "rationale": "Sinding-Larsen-Johansson is traction apophysitis of the inferior pole of the patella."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Anterior Cruciate Ligament Knee Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+          "locator": "Osteochondritis Dissecans",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H440",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pigmented Villonodular Synovitis (PVNS) MRI Feature",
+      "stem": "A 32-year-old man has recurrent painless, spontaneous, dark-brown hemarthroses of his right knee. MRI demonstrates diffuse nodular synovial proliferation with low signal on both T1 and T2 and characteristic 'blooming artifact' on gradient-echo sequences. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Synovial chondromatosis with multiple ossified loose bodies",
+          "rationale": "Synovial chondromatosis produces numerous calcified cartilaginous loose bodies without hemosiderin blooming."
+        },
+        {
+          "text": "Hemophilic arthropathy from Factor VIII deficiency",
+          "rationale": "Hemophilic arthropathy has a known severe coagulopathy history since childhood."
+        },
+        {
+          "text": "Chronic tuberculous synovitis with rice bodies",
+          "rationale": "Tuberculous synovitis forms fibrinous rice bodies without gradient-echo hemosiderin blooming."
+        },
+        {
+          "text": "Tenosynovial giant cell tumor / pigmented villonodular synovitis (PVNS)",
+          "rationale": "PVNS (diffuse tenosynovial giant cell tumor driven by CSF1 overexpression) causes recurrent bloody/brownish joint effusions (classic knee) and hemosiderin-laden synovium producing 'blooming' artifact on gradient-echo MRI; treated with synovectomy (or CSF1R inhibitor pexidartinib if unresectable)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Pigmented Villonodular Synovitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H441",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bone Graft Biology Osteogenesis Osteoinduction Osteoconduction",
+      "stem": "Which bone graft material is the ONLY graft that possesses all three biological properties—osteogenesis (live osteoblasts), osteoinduction (BMP growth factors), and osteoconduction (structural scaffold)?",
+      "options": [
+        {
+          "text": "Synthetic hydroxyapatite tricalcium phosphate ceramic",
+          "rationale": "Synthetic ceramics are purely osteoconductive scaffolds lacking live cells or BMPs."
+        },
+        {
+          "text": "Demineralized bone matrix (DBM) putty alone",
+          "rationale": "DBM is osteoinductive and mildly osteoconductive, but contains no live osteogenic cells."
+        },
+        {
+          "text": "Fresh autologous cancellous bone graft (e.g., iliac crest autograft)",
+          "rationale": "Autologous cancellous bone graft (gold standard) provides live osteoprogenitor cells (osteogenesis), BMPs/growth factors (osteoinduction), and a porous trabecular matrix (osteoconduction), with zero immunogenicity."
+        },
+        {
+          "text": "Freeze-dried cortical cadaveric allograft",
+          "rationale": "Allografts lack live cells (no osteogenesis) and are primarily osteoconductive with minimal osteoinduction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Bone Graft Biology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H442",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Charcot Neuropathic Arthropathy Foot Presentation",
+      "stem": "A 59-year-old man with 20 years of diabetic peripheral neuropathy presents with a warm, erythematous, markedly swollen, remarkably PAINLESS midfoot with collapsed plantar arch ('rocker-bottom foot') and radiographic joint destruction ('5 Ds'). What is the key early treatment?",
+      "options": [
+        {
+          "text": "Intra-articular corticosteroid injection into the midfoot",
+          "rationale": "Corticosteroids further weaken bone and soft tissue and worsen Charcot joint destruction."
+        },
+        {
+          "text": "Immediate below-knee amputation upon seeing midfoot collapse",
+          "rationale": "Total contact casting and staged reconstruction salvage the vast majority of Charcot feet."
+        },
+        {
+          "text": "High-impact walking exercises to strengthen midfoot ligaments",
+          "rationale": "Continued weight-bearing accelerates progressive bony fragmentation and severe rocker-bottom deformity."
+        },
+        {
+          "text": "Immediate non-weight-bearing immobilization in a total contact cast",
+          "rationale": "Acute Charcot neuroarthropathy (Eichenholtz Stage I: fragmentation/hyperemia) mimics cellulitis or osteomyelitis but has bounding pulses and painless neuropathy; immediate total contact casting offloads the foot to prevent catastrophic rocker-bottom collapse and ulceration."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Charcot Neuroarthropathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H443",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ankylosing Spondylitis Bamboo Spine Fracture Trap",
+      "stem": "A 56-year-old man with long-standing ankylosing spondylitis ('bamboo spine') suffers a trivial ground-level fall and reports new mild neck pain. Plain cervical X-rays are difficult to interpret due to kyphosis and osteoporosis. Why is CT/MRI of the entire spine mandatory?",
+      "options": [
+        {
+          "text": "Ankylosing spondylitis protects the cervical spine from all fractures",
+          "rationale": "Ankylosed spines are actually far MORE fragile and unstable after minor trauma than normal spines."
+        },
+        {
+          "text": "Rigid ankylosed spines suffer highly unstable three-column 'chalk-stick' fractures from minor trauma",
+          "rationale": "In ankylosing spondylitis and DISH, fused osteoporotic segments act like a long lever arm; even trivial falls produce unstable transdiscal/three-column fractures ('chalk-stick' fractures) with high risk of epidural hematoma and sudden paralysis—always maintain the patient's baseline kyphotic alignment and image with CT/MRI."
+        },
+        {
+          "text": "Forcing the neck flat onto a standard backboard restores normal alignment",
+          "rationale": "Forcing a rigid kyphotic AS neck flat onto a flat backboard can distract a fracture and cause immediate quadriplegia."
+        },
+        {
+          "text": "Plain X-rays have 100 percent sensitivity in ankylosing spondylitis",
+          "rationale": "Plain radiographs miss >30-40% of fractures in ankylosing spondylitis; CT and MRI are mandatory."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Spinal Cord Injuries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560721/",
+          "locator": "Spine Fractures in Ankylosing Spondylitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H444",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osteoarthritis vs Rheumatoid Arthritis Radiographic Hallmarks",
+      "stem": "Which set of four classic radiographic findings distinguishes degenerative osteoarthritis from inflammatory rheumatoid arthritis?",
+      "options": [
+        {
+          "text": "Asymmetric joint space loss, subchondral sclerosis, osteophytes, and subchondral cysts",
+          "rationale": "Osteoarthritis (LOSS mnemonic): Loss of joint space (asymmetric), Osteophytes, Subchondral sclerosis, Subchondral cysts/geodes. Rheumatoid arthritis shows symmetric joint space loss, periarticular osteopenia, marginal erosions, and NO osteophytes."
+        },
+        {
+          "text": "Pencil-in-cup distal phalangeal erosions and sacroiliitis",
+          "rationale": "Pencil-in-cup deformity with DIP involvement and dactylitis is classic for psoriatic arthritis."
+        },
+        {
+          "text": "Overhanging-edge rat-bite erosions with preserved joint space",
+          "rationale": "Rat-bite erosions with overhanging Martel edges and preserved joint space define gout."
+        },
+        {
+          "text": "Symmetric joint space loss, periarticular osteopenia, and marginal erosions",
+          "rationale": "These are the classic radiographic hallmarks of inflammatory rheumatoid arthritis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Radiography of Osteoarthritis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H445",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gout vs Pseudogout Polarized Microscopy",
+      "stem": "During acute monoarticular arthritis workup, how do synovial fluid crystals differentiate acute gout from calcium pyrophosphate deposition disease (pseudogout)?",
+      "options": [
+        {
+          "text": "Neither condition produces crystals visible under polarized light",
+          "rationale": "Compensated polarized light microscopy is the gold-standard confirmatory test for both gout and pseudogout."
+        },
+        {
+          "text": "Gout: rhomboid positively birefringent; Pseudogout: needle-shaped negatively birefringent",
+          "rationale": "This reverses the crystal morphology and birefringence of gout and pseudogout."
+        },
+        {
+          "text": "Both conditions show identical needle-shaped positively birefringent crystals",
+          "rationale": "Polarized microscopy cleanly distinguishes the two crystal arthropathies."
+        },
+        {
+          "text": "Gout: needle-shaped negatively birefringent (yellow parallel); Pseudogout: rhomboid positively birefringent",
+          "rationale": "Monosodium urate (gout) crystals are needle-shaped and strongly NEGATIVELY birefringent (yellow when parallel to slow axis); CPPD (pseudogout) crystals are rhomboid and weakly POSITIVELY birefringent (blue when parallel) and show radiographic chondrocalcinosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Septic Arthritis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538176/",
+          "locator": "Crystal Arthropathies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H446",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Aneurysmal Bone Cyst MRI Hallmarks",
+      "stem": "A 15-year-old girl has an eccentric, expansile, 'blown-out' lytic lesion in the proximal tibial metaphysis thinning the cortex. T2-weighted MRI reveals multiple cystic cavities containing sharp horizontal fluid-fluid levels. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Aneurysmal bone cyst (ABC) driven by USP6 rearrangement",
+          "rationale": "Aneurysmal bone cyst is a benign, locally aggressive, blood-filled multiloculated expansile lesion (eccentric metaphyseal long bone or posterior spine) with classic MRI fluid-fluid levels (sedimented blood products); always biopsy to exclude telangiectatic osteosarcoma, which mimics ABC!"
+        },
+        {
+          "text": "Osteoid osteoma with dense reactive cortical sclerosis",
+          "rationale": "Osteoid osteoma is a tiny (<1.5 cm) sclerotic cortical nidus without expansile fluid-fluid levels."
+        },
+        {
+          "text": "Enchondroma with rings-and-arcs chondroid matrix",
+          "rationale": "Enchondroma is a central cartilaginous lesion without blood-filled fluid-fluid levels."
+        },
+        {
+          "text": "Osteochondroma with continuous medullary stalk",
+          "rationale": "Osteochondroma is a surface bony exostosis, not an intraosseous lytic cyst."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Primary Bone Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560830/",
+          "locator": "Aneurysmal Bone Cyst",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H447",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Telangiectatic Osteosarcoma ABC Mimic",
+      "stem": "Why is an open or core biopsy mandatory before treating a radiographically suspected aneurysmal bone cyst with curettage or sclerotherapy?",
+      "options": [
+        {
+          "text": "To confirm presence of benign mature adipose tissue",
+          "rationale": "Intraosseous lipoma shows fat signal on T1 MRI, not blood fluid-fluid levels."
+        },
+        {
+          "text": "To verify vitamin D deficiency before surgery",
+          "rationale": "Vitamin D deficiency is assessed via serum 25(OH)D, not bone biopsy."
+        },
+        {
+          "text": "To exclude telangiectatic osteosarcoma, a high-grade malignancy with identical fluid-fluid levels",
+          "rationale": "Telangiectatic osteosarcoma is a rare aggressive osteosarcoma variant that mimics benign ABC radiographically (lytic, expansile, MRI fluid-fluid levels), but histology reveals malignant pleomorphic cells producing osteoid in the septa requiring chemotherapy and wide resection."
+        },
+        {
+          "text": "To rule out simple benign fibrous cortical defect",
+          "rationale": "Non-ossifying fibroma does not form blood-filled expansile fluid-fluid levels."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCCN / StatPearls — Osteosarcoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563177/",
+          "locator": "Telangiectatic Osteosarcoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H448",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Madelung Deformity Wrist Etiology",
+      "stem": "A 13-year-old girl presents with painless progressive dorsal prominence of the distal ulna and volar-ulnar tilting of the distal radius without trauma. What is the underlying physeal pathology of Madelung deformity?",
+      "options": [
+        {
+          "text": "Chronic juvenile idiopathic arthritis of the elbow",
+          "rationale": "Madelung deformity is a primary distal radial physeal growth disturbance at the wrist."
+        },
+        {
+          "text": "Premature growth arrest of the volar-ulnar distal radial physis",
+          "rationale": "Madelung deformity (associated with Leri-Weill dyschondrosteosis / SHOX gene and Turner syndrome) results from premature closure of the volar-ulnar distal radial physis, causing dorsal subluxation of the distal ulna and pyramidal carpal wedging."
+        },
+        {
+          "text": "Malunion of a childhood scaphoid waist fracture",
+          "rationale": "Scaphoid nonunion causes SNAC arthritis, not volar-ulnar distal radial physeal arrest."
+        },
+        {
+          "text": "Complete congenital absence of the ulna",
+          "rationale": "Ulnar longitudinal deficiency lacks the ulna entirely, whereas Madelung deformity has a prominent intact dorsal distal ulna."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "AAOS / StatPearls — Colles Fracture",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553071/",
+          "locator": "Madelung Deformity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H449",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Melorheostosis Candle-Wax Hyperostosis",
+      "stem": "A 30-year-old man has chronic aching pain along one limb. X-ray shows dense, irregular, undulating cortical hyperostosis flowing down one side of the femur and tibia, resembling 'dripping candle wax'. What is this rare sclerosing bone dysplasia?",
+      "options": [
+        {
+          "text": "Melorheostosis (Leri disease) with dripping candle-wax cortex",
+          "rationale": "Melorheostosis is a rare non-hereditary sclerosing mesenchymal dysplasia (often MAP2K1 mosaic mutation) following a sclerotomal distribution with pathognomonic 'dripping candle wax' cortical hyperostosis."
+        },
+        {
+          "text": "Osteopoikilosis with symmetric periarticular bone islands",
+          "rationale": "Osteopoikilosis ('spotted bone disease') shows multiple small symmetric benign ovoid sclerotic densities around joints."
+        },
+        {
+          "text": "Osteopathia striata with vertical metaphyseal lines",
+          "rationale": "Osteopathia striata shows fine longitudinal linear striations in the metaphyses ('celery stalk' appearance)."
+        },
+        {
+          "text": "Osteopetrosis with diffuse generalized marble bones",
+          "rationale": "Osteopetrosis causes generalized diffuse sclerosis of the entire skeleton, not asymmetric unilateral candle-wax flow."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Sclerosing Bone Dysplasias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5H450",
+      "unitId": "W5H-U09",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Scurvy Pediatric Orthopedic Radiographic Signs",
+      "stem": "A 14-month-old child fed only boiled cow's milk develops extreme irritability, frog-leg pseudoparalysis from painful subperiosteal hemorrhages, and bleeding gums. Which radiographic sign is pathognomonic for infantile scurvy?",
+      "options": [
+        {
+          "text": "Symmetric diaphyseal onion-skin periosteal layering",
+          "rationale": "Onion-skinning is characteristic of Ewing sarcoma or chronic osteomyelitis."
+        },
+        {
+          "text": "White line of Frankel, Trummerfeld zone, Wimberger ring, and Pelkan spurs",
+          "rationale": "Vitamin C deficiency impairs collagen hydroxylation (prolyl/lysyl hydroxylase), causing capillary fragility, painful subperiosteal hematomas, and classic X-ray signs: dense metaphyseal white line of Frankel, lucent Trummerfeld zone, ringed epiphyses (Wimberger ring), and metaphyseal Pelkan spurs."
+        },
+        {
+          "text": "Bilateral symmetric posterior rib calluses without osteoporosis",
+          "rationale": "Posterior rib fractures in varying healing stages are classic for non-accidental trauma (child abuse)."
+        },
+        {
+          "text": "Metaphyseal cupping, fraying, and widened physis",
+          "rationale": "Cupping, fraying, and splaying of a widened physis are the hallmarks of rickets (vitamin D deficiency), not scurvy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "Sabiston / StatPearls — Clinical Reference",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Orthopedic Manifestations of Scurvy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

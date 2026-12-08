@@ -1,0 +1,2320 @@
+{
+  "module": "anatomy-embryology",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "AN01-N",
+      "unitId": "AN01",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Brachial Plexus: Erb-Duchenne vs Klumpke Palsy & Winged Scapula",
+      "note": "The brachial plexus arises from ventral rami of C5–T1 (roots -> trunks -> divisions -> cords -> branches). Upper trunk (C5–C6) traction injury causes Erb-Duchenne palsy ('waiter's tip' deformity: adducted, internally rotated arm, extended/pronated forearm from paralyzed deltoid, supraspinatus, infraspinatus, biceps, and brachioradialis). Lower trunk (C8–T1) upward traction causes Klumpke palsy with intrinsic hand muscle wasting (total claw hand) and ipsilateral Horner syndrome when T1 sympathetic fibers are avulsed. Injury to the long thoracic nerve (C5–C7, running on serratus anterior) causes medial winging of the scapula worsened by pushing against a wall.",
+      "reviewTrap": "Trap: Erb palsy affects C5–C6 (waiter's tip) without Horner syndrome, whereas Klumpke palsy affects C8–T1 (claw hand) and frequently produces ipsilateral Horner syndrome.",
+      "anchors": [
+        {
+          "label": "StatPearls · Brachial Plexus Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500016/",
+          "locator": "Roots, trunks, cords, and lesions",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Erb Palsy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531473/",
+          "locator": "Upper trunk C5-C6 injury",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN02-N",
+      "unitId": "AN02",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Upper Limb Peripheral Nerves: Axillary, Radial, Median & Ulnar Lesions",
+      "note": "Surgical neck humerus fracture or anterior shoulder dislocation injures the axillary nerve (deltoid atrophy, regimental badge sensory loss). Midshaft humerus fracture injures the radial nerve in the spiral groove causing wrist drop while sparing triceps extension (branches arise proximally). Supracondylar humerus fracture injures the median nerve (ape thumb, pointing index / Pope's blessing on attempted fist), whereas carpal tunnel syndrome spares palmar cutaneous sensation. Ulnar nerve injury at Guyon canal produces a more pronounced claw hand than elbow injury (ulnar paradox) because intact FDP flexes the DIP joints.",
+      "reviewTrap": "Trap: Ulnar paradox means a DISTAL wrist ulnar nerve lesion causes worse clawing of digits 4–5 than a proximal elbow lesion because FDP to digits 4–5 remains intact.",
+      "anchors": [
+        {
+          "label": "StatPearls · Radial Nerve Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+          "locator": "Spiral groove and wrist drop",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Ulnar Nerve Entrapment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547735/",
+          "locator": "Cubital tunnel vs Guyon canal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN03-N",
+      "unitId": "AN03",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Lower Limb Nerves & Gluteal Region: Sciatic, Superior Gluteal & Common Fibular",
+      "note": "Intramuscular gluteal injections must target the superolateral quadrant to avoid the sciatic nerve (exiting below piriformis) and superior gluteal nerve (exiting above piriformis). Superior gluteal nerve (L4–S1) innervates gluteus medius, minimus, and tensor fasciae latae; injury causes a positive Trendelenburg sign (pelvis drops on the CONTRALATERAL unsupported side). Common fibular (peroneal) nerve wraps around the fibular neck; injury causes foot drop (steppage gait) and loss of eversion and dorsum-of-foot sensation. Tibial nerve injury at the tarsal tunnel impairs plantarflexion and toe flexion.",
+      "reviewTrap": "Trap: In a positive Trendelenburg test, the hip drops on the CONTRALATERAL (sound) side when standing on the IPSILATERAL affected limb.",
+      "anchors": [
+        {
+          "label": "StatPearls · Sciatic Nerve Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Piriformis relations and branches",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Common Peroneal Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532968/",
+          "locator": "Fibular neck compression and foot drop",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN04-N",
+      "unitId": "AN04",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Heart Chambers, Coronary Dominance & Pericardial Sinuses",
+      "note": "The anterior (sternocostal) surface of the heart is formed mainly by the right ventricle, the base posteriorly by the left atrium (bordering the esophagus), and the apex by the left ventricle (left 5th ICS, midclavicular line). Coronary dominance is defined by which artery gives rise to the posterior descending artery (PDA): RCA in ~85% (right dominant), LCx in ~8% (left dominant). The SA node is supplied by the RCA in ~60% and the AV node by the RCA in ~80–90%. The transverse pericardial sinus lies posterior to the aorta/pulmonary trunk and anterior to the SVC/LA (used to clamp outflow tracts); the oblique sinus is a cul-de-sac behind the left atrium.",
+      "reviewTrap": "Trap: Passing a finger through the transverse pericardial sinus separates the arterial outflow (aorta and pulmonary trunk anteriorly) from the venous inflow (SVC and pulmonary veins posteriorly).",
+      "anchors": [
+        {
+          "label": "StatPearls · Heart Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470522/",
+          "locator": "Surfaces and pericardial sinuses",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Coronary Arteries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482452/",
+          "locator": "Dominance and nodal supply",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN05-N",
+      "unitId": "AN05",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Mediastinum, Thoracic Duct & Diaphragm Hiatuses (T8, T10, T12)",
+      "note": "The sternal angle (Angle of Louis) marks T4–T5, the 2nd costal cartilage, tracheal bifurcation (carina), aortic arch start/end, and azygos vein entry into the SVC. The thoracic duct begins at the cisterna chyli (L1–L2), ascends right of midline, crosses left at T5, and empties into the left venous angle (left IJV + subclavian vein). Diaphragm openings follow 'I Ate 10 Eggs At 12': T8 caval opening (IVC + right phrenic nerve, in central tendon), T10 esophageal hiatus (esophagus + vagal trunks, in right crus), T12 aortic hiatus (aorta + thoracic duct + azygos vein, behind median arcuate ligament). The diaphragm is innervated by C3, C4, C5 (phrenic nerve).",
+      "reviewTrap": "Trap: Thoracic duct injury below T5 causes a RIGHT-sided chylothorax, whereas injury above T5 causes a LEFT-sided chylothorax.",
+      "anchors": [
+        {
+          "label": "StatPearls · Mediastinum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Sternal angle and compartments",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Thoracic Duct",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513227/",
+          "locator": "Course and T5 crossover",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN06-N",
+      "unitId": "AN06",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Peritoneum, Lesser Sac, Epiploic Foramen & Portocaval Anastomoses",
+      "note": "The epiploic foramen of Winslow connects the greater and lesser sacs; its anterior boundary is the hepatoduodenal ligament containing the portal triad (common bile duct right-anterior, hepatic artery proper left-anterior, portal vein posterior — Pringle maneuver site). Posteriorly lies the IVC, superiorly the caudate lobe, inferiorly the 1st part of the duodenum. Major portocaval shunts in portal hypertension: distal esophagus (left gastric <-> azygos -> esophageal varices), rectum (superior <-> middle/inferior rectal -> hemorrhoids), umbilicus (paraumbilical <-> epigastric -> caput medusae), and bare area of liver.",
+      "reviewTrap": "Trap: In the Pringle maneuver, compressing the hepatoduodenal ligament arrests bleeding from the hepatic artery and portal vein, NOT from the IVC or hepatic veins.",
+      "anchors": [
+        {
+          "label": "StatPearls · Peritoneum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534788/",
+          "locator": "Lesser sac and foramen of Winslow",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Portal Venous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482186/",
+          "locator": "Portocaval shunts",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN07-N",
+      "unitId": "AN07",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Inguinal Canal Walls, Hesselbach Triangle & Direct vs Indirect Hernias",
+      "note": "The inguinal canal runs from the deep ring (transversalis fascia) to the superficial ring (external oblique aponeurosis); boundaries follow MALT (Roof: internal oblique/transversus abdominis; Anterior: external oblique; Floor: inguinal/lacunar ligaments; Posterior: transversalis fascia/conjoint tendon). Hesselbach triangle is bounded medially by rectus abdominis, laterally by inferior epigastric vessels, and inferiorly by the inguinal ligament. Direct inguinal hernias protrude MEDIAL to the inferior epigastric vessels through Hesselbach triangle; indirect hernias exit LATERAL to the inferior epigastric vessels via a patent processus vaginalis. Femoral hernias emerge BELOW the inguinal ligament and medial to the femoral vein, carrying the highest strangulation risk.",
+      "reviewTrap": "Trap: Indirect hernias pass LATERAL to the inferior epigastric vessels (covered by all 3 spermatic fasciae); direct hernias pass MEDIAL to them.",
+      "anchors": [
+        {
+          "label": "StatPearls · Inguinal Canal Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Walls and rings",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Inguinal Hernia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Hesselbach triangle",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN08-N",
+      "unitId": "AN08",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Pelvic Floor, Perineal Pouches, Pudendal Nerve & Urethral Injury",
+      "note": "The pelvic diaphragm comprises levator ani (puborectalis, pubococcygeus, iliococcygeus) and coccygeus; puborectalis forms the anorectal sling maintaining fecal continence. The pudendal nerve (S2–S4) exits the greater sciatic foramen, hooks around the ischial spine (pudendal block landmark), re-enters via the lesser sciatic foramen, and runs in Alcock canal. Straddle injury ruptures the BULBAR urethra below the perineal membrane, extravasating urine into the superficial perineal pouch (scrotum, penis, and anterior abdominal wall beneath Scarpa fascia, sparing the thigh). Pelvic fracture ruptures the MEMBRANOUS urethra above the perineal membrane, leaking urine into the retropubic space of Retzius.",
+      "reviewTrap": "Trap: Urine extravasation from a bulbar urethral rupture spreads into the anterior abdominal wall (Colles -> Scarpa fascia) but stops at the fascia lata of the thigh.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pudendal Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554736/",
+          "locator": "Ischial spine and Alcock canal",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Urethral Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525966/",
+          "locator": "Bulbar vs membranous extravasation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN09-N",
+      "unitId": "AN09",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Cranial Nerves, Cavernous Sinus & Skull Base Foramina",
+      "note": "Inside the cavernous sinus lie the internal carotid artery and CN VI (abducens — first nerve affected in cavernous sinus thrombosis or ICA aneurysm); its lateral wall contains CN III, IV, V1, and V2 (from superior to inferior). Key skull base foramina: cribriform plate (CN I), optic canal (CN II, ophthalmic artery), superior orbital fissure (CN III, IV, V1, VI), foramen rotundum (V2), foramen ovale (V3, accessory meningeal artery, lesser petrosal nerve), foramen spinosum (middle meningeal artery), internal acoustic meatus (CN VII, VIII), jugular foramen (CN IX, X, XI, IJV), and hypoglossal canal (CN XII).",
+      "reviewTrap": "Trap: CN VI (abducens) runs freely inside the cavernous sinus alongside the ICA rather than in the lateral wall, making horizontal diplopia the earliest cranial nerve sign of cavernous sinus thrombosis.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Contents and lateral wall",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Skull Base Foramina",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532976/",
+          "locator": "Cranial nerve exits",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN10-N",
+      "unitId": "AN10",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Pharyngeal Arches, Pouches, Clefts & 22q11.2 Deletion Syndrome",
+      "note": "Pharyngeal arch derivatives: 1st arch (Meckel cartilage -> malleus/incus, mastication muscles, CN V3); 2nd arch (Reichert cartilage -> stapes/styloid/hyoid upper body, facial expression muscles, stapedius, CN VII); 3rd arch (stylopharyngeus, CN IX); 4th arch (cricothyroid, pharyngeal constrictors, superior laryngeal nerve); 6th arch (intrinsic laryngeal muscles except cricothyroid, recurrent laryngeal nerve). Pouches: 1st (middle ear/Eustachian tube), 2nd (palatine tonsil), 3rd (thymus + INFERIOR parathyroids), 4th (SUPERIOR parathyroids + ultimobranchial C-cells). Failure of 3rd and 4th pouches in 22q11.2 deletion (DiGeorge) causes thymic aplasia and hypoparathyroidism. Only the 1st cleft persists (external acoustic meatus); persistent 2nd cleft forms a lateral branchial cyst along the anterior SCM border.",
+      "reviewTrap": "Trap: The 3rd pharyngeal pouch forms the INFERIOR parathyroids (pulled down with the thymus), whereas the 4th pouch forms the SUPERIOR parathyroids.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pharyngeal Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Arches, nerves, and muscles",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Branchial Cleft Cyst",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557724/",
+          "locator": "2nd cleft remnant",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN11-N",
+      "unitId": "AN11",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Cartilage Types, Epiphyses & Joint Classification",
+      "note": "Hyaline cartilage (type II collagen; articular surfaces, trachea, costal cartilages, epiphyseal plates) lacks perichondrium at articular surfaces. Elastic cartilage (ear pinna, epiglottis, corniculate/cuneiform cartilages) never calcifies. Fibrocartilage (type I + II collagen; intervertebral discs, pubic symphysis, menisci, TMJ/SCJ articular discs) has no perichondrium. Secondary cartilaginous joints (symphyses) occur strictly in the midline (pubic symphysis, manubriosternal, intervertebral). Epiphysis types: pressure (femoral head), traction (greater trochanter), atavistic (coracoid process), aberrant (1st metacarpal head).",
+      "reviewTrap": "Trap: The clavicle is the first bone to ossify (5th–6th week), primarily via intramembranous ossification, with secondary cartilaginous growth at its sternal end.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cartilage Histology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532964/",
+          "locator": "Hyaline, elastic, fibrocartilage",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Joint Classification",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518967/",
+          "locator": "Fibrous, cartilaginous, synovial",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN12-N",
+      "unitId": "AN12",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Rotator Cuff, Quadrangular Space & Breast Lymphatic Drainage",
+      "note": "Rotator cuff (SITS): supraspinatus (initiates 0–15° abduction, suprascapular nerve, most commonly torn), infraspinatus (external rotation, suprascapular), teres minor (external rotation, axillary nerve), and subscapularis (internal rotation, inserts on LESSER tubercle, upper/lower subscapular nerves). The quadrangular space (teres minor, teres major, long head of triceps, surgical neck of humerus) transmits the axillary nerve and posterior circumflex humeral artery. Over 75% of breast lymph drains to axillary nodes (pectoral/anterior -> central -> apical -> supraclavicular), classified as Levels I–III relative to pectoralis minor; medial quadrants also drain to internal thoracic (parasternal) nodes.",
+      "reviewTrap": "Trap: Subscapularis is the ONLY rotator cuff muscle inserting on the lesser tubercle of the humerus; the other three insert on the greater tubercle.",
+      "anchors": [
+        {
+          "label": "StatPearls · Rotator Cuff Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+          "locator": "SITS insertions and innervation",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Breast Lymphatics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553093/",
+          "locator": "Axillary levels I-III",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN13-N",
+      "unitId": "AN13",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Carpal Tunnel, Anatomical Snuffbox & Intrinsic Hand Muscles",
+      "note": "The carpal tunnel (bounded by flexor retinaculum anteriorly and carpal arch posteriorly) transmits 9 tendons (4 FDS, 4 FDP, 1 FPL) plus the median nerve; the palmaris longus tendon, ulnar nerve/artery (Guyon canal), and palmar cutaneous branch of median nerve pass SUPERFICIAL to it. The anatomical snuffbox is bounded laterally by APL and EPB, medially by EPL, with the scaphoid and trapezium forming its floor and the radial artery crossing within it (tenderness signals scaphoid fracture -> retrograde blood supply -> proximal pole AVN). LOAF muscles (Lumbricals 1–2, Opponens pollicis, Abductor pollicis brevis, Flexor pollicis brevis) are median-innervated; all interossei (PAD/DAB) and adductor pollicis are ulnar-innervated.",
+      "reviewTrap": "Trap: Scaphoid fractures risk avascular necrosis of the PROXIMAL pole because its radial artery branches enter distally and flow retrograde.",
+      "anchors": [
+        {
+          "label": "StatPearls · Carpal Tunnel Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Tunnel contents and retinaculum",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Anatomical Snuffbox",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482228/",
+          "locator": "Boundaries and scaphoid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN14-N",
+      "unitId": "AN14",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Femoral Triangle, Adductor Canal & Popliteal Fossa",
+      "note": "The femoral triangle is bounded superiorly by the inguinal ligament, laterally by sartorius, and medially by adductor longus; its contents from lateral to medial follow NAVEL (Nerve, Artery, Vein, Empty space/femoral canal, Lymphatics/Cloquet node). The femoral sheath encloses the artery, vein, and femoral canal, EXCLUDING the femoral nerve. The adductor (Hunter) canal transmits the femoral artery, femoral vein, saphenous nerve, and nerve to vastus medialis before the vessels exit the adductor hiatus into the popliteal fossa. Inside the popliteal fossa from superficial (posterior) to deep (anterior) lie Tibial nerve -> Popliteal vein -> Popliteal artery ('Never Very Awkward').",
+      "reviewTrap": "Trap: The femoral nerve lies OUTSIDE the femoral sheath, whereas the femoral artery, femoral vein, and Cloquet lymph node lie inside its three compartments.",
+      "anchors": [
+        {
+          "label": "StatPearls · Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "NAVEL and femoral sheath",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Popliteal Fossa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556046/",
+          "locator": "Superficial to deep order",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN15-N",
+      "unitId": "AN15",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Bronchopulmonary Segments & Pulmonary Hilum Relations",
+      "note": "Each lung contains 10 bronchopulmonary segments (anatomically and surgically resectable pyramidal units centered on a tertiary/segmental bronchus and segmental pulmonary artery branch, with pulmonary veins running INTERSEGMENTALLY as surgical planes). The right main bronchus is wider, shorter, and more vertical than the left, making the right posterior basal segment (upright) and superior segment of the right lower lobe (supine) the most common aspiration sites. At the right hilum, the eparterial bronchus lies superior to the pulmonary artery; at the left hilum, the pulmonary artery lies most superior (RALS: Right Anterior, Left Superior).",
+      "reviewTrap": "Trap: Pulmonary veins run in the INTERSEGMENTAL septa (between segments) and serve as surgical dissection landmarks, whereas segmental bronchi and arteries run centrally.",
+      "anchors": [
+        {
+          "label": "StatPearls · Mediastinum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Pulmonary hilum and bronchial tree",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN16-N",
+      "unitId": "AN16",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "GI Arterial Territories, Watersheds & Midgut Rotation",
+      "note": "Foregut (esophagus to major duodenal papilla) is supplied by the celiac trunk (T12); midgut (papilla to proximal 2/3 transverse colon) by the SMA (L1); hindgut (distal 1/3 transverse colon to upper anal canal) by the IMA (L3). Key colonic ischemic watershed zones are the splenic flexure (Griffith point: SMA–IMA) and rectosigmoid junction (Sudeck point: IMA–internal iliac). Physiologic midgut herniation occurs at week 6 and returns at week 10 after a 270° COUNTERCLOCKWISE rotation around the SMA; failure causes malrotation with Ladd bands and midgut volvulus. Meckel diverticulum (rule of 2s) is a remnant of the vitelline (omphalomesenteric) duct.",
+      "reviewTrap": "Trap: Meckel diverticulum is a TRUE diverticulum (all 3 bowel wall layers) arising from incomplete obliteration of the vitelline duct, typically containing heterotopic gastric mucosa.",
+      "anchors": [
+        {
+          "label": "StatPearls · Peritoneum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534788/",
+          "locator": "Mesenteries and gut vascular supply",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN17-N",
+      "unitId": "AN17",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Head & Neck Triangles, Thyroid Relations & Laryngeal Innervation",
+      "note": "The posterior triangle of the neck (SCM, trapezius, clavicle) is crossed superficially by the spinal accessory nerve (CN XI — vulnerable during lymph node biopsy, causing inability to shrug and abduct arm >90°). During thyroidectomy, the external branch of the superior laryngeal nerve (cricothyroid — vocal pitch tensor) lies close to the superior thyroid artery (ligate close to gland), while the recurrent laryngeal nerve (all other intrinsic laryngeal muscles) lies close to the inferior thyroid artery (ligate away from gland). Posterior cricoarytenoid is the ONLY abductor of the vocal folds ('safety muscle of the larynx').",
+      "reviewTrap": "Trap: Ligate the superior thyroid artery CLOSE to the thyroid pole to spare the external laryngeal nerve, but ligate the inferior thyroid artery AWAY from the gland to spare the recurrent laryngeal nerve.",
+      "anchors": [
+        {
+          "label": "StatPearls · Vocal Cord Paralysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560852/",
+          "locator": "Laryngeal nerves and thyroidectomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN18-N",
+      "unitId": "AN18",
+      "subject": "Anatomy",
+      "tier": "A",
+      "title": "Early Embryology: Gastrulation, Neural Crest & Neural Tube Defects",
+      "note": "Week 2 forms the bilaminar disc (epiblast + hypoblast); week 3 gastrulation at the primitive streak converts the epiblast into all three germ layers (ectoderm, mesoderm, endoderm) and forms the notochord (nucleus pulposus remnant). Neural crest cells ('4th germ layer') give rise to PNS ganglia, Schwann cells, adrenal medulla, melanocytes, aorticopulmonary septum, odontoblasts, and craniofacial cartilage. Failure of anterior neuropore closure (day 25) causes anencephaly; failure of posterior neuropore closure (day 28) causes spina bifida (elevated maternal serum AFP and amniotic acetylcholinesterase). Periconceptional folic acid (400 mcg/day; 4 mg/day if prior NTD) prevents most NTDs.",
+      "reviewTrap": "Trap: Spina bifida occulta (tuft of hair/dimple, intact dura) has NORMAL maternal serum AFP, whereas open NTDs (meningomyelocele, anencephaly) have elevated AFP and AChE.",
+      "anchors": [
+        {
+          "label": "StatPearls · Pharyngeal Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Neural crest contributions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN19-N",
+      "unitId": "AN19",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Renal & Genitourinary Embryology: Metanephros, Ureteric Bud & Ducts",
+      "note": "Kidney development progresses through pronephros (degenerates), mesonephros (interim), and metanephros (permanent kidney). The ureteric bud (outgrowth of mesonephric/Wolffian duct) forms the collecting system (ureter, pelvis, calyces, collecting ducts), while the metanephric blastema forms nephrons (glomerulus through DCT). Horseshoe kidney gets trapped beneath the INFERIOR mesenteric artery (IMA) during ascent. In males, SRY -> Sertoli cells (AMH regresses paramesonephric/Mullerian ducts) and Leydig cells (testosterone stabilizes Wolffian ducts -> SEED: seminal vesicles, epididymis, ejaculatory duct, vas deferens); DHT drives external genitalia. In females, absence of AMH allows Mullerian ducts to form fallopian tubes, uterus, cervix, and upper 1/3 vagina.",
+      "reviewTrap": "Trap: A horseshoe kidney is arrested in its pelvic ascent by the INFERIOR mesenteric artery (IMA), not the SMA.",
+      "anchors": [
+        {
+          "label": "StatPearls · Wilms Tumor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442004/",
+          "locator": "Metanephric blastema origin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN20-N",
+      "unitId": "AN20",
+      "subject": "Anatomy",
+      "tier": "B",
+      "title": "Neuroanatomy: Circle of Willis, Brainstem Rule of 4s & Internal Capsule",
+      "note": "The Circle of Willis links the anterior (ICA -> ACA, MCA) and posterior (vertebrobasilar -> PCA) circulations; berry aneurysms occur most commonly at the anterior communicating artery (ACom -> bitemporal hemianopia if large) and posterior communicating artery (PCom -> painful CN III palsy with blown pupil). The genu of the internal capsule carries corticobulbar fibers; the posterior limb carries corticospinal fibers (supplied by lenticulostriate arteries from MCA and anterior choroidal artery). Lateral medullary (Wallenberg) syndrome (PICA occlusion) causes ipsilateral Horner syndrome, facial pain/temp loss, dysphagia/hoarseness (nucleus ambiguus), and contralateral body pain/temp loss without limb weakness.",
+      "reviewTrap": "Trap: Lateral medullary (Wallenberg) syndrome spares the corticospinal tract (no contralateral hemiparesis) and uniquely causes dysphagia/hoarseness via nucleus ambiguus.",
+      "anchors": [
+        {
+          "label": "StatPearls · Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "ICA and cranial nerve relations",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "AN01-Q1",
+      "unitId": "AN01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Erb-Duchenne palsy root localization",
+      "stem": "After a shoulder dystocia delivery, a newborn keeps the right arm adducted, internally rotated, and extended at the elbow with a pronated forearm, while grasp reflex is intact. Which brachial plexus structure was injured?",
+      "options": [
+        {
+          "text": "Lower trunk (C8–T1)",
+          "rationale": "Lower trunk injury causes Klumpke palsy with claw hand and lost grasp reflex."
+        },
+        {
+          "text": "Long thoracic nerve (C5–C7)",
+          "rationale": "Causes isolated medial winging of the scapula without waiter's tip posture."
+        },
+        {
+          "text": "Upper trunk (C5–C6)",
+          "rationale": "Erb-Duchenne palsy results from C5–C6 traction, paralyzing deltoid, rotators, and biceps while sparing C8–T1 hand grasp."
+        },
+        {
+          "text": "Medial cord (C8–T1)",
+          "rationale": "Medial cord injury impairs ulnar and medial-root median intrinsic hand muscles."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Erb Palsy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531473/",
+          "locator": "Waiter's tip presentation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN01-Q2",
+      "unitId": "AN01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Klumpke palsy and Horner syndrome",
+      "stem": "A patient who caught a tree branch during a fall presents with wasting of all intrinsic hand muscles, a claw hand, and ipsilateral ptosis with miosis. Which root avulsion explains the ocular findings?",
+      "options": [
+        {
+          "text": "T1 ventral ramus",
+          "rationale": "Preganglionic sympathetic fibers to the superior cervical ganglion exit via T1; avulsion causes Horner syndrome."
+        },
+        {
+          "text": "C6 upper trunk",
+          "rationale": "C6 contributes to biceps and lateral forearm sensation, not Horner syndrome."
+        },
+        {
+          "text": "C7 middle trunk",
+          "rationale": "C7 supplies extensors via the posterior cord without ocular sympathetic outflow."
+        },
+        {
+          "text": "C5 ventral ramus",
+          "rationale": "C5 carries no preganglionic sympathetic fibers to the eye."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Brachial Plexus Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500016/",
+          "locator": "Klumpke palsy and T1 sympathetics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN01-Q3",
+      "unitId": "AN01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Medial scapular winging after axillary surgery",
+      "stem": "Three weeks after a modified radical mastectomy with axillary lymph node dissection, a woman notices her right scapula protrudes medially when pushing against a wall. Which nerve was injured?",
+      "options": [
+        {
+          "text": "Suprascapular nerve",
+          "rationale": "Supplies supraspinatus and infraspinatus, weakening initial abduction and external rotation."
+        },
+        {
+          "text": "Long thoracic nerve",
+          "rationale": "Supplies serratus anterior; injury causes medial winging worsened by wall push-ups."
+        },
+        {
+          "text": "Dorsal scapular nerve",
+          "rationale": "Supplies rhomboids; injury causes mild lateral winging rather than classic medial winging."
+        },
+        {
+          "text": "Thoracodorsal nerve",
+          "rationale": "Supplies latissimus dorsi; injury weakens shoulder adduction/extension, not scapular protraction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Brachial Plexus Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500016/",
+          "locator": "Long thoracic nerve",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN02-Q1",
+      "unitId": "AN02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Midshaft humeral fracture radial nerve sparing",
+      "stem": "A 30-year-old man sustains a midshaft humerus fracture and develops wrist drop and loss of MCP extension, yet elbow extension remains strong. Why is the triceps spared?",
+      "options": [
+        {
+          "text": "Musculocutaneous nerve co-innervates triceps",
+          "rationale": "Musculocutaneous nerve supplies anterior arm flexors, not triceps."
+        },
+        {
+          "text": "Triceps fibers travel inside the ulnar nerve",
+          "rationale": "Ulnar nerve supplies forearm/hand flexors, not elbow extensors."
+        },
+        {
+          "text": "Triceps is supplied by the axillary nerve",
+          "rationale": "Axillary nerve supplies deltoid and teres minor, not triceps."
+        },
+        {
+          "text": "Triceps branches arise proximal to the spiral groove",
+          "rationale": "Motor branches to the long and medial heads leave the radial nerve in the axilla before the radial groove."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Radial Nerve Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534840/",
+          "locator": "Spiral groove level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN02-Q2",
+      "unitId": "AN02",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Ulnar paradox mechanism",
+      "stem": "A laceration of the ulnar nerve at the wrist produces more severe clawing of the ring and little fingers than an ulnar nerve injury at the medial epicondyle. What explains this ulnar paradox?",
+      "options": [
+        {
+          "text": "Proximal lesions spare the palmar interossei",
+          "rationale": "Both proximal and distal lesions paralyze the interossei."
+        },
+        {
+          "text": "Distal lesions cause severe radial nerve spasm",
+          "rationale": "Radial nerve tone is unchanged; intact ulnar FDP drives the paradox."
+        },
+        {
+          "text": "Median nerve takes over FDP in wrist lesions",
+          "rationale": "Median nerve supplies FDP only to digits 2–3."
+        },
+        {
+          "text": "Distal lesions spare flexor digitorum profundus",
+          "rationale": "Intact FDP continues flexing the DIP joints of digits 4–5 unopposed by paralyzed lumbricals/interossei."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Ulnar Nerve Entrapment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK547735/",
+          "locator": "Ulnar paradox",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN02-Q3",
+      "unitId": "AN02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Carpal tunnel sensory sparing",
+      "stem": "A typist with severe carpal tunnel syndrome has numbness over the lateral 3.5 fingers and thenar wasting, yet sensation over the central palm is intact. Which branch explains this sparing?",
+      "options": [
+        {
+          "text": "Palmar cutaneous branch of median nerve",
+          "rationale": "Arises proximal to the flexor retinaculum and passes superficial to the carpal tunnel."
+        },
+        {
+          "text": "Superficial sensory branch of radial nerve",
+          "rationale": "Supplies the dorsal lateral hand, not the central palm."
+        },
+        {
+          "text": "Anterior interosseous branch of median nerve",
+          "rationale": "Pure motor branch to FPL, lateral FDP, and pronator quadratus."
+        },
+        {
+          "text": "Recurrent motor branch of median nerve",
+          "rationale": "Supplies thenar muscles and is compressed distal to/within the tunnel."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Carpal Tunnel Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Palmar cutaneous branch",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN03-Q1",
+      "unitId": "AN03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Positive Trendelenburg sign lateralization",
+      "stem": "After hip arthroplasty on the right side, a patient stands on the right leg and the LEFT hemipelvis drops noticeably. Which nerve was injured?",
+      "options": [
+        {
+          "text": "Right inferior gluteal nerve",
+          "rationale": "Supplies gluteus maximus (hip extension from seated position), not pelvic abduction."
+        },
+        {
+          "text": "Right superior gluteal nerve",
+          "rationale": "Right gluteus medius/minimus stabilize the pelvis when standing on the right leg; paralysis drops the contralateral left hip."
+        },
+        {
+          "text": "Right obturator nerve",
+          "rationale": "Supplies thigh adductors rather than hip abductors."
+        },
+        {
+          "text": "Left superior gluteal nerve",
+          "rationale": "Left superior gluteal nerve stabilizes the pelvis during left-leg stance."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Sciatic Nerve Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482431/",
+          "locator": "Gluteal nerves",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN03-Q2",
+      "unitId": "AN03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Common fibular nerve injury at fibular neck",
+      "stem": "A patient in a tight below-knee plaster cast develops a high-stepping gait, inability to dorsiflex or evert the foot, and sensory loss over the dorsum of the foot. Which nerve is compressed?",
+      "options": [
+        {
+          "text": "Tibial nerve in tarsal tunnel",
+          "rationale": "Impairs plantarflexion and sole sensation, not dorsiflexion."
+        },
+        {
+          "text": "Saphenous nerve at knee",
+          "rationale": "Pure sensory nerve to the medial leg and foot without motor deficit."
+        },
+        {
+          "text": "Common fibular nerve at fibular neck",
+          "rationale": "Compressing the common fibular nerve knocks out both deep (dorsiflexion) and superficial (eversion) divisions."
+        },
+        {
+          "text": "Deep fibular nerve at ankle",
+          "rationale": "Spares foot eversion (superficial fibular) and limits sensory loss to the 1st web space."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Common Peroneal Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532968/",
+          "locator": "Fibular neck compression",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN03-Q3",
+      "unitId": "AN03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "First dorsal web space sensory nerve",
+      "stem": "Isolated sensory loss strictly confined to the skin between the great toe and second toe accompanies weakness of ankle dorsiflexion with preserved eversion. Which nerve is affected?",
+      "options": [
+        {
+          "text": "Medial plantar nerve",
+          "rationale": "Supplies the medial plantar sole and intrinsic foot flexors."
+        },
+        {
+          "text": "Deep fibular nerve",
+          "rationale": "Supplies anterior compartment dorsiflexors and sensory skin of the 1st dorsal web space."
+        },
+        {
+          "text": "Sural nerve",
+          "rationale": "Pure sensory nerve supplying the lateral border of the foot."
+        },
+        {
+          "text": "Superficial fibular nerve",
+          "rationale": "Supplies lateral compartment evertors and most of the dorsum except the 1st web space."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Common Peroneal Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532968/",
+          "locator": "Deep fibular distribution",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN04-Q1",
+      "unitId": "AN04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Transverse pericardial sinus surgical landmark",
+      "stem": "During open-heart surgery, a surgeon passes a finger horizontally through the transverse pericardial sinus to place a vascular clamp. Which vessels lie directly ANTERIOR to the surgeon's finger?",
+      "options": [
+        {
+          "text": "Ascending aorta and pulmonary trunk",
+          "rationale": "The transverse sinus separates the arterial outflow anteriorly from venous inflow posteriorly."
+        },
+        {
+          "text": "Inferior vena cava and right atrium",
+          "rationale": "The IVC enters inferiorly and does not form the anterior wall of the transverse sinus."
+        },
+        {
+          "text": "Left atrium and coronary sinus",
+          "rationale": "The left atrium borders the oblique sinus posteriorly."
+        },
+        {
+          "text": "Superior vena cava and pulmonary veins",
+          "rationale": "These venous structures lie posterior to the transverse pericardial sinus."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Heart Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470522/",
+          "locator": "Transverse pericardial sinus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN04-Q2",
+      "unitId": "AN04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Left atrial enlargement and dysphagia",
+      "stem": "A 45-year-old woman with severe rheumatic mitral stenosis develops dysphagia to solids and hoarseness (Ortner syndrome). Which chamber forms the posterior base of the heart compressing the esophagus?",
+      "options": [
+        {
+          "text": "Right atrium",
+          "rationale": "Forms the right cardiac border."
+        },
+        {
+          "text": "Left ventricle",
+          "rationale": "Forms the apex and left pulmonary surface."
+        },
+        {
+          "text": "Left atrium",
+          "rationale": "Forms most of the posterior base directly anterior to the esophagus and left recurrent laryngeal nerve."
+        },
+        {
+          "text": "Right ventricle",
+          "rationale": "Forms the anterior sternocostal surface, not the posterior base."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Heart Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470522/",
+          "locator": "Posterior base",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN04-Q3",
+      "unitId": "AN04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Coronary dominance definition",
+      "stem": "On coronary angiography, a patient's heart is labeled 'left-dominant.' Which vessel gives rise to the posterior descending artery (PDA) in this patient?",
+      "options": [
+        {
+          "text": "Left anterior descending artery",
+          "rationale": "LAD supplies the anterior septum and apex, not standard PDA origin."
+        },
+        {
+          "text": "Left circumflex artery",
+          "rationale": "Left coronary dominance means the LCx gives rise to the PDA (~8% of individuals)."
+        },
+        {
+          "text": "Left marginal artery",
+          "rationale": "Supplies the obtuse margin of the left ventricle, not the posterior interventricular groove."
+        },
+        {
+          "text": "Right coronary artery",
+          "rationale": "RCA origin of the PDA defines right dominance (~85%)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Coronary Arteries",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482452/",
+          "locator": "Coronary dominance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN05-Q1",
+      "unitId": "AN05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Thoracic duct injury level and chylothorax side",
+      "stem": "Following an esophagectomy with inadvertent thoracic duct laceration at the T8 vertebral level, which pleural space accumulates milky chylous fluid?",
+      "options": [
+        {
+          "text": "Left pleural cavity",
+          "rationale": "Left chylothorax follows injury above T5 after the duct crosses midline."
+        },
+        {
+          "text": "Pericardial cavity exclusively",
+          "rationale": "The thoracic duct courses in the posterior mediastinum behind the pericardium."
+        },
+        {
+          "text": "Right pleural cavity",
+          "rationale": "Below T5, the thoracic duct ascends on the right side of the vertebral column, causing a right chylothorax."
+        },
+        {
+          "text": "Bilateral apical bullae",
+          "rationale": "Chyle tracks into the ipsilateral pleural space depending on the T5 crossover."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Thoracic Duct",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK513227/",
+          "locator": "T5 crossover and chylothorax",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN05-Q2",
+      "unitId": "AN05",
+      "format": "match",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Diaphragmatic hiatus levels and contents",
+      "stem": "Match the diaphragmatic opening with its vertebral level and key accompanying structure:\n1. Caval opening — (a) T8, right phrenic nerve\n2. Esophageal hiatus — (b) T10, vagal trunks\n3. Aortic hiatus — (c) T12, thoracic duct and azygos vein",
+      "options": [
+        {
+          "text": "1-a, 2-c, 3-b",
+          "rationale": "Swaps esophageal (T10) and aortic (T12) levels."
+        },
+        {
+          "text": "1-a, 2-b, 3-c",
+          "rationale": "Caval = T8 (central tendon), Esophageal = T10 (right crus), Aortic = T12 (behind median arcuate ligament)."
+        },
+        {
+          "text": "1-b, 2-a, 3-c",
+          "rationale": "Swaps caval (T8) and esophageal (T10) levels."
+        },
+        {
+          "text": "1-c, 2-b, 3-a",
+          "rationale": "Reverses caval and aortic hiatuses."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Mediastinum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Diaphragmatic apertures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN05-Q3",
+      "unitId": "AN05",
+      "format": "multi_statement",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Sternal angle (Angle of Louis) anatomical landmarks",
+      "stem": "Which landmarks lie in the horizontal plane of the sternal angle?\n1. Intervertebral disc between T4 and T5\n2. Bifurcation of the trachea (carina)\n3. Articulation of the 2nd costal cartilage\n4. Origin of the celiac trunk",
+      "options": [
+        {
+          "text": "1, 2, and 3 only",
+          "rationale": "T4–T5, carina, and 2nd costal cartilage all align at the sternal angle; celiac trunk arises at T12."
+        },
+        {
+          "text": "2, 3, and 4 only",
+          "rationale": "Statement 1 is true and statement 4 is false."
+        },
+        {
+          "text": "1, 2, and 4 only",
+          "rationale": "Statement 4 is at T12, not T4–T5."
+        },
+        {
+          "text": "1 and 4 only",
+          "rationale": "Misses carina and 2nd costal cartilage while including T12 celiac trunk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Mediastinum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Sternal angle landmarks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN06-Q1",
+      "unitId": "AN06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pringle maneuver persistent bleeding",
+      "stem": "During trauma laparotomy for a deep liver laceration, a surgeon clamps the hepatoduodenal ligament (Pringle maneuver), yet massive dark venous bleeding continues unabated. Which vessel is the most likely source?",
+      "options": [
+        {
+          "text": "Proper hepatic artery",
+          "rationale": "Runs inside the hepatoduodenal ligament and is occluded by the Pringle maneuver."
+        },
+        {
+          "text": "Retrohepatic IVC or hepatic veins",
+          "rationale": "Hepatic veins and retrohepatic IVC lie outside the hepatoduodenal ligament, so Pringle does not stop their bleeding."
+        },
+        {
+          "text": "Main portal vein",
+          "rationale": "Runs posteriorly inside the hepatoduodenal ligament and is occluded."
+        },
+        {
+          "text": "Cystic artery branch",
+          "rationale": "Arises from the right hepatic artery distal to the Pringle clamp."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Peritoneum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534788/",
+          "locator": "Hepatoduodenal ligament",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN06-Q2",
+      "unitId": "AN06",
+      "format": "match",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Portocaval anastomoses in portal hypertension",
+      "stem": "Match the clinical sign of portal hypertension with its portal-to-systemic venous anastomosis:\n1. Esophageal varices — (a) Left gastric to azygos vein\n2. Caput medusae — (b) Paraumbilical to epigastric veins\n3. Anorectal varices — (c) Superior rectal to middle/inferior rectal veins",
+      "options": [
+        {
+          "text": "1-a, 2-b, 3-c",
+          "rationale": "Correctly pairs all three classic portocaval venous shunts."
+        },
+        {
+          "text": "1-a, 2-c, 3-b",
+          "rationale": "Swaps umbilical and anorectal shunts."
+        },
+        {
+          "text": "1-c, 2-b, 3-a",
+          "rationale": "Swaps esophageal and anorectal shunts."
+        },
+        {
+          "text": "1-b, 2-a, 3-c",
+          "rationale": "Swaps esophageal and umbilical shunts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Portal Venous System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482186/",
+          "locator": "Portocaval anastomoses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN06-Q3",
+      "unitId": "AN06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Boundaries of the epiploic foramen of Winslow",
+      "stem": "Which structure forms the immediate POSTERIOR boundary of the epiploic foramen of Winslow?",
+      "options": [
+        {
+          "text": "Hepatoduodenal ligament",
+          "rationale": "Forms the anterior boundary containing the portal triad."
+        },
+        {
+          "text": "Inferior vena cava",
+          "rationale": "The IVC and right crus of the diaphragm form the posterior boundary."
+        },
+        {
+          "text": "First part of duodenum",
+          "rationale": "Forms the inferior boundary."
+        },
+        {
+          "text": "Caudate lobe of liver",
+          "rationale": "Forms the superior boundary."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Peritoneum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534788/",
+          "locator": "Foramen of Winslow boundaries",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN07-Q1",
+      "unitId": "AN07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Direct vs indirect inguinal hernia landmark",
+      "stem": "During laparoscopic groin hernia repair, a peritoneal sac is visualized protruding directly through the posterior wall MEDIAL to the inferior epigastric vessels and ABOVE the inguinal ligament. What type of hernia is this?",
+      "options": [
+        {
+          "text": "Direct inguinal hernia",
+          "rationale": "Protrudes through Hesselbach triangle medial to the inferior epigastric vessels."
+        },
+        {
+          "text": "Indirect inguinal hernia",
+          "rationale": "Exits through the deep inguinal ring lateral to the inferior epigastric vessels."
+        },
+        {
+          "text": "Femoral hernia",
+          "rationale": "Emerges below the inguinal ligament through the femoral ring."
+        },
+        {
+          "text": "Obturator hernia",
+          "rationale": "Protrudes through the obturator canal compressing the obturator nerve."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Inguinal Hernia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459309/",
+          "locator": "Direct vs indirect",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN07-Q2",
+      "unitId": "AN07",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Spermatic cord coverings origin",
+      "stem": "Which abdominal wall layer directly gives rise to the cremasteric muscle and fascia covering an indirect inguinal hernia sac?",
+      "options": [
+        {
+          "text": "External oblique aponeurosis",
+          "rationale": "Forms the external spermatic fascia at the superficial ring."
+        },
+        {
+          "text": "Parietal peritoneum",
+          "rationale": "Forms the tunica vaginalis (processus vaginalis), not cremaster."
+        },
+        {
+          "text": "Transversalis fascia",
+          "rationale": "Forms the internal spermatic fascia at the deep ring."
+        },
+        {
+          "text": "Internal oblique muscle",
+          "rationale": "Fibers of the internal oblique arch over the cord to form the cremaster muscle and fascia."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Inguinal Canal Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470204/",
+          "locator": "Spermatic cord layers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN07-Q3",
+      "unitId": "AN07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Femoral hernia boundaries and strangulation",
+      "stem": "A 68-year-old woman presents with a tender, irreducible lump below and lateral to the pubic tubercle that rapidly progresses to small bowel strangulation. Which rigid medial structure constricts this hernia neck?",
+      "options": [
+        {
+          "text": "Sartorius fascia",
+          "rationale": "Lies far laterally forming the lateral border of the femoral triangle."
+        },
+        {
+          "text": "Lacunar ligament",
+          "rationale": "The sharp free edge of the lacunar (Gimbernat) ligament forms the rigid medial boundary of the femoral ring."
+        },
+        {
+          "text": "Femoral vein wall",
+          "rationale": "Forms the lateral boundary of the femoral ring."
+        },
+        {
+          "text": "Pectineal ligament",
+          "rationale": "Cooper pectineal ligament forms the posterior boundary."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Femoral Hernia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535449/",
+          "locator": "Femoral ring borders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN08-Q1",
+      "unitId": "AN08",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Bulbar urethral rupture urine extravasation",
+      "stem": "A cyclist falls straddling a metal crossbar and develops blood at the urethral meatus with swelling of the scrotum, penis, and lower anterior abdominal wall, while the thighs are spared. Which urethral segment ruptured?",
+      "options": [
+        {
+          "text": "Membranous urethra",
+          "rationale": "Membranous rupture leaks above the perineal membrane into the retropubic space."
+        },
+        {
+          "text": "Bulbar (spongy) urethra",
+          "rationale": "Straddle injury crushes the bulbar urethra below the perineal membrane, tracking via Colles to Scarpa fascia."
+        },
+        {
+          "text": "Prostatic urethra",
+          "rationale": "Prostatic urethral injury leaks into the extraperitoneal pelvis, not the scrotum."
+        },
+        {
+          "text": "Intraperitoneal bladder dome",
+          "rationale": "Ruptures urine into the peritoneal cavity causing chemical peritonitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Urethral Injury",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK525966/",
+          "locator": "Anterior vs posterior urethra",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN08-Q2",
+      "unitId": "AN08",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Pudendal nerve block landmark",
+      "stem": "During operative vaginal delivery, an obstetrician palpates a bony prominence transvaginally to infiltrate local anesthetic around the pudendal nerve. Which landmark is palpated?",
+      "options": [
+        {
+          "text": "Sacral promontory",
+          "rationale": "Lies superiorly at the pelvic inlet, far from Alcock canal."
+        },
+        {
+          "text": "Ischial tuberosity",
+          "rationale": "Lies inferiorly and laterally; the nerve hooks higher around the spine."
+        },
+        {
+          "text": "Ischial spine",
+          "rationale": "The pudendal nerve passes directly posterior to the ischial spine and sacrospinous ligament."
+        },
+        {
+          "text": "Pubic symphysis",
+          "rationale": "Lies anteriorly away from the pudendal nerve trunk."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Pudendal Nerve",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK554736/",
+          "locator": "Ischial spine landmark",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN09-Q1",
+      "unitId": "AN09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Earliest cranial nerve palsy in cavernous sinus thrombosis",
+      "stem": "A patient with severe ethmoid sinusitis develops fever, chemosis, and isolated inability to abduct the right eye before other ophthalmoplegia appears. Which cranial nerve's anatomy explains its earliest vulnerability?",
+      "options": [
+        {
+          "text": "CN VI inside the sinus lumen",
+          "rationale": "CN VI traverses the lumen of the cavernous sinus next to the ICA, making it the first nerve affected."
+        },
+        {
+          "text": "CN III in the superior lateral wall",
+          "rationale": "CN III is protected inside the dural lateral wall."
+        },
+        {
+          "text": "CN IV in the lateral wall",
+          "rationale": "CN IV runs inside the lateral dural wall."
+        },
+        {
+          "text": "CN V2 in the inferior lateral wall",
+          "rationale": "CN V2 is sensory and embedded in the lateral dural wall."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Abducens nerve course",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN09-Q2",
+      "unitId": "AN09",
+      "format": "match",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Skull base foramina and transmitted structures",
+      "stem": "Match the skull base foramen with its principal transmitted structure:\n1. Foramen rotundum — (a) Maxillary nerve (V2)\n2. Foramen ovale — (b) Mandibular nerve (V3)\n3. Foramen spinosum — (c) Middle meningeal artery\n4. Jugular foramen — (d) CN IX, X, XI and IJV",
+      "options": [
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps V2 (rotundum) and V3 (ovale)."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps ovale and spinosum."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps rotundum and jugular foramen."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "Each middle/posterior fossa foramen matches its exact cranial nerve or artery."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Skull Base Foramina",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532976/",
+          "locator": "Middle and posterior fossa",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN09-Q3",
+      "unitId": "AN09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Epidural hematoma pterion vessel",
+      "stem": "A young man hit on the temple (pterion) has a lucid interval followed by rapid coma and a biconvex lens-shaped hematoma on CT. Through which foramen does the torn artery enter the skull?",
+      "options": [
+        {
+          "text": "Foramen ovale",
+          "rationale": "Transmits V3 and accessory meningeal artery, not the main MMA."
+        },
+        {
+          "text": "Foramen spinosum",
+          "rationale": "The middle meningeal artery enters the middle cranial fossa via the foramen spinosum."
+        },
+        {
+          "text": "Foramen magnum",
+          "rationale": "Transmits spinal cord and vertebral arteries."
+        },
+        {
+          "text": "Foramen lacerum",
+          "rationale": "Filled with fibrocartilage; ICA passes over it without traversing it."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Skull Base Foramina",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532976/",
+          "locator": "Foramen spinosum",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN10-Q1",
+      "unitId": "AN10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "DiGeorge syndrome pharyngeal pouch failure",
+      "stem": "A neonate with truncus arteriosus, absent thymic shadow on chest X-ray, and hypocalcemic tetany has a 22q11.2 microdeletion. Failure of which pharyngeal pouches explains these findings?",
+      "options": [
+        {
+          "text": "2nd and 3rd clefts",
+          "rationale": "Clefts are ectodermal; failure causes lateral branchial cysts, not thymic aplasia."
+        },
+        {
+          "text": "3rd and 4th pouches",
+          "rationale": "3rd pouch forms thymus + inferior parathyroids; 4th pouch forms superior parathyroids."
+        },
+        {
+          "text": "1st and 2nd pouches",
+          "rationale": "Form the middle ear cavity and palatine tonsillar fossa."
+        },
+        {
+          "text": "1st and 2nd arches",
+          "rationale": "Form facial bones, ossicles, and mastication/facial expression muscles."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pharyngeal Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "3rd and 4th pouches",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN10-Q2",
+      "unitId": "AN10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Lateral neck branchial cleft cyst origin",
+      "stem": "A 19-year-old presents with a painless, fluctuant swelling along the anterior border of the sternocleidomastoid muscle that enlarges after upper respiratory infections. Failure of obliteration of which structure caused it?",
+      "options": [
+        {
+          "text": "Fourth pharyngeal pouch",
+          "rationale": "Forms superior parathyroids and ultimobranchial body."
+        },
+        {
+          "text": "Thyroglossal duct",
+          "rationale": "Presents as a MIDLINE neck mass that moves upward on tongue protrusion."
+        },
+        {
+          "text": "First pharyngeal cleft",
+          "rationale": "Presents around the parotid/preauricular area."
+        },
+        {
+          "text": "Second pharyngeal cleft",
+          "rationale": "Over 90% of lateral branchial cleft cysts arise from persistence of the 2nd cleft / cervical sinus."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Branchial Cleft Cyst",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557724/",
+          "locator": "Second cleft cyst",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN10-Q3",
+      "unitId": "AN10",
+      "format": "match",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Pharyngeal arch nerve and muscle pairings",
+      "stem": "Match the pharyngeal arch with its cranial nerve and derivative:\n1. 1st arch — (a) CN V3, muscles of mastication\n2. 2nd arch — (b) CN VII, stapedius and facial muscles\n3. 3rd arch — (c) CN IX, stylopharyngeus\n4. 4th arch — (d) Superior laryngeal nerve, cricothyroid",
+      "options": [
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps 1st and 2nd arch nerves."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four arch-nerve-muscle derivatives are accurately paired."
+        },
+        {
+          "text": "1-a, 2-b, 3-d, 4-c",
+          "rationale": "Swaps 3rd and 4th arch nerves."
+        },
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps 2nd and 3rd arch nerves."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Pharyngeal Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Arch derivatives",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN11-Q1",
+      "unitId": "AN11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Cartilage collagen and perichondrium",
+      "stem": "Which cartilage type contains dense bundles of type I collagen alongside type II collagen, lacks a perichondrium, and forms the annulus fibrosus of intervertebral discs?",
+      "options": [
+        {
+          "text": "Elastic cartilage",
+          "rationale": "Contains elastic fibers and type II collagen with perichondrium."
+        },
+        {
+          "text": "Hyaline cartilage",
+          "rationale": "Contains type II collagen and has perichondrium except on articular surfaces."
+        },
+        {
+          "text": "Calcified epiphyseal cartilage",
+          "rationale": "Represents hypertrophic hyaline cartilage undergoing endochondral ossification."
+        },
+        {
+          "text": "Fibrocartilage",
+          "rationale": "Fibrocartilage blends type I and type II collagen, lacks perichondrium, and resists tensile/compressive loads."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Cartilage Histology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532964/",
+          "locator": "Fibrocartilage features",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN11-Q2",
+      "unitId": "AN11",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Joint classification: secondary cartilaginous symphysis",
+      "stem": "Which joint is classified as a secondary cartilaginous joint (symphysis) lined by hyaline cartilage with an intervening fibrocartilage disc?",
+      "options": [
+        {
+          "text": "Proximal radioulnar joint",
+          "rationale": "Synovial pivot joint."
+        },
+        {
+          "text": "Inferior tibiofibular joint",
+          "rationale": "Fibrous joint (syndesmosis)."
+        },
+        {
+          "text": "Manubriosternal joint",
+          "rationale": "Midline symphysis with fibrocartilage disc between manubrium and sternal body."
+        },
+        {
+          "text": "First sternocostal joint",
+          "rationale": "Primary cartilaginous joint (synchondrosis)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Joint Classification",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518967/",
+          "locator": "Symphyses",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN12-Q1",
+      "unitId": "AN12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Rotator cuff muscle inserting on lesser tubercle",
+      "stem": "A baseball pitcher has weakness of internal rotation of the shoulder and a positive lift-off test. Which rotator cuff muscle is torn, and where does it insert?",
+      "options": [
+        {
+          "text": "Teres minor; greater tubercle",
+          "rationale": "Externally rotates the humerus."
+        },
+        {
+          "text": "Supraspinatus; greater tubercle",
+          "rationale": "Initiates abduction (0–15°), not internal rotation."
+        },
+        {
+          "text": "Infraspinatus; greater tubercle",
+          "rationale": "Externally rotates the humerus."
+        },
+        {
+          "text": "Subscapularis; lesser tubercle",
+          "rationale": "Subscapularis is the sole internal rotator of the cuff and inserts on the lesser tubercle."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Rotator Cuff Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+          "locator": "Subscapularis insertion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN12-Q2",
+      "unitId": "AN12",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Axillary lymph node surgical levels",
+      "stem": "During axillary staging for breast carcinoma, Level II axillary lymph nodes are anatomically defined by their position relative to which muscle?",
+      "options": [
+        {
+          "text": "Medial to pectoralis minor",
+          "rationale": "Defines Level III (apical) axillary nodes."
+        },
+        {
+          "text": "Lateral to pectoralis minor",
+          "rationale": "Defines Level I axillary nodes."
+        },
+        {
+          "text": "Anterior to pectoralis major",
+          "rationale": "Nodes do not lie anterior to pectoralis major."
+        },
+        {
+          "text": "Posterior to pectoralis minor",
+          "rationale": "Level I = lateral/inferior, Level II = posterior (deep) to pectoralis minor, Level III = medial/superior."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Breast Lymphatics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK553093/",
+          "locator": "Berg axillary levels",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN13-Q1",
+      "unitId": "AN13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Anatomical snuffbox fracture and AVN",
+      "stem": "A 24-year-old falls on an outstretched hand and has deep tenderness in the anatomical snuffbox with normal initial X-rays. Which carpal bone is fractured, and which pole risks avascular necrosis?",
+      "options": [
+        {
+          "text": "Scaphoid; proximal pole",
+          "rationale": "Scaphoid forms the snuffbox floor; retrograde radial artery supply puts the proximal pole at high AVN risk."
+        },
+        {
+          "text": "Pisiform; volar pole",
+          "rationale": "Pisiform lies on the ulnar border inside FCU."
+        },
+        {
+          "text": "Trapezium; medial pole",
+          "rationale": "Trapezium has rich collateral supply and rarely undergoes AVN."
+        },
+        {
+          "text": "Lunate; distal pole",
+          "rationale": "Lunate lies central to the carpus, not in the snuffbox floor."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Anatomical Snuffbox",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482228/",
+          "locator": "Scaphoid AVN",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN13-Q2",
+      "unitId": "AN13",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Tendons inside the carpal tunnel",
+      "stem": "Which structure passes SUPERFICIAL to the flexor retinaculum rather than inside the carpal tunnel?",
+      "options": [
+        {
+          "text": "Main trunk of the median nerve",
+          "rationale": "The median nerve runs directly beneath the flexor retinaculum."
+        },
+        {
+          "text": "Flexor digitorum profundus tendons",
+          "rationale": "All four FDP tendons traverse the carpal tunnel."
+        },
+        {
+          "text": "Ulnar nerve and ulnar artery",
+          "rationale": "Both pass superficial to the flexor retinaculum inside Guyon canal."
+        },
+        {
+          "text": "Flexor pollicis longus tendon",
+          "rationale": "FPL passes inside the carpal tunnel within its radial bursa."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Carpal Tunnel Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448179/",
+          "locator": "Superficial structures",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN14-Q1",
+      "unitId": "AN14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Femoral vein central line anatomical relation",
+      "stem": "When inserting a femoral venous catheter below the inguinal ligament, where should the needle be directed relative to the palpable femoral arterial pulse?",
+      "options": [
+        {
+          "text": "Directly superior to the inguinal ligament",
+          "rationale": "Puncture above the inguinal ligament risks retroperitoneal hemorrhage."
+        },
+        {
+          "text": "Deep to the sartorius muscle belly",
+          "rationale": "Sartorius forms the lateral border of the triangle away from the vein."
+        },
+        {
+          "text": "Immediately lateral to the artery",
+          "rationale": "The femoral nerve lies immediately lateral to the femoral artery."
+        },
+        {
+          "text": "Immediately medial to the artery",
+          "rationale": "Lateral-to-medial order is NAVEL: Nerve, Artery, Vein, Empty space, Lymphatics."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Femoral Triangle",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541140/",
+          "locator": "NAVEL orientation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN14-Q2",
+      "unitId": "AN14",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Popliteal fossa superficial-to-deep order",
+      "stem": "During a posterior surgical approach to the popliteal fossa, in what order from superficial (posterior) to deep (anterior) are the major neurovascular structures encountered?",
+      "options": [
+        {
+          "text": "Popliteal artery, vein, tibial nerve",
+          "rationale": "Reverses the true anatomical depth."
+        },
+        {
+          "text": "Common fibular nerve, artery, vein",
+          "rationale": "Common fibular nerve tracks laterally along biceps femoris."
+        },
+        {
+          "text": "Popliteal vein, tibial nerve, artery",
+          "rationale": "The tibial nerve is always most superficial."
+        },
+        {
+          "text": "Tibial nerve, popliteal vein, artery",
+          "rationale": "Tibial nerve lies most superficially, then popliteal vein, then popliteal artery against the femur/capsule."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Popliteal Fossa",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556046/",
+          "locator": "Neurovascular depth",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN15-Q1",
+      "unitId": "AN15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Supine aspiration bronchopulmonary segment",
+      "stem": "A bedridden elderly patient lying flat (supine) aspirates gastric contents and develops a lung abscess. Which bronchopulmonary segment is most commonly involved?",
+      "options": [
+        {
+          "text": "Anterior basal segment of left lower lobe",
+          "rationale": "Left bronchus is narrower and more horizontal."
+        },
+        {
+          "text": "Lingular segment of left upper lobe",
+          "rationale": "Rarely affected by simple supine aspiration."
+        },
+        {
+          "text": "Superior segment of right lower lobe",
+          "rationale": "In a supine patient, gravity directs aspirated material straight into the superior (apical) segment of the right lower lobe."
+        },
+        {
+          "text": "Medial segment of right middle lobe",
+          "rationale": "Middle lobe openings face anteriorly, not posteriorly."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Mediastinum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Bronchial aspiration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN15-Q2",
+      "unitId": "AN15",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Surgical dissection plane of bronchopulmonary segments",
+      "stem": "During a thoracic segmentectomy, which structure runs in the intersegmental connective tissue plane and guides the surgeon between adjacent bronchopulmonary segments?",
+      "options": [
+        {
+          "text": "Bronchial nutrient arteries",
+          "rationale": "Track along the posterior wall of the central bronchi."
+        },
+        {
+          "text": "Segmental pulmonary artery branch",
+          "rationale": "Accompanies the tertiary bronchus centrally."
+        },
+        {
+          "text": "Tertiary segmental bronchus",
+          "rationale": "Runs centrally in the core of the segment."
+        },
+        {
+          "text": "Pulmonary venous tributaries",
+          "rationale": "Pulmonary veins run intersegmentally between adjacent segments."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Mediastinum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539819/",
+          "locator": "Intersegmental veins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN16-Q1",
+      "unitId": "AN16",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Colonic ischemic watershed zone",
+      "stem": "A 74-year-old man with severe hypotension develops acute ischemic colitis at the junction of the SMA and IMA vascular territories. Which colonic site is classic for Griffith watershed point?",
+      "options": [
+        {
+          "text": "Cecum and ileocecal valve",
+          "rationale": "Supplied solely by ileocolic branch of SMA."
+        },
+        {
+          "text": "Mid-transverse colon",
+          "rationale": "Well-perfused by the middle colic artery."
+        },
+        {
+          "text": "Hepatic flexure of colon",
+          "rationale": "Lies entirely within the SMA territory."
+        },
+        {
+          "text": "Splenic flexure of colon",
+          "rationale": "Griffith point at the splenic flexure is the watershed between SMA (middle colic) and IMA (left colic)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Peritoneum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534788/",
+          "locator": "Colonic blood supply",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN16-Q2",
+      "unitId": "AN16",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Meckel diverticulum embryologic remnant",
+      "stem": "A 3-year-old boy presents with painless bright red rectal bleeding; a Tc-99m pertechnetate scan lights up in the right lower quadrant. Persistence of which embryologic duct caused this anomaly?",
+      "options": [
+        {
+          "text": "Allantoic urachal duct",
+          "rationale": "Causes urachal fistula/cyst draining urine at the umbilicus."
+        },
+        {
+          "text": "Vitelline (omphalomesenteric) duct",
+          "rationale": "Incomplete obliteration of the vitelline duct creates a Meckel diverticulum, often with acid-secreting gastric mucosa."
+        },
+        {
+          "text": "Mesonephric Wolffian duct",
+          "rationale": "Forms male genital ducts and ureteric bud."
+        },
+        {
+          "text": "Thyroglossal duct",
+          "rationale": "Causes midline anterior neck cysts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Peritoneum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534788/",
+          "locator": "Midgut remnants",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN16-Q3",
+      "unitId": "AN16",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Normal embryonic midgut rotation",
+      "stem": "Around which axis and in which direction does the embryonic midgut rotate 270 degrees between weeks 6 and 10 of gestation?",
+      "options": [
+        {
+          "text": "Counterclockwise around the SMA",
+          "rationale": "The midgut rotates 270° counterclockwise around the superior mesenteric artery axis."
+        },
+        {
+          "text": "Clockwise around the celiac trunk",
+          "rationale": "Celiac trunk supplies the foregut (stomach rotates 90° clockwise)."
+        },
+        {
+          "text": "Clockwise around the SMA",
+          "rationale": "Clockwise rotation represents reversed malrotation."
+        },
+        {
+          "text": "Counterclockwise around the IMA",
+          "rationale": "IMA supplies the hindgut, not the midgut rotation axis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Peritoneum Anatomy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534788/",
+          "locator": "Midgut rotation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN17-Q1",
+      "unitId": "AN17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Thyroidectomy superior laryngeal nerve injury",
+      "stem": "After total thyroidectomy, a soprano singer cannot hit high notes and her voice fatigues easily, though she has no stridor. Which nerve and muscle were injured during superior pole ligation?",
+      "options": [
+        {
+          "text": "External laryngeal nerve; cricothyroid",
+          "rationale": "Runs with the superior thyroid artery and innervates cricothyroid (vocal cord tensor for high pitch)."
+        },
+        {
+          "text": "Hypoglossal nerve; styloglossus",
+          "rationale": "Causes tongue deviation, not vocal cord tension loss."
+        },
+        {
+          "text": "Recurrent laryngeal nerve; PCA",
+          "rationale": "Causes hoarseness (unilateral) or stridor (bilateral), not isolated pitch loss."
+        },
+        {
+          "text": "Internal laryngeal nerve; thyroarytenoid",
+          "rationale": "Internal laryngeal nerve is purely sensory above the vocal cords."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Vocal Cord Paralysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560852/",
+          "locator": "External laryngeal nerve",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN17-Q2",
+      "unitId": "AN17",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Sole abductor of the vocal cords",
+      "stem": "Which intrinsic laryngeal muscle is the only abductor of the vocal folds ('safety muscle of the larynx')?",
+      "options": [
+        {
+          "text": "Posterior cricoarytenoid",
+          "rationale": "Sole abductor opening the rima glottidis during inspiration."
+        },
+        {
+          "text": "Lateral cricoarytenoid",
+          "rationale": "Adducts the vocal folds."
+        },
+        {
+          "text": "Transverse arytenoid",
+          "rationale": "Adducts the arytenoid cartilages."
+        },
+        {
+          "text": "Cricothyroid muscle",
+          "rationale": "Tenses and elongates the vocal folds."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Vocal Cord Paralysis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560852/",
+          "locator": "Intrinsic laryngeal muscles",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN18-Q1",
+      "unitId": "AN18",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Neural crest cell derivatives",
+      "stem": "A newborn has a white forelock, congenital sensorineural deafness, and aganglionic megacolon (Waardenburg-Hirschsprung spectrum). Impaired migration of which embryonic cell population explains both melanocyte and enteric ganglion loss?",
+      "options": [
+        {
+          "text": "Surface ectoderm",
+          "rationale": "Forms epidermis, lens, and anterior pituitary."
+        },
+        {
+          "text": "Definitive endoderm",
+          "rationale": "Forms GI and respiratory epithelial linings."
+        },
+        {
+          "text": "Paraxial somitic mesoderm",
+          "rationale": "Forms axial skeleton, skeletal muscle, and dermis."
+        },
+        {
+          "text": "Neural crest cells",
+          "rationale": "Neural crest cells differentiate into melanocytes, enteric ganglia, Schwann cells, and adrenal medulla."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Pharyngeal Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Neural crest derivatives",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN18-Q2",
+      "unitId": "AN18",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Open neural tube defect prenatal marker",
+      "stem": "At 16 weeks gestation, a mother has markedly elevated maternal serum AFP and positive amniotic fluid acetylcholinesterase. Failure of closure of the posterior neuropore by day 28 causes which lesion?",
+      "options": [
+        {
+          "text": "Myelomeningocele",
+          "rationale": "Open spinal NTD leaks AFP and neural acetylcholinesterase into amniotic fluid."
+        },
+        {
+          "text": "Spina bifida occulta",
+          "rationale": "Covered by intact skin and dura, yielding normal AFP."
+        },
+        {
+          "text": "Holoprosencephaly",
+          "rationale": "Results from defective forebrain cleavage (SHH pathway), not neuropore closure."
+        },
+        {
+          "text": "Anencephaly",
+          "rationale": "Results from anterior neuropore failure at day 25, not posterior neuropore."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Pharyngeal Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Neural tube development",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN18-Q3",
+      "unitId": "AN18",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Anatomy",
+      "title": "Adult remnant of embryonic notochord",
+      "stem": "A sacrococcygeal chordoma is a slow-growing midline tumor arising from embryonic notochordal remnants. Which normal adult structure represents the sole physiologic remnant of the notochord?",
+      "options": [
+        {
+          "text": "Nucleus pulposus of disc",
+          "rationale": "The gelatinous nucleus pulposus is the adult remnant of the notochord."
+        },
+        {
+          "text": "Annulus fibrosus of disc",
+          "rationale": "Derived from sclerotome (paraxial mesoderm)."
+        },
+        {
+          "text": "Ligamentum flavum",
+          "rationale": "Derived from paraxial mesoderm."
+        },
+        {
+          "text": "Filum terminale",
+          "rationale": "Derived from pia mater/neural tube tail."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Pharyngeal Arches",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538487/",
+          "locator": "Notochord remnant",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN19-Q1",
+      "unitId": "AN19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Horseshoe kidney ascent arrest",
+      "stem": "A 14-year-old girl with Turner syndrome undergoes abdominal ultrasound showing fused lower poles of both kidneys lying across L3–L4. Which artery arrested the normal ascent of this horseshoe kidney?",
+      "options": [
+        {
+          "text": "Inferior mesenteric artery",
+          "rationale": "The fused isthmus catches beneath the root of the IMA at L3 during pelvic-to-lumbar ascent."
+        },
+        {
+          "text": "Celiac trunk",
+          "rationale": "Lies superiorly at T12 above the normal renal hilum."
+        },
+        {
+          "text": "Internal iliac artery",
+          "rationale": "Lies in the pelvis below the arrest level."
+        },
+        {
+          "text": "Superior mesenteric artery",
+          "rationale": "Lies at L1; compresses the left renal vein (nutcracker), not horseshoe kidney."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Wilms Tumor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442004/",
+          "locator": "Renal embryology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN19-Q2",
+      "unitId": "AN19",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Ureteric bud vs metanephric blastema",
+      "stem": "Which renal structure develops from the ureteric bud rather than the metanephric blastema?",
+      "options": [
+        {
+          "text": "Proximal convoluted tubule",
+          "rationale": "Derived from metanephric blastema."
+        },
+        {
+          "text": "Collecting ducts and calyces",
+          "rationale": "Ureteric bud forms the ureter, renal pelvis, major/minor calyces, and collecting ducts."
+        },
+        {
+          "text": "Glomerular Bowman capsule",
+          "rationale": "Derived from metanephric blastema."
+        },
+        {
+          "text": "Distal convoluted tubule",
+          "rationale": "Derived from metanephric blastema."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Wilms Tumor",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK442004/",
+          "locator": "Ureteric bud derivatives",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN20-Q1",
+      "unitId": "AN20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Lateral medullary (Wallenberg) syndrome hallmark",
+      "stem": "A 62-year-old man presents with acute vertigo, hoarseness, dysphagia, ipsilateral Horner syndrome, ipsilateral facial pain/temperature loss, and contralateral body pain/temperature loss, with normal limb strength. Which artery is occluded?",
+      "options": [
+        {
+          "text": "Posterior inferior cerebellar artery",
+          "rationale": "PICA occlusion causes lateral medullary (Wallenberg) syndrome affecting nucleus ambiguus while sparing pyramidal tracts."
+        },
+        {
+          "text": "Anterior inferior cerebellar artery",
+          "rationale": "Causes lateral pontine syndrome with ipsilateral facial paralysis and deafness, sparing nucleus ambiguus."
+        },
+        {
+          "text": "Anterior spinal artery",
+          "rationale": "Causes medial medullary syndrome with contralateral hemiparesis and ipsilateral tongue deviation."
+        },
+        {
+          "text": "Middle cerebral artery",
+          "rationale": "Causes contralateral face/arm weakness and aphasia/neglect."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "Brainstem vascular syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "AN20-Q2",
+      "unitId": "AN20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Anatomy",
+      "title": "Posterior communicating artery aneurysm compression",
+      "stem": "A 55-year-old woman develops sudden severe headache, right ptosis, a 'down-and-out' right eye, and a fixed dilated right pupil. An aneurysm at which Circle of Willis vessel is most likely compressing CN III?",
+      "options": [
+        {
+          "text": "Anterior communicating artery",
+          "rationale": "Compresses the optic chiasm causing bitemporal hemianopia."
+        },
+        {
+          "text": "Posterior communicating artery",
+          "rationale": "PCom aneurysms compress superficial parasympathetic pupillomotor fibers on CN III, causing a blown pupil."
+        },
+        {
+          "text": "Middle cerebral artery bifurcation",
+          "rationale": "Typically ruptures into the Sylvian fissure without isolated CN III palsy."
+        },
+        {
+          "text": "Basilar artery mid-trunk",
+          "rationale": "Supplies the pons and typically affects CN VI or corticospinal tracts."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Cavernous Sinus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459244/",
+          "locator": "PCom aneurysm and CN III",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

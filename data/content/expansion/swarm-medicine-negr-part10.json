@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-medicine-negr-part10",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5G451",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Promyelocytic Leukemia (APL) Immediate Emergency Therapy",
+      "stem": "A 36-year-old man presents with epistaxis, ecchymoses, fibrinogen 70 mg/dL, elevated D-dimer, and peripheral smear showing hypergranular promyelocytes with multiple Auer rods ('faggot cells'). FISH for t(15;17) PML-RARA is pending. What is the single most urgent immediate drug to initiate?",
+      "options": [
+        {
+          "text": "Oral all-trans retinoic acid (ATRA) immediately upon morphologic suspicion",
+          "rationale": "Correct. APL carries catastrophic early hemorrhagic DIC mortality; ATRA must be started immediately upon clinical/morphologic suspicion BEFORE genetic confirmation (combined with arsenic trioxide for standard-risk APL)."
+        },
+        {
+          "text": "Wait 5 days for FISH t(15;17) confirmation before giving ATRA",
+          "rationale": "Incorrect. Delaying ATRA risks fatal intracranial hemorrhage from APL-induced coagulopathy."
+        },
+        {
+          "text": "Oral imatinib 400 mg daily monotherapy",
+          "rationale": "Incorrect. Imatinib targets BCR-ABL in CML and Ph+ ALL, not PML-RARA in APL."
+        },
+        {
+          "text": "High-dose intravenous methotrexate alone",
+          "rationale": "Incorrect. Methotrexate is not induction therapy for APL."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Acute Myeloid Leukemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G452",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "APL Differentiation Syndrome Recognition and Treatment",
+      "stem": "Seven days after starting ATRA and arsenic trioxide for APL, a 39-year-old woman develops unexplained fever, rapid weight gain, dyspnea, hypotension, bilateral pulmonary infiltrates, and pleural effusions. What is the immediate first-line treatment for differentiation syndrome?",
+      "options": [
+        {
+          "text": "Permanently discontinue ATRA and switch to palliative care",
+          "rationale": "Incorrect. ATRA is only temporarily held if severe/refractory; systemic dexamethasone rapidly reverses differentiation syndrome."
+        },
+        {
+          "text": "Intravenous dexamethasone 10 mg twice daily immediately",
+          "rationale": "Correct. Differentiation syndrome (formerly ATRA syndrome) is caused by cytokine release from maturing promyelocytes; immediate IV dexamethasone 10 mg BID dramatically reduces mortality."
+        },
+        {
+          "text": "High-dose intravenous rituximab infusion",
+          "rationale": "Incorrect. Rituximab targets CD20 B cells and has no role in myeloid differentiation syndrome."
+        },
+        {
+          "text": "Therapeutic plasma exchange daily for 5 days",
+          "rationale": "Incorrect. Plasmapheresis treats hyperviscosity or TTP, not ATRA differentiation syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Acute Myeloid Leukemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G453",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tumor Lysis Syndrome Laboratory Criteria and Rasburicase Caution",
+      "stem": "A 28-year-old man with Burkitt lymphoma develops acute kidney injury 36 hours after chemotherapy: potassium 6.4 mEq/L, phosphate 8.2 mg/dL, uric acid 14.8 mg/dL, and calcium 6.8 mg/dL. Rasburicase is ordered to rapidly lower uric acid. Which enzyme deficiency is an absolute contraindication to rasburicase?",
+      "options": [
+        {
+          "text": "Thiopurine methyltransferase (TPMT) deficiency",
+          "rationale": "Incorrect. TPMT deficiency causes azathioprine/6-MP myelotoxicity, not rasburicase hemolysis."
+        },
+        {
+          "text": "Pyruvate kinase red cell deficiency",
+          "rationale": "Incorrect. G6PD deficiency, not pyruvate kinase deficiency, causes hydrogen-peroxide-induced hemolysis with rasburicase."
+        },
+        {
+          "text": "Glucose-6-phosphate dehydrogenase (G6PD) deficiency",
+          "rationale": "Correct. Rasburicase (recombinant urate oxidase) oxidizes uric acid to allantoin plus hydrogen peroxide; in G6PD deficiency, H2O2 triggers severe methemoglobinemia and hemolytic anemia."
+        },
+        {
+          "text": "Dihydropyrimidine dehydrogenase (DPD) deficiency",
+          "rationale": "Incorrect. DPD deficiency causes severe 5-fluorouracil toxicity, not rasburicase toxicity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Tumor Lysis Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518985/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G454",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Myeloid Leukemia T315I Resistance Mutation Drug",
+      "stem": "A 54-year-old man with chronic-phase CML loses his major molecular response on dasatinib. BCR-ABL1 kinase domain sequencing identifies the gatekeeper T315I mutation. Which oral agent retains potent activity against T315I-mutated CML?",
+      "options": [
+        {
+          "text": "Escalating imatinib to 800 mg daily",
+          "rationale": "Incorrect. The T315I gatekeeper mutation confers complete resistance to imatinib, dasatinib, nilotinib, and bosutinib."
+        },
+        {
+          "text": "Switching to oral nilotinib 400 mg twice daily",
+          "rationale": "Incorrect. Nilotinib is completely inactive against T315I-mutant BCR-ABL1."
+        },
+        {
+          "text": "Oral hydroxyurea monotherapy for cure",
+          "rationale": "Incorrect. Hydroxyurea reduces WBC counts transiently without targeting BCR-ABL1 or preventing blast crisis."
+        },
+        {
+          "text": "Ponatinib (3rd-generation TKI) or asciminib",
+          "rationale": "Correct. Ponatinib (pan-BCR-ABL1 TKI) and asciminib (allosteric myristoyl-pocket STAMP inhibitor) specifically overcome the T315I gatekeeper resistance mutation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Leukemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G455",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Lymphocytic Leukemia Watch-and-Wait Principle",
+      "stem": "An asymptomatic 67-year-old man has incidental lymphocytosis (WBC 42,000/µL, 85% mature lymphocytes with smudge cells), Hb 13.8 g/dL, platelets 195,000/µL, and no palpable lymphadenopathy or hepatosplenomegaly (Rai stage 0). Flow cytometry confirms CD5+, CD19+, CD23+ monoclonal B cells. What is the recommended management?",
+      "options": [
+        {
+          "text": "Active surveillance (watch-and-wait) without immediate therapy",
+          "rationale": "Correct. Early asymptomatic CLL (Rai 0–II / Binet A–B) does NOT benefit from early treatment; therapy (BTK inhibitor or venetoclax + obinutuzumab) starts only for iwCLL active disease criteria (B symptoms, cytopenias, bulky/symptomatic adenopathy)."
+        },
+        {
+          "text": "Immediate R-CHOP chemoimmunotherapy for 6 cycles",
+          "rationale": "Incorrect. R-CHOP is for aggressive DLBCL, not asymptomatic early-stage CLL."
+        },
+        {
+          "text": "Immediate allogeneic bone marrow transplantation",
+          "rationale": "Incorrect. Allogeneic HSCT is unnecessary and carries high toxicity in Rai stage 0 CLL."
+        },
+        {
+          "text": "Daily oral chlorambucil plus prednisone immediately",
+          "rationale": "Incorrect. Early chemotherapy in asymptomatic CLL does not prolong survival and adds toxicity/clonal evolution."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Leukemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G456",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hairy Cell Leukemia Classic Presentation, Genetics, and First-Line Drug",
+      "stem": "A 56-year-old man presents with pancytopenia, profound monocytopenia, massive splenomegaly without peripheral lymphadenopathy, and a 'dry tap' on bone marrow aspiration. Peripheral smear shows lymphocytes with fine cytoplasmic projections that are TRAP-positive and carry the BRAF V600E mutation. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Oral imatinib tyrosine kinase inhibitor",
+          "rationale": "Incorrect. Imatinib targets BCR-ABL in CML, not hairy cell leukemia."
+        },
+        {
+          "text": "Purine analog cladribine (2-CdA) or pentostatin",
+          "rationale": "Correct. A single 5- to 7-day course of cladribine (often combined with rituximab) achieves complete durable remissions in >85% of hairy cell leukemia patients (vemurafenib targets BRAF V600E in relapse)."
+        },
+        {
+          "text": "Oral all-trans retinoic acid (ATRA)",
+          "rationale": "Incorrect. ATRA treats acute promyelocytic leukemia, not hairy cell leukemia."
+        },
+        {
+          "text": "Total body irradiation followed by splenectomy",
+          "rationale": "Incorrect. Purine analogs have replaced splenectomy as first-line curative-intent therapy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Leukemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G457",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Multiple Myeloma SLiM-CRAB Myeloma-Defining Biomarkers",
+      "stem": "An asymptomatic 63-year-old man has IgG kappa M-protein of 3.6 g/dL, normal calcium, normal creatinine, normal hemoglobin, and no lytic bone lesions on whole-body low-dose CT. Bone marrow biopsy reveals 65% clonal plasma cells. According to IMWG SLiM-CRAB criteria, what is his diagnosis and management?",
+      "options": [
+        {
+          "text": "Monoclonal gammopathy of undetermined significance (MGUS) — observe",
+          "rationale": "Incorrect. MGUS requires <10% marrow plasma cells and M-protein <3 g/dL."
+        },
+        {
+          "text": "Smoldering multiple myeloma — watch and wait without therapy",
+          "rationale": "Incorrect. Smoldering myeloma has 10–59% plasma cells and NO SLiM-CRAB biomarkers; ≥60% clonal plasma cells reclassifies the patient as active multiple myeloma."
+        },
+        {
+          "text": "Active multiple myeloma (SLiM criterion ≥60% plasma cells) — start systemic therapy",
+          "rationale": "Correct. The three IMWG SLiM biomarkers of malignancy (≥60% clonal marrow plasma cells, involved/uninvolved free light chain ratio ≥100, or >1 focal MRI lesion ≥5 mm) define active myeloma requiring immediate therapy."
+        },
+        {
+          "text": "Solitary plasmacytoma — treat with localized radiation only",
+          "rationale": "Incorrect. Solitary plasmacytoma has <10% marrow plasma cells and a single localized lesion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Multiple Myeloma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G458",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Waldenström Macroglobulinemia Hyperviscosity Emergency",
+      "stem": "A 71-year-old man with lymphoplasmacytic lymphoma (MYD88 L265P positive) and serum IgM of 6,200 mg/dL presents with blurred vision, 'sausage-link' dilated retinal veins on fundoscopy, epistaxis, headache, and somnolence. What is the most urgent immediate intervention?",
+      "options": [
+        {
+          "text": "Immediate transfusion of 3 units of packed red blood cells",
+          "rationale": "Incorrect. RBC transfusion abruptly increases whole-blood viscosity and can precipitate fatal stroke or heart failure in hyperviscosity syndrome."
+        },
+        {
+          "text": "Oral ibrutinib monotherapy without acute IgM removal",
+          "rationale": "Incorrect. BTK inhibitors (zanubrutinib/ibrutinib) are long-term therapy but act too slowly for acute neurologic/visual hyperviscosity crisis."
+        },
+        {
+          "text": "High-dose rituximab monotherapy immediately",
+          "rationale": "Incorrect. Rituximab alone can trigger an 'IgM flare' that acutely WORSENS hyperviscosity."
+        },
+        {
+          "text": "Emergent therapeutic plasmapheresis to rapidly clear intravascular IgM",
+          "rationale": "Correct. Because 80% of pentameric IgM resides intravascularly, urgent plasmapheresis rapidly reduces serum viscosity and reverses visual/neurologic symptoms before initiating systemic therapy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Plasma Cell Dyscrasias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G459",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Polycythemia Vera Diagnostic Criteria and Hematocrit Target",
+      "stem": "A 62-year-old man with aquagenic pruritus after hot showers, erythromelalgia, and splenomegaly has hemoglobin 18.9 g/dL, hematocrit 57%, suppressed serum erythropoietin, and positive JAK2 V617F mutation. Per CYTO-PV trial guidelines, what is the target hematocrit and core antithrombotic therapy?",
+      "options": [
+        {
+          "text": "Phlebotomy targeting hematocrit <45% plus low-dose aspirin",
+          "rationale": "Correct. CYTO-PV proved keeping Hct <45% dramatically reduces cardiovascular death and thrombosis; all PV patients get low-dose aspirin, and high-risk patients (age ≥60 or prior thrombosis) require cytoreduction (hydroxyurea or ropeginterferon/ruxolitinib)."
+        },
+        {
+          "text": "Target hematocrit <55% with oral warfarin lifelong",
+          "rationale": "Incorrect. Hematocrit 45–50% carries 4× higher thrombotic risk than <45%, and aspirin (not warfarin) is standard primary prophylaxis."
+        },
+        {
+          "text": "Oral imatinib targeting JAK2 mutation without phlebotomy",
+          "rationale": "Incorrect. Imatinib does not inhibit JAK2; ruxolitinib is the JAK1/2 inhibitor used in hydroxyurea-resistant/intolerant PV."
+        },
+        {
+          "text": "Observation alone until hemoglobin exceeds 21 g/dL",
+          "rationale": "Incorrect. Untreated PV carries very high risk of stroke, MI, and splanchnic vein thrombosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Myeloproliferative Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G460",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary Myelofibrosis Peripheral Smear and JAK Inhibitor Therapy",
+      "stem": "A 66-year-old man presents with massive splenomegaly, night sweats, weight loss, Hb 8.8 g/dL, and a leukoerythroblastic blood smear with prominent teardrop RBCs (dacryocytes). Marrow biopsy shows reticulin/collagen fibrosis and JAK2 V617F positivity. Which drug class markedly shrinks splenomegaly and improves constitutional symptoms?",
+      "options": [
+        {
+          "text": "Anti-CD20 monoclonal antibody (rituximab)",
+          "rationale": "Incorrect. Rituximab targets B cells and has no activity in myeloid myelofibrosis."
+        },
+        {
+          "text": "Oral JAK1/JAK2 inhibitors (ruxolitinib, fedratinib, momelotinib)",
+          "rationale": "Correct. JAK inhibitors (ruxolitinib, fedratinib, pacritinib for platelets <50k, momelotinib for anemia) dramatically reduce splenomegaly and constitutional symptoms in myelofibrosis (allogeneic HSCT remains the only cure)."
+        },
+        {
+          "text": "Oral all-trans retinoic acid (ATRA)",
+          "rationale": "Incorrect. ATRA is specific for APL, not primary myelofibrosis."
+        },
+        {
+          "text": "Oral bortezomib proteasome inhibitor",
+          "rationale": "Incorrect. Proteasome inhibitors treat multiple myeloma, not myelofibrosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Myelofibrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G461",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Essential Thrombocythemia Extreme Thrombocytosis Bleeding Paradox",
+      "stem": "A 55-year-old woman with CALR-mutated essential thrombocythemia has a platelet count of 1,650,000/µL and presents with recurrent mucocutaneous epistaxis and bruising. Why should aspirin be held until ristocetin cofactor activity is checked?",
+      "options": [
+        {
+          "text": "Extreme thrombocytosis causes severe Factor VIII deficiency",
+          "rationale": "Incorrect. Extreme thrombocytosis causes acquired von Willebrand syndrome by adsorbing large vWF multimers, not isolated Factor VIII destruction."
+        },
+        {
+          "text": "CALR mutations abolish platelet cyclooxygenase-1",
+          "rationale": "Incorrect. CALR mutations activate the thrombopoietin receptor (MPL) without abolishing COX-1."
+        },
+        {
+          "text": "Platelets >1,000,000/µL adsorb large vWF multimers causing acquired vWD",
+          "rationale": "Correct. Extreme thrombocytosis (>1,000,000–1,500,000/µL) adsorbs and cleaves high-molecular-weight vWF multimers (acquired vWD), causing paradoxical bleeding worsened by aspirin; cytoreduction (hydroxyurea) restores vWF."
+        },
+        {
+          "text": "Aspirin triggers acute leukemic transformation in ET",
+          "rationale": "Incorrect. Aspirin does not cause leukemic transformation; bleeding risk from acquired vWD is the contraindication."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Myeloproliferative Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G462",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MDS with Isolated del(5q) Targeted Therapy",
+      "stem": "A 68-year-old woman presents with transfusion-dependent macrocytic anemia, mildly elevated platelet count (480,000/µL), hypolobated megakaryocytes in the marrow, <5% blasts, and isolated deletion of chromosome 5q [del(5q)]. Which oral immunomodulatory drug induces transfusion independence in >65% of patients?",
+      "options": [
+        {
+          "text": "Oral imatinib 400 mg daily",
+          "rationale": "Incorrect. Imatinib targets BCR-ABL and PDGFRB, not del(5q) MDS."
+        },
+        {
+          "text": "Oral ibrutinib 420 mg daily",
+          "rationale": "Incorrect. Ibrutinib targets BTK in B-cell malignancies (CLL, MCL, WM)."
+        },
+        {
+          "text": "Oral ruxolitinib 20 mg twice daily",
+          "rationale": "Incorrect. Ruxolitinib targets JAK1/2 in myelofibrosis and PV."
+        },
+        {
+          "text": "Oral lenalidomide targeting casein kinase 1A1 (CK1α)",
+          "rationale": "Correct. Lenalidomide induces ubiquitination and degradation of haploinsufficient CK1α in del(5q) MDS clones, achieving high rates of cytogenetic response and RBC transfusion independence."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Myelodysplastic Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G463",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Classical Hodgkin Lymphoma Immunophenotype and Bleomycin Toxicity",
+      "stem": "A 26-year-old woman presents with painless cervical lymphadenopathy, night sweats, alcohol-induced nodal pain, and an anterior mediastinal mass. Excisional biopsy shows binucleated 'owl-eye' Reed-Sternberg cells positive for CD15 and CD30 (CD45-negative). If treated with ABVD, which agent requires monitoring for fatal pulmonary fibrosis?",
+      "options": [
+        {
+          "text": "Bleomycin causing dose-dependent interstitial pneumonitis and fibrosis",
+          "rationale": "Correct. Bleomycin causes oxygen-free-radical-mediated pulmonary fibrosis (avoid high FiO2 during anesthesia; PET-adapted de-escalation omits bleomycin after 2 cycles if interim PET is negative)."
+        },
+        {
+          "text": "Doxorubicin causing isolated pulmonary fibrosis",
+          "rationale": "Incorrect. Doxorubicin causes dose-dependent dilated cardiomyopathy, not pulmonary fibrosis."
+        },
+        {
+          "text": "Vinblastine causing irreversible pulmonary fibrosis",
+          "rationale": "Incorrect. Vinblastine causes myelosuppression and peripheral neuropathy, not pulmonary fibrosis."
+        },
+        {
+          "text": "Dacarbazine causing acute pulmonary edema",
+          "rationale": "Incorrect. Dacarbazine causes emesis and myelosuppression, not bleomycin-type pulmonary fibrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Hodgkin Lymphoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G464",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Non-Hodgkin Lymphoma Classic Chromosomal Translocations",
+      "stem": "A 59-year-old man presents with painless generalized lymphadenopathy and GI mucosal polyposis. Biopsy shows monotonous lymphoid cells positive for CD5, CD19, CD20, and nuclear Cyclin D1 overexpression (CD23-negative). Which translocation defines mantle cell lymphoma?",
+      "options": [
+        {
+          "text": "t(14;18) causing BCL-2 anti-apoptotic overexpression",
+          "rationale": "Incorrect. t(14;18) BCL-2 translocation defines follicular lymphoma (CD10+, BCL-6+)."
+        },
+        {
+          "text": "t(11;14) causing Cyclin D1 (CCND1) overexpression",
+          "rationale": "Correct. t(11;14)(q13;q32) juxtaposes CCND1 with the IgH enhancer, driving Cyclin D1 overexpression in mantle cell lymphoma (CD5+, CD23-, SOX11+)."
+        },
+        {
+          "text": "t(8;14) causing c-MYC oncogene overexpression",
+          "rationale": "Incorrect. t(8;14) c-MYC translocation defines Burkitt lymphoma ('starry-sky' appearance, Ki-67 ~100%)."
+        },
+        {
+          "text": "t(9;22) causing BCR-ABL1 tyrosine kinase fusion",
+          "rationale": "Incorrect. t(9;22) Philadelphia chromosome defines CML and Ph+ ALL."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Lymphomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G465",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Febrile Neutropenia Immediate Empiric Antibiotic Protocol",
+      "stem": "A 52-year-old woman 10 days after R-CHOP chemotherapy presents with oral temperature 38.6°C, BP 114/70 mmHg, and absolute neutrophil count (ANC) of 180 cells/µL with no focal source of infection. After drawing blood cultures, what is the immediate mandatory antibiotic therapy within 60 minutes?",
+      "options": [
+        {
+          "text": "Oral amoxicillin-clavulanate and observe at home",
+          "rationale": "Incorrect. Severe neutropenia (ANC <500) in high-risk patients requires immediate IV anti-pseudomonal beta-lactam therapy."
+        },
+        {
+          "text": "Intravenous vancomycin monotherapy pending cultures",
+          "rationale": "Incorrect. Vancomycin has zero Gram-negative/Pseudomonas coverage, which is the leading cause of rapid septic death in febrile neutropenia."
+        },
+        {
+          "text": "Intravenous anti-pseudomonal beta-lactam",
+          "rationale": "Correct. Immediate (<60 min) IV monotherapy with an anti-pseudomonal beta-lactam (cefepime, piperacillin-tazobactam, or meropenem) is the cornerstone of febrile neutropenia management (add vancomycin only for specific indications like line infection, MRSA, hypotension, or severe mucositis)."
+        },
+        {
+          "text": "Intravenous micafungin antifungal monotherapy",
+          "rationale": "Incorrect. Empiric antifungals are added only for persistent fever ≥4–7 days despite broad-spectrum antibacterials."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Supportive Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G466",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Malignant Spinal Cord Compression Immediate Emergency Step",
+      "stem": "A 66-year-old man with metastatic prostate cancer presents with 3 days of worsening mid-thoracic back pain, bilateral leg weakness (3/5), brisk knee jerks, extensor plantars, and a T8 sensory level. What is the single most urgent immediate intervention BEFORE obtaining MRI of the entire spine?",
+      "options": [
+        {
+          "text": "Perform lumbar puncture to rule out leptomeningeal spread",
+          "rationale": "Incorrect. Lumbar puncture below a complete spinal block can trigger spinal coning and permanent paraplegia."
+        },
+        {
+          "text": "Wait for complete spinal MRI before administering any medication",
+          "rationale": "Incorrect. Never delay corticosteroids while awaiting MRI when malignant epidural cord compression is suspected."
+        },
+        {
+          "text": "Initiate oral bisphosphonate therapy alone",
+          "rationale": "Incorrect. Bisphosphonates reduce long-term skeletal events but have zero acute effect on epidural cord edema."
+        },
+        {
+          "text": "Administer immediate IV dexamethasone bolus followed by urgent whole-spine MRI",
+          "rationale": "Correct. Immediate high-dose IV dexamethasone (10 mg IV bolus, then 4 mg q6h) reduces vasogenic cord edema and preserves ambulation while arranging urgent whole-spine MRI and neurosurgery/radiation oncology evaluation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Nervous System Alterations",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK613069/",
+          "locator": "Spinal Cord Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G467",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Superior Vena Cava (SVC) Syndrome Management Sequence",
+      "stem": "A 61-year-old smoker presents with progressive facial plethora, neck swelling, distended chest wall veins, and positive Pemberton sign. CT chest shows a large right paratracheal mass compressing the SVC. He has NO stridor, laryngeal edema, or cerebral edema. What is the appropriate next step BEFORE starting radiation or chemotherapy?",
+      "options": [
+        {
+          "text": "Obtain tissue biopsy for histologic diagnosis",
+          "rationale": "Correct. In non-life-threatening SVC syndrome (no airway compromise or CNS edema), obtaining a histologic biopsy BEFORE radiation/steroids is essential because treatment differs drastically (chemotherapy for SCLC/lymphoma vs chemoradiation for NSCLC)."
+        },
+        {
+          "text": "Administer emergent blind radiation therapy before biopsy",
+          "rationale": "Incorrect. Pre-biopsy radiation or steroids can obscure lymphoma histology and compromise curative treatment planning."
+        },
+        {
+          "text": "Perform immediate surgical resection of the superior vena cava",
+          "rationale": "Incorrect. Open surgical resection of malignant SVC obstruction is rarely indicated."
+        },
+        {
+          "text": "Administer systemic IV alteplase thrombolysis immediately",
+          "rationale": "Incorrect. Thrombolysis is used only for catheter-associated acute SVC thrombus, not extrinsic malignant tumor compression."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Oncologic Emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G468",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "CAR-T Cell Therapy Cytokine Release Syndrome (CRS) Antidote",
+      "stem": "A 55-year-old man with relapsed DLBCL develops fever of 40.1°C, hypotension requiring norepinephrine, and hypoxemia (Grade 3 CRS) 4 days after CD19-directed CAR-T cell infusion. Which targeted biologic rapidly reverses severe CAR-T cytokine release syndrome?",
+      "options": [
+        {
+          "text": "Rituximab targeting CD20 on B cells",
+          "rationale": "Incorrect. Rituximab does not block macrophage-derived cytokines driving CRS."
+        },
+        {
+          "text": "Tocilizumab targeting interleukin-6 receptor",
+          "rationale": "Correct. IL-6 is the central driver of CAR-T CRS; IV tocilizumab (anti-IL-6R) rapidly resolves fever and vasopressor-dependent shock without destroying CAR-T efficacy (steroids are added for severe CRS or ICANS neurotoxicity)."
+        },
+        {
+          "text": "Infliximab targeting TNF-alpha alone",
+          "rationale": "Incorrect. Tocilizumab (anti-IL-6R), not infliximab, is the FDA-approved first-line antidote for CAR-T CRS."
+        },
+        {
+          "text": "Filgrastim G-CSF subcutaneous injection",
+          "rationale": "Incorrect. GM-CSF/G-CSF may actually exacerbate myeloid cytokine activation during active CRS."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Cellular Therapies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G469",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Primary AL Amyloidosis Classic Clinical Clues and First-Line Therapy",
+      "stem": "A 65-year-old man presents with macroglossia, bilateral periorbital 'raccoon-eye' purpura after coughing, nephrotic syndrome, carpal tunnel syndrome, and restrictive cardiomyopathy with low QRS voltage on ECG despite thickened ventricular walls on echo. Fat pad biopsy shows Congo red apple-green birefringence and lambda light chains. What is the standard first-line regimen (ANDROMEDA trial)?",
+      "options": [
+        {
+          "text": "Oral tafamidis transthyretin stabilizer monotherapy",
+          "rationale": "Incorrect. Tafamidis stabilizes TTR tetramers in ATTR amyloidosis and has zero activity in light-chain AL amyloidosis."
+        },
+        {
+          "text": "Daily oral colchicine monotherapy",
+          "rationale": "Incorrect. Colchicine prevents AA amyloidosis in FMF, not clonal plasma cell AL amyloidosis."
+        },
+        {
+          "text": "Daratumumab plus CyBorD",
+          "rationale": "Correct. The ANDROMEDA trial established daratumumab (anti-CD38) + CyBorD as the standard-of-care first-line regimen for systemic AL amyloidosis, rapidly eradicating toxic clonal light chains."
+        },
+        {
+          "text": "Therapeutic phlebotomy targeting ferritin <50 ng/mL",
+          "rationale": "Incorrect. Phlebotomy treats hemochromatosis, not AL amyloidosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Amyloidosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G470",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "POEMS Syndrome Distinguishing Bone and Cytokine Features",
+      "stem": "A 52-year-old man presents with progressive symmetric sensorimotor demyelinating polyneuropathy, hepatosplenomegaly, diabetes/hypothyroidism, lambda monoclonal gammopathy, hypertrichosis, and papilledema. Unlike multiple myeloma, what do his skeletal radiographs and serum VEGF show?",
+      "options": [
+        {
+          "text": "Punched-out osteolytic skull lesions and low VEGF",
+          "rationale": "Incorrect. Punched-out lytic lesions characterize multiple myeloma, whereas POEMS classically features osteosclerotic bone lesions and markedly elevated VEGF."
+        },
+        {
+          "text": "Diffuse osteopenia with Looser pseudofractures",
+          "rationale": "Incorrect. Looser zones characterize osteomalacia."
+        },
+        {
+          "text": "Subperiosteal radial phalangeal bone resorption",
+          "rationale": "Incorrect. Subperiosteal resorption characterizes hyperparathyroidism."
+        },
+        {
+          "text": "Osteosclerotic bone lesions and markedly elevated serum VEGF",
+          "rationale": "Correct. POEMS syndrome (Polyneuropathy, Organomegaly, Endocrinopathy, M-protein [almost always lambda], Skin changes) is characterized by osteosclerotic myeloma lesions and strikingly elevated VEGF."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Plasma Cell Dyscrasias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G471",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hemophagocytic Lymphohistiocytosis (HLH) Diagnostic Biomarkers",
+      "stem": "A 34-year-old man with EBV infection develops persistent high fever, massive splenomegaly, pancytopenia, ferritin of 28,000 ng/mL, fasting triglycerides 490 mg/dL, low fibrinogen (90 mg/dL), and elevated soluble IL-2 receptor (sCD25). Bone marrow shows macrophages engulfing RBCs and platelets. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Hemophagocytic lymphohistiocytosis (HLH) requiring dexamethasone and etoposide",
+          "rationale": "Correct. HLH-2004 criteria include fever, splenomegaly, ≥2 cytopenias, hypertriglyceridemia/hypofibrinogenemia, hemophagocytosis, low NK activity, extreme ferritin, and high sCD25; treated with HLH-94 (dexamethasone + etoposide) and trigger eradication."
+        },
+        {
+          "text": "Disseminated intravascular coagulation from sepsis alone",
+          "rationale": "Incorrect. Extreme hyperferritinemia (>10,000), hypertriglyceridemia, high sCD25, and marrow hemophagocytosis specifically define HLH."
+        },
+        {
+          "text": "Acute myeloid leukemia with maturation",
+          "rationale": "Incorrect. AML shows ≥20% myeloblasts, not benign histiocytic hemophagocytosis."
+        },
+        {
+          "text": "Thrombotic thrombocytopenic purpura",
+          "rationale": "Incorrect. TTP presents with schistocytes, normal fibrinogen, and ADAMTS13 <10%."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Histiocytic Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G472",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Multiple Myeloma Bone Scan vs Low-Dose Whole-Body CT Pitfall",
+      "stem": "A 66-year-old man with newly diagnosed multiple myeloma has severe rib and back pain. Why is a Technetium-99m radionuclide bone scan typically FALSELY NEGATIVE in multiple myeloma?",
+      "options": [
+        {
+          "text": "Myeloma cells bind technetium and excrete it rapidly in urine",
+          "rationale": "Incorrect. Myeloma cells do not excrete technetium."
+        },
+        {
+          "text": "Myeloma lesions are purely osteolytic with suppressed osteoblastic activity",
+          "rationale": "Correct. Tc-99m bone scans require osteoblastic bone remodeling to show uptake; myeloma secretes DKK1/sclerostin that suppresses osteoblasts, causing purely lytic 'cold' lesions best imaged by whole-body low-dose CT or PET-CT/MRI."
+        },
+        {
+          "text": "Monoclonal IgG blocks radionuclide gamma cameras",
+          "rationale": "Incorrect. Serum immunoglobulins do not interfere with gamma camera imaging."
+        },
+        {
+          "text": "Myeloma never involves the axial skeleton or ribs",
+          "rationale": "Incorrect. The axial skeleton, skull, and ribs are the primary sites of myeloma bone disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Multiple Myeloma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G473",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Adult T-Cell Leukemia/Lymphoma (ATLL) Viral Cause and Flower Cells",
+      "stem": "A 55-year-old man from southern Japan presents with generalized lymphadenopathy, lytic bone lesions, severe hypercalcemia (14.6 mg/dL), cutaneous plaques, and peripheral blood showing polylobated lymphocytes ('flower cells') positive for CD4 and CD25. Which retrovirus causes this malignancy?",
+      "options": [
+        {
+          "text": "Epstein-Barr virus (HHV-4)",
+          "rationale": "Incorrect. EBV causes Burkitt lymphoma, Hodgkin lymphoma, nasopharyngeal carcinoma, and NK/T-cell lymphoma, not CD4+/CD25+ flower-cell ATLL."
+        },
+        {
+          "text": "Human herpesvirus 8 (HHV-8)",
+          "rationale": "Incorrect. HHV-8 causes Kaposi sarcoma, primary effusion lymphoma, and multicentric Castleman disease."
+        },
+        {
+          "text": "Human T-lymphotropic virus type 1 (HTLV-1)",
+          "rationale": "Correct. HTLV-1 (endemic in Japan, Caribbean, parts of Africa/South America) causes ATLL with pathognomonic CD4+/CD25+ 'flower cells', severe PTHrP-mediated hypercalcemia, and lytic bone lesions."
+        },
+        {
+          "text": "Hepatitis C virus (HCV)",
+          "rationale": "Incorrect. HCV is associated with splenic marginal zone B-cell lymphoma and cryoglobulinemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Lymphomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G474",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "AML in Older Unfit Adults Venetoclax-Based Standard of Care",
+      "stem": "A 76-year-old man with heart failure and newly diagnosed AML (non-APL) is ineligible for intensive 7+3 (cytarabine + daunorubicin) induction chemotherapy. Based on the VIALE-A trial and ASH guidelines, what is the preferred first-line regimen?",
+      "options": [
+        {
+          "text": "Best supportive care with hydroxyurea alone",
+          "rationale": "Incorrect. Low-intensity venetoclax + azacitidine dramatically improves complete remission and overall survival compared to supportive care or azacitidine alone."
+        },
+        {
+          "text": "Intensive 7+3 induction with high-dose daunorubicin",
+          "rationale": "Incorrect. Intensive 7+3 carries prohibitive treatment-related mortality in frail/comorbid older adults."
+        },
+        {
+          "text": "Oral imatinib plus dexamethasone",
+          "rationale": "Incorrect. Imatinib has no activity in standard AML."
+        },
+        {
+          "text": "Azacitidine (or decitabine) combined with oral venetoclax",
+          "rationale": "Correct. Hypomethylating agent (azacitidine/decitabine) plus venetoclax (BCL-2 inhibitor) is the standard of care for older/unfit AML patients, markedly improving remission and overall survival."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Acute Myeloid Leukemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G475",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CLL Richter Transformation Warning Signs",
+      "stem": "A 69-year-old man with stable CLL for 6 years suddenly develops rapidly enlarging asymmetric retroperitoneal lymphadenopathy, drenching night sweats, fever, and a jump in serum LDH from 210 to 1,450 U/L. FDG-PET shows a single intensely FDG-avid node (SUVmax 22). What complication must be biopsied?",
+      "options": [
+        {
+          "text": "Richter transformation into aggressive diffuse large B-cell lymphoma",
+          "rationale": "Correct. Abrupt B symptoms, rapidly asymmetric nodal growth, markedly elevated LDH, and high-SUV PET avidity signal Richter transformation (CLL transforming into DLBCL or Hodgkin lymphoma), requiring excisional biopsy of the most PET-avid node."
+        },
+        {
+          "text": "Benign reactive viral lymphadenitis",
+          "rationale": "Incorrect. Markedly high SUVmax and LDH surge in CLL demand biopsy to exclude Richter transformation."
+        },
+        {
+          "text": "Progression to benign monoclonal B-cell lymphocytosis",
+          "rationale": "Incorrect. MBL is a precursor state BEFORE CLL, not a late aggressive complication."
+        },
+        {
+          "text": "Spontaneous CLL remission with lymph node necrosis",
+          "rationale": "Incorrect. Spontaneous regression does not cause rapidly enlarging PET-avid nodes and LDH >1,400."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Leukemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G476",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Lymphoblastic Leukemia CNS Prophylaxis Requirement",
+      "stem": "A 22-year-old man is starting multi-agent induction chemotherapy for B-cell acute lymphoblastic leukemia (B-ALL). Even though his initial diagnostic lumbar puncture shows zero blasts in the CSF, why is intrathecal methotrexate/cytarabine mandatory?",
+      "options": [
+        {
+          "text": "Prevent spinal epidural hematoma from thrombocytopenia",
+          "rationale": "Incorrect. Intrathecal chemotherapy is for leukemia prophylaxis, not hematoma prevention."
+        },
+        {
+          "text": "Eradicate occult sanctuary CNS leukemic blasts unreachable by systemic drugs",
+          "rationale": "Correct. The CNS is a sanctuary site behind the blood-brain barrier; without mandatory intrathecal CNS prophylaxis (and high-dose systemic MTX/cytarabine), >50% of ALL patients suffer fatal CNS relapse."
+        },
+        {
+          "text": "Prevent vincristine-induced peripheral neuropathy",
+          "rationale": "Incorrect. Vincristine is NEVER given intrathecally (fatal ascending myeloencephalopathy!)."
+        },
+        {
+          "text": "Prevent tumor lysis syndrome hyperuricemia",
+          "rationale": "Incorrect. Allopurinol/rasburicase and IV hydration prevent TLS."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Acute Lymphoblastic Leukemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G477",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Leukostasis Medical Emergency in Hyperleukocytic AML",
+      "stem": "A 48-year-old man with newly diagnosed AML (WBC 165,000/µL, 88% myeloblasts) develops acute dyspnea, bilateral diffuse pulmonary infiltrates, blurry vision, and confusion. What is the immediate priority alongside aggressive hydration and TLS prophylaxis?",
+      "options": [
+        {
+          "text": "Immediate transfusion of 3 units of packed RBCs for Hb 8.2 g/dL",
+          "rationale": "Incorrect. Unnecessary RBC transfusion acutely increases blood viscosity and worsens fatal cerebral/pulmonary leukostasis."
+        },
+        {
+          "text": "Wait 1 week for full NGS mutational panel before cytoreduction",
+          "rationale": "Incorrect. Symptomatic leukostasis carries ~20–40% early mortality from intracranial hemorrhage/respiratory failure; rapid cytoreduction cannot wait."
+        },
+        {
+          "text": "Urgent cytoreduction with hydroxyurea/induction chemotherapy",
+          "rationale": "Correct. Symptomatic leukostasis (myeloblasts are large and rigid, sludging in cerebral/pulmonary capillaries) requires immediate cytoreduction (hydroxyurea + definitive induction, with leukapheresis as an adjunct) while avoiding unnecessary RBC transfusions."
+        },
+        {
+          "text": "High-dose IV diuretics to dry out pulmonary edema",
+          "rationale": "Incorrect. Aggressive diuresis causes hemoconcentration, worsens hyperviscosity, and precipitates uric acid nephropathy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Guidelines Collection",
+          "url": "https://ashpublications.org/collection/42540/Clinical-Guidelines",
+          "locator": "Acute Myeloid Leukemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G478",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Multiple Myeloma Bortezomib Herpes Zoster Prophylaxis",
+      "stem": "A 61-year-old woman with newly diagnosed multiple myeloma is starting a daratumumab + bortezomib + lenalidomide + dexamethasone (D-VRd) regimen. Which mandatory antimicrobial prophylaxis is required specifically because of bortezomib proteasome inhibition?",
+      "options": [
+        {
+          "text": "Daily oral metronidazole for anaerobic coverage",
+          "rationale": "Incorrect. Metronidazole is not indicated for myeloma prophylaxis."
+        },
+        {
+          "text": "Daily oral isoniazid for 9 months",
+          "rationale": "Incorrect. INH is only given if latent TB screening is positive."
+        },
+        {
+          "text": "Weekly oral azithromycin for MAC",
+          "rationale": "Incorrect. MAC prophylaxis is not standard for bortezomib therapy."
+        },
+        {
+          "text": "Daily oral acyclovir or valacyclovir for herpes zoster reactivation",
+          "rationale": "Correct. Proteasome inhibitors (bortezomib, carfilzomib) and anti-CD38 antibodies markedly impair cell-mediated immunity and cause high rates of herpes zoster reactivation; daily acyclovir/valacyclovir prophylaxis is mandatory."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Multiple Myeloma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G479",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Anthracycline Cardiotoxicity Risk Threshold and Cardioprotectant",
+      "stem": "A 56-year-old woman receiving doxorubicin-based chemotherapy develops asymptomatic LVEF decline from 62% to 44% as her cumulative dose approaches 450 mg/m². Which iron-chelating cardioprotectant specifically reduces doxorubicin-induced free-radical myocardial injury?",
+      "options": [
+        {
+          "text": "Dexrazoxane chelating intracellular iron and inhibiting topoisomerase IIβ",
+          "rationale": "Correct. Dexrazoxane prevents anthracycline-iron complex free-radical generation and blocks cardiac topoisomerase IIβ degradation, reducing doxorubicin cardiomyopathy."
+        },
+        {
+          "text": "Mesna binding acrolein in the urinary bladder",
+          "rationale": "Incorrect. Mesna prevents hemorrhagic cystitis from cyclophosphamide and ifosfamide, not anthracycline cardiotoxicity."
+        },
+        {
+          "text": "Leucovorin (folinic acid) rescue",
+          "rationale": "Incorrect. Leucovorin rescues normal cells from high-dose methotrexate toxicity."
+        },
+        {
+          "text": "Amifostine protecting salivary glands",
+          "rationale": "Incorrect. Amifostine reduces cisplatin nephrotoxicity and radiation xerostomia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Supportive Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G480",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Immune Checkpoint Inhibitor Myocarditis Red Flag Management",
+      "stem": "A 64-year-old man receiving nivolumab plus ipilimumab for metastatic melanoma presents 3 weeks later with new dyspnea, elevated troponin I, diffuse ST changes, complete heart block, and concurrent myositis/ptosis. What is the immediate management?",
+      "options": [
+        {
+          "text": "Continue nivolumab and start oral beta-blocker only",
+          "rationale": "Incorrect. ICI myocarditis carries a 30–50% fatality rate; continuing the checkpoint inhibitor is lethal."
+        },
+        {
+          "text": "Permanently discontinue ICI and give immediate pulse IV methylprednisolone (1 g/day)",
+          "rationale": "Correct. Immune checkpoint inhibitor myocarditis (often overlapping with myositis and myasthenia gravis — the '3M triad') mandates permanent ICI cessation and immediate high-dose IV methylprednisolone (1 g/day × 3–5 days, adding abatacept/ruxolitinib if refractory)."
+        },
+        {
+          "text": "Perform urgent percutaneous coronary stenting of normal arteries",
+          "rationale": "Incorrect. While CAD must be excluded, T-cell-mediated myocarditis requires immediate high-dose immunosuppression."
+        },
+        {
+          "text": "Switch from nivolumab to pembrolizumab",
+          "rationale": "Incorrect. Re-challenging with another PD-1 inhibitor after severe ICI myocarditis is contraindicated."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Oncologic Emergencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G481",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Leukemoid Reaction vs Chronic Myeloid Leukemia LAP Score",
+      "stem": "A 58-year-old man with severe pneumonia has WBC 62,000/µL with mature neutrophils, bands, metamyelocytes, and toxic granulations, but NO basophilia and NO splenomegaly. How does the leukocyte alkaline phosphatase (LAP) score distinguish a reactive leukemoid reaction from CML?",
+      "options": [
+        {
+          "text": "LAP score is markedly LOW in leukemoid reaction and HIGH in CML",
+          "rationale": "Incorrect. This reverses the true pattern: neoplastic CML granulocytes are functionally defective with low LAP."
+        },
+        {
+          "text": "LAP score is identical in both conditions",
+          "rationale": "Incorrect. LAP score sharply differentiates reactive leukocytosis from chronic-phase CML."
+        },
+        {
+          "text": "LAP score is HIGH in leukemoid reaction and LOW in CML",
+          "rationale": "Correct. Activated normal neutrophils in a leukemoid reaction show a HIGH LAP score (with toxic granulations/Döhle bodies and negative BCR-ABL1), whereas CML neutrophils have a LOW LAP score with basophilia and t(9;22)."
+        },
+        {
+          "text": "LAP score is elevated only in acute promyelocytic leukemia",
+          "rationale": "Incorrect. LAP score differentiates reactive neutrophilia/PV (high) from CML/PNH (low)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Leukemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G482",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Blinatumomab Bispecific T-Cell Engager Mechanism in B-ALL",
+      "stem": "A 30-year-old woman with minimal residual disease (MRD)-positive B-cell acute lymphoblastic leukemia receives continuous IV blinatumomab. Which two surface antigens does blinatumomab bridge to trigger T-cell-mediated leukemic lysis?",
+      "options": [
+        {
+          "text": "CD20 on B cells and CD16 on NK cells",
+          "rationale": "Incorrect. CD20/CD16 ADCC describes rituximab/obinutuzumab, not blinatumomab."
+        },
+        {
+          "text": "CD33 on myeloblasts and calicheamicin toxin",
+          "rationale": "Incorrect. CD33-calicheamicin antibody-drug conjugate is gemtuzumab ozogamicin for AML."
+        },
+        {
+          "text": "CD30 on Reed-Sternberg cells and MMAE toxin",
+          "rationale": "Incorrect. CD30-MMAE antibody-drug conjugate is brentuximab vedotin for Hodgkin lymphoma."
+        },
+        {
+          "text": "CD19 on B-ALL blasts and CD3 on endogenous cytotoxic T cells",
+          "rationale": "Correct. Blinatumomab is a BiTE (bispecific T-cell engager) linking CD19 on B-ALL blasts directly to CD3 on cytotoxic T cells, highly effective for MRD eradication and relapsed/refractory B-ALL."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Acute Lymphoblastic Leukemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G483",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Myeloma Cast Nephropathy Mechanism and Immediate Management",
+      "stem": "A 67-year-old man presents with acute kidney injury (Cr 4.8 mg/dL), anemia, bone pain, urine dipstick negative for albumin (0+) yet 24-hour urine protein of 4.6 g/day, and serum kappa free light chains of 4,200 mg/L. What is the mechanism of dipstick-negative massive proteinuria and immediate renal-salvaging therapy?",
+      "options": [
+        {
+          "text": "Light chains precipitate with Tamm-Horsfall protein; give IV fluids and rapid bortezomib-dexamethasone",
+          "rationale": "Correct. Urine dipsticks detect albumin, missing Bence-Jones light chains that precipitate with uromodulin (Tamm-Horsfall protein) in distal tubules; aggressive IV saline, avoiding nephrotoxins, and immediate bortezomib + dexamethasone (± daratumumab) salvage renal function."
+        },
+        {
+          "text": "Glomerular basement membrane immune complexes; give IV cyclophosphamide alone",
+          "rationale": "Incorrect. Myeloma kidney is primarily tubular cast nephropathy from filtered free light chains, not glomerular immune-complex GN."
+        },
+        {
+          "text": "Post-renal bilateral ureteral obstruction; place bilateral nephrostomy tubes",
+          "rationale": "Incorrect. Cast nephropathy is intratubular obstruction rather than macroscopic ureteral obstruction."
+        },
+        {
+          "text": "Acute interstitial nephritis from NSAIDs alone; observe without myeloma therapy",
+          "rationale": "Incorrect. Rapid reduction of toxic serum free light chains with bortezomib-based therapy is essential for renal recovery."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Multiple Myeloma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G484",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Myelomonocytic Leukemia (CMML) Defining Peripheral Count",
+      "stem": "A 72-year-old man presents with fatigue, splenomegaly, anemia, thrombocytopenia, persistent absolute monocytosis of 3,400/µL (28% of WBCs) for 6 months, marrow dysplasia with <20% blasts, and negative BCR-ABL1. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Chronic myeloid leukemia in chronic phase",
+          "rationale": "Incorrect. CML requires BCR-ABL1 positivity and features granulocytic hyperplasia with basophilia rather than persistent dysplastic monocytosis."
+        },
+        {
+          "text": "Chronic myelomonocytic leukemia",
+          "rationale": "Correct. CMML is an MDS/MPN overlap neoplasm defined by persistent absolute monocytosis (≥0.5–1.0 × 10⁹/L and ≥10% of WBCs), marrow dysplasia, <20% blasts, and absence of BCR-ABL1/PDGFRA/B rearrangements."
+        },
+        {
+          "text": "Hairy cell leukemia with monocytopenia",
+          "rationale": "Incorrect. Hairy cell leukemia classically causes profound MONOCYTOPENIA, the exact opposite of CMML."
+        },
+        {
+          "text": "Chronic lymphocytic leukemia",
+          "rationale": "Incorrect. CLL causes clonal B-cell lymphocytosis, not myeloid monocytosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Myelodysplastic Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G485",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Systemic Mastocytosis Kit D816V Mutation and Biomarker",
+      "stem": "A 46-year-old man presents with reddish-brown maculopapules that urticate when stroked (Darier sign), recurrent unexplained anaphylaxis after bee stings, flushing, diarrhea, osteopenia, and hepatosplenomegaly. Which serum biomarker and somatic mutation confirm systemic mastocytosis?",
+      "options": [
+        {
+          "text": "Elevated serum chromogranin A and RET mutation",
+          "rationale": "Incorrect. Chromogranin A and RET are associated with neuroendocrine/medullary thyroid tumors."
+        },
+        {
+          "text": "Elevated serum IgE and JAK2 V617F mutation",
+          "rationale": "Incorrect. JAK2 V617F drives PV/ET/PMF, not clonal mastocytosis."
+        },
+        {
+          "text": "Persistently elevated serum tryptase (>20 ng/mL) and KIT D816V mutation",
+          "rationale": "Correct. Systemic mastocytosis is driven by the activating KIT D816V mutation in >90% of cases, presenting with baseline serum tryptase >20 ng/mL, Darier sign, and marrow mast cell aggregates (avapritinib targets KIT D816V)."
+        },
+        {
+          "text": "Elevated 24-hour urine 5-HIAA and BRAF V600E mutation",
+          "rationale": "Incorrect. 5-HIAA diagnoses carcinoid syndrome and BRAF V600E is classic for hairy cell leukemia/melanoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Myeloproliferative Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G486",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Burkitt Lymphoma Classic Cytology and Management Urgency",
+      "stem": "A 21-year-old man presents with a rapidly doubling ileocecal abdominal mass over 2 weeks. Biopsy shows sheets of medium-sized B cells (CD10+, BCL6+, BCL2-) with a 'starry-sky' macrophage pattern, Ki-67 proliferation index of 100%, and t(8;14) MYC rearrangement. Which complication carries the highest immediate risk upon starting chemotherapy?",
+      "options": [
+        {
+          "text": "Chronic bleomycin-induced pulmonary fibrosis",
+          "rationale": "Incorrect. Bleomycin is not part of Burkitt lymphoma regimens (CODOX-M/IVAC or DA-EPOCH-R)."
+        },
+        {
+          "text": "Hyperviscosity syndrome from pentameric IgM",
+          "rationale": "Incorrect. IgM hyperviscosity occurs in Waldenström macroglobulinemia, not Burkitt lymphoma."
+        },
+        {
+          "text": "Severe chronic peripheral sensory neuropathy on day 1",
+          "rationale": "Incorrect. Neuropathy develops cumulatively over weeks/months, not immediately on day 1."
+        },
+        {
+          "text": "Fulminant tumor lysis syndrome requiring rasburicase and ICU monitoring",
+          "rationale": "Correct. Because Burkitt lymphoma has the fastest tumor doubling time (~24 hours, Ki-67 ~100%), initiation of chemotherapy carries extreme risk of fatal hyperkalemic/hyperuricemic tumor lysis syndrome."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Tumor Lysis Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK518985/",
+          "locator": "Pathophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G487",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "FIP1L1-PDGFRA Hypereosinophilic Syndrome Curative Oral Drug",
+      "stem": "A 44-year-old man presents with persistent absolute eosinophil count of 9,500/µL, endomyocardial fibrosis, splenomegaly, and elevated serum vitamin B12 and tryptase. FISH reveals a cryptic 4q12 deletion producing the FIP1L1-PDGFRA fusion tyrosine kinase. What is the highly effective first-line targeted therapy?",
+      "options": [
+        {
+          "text": "Low-dose oral imatinib 100 mg daily achieving rapid molecular remission",
+          "rationale": "Correct. Myeloid/lymphoid neoplasms with FIP1L1-PDGFRA rearrangement are exquisitely sensitive to low-dose imatinib (100 mg/day), producing near-100% hematologic and molecular remissions (give concurrent steroids initially if cardiac troponin is elevated)."
+        },
+        {
+          "text": "Oral hydroxyurea plus interferon monotherapy",
+          "rationale": "Incorrect. Hydroxyurea is far inferior to imatinib for PDGFRA-rearranged eosinophilic leukemia."
+        },
+        {
+          "text": "Oral albendazole plus ivermectin for 2 weeks",
+          "rationale": "Incorrect. Antiparasitics do not treat clonal FIP1L1-PDGFRA myeloid neoplasms."
+        },
+        {
+          "text": "Allogeneic stem cell transplant as first-line",
+          "rationale": "Incorrect. Oral imatinib achieves durable remissions without needing upfront allogeneic transplant."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Myeloproliferative Neoplasms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G488",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "CML Treatment-Free Remission (TFR) Eligibility Criterion",
+      "stem": "A 51-year-old woman with chronic-phase CML has been on nilotinib for 5 years and has maintained a deep molecular response (MR4.5, BCR-ABL1 ≤0.0032% IS) continuously for the past 3 years. What is a recognized modern management option under close molecular monitoring?",
+      "options": [
+        {
+          "text": "Switch permanently to lifelong oral busulfan therapy",
+          "rationale": "Incorrect. Busulfan is an obsolete alkylator with severe pulmonary and leukemogenic toxicity."
+        },
+        {
+          "text": "Supervised TKI discontinuation trial with monthly BCR-ABL1 PCR",
+          "rationale": "Correct. Selected chronic-phase CML patients with prolonged deep molecular response (≥MR4 for ≥2 years on ≥3 years of TKI) can safely attempt treatment-free remission under strict monthly BCR-ABL1 PCR monitoring, with ~50% remaining off therapy."
+        },
+        {
+          "text": "Proceed directly to consolidating allogeneic bone marrow transplant",
+          "rationale": "Incorrect. Transplant is reserved for TKI-resistant or accelerated/blast-phase CML."
+        },
+        {
+          "text": "Stop TKI permanently without further molecular lab monitoring",
+          "rationale": "Incorrect. Roughly 50% relapse molecularly (mostly in the first 6 months), so frequent PCR monitoring is mandatory to restart TKI immediately upon loss of MMR."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Leukemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G489",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Multiple Myeloma High-Risk Cytogenetic Abnormalities",
+      "stem": "A 60-year-old man with newly diagnosed multiple myeloma undergoes bone marrow FISH risk stratification. Which cytogenetic abnormality confers HIGH-RISK disease with shortened progression-free and overall survival?",
+      "options": [
+        {
+          "text": "Hyperdiploidy with trisomies of odd-numbered chromosomes",
+          "rationale": "Incorrect. Hyperdiploidy (trisomies 3, 5, 7, 9, 11, 15, 19, 21) is a standard/favorable-risk cytogenetic feature."
+        },
+        {
+          "text": "t(11;14) Cyclin D1 translocation",
+          "rationale": "Incorrect. t(11;14) is standard risk in multiple myeloma and predicts high sensitivity to venetoclax."
+        },
+        {
+          "text": "del(17p) TP53 loss, t(4;14), or t(14;16)",
+          "rationale": "Correct. del(17p) (TP53 loss), t(4;14), t(14;16), t(14;20), and gain/amp(1q) are high-risk myeloma cytogenetics under R-ISS / R2-ISS requiring intensive quadruplet therapy and dual maintenance."
+        },
+        {
+          "text": "Isolated loss of Y chromosome in elderly men",
+          "rationale": "Incorrect. Loss of the Y chromosome is a benign age-related finding with no adverse prognostic impact."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Multiple Myeloma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G490",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "DLBCL First-Line Curative Chemoimmunotherapy Regimen",
+      "stem": "A 62-year-old man is diagnosed with stage III diffuse large B-cell lymphoma (CD20+, IPI score 3). What is the established first-line curative systemic regimen?",
+      "options": [
+        {
+          "text": "Six cycles of ABVD (doxorubicin, bleomycin, vinblastine, dacarbazine)",
+          "rationale": "Incorrect. ABVD is first-line for classical Hodgkin lymphoma, not DLBCL."
+        },
+        {
+          "text": "Single-agent oral chlorambucil for 12 months",
+          "rationale": "Incorrect. Chlorambucil is palliative and non-curative in aggressive DLBCL."
+        },
+        {
+          "text": "Active surveillance until B symptoms develop",
+          "rationale": "Incorrect. DLBCL is an aggressive, rapidly fatal yet curable lymphoma that requires immediate therapy."
+        },
+        {
+          "text": "Six cycles of R-CHOP or Pola-R-CHP chemoimmunotherapy",
+          "rationale": "Correct. R-CHOP (rituximab, cyclophosphamide, doxorubicin, vincristine, prednisone) or Pola-R-CHP (polatuzumab vedotin replacing vincristine in IPI ≥2, POLARIX trial) cures ~60–70% of DLBCL patients."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Lymphomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G491",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cisplatin-Induced Nephrotoxicity and Ototoxicity Prevention",
+      "stem": "A 55-year-old man with locally advanced head and neck squamous cell carcinoma is scheduled for high-dose intravenous cisplatin. What is the single most effective measure to prevent cisplatin-induced acute tubular necrosis?",
+      "options": [
+        {
+          "text": "Aggressive pre- and post-infusion IV 0.9% saline hydration with magnesium/potassium",
+          "rationale": "Correct. Vigorous IV isotonic saline hydration (targeting urine output ≥100 mL/h) plus magnesium and potassium repletion markedly reduces proximal tubular cisplatin concentration and nephrotoxicity."
+        },
+        {
+          "text": "Administering high-dose intravenous aminoglycosides concurrently",
+          "rationale": "Incorrect. Aminoglycosides are synergistically nephrotoxic and ototoxic with cisplatin and must be avoided."
+        },
+        {
+          "text": "Restricting IV fluids to 500 mL/day during infusion",
+          "rationale": "Incorrect. Fluid restriction concentrates cisplatin in renal tubules and causes severe ATN."
+        },
+        {
+          "text": "Co-administering oral mesna tablets",
+          "rationale": "Incorrect. Mesna prevents cyclophosphamide/ifosfamide hemorrhagic cystitis, not cisplatin nephrotoxicity."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Supportive Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G492",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Graft-Versus-Host Disease Classic Target Organs",
+      "stem": "A 38-year-old woman 28 days after allogeneic stem cell transplantation develops a pruritic erythematous maculopapular rash on her palms and soles, profuse watery green diarrhea (2.5 L/day), and rising direct bilirubin (6.2 mg/dL). What are the three classic target organs of acute GVHD and its first-line therapy?",
+      "options": [
+        {
+          "text": "Heart, kidneys, and brain treated with IV immunoglobulin",
+          "rationale": "Incorrect. Acute GVHD classically spares the heart, kidneys, and brain."
+        },
+        {
+          "text": "Skin, GI tract, and liver treated with systemic corticosteroids (methylprednisolone)",
+          "rationale": "Correct. Donor T-cell attack in acute GVHD targets skin (palmoplantar/trunk rash), GI tract (secretory diarrhea), and liver (cholestatic jaundice); systemic corticosteroids are first-line (ruxolitinib is FDA-approved for steroid-refractory acute GVHD)."
+        },
+        {
+          "text": "Lungs, joints, and thyroid treated with methotrexate alone",
+          "rationale": "Incorrect. Bronchiolitis obliterans and sclerodermatous skin changes are features of CHRONIC GVHD."
+        },
+        {
+          "text": "Spleen, pancreas, and adrenals treated with rituximab",
+          "rationale": "Incorrect. Skin, GI tract, and liver are the classic triad of acute GVHD."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Stem Cell Transplantation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G493",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mycosis Fungoides / Sézary Syndrome Cutaneous T-Cell Lymphoma",
+      "stem": "A 64-year-old man presents with generalized intensely pruritic erythroderma ('red man syndrome'), palpable lymphadenopathy, palmar-plantar keratoderma, and peripheral blood showing >1,000/µL CD4+ T cells with hyperconvoluted 'cerebriform' nuclei. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Adult T-cell leukemia/lymphoma with flower cells",
+          "rationale": "Incorrect. ATLL shows polylobated 'flower cells' and severe hypercalcemia from HTLV-1."
+        },
+        {
+          "text": "Hairy cell leukemia with cytoplasmic projections",
+          "rationale": "Incorrect. Hairy cell leukemia is a B-cell malignancy causing splenomegaly and pancytopenia, not erythroderma."
+        },
+        {
+          "text": "Sézary syndrome (leukemic phase of cutaneous T-cell lymphoma)",
+          "rationale": "Correct. Sézary syndrome is the leukemic triad of generalized erythroderma, lymphadenopathy, and circulating CD4+/CD7- cerebriform T cells (Sézary cells); epidermal Pautrier microabscesses are seen in mycosis fungoides."
+        },
+        {
+          "text": "Chronic lymphocytic leukemia with smudge cells",
+          "rationale": "Incorrect. CLL shows mature B lymphocytes and smudge cells, not cerebriform T cells with erythroderma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Lymphomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G494",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Castleman Disease HHV-8 and IL-6 Targeted Therapy",
+      "stem": "A 42-year-old HIV-negative man presents with diffuse lymphadenopathy, fever, night sweats, anasarca, thrombocytopenia, renal dysfunction, and elevated CRP/IL-6. Lymph node biopsy shows 'onion-skin' mantle zone lymphocytes and lollipop-like hyalinized germinal centers (idiopathic multicentric Castleman disease). Which targeted monoclonal antibody is first-line?",
+      "options": [
+        {
+          "text": "Omalizumab targeting circulating IgE",
+          "rationale": "Incorrect. Omalizumab treats severe allergic asthma and chronic urticaria."
+        },
+        {
+          "text": "Eculizumab targeting complement C5",
+          "rationale": "Incorrect. Eculizumab treats PNH and aHUS, not Castleman disease."
+        },
+        {
+          "text": "Adalimumab targeting TNF-alpha",
+          "rationale": "Incorrect. TNF blockade is ineffective in Castleman disease."
+        },
+        {
+          "text": "Siltuximab targeting interleukin-6 (IL-6)",
+          "rationale": "Correct. Idiopathic multicentric Castleman disease (iMCD, including TAFRO syndrome) is driven by dysregulated IL-6 storm; siltuximab (anti-IL-6 monoclonal antibody) is FDA-approved first-line therapy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Lymphoproliferative Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G495",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Follicular Lymphoma Watch-and-Wait vs Chemoimmunotherapy",
+      "stem": "An asymptomatic 61-year-old woman has stage IIIA grade 1–2 follicular lymphoma (t(14;18), BCL-2+) with small 2 cm non-bulky lymph nodes, normal CBC, and normal LDH (low tumor burden by GELF criteria). What is the recommended initial management?",
+      "options": [
+        {
+          "text": "Active surveillance (watch-and-wait) until GELF treatment criteria are met",
+          "rationale": "Correct. Asymptomatic, low-tumor-burden advanced-stage follicular lymphoma shows no overall survival advantage from immediate chemotherapy; active surveillance is standard until B symptoms, cytopenias, bulky disease (>7 cm), or organ compromise arise."
+        },
+        {
+          "text": "Immediate myeloablative allogeneic stem cell transplant",
+          "rationale": "Incorrect. Allogeneic transplant has prohibitive toxicity and no role in asymptomatic indolent follicular lymphoma."
+        },
+        {
+          "text": "Six cycles of intensive CODOX-M/IVAC chemotherapy",
+          "rationale": "Incorrect. CODOX-M/IVAC is for high-grade Burkitt lymphoma, not indolent follicular lymphoma."
+        },
+        {
+          "text": "Immediate total nodal irradiation",
+          "rationale": "Incorrect. Involved-site radiation is curative for localized Stage I–II disease, not generalized Stage III follicular lymphoma."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Lymphomas",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G496",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "5-Fluorouracil / Capecitabine Severe Toxicity Pharmacogenetics",
+      "stem": "A 58-year-old man receiving adjuvant FOLFOX (5-fluorouracil + oxaliplatin) for stage III colon cancer develops catastrophic Grade 4 mucositis, severe watery diarrhea, hand-foot syndrome, and profound neutropenia after cycle 1. Deficiency of which catabolic enzyme causes life-threatening 5-FU toxicity?",
+      "options": [
+        {
+          "text": "UGT1A1 glucuronosyltransferase",
+          "rationale": "Incorrect. UGT1A1*28 deficiency causes severe neutropenia and diarrhea from IRINOTECAN (SN-38 accumulation), not 5-FU."
+        },
+        {
+          "text": "Dihydropyrimidine dehydrogenase (DPD / DPYD)",
+          "rationale": "Correct. DPD metabolizes >80% of administered 5-FU/capecitabine; DPYD deficiency causes severe lethal myelosuppression and mucositis (uridine triacetate is the emergency antidote within 96 hours)."
+        },
+        {
+          "text": "Thiopurine methyltransferase (TPMT)",
+          "rationale": "Incorrect. TPMT deficiency causes azathioprine and 6-mercaptopurine myelotoxicity."
+        },
+        {
+          "text": "Glucose-6-phosphate dehydrogenase (G6PD)",
+          "rationale": "Incorrect. G6PD deficiency causes oxidative hemolytic anemia, not 5-FU mucositis/neutropenia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Supportive Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G497",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cancer-Associated Hypercalcemia Osteoclast-Targeted Refractory Agent",
+      "stem": "A 65-year-old woman with metastatic breast cancer and stage 4 CKD (eGFR 22 mL/min/1.73 m²) has severe hypercalcemia of malignancy (corrected calcium 14.4 mg/dL) refractory to IV saline and calcitonin. Because IV zoledronic acid is contraindicated at CrCl <30–35 mL/min, which antiresorptive agent is preferred?",
+      "options": [
+        {
+          "text": "High-dose intravenous pamidronate 90 mg daily",
+          "rationale": "Incorrect. Bisphosphonates (zoledronic acid, pamidronate) are renally cleared and carry high nephrotoxicity in stage 4 CKD."
+        },
+        {
+          "text": "Oral hydrochlorothiazide 50 mg daily",
+          "rationale": "Incorrect. Thiazide diuretics reduce calcium excretion and worsen hypercalcemia."
+        },
+        {
+          "text": "Subcutaneous denosumab (anti-RANKL) with close hypocalcemia monitoring",
+          "rationale": "Correct. Denosumab is cleared by the reticuloendothelial system rather than the kidneys, making it the preferred osteoclast inhibitor for bisphosphonate-refractory hypercalcemia or severe renal impairment."
+        },
+        {
+          "text": "Oral calcitriol 1 µg twice daily",
+          "rationale": "Incorrect. Calcitriol increases intestinal calcium absorption and dangerously worsens hypercalcemia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Endocrinology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK22/",
+          "locator": "Treatment of Hypercalcemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G498",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Irinotecan Early Cholinergic vs Late Secretory Diarrhea",
+      "stem": "A 61-year-old man receiving FOLFIRI chemotherapy for metastatic colorectal cancer develops profuse sweating, lacrimation, abdominal cramping, and watery diarrhea DURING the irinotecan infusion. What is the immediate antidote for early-onset irinotecan diarrhea?",
+      "options": [
+        {
+          "text": "High-dose oral loperamide 16 mg immediately",
+          "rationale": "Incorrect. Loperamide treats LATE-onset (>24 hours) irinotecan diarrhea caused by SN-38 mucosal injury, not acute cholinergic syndrome."
+        },
+        {
+          "text": "Intravenous neostigmine 2 mg bolus",
+          "rationale": "Incorrect. Neostigmine is a cholinesterase inhibitor that would catastrophically worsen irinotecan's cholinergic syndrome."
+        },
+        {
+          "text": "Intravenous leucovorin 500 mg infusion",
+          "rationale": "Incorrect. Leucovorin potentiates 5-FU and rescues methotrexate, with no effect on cholinergic diarrhea."
+        },
+        {
+          "text": "Intravenous or subcutaneous atropine 0.25 to 1 mg",
+          "rationale": "Correct. Irinotecan directly inhibits acetylcholinesterase, causing an acute cholinergic syndrome (<24 hours) treated immediately with atropine (whereas late >24h diarrhea is treated with aggressive loperamide)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Supportive Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G499",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BTK Inhibitor (Ibrutinib) Characteristic Cardiac Adverse Effects",
+      "stem": "A 70-year-old man with CLL on oral ibrutinib presents with new palpitations, irregular pulse, elevated blood pressure, and mild easy bruising. Which cardiac arrhythmia is classically associated with Bruton tyrosine kinase (BTK) inhibitors?",
+      "options": [
+        {
+          "text": "Atrial fibrillation and new/worsening hypertension",
+          "rationale": "Correct. Ibrutinib carries a ~10–15% risk of atrial fibrillation, hypertension, and platelet dysfunction/bleeding; second-generation selective BTK inhibitors (acalabrutinib, zanubrutinib) significantly reduce atrial fibrillation risk."
+        },
+        {
+          "text": "Brugada syndrome ST elevation in V1–V2",
+          "rationale": "Incorrect. Brugada pattern is linked to sodium channel blockers, not BTK inhibitors."
+        },
+        {
+          "text": "Acute myocarditis with complete heart block",
+          "rationale": "Incorrect. Fulminant myocarditis is classically caused by immune checkpoint inhibitors, not BTK inhibitors."
+        },
+        {
+          "text": "Dilated cardiomyopathy from topoisomerase IIβ inhibition",
+          "rationale": "Incorrect. Topoisomerase IIβ cardiomyopathy is caused by anthracyclines (doxorubicin), not BTK inhibitors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Leukemias",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G500",
+      "unitId": "W5G-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Methotrexate High-Dose Toxicity Rescue Protocol",
+      "stem": "A 35-year-old man receiving high-dose IV methotrexate (8 g/m²) for primary CNS lymphoma develops acute kidney injury with delayed methotrexate clearance (48-hour serum MTX level 18 µmol/L). Alongside aggressive IV alkalinization and escalated IV leucovorin, which enzyme directly cleaves circulating methotrexate into inactive metabolites?",
+      "options": [
+        {
+          "text": "Rasburicase recombinant urate oxidase",
+          "rationale": "Incorrect. Rasburicase cleaves uric acid in tumor lysis syndrome, not methotrexate."
+        },
+        {
+          "text": "Glucarpidase (carboxypeptidase G2) hydrolyzing extracellular methotrexate",
+          "rationale": "Correct. Glucarpidase rapidly cleaves >98% of plasma methotrexate into inactive DAMPA and glutamate within 15 minutes for life-threatening delayed MTX clearance with AKI (continue leucovorin separated by 2 hours)."
+        },
+        {
+          "text": "Idarucizumab monoclonal antibody fragment",
+          "rationale": "Incorrect. Idarucizumab reverses dabigatran, not methotrexate."
+        },
+        {
+          "text": "Uridine triacetate oral rescue granules",
+          "rationale": "Incorrect. Uridine triacetate is the antidote for 5-fluorouracil/capecitabine overdose or DPD toxicity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "ASH — Clinical Practice Guidelines",
+          "url": "https://www.hematology.org/Resources/Clinical-Practice-Guidelines",
+          "locator": "Supportive Care",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

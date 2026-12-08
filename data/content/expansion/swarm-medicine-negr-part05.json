@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-medicine-negr-part05",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5G201",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Achalasia Cardia Gold-Standard Diagnostic Test",
+      "stem": "A 42-year-old man presents with 2 years of progressive dysphagia to both solids and liquids, nocturnal regurgitation of undigested food, and mild weight loss. Barium swallow shows a dilated esophagus with distal 'bird-beak' tapering, and upper endoscopy excludes pseudoachalasia. What is the gold-standard confirmatory test?",
+      "options": [
+        {
+          "text": "High-resolution esophageal manometry showing impaired LES relaxation",
+          "rationale": "Correct. High-resolution manometry is the gold standard for achalasia, demonstrating elevated integrated relaxation pressure (impaired LES relaxation) and absent/aperistaltic esophageal body contractions."
+        },
+        {
+          "text": "24-hour ambulatory esophageal pH-impedance monitoring",
+          "rationale": "Incorrect. Ambulatory pH monitoring diagnoses GERD, not achalasia."
+        },
+        {
+          "text": "Contrast-enhanced CT chest and upper abdomen",
+          "rationale": "Incorrect. CT can evaluate extrinsic compression or malignancy but does not measure esophageal motility or LES relaxation."
+        },
+        {
+          "text": "Helicobacter pylori urea breath test",
+          "rationale": "Incorrect. H. pylori causes peptic ulcer disease and gastritis, not achalasia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Esophageal Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G202",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Barrett Esophagus Surveillance and Dysplasia Management",
+      "stem": "A 58-year-old man with long-standing GERD undergoes upper endoscopy showing a 4 cm salmon-colored mucosal tongue above the gastroesophageal junction. Biopsy confirms specialized intestinal metaplasia with goblet cells and NO dysplasia. What is the recommended management?",
+      "options": [
+        {
+          "text": "Immediate surgical esophagectomy to prevent adenocarcinoma",
+          "rationale": "Incorrect. Esophagectomy is reserved for invasive esophageal adenocarcinoma, not non-dysplastic Barrett esophagus."
+        },
+        {
+          "text": "Daily proton pump inhibitor therapy and surveillance endoscopy every 3 to 5 years",
+          "rationale": "Correct. Non-dysplastic Barrett esophagus is managed with once-daily PPI chemoprevention and surveillance endoscopy every 3–5 years (radiofrequency ablation is reserved for confirmed dysplasia)."
+        },
+        {
+          "text": "Endoscopic radiofrequency ablation immediately for all non-dysplastic cases",
+          "rationale": "Incorrect. Routine endoscopic eradication therapy is recommended for low- or high-grade dysplasia, not non-dysplastic Barrett esophagus."
+        },
+        {
+          "text": "Stop acid suppression because metaplasia protects against reflux",
+          "rationale": "Incorrect. Stopping PPIs allows ongoing acid injury and increases progression to dysplasia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Esophageal Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G203",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Eosinophilic Esophagitis Classic Presentation and Histology",
+      "stem": "A 26-year-old man with asthma and allergic rhinitis presents with recurrent solid-food bolus impactions. Endoscopy shows concentric mucosal rings ('trachealization'), linear furrows, and white exudates. Biopsy shows >15 eosinophils per high-power field in the proximal and distal esophagus. What is an effective first-line therapy?",
+      "options": [
+        {
+          "text": "Oral systemic prednisone 60 mg daily lifelong",
+          "rationale": "Incorrect. Systemic steroids are avoided long-term due to toxicity; topical swallowed corticosteroids are preferred."
+        },
+        {
+          "text": "Oral acyclovir 800 mg five times daily",
+          "rationale": "Incorrect. Acyclovir treats HSV esophagitis (punched-out ulcers with multinucleated giant cells), not EoE."
+        },
+        {
+          "text": "Proton pump inhibitors, swallowed topical steroids, or elimination diet",
+          "rationale": "Correct. First-line therapies for eosinophilic esophagitis include PPIs, swallowed topical glucocorticoids (budesonide/fluticasone), or empiric food elimination diets (with dupilumab for refractory cases)."
+        },
+        {
+          "text": "Heller surgical myotomy of the lower esophageal sphincter",
+          "rationale": "Incorrect. Heller myotomy treats achalasia, not eosinophilic esophagitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Esophageal Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G204",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Zollinger-Ellison Syndrome Confirmatory Dynamic Test",
+      "stem": "A 48-year-old man has multiple refractory jejunal and post-bulbar duodenal ulcers accompanied by chronic watery diarrhea. Off PPIs for 2 weeks, his fasting serum gastrin is 620 pg/mL (normal <100) and gastric pH is 1.5. Which dynamic test best confirms a gastrinoma?",
+      "options": [
+        {
+          "text": "D-xylose absorption test with 5-hour urine collection",
+          "rationale": "Incorrect. D-xylose testing evaluates proximal small bowel mucosal malabsorption, not gastrinoma."
+        },
+        {
+          "text": "Hydrogen breath test after oral glucose load",
+          "rationale": "Incorrect. Glucose breath testing diagnoses small intestinal bacterial overgrowth."
+        },
+        {
+          "text": "72-hour supervised fast with C-peptide measurement",
+          "rationale": "Incorrect. A 72-hour fast diagnoses insulinoma, not gastrinoma."
+        },
+        {
+          "text": "Secretin stimulation test showing paradoxical gastrin rise",
+          "rationale": "Correct. In normal physiology secretin inhibits gastrin, whereas in gastrinoma (ZES) IV secretin causes a paradoxical serum gastrin rise >120 pg/mL."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Peptic Ulcer Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G205",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Helicobacter pylori First-Line Eradication in High-Resistance Areas",
+      "stem": "A 45-year-old man with a duodenal ulcer tests positive for Helicobacter pylori on stool antigen testing. Local clarithromycin resistance exceeds 20%. According to ACG guidelines, what is the preferred 14-day empiric first-line regimen?",
+      "options": [
+        {
+          "text": "Bismuth quadruple therapy",
+          "rationale": "Correct. In areas with high (>15%) or unknown clarithromycin resistance, 14-day bismuth quadruple therapy is the preferred empiric first-line eradication regimen."
+        },
+        {
+          "text": "Clarithromycin triple therapy for 7 days",
+          "rationale": "Incorrect. Clarithromycin triple therapy has high failure rates when clarithromycin resistance exceeds 15% and 7 days is suboptimal."
+        },
+        {
+          "text": "Proton pump inhibitor monotherapy for 8 weeks",
+          "rationale": "Incorrect. PPI monotherapy heals ulcers transiently but fails to eradicate H. pylori, leading to high relapse rates."
+        },
+        {
+          "text": "Oral vancomycin plus rifaximin for 10 days",
+          "rationale": "Incorrect. Vancomycin treats C. difficile and rifaximin treats SIBO/HE, neither eradicates H. pylori."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Peptic Ulcer Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G206",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Crohn Disease vs Ulcerative Colitis Pathologic Hallmarks",
+      "stem": "A 24-year-old smoker presents with right lower quadrant pain, non-bloody diarrhea, weight loss, and a perianal fistula. Colonoscopy shows skip lesions, cobblestone mucosa, and rectal sparing. Biopsy shows transmural inflammation with non-caseating granulomas. Which nutrient deficiency is most specifically linked to terminal ileal disease?",
+      "options": [
+        {
+          "text": "Vitamin C deficiency causing scorbutic gingivitis",
+          "rationale": "Incorrect. Vitamin C is absorbed in the proximal small bowel and is not specifically tied to terminal ileal resection."
+        },
+        {
+          "text": "Vitamin B12 and bile acid malabsorption with oxalate kidney stones",
+          "rationale": "Correct. Terminal ileal Crohn disease impairs B12-intrinsic factor absorption and bile salt enterohepatic circulation, causing steatorrhea, calcium-soap binding, and hyperoxaluria/oxalate stones."
+        },
+        {
+          "text": "Copper excess causing Kayser-Fleischer rings",
+          "rationale": "Incorrect. Copper overload occurs in Wilson disease, not Crohn disease."
+        },
+        {
+          "text": "Folate excess causing microcytic anemia",
+          "rationale": "Incorrect. Folate is absorbed in the jejunum and deficiency causes macrocytic, not microcytic, anemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Crohn Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G207",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fistulizing Perianal Crohn Disease Biologic of Choice",
+      "stem": "A 29-year-old man with Crohn disease develops complex draining perianal fistulas confirmed by pelvic MRI after surgical drainage of a perianal abscess. Which medical therapy has the strongest evidence for inducing and maintaining fistula closure?",
+      "options": [
+        {
+          "text": "Oral mesalamine (5-ASA) 4.8 g daily",
+          "rationale": "Incorrect. 5-ASA agents have minimal efficacy in Crohn disease and zero benefit for fistulizing perianal disease."
+        },
+        {
+          "text": "Oral budesonide 9 mg daily for 8 weeks",
+          "rationale": "Incorrect. Budesonide treats mild-to-moderate ileocecal Crohn disease, not complex perianal fistulas."
+        },
+        {
+          "text": "Anti-TNF therapy (infliximab) combined with thiopurine or antibiotics",
+          "rationale": "Correct. Infliximab (anti-TNF-alpha) combined with an immunomodulator (and initial seton drainage/ciprofloxacin-metronidazole) is first-line for fistulizing perianal Crohn disease."
+        },
+        {
+          "text": "Oral loperamide and fiber supplementation",
+          "rationale": "Incorrect. Antidiarrheals do not heal transmural fistulous tracts."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Crohn Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G208",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Acute Severe Ulcerative Colitis Truelove-Witts Rescue Therapy",
+      "stem": "A 31-year-old woman with ulcerative pancolitis is hospitalized with 10 bloody stools/day, fever 38.6°C, heart rate 112/min, hemoglobin 9.4 g/dL, and CRP 95 mg/L. After ruling out C. difficile and CMV, she shows minimal improvement after 4 days of IV methylprednisolone 60 mg/day. What is the next medical rescue option?",
+      "options": [
+        {
+          "text": "Add oral mesalamine suppositories nightly",
+          "rationale": "Incorrect. Topical 5-ASA is wholly inadequate for steroid-refractory acute severe ulcerative pancolitis."
+        },
+        {
+          "text": "Switch to oral budesonide MMX 9 mg daily",
+          "rationale": "Incorrect. Oral budesonide has no role in steroid-refractory hospitalized acute severe UC."
+        },
+        {
+          "text": "Start oral azathioprine monotherapy immediately",
+          "rationale": "Incorrect. Azathioprine takes 8–12 weeks to act and cannot rescue acute severe steroid-refractory colitis."
+        },
+        {
+          "text": "Intravenous infliximab or intravenous cyclosporine rescue therapy",
+          "rationale": "Correct. Steroid-refractory acute severe UC (failing 3–5 days of IV steroids) requires medical rescue with IV infliximab or IV cyclosporine, or urgent subtotal colectomy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G209",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ulcerative Colitis Extraintestinal Manifestations Independent of Bowel Activity",
+      "stem": "A 38-year-old man with ulcerative colitis in complete endoscopic remission on mesalamine presents with progressive pruritus, fatigue, alkaline phosphatase 420 U/L, and multifocal intrahepatic bile duct strictures ('beads on a string') on MRCP. Which extraintestinal manifestation follows a course independent of bowel inflammation and persists even after colectomy?",
+      "options": [
+        {
+          "text": "Primary sclerosing cholangitis and ankylosing spondylitis",
+          "rationale": "Correct. PSC and axial spondyloarthritis (ankylosing spondylitis) run a course independent of luminal colitis activity and are NOT cured by proctocolectomy."
+        },
+        {
+          "text": "Erythema nodosum and peripheral pauciarticular arthritis",
+          "rationale": "Incorrect. Erythema nodosum and type 1 peripheral pauciarticular arthritis typically flare and remit in parallel with luminal bowel disease."
+        },
+        {
+          "text": "Episcleritis and aphthous oral ulcers",
+          "rationale": "Incorrect. Episcleritis and oral aphthae generally parallel active intestinal inflammation."
+        },
+        {
+          "text": "Iron deficiency anemia from mucosal bleeding",
+          "rationale": "Incorrect. Mucosal bleeding resolves once luminal colitis enters remission."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G210",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Colorectal Cancer Surveillance in UC with PSC",
+      "stem": "A 35-year-old man is newly diagnosed with both ulcerative pancolitis and primary sclerosing cholangitis (PSC). When should surveillance colonoscopy for colorectal dysplasia begin?",
+      "options": [
+        {
+          "text": "Eight years after the onset of ulcerative colitis symptoms",
+          "rationale": "Incorrect. The 8-year rule applies to UC WITHOUT PSC; concomitant PSC dramatically elevates CRC risk immediately."
+        },
+        {
+          "text": "Immediately at PSC diagnosis and repeated annually thereafter",
+          "rationale": "Correct. Patients with IBD plus PSC require annual surveillance colonoscopy starting immediately at the time of PSC diagnosis due to markedly accelerated colorectal cancer risk."
+        },
+        {
+          "text": "At age 45 following average-risk population guidelines",
+          "rationale": "Incorrect. Waiting until age 45 misses early-onset IBD/PSC-associated colorectal carcinoma."
+        },
+        {
+          "text": "Only if fecal occult blood testing turns positive",
+          "rationale": "Incorrect. FOBT is inadequate for IBD dysplasia surveillance; chromoendoscopy/high-definition colonoscopy is required."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Enhancing Healthcare Team Outcomes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G211",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thiopurine Methyltransferase (TPMT) Testing Before Azathioprine",
+      "stem": "A 30-year-old woman with steroid-dependent ulcerative colitis is being started on azathioprine. Why is TPMT/NUDT15 genotyping or enzyme activity checked before initiating therapy?",
+      "options": [
+        {
+          "text": "Prevent irreversible pulmonary fibrosis from drug accumulation",
+          "rationale": "Incorrect. Pulmonary fibrosis is associated with amiodarone, bleomycin, or methotrexate, not TPMT deficiency."
+        },
+        {
+          "text": "Predict risk of drug-induced lupus erythematosus",
+          "rationale": "Incorrect. TPMT does not predict drug-induced lupus."
+        },
+        {
+          "text": "Prevent severe life-threatening myelosuppression from 6-TGN buildup",
+          "rationale": "Correct. TPMT or NUDT15 deficiency shunts azathioprine/6-MP toward excessive active 6-thioguanine nucleotides (6-TGN), causing profound pancytopenia and sepsis."
+        },
+        {
+          "text": "Prevent acute interstitial nephritis and renal failure",
+          "rationale": "Incorrect. Interstitial nephritis is a rare idiosyncratic effect of 5-ASA (mesalamine), not TPMT deficiency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G212",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Celiac Disease Serology Pitfall in Selective IgA Deficiency",
+      "stem": "A 28-year-old woman with chronic diarrhea, iron deficiency anemia, and pruritic vesicles on her elbows has a negative anti-tissue transglutaminase (tTG) IgA test while eating a regular gluten-containing diet. Total serum IgA is undetectable (<7 mg/dL). What is the best next serologic test?",
+      "options": [
+        {
+          "text": "Repeat anti-tTG IgA after 6 weeks of gluten-free diet",
+          "rationale": "Incorrect. A gluten-free diet lowers celiac antibodies further, and IgA-based assays remain falsely negative in selective IgA deficiency."
+        },
+        {
+          "text": "Anti-Saccharomyces cerevisiae IgA antibody",
+          "rationale": "Incorrect. ASCA is associated with Crohn disease, not celiac disease."
+        },
+        {
+          "text": "Fecal elastase-1 measurement",
+          "rationale": "Incorrect. Fecal elastase evaluates exocrine pancreatic insufficiency, not celiac disease."
+        },
+        {
+          "text": "IgG-based deamidated gliadin peptide (DGP-IgG) or tTG-IgG",
+          "rationale": "Correct. Selective IgA deficiency occurs in 2–3% of celiac patients and causes false-negative tTG-IgA; IgG-based DGP-IgG and tTG-IgG (plus duodenal biopsy) are required."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Celiac Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G213",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Whipple Disease Classic Tetrad and Histology",
+      "stem": "A 55-year-old male farmer presents with migratory arthralgias, chronic steatorrhea, 14 kg weight loss, hyperpigmentation, and oculomasticatory myorhythmia. Duodenal biopsy reveals lamina propria distended by PAS-positive, diastase-resistant foamy macrophages. What is the causative organism and treatment?",
+      "options": [
+        {
+          "text": "Tropheryma whipplei treated with IV ceftriaxone then 1 year TMP-SMX",
+          "rationale": "Correct. Whipple disease is caused by Tropheryma whipplei; initial IV ceftriaxone (2 weeks) for CNS penetration followed by oral TMP-SMX for 1 year prevents relapse."
+        },
+        {
+          "text": "Mycobacterium avium complex treated with clarithromycin and ethambutol",
+          "rationale": "Incorrect. MAC shows acid-fast bacilli on Ziehl-Neelsen stain in severely immunocompromised AIDS patients, whereas T. whipplei is acid-fast negative."
+        },
+        {
+          "text": "Giardia duodenalis treated with single-dose tinidazole",
+          "rationale": "Incorrect. Giardia causes watery diarrhea with pear-shaped trophozoites on the mucosal surface, not PAS-positive macrophages or arthralgias."
+        },
+        {
+          "text": "Strongyloides stercoralis treated with oral ivermectin",
+          "rationale": "Incorrect. Strongyloides causes eosinophilia and larval hyperinfection, not PAS-positive foamy macrophages."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Malabsorption Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G214",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Small Intestinal Bacterial Overgrowth (SIBO) Nutrient Pattern",
+      "stem": "A 62-year-old woman with systemic sclerosis and chronic bloating/diarrhea tests positive on a glucose hydrogen breath test. Which characteristic serum vitamin pattern is classically produced by bacterial overgrowth in the small bowel?",
+      "options": [
+        {
+          "text": "Low serum folate and elevated serum vitamin B12",
+          "rationale": "Incorrect. Enteric bacteria consume B12 and synthesize folate, producing the exact opposite pattern."
+        },
+        {
+          "text": "Low serum vitamin B12 and elevated or normal serum folate",
+          "rationale": "Correct. Overgrowing enteric bacteria compete for and consume vitamin B12 while synthesizing folate (and vitamin K), yielding low B12 with normal/high folate; treated with rifaximin."
+        },
+        {
+          "text": "Elevated serum vitamin D and low serum vitamin K",
+          "rationale": "Incorrect. Bile salt deconjugation causes fat-soluble vitamin D/A/E/K malabsorption, though bacterial K synthesis may partially offset K loss."
+        },
+        {
+          "text": "Low serum calcium with elevated serum iron",
+          "rationale": "Incorrect. SIBO does not characteristically cause iron overload."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Malabsorption Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G215",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Pancreatitis Fluid Resuscitation Evidence (WATERFALL Trial)",
+      "stem": "A 49-year-old man presents with acute gallstone pancreatitis (epigastric pain radiating to the back, serum lipase 1,800 U/L). Based on modern ACG guidelines and the WATERFALL trial, what is the preferred initial IV fluid strategy?",
+      "options": [
+        {
+          "text": "Aggressive 0.9% normal saline at 500 mL/hour for 48 hours",
+          "rationale": "Incorrect. Aggressive hydration increases fluid overload and respiratory failure without reducing pancreatic necrosis, and large-volume NS causes hyperchloremic acidosis."
+        },
+        {
+          "text": "Hydroxyethyl starch colloid boluses every 6 hours",
+          "rationale": "Incorrect. Synthetic colloids increase acute kidney injury and mortality in critically ill patients."
+        },
+        {
+          "text": "Moderate goal-directed lactated Ringer solution at 1.5 mL/kg/hour",
+          "rationale": "Correct. Moderate goal-directed lactated Ringer infusion (1.5 mL/kg/h after a 10 mL/kg bolus only if hypovolemic) reduces SIRS and avoids fluid overload compared to aggressive hydration."
+        },
+        {
+          "text": "Strict fluid restriction with total parenteral nutrition from day 1",
+          "rationale": "Incorrect. Early enteral nutrition (oral/NG) as tolerated is strongly preferred over TPN, and hypovolemia worsens pancreatic necrosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Acute Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G216",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Gallstone Pancreatitis Urgent ERCP Indication",
+      "stem": "A 57-year-old woman is admitted with acute gallstone pancreatitis. Which clinical finding is an absolute indication for urgent ERCP within 24 hours?",
+      "options": [
+        {
+          "text": "Serum lipase exceeding 2,000 U/L at admission",
+          "rationale": "Incorrect. Lipase magnitude does not correlate with pancreatitis severity or need for urgent ERCP."
+        },
+        {
+          "text": "Presence of sterile pancreatic necrosis on CT scan",
+          "rationale": "Incorrect. Sterile necrosis is managed conservatively without urgent ERCP."
+        },
+        {
+          "text": "Severe epigastric pain requiring intravenous opioids",
+          "rationale": "Incorrect. Pain severity alone is not an indication for urgent ERCP."
+        },
+        {
+          "text": "Concomitant acute ascending cholangitis or persistent biliary obstruction",
+          "rationale": "Correct. Urgent ERCP (<24 hours) is indicated specifically for gallstone pancreatitis complicated by acute cholangitis (fever, jaundice, RUQ pain) or persistent CBD obstruction."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Acute Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G217",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Infected Pancreatic Necrosis Management Principles",
+      "stem": "A 52-year-old man with severe necrotizing pancreatitis develops new fever of 39.4°C and leukocytosis on hospital day 22. Contrast CT shows gas bubbles within a walled-off pancreatic necrotic collection. What is the optimal antimicrobial and interventional approach?",
+      "options": [
+        {
+          "text": "Carbapenem (meropenem) plus delayed step-up minimally invasive drainage",
+          "rationale": "Correct. Confirmed infected necrosis (gas on CT) requires broad-spectrum pancreatic-penetrating antibiotics (carbapenem) and a delayed (~4 weeks for wall maturation) step-up endoscopic or percutaneous drainage approach."
+        },
+        {
+          "text": "Prophylactic antibiotics for all sterile necrosis from day 1",
+          "rationale": "Incorrect. Prophylactic antibiotics do NOT prevent infection in sterile necrosis and promote fungal/resistant superinfection."
+        },
+        {
+          "text": "Immediate open laparotomy and necrosectomy on day 1",
+          "rationale": "Incorrect. Early open necrosectomy carries extremely high mortality compared to delayed minimally invasive step-up drainage."
+        },
+        {
+          "text": "Oral metronidazole monotherapy without drainage",
+          "rationale": "Incorrect. Oral metronidazole alone is inadequate for polymicrobial infected pancreatic necrosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Acute Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G218",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hypertriglyceridemia-Induced Acute Pancreatitis Threshold and Therapy",
+      "stem": "A 40-year-old diabetic man presents with acute pancreatitis and lipemic serum showing triglycerides of 2,600 mg/dL. Alongside IV fluids and analgesia, which targeted therapy rapidly lowers serum triglycerides by activating lipoprotein lipase?",
+      "options": [
+        {
+          "text": "Oral atorvastatin 80 mg daily immediately",
+          "rationale": "Incorrect. Statins lower LDL cholesterol and have minimal acute effect on severe chylomicronemia."
+        },
+        {
+          "text": "Continuous intravenous regular insulin infusion",
+          "rationale": "Correct. IV insulin rapidly activates endothelial lipoprotein lipase (LPL) to clear triglyceride-rich chylomicrons (targeting TG <500 mg/dL), with plasmapheresis reserved for severe organ failure."
+        },
+        {
+          "text": "Oral cholestyramine bile acid resin",
+          "rationale": "Incorrect. Bile acid sequestrants can paradoxically INCREASE serum triglycerides."
+        },
+        {
+          "text": "Intravenous octreotide continuous infusion",
+          "rationale": "Incorrect. Octreotide does not activate lipoprotein lipase or clear chylomicrons."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Acute Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G219",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Autoimmune Pancreatitis Type 1 (IgG4-Related) Hallmark",
+      "stem": "A 64-year-old man presents with painless obstructive jaundice and mild weight loss mimicking pancreatic head adenocarcinoma. CT shows a diffusely enlarged 'sausage-shaped' pancreas with a capsule-like rim, serum IgG4 is markedly elevated, and EUS-FNA shows lymphoplasmacytic infiltrate with storiform fibrosis and no malignancy. What is the first-line therapy?",
+      "options": [
+        {
+          "text": "Whipple pancreaticoduodenectomy resection",
+          "rationale": "Incorrect. Recognizing autoimmune pancreatitis avoids unnecessary major pancreatic surgery."
+        },
+        {
+          "text": "FOLFIRINOX systemic combination chemotherapy",
+          "rationale": "Incorrect. Chemotherapy is for pancreatic adenocarcinoma, not benign IgG4-related autoimmune pancreatitis."
+        },
+        {
+          "text": "Oral prednisolone with dramatic clinical and radiologic response",
+          "rationale": "Correct. Type 1 IgG4-related autoimmune pancreatitis responds dramatically to systemic corticosteroids (prednisolone 0.6 mg/kg/day tapered over weeks)."
+        },
+        {
+          "text": "Pancreatic enzyme replacement therapy alone",
+          "rationale": "Incorrect. PERT treats exocrine insufficiency but does not resolve inflammatory biliary obstruction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Chronic Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G220",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Pancreatitis Exocrine Insufficiency Screening Test",
+      "stem": "A 56-year-old man with chronic calcific pancreatitis presents with greasy, foul-smelling floating stools and weight loss despite normal serum amylase and lipase. Which non-invasive stool test is most practical and accurate for diagnosing exocrine pancreatic insufficiency?",
+      "options": [
+        {
+          "text": "Stool calprotectin concentration",
+          "rationale": "Incorrect. Fecal calprotectin detects intestinal mucosal inflammation (IBD), not exocrine pancreatic insufficiency."
+        },
+        {
+          "text": "Stool lactoferrin assay",
+          "rationale": "Incorrect. Fecal lactoferrin is a marker of neutrophil-mediated inflammatory diarrhea."
+        },
+        {
+          "text": "Stool alpha-1-antitrypsin clearance",
+          "rationale": "Incorrect. Stool alpha-1-antitrypsin diagnoses protein-losing enteropathy."
+        },
+        {
+          "text": "Fecal elastase-1 concentration",
+          "rationale": "Correct. Fecal elastase-1 is pancreas-specific, undegraded in transit, unaffected by porcine PERT, and levels <200 µg/g (<100 severe) confirm exocrine pancreatic insufficiency."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Chronic Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G221",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Clostridioides difficile First-Line Treatment (IDSA/SHEA Update)",
+      "stem": "A 68-year-old hospitalized woman develops watery diarrhea (8 stools/day) and WBC 17,000/µL 6 days after clindamycin therapy. Stool PCR/toxin is positive for Clostridioides difficile. According to updated IDSA guidelines, what is the preferred first-line therapy?",
+      "options": [
+        {
+          "text": "Oral fidaxomicin (preferred) or oral vancomycin for 10 days",
+          "rationale": "Correct. Updated IDSA guidelines recommend oral fidaxomicin (lowest recurrence) as preferred first-line, with oral vancomycin as an acceptable alternative; metronidazole is no longer first-line."
+        },
+        {
+          "text": "Oral metronidazole 500 mg three times daily",
+          "rationale": "Incorrect. Metronidazole has inferior cure rates and is reserved only when fidaxomicin and vancomycin are unavailable for non-severe disease."
+        },
+        {
+          "text": "Intravenous vancomycin 1 g every 12 hours",
+          "rationale": "Incorrect. IV vancomycin does not achieve therapeutic intraluminal colonic concentrations and is ineffective for C. difficile colitis."
+        },
+        {
+          "text": "Oral loperamide to slow diarrheal toxin transit",
+          "rationale": "Incorrect. Antimotility agents increase risk of toxic megacolon in C. difficile colitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Infectious Colitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G222",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Microscopic Colitis Classic Drug Triggers and Diagnosis",
+      "stem": "A 64-year-old woman taking omeprazole, sertraline, and naproxen presents with 4 months of chronic non-bloody watery diarrhea (6 stools/day, including nocturnal stools). Colonoscopy appears completely normal macroscopically. How is the diagnosis confirmed?",
+      "options": [
+        {
+          "text": "Elevated serum anti-tTG IgA antibody",
+          "rationale": "Incorrect. Anti-tTG IgA screens for celiac disease, not microscopic colitis."
+        },
+        {
+          "text": "Random colonic biopsies showing thickened subepithelial collagen or lymphocytosis",
+          "rationale": "Correct. Microscopic colitis (collagenous or lymphocytic colitis) has a normal gross colonoscopy and is diagnosed by random colonic biopsies; PPIs, NSAIDs, and SSRIs are classic triggers, and oral budesonide is first-line therapy."
+        },
+        {
+          "text": "Elevated fecal calprotectin above 1,000 µg/g",
+          "rationale": "Incorrect. Fecal calprotectin is typically normal or only mildly elevated in microscopic colitis."
+        },
+        {
+          "text": "Barium enema showing lead-pipe colon",
+          "rationale": "Incorrect. Lead-pipe colon is a chronic radiographic sign of ulcerative colitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Colitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G223",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ischemic Colitis Watershed Territory",
+      "stem": "A 76-year-old man with atherosclerosis develops sudden crampy left lower quadrant pain followed by bright red bloody diarrhea after an episode of transient hypotension during dialysis. CT shows colonic wall thickening ('thumbprinting') strictly localized to the splenic flexure. Which vascular watershed zone is affected?",
+      "options": [
+        {
+          "text": "Celiac trunk and superior mesenteric artery junction",
+          "rationale": "Incorrect. The celiac-SMA collateral is the pancreaticoduodenal arcade supplying the duodenum, not the splenic flexure."
+        },
+        {
+          "text": "Right colic and ileocolic arterial junction",
+          "rationale": "Incorrect. These supply the cecum and ascending colon, not the splenic flexure."
+        },
+        {
+          "text": "Griffith point between SMA and IMA territories",
+          "rationale": "Correct. Griffith point at the splenic flexure (SMA–IMA junction) and Sudeck point at the rectosigmoid junction (IMA–internal iliac junction) are the classic watershed zones vulnerable to non-occlusive ischemic colitis."
+        },
+        {
+          "text": "Portal vein and hepatic artery sinusoidal junction",
+          "rationale": "Incorrect. This vascular junction supplies the liver parenchyma, not the colon."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Intestinal Ischemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G224",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lynch Syndrome (HNPCC) Molecular Mechanism",
+      "stem": "A 39-year-old man develops right-sided colon cancer; his mother had endometrial cancer at age 44 and his maternal uncle had colon cancer at age 41. Colonoscopy shows only two polyps. Tumor immunohistochemistry shows loss of MLH1/MSH2 expression and high microsatellite instability (MSI-H). What is the underlying genetic defect?",
+      "options": [
+        {
+          "text": "Germline APC tumor suppressor mutation on chromosome 5q",
+          "rationale": "Incorrect. APC mutations cause familial adenomatous polyposis (FAP) with hundreds to thousands of polyps."
+        },
+        {
+          "text": "Germline STK11/LKB1 mutation with mucocutaneous pigmentation",
+          "rationale": "Incorrect. STK11 mutations cause Peutz-Jeghers syndrome with hamartomatous polyps and labial hyperpigmentation."
+        },
+        {
+          "text": "Germline SMAD4 mutation with juvenile polyposis",
+          "rationale": "Incorrect. SMAD4 causes juvenile polyposis syndrome and hereditary hemorrhagic telangiectasia."
+        },
+        {
+          "text": "Autosomal dominant germline DNA mismatch repair gene mutation",
+          "rationale": "Correct. Lynch syndrome is caused by germline mutations in DNA mismatch repair genes (MLH1, MSH2, MSH6, PMS2), causing proximal colon and endometrial cancers with MSI-H."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Colorectal Neoplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G225",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Carcinoid Syndrome Heart Valve Pathology",
+      "stem": "A 61-year-old man with a metastatic ileal neuroendocrine tumor to the liver presents with episodic facial flushing, watery diarrhea, wheezing, and elevated 24-hour urine 5-HIAA. Which cardiac valvular lesion is classically produced by excess circulating serotonin?",
+      "options": [
+        {
+          "text": "Right-sided tricuspid regurgitation and pulmonic stenosis",
+          "rationale": "Correct. Serotonin causes fibrous plaque deposition on right-sided valves (tricuspid regurgitation, pulmonic stenosis); left-sided valves are usually spared because pulmonary MAO inactivates serotonin."
+        },
+        {
+          "text": "Left-sided calcific mitral stenosis and aortic stenosis",
+          "rationale": "Incorrect. Pulmonary endothelial MAO breaks down serotonin before it reaches the left heart (unless a PFO or bronchial carcinoid is present)."
+        },
+        {
+          "text": "Ascending aortic root dilation with aortic regurgitation",
+          "rationale": "Incorrect. Aortic root dilation is typical of Marfan syndrome or tertiary syphilitic aortitis."
+        },
+        {
+          "text": "Verrucous vegetations on both sides of the mitral valve",
+          "rationale": "Incorrect. Bilateral mitral verrucae describe Libman-Sacks endocarditis in SLE."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Neuroendocrine Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G226",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acute Upper GI Bleeding Transfusion Threshold",
+      "stem": "A 63-year-old man presents with melena from a bleeding duodenal ulcer. After IV crystalloid resuscitation and IV pantoprazole, his BP is 118/72 mmHg, heart rate 88/min, and hemoglobin is 7.8 g/dL. He has no active myocardial ischemia. What is the evidence-based transfusion strategy?",
+      "options": [
+        {
+          "text": "Transfuse 2 units of packed RBCs immediately to reach Hb >10 g/dL",
+          "rationale": "Incorrect. Liberal transfusion (>9–10 g/dL) increases portal pressures, rebleeding, and mortality in acute upper GI bleeding."
+        },
+        {
+          "text": "Use a restrictive transfusion threshold of hemoglobin <7 g/dL",
+          "rationale": "Correct. Randomized trials (Villanueva et al.) and ACG guidelines endorse a restrictive threshold (Hb <7 g/dL; <8 g/dL in acute coronary disease), which reduces rebleeding and mortality."
+        },
+        {
+          "text": "Transfuse fresh frozen plasma regardless of INR",
+          "rationale": "Incorrect. Routine FFP transfusion without severe coagulopathy causes volume overload and worsens bleeding."
+        },
+        {
+          "text": "Withhold upper endoscopy until hemoglobin exceeds 11 g/dL",
+          "rationale": "Incorrect. Endoscopy should be performed within 24 hours once hemodynamically stabilized, without waiting for Hb >11 g/dL."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Gastrointestinal Bleeding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G227",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Heyde Syndrome Linking Aortic Stenosis and GI Angiodysplasia",
+      "stem": "A 78-year-old man with severe calcific aortic stenosis presents with recurrent painless lower GI bleeding from cecal angiodysplasias. What hematologic mechanism explains the bleeding diathesis in Heyde syndrome?",
+      "options": [
+        {
+          "text": "Autoimmune destruction of circulating platelets",
+          "rationale": "Incorrect. Platelet counts are typically normal in Heyde syndrome."
+        },
+        {
+          "text": "Vitamin K deficiency from impaired hepatic synthesis",
+          "rationale": "Incorrect. Coagulation factors II, VII, IX, and X are unaffected by aortic stenosis."
+        },
+        {
+          "text": "Shear-stress cleavage of high-molecular-weight von Willebrand multimers",
+          "rationale": "Correct. High shear stress across a stenotic aortic valve unfolds high-molecular-weight vWF multimers, accelerating ADAMTS13 proteolysis (acquired vWD type 2A); aortic valve replacement resolves bleeding."
+        },
+        {
+          "text": "Excessive fibrinolysis from elevated tissue plasminogen activator",
+          "rationale": "Incorrect. Acquired vWD type 2A, not primary hyperfibrinolysis, drives bleeding in Heyde syndrome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Gastrointestinal Bleeding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G228",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tropical Sprue vs Celiac Disease Differentiation",
+      "stem": "A 36-year-old man returning after 18 months living in southern India presents with chronic watery diarrhea, megaloblastic anemia (low B12 and low folate), and weight loss. Anti-tTG IgA is negative, total IgA is normal, and duodenal biopsy shows partial villous blunting involving both duodenum and ileum. What is the curative treatment?",
+      "options": [
+        {
+          "text": "Lifelong strict gluten-free diet alone",
+          "rationale": "Incorrect. Tropical sprue does not respond to gluten withdrawal."
+        },
+        {
+          "text": "Oral budesonide 9 mg daily for 8 weeks",
+          "rationale": "Incorrect. Steroids do not eradicate the presumed enteric bacterial pathogenesis of tropical sprue."
+        },
+        {
+          "text": "Single-dose oral albendazole 400 mg",
+          "rationale": "Incorrect. Albendazole treats helminths, not tropical sprue."
+        },
+        {
+          "text": "Oral tetracycline (or doxycycline) plus folic acid for 3 to 6 months",
+          "rationale": "Correct. Tropical sprue involves the entire small bowel (causing both folate and B12 deficiency) and responds to prolonged oral tetracycline/doxycycline plus folic acid and B12."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Malabsorption Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G229",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Celiac Disease Associated Lymphoma Complication",
+      "stem": "A 57-year-old man with long-standing celiac disease who remained poorly adherent to a gluten-free diet develops refractory diarrhea, fever, night sweats, weight loss, and jejunal ulceration/perforation. Which malignancy is specifically associated with refractory celiac disease?",
+      "options": [
+        {
+          "text": "Enteropathy-associated T-cell lymphoma (EATL)",
+          "rationale": "Correct. Persistent gluten-driven intraepithelial T-cell proliferation in refractory celiac disease predisposes specifically to enteropathy-associated T-cell lymphoma (EATL) and small bowel adenocarcinoma."
+        },
+        {
+          "text": "Gastric MALT B-cell lymphoma",
+          "rationale": "Incorrect. Gastric MALT lymphoma is associated with chronic Helicobacter pylori infection, not celiac disease."
+        },
+        {
+          "text": "Gastrointestinal stromal tumor (GIST)",
+          "rationale": "Incorrect. GIST arises from interstitial cells of Cajal (c-KIT/PDGFRA mutation), unrelated to celiac disease."
+        },
+        {
+          "text": "Burkitt lymphoma of the ileocecal valve",
+          "rationale": "Incorrect. Burkitt lymphoma is linked to EBV and MYC translocation, not celiac disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Celiac Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G230",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Dermatitis Herpetiformis Management in Celiac Disease",
+      "stem": "A 32-year-old man has intensely pruritic, grouped papulovesicles symmetrically distributed over his elbows, knees, and buttocks. Skin biopsy of perilesional skin shows granular IgA deposits at the tips of dermal papillae. What provides rapid itch relief alongside a lifelong gluten-free diet?",
+      "options": [
+        {
+          "text": "Oral acyclovir 400 mg three times daily",
+          "rationale": "Incorrect. Despite its name, dermatitis herpetiformis is an autoimmune gluten-sensitive skin disorder unrelated to herpesvirus."
+        },
+        {
+          "text": "Oral dapsone after checking G6PD enzyme status",
+          "rationale": "Correct. Oral dapsone resolves the intense pruritus and vesicles of dermatitis herpetiformis within 48–72 hours while a lifelong gluten-free diet provides definitive remission; G6PD screening prevents hemolysis."
+        },
+        {
+          "text": "Oral griseofulvin for 6 weeks",
+          "rationale": "Incorrect. Griseofulvin is an antifungal agent with no effect on dermatitis herpetiformis."
+        },
+        {
+          "text": "Topical permethrin 5% cream overnight",
+          "rationale": "Incorrect. Permethrin treats scabies, not IgA-mediated dermatitis herpetiformis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Celiac Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G231",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Toxic Megacolon Contraindicated Procedures in UC",
+      "stem": "A 35-year-old man with ulcerative colitis develops fever 39.5°C, heart rate 128/min, abdominal tenderness, and a plain abdominal X-ray showing transverse colon dilation of 7.5 cm with loss of haustrations. Which intervention is strictly contraindicated?",
+      "options": [
+        {
+          "text": "Intravenous corticosteroids and broad-spectrum antibiotics",
+          "rationale": "Incorrect. IV steroids and broad-spectrum antibiotics (plus bowel rest and NG decompression) are standard initial medical therapy for toxic megacolon."
+        },
+        {
+          "text": "Serial abdominal X-rays and early surgical consultation",
+          "rationale": "Incorrect. Frequent surgical reassessment and serial plain films are essential to detect perforation."
+        },
+        {
+          "text": "Full diagnostic colonoscopy and antimotility opioids/loperamide",
+          "rationale": "Correct. Full colonoscopy and barium enema risk colonic perforation in toxic megacolon, and opioids/anticholinergics/loperamide worsen colonic ileus and dilation."
+        },
+        {
+          "text": "Intravenous crystalloid fluid and electrolyte replacement",
+          "rationale": "Incorrect. Aggressive fluid and potassium/magnesium replacement is essential to prevent worsening ileus."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G232",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Fecal Calprotectin Role in Differentiating IBS vs IBD",
+      "stem": "A 25-year-old woman has a 1-year history of recurrent abdominal pain relieved by defecation and alternating loose stools without rectal bleeding, weight loss, or nocturnal symptoms. Her fecal calprotectin is 22 µg/g (normal <50 µg/g). What does this result indicate?",
+      "options": [
+        {
+          "text": "High likelihood of active ileal Crohn disease",
+          "rationale": "Incorrect. Active IBD typically elevates fecal calprotectin (>150–250 µg/g) due to mucosal neutrophil influx."
+        },
+        {
+          "text": "Confirmed exocrine pancreatic insufficiency",
+          "rationale": "Incorrect. Exocrine pancreatic insufficiency is assessed by fecal elastase, not calprotectin."
+        },
+        {
+          "text": "Mandatory urgent capsule endoscopy and MR enterography",
+          "rationale": "Incorrect. A normal fecal calprotectin in a young patient without alarm features avoids unnecessary invasive IBD workup."
+        },
+        {
+          "text": "Strong negative predictive value ruling out active IBD in favor of IBS",
+          "rationale": "Correct. Fecal calprotectin (<50 µg/g) has >95% negative predictive value for excluding active intestinal inflammation (IBD), supporting irritable bowel syndrome."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Crohn Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G233",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Smoking Opposite Effects in Crohn Disease vs Ulcerative Colitis",
+      "stem": "A 32-year-old man who smokes 1 pack/day is newly diagnosed with ileocolonic Crohn disease. How does cigarette smoking affect the clinical course of Crohn disease compared to ulcerative colitis?",
+      "options": [
+        {
+          "text": "Worsens Crohn disease flares and strictures while inversely associated with UC",
+          "rationale": "Correct. Smoking markedly increases Crohn disease incidence, flares, strictures, and postoperative recurrence (making cessation mandatory), whereas UC is paradoxically more common in non-smokers and recent ex-smokers."
+        },
+        {
+          "text": "Protects against Crohn disease flares while worsening UC",
+          "rationale": "Incorrect. This reverses the true epidemiological and clinical relationship between smoking and IBD."
+        },
+        {
+          "text": "Has identical protective effects in both Crohn disease and UC",
+          "rationale": "Incorrect. Smoking is strongly detrimental in Crohn disease."
+        },
+        {
+          "text": "Has zero impact on postoperative recurrence in Crohn disease",
+          "rationale": "Incorrect. Continued smoking is the strongest modifiable risk factor for postoperative Crohn recurrence."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Crohn Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Prognosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G234",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ménétrier Disease Pathophysiology and Clinical Features",
+      "stem": "A 54-year-old man presents with epigastric pain, peripheral edema, severe hypoalbuminemia (2.1 g/dL), and hypochlorhydria. Upper endoscopy reveals massively thickened, cerebriform gastric rugal folds in the fundus and body, with foveolar hyperplasia and glandular atrophy on biopsy. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Zollinger-Ellison syndrome with parietal cell hyperplasia",
+          "rationale": "Incorrect. ZES causes parietal cell hyperplasia and extreme HYPERchlorhydria (gastric pH <2), not hypochlorhydria and protein-losing gastropathy."
+        },
+        {
+          "text": "Ménétrier disease causing protein-losing hypertrophic gastropathy",
+          "rationale": "Correct. Ménétrier disease (TGF-alpha/EGFR-driven foveolar hyperplasia) causes giant gastric rugae, protein-losing gastropathy (hypoalbuminemia/edema), hypochlorhydria, and increased gastric cancer risk."
+        },
+        {
+          "text": "Autoimmune atrophic gastritis with intrinsic factor loss",
+          "rationale": "Incorrect. Autoimmune gastritis causes flattened, atrophic gastric mucosa rather than giant cerebriform folds."
+        },
+        {
+          "text": "Helicobacter pylori antral gastritis",
+          "rationale": "Incorrect. H. pylori gastritis affects the antrum and does not produce giant protein-losing fundic folds."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Gastric Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G235",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Gastric MALT Lymphoma First-Line Curative Therapy",
+      "stem": "A 56-year-old woman with dyspepsia undergoes endoscopy showing gastric mucosal nodularity. Biopsy confirms low-grade stage IE gastric MALT lymphoma (extranodal marginal zone B-cell lymphoma) with positive Helicobacter pylori staining and negative t(11;18) translocation. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Total gastrectomy with D2 lymphadenectomy",
+          "rationale": "Incorrect. Surgery is unnecessary and avoided for localized H. pylori-positive gastric MALT lymphoma."
+        },
+        {
+          "text": "Six cycles of R-CHOP systemic chemoimmunotherapy",
+          "rationale": "Incorrect. Systemic chemotherapy is reserved for disseminated or refractory disease, not localized low-grade MALT lymphoma."
+        },
+        {
+          "text": "Helicobacter pylori eradication therapy alone",
+          "rationale": "Correct. Eradicating H. pylori induces complete durable histologic remission in ~75–80% of localized low-grade gastric MALT lymphomas (unless t(11;18) is present)."
+        },
+        {
+          "text": "Oral imatinib tyrosine kinase inhibitor",
+          "rationale": "Incorrect. Imatinib targets c-KIT/BCR-ABL in GIST and CML, not gastric MALT lymphoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Gastric Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G236",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vedolizumab Gut-Selective Mechanism in IBD",
+      "stem": "A 68-year-old man with moderate-to-severe ulcerative colitis and a history of recurrent serious bacterial infections needs biologic therapy with minimal systemic immunosuppression. Which agent selectively blocks lymphocyte trafficking to the gut without causing PML?",
+      "options": [
+        {
+          "text": "Natalizumab targeting alpha-4 integrin subunit",
+          "rationale": "Incorrect. Natalizumab blocks both α4β1 (CNS) and α4β7 (gut), carrying a significant risk of JC virus PML."
+        },
+        {
+          "text": "Infliximab targeting systemic TNF-alpha",
+          "rationale": "Incorrect. Anti-TNF agents cause systemic immunosuppression and carry higher risks of opportunistic infections and TB reactivation."
+        },
+        {
+          "text": "Tofacitinib inhibiting systemic JAK1 and JAK3",
+          "rationale": "Incorrect. JAK inhibitors carry increased risks of herpes zoster, serious infections, MACE, and VTE in older adults."
+        },
+        {
+          "text": "Vedolizumab targeting gut-specific alpha-4-beta-7 integrin",
+          "rationale": "Correct. Vedolizumab selectively inhibits α4β7 integrin binding to MAdCAM-1 on gut endothelium, providing gut-selective anti-inflammatory efficacy with an excellent safety profile and no PML risk."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Treatment / Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G237",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Mesenteric Ischemia Classic Clinical Hallmark",
+      "stem": "A 74-year-old woman with atrial fibrillation who stopped apixaban 2 weeks ago presents with abrupt, agonizing periumbilical abdominal pain, yet her abdomen is soft with minimal tenderness on palpation ('pain out of proportion to exam'). Serum lactate is 4.8 mmol/L. What is the diagnostic test of choice?",
+      "options": [
+        {
+          "text": "Biphasic CT angiography of the abdomen and pelvis",
+          "rationale": "Correct. Rapid biphasic CT angiography (CTA) has >95% sensitivity and specificity for detecting acute superior mesenteric artery embolism/thrombosis and assessing bowel viability."
+        },
+        {
+          "text": "Plain supine and upright abdominal radiographs",
+          "rationale": "Incorrect. Plain X-rays are normal early in acute mesenteric ischemia and only show late ominous signs (pneumatosis, free air)."
+        },
+        {
+          "text": "Diagnostic colonoscopy with mucosal biopsies",
+          "rationale": "Incorrect. Colonoscopy does not visualize the small bowel or SMA and risks perforation."
+        },
+        {
+          "text": "Abdominal ultrasonography with gallbladder views",
+          "rationale": "Incorrect. Ultrasound is limited by bowel gas and is inadequate to exclude acute SMA embolism."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Intestinal Ischemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G238",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Dieulafoy Lesion Endoscopic Presentation",
+      "stem": "A 66-year-old man presents with sudden massive painless hematemesis. Urgent upper endoscopy reveals brisk arterial spurting from a pinpoint 2 mm mucosal defect in the proximal lesser curvature of the stomach with completely normal surrounding mucosa and no ulceration. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Mallory-Weiss longitudinal mucosal laceration",
+          "rationale": "Incorrect. Mallory-Weiss tears follow forceful retching/vomiting and are longitudinal mucosal tears at the gastroesophageal junction."
+        },
+        {
+          "text": "Dieulafoy lesion (caliber-persistent submucosal artery)",
+          "rationale": "Correct. A Dieulafoy lesion is a large aberrant submucosal artery eroding through normal mucosa (most commonly within 6 cm of the GE junction on the lesser curvature), treated with endoscopic clipping/banding."
+        },
+        {
+          "text": "Gastric antral vascular ectasia (watermelon stomach)",
+          "rationale": "Incorrect. GAVE causes chronic slow occult bleeding from longitudinal erythematous stripes in the gastric antrum."
+        },
+        {
+          "text": "Boerhaave transmural esophageal rupture",
+          "rationale": "Incorrect. Boerhaave syndrome causes severe chest pain, subcutaneous emphysema, and pneumomediastinum after vomiting."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Gastrointestinal Bleeding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G239",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Osmotic vs Secretory Diarrhea Stool Osmotic Gap",
+      "stem": "A 34-year-old woman has chronic watery diarrhea that completely stops when she fasts for 24 hours. Stool electrolytes show Na+ 30 mEq/L and K+ 25 mEq/L, giving a stool osmotic gap [290 - 2(Na+ + K+)] of 180 mOsm/kg. Which etiology fits this profile?",
+      "options": [
+        {
+          "text": "VIPoma secreting vasoactive intestinal peptide",
+          "rationale": "Incorrect. VIPoma causes secretory diarrhea (stool osmotic gap <50 mOsm/kg) that persists despite fasting."
+        },
+        {
+          "text": "Vibrio cholerae enterotoxin-mediated diarrhea",
+          "rationale": "Incorrect. Cholera causes high-volume secretory diarrhea with a low osmotic gap (<50 mOsm/kg)."
+        },
+        {
+          "text": "Lactose intolerance or magnesium-containing laxative abuse",
+          "rationale": "Correct. An elevated stool osmotic gap (>100–125 mOsm/kg) and resolution with fasting are hallmarks of osmotic diarrhea (e.g., lactase deficiency, sorbitol, or magnesium/PEG laxatives)."
+        },
+        {
+          "text": "Microscopic lymphocytic colitis",
+          "rationale": "Incorrect. Microscopic colitis causes a secretory-type watery diarrhea that often persists nocturnally."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Diarrheal Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G240",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "VIPoma (Verner-Morrison WDHA Syndrome) Triad",
+      "stem": "A 51-year-old man presents with profuse secretory watery diarrhea (>4 L/day) persisting despite fasting, serum potassium 2.3 mEq/L, non-anion-gap metabolic acidosis, and gastric achlorhydria. CT shows a 3 cm pancreatic tail mass. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Glucagonoma with necrolytic migratory erythema",
+          "rationale": "Incorrect. Glucagonoma presents with diabetes, weight loss, DVT, and necrolytic migratory erythema."
+        },
+        {
+          "text": "Somatostatinoma with gallstones and diabetes",
+          "rationale": "Incorrect. Somatostatinoma causes diabetes, cholelithiasis, and steatorrhea rather than massive watery hypokalemic diarrhea."
+        },
+        {
+          "text": "Gastrinoma with severe hyperchlorhydria",
+          "rationale": "Incorrect. Gastrinoma causes massive acid hypersecretion (low gastric pH), not achlorhydria."
+        },
+        {
+          "text": "VIPoma (Watery Diarrhea, Hypokalemia, Achlorhydria syndrome)",
+          "rationale": "Correct. Pancreatic VIPoma secretes vasoactive intestinal peptide, causing the classic WDHA (Verner-Morrison) syndrome treated acutely with IV fluids/electrolytes and octreotide."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Neuroendocrine Tumors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G241",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "PPI-Induced Long-Term Electrolyte Complication",
+      "stem": "A 67-year-old man taking high-dose omeprazole for 7 years presents with muscle cramps, carpopedal spasm, and torsades de pointes. Labs show serum calcium 7.2 mg/dL, potassium 2.9 mEq/L, and magnesium 0.7 mg/dL. Which mechanism explains this complication?",
+      "options": [
+        {
+          "text": "Impaired intestinal TRPM6-mediated active magnesium absorption",
+          "rationale": "Correct. Long-term PPI therapy reduces intestinal magnesium absorption via TRPM6 channels, causing severe hypomagnesemia with secondary refractory hypocalcemia and hypokalemia."
+        },
+        {
+          "text": "Proximal renal tubular Fanconi syndrome wasting",
+          "rationale": "Incorrect. PPI-induced hypomagnesemia is caused by reduced gut absorption (low fractional excretion of Mg), not renal tubular wasting."
+        },
+        {
+          "text": "Excessive parathyroid hormone-related peptide secretion",
+          "rationale": "Incorrect. PTHrP causes hypercalcemia, not hypomagnesemic hypocalcemia."
+        },
+        {
+          "text": "Hyperaldosteronism stimulated by gastric acid suppression",
+          "rationale": "Incorrect. PPIs do not directly cause hyperaldosteronism."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Peptic Ulcer Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G242",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Abetalipoproteinemia Peripheral Smear and Malabsorption",
+      "stem": "A 14-year-old boy presents with fat malabsorption, spinocerebellar ataxia, retinitis pigmentosa, absent plasma apoB-48 and apoB-100, undetectable LDL cholesterol, and lipid-laden enterocytes on jejunal biopsy. Which red blood cell abnormality is seen on peripheral smear?",
+      "options": [
+        {
+          "text": "Howell-Jolly basophilic nuclear remnants",
+          "rationale": "Incorrect. Howell-Jolly bodies indicate functional or surgical asplenia."
+        },
+        {
+          "text": "Acanthocytes (spur cells) with irregular thorny projections",
+          "rationale": "Correct. Microsomal triglyceride transfer protein (MTTP) deficiency prevents chylomicron/VLDL assembly, causing severe vitamin E deficiency, ataxia, retinitis pigmentosa, and acanthocytosis."
+        },
+        {
+          "text": "Basophilic stippling of lead toxicity",
+          "rationale": "Incorrect. Basophilic stippling occurs in lead poisoning and thalassemia."
+        },
+        {
+          "text": "Schistocytes from microangiopathic hemolysis",
+          "rationale": "Incorrect. Schistocytes characterize TTP/HUS/DIC, not abetalipoproteinemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Malabsorption Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G243",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pancreatic Pseudocyst Observation vs Drainage",
+      "stem": "A 45-year-old man recovering from acute alcoholic pancreatitis has an incidental 4.5 cm well-defined, homogeneous pancreatic pseudocyst on CT at 6 weeks. He is completely asymptomatic, eating normally, and has no biliary obstruction or infection. What is the best management?",
+      "options": [
+        {
+          "text": "Immediate surgical open cystogastrostomy",
+          "rationale": "Incorrect. Asymptomatic pseudocysts do not require surgical drainage regardless of size alone."
+        },
+        {
+          "text": "Four weeks of intravenous meropenem",
+          "rationale": "Incorrect. Uninfected pseudocysts do not require antibiotics."
+        },
+        {
+          "text": "Conservative observation without intervention",
+          "rationale": "Correct. Asymptomatic pancreatic pseudocysts without complications (obstruction, infection, bleeding, or rapid symptomatic growth) are managed conservatively, as many resolve spontaneously."
+        },
+        {
+          "text": "Percutaneous ethanol sclerotherapy",
+          "rationale": "Incorrect. Ethanol ablation is not standard treatment for benign pancreatic pseudocysts."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Acute Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G244",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Plummer-Vinson Syndrome Classic Triad and Cancer Risk",
+      "stem": "A 52-year-old woman presents with painless dysphagia to solids, severe microcytic hypochromic anemia, spoon-shaped nails (koilonychia), and atrophic glossitis. Barium swallow shows an anterior upper esophageal web. Which malignancy carries an increased risk in this syndrome?",
+      "options": [
+        {
+          "text": "Distal esophageal adenocarcinoma",
+          "rationale": "Incorrect. Distal esophageal adenocarcinoma is linked to GERD and Barrett esophagus."
+        },
+        {
+          "text": "Gastric signet-ring adenocarcinoma",
+          "rationale": "Incorrect. Diffuse gastric cancer is linked to CDH1 mutations, not esophageal webs."
+        },
+        {
+          "text": "Pancreatic ductal adenocarcinoma",
+          "rationale": "Incorrect. Pancreatic cancer is unrelated to Plummer-Vinson syndrome."
+        },
+        {
+          "text": "Post-cricoid and proximal esophageal squamous cell carcinoma",
+          "rationale": "Correct. Plummer-Vinson (Paterson-Kelly) syndrome (iron deficiency anemia, glossitis, upper esophageal web) predisposes to hypopharyngeal (post-cricoid) and upper esophageal squamous cell carcinoma."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Esophageal Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G245",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ogilvie Syndrome (Acute Colonic Pseudo-Obstruction) Pharmacotherapy",
+      "stem": "A 71-year-old hospitalized man 4 days after hip arthroplasty develops marked painless abdominal distension. CT shows cecal dilation to 11 cm with NO mechanical obstructing lesion. After failing 24 hours of conservative bowel rest, NG decompression, and electrolyte correction, which pharmacologic agent rapidly restores colonic motility?",
+      "options": [
+        {
+          "text": "Intravenous neostigmine with continuous cardiac monitoring and atropine bedside",
+          "rationale": "Correct. IV neostigmine (acetylcholinesterase inhibitor) rapidly decompresses Ogilvie syndrome in >80% of cases; continuous ECG monitoring and bedside atropine are required for potential bradycardia."
+        },
+        {
+          "text": "Oral loperamide 4 mg every 6 hours",
+          "rationale": "Incorrect. Opioids and antimotility drugs precipitate and worsen Ogilvie syndrome."
+        },
+        {
+          "text": "Intravenous octreotide 50 µg/hour",
+          "rationale": "Incorrect. Octreotide treats variceal bleeding and secretory diarrhea, not colonic pseudo-obstruction."
+        },
+        {
+          "text": "Oral rifaximin 550 mg twice daily",
+          "rationale": "Incorrect. Rifaximin has no role in acute colonic pseudo-obstruction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Colonic Motility Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G246",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Peptic Ulcer Disease Eradication Confirmation Timing",
+      "stem": "A 46-year-old man completes 14-day bismuth quadruple therapy for H. pylori-associated duodenal ulcer. When and how should eradication be confirmed to avoid false-negative results?",
+      "options": [
+        {
+          "text": "Serum H. pylori IgG antibody titer at 2 weeks",
+          "rationale": "Incorrect. H. pylori IgG serology remains positive for years after cure and cannot confirm eradication."
+        },
+        {
+          "text": "Urea breath test or stool antigen ≥4 weeks post-antibiotics and ≥2 weeks off PPIs",
+          "rationale": "Correct. Testing ≥4 weeks after completing antibiotics/bismuth and ≥2 weeks after stopping PPIs prevents false-negative urea breath or stool antigen results."
+        },
+        {
+          "text": "Urea breath test on day 14 while still taking omeprazole",
+          "rationale": "Incorrect. Active antibiotics and PPIs suppress urease activity and cause high false-negative rates."
+        },
+        {
+          "text": "Repeat upper endoscopy in all uncomplicated duodenal ulcers",
+          "rationale": "Incorrect. Non-invasive confirmation (UBT or stool antigen) suffices for uncomplicated duodenal ulcers."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Peptic Ulcer Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G247",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bile Acid Diarrhea Post-Cholecystectomy Treatment",
+      "stem": "A 49-year-old woman develops chronic watery postprandial diarrhea starting 3 weeks after laparoscopic cholecystectomy. Infectious stool studies, celiac serology, and colonoscopy with biopsies are normal. What is the most effective targeted therapy?",
+      "options": [
+        {
+          "text": "Oral mesalamine 2.4 g daily",
+          "rationale": "Incorrect. Mesalamine treats ulcerative colitis, not bile acid malabsorption."
+        },
+        {
+          "text": "Oral vancomycin 125 mg four times daily",
+          "rationale": "Incorrect. Oral vancomycin treats C. difficile infection."
+        },
+        {
+          "text": "Oral cholestyramine or colesevelam bile acid sequestrant",
+          "rationale": "Correct. Continuous unbuffered bile flow into the colon stimulates colonic water secretion; bile acid sequestrants (cholestyramine, colesevelam) bind colonic bile acids and rapidly resolve post-cholecystectomy diarrhea."
+        },
+        {
+          "text": "Pancreatic enzyme replacement with every meal",
+          "rationale": "Incorrect. Cholecystectomy does not cause exocrine pancreatic insufficiency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Diarrheal Disorders",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G248",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Acute Pancreatitis Post-ERCP Prophylaxis",
+      "stem": "A 38-year-old woman with suspected sphincter of Oddi dysfunction undergoes ERCP. Which single pre- or post-procedural pharmacologic intervention is recommended by guidelines to significantly reduce post-ERCP pancreatitis?",
+      "options": [
+        {
+          "text": "Intravenous hydrocortisone 100 mg pre-procedure",
+          "rationale": "Incorrect. Corticosteroids have not been shown to prevent post-ERCP pancreatitis."
+        },
+        {
+          "text": "Oral ciprofloxacin 500 mg single dose",
+          "rationale": "Incorrect. Antibiotics prevent post-ERCP cholangitis in incomplete biliary drainage, not pancreatitis."
+        },
+        {
+          "text": "Intravenous octreotide 100 µg bolus",
+          "rationale": "Incorrect. Octreotide does not reliably reduce post-ERCP pancreatitis."
+        },
+        {
+          "text": "Rectal indomethacin or diclofenac 100 mg suppository",
+          "rationale": "Correct. Single-dose rectal NSAID (indomethacin or diclofenac 100 mg) significantly reduces the incidence and severity of post-ERCP pancreatitis by inhibiting phospholipase A2."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Acute Pancreatitis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G249",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pyoderma Gangrenosum Pathergy in Inflammatory Bowel Disease",
+      "stem": "A 33-year-old woman with ulcerative colitis develops a rapidly enlarging, exquisitely painful ulcer on her anterior shin with violaceous, undermined borders and purulent-appearing sterile base after minor trauma. What is a critical management pitfall to avoid?",
+      "options": [
+        {
+          "text": "Avoid aggressive surgical debridement because pathergy worsens ulceration",
+          "rationale": "Correct. Pyoderma gangrenosum exhibits pathergy (worsening with trauma/surgery); aggressive debridement expands the ulcer, whereas systemic steroids/infliximab induce healing."
+        },
+        {
+          "text": "Avoid systemic corticosteroids because they worsen neutrophilic dermatoses",
+          "rationale": "Incorrect. Systemic corticosteroids and anti-TNF agents are the mainstay of treatment for pyoderma gangrenosum."
+        },
+        {
+          "text": "Avoid wound cultures because pyoderma gangrenosum is always polymicrobial",
+          "rationale": "Incorrect. Cultures/biopsy are useful to exclude true bacterial, fungal, or mycobacterial infection before immunosuppression."
+        },
+        {
+          "text": "Avoid anti-TNF biologics in IBD-associated pyoderma gangrenosum",
+          "rationale": "Incorrect. Infliximab is the best-studied biologic for steroid-refractory pyoderma gangrenosum."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Ulcerative Colitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "History and Physical",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5G250",
+      "unitId": "W5G-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Peutz-Jeghers Syndrome Polyp Histology and Surveillance",
+      "stem": "A 20-year-old man presents with small bowel intussusception and dark brown mucocutaneous macules on his lips and buccal mucosa. Resected jejunal polyps show arborizing smooth muscle bundles covered by normal epithelium. What type of polyp is this?",
+      "options": [
+        {
+          "text": "Tubulovillous adenomatous polyp with APC loss",
+          "rationale": "Incorrect. Adenomatous polyps occur in FAP and Lynch syndrome, without arborizing smooth muscle or labial lentigines."
+        },
+        {
+          "text": "Hamartomatous Peutz-Jeghers polyp from STK11 mutation",
+          "rationale": "Correct. Peutz-Jeghers syndrome (autosomal dominant STK11 mutation) causes arborizing hamartomatous GI polyps, mucocutaneous pigmentation, intussusception, and markedly elevated GI, pancreatic, breast, and gonadal cancer risk."
+        },
+        {
+          "text": "Sessile serrated hyperplastic polyp",
+          "rationale": "Incorrect. Serrated polyps occur in the colon without arborizing smooth muscle or labial pigmentation."
+        },
+        {
+          "text": "Inflammatory pseudopolyp of ulcerative colitis",
+          "rationale": "Incorrect. Pseudopolyps are regenerating mucosal islands in chronic colitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Digestive System",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK607444/",
+          "locator": "Colorectal Neoplasia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

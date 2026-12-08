@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pathology-part03",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5C101",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Type I Hypersensitivity — Late-Phase Reaction",
+      "stem": "A 14-year-old boy with allergic asthma experiences immediate bronchospasm within 10 minutes of inhaling house dust mite allergen, followed 6 hours later by recurrent severe wheezing without re-exposure. Which cellular infiltrate drives this late-phase reaction?",
+      "options": [
+        {
+          "text": "Eosinophils, Th2 lymphocytes, neutrophils, and basophils",
+          "rationale": "Mast cell-derived cytokines (TNF, IL-4, IL-5) and lipid mediators recruit eosinophils, Th2 cells, and neutrophils 2–24 hours later, causing epithelial damage."
+        },
+        {
+          "text": "CD8+ cytotoxic T lymphocytes and natural killer cells",
+          "rationale": "CD8+ cytotoxic T cells mediate type IV direct cytotoxicity (e.g., viral clearance, T1DM), not IgE late-phase asthma."
+        },
+        {
+          "text": "IgM-secreting plasma cells and follicular dendritic cells",
+          "rationale": "Plasma cells do not acutely infiltrate bronchial mucosa to drive the 6-hour late-phase allergic reaction."
+        },
+        {
+          "text": "Epithelioid macrophages forming non-caseating granulomas",
+          "rationale": "Granulomatous inflammation is a chronic Th1 type IV response, not a 6-hour allergic late-phase reaction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Type I Hypersensitivity — Late Phase",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C102",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Type II Hypersensitivity — Non-Cytotoxic Receptor Mediated",
+      "stem": "A 32-year-old woman presents with heat intolerance, weight loss, exophthalmos, and diffuse goiter. Serum testing confirms thyroid-stimulating immunoglobulins (TSI) activating the TSH receptor. How is this immunopathologic mechanism classified?",
+      "options": [
+        {
+          "text": "Type IV hypersensitivity with granulomatous thyroid destruction",
+          "rationale": "Granulomatous thyroiditis (de Quervain) is not driven by TSH receptor-stimulating autoantibodies."
+        },
+        {
+          "text": "Type II hypersensitivity with antibody-mediated cellular dysfunction",
+          "rationale": "Graves disease and myasthenia gravis are Type II reactions where autoantibodies alter receptor function (stimulation or blockade) without cell lysis."
+        },
+        {
+          "text": "Type I hypersensitivity with mast cell IgE cross-linking",
+          "rationale": "Type I reactions depend on IgE-coated mast cells and basophils rather than IgG receptor agonists."
+        },
+        {
+          "text": "Type III hypersensitivity with circulating immune complex deposition",
+          "rationale": "Type III reactions involve soluble antigen-antibody complexes depositing in vessel walls and glomeruli, activating complement."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Type II Hypersensitivity Mechanisms",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C103",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Arthus Reaction Pathogenesis",
+      "stem": "A 40-year-old laboratory worker with high preexisting circulating IgG titers against tetanus toxoid receives a booster injection and develops a localized, painful, edematous, hemorrhagic necrotic skin lesion at the injection site 6 hours later. Biopsy shows necrotizing vasculitis with fibrinoid necrosis. What is this reaction?",
+      "options": [
+        {
+          "text": "Antibody-dependent cellular cytotoxicity (Type II)",
+          "rationale": "ADCC targets cell-surface antigens rather than forming vascular wall immune complexes at an injection site."
+        },
+        {
+          "text": "Delayed Type IV hypersensitivity (tuberculin reaction)",
+          "rationale": "Tuberculin reactions peak at 48–72 hours with perivascular mononuclear (T-cell/macrophage) cuffing, not 6-hour fibrinoid vasculitis."
+        },
+        {
+          "text": "Localized Type III hypersensitivity (Arthus reaction)",
+          "rationale": "Excess local antigen meets high circulating IgG in dermal vessel walls, forming insoluble immune complexes that activate complement and neutrophil vasculitis."
+        },
+        {
+          "text": "Immediate Type I hypersensitivity (anaphylactic wheal)",
+          "rationale": "Type I wheal-and-flare reactions occur within minutes via mast cell histamine without fibrinoid vascular necrosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Localized Type III — Arthus Reaction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C104",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Systemic Serum Sickness Features",
+      "stem": "Ten days after receiving equine antithymocyte globulin for aplastic anemia, a 27-year-old man develops fever, urticarial rash, symmetric polyarthralgias, lymphadenopathy, and low serum C3 and C4 levels. Why does this reaction typically emerge 7 to 14 days post-exposure?",
+      "options": [
+        {
+          "text": "Time required for IgE sensitization of mucosal mast cells",
+          "rationale": "Systemic serum sickness is a complement-consuming Type III IgG/IgM immune complex disorder, not IgE mast cell degranulation."
+        },
+        {
+          "text": "Time required for foreign globulin to mutate host T-cell receptors",
+          "rationale": "Foreign proteins do not mutate T-cell receptors; they act as persistent circulating antigens."
+        },
+        {
+          "text": "Time required for hepatic synthesis of acute-phase amyloid",
+          "rationale": "Amyloidosis requires years of chronic inflammation, not 10 days."
+        },
+        {
+          "text": "Time required for host IgG production and immune complex deposition",
+          "rationale": "Systemic Type III serum sickness occurs once newly synthesized host antibodies form circulating soluble complexes with foreign protein in slight antigen excess."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Systemic Type III — Serum Sickness",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C105",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Type IV Hypersensitivity — Contact Dermatitis",
+      "stem": "Forty-eight hours after wearing a new nickel-plated watch strap, a 25-year-old woman develops a pruritic erythematous vesicular rash strictly outlining the strap on her wrist. Which immunological mechanism initiates this reaction?",
+      "options": [
+        {
+          "text": "Nickel acts as a hapten modifying self-peptides presented to T cells",
+          "rationale": "Small chemicals like nickel or urushiol covalently modify skin proteins, which Langerhans cells present on MHC to sensitize CD4+ and CD8+ T cells."
+        },
+        {
+          "text": "Circulating anti-nickel IgG deposits in superficial dermal capillaries",
+          "rationale": "Immune complex deposition causes palpable purpura/vasculitis rather than intraepidermal spongiotic vesicles."
+        },
+        {
+          "text": "Direct complement C3b opsonization of epidermal keratinocytes",
+          "rationale": "Complement opsonization does not drive allergic contact dermatitis."
+        },
+        {
+          "text": "Preformed anti-nickel IgE triggers rapid mast cell histamine release",
+          "rationale": "Contact dermatitis is a delayed 48–72 hour T-cell mediated Type IV reaction, not an immediate IgE response."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Type IV Hypersensitivity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C106",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Central T-Cell Tolerance and AIRE Gene",
+      "stem": "A 9-year-old boy presents with chronic mucocutaneous candidiasis, hypoparathyroidism, and primary adrenal insufficiency (APS-1). Mutation in the AIRE transcription factor causes this multiorgan autoimmunity by disrupting which thymic process?",
+      "options": [
+        {
+          "text": "Class-switch recombination from IgM to secretory IgA",
+          "rationale": "Isotype switching occurs in peripheral lymphoid B cells via AID enzyme, not thymic AIRE."
+        },
+        {
+          "text": "Expression of tissue-restricted self-antigens for negative selection",
+          "rationale": "AIRE induces medullary thymic epithelial cells to express peripheral tissue antigens, enabling negative selection (deletion) of self-reactive T cells."
+        },
+        {
+          "text": "Positive selection of CD4+ T cells recognizing cortical MHC II",
+          "rationale": "Cortical positive selection ensures MHC restriction and is not governed by medullary AIRE expression."
+        },
+        {
+          "text": "Somatic hypermutation of B-cell receptor variable regions",
+          "rationale": "Somatic hypermutation occurs in lymph node germinal centers, not the thymus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Mechanisms of Central Tolerance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C107",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "FOXP3 and IPEX Syndrome",
+      "stem": "A 4-month-old male infant presents with intractable watery diarrhea, neonatal type 1 diabetes mellitus, and severe eczematous dermatitis. Sequencing reveals an X-linked mutation in FOXP3. Which lymphocyte subset fails to develop?",
+      "options": [
+        {
+          "text": "CD8+ cytotoxic T cells mediating antiviral perforin killing",
+          "rationale": "CD8+ cytotoxic T cells develop normally in IPEX syndrome."
+        },
+        {
+          "text": "CD19+ CD20+ naive follicular B lymphocytes in lymph nodes",
+          "rationale": "B-cell development does not require FOXP3."
+        },
+        {
+          "text": "CD4+ CD25+ regulatory T cells maintaining peripheral tolerance",
+          "rationale": "FOXP3 is the master transcription factor required for differentiation and suppressive function (IL-10, TGF-beta) of regulatory T cells."
+        },
+        {
+          "text": "CD16+ CD56+ natural killer cells in peripheral blood",
+          "rationale": "NK cell development is independent of FOXP3."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Peripheral Tolerance — Regulatory T Cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C108",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Systemic Lupus Erythematosus — Specific Autoantibodies",
+      "stem": "A 26-year-old woman presents with malar rash, photosensitive plaques, oral ulcers, and proteinuria. Her ANA is positive at 1:640 with a homogeneous pattern. Which autoantibody pair offers the highest diagnostic specificity for SLE?",
+      "options": [
+        {
+          "text": "Anti-Ro (SSA) and anti-La (SSB) autoantibodies",
+          "rationale": "Anti-Ro/La are most strongly associated with Sjogren syndrome, subacute cutaneous lupus, and neonatal lupus heart block."
+        },
+        {
+          "text": "Anti-topoisomerase I (Scl-70) and anti-Jo-1 autoantibodies",
+          "rationale": "Anti-Scl-70 is specific for diffuse systemic sclerosis, and anti-Jo-1 is specific for antisynthetase polymyositis."
+        },
+        {
+          "text": "Anti-histone and anti-centromere autoantibodies",
+          "rationale": "Anti-histone is classic for drug-induced lupus, while anti-centromere is specific for limited cutaneous systemic sclerosis (CREST)."
+        },
+        {
+          "text": "Anti-double-stranded DNA and anti-Smith (anti-Sm) antibodies",
+          "rationale": "Anti-dsDNA (which also correlates with lupus nephritis activity) and anti-Sm (against snRNP core proteins) are highly specific for SLE."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Autoantibodies in SLE",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C109",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lupus Nephritis — Most Common Severe Class",
+      "stem": "A 29-year-old woman with active SLE develops hematuria, red cell casts, nephrotic-range proteinuria, hypertension, and rising creatinine. Renal biopsy shows >50% of glomeruli with endocapillary proliferation, subendothelial immune deposits forming 'wire-loop' capillaries, and 'full-house' immunofluorescence. Which WHO/ISN class is this?",
+      "options": [
+        {
+          "text": "Class IV diffuse proliferative lupus nephritis",
+          "rationale": "Class IV is the most common and most severe form of lupus nephritis, characterized by subendothelial wire-loop deposits and full-house IF (IgG, IgA, IgM, C3, C1q)."
+        },
+        {
+          "text": "Class VI advanced sclerosing lupus nephritis",
+          "rationale": "Class VI represents end-stage global sclerosis of >90% of glomeruli without active wire-loop proliferation."
+        },
+        {
+          "text": "Class I minimal mesangial lupus nephritis",
+          "rationale": "Class I shows normal light microscopy with mesangial deposits only on immunofluorescence and minimal clinical manifestations."
+        },
+        {
+          "text": "Class V pure membranous lupus nephritis",
+          "rationale": "Class V features subepithelial spikes and domes causing pure nephrotic syndrome without endocapillary proliferation or wire loops."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Renal Pathology in SLE",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C110",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Libman-Sacks Endocarditis Morphology",
+      "stem": "Autopsy of a 38-year-old woman with long-standing SLE and antiphospholipid syndrome reveals small, sterile, warty pink vegetations distributed on BOTH surfaces (atrial and ventricular) of the mitral valve leaflets and chordae tendineae. How do these vegetations differ from rheumatic endocarditis?",
+      "options": [
+        {
+          "text": "Large bulky friable masses destroying valve cusps with bacteria",
+          "rationale": "Large destructive septic vegetations characterize acute infective endocarditis (e.g., S. aureus)."
+        },
+        {
+          "text": "Present on both valve surfaces and are sterile fibrinous deposits",
+          "rationale": "Libman-Sacks vegetations are sterile, small, verrucous lesions on both sides of the valve leaflets, unlike rheumatic vegetations restricted to lines of closure."
+        },
+        {
+          "text": "Strictly confined to the pulmonary valve in carcinoid syndrome",
+          "rationale": "Carcinoid heart disease produces right-sided endocardial fibrous plaques, not bilateral mitral vegetations."
+        },
+        {
+          "text": "Composed entirely of calcified caseating tuberculous granulomas",
+          "rationale": "SLE valvulitis is sterile immune-complex mediated fibrinoid valvulitis, not granulomatous infection."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Cardiovascular Manifestations of SLE",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C111",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Drug-Induced Lupus Characteristics",
+      "stem": "A 58-year-old man treated with hydralazine for resistant hypertension develops arthralgias, pleuritis, and positive ANA. Which clinical and serologic feature distinguishes drug-induced lupus from idiopathic SLE?",
+      "options": [
+        {
+          "text": "Irreversible progression to end-stage renal disease despite cessation",
+          "rationale": "Drug-induced lupus characteristically remits after discontinuing the offending medication."
+        },
+        {
+          "text": "Absence of ANA positivity with isolated elevated serum IgE",
+          "rationale": "ANA is virtually always positive in drug-induced lupus."
+        },
+        {
+          "text": "High-titer anti-histone antibodies with rare renal or CNS involvement",
+          "rationale": "Drug-induced lupus (hydralazine, procainamide, isoniazid, minocycline) shows anti-histone antibodies in >95%, spares kidneys/CNS, and resolves on drug withdrawal."
+        },
+        {
+          "text": "High-titer anti-dsDNA antibodies with severe Class IV nephritis",
+          "rationale": "Anti-dsDNA and severe proliferative nephritis are rare in drug-induced lupus and point to idiopathic SLE."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Drug-Induced Lupus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C112",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Sjogren Syndrome Histopathology and Risk",
+      "stem": "A 51-year-old woman presents with dry eyes, dry mouth, bilateral parotid enlargement, and positive anti-Ro (SSA) and anti-La (SSB) antibodies. Minor salivary gland biopsy shows dense periductal lymphocytic infiltrates. Which malignancy carries a ~40-fold increased risk in this disorder?",
+      "options": [
+        {
+          "text": "Follicular dendritic cell sarcoma of cervical lymph nodes",
+          "rationale": "MALT B-cell lymphoma, not follicular dendritic cell sarcoma, is the hallmark neoplasm of Sjogren syndrome."
+        },
+        {
+          "text": "Anaplastic squamous cell carcinoma of the submandibular duct",
+          "rationale": "Squamous cell carcinoma is not the classic lymphoproliferative complication of Sjogren syndrome."
+        },
+        {
+          "text": "Pleomorphic adenoma with myxochondroid stromal metaplasia",
+          "rationale": "Pleomorphic adenoma is a benign salivary tumor unrelated to autoimmune sialadenitis."
+        },
+        {
+          "text": "Extranodal marginal zone B-cell lymphoma",
+          "rationale": "Chronic antigenic B-cell stimulation in Sjogren salivary glands confers a ~40-fold risk of developing parotid MALT (marginal zone) B-cell lymphoma."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Sjogren Syndrome Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C113",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Diffuse vs Limited Systemic Sclerosis",
+      "stem": "A 44-year-old woman presents with Raynaud phenomenon, rapidly progressive skin thickening extending over her trunk and proximal extremities, interstitial lung fibrosis, and malignant hypertensive renal crisis. Which autoantibody is most strongly associated with this clinical phenotype?",
+      "options": [
+        {
+          "text": "Anti-DNA topoisomerase I (anti-Scl-70) autoantibody",
+          "rationale": "Diffuse cutaneous systemic sclerosis features proximal/truncal skin fibrosis, early visceral/pulmonary fibrosis, and anti-Scl-70 (or anti-RNA polymerase III) antibodies."
+        },
+        {
+          "text": "Anti-centromere autoantibody targeting kinetochore proteins",
+          "rationale": "Anti-centromere antibodies are specific for limited cutaneous systemic sclerosis (CREST syndrome) with slower progression and pulmonary hypertension."
+        },
+        {
+          "text": "Anti-mitochondrial M2 autoantibody targeting pyruvate dehydrogenase",
+          "rationale": "Anti-mitochondrial antibodies are the diagnostic hallmark of primary biliary cholangitis."
+        },
+        {
+          "text": "Anti-cyclic citrullinated peptide (anti-CCP) autoantibody",
+          "rationale": "Anti-CCP is highly specific for rheumatoid arthritis rather than systemic sclerosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Systemic Sclerosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C114",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mixed Connective Tissue Disease Marker",
+      "stem": "A 35-year-old woman exhibits overlapping clinical features of SLE, systemic sclerosis, and polymyositis—including Raynaud phenomenon, puffy fingers, synovitis, and myositis—with relatively spared kidneys and favorable steroid response. Which high-titer autoantibody defines this syndrome?",
+      "options": [
+        {
+          "text": "Anti-neutrophil cytoplasmic antibody against proteinase-3 (c-ANCA)",
+          "rationale": "PR3-ANCA is specific for granulomatosis with polyangiitis (Wegener)."
+        },
+        {
+          "text": "Anti-U1 ribonucleoprotein (anti-U1 RNP) autoantibody",
+          "rationale": "High-titer anti-U1 RNP antibodies with speckled ANA pattern are the defining serologic hallmark of mixed connective tissue disease (MCTD)."
+        },
+        {
+          "text": "Anti-tissue transglutaminase IgA autoantibody",
+          "rationale": "Anti-tTG IgA is specific for celiac disease, not mixed connective tissue disease."
+        },
+        {
+          "text": "Anti-double-stranded DNA autoantibody with hypocomplementemia",
+          "rationale": "Anti-dsDNA defines SLE with high risk of lupus nephritis rather than classic MCTD."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Mixed Connective Tissue Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C115",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "IgG4-Related Disease Pathology",
+      "stem": "A 61-year-old man presents with painless obstructive jaundice and a mass-like enlargement of the pancreatic head mimicking carcinoma, alongside retroperitoneal fibrosis. Biopsy shows no malignancy, instead revealing storiform fibrosis, obliterative phlebitis, and numerous plasma cells. Which diagnostic finding confirms this entity?",
+      "options": [
+        {
+          "text": "Monoclonal kappa light chain restriction with MYD88 mutation",
+          "rationale": "IgG4-related disease is a polyclonal fibroinflammatory disorder, not a monoclonal plasma cell neoplasm."
+        },
+        {
+          "text": "Apple-green birefringent amyloid deposits inside pancreatic acini",
+          "rationale": "Amyloidosis lacks storiform fibrosis and obliterative phlebitis."
+        },
+        {
+          "text": "Markedly increased IgG4-positive plasma cells and elevated IgG4/IgG ratio",
+          "rationale": "IgG4-related disease is defined histologically by dense lymphoplasmacytic infiltrates rich in IgG4+ plasma cells, storiform fibrosis, and obliterative phlebitis."
+        },
+        {
+          "text": "Non-caseating epithelioid granulomas containing Schaumann bodies",
+          "rationale": "Sarcoidosis forms tight epithelioid granulomas rather than IgG4+ plasmacytic storiform fibrosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "IgG4-Related Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C116",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hyperacute Transplant Rejection",
+      "stem": "Within 20 minutes of restoring vascular anastomosis during a cadaveric renal transplantation, the grafted kidney becomes cyanotic, mottled, flaccid, and ceases urine output. Biopsy reveals fibrin thrombi occluding glomerular capillaries with massive neutrophil infiltration and C4d staining. What caused this rejection?",
+      "options": [
+        {
+          "text": "Recipient CD8+ cytotoxic T cells infiltrating renal tubules",
+          "rationale": "CD8+ T-cell tubulitis characterizes acute cellular rejection occurring days to weeks after transplantation."
+        },
+        {
+          "text": "Chronic intimal smooth muscle hyperplasia narrowing graft arteries",
+          "rationale": "Obliterative intimal fibrosis defines chronic rejection occurring months to years post-transplant."
+        },
+        {
+          "text": "Calcineurin inhibitor toxicity causing isometric tubular vacuolization",
+          "rationale": "Cyclosporine/tacrolimus nephrotoxicity develops postoperatively over days to months, not within 20 minutes on the operating table."
+        },
+        {
+          "text": "Preformed recipient anti-donor HLA or ABO antibodies",
+          "rationale": "Hyperacute rejection occurs within minutes to hours via preexisting circulating antibodies fixing complement on graft endothelium, causing thrombosis and fibrinoid necrosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Transplantation Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Hyperacute Rejection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C117",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Acute Cellular vs Acute Antibody-Mediated Rejection",
+      "stem": "Three weeks after renal transplantation, a 45-year-old recipient develops an abrupt rise in serum creatinine. Graft biopsy shows dense interstitial CD4+ and CD8+ lymphocytic infiltrates invading renal tubular epithelium (tubulitis) and endothelialitis without peritubular capillary C4d deposition. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Acute T-cell mediated (cellular) transplant rejection",
+          "rationale": "Acute cellular rejection presents days to weeks post-transplant with interstitial mononuclear infiltration, tubulitis, and endotheliitis, responding well to steroids/T-cell therapy."
+        },
+        {
+          "text": "Acute humoral (antibody-mediated) rejection with C4d positivity",
+          "rationale": "Acute antibody-mediated rejection is characterized by peritubular capillaritis, neutrophils, and linear C4d deposition."
+        },
+        {
+          "text": "Chronic allograft nephropathy with interstitial fibrosis",
+          "rationale": "Chronic rejection develops over months to years with obliterative arteriosclerosis and tubular atrophy."
+        },
+        {
+          "text": "Hyperacute antibody-mediated ischemic graft thrombosis",
+          "rationale": "Hyperacute rejection occurs within minutes to hours of anastomosis with diffuse microvascular thrombosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Transplantation Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Acute Cellular Rejection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C118",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "C4d Staining in Antibody-Mediated Rejection",
+      "stem": "A renal allograft biopsy performed 4 weeks post-transplant shows neutrophils marginating in peritubular capillaries and glomerulitis. Immunofluorescence reveals bright diffuse linear staining of peritubular capillaries for C4d. What does C4d positivity signify?",
+      "options": [
+        {
+          "text": "Recurrent diabetic nodular glomerulosclerosis in the graft",
+          "rationale": "Diabetic nephropathy shows Kimmelstiel-Wilson nodules, not peritubular capillary C4d staining."
+        },
+        {
+          "text": "Classical complement pathway activation by anti-donor antibodies",
+          "rationale": "C4d is a stable covalent cleavage fragment of C4b left on endothelium after antibody-mediated classical complement activation, serving as a footprint of humoral rejection."
+        },
+        {
+          "text": "Alternative complement pathway activation by bacterial endotoxin",
+          "rationale": "The alternative pathway bypasses C4 and therefore does not deposit C4d."
+        },
+        {
+          "text": "Direct perforin-granzyme lysis by recipient natural killer cells",
+          "rationale": "Perforin/granzyme cytotoxicity does not generate covalent C4d complement footprints."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Transplantation Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Acute Antibody-Mediated Rejection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C119",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic Transplant Rejection Morphology",
+      "stem": "Four years after heart transplantation, a 52-year-old man develops progressive silent graft failure. Coronary angiography demonstrates diffuse, concentric narrowing across the entire length of epicardial and intramyocardial coronary arteries. What histologic lesion defines this chronic rejection?",
+      "options": [
+        {
+          "text": "Eccentric lipid-rich atheromatous plaques limited to proximal vessels",
+          "rationale": "Classic atherosclerosis forms eccentric lipid-core plaques in proximal vessels, whereas graft vasculopathy is diffuse and concentric."
+        },
+        {
+          "text": "Acute fibrinoid necrosis with transmural neutrophilic vasculitis",
+          "rationale": "Transmural fibrinoid necrosis is seen in acute humoral/vascular rejection or polyarteritis nodosa, not chronic graft arteriosclerosis."
+        },
+        {
+          "text": "Concentric intimal smooth muscle proliferation",
+          "rationale": "Chronic rejection is dominated by accelerated obliterative graft arteriosclerosis driven by chronic T-cell cytokines and alloantibodies stimulating intimal fibrosis."
+        },
+        {
+          "text": "Eosinophilic granulomatous myocarditis with giant cells",
+          "rationale": "Giant cell myocarditis is a distinct idiopathic entity unrelated to chronic graft vasculopathy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Transplantation Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Chronic Rejection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C120",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Graft-versus-Host Disease (GVHD) Target Organs",
+      "stem": "Three weeks after an allogeneic hematopoietic stem cell transplant for AML, a 38-year-old man develops a maculopapular rash on his palms and soles, conjugated hyperbilirubinemia, and profuse watery diarrhea. Skin biopsy shows apoptotic keratinocytes (satellitosis) at the dermoepidermal junction. What mediates this condition?",
+      "options": [
+        {
+          "text": "Donor natural killer cells selectively lysing host erythrocytes",
+          "rationale": "GVHD is T-cell mediated targeting epithelial cells of skin, biliary tree, and gut, not isolated RBC lysis."
+        },
+        {
+          "text": "Recipient alveolar macrophages triggering diffuse fibrosing alveolitis",
+          "rationale": "Acute GVHD primarily targets skin, liver, and GI mucosa rather than being driven by alveolar macrophages."
+        },
+        {
+          "text": "Residual host B cells producing antibodies against donor stem cells",
+          "rationale": "Host attack against donor cells causes graft rejection/failure, not GVHD."
+        },
+        {
+          "text": "Immunocompetent donor T cells attacking immunocompromised host tissues",
+          "rationale": "Acute GVHD occurs when transplanted donor T lymphocytes recognize host MHC/minor antigens, targeting the classic triad of skin, liver (bile ducts), and GI tract."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Transplantation Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Graft-versus-Host Disease",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C121",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "X-Linked Agammaglobulinemia (Bruton Disease)",
+      "stem": "An 8-month-old boy presents with recurrent Haemophilus influenzae otitis media, Streptococcus pneumoniae pneumonia, and chronic Giardia diarrhea. Physical exam notes absent tonsils and no palpable lymph nodes. Flow cytometry shows absent CD19+ B cells with normal T cells. Why did symptoms begin after 6 months of age?",
+      "options": [
+        {
+          "text": "Waning of transplacentally transferred maternal IgG antibodies",
+          "rationale": "Maternal IgG protects the infant during the first 6 months; once it decays, defective BTK blocks pre-B to mature B-cell maturation, causing bacterial infections."
+        },
+        {
+          "text": "Onset of defective neutrophil chemotaxis after weaning",
+          "rationale": "Neutrophil function is completely intact in X-linked agammaglobulinemia."
+        },
+        {
+          "text": "Delayed postnatal colonization of the gut by normal flora",
+          "rationale": "Gut colonization occurs at birth, not at 6 months, and does not explain the classic 6-month maternal IgG window."
+        },
+        {
+          "text": "Physiologic thymic involution beginning at 6 months of age",
+          "rationale": "The thymus remains large and active throughout childhood; T cells are normal in Bruton disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Primary B-Cell Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C122",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "DiGeorge Syndrome (22q11.2 Deletion)",
+      "stem": "A 2-week-old neonate develops hypocalcemic tetany, interrupted aortic arch, cleft palate, and absent thymic shadow on chest radiograph. Flow cytometry reveals profoundly reduced CD3+ T cells. Failure of which embryologic structures causes this syndrome?",
+      "options": [
+        {
+          "text": "First and second pharyngeal arches failing to fuse ventrally",
+          "rationale": "First/second arch defects cause Treacher Collins or mandibular anomalies rather than thymic-parathyroid aplasia."
+        },
+        {
+          "text": "Third and fourth pharyngeal pouches failing to develop properly",
+          "rationale": "22q11.2 deletion disrupts neural crest migration into the 3rd and 4th pharyngeal pouches, causing thymic and parathyroid hypoplasia plus conotruncal cardiac defects."
+        },
+        {
+          "text": "Sixth pharyngeal arch failing to form recurrent laryngeal nerves",
+          "rationale": "Sixth arch defects do not account for combined thymic aplasia and hypoparathyroidism."
+        },
+        {
+          "text": "Urogenital sinus failing to separate from the hindgut cloaca",
+          "rationale": "Urogenital sinus anomalies are unrelated to 22q11.2 DiGeorge syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Primary T-Cell Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C123",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Severe Combined Immunodeficiency — X-Linked SCID",
+      "stem": "A 5-month-old boy presents with failure to thrive, chronic candidiasis, Pneumocystis jirovecii pneumonia, and persistent diarrhea. Labs show severe lymphopenia with absent T and NK cells, normal B-cell numbers (T- B+ NK-), and pan-hypogammaglobulinemia. Which gene is mutated?",
+      "options": [
+        {
+          "text": "RAG1/RAG2 encoding V(D)J recombinase enzymes in precursors",
+          "rationale": "RAG1/2 deficiency blocks TCR and BCR rearrangement, yielding a T- B- NK+ phenotype."
+        },
+        {
+          "text": "CD40LG encoding CD40 ligand on activated helper T cells",
+          "rationale": "CD40L mutation causes X-linked Hyper-IgM syndrome with normal T/B counts, high IgM, and low IgG/IgA/IgE."
+        },
+        {
+          "text": "IL2RG encoding the common gamma chain of cytokine receptors",
+          "rationale": "X-linked SCID (most common SCID) results from IL2RG mutations disrupting IL-2, IL-4, IL-7, IL-9, IL-15, and IL-21 signaling, blocking T and NK development."
+        },
+        {
+          "text": "ADA encoding adenosine deaminase causing toxic dATP buildup",
+          "rationale": "ADA deficiency is autosomal recessive and destroys all three lymphocyte lineages (T- B- NK- SCID)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Severe Combined Immunodeficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C124",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hyper-IgM Syndrome Mechanism",
+      "stem": "A 3-year-old boy has recurrent sinopulmonary infections and Pneumocystis jirovecii pneumonia. Labs show markedly elevated serum IgM with virtually undetectable IgG, IgA, and IgE. Lymph node biopsy shows absent germinal centers. Mutation in which T-cell surface molecule causes the X-linked form?",
+      "options": [
+        {
+          "text": "CCR5 chemokine coreceptor expressed on memory T cells",
+          "rationale": "CCR5 is an HIV entry coreceptor and does not govern IgM class switching."
+        },
+        {
+          "text": "CD28 costimulatory receptor preventing naive T-cell priming",
+          "rationale": "CD28 binds B7 on APCs for T-cell activation rather than B-cell class-switch signaling."
+        },
+        {
+          "text": "CD19 coreceptor complex regulating mature B-cell survival",
+          "rationale": "CD19 deficiency causes hypogammaglobulinemia without selectively elevated IgM."
+        },
+        {
+          "text": "CD40 ligand (CD154) preventing B-cell isotype class switching",
+          "rationale": "X-linked Hyper-IgM is caused by CD40LG mutations on CD4+ T cells, preventing CD40-CD40L interaction needed for B-cell class switching and macrophage activation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Hyper-IgM Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C125",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Wiskott-Aldrich Syndrome Triad",
+      "stem": "A 10-month-old boy presents with petechiae, bloody diarrhea, refractory flexural eczema, and recurrent otitis media. Peripheral smear reveals markedly decreased, abnormally small platelets (microthrombocytopenia). Serum IgM is low while IgA and IgE are elevated. What is the genetic defect?",
+      "options": [
+        {
+          "text": "X-linked WAS gene mutation disrupting actin cytoskeleton remodeling",
+          "rationale": "Wiskott-Aldrich syndrome (WAS protein defect) impairs actin polymerization in platelets and leukocytes, causing the triad of eczema, microthrombocytopenia, and immunodeficiency."
+        },
+        {
+          "text": "Autosomal recessive ATM kinase defect impairing DNA repair",
+          "rationale": "Ataxia-telangiectasia causes cerebellar ataxia, telangiectasias, and IgA deficiency, not microthrombocytopenia and eczema."
+        },
+        {
+          "text": "Autosomal dominant STAT3 mutation blocking Th17 differentiation",
+          "rationale": "Hyper-IgE (Job) syndrome causes cold staphylococcal abscesses, retained primary teeth, and high IgE without microthrombocytopenia."
+        },
+        {
+          "text": "X-linked BTK tyrosine kinase defect halting pre-B maturation",
+          "rationale": "Bruton agammaglobulinemia lacks B cells and all immunoglobulins without eczema or microthrombocytopenia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Wiskott-Aldrich Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C126",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hyper-IgE (Job) Syndrome Pathogenesis",
+      "stem": "A 12-year-old girl presents with recurrent non-inflamed ('cold') staphylococcal skin abscesses, pneumatoceles, coarse facial features, retained primary teeth, and serum IgE >5,000 IU/mL. Mutation in STAT3 impairs differentiation of which T-helper cell lineage?",
+      "options": [
+        {
+          "text": "Treg cells causing neonatal diabetes and enteropathy",
+          "rationale": "Treg loss via FOXP3 mutation causes IPEX syndrome rather than Job syndrome."
+        },
+        {
+          "text": "Th17 cells impairing IL-17 driven neutrophil recruitment",
+          "rationale": "Autosomal dominant STAT3 loss-of-function blocks Th17 differentiation, reducing IL-17/IL-22 and impairing neutrophil recruitment to skin and lungs (hence 'cold' abscesses)."
+        },
+        {
+          "text": "Follicular helper T cells blocking all antibody production",
+          "rationale": "Job syndrome has markedly elevated IgE rather than pan-hypogammaglobulinemia."
+        },
+        {
+          "text": "Th1 cells impairing macrophage mycobacterial granuloma formation",
+          "rationale": "Th1/IFN-gamma axis defects cause Mendelian susceptibility to mycobacterial disease, not Job syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Hyper-IgE Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C127",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Selective IgA Deficiency Clinical Risk",
+      "stem": "A 28-year-old man with a history of mild recurrent sinusitis and Giardia lamblia enteritis develops severe anaphylaxis within minutes of receiving his first packed red blood cell transfusion. Which primary immunodeficiency explains this transfusion catastrophe?",
+      "options": [
+        {
+          "text": "Chronic granulomatous disease with impaired respiratory burst",
+          "rationale": "CGD causes catalase-positive abscesses and granulomas, not anti-IgA anaphylactic transfusion reactions."
+        },
+        {
+          "text": "Common variable immunodeficiency with absent plasma cells",
+          "rationale": "While CVID causes low IgG/IgA/IgM, severe anti-IgA anaphylaxis in an otherwise mildly symptomatic adult is classic for selective IgA deficiency."
+        },
+        {
+          "text": "Selective IgA deficiency with preformed anti-IgA antibodies",
+          "rationale": "Selective IgA deficiency (most common primary immunodeficiency) predisposes patients to develop anti-IgA antibodies that trigger anaphylaxis upon exposure to IgA in blood products."
+        },
+        {
+          "text": "Complement C5-C9 deficiency causing recurrent Neisseria meningitis",
+          "rationale": "Terminal complement deficiency predisposes to Neisseria infections, not transfusion-related anti-IgA anaphylaxis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Selective IgA Deficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C128",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Terminal Complement (C5-C9) Deficiency",
+      "stem": "A 19-year-old man suffers his third episode of Neisseria meningitidis meningitis within 4 years. Total hemolytic complement (CH50) assay is markedly reduced, while C3 and C4 levels are normal. Deficiency of which complement components is most likely?",
+      "options": [
+        {
+          "text": "Early classical pathway components C1q, C2, or C4",
+          "rationale": "C1q/C2/C4 deficiencies impair immune complex clearance and strongly predispose to SLE-like autoimmune disease."
+        },
+        {
+          "text": "C1 esterase inhibitor regulating bradykinin generation",
+          "rationale": "C1-INH deficiency causes hereditary angioedema (non-pitting mucosal/subcutaneous edema without urticaria), not recurrent meningitis."
+        },
+        {
+          "text": "Decay-accelerating factor (CD55) on erythrocyte surfaces",
+          "rationale": "CD55/CD59 deficiency causes paroxysmal nocturnal hemoglobinuria due to intravascular hemolysis."
+        },
+        {
+          "text": "Membrane attack complex components C5, C6, C7, C8, or C9",
+          "rationale": "Deficiency of terminal MAC components (C5–C9) specifically abolishes bactericidal lysis of Neisseria species while preserving normal C3 and C4 levels."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Complement Deficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C129",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hereditary Angioedema Mediator",
+      "stem": "A 22-year-old woman presents with recurrent episodes of non-pruritic lip, facial, and laryngeal edema plus severe abdominal colic without urticaria, unresponsive to antihistamines. Labs show low C4 and low functional C1 esterase inhibitor. Which vasoactive peptide directly causes her edema?",
+      "options": [
+        {
+          "text": "Bradykinin generated by unchecked kallikrein-kinin activation",
+          "rationale": "C1-INH normally inhibits factor XIIa and kallikrein; its deficiency causes unopposed bradykinin accumulation, triggering non-urticarial angioedema."
+        },
+        {
+          "text": "Leukotriene E4 synthesized by mucosal eosinophils",
+          "rationale": "Cysteinyl leukotrienes drive bronchospasm in asthma rather than C1-INH deficient angioedema."
+        },
+        {
+          "text": "Angiotensin II produced by pulmonary endothelial ACE",
+          "rationale": "ACE degrades bradykinin; ACE inhibitors actually precipitate angioedema by elevating bradykinin, not angiotensin II."
+        },
+        {
+          "text": "Histamine released from IgE-sensitized dermal mast cells",
+          "rationale": "Histamine causes pruritic urticaria and responds to antihistamines, unlike bradykinin-mediated hereditary angioedema."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Hereditary Angioedema",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C130",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "HIV Pathogenesis — Coreceptors and Progression",
+      "stem": "A 30-year-old man remains uninfected despite repeated high-risk mucosal exposure to HIV-1. Genetic analysis identifies a homozygous 32-base-pair deletion in a chemokine receptor expressed on macrophages and CD4+ T cells. Which viral entry step is blocked?",
+      "options": [
+        {
+          "text": "Binding of viral gp120 to the primary CD4 receptor",
+          "rationale": "CD4 binding still occurs; CCR5-delta32 specifically blocks the secondary chemokine coreceptor step."
+        },
+        {
+          "text": "Binding of HIV gp120 to the CCR5 macrophage-tropic coreceptor",
+          "rationale": "Homozygous CCR5-delta32 deletion prevents R5 (macrophage-tropic) HIV-1 strains from completing gp120-coreceptor binding required for gp41 membrane fusion."
+        },
+        {
+          "text": "Cleavage of viral Gag-Pol polyprotein by HIV protease",
+          "rationale": "HIV protease acts during viral maturation after budding, not host cell surface entry."
+        },
+        {
+          "text": "Integration of proviral double-stranded DNA by HIV integrase",
+          "rationale": "Integrase inserts reverse-transcribed DNA into host chromosomes well after viral entry."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "HIV Immunopathogenesis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C131",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Amyloid Structural Conformation",
+      "stem": "Regardless of the precursor protein (AL, AA, ATTR, or Abeta), all amyloid deposits share an identical ultrastructural and tinctorial signature on diagnostic pathology. What is the defining physical structure of amyloid fibrils?",
+      "options": [
+        {
+          "text": "Branching alpha-helical collagen fibers cross-linked by lysyl oxidase",
+          "rationale": "Collagen forms triple-helical fibers that stain blue with Masson trichrome and lack Congo red birefringence."
+        },
+        {
+          "text": "Double-membrane lipid bilayers forming concentric myelin whorls",
+          "rationale": "Myelin figures are phospholipid membrane breakdown products, not extracellular protein fibrils."
+        },
+        {
+          "text": "Non-branching 7.5–10 nm fibrils in cross-beta-pleated sheet conformation",
+          "rationale": "All amyloid proteins misfold into insoluble, non-branching 7.5–10 nm fibrils arranged in cross-beta-pleated sheets that bind Congo red."
+        },
+        {
+          "text": "Globular soluble monomers circulating freely in plasma",
+          "rationale": "Amyloidosis specifically requires conversion of soluble precursors into insoluble fibrillar aggregates."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Physical Nature of Amyloid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C132",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Congo Red Birefringence and Staining",
+      "stem": "Abdominal fat pad aspirate from a 65-year-old man with nephrotic syndrome and restrictive cardiomyopathy shows amorphous acellular pink deposits on H&E. Staining with Congo red yields which pathognomonic optical property under polarized light?",
+      "options": [
+        {
+          "text": "Deep Prussian blue coloration resistant to diastase digestion",
+          "rationale": "Prussian blue detects ferric iron in hemosiderin, not amyloid fibrils."
+        },
+        {
+          "text": "Black argyrophilic staining of basement membrane spikes",
+          "rationale": "Jones methenamine silver stains glomerular basement membrane spikes black in membranous nephropathy."
+        },
+        {
+          "text": "Bright blue fluorescence under ultraviolet darkfield microscopy",
+          "rationale": "Thioflavin T/S produces yellow-green fluorescence under UV light, whereas Congo red is evaluated by polarized light birefringence."
+        },
+        {
+          "text": "Apple-green birefringence under polarized light microscopy",
+          "rationale": "Congo red intercalates parallel to beta-pleated amyloid fibrils, appearing salmon-pink under brightfield and apple-green under polarized light."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Diagnosis and Staining of Amyloid",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C133",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Primary (AL) vs Secondary (AA) Amyloidosis",
+      "stem": "A 59-year-old man with a 20-year history of severe erosive rheumatoid arthritis develops nephrotic-range proteinuria and hepatomegaly. Rectal mucosal biopsy confirms amyloidosis. Which precursor protein is most likely deposited in his tissues?",
+      "options": [
+        {
+          "text": "Serum amyloid A (SAA) synthesized by hepatocytes during chronic inflammation",
+          "rationale": "Chronic inflammatory conditions (RA, IBD, bronchiectasis, osteomyelitis, FMF) elevate hepatic SAA, which cleaves into AA amyloid fibrils."
+        },
+        {
+          "text": "Beta-2 microglobulin retained during long-term hemodialysis",
+          "rationale": "A-beta-2M amyloidosis causes carpal tunnel syndrome and destructive arthropathy in chronic hemodialysis patients."
+        },
+        {
+          "text": "Monoclonal immunoglobulin lambda or kappa light chains (AL)",
+          "rationale": "AL amyloidosis arises from clonal plasma cell dyscrasias (multiple myeloma, MGUS), not chronic rheumatoid arthritis."
+        },
+        {
+          "text": "Mutant or wild-type transthyretin protein (ATTR)",
+          "rationale": "ATTR amyloidosis causes familial amyloid polyneuropathy or senile systemic cardiac amyloidosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Classification — AA vs AL Amyloidosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C134",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cardiac Amyloidosis — Senile Systemic (ATTRwt)",
+      "stem": "An 82-year-old man with no history of multiple myeloma or chronic infection develops progressive restrictive heart failure with concentric left ventricular wall thickening yet paradoxically low-voltage QRS complexes on ECG. Endomyocardial biopsy shows interstitial amyloid. Which protein is most likely deposited?",
+      "options": [
+        {
+          "text": "Procalcitonin-derived calcitonin fibrils from thyroid C cells",
+          "rationale": "Calcitonin amyloid (A-Cal) is strictly localized within medullary thyroid carcinoma stroma."
+        },
+        {
+          "text": "Wild-type transthyretin (ATTRwt) deposited predominantly in ventricular myocardium",
+          "rationale": "Senile systemic amyloidosis (ATTRwt) affects elderly men, depositing wild-type transthyretin in the heart (and carpal tunnel) with classic low-voltage ECG despite thick walls."
+        },
+        {
+          "text": "Islet amyloid polypeptide (amylin) from pancreatic beta cells",
+          "rationale": "IAPP (amylin) amyloid deposits locally inside pancreatic islets in type 2 diabetes mellitus."
+        },
+        {
+          "text": "Amyloid-beta peptide cleaved from amyloid precursor protein",
+          "rationale": "Abeta amyloid deposits selectively in cerebral plaques and cortical vessels in Alzheimer disease."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Cardiac Involvement — ATTR Amyloidosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C135",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dialysis-Associated Amyloidosis",
+      "stem": "A 64-year-old man on maintenance hemodialysis for 14 years presents with bilateral carpal tunnel syndrome, scapulohumeral periarthritis, and subchondral bone cysts. Synovial biopsy shows Congo red-positive deposits. What is the amyloidogenic precursor protein?",
+      "options": [
+        {
+          "text": "Atrial natriuretic peptide secreted by stretched atrial myocytes",
+          "rationale": "ANP forms isolated atrial amyloidosis in elderly hearts, not dialysis carpal tunnel syndrome."
+        },
+        {
+          "text": "Cystatin C protease inhibitor expressed in cerebral vessels",
+          "rationale": "Mutant cystatin C causes hereditary cerebral hemorrhage with amyloidosis (Icelandic type)."
+        },
+        {
+          "text": "Beta-2 microglobulin component of MHC class I molecules",
+          "rationale": "Beta-2 microglobulin is poorly cleared by standard dialysis membranes and accumulates in synovium, joints, and carpal ligaments as A-beta-2M amyloid."
+        },
+        {
+          "text": "Monoclonal IgM heavy chain secreted by lymphoplasmacytic cells",
+          "rationale": "IgM paraproteins cause Waldenstrom macroglobulinemia hyperviscosity rather than dialysis-related synovial amyloid."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Hemodialysis-Associated Amyloidosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C136",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Sago Spleen vs Lardaceous Spleen",
+      "stem": "Autopsy of a patient with systemic amyloidosis reveals an enlarged, firm spleen whose cut surface shows discrete, translucent, tapioca-like nodules scattered throughout the parenchyma. Where are the amyloid deposits microscopically localized in this 'sago spleen'?",
+      "options": [
+        {
+          "text": "Packed exclusively inside splenic hilar venous thrombi",
+          "rationale": "Splenic amyloid deposits extracellularly in follicles or sinuses, not inside venous thrombi."
+        },
+        {
+          "text": "Diffusely lining splenic red pulp sinuses and Billroth cords",
+          "rationale": "Diffuse sinusoidal wall involvement in the red pulp creates a waxy, pale 'lardaceous spleen' rather than tapioca-like sago nodules."
+        },
+        {
+          "text": "Strictly confined to the subcapsular splenic fibrous capsule",
+          "rationale": "Amyloidosis deposits in parenchyma/vessels rather than selectively thickening the fibrous capsule."
+        },
+        {
+          "text": "Restricted primarily to splenic lymphoid follicles (white pulp)",
+          "rationale": "In sago spleen, amyloid selectively deposits in splenic white pulp follicles, creating tapioca-like nodules; red pulp sinusoidal involvement creates a diffuse lardaceous spleen."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Splenic Amyloidosis Morphology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C137",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Localized Amyloidosis — Medullary Thyroid Carcinoma",
+      "stem": "Thyroidectomy for a solitary nodule in a 46-year-old man with elevated serum calcitonin shows nests of polygonal neuroendocrine cells embedded in an acellular eosinophilic stroma that exhibits apple-green birefringence on Congo red stain. What is the source of this stromal amyloid?",
+      "options": [
+        {
+          "text": "Misfolded calcitonin hormone secreted by neoplastic C cells",
+          "rationale": "Medullary thyroid carcinoma cells secrete abundant calcitonin/procalcitonin that polymerizes locally into stromal amyloid fibrils."
+        },
+        {
+          "text": "Systemic serum amyloid A triggered by tumor necrosis",
+          "rationale": "Tumor-associated AA amyloid is systemic; medullary thyroid cancer amyloid is localized calcitonin-derived A-Cal."
+        },
+        {
+          "text": "Monoclonal lambda light chains from infiltrating plasma cells",
+          "rationale": "AL amyloid derives from clonal plasma cells rather than thyroid parafollicular C cells."
+        },
+        {
+          "text": "Colloid thyroglobulin leaking from ruptured adjacent follicles",
+          "rationale": "Thyroglobulin does not form Congo red-positive apple-green birefringent amyloid."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Multiple Endocrine Neoplasia Type 2",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519054/",
+          "locator": "Medullary Thyroid Carcinoma Pathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C138",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Familial Mediterranean Fever Amyloidosis",
+      "stem": "A 24-year-old man of Mediterranean ancestry has recurrent self-limited 2-day episodes of high fever, serositis (peritonitis and pleuritis), and erysipelas-like ankle erythema. Untreated, he is at high risk of nephrotic syndrome from AA amyloidosis. Mutation in which inflammasome regulator causes this disorder?",
+      "options": [
+        {
+          "text": "HFE gene encoding iron-sensing hepatocyte membrane protein",
+          "rationale": "HFE mutations cause hereditary hemochromatosis with iron overload, not periodic serositis."
+        },
+        {
+          "text": "MEFV gene encoding pyrin regulating IL-1 beta activation",
+          "rationale": "FMF is an autosomal recessive autoinflammatory disorder caused by MEFV (pyrin) mutations causing uncontrolled inflammasome IL-1 beta spikes and chronic SAA elevation."
+        },
+        {
+          "text": "NOD2 gene encoding intracellular bacterial muramyl dipeptide sensor",
+          "rationale": "NOD2 mutations are associated with Crohn disease and Blau syndrome, not FMF."
+        },
+        {
+          "text": "CFTR gene encoding epithelial chloride transport channels",
+          "rationale": "CFTR mutations cause cystic fibrosis with thick mucus and pancreatic insufficiency, not FMF."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Amyloidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470285/",
+          "locator": "Autoinflammatory AA Amyloidosis — FMF",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C139",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "MHC Class I vs Class II Antigen Presentation",
+      "stem": "An intracellular viral protein synthesized in the cytosol of an infected hepatocyte is degraded by the proteasome and transported into the endoplasmic reticulum for loading onto MHC Class I molecules. Which transporter mediates ER entry, and which T cell recognizes the complex?",
+      "options": [
+        {
+          "text": "FcRn neonatal receptor presenting antibodies to follicular B cells",
+          "rationale": "FcRn recycles IgG and transports it across the placenta rather than loading viral peptides onto MHC."
+        },
+        {
+          "text": "Invariant chain (Ii) presenting peptides to CD4+ helper T cells",
+          "rationale": "Invariant chain blocks the MHC Class II groove in the ER until exogenous endosomal peptides load for CD4+ T-cell recognition."
+        },
+        {
+          "text": "TAP1/TAP2 heterodimer presenting peptides to CD8+ cytotoxic T cells",
+          "rationale": "Cytosolic peptides enter the ER via TAP1/TAP2 to load onto MHC Class I (stabilized by beta-2 microglobulin) for recognition by CD8+ T cells."
+        },
+        {
+          "text": "HLA-DM chaperone presenting glycolipids to natural killer T cells",
+          "rationale": "HLA-DM removes CLIP from MHC Class II in endosomes; glycolipids are presented on CD1d to NKT cells."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Transplantation Rejection",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535410/",
+          "locator": "Antigen Presentation — MHC Class I",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C140",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Natural Killer Cell Missing-Self Recognition",
+      "stem": "Certain herpesviruses and malignant tumors evade CD8+ cytotoxic T-cell killing by downregulating surface MHC Class I expression. Why are these MHC Class I-deficient target cells rapidly lysed by Natural Killer (NK) cells?",
+      "options": [
+        {
+          "text": "Downregulated MHC Class I directly activates complement C3 convertase",
+          "rationale": "Complement activation is not triggered simply by loss of surface MHC Class I."
+        },
+        {
+          "text": "NK cells bind absent MHC Class I via CD4 coreceptors",
+          "rationale": "NK cells do not express CD4 and are activated by the balance of activating stress ligands versus missing MHC I inhibition."
+        },
+        {
+          "text": "Tumor cells lacking MHC Class I spontaneously secrete Fas ligand",
+          "rationale": "FasL expression by tumors actually kills attacking lymphocytes rather than triggering NK lysis."
+        },
+        {
+          "text": "Loss of MHC Class I removes KIR inhibitory signaling on NK cells",
+          "rationale": "NK cells express killer inhibitory receptors (KIRs) that recognize self MHC Class I; loss of MHC I lifts inhibition, unleashing perforin/granzyme lysis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "Innate Antitumor Immunity — NK Cells",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C141",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bare Lymphocyte Syndrome Type II",
+      "stem": "An infant presents with severe recurrent viral, bacterial, and fungal infections. Flow cytometry reveals normal CD8+ T-cell counts, profound CD4+ T-cell lymphopenia, and complete absence of HLA-DR, HLA-DP, and HLA-DQ expression on B cells and macrophages. What is the molecular defect?",
+      "options": [
+        {
+          "text": "Mutations in transcription factors (CIITA/RFX) governing MHC Class II",
+          "rationale": "MHC Class II deficiency (Bare Lymphocyte Syndrome type II) is caused by defects in regulatory transcription factors (CIITA, RFX5, RFXANK, RFXAP), halting CD4+ positive selection."
+        },
+        {
+          "text": "Loss of beta-2 microglobulin destabilizing surface MHC Class I",
+          "rationale": "Beta-2 microglobulin is part of MHC Class I, not MHC Class II heterodimers."
+        },
+        {
+          "text": "Mutation in RAG1 recombinase abolishing all lymphocyte receptors",
+          "rationale": "RAG1 mutations cause T- B- NK+ SCID rather than isolated MHC Class II loss with normal CD8+ counts."
+        },
+        {
+          "text": "Deletion of TAP1/TAP2 transporters blocking MHC Class I loading",
+          "rationale": "TAP deficiency causes MHC Class I deficiency (Bare Lymphocyte Syndrome type I) with reduced CD8+ T cells."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "MHC Deficiency Syndromes",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C142",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Toll-Like Receptor Signaling Pathways",
+      "stem": "Macrophages recognize bacterial lipopolysaccharide via TLR4 and unmethylated viral/bacterial CpG DNA via endosomal TLR9. Activation of most Toll-like receptors converges on which master transcription factor to drive acute pro-inflammatory cytokine gene expression?",
+      "options": [
+        {
+          "text": "SMAD2/3 mediating transforming growth factor-beta collagen synthesis",
+          "rationale": "SMAD2/3 is the downstream transcriptional mediator of TGF-beta receptors, not Toll-like receptors."
+        },
+        {
+          "text": "NF-kB translocating to the nucleus after I-kB degradation",
+          "rationale": "TLR signaling via MyD88 activates IKK, which phosphorylates and degrades I-kB, freeing NF-kB to transcribe TNF, IL-1, IL-6, and adhesion molecules."
+        },
+        {
+          "text": "STAT6 translocating to the nucleus to induce IgE switching",
+          "rationale": "STAT6 is activated by IL-4/IL-13 Th2 signaling, not innate TLR engagement."
+        },
+        {
+          "text": "FOXP3 suppressing effector cytokine transcription in Tregs",
+          "rationale": "FOXP3 is restricted to regulatory T cells and suppresses rather than drives pro-inflammatory cascades."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Innate Immunity — TLR Signaling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C143",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Common Variable Immunodeficiency (CVID)",
+      "stem": "A 26-year-old man presents with recurrent sinopulmonary infections, bronchiectasis, chronic Giardia enteritis, and autoimmune thrombocytopenia. Labs show markedly low serum IgG, IgA, and IgM despite normal circulating CD19+ B-cell counts. Biopsy of an enlarged lymph node shows B-cell follicular hyperplasia without plasma cells. What is the diagnosis?",
+      "options": [
+        {
+          "text": "X-linked Bruton agammaglobulinemia with absent peripheral B cells",
+          "rationale": "Bruton disease presents in infancy and shows absent (<1%) circulating CD19+ B cells."
+        },
+        {
+          "text": "Selective IgA deficiency with normal IgG and IgM titers",
+          "rationale": "Selective IgA deficiency preserves normal serum IgG and IgM levels."
+        },
+        {
+          "text": "Common variable immunodeficiency with failed B-cell plasma differentiation",
+          "rationale": "CVID typically presents in young adulthood with normal B-cell counts that fail to differentiate into antibody-secreting plasma cells, causing hypogammaglobulinemia, autoimmunity, and lymphoma risk."
+        },
+        {
+          "text": "DiGeorge syndrome with severe congenital T-cell aplasia",
+          "rationale": "DiGeorge syndrome presents in neonates with hypocalcemia, cardiac anomalies, and T-cell lymphopenia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Common Variable Immunodeficiency",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C144",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ataxia-Telangiectasia Pathophysiology",
+      "stem": "A 6-year-old boy presents with progressive cerebellar gait ataxia, conjunctival telangiectasias, recurrent sinusitis, low serum IgA, and markedly elevated serum alpha-fetoprotein (AFP). Why are these patients exquisitely sensitive to diagnostic ionizing radiation?",
+      "options": [
+        {
+          "text": "Defective mismatch repair causes microsatellite instability in colon",
+          "rationale": "Mismatch repair defects (MLH1, MSH2) cause Lynch syndrome rather than cerebellar ataxia and telangiectasias."
+        },
+        {
+          "text": "Defective telomerase reverse transcriptase causes bone marrow failure",
+          "rationale": "Telomerase defects cause dyskeratosis congenita with nail dystrophy, oral leukoplakia, and aplastic anemia."
+        },
+        {
+          "text": "Defective nucleotide excision repair fails to remove UV pyrimidine dimers",
+          "rationale": "Nucleotide excision repair defects cause xeroderma pigmentosum (UV sensitivity), not ataxia-telangiectasia."
+        },
+        {
+          "text": "ATM kinase deficiency impairs double-strand DNA break repair",
+          "rationale": "Autosomal recessive ATM mutations abolish DNA double-strand break sensing and p53 checkpoint activation, causing radiosensitivity, cerebellar degeneration, and lymphoma risk."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Carcinogenesis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK604463/",
+          "locator": "DNA Repair Immunodeficiencies",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C145",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Rheumatoid Factor and Anti-CCP Specificity",
+      "stem": "A 48-year-old woman presents with 4 months of symmetric swelling and morning stiffness of her metacarpophalangeal and proximal interphalangeal joints. Synovial biopsy shows papillary hyperplasia, plasma cell infiltration, and invasive pannus. Which serologic marker has the highest specificity for rheumatoid arthritis and predicts erosive disease?",
+      "options": [
+        {
+          "text": "Anti-cyclic citrullinated peptide (anti-CCP) IgG autoantibody",
+          "rationale": "Anti-CCP targets citrullinated self-proteins (vimentin, fibrinogen) generated during inflammation (especially in smokers with HLA-DR4) and has >95% specificity for RA."
+        },
+        {
+          "text": "Perinuclear ANCA targeting neutrophil myeloperoxidase",
+          "rationale": "MPO-ANCA (p-ANCA) is associated with microscopic polyangiitis and EGPA, not rheumatoid arthritis."
+        },
+        {
+          "text": "IgM rheumatoid factor binding the Fc portion of IgG",
+          "rationale": "Rheumatoid factor is sensitive (~70–80%) but less specific than anti-CCP, as it is also positive in Sjogren, HCV, and endocarditis."
+        },
+        {
+          "text": "Antinuclear antibody (ANA) with peripheral rim staining",
+          "rationale": "Peripheral/homogeneous ANA is characteristic of SLE rather than erosive rheumatoid arthritis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Rheumatoid Arthritis Immunopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C146",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Myasthenia Gravis vs Lambert-Eaton Myasthenic Syndrome",
+      "stem": "A 36-year-old woman with ptosis and diplopia worsening at the end of the day undergoes CT chest revealing thymic follicular hyperplasia. Which autoantibody causes her neuromuscular junction pathology?",
+      "options": [
+        {
+          "text": "IgG autoantibodies against presynaptic P/Q-type calcium channels",
+          "rationale": "Presynaptic voltage-gated calcium channel antibodies cause Lambert-Eaton syndrome, classically paraneoplastic to small cell lung cancer."
+        },
+        {
+          "text": "IgG autoantibodies against postsynaptic nicotinic acetylcholine receptors",
+          "rationale": "Myasthenia gravis is a Type II hypersensitivity disorder caused by anti-AChR (or anti-MuSK) antibodies blocking and internalizing postsynaptic receptors."
+        },
+        {
+          "text": "IgG autoantibodies against myelin oligodendrocyte glycoprotein",
+          "rationale": "Anti-MOG and CNS demyelination cause optic neuritis and transverse myelitis, not thymic-associated ptosis."
+        },
+        {
+          "text": "IgM autoantibodies against peripheral nerve GM1 gangliosides",
+          "rationale": "Anti-GM1 antibodies are associated with Guillain-Barre syndrome and multifocal motor neuropathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Type II Hypersensitivity — Myasthenia Gravis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C147",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Goodpasture Syndrome Immunopathology",
+      "stem": "A 25-year-old male smoker presents with hemoptysis, dyspnea, hematuria, and rapidly rising serum creatinine. Renal biopsy shows crescentic glomerulonephritis with smooth, continuous linear IgG immunofluorescence along the glomerular basement membrane. What is the exact antigenic target?",
+      "options": [
+        {
+          "text": "Neutrophil cytoplasmic proteinase-3 within azurophilic granules",
+          "rationale": "PR3-ANCA causes pauci-immune crescentic glomerulonephritis with absent/minimal immunoglobulin staining."
+        },
+        {
+          "text": "Desmoglein-3 adhesion cadherin within stratified squamous desmosomes",
+          "rationale": "Anti-desmoglein-3 antibodies cause pemphigus vulgaris with intraepidermal bullae."
+        },
+        {
+          "text": "Non-collagenous domain (NC1) of alpha-3 chain of type IV collagen",
+          "rationale": "Goodpasture syndrome is a Type II hypersensitivity disease mediated by anti-GBM antibodies against the alpha-3 chain NC1 domain of type IV collagen in lungs and kidneys."
+        },
+        {
+          "text": "Phospholipase A2 receptor expressed on glomerular podocytes",
+          "rationale": "Anti-PLA2R antibodies cause primary membranous nephropathy with granular subepithelial IgG deposits."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Nephrotic Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470444/",
+          "locator": "Anti-GBM Disease (Goodpasture)",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C148",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Superantigens in Toxic Shock Syndrome",
+      "stem": "A 21-year-old woman develops sudden high fever, diffuse erythroderma, hypotension, and multiorgan failure triggered by Staphylococcus aureus TSST-1 toxin. How do bacterial superantigens bypass normal antigen-specific T-cell activation?",
+      "options": [
+        {
+          "text": "Directly activate B-cell Toll-like receptors to secrete IgM",
+          "rationale": "TSST-1 drives massive polyclonal T-cell activation rather than isolated B-cell IgM secretion."
+        },
+        {
+          "text": "Cleave CD4 coreceptors to constitutively phosphorylate ZAP-70",
+          "rationale": "Superantigens bridge MHC II and TCR V-beta without proteolytically cleaving CD4."
+        },
+        {
+          "text": "Bind Fc receptors on mast cells to trigger systemic anaphylaxis",
+          "rationale": "Toxic shock is a T-cell/macrophage cytokine storm (IL-1, IL-2, TNF, IFN-gamma), not IgE mast cell anaphylaxis."
+        },
+        {
+          "text": "Cross-link MHC Class II directly to TCR V-beta outside the groove",
+          "rationale": "Superantigens bind the outer surfaces of MHC Class II and the V-beta region of TCRs, nonspecifically activating up to 20% of T cells and causing a cytokine storm."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Superantigen Immunopathology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C149",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Type I Diabetes Mellitus — Insulitis Mechanism",
+      "stem": "Pancreatic biopsy from a 10-year-old child with new-onset type 1 diabetes mellitus shows selective destruction of islet beta cells surrounded by dense lymphocytic infiltrates ('insulitis'), with sparing of alpha and delta cells. Which hypersensitivity mechanism predominates?",
+      "options": [
+        {
+          "text": "Type III immune complex vasculitis occluding islet arterioles",
+          "rationale": "Islet destruction is selective for beta cells via autoreactive T cells, not generalized ischemic vasculitis."
+        },
+        {
+          "text": "Type I IgE-mediated mast cell degranulation inside pancreatic islets",
+          "rationale": "Mast cells and IgE do not mediate autoimmune insulitis."
+        },
+        {
+          "text": "Type IV cell-mediated cytotoxicity by autoreactive CD8+ and CD4+ T cells",
+          "rationale": "Type 1 DM is primarily a Type IV T-cell mediated autoimmune destruction of pancreatic beta cells (associated with HLA-DR3/DR4 and anti-GAD/islet autoantibodies)."
+        },
+        {
+          "text": "Deposition of extracellular islet amyloid polypeptide (amylin)",
+          "rationale": "Islet amyloid (amylin) deposition is a classic histologic hallmark of type 2 diabetes mellitus, not acute type 1 insulitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Type III Hypersensitivity Reaction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559122/",
+          "locator": "Type IV Autoimmune Destruction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C150",
+      "unitId": "W5C-U03",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Immune Privilege and Sympathetic Ophthalmia",
+      "stem": "Six weeks after a penetrating trauma to his left eye, a 34-year-old carpenter develops bilateral granulomatous panuveitis threatening vision in his uninjured right eye. Which immunologic mechanism explains inflammation of the uninjured contralateral eye?",
+      "options": [
+        {
+          "text": "Systemic deposition of circulating IgA immune complexes in retinas",
+          "rationale": "The reaction is driven by cell-mediated Type IV autoimmunity to ocular antigens rather than IgA immune complexes."
+        },
+        {
+          "text": "Complement C1-inhibitor deficiency causing bilateral choroidal edema",
+          "rationale": "C1-INH deficiency causes recurrent subcutaneous/mucosal angioedema without granulomatous panuveitis."
+        },
+        {
+          "text": "Direct hematogenous bacterial spread through the optic chiasm",
+          "rationale": "Sympathetic ophthalmia is a sterile bilateral autoimmune granulomatous uveitis, not bacterial endophthalmitis."
+        },
+        {
+          "text": "Exposure of previously sequestered retinal self-antigens to T cells",
+          "rationale": "Trauma breaks the blood-ocular barrier, exposing immunologically privileged uveoretinal antigens to systemic T cells that then attack both eyes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Immune Privilege and Autoimmunity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

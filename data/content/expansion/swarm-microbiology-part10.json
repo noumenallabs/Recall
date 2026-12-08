@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-microbiology-part10",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5E451",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Entamoeba histolytica Invasive Dysentery",
+      "stem": "A 32-year-old man presents with bloody mucoid stools, right lower quadrant pain, and fever. Stool wet mount shows motile trophozoites with finger-like pseudopodia, a central karyosome, and INGESTED RED BLOOD CELLS (erythrophagocytosis). What is the infective stage and treatment?",
+      "options": [
+        {
+          "text": "Motile trophozoite; oral metronidazole monotherapy alone",
+          "rationale": "Trophozoites are destroyed by gastric acid (cysts are infective), and metronidazole alone leaves luminal cysts causing relapse."
+        },
+        {
+          "text": "Uninucleate oocyst; oral albendazole for 3 days",
+          "rationale": "Oocysts belong to coccidian protozoa (Cryptosporidium), not Entamoeba."
+        },
+        {
+          "text": "Quadrinucleate mature cyst; metronidazole followed by paromomycin",
+          "rationale": "Erythrophagocytosis is pathognomonic for pathogenic Entamoeba histolytica (distinguishing it from commensal E. dispar); transmission occurs via quadrinucleate cysts, and invasive disease requires a tissue amebicide (metronidazole/tinidazole) PLUS a luminal agent (paromomycin/diloxanide) to eradicate cysts."
+        },
+        {
+          "text": "Binucleate cyst; oral praziquantel single dose",
+          "rationale": "Praziquantel treats trematodes and cestodes, not protozoal amebiasis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E452",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Amebic Liver Abscess Anchovy-Sauce Pus",
+      "stem": "A 44-year-old man returning from rural India presents with fever, right upper quadrant pain, and a solitary 7-cm abscess in the posterosuperior right hepatic lobe. Aspiration yields sterile, odorless, reddish-brown 'anchovy-sauce' fluid. Why are trophozoites rarely found in the central fluid?",
+      "options": [
+        {
+          "text": "Trophozoites are completely killed by liver bile salts",
+          "rationale": "Trophozoites actively invade hepatic parenchyma at the advancing margin of the abscess."
+        },
+        {
+          "text": "The abscess is caused solely by bacterial endotoxin",
+          "rationale": "Amebic liver abscess is a sterile protozoal cytolytic necrosis, not bacterial endotoxin."
+        },
+        {
+          "text": "Trophozoites transform into dormant cysts in liver",
+          "rationale": "Entamoeba histolytica NEVER encysts in extraintestinal tissues like the liver."
+        },
+        {
+          "text": "Trophozoites reside in the necrotic abscess wall margin",
+          "rationale": "Central 'anchovy-sauce' fluid consists of liquefied necrotic hepatocytes and blood; live E. histolytica trophozoites are found mainly in the peripheral advancing wall. Serum anti-amebic antibodies are >95% positive, and oral/IV metronidazole (+ luminal paromomycin) usually cures it without drainage."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E453",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Giardia duodenalis Falling-Leaf Motility",
+      "stem": "Ten days after drinking unfiltered mountain stream water while camping, a 26-year-old hiker develops foul-smelling, greasy, floating stools (steatorrhea), bloating, and flatulence without blood. Stool exam shows pear-shaped, binucleate, flagellated trophozoites ('smiling old man face') with falling-leaf motility. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Oral tinidazole or metronidazole",
+          "rationale": "Giardia duodenalis (lamblia) attaches to duodenal/jejunal microvilli via its ventral sucking disc causing villous blunting and fat malabsorption (especially severe in IgA deficiency); stool antigen ELISA is most sensitive, and tinidazole/metronidazole is first-line."
+        },
+        {
+          "text": "Oral albendazole single 400 mg dose",
+          "rationale": "Single-dose albendazole treats Ascaris/hookworm/pinworm, not Giardia (requires 5 days if used as alternative)."
+        },
+        {
+          "text": "Oral ivermectin single dose",
+          "rationale": "Ivermectin treats Strongyloides and scabies/onchocerciasis, not protozoal Giardia."
+        },
+        {
+          "text": "Oral ciprofloxacin for 5 days",
+          "rationale": "Fluoroquinolones have zero activity against protozoal Giardia lamblia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E454",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Trichomonas vaginalis Strawberry Cervix",
+      "stem": "A 25-year-old woman presents with copious, frothy, yellow-green malodorous vaginal discharge (pH 6.0) and punctate cervical hemorrhages ('strawberry cervix'). Wet mount reveals jerky, twitching, pear-shaped flagellated trophozoites. Does Trichomonas vaginalis form a cyst stage?",
+      "options": [
+        {
+          "text": "Forms quadrinucleate cysts transmitted via toilet seats",
+          "rationale": "T. vaginalis has NO cyst stage and cannot survive drying."
+        },
+        {
+          "text": "No cyst stage; exists strictly as trophozoite",
+          "rationale": "Trichomonas vaginalis has NO cyst stage and is transmitted strictly sexually as a motile trophozoite (4 anterior flagella + undulating membrane + axostyle); treat BOTH the patient and sexual partner(s) with oral metronidazole or tinidazole."
+        },
+        {
+          "text": "Forms acid-fast oocysts requiring nitazoxanide",
+          "rationale": "Acid-fast oocysts belong to Cryptosporidium, not Trichomonas."
+        },
+        {
+          "text": "Forms spores treated with single-dose fluconazole",
+          "rationale": "Fluconazole treats Candida yeast, not protozoal Trichomonas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E455",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Naegleria fowleri Primary Amebic Meningoencephalitis",
+      "stem": "Five days after diving into a warm, stagnant freshwater lake in summer, a healthy 15-year-old boy develops abrupt severe frontal headache, anosmia, fever, and coma progressing rapidly to death. CSF shows neutrophils, low glucose, negative Gram stain, and motile ameboid trophozoites. How did the parasite enter the brain?",
+      "options": [
+        {
+          "text": "Hematogenous spread from skin abrasion",
+          "rationale": "Hematogenous spread causing subacute Granulomatous Amebic Encephalitis (GAE) in immunocompromised hosts is caused by Acanthamoeba and Balamuthia, not Naegleria."
+        },
+        {
+          "text": "Bite of infected freshwater Culex mosquito",
+          "rationale": "Naegleria is a free-living freshwater ameba with no arthropod vector."
+        },
+        {
+          "text": "Across olfactory neuroepithelium and cribriform plate",
+          "rationale": "Naegleria fowleri ('brain-eating ameba') is a thermophilic free-living freshwater ameba that invades nasal olfactory mucosa, migrates along olfactory nerves through the cribriform plate, and causes >95% fatal Primary Amebic Meningoencephalitis (PAM); treat emergently with miltefosine + amphotericin B + rifampin + fluconazole + azithromycin."
+        },
+        {
+          "text": "Ingestion of contaminated undercooked freshwater fish",
+          "rationale": "Undercooked freshwater fish transmits Diphyllobothrium latum and Clonorchis sinensis, not Naegleria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E456",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Acanthamoeba Contact Lens Keratitis",
+      "stem": "A 24-year-old soft contact lens wearer who rinses his lenses with tap water develops excruciating eye pain out of proportion to exam findings, radial keratoneuritis, and a ring-shaped corneal stromal infiltrate. Corneal scraping plated on non-nutrient agar seeded with E. coli grows double-walled polygonal cysts. What is the pathogen?",
+      "options": [
+        {
+          "text": "Naegleria fowleri (flagellated freshwater ameba)",
+          "rationale": "Naegleria causes acute fatal PAM after freshwater diving, not contact lens keratitis."
+        },
+        {
+          "text": "Pseudomonas aeruginosa (Gram-negative rod)",
+          "rationale": "Pseudomonas causes rapid purulent corneal melting but does not form double-walled polygonal cysts on E. coli-seeded non-nutrient agar."
+        },
+        {
+          "text": "Onchocerca volvulus (microfilarial river blindness)",
+          "rationale": "Onchocerca is transmitted by Simulium blackflies in Africa/Latin America, not contact lens tap water."
+        },
+        {
+          "text": "Acanthamoeba species (star-shaped cysts, acanthopodia)",
+          "rationale": "Acanthamoeba causes painful ring-infiltrate keratitis in contact lens wearers exposed to tap/pool water (and GAE in immunocompromised hosts); trophozoites have spine-like acanthopodia, cysts are double-walled/stellate, and non-nutrient agar with E. coli lawn is the classic culture."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E457",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Visceral Leishmaniasis (Kala-Azar) in India",
+      "stem": "A 28-year-old man from Bihar presents with 3 months of double-quotidian fever, massive splenomegaly, weight loss, pancytopenia, hypergammaglobulinemia, and darkened skin. Splenic/bone marrow aspirate shows macrophages filled with oval amastigotes having a nucleus and rod-shaped kinetoplast (LD bodies). What is the vector, rapid test, and single-dose Indian treatment?",
+      "options": [
+        {
+          "text": "Phlebotomus argentipes sandfly; rK39 strip; liposomal amphotericin B",
+          "rationale": "Indian visceral leishmaniasis (Leishmania donovani) is transmitted by the female sandfly Phlebotomus argentipes (promastigote infective stage, cultured on NNN medium); rK39 immunochromatographic dipstick is highly sensitive, and single-dose IV liposomal amphotericin B (10 mg/kg) is first-line in India."
+        },
+        {
+          "text": "Anopheles stephensi mosquito; PfHRP2; chloroquine",
+          "rationale": "Anopheles transmits malaria (PfHRP2 test), not visceral leishmaniasis."
+        },
+        {
+          "text": "Glossina tsetse fly; CATT card; suramin",
+          "rationale": "Tsetse flies transmit Trypanosoma brucei (African sleeping sickness)."
+        },
+        {
+          "text": "Triatoma reduviid bug; xenodiagnosis; benznidazole",
+          "rationale": "Reduviid kissing bugs transmit Trypanosoma cruzi (Chagas disease)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Leishmaniasis",
+          "url": "https://www.cdc.gov/dpdx/leishmaniasis/index.html",
+          "locator": "Clinical Presentation and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E458",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Post-Kala-Azar Dermal Leishmaniasis (PKDL)",
+      "stem": "Two years after apparent clinical cure of visceral leishmaniasis in eastern India, a patient develops asymptomatic hypopigmented macules and erythematous nodules around the mouth, nose, and chin, without fever or splenomegaly. Why is PKDL epidemiologically critical?",
+      "options": [
+        {
+          "text": "Represents malignant transformation into Kaposi sarcoma",
+          "rationale": "PKDL is a non-malignant cutaneous persistence of Leishmania donovani amastigotes."
+        },
+        {
+          "text": "Skin nodules harbor amastigotes serving as inter-epidemic reservoir",
+          "rationale": "PKDL occurs in 5–15% of treated Indian kala-azar patients; because Indian L. donovani is strictly anthroponotic (no animal reservoir), untreated PKDL patients act as the chronic infectious reservoir maintaining sandfly transmission (treat with 12 weeks oral miltefosine)."
+        },
+        {
+          "text": "Indicates coinfection with Mycobacterium leprae",
+          "rationale": "Although PKDL mimics lepromatous leprosy clinically, skin biopsy shows LD bodies (not acid-fast bacilli)."
+        },
+        {
+          "text": "Confers lifelong herd immunity without infectivity",
+          "rationale": "PKDL lesions are highly infectious to feeding Phlebotomus sandflies."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Leishmaniasis",
+          "url": "https://www.cdc.gov/dpdx/leishmaniasis/index.html",
+          "locator": "Clinical Presentation and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E459",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Trypanosoma cruzi (Chagas Disease)",
+      "stem": "A 48-year-old immigrant from rural Bolivia presents with dilated cardiomyopathy, right bundle branch block, achalasia-like megaesophagus, and megacolon. How is Trypanosoma cruzi transmitted by the Triatomine ('kissing') bug?",
+      "options": [
+        {
+          "text": "Direct injection of salivary sporozoites during bite",
+          "rationale": "Salivary bite injection occurs in malaria (Anopheles) and African trypanosomiasis (tsetse fly), NOT Chagas disease (stercorarian fecal transmission)."
+        },
+        {
+          "text": "Ingestion of raw pork containing cysticerci",
+          "rationale": "Raw pork transmits Taenia solium taeniasis, not Chagas disease."
+        },
+        {
+          "text": "Rubbing infected bug feces (metacyclic trypomastigotes) into bite/conjunctiva",
+          "rationale": "Triatomine reduviid bugs defecate while feeding at night; scratching fecal metacyclic trypomastigotes into the bite or eye causes unilateral painless periorbital edema (Romana sign), followed years later by destruction of autonomic myenteric/cardiac plexuses (treat acute disease with benznidazole or nifurtimox)."
+        },
+        {
+          "text": "Percutaneous penetration of freshwater cercariae",
+          "rationale": "Freshwater cercariae transmit Schistosoma species."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E460",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Plasmodium falciparum Cerebral Malaria",
+      "stem": "A 22-year-old traveler returning from Odisha presents with coma, severe anemia, hypoglycemia, and blackwater hemoglobinuria. Thin blood smear shows multiple delicate ring forms ('headphone/accolé' forms) per normocytic RBC and banana-shaped gametocytes. What causes cerebral microvascular obstruction?",
+      "options": [
+        {
+          "text": "Direct invasion of cerebral neurons by hypnozoites",
+          "rationale": "P. falciparum does NOT form hepatic hypnozoites and does not directly invade neurons."
+        },
+        {
+          "text": "IgE-mediated mast cell degranulation in meninges",
+          "rationale": "Cerebral malaria is caused by parasitized RBC cytoadherence/sequestration and TNF-alpha inflammation, not IgE mast cells."
+        },
+        {
+          "text": "Complement C5-C9 lysis of vascular endothelial cells",
+          "rationale": "Microvascular plugging by PfEMP1-expressing infected RBCs is the primary driver of cerebral malaria."
+        },
+        {
+          "text": "PfEMP1 knobs mediating cytoadherence and rosetting in capillaries",
+          "rationale": "P. falciparum infects RBCs of ALL ages (high parasitemia) and expresses PfEMP1 on surface knobs that bind endothelial ICAM-1/CD36, causing capillary sequestration, cerebral ischemia, and lactic acidosis; treat severe malaria immediately with IV artesunate."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Fact Sheet — Vector-Borne Diseases",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases",
+          "locator": "Malaria and Parasitic Vectors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E461",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Plasmodium vivax Relapse & Duffy Antigen",
+      "stem": "Four months after completing chloroquine treatment for Plasmodium vivax malaria (with enlarged RBCs showing Schuffner dots), a patient suffers a relapse without re-exposure. Which dormant hepatic stage caused the relapse, and which drug eradicates it (after G6PD screening)?",
+      "options": [
+        {
+          "text": "Hepatic hypnozoites; oral primaquine (14 days) or tafenoquine",
+          "rationale": "P. vivax and P. ovale form dormant liver hypnozoites causing true relapses; radical cure requires primaquine (or single-dose tafenoquine) AFTER excluding G6PD deficiency to prevent severe hemolytic anemia. (Note: West Africans lacking RBC Duffy Fy(a-b-) antigen are naturally resistant to P. vivax.)"
+        },
+        {
+          "text": "Splenic schizonts; intravenous quinine sulfate",
+          "rationale": "Quinine/chloroquine clear blood schizonts only and cannot eradicate dormant liver hypnozoites."
+        },
+        {
+          "text": "Bone marrow gametocytes; oral doxycycline",
+          "rationale": "Doxycycline does not eradicate hepatic hypnozoites."
+        },
+        {
+          "text": "Circulating sporozoites; single-dose sulfadoxine",
+          "rationale": "Sporozoites clear from blood within an hour; dormant liver hypnozoites require 8-aminoquinolines (primaquine/tafenoquine)."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Fact Sheet — Vector-Borne Diseases",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases",
+          "locator": "Malaria and Parasitic Vectors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E462",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Plasmodium knowlesi Quotidian Malaria",
+      "stem": "A forest ranger in Malaysian Borneo develops daily (24-hour) high fever spikes and rapid hyperparasitemia. Blood smear shows band-form trophozoites mimicking P. malariae alongside multiple ring forms mimicking P. falciparum. Which zoonotic macaque malaria species is this?",
+      "options": [
+        {
+          "text": "Plasmodium malariae (72-hour quartan cycle)",
+          "rationale": "P. malariae has a slow 72-hour quartan cycle, low parasitemia, and causes nephrotic syndrome (immune complex), not rapid daily hyperparasitemia."
+        },
+        {
+          "text": "Plasmodium knowlesi (24-hour quotidian cycle)",
+          "rationale": "Plasmodium knowlesi (the 'fifth human malaria', macaque reservoir in Southeast Asia) has a unique 24-hour asexual erythrocytic cycle (quotidian fever), enabling explosive potentially fatal parasitemia; PCR confirms diagnosis and IV artesunate/ACT treats it."
+        },
+        {
+          "text": "Plasmodium ovale (48-hour tertian cycle)",
+          "rationale": "P. ovale has a 48-hour tertian cycle with fimbriated oval RBCs and James/Schuffner dots."
+        },
+        {
+          "text": "Babesia microti (tick-borne Maltese cross)",
+          "rationale": "Babesia is tick-borne (Ixodes), lacks hemozoin pigment, and forms intraerythrocytic Maltese-cross tetrads."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Fact Sheet — Vector-Borne Diseases",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases",
+          "locator": "Malaria and Parasitic Vectors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E463",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Toxoplasma gondii CNS Reactivation & Cats",
+      "stem": "An HIV-positive woman (CD4 55/mm³) who cleans her pet cat's litter box develops seizures and hemiparesis. Brain MRI shows multiple ring-enhancing lesions in the basal ganglia with surrounding edema. What is the infective stage shed in cat feces and the first-line treatment?",
+      "options": [
+        {
+          "text": "Cercariae larvae; oral praziquantel",
+          "rationale": "Cercariae and praziquantel apply to Schistosoma trematodes, not Toxoplasma."
+        },
+        {
+          "text": "Filariform larvae; oral ivermectin",
+          "rationale": "Filariform larvae and ivermectin apply to Strongyloides stercoralis."
+        },
+        {
+          "text": "Sporulated oocysts; pyrimethamine plus sulfadiazine plus leucovorin",
+          "rationale": "Cats are the definitive host shedding oocysts in feces (humans also acquire bradyzoite tissue cysts from undercooked meat); CNS toxoplasmosis at CD4 <100 is treated with pyrimethamine + sulfadiazine + folinic acid (leucovorin) to prevent marrow toxicity (or high-dose TMP-SMX)."
+        },
+        {
+          "text": "Encapsulated yeasts; liposomal amphotericin B",
+          "rationale": "Amphotericin B treats fungal cryptococcosis, not protozoal toxoplasmosis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E464",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cryptosporidium parvum AIDS Diarrhea",
+      "stem": "An untreated HIV-positive man (CD4 70/mm³) has chronic, voluminous, watery diarrhea lasting 5 weeks. Stool stained with modified Kinyoun acid-fast (1% H2SO4) stain shows round, bright red-pink 4–6 micrometer oocysts containing four sporozoites. What is the key management?",
+      "options": [
+        {
+          "text": "Oral TMP-SMX cures 100% rapidly like Cystoisospora",
+          "rationale": "TMP-SMX effectively treats Cyclospora and Cystoisospora (Isospora), but has ZERO activity against Cryptosporidium."
+        },
+        {
+          "text": "Chlorination of drinking water kills all oocysts",
+          "rationale": "Cryptosporidium oocysts resist routine municipal chlorination and require filtration (<=1 micrometer) or boiling."
+        },
+        {
+          "text": "Oral metronidazole for 7 days eradicates oocysts",
+          "rationale": "Metronidazole is ineffective against coccidian Cryptosporidium."
+        },
+        {
+          "text": "Initiate ART for immune reconstitution",
+          "rationale": "Cryptosporidium parvum/hominis oocysts are immediately infectious, chlorine-resistant, and acid-fast (4–6 micrometers, vs Cyclospora 8–10 micrometers, Cystoisospora 20–30 micrometers oval); in AIDS, restoring CD4 counts with ART is the ONLY reliably curative measure (nitazoxanide is approved for immunocompetent hosts)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E465",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Taenia solium Neurocysticercosis",
+      "stem": "A 24-year-old strict vegetarian from northern India presents with new-onset focal seizures. Brain MRI shows a solitary 1-cm cystic parenchymal ring-enhancing lesion containing an eccentric bright dot (scolex). How did a vegetarian acquire neurocysticercosis?",
+      "options": [
+        {
+          "text": "Fecal-oral ingestion of Taenia solium eggs (not pork)",
+          "rationale": "Ingesting undercooked pork containing Cysticercus cellulosae causes intestinal TAENIASIS (adult tapeworm), whereas fecal-oral ingestion of Taenia solium EGGS (from contaminated raw vegetables/water or autoinfection) makes humans the intermediate host causing NEUROCYSTICERCOSIS (starry-sky/scolex MRI); treat with albendazole + corticosteroids (and antiepileptics)."
+        },
+        {
+          "text": "Accidental ingestion of Taenia saginata beef larvae",
+          "rationale": "Taenia saginata NEVER causes human cysticercosis."
+        },
+        {
+          "text": "Percutaneous penetration of larval hooks from soil",
+          "rationale": "T. solium eggs are acquired strictly by fecal-oral ingestion, never skin penetration."
+        },
+        {
+          "text": "Bite of an infected Phlebotomus sandfly",
+          "rationale": "Sandflies transmit Leishmania, not cestode tapeworms."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Taeniasis",
+          "url": "https://www.cdc.gov/dpdx/taeniasis/index.html",
+          "locator": "Morphology and Cysticercosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E466",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Echinococcus granulosus Hydatid Cyst",
+      "stem": "A sheep herder presents with right upper quadrant fullness and eosinophilia. Abdominal CT shows a 9-cm unilocular liver cyst with peripheral calcifications and internal daughter cysts ('rosette' / 'wheel-spoke' pattern). Why is blind diagnostic needle aspiration hazardous?",
+      "options": [
+        {
+          "text": "Fluid contains infectious viral particles like Ebola",
+          "rationale": "Hydatid cysts are cestode larval cysts (Echinococcus), not viruses."
+        },
+        {
+          "text": "Cyst fluid spillage risks fatal anaphylaxis and secondary seeding",
+          "rationale": "Dogs are definitive hosts and sheep intermediate hosts; humans are accidental dead-end intermediate hosts ingesting E. granulosus eggs. Hydatid fluid is highly antigenic—rupture or careless puncture risks IgE-mediated anaphylactic shock and peritoneal seeding of protoscolices (hydatid sand); treat with albendazole plus PAIR or pericystectomy."
+        },
+        {
+          "text": "Needle puncture converts it into bacterial gas gangrene",
+          "rationale": "The acute hazard of hydatid cyst rupture is anaphylactic shock and secondary echinococcosis."
+        },
+        {
+          "text": "Aspiration immediately triggers cerebral malaria",
+          "rationale": "Hydatid cyst rupture does not cause malaria."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Echinococcosis",
+          "url": "https://www.cdc.gov/dpdx/echinococcosis/index.html",
+          "locator": "Life Cycle and Diagnosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E467",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Diphyllobothrium latum Vitamin B12 Deficiency",
+      "stem": "A 45-year-old chef who frequently tastes raw freshwater pike and salmon develops macrocytic megaloblastic anemia (MCV 118 fL), subacute combined degeneration of the spinal cord, and passes broad tapeworm proglottids wider than they are long. Stool shows operculated eggs with a small terminal knob. What is the tapeworm and treatment?",
+      "options": [
+        {
+          "text": "Taenia saginata; oral albendazole for 28 days",
+          "rationale": "T. saginata is acquired from raw beef, has >12 lateral uterine branches, non-operculated radially striated eggs, and does not cause B12 deficiency."
+        },
+        {
+          "text": "Hymenolepis nana; oral ivermectin",
+          "rationale": "H. nana (dwarf tapeworm) is the smallest human tapeworm, spreads directly fecal-orally without an intermediate host, and has eggs with polar filaments."
+        },
+        {
+          "text": "Diphyllobothrium latum; single-dose oral praziquantel",
+          "rationale": "Diphyllobothrium latum (broad fish tapeworm, longest human tapeworm up to 10 m) is acquired by ingesting plerocercoid larvae in raw freshwater fish; it competes avidly for intestinal vitamin B12 causing megaloblastic anemia, has rosette-shaped uterus and operculated eggs, and is cured with single-dose praziquantel (+ B12 replacement)."
+        },
+        {
+          "text": "Echinococcus multilocularis; surgical lobectomy",
+          "rationale": "E. multilocularis causes infiltrative alveolar liver disease from fox feces, not intestinal B12 deficiency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E468",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Schistosoma haematobium Bladder Carcinoma",
+      "stem": "A 38-year-old Egyptian farmer who wades in Nile irrigation canals presents with painless terminal hematuria and a calcified bladder wall. Urine microscopy reveals large (140-micrometer) oval eggs with a TERMINAL SPINE. Which malignancy is strongly associated, and what is the drug of choice?",
+      "options": [
+        {
+          "text": "Cholangiocarcinoma of bile ducts; oral albendazole",
+          "rationale": "Cholangiocarcinoma is classically linked to liver flukes Clonorchis sinensis and Opisthorchis viverrini."
+        },
+        {
+          "text": "Transitional cell renal pelvis carcinoma; oral metronidazole",
+          "rationale": "S. haematobium classically predisposes to SQUAMOUS cell carcinoma of the bladder, not metronidazole-treated TCC."
+        },
+        {
+          "text": "Colorectal adenocarcinoma; oral ivermectin",
+          "rationale": "S. mansoni (lateral spine) and S. japonicum (small lateral knob) cause portal hypertension/pipe-stem hepatic fibrosis, not ivermectin-treated colon cancer."
+        },
+        {
+          "text": "Squamous cell carcinoma of bladder; oral praziquantel",
+          "rationale": "Schistosoma haematobium cercariae penetrate skin from freshwater (Bulinus snail intermediate host), mature in the vesical venous plexus, and lay terminal-spined eggs in urine—chronic granulomatous inflammation predisposes to bladder squamous cell carcinoma; praziquantel cures all Schistosoma species."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E469",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Clonorchis sinensis & Cholangiocarcinoma",
+      "stem": "A 60-year-old man from Southeast Asia with a lifelong habit of eating raw pickled freshwater carp develops obstructive jaundice, pigmented gallstones, and a hilar biliary mass on MRCP. Stool shows tiny (30-micrometer) flask-shaped operculated eggs with prominent shoulders. Which fluke causes this?",
+      "options": [
+        {
+          "text": "Clonorchis sinensis (or Opisthorchis viverrini)",
+          "rationale": "Chinese/Southeast Asian liver flukes (Clonorchis sinensis and Opisthorchis viverrini) are acquired by eating metacercariae in raw freshwater fish; chronic biliary duct inflammation strongly predisposes to cholangiocarcinoma and recurrent pyogenic cholangitis (treat with praziquantel)."
+        },
+        {
+          "text": "Fasciola hepatica (sheep liver fluke)",
+          "rationale": "Fasciola hepatica is acquired by eating aquatic watercress (not raw fish), has huge 140-micrometer eggs, and is uniquely treated with TRICLABENDAZOLE (praziquantel fails!)."
+        },
+        {
+          "text": "Paragonimus westermani (oriental lung fluke)",
+          "rationale": "Paragonimus is acquired from raw freshwater crabs/crayfish and causes chronic hemoptysis mimicking TB."
+        },
+        {
+          "text": "Fasciolopsis buski (giant intestinal fluke)",
+          "rationale": "Fasciolopsis buski is acquired from water chestnuts and inhabits the small intestine, not bile ducts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E470",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ascaris lumbricoides Loffler Syndrome & Obstruction",
+      "stem": "A 6-year-old child from a rural village develops transient cough, wheezing, migratory pulmonary infiltrates, and marked eosinophilia (Loffler syndrome), followed months later by colicky abdominal pain and intestinal obstruction. Stool reveals bile-stained mammillated oval eggs. What is the infective stage?",
+      "options": [
+        {
+          "text": "Free-living filariform larva penetrating bare feet",
+          "rationale": "Skin penetration by filariform larvae occurs in hookworms (Ancylostoma/Necator) and Strongyloides, NOT Ascaris."
+        },
+        {
+          "text": "Embryonated egg containing L2/L3 larva (ingested)",
+          "rationale": "Ascaris lumbricoides (largest intestinal nematode) is acquired by ingesting soil-embryonated eggs; larvae undergo heart-lung migration (Loffler pneumonitis) before maturing into adult worms in the jejunum that can cause mechanical bowel or biliary obstruction (treat with albendazole or mebendazole)."
+        },
+        {
+          "text": "Encysted nurse-cell larva in undercooked pork",
+          "rationale": "Encysted muscle larvae in undercooked pork/bear meat transmit Trichinella spiralis."
+        },
+        {
+          "text": "Microfilaria injected by Culex mosquito",
+          "rationale": "Culex mosquitoes transmit Wuchereria bancrofti causing lymphatic filariasis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E471",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ancylostoma duodenale & Necator americanus",
+      "stem": "A barefoot tea-plantation worker presents with microcytic hypochromic iron-deficiency anemia (Hb 6.8 g/dL), peripheral eosinophilia, and an itchy serpiginous rash on the sole ('ground itch'). Stool shows non-bile-stained, thin-shelled oval eggs containing a 4-to-8-cell segmented blastomere. What is the infective stage?",
+      "options": [
+        {
+          "text": "Rhabditiform (L1) larva ingested in water",
+          "rationale": "Rhabditiform larvae are the non-infective diagnostic stage in Strongyloides stool, not the hookworm infective stage."
+        },
+        {
+          "text": "Bile-stained barrel-shaped egg with polar plugs",
+          "rationale": "Barrel-shaped eggs with bipolar mucus plugs belong to Trichuris trichiura (whipworm)."
+        },
+        {
+          "text": "Filariform (L3) larva penetrating intact skin",
+          "rationale": "Hookworms (Ancylostoma duodenale and Necator americanus) infect humans via soil filariform (L3) larvae penetrating bare skin, migrate through lungs, and attach to duodenal mucosa sucking blood (~0.2 mL/worm/day for A. duodenale), causing severe iron-deficiency anemia (treat with albendazole + iron)."
+        },
+        {
+          "text": "Plano-convex D-shaped egg on perianal skin",
+          "rationale": "Plano-convex (D-shaped) eggs detected by Scotch-tape test belong to Enterobius vermicularis (pinworm)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E472",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Strongyloides stercoralis Hyperinfection Syndrome",
+      "stem": "A 52-year-old man from rural South India started on high-dose prednisone for nephrotic syndrome (or co-infected with HTLV-1) develops fulminant ARDS, alveolar hemorrhage, and polymicrobial Gram-negative meningitis/sepsis. Stool shows motile RHABDITIFORM larvae (no eggs). What is the treatment of choice?",
+      "options": [
+        {
+          "text": "Single-dose oral praziquantel",
+          "rationale": "Praziquantel has zero activity against nematodes like Strongyloides."
+        },
+        {
+          "text": "Oral diethylcarbamazine (DEC) for 12 days",
+          "rationale": "DEC treats lymphatic filariasis (Wuchereria/Brugia) and Loa loa, not Strongyloides."
+        },
+        {
+          "text": "Oral metronidazole plus vancomycin alone",
+          "rationale": "Antimicrobials treat secondary Gram-negative sepsis, but oral ivermectin is essential to eradicate Strongyloides."
+        },
+        {
+          "text": "Oral ivermectin (must screen before steroids/transplant)",
+          "rationale": "Strongyloides stercoralis is unique among human nematodes for its internal autoinfection cycle allowing decades-long persistence; corticosteroids or HTLV-1 trigger lethal Hyperinfection Syndrome where migrating filariform larvae carry gut Gram-negative bacilli into lungs and meninges. Ivermectin is the drug of choice."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Strongyloidiasis",
+          "url": "https://www.cdc.gov/dpdx/strongyloidiasis/index.html",
+          "locator": "Life Cycle and Hyperinfection",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E473",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Enterobius vermicularis (Pinworm) Diagnosis",
+      "stem": "A 5-year-old girl wakes up nightly with intense perianal pruritus. Routine stool ova-and-parasite microscopy is negative. Which specific diagnostic procedure has the highest sensitivity, and what egg morphology does it reveal?",
+      "options": [
+        {
+          "text": "Early-morning cellophane (Scotch) tape test; plano-convex D-shaped eggs",
+          "rationale": "Gravid female Enterobius vermicularis migrate out of the anus at night to lay embryonated, non-bile-stained, plano-convex (D-shaped) eggs on perianal skin (rarely in stool); treat the child AND entire household with single-dose albendazole/mebendazole/pyrantel repeated in 2 weeks."
+        },
+        {
+          "text": "Midnight thick blood smear; sheathed microfilariae",
+          "rationale": "Midnight thick blood smear detects nocturnally periodic Wuchereria bancrofti microfilariae."
+        },
+        {
+          "text": "Stool modified acid-fast stain; red oocysts",
+          "rationale": "Modified acid-fast stool staining detects Cryptosporidium, Cyclospora, and Cystoisospora."
+        },
+        {
+          "text": "Duodenal string (Entero-Test); pear-shaped flagellates",
+          "rationale": "Duodenal Entero-Test detects Giardia duodenalis and Strongyloides larvae."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E474",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Trichuris trichiura (Whipworm) Rectal Prolapse",
+      "stem": "A chronically malnourished 4-year-old child develops chronic bloody mucoid diarrhea, growth stunting, and painful rectal prolapse with small whip-shaped worms visible on the edematous rectal mucosa. Stool microscopy shows bile-stained, barrel-shaped eggs with bipolar translucent mucus plugs. What is the nematode?",
+      "options": [
+        {
+          "text": "Ascaris lumbricoides (giant roundworm)",
+          "rationale": "Ascaris has mammillated oval eggs and causes small bowel/biliary obstruction, not bipolar-plugged eggs with rectal prolapse."
+        },
+        {
+          "text": "Trichuris trichiura (whipworm)",
+          "rationale": "Trichuris trichiura (no lung migration phase!) embeds its thin anterior end into cecal/colonic mucosa; heavy pediatric infection causes Trichuris dysentery syndrome and rectal prolapse, identified by classic barrel/lemon-shaped eggs with bipolar plugs (treat with 3-day albendazole/mebendazole)."
+        },
+        {
+          "text": "Strongyloides stercoralis (threadworm)",
+          "rationale": "Strongyloides passes rhabditiform larvae (not barrel-shaped eggs) in stool."
+        },
+        {
+          "text": "Trichinella spiralis (pork muscle worm)",
+          "rationale": "Trichinella causes periorbital edema, myositis, and eosinophilia after raw pork; no eggs are passed in human stool."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E475",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Wuchereria bancrofti Lymphatic Filariasis",
+      "stem": "A 42-year-old man from coastal Odisha presents with recurrent acute dermatolymphangioadenitis, hydrocele, chyluria, and chronic non-pitting elephantiasis of his right leg. A midnight peripheral blood smear shows sheathed microfilariae whose tail tip is FREE of nuclei. What is the vector and drug of choice?",
+      "options": [
+        {
+          "text": "Simulium blackfly; oral praziquantel",
+          "rationale": "Simulium blackflies transmit Onchocerca volvulus (unsheathed skin-snip microfilariae, treated with ivermectin)."
+        },
+        {
+          "text": "Chrysops mango deerfly; oral albendazole alone",
+          "rationale": "Chrysops deerflies transmit Loa loa (diurnal periodicity, Calabar swellings, nuclei extend to tail tip)."
+        },
+        {
+          "text": "Culex quinquefasciatus mosquito; diethylcarbamazine (DEC)",
+          "rationale": "Wuchereria bancrofti accounts for >90% of lymphatic filariasis (nocturnal periodicity peaking 10 PM–2 AM matching night-biting Culex quinquefasciatus); microfilariae are sheathed with a nuclei-free tail tip (unlike Brugia malayi which has 2 terminal tail nuclei). DEC (or IDA triple therapy in MDA) is first-line."
+        },
+        {
+          "text": "Anopheles mosquito; oral chloroquine",
+          "rationale": "Chloroquine treats malaria, not lymphatic filariasis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Fact Sheet — Vector-Borne Diseases",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/vector-borne-diseases",
+          "locator": "Malaria and Parasitic Vectors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E476",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Trichinella spiralis Myositis Triad",
+      "stem": "Two weeks after eating undercooked wild boar sausages, a 38-year-old man develops fever, severe bilateral PERIORBITAL EDEMA, intense calf/masseter myalgia, subungual splinter hemorrhages, markedly elevated CK, and 35% peripheral eosinophilia. How is this definitively confirmed?",
+      "options": [
+        {
+          "text": "Stool wet mount showing operculated eggs",
+          "rationale": "Trichinella is viviparous (larviparous) and NEVER passes eggs in human stool."
+        },
+        {
+          "text": "Midnight thick blood smear showing sheathed microfilariae",
+          "rationale": "Microfilariae on midnight blood smears diagnose Wuchereria bancrofti."
+        },
+        {
+          "text": "Urine sediment showing terminal-spined eggs",
+          "rationale": "Terminal-spined urinary eggs diagnose Schistosoma haematobium."
+        },
+        {
+          "text": "Serology (ELISA) or deltoid muscle biopsy showing encysted nurse-cell larvae",
+          "rationale": "Trichinella spiralis larvae encyst inside striated skeletal muscle fibers converted into 'nurse cells', causing the classic triad of periorbital edema, myalgia/high CK, and marked eosinophilia; treat with albendazole/mebendazole plus corticosteroids for severe inflammation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E477",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Cutaneous Larva Migrans (Ancylostoma braziliense)",
+      "stem": "One week after walking barefoot on a tropical beach frequented by stray dogs, a tourist develops an intensely pruritic, raised, erythematous, serpiginous track advancing 1–2 cm per day across the dorsum of his foot. What is the diagnosis and treatment?",
+      "options": [
+        {
+          "text": "Cutaneous larva migrans (dog/cat hookworm); oral ivermectin or albendazole",
+          "rationale": "Dog/cat hookworm larvae (Ancylostoma braziliense, A. caninum) cannot penetrate the human epidermal basement membrane, so they wander aimlessly in the epidermis creating pruritic serpiginous 'creeping eruption' tracks; cured by single-dose ivermectin or 3-day albendazole."
+        },
+        {
+          "text": "Larva currens (Strongyloides); topical hydrocortisone alone",
+          "rationale": "Larva currens moves MUCH faster (5–15 cm/hour) on the buttocks/trunk in chronic strongyloidiasis, and steroids can trigger fatal hyperinfection!"
+        },
+        {
+          "text": "Erythema migrans (Lyme disease); oral doxycycline",
+          "rationale": "Erythema migrans is a flat expanding targetoid ring, not a raised pruritic serpiginous burrow after barefoot beach walking."
+        },
+        {
+          "text": "Scabies (Sarcoptes scabiei); oral metronidazole",
+          "rationale": "Scabies forms tiny linear burrows in finger webs/wrists and is treated with permethrin/ivermectin, not metronidazole."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E478",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Toxocara canis Visceral Larva Migrans",
+      "stem": "A 3-year-old toddler with pica who plays in a sandbox contaminated by puppy feces presents with persistent fever, wheezing, hepatomegaly, extreme eosinophilia (55%), leukocytosis, hypergammaglobulinemia, and a unilateral white retinal granuloma (leukocoria). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Ascariasis confirmed by stool egg microscopy",
+          "rationale": "Ascaris completes its life cycle in the human gut (stool positive) and does not cause dog-sandbox ocular granuloma."
+        },
+        {
+          "text": "Visceral and ocular larva migrans",
+          "rationale": "Ingested Toxocara canis/cati (dog/cat roundworm) eggs hatch into larvae that cannot mature in humans and migrate through liver, lungs, and retina (mimicking retinoblastoma with leukocoria); diagnose by Toxocara IgG ELISA (stool is ALWAYS negative for eggs) and treat with albendazole + steroids."
+        },
+        {
+          "text": "Retinoblastoma requiring immediate enucleation",
+          "rationale": "Ocular toxocariasis mimics retinoblastoma clinically; serology and imaging avoid unnecessary enucleation."
+        },
+        {
+          "text": "Congenital toxoplasmosis with bilateral macular scars",
+          "rationale": "Congenital toxoplasmosis presents in infancy with diffuse brain calcifications and hydrocephalus, not pica-associated 55% eosinophilic hepatomegaly."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E479",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Angiostrongylus cantonensis Eosinophilic Meningitis",
+      "stem": "Ten days after eating raw freshwater snails in Southeast Asia, a 30-year-old traveler develops severe headache, neck stiffness, paresthesias, and CN VI palsy. Lumbar puncture reveals 650 WBC/mm³ with 60% EOSINOPHILS. Which rat lungworm is the leading cause of eosinophilic meningitis worldwide?",
+      "options": [
+        {
+          "text": "Taenia solium (pork tapeworm)",
+          "rationale": "Neurocysticercosis causes parenchymal cysts and seizures, usually with lymphocytic/normal CSF rather than acute snail-associated 60% eosinophilic meningitis."
+        },
+        {
+          "text": "Naegleria fowleri (freshwater ameba)",
+          "rationale": "Naegleria causes acute purulent NEUTROPHILIC meningitis after swimming, not eosinophilic meningitis."
+        },
+        {
+          "text": "Angiostrongylus cantonensis (rat lungworm)",
+          "rationale": "Angiostrongylus cantonensis is acquired by ingesting L3 larvae in raw/undercooked snails, slugs, or unwashed lettuce; larvae migrate to human meninges and die, triggering intense eosinophilic meningitis (manage with corticosteroids and repeat LPs; albendazole is adjunct)."
+        },
+        {
+          "text": "Cryptococcus neoformans (encapsulated yeast)",
+          "rationale": "Cryptococcal meningitis shows mild lymphocytic pleocytosis with high opening pressure, not 60% eosinophils."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E480",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Dracunculus medinensis (Guinea Worm) Eradication",
+      "stem": "A patient in rural Chad develops a painful burning blister on the ankle that ruptures upon immersing the foot in pond water, exposing a thread-like white female worm releasing larvae into the water. Which aquatic intermediate host transmits Guinea worm?",
+      "options": [
+        {
+          "text": "Bulinus freshwater snail",
+          "rationale": "Bulinus snails are the intermediate host for Schistosoma haematobium."
+        },
+        {
+          "text": "Chrysops mangrove deerfly",
+          "rationale": "Chrysops deerflies transmit Loa loa (African eye worm)."
+        },
+        {
+          "text": "Anopheles gambiae mosquito",
+          "rationale": "Anopheles mosquitoes transmit Plasmodium malaria."
+        },
+        {
+          "text": "Cyclops (freshwater copepod water flea)",
+          "rationale": "Humans acquire Dracunculus medinensis by drinking unfiltered pond water containing Cyclops copepods harboring L3 larvae; slow gentle daily winding onto a stick (no effective drug kills adult worms) and nylon cloth water filtration have brought Guinea worm to the brink of global eradication."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E481",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "CLABSI vs CRBSI Microbiologic Definition",
+      "stem": "An ICU patient with a subclavian central venous catheter develops fever and chills. Blood cultures are drawn simultaneously from the central line hub and a peripheral vein; both grow Staphylococcus aureus, with the catheter blood culture turning positive 3 hours EARLIER than the peripheral culture. What diagnostic criterion is met?",
+      "options": [
+        {
+          "text": "Differential time to positivity (>=2 hours) confirming CRBSI",
+          "rationale": "IDSA defines Catheter-Related Bloodstream Infection (CRBSI) microbiologically by either: (1) Differential Time to Positivity (DTP) where central line blood culture turns positive >=2 hours earlier than peripheral blood culture, or (2) Maki roll-plate catheter tip culture >=15 CFU matching the peripheral isolate."
+        },
+        {
+          "text": "Simple skin contamination requiring no catheter removal",
+          "rationale": "S. aureus in paired blood cultures with DTP >=2 hours proves true CRBSI requiring immediate catheter removal and IV therapy."
+        },
+        {
+          "text": "Contamination because peripheral culture was positive",
+          "rationale": "Simultaneous positivity with >=2-hour earlier growth from the hub indicates a >5-fold higher bacterial load inside the catheter lumen."
+        },
+        {
+          "text": "Negative CRBSI because tip culture was not yet done",
+          "rationale": "DTP >=2 hours is an established, validated catheter-sparing diagnostic criterion for CRBSI."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Central Line-Associated Bloodstream Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430891/",
+          "locator": "Definitions and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E482",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "CLABSI Prevention Bundle Core Elements",
+      "stem": "To achieve zero Central Line-Associated Bloodstream Infections (CLABSI) in an adult ICU, which evidence-based insertion and maintenance bundle is mandated by CDC/IHI guidelines?",
+      "options": [
+        {
+          "text": "Routine weekly prophylactic catheter exchange over guidewire",
+          "rationale": "Routine scheduled guidewire exchange does NOT prevent CLABSI and actually increases mechanical/infectious complications."
+        },
+        {
+          "text": "Hand hygiene, maximal barrier, 2% chlorhexidine skin prep, avoid femoral",
+          "rationale": "The 5-element CLABSI bundle includes: (1) Hand hygiene, (2) Maximal sterile barrier precautions (cap, mask, sterile gown, gloves, full-body drape), (3) 2% chlorhexidine in 70% alcohol skin antisepsis, (4) Optimal catheter site (prefer subclavian/IJ; avoid femoral in adults), and (5) Daily review with prompt removal of unnecessary lines."
+        },
+        {
+          "text": "Prophylactic systemic IV vancomycin before every insertion",
+          "rationale": "Systemic antibiotic prophylaxis at insertion is NOT recommended and drives VRE/resistance."
+        },
+        {
+          "text": "Preferential femoral vein insertion with povidone-iodine",
+          "rationale": "Femoral access carries the highest CLABSI risk in adults, and 2% chlorhexidine-alcohol is superior to povidone-iodine."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Central Line-Associated Bloodstream Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430891/",
+          "locator": "Definitions and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E483",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "CAUTI Definition & Prevention",
+      "stem": "A hospitalized patient with an indwelling Foley catheter placed 6 days ago develops fever (38.8 °C) and suprapubic tenderness; urine culture grows >10^5 CFU/mL of Escherichia coli. What is the single most effective measure to prevent Catheter-Associated Urinary Tract Infections (CAUTI)?",
+      "options": [
+        {
+          "text": "Routine daily bladder irrigation with antibiotic saline",
+          "rationale": "Antimicrobial bladder irrigation does not prevent CAUTI and selects for resistant flora."
+        },
+        {
+          "text": "Treating all asymptomatic catheterized bacteriuria with antibiotics",
+          "rationale": "Asymptomatic bacteriuria in catheterized patients should NEVER be treated (except pregnancy or prior to urologic mucosal procedures)."
+        },
+        {
+          "text": "Avoid unnecessary catheters and remove promptly via daily review",
+          "rationale": "Duration of catheterization is the dominant risk factor for CAUTI (~3–7% daily risk of bacteriuria via biofilm); avoiding unnecessary Foley placement, maintaining a closed sterile drainage system below bladder level, and daily removal prompts are the highest-impact interventions."
+        },
+        {
+          "text": "Routine weekly oral ciprofloxacin prophylaxis",
+          "rationale": "Prophylactic systemic antibiotics select for ESBL/CRE and C. difficile without sustainably preventing CAUTI."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E484",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Ventilator-Associated Pneumonia (VAP) Pathogens & Bundle",
+      "stem": "A patient intubated for 9 days in a surgical ICU develops new fever, purulent endotracheal secretions, worsening oxygenation, and a new lobar infiltrate (late-onset VAP). Which preventive measure and empiric pathogen coverage are standard?",
+      "options": [
+        {
+          "text": "Keep patient supine flat; cover only Streptococcus pneumoniae",
+          "rationale": "Supine positioning promotes microaspiration and VAP; late-onset VAP requires broad MDR Gram-negative and MRSA coverage."
+        },
+        {
+          "text": "Routine daily ventilator circuit changes; cover Mycoplasma only",
+          "rationale": "Routine frequent ventilator circuit changes actually INCREASE VAP risk; change only when visibly soiled or malfunctioning."
+        },
+        {
+          "text": "Prophylactic IV fluconazole; cover Candida albicans pneumonia",
+          "rationale": "Candida in endotracheal aspirates represents colonization and almost never causes true VAP."
+        },
+        {
+          "text": "Elevate head of bed 30–45°; cover MRSA, Pseudomonas, and Acinetobacter",
+          "rationale": "VAP occurs >=48 hours post-intubation; late-onset VAP (>=5 days) requires empiric coverage for MDR pathogens (Pseudomonas, Acinetobacter, ESBL Gram-negatives + MRSA). Core VAP bundle: HOB elevation 30–45°, daily sedation vacation/SBT extubation readiness, subglottic suctioning, and oral care."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E485",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Surgical Site Infection (SSI) Prophylaxis Timing",
+      "stem": "A 58-year-old man is scheduled for elective total knee arthroplasty. According to WHO/CDC SSI prevention guidelines, when should prophylactic intravenous cefazolin be administered, and how should surgical site hair be managed?",
+      "options": [
+        {
+          "text": "Within 60 minutes before incision; clip hair (never shave)",
+          "rationale": "Prophylactic IV cefazolin (within 60 min before incision; 120 min for vancomycin/fluoroquinolones) achieves peak tissue levels at incision; hair should be left untouched or removed with electric CLIPPERS immediately pre-op (razor shaving causes microabrasions that increase SSI), plus normothermia and glucose <180 mg/dL."
+        },
+        {
+          "text": "Immediately after skin closure; shave hair with razor night before",
+          "rationale": "Post-closure antibiotics and preoperative razor shaving both significantly increase surgical site infections."
+        },
+        {
+          "text": "24 hours before surgery; continue IV cefazolin for 7 days post-op",
+          "rationale": "Extending routine prophylaxis >24 hours post-op offers zero SSI benefit and increases C. difficile and resistance."
+        },
+        {
+          "text": "Administer oral amoxicillin 4 hours pre-op; no hair clipping",
+          "rationale": "IV cefazolin within 60 minutes pre-incision is standard for clean orthopedic procedures."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E486",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "WHO 5 Moments for Hand Hygiene",
+      "stem": "An infection control nurse audits hand hygiene compliance in an ICU. Which five moments constitute the WHO 'My 5 Moments for Hand Hygiene' framework?",
+      "options": [
+        {
+          "text": "Only before entering the hospital and after leaving the ward",
+          "rationale": "Hand hygiene must be performed at the point of care around every patient and aseptic task."
+        },
+        {
+          "text": "Before touching patient, before clean procedure, after fluid risk, after patient, after surroundings",
+          "rationale": "WHO 5 Moments: (1) Before touching a patient, (2) Before clean/aseptic procedure, (3) After body fluid exposure risk, (4) After touching a patient, and (5) After touching patient surroundings."
+        },
+        {
+          "text": "Only when hands are visibly soiled with blood or stool",
+          "rationale": "Alcohol-based hand rub is required at all 5 moments even when hands look clean (soap & water when visibly soiled or C. difficile/norovirus)."
+        },
+        {
+          "text": "Before eating lunch, after restroom, and once per shift",
+          "rationale": "This misses all five clinical point-of-care transmission moments."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E487",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Transmission-Based Precautions: Airborne vs Droplet",
+      "stem": "A patient is admitted with suspected smear-positive pulmonary tuberculosis (and separately, a child with disseminated varicella and measles). Which transmission-based isolation precautions are strictly required?",
+      "options": [
+        {
+          "text": "Droplet precautions: standard surgical mask within 3 feet only",
+          "rationale": "Droplet precautions (surgical mask, standard room) apply to Influenza, Pertussis, N. meningitidis, Mumps, Rubella—not airborne TB/Measles/Varicella."
+        },
+        {
+          "text": "Contact precautions: gown and gloves in positive-pressure room",
+          "rationale": "Positive-pressure rooms are protective environments for neutropenic HSCT patients and would blow TB aerosols into the hallway!"
+        },
+        {
+          "text": "Airborne precautions: negative-pressure AIIR room and N95 respirator",
+          "rationale": "Airborne precautions (MTB = Measles, Tuberculosis, Varicella/disseminated zoster, plus aerosol-generating SARS-CoV-2) require an Airborne Infection Isolation Room (negative pressure, >=12 air changes/hour, HEPA filtration) and fit-tested N95/FFP2 respirators."
+        },
+        {
+          "text": "Standard precautions alone without any respiratory mask",
+          "rationale": "Standard precautions alone fail to prevent airborne droplet-nuclei (<5 micrometer) transmission."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E488",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Empiric Bacterial Meningitis by Age Group",
+      "stem": "A 68-year-old man with diabetes presents with fever, nuchal rigidity, and altered mental status. In addition to IV vancomycin and IV ceftriaxone (plus dexamethasone), which antibiotic MUST be added specifically because of his age (>50 years)?",
+      "options": [
+        {
+          "text": "Intravenous metronidazole to cover Bacteroides fragilis",
+          "rationale": "Metronidazole is added for brain abscesses (sinus/otogenic anaerobes), not routine community bacterial meningitis >50 years."
+        },
+        {
+          "text": "Intravenous gentamicin monotherapy to cover S. pneumoniae",
+          "rationale": "Aminoglycosides penetrate CSF poorly and are never monotherapy for pneumococcal meningitis."
+        },
+        {
+          "text": "Oral azithromycin to cover Mycoplasma pneumoniae",
+          "rationale": "Azithromycin does not penetrate CSF and is not empiric therapy for acute bacterial meningitis."
+        },
+        {
+          "text": "Intravenous ampicillin to cover Listeria monocytogenes",
+          "rationale": "Adults >50 years, pregnant women, neonates (<1 month), and immunocompromised patients are at risk for Listeria monocytogenes meningitis, which is intrinsically cephalosporin-resistant—requiring IV ampicillin alongside vancomycin + ceftriaxone."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E489",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Febrile Neutropenia Immediate Empiric Therapy",
+      "stem": "Ten days after chemotherapy for acute leukemia, a 45-year-old woman develops a single oral temperature of 38.5 °C and an absolute neutrophil count (ANC) of 180/mm³. After drawing two sets of blood cultures, what is the immediate mandatory empiric IV antibiotic?",
+      "options": [
+        {
+          "text": "Antipseudomonal beta-lactam",
+          "rationale": "Febrile neutropenia (single T >=38.3 °C or >=38.0 °C for 1 hr with ANC <500/mm³) is a medical emergency requiring an IV antipseudomonal beta-lactam (cefepime, meropenem, or piperacillin-tazobactam) within 60 minutes; vancomycin is added ONLY for specific indications (line infection, hemodynamic instability, mucositis, known MRSA)."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate and outpatient follow-up in 1 week",
+          "rationale": "High-risk profound neutropenia (ANC 180) requires immediate inpatient IV antipseudomonal coverage."
+        },
+        {
+          "text": "Intravenous vancomycin monotherapy until cultures return",
+          "rationale": "Vancomycin lacks Gram-negative/Pseudomonas coverage; untreated P. aeruginosa sepsis in neutropenia is rapidly fatal."
+        },
+        {
+          "text": "Intravenous ertapenem monotherapy once daily",
+          "rationale": "Ertapenem lacks activity against Pseudomonas aeruginosa and must never be used for febrile neutropenia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E490",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Spontaneous Bacterial Peritonitis (SBP) Diagnosis",
+      "stem": "A 56-year-old man with decompensated alcoholic cirrhosis and ascites develops fever, mild abdominal tenderness, and hepatic encephalopathy. Diagnostic paracentesis shows ascitic fluid polymorphonuclear (PMN) count of 420 cells/mm³. What is the diagnostic threshold, commonest pathogen, and empiric therapy?",
+      "options": [
+        {
+          "text": "PMN >=1000/mm³; Bacteroides fragilis; IV metronidazole alone",
+          "rationale": "Polymicrobial anaerobic peritonitis suggests secondary surgical perforation (Runyon criteria), not primary monomicrobial SBP."
+        },
+        {
+          "text": "PMN >=250/mm³; E. coli/Klebsiella; IV third-generation cephalosporin",
+          "rationale": "SBP is diagnosed by ascitic PMN >=250/mm³ (regardless of culture result) and is typically monomicrobial enteric Gram-negative rods (E. coli, Klebsiella) or S. pneumoniae; treat immediately with IV cefotaxime/ceftriaxone plus IV albumin (to prevent hepatorenal syndrome)."
+        },
+        {
+          "text": "Lymphocytes >=250/mm³; Staphylococcus aureus; IV vancomycin",
+          "rationale": "Lymphocytic ascites suggests tuberculous peritonitis or malignancy, not acute SBP."
+        },
+        {
+          "text": "PMN >=50/mm³; Pseudomonas aeruginosa; oral ciprofloxacin",
+          "rationale": "The diagnostic cutoff is PMN >=250/mm³, and IV 3rd-gen cephalosporin is first-line empiric therapy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E491",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Duke Criteria for Infective Endocarditis",
+      "stem": "A 60-year-old man with a prosthetic mitral valve has 2 separate positive blood cultures for Streptococcus gallolyticus and a 12-mm oscillating mobile vegetation on transesophageal echocardiography. How do the Modified Duke (2023 ISCVID) Criteria classify this case?",
+      "options": [
+        {
+          "text": "Possible infective endocarditis (1 major + 1 minor)",
+          "rationale": "Both microbiologic and imaging criteria are Major criteria here, establishing Definite IE."
+        },
+        {
+          "text": "Rejected infective endocarditis pending valve biopsy",
+          "rationale": "Clinical Definite IE does not require histopathologic valve biopsy when 2 Major criteria are fulfilled."
+        },
+        {
+          "text": "Definite infective endocarditis (2 major criteria met)",
+          "rationale": "Definite IE requires 2 Major criteria, 1 Major + 3 Minor, or 5 Minor criteria. Typical microorganisms (S. aureus, viridans strep, S. gallolyticus, HACEK, Enterococcus) in >=2 separate blood cultures = 1 Major; oscillating vegetation/abscess/new prosthetic dehiscence on echo = 1 Major."
+        },
+        {
+          "text": "Culture-negative endocarditis requiring Coxiella serology",
+          "rationale": "Blood cultures grew typical S. gallolyticus, so this is culture-positive IE."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E492",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Antimicrobial Stewardship: ESKAPE Pathogens",
+      "stem": "Hospital antimicrobial stewardship programs specifically track the 'ESKAPE' group of high-priority multidrug-resistant nosocomial pathogens. Which six organisms make up the ESKAPE acronym?",
+      "options": [
+        {
+          "text": "E. coli, S. pyogenes, K. granulomatis, A. israelii, P. mirabilis, E. histolytica",
+          "rationale": "This substitutes community pathogens and protozoa for the six hospital MDR ESKAPE bacteria."
+        },
+        {
+          "text": "Enterovirus, SARS-CoV-2, KSHV, Adenovirus, Parvovirus, Ebola",
+          "rationale": "ESKAPE refers strictly to the six major MDR hospital bacterial pathogens, not viruses."
+        },
+        {
+          "text": "E. faecalis, S. pneumoniae, K. kingae, A. fumigatus, P. jirovecii, E. vermicularis",
+          "rationale": "ESKAPE comprises specifically E. faecium, S. aureus, K. pneumoniae, A. baumannii, P. aeruginosa, and Enterobacter spp."
+        },
+        {
+          "text": "Enterococcus faecium, S. aureus, K. pneumoniae, A. baumannii, P. aeruginosa, Enterobacter",
+          "rationale": "ESKAPE = Enterococcus faecium (VRE), Staphylococcus aureus (MRSA), Klebsiella pneumoniae (ESBL/CRE), Acinetobacter baumannii (CRAB), Pseudomonas aeruginosa (MDR), and Enterobacter species (AmpC)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E493",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Antimicrobial Stewardship: Procalcitonin Utility",
+      "stem": "An ICU patient treated for community-acquired bacterial pneumonia has improved clinically by Day 5, and serial serum procalcitonin (PCT) has fallen >80% from baseline to 0.18 ng/mL. What is the validated stewardship role of serial procalcitonin?",
+      "options": [
+        {
+          "text": "Guides safe early de-escalation/discontinuation of antibiotics",
+          "rationale": "Procalcitonin rises specifically in bacterial (not viral, where IFN-gamma suppresses PCT) infections; serial PCT decline (<0.25–0.5 ng/mL or >=80% drop from peak) safely shortens antibiotic duration in sepsis and LRTI without increasing mortality."
+        },
+        {
+          "text": "Replaces blood cultures to identify exact bacterial species",
+          "rationale": "PCT is a host inflammatory biomarker and cannot identify pathogen species or antimicrobial susceptibility."
+        },
+        {
+          "text": "Diagnoses localized viral upper respiratory infections",
+          "rationale": "IFN-gamma during viral infections inhibits procalcitonin synthesis, keeping PCT low."
+        },
+        {
+          "text": "Determines exact MIC for vancomycin dosing",
+          "rationale": "Vancomycin dosing is guided by AUC/MIC therapeutic drug monitoring, not procalcitonin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E494",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Sepsis-3 Definition & Hour-1 Bundle",
+      "stem": "Under Sepsis-3 consensus definitions, how is sepsis operationally defined, and what are the immediate microbiological steps of the Surviving Sepsis Campaign Hour-1 Bundle?",
+      "options": [
+        {
+          "text": "Two SIRS criteria alone; wait 24 hours for culture results before antibiotics",
+          "rationale": "SIRS was replaced by SOFA >=2 in Sepsis-3, and delaying antibiotics in septic shock increases mortality ~7% per hour."
+        },
+        {
+          "text": "SOFA score rise >=2 with infection; blood cultures BEFORE broad IV antibiotics",
+          "rationale": "Sepsis-3 defines sepsis as life-threatening organ dysfunction (acute SOFA score increase >=2) due to dysregulated host response to infection; the Hour-1 Bundle mandates measuring lactate, obtaining >=2 sets of blood cultures BEFORE administering broad-spectrum IV antibiotics (without delaying >45 min), and 30 mL/kg crystalloids if hypotensive/lactate >=4."
+        },
+        {
+          "text": "Positive procalcitonin alone; give oral antibiotics first",
+          "rationale": "Septic patients require immediate IV broad-spectrum antimicrobials, never oral monotherapy."
+        },
+        {
+          "text": "Fever >39 °C alone; start IV antibiotics before drawing any cultures",
+          "rationale": "Drawing blood cultures prior to first antibiotic dose maximizes pathogen yield while avoiding treatment delay."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E495",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Outbreak Investigation: Epidemic Curve Interpretation",
+      "stem": "Six hours after a hospital cafeteria luncheon, 42 staff members develop sudden acute vomiting and diarrhea peaking sharply at 12 hours and ending completely within 24 hours with zero secondary cases. What pattern does this epidemic curve represent?",
+      "options": [
+        {
+          "text": "Propagated person-to-person outbreak (successive waves)",
+          "rationale": "Propagated outbreaks produce progressively larger successive peaks separated by the disease's incubation period."
+        },
+        {
+          "text": "Continuous common-source outbreak (prolonged plateau)",
+          "rationale": "Continuous common-source outbreaks (e.g., contaminated municipal well) produce a broad sustained plateau rather than a brief 24-hour spike."
+        },
+        {
+          "text": "Point-source single-exposure outbreak (tight log-normal peak)",
+          "rationale": "A sharp, narrow single peak lasting within one incubation period with a rapid rise and slight right tail represents a point-source outbreak (e.g., contaminated cafeteria food); multiple progressively taller waves separated by one incubation period represent a propagated person-to-person outbreak."
+        },
+        {
+          "text": "Endemic seasonal background fluctuation",
+          "rationale": "A sudden 42-case luncheon cluster is an acute point-source epidemic, not endemic baseline."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E496",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Needlestick Transmission Risk Hierarchy",
+      "stem": "A healthcare worker sustains a percutaneous hollow-bore needlestick injury from a source patient with active viremia. Rank the approximate average seroconversion transmission risks of HBV (HBeAg+), HCV, and HIV from highest to lowest ('Rule of 3s').",
+      "options": [
+        {
+          "text": "HIV (~30%) > HCV (~3%) > HBV (~0.3%)",
+          "rationale": "HIV has the LOWEST percutaneous needlestick transmission risk (~0.3%), whereas HBV has the highest (~30%)."
+        },
+        {
+          "text": "HCV (~30%) > HBV (~3%) > HIV (~0.3%)",
+          "rationale": "HBV is ~10 times more transmissible via needlestick than HCV."
+        },
+        {
+          "text": "All three carry an identical ~10% percutaneous risk",
+          "rationale": "Their transmission efficiencies differ by orders of magnitude (30% : 3% : 0.3%)."
+        },
+        {
+          "text": "HBV (~30%) > HCV (~3%, range 1.8%) > HIV (~0.3%)",
+          "rationale": "The classic occupational needlestick 'Rule of 3s': Hepatitis B (unvaccinated, HBeAg+ source) ~30% (6–30%), Hepatitis C ~1.8–3%, and HIV ~0.3% (~0.09% for mucocutaneous splash)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E497",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Blood Culture Contamination vs True Bacteremia",
+      "stem": "A febrile patient has two peripheral blood culture sets drawn from separate venipuncture sites. Only ONE of four bottles grows coagulase-negative Staphylococcus epidermidis after 48 hours, while the other three bottles remain sterile. What is the most likely interpretation?",
+      "options": [
+        {
+          "text": "Skin flora contamination during phlebotomy",
+          "rationale": "Single-bottle late growth (>24–48 h) of common skin commensals (CoNS, Cutibacterium, Bacillus spp., Corynebacterium) in a patient without prosthetic devices strongly indicates venipuncture contamination; in contrast, even a SINGLE positive bottle of S. aureus, Candida, P. aeruginosa, or Enterobacterales is almost always true bacteremia."
+        },
+        {
+          "text": "Definite polymicrobial septic shock requiring meropenem",
+          "rationale": "Single-bottle CoNS is a classic skin contaminant, not polymicrobial septic shock."
+        },
+        {
+          "text": "Definite native-valve infective endocarditis",
+          "rationale": "True CoNS endocarditis or CRBSI requires multiple separate positive blood culture sets."
+        },
+        {
+          "text": "Laboratory media expiration failure",
+          "rationale": "The growth represents skin flora introduced during inadequate skin antisepsis before blood draw."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Central Line-Associated Bloodstream Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430891/",
+          "locator": "Definitions and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E498",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Polymicrobial Necrotizing Fasciitis (Type I vs Type II)",
+      "stem": "A 62-year-old diabetic man develops rapidly progressive perineal pain out of proportion to skin erythema, wooden induration, bullae, crepitus, and shock (Fournier gangrene). What is the microbiology of Type I necrotizing fasciitis and its immediate empiric regimen?",
+      "options": [
+        {
+          "text": "Monomicrobial Pseudomonas alone; oral ciprofloxacin",
+          "rationale": "Fournier gangrene is a surgical emergency requiring immediate debridement and triple IV coverage, never oral monotherapy."
+        },
+        {
+          "text": "Polymicrobial (aerobes + anaerobes); surgical debridement + vancomycin + pip-tazo/meropenem + clindamycin",
+          "rationale": "Type I necrotizing fasciitis (e.g., diabetic Fournier gangrene) is polymicrobial (Enterobacterales, anaerobes/Bacteroides, streptococci, S. aureus), whereas Type II is monomicrobial (GAS or CA-MRSA); urgent surgical debridement plus broad-spectrum IV vancomycin + piperacillin-tazobactam/meropenem + clindamycin (antitoxin) is life-saving."
+        },
+        {
+          "text": "Pure Candida albicans; IV fluconazole alone",
+          "rationale": "Fournier gangrene is a polymicrobial bacterial necrotizing soft-tissue infection, not candidiasis."
+        },
+        {
+          "text": "Pure Clostridioides difficile; oral vancomycin",
+          "rationale": "C. difficile causes colonic pseudomembranous colitis, not perineal necrotizing fasciitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E499",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fasciola hepatica Unique Drug of Choice",
+      "stem": "A shepherd who eats wild watercress from sheep-grazing streams develops fever, right upper quadrant pain, hepatomegaly, and 40% eosinophilia. Stool reveals huge (140-micrometer) bile-stained operculated eggs. Which single trematode is RESISTANT to praziquantel and requires triclabendazole?",
+      "options": [
+        {
+          "text": "Schistosoma mansoni (intestinal blood fluke)",
+          "rationale": "All Schistosoma species are effectively cured with oral praziquantel."
+        },
+        {
+          "text": "Paragonimus westermani (oriental lung fluke)",
+          "rationale": "Paragonimus westermani is treated with oral praziquantel (25 mg/kg TID for 2–3 days)."
+        },
+        {
+          "text": "Fasciola hepatica (sheep liver fluke)",
+          "rationale": "While praziquantel is the drug of choice for virtually ALL human trematodes (Schistosoma, Clonorchis, Paragonimus, Fasciolopsis) and cestodes, Fasciola hepatica is the ONE high-yield fluke that does NOT respond to praziquantel—triclabendazole is the drug of choice."
+        },
+        {
+          "text": "Clonorchis sinensis (Chinese liver fluke)",
+          "rationale": "Clonorchis sinensis responds well to oral praziquantel."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC DPDx — Laboratory Identification of Parasites",
+          "url": "https://www.cdc.gov/dpdx/index.html",
+          "locator": "Diagnostic Parasitology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E500",
+      "unitId": "W5E-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Hospital Waterborne Outbreak: Legionella Control",
+      "stem": "Three immunocompromised transplant patients on the same hospital wing develop nosocomial Legionnaires' disease within 2 weeks. Environmental water cultures from showerheads grow Legionella pneumophila. Which hospital water-system control measure is standard to eradicate Legionella colonization?",
+      "options": [
+        {
+          "text": "Maintaining hot water heaters at 37 °C constantly",
+          "rationale": "37 °C is the ideal growth temperature for Legionella and accelerates biofilm proliferation."
+        },
+        {
+          "text": "Adding 70% alcohol directly into potable drinking tanks",
+          "rationale": "Alcohol is toxic in drinking water and not a hospital plumbing remediation method."
+        },
+        {
+          "text": "Placing patients on negative-pressure airborne isolation",
+          "rationale": "Legionella does NOT spread person-to-person; it is acquired solely from contaminated water aerosols."
+        },
+        {
+          "text": "Thermal superheating (>60–70 °C) and copper-silver ionization/monochloramine",
+          "rationale": "Legionella thrives in tepid water (25–42 °C) and amoebic biofilms inside plumbing; hospital remediation uses thermal superheat-and-flush (>=60–70 °C), hyperchlorination/monochloramine, copper-silver ionization, and point-of-use 0.2-micrometer shower filters for high-risk transplant wards."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Nosocomial Infections",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559312/",
+          "locator": "CAUTI, CLABSI, VAP, and SSI",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

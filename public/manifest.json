@@ -1,0 +1,10 @@
+{
+  "name": "Recall — NEET PG & INI-CET",
+  "short_name": "Recall",
+  "description": "Turn every mistake from any prep resource into durable clinical recall.",
+  "start_url": "/today",
+  "display": "standalone",
+  "background_color": "#0D1117",
+  "theme_color": "#0F766E",
+  "icons": []
+}

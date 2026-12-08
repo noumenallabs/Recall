@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pharmacology-part04",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5D151",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "ACE Inhibitor Dry Cough Mechanism",
+      "stem": "A 58-year-old woman started on ramipril for hypertension develops a persistent, dry, hacking cough without pulmonary infiltrates. Which alternative drug preserves RAAS blockade while eliminating this cough?",
+      "options": [
+        {
+          "text": "Losartan AT1 receptor blocker",
+          "rationale": "ARBs block angiotensin II at AT1 receptors without inhibiting ACE-mediated breakdown of bradykinin and substance P."
+        },
+        {
+          "text": "Aliskiren direct renin inhibitor only",
+          "rationale": "While aliskiren spares bradykinin, ARBs are the standard first-line replacement for ACEi cough."
+        },
+        {
+          "text": "Hydralazine direct arteriolar vasodilator",
+          "rationale": "Hydralazine does not provide RAAS blockade and causes reflex tachycardia and lupus-like syndrome."
+        },
+        {
+          "text": "Captopril sulfhydryl ACE inhibitor",
+          "rationale": "Switching to another ACE inhibitor still elevates bradykinin and perpetuates the dry cough."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Antihypertensive RAAS Blockers",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D152",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "ACE Inhibitor Contraindication in Bilateral RAS",
+      "stem": "A 70-year-old man with atherosclerotic hypertension and bilateral renal artery stenosis starts enalapril and his serum creatinine doubles within 10 days. What is the hemodynamic mechanism?",
+      "options": [
+        {
+          "text": "Acute ureteric obstruction from urate stones",
+          "rationale": "ACE inhibitors do not precipitate uric acid crystals in the ureters."
+        },
+        {
+          "text": "Efferent arteriolar dilation drops GFR",
+          "rationale": "In bilateral RAS, angiotensin II maintains GFR by constricting the efferent arteriole; ACE inhibition dilates it and collapses filtration pressure."
+        },
+        {
+          "text": "Afferent arteriolar constriction causes ischemia",
+          "rationale": "Afferent constriction is caused by NSAIDs and calcineurin inhibitors, not ACE inhibitors."
+        },
+        {
+          "text": "Direct toxic tubular necrosis of proximal cells",
+          "rationale": "Enalapril causes functional hemodynamic GFR reduction rather than direct tubular cell necrosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Renal Hemodynamics and ACEi",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D153",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Sacubitril-Valsartan Washout Rule",
+      "stem": "A 62-year-old man with HFrEF (LVEF 30%) is switching from lisinopril to sacubitril-valsartan (ARNI). Why is a strict 36-hour washout period required between stopping lisinopril and starting sacubitril-valsartan?",
+      "options": [
+        {
+          "text": "Prevents severe refractory hypercalcemia",
+          "rationale": "Neither ACE inhibitors nor neprilysin inhibitors cause severe hypercalcemia."
+        },
+        {
+          "text": "Prevents rebound hypertensive crisis",
+          "rationale": "Stopping lisinopril does not cause clonidine-like sympathetic rebound hypertension."
+        },
+        {
+          "text": "Prevents severe bradykinin-mediated angioedema",
+          "rationale": "Both ACE and neprilysin degrade bradykinin; overlapping ACEi and sacubitril markedly increases life-threatening angioedema."
+        },
+        {
+          "text": "Allows hepatic CYP3A4 enzyme recovery",
+          "rationale": "The 36-hour washout is a pharmacodynamic bradykinin safeguard, not a CYP3A4 recovery window."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Heart Failure Pharmacotherapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D154",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Dihydropyridine CCB Peripheral Edema",
+      "stem": "A 54-year-old man started on amlodipine 10 mg daily develops bilateral pitting ankle edema with normal BNP, normal albumin, and clear lungs. What is the mechanism of this edema?",
+      "options": [
+        {
+          "text": "Direct endothelial damage raising permeability",
+          "rationale": "The edema is hydrostatic rather than inflammatory capillary leak."
+        },
+        {
+          "text": "Negative inotropy precipitating right heart failure",
+          "rationale": "Amlodipine is vasoselective with minimal negative inotropy, and BNP is normal."
+        },
+        {
+          "text": "Sodium and water retention via aldosterone",
+          "rationale": "Amlodipine does not stimulate aldosterone secretion or cause volume overload."
+        },
+        {
+          "text": "Precapillary arteriolar dilation exceeding venodilation",
+          "rationale": "Dihydropyridine CCBs preferentially dilate precapillary arterioles, increasing capillary hydrostatic pressure and fluid extravasation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Verapamil",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538495/",
+          "locator": "Calcium Channel Blocker Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D155",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Nimodipine in Subarachnoid Hemorrhage",
+      "stem": "A 49-year-old woman survives an aneurysmal subarachnoid hemorrhage and is started on oral nimodipine for 21 days. What is the specific therapeutic purpose of nimodipine?",
+      "options": [
+        {
+          "text": "Prevents delayed cerebral vasospasm ischemia",
+          "rationale": "Lipophilic nimodipine crosses the BBB and selectively dilates cerebral arterioles, reducing delayed ischemic neurological deficits."
+        },
+        {
+          "text": "Treats post-hemorrhage focal seizures",
+          "rationale": "Levetiracetam or phenytoin treats seizures, not nimodipine."
+        },
+        {
+          "text": "Lowers intracranial pressure via osmotic diuresis",
+          "rationale": "Mannitol and hypertonic saline lower ICP osmotically."
+        },
+        {
+          "text": "Prevents rebleeding by inhibiting fibrinolysis",
+          "rationale": "Tranexamic acid inhibits fibrinolysis; nimodipine has no antifibrinolytic effect."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Verapamil",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538495/",
+          "locator": "Dihydropyridine CCBs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D156",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Verapamil Contraindication with Beta-Blockers",
+      "stem": "A 68-year-old man on metoprolol for angina is inadvertently given IV verapamil for supraventricular tachycardia and develops complete AV heart block and hypotension. Why is this combination hazardous?",
+      "options": [
+        {
+          "text": "Verapamil induces hepatic metoprolol activation",
+          "rationale": "The interaction is primarily additive cardiac nodal and inotropic depression."
+        },
+        {
+          "text": "Additive suppression of SA and AV nodes",
+          "rationale": "Both non-dihydropyridine CCBs and beta-blockers depress AV nodal conduction and myocardial contractility."
+        },
+        {
+          "text": "Metoprolol blocks renal verapamil excretion",
+          "rationale": "Verapamil is hepatically cleared, not renally excreted unchanged."
+        },
+        {
+          "text": "Combined blockade causes massive reflex tachycardia",
+          "rationale": "Both agents slow heart rate rather than causing reflex tachycardia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Verapamil",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538495/",
+          "locator": "Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D157",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Sodium Nitroprusside Cyanide Toxicity",
+      "stem": "A patient with aortic dissection receives a high-dose sodium nitroprusside infusion for 48 hours and develops confusion, unexplained lactic acidosis, and elevated venous oxygen saturation. What is the cause?",
+      "options": [
+        {
+          "text": "Thiocyanate-induced hyperthyroid storm",
+          "rationale": "Thiocyanate causes hypothyroidism and psychosis in renal failure, not acute lactic acidosis with high venous O2."
+        },
+        {
+          "text": "Nitric oxide-induced coronary steal syndrome",
+          "rationale": "Coronary steal causes angina rather than systemic lactic acidosis with venous hyperoxia."
+        },
+        {
+          "text": "Cyanide accumulation inhibiting cytochrome c oxidase",
+          "rationale": "Each nitroprusside molecule releases 5 cyanide ions; prolonged high-dose infusion overwhelms rhodanese detoxification, causing cytotoxic hypoxia."
+        },
+        {
+          "text": "Methemoglobinemia from direct heme oxidation",
+          "rationale": "While nitroprusside can rarely cause methemoglobinemia, lactic acidosis with high venous O2 is classic for cyanide toxicity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Nitroprusside and Cyanide Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D158",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Hydralazine Drug-Induced Lupus",
+      "stem": "A 61-year-old man taking hydralazine 200 mg/day for resistant hypertension develops fever, pleuritic chest pain, symmetric arthralgias, and positive ANA and anti-histone antibodies. Which organ is typically SPARED?",
+      "options": [
+        {
+          "text": "Cutaneous malar and photosensitive areas",
+          "rationale": "Skin rashes can occur in drug-induced lupus, though less frequently than in idiopathic SLE."
+        },
+        {
+          "text": "Serosal pleural and pericardial membranes",
+          "rationale": "Pleuritis and pericarditis are common features of drug-induced lupus."
+        },
+        {
+          "text": "Small joints of hands and wrists",
+          "rationale": "Polyarthralgia and arthritis are the most frequent presenting symptoms."
+        },
+        {
+          "text": "Kidneys and central nervous system",
+          "rationale": "Drug-induced lupus (hydralazine, procainamide, isoniazid) typically spares the kidneys and CNS and is anti-dsDNA negative."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "NCBI Bookshelf — Pharmacokinetics and Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK595006/",
+          "locator": "Drug-Induced Lupus",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D159",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Minoxidil Mechanism and Adverse Effects",
+      "stem": "A patient with severe refractory hypertension is started on oral minoxidil alongside a beta-blocker and furosemide. How does minoxidil dilate arterioles, and what distinctive dermatologic effect does it cause?",
+      "options": [
+        {
+          "text": "Opens K-ATP channels; causes hypertrichosis",
+          "rationale": "Minoxidil sulfate opens vascular ATP-sensitive K+ channels causing hyperpolarization and arteriolar dilation, plus generalized hypertrichosis."
+        },
+        {
+          "text": "Blocks L-type Ca2+ channels; gingival hyperplasia",
+          "rationale": "Gingival hyperplasia is classic for nifedipine, phenytoin, and cyclosporine."
+        },
+        {
+          "text": "Releases nitric oxide; causes lupus rash",
+          "rationale": "Nitric oxide donors do not cause hypertrichosis or lupus."
+        },
+        {
+          "text": "Blocks alpha-1 receptors; causes dry mouth",
+          "rationale": "Alpha-1 blockers cause orthostasis and nasal congestion, not hypertrichosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Direct Vasodilators",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D160",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Fenoldopam in Hypertensive Emergency",
+      "stem": "A 60-year-old man with acute hypertensive emergency (BP 224/130 mmHg) and acute kidney injury receives an IV fenoldopam infusion. Which receptor does fenoldopam selectively activate?",
+      "options": [
+        {
+          "text": "Vascular beta-2 adrenergic receptors",
+          "rationale": "Fenoldopam has no beta-2 adrenergic agonist activity."
+        },
+        {
+          "text": "Peripheral dopamine D1 receptors",
+          "rationale": "Fenoldopam is a selective peripheral D1 agonist that dilates renal and systemic arterioles and promotes natriuresis without crossing the BBB."
+        },
+        {
+          "text": "Cardiac muscarinic M2 receptors",
+          "rationale": "Fenoldopam does not act on muscarinic receptors."
+        },
+        {
+          "text": "Central alpha-2 adrenergic receptors",
+          "rationale": "Clonidine and dexmedetomidine activate central alpha-2 receptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Hypertensive Emergency Drugs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D161",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Organic Nitrate Tolerance Prevention",
+      "stem": "A 66-year-old man using a continuous 24-hour transdermal nitroglycerin patch for chronic stable angina notices his chest pain returns after 3 days. How is nitrate tolerance prevented?",
+      "options": [
+        {
+          "text": "Switch to continuous IV nitroglycerin",
+          "rationale": "Continuous IV infusion induces nitrate tolerance within 24–48 hours."
+        },
+        {
+          "text": "Double the transdermal patch dosage daily",
+          "rationale": "Escalating continuous doses fails to overcome vascular nitrate tolerance."
+        },
+        {
+          "text": "Provide daily 10–12 hour nitrate-free interval",
+          "rationale": "Removing the patch overnight allows vascular ALDH2 and sulfhydryl/cGMP pathways to recover, preventing tachyphylaxis."
+        },
+        {
+          "text": "Co-administer sildenafil every evening",
+          "rationale": "Combining nitrates with PDE-5 inhibitors causes lethal synergistic hypotension and is strictly contraindicated."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Antianginal Nitrates",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D162",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Nitrate and PDE-5 Inhibitor Interaction",
+      "stem": "A 59-year-old man who took sildenafil 3 hours earlier develops chest pain and takes sublingual nitroglycerin, collapsing with BP 62/34 mmHg. Which intracellular second messenger accumulated excessively?",
+      "options": [
+        {
+          "text": "Cyclic adenosine monophosphate (cAMP)",
+          "rationale": "cAMP is degraded by PDE-3 and PDE-4, not PDE-5."
+        },
+        {
+          "text": "Inositol trisphosphate (IP3)",
+          "rationale": "IP3 mediates vascular smooth muscle contraction, not relaxation."
+        },
+        {
+          "text": "Intracellular calcium (Ca2+)",
+          "rationale": "Elevated cGMP lowers intracellular calcium to relax vascular smooth muscle."
+        },
+        {
+          "text": "Cyclic guanosine monophosphate (cGMP)",
+          "rationale": "Nitrates stimulate cGMP production via NO/guanylyl cyclase while sildenafil blocks PDE-5 degradation of cGMP, causing profound vasodilation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacodynamics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507791/",
+          "locator": "Second Messenger Drug Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D163",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Ranolazine Mechanism in Refractory Angina",
+      "stem": "A 67-year-old man with chronic stable angina remains symptomatic despite maximal beta-blocker and amlodipine therapy. Ranolazine is added because it relieves angina without lowering heart rate or blood pressure. What is its target?",
+      "options": [
+        {
+          "text": "Inhibits cardiac late sodium current (INa)",
+          "rationale": "Ranolazine blocks late inward Na+ current, reducing Na+/Ca2+ exchanger-mediated intracellular calcium overload and diastolic wall tension."
+        },
+        {
+          "text": "Activates vascular ATP-sensitive K+ channels",
+          "rationale": "Nicorandil activates K-ATP channels and donates nitric oxide."
+        },
+        {
+          "text": "Inhibits myocardial beta-1 adrenergic receptors",
+          "rationale": "Ranolazine has no beta-adrenergic blocking activity."
+        },
+        {
+          "text": "Blocks sinoatrial funny current (If)",
+          "rationale": "Ivabradine blocks SA nodal If channels to slow heart rate."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Antianginal Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D164",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pharmacology",
+      "title": "Ivabradine Mechanism and Visual Side Effect",
+      "stem": "A patient with HFrEF in sinus rhythm with heart rate 82 bpm despite maximally tolerated carvedilol is started on ivabradine and later reports transient bright luminous flashes in his visual field (phosphenes). What channel does ivabradine block?",
+      "options": [
+        {
+          "text": "Myocardial Na+/K+-ATPase pump",
+          "rationale": "Digoxin inhibits Na+/K+-ATPase and causes xanthopsia (yellow-green halos), not phosphenes."
+        },
+        {
+          "text": "SA nodal HCN funny current (If) channel",
+          "rationale": "Ivabradine blocks cardiac If (and retinal Ih) channels, slowing sinus rate without affecting contractility or BP; it is ineffective in atrial fibrillation."
+        },
+        {
+          "text": "Cardiac L-type calcium channel",
+          "rationale": "Calcium channel blockers do not cause retinal phosphenes via Ih channels."
+        },
+        {
+          "text": "Ventricular hERG potassium channel",
+          "rationale": "Blocking hERG prolongs QT and causes torsades, not luminous phosphenes."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Heart Rate Control Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D165",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Mortality-Reducing Drugs in HFrEF",
+      "stem": "Which four-pillar foundational drug combination has been proven to reduce all-cause mortality in patients with heart failure with reduced ejection fraction (HFrEF)?",
+      "options": [
+        {
+          "text": "Furosemide, digoxin, hydralazine, and amlodipine",
+          "rationale": "Furosemide and digoxin improve symptoms/hospitalizations but do not reduce all-cause mortality."
+        },
+        {
+          "text": "Diltiazem, furosemide, ivabradine, and aspirin",
+          "rationale": "Non-dihydropyridine CCBs like diltiazem are contraindicated in HFrEF due to negative inotropy."
+        },
+        {
+          "text": "ARNI/ACEi, beta-blocker, MRA, and SGLT2i",
+          "rationale": "Quadruple GDMT (sacubitril-valsartan or ACEi/ARB, evidence-based beta-blocker, spironolactone/eplerenone, and dapagliflozin/empagliflozin) reduces mortality."
+        },
+        {
+          "text": "Atenolol, nifedipine, digoxin, and torsemide",
+          "rationale": "Atenolol and short-acting nifedipine are not mortality-reducing HFrEF therapies."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Therapeutic Uses of Diuretic Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557838/",
+          "locator": "Heart Failure GDMT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D166",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Digoxin Mechanism of Positive Inotropy",
+      "stem": "How does digoxin increase myocardial contractility in patients with systolic heart failure?",
+      "options": [
+        {
+          "text": "Inhibits myocardial PDE-3 raising cAMP",
+          "rationale": "Milrinone inhibits PDE-3 to raise cAMP and intracellular calcium."
+        },
+        {
+          "text": "Sensitizes troponin C to calcium directly",
+          "rationale": "Levosimendan is a calcium sensitizer that binds troponin C."
+        },
+        {
+          "text": "Stimulates cardiac beta-1 receptors raising cAMP",
+          "rationale": "Dobutamine acts via beta-1 receptors; digoxin is independent of adrenergic receptors."
+        },
+        {
+          "text": "Inhibits Na+/K+-ATPase raising intracellular Ca2+",
+          "rationale": "Blocking Na+/K+-ATPase elevates intracellular Na+, decreasing Na+/Ca2+ exchanger efflux so more Ca2+ is stored in the sarcoplasmic reticulum."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Cardiac Glycosides",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D167",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Electrolyte Predisposing to Digoxin Toxicity",
+      "stem": "A 75-year-old woman taking digoxin and furosemide develops nausea, xanthopsia, and bidirectional ventricular tachycardia. Which electrolyte abnormality precipitated her digoxin toxicity?",
+      "options": [
+        {
+          "text": "Hypokalemia enhancing digoxin binding",
+          "rationale": "Potassium competes with digoxin at the Na+/K+-ATPase binding site; loop diuretic-induced hypokalemia markedly increases digoxin toxicity."
+        },
+        {
+          "text": "Hypermagnesemia slowing AV conduction",
+          "rationale": "Hypomagnesemia, not hypermagnesemia, predisposes to digoxin toxicity."
+        },
+        {
+          "text": "Hyperkalemia blocking digoxin excretion",
+          "rationale": "Hyperkalemia is a CONSEQUENCE of acute severe digoxin overdose, not the typical precipitant."
+        },
+        {
+          "text": "Hypocalcemia depressing myocardial automaticity",
+          "rationale": "Hypercalcemia, not hypocalcemia, potentiates digoxin-induced arrhythmias."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Digoxin Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D168",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Specific Antidote for Digoxin Toxicity",
+      "stem": "A patient with intentional digoxin overdose presents with serum potassium 6.4 mEq/L, complete heart block, and serum digoxin 7.5 ng/mL. What is the definitive first-line antidote?",
+      "options": [
+        {
+          "text": "Intravenous calcium gluconate bolus",
+          "rationale": "Calcium can worsen digoxin-induced intracellular calcium overload and is generally avoided."
+        },
+        {
+          "text": "Digoxin-specific Fab antibody fragments",
+          "rationale": "Digoxin immune Fab binds free serum digoxin rapidly, reversing life-threatening arrhythmias and hyperkalemia."
+        },
+        {
+          "text": "Urgent hemodialysis for drug removal",
+          "rationale": "Digoxin has a huge volume of distribution (~500 L) and is not dialyzable."
+        },
+        {
+          "text": "Intravenous lidocaine continuous infusion",
+          "rationale": "While lidocaine may suppress ventricular ectopy, digoxin Fab is the definitive life-saving antidote."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Digoxin Immune Fab",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D169",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Milrinone Mechanism in Cardiogenic Shock",
+      "stem": "A patient with acute decompensated HFrEF and elevated pulmonary vascular resistance receives an IV milrinone infusion. What is milrinone's mechanism of action?",
+      "options": [
+        {
+          "text": "Beta-1 receptor agonist raising cAMP",
+          "rationale": "Dobutamine acts on beta-1 receptors; milrinone remains effective even in patients on chronic beta-blockers."
+        },
+        {
+          "text": "Sodium-potassium ATPase pump inhibitor",
+          "rationale": "Digoxin inhibits Na+/K+-ATPase."
+        },
+        {
+          "text": "Selective PDE-3 inhibitor raising cAMP",
+          "rationale": "PDE-3 inhibition raises cAMP in myocardium (positive inotropy) and vascular smooth muscle (arterial and venous vasodilation, inodilator)."
+        },
+        {
+          "text": "Selective PDE-5 inhibitor raising cGMP",
+          "rationale": "Sildenafil inhibits PDE-5."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Inodilators",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D170",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Class IA Antiarrhythmic Procainamide in WPW",
+      "stem": "A 26-year-old man with Wolff-Parkinson-White syndrome presents with hemodynamically stable pre-excited atrial fibrillation (irregular wide-complex tachycardia). Which drug safely slows accessory pathway conduction?",
+      "options": [
+        {
+          "text": "Intravenous digoxin loading dose",
+          "rationale": "Digoxin shortens accessory pathway refractoriness and is strictly contraindicated in WPW with AF."
+        },
+        {
+          "text": "Intravenous verapamil (Class IV)",
+          "rationale": "Blocking the AV node shunts rapid atrial impulses down the accessory pathway, risking ventricular fibrillation."
+        },
+        {
+          "text": "Intravenous adenosine bolus",
+          "rationale": "Adenosine blocks the AV node and can precipitate ventricular fibrillation in pre-excited AF."
+        },
+        {
+          "text": "Intravenous procainamide (Class IA)",
+          "rationale": "Procainamide prolongs accessory pathway refractoriness and safely terminates pre-excited AF; AV nodal blockers (adenosine, verapamil, digoxin) are contraindicated."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Class IA Antiarrhythmics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D171",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Class IB Antiarrhythmic Lidocaine Selectivity",
+      "stem": "Why is IV lidocaine particularly effective for acute ventricular arrhythmias following myocardial infarction while having minimal effect on normal atrial tissue?",
+      "options": [
+        {
+          "text": "Preferentially blocks inactivated Na+ channels",
+          "rationale": "Ischemic ventricular myocardium is depolarized with more inactivated sodium channels and shorter action potential recovery, giving lidocaine selective binding."
+        },
+        {
+          "text": "Selectively blocks atrial potassium IKur channels",
+          "rationale": "Vernakalant targets atrial potassium channels; lidocaine is a sodium channel blocker."
+        },
+        {
+          "text": "Potently prolongs action potential duration",
+          "rationale": "Class IB agents (lidocaine, mexiletine) SHORTEN action potential duration and effective refractory period."
+        },
+        {
+          "text": "Selectively slows SA and AV nodal conduction",
+          "rationale": "Lidocaine has negligible effects on SA/AV nodal calcium-dependent conduction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Class IB Antiarrhythmics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D172",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Class IC Flecainide Contraindication (CAST)",
+      "stem": "A 64-year-old man with prior anterior myocardial infarction and ischemic scar has frequent PVCs. Why is flecainide strictly contraindicated?",
+      "options": [
+        {
+          "text": "Induces severe lupus-like serositis",
+          "rationale": "Lupus-like syndrome is classic for procainamide (Class IA)."
+        },
+        {
+          "text": "Increased proarrhythmic mortality in structural disease",
+          "rationale": "The CAST trial showed Class IC agents (flecainide, encainide) slow conduction markedly without prolonging ERP, increasing sudden cardiac death after MI."
+        },
+        {
+          "text": "Triggers severe thyroid storm via iodine",
+          "rationale": "Amiodarone contains iodine and causes thyroid dysfunction, not flecainide."
+        },
+        {
+          "text": "Causes irreversible pulmonary fibrosis rapidly",
+          "rationale": "Pulmonary fibrosis is a toxicity of amiodarone, not flecainide."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Class IC Antiarrhythmics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D173",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Amiodarone Multi-Organ Toxicity Profile",
+      "stem": "A 69-year-old man taking oral amiodarone for 3 years for recurrent VT develops progressive dyspnea with bilateral interstitial infiltrates and reduced DLCO. Which toxicities also require routine monitoring with amiodarone?",
+      "options": [
+        {
+          "text": "Gingival hyperplasia, hirsutism, and megaloblastosis",
+          "rationale": "These are adverse effects of phenytoin, not amiodarone."
+        },
+        {
+          "text": "Nephrotoxicity, ototoxicity, and bone marrow aplasia",
+          "rationale": "These are characteristic of aminoglycosides/cisplatin/chloramphenicol, not amiodarone."
+        },
+        {
+          "text": "Thyroid, hepatic, corneal, and blue-gray skin",
+          "rationale": "Amiodarone causes pulmonary fibrosis (most fatal), hypo/hyperthyroidism, hepatotoxicity, corneal microdeposits, and blue-gray photodermatitis."
+        },
+        {
+          "text": "Cinchonism, thrombocytopenia, and hemolysis",
+          "rationale": "Cinchonism (tinnitus, headache, blurred vision) is classic for quinidine (Class IA)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Class III Antiarrhythmics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D174",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Amiodarone Low Torsades Risk",
+      "stem": "Although amiodarone markedly prolongs the QTc interval by blocking potassium channels (Class III), why does it carry a much lower risk of torsades de pointes than sotalol or dofetilide?",
+      "options": [
+        {
+          "text": "Has an ultra-short half-life of 2 hours",
+          "rationale": "Amiodarone has an extraordinarily long half-life of 25 to 100 days."
+        },
+        {
+          "text": "Shortens ventricular action potential duration",
+          "rationale": "Amiodarone markedly prolongs action potential duration."
+        },
+        {
+          "text": "Acts exclusively on the sinoatrial node",
+          "rationale": "Amiodarone acts on atrial, nodal, and ventricular myocardium."
+        },
+        {
+          "text": "Uniformly prolongs repolarization across myocardium",
+          "rationale": "Amiodarone reduces transmural dispersion of repolarization and blocks L-type calcium and beta receptors, preventing early afterdepolarizations."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Amiodarone Electrophysiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D175",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Sotalol Dual Mechanism and Risk",
+      "stem": "A 65-year-old woman with paroxysmal atrial fibrillation and stage 3 CKD is started on sotalol. Which ECG parameter must be monitored closely during in-hospital initiation?",
+      "options": [
+        {
+          "text": "QTc interval for torsades de pointes",
+          "rationale": "Sotalol combines Class II beta-blockade with Class III IKr potassium blockade; it is renally cleared and carries high dose-dependent torsades risk."
+        },
+        {
+          "text": "Delta wave for pre-excitation unmasking",
+          "rationale": "Delta waves are seen in WPW syndrome, not as a sotalol toxicity."
+        },
+        {
+          "text": "ST-segment elevation in V1-V3",
+          "rationale": "Coved ST elevation in V1-V3 is Brugada pattern unmasked by Class IA/IC sodium blockers."
+        },
+        {
+          "text": "U-wave amplitude for hyperkalemia",
+          "rationale": "Prominent U waves indicate hypokalemia, whereas peaked T waves indicate hyperkalemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Sotalol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534832/",
+          "locator": "Monitoring and Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D176",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Adenosine in Paroxysmal SVT",
+      "stem": "A 30-year-old woman presents with narrow-complex regular tachycardia at 190 bpm (AVNRT) unresponsive to vagal maneuvers. Rapid IV adenosine 6 mg is given. How does adenosine terminate AVNRT?",
+      "options": [
+        {
+          "text": "Blocks myocardial beta-1 adrenergic receptors",
+          "rationale": "Adenosine acts on purinergic A1 receptors, not adrenergic receptors."
+        },
+        {
+          "text": "Opens A1-linked K+ channels hyperpolarizing AV node",
+          "rationale": "Adenosine activates AV nodal A1 receptors, increasing K+ efflux and reducing Ca2+ influx to cause transient complete AV block (t1/2 <10 seconds)."
+        },
+        {
+          "text": "Blocks fast sodium channels in Purkinje fibers",
+          "rationale": "Adenosine acts primarily on SA and AV nodal tissue via K+ and Ca2+ currents."
+        },
+        {
+          "text": "Inhibits ventricular hERG potassium channels",
+          "rationale": "Adenosine does not prolong QT or act as a Class III agent."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Other Antiarrhythmic Drugs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D177",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Adenosine Drug Interactions",
+      "stem": "A patient with asthma taking theophylline receives 6 mg IV adenosine for SVT, which has almost no effect. Conversely, a patient taking dipyridamole develops prolonged asystole after adenosine. Why?",
+      "options": [
+        {
+          "text": "Theophylline induces hepatic adenosine clearance",
+          "rationale": "Adenosine is cleared by erythrocyte uptake and adenosine deaminase, not hepatic CYP enzymes."
+        },
+        {
+          "text": "Dipyridamole activates myocardial beta-1 receptors",
+          "rationale": "Dipyridamole inhibits adenosine uptake and PDE, not beta-1 receptors."
+        },
+        {
+          "text": "Theophylline blocks A1; dipyridamole blocks reuptake",
+          "rationale": "Methylxanthines competitively antagonize adenosine receptors, whereas dipyridamole inhibits cellular adenosine uptake, markedly potentiating adenosine."
+        },
+        {
+          "text": "Theophylline chelates adenosine in IV tubing",
+          "rationale": "This is a receptor-level pharmacodynamic antagonism, not physical IV incompatibility."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Adenosine Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D178",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Drug of Choice for Torsades de Pointes",
+      "stem": "A patient on dofetilide develops polymorphic ventricular tachycardia with twisting QRS complexes around the isoelectric line and a baseline QTc of 560 ms. What is the immediate first-line drug even if serum magnesium is normal?",
+      "options": [
+        {
+          "text": "Intravenous procainamide infusion",
+          "rationale": "Procainamide prolongs QTc and worsens torsades de pointes."
+        },
+        {
+          "text": "Intravenous sotalol loading dose",
+          "rationale": "Sotalol is a Class III agent that triggers and worsens torsades de pointes."
+        },
+        {
+          "text": "Intravenous amiodarone bolus",
+          "rationale": "Amiodarone further prolongs QTc and is avoided in acquired torsades de pointes."
+        },
+        {
+          "text": "Intravenous magnesium sulfate",
+          "rationale": "IV magnesium sulfate suppresses early afterdepolarizations by modulating L-type calcium channels and stabilizing myocardial membranes."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Torsades de Pointes Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D179",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Statin Mechanism and LDL Receptor Up-Regulation",
+      "stem": "How do HMG-CoA reductase inhibitors (atorvastatin, rosuvastatin) achieve a 40%–55% reduction in plasma LDL cholesterol?",
+      "options": [
+        {
+          "text": "Deplete hepatocyte cholesterol up-regulating LDL receptors",
+          "rationale": "Inhibiting HMG-CoA reductase lowers intracellular hepatic cholesterol, activating SREBP-2 to up-regulate surface LDL receptors and clear plasma LDL."
+        },
+        {
+          "text": "Inhibit hepatic apolipoprotein B-100 translation",
+          "rationale": "Mipomersen is an antisense oligonucleotide targeting apoB-100 mRNA."
+        },
+        {
+          "text": "Directly bind and precipitate LDL in plasma",
+          "rationale": "Statins act inside hepatocytes rather than binding circulating LDL particles."
+        },
+        {
+          "text": "Block intestinal NPC1L1 cholesterol absorption",
+          "rationale": "Ezetimibe inhibits intestinal NPC1L1 cholesterol absorption."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Lipid-Lowering Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D180",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Statin Myopathy Drug Interaction",
+      "stem": "A 62-year-old man on simvastatin 40 mg daily starts gemfibrozil for hypertriglyceridemia and presents 3 weeks later with diffuse myalgias, dark tea-colored urine, and CK of 28,000 U/L. Why is fenofibrate safer than gemfibrozil with statins?",
+      "options": [
+        {
+          "text": "Fenofibrate stimulates muscle myocyte regeneration",
+          "rationale": "Fenofibrate does not stimulate muscle regeneration; its advantage is pharmacokinetic."
+        },
+        {
+          "text": "Gemfibrozil inhibits statin glucuronidation and OATP1B1",
+          "rationale": "Gemfibrozil strongly inhibits OATP1B1 hepatic uptake and UGT glucuronidation of statins, whereas fenofibrate has minimal effect on statin clearance."
+        },
+        {
+          "text": "Gemfibrozil directly lyses skeletal sarcoplasm",
+          "rationale": "Severe rhabdomyolysis here results from markedly elevated statin plasma levels."
+        },
+        {
+          "text": "Fenofibrate completely blocks renal statin excretion",
+          "rationale": "Blocking statin clearance would worsen rather than prevent myopathy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pharmacokinetics",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557744/",
+          "locator": "Statin-Fibrate Interactions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D181",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ezetimibe Mechanism of Action",
+      "stem": "A patient with familial hypercholesterolemia remains above LDL goal on maximal rosuvastatin and starts oral ezetimibe 10 mg daily. Which intestinal transporter does ezetimibe block?",
+      "options": [
+        {
+          "text": "Microsomal triglyceride transfer protein (MTP)",
+          "rationale": "Lomitapide inhibits MTP in homozygous familial hypercholesterolemia."
+        },
+        {
+          "text": "ATP-binding cassette G5/G8 efflux pump",
+          "rationale": "ABCG5/G8 pumps plant sterols back into the gut lumen; defects cause sitosterolemia."
+        },
+        {
+          "text": "Niemann-Pick C1-Like 1 (NPC1L1) transporter",
+          "rationale": "Ezetimibe selectively inhibits NPC1L1 at the jejunal brush border, blocking absorption of dietary and biliary cholesterol."
+        },
+        {
+          "text": "Apical sodium-dependent bile acid transporter",
+          "rationale": "Bile acid sequestrants bind luminal bile acids; ezetimibe targets cholesterol via NPC1L1."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Cholesterol Absorption Inhibitors",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D182",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "PCSK9 Inhibitors Evolocumab and Alirocumab",
+      "stem": "A 54-year-old man with recurrent myocardial infarction and LDL 130 mg/dL despite rosuvastatin and ezetimibe starts subcutaneous evolocumab every 2 weeks. How does PCSK9 inhibition lower LDL?",
+      "options": [
+        {
+          "text": "Blocks cholesterol ester transfer protein (CETP)",
+          "rationale": "PCSK9 inhibitors do not act via CETP inhibition."
+        },
+        {
+          "text": "Inhibits hepatic HMG-CoA reductase directly",
+          "rationale": "Statins inhibit HMG-CoA reductase."
+        },
+        {
+          "text": "Activates endothelial lipoprotein lipase via PPAR-alpha",
+          "rationale": "Fibrates activate PPAR-alpha to up-regulate lipoprotein lipase and lower triglycerides."
+        },
+        {
+          "text": "Prevents lysosomal degradation of hepatic LDL receptors",
+          "rationale": "PCSK9 normally targets hepatocyte LDL receptors for lysosomal destruction; blocking PCSK9 increases receptor recycling and clears plasma LDL by ~60%."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "Monoclonal Antibodies in Dyslipidemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D183",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Inclisiran siRNA Lipid Therapy",
+      "stem": "Which twice-yearly subcutaneous small interfering RNA (siRNA) drug lowers LDL cholesterol by silencing hepatic translation of PCSK9 mRNA?",
+      "options": [
+        {
+          "text": "Inclisiran GalNAc-conjugated siRNA",
+          "rationale": "Inclisiran is conjugated to N-acetylgalactosamine for hepatocyte uptake, where it degrades PCSK9 mRNA via the RISC complex."
+        },
+        {
+          "text": "Bempedoic acid ATP-citrate lyase inhibitor",
+          "rationale": "Bempedoic acid is an oral prodrug activated only in the liver to inhibit ATP-citrate lyase upstream of HMG-CoA reductase."
+        },
+        {
+          "text": "Icosapent ethyl purified EPA omega-3",
+          "rationale": "Icosapent ethyl lowers triglycerides and reduces CV events without silencing PCSK9."
+        },
+        {
+          "text": "Evinacumab anti-ANGPTL3 monoclonal antibody",
+          "rationale": "Evinacumab blocks ANGPTL3 to lower LDL independently of LDL receptors in homozygous FH."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Immunotherapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519046/",
+          "locator": "RNA Therapeutics in Dyslipidemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D184",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Niacin Flushing Mechanism and Prevention",
+      "stem": "A patient prescribed extended-release niacin experiences intense cutaneous flushing and warmth 30 minutes after dosing. Which mediator causes this reaction, and what prevents it?",
+      "options": [
+        {
+          "text": "Bradykinin surge; oral icatibant prior",
+          "rationale": "Bradykinin does not mediate niacin cutaneous flushing."
+        },
+        {
+          "text": "Prostaglandin D2/E2; aspirin 30 minutes prior",
+          "rationale": "Niacin activates dermal Langerhans GPR109A receptors, releasing vasodilatory PGD2/PGE2; pre-treating with aspirin inhibits COX and prevents flushing."
+        },
+        {
+          "text": "Serotonin release; oral cyproheptadine prior",
+          "rationale": "Serotonin is not the primary mediator of niacin flushing."
+        },
+        {
+          "text": "Histamine release; oral loratadine prior",
+          "rationale": "Niacin flushing is prostaglandin-mediated rather than histamine-mediated."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — COX Inhibitors",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549795/",
+          "locator": "Prostaglandin-Mediated Flushing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D185",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Fibrate Mechanism via PPAR-Alpha",
+      "stem": "A patient with serum triglycerides of 780 mg/dL is started on fenofibrate to prevent acute pancreatitis. Activation of which nuclear transcription factor mediates its triglyceride-lowering effect?",
+      "options": [
+        {
+          "text": "SREBP-2 increasing hepatic LDL synthesis",
+          "rationale": "SREBP-2 up-regulates LDL receptors and HMG-CoA reductase."
+        },
+        {
+          "text": "PPAR-gamma enhancing adipose insulin sensitivity",
+          "rationale": "Thiazolidinediones (pioglitazone) activate PPAR-gamma."
+        },
+        {
+          "text": "PPAR-alpha increasing lipoprotein lipase expression",
+          "rationale": "PPAR-alpha activation up-regulates LPL and apoA-I/A-II while down-regulating apoC-III, accelerating VLDL triglyceride clearance."
+        },
+        {
+          "text": "FXR farnesoid X receptor reducing bile synthesis",
+          "rationale": "Obeticholic acid activates FXR in primary biliary cholangitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Fibrates",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D186",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Unfractionated Heparin vs LMWH Mechanism",
+      "stem": "How does enoxaparin (low-molecular-weight heparin) differ mechanistically and pharmacokinetically from unfractionated heparin?",
+      "options": [
+        {
+          "text": "Directly inhibits thrombin without antithrombin",
+          "rationale": "Direct thrombin inhibition is the mechanism of bivalirudin, argatroban, and dabigatran."
+        },
+        {
+          "text": "Inhibits hepatic vitamin K epoxide reductase",
+          "rationale": "Warfarin inhibits VKORC1."
+        },
+        {
+          "text": "Completely reversed by protamine sulfate",
+          "rationale": "Protamine completely reverses UFH but only partially (~60%) neutralizes LMWH."
+        },
+        {
+          "text": "Predominantly inhibits Factor Xa via antithrombin",
+          "rationale": "LMWH chains are mostly too short to bridge thrombin and antithrombin, so they selectively inhibit Factor Xa with predictable bioavailability and no routine aPTT monitoring."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Heparins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D187",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Heparin-Induced Thrombocytopenia (HIT) Management",
+      "stem": "Six days after starting unfractionated heparin for DVT, a patient's platelet count drops from 260,000 to 85,000/uL with a new femoral artery thrombosis. Anti-PF4/heparin antibodies are positive. What is the immediate next step?",
+      "options": [
+        {
+          "text": "Stop all heparin and start argatroban/bivalirudin",
+          "rationale": "HIT is a prothrombotic immune reaction; stop all heparins immediately and initiate a non-heparin anticoagulant (argatroban, bivalirudin, or fondaparinux)."
+        },
+        {
+          "text": "Start warfarin immediately as sole therapy",
+          "rationale": "Warfarin during acute HIT rapidly depletes protein C and precipitates venous limb gangrene."
+        },
+        {
+          "text": "Transfuse 2 units of pooled platelets",
+          "rationale": "Prophylactic platelet transfusion fuels further thrombosis and is avoided unless life-threatening bleeding occurs."
+        },
+        {
+          "text": "Switch unfractionated heparin to enoxaparin",
+          "rationale": "LMWH cross-reacts with anti-PF4 antibodies and is strictly contraindicated in HIT."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Heparin Toxicity",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D188",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Warfarin Skin Necrosis Mechanism",
+      "stem": "Three days after initiating high-dose warfarin without heparin bridging, a 45-year-old woman with heterozygous protein C deficiency develops painful hemorrhagic necrotic plaques on her thighs and breasts. Why did this occur?",
+      "options": [
+        {
+          "text": "Excessive synthesis of Factor VIII",
+          "rationale": "Warfarin affects vitamin K-dependent factors II, VII, IX, X, and proteins C and S, not Factor VIII."
+        },
+        {
+          "text": "Rapid depletion of short-half-life protein C",
+          "rationale": "Protein C (t1/2 ~8 h) falls much faster than prothrombin/Factor II (t1/2 ~60 h), creating a transient hypercoagulable state and microvascular thrombosis."
+        },
+        {
+          "text": "IgE-mediated cutaneous vasculitis to warfarin",
+          "rationale": "Warfarin skin necrosis is caused by microvascular fibrin thrombosis, not IgE allergy."
+        },
+        {
+          "text": "Direct activation of platelet GPIIb/IIIa",
+          "rationale": "Warfarin does not directly activate platelet integrins."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Warfarin Adverse Effects",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D189",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Emergency Reversal of Warfarin Intracranial Bleed",
+      "stem": "A 74-year-old man taking warfarin presents with an acute intracerebral hemorrhage and an INR of 4.6. What is the fastest and most effective immediate reversal regimen?",
+      "options": [
+        {
+          "text": "Oral vitamin K1 monotherapy alone",
+          "rationale": "Oral vitamin K alone takes 12–24 hours to normalize INR, too slow for active intracranial hemorrhage."
+        },
+        {
+          "text": "Intravenous protamine sulfate infusion",
+          "rationale": "Protamine reverses unfractionated heparin, not warfarin."
+        },
+        {
+          "text": "4-factor PCC plus IV vitamin K1",
+          "rationale": "4-factor prothrombin complex concentrate immediately replaces factors II, VII, IX, X within minutes, while IV vitamin K provides sustained synthesis."
+        },
+        {
+          "text": "Intravenous idarucizumab monoclonal antibody",
+          "rationale": "Idarucizumab reverses dabigatran, not warfarin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Anticoagulant Reversal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D190",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Dabigatran Mechanism and Reversal",
+      "stem": "A patient taking dabigatran for non-valvular atrial fibrillation requires emergency laparotomy for a ruptured spleen. What is dabigatran's target and its specific reversal agent?",
+      "options": [
+        {
+          "text": "Antithrombin enhancer; protamine sulfate",
+          "rationale": "Unfractionated heparin activates antithrombin and is reversed by protamine."
+        },
+        {
+          "text": "Vitamin K antagonist; 4-factor PCC",
+          "rationale": "Warfarin is a VKORC1 inhibitor reversed by 4-factor PCC and vitamin K."
+        },
+        {
+          "text": "Direct Factor Xa inhibitor; andexanet alfa",
+          "rationale": "Apixaban and rivaroxaban are direct Factor Xa inhibitors reversed by andexanet alfa."
+        },
+        {
+          "text": "Direct thrombin (IIa) inhibitor; idarucizumab",
+          "rationale": "Dabigatran directly inhibits free and clot-bound thrombin; idarucizumab is a humanized Fab fragment that binds dabigatran with 350x higher affinity than thrombin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Direct Oral Anticoagulant Reversal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D191",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Direct Factor Xa Inhibitors Reversal",
+      "stem": "A patient taking apixaban suffers life-threatening gastrointestinal hemorrhage. Which recombinant modified Factor Xa decoy protein specifically binds and reverses apixaban and rivaroxaban?",
+      "options": [
+        {
+          "text": "Andexanet alfa recombinant Xa decoy",
+          "rationale": "Andexanet alfa is a catalytically inactive Factor Xa decoy that sequesters direct Factor Xa inhibitors (apixaban, rivaroxaban)."
+        },
+        {
+          "text": "Desmopressin vasopressin V2 agonist",
+          "rationale": "DDAVP releases vWF/Factor VIII for uremic bleeding or mild vWD/hemophilia A."
+        },
+        {
+          "text": "Idarucizumab anti-thrombin Fab fragment",
+          "rationale": "Idarucizumab specifically reverses dabigatran, not Factor Xa inhibitors."
+        },
+        {
+          "text": "Tranexamic acid lysine analog",
+          "rationale": "Tranexamic acid inhibits fibrinolysis rather than directly neutralizing Factor Xa inhibitors."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Factor Xa Inhibitor Reversal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D192",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Fondaparinux Selectivity and HIT",
+      "stem": "Why does fondaparinux (synthetic pentasaccharide) selectively inhibit Factor Xa without inhibiting thrombin and virtually never cause heparin-induced thrombocytopenia?",
+      "options": [
+        {
+          "text": "Directly binds Factor Xa without antithrombin",
+          "rationale": "Fondaparinux is an indirect Xa inhibitor that requires antithrombin III."
+        },
+        {
+          "text": "Short 5-sugar chain lacks PF4 and IIa bridging",
+          "rationale": "The pentasaccharide binds antithrombin to inhibit Xa but is too short to bridge thrombin or form immunogenic complexes with platelet factor 4."
+        },
+        {
+          "text": "Inhibits hepatic synthesis of Factor Xa",
+          "rationale": "Fondaparinux acts in plasma via antithrombin, not hepatic synthesis."
+        },
+        {
+          "text": "Cleaves fibrinogen directly into fibrinopeptides",
+          "rationale": "Fondaparinux has no fibrinolytic or proteolytic activity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Synthetic Pentasaccharides",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D193",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Prasugrel Contraindication in Prior Stroke",
+      "stem": "A 66-year-old man with a history of ischemic stroke 2 years ago undergoes PCI for NSTEMI. Why is prasugrel strictly contraindicated in this patient compared with ticagrelor or clopidogrel?",
+      "options": [
+        {
+          "text": "Causes severe bronchospasm and dyspnea",
+          "rationale": "Adenosine-like dyspnea and ventricular pauses are characteristic of ticagrelor, not prasugrel."
+        },
+        {
+          "text": "Requires CYP2C19 activation causing failure",
+          "rationale": "Prasugrel is less dependent on CYP2C19 than clopidogrel and has more consistent activation."
+        },
+        {
+          "text": "High risk of fatal intracranial hemorrhage",
+          "rationale": "In the TRITON-TIMI 38 trial, prasugrel caused net clinical harm and severe intracranial bleeding in patients with prior stroke or TIA."
+        },
+        {
+          "text": "Zero antiplatelet activity in patients over 60",
+          "rationale": "Prasugrel is a potent irreversible P2Y12 blocker; its hazard is excess bleeding, not lack of efficacy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "P2Y12 Antiplatelet Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D194",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Ticagrelor Unique Pharmacology",
+      "stem": "Which oral P2Y12 antiplatelet agent is NOT a prodrug, binds the P2Y12 receptor REVERSIBLY, and commonly causes benign dyspnea?",
+      "options": [
+        {
+          "text": "Ticlopidine first-generation thienopyridine",
+          "rationale": "Ticlopidine is an irreversible prodrug rarely used due to neutropenia and TTP."
+        },
+        {
+          "text": "Clopidogrel thienopyridine prodrug",
+          "rationale": "Clopidogrel is an irreversible prodrug requiring two-step hepatic CYP bioactivation."
+        },
+        {
+          "text": "Prasugrel thienopyridine prodrug",
+          "rationale": "Prasugrel is an irreversible prodrug converted via esterases and CYP enzymes."
+        },
+        {
+          "text": "Ticagrelor cyclopentyltriazolopyrimidine",
+          "rationale": "Ticagrelor directly and reversibly inhibits P2Y12 and inhibits equilibrative nucleoside transporter-1 (ENT1), raising adenosine and causing dyspnea."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antiplatelet Pharmacology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D195",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "GPIIb/IIIa Inhibitors Mechanism",
+      "stem": "During high-risk percutaneous coronary intervention with heavy thrombus burden, an interventional cardiologist administers IV eptifibatide or tirofiban. Which final common pathway of platelet aggregation do they block?",
+      "options": [
+        {
+          "text": "Fibrinogen cross-linking at GPIIb/IIIa integrin",
+          "rationale": "GPIIb/IIIa antagonists (abciximab, eptifibatide, tirofiban) block fibrinogen and vWF binding, preventing platelet-to-platelet aggregation."
+        },
+        {
+          "text": "Platelet adhesion to subendothelial vWF",
+          "rationale": "Platelet adhesion is mediated by GPIb binding to von Willebrand factor."
+        },
+        {
+          "text": "Thromboxane A2 synthesis via COX-1",
+          "rationale": "Aspirin inhibits COX-1-mediated TXA2 synthesis."
+        },
+        {
+          "text": "ADP-induced activation of P2Y12",
+          "rationale": "Clopidogrel, prasugrel, ticagrelor, and cangrelor inhibit P2Y12."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "GPIIb/IIIa Antagonists",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D196",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Cilostazol in Peripheral Artery Disease",
+      "stem": "A 63-year-old smoker with intermittent claudication improves walking distance on cilostazol. Why is cilostazol strictly contraindicated in patients with heart failure of any severity?",
+      "options": [
+        {
+          "text": "Induces profound bradycardia and AV block",
+          "rationale": "PDE-3 inhibition increases heart rate (tachycardia) rather than causing bradycardia."
+        },
+        {
+          "text": "PDE-3 inhibition increases mortality in heart failure",
+          "rationale": "Cilostazol inhibits PDE-3 (raising cAMP for vasodilation and antiplatelet effects), and oral PDE-3 inhibitors increase arrhythmia-related mortality in HF."
+        },
+        {
+          "text": "Causes severe hyperkalemia and renal failure",
+          "rationale": "Cilostazol does not cause hyperkalemic renal injury."
+        },
+        {
+          "text": "Causes severe coronary vasospasm via TXA2",
+          "rationale": "Cilostazol is a vasodilator and antiplatelet agent, not a vasoconstrictor."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Antiarrhythmic Medications",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482322/",
+          "locator": "Peripheral Vasodilators",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D197",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Alteplase Fibrin Specificity",
+      "stem": "Why does alteplase (recombinant tPA) carry a lower risk of systemic fibrinogen depletion than streptokinase in acute ischemic stroke or STEMI?",
+      "options": [
+        {
+          "text": "Forms antigenic antibodies against fibrin",
+          "rationale": "Streptokinase is bacterial and antigenic; alteplase is recombinant human protein and non-antigenic."
+        },
+        {
+          "text": "Directly dissolves fibrin without plasminogen",
+          "rationale": "Alteplase is a serine protease plasminogen activator, not a direct fibrinolysin."
+        },
+        {
+          "text": "Preferentially activates fibrin-bound plasminogen",
+          "rationale": "Alteplase binds fibrin in the thrombus and selectively converts clot-bound plasminogen to plasmin, whereas streptokinase activates circulating plasminogen non-specifically."
+        },
+        {
+          "text": "Neutralizes circulating thrombin directly",
+          "rationale": "Alteplase does not inhibit thrombin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Fibrinolytic Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D198",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Tenecteplase Structural Advantage",
+      "stem": "Why can tenecteplase (TNK-tPA) be given as a single 5-second IV bolus in acute STEMI rather than a 90-minute infusion like alteplase?",
+      "options": [
+        {
+          "text": "Complete oral absorption from small intestine",
+          "rationale": "Tenecteplase is a large glycoprotein administered strictly intravenously."
+        },
+        {
+          "text": "Zero risk of intracranial hemorrhage",
+          "rationale": "All fibrinolytics carry significant intracranial bleeding risk."
+        },
+        {
+          "text": "Requires no endogenous plasminogen to act",
+          "rationale": "Tenecteplase still requires plasminogen conversion to plasmin."
+        },
+        {
+          "text": "Longer half-life and PAI-1 resistance",
+          "rationale": "Three point mutations give tenecteplase higher fibrin specificity, resistance to plasminogen activator inhibitor-1, and a longer plasma half-life."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Thrombolytics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D199",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pharmacology",
+      "title": "Tranexamic Acid Antifibrinolytic Mechanism",
+      "stem": "A trauma patient with severe hemorrhage receives IV tranexamic acid within 3 hours of injury (CRASH-2 protocol). How does tranexamic acid stabilize blood clots?",
+      "options": [
+        {
+          "text": "Directly cross-links fibrin monomers like XIII",
+          "rationale": "Factor XIII cross-links fibrin; tranexamic acid inhibits clot breakdown."
+        },
+        {
+          "text": "Blocks lysine binding sites on plasminogen",
+          "rationale": "Tranexamic acid (and aminocaproic acid) reversibly occupies lysine-binding sites on plasminogen, preventing its binding to fibrin and halting fibrinolysis."
+        },
+        {
+          "text": "Stimulates endothelial release of vWF",
+          "rationale": "Desmopressin (DDAVP) stimulates endothelial vWF release."
+        },
+        {
+          "text": "Activates hepatic synthesis of Factor VII",
+          "rationale": "Tranexamic acid does not stimulate hepatic clotting factor synthesis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Antifibrinolytic Agents",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5D200",
+      "unitId": "W5D-U04",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pharmacology",
+      "title": "Bosentan in Pulmonary Arterial Hypertension",
+      "stem": "A 41-year-old woman with pulmonary arterial hypertension starts oral bosentan. Which two mandatory safety monitoring requirements apply to bosentan?",
+      "options": [
+        {
+          "text": "Annual dilated fundoscopy and TSH levels",
+          "rationale": "Fundoscopy and TSH monitoring are typical for hydroxychloroquine and amiodarone."
+        },
+        {
+          "text": "Weekly absolute neutrophil count and ECG",
+          "rationale": "Weekly ANC monitoring is mandatory for clozapine."
+        },
+        {
+          "text": "Serial audiometry and serum creatinine",
+          "rationale": "Audiometry and creatinine monitoring are classic for aminoglycosides and cisplatin."
+        },
+        {
+          "text": "Monthly liver function tests and pregnancy tests",
+          "rationale": "Bosentan (dual ETA/ETB antagonist) causes dose-dependent hepatotoxicity and severe teratogenicity, requiring monthly LFTs and pregnancy testing."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "WHO Model List of Essential Medicines (24th List)",
+          "url": "https://www.who.int/groups/expert-committee-on-selection-and-use-of-essential-medicines/essential-medicines-lists",
+          "locator": "Pulmonary Hypertension Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-physiology-part07",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5B301",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pituitary Stalk Section Effect on Anterior Pituitary Hormones",
+      "stem": "A 34-year-old man sustains traumatic transection of the pituitary stalk (infundibulum) severing the hypothalamo-hypophyseal portal vessels. Which anterior pituitary hormone INCREASES in serum while all others decrease?",
+      "options": [
+        {
+          "text": "Growth hormone (due to loss of hypothalamic somatostatin)",
+          "rationale": "Although somatostatin inhibits GH, loss of GHRH predominates after stalk section, resulting in GH deficiency."
+        },
+        {
+          "text": "Prolactin (due to loss of tonic hypothalamic dopamine inhibition)",
+          "rationale": "Lactotrophs are under tonic inhibitory control by tuberoinfundibular dopamine (D2 receptors); stalk section removes dopamine, causing hyperprolactinemia while ACTH, TSH, GH, LH, and FSH fall."
+        },
+        {
+          "text": "Adrenocorticotropic hormone (due to loss of cortisol suppression)",
+          "rationale": "Loss of hypothalamic CRH causes secondary adrenal insufficiency with low ACTH."
+        },
+        {
+          "text": "Thyroid-stimulating hormone (due to loss of negative T3 feedback)",
+          "rationale": "Loss of hypothalamic TRH causes central hypothyroidism with low TSH."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Anterior Pituitary",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499898/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B302",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Glycoprotein Hormone Common Alpha Subunit",
+      "stem": "Which quartet of human hormones shares an identical 92-amino-acid alpha subunit, with biological receptor specificity conferred strictly by their unique beta subunits?",
+      "options": [
+        {
+          "text": "Insulin, IGF-1, glucagon, and somatostatin",
+          "rationale": "Insulin has A and B chains linked by disulfide bonds; glucagon and somatostatin are single linear peptides."
+        },
+        {
+          "text": "TSH, LH, FSH, and human chorionic gonadotropin (hCG)",
+          "rationale": "TSH, LH, FSH, and placental hCG are heterodimeric glycoproteins sharing a common alpha subunit; high hCG in molar pregnancy can weakly cross-react with TSH receptors."
+        },
+        {
+          "text": "Growth hormone, prolactin, human placental lactogen, and leptin",
+          "rationale": "GH, PRL, and hPL are single-chain polypeptides signaling via JAK-STAT cytokine receptors."
+        },
+        {
+          "text": "ACTH, MSH, beta-endorphin, and beta-lipotropin",
+          "rationale": "Those peptides are cleavage products of the single pro-opiomelanocortin (POMC) precursor, not alpha/beta heterodimers."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Anterior Pituitary",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499898/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B303",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Growth Hormone Direct vs IGF-1 Mediated Actions",
+      "stem": "A 46-year-old man with acromegaly has coarse facial features, enlarged hands, and fasting hyperglycemia (168 mg/dL). Which action of growth hormone is DIRECT (diabetogenic) versus INDIRECT (mediated by hepatic IGF-1)?",
+      "options": [
+        {
+          "text": "Direct: epiphyseal plate growth; Indirect (IGF-1): severe insulin resistance",
+          "rationale": "IGF-1 actually has insulin-like hypoglycemic activity and mediates linear skeletal growth (Laron dwarfs have high GH, low IGF-1, and short stature)."
+        },
+        {
+          "text": "Direct: lipolysis and insulin resistance; Indirect (IGF-1): linear bone/chondrocyte growth",
+          "rationale": "GH directly stimulates adipocyte lipolysis and hepatic gluconeogenesis (anti-insulin effect), while hepatic IGF-1 (somatomedin C) mediates epiphyseal cartilage proliferation and protein anabolism."
+        },
+        {
+          "text": "Direct: bone resorption via osteoclasts; Indirect: fat deposition",
+          "rationale": "GH promotes lipolysis (fat breakdown), not fat deposition."
+        },
+        {
+          "text": "Direct: suppression of hepatic glucose output; Indirect: ketogenesis",
+          "rationale": "GH INCREASES hepatic glucose output and impairs peripheral GLUT4 glucose uptake."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Anterior Pituitary",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499898/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B304",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Growth Hormone Secretory Stimuli and Oral Glucose Suppression Test",
+      "stem": "Which set of physiological stimuli strongly INCREASES pituitary growth hormone secretion, and what is the normal response to a 75-g oral glucose load?",
+      "options": [
+        {
+          "text": "Hyperglycemia, free fatty acids, REM sleep, cortisol; glucose spikes GH",
+          "rationale": "Hyperglycemia, elevated free fatty acids, and somatostatin strongly SUPPRESS growth hormone."
+        },
+        {
+          "text": "Hyperthyroidism, hypercalcemia, leptin excess; glucose has zero effect",
+          "rationale": "Oral glucose suppression is the gold-standard confirmatory test for acromegaly."
+        },
+        {
+          "text": "High IGF-1, obesity, somatostatin, oral glucose; glucose doubles GH",
+          "rationale": "IGF-1 exerts negative feedback on somatotrophs and stimulates hypothalamic somatostatin."
+        },
+        {
+          "text": "Deep slow-wave sleep, hypoglycemia, arginine, exercise; glucose suppresses GH",
+          "rationale": "Deep NREM (N3) sleep, hypoglycemia, fasting, ghrelin, and amino acids (arginine) stimulate GH; hyperglycemia suppresses GH (<1 ng/mL) in healthy subjects but fails to suppress in acromegaly."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Anterior Pituitary",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499898/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B305",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Posterior Pituitary: Supraoptic vs Paraventricular Nuclei",
+      "stem": "Antidiuretic hormone (AVP) and oxytocin are synthesized as preprohormones in the hypothalamus and transported down axons bound to neurophysins to the neurohypophysis. Which hypothalamic nuclei primarily synthesize AVP and oxytocin?",
+      "options": [
+        {
+          "text": "Ventromedial nucleus (mainly AVP) and lateral hypothalamic area (oxytocin)",
+          "rationale": "VMH and LHA regulate satiety and hunger, not posterior pituitary nonapeptides."
+        },
+        {
+          "text": "Supraoptic nucleus (mainly AVP) and paraventricular nucleus (mainly oxytocin)",
+          "rationale": "Magnocellular neurons of SON and PVN synthesize AVP (with neurophysin II) and oxytocin (with neurophysin I) and release them from posterior pituitary terminals."
+        },
+        {
+          "text": "Anterior pituitary pituicytes synthesize both hormones locally",
+          "rationale": "Posterior pituitary stores and releases—but does NOT synthesize—AVP and oxytocin."
+        },
+        {
+          "text": "Arcuate nucleus (mainly AVP) and suprachiasmatic nucleus (mainly oxytocin)",
+          "rationale": "Arcuate nucleus regulates appetite/dopamine/GnRH, and SCN is the circadian pacemaker."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Anterior Pituitary",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499898/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B306",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Osmotic vs Baroreceptor Threshold for AVP (ADH) Release",
+      "stem": "In a healthy adult, plasma osmolarity of 285 mOsm/L triggers linear AVP release via circumventricular osmoreceptors (OVLT/SFO). How does a 15% loss of effective arterial blood volume alter this osmotic AVP curve?",
+      "options": [
+        {
+          "text": "Leaves the osmotic threshold unchanged until osmolarity hits 320 mOsm/L",
+          "rationale": "Significant hypovolemia sensitizes the osmotic threshold immediately."
+        },
+        {
+          "text": "Converts V2 collecting duct receptors into V1 vasoconstrictor receptors",
+          "rationale": "Baroreceptor input increases AVP secretion magnitude rather than mutating renal receptor genes."
+        },
+        {
+          "text": "Shifts curve rightward and abolishes AVP release completely",
+          "rationale": "Volume depletion potently STIMULATES AVP to defend blood volume and pressure."
+        },
+        {
+          "text": "Shifts curve leftward (lower osmotic threshold) and steepens the slope",
+          "rationale": "Hypovolemia (>8–10% volume drop) sensed by left atrial/carotid baroreceptors overrides osmoregulation, causing vigorous AVP release even at hypo-osmolar plasma levels."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B307",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Thyroid Hormone Synthesis: NIS, Pendrin, and Thyroid Peroxidase",
+      "stem": "In thyroid follicular cells, which single heme-containing enzyme located at the apical colloid interface catalyzes ALL THREE steps of iodide oxidation, tyrosine organification (MIT/DIT), and coupling (T3/T4)?",
+      "options": [
+        {
+          "text": "Thyroid peroxidase (TPO), inhibited by methimazole and propylthiouracil",
+          "rationale": "TPO uses H2O2 (from DUOX2) to oxidize I-, iodinate thyroglobulin tyrosines, and couple DIT+DIT (T4) or MIT+DIT (T3); thionamides block TPO."
+        },
+        {
+          "text": "Pendrin apical exchanger, mutated in Pendred syndrome",
+          "rationale": "Pendrin transports iodide passively from follicular cytosol into the colloid lumen without catalyzing organification."
+        },
+        {
+          "text": "5'-Deiodinase type 1 (D1), inhibited by beta-blockers and steroids",
+          "rationale": "Deiodinases convert T4 to active T3 (or inactive rT3) in peripheral tissues, not in thyroid colloid."
+        },
+        {
+          "text": "Sodium-iodide symporter (NIS), inhibited by perchlorate and thiocyanate",
+          "rationale": "NIS sits on the basolateral membrane trapping iodide actively using the Na+ gradient."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B308",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Wolff-Chaikoff Effect vs Jod-Basedow Phenomenon",
+      "stem": "A patient with thyroid storm receives Lugol's saturated potassium iodide solution, which rapidly inhibits thyroid hormone synthesis and release for ~10 days. What is this acute iodide-induced block of organification called?",
+      "options": [
+        {
+          "text": "Wolff-Chaikoff effect (acute autoregulatory block of TPO organification)",
+          "rationale": "Excess intracellular iodide temporarily inhibits TPO and H2O2 generation; normal glands 'escape' after ~10 days by downregulating basolateral NIS."
+        },
+        {
+          "text": "Jod-Basedow phenomenon (iodide-induced hyperthyroidism)",
+          "rationale": "Jod-Basedow occurs when excess iodide fuels autonomous toxic multinodular goiter or Graves tissue to overproduce hormone."
+        },
+        {
+          "text": "Somogyi phenomenon (rebound morning hyperglycemia)",
+          "rationale": "Somogyi phenomenon is nocturnal insulin-induced hypoglycemia causing counter-regulatory morning hyperglycemia."
+        },
+        {
+          "text": "Euthyroid sick syndrome (low T3, high reverse T3)",
+          "rationale": "Non-thyroidal illness shifts peripheral deiodination from T3 toward inactive rT3."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B309",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Peripheral Deiodination: T4 vs T3 vs Reverse T3",
+      "stem": "The thyroid gland secretes ~90% T4 and ~10% T3, yet T3 has ~10-fold higher affinity for nuclear thyroid hormone receptors (TR). Which medication inhibits BOTH thyroid peroxidase AND peripheral 5'-deiodinase conversion of T4 to T3?",
+      "options": [
+        {
+          "text": "Potassium perchlorate",
+          "rationale": "Perchlorate competitively blocks basolateral NIS iodide trapping."
+        },
+        {
+          "text": "Propylthiouracil (PTU)",
+          "rationale": "PTU blocks both TPO and peripheral type 1 5'-deiodinase (making it useful in thyroid storm alongside propranolol and corticosteroids); methimazole blocks only TPO."
+        },
+        {
+          "text": "Levothyroxine",
+          "rationale": "Levothyroxine is synthetic T4 used for hormone replacement."
+        },
+        {
+          "text": "Methimazole",
+          "rationale": "Methimazole inhibits TPO synthesis but does not significantly inhibit peripheral 5'-deiodinase."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B310",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Thyroxine-Binding Globulin (TBG) Changes in Pregnancy",
+      "stem": "A healthy woman in her second trimester of pregnancy has elevated TOTAL T4 and elevated TOTAL T3, yet her FREE T4 and TSH are completely normal. Why?",
+      "options": [
+        {
+          "text": "High progesterone blocks renal excretion of protein-bound T4",
+          "rationale": "Bound T4 is not filtered by the glomerulus; elevated hepatic TBG explains high total T4."
+        },
+        {
+          "text": "Pregnancy causes permanent primary hyperthyroidism with suppressed TSH",
+          "rationale": "Transient first-trimester hCG can slightly dip TSH, but the sustained rise in total T4 with normal free T4/TSH is driven by elevated TBG."
+        },
+        {
+          "text": "Placental 5'-deiodinase destroys free T4 while preserving bound T4",
+          "rationale": "Placental type 3 deiodinase inactivates T4 to rT3, which does not explain isolated total T4 elevation with normal free T4."
+        },
+        {
+          "text": "High estrogen increases hepatic TBG synthesis and reduces TBG clearance",
+          "rationale": "Estrogen raises TBG concentration ~2-fold; the HPT axis transiently produces more hormone until FREE T4 and TSH return to normal euthyroid equilibrium."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B311",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Thyroid Hormone Cardiovascular and Metabolic Actions",
+      "stem": "A 32-year-old woman with Graves disease has resting heart rate 118 bpm, blood pressure 152/68 mmHg (wide pulse pressure), and heat intolerance. How does T3 produce tachycardia and wide pulse pressure?",
+      "options": [
+        {
+          "text": "Directly binds cardiac beta-1 receptors as a structural catecholamine",
+          "rationale": "T3 acts via nuclear TR-RXR transcription factors to upregulate beta-1 receptor expression (permissive effect), not by binding beta-1 receptors itself."
+        },
+        {
+          "text": "Constricts peripheral resistance arterioles to elevate diastolic pressure",
+          "rationale": "Hyperthyroidism LOWERS systemic vascular resistance and DBP, widening pulse pressure (hypothyroidism raises DBP)."
+        },
+        {
+          "text": "Upregulates cardiac beta-1 receptors/SERCA2a and dilates peripheral vessels",
+          "rationale": "T3 transcriptionally increases beta-1 adrenergic receptors and alpha-MHC (raising HR, SV, and SBP) while increased BMR/Na+-K+-ATPase thermogenesis dilates skin/muscle arterioles (lowering TPR and DBP)."
+        },
+        {
+          "text": "Inhibits Na+/K+-ATPase transcription to conserve cellular oxygen",
+          "rationale": "T3 STIMULATES Na+/K+-ATPase expression across tissues, driving higher O2 consumption and basal metabolic rate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B312",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Adrenal Cortex Zonation and Steroidogenesis Rate-Limiting Step",
+      "stem": "What is the acute rate-limiting step of steroidogenesis in all three zones of the adrenal cortex, and which mitochondrial enzyme converts cholesterol to pregnenolone?",
+      "options": [
+        {
+          "text": "21-hydroxylase in smooth ER; converts pregnenolone to aldosterone",
+          "rationale": "21-hydroxylase acts downstream in the smooth ER; StAR/CYP11A1 is the initial rate-limiting mitochondrial step."
+        },
+        {
+          "text": "Aromatase (CYP19A1) in zona reticularis; converts cortisol to estradiol",
+          "rationale": "Aromatase converts androgens to estrogens in gonads/adipose tissue."
+        },
+        {
+          "text": "PNMT in zona fasciculata; converts norepinephrine to epinephrine",
+          "rationale": "PNMT resides in the adrenal MEDULLA (induced by local high cortisol), not the cortex."
+        },
+        {
+          "text": "StAR protein cholesterol import; CYP11A1 (cholesterol desmolase / side-chain cleavage)",
+          "rationale": "ACTH (via cAMP/PKA) activates StAR protein to move cholesterol to the inner mitochondrial membrane, where CYP11A1 cleaves it to pregnenolone."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B313",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Congenital Adrenal Hyperplasia: 21-Hydroxylase vs 11β-Hydroxylase Deficiency",
+      "stem": "A newborn female with ambiguous genitalia develops hypertension, hypokalemia, and elevated 11-deoxycorticosterone (DOC) with low plasma renin. Which adrenal steroidogenic enzyme is deficient?",
+      "options": [
+        {
+          "text": "11-beta-hydroxylase (CYP11B1)",
+          "rationale": "11β-hydroxylase deficiency blocks cortisol and aldosterone synthesis, causing ACTH-driven androgen excess (virilization) PLUS accumulation of 11-deoxycorticosterone (a potent mineralocorticoid) causing hypertension."
+        },
+        {
+          "text": "3-beta-hydroxysteroid dehydrogenase (3β-HSD)",
+          "rationale": "3β-HSD deficiency causes salt-wasting hypotension and impaired synthesis of all active mineralocorticoids and glucocorticoids."
+        },
+        {
+          "text": "17-alpha-hydroxylase (CYP17A1)",
+          "rationale": "17α-hydroxylase deficiency causes hypertension (high DOC) but BLOCKS androgen/estrogen synthesis, causing XY undervirilization and XX sexual infantilism (not female virilization)."
+        },
+        {
+          "text": "21-hydroxylase (CYP21A2)",
+          "rationale": "21-hydroxylase deficiency (most common CAH) lacks BOTH aldosterone and DOC, causing salt-wasting HYPOTENSION and hyperkalemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B314",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Cortisol Permissive Action on Vascular Tone and Adrenal Crisis",
+      "stem": "A patient with untreated Addison disease develops refractory distributive shock unresponsive to standard norepinephrine infusion until intravenous hydrocortisone is administered. What explains this permissive effect of cortisol?",
+      "options": [
+        {
+          "text": "Cortisol rapidly expands RBC mass within 30 minutes to restore volume",
+          "rationale": "Erythropoiesis takes days to weeks and cannot explain rapid hemodynamic recovery."
+        },
+        {
+          "text": "Cortisol converts circulating norepinephrine into epinephrine inside capillaries",
+          "rationale": "PNMT resides in adrenal medullary chromaffin cells, not systemic capillaries."
+        },
+        {
+          "text": "Cortisol upregulates vascular alpha-1 adrenergic receptors and inhibits NO/PGs",
+          "rationale": "Glucocorticoids are required to maintain vascular smooth muscle alpha-1 receptor expression and catecholamine responsiveness; without cortisol, vessels fail to constrict."
+        },
+        {
+          "text": "Cortisol directly binds vascular alpha-1 receptors to trigger IP3 release",
+          "rationale": "Cortisol acts via intracellular nuclear glucocorticoid receptors (genomic permissive effect), not as an alpha-1 GPCR agonist."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B315",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cortisol Effects on Immune System and Leukocyte Count",
+      "stem": "Two hours after administering high-dose intravenous dexamethasone, a patient's complete blood count shows marked neutrophilia alongside decreased circulating eosinophils and lymphocytes. How does cortisol cause neutrophilia?",
+      "options": [
+        {
+          "text": "Prevents splenic destruction of senescent polymorphonuclear cells",
+          "rationale": "Demargination from postcapillary venule walls is the primary rapid mechanism."
+        },
+        {
+          "text": "Demarginates neutrophils from vascular endothelium by lowering adhesion molecules",
+          "rationale": "Cortisol reduces L-selectin/ICAM-1 mediated neutrophil margination and extravasation (trapping them in the circulating pool) while inducing apoptosis/redistribution of eosinophils and lymphocytes."
+        },
+        {
+          "text": "Triples bone marrow mitotic rate of myeloblasts within 2 hours",
+          "rationale": "Bone marrow proliferation takes days; acute steroid neutrophilia is demargination."
+        },
+        {
+          "text": "Converts circulating eosinophils directly into mature neutrophils",
+          "rationale": "Eosinophils and neutrophils are separate myeloid lineages that do not interconvert."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B316",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Adrenal Medulla Cortisol-PNMT Portal Relationship",
+      "stem": "Why does the adrenal medulla secrete ~80% epinephrine and ~20% norepinephrine, whereas peripheral sympathetic postganglionic nerve endings secrete almost exclusively norepinephrine?",
+      "options": [
+        {
+          "text": "High local cortisol from cortical venous drainage induces medullary PNMT enzyme",
+          "rationale": "Venous blood from the adrenal cortex bathes medullary chromaffin cells in high cortisol, transcriptionally inducing phenylethanolamine N-methyltransferase (PNMT), which methylates NE to epinephrine."
+        },
+        {
+          "text": "Peripheral sympathetic nerves lack tyrosine hydroxylase and DOPA decarboxylase",
+          "rationale": "Sympathetic nerves possess the entire pathway up to norepinephrine; they only lack PNMT."
+        },
+        {
+          "text": "Epinephrine cannot be stored inside neuronal synaptic vesicles",
+          "rationale": "Epinephrine is stored in chromaffin granules; neurons simply lack PNMT to synthesize it."
+        },
+        {
+          "text": "Adrenal medulla is innervated by parasympathetic cholinergic fibers only",
+          "rationale": "Adrenal chromaffin cells are modified postganglionic SYMPATHETIC neurons innervated by preganglionic cholinergic splanchnic fibers."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B317",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cushing Syndrome Diagnostic Physiology: Dexamethasone Suppression",
+      "stem": "A patient with hypercortisolism has elevated plasma ACTH (95 pg/mL). Cortisol fails to suppress on a low-dose dexamethasone test, but suppresses by >50% on a high-dose dexamethasone test. What is the source of ACTH?",
+      "options": [
+        {
+          "text": "Ectopic ACTH-secreting small-cell lung carcinoma",
+          "rationale": "Ectopic ACTH tumors are resistant to both low-dose and high-dose dexamethasone suppression."
+        },
+        {
+          "text": "Primary cortisol-secreting adrenal cortical adenoma",
+          "rationale": "Primary adrenal tumors suppress endogenous plasma ACTH to near zero (<5 pg/mL)."
+        },
+        {
+          "text": "Pituitary corticotroph adenoma",
+          "rationale": "Pituitary corticotroph adenomas retain partial sensitivity to high-dose glucocorticoid negative feedback, whereas ectopic ACTH tumors (e.g., SCLC) remain autonomous and fail to suppress even at high dose."
+        },
+        {
+          "text": "Exogenous prednisone ingestion causing iatrogenic Cushing",
+          "rationale": "Exogenous steroids suppress endogenous ACTH and endogenous cortisol."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Anterior Pituitary",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499898/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B318",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Insulin Secretion Mechanism in Pancreatic Beta Cells",
+      "stem": "Sulfonylureas (glipizide) stimulate insulin secretion in Type 2 diabetes by mimicking a key step of physiological glucose-stimulated insulin release. What is the exact sequence inside the beta cell after glucose enters via GLUT2?",
+      "options": [
+        {
+          "text": "Glucose binds directly to surface insulin receptors to trigger cAMP release",
+          "rationale": "Beta cells sense glucose metabolically via GLUT2/glucokinase and ATP generation, not via surface glucose GPCRs."
+        },
+        {
+          "text": "High ATP/ADP opens K_ATP channels -> hyperpolarization -> insulin release",
+          "rationale": "Opening K_ATP channels (as diazoxide does) HYPERPOLARIZES beta cells and INHIBITS insulin secretion."
+        },
+        {
+          "text": "Glucokinase opens Cl- channels -> hyperpolarization -> Na+ efflux",
+          "rationale": "Beta-cell excitation requires K_ATP closure and voltage-gated Ca2+ influx."
+        },
+        {
+          "text": "High ATP/ADP closes K_ATP channels -> depolarization -> Ca2+ influx -> exocytosis",
+          "rationale": "Glucokinase phosphorylates glucose -> oxidative metabolism raises ATP -> closes SUR1/Kir6.2 K_ATP channels -> membrane depolarizes -> L-type Ca2+ entry triggers insulin granule exocytosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B319",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Insulin Signaling Pathway and GLUT4 Translocation",
+      "stem": "Insulin binds its heterotetrameric receptor on skeletal muscle and adipocytes to promote rapid glucose uptake. Which signaling cascade drives translocation of intracellular GLUT4 vesicles to the plasma membrane?",
+      "options": [
+        {
+          "text": "Gs-coupled GPCR -> adenylyl cyclase -> cAMP -> PKA -> GLUT4 translocation",
+          "rationale": "cAMP/PKA mediates glucagon and epinephrine catabolic signaling, which OPPOSES insulin."
+        },
+        {
+          "text": "Gq-coupled GPCR -> PLC-beta -> IP3 -> SERCA blockade -> GLUT4 fusion",
+          "rationale": "Insulin receptor is a receptor tyrosine kinase, not a Gq-coupled GPCR."
+        },
+        {
+          "text": "Intrinsic tyrosine kinase -> IRS-1 -> PI3K -> Akt (PKB) -> GLUT4 translocation",
+          "rationale": "Beta-subunit autophosphorylation recruits IRS-1, activating the PI3K-Akt metabolic arm for GLUT4 insertion and glycogen synthesis (while Grb2-Ras-MAPK mediates mitogenic growth)."
+        },
+        {
+          "text": "Nuclear receptor dimerization -> de novo GLUT4 gene transcription in 2 hours",
+          "rationale": "Insulin-stimulated GLUT4 translocation occurs within minutes from pre-formed intracellular vesicles."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B320",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Insulin-Independent vs Insulin-Dependent Glucose Uptake (GLUT1–GLUT4)",
+      "stem": "Which tissues rely on insulin-dependent GLUT4 for glucose uptake, versus insulin-independent GLUT1/GLUT3 or GLUT2?",
+      "options": [
+        {
+          "text": "GLUT4: brain and erythrocytes; GLUT2: skeletal muscle and adipocytes",
+          "rationale": "Brain and RBCs must take up glucose continuously independent of insulin via high-affinity GLUT1/GLUT3."
+        },
+        {
+          "text": "GLUT4: intestinal brush border; GLUT5: cardiac myocytes",
+          "rationale": "SGLT1 and GLUT5 are on the intestinal brush border."
+        },
+        {
+          "text": "GLUT4: hepatocytes and renal tubules; GLUT1: adipose tissue only",
+          "rationale": "Hepatocytes express bidirectional low-affinity GLUT2, not GLUT4."
+        },
+        {
+          "text": "GLUT4: skeletal muscle, cardiac muscle, adipose; GLUT1/3: brain/RBCs; GLUT2: liver/beta cells",
+          "rationale": "Only striated muscle and adipose tissue depend on insulin-regulated GLUT4 (exercise also recruits muscle GLUT4 via AMPK); brain (GLUT1/3), RBCs (GLUT1), and liver/beta cells (GLUT2) are insulin-independent."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B321",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "C-Peptide Clinical Utility in Factitious Hypoglycemia",
+      "stem": "A 28-year-old nurse presents with recurrent fasting hypoglycemia (glucose 38 mg/dL), markedly elevated serum insulin, and UNDETECTABLE C-peptide. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Exogenous insulin administration",
+          "rationale": "Endogenous proinsulin cleavage yields equimolar insulin and C-peptide; commercial exogenous insulin lacks C-peptide, so high insulin + suppressed C-peptide proves exogenous insulin."
+        },
+        {
+          "text": "Surreptitious sulfonylurea ingestion",
+          "rationale": "Sulfonylureas stimulate endogenous beta-cell release, elevating BOTH insulin and C-peptide."
+        },
+        {
+          "text": "Severe hepatic failure with impaired gluconeogenesis",
+          "rationale": "Hepatic failure causes low glucose with appropriately SUPPRESSED insulin and C-peptide."
+        },
+        {
+          "text": "Pancreatic beta-cell insulinoma",
+          "rationale": "Insulinoma secretes endogenous proinsulin, elevating BOTH insulin and C-peptide."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B322",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Glucagon Actions and Absence of Skeletal Muscle Receptors",
+      "stem": "During overnight fasting, pancreatic alpha cells secrete glucagon to maintain euglycemia. Why does glucagon stimulate hepatic glycogenolysis and gluconeogenesis WITHOUT directly causing skeletal muscle glycogenolysis?",
+      "options": [
+        {
+          "text": "Skeletal muscle stores zero glycogen in well-fed adults",
+          "rationale": "Skeletal muscle actually holds the largest total mass (~400 g) of body glycogen, reserved for local muscle ATP."
+        },
+        {
+          "text": "Skeletal muscle lacks glucagon receptors",
+          "rationale": "Glucagon acts via Gs/cAMP predominantly on hepatocytes (and minimally adipose); skeletal muscle lacks glucagon receptors and uses epinephrine (beta-2) for muscle glycogenolysis."
+        },
+        {
+          "text": "Muscle capillary endothelium degrades glucagon before it exits blood",
+          "rationale": "Glucagon reaches peripheral tissues intact, but myocytes lack its receptor."
+        },
+        {
+          "text": "Glucagon receptors in muscle are Gi-coupled and stimulate glycogenesis",
+          "rationale": "Skeletal muscle simply does not express glucagon receptors."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B323",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Insulin Inhibition of Hormone-Sensitive Lipase and Ketogenesis",
+      "stem": "In Type 1 diabetes mellitus, absolute insulin deficiency leads to diabetic ketoacidosis (DKA). How does insulin normally prevent excessive free fatty acid mobilization and hepatic ketogenesis?",
+      "options": [
+        {
+          "text": "Activates adipocyte hormone-sensitive lipase and stimulates hepatic CPT-1",
+          "rationale": "Glucagon and epinephrine—not insulin—activate HSL and promote ketogenesis."
+        },
+        {
+          "text": "Blocks pancreatic glucagon secretion solely by destroying alpha cells",
+          "rationale": "Insulin paracrinely inhibits alpha-cell glucagon release without destroying alpha cells."
+        },
+        {
+          "text": "Directly degrades acetoacetate and beta-hydroxybutyrate in plasma",
+          "rationale": "Insulin suppresses ketogenesis metabolically and increases peripheral ketone utilization rather than chemically degrading ketones in blood."
+        },
+        {
+          "text": "Inhibits adipocyte hormone-sensitive lipase and suppresses hepatic CPT-1 via malonyl-CoA",
+          "rationale": "Insulin activates phosphodiesterase-3B (lowering cAMP) to inhibit HSL (blocking lipolysis) and activates ACC to raise malonyl-CoA, which inhibits CPT-1 mitochondrial fatty acid oxidation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B324",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Parathyroid Hormone (PTH) Integrated Actions on Bone, Kidney, and Gut",
+      "stem": "When serum ionized Ca2+ falls, chief cells of the parathyroid gland secrete PTH. How does PTH affect osteoblasts/osteoclasts, renal tubules, and intestinal calcium absorption?",
+      "options": [
+        {
+          "text": "Directly binds osteoclasts; increases renal PO4 reabsorption; inhibits 1α-hydroxylase",
+          "rationale": "PTH acts indirectly via osteoblasts, CAUSES phosphaturia (lowers PO4), and STIMULATES 1α-hydroxylase."
+        },
+        {
+          "text": "Directly binds gut enterocytes to open TRPV6 without needing vitamin D",
+          "rationale": "PTH has no direct intestinal receptor; its gut effect is 100% indirect via renal 1,25-(OH)2D3 synthesis."
+        },
+        {
+          "text": "Stimulates osteoblast RANKL -> osteoclasts; raises renal Ca2+ uptake & PO4 excretion; activates 1α-hydroxylase",
+          "rationale": "Osteoclasts lack PTH receptors, so PTH acts on osteoblasts (increasing RANKL, decreasing OPG) to activate osteoclasts; renally it conserves Ca2+, wastes PO4, and makes calcitriol for gut Ca2+ uptake."
+        },
+        {
+          "text": "Inhibits bone resorption while stimulating renal calcium excretion",
+          "rationale": "Calcitonin—not PTH—inhibits osteoclasts and lowers serum calcium."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B325",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Intermittent vs Continuous PTH Effect on Bone Remodeling",
+      "stem": "Continuous high PTH in primary hyperparathyroidism causes bone resorption (osteitis fibrosa cystica), yet once-daily subcutaneous teriparatide (recombinant PTH 1-34) is an anabolic treatment for severe osteoporosis. Why?",
+      "options": [
+        {
+          "text": "Teriparatide is a PTH receptor antagonist that blocks osteoclasts permanently",
+          "rationale": "Teriparatide is a full PTH1R agonist, not an antagonist."
+        },
+        {
+          "text": "Continuous PTH fails to activate renal 1-alpha-hydroxylase",
+          "rationale": "Both continuous and intermittent PTH stimulate renal 1-alpha-hydroxylase."
+        },
+        {
+          "text": "Teriparatide converts osteoclasts directly into mineralizing osteoblasts",
+          "rationale": "Osteoclasts derive from monocyte-macrophage hematopoietic lineage, whereas osteoblasts derive from mesenchymal stem cells."
+        },
+        {
+          "text": "Intermittent low-dose pulses preferentially stimulate osteoblast survival/bone formation",
+          "rationale": "Brief daily PTH pulses activate osteoblast bone formation and inhibit osteocyte sclerostin without sustaining RANKL-driven osteoclastogenesis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B326",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Calcium-Sensing Receptor (CaSR) and Magnesium Paradox",
+      "stem": "A chronic alcoholic presents with severe hypocalcemia (Ca2+ 6.2 mg/dL) that fails to improve with IV calcium gluconate alone, alongside serum Mg2+ of 0.6 mg/dL and inappropriately LOW PTH. Why does severe hypomagnesemia suppress PTH?",
+      "options": [
+        {
+          "text": "Intracellular Mg2+ is required as a cofactor for PTH secretion and target sensitivity",
+          "rationale": "While mild hypomagnesemia mimics low Ca2+ to stimulate PTH, severe hypomagnesemia (<1.0 mg/dL) impairs G-protein/adenylyl cyclase signaling, halting PTH exocytosis and causing PTH resistance."
+        },
+        {
+          "text": "Mg2+ is chemically required to bind albumin before calcium can circulate",
+          "rationale": "Calcium binds albumin independently of magnesium."
+        },
+        {
+          "text": "Severe hypomagnesemia causes massive calcitonin release from C cells",
+          "rationale": "Hypomagnesemia causes functional hypoparathyroidism, not calcitonin excess."
+        },
+        {
+          "text": "Low Mg2+ activates CaSR maximally to destroy parathyroid chief cells",
+          "rationale": "High Mg2+ activates CaSR; severe low Mg2+ causes reversible functional suppression of PTH secretion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B327",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Familial Hypocalciuric Hypercalcemia (FHH) Pathophysiology",
+      "stem": "An asymptomatic 35-year-old man has mild hypercalcemia (11.1 mg/dL), normal-high PTH, and a markedly LOW fractional excretion of calcium (<0.01) with low 24-hour urine calcium. What is the genetic defect?",
+      "options": [
+        {
+          "text": "Activating mutation of Gs-alpha in parathyroid adenomas",
+          "rationale": "Primary hyperparathyroidism presents with HYPERcalciuria (high filtered calcium load), not hypocalciuria."
+        },
+        {
+          "text": "Inactivating mutation of 1-alpha-hydroxylase in proximal tubules",
+          "rationale": "1-alpha-hydroxylase deficiency causes Vitamin D-dependent rickets Type 1 with HYPOcalcemia."
+        },
+        {
+          "text": "Gain-of-function mutation of renal Klotho-FGF23 complex",
+          "rationale": "FGF23 excess causes hypophosphatemic rickets with normal/low calcium, not hypercalcemia."
+        },
+        {
+          "text": "Heterozygous inactivating mutation of the Calcium-Sensing Receptor (CaSR)",
+          "rationale": "Defective CaSR on parathyroid glands and renal TAL resets the calcium set-point upward, so glands secrete PTH despite mild hypercalcemia while kidneys avidly reabsorb calcium."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B328",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pseudohypoparathyroidism Type 1A (Albright Hereditary Osteodystrophy)",
+      "stem": "A short child with round facies and shortened 4th and 5th metacarpals has hypocalcemia, hyperphosphatemia, and markedly ELEVATED serum PTH. Urinary cAMP fails to rise after exogenous PTH infusion. What is the molecular defect?",
+      "options": [
+        {
+          "text": "Vitamin D receptor mutation preventing intestinal calcium absorption",
+          "rationale": "VDR resistance causes hypocalcemia with HYPOphosphatemia (from secondary hyperparathyroidism), not hyperphosphatemia."
+        },
+        {
+          "text": "Complete congenital absence of parathyroid glands (DiGeorge syndrome)",
+          "rationale": "DiGeorge syndrome presents with UNDETECTABLE/low PTH and a brisk urinary cAMP response to exogenous PTH."
+        },
+        {
+          "text": "Autoimmune antibodies neutralizing circulating PTH in plasma",
+          "rationale": "In pseudohypoparathyroidism, target renal Gs-alpha signaling is defective, not neutralized in plasma."
+        },
+        {
+          "text": "Maternally inherited inactivating mutation of GNAS1 (Gs-alpha subunit)",
+          "rationale": "Due to renal genomic imprinting (maternal allele expressed in PCT), loss of maternal Gs-alpha causes renal PTH resistance (no cAMP rise) alongside AHO skeletal phenotype."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B329",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Ionized vs Albumin-Bound Calcium and Acid-Base Effects",
+      "stem": "A 24-year-old anxious woman hyperventilates rapidly (arterial pH 7.56, PaCO2 22 mmHg) and develops circumoral paresthesias and carpopedal spasm despite a normal TOTAL serum calcium of 9.4 mg/dL. Why?",
+      "options": [
+        {
+          "text": "Alkalosis stimulates sudden urinary excretion of 50% of total calcium",
+          "rationale": "Total serum calcium remains normal; the shift is strictly between protein-bound and free ionized fractions."
+        },
+        {
+          "text": "Alkalosis strips H+ off albumin, increasing negative sites that bind free Ca2+",
+          "rationale": "Albumin binds both H+ and Ca2+ competitively; acute respiratory alkalosis decreases H+ binding, freeing anionic sites that sequester ionized Ca2+ and trigger tetany."
+        },
+        {
+          "text": "Low PaCO2 directly destroys parathyroid hormone within 5 minutes",
+          "rationale": "PTH is not destroyed by hypocapnia; tetany results from immediate drop in ionized Ca2+."
+        },
+        {
+          "text": "Alkalosis precipitates calcium phosphate inside skeletal muscle SR",
+          "rationale": "The acute drop in ionized plasma Ca2+ lowers axonal Na+ threshold, causing peripheral nerve tetany."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B330",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Vitamin D Activation Pathway (Skin, Liver, Kidney)",
+      "stem": "Which sequence of organ-specific hydroxylation steps converts cutaneous cholecalciferol (vitamin D3) into hormonally active calcitriol, and which enzyme is tightly regulated by PTH and hypophosphatemia?",
+      "options": [
+        {
+          "text": "Intestinal 24-hydroxylase -> Hepatic 1-alpha-hydroxylase",
+          "rationale": "24-hydroxylase (CYP24A1) INACTIVATES vitamin D metabolites to 24,25-(OH)2D."
+        },
+        {
+          "text": "Skin 1-alpha-hydroxylase -> Parathyroid 25-hydroxylase",
+          "rationale": "UVB converts 7-dehydrocholesterol to cholecalciferol in skin; parathyroid glands do not hydroxylate vitamin D."
+        },
+        {
+          "text": "Kidney 25-hydroxylase -> Liver 1-alpha-hydroxylase (tightly regulated)",
+          "rationale": "25-hydroxylation occurs in the liver and 1-alpha-hydroxylation occurs in the renal proximal tubule."
+        },
+        {
+          "text": "Liver 25-hydroxylase -> Kidney 1-alpha-hydroxylase (tightly regulated)",
+          "rationale": "Hepatic 25-hydroxylation (CYP2R1) is largely unregulated (best indicator of vitamin D stores); renal PCT 1α-hydroxylase (CYP27B1) is stimulated by PTH and low PO4, and inhibited by FGF-23 and calcitriol."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B331",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Calcitonin Origin, Stimulus, and Physiological Role",
+      "stem": "Which thyroid cell population secretes calcitonin, what is its primary secretory stimulus, and what is its main target cell?",
+      "options": [
+        {
+          "text": "Adrenal chromaffin cells; stimulated by TSH; inhibits renal phosphate reabsorption",
+          "rationale": "TSH regulates follicular T4/T3, not calcitonin."
+        },
+        {
+          "text": "Follicular epithelial cells (endoderm); stimulated by hypocalcemia; activates osteoblasts",
+          "rationale": "Follicular cells produce T4/T3, and hypocalcemia suppresses calcitonin."
+        },
+        {
+          "text": "Parathyroid oxyphil cells; stimulated by hyperphosphatemia; increases gut Ca2+ uptake",
+          "rationale": "Parathyroid chief cells secrete PTH; calcitonin originates from thyroid parafollicular C cells."
+        },
+        {
+          "text": "Parafollicular C cells (neural crest); stimulated by hypercalcemia; inhibits osteoclasts",
+          "rationale": "High serum Ca2+ (and gastrin/pentagastrin) triggers C-cell calcitonin release, which binds osteoclast GPCRs to inhibit bone resorption rapidly (though dispensable in adult humans after thyroidectomy)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B332",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Fibroblast Growth Factor-23 (FGF-23) in Phosphate Homeostasis",
+      "stem": "Osteocytes and osteoblasts secrete FGF-23 in response to hyperphosphatemia and high calcitriol. How does FGF-23 act on the kidney (requiring co-receptor Klotho)?",
+      "options": [
+        {
+          "text": "Causes phosphate retention and STIMULATES 1-alpha-hydroxylase",
+          "rationale": "FGF-23 lowers serum phosphate and lowers calcitriol—the exact opposite."
+        },
+        {
+          "text": "Stimulates proximal tubular SGLT2 to reabsorb glucose and phosphate",
+          "rationale": "FGF-23 inhibits phosphate reabsorption without stimulating SGLT2."
+        },
+        {
+          "text": "Causes phosphaturia (blocks NaPi-IIa) and INHIBITS 1-alpha-hydroxylase",
+          "rationale": "Unlike PTH (which stimulates 1α-hydroxylase), FGF-23 suppresses calcitriol synthesis while promoting urinary phosphate excretion, defending against hyperphosphatemia."
+        },
+        {
+          "text": "Stimulates parathyroid chief cells to double PTH secretion",
+          "rationale": "FGF-23 actually INHIBITS PTH synthesis and secretion directly."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B333",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pineal Gland Melatonin Synthesis and Regulation",
+      "stem": "From which amino acid and neurotransmitter is pineal melatonin synthesized, and which autonomic input regulates its dark-phase secretion?",
+      "options": [
+        {
+          "text": "Tryptophan -> serotonin -> melatonin; stimulated by sympathetic beta-1 NE in darkness",
+          "rationale": "Light suppresses the SCN -> PVN -> IML (T1) -> superior cervical ganglion sympathetic pathway; darkness activates SCG norepinephrine onto pineal beta-1 receptors, inducing arylalkylamine N-acetyltransferase (AANAT)."
+        },
+        {
+          "text": "Glutamate -> GABA -> melatonin; inhibited by darkness and stimulated by blue light",
+          "rationale": "Blue light (~480 nm via melanopsin) strongly SUPPRESSES melatonin secretion."
+        },
+        {
+          "text": "Histidine -> histamine -> melatonin; stimulated directly by pituitary ACTH",
+          "rationale": "Pineal melatonin is independent of ACTH and derived from tryptophan."
+        },
+        {
+          "text": "Tyrosine -> dopamine -> melatonin; stimulated by parasympathetic vagus in daylight",
+          "rationale": "Melatonin derives from tryptophan/serotonin and peaks at night under sympathetic SCG drive."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B334",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Nuclear Receptor Classes: Steroid (Class I) vs Thyroid (Class II)",
+      "stem": "Both cortisol and T3 regulate gene transcription via intracellular nuclear receptors. How do unliganded glucocorticoid receptors (Class I) differ in localization and dimerization from thyroid hormone receptors (Class II)?",
+      "options": [
+        {
+          "text": "Cortisol receptor sits constitutively on DNA; T3 receptor sits in cytosol with HSP90",
+          "rationale": "This reverses the classic Class I (steroid) and Class II (thyroid/retinoic/Vit D) nuclear receptor mechanisms."
+        },
+        {
+          "text": "Both receptors are seven-transmembrane GPCRs on the plasma membrane",
+          "rationale": "Cortisol and T3 exert their primary physiological actions through intracellular nuclear transcription factors."
+        },
+        {
+          "text": "T3 receptor forms a homodimer in mitochondria; cortisol receptor binds ribosomes",
+          "rationale": "Both regulate nuclear DNA transcription via hormone response elements (HREs)."
+        },
+        {
+          "text": "Cortisol receptor sits in cytosol (HSP90) -> homodimer; T3 receptor sits on DNA -> RXR heterodimer",
+          "rationale": "Unliganded steroid receptors reside in cytosol bound to HSP90 and translocate as homodimers upon ligand binding; thyroid/vitamin D/retinoic acid receptors sit constitutively in the nucleus bound to DNA as RXR heterodimers."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B335",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Sheehan Syndrome Sequence of Pituitary Hormone Loss",
+      "stem": "A woman who suffered severe postpartum hemorrhage fails to lactate, develops amenorrhea, and later develops fatigue and cold intolerance. Why is the pituitary uniquely vulnerable to postpartum infarction, and what is the typical order of anterior hormone loss?",
+      "options": [
+        {
+          "text": "Posterior pituitary enlarges 5-fold; ADH is always lost first while prolactin rises",
+          "rationale": "Sheehan syndrome predominantly affects the anterior pituitary; diabetes insipidus is uncommon, and prolactin is LOW (failure to lactate)."
+        },
+        {
+          "text": "Pituitary infarction selectively spares lactotrophs while destroying only thyrotrophs",
+          "rationale": "Hyperplastic lactotrophs are highly vulnerable, causing agalactia."
+        },
+        {
+          "text": "Estrogen-induced lactotroph hyperplasia enlarges gland; GH/LH/FSH/PRL lost before TSH/ACTH",
+          "rationale": "Pregnancy doubles pituitary volume without matching portal blood supply; ischemic necrosis classically impairs GH, gonadotropins, and prolactin (failure to lactate) early, followed by TSH and ACTH."
+        },
+        {
+          "text": "ACTH is always lost in isolation while menstruation and lactation stay normal",
+          "rationale": "Failure to lactate (low PRL) and postpartum amenorrhea (low LH/FSH) are the earliest hallmark clues."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Anterior Pituitary",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499898/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B336",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pro-Opiomelanocortin (POMC) Cleavage and Hyperpigmentation in Addison Disease",
+      "stem": "A patient with primary adrenal insufficiency (Addison disease) has bronze hyperpigmentation of palmar creases, buccal mucosa, and surgical scars, whereas a patient with secondary (pituitary) adrenal insufficiency is pale. Why?",
+      "options": [
+        {
+          "text": "Primary adrenal failure accumulates toxic iron hemosiderin in skin creases",
+          "rationale": "Bronze pigmentation from iron deposition occurs in hereditary hemochromatosis, not Addison disease."
+        },
+        {
+          "text": "Low aldosterone directly stimulates dermal melanocytes to make melanin",
+          "rationale": "Hyperpigmentation is driven by elevated ACTH/MSH via MC1R, not low aldosterone."
+        },
+        {
+          "text": "High POMC cleavage in primary adrenal failure co-produces ACTH and alpha-MSH",
+          "rationale": "Loss of cortisol feedback drives massive pituitary POMC transcription; ACTH (which shares the first 13 amino acids with alpha-MSH) and MSH stimulate melanocyte MC1R receptors."
+        },
+        {
+          "text": "Secondary adrenal insufficiency elevates pituitary MSH without elevating ACTH",
+          "rationale": "Secondary adrenal failure has LOW POMC, LOW ACTH, and LOW MSH, hence no hyperpigmentation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B337",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Aldosterone Regulation: Primary Physiological Regulators",
+      "stem": "In a patient with panhypopituitarism (absent ACTH), serum cortisol plunges dangerously low, yet serum aldosterone remains nearly normal. Why is aldosterone largely spared in secondary adrenal insufficiency?",
+      "options": [
+        {
+          "text": "Aldosterone is synthesized in the renal juxtaglomerular apparatus",
+          "rationale": "Renin is synthesized in JG cells; aldosterone is synthesized in the adrenal zona glomerulosa."
+        },
+        {
+          "text": "Zona glomerulosa aldosterone is regulated mainly by Angiotensin II and plasma K+, not ACTH",
+          "rationale": "Angiotensin II (via AT1/Gq) and hyperkalemia (depolarizing glomerulosa cells -> Ca2+ influx) are the dominant regulators of aldosterone synthase; ACTH plays only a minor permissive role."
+        },
+        {
+          "text": "Zona glomerulosa secretes aldosterone constitutively with zero physiological feedback",
+          "rationale": "Aldosterone is tightly regulated by RAAS (Ang II) and serum K+."
+        },
+        {
+          "text": "Posterior pituitary AVP replaces ACTH to drive zona glomerulosa",
+          "rationale": "AVP does not replace ACTH to maintain zona glomerulosa aldosterone."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B338",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Hormone Half-Life: Free Peptide vs Protein-Bound Steroid/Thyroid",
+      "stem": "Compare the plasma half-lives and onset of action of epinephrine, insulin, T3, and T4. Which hormone has the LONGEST plasma half-life (~6–7 days) and why?",
+      "options": [
+        {
+          "text": "Thyroxine (T4, ~7 days) due to 99.97% tight binding to plasma TBG",
+          "rationale": "Extensive plasma protein binding (TBG, transthyretin, albumin) protects T4 from hepatic metabolism and renal filtration, giving a ~7-day half-life (vs T3 ~1 day, insulin ~5 min, epinephrine ~1–2 min)."
+        },
+        {
+          "text": "Epinephrine (~7 days) due to covalent binding to plasma albumin",
+          "rationale": "Catecholamines circulate largely free and are rapidly cleared by COMT/MAO within 1–2 minutes."
+        },
+        {
+          "text": "Triiodothyronine (T3, ~7 days) because T3 binds TBG 10-fold tighter than T4",
+          "rationale": "T4 binds TBG ~10–20× more tightly than T3, giving T4 a much longer half-life than T3 (~1 day)."
+        },
+        {
+          "text": "Insulin (~7 days) due to storage inside circulating erythrocytes",
+          "rationale": "Insulin circulates unbound as a free peptide with a plasma half-life of ~4–6 minutes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B339",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Adipokine Physiology: Leptin vs Adiponectin",
+      "stem": "In visceral obesity and metabolic syndrome, how do plasma levels of leptin and adiponectin typically change, and what is adiponectin's physiological metabolic role?",
+      "options": [
+        {
+          "text": "Leptin is high (with central leptin resistance); adiponectin is LOW (normally insulin-sensitizing)",
+          "rationale": "Leptin scales proportionally with fat mass (obese individuals show central leptin resistance), whereas adiponectin—which activates AMPK to improve insulin sensitivity—paradoxically falls in obesity."
+        },
+        {
+          "text": "Adiponectin stimulates appetite and blocks hepatic fatty acid oxidation",
+          "rationale": "Adiponectin enhances fatty acid oxidation and insulin sensitivity."
+        },
+        {
+          "text": "Leptin is undetectable; adiponectin is markedly elevated causing insulin resistance",
+          "rationale": "Only rare congenital leptin deficiency has zero leptin; typical obesity has high leptin and LOW adiponectin."
+        },
+        {
+          "text": "Both leptin and adiponectin drop to zero as adipocyte size expands",
+          "rationale": "Leptin increases with fat mass, while adiponectin decreases."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B340",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Euthyroid Sick Syndrome (Non-Thyroidal Illness) Thyroid Panel",
+      "stem": "A 65-year-old man admitted to the ICU with severe bacterial sepsis and no prior thyroid history has a thyroid panel checked. Which classic laboratory pattern defines acute euthyroid sick syndrome?",
+      "options": [
+        {
+          "text": "Markedly elevated free T4 and free T3 with suppressed TSH",
+          "rationale": "That pattern defines overt primary hyperthyroidism."
+        },
+        {
+          "text": "Low T3, elevated reverse T3 (rT3), normal-to-low TSH and free T4",
+          "rationale": "Cytokines and cortisol inhibit peripheral 5'-deiodinase (reducing T4->T3 and slowing rT3 clearance) while activating type 3 deiodinase, producing low T3 and high rT3."
+        },
+        {
+          "text": "Normal T3, undetectable reverse T3, and absent TBG",
+          "rationale": "Low T3 with high rT3 is the signature biochemical hallmark of euthyroid sick syndrome."
+        },
+        {
+          "text": "High T3, low reverse T3, and markedly elevated TSH >50 mIU/L",
+          "rationale": "Elevated TSH >50 with low free T4 indicates primary hypothyroidism, not euthyroid sick syndrome."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B341",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Prolactin Effects on Gonadotropin-Releasing Hormone (GnRH)",
+      "stem": "A 29-year-old woman with a pituitary microprolactinoma (serum prolactin 180 ng/mL) presents with galactorrhea and secondary amenorrhea. How does hyperprolactinemia cause amenorrhea?",
+      "options": [
+        {
+          "text": "Directly destroys ovarian primordial follicles via complement lysis",
+          "rationale": "Ovaries remain structurally intact and fertility rapidly resumes once prolactin is normalized with cabergoline/bromocriptine."
+        },
+        {
+          "text": "Converts ovarian estradiol into testosterone inside the corpus luteum",
+          "rationale": "Prolactin suppresses central GnRH rather than causing enzymatic androgen conversion."
+        },
+        {
+          "text": "Inhibits hypothalamic kisspeptin/GnRH pulsatility, suppressing LH and FSH",
+          "rationale": "High prolactin suppresses hypothalamic GnRH pulse generator activity, lowering LH/FSH secretion, arresting follicular development, and causing hypogonadotropic hypogonadism."
+        },
+        {
+          "text": "Stimulates excessive endometrial progesterone receptors causing hyperplasia",
+          "rationale": "Low estradiol from suppressed GnRH leads to hypoestrogenic amenorrhea, not progesterone excess."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Anterior Pituitary",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499898/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B342",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Counter-Regulatory Hormone Hierarchy in Acute Hypoglycemia",
+      "stem": "When blood glucose falls below 65–70 mg/dL in a healthy person, which two rapid-acting counter-regulatory hormones act FIRST within minutes to restore blood glucose via hepatic glycogenolysis?",
+      "options": [
+        {
+          "text": "Growth hormone (primary rapid defender) and aldosterone",
+          "rationale": "Aldosterone has no acute glycemic counter-regulatory role."
+        },
+        {
+          "text": "Cortisol (acts in 30 seconds) and thyroxine (acts in 2 minutes)",
+          "rationale": "Cortisol acts via genomic transcription over hours, and T4 is not an acute hypoglycemia counter-regulatory hormone."
+        },
+        {
+          "text": "Glucagon (primary rapid defender) and epinephrine (critical backup)",
+          "rationale": "Glucagon and epinephrine act within minutes via cAMP to trigger hepatic glycogenolysis; cortisol and growth hormone act more slowly over hours to sustain gluconeogenesis and insulin resistance."
+        },
+        {
+          "text": "Insulin and somatostatin suppressing hepatic glucose uptake",
+          "rationale": "Insulin LOWERS blood glucose and is shut off below ~80 mg/dL."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B343",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Amylin (IAPP) Physiological Function",
+      "stem": "Pancreatic beta cells co-secrete amylin (islet amyloid polypeptide) along with insulin in a 1:100 molar ratio. What are the physiological postprandial effects of amylin?",
+      "options": [
+        {
+          "text": "Directly opens skeletal muscle GLUT4 channels independent of insulin",
+          "rationale": "Amylin does not replace insulin at muscle GLUT4."
+        },
+        {
+          "text": "Accelerates gastric emptying and stimulates pancreatic glucagon release",
+          "rationale": "Amylin slows gastric emptying and inhibits glucagon—the exact opposite."
+        },
+        {
+          "text": "Slows gastric emptying, suppresses postprandial glucagon, and promotes satiety",
+          "rationale": "Amylin acts via area postrema/brainstem receptors to blunt postprandial glucose excursions by slowing gastric emptying, curbing glucagon, and inducing satiety (mimicked by pramlintide)."
+        },
+        {
+          "text": "Stimulates adipocyte lipolysis and hepatic ketogenesis during fasting",
+          "rationale": "Amylin is a postprandial satiety/glycemic hormone co-secreted with insulin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B344",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Parathyroid Hormone-Related Peptide (PTHrP) in Humoral Hypercalcemia of Malignancy",
+      "stem": "A 64-year-old smoker with squamous cell lung carcinoma has serum Ca2+ 13.8 mg/dL, serum PO4 2.1 mg/dL, and UNDETECTABLE intact PTH. How does tumor-secreted PTHrP mimic PTH?",
+      "options": [
+        {
+          "text": "Shares N-terminal homology with PTH and activates the same PTH1R receptor",
+          "rationale": "PTHrP binds PTH1R on bone and kidney (raising Ca2+, lowering PO4) while suppressing endogenous PTH; unlike PTH, PTHrP is a weaker stimulator of renal 1α-hydroxylase."
+        },
+        {
+          "text": "Directly stimulates parathyroid chief cells to hypersecrete intact PTH",
+          "rationale": "Endogenous intact PTH is strongly suppressed by hypercalcemia via CaSR."
+        },
+        {
+          "text": "Hydrolyzes dietary vitamin D directly into calcitriol inside the tumor",
+          "rationale": "Macrophages in granulomatous disease (sarcoidosis/lymphoma) express extrarenal 1α-hydroxylase, not PTHrP-secreting SCC."
+        },
+        {
+          "text": "Blocks renal calcium filtration by constricting afferent arterioles",
+          "rationale": "PTHrP raises calcium by stimulating osteoclastic bone resorption and renal tubular calcium reabsorption."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B345",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Glucocorticoid Circadian Rhythm and Peak Timing",
+      "stem": "In a healthy individual sleeping from 11:00 PM to 7:00 AM, when do endogenous ACTH and plasma cortisol reach their circadian peak and nadir?",
+      "options": [
+        {
+          "text": "Peak near midnight (~12:00 AM); nadir shortly after waking (~7:00 AM)",
+          "rationale": "Midnight cortisol elevation is abnormal and suggests Cushing syndrome or severe shift-work inversion."
+        },
+        {
+          "text": "Peak shortly after waking (~6:00–8:00 AM); nadir near midnight (~11:00 PM–1:00 AM)",
+          "rationale": "Driven by the suprachiasmatic nucleus, CRH-ACTH-cortisol peaks in the early morning and nadirs around midnight; loss of the midnight nadir (late-night salivary cortisol) is a sensitive screen for Cushing syndrome."
+        },
+        {
+          "text": "Flat constant levels throughout 24 hours without circadian variation",
+          "rationale": "Cortisol displays one of the steepest circadian rhythms in human endocrinology."
+        },
+        {
+          "text": "Peaks strictly 30 minutes after every meal regardless of time of day",
+          "rationale": "While meals cause minor bumps, the dominant rhythm is SCN-driven circadian."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B346",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Adrenal Androgens: DHEA-S as Marker of Adrenal Source",
+      "stem": "A woman with rapid-onset virilization has markedly elevated serum DHEA-sulfate (DHEA-S >800 µg/dL). Why does elevated DHEA-S specifically localize androgen excess to the adrenal cortex rather than the ovary?",
+      "options": [
+        {
+          "text": "Sulfotransferase converting DHEA to DHEA-S is expressed almost exclusively in adrenal zona reticularis",
+          "rationale": "Over 95% of circulating DHEA-S originates from the adrenal zona reticularis (under ACTH control), whereas ovaries produce mainly testosterone and androstenedione."
+        },
+        {
+          "text": "DHEA-S is synthesized exclusively by pituitary corticotrophs",
+          "rationale": "Pituitary corticotrophs secrete ACTH, not steroid DHEA-S."
+        },
+        {
+          "text": "Ovaries lack 17-alpha-hydroxylase and cannot synthesize any C19 androgens",
+          "rationale": "Ovarian theca cells express CYP17A1 and actively synthesize androstenedione and testosterone."
+        },
+        {
+          "text": "Adrenal medulla converts epinephrine directly into DHEA-S",
+          "rationale": "DHEA-S is a steroid from the adrenal cortex (zona reticularis), not the medulla."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Cortisol",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538239/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B347",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "TRH Stimulation of Both TSH and Prolactin",
+      "stem": "A 31-year-old woman with untreated primary hypothyroidism (TSH 68 mIU/L, low free T4) also develops mild galactorrhea and serum prolactin of 55 ng/mL. What endocrine mechanism links primary hypothyroidism to hyperprolactinemia?",
+      "options": [
+        {
+          "text": "Autoantibodies in Hashimoto thyroiditis activate pituitary prolactin genes",
+          "rationale": "Even surgical or radioiodine hypothyroidism raises TRH and prolactin, independent of Hashimoto antibodies."
+        },
+        {
+          "text": "Low T4 prevents hypothalamic synthesis of dopamine in arcuate neurons",
+          "rationale": "The direct mechanism is TRH stimulation of lactotrophs (along with reduced prolactin clearance)."
+        },
+        {
+          "text": "Loss of T4/T3 feedback raises hypothalamic TRH, which stimulates both thyrotrophs and lactotrophs",
+          "rationale": "Hypothalamic TRH binds Gq receptors on pituitary thyrotrophs AND lactotrophs, so chronic TRH excess in primary hypothyroidism causes secondary hyperprolactinemia."
+        },
+        {
+          "text": "High TSH directly binds mammary gland receptors to produce milk",
+          "rationale": "TSH does not stimulate lactogenesis; elevated prolactin from TRH excess causes galactorrhea."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B348",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Thyroid Hormone Requirement for Neonatal Brain Maturation",
+      "stem": "Why must congenital hypothyroidism be detected by newborn screening and treated with levothyroxine within the first 2 weeks of life to prevent irreversible intellectual disability (cretinism)?",
+      "options": [
+        {
+          "text": "Maternal TSH crosses the placenta to destroy the fetal cerebral cortex",
+          "rationale": "TSH does not cross the placenta, and CNS damage results from lack of T3, not excess TSH."
+        },
+        {
+          "text": "T3 is essential for perinatal neuronal migration, synaptogenesis, and CNS myelination",
+          "rationale": "During late fetal and early postnatal life, thyroid hormone drives oligodendrocyte myelination, dendritic arborization, and cortical maturation within a strict critical window."
+        },
+        {
+          "text": "Absence of T3 causes immediate neonatal hypocalcemic status epilepticus",
+          "rationale": "Hypocalcemia is caused by parathyroid/vitamin D defects, not congenital hypothyroidism."
+        },
+        {
+          "text": "T3 is the sole energy substrate oxidized by neonatal cerebral mitochondria",
+          "rationale": "Glucose (and ketones) fuel neonatal brain mitochondria; T3 acts transcriptionally to direct neurodevelopment."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Thyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK500006/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B349",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Osteocyte Sclerostin and Mechanical Bone Loading",
+      "stem": "Weight-bearing exercise strengthens bone whereas prolonged spaceflight microgravity causes rapid bone loss. How do osteocytes transduce mechanical strain into increased osteoblast bone formation?",
+      "options": [
+        {
+          "text": "Mechanical loading converts osteocytes directly into parathyroid chief cells",
+          "rationale": "Osteocytes regulate local bone remodeling via sclerostin, RANKL/OPG, and FGF-23."
+        },
+        {
+          "text": "Mechanical loading triggers osteocyte calcitonin release to dissolve osteoid",
+          "rationale": "Osteocytes do not secrete calcitonin, and bone loading promotes formation, not dissolution."
+        },
+        {
+          "text": "Mechanical loading suppresses osteocyte sclerostin, disinhibiting Wnt/beta-catenin osteogenesis",
+          "rationale": "Sclerostin (SOST gene) normally inhibits Wnt/LRP5/6 signaling in osteoblasts; mechanical fluid shear suppresses sclerostin (mimicked by romosozumab), boosting bone formation."
+        },
+        {
+          "text": "Mechanical loading upregulates RANKL to double osteoclast resorption",
+          "rationale": "Unloading (disuse/microgravity) upregulates sclerostin and RANKL; loading suppresses them."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Parathyroid Hormone",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499940/",
+          "locator": "Organ Systems Involved",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B350",
+      "unitId": "W5B-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Insulin-Induced Hypokalemia Mechanism",
+      "stem": "In the emergency management of life-threatening hyperkalemia (serum K+ 7.4 mEq/L), intravenous regular insulin (with dextrose) rapidly lowers serum K+ within 15–30 minutes. What is the cellular mechanism?",
+      "options": [
+        {
+          "text": "Stimulates skeletal muscle and hepatic Na+/K+-ATPase to shift K+ into cells",
+          "rationale": "Insulin (like beta-2 agonists) activates PI3K/aPKC signaling to translocate and activate Na+/K+-ATPase pumps on muscle and liver, driving extracellular K+ intracellularly."
+        },
+        {
+          "text": "Inhibits skeletal muscle K+ leak channels while blocking glucose entry",
+          "rationale": "Insulin stimulates glucose uptake via GLUT4 while simultaneously activating Na+/K+-ATPase (though K+ shift occurs even independent of glucose transport)."
+        },
+        {
+          "text": "Directly opens renal collecting duct ROMK channels to excrete K+ in urine",
+          "rationale": "Insulin lowers serum K+ by intracellular redistribution within minutes, even in anuric dialysis patients."
+        },
+        {
+          "text": "Binds extracellular K+ ions to form an insoluble insulin-potassium complex",
+          "rationale": "Insulin acts through receptor signaling to pump K+ into cells, not by chemical chelation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Endocrine Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

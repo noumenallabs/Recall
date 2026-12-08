@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-physiology-part01",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5B001",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Nernst Equilibrium Potential for Potassium",
+      "stem": "A skeletal muscle fiber at 37°C has an intracellular K+ concentration of 150 mEq/L and an extracellular K+ concentration of 5 mEq/L. Assuming log10(30) = 1.48, what is the Nernst equilibrium potential for K+?",
+      "options": [
+        {
+          "text": "Approximately -45 mV inside negative",
+          "rationale": "Dividing by valence z = 2 is appropriate for divalent ions like Ca2+, not monovalent K+."
+        },
+        {
+          "text": "Approximately -61 mV inside negative",
+          "rationale": "This corresponds to a 10-fold rather than a 30-fold transmembrane concentration ratio for K+."
+        },
+        {
+          "text": "Approximately +91 mV inside positive",
+          "rationale": "Reversing the sign ignores that K+ diffuses outward down its concentration gradient, leaving intracellular negativity."
+        },
+        {
+          "text": "Approximately -91 mV inside negative",
+          "rationale": "Using E_K = -61.5 × log10(150/5) = -61.5 × 1.48 ≈ -91 mV; K+ efflux leaves the interior negative."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Resting Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538338/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B002",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Goldman-Hodgkin-Katz Equation Dominance",
+      "stem": "A neuron has a resting membrane potential of -70 mV despite E_K being -90 mV and E_Na being +60 mV. Which factor best explains why resting potential lies closest to E_K?",
+      "options": [
+        {
+          "text": "Voltage-gated sodium channels remain partially inactivated",
+          "rationale": "Voltage-gated Na+ channels are closed at rest; small background leak Na+ conductance pulls RMP slightly above E_K."
+        },
+        {
+          "text": "Resting membrane permeability to K+ greatly exceeds Na+",
+          "rationale": "In the GHK equation, the ion with the highest resting permeability (g_K via leak channels) dominates resting membrane potential."
+        },
+        {
+          "text": "Electrogenic Na+/K+-ATPase directly creates -70 mV",
+          "rationale": "The Na+/K+-ATPase contributes only about -2 to -4 mV directly; its main role is maintaining concentration gradients."
+        },
+        {
+          "text": "Intracellular chloride concentration exceeds extracellular Cl-",
+          "rationale": "Chloride is predominantly extracellular and is passively distributed in most resting cells."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Resting Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538338/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B003",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Ouabain Inhibition of Na+/K+-ATPase",
+      "stem": "An isolated nerve cell is incubated with a high concentration of ouabain, which binds the extracellular K+-binding site of Na+/K+-ATPase. What immediate and delayed electrical change occurs?",
+      "options": [
+        {
+          "text": "Marked increase in intracellular potassium concentration",
+          "rationale": "Pump blockade halts K+ uptake, causing intracellular K+ to fall as K+ leaks out."
+        },
+        {
+          "text": "Immediate hyperpolarization followed by rapid repolarization",
+          "rationale": "Inhibiting outward net positive current cannot hyperpolarize the resting membrane."
+        },
+        {
+          "text": "Complete abolition of resting potential within milliseconds",
+          "rationale": "Existing ionic gradients sustain RMP for minutes to hours until passive leaks dissipate them."
+        },
+        {
+          "text": "Small immediate depolarization followed by slow loss of RMP",
+          "rationale": "Blocking the electrogenic 3Na+/2K+ pump causes an immediate 2–4 mV depolarization, then gradual gradient dissipation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Resting Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538338/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B004",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Effect of Acute Hyperkalemia on Resting Potential",
+      "stem": "A 62-year-old man with acute kidney injury has a serum K+ of 6.8 mEq/L. How does this extracellular hyperkalemia alter the resting membrane potential and sodium channel availability in cardiomyocytes?",
+      "options": [
+        {
+          "text": "Hyperpolarizes RMP and increases Na+ channel availability",
+          "rationale": "Hyperpolarization occurs with hypokalemia, not hyperkalemia."
+        },
+        {
+          "text": "Depolarizes RMP and accelerates phase 0 upstroke velocity",
+          "rationale": "Sustained depolarization reduces fast Na+ channel availability, slowing phase 0 upstroke velocity."
+        },
+        {
+          "text": "Depolarizes RMP and inactivates voltage-gated Na+ channels",
+          "rationale": "Higher extracellular K+ makes E_K less negative, depolarizing RMP and shifting Na+ channels into the inactivated state."
+        },
+        {
+          "text": "Leaves RMP unchanged while prolonging action potential",
+          "rationale": "RMP is highly sensitive to extracellular K+ changes per the Nernst equation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Resting Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538338/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B005",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Darrow-Yannet Diagram: Isotonic Saline Infusion",
+      "stem": "A 70-kg healthy adult receives an intravenous infusion of 2 L of 0.9% NaCl (isotonic saline). After osmotic equilibration, how do intracellular fluid (ICF) and extracellular fluid (ECF) compartments change?",
+      "options": [
+        {
+          "text": "ECF volume rises by 1 L; ICF volume rises by 1 L",
+          "rationale": "Water only enters ICF when ECF osmolarity decreases, which does not occur with isotonic saline."
+        },
+        {
+          "text": "ECF volume rises by 2 L; ICF volume shrinks slightly",
+          "rationale": "ICF shrinkage requires a hypertonic ECF expansion, not an isotonic infusion."
+        },
+        {
+          "text": "ECF volume rises by 2 L; ICF volume stays unchanged",
+          "rationale": "Isotonic saline adds iso-osmotic NaCl confined to ECF, so no osmotic gradient drives water into or out of ICF."
+        },
+        {
+          "text": "ECF osmolarity increases while ICF osmolarity decreases",
+          "rationale": "At equilibrium, ECF and ICF osmolarities must be equal and remain at baseline (~290 mOsm/L)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B006",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Darrow-Yannet Diagram: Pure Water Loss",
+      "stem": "A marathon runner stranded in dry heat loses 3 L of pure water through insensible perspiration without drinking. At steady state, which compartment change is expected?",
+      "options": [
+        {
+          "text": "Only ECF volume falls; ICF volume remains unchanged",
+          "rationale": "Water freely crosses cell membranes via aquaporins whenever ECF osmolarity rises."
+        },
+        {
+          "text": "Both ECF and ICF volumes fall; both osmolarities rise",
+          "rationale": "Pure water loss raises ECF osmolarity, pulling water out of ICF until both compartments shrink and share higher osmolarity."
+        },
+        {
+          "text": "ECF volume falls while ICF volume expands markedly",
+          "rationale": "ICF expands in hyponatremia or hypotonic fluid gain, not hyperosmolar dehydration."
+        },
+        {
+          "text": "Both volumes fall while plasma osmolarity stays normal",
+          "rationale": "Loss of solute-free water inevitably increases plasma osmolarity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B007",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Darrow-Yannet Diagram: Adrenal Insufficiency",
+      "stem": "A patient with untreated Addison disease experiences renal NaCl wasting that exceeds water loss, producing hypo-osmotic volume contraction. Which fluid shift occurs?",
+      "options": [
+        {
+          "text": "Both ECF and ICF volumes fall; osmolarity rises",
+          "rationale": "This pattern corresponds to pure water loss such as diabetes insipidus."
+        },
+        {
+          "text": "ECF volume falls; ICF volume stays completely constant",
+          "rationale": "Isotonic fluid loss (e.g., diarrhea) preserves ICF volume, whereas net NaCl loss alters osmolarity."
+        },
+        {
+          "text": "ECF volume falls; ICF volume rises; osmolarity falls",
+          "rationale": "Loss of hypertonic NaCl lowers ECF osmolarity, driving water from ECF into ICF, expanding cells while contracting ECF."
+        },
+        {
+          "text": "ECF volume rises; ICF volume falls; osmolarity rises",
+          "rationale": "This describes hypertonic NaCl ingestion, the exact opposite of salt-wasting adrenal insufficiency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B008",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Reflection Coefficient and Effective Osmolarity",
+      "stem": "Erythrocytes are suspended in a 300 mOsm/L aqueous solution of urea, which has a membrane reflection coefficient (sigma) of 0 across the RBC membrane. What happens to the cells?",
+      "options": [
+        {
+          "text": "Cells remain unchanged in volume and shape",
+          "rationale": "Isotonicity requires impermeant solutes (sigma ≈ 1); iso-osmotic urea is not isotonic."
+        },
+        {
+          "text": "Cells shrink initially and then return to normal",
+          "rationale": "Only a slowly permeating solute with intermediate sigma causes transient shrinkage before swelling."
+        },
+        {
+          "text": "Cells swell rapidly and undergo osmotic hemolysis",
+          "rationale": "Because urea freely permeates (sigma = 0), it exerts zero effective osmotic pressure, making the solution functionally hypotonic."
+        },
+        {
+          "text": "Cells crenate due to outward water movement",
+          "rationale": "Crenation requires a hypertonic solution with impermeant solute concentration above 300 mOsm/L."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B009",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Indicator Dilution: Measuring Total Body Water",
+      "stem": "To estimate total body water (TBW), a researcher injects 100 mL of D2O (deuterium oxide) intravenously. After equilibration, plasma concentration is 2.38 mL/L and 0.4% was excreted in urine. Which tracer pair measures ECF and plasma volume respectively?",
+      "options": [
+        {
+          "text": "Radio-iodinated albumin for ECF; sucrose for plasma",
+          "rationale": "Albumin measures plasma volume, while sucrose measures ECF volume."
+        },
+        {
+          "text": "Inulin for ECF volume; Evans blue for plasma volume",
+          "rationale": "Inulin crosses capillaries but not cell membranes (ECF); Evans blue binds albumin and stays intravascular (plasma)."
+        },
+        {
+          "text": "Tritiated water for ECF; chromium-51 RBCs for plasma",
+          "rationale": "Tritiated water measures TBW, and 51Cr-labeled RBCs measure red cell mass."
+        },
+        {
+          "text": "Antipyrine for ECF volume; mannitol for plasma volume",
+          "rationale": "Antipyrine distributes across TBW, whereas mannitol distributes across ECF."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B010",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Calculation of Interstitial Fluid Volume",
+      "stem": "In a 70-kg man, total body water is 42 L, inulin space is 14 L, and Evans blue space is 3.2 L. What is his interstitial fluid (ISF) volume?",
+      "options": [
+        {
+          "text": "17.2 L",
+          "rationale": "Adding plasma volume to ECF double-counts the intravascular compartment."
+        },
+        {
+          "text": "28.0 L",
+          "rationale": "42 L - 14 L = 28 L is the intracellular fluid (ICF) volume, not ISF."
+        },
+        {
+          "text": "38.8 L",
+          "rationale": "Subtracting plasma volume from TBW yields ICF plus ISF combined."
+        },
+        {
+          "text": "10.8 L",
+          "rationale": "ISF = ECF - Plasma volume = 14 L - 3.2 L = 10.8 L."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B011",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Calculating Blood Volume from Plasma Volume and Hematocrit",
+      "stem": "A patient has a measured plasma volume of 3.0 L using I-125 albumin and a corrected venous hematocrit of 40%. What is the patient's total blood volume?",
+      "options": [
+        {
+          "text": "4.2 L",
+          "rationale": "Multiplying 3.0 × 1.40 erroneously computes 40% of plasma rather than 40% of total blood."
+        },
+        {
+          "text": "5.0 L",
+          "rationale": "Blood volume = Plasma volume / (1 - Hct) = 3.0 / (1 - 0.40) = 3.0 / 0.60 = 5.0 L."
+        },
+        {
+          "text": "3.6 L",
+          "rationale": "This underestimates red cell mass by ignoring the 60% plasma fraction."
+        },
+        {
+          "text": "7.5 L",
+          "rationale": "Dividing by 0.40 instead of (1 - 0.40) treats plasma as the cellular fraction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B012",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Gibbs-Donnan Equilibrium Across Capillary Wall",
+      "stem": "Because plasma contains negatively charged impermeant proteins (albumin) whereas interstitial fluid has minimal protein, how does the Gibbs-Donnan effect alter ion distribution at equilibrium?",
+      "options": [
+        {
+          "text": "Plasma has higher Na+ and lower Cl- than interstitium",
+          "rationale": "Impermeant polyanions in plasma attract diffusible cations (Na+) and repel diffusible anions (Cl-), while [Na+]×[Cl-] remains equal."
+        },
+        {
+          "text": "Plasma has lower Na+ and higher Cl- than interstitium",
+          "rationale": "Negatively charged plasma proteins attract cations rather than anions."
+        },
+        {
+          "text": "Interstitial fluid has higher total osmolarity than plasma",
+          "rationale": "The Donnan effect increases total osmolarity on the protein-containing (plasma) side."
+        },
+        {
+          "text": "Diffusible ion concentrations become identical on both sides",
+          "rationale": "Identical concentrations occur only when impermeant charged macromolecules are absent."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B013",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Facilitated Diffusion vs Simple Diffusion Kinetics",
+      "stem": "Transport of D-glucose across the erythrocyte membrane via GLUT1 is studied across increasing extracellular glucose concentrations. Which kinetic property distinguishes this transport from simple diffusion?",
+      "options": [
+        {
+          "text": "Linear increase in flux proportional to concentration",
+          "rationale": "Simple diffusion increases linearly without saturating at high concentrations."
+        },
+        {
+          "text": "Uphill movement against an electrochemical gradient",
+          "rationale": "Moving a solute against its gradient requires primary or secondary active transport."
+        },
+        {
+          "text": "Saturation kinetics displaying a finite transport maximum",
+          "rationale": "Carrier-mediated facilitated diffusion exhibits stereospecificity, competitive inhibition, and saturation (Vmax)."
+        },
+        {
+          "text": "Direct hydrolysis of ATP by the transporter protein",
+          "rationale": "Facilitated diffusion is passive and downhill, requiring no metabolic energy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B014",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Secondary Active Transport via SGLT1",
+      "stem": "Oral rehydration solution (ORS) uses glucose plus sodium to restore hydration in cholera. Blocking which basolateral transporter directly halts apical SGLT1-mediated glucose absorption?",
+      "options": [
+        {
+          "text": "Apical CFTR chloride channel",
+          "rationale": "CFTR mediates Cl- secretion and is overactivated in cholera rather than driving SGLT1."
+        },
+        {
+          "text": "Basolateral Na+/K+-ATPase pump",
+          "rationale": "SGLT1 relies on the inward Na+ gradient maintained by basolateral Na+/K+-ATPase; blocking it collapses secondary active transport."
+        },
+        {
+          "text": "Apical Na+/H+ exchanger isoform 3",
+          "rationale": "NHE3 contributes to Na+ absorption but does not generate the primary electrochemical gradient for SGLT1."
+        },
+        {
+          "text": "Basolateral GLUT5 fructose uniporter",
+          "rationale": "GLUT5 is an apical fructose transporter and does not establish the Na+ gradient."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B015",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Plasma Membrane Cholesterol and Fluidity",
+      "stem": "At normal human body temperature (37°C), how does intercalating cholesterol into the phospholipid bilayer affect membrane physical properties?",
+      "options": [
+        {
+          "text": "Decreases fluidity and reduces permeability to small ions",
+          "rationale": "At physiologic temperature, cholesterol restricts fatty acyl chain motion, decreasing fluidity and sealing leaks."
+        },
+        {
+          "text": "Increases transmembrane diffusion of polar electrolytes",
+          "rationale": "Cholesterol packs between phospholipids and decreases passive permeability to water-soluble ions."
+        },
+        {
+          "text": "Increases fluidity and promotes phase transition to gel",
+          "rationale": "Cholesterol actually prevents crystallization into a rigid gel at low temperatures while stiffening at 37°C."
+        },
+        {
+          "text": "Eliminates lipid rafts needed for receptor clustering",
+          "rationale": "Cholesterol and sphingolipids are the core structural components that stabilize lipid rafts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B016",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Gap Junctions and Connexin Hexamers",
+      "stem": "A patient with autosomal recessive nonsyndromic sensorineural deafness carries a mutation in the GJB2 gene encoding connexin 26. Which intercellular junction is directly impaired?",
+      "options": [
+        {
+          "text": "Desmosomes anchoring intermediate keratin filaments",
+          "rationale": "Desmosomes use desmogleins and desmocollins (cadherins) linked to plakoglobin and desmoplakin."
+        },
+        {
+          "text": "Gap junctions mediating electrical and ionic coupling",
+          "rationale": "Connexins assemble into hexameric connexons that dock across adjacent cells to form gap junctions."
+        },
+        {
+          "text": "Hemidesmosomes attaching cells to basement membrane",
+          "rationale": "Hemidesmosomes use integrins (alpha6-beta4) to anchor epithelial cells to laminin."
+        },
+        {
+          "text": "Tight junctions sealing the paracellular epithelial space",
+          "rationale": "Tight junctions are composed of claudins and occludins, not connexins."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B017",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Tight Junctions and Claudin Paracellular Permeability",
+      "stem": "Mutations in claudin-16 (paracellin-1) cause familial hypomagnesemia with hypercalciuria and nephrocalcinosis. What normal physiological role does claudin-16 perform in the thick ascending limb?",
+      "options": [
+        {
+          "text": "Drives ATP-dependent transcellular magnesium pumping",
+          "rationale": "Claudins are passive tight-junction proteins, not ATP-driven active pumps."
+        },
+        {
+          "text": "Forms cation-selective paracellular pores for Mg2+ and Ca2+",
+          "rationale": "Claudins determine tight junction paracellular ion selectivity; claudin-16/19 enable lumen-positive driven Mg2+/Ca2+ reabsorption."
+        },
+        {
+          "text": "Anchors actin microfilaments at zonula adherens junctions",
+          "rationale": "Zonula adherens junctions rely on E-cadherin and catenins, not claudins."
+        },
+        {
+          "text": "Mediates endocytosis of filtered divalent cations",
+          "rationale": "Divalent cations in the TAL are reabsorbed paracellularly rather than by endocytosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B018",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Clathrin-Mediated Receptor Endocytosis",
+      "stem": "A patient with familial hypercholesterolemia has a mutation in the cytoplasmic tail of the LDL receptor preventing binding to adaptor protein AP-2. Which step of cellular trafficking fails?",
+      "options": [
+        {
+          "text": "Fusion of early endosomes with Golgi cis-cisternae",
+          "rationale": "LDL receptors traffic to early endosomes and recycle to the plasma membrane, not the cis-Golgi."
+        },
+        {
+          "text": "Clustering of LDL receptors into clathrin-coated pits",
+          "rationale": "AP-2 links the NPXY motif of the LDL receptor tail to clathrin triskelions for coated-pit internalization."
+        },
+        {
+          "text": "Release of LDL particles inside acidic late endosomes",
+          "rationale": "Acid-dependent ligand dissociation depends on the beta-propeller domain, not AP-2 binding."
+        },
+        {
+          "text": "Synthesis of LDL receptor in the rough endoplasmic reticulum",
+          "rationale": "Cytoplasmic tail mutations do not prevent translation or ER membrane insertion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B019",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Dynamin Function in Vesicle Scission",
+      "stem": "During synaptic vesicle recycling, a temperature-sensitive mutation in dynamin arrests endocytosis with deep plasma membrane invaginations still attached by narrow necks. What is dynamin's exact enzymatic function?",
+      "options": [
+        {
+          "text": "GTPase that pinches off clathrin-coated vesicle necks",
+          "rationale": "Dynamin polymerizes around the invaginated neck and hydrolyzes GTP to catalyze membrane scission."
+        },
+        {
+          "text": "ATPase that disassembles the clathrin triskelion coat",
+          "rationale": "Coat disassembly is mediated by Hsc70 and auxilin after scission, not dynamin."
+        },
+        {
+          "text": "SNARE protein mediating vesicle fusion with target membrane",
+          "rationale": "Syntaxin, SNAP-25, and synaptobrevin are SNARE proteins for exocytosis."
+        },
+        {
+          "text": "Motor protein hauling vesicles toward the minus end",
+          "rationale": "Dynein (not dynamin) is the retrograde microtubule motor protein."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B020",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Kinesin vs Dynein Axonal Transport",
+      "stem": "Rabies virus enters peripheral motor nerve terminals and travels to the spinal cord anterior horn cell body over several days. Which molecular motor and cytoskeletal track mediate this movement?",
+      "options": [
+        {
+          "text": "Kinesin moving toward microtubule plus ends",
+          "rationale": "Kinesin drives anterograde transport away from the soma toward the axon terminal."
+        },
+        {
+          "text": "Vimentin moving along intermediate filament networks",
+          "rationale": "Intermediate filaments are nonpolar structural scaffolds without motor-driven directional transport."
+        },
+        {
+          "text": "Myosin V moving along filamentous actin bundles",
+          "rationale": "Myosin motors operate on actin filaments for short-range local transport, not long-distance axonal trafficking."
+        },
+        {
+          "text": "Dynein moving toward microtubule minus ends",
+          "rationale": "Fast retrograde axonal transport from axon terminal to soma is powered by cytoplasmic dynein toward microtubule minus ends."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B021",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Gs-Coupled GPCR Signaling Cascade",
+      "stem": "Beta-1 adrenergic receptor stimulation in sinoatrial nodal cells increases heart rate. Which intracellular sequence accurately describes this Gs-coupled signaling pathway?",
+      "options": [
+        {
+          "text": "Receptor dimerizes and phosphorylates intracellular tyrosines",
+          "rationale": "Intrinsic tyrosine kinase activity characterizes insulin and growth factor receptors, not GPCRs."
+        },
+        {
+          "text": "Gs-alpha activates adenylyl cyclase, raising cAMP and PKA",
+          "rationale": "GTP-bound Gs-alpha stimulates adenylyl cyclase to convert ATP to cAMP, activating protein kinase A (and HCN channels)."
+        },
+        {
+          "text": "Gq-alpha activates phospholipase C, generating IP3 and DAG",
+          "rationale": "This pathway is triggered by alpha-1 adrenergic and M1/M3 muscarinic receptors, not beta-1."
+        },
+        {
+          "text": "Gi-alpha inhibits adenylyl cyclase, lowering cAMP levels",
+          "rationale": "Gi-alpha mediates M2 muscarinic and alpha-2 adrenergic inhibitory effects."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B022",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Gq-Phospholipase C Signaling and Calcium Release",
+      "stem": "Activation of vascular smooth muscle alpha-1 adrenergic receptors induces vasoconstriction. Which second messenger directly opens calcium release channels on the sarcoplasmic reticulum?",
+      "options": [
+        {
+          "text": "Cyclic guanosine monophosphate (cGMP)",
+          "rationale": "cGMP activates PKG and causes smooth muscle relaxation rather than vasoconstriction."
+        },
+        {
+          "text": "Diacylglycerol (DAG)",
+          "rationale": "DAG remains in the plasma membrane where it activates protein kinase C (PKC)."
+        },
+        {
+          "text": "Inositol 1,4,5-trisphosphate (IP3)",
+          "rationale": "PLC-beta cleaves PIP2 into IP3 and DAG; IP3 binds IP3 receptors on the SR to release stored Ca2+."
+        },
+        {
+          "text": "Cyclic adenosine monophosphate (cAMP)",
+          "rationale": "cAMP promotes vascular smooth muscle relaxation via beta-2 receptor signaling."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B023",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cholera Toxin vs Pertussis Toxin on G-Proteins",
+      "stem": "A patient with severe secretory diarrhea from Vibrio cholerae has massive intestinal Cl- and water efflux. What is the precise molecular effect of cholera toxin on enterocytes?",
+      "options": [
+        {
+          "text": "ADP-ribosylates Gs-alpha, locking it in active GTP state",
+          "rationale": "Cholera toxin inhibits intrinsic GTPase activity of Gs-alpha, constitutively activating adenylyl cyclase and CFTR via cAMP."
+        },
+        {
+          "text": "Directly blocks basolateral Na+/K+-ATPase exchangers",
+          "rationale": "Cholera toxin leaves Na+/K+-ATPase and SGLT1 intact, which is why ORS works."
+        },
+        {
+          "text": "ADP-ribosylates Gi-alpha, preventing inhibition of cyclase",
+          "rationale": "This is the mechanism of pertussis toxin (Bordetella pertussis), not cholera toxin."
+        },
+        {
+          "text": "Cleaves synaptobrevin to halt vesicular exocytosis",
+          "rationale": "Cleavage of SNARE proteins is the mechanism of botulinum and tetanus toxins."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B024",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Guanylyl Cyclase Signaling: ANP vs Nitric Oxide",
+      "stem": "Atrial natriuretic peptide (ANP) and nitric oxide (NO) both relax vascular smooth muscle via cGMP. How do their primary receptor mechanisms differ?",
+      "options": [
+        {
+          "text": "ANP signals via Gs-coupled GPCR; NO signals via Gq-coupled GPCR",
+          "rationale": "Neither ANP nor NO signals primarily through heterotrimeric G-protein coupled receptors."
+        },
+        {
+          "text": "ANP activates soluble guanylyl cyclase; NO binds membrane form",
+          "rationale": "Peptide hormone ANP cannot cross the plasma membrane to reach cytosolic guanylyl cyclase."
+        },
+        {
+          "text": "ANP inhibits phosphodiesterase-5; NO stimulates adenylyl cyclase",
+          "rationale": "Sildenafil inhibits PDE-5; NO stimulates guanylyl cyclase, not adenylyl cyclase."
+        },
+        {
+          "text": "ANP binds membrane guanylyl cyclase; NO activates soluble form",
+          "rationale": "ANP activates transmembrane receptor guanylyl cyclase (NPR-A), whereas lipid-soluble NO diffuses intracellularly to activate soluble guanylyl cyclase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B025",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "JAK-STAT Pathway in Endocrine Physiology",
+      "stem": "Growth hormone, prolactin, erythropoietin, and leptin share a common class of single-transmembrane cytokine receptors. How do these receptors transduce signals without intrinsic kinase domains?",
+      "options": [
+        {
+          "text": "Recruit cytosolic JAK kinases that phosphorylate STAT dimers",
+          "rationale": "Ligand-induced dimerization activates associated Janus kinases (JAKs), which phosphorylate STATs for nuclear translocation."
+        },
+        {
+          "text": "Diffuse across the nuclear envelope to bind DNA directly",
+          "rationale": "Only lipophilic steroid and thyroid hormones bind intracellular nuclear receptors directly."
+        },
+        {
+          "text": "Autophosphorylate intrinsic receptor tyrosine kinase domains",
+          "rationale": "Insulin and EGF receptors have intrinsic tyrosine kinase domains, whereas GH/PRL/EPO receptors lack them."
+        },
+        {
+          "text": "Activate heterotrimeric G-proteins to raise intracellular cAMP",
+          "rationale": "Cytokine receptors do not couple to heterotrimeric G-proteins."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B026",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Negative Feedback Gain Calculation",
+      "stem": "A baroreceptor reflex limits a blood pressure rise from a vasoconstrictor infusion to +20 mmHg, whereas in a baroreceptor-denervated animal the same infusion raises blood pressure by +100 mmHg. What is the feedback gain of this control system?",
+      "options": [
+        {
+          "text": "Gain = -4",
+          "rationale": "Gain = Correction / Error = (-80 mmHg) / (+20 mmHg) = -4 (magnitude 4)."
+        },
+        {
+          "text": "Gain = -0.2",
+          "rationale": "Dividing error (20) by open-loop change (100) yields residual fraction, not gain."
+        },
+        {
+          "text": "Gain = -5",
+          "rationale": "Dividing total open-loop change (100) by error (20) omits subtracting the residual error."
+        },
+        {
+          "text": "Gain = -0.8",
+          "rationale": "Dividing correction (80) by open-loop change (100) gives fractional compensation, not Guyton feedback gain."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B027",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Physiological Examples of Positive Feedback",
+      "stem": "While most homeostatic loops use negative feedback, a few physiological processes rely on self-limiting positive feedback. Which example represents true physiological positive feedback?",
+      "options": [
+        {
+          "text": "LH surge triggered by sustained high pre-ovulatory estrogen",
+          "rationale": "Sustained high estradiol switches from negative to positive feedback on GnRH/LH secretion, driving ovulation."
+        },
+        {
+          "text": "Baroreceptor-mediated bradycardia during acute hypertension",
+          "rationale": "Baroreceptors oppose blood pressure deviations via classic negative feedback."
+        },
+        {
+          "text": "Increased insulin secretion after a carbohydrate meal",
+          "rationale": "Insulin lowers blood glucose back toward baseline via negative feedback."
+        },
+        {
+          "text": "Carotid body stimulation of ventilation during hypoxemia",
+          "rationale": "Hypoxic ventilatory drive restores PaO2 toward normal via negative feedback."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B028",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Feedforward Regulation in Physiology",
+      "stem": "Before food even reaches the stomach, the sight and smell of a meal trigger vagally mediated gastric acid secretion and cephalic-phase insulin release. What type of control mechanism is this?",
+      "options": [
+        {
+          "text": "Negative feedback responding to elevated blood glucose",
+          "rationale": "Blood glucose has not yet risen during the cephalic phase before ingestion."
+        },
+        {
+          "text": "Feedforward (anticipatory) control minimizing future disturbance",
+          "rationale": "Feedforward control anticipates a physiological perturbation and initiates compensatory responses before the regulated variable changes."
+        },
+        {
+          "text": "Intrinsic myogenic autoregulation of enteric smooth muscle",
+          "rationale": "Cephalic phase secretion is centrally mediated via vagal efferents, not local myogenic stretch."
+        },
+        {
+          "text": "Positive feedback amplifying postprandial hyperglycemia",
+          "rationale": "Cephalic insulin prevents rather than amplifies postprandial hyperglycemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B029",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Fick's First Law of Diffusion",
+      "stem": "A lipophilic gas diffuses across a biological membrane. If membrane thickness doubles while surface area and partial pressure gradient remain unchanged, what happens to the rate of diffusion?",
+      "options": [
+        {
+          "text": "Diffusion rate decreases to half its original value",
+          "rationale": "By Fick's law (J = -D·A·ΔC / Δx), diffusion rate is inversely proportional to membrane thickness Δx."
+        },
+        {
+          "text": "Diffusion rate remains unchanged for lipophilic gases",
+          "rationale": "Even lipophilic gases obey Fick's law and slow proportionally when barrier thickness increases."
+        },
+        {
+          "text": "Diffusion rate decreases to one-fourth its original value",
+          "rationale": "Inverse-square scaling applies to diffusion time over distance, not steady-state flux across thickness."
+        },
+        {
+          "text": "Diffusion rate doubles relative to its original value",
+          "rationale": "Thicker barriers impede rather than accelerate passive diffusion."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B030",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Starling Forces and Net Filtration Pressure",
+      "stem": "At the arterial end of a systemic capillary, capillary hydrostatic pressure (Pc) is 35 mmHg, interstitial hydrostatic pressure (Pif) is -2 mmHg, plasma oncotic pressure (πc) is 25 mmHg, and interstitial oncotic pressure (πif) is 3 mmHg (sigma = 1). What is the net filtration pressure?",
+      "options": [
+        {
+          "text": "+15 mmHg favoring outward filtration",
+          "rationale": "NFP = (Pc - Pif) - (πc - πif) = (35 - (-2)) - (25 - 3) = 37 - 22 = +15 mmHg."
+        },
+        {
+          "text": "+11 mmHg favoring outward filtration",
+          "rationale": "Subtracting 2 instead of (-2) misapplies negative interstitial hydrostatic pressure, which pulls fluid outward."
+        },
+        {
+          "text": "-15 mmHg favoring inward reabsorption",
+          "rationale": "Positive NFP denotes net filtration out of the capillary into the interstitium."
+        },
+        {
+          "text": "+9 mmHg favoring outward filtration",
+          "rationale": "Subtracting πif instead of adding its outward osmotic pull underestimates NFP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B031",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Plasma Osmolarity Calculation",
+      "stem": "A 55-year-old diabetic man has serum Na+ 130 mEq/L, blood glucose 540 mg/dL, and BUN 28 mg/dL. What is his calculated serum osmolarity?",
+      "options": [
+        {
+          "text": "310 mOsm/L",
+          "rationale": "Overcounting glucose or urea yields an erroneously high osmolarity."
+        },
+        {
+          "text": "300 mOsm/L",
+          "rationale": "Calculated Osm = 2(130) + 540/18 + 28/2.8 = 260 + 30 + 10 = 300 mOsm/L."
+        },
+        {
+          "text": "270 mOsm/L",
+          "rationale": "Omitting the glucose contribution (540/18 = 30) gives 270 mOsm/L."
+        },
+        {
+          "text": "290 mOsm/L",
+          "rationale": "Omitting the BUN contribution (28/2.8 = 10) gives effective tonicity (290), not total osmolarity."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B032",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Osmolar Gap in Toxic Alcohol Ingestion",
+      "stem": "A confused patient has measured serum osmolality of 338 mOsm/kg and calculated osmolarity of 298 mOsm/L, with a high anion gap metabolic acidosis. What does the osmolar gap of 40 mOsm/kg signify?",
+      "options": [
+        {
+          "text": "Excessive accumulation of urea in acute renal failure",
+          "rationale": "BUN is already included in the calculated osmolarity formula, so uremia does not widen the osmolar gap."
+        },
+        {
+          "text": "Presence of unmeasured low-molecular-weight osmolytes",
+          "rationale": "An osmolar gap >10 mOsm/kg indicates unmeasured osmotically active substances such as methanol, ethylene glycol, or ethanol."
+        },
+        {
+          "text": "Marked hyperglycemia from diabetic ketoacidosis",
+          "rationale": "Glucose is included in the calculated osmolarity formula and does not create an elevated osmolar gap."
+        },
+        {
+          "text": "Severe hyperproteinemia causing pseudohyponatremia",
+          "rationale": "Pseudohyponatremia lowers measured Na+ by flame photometry without raising true measured osmolality."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B033",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Aquaporin-2 Trafficking in Renal Collecting Duct",
+      "stem": "In renal collecting duct principal cells, antidiuretic hormone (AVP) increases water permeability rapidly. Which receptor and cellular mechanism mediate this effect?",
+      "options": [
+        {
+          "text": "V1 receptor raising IP3 to open basolateral AQP2 channels",
+          "rationale": "V1 receptors mediate vascular smooth muscle vasoconstriction via Gq, not collecting duct water reabsorption."
+        },
+        {
+          "text": "V1 receptor opening paracellular tight junctions for water",
+          "rationale": "Collecting duct water reabsorption is transcellular through apical AQP2 and basolateral AQP3/AQP4."
+        },
+        {
+          "text": "V2 receptor activating PKG to synthesize new AQP1 channels",
+          "rationale": "AQP1 is constitutively expressed in proximal tubules and thin descending limbs, independent of AVP."
+        },
+        {
+          "text": "V2 receptor raising cAMP to insert AQP2 into apical membrane",
+          "rationale": "AVP binds basolateral V2 (Gs) receptors, activating PKA to phosphorylate and insert AQP2 vesicles apically."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B034",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Intrinsic vs Extrinsic Apoptosis Pathways",
+      "stem": "Following severe DNA damage, p53 upregulates Bax and Bak in the outer mitochondrial membrane. Which downstream event directly triggers apoptosome formation?",
+      "options": [
+        {
+          "text": "Activation of Bcl-2 to seal outer mitochondrial pores",
+          "rationale": "Bcl-2 and Bcl-xL are anti-apoptotic proteins that inhibit Bax/Bak oligomerization."
+        },
+        {
+          "text": "Release of cytochrome c into cytosol to bind Apaf-1",
+          "rationale": "Cytochrome c escapes mitochondria, binds Apaf-1 and procaspase-9 to form the apoptosome, activating caspase-3."
+        },
+        {
+          "text": "Cleavage of procaspase-8 at the death-inducing complex",
+          "rationale": "Procaspase-8 activation occurs at the DISC in the extrinsic pathway."
+        },
+        {
+          "text": "Binding of Fas ligand to Fas death receptor on membrane",
+          "rationale": "FasL-Fas signaling activates caspase-8 via the extrinsic pathway, not the mitochondrial intrinsic pathway."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B035",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cell Cycle Checkpoint: G1/S Restriction Point",
+      "stem": "A proliferating epithelial cell transitions from G1 into S phase. How does the Cyclin D-CDK4/6 complex enable progression past the restriction point?",
+      "options": [
+        {
+          "text": "Activates p53 to transcribe the CDK inhibitor p21",
+          "rationale": "p53-p21 activation halts the cell cycle in G1 in response to DNA damage."
+        },
+        {
+          "text": "Dephosphorylates Rb protein to sequester E2F in nucleus",
+          "rationale": "Hypophosphorylated (active) Rb binds and inhibits E2F, arresting the cell in G1."
+        },
+        {
+          "text": "Degrades securin to separate sister chromatids at anaphase",
+          "rationale": "Anaphase-promoting complex (APC/C) degrades securin during mitosis, not at G1/S."
+        },
+        {
+          "text": "Phosphorylates Rb protein, releasing E2F transcription factors",
+          "rationale": "Hyperphosphorylated Rb dissociates from E2F, allowing transcription of S-phase genes like Cyclin E and DNA polymerase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B036",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Intracellular Calcium Homeostasis: SERCA vs PMCA",
+      "stem": "Resting cytosolic free Ca2+ is maintained at ~100 nM against an extracellular concentration of ~1.2 mM (a 10,000-fold gradient). Which primary active transporter pumps cytosolic Ca2+ into the sarcoplasmic/endoplasmic reticulum?",
+      "options": [
+        {
+          "text": "Ryanodine receptor type 1 (RyR1)",
+          "rationale": "RyR1 is a passive release channel that lets Ca2+ flow out of the SR into cytosol."
+        },
+        {
+          "text": "NCX (plasma membrane Na+/Ca2+ exchanger)",
+          "rationale": "NCX is a secondary active antiporter on the plasma membrane, not an SR/ER pump."
+        },
+        {
+          "text": "L-type voltage-gated Ca2+ channel (CaV1.2)",
+          "rationale": "L-type channels allow extracellular Ca2+ influx across the plasma membrane."
+        },
+        {
+          "text": "SERCA (sarco/endoplasmic reticulum Ca2+-ATPase)",
+          "rationale": "SERCA hydrolyzes ATP to sequester 2 Ca2+ ions into the SR/ER lumen per ATP molecule."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B037",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Sodium-Calcium Exchanger (NCX) Stoichiometry",
+      "stem": "In cardiac myocytes, the plasma membrane Na+/Ca2+ exchanger (NCX) extrudes Ca2+ during diastole. What is its normal stoichiometry and net electrical effect?",
+      "options": [
+        {
+          "text": "Imports 1 Na+ per 1 Ca2+ extruded; net outward current",
+          "rationale": "This stoichiometry is reversed and thermodynamically impossible for Ca2+ extrusion."
+        },
+        {
+          "text": "Imports 2 Na+ per 1 Ca2+ extruded; electroneutral",
+          "rationale": "A 2:1 exchange would be electroneutral and lacks sufficient thermodynamic driving force to keep cytosolic Ca2+ at 100 nM."
+        },
+        {
+          "text": "Exports 3 Na+ per 2 Ca2+ imported; ATP-dependent",
+          "rationale": "NCX is a secondary active antiporter that does not directly hydrolyze ATP."
+        },
+        {
+          "text": "Imports 3 Na+ per 1 Ca2+ extruded; net inward current",
+          "rationale": "Exchanging 3 Na+ (+3) inward for 1 Ca2+ (+2) outward produces a net inward depolarizing current."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Resting Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538338/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B038",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Primary Active Transport: H+/K+-ATPase",
+      "stem": "Omeprazole irreversibly inhibits gastric acid secretion in parietal cells. Which class of membrane transport protein does omeprazole covalently modify?",
+      "options": [
+        {
+          "text": "V-type proton pump located on lysosomal membranes",
+          "rationale": "V-type H+-ATPases acidify lysosomes and endosomes, not the gastric lumen."
+        },
+        {
+          "text": "ABC superfamily transporter exporting chloride ions",
+          "rationale": "CFTR is an ABC family Cl- channel, not the gastric proton pump."
+        },
+        {
+          "text": "Secondary active Na+/H+ antiporter on basolateral membrane",
+          "rationale": "NHE1 regulates intracellular pH but does not secrete gastric acid apically."
+        },
+        {
+          "text": "P-type primary active antiporter",
+          "rationale": "Gastric H+/K+-ATPase is a P-type ATPase that forms a phosphorylated intermediate while exchanging H+ out for K+ in."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B039",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Intracellular vs Extracellular Ion Composition",
+      "stem": "Which pair of ions represents the principal intracellular cation and the principal intracellular organic/inorganic anions that maintain electroneutrality inside mammalian cells?",
+      "options": [
+        {
+          "text": "Sodium (Na+) with chloride (Cl-) and bicarbonate",
+          "rationale": "Na+, Cl-, and HCO3- are the dominant electrolytes of extracellular fluid, not intracellular fluid."
+        },
+        {
+          "text": "Calcium (Ca2+) with lactate and bicarbonate ions",
+          "rationale": "Free cytosolic Ca2+ is kept nanomolar (~0.0001 mM) to prevent phosphate precipitation and permit signaling."
+        },
+        {
+          "text": "Potassium (K+) with organic phosphates and proteins",
+          "rationale": "Intracellular fluid contains ~140–150 mEq/L K+ balanced primarily by organic phosphates (ATP, creatine phosphate) and anionic proteins."
+        },
+        {
+          "text": "Magnesium (Mg2+) with sulfate and free chloride",
+          "rationale": "Mg2+ is the second most abundant intracellular cation (~30–40 mEq/L), far below K+."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Resting Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538338/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B040",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Membrane Capacitance and Lipid Bilayer Properties",
+      "stem": "In neurophysiology, the plasma membrane behaves electrically as a resistor in parallel with a capacitor. How does myelination alter membrane capacitance (Cm) and resistance (Rm) of an axon?",
+      "options": [
+        {
+          "text": "Increases capacitance and decreases membrane resistance",
+          "rationale": "Higher Cm and lower Rm would slow conduction and worsen electrotonic decay."
+        },
+        {
+          "text": "Increases both capacitance and membrane resistance",
+          "rationale": "Capacitance is inversely proportional to insulator thickness, so myelin lowers Cm."
+        },
+        {
+          "text": "Decreases capacitance and increases membrane resistance",
+          "rationale": "Adding multiple insulating lipid layers thickens the dielectric, reducing Cm and raising Rm to increase length constant."
+        },
+        {
+          "text": "Decreases both capacitance and membrane resistance",
+          "rationale": "Myelin prevents ion leak across internodes, strongly increasing Rm."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B041",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Length Constant (Lambda) and Electrotonic Conduction",
+      "stem": "A subthreshold depolarizing current is injected into an unmyelinated axon. If the axon's internal axial resistance (Ri) decreases by increasing axonal diameter, how does the length constant (lambda) change?",
+      "options": [
+        {
+          "text": "Increases because lambda equals sqrt(Rm / Ri)",
+          "rationale": "Larger diameter lowers Ri (proportional to 1/r^2) more than Rm (1/r), increasing lambda and allowing passive spread farther."
+        },
+        {
+          "text": "Remains unchanged because lambda depends only on Cm",
+          "rationale": "Capacitance determines the time constant (tau = Rm·Cm), not the spatial length constant."
+        },
+        {
+          "text": "Decreases because larger axons have lower membrane leak",
+          "rationale": "Lower membrane leak increases Rm, which would also increase lambda."
+        },
+        {
+          "text": "Decreases because lambda equals sqrt(Ri / Rm)",
+          "rationale": "The formula is inverted; lower internal resistance extends electrotonic spread."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B042",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Time Constant (Tau) and Temporal Summation",
+      "stem": "Two postsynaptic neurons receive identical brief excitatory synaptic inputs. Neuron X has a longer membrane time constant (tau = Rm × Cm) than Neuron Y. How does Neuron X respond?",
+      "options": [
+        {
+          "text": "Depolarizes and decays more slowly, favoring temporal summation",
+          "rationale": "A longer tau slows voltage decay after an EPSP, widening the window for successive EPSPs to summate."
+        },
+        {
+          "text": "Repolarizes rapidly, preventing temporal summation",
+          "rationale": "Rapid decay reflects a short time constant and reduces temporal summation."
+        },
+        {
+          "text": "Depolarizes faster and reaches threshold in less time",
+          "rationale": "A longer time constant slows the rate of membrane charging in response to current injection."
+        },
+        {
+          "text": "Exhibits shorter spatial spread of graded potentials",
+          "rationale": "Spatial spread is governed by length constant lambda, not time constant tau."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Action Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538143/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B043",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Patch-Clamp Single-Channel Recording",
+      "stem": "Using whole-cell vs cell-attached patch-clamp electrophysiology, a physiologist records square-wave current pulses of fixed amplitude (2 pA) and variable duration from a single ion channel. What does the amplitude of each pulse reflect?",
+      "options": [
+        {
+          "text": "Probability that the channel remains in the open state",
+          "rationale": "Open probability (Po) determines the fraction of time spent open, not the unitary current amplitude."
+        },
+        {
+          "text": "Total number of channels expressed across the entire soma",
+          "rationale": "Whole-cell current depends on total channel number N, whereas a single-channel step reflects one open pore."
+        },
+        {
+          "text": "Rate of ATP hydrolysis powering the ion channel pore",
+          "rationale": "Ion channels conduct passively down electrochemical gradients without hydrolyzing ATP."
+        },
+        {
+          "text": "Single-channel conductance times electrochemical driving force",
+          "rationale": "By Ohm's law for a single open pore, i = γ × (Vm - E_ion), giving fixed current amplitude at constant voltage."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Resting Potential",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538338/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B044",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Donnan-Induced Osmotic Swelling Prevention",
+      "stem": "Because cells contain high concentrations of impermeant anionic proteins, the Gibbs-Donnan effect continuously promotes osmotic water entry. Which mechanism prevents mammalian cells from swelling and lysing at rest?",
+      "options": [
+        {
+          "text": "Continuous extrusion of Na+ by Na+/K+-ATPase",
+          "rationale": "Active Na+ pumping makes Na+ functionally impermeant extracellularly, balancing intracellular fixed anions."
+        },
+        {
+          "text": "Rigid cellulose cell wall resisting hydrostatic expansion",
+          "rationale": "Mammalian cells lack a rigid cell wall and rely on active ionic volume regulation."
+        },
+        {
+          "text": "Active secretion of intracellular proteins into interstitium",
+          "rationale": "Cells retain their structural and enzymatic proteins rather than secreting them to control volume."
+        },
+        {
+          "text": "Complete impermeability of plasma membrane to water molecules",
+          "rationale": "Water readily crosses plasma membranes via lipid diffusion and aquaporins."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B045",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Regulatory Volume Decrease (RVD) in Hypotonic Stress",
+      "stem": "When renal tubular epithelial cells are acutely exposed to hypotonic extracellular fluid, they swell initially and then restore their original volume within minutes. Which ion transport response drives this Regulatory Volume Decrease?",
+      "options": [
+        {
+          "text": "Activation of K+ and Cl- efflux channels with water loss",
+          "rationale": "Net exit of KCl (and organic osmolytes) lowers intracellular osmolarity, drawing water out to restore normal cell volume."
+        },
+        {
+          "text": "Stimulation of Na+/H+ exchange paired with Cl-/HCO3- exchange",
+          "rationale": "Coupled NHE1 and AE2 mediate net NaCl influx for RVI during hypertonic stress."
+        },
+        {
+          "text": "Activation of NKCC1 cotransporter importing Na+, K+, 2Cl-",
+          "rationale": "NKCC1 drives Regulatory Volume Increase (RVI) in response to hypertonic shrinkage, not hypotonic swelling."
+        },
+        {
+          "text": "Inhibition of aquaporin channels trapping intracellular water",
+          "rationale": "Trapping water cannot shrink an already swollen cell."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Osmosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557609/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B046",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Peroxisomal Beta-Oxidation and Zellweger Syndrome",
+      "stem": "A neonate with severe hypotonia, craniofacial dysmorphism, and hepatomegaly has markedly elevated plasma very-long-chain fatty acids (VLCFAs) and absent plasmalogens. Which organelle is defective?",
+      "options": [
+        {
+          "text": "Golgi cis-trans apparatus",
+          "rationale": "The Golgi modifies, sorts, and packages proteins (including mannose-6-phosphate tagging), not VLCFA oxidation."
+        },
+        {
+          "text": "Smooth endoplasmic reticulum",
+          "rationale": "SER synthesizes steroids and detoxifies xenobiotics via CYP450, not VLCFA beta-oxidation."
+        },
+        {
+          "text": "Peroxisomal matrix organelle",
+          "rationale": "Peroxisomes perform beta-oxidation of VLCFAs (>C22), alpha-oxidation of phytanic acid, and ether-lipid (plasmalogen) synthesis."
+        },
+        {
+          "text": "Lysosomal acidic organelle",
+          "rationale": "Lysosomal storage disorders accumulate glycosaminoglycans, sphingolipids, or glycogen, not isolated VLCFAs with absent plasmalogens."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B047",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Mannose-6-Phosphate Tagging and I-Cell Disease",
+      "stem": "In inclusion-cell (I-cell) disease, lysosomal acid hydrolases are secreted into the bloodstream instead of reaching lysosomes. Which Golgi enzyme is deficient?",
+      "options": [
+        {
+          "text": "UDP-glucuronosyltransferase in smooth ER",
+          "rationale": "This enzyme conjugates bilirubin and drugs for hepatic excretion."
+        },
+        {
+          "text": "Ubiquitin ligase in the cytosolic proteasome",
+          "rationale": "Ubiquitination targets cytosolic misfolded proteins to the 26S proteasome, not lysosomes."
+        },
+        {
+          "text": "N-acetylglucosamine-1-phosphotransferase",
+          "rationale": "This cis-Golgi enzyme initiates mannose-6-phosphate tagging required for targeting hydrolases to lysosomes."
+        },
+        {
+          "text": "Signal peptidase inside the rough ER lumen",
+          "rationale": "Signal peptidase cleaves N-terminal signal peptides on all secretory and membrane proteins."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B048",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Cellular Protein Degradation: Ubiquitin-Proteasome System",
+      "stem": "During prolonged fasting or cortisol excess, skeletal muscle undergoes rapid atrophy via selective proteolysis of short-lived and regulatory proteins. Which molecular tag directs proteins to the 26S proteasome?",
+      "options": [
+        {
+          "text": "C-terminal KDEL tetrapeptide retention motifs",
+          "rationale": "KDEL sequences retrieve resident ER proteins from the cis-Golgi back to the ER."
+        },
+        {
+          "text": "N-terminal hydrophobic signal recognition sequences",
+          "rationale": "Signal sequences direct nascent polypeptides to the rough ER translocon."
+        },
+        {
+          "text": "Polyubiquitin chains linked via lysine-48 residues",
+          "rationale": "E1/E2/E3 ligases attach K48-linked polyubiquitin chains that are recognized by the 19S cap of the 26S proteasome."
+        },
+        {
+          "text": "Mannose-6-phosphate residues added in the Golgi",
+          "rationale": "Mannose-6-phosphate directs soluble enzymes to lysosomes, not the proteasome."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B049",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Microtubule Dynamic Instability and Colchicine",
+      "stem": "Colchicine relieves acute gouty arthritis by impairing neutrophil chemotaxis and phagocytosis. At the cellular level, how does colchicine disrupt the cytoskeleton?",
+      "options": [
+        {
+          "text": "Cross-links actin filaments and blocks myosin ATPase",
+          "rationale": "Cytochalasin D and phalloidin target actin dynamics rather than tubulin."
+        },
+        {
+          "text": "Cleaves intermediate filament keratins in desmosomes",
+          "rationale": "Colchicine selectively targets microtubules, not intermediate filaments."
+        },
+        {
+          "text": "Binds tubulin dimers and inhibits microtubule polymerization",
+          "rationale": "Colchicine prevents alpha/beta-tubulin polymerization, collapsing the microtubule network needed for neutrophil migration."
+        },
+        {
+          "text": "Stabilizes polymerized microtubules and blocks depolymerization",
+          "rationale": "Taxanes (paclitaxel) stabilize microtubules against depolymerization."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B050",
+      "unitId": "W5B-U01",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Circadian Pacemaker: Suprachiasmatic Nucleus",
+      "stem": "A blind patient with bilateral optic nerve transection develops a free-running sleep-wake cycle of ~24.2 hours that drifts out of phase with daylight. Which neural structure and retinal pigment normally entrain this rhythm to light?",
+      "options": [
+        {
+          "text": "Pineal gland entrained directly via cone photopsins",
+          "rationale": "The pineal gland secretes melatonin under multisynaptic SCN sympathetic control, not direct retinal input."
+        },
+        {
+          "text": "Tuberomammillary nucleus entrained via horizontal cells",
+          "rationale": "The tuberomammillary nucleus produces histamine to maintain wakefulness, not circadian entrainment."
+        },
+        {
+          "text": "Ventrolateral preoptic nucleus entrained via rod rhodopsin",
+          "rationale": "VLPO promotes NREM sleep via GABA/galanin, but the master circadian clock is the SCN."
+        },
+        {
+          "text": "Suprachiasmatic nucleus entrained via melanopsin ganglion cells",
+          "rationale": "Intrinsically photosensitive retinal ganglion cells (melanopsin) project via the retinohypothalamic tract to the SCN."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Cellular Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

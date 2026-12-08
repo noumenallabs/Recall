@@ -1,0 +1,2021 @@
+{
+  "module": "swarm-medicine-crr-part05",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5F201",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "GOLD Spirometric Diagnosis of COPD",
+      "stem": "A 64-year-old man with a 40-pack-year smoking history presents with chronic productive cough and exertional dyspnea. Which post-bronchodilator spirometry finding is required to confirm a diagnosis of COPD?",
+      "options": [
+        {
+          "text": "Total lung capacity < 75% predicted",
+          "rationale": "Reduced total lung capacity defines a restrictive ventilatory defect, whereas COPD shows hyperinflation (high TLC/RV)."
+        },
+        {
+          "text": "Post-bronchodilator FEV1/FVC ratio < 0.70",
+          "rationale": "GOLD guidelines define persistent airflow limitation in COPD by a post-bronchodilator FEV1/FVC ratio < 0.70."
+        },
+        {
+          "text": "Pre-bronchodilator FEV1 increase >= 15%",
+          "rationale": "Marked bronchodilator reversibility (>= 12% and >= 200 mL) favors asthma rather than confirming COPD."
+        },
+        {
+          "text": "Post-bronchodilator FEV1/FVC ratio < 0.85",
+          "rationale": "A threshold of 0.85 is within the normal range for adults and does not diagnose obstruction."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F202",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "GOLD ABE Group E Initial Therapy",
+      "stem": "A 68-year-old man with COPD (FEV1 48% predicted) had two moderate exacerbations requiring oral steroids in the past year, mMRC dyspnea grade 2, and blood eosinophil count 340 cells/uL. Under the GOLD ABE assessment tool, what is his group and preferred initial maintenance therapy?",
+      "options": [
+        {
+          "text": "Group E: oral roflumilast monotherapy",
+          "rationale": "Roflumilast is an add-on PDE-4 inhibitor for chronic bronchitis with FEV1 < 50%, never initial monotherapy."
+        },
+        {
+          "text": "Group B: single LAMA inhaler monotherapy",
+          "rationale": "Group B has 0–1 non-hospitalized exacerbations; Group E requires dual bronchodilation or triple therapy."
+        },
+        {
+          "text": "Group E: LABA + LAMA + ICS triple therapy",
+          "rationale": "Two or more moderate exacerbations (or >= 1 hospitalization) place him in Group E; because blood eosinophils are >= 300 cells/uL, initial LABA+LAMA+ICS triple therapy is recommended."
+        },
+        {
+          "text": "Group A: short-acting beta-agonist PRN",
+          "rationale": "Group A requires 0–1 non-hospitalized exacerbations and minimal symptoms (mMRC 0–1)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F203",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "COPD Interventions Proven to Reduce Mortality",
+      "stem": "A 66-year-old man with severe COPD (FEV1 32% predicted) asks which interventions have been definitively proven to prolong survival in COPD. Which combination reduces all-cause mortality?",
+      "options": [
+        {
+          "text": "Oral theophylline and mucolytic carbocisteine",
+          "rationale": "Neither theophylline nor mucolytics have been shown to reduce all-cause mortality in COPD."
+        },
+        {
+          "text": "Smoking cessation, LTOT in hypoxemia, triple therapy",
+          "rationale": "Smoking cessation, long-term oxygen therapy (for resting PaO2 <= 55 mmHg), lung volume reduction in select upper-lobe emphysema, and triple inhaled therapy (ETHOS/IMPACT) reduce mortality."
+        },
+        {
+          "text": "Short-acting salbutamol and oral montelukast",
+          "rationale": "SABAs relieve symptoms only, and leukotriene modifiers have no mortality role in COPD."
+        },
+        {
+          "text": "Prophylactic oral prednisolone 20 mg daily",
+          "rationale": "Chronic systemic steroids cause severe toxicity and increase mortality in stable COPD."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F204",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Long-Term Oxygen Therapy (LTOT) Criteria",
+      "stem": "A 70-year-old man with stable COPD on optimal inhalers has a resting room-air arterial PaO2 of 57 mmHg (SpO2 89%). Which additional finding qualifies him for long-term home oxygen therapy (>= 15 hours/day)?",
+      "options": [
+        {
+          "text": "Cor pulmonale or polycythemia (Hct > 55%)",
+          "rationale": "LTOT is indicated when resting PaO2 <= 55 mmHg (SpO2 <= 88%), OR PaO2 56–59 mmHg accompanied by pulmonary hypertension, cor pulmonale, peripheral edema, or hematocrit > 55%."
+        },
+        {
+          "text": "History of one mild viral URI last winter",
+          "rationale": "Mild upper respiratory infections do not modify LTOT qualification thresholds."
+        },
+        {
+          "text": "Serum blood eosinophil count 150 cells/uL",
+          "rationale": "Eosinophil counts guide inhaled corticosteroid use, not supplemental oxygen eligibility."
+        },
+        {
+          "text": "Post-bronchodilator FEV1 of 65% predicted",
+          "rationale": "FEV1 severity alone does not determine LTOT eligibility without resting hypoxemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F205",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Target SpO2 in Acute COPD Exacerbation",
+      "stem": "A 67-year-old man arrives with an acute COPD exacerbation: RR 28/min, SpO2 82% on room air, pH 7.31, PaCO2 64 mmHg. What is the target oxygen saturation during controlled oxygen titration?",
+      "options": [
+        {
+          "text": "Withhold all oxygen until PaCO2 < 45",
+          "rationale": "Severe hypoxemia (SpO2 82%) is immediately lethal and must be corrected cautiously."
+        },
+        {
+          "text": "Target SpO2 between 75% and 80%",
+          "rationale": "SpO2 below 88% causes tissue hypoxia and pulmonary vasoconstriction."
+        },
+        {
+          "text": "Target SpO2 between 88% and 92%",
+          "rationale": "Targeting SpO2 88–92% (via Venturi mask or low-flow nasal cannula) prevents life-threatening hypoxemia while avoiding hyperoxia-induced V/Q mismatch, Haldane effect, and worsening hypercapnia."
+        },
+        {
+          "text": "Target SpO2 of 98% to 100% immediately",
+          "rationale": "Over-oxygenation (SpO2 > 92%) worsens hypercapnic respiratory acidosis and increases mortality in COPD exacerbations."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F206",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "NIV Indication in Acute COPD Exacerbation",
+      "stem": "A 72-year-old man with acute COPD exacerbation remains tachypneic (RR 30/min) using accessory muscles after nebulized bronchodilators and IV methylprednisolone. ABG shows pH 7.28, PaCO2 68 mmHg, PaO2 62 mmHg. He is awake and able to protect his airway. What is the next best step?",
+      "options": [
+        {
+          "text": "Increase oxygen to 15 L/min non-rebreather",
+          "rationale": "High-flow oxygen worsens CO2 narcosis without providing ventilatory support."
+        },
+        {
+          "text": "Immediate rapid-sequence endotracheal intubation",
+          "rationale": "Intubation is reserved for NIV failure, coma, hemodynamic instability, or inability to protect the airway."
+        },
+        {
+          "text": "Administer intravenous sodium bicarbonate",
+          "rationale": "Bicarbonate does not clear CO2 and can worsen intracellular acidosis."
+        },
+        {
+          "text": "Initiate bilevel non-invasive ventilation (BiPAP)",
+          "rationale": "NIV is first-line for acute hypercapnic respiratory acidosis in COPD (pH <= 7.35, PaCO2 >= 45 mmHg) in alert patients, reducing intubation rates and hospital mortality."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F207",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Systemic Steroid Duration in COPD Exacerbation",
+      "stem": "A 65-year-old man hospitalized for an acute moderate-to-severe COPD exacerbation is started on oral prednisone 40 mg daily. Based on the REDUCE trial and GOLD guidelines, what is the recommended duration?",
+      "options": [
+        {
+          "text": "Continuous maintenance for 6 months",
+          "rationale": "Chronic oral corticosteroids are contraindicated in stable COPD."
+        },
+        {
+          "text": "Twenty-one days with a 3-week taper",
+          "rationale": "Prolonged tapers increase hyperglycemia, infections, and myopathy without added benefit."
+        },
+        {
+          "text": "Single dose only with no follow-up days",
+          "rationale": "A single dose is inadequate to resolve airway inflammation in severe exacerbations."
+        },
+        {
+          "text": "Five days of oral prednisone 40 mg daily",
+          "rationale": "A 5-day course of oral prednisone 40 mg daily is non-inferior to 14 days for recovery and re-exacerbation while significantly lowering steroid toxicity."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F208",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Alpha-1 Antitrypsin Deficiency Pattern",
+      "stem": "A 41-year-old non-smoker presents with progressive dyspnea and elevated liver transaminases. Chest CT shows predominantly basilar panacinar emphysema, and serum alpha-1 antitrypsin level is 28 mg/dL (PiZZ phenotype). What explains both lung and liver disease?",
+      "options": [
+        {
+          "text": "Autoimmune destruction of bronchioles; hepatitis",
+          "rationale": "AAT deficiency is an autosomal codominant SERPINA1 genetic defect, not autoimmune bronchiolitis."
+        },
+        {
+          "text": "Unopposed neutrophil elastase; hepatic polymer accumulation",
+          "rationale": "Deficient circulating AAT leaves alveolar elastin vulnerable to neutrophil elastase (panacinar basilar emphysema), while misfolded Z-protein polymers accumulate in hepatocyte ER causing cirrhosis."
+        },
+        {
+          "text": "Excessive surfactant synthesis; biliary atresia",
+          "rationale": "AAT deficiency is a serine protease inhibitor defect, not a surfactant overproduction disorder."
+        },
+        {
+          "text": "Centriacinar upper-lobe smoking injury; fatty liver",
+          "rationale": "Upper-lobe centriacinar emphysema is classic for smoking; AAT causes lower-lobe panacinar emphysema."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F209",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "GINA Track 1 Preferred Asthma Reliever",
+      "stem": "A 26-year-old woman has mild intermittent asthma with daytime symptoms twice a month and no nocturnal awakenings. Under GINA Track 1 guidelines, what is the preferred as-needed reliever therapy?",
+      "options": [
+        {
+          "text": "Daily oral montelukast monotherapy alone",
+          "rationale": "Leukotriene modifiers are less effective than ICS-based anti-inflammatory regimens."
+        },
+        {
+          "text": "As-needed short-acting salbutamol monotherapy",
+          "rationale": "SABA-only treatment is no longer recommended by GINA due to increased risk of severe exacerbations and asthma mortality."
+        },
+        {
+          "text": "As-needed tiotropium soft-mist inhaler",
+          "rationale": "LAMA is an add-on controller in Steps 4–5, not a rapid-onset reliever."
+        },
+        {
+          "text": "As-needed low-dose ICS-formoterol combination",
+          "rationale": "GINA Track 1 recommends as-needed low-dose ICS-formoterol (anti-inflammatory reliever) across Steps 1–2 rather than SABA-only therapy, markedly reducing severe exacerbations."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GINA — 2026 Global Strategy for Asthma Management and Prevention",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Stepwise Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F210",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Asthma Bronchodilator Reversibility Criteria",
+      "stem": "A 29-year-old man with episodic wheezing undergoes spirometry before and 15 minutes after 400 mcg salbutamol. Which change confirms significant bronchodilator reversibility for asthma diagnosis?",
+      "options": [
+        {
+          "text": "Residual volume increase >= 30% post-SABA",
+          "rationale": "Effective bronchodilation reduces air trapping (lowers RV), rather than increasing it."
+        },
+        {
+          "text": "FEV1 increase >= 12% and >= 200 mL",
+          "rationale": "Classic GINA/ATS-ERS reversibility criteria define a positive bronchodilator response as an increase in FEV1 (or FVC) of >= 12% AND >= 200 mL from baseline (or > 10% of predicted per updated ERS/ATS)."
+        },
+        {
+          "text": "FEV1 increase >= 5% and >= 50 mL",
+          "rationale": "A 5% / 50 mL change falls within normal measurement variability."
+        },
+        {
+          "text": "DLCO increase >= 25% after salbutamol",
+          "rationale": "Diffusing capacity does not measure acute bronchodilator airway reversibility."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GINA — 2026 Global Strategy for Asthma Management and Prevention",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Stepwise Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F211",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Methacholine Challenge Test Interpretation",
+      "stem": "A 24-year-old woman with nocturnal cough has normal baseline spirometry (FEV1 96% predicted). Methacholine bronchoprovocation produces a >= 20% fall in FEV1 at a concentration (PC20) of 4 mg/mL. What is the key diagnostic property of this test?",
+      "options": [
+        {
+          "text": "High sensitivity; negative test excludes asthma",
+          "rationale": "Methacholine challenge has high sensitivity (~95%) and high negative predictive value: a negative test (PC20 > 16 mg/mL) strongly rules out active asthma."
+        },
+        {
+          "text": "100% specificity; positive test proves asthma",
+          "rationale": "Airway hyperresponsiveness can also occur in allergic rhinitis, COPD, and post-viral states."
+        },
+        {
+          "text": "Replaces spirometry in acute severe asthma",
+          "rationale": "Bronchoprovocation is strictly contraindicated during acute exacerbations."
+        },
+        {
+          "text": "Safe to perform when baseline FEV1 < 50%",
+          "rationale": "Baseline FEV1 < 60% predicted is a contraindication to methacholine challenge."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F212",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Near-Fatal Asthma Red Flag ABG",
+      "stem": "A 30-year-old woman arrives in the ED with severe acute asthma exacerbation. Initially RR was 34/min with pH 7.49 and PaCO2 29 mmHg. Thirty minutes later she appears drowsy with a 'silent chest', RR 26/min, pH 7.36, and PaCO2 43 mmHg. What does this 'normal' PaCO2 signify?",
+      "options": [
+        {
+          "text": "Normal baseline metabolic compensation",
+          "rationale": "A rising PaCO2 in acute asthma is acute ventilatory failure, not chronic compensation."
+        },
+        {
+          "text": "Indication to discharge on oral steroids",
+          "rationale": "This patient requires immediate ICU care and airway preparation."
+        },
+        {
+          "text": "Impending respiratory arrest from muscle fatigue",
+          "rationale": "In severe acute asthma, patients should be hyperventilating (low PaCO2); a normalizing or rising PaCO2 (>= 42–45 mmHg) with a silent chest signals severe fatigue and impending respiratory arrest requiring urgent intubation."
+        },
+        {
+          "text": "Successful resolution of acute bronchospasm",
+          "rationale": "A silent chest with drowsiness and rising PaCO2 represents near-total airflow obstruction, not recovery."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F213",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Intravenous Magnesium Sulfate in Severe Asthma",
+      "stem": "A 35-year-old man with severe acute asthma (PEF 30% predicted) fails to improve after continuous nebulized albuterol, ipratropium, and IV methylprednisolone. Which intravenous adjunct provides additional bronchodilation and reduces hospitalization?",
+      "options": [
+        {
+          "text": "Intravenous aminophylline loading bolus",
+          "rationale": "IV aminophylline has a narrow therapeutic index, high arrhythmia toxicity, and inferior efficacy to magnesium."
+        },
+        {
+          "text": "Intravenous magnesium sulfate 2 g over 20 min",
+          "rationale": "IV magnesium sulfate inhibits calcium-mediated airway smooth muscle contraction and is indicated in life-threatening or refractory severe asthma exacerbations."
+        },
+        {
+          "text": "Intravenous broad-spectrum meropenem",
+          "rationale": "Routine antibiotics are not indicated in asthma exacerbations without clear bacterial pneumonia."
+        },
+        {
+          "text": "Intravenous morphine for air hunger",
+          "rationale": "Opioids depress respiratory drive and trigger mast cell histamine release, risking fatal arrest."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GINA — 2026 Global Strategy for Asthma Management and Prevention",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Stepwise Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F214",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Aspirin-Exacerbated Respiratory Disease (Samter Triad)",
+      "stem": "A 42-year-old man with adult-onset asthma and recurrent bilateral nasal polyps develops severe wheezing and rhinorrhea 45 minutes after taking ibuprofen for back pain. What is the biochemical mechanism?",
+      "options": [
+        {
+          "text": "Classic IgE-mediated mast cell anaphylaxis",
+          "rationale": "AERD is a non-IgE-mediated pseudoallergic cyclooxygenase-1 biochemical reaction."
+        },
+        {
+          "text": "Complement C1-esterase inhibitor deficiency",
+          "rationale": "C1-INH deficiency causes hereditary angioedema without bronchospasm or nasal polyposis."
+        },
+        {
+          "text": "Direct beta-2 adrenergic receptor blockade",
+          "rationale": "NSAIDs inhibit cyclooxygenase rather than beta-2 adrenergic receptors."
+        },
+        {
+          "text": "COX-1 inhibition shunting to cysteinyl leukotrienes",
+          "rationale": "COX-1 inhibition depletes protective PGE2 and shunts arachidonic acid through 5-lipoxygenase, causing massive overproduction of bronchoconstricting cysteinyl leukotrienes (LTC4, LTD4, LTE4)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F215",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Allergic Bronchopulmonary Aspergillosis (ABPA)",
+      "stem": "A 34-year-old man with poorly controlled asthma coughs up brownish mucus plugs. Labs show blood eosinophils 1,400/uL, total serum IgE 2,400 IU/mL, and positive Aspergillus fumigatus-specific IgE. Chest CT shows central (proximal) bronchiectasis with fleeting upper-lobe infiltrates. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Long-term oral azithromycin monotherapy",
+          "rationale": "Macrolides do not control Aspergillus hypersensitivity or elevated IgE."
+        },
+        {
+          "text": "Intravenous amphotericin B for 6 weeks",
+          "rationale": "Amphotericin B is for invasive aspergillosis in neutropenic hosts, not hypersensitivity ABPA."
+        },
+        {
+          "text": "Surgical lobectomy of affected bronchi",
+          "rationale": "Central bronchiectasis in ABPA is diffuse/multifocal and treated medically, not surgically."
+        },
+        {
+          "text": "Oral glucocorticoids (prednisolone) or itraconazole",
+          "rationale": "ABPA is a hypersensitivity reaction to airway Aspergillus colonization; systemic prednisolone (or itraconazole as monotherapy/steroid-sparing adjunct) suppresses inflammation and prevents fibrotic progression."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F216",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Biologic Selection in Severe Eosinophilic Asthma",
+      "stem": "A 47-year-old woman has severe asthma requiring three courses of oral steroids this year despite high-dose ICS-LABA and tiotropium. Labs show blood eosinophils 680 cells/uL, FeNO 65 ppb, and normal total IgE (45 IU/mL) with negative aeroallergen panel. Which targeted biologic is most appropriate?",
+      "options": [
+        {
+          "text": "Omalizumab anti-IgE monoclonal antibody",
+          "rationale": "Omalizumab requires perennial aeroallergen sensitization and elevated IgE (typically 30–700 IU/mL)."
+        },
+        {
+          "text": "Infliximab anti-TNF-alpha antibody",
+          "rationale": "Anti-TNF agents lack efficacy and increase infection/malignancy risk in severe asthma."
+        },
+        {
+          "text": "Oral cyclosporine calcineurin inhibitor",
+          "rationale": "Cyclosporine is toxic and superseded by targeted Type 2 biologics."
+        },
+        {
+          "text": "Anti-IL-5 (mepolizumab/benralizumab) or dupilumab",
+          "rationale": "Type 2 high eosinophilic non-allergic asthma (eosinophils >= 300, high FeNO) responds robustly to anti-IL-5/IL-5R (mepolizumab, benralizumab) or anti-IL-4R alpha (dupilumab)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GINA — 2026 Global Strategy for Asthma Management and Prevention",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Stepwise Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F217",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "LABA Monotherapy Black Box Warning in Asthma",
+      "stem": "A 31-year-old man with persistent asthma is prescribed salmeterol inhaler alone without an inhaled corticosteroid. Why is LABA monotherapy strictly contraindicated in asthma?",
+      "options": [
+        {
+          "text": "Induces severe permanent adrenal suppression",
+          "rationale": "Adrenal suppression is a rare side effect of high-dose corticosteroids, not beta-agonists."
+        },
+        {
+          "text": "Triggers acute paradoxical bronchoconstriction always",
+          "rationale": "The black-box warning is specifically for increased asthma-related death from unopposed inflammation."
+        },
+        {
+          "text": "Causes rapid irreversible pulmonary fibrosis",
+          "rationale": "LABAs do not cause pulmonary interstitial fibrosis."
+        },
+        {
+          "text": "Increases risk of asthma-related death",
+          "rationale": "SMART and SNS trials demonstrated that LABA monotherapy masks worsening airway inflammation without suppressing it, significantly increasing severe exacerbations and asthma-related mortality."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GINA — 2026 Global Strategy for Asthma Management and Prevention",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Stepwise Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F218",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Exercise-Induced Bronchoconstriction Prophylaxis",
+      "stem": "A 19-year-old college track athlete develops coughing and chest tightness 10 minutes after running outdoors in cold air, with normal resting spirometry. What is the first-line pre-exercise prophylactic measure?",
+      "options": [
+        {
+          "text": "Oral prednisone 40 mg before each race",
+          "rationale": "Systemic steroids are inappropriate for routine EIB prophylaxis."
+        },
+        {
+          "text": "Inhaled SABA or ICS-formoterol 15 min pre-exercise",
+          "rationale": "A short-acting beta-agonist (or low-dose ICS-formoterol per GINA) taken 10–15 minutes before exercise prevents exercise-induced bronchoconstriction; daily ICS is added if frequent."
+        },
+        {
+          "text": "Inhaled ipratropium 1 hour after exercise",
+          "rationale": "Anticholinergics are far less effective and taking them after exercise does not prevent EIB."
+        },
+        {
+          "text": "Complete lifelong ban from aerobic sports",
+          "rationale": "Properly managed EIB allows full participation in competitive athletics."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GINA — 2026 Global Strategy for Asthma Management and Prevention",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Stepwise Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F219",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bronchiectasis Diagnostic Gold Standard",
+      "stem": "A 54-year-old woman with childhood pertussis presents with years of daily copious mucopurulent sputum (> 100 mL/day), recurrent hemoptysis, and coarse bibasilar crackles with digital clubbing. What is the gold-standard diagnostic imaging test?",
+      "options": [
+        {
+          "text": "Ventilation-perfusion nuclear lung scan",
+          "rationale": "V/Q scanning evaluates pulmonary embolism, not bronchial wall dilation."
+        },
+        {
+          "text": "Barium esophagram with fluoroscopy",
+          "rationale": "Esophagram evaluates aspiration/dysphagia, not airway architecture."
+        },
+        {
+          "text": "High-resolution CT chest",
+          "rationale": "HRCT confirms bronchiectasis by showing bronchoarterial ratio > 1.0 ('signet-ring sign'), lack of bronchial tapering ('tram-track' lines), and airways visible within 1 cm of the pleura."
+        },
+        {
+          "text": "Standard posteroanterior chest radiograph",
+          "rationale": "Plain chest X-ray is insensitive and misses up to half of bronchiectasis cases."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F220",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Kartagener Syndrome (Primary Ciliary Dyskinesia)",
+      "stem": "A 23-year-old man presents with chronic productive cough, recurrent maxillary sinusitis, infertility with immotile spermatozoa, and dextrocardia on chest X-ray. What ultrastructural defect underlies this syndrome?",
+      "options": [
+        {
+          "text": "Defective CFTR chloride channel folding",
+          "rationale": "CFTR mutations cause cystic fibrosis with elevated sweat chloride, not situs inversus."
+        },
+        {
+          "text": "Absent dynein arms in respiratory cilia",
+          "rationale": "Primary ciliary dyskinesia (Kartagener triad: bronchiectasis, chronic sinusitis, situs inversus) is usually caused by autosomal-recessive mutations causing missing dynein arms and impaired mucociliary clearance."
+        },
+        {
+          "text": "Alpha-1 antitrypsin liver polymerization",
+          "rationale": "AAT deficiency causes panacinar emphysema and cirrhosis, not Kartagener triad."
+        },
+        {
+          "text": "Complete absence of bronchial cartilage",
+          "rationale": "Congenital absence of bronchial cartilage causes Williams-Campbell syndrome without situs inversus."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F221",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cystic Fibrosis Triple Modulator Therapy",
+      "stem": "A 22-year-old woman with cystic fibrosis (homozygous F508del CFTR mutation) has FEV1 64% predicted and chronic Pseudomonas colonization. Which CFTR modulator combination produces the largest improvement in FEV1 and reduction in exacerbations?",
+      "options": [
+        {
+          "text": "Inhaled salmeterol monotherapy daily",
+          "rationale": "Bronchodilators do not correct the underlying CFTR chloride transport defect."
+        },
+        {
+          "text": "Ivacaftor monotherapy twice daily",
+          "rationale": "Ivacaftor alone is effective for gating mutations (e.g., G551D) but fails in homozygous F508del without correctors."
+        },
+        {
+          "text": "Elexacaftor-tezacaftor-ivacaftor (ETI)",
+          "rationale": "Triple-combination therapy (two CFTR correctors plus one potentiator) restores F508del trafficking and channel gating, increasing FEV1 by ~10–14% in patients with at least one F508del allele."
+        },
+        {
+          "text": "Daily oral prednisone 30 mg indefinitely",
+          "rationale": "Long-term systemic steroids cause growth failure, diabetes, and cataracts in CF."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F222",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cystic Fibrosis Airway Pathogen Progression",
+      "stem": "A 24-year-old man with cystic fibrosis develops worsening cough and declining FEV1. Sputum culture grows a gram-negative rod with intrinsic resistance to aminoglycosides and polymyxins that is associated with rapid lung function decline ('cepacia syndrome'). Which organism is this?",
+      "options": [
+        {
+          "text": "Haemophilus influenzae non-typeable",
+          "rationale": "H. influenzae colonizes early childhood CF airways rather than causing polymyxin-resistant cepacia syndrome."
+        },
+        {
+          "text": "Burkholderia cepacia complex",
+          "rationale": "While S. aureus predominates in childhood and mucoid P. aeruginosa in adults, Burkholderia cepacia complex causes severe necrotizing decline and often precludes lung transplantation."
+        },
+        {
+          "text": "Streptococcus pneumoniae serotype 19A",
+          "rationale": "Pneumococcus is not the classic multidrug-resistant pathogen driving adult CF decline."
+        },
+        {
+          "text": "Mycoplasma pneumoniae atypical bacteria",
+          "rationale": "Mycoplasma causes community-acquired walking pneumonia, not 'cepacia syndrome'."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F223",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Flow-Volume Loop: Fixed Upper Airway Obstruction",
+      "stem": "A 52-year-old woman who was intubated for 3 weeks last year develops progressive stridor and dyspnea. Spirometry flow-volume loop shows flattening (truncation) of BOTH the inspiratory and expiratory limbs. What is the anatomic diagnosis?",
+      "options": [
+        {
+          "text": "Classic COPD small airway obstruction",
+          "rationale": "COPD produces a concave ('scooped-out') expiratory curve with a normal rounded inspiratory loop."
+        },
+        {
+          "text": "Variable extrathoracic obstruction (vocal cord)",
+          "rationale": "Variable extrathoracic lesions collapse during inspiration, flattening ONLY the inspiratory loop."
+        },
+        {
+          "text": "Variable intrathoracic obstruction (tracheomalacia)",
+          "rationale": "Variable intrathoracic lesions collapse during forced expiration, flattening ONLY the expiratory loop."
+        },
+        {
+          "text": "Fixed upper airway obstruction (tracheal stenosis)",
+          "rationale": "A fixed lesion (such as post-intubation subglottic/tracheal stenosis or goiter) limits airflow equally during inspiration and expiration, producing a box-like flattening of both loops."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F224",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Flow-Volume Loop: Variable Extrathoracic Obstruction",
+      "stem": "A 48-year-old woman develops inspiratory stridor after total thyroidectomy. Her flow-volume loop shows marked flattening of the inspiratory limb with a completely normal expiratory limb. What is the mechanism?",
+      "options": [
+        {
+          "text": "Severe emphysema with bullous disease",
+          "rationale": "Emphysema produces an expiratory 'dog-leg' scoop with preserved inspiratory curve."
+        },
+        {
+          "text": "Bilateral vocal cord paralysis",
+          "rationale": "During inspiration, negative intraluminal pressure pulls paralyzed vocal cords inward (flattening inspiration), whereas positive expiratory pressure pushes them open."
+        },
+        {
+          "text": "Distal intrathoracic tracheal tumor",
+          "rationale": "Variable intrathoracic obstruction flattens the expiratory limb due to positive pleural pressure during expiration."
+        },
+        {
+          "text": "Fixed circumferential subglottic web",
+          "rationale": "Fixed obstruction flattens both inspiratory and expiratory limbs equally."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F225",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "DLCO Differentiation: Emphysema vs Asthma",
+      "stem": "Two patients both present with FEV1/FVC of 0.58 and increased residual volume. Patient A has a DLCO of 42% predicted, whereas Patient B has a DLCO of 115% predicted. What are their most likely diagnoses?",
+      "options": [
+        {
+          "text": "Patient A: asthma; Patient B: emphysema",
+          "rationale": "Asthma does not destroy alveolar capillary beds and does not cause a DLCO of 42%."
+        },
+        {
+          "text": "Patient A: emphysema; Patient B: asthma",
+          "rationale": "Emphysema destroys alveolar-capillary surface area (markedly reduced DLCO), whereas asthma preserves alveolar capillaries and often shows normal or slightly elevated DLCO."
+        },
+        {
+          "text": "Patient A: obesity; Patient B: pulmonary embolism",
+          "rationale": "Pulmonary embolism reduces DLCO via vascular obstruction rather than elevating it to 115%."
+        },
+        {
+          "text": "Patient A: chronic bronchitis; Patient B: IPF",
+          "rationale": "IPF is a restrictive disease with markedly low DLCO, not obstruction with DLCO 115%."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F226",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Elevated DLCO Classic Differential",
+      "stem": "A 32-year-old man with hemoptysis and glomerulonephritis undergoes PFTs showing a DLCO of 138% predicted. Why is DLCO elevated in diffuse alveolar hemorrhage?",
+      "options": [
+        {
+          "text": "Intra-alveolar hemoglobin avidly binds CO",
+          "rationale": "Free red blood cells within alveoli rapidly bind inhaled carbon monoxide during the test, falsely elevating measured DLCO (also seen in polycythemia, asthma, obesity, and left-to-right shunts)."
+        },
+        {
+          "text": "Severe iron-deficiency anemia lowering Hb",
+          "rationale": "Anemia reduces CO-binding capacity and lowers uncorrected DLCO."
+        },
+        {
+          "text": "Destruction of pulmonary capillary network",
+          "rationale": "Loss of pulmonary capillaries reduces DLCO, as in emphysema and pulmonary hypertension."
+        },
+        {
+          "text": "Thickened fibrotic alveolar basement membrane",
+          "rationale": "Alveolar fibrosis impairs gas diffusion and severely reduces DLCO."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "KDIGO — Clinical Practice Guideline for the Management of Glomerular Diseases",
+          "url": "https://kdigo.org/guidelines/gd/",
+          "locator": "Glomerular Disease Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F227",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Restrictive Defect: Parenchymal vs Extraparenchymal",
+      "stem": "A 62-year-old man with myasthenia gravis has PFTs showing TLC 62% predicted, FVC 60% predicted, FEV1/FVC 0.86, and a NORMAL DLCO (95% predicted) with markedly reduced maximal inspiratory pressure (MIP). How is this classified?",
+      "options": [
+        {
+          "text": "Intrinsic interstitial lung disease (IPF)",
+          "rationale": "Parenchymal ILD lowers both TLC and DLCO severely due to alveolar-capillary destruction."
+        },
+        {
+          "text": "Isolated pulmonary vascular disease",
+          "rationale": "Pulmonary arterial hypertension causes isolated low DLCO with normal lung volumes (normal TLC)."
+        },
+        {
+          "text": "Extraparenchymal neuromuscular restrictive defect",
+          "rationale": "Chest wall and neuromuscular disorders reduce TLC and FVC with normal FEV1/FVC and preserved alveolar-capillary gas transfer (normal DLCO/KCO), unlike intrinsic ILD which lowers DLCO."
+        },
+        {
+          "text": "Pure obstructive airway disease (COPD)",
+          "rationale": "Obstructive disease lowers FEV1/FVC (< 0.70) and elevates TLC/RV."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Idiopathic Pulmonary Fibrosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448162/",
+          "locator": "Diagnosis and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F228",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Isolated Low DLCO with Normal Spirometry",
+      "stem": "A 46-year-old woman with limited cutaneous systemic sclerosis has progressive exertional dyspnea. PFTs reveal FEV1 94% predicted, FVC 92% predicted, TLC 95% predicted, and DLCO 44% predicted (FVC%/DLCO% ratio > 2.0). Which complication is most strongly suggested?",
+      "options": [
+        {
+          "text": "Early-stage myasthenia gravis weakness",
+          "rationale": "Neuromuscular weakness reduces FVC/TLC while preserving DLCO."
+        },
+        {
+          "text": "Acute viral tracheobronchitis only",
+          "rationale": "Acute bronchitis does not selectively drop DLCO to 44%."
+        },
+        {
+          "text": "Pulmonary arterial hypertension (Group 1)",
+          "rationale": "Normal spirometry and lung volumes with a disproportionately low DLCO (FVC%/DLCO% > 1.6) in systemic sclerosis is a classic hallmark of pulmonary arterial hypertension."
+        },
+        {
+          "text": "Uncomplicated mild bronchial asthma",
+          "rationale": "Asthma shows normal or elevated DLCO with variable obstruction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F229",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "COPD Roflumilast Specific Indication",
+      "stem": "A 69-year-old man with COPD (FEV1 38% predicted) and chronic productive bronchitis continues to have two hospitalizations per year despite maximal LABA + LAMA + ICS triple therapy. Which oral anti-inflammatory agent reduces exacerbations in this phenotype?",
+      "options": [
+        {
+          "text": "Oral omalizumab anti-IgE therapy",
+          "rationale": "Omalizumab is subcutaneous and indicated for allergic asthma, not COPD."
+        },
+        {
+          "text": "Oral methotrexate once weekly",
+          "rationale": "Methotrexate is not indicated for COPD exacerbations."
+        },
+        {
+          "text": "Oral roflumilast phosphodiesterase-4 inhibitor",
+          "rationale": "Roflumilast is indicated as add-on therapy specifically in COPD patients with chronic bronchitis, FEV1 < 50% predicted, and recurrent exacerbations despite triple inhaled therapy."
+        },
+        {
+          "text": "Oral montelukast leukotriene antagonist",
+          "rationale": "Montelukast has no proven exacerbation reduction in severe COPD."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F230",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Macrolide Prophylaxis in Frequent COPD Exacerbations",
+      "stem": "A 71-year-old former smoker with COPD still suffers three exacerbations yearly on triple inhaled therapy. Adding chronic oral azithromycin (250 mg daily or 500 mg TIW) is considered. Which baseline screening is required before starting long-term azithromycin?",
+      "options": [
+        {
+          "text": "Bone marrow biopsy for neutropenia",
+          "rationale": "Macrolides do not require baseline bone marrow examination."
+        },
+        {
+          "text": "24-hour urine calcium and renal ultrasound",
+          "rationale": "Azithromycin does not cause hypercalciuria or nephrolithiasis."
+        },
+        {
+          "text": "Serum alpha-fetoprotein and liver biopsy",
+          "rationale": "Liver biopsy is not required before macrolide prophylaxis."
+        },
+        {
+          "text": "ECG for QTc and sputum for NTM",
+          "rationale": "Chronic azithromycin can prolong QTc (Torsades risk), cause ototoxicity, and induce macrolide-resistant nontuberculous mycobacteria (NTM); baseline ECG and sputum AFB/NTM culture are essential."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F231",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Lung Volume Reduction Surgery (NETT Criteria)",
+      "stem": "A 63-year-old man with severe emphysema (FEV1 30%, DLCO 32%, hyperinflated TLC 135%) has persistently poor exercise capacity despite pulmonary rehabilitation. Based on the NETT trial, which anatomical pattern derives a survival benefit from lung volume reduction surgery?",
+      "options": [
+        {
+          "text": "Predominantly lower-lobe panacinar emphysema",
+          "rationale": "Non-upper-lobe emphysema with high exercise capacity showed higher mortality with LVRS."
+        },
+        {
+          "text": "Homogeneous diffuse emphysema with FEV1 15%",
+          "rationale": "FEV1 <= 20% with homogeneous emphysema or DLCO <= 20% had unacceptably high surgical mortality in NETT."
+        },
+        {
+          "text": "Predominantly upper-lobe emphysema, low exercise",
+          "rationale": "The National Emphysema Treatment Trial proved mortality and functional benefit from LVRS specifically in patients with predominantly upper-lobe emphysema and low baseline exercise capacity (with FEV1 > 20% and DLCO > 20%)."
+        },
+        {
+          "text": "Pure chronic bronchitis without emphysema",
+          "rationale": "LVRS removes hyperinflated bullous emphysema to restore diaphragmatic mechanics, not chronic bronchitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F232",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bronchiolitis Obliterans Post-Lung Transplant",
+      "stem": "Two years after bilateral lung transplantation, a 49-year-old man develops progressive dyspnea and a sustained > 20% decline in FEV1 from his post-transplant baseline, with air trapping ('mosaic attenuation') on expiratory HRCT and no infection. What is this syndrome?",
+      "options": [
+        {
+          "text": "Primary graft dysfunction reperfusion injury",
+          "rationale": "Primary graft dysfunction occurs within the first 72 hours after lung transplantation."
+        },
+        {
+          "text": "Acute hyperacute antibody-mediated rejection",
+          "rationale": "Hyperacute rejection occurs within minutes to hours of transplantation."
+        },
+        {
+          "text": "Chronic lung allograft dysfunction (BOS)",
+          "rationale": "Bronchiolitis obliterans syndrome (BOS) is the most common form of chronic lung allograft rejection, presenting with irreversible small-airway obstruction and mosaic air trapping."
+        },
+        {
+          "text": "Re-expansion pulmonary edema syndrome",
+          "rationale": "Re-expansion edema occurs acutely after rapid drainage of a large effusion or pneumothorax."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F233",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Vocal Cord Dysfunction Mimicking Refractory Asthma",
+      "stem": "A 28-year-old woman has frequent ED visits for sudden 'asthma attacks' with throat tightness, inspiratory stridor, normal SpO2 (99%), and poor response to albuterol and steroids. Spirometry shows inspiratory loop flattening. What is the gold-standard diagnostic test?",
+      "options": [
+        {
+          "text": "Direct flexible laryngoscopy during symptoms",
+          "rationale": "Paradoxical vocal fold adduction during inspiration on flexible laryngoscopy confirms vocal cord dysfunction (inducible laryngeal obstruction); speech therapy is first-line treatment."
+        },
+        {
+          "text": "Serum total IgE and Aspergillus precipitins",
+          "rationale": "ABPA presents with productive cough, eosinophilia, and central bronchiectasis."
+        },
+        {
+          "text": "CT pulmonary angiography of the chest",
+          "rationale": "Inspiratory stridor and throat tightness with normal SpO2 point to laryngeal obstruction, not PE."
+        },
+        {
+          "text": "High-dose oral prednisolone trial for 1 month",
+          "rationale": "Systemic steroids do not treat vocal cord dysfunction and cause unnecessary iatrogenic harm."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F234",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Occupational Asthma Diagnosis Method",
+      "stem": "A 38-year-old spray painter exposed to isocyanates develops wheezing and chest tightness that worsen during the workweek and improve on weekends and vacations. What is the most practical initial objective confirmation?",
+      "options": [
+        {
+          "text": "Serial peak expiratory flow at/away from work",
+          "rationale": "Documenting >= 20% diurnal variability or progressive decline in PEF/FEV1 during workdays with recovery off work objectively confirms occupational asthma."
+        },
+        {
+          "text": "Single resting chest radiograph on Monday",
+          "rationale": "Chest X-ray is typically normal in occupational asthma."
+        },
+        {
+          "text": "Bronchoalveolar lavage for asbestos bodies",
+          "rationale": "Asbestos causes interstitial fibrosis and pleural plaques, not acute isocyanate bronchospasm."
+        },
+        {
+          "text": "Serum alpha-1 antitrypsin phenotyping",
+          "rationale": "AAT deficiency causes chronic panacinar emphysema rather than work-related reversible wheezing."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F235",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "SABA Overuse Toxicity & Electrolyte Shift",
+      "stem": "A 27-year-old woman receives continuous high-dose nebulized albuterol for acute severe asthma. Repeat labs show serum potassium 2.8 mEq/L, mild tremor, and serum lactate 4.1 mmol/L despite normal BP and resolving hypoxia. What explains her elevated lactate?",
+      "options": [
+        {
+          "text": "Beta-2 agonist-induced aerobic glycolysis",
+          "rationale": "High-dose beta-2 stimulation activates Na+/K+-ATPase (driving K+ intracellularly) and accelerates glycogenolysis/glycolysis, producing Type B lactic acidosis without tissue hypoperfusion."
+        },
+        {
+          "text": "Metformin-associated lactic acidosis",
+          "rationale": "Beta-2 agonist stimulation directly explains simultaneous hypokalemia and Type B hyperlactatemia."
+        },
+        {
+          "text": "Acute mesenteric arterial thrombosis",
+          "rationale": "Mesenteric ischemia is unrelated to nebulized albuterol in a young asthmatic."
+        },
+        {
+          "text": "Occult septic shock from pneumonia",
+          "rationale": "Normal BP and clinical improvement argue against hypoperfusion-driven Type A lactic acidosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Electrolytes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541123/",
+          "locator": "Clinical Significance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F236",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "BODE Index Components in COPD",
+      "stem": "A pulmonologist calculates the BODE index to estimate 4-year mortality risk in a 66-year-old man with COPD. Which four variables comprise the BODE index?",
+      "options": [
+        {
+          "text": "BMI, Obstruction (FEV1), Dyspnea, Exercise (6MWT)",
+          "rationale": "The BODE index combines Body mass index, airflow Obstruction (FEV1% predicted), Dyspnea (mMRC scale), and Exercise capacity (6-minute walk distance), predicting mortality better than FEV1 alone."
+        },
+        {
+          "text": "BNP, Obstruction, Diffusion, Exacerbations",
+          "rationale": "BNP and DLCO are not part of the BODE index."
+        },
+        {
+          "text": "BMI, Oxygenation, Diaphragm height, Edema",
+          "rationale": "Diaphragm height and peripheral edema are not BODE index components."
+        },
+        {
+          "text": "Blood gas, Oxygen saturation, DLCO, Eosinophils",
+          "rationale": "None of these four parameters are components of the BODE index."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F237",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Bronchitis Clinical Definition",
+      "stem": "A 60-year-old smoker presents with a daily productive cough. What is the formal clinical definition of chronic bronchitis?",
+      "options": [
+        {
+          "text": "Productive cough >= 3 months/year for 2 years",
+          "rationale": "Chronic bronchitis is defined clinically as a productive cough lasting at least 3 months per year in at least 2 consecutive years, after excluding other causes like TB or bronchiectasis."
+        },
+        {
+          "text": "Post-bronchodilator FEV1 < 50% predicted",
+          "rationale": "FEV1 < 50% defines severe airflow obstruction (GOLD 3), not the clinical definition of chronic bronchitis."
+        },
+        {
+          "text": "CT evidence of basilar panacinar bullae",
+          "rationale": "Emphysema is defined anatomically by airspace enlargement, whereas chronic bronchitis is a clinical definition."
+        },
+        {
+          "text": "Productive cough >= 3 weeks in 1 winter",
+          "rationale": "A 3-week cough represents acute or subacute bronchitis, not chronic bronchitis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F238",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Helium Dilution vs Body Plethysmography TLC",
+      "stem": "A 68-year-old man with severe bullous emphysema has his total lung capacity measured by both helium dilution and body plethysmography. How will the two measurements compare?",
+      "options": [
+        {
+          "text": "Neither method can estimate residual volume",
+          "rationale": "Both methods are specifically used to calculate FRC, RV, and TLC."
+        },
+        {
+          "text": "Helium dilution TLC > body plethysmography TLC",
+          "rationale": "Helium dilution systematically underestimates lung volume in bullous emphysema."
+        },
+        {
+          "text": "Both techniques yield identical TLC values",
+          "rationale": "They match in normal lungs, but diverge significantly when substantial air trapping/bullae exist."
+        },
+        {
+          "text": "Body plethysmography TLC > helium dilution TLC",
+          "rationale": "Helium gas only equilibrates with communicating ventilated airways and misses trapped gas in poorly ventilated bullae, so plethysmography (using Boyle's law) measures a higher, truer TLC."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F239",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Asthma-COPD Overlap Initial Management",
+      "stem": "A 59-year-old smoker with a history of childhood asthma has persistent airflow obstruction (post-BD FEV1/FVC 0.62) plus marked bronchodilator reversibility (+320 mL) and eosinophilia (420/uL). Which therapeutic principle is mandatory?",
+      "options": [
+        {
+          "text": "Include an inhaled corticosteroid",
+          "rationale": "Patients with features of both asthma and COPD must receive an inhaled corticosteroid (ICS-LABA or triple therapy) because bronchodilator monotherapy without ICS increases asthma death risk."
+        },
+        {
+          "text": "Avoid all bronchodilators and give oral steroids",
+          "rationale": "Inhaled bronchodilators plus ICS are the cornerstone; chronic oral steroids are avoided."
+        },
+        {
+          "text": "Use LABA monotherapy as first-line therapy",
+          "rationale": "LABA monotherapy is unsafe whenever asthma features are present."
+        },
+        {
+          "text": "Use LAMA monotherapy and avoid all ICS",
+          "rationale": "Omitting ICS in a patient with prominent asthma features and eosinophilia risks severe exacerbations."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F240",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cough-Variant Asthma Evaluation",
+      "stem": "A 33-year-old non-smoker has a dry nocturnal cough for 4 months with no wheezing, normal chest X-ray, and normal baseline spirometry. She takes no ACE inhibitors and has no reflux or postnasal drip. What is the next diagnostic step?",
+      "options": [
+        {
+          "text": "Oral amoxicillin-clavulanate for 14 days",
+          "rationale": "Bacterial antibiotics do not treat cough-variant asthma."
+        },
+        {
+          "text": "24-hour Holter monitor and echocardiogram",
+          "rationale": "Cardiac testing is not first-line for isolated nocturnal dry cough in a healthy young adult."
+        },
+        {
+          "text": "High-resolution CT chest and lung biopsy",
+          "rationale": "Surgical lung biopsy is completely unwarranted for suspected cough-variant asthma."
+        },
+        {
+          "text": "Methacholine challenge or empiric ICS trial",
+          "rationale": "Cough-variant asthma presents with isolated chronic cough and normal resting spirometry; diagnosis is established by airway hyperresponsiveness on methacholine challenge or clear response to inhaled corticosteroids."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F241",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "MacLeod / Swyer-James Syndrome",
+      "stem": "A 26-year-old man who had severe adenovirus pneumonia in infancy has an incidental chest X-ray showing a hyperlucent, slightly small left lung with reduced vascular markings and air trapping on expiration. What is this condition?",
+      "options": [
+        {
+          "text": "Swyer-James-MacLeod unilateral bronchiolitis obliterans",
+          "rationale": "Post-infectious childhood bronchiolitis obliterans arrests alveolar and pulmonary vascular development in one lung, producing unilateral hyperlucency and expiratory air trapping."
+        },
+        {
+          "text": "Congenital Poland syndrome chest wall",
+          "rationale": "Poland syndrome causes unilateral hyperlucency from absent pectoralis major without expiratory air trapping."
+        },
+        {
+          "text": "Left mainstem foreign body aspiration",
+          "rationale": "Foreign body aspiration presents acutely with choking/wheezing rather than chronic post-infancy hypoplasia."
+        },
+        {
+          "text": "Acute left-sided tension pneumothorax",
+          "rationale": "Tension pneumothorax causes hemodynamic collapse, mediastinal shift, and absent peripheral lung markings."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F242",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Inhaled Corticosteroid Local Adverse Effect Prevention",
+      "stem": "A 50-year-old man using high-dose fluticasone dry-powder inhaler for asthma develops white removable plaques on his soft palate and hoarseness. How can these local adverse effects best be prevented?",
+      "options": [
+        {
+          "text": "Rinse mouth with water and use spacer",
+          "rationale": "Rinsing and spitting after each ICS dose (and using a valved holding chamber with MDIs) removes oropharyngeal drug deposition, preventing oral candidiasis and dysphonia."
+        },
+        {
+          "text": "Swallow oral nystatin before every puff",
+          "rationale": "Prophylactic antifungal therapy is unnecessary when proper rinsing technique is used."
+        },
+        {
+          "text": "Discontinue all asthma controller therapy",
+          "rationale": "Stopping ICS risks severe uncontrolled asthma exacerbations."
+        },
+        {
+          "text": "Switch to oral prednisolone 20 mg daily",
+          "rationale": "Systemic steroids cause far worse immunosuppression and toxicity than inhaled steroids."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GINA — 2026 Global Strategy for Asthma Management and Prevention",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Stepwise Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F243",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "COPD Pulmonary Rehabilitation Benefit",
+      "stem": "A 67-year-old man with GOLD group B COPD remains breathless walking up stairs despite optimal LABA+LAMA inhalers. Which non-pharmacologic intervention produces the largest improvement in dyspnea, exercise tolerance, and quality of life?",
+      "options": [
+        {
+          "text": "Strict bed rest to conserve lung oxygen",
+          "rationale": "Deconditioning worsens skeletal muscle dysfunction and dyspnea in COPD."
+        },
+        {
+          "text": "Structured multidisciplinary pulmonary rehabilitation",
+          "rationale": "Pulmonary rehabilitation (6–8 weeks of supervised exercise training and education) is the most effective non-pharmacologic intervention for improving dyspnea, 6-minute walk distance, and readmissions in COPD."
+        },
+        {
+          "text": "Daily incentive spirometry alone at home",
+          "rationale": "Incentive spirometry prevents postoperative atelectasis but does not substitute for pulmonary rehabilitation."
+        },
+        {
+          "text": "High-carbohydrate low-fat liquid diet",
+          "rationale": "Excess carbohydrate loads increase CO2 production (higher respiratory quotient), worsening ventilatory demand."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F244",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "COPD Acute Exacerbation Antibiotic Criteria (Anthonisen)",
+      "stem": "A 66-year-old man with COPD presents with worsening dyspnea, increased sputum volume, and new green purulent sputum (all three Anthonisen cardinal symptoms). Should oral antibiotics be prescribed?",
+      "options": [
+        {
+          "text": "No: antibiotics never help COPD exacerbations",
+          "rationale": "Antibiotics reduce treatment failure and mortality in purulent or severe COPD exacerbations."
+        },
+        {
+          "text": "Yes: antibiotics indicated for sputum purulence",
+          "rationale": "GOLD recommends antibiotics (e.g., amoxicillin-clavulanate, doxycycline, or azithromycin for 5 days) when all 3 cardinal symptoms are present, or 2 symptoms if increased sputum purulence is one, or if mechanical ventilation is needed."
+        },
+        {
+          "text": "Only if blood cultures grow Pseudomonas",
+          "rationale": "Waiting for blood cultures delays appropriate empiric therapy in purulent exacerbations."
+        },
+        {
+          "text": "Only if serum eosinophils exceed 500/uL",
+          "rationale": "Eosinophilia predicts steroid responsiveness, whereas sputum purulence guides antibiotic therapy."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F245",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Asthma Action Plan Peak Flow Zones",
+      "stem": "A 30-year-old woman with asthma has a personal best peak expiratory flow (PEF) of 500 L/min. Today her PEF is 220 L/min (44% of personal best) despite two puffs of reliever. Which zone of her Asthma Action Plan is she in?",
+      "options": [
+        {
+          "text": "Normal physiologic diurnal variation",
+          "rationale": "A 56% drop in PEF represents a severe acute asthma exacerbation."
+        },
+        {
+          "text": "Green Zone: continue routine controller only",
+          "rationale": "Green Zone requires PEF >= 80% of personal best."
+        },
+        {
+          "text": "Red Zone (< 50% personal best): emergency care",
+          "rationale": "Green Zone = 80–100% (well controlled), Yellow Zone = 50–79% (caution/step-up), Red Zone = < 50% personal best (medical alert requiring immediate reliever, oral steroids, and urgent medical care)."
+        },
+        {
+          "text": "Yellow Zone: routine outpatient follow-up",
+          "rationale": "Yellow Zone spans 50–79% of personal best."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GINA — 2026 Global Strategy for Asthma Management and Prevention",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Stepwise Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F246",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Bronchiectasis Sputum Clearance & Eradication",
+      "stem": "A 58-year-old woman with non-CF bronchiectasis has her first-ever sputum culture growing Pseudomonas aeruginosa. Why is early eradication therapy recommended?",
+      "options": [
+        {
+          "text": "Early eradication cures anatomical bronchiectasis",
+          "rationale": "Structural bronchial dilation is permanent, though eradication slows further progression."
+        },
+        {
+          "text": "Oral amoxicillin monotherapy eradicates Pseudomonas",
+          "rationale": "Pseudomonas is intrinsically resistant to standard amoxicillin."
+        },
+        {
+          "text": "Chronic Pseudomonas accelerates FEV1 decline",
+          "rationale": "Chronic Pseudomonas colonization in bronchiectasis is independently linked to faster lung function decline, more frequent exacerbations, and higher mortality; early eradication (e.g., ciprofloxacin +/- inhaled antipseudomonal) is recommended."
+        },
+        {
+          "text": "Pseudomonas is a harmless upper-airway commensal",
+          "rationale": "In structural bronchiectasis, Pseudomonas drives destructive neutrophilic airway inflammation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F247",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Spirometry Acceptability & Repeatability Criteria",
+      "stem": "During spirometry, a 50-year-old man performs three acceptable forced vital capacity maneuvers yielding FVC values of 3.40 L, 3.48 L, and 3.45 L. Do these meet ATS/ERS repeatability criteria?",
+      "options": [
+        {
+          "text": "No: curves must be identical to 0 mL",
+          "rationale": "Exact 0 mL identity is physiologically unrealistic; <= 150 mL is the validated standard."
+        },
+        {
+          "text": "Yes: any difference under 500 mL passes",
+          "rationale": "A 500 mL gap fails repeatability and indicates poor effort or technical error."
+        },
+        {
+          "text": "No: minimum of 10 maneuvers is mandatory",
+          "rationale": "Eight maneuvers is typically the upper limit before fatigue; 3 acceptable, repeatable curves suffice."
+        },
+        {
+          "text": "Yes: two largest FVCs within 150 mL",
+          "rationale": "ATS/ERS spirometry repeatability requires at least 3 acceptable curves where the difference between the two largest FVC values (and two largest FEV1 values) is <= 150 mL."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F248",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Closing Volume & Small Airway Disease",
+      "stem": "A 35-year-old light smoker has normal FEV1 (95%) and normal FEV1/FVC (0.78), but reduced FEF25-75% (52% predicted). What part of the bronchial tree is most sensitively reflected by early reductions in FEF25-75%?",
+      "options": [
+        {
+          "text": "Small peripheral airways",
+          "rationale": "Because small airways (< 2 mm) contribute < 20% of total airway resistance ('the silent zone'), early small-airway disease alters FEF25-75% before FEV1 falls."
+        },
+        {
+          "text": "Mainstem cartilaginous bronchi",
+          "rationale": "Central large airways dominate early forced expiration (PEF and FEV1)."
+        },
+        {
+          "text": "Extrathoracic glottic and subglottic larynx",
+          "rationale": "Upper airway lesions primarily reduce peak expiratory flow and flatten the flow-volume loop."
+        },
+        {
+          "text": "Pulmonary capillary endothelial basement membrane",
+          "rationale": "Alveolar-capillary membrane pathology is reflected by DLCO, not FEF25-75%."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F249",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "FeNO Clinical Interpretation in Asthma",
+      "stem": "A 29-year-old man with asthma has a fractional exhaled nitric oxide (FeNO) of 72 ppb (normal < 25 ppb). What does a markedly elevated FeNO specifically indicate?",
+      "options": [
+        {
+          "text": "Active IL-13/eosinophilic Type 2 inflammation",
+          "rationale": "Airway epithelial inducible nitric oxide synthase (iNOS) is upregulated by IL-4/IL-13, so high FeNO (> 50 ppb in adults) indicates active eosinophilic Type 2 airway inflammation and predicts strong responsiveness to inhaled corticosteroids."
+        },
+        {
+          "text": "Fixed irreversible emphysematous destruction",
+          "rationale": "Smoking and pure emphysema typically lower rather than elevate FeNO."
+        },
+        {
+          "text": "Acute bacterial pneumonia requiring antibiotics",
+          "rationale": "Neutrophilic bacterial infections typically do not elevate FeNO."
+        },
+        {
+          "text": "Complete absence of airway inflammation",
+          "rationale": "High FeNO signifies active eosinophilic inflammation or ICS non-adherence."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GINA — 2026 Global Strategy for Asthma Management and Prevention",
+          "url": "https://ginasthma.org/2026-gina-strategy-report/",
+          "locator": "Stepwise Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F250",
+      "unitId": "W5F-U05",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Vaccination Recommendations in Chronic COPD",
+      "stem": "A 66-year-old man with GOLD Group B COPD asks which routine adult vaccinations are specifically recommended by GOLD guidelines to prevent exacerbations and hospitalizations. Which set is indicated?",
+      "options": [
+        {
+          "text": "BCG and yellow fever boosters every year",
+          "rationale": "BCG and yellow fever are not routine COPD preventive vaccines."
+        },
+        {
+          "text": "Influenza, pneumococcal, RSV, Tdap, zoster, COVID-19",
+          "rationale": "GOLD guidelines strongly recommend annual influenza, pneumococcal (PCV20/21), RSV (age >= 60), COVID-19, Tdap (pertussis), and recombinant zoster vaccination in COPD."
+        },
+        {
+          "text": "Live-attenuated intranasal flu vaccine only",
+          "rationale": "Live-attenuated intranasal influenza vaccine is generally avoided in adults >= 50 and chronic lung disease."
+        },
+        {
+          "text": "Annual influenza vaccine only; skip others",
+          "rationale": "Pneumococcal, RSV, COVID-19, Tdap, and zoster vaccines all carry explicit GOLD recommendations."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "GOLD — 2025 Global Strategy for Prevention, Diagnosis and Management of COPD",
+          "url": "https://goldcopd.org/2025-gold-report/",
+          "locator": "Diagnosis and Initial Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

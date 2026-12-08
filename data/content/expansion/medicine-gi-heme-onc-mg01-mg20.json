@@ -1,0 +1,2313 @@
+{
+  "module": "medicine-gi-heme-onc",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "checkedOn": "2026-12-08",
+  "concepts": [
+    {
+      "id": "MG01-N",
+      "unitId": "MG01",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute GI Bleeding, Forrest Classification & Variceal Hemorrhage",
+      "note": "Upper GI bleed (proximal to ligament of Treitz; elevated BUN/Cr ratio >20–30): #1 cause = peptic ulcer disease. Initial bundle: 2 large-bore IVs, restrictive RBC transfusion (Hb <7 g/dL, or <8 in CAD/active shock), IV PPI (pantoprazole) + EGD within 24h (within 12h if varices suspected). Forrest ulcer grading: Ia (spurting), Ib (oozing), IIa (non-bleeding visible vessel) -> endoscopic hemostasis (dual therapy: epinephrine + clip/thermal); IIc/III (flat spot/clean base) -> medical PPI only. Acute variceal bleed in cirrhosis: IV OCTREOTIDE (or terlipressin) + prophylactic IV CEFTRIAXONE (cuts infection/mortality!) + endoscopic band ligation (EBL); refractory -> TIPS. Secondary variceal prophylaxis: non-selective beta-blocker (carvedilol/propranolol) + serial EBL.",
+      "reviewTrap": "Trap: In acute cirrhotic variceal bleeding, short-term prophylactic IV CEFTRIAXONE (5–7 days) is mandatory alongside octreotide/terlipressin and band ligation because it directly reduces bacterial infection, rebleeding, and mortality.",
+      "anchors": [
+        {
+          "label": "StatPearls · Upper Gastrointestinal Bleeding",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470300/",
+          "locator": "Restrictive Hb <7 and Forrest grading",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Esophageal Varices",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448078/",
+          "locator": "Octreotide, ceftriaxone, EBL, TIPS",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Peptic Ulcer Endoscopic Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563143/",
+          "locator": "Forrest Ia/Ib/IIa dual therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG02-N",
+      "unitId": "MG02",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Achalasia, Peptic Ulcer Disease, H. pylori & Zollinger-Ellison Syndrome",
+      "note": "Achalasia: loss of inhibitory VIP/NO myenteric ganglion cells -> dysphagia to BOTH solids AND liquids from onset; barium swallow = 'bird-beak' tapering; GOLD STANDARD diagnosis = high-resolution esophageal MANOMETRY (high LES pressure, incomplete LES relaxation, aperistalsis); treatment = Heller myotomy / POEM / pneumatic dilation. Always rule out pseudoachalasia (gastric cardia cancer) by endoscopy! PUD: Duodenal ulcer (pain improves with food; #1 H. pylori; rarely malignant) vs Gastric ulcer (pain worsens with food; MUST biopsy + repeat EGD to exclude malignancy). H. pylori eradication: bismuth quadruple therapy (PPI + bismuth + tetracycline + metronidazole x14d) where clarithromycin resistance >15%; test of cure = urea breath test or stool antigen (>=4w off antibiotics, >=2w off PPIs). Zollinger-Ellison (gastrinoma, MEN1): refractory/multiple post-bulbar ulcers + diarrhea -> fasting gastrin >1,000 pg/mL or positive secretin stimulation test.",
+      "reviewTrap": "Trap: Perform H. pylori test-of-cure (urea breath test or stool antigen) at least 2 weeks OFF PPIs and 4 weeks OFF antibiotics/bismuth to avoid false-negative results — never use serology for test-of-cure!",
+      "anchors": [
+        {
+          "label": "StatPearls · Achalasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519515/",
+          "locator": "Manometry gold standard and bird-beak",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Peptic Ulcer Disease & H. pylori",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534792/",
+          "locator": "Quadruple therapy and test of cure",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG03-N",
+      "unitId": "MG03",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Malabsorption Workup: Celiac Disease, Whipple Disease & Tropical Sprue",
+      "note": "D-xylose test distinguishes mucosal malabsorption (abnormal/low urine D-xylose: celiac, tropical sprue, Whipple) from pancreatic exocrine insufficiency (NORMAL D-xylose, low fecal elastase-1). Celiac disease: screen with serum anti-tTG IgA + TOTAL IgA (if IgA-deficient -> use IgG anti-DGP/tTG!), confirm with duodenal biopsy while STILL eating gluten; treat with lifelong gluten-free diet (avoid wheat, barley, rye; oats/rice/corn safe). Whipple disease (Tropheryma whipplei): middle-aged men, chronic migratory arthralgias + diarrhea + weight loss + CNS/oculomasticatory myorhythmia + hyperpigmentation -> PAS-positive foamy macrophages in duodenal lamina propria -> IV ceftriaxone x2w then oral TMP-SMX x1 year. Tropical sprue: responds to tetracycline + folic acid.",
+      "reviewTrap": "Trap: Always order TOTAL serum IgA alongside anti-tTG IgA when screening for celiac disease — selective IgA deficiency is 10x more common in celiac patients and causes a false-negative anti-tTG IgA.",
+      "anchors": [
+        {
+          "label": "StatPearls · Celiac Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441900/",
+          "locator": "Anti-tTG IgA plus total IgA",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Whipple Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441937/",
+          "locator": "PAS+ macrophages and TMP-SMX",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG04-N",
+      "unitId": "MG04",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "IBD Clinical Management, Extraintestinal Manifestations & Toxic Megacolon",
+      "note": "Ulcerative colitis (continuous bloody diarrhea, tenesmus): mild-moderate = 5-ASA (mesalamine oral/rectal); severe flare = IV methylprednisolone (rescue: infliximab/cyclosporine); curative surgery = total proctocolectomy with IPAA. Crohn disease: steroids/budesonide for induction, azathioprine/6-MP/methotrexate or anti-TNF (infliximab/adalimumab — screen for latent TB & HBV BEFORE starting!) for maintenance & fistulizing disease. Toxic megacolon (transverse colon >6 cm + fever/tachycardia/leukocytosis): NPO, NG decompression, IV steroids, broad-spectrum antibiotics, AVOID antidiarrheals/opioids/colonoscopy -> urgent colectomy if no improvement in 48–72h. Extraintestinal: erythema nodosum & peripheral arthritis track bowel flares; pyoderma gangrenosum, ankylosing spondylitis, and PSC (linked to UC) run INDEPENDENT of bowel activity.",
+      "reviewTrap": "Trap: Always screen for latent tuberculosis (IGRA/TST + CXR) and Hepatitis B (HBsAg, anti-HBc) BEFORE starting anti-TNF biologics (infliximab/adalimumab) to prevent fulminant TB/HBV reactivation.",
+      "anchors": [
+        {
+          "label": "StatPearls · Ulcerative Colitis Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "5-ASA, toxic megacolon, colectomy",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Inflammatory Bowel Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Anti-TNF TB screen and extraintestinal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG05-N",
+      "unitId": "MG05",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute Pancreatitis: Revised Atlanta Criteria, Resuscitation & Necrosis",
+      "note": "Diagnosis (2 of 3 Revised Atlanta criteria): (1) typical epigastric pain radiating to back, (2) serum lipase or amylase >=3x upper limit of normal (lipase is more specific and stays elevated longer), (3) characteristic CT/MRI/USG findings. Most common causes: gallstones (#1) and alcohol (#2); hypertriglyceridemia (>1,000 mg/dL -> insulin drip/apheresis). Management: moderate goal-directed IV Ringer lactate (preferred over NS — less hyperchloremic acidosis; aggressive fluid overload worsens outcomes per WATERFALL trial!), analgesia, EARLY enteral/oral feeding as tolerated (reduces gut bacterial translocation!), NO routine prophylactic antibiotics for sterile necrosis. Infected pancreatic necrosis (gas bubbles on CT or worsening sepsis >2w): IV carbapenem + step-up percutaneous/endoscopic drainage before necrosectomy. Gallstone pancreatitis: same-admission cholecystectomy once mild flare settles.",
+      "reviewTrap": "Trap: Do NOT give routine prophylactic antibiotics in sterile necrotizing pancreatitis, and do NOT keep mild pancreatitis patients NPO for days — early enteral feeding protects gut barrier integrity.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Atlanta criteria, RL fluids, early feeding",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG06-N",
+      "unitId": "MG06",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Chronic Hepatitis B & C Clinical Management",
+      "note": "Chronic HBV (HBsAg+ >6 months): vertical transmission -> ~90% chronicity; adult acquisition -> <5%. First-line oral nucleos(t)ide analogues with high barrier to resistance: ENTECAVIR or TENOFOVIR (TDF/TAF) — indicated in cirrhosis (any detectable DNA), elevated ALT + high HBV DNA, or pregnancy with HBV DNA >200,000 IU/mL (TDF in 3rd trimester + newborn HBIG + HepB vaccine within 12h!). HCC surveillance: liver ultrasound q6 months in all cirrhotics and high-risk HBV carriers. Chronic HCV (~80% become chronic; linked to mixed cryoglobulinemia, porphyria cutanea tarda, MPGN, lichen planus): screen anti-HCV -> confirm HCV RNA PCR; curative pan-genotypic Direct-Acting Antivirals (DAAs, e.g., sofosbuvir-velpatasvir or glecaprevir-pibrentasvir x8–12w) achieve >95% SVR (cure).",
+      "reviewTrap": "Trap: Infants born to HBsAg-positive mothers must receive BOTH Hepatitis B Immunoglobulin (HBIG) AND the first Hepatitis B vaccine dose at separate injection sites within 12 hours of birth.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hepatitis B Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Entecavir/tenofovir and newborn HBIG",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Hepatitis C Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430897/",
+          "locator": "Pan-genotypic DAA therapy and cryoglobulinemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG07-N",
+      "unitId": "MG07",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Cirrhosis Complications: SAAG, SBP, Hepatorenal Syndrome & Encephalopathy",
+      "note": "SAAG (Serum Albumin - Ascites Albumin): >=1.1 g/dL = PORTAL HYPERTENSION (cirrhosis [ascites protein <2.5], heart failure/Budd-Chiari [ascites protein >=2.5]); <1.1 g/dL = non-portal (TB peritonitis, peritoneal carcinomatosis, nephrotic, pancreatitis). Ascites Rx: sodium restriction <2 g/day + spironolactone + furosemide (100:40 mg ratio). Spontaneous Bacterial Peritonitis (SBP, E. coli #1): ascitic fluid PMN >=250 cells/mm3 -> IV CEFOTAXIME/CEFTRIAXONE + IV ALBUMIN (1.5 g/kg Day 1, 1 g/kg Day 3 to prevent HRS!). Hepatorenal syndrome (HRS-AKI): functional renal vasoconstriction unresponsive to 48h albumin volume challenge -> IV TERLIPRESSIN (or norepinephrine) + IV ALBUMIN. Hepatic encephalopathy: lactulose (acidifies colon, traps NH3 as NH4+ -> target 2–3 soft stools/day) + rifaximin.",
+      "reviewTrap": "Trap: Ascitic fluid neutrophil (PMN) count >=250 cells/mm3 diagnoses SBP and mandates immediate IV third-generation cephalosporin PLUS IV albumin — never wait for ascitic fluid cultures.",
+      "anchors": [
+        {
+          "label": "StatPearls · Spontaneous Bacterial Peritonitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430856/",
+          "locator": "PMN >=250, ceftriaxone, albumin",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Hepatorenal Syndrome & Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK385197/",
+          "locator": "SAAG >=1.1 and terlipressin + albumin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG08-N",
+      "unitId": "MG08",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Acute Liver Failure (Acetaminophen NAC) & Cholestatic Diseases (PBC vs PSC)",
+      "note": "Acute Liver Failure (ALF): acute coagulopathy (INR >=1.5) + hepatic encephalopathy within <26 weeks in a patient WITHOUT preexisting cirrhosis. Acetaminophen toxicity (NAPQI depletes glutathione -> Zone 3 centrilobular necrosis): Rumack-Matthew nomogram at 4h post-ingestion -> N-ACETYLCYSTEINE (NAC, replenishes glutathione; best within 8h, still beneficial late in ALF); King's College criteria guide urgent liver transplant. Primary Biliary Cholangitis (PBC): middle-aged women, pruritus/fatigue, high ALP, ANTI-MITOCHONDRIAL ANTIBODY (AMA+, >95%), granulomatous destruction of small intralobular bile ducts -> URSODEOXYCHOLIC ACID (UDCA). Primary Sclerosing Cholangitis (PSC): men with Ulcerative Colitis, p-ANCA+, MRCP 'beads-on-a-string' strictures, onion-skin periductal fibrosis, high CHOLANGIOCARCINOMA risk -> liver transplant.",
+      "reviewTrap": "Trap: PBC affects middle-aged women with positive AMA (anti-mitochondrial antibody) and responds to UDCA, whereas PSC affects men with Ulcerative Colitis, shows 'beads-on-a-string' on MRCP, and carries high cholangiocarcinoma risk.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acetaminophen Toxicity & NAC",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441917/",
+          "locator": "NAPQI, Rumack-Matthew, NAC",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Primary Biliary Cholangitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459209/",
+          "locator": "AMA+ and UDCA",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Primary Sclerosing Cholangitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537181/",
+          "locator": "UC link, MRCP beading, cholangiocarcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG09-N",
+      "unitId": "MG09",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Microcytic Anemias: Iron Deficiency, ACD, Thalassemia & Sideroblastic",
+      "note": "Iron deficiency anemia (IDA): LOW ferritin (most specific!), LOW serum iron, HIGH TIBC, LOW transferrin saturation (<15%), HIGH RDW; Plummer-Vinson triad (IDA + dysphagia web + glossitis); in men/postmenopausal women -> colonoscopy + EGD to rule out GI malignancy! Anemia of chronic disease (ACD, IL-6 -> hepcidin): HIGH/normal ferritin, LOW serum iron, LOW TIBC. Thalassemia minor/trait: NORMAL ferritin/iron, NORMAL RDW, HIGH RBC count, Mentzer index (MCV/RBC) <13 (vs >13 in IDA!), elevated HbA2 (>3.5% in beta-thal trait). Sideroblastic anemia (lead, INH, alcohol, congenital ALAS2): HIGH ferritin/iron, LOW TIBC, basophilic stippling, RINGED SIDEROBLASTS on marrow Prussian blue stain -> pyridoxine (B6) for INH/congenital.",
+      "reviewTrap": "Trap: Mentzer index (MCV / RBC count) <13 strongly favors thalassemia trait (high RBC count, normal RDW), whereas >13 favors iron-deficiency anemia (low RBC count, high RDW).",
+      "anchors": [
+        {
+          "label": "StatPearls · Iron Deficiency Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560876/",
+          "locator": "Low ferritin, high TIBC, GI workup",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Anemia of Chronic Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Hepcidin, high ferritin, low TIBC",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Thalassemia & Mentzer Index",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531481/",
+          "locator": "Mentzer <13 and HbA2 >3.5%",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG10-N",
+      "unitId": "MG10",
+      "subject": "Medicine",
+      "tier": "A",
+      "title": "Megaloblastic Anemias: Vitamin B12 vs Folate & Subacute Combined Degeneration",
+      "note": "Megaloblastic macrocytic anemia (MCV >100 fL): impaired DNA synthesis -> macro-ovalocytes, HYPERSEGMENTED NEUTROPHILS (>=5% with >=5 lobes), ineffective erythropoiesis (high LDH + indirect bilirubin!). Vitamin B12 deficiency (strict vegans, pernicious anemia anti-IF, terminal ileum Crohn, Diphyllobothrium latum, chronic metformin/PPI): BOTH Homocysteine AND Methylmalonic Acid (MMA) are ELEVATED -> causes Subacute Combined Degeneration of spinal cord (dorsal columns [vibration/proprioception] + lateral corticospinal tracts [spastic paraparesis]). Folate deficiency (alcohol, goat milk, phenytoin, methotrexate, pregnancy): Homocysteine ELEVATED, MMA NORMAL, NO neurologic deficits. CRITICAL TRAP: Giving high-dose folate alone to a B12-deficient patient masks anemia while WORSENING irreversible neurologic damage!",
+      "reviewTrap": "Trap: Elevated Methylmalonic Acid (MMA) + neurologic deficits (dorsal column/corticospinal) specifically identify Vitamin B12 deficiency; NEVER treat unverified megaloblastic anemia with folate alone.",
+      "anchors": [
+        {
+          "label": "StatPearls · Vitamin B12 Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441923/",
+          "locator": "Elevated MMA and subacute combined degeneration",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Folate Deficiency & Megaloblastic Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540989/",
+          "locator": "Normal MMA and folate-masking trap",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG11-N",
+      "unitId": "MG11",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Hemolytic Anemias: AIHA (Warm vs Cold), Sickle Cell & PNH",
+      "note": "Hemolysis labs: elevated reticulocytes, LDH, indirect bilirubin; LOW haptoglobin (intravascular also has hemoglobinuria/hemosiderinuria). Direct Coombs (DAT)+ = Autoimmune Hemolytic Anemia: Warm AIHA (IgG, 37°C, extravascular splenic spherocytes; SLE/CLL/methyldopa -> corticosteroids, rituximab, splenectomy) vs Cold AIHA (IgM + complement C3, <30°C, acrocyanosis; Mycoplasma/EBV/Waldenstrom -> keep warm, rituximab; steroids/splenectomy INEFFECTIVE!). Sickle cell crisis: hydroxyurea (raises HbF!) prevents vaso-occlusive crises; acute chest syndrome (new infiltrate + fever/hypoxia) -> O2, antibiotics, exchange transfusion. PNH (acquired PIGA mutation -> loss of GPI-anchored CD55/CD59 -> complement-mediated intravascular hemolysis + venous THROMBOSIS [Budd-Chiari] + pancytopenia): diagnosed by FLAER flow cytometry -> ECULIZUMAB/RAVULIZUMAB (anti-C5; vaccinate against Meningococcus!).",
+      "reviewTrap": "Trap: Paroxysmal Nocturnal Hemoglobinuria (PNH) is confirmed by CD55/CD59 FLAER flow cytometry (not Ham test) and treated with anti-C5 complement inhibitors (eculizumab/ravulizumab) after meningococcal vaccination.",
+      "anchors": [
+        {
+          "label": "StatPearls · Autoimmune Hemolytic Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Warm IgG vs Cold IgM AIHA",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Paroxysmal Nocturnal Hemoglobinuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562292/",
+          "locator": "PIGA CD55/CD59 FLAER and eculizumab",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Sickle Cell Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499994/",
+          "locator": "Hydroxyurea HbF and acute chest",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG12-N",
+      "unitId": "MG12",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Bone Marrow Failure: Aplastic Anemia, Fanconi Anemia & Diamond-Blackfan",
+      "note": "Aplastic anemia: pancytopenia + LOW reticulocytes + markedly HYPOCELLULAR (<25%) fatty marrow with NO splenomegaly or blasts; causes = idiopathic autoimmune (~70%), drugs (chloramphenicol, carbamazepine, benzene), viral hepatitis/EBV/Parvovirus. Treatment: <40y with matched sibling -> allogeneic HSCT; >40y or no donor -> immunosuppressive therapy (horse ATG + cyclosporine + eltrombopag). Fanconi anemia (AR DNA interstrand crosslink repair defect): pancytopenia + short stature + cafe-au-lait spots + ABSENT/HYPOPLASTIC THUMBS/RADII + horseshoe kidney -> diagnosed by DIEPOXYBUTANE (DEB) / mitomycin C chromosomal breakage test! Diamond-Blackfan anemia: congenital pure red cell aplasia (normal WBC/platelets), elevated erythrocyte ADA, triphalangeal thumbs, high HbF.",
+      "reviewTrap": "Trap: Fanconi anemia is confirmed by increased chromosomal breakage on exposure to diepoxybutane (DEB) or mitomycin C, and classically presents with absent thumbs/radii and pancytopenia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Aplastic Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534212/",
+          "locator": "Hypocellular marrow, HSCT vs ATG",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Fanconi Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559133/",
+          "locator": "DEB chromosomal breakage and absent thumb",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG13-N",
+      "unitId": "MG13",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Thrombocytopenias: ITP, TTP (ADAMTS13) & Heparin-Induced Thrombocytopenia (HIT)",
+      "note": "ITP (anti-GP IIb/IIIa IgG): isolated thrombocytopenia, normal smear/coags, diagnosis of exclusion; treat if platelets <30k or bleeding -> corticosteroids + IVIG (severe bleed), second-line rituximab/eltrombopag/splenectomy. TTP (deficiency/autoantibody to ADAMTS13 vWF-cleaving protease): MAHA (schistocytes, high LDH, negative Coombs) + thrombocytopenia + fever + neuro + AKI (pentad not required — start treatment on MAHA + low platelets alone!). Emergent TTP Rx = PLASMA EXCHANGE (plasmapheresis) + steroids (+ caplacizumab); AVOID platelet transfusion (fuels microthrombi!). HIT (Type II, 5–10 days after UFH > LMWH): IgG against PF4-heparin complex -> platelet drop >50% + paradoxical ARTERIAL/VENOUS THROMBOSIS -> immediately STOP ALL HEPARIN (including flushes) and start NON-HEPARIN anticoagulant (argatroban/bivalirudin/fondaparinux; NEVER warfarin acutely -> skin necrosis!).",
+      "reviewTrap": "Trap: In suspected TTP (MAHA + thrombocytopenia), initiate emergent PLASMA EXCHANGE immediately and AVOID platelet transfusions unless there is life-threatening hemorrhage.",
+      "anchors": [
+        {
+          "label": "StatPearls · Thrombotic Thrombocytopenic Purpura",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430721/",
+          "locator": "ADAMTS13 and plasma exchange",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Heparin-Induced Thrombocytopenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482330/",
+          "locator": "Anti-PF4, stop heparin, argatroban",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG14-N",
+      "unitId": "MG14",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "DIC, Acquired Coagulopathies & Transfusion Reactions (TRALI vs TACO)",
+      "note": "DIC (sepsis, APL, abruptio placentae, snakebite, trauma): widespread thrombin activation -> prolonged PT AND aPTT, LOW platelets, LOW fibrinogen, markedly HIGH D-dimer/FDP, schistocytes -> treat underlying cause + blood products (cryoprecipitate if fibrinogen <100, FFP, platelets). Vitamin K deficiency (warfarin/malabsorption/antibiotics): prolonged PT first (Factor VII shortest half-life), Factors II, VII, IX, X, C, S (Factor VIII is NORMAL — differentiates liver disease from DIC!). Transfusion reactions: Acute hemolytic (ABO incompatibility -> fever, flank pain, hemoglobinuria -> STOP transfusion, saline, DAT); TRALI (donor anti-HLA/neutrophil antibodies -> non-cardiogenic pulmonary edema within 6h, NORMAL JVP/BNP, bilateral infiltrates); TACO (volume overload -> HIGH JVP/BNP, hypertension -> furosemide); IgA deficiency -> anaphylaxis (use washed RBCs).",
+      "reviewTrap": "Trap: Both TRALI and TACO cause acute hypoxia and bilateral pulmonary infiltrates within 6 hours of transfusion, but TACO has elevated JVP, hypertension, and high BNP (diuretic-responsive), whereas TRALI is non-cardiogenic (normal JVP/BNP, often hypotensive).",
+      "anchors": [
+        {
+          "label": "StatPearls · Disseminated Intravascular Coagulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441834/",
+          "locator": "High PT/aPTT/D-dimer, low fibrinogen",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Transfusion Reactions (TRALI vs TACO)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507846/",
+          "locator": "TRALI vs TACO differentiation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG15-N",
+      "unitId": "MG15",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Inherited Thrombophilias & Anticoagulant Reversal Protocols",
+      "note": "Factor V Leiden (Arg506Gln): #1 inherited thrombophilia (AD); Factor V resists cleavage by Activated Protein C (APC resistance). Prothrombin G20210A: #2 inherited thrombophilia (elevated prothrombin). Antithrombin III deficiency: heparin resistance (heparin requires AT-III to work!). Protein C/S deficiency: warfarin-induced skin necrosis (Protein C has short half-life -> drops before II/IX/X -> bridge with heparin!). Anticoagulant reversal (life-threatening bleed): Warfarin -> 4-factor Prothrombin Complex Concentrate (4F-PCC) + IV Vitamin K (FFP only if PCC unavailable); Unfractionated Heparin -> IV PROTAMINE SULFATE; Dabigatran (direct thrombin inhibitor) -> IDARUCIZUMAB; Factor Xa inhibitors (apixaban/rivaroxaban) -> ANDEXANET ALFA (or 4F-PCC).",
+      "reviewTrap": "Trap: For life-threatening warfarin-associated bleeding (e.g., intracranial hemorrhage), 4-factor PCC + IV Vitamin K reverses INR within minutes and is strongly preferred over Fresh Frozen Plasma (FFP).",
+      "anchors": [
+        {
+          "label": "StatPearls · Factor V Leiden & Thrombophilia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538251/",
+          "locator": "APC resistance and warfarin skin necrosis",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Anticoagulant Reversal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534802/",
+          "locator": "4F-PCC, protamine, idarucizumab, andexanet",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG16-N",
+      "unitId": "MG16",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Leukemia Clinical Therapy: 7+3, ATRA Differentiation Syndrome & TKIs",
+      "note": "Non-APL AML induction: '7+3' regimen (7 days cytarabine + 3 days daunorubicin/idarubicin) or azacitidine + venetoclax in elderly/unfit; FLT3-mutated -> midostaurin/gilteritinib. APL (t(15;17)): ATRA + arsenic trioxide (cures >90%); watch for DIFFERENTIATION SYNDROME (fever, hypoxia, pulmonary infiltrates, weight gain, edema -> IV DEXAMETHASONE immediately!). CML: BCR-ABL tyrosine kinase inhibitors (imatinib, dasatinib, nilotinib); T315I gatekeeper mutation resists 1st/2nd-gen TKIs -> PONATINIB or asciminib. CLL: watch-and-wait in asymptomatic early stage (Rai 0–II); symptomatic/cytopenias -> BTK inhibitor (ibrutinib/acalabrutinib) or venetoclax + obinutuzumab. Hairy cell leukemia (BRAF V600E): CLADRIBINE.",
+      "reviewTrap": "Trap: ATRA differentiation syndrome in APL presents with fever, respiratory distress, pulmonary infiltrates, and fluid overload — treat immediately with IV DEXAMETHASONE.",
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Myeloid Leukemia Therapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "7+3 induction and ATRA differentiation syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG17-N",
+      "unitId": "MG17",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Lymphoma & Multiple Myeloma Clinical Regimens",
+      "note": "Classic Hodgkin Lymphoma: ABVD (Adriamycin [doxorubicin — cardiotoxicity], Bleomycin [pulmonary fibrosis!], Vinblastine, Dacarbazine) or brentuximab vedotin (anti-CD30) + AVD (eliminates bleomycin lung toxicity). DLBCL (#1 aggressive NHL): R-CHOP (Rituximab [anti-CD20; screen HBV first!], Cyclophosphamide [hemorrhagic cystitis -> mesna], Doxorubicin, Vincristine [peripheral neuropathy], Prednisone). Gastric MALT lymphoma (Stage I, H. pylori+): H. pylori eradication antibiotics alone cure ~75%! Multiple Myeloma: induction triplet/quadruplet (Daratumumab [anti-CD38] + Bortezomib [proteasome inhibitor -> neuropathy, herpes zoster prophylaxis!] + Lenalidomide + Dexamethasone) followed by autologous stem cell transplant in eligible patients + zoledronic acid/denosumab for bone disease.",
+      "reviewTrap": "Trap: Always screen for Hepatitis B (HBsAg and anti-HBc) before administering RITUXIMAB (anti-CD20) because B-cell depletion can trigger fatal fulminant HBV reactivation.",
+      "anchors": [
+        {
+          "label": "StatPearls · Hodgkin Lymphoma Treatment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499969/",
+          "locator": "ABVD and bleomycin lung toxicity",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls · Multiple Myeloma Treatment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Bortezomib, lenalidomide, daratumumab",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG18-N",
+      "unitId": "MG18",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Oncologic Metabolic Emergencies: Tumor Lysis Syndrome & Hypercalcemia",
+      "note": "Tumor Lysis Syndrome (TLS — Burkitt lymphoma, ALL, high-WBC AML after chemo): massive cell lysis releases intracellular contents -> HYPERURICEMIA, HYPERKALEMIA, HYPERPHOSPHATEMIA, and secondary HYPOCALCEMIA (Ca-PO4 precipitation -> tetany/arrhythmias/AKI). Prophylaxis: vigorous IV hydration + ALLOPURINOL (xanthine oxidase inhibitor — prevents new uric acid); established/high-risk TLS -> RASBURICASE (recombinant urate oxidase — rapidly converts existing uric acid to soluble allantoin; CONTRAINDICATED in G6PD deficiency -> methemoglobinemia/hemolysis!). Hypercalcemia of malignancy (PTHrP in squamous lung/RCC; osteolytic in myeloma/breast; calcitriol in lymphoma): immediate IV normal saline (first step!) + calcitonin (fast 4–6h bridge) + IV ZOLEDRONIC ACID (or denosumab in renal failure).",
+      "reviewTrap": "Trap: Rasburicase rapidly destroys existing uric acid in high-risk Tumor Lysis Syndrome, but it is STRICTLY CONTRAINDICATED in G6PD deficiency because it generates H2O2 causing severe hemolysis and methemoglobinemia.",
+      "anchors": [
+        {
+          "label": "StatPearls · Tumor Lysis Syndrome & ALL",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560490/",
+          "locator": "TLS labs and rasburicase G6PD warning",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG19-N",
+      "unitId": "MG19",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Oncologic Structural & Infectious Emergencies: Febrile Neutropenia, MSCC & SVC",
+      "note": "Febrile neutropenia: single oral temp >=38.3°C (or >=38.0°C x1h) + ANC <500/mm3 -> blood cultures (peripheral + central line) + IMMEDIATE empiric antipseudomonal beta-lactam within 60 minutes (CEFEPIME, piperacillin-tazobactam, or meropenem; add vancomycin only if catheter infection/MRSA/hypotension/mucositis). Malignant Spinal Cord Compression (MSCC — lung, breast, prostate, myeloma): back pain worse lying flat + leg weakness/hyperreflexia/urinary retention -> IMMEDIATE IV DEXAMETHASONE (even BEFORE MRI!) + urgent whole-spine MRI -> surgical decompression + radiation. Superior Vena Cava (SVC) syndrome (lung cancer/lymphoma): facial/arm plethora, Pemberton sign -> elevate head, obtain tissue biopsy (unless airway/cerebral edema emergency -> endovascular stent).",
+      "reviewTrap": "Trap: In suspected malignant spinal cord compression, administer high-dose IV DEXAMETHASONE immediately upon clinical suspicion — do NOT wait for the spine MRI to finish.",
+      "anchors": [
+        {
+          "label": "StatPearls · Febrile Neutropenia & Oncologic Emergencies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Cefepime within 60 min and MSCC steroids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG20-N",
+      "unitId": "MG20",
+      "subject": "Medicine",
+      "tier": "B",
+      "title": "Chemotherapy Organ Toxicities & Checkpoint Inhibitor irAEs",
+      "note": "Classic drug-specific toxicities: Doxorubicin/Daunorubicin -> dilated cardiomyopathy (free-radical cardiotoxicity -> prevented by DEXRAZOXANE); Bleomycin/Busulfan -> pulmonary fibrosis (avoid high FiO2!); Cyclophosphamide/Ifosfamide -> acrolein hemorrhagic cystitis (prevented by MESNA); Cisplatin -> nephrotoxicity (amifostine/saline hydration) + ototoxicity + peripheral neuropathy; Vincristine -> peripheral neuropathy/ileus (spares bone marrow!); Methotrexate -> mucositis/myelosuppression (rescued by LEUCOVORIN); 5-FU -> hand-foot syndrome/coronary vasospasm; Trastuzumab -> reversible cardiotoxicity. Immune Checkpoint Inhibitors (anti-PD-1 pembrolizumab/nivolumab, anti-CTLA-4 ipilimumab): immune-related adverse events (irAEs — colitis, pneumonitis, hypophysitis, thyroiditis, hepatitis, myocarditis) -> hold drug + HIGH-DOSE CORTICOSTEROIDS.",
+      "reviewTrap": "Trap: Vincristine is uniquely marrow-sparing (dose-limiting toxicity is peripheral neuropathy/constipation), whereas Bleomycin causes pulmonary fibrosis and Doxorubicin causes cumulative dilated cardiomyopathy (prevented by dexrazoxane).",
+      "anchors": [
+        {
+          "label": "StatPearls · Chemotherapy Toxicities & Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499969/",
+          "locator": "Dexrazoxane, mesna, bleomycin, irAEs",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "MG01-Q1",
+      "unitId": "MG01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Mandatory antibiotic prophylaxis in cirrhotic variceal bleeding",
+      "stem": "A 54-year-old man with alcoholic cirrhosis presents with massive hematemesis (BP 92/58, HR 114, Hb 7.2 g/dL). Alongside resuscitation, IV octreotide, and urgent endoscopic band ligation, which medication reduces bacterial infection, rebleeding, and mortality?",
+      "options": [
+        {
+          "text": "High-dose IV methylprednisolone",
+          "rationale": "Worsens GI bleeding and infection risk."
+        },
+        {
+          "text": "Oral propranolol loading dose during active shock",
+          "rationale": "Beta-blockers are for prophylaxis AFTER bleeding stops, never during acute hemorrhagic hypotension."
+        },
+        {
+          "text": "IV ceftriaxone (short-term 5–7 day prophylaxis)",
+          "rationale": "Cirrhosis patients with GI bleeding have high Gram-negative bacterial translocation risk; prophylactic IV ceftriaxone is a proven mortality-reducing standard."
+        },
+        {
+          "text": "Oral lactulose alone without antibiotics",
+          "rationale": "Prevents encephalopathy but does not replace prophylactic ceftriaxone."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Esophageal Varices",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448078/",
+          "locator": "Prophylactic IV ceftriaxone",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG01-Q2",
+      "unitId": "MG01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Restrictive transfusion threshold in acute upper GI bleed",
+      "stem": "A 48-year-old man without coronary artery disease presents with melena from a duodenal ulcer; he is hemodynamically stable after crystalloids with hemoglobin 7.8 g/dL. What is the evidence-based RBC transfusion threshold?",
+      "options": [
+        {
+          "text": "Transfuse only if hemoglobin falls below 7.0 g/dL",
+          "rationale": "Restrictive transfusion (<7 g/dL) reduces rebleeding and mortality compared to liberal transfusion (<9–10 g/dL) in stable upper GI bleeding."
+        },
+        {
+          "text": "Transfuse whenever hemoglobin drops below 9.5 g/dL",
+          "rationale": "Liberal threshold worsens outcomes in non-CAD GI bleeds."
+        },
+        {
+          "text": "Never transfuse RBCs in peptic ulcer bleeding",
+          "rationale": "Transfuse when Hb <7 g/dL or in active hemorrhagic shock."
+        },
+        {
+          "text": "Transfuse immediately to keep hemoglobin above 11.0 g/dL",
+          "rationale": "Over-transfusion increases portal/splanchnic pressure and rebleeding risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Upper Gastrointestinal Bleeding",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470300/",
+          "locator": "Restrictive Hb <7 g/dL strategy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG01-Q3",
+      "unitId": "MG01",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Forrest IIa ulcer endoscopic hemostasis",
+      "stem": "Emergency upper endoscopy in a patient with hematemesis shows a duodenal ulcer with a protruding non-bleeding visible vessel (Forrest Class IIa). What is the recommended endoscopic management?",
+      "options": [
+        {
+          "text": "Immediate emergency gastrectomy",
+          "rationale": "Surgery/IR embolization is reserved for refractory endoscopic failure."
+        },
+        {
+          "text": "Oral antacids alone and same-day discharge",
+          "rationale": "Safe only for Forrest III clean-base ulcers."
+        },
+        {
+          "text": "Dual endoscopic therapy (epinephrine injection plus hemoclip or thermal probe)",
+          "rationale": "Forrest Ia, Ib, and IIa carry high rebleeding risk (~40–50%) and require dual endoscopic hemostasis plus IV PPI."
+        },
+        {
+          "text": "Epinephrine injection monotherapy without mechanical/thermal therapy",
+          "rationale": "Epinephrine alone has unacceptably high rebleeding rates."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Peptic Ulcer Endoscopic Hemostasis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK563143/",
+          "locator": "Forrest IIa dual hemostasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG02-Q1",
+      "unitId": "MG02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Gold standard diagnostic test for esophageal achalasia",
+      "stem": "A 39-year-old woman has 1 year of progressive dysphagia to BOTH solids and liquids with regurgitation of undigested food; barium esophagram shows a dilated esophagus with smooth distal 'bird-beak' tapering. Which test is the GOLD STANDARD to confirm achalasia?",
+      "options": [
+        {
+          "text": "High-resolution esophageal manometry",
+          "rationale": "Manometry definitively demonstrates incomplete LES relaxation (elevated integrated relaxation pressure) and absent esophageal peristalsis."
+        },
+        {
+          "text": "Serum anti-tTG IgA antibody",
+          "rationale": "Screens for celiac disease."
+        },
+        {
+          "text": "CT angiography of the thoracic aorta",
+          "rationale": "Evaluates vascular rings/dysphagia lusoria, not primary achalasia."
+        },
+        {
+          "text": "24-hour ambulatory esophageal pH probe",
+          "rationale": "Gold standard for GERD, not achalasia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Achalasia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK519515/",
+          "locator": "High-resolution manometry gold standard",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG02-Q2",
+      "unitId": "MG02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Appropriate test-of-cure after H. pylori eradication",
+      "stem": "A patient finishes a 14-day bismuth quadruple regimen for H. pylori duodenal ulcer. Which test confirms eradication, and what washout period is required to prevent false negatives?",
+      "options": [
+        {
+          "text": "Urea breath test while actively taking twice-daily omeprazole",
+          "rationale": "PPIs suppress urease activity and cause false-negative UBT results."
+        },
+        {
+          "text": "Fasting serum gastrin level at 2 weeks",
+          "rationale": "Evaluates Zollinger-Ellison syndrome, not H. pylori cure."
+        },
+        {
+          "text": "Serum H. pylori IgG antibody titer at 2 weeks",
+          "rationale": "IgG remains positive long after cure and cannot verify eradication."
+        },
+        {
+          "text": "Urea breath or stool antigen test >=4 wk off antibiotics, >=2 wk off PPI",
+          "rationale": "Active-infection tests (UBT/stool antigen) after proper PPI/antibiotic washout confirm eradication; serology stays positive for months/years."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Peptic Ulcer Disease & H. pylori",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534792/",
+          "locator": "Test-of-cure UBT washout",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG02-Q3",
+      "unitId": "MG02",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Confirmatory test for Zollinger-Ellison syndrome",
+      "stem": "A 46-year-old man has multiple refractory ulcers in the distal duodenum and jejunum plus chronic watery diarrhea; fasting serum gastrin (off PPI) is 680 pg/mL with gastric pH 1.5. Which dynamic test confirms a gastrinoma?",
+      "options": [
+        {
+          "text": "Oral D-xylose absorption test",
+          "rationale": "Evaluates small-bowel mucosal malabsorption."
+        },
+        {
+          "text": "Hydrogen breath test",
+          "rationale": "Evaluates lactose intolerance or SIBO."
+        },
+        {
+          "text": "Secretin stimulation test",
+          "rationale": "In normal physiology secretin inhibits gastrin, whereas in gastrinoma (ZES) IV secretin causes a paradoxical surge in serum gastrin (>120–200 pg/mL)."
+        },
+        {
+          "text": "72-hour fasting C-peptide assay",
+          "rationale": "Diagnoses pancreatic insulinoma, not gastrinoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Peptic Ulcer Disease & H. pylori",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534792/",
+          "locator": "ZES secretin stimulation test",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG03-Q1",
+      "unitId": "MG03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Total IgA check in Celiac disease screening",
+      "stem": "A 24-year-old man with chronic steatorrhea and iron deficiency has a NEGATIVE anti-tTG IgA test, yet clinical suspicion for celiac disease remains high. What concurrent blood test should have been ordered to detect a false negative?",
+      "options": [
+        {
+          "text": "Serum anti-mitochondrial antibody (AMA)",
+          "rationale": "Screens for primary biliary cholangitis."
+        },
+        {
+          "text": "Serum ceruloplasmin level",
+          "rationale": "Screens for Wilson disease."
+        },
+        {
+          "text": "Total serum IgA level (to rule out selective IgA deficiency)",
+          "rationale": "Selective IgA deficiency renders IgA-based celiac tests falsely negative; if total IgA is low, order IgG-based anti-DGP or anti-tTG IgG."
+        },
+        {
+          "text": "Serum fecal elastase-1",
+          "rationale": "Assesses pancreatic exocrine insufficiency, not IgA deficiency."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Celiac Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441900/",
+          "locator": "Total IgA deficiency false negative",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG03-Q2",
+      "unitId": "MG03",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Diagnosis and treatment of Whipple disease",
+      "stem": "A 55-year-old farmer presents with 2 years of migratory polyarthralgia, chronic diarrhea, weight loss, skin hyperpigmentation, and rhythmic eye convergence (oculomasticatory myorhythmia); duodenal biopsy shows PAS-positive foamy macrophages. What is the treatment?",
+      "options": [
+        {
+          "text": "Lifelong strict gluten-free diet alone",
+          "rationale": "Treatment for celiac disease, ineffective for bacterial Whipple disease."
+        },
+        {
+          "text": "Pancreatic enzyme replacement therapy alone",
+          "rationale": "Treats chronic pancreatitis, not Whipple disease."
+        },
+        {
+          "text": "Oral metronidazole for 5 days",
+          "rationale": "Insufficient for systemic/CNS T. whipplei."
+        },
+        {
+          "text": "IV ceftriaxone for 2 weeks followed by oral TMP-SMX for 1 year",
+          "rationale": "Tropheryma whipplei requires CNS-penetrating IV ceftriaxone induction followed by prolonged oral TMP-SMX to prevent neurologic relapse."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Whipple Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441937/",
+          "locator": "Ceftriaxone then 1-year TMP-SMX",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG03-Q3",
+      "unitId": "MG03",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "D-xylose test distinguishing pancreatic vs mucosal steatorrhea",
+      "stem": "A patient with bulky floating fatty stools (elevated 72-hour fecal fat) undergoes a 25-g oral D-xylose test, which shows NORMAL 5-hour urinary D-xylose excretion. What is the most likely cause of steatorrhea?",
+      "options": [
+        {
+          "text": "Chronic pancreatitis",
+          "rationale": "D-xylose is passively absorbed by intact proximal gut mucosa without needing pancreatic enzymes, so a NORMAL D-xylose test points to pancreatic insufficiency."
+        },
+        {
+          "text": "Untreated Celiac disease",
+          "rationale": "Duodenal villous atrophy causes ABNORMAL (low) urinary D-xylose."
+        },
+        {
+          "text": "Tropical sprue malabsorption",
+          "rationale": "Mucosal injury causes low urinary D-xylose."
+        },
+        {
+          "text": "Whipple disease enteropathy",
+          "rationale": "Lamina propria macrophage infiltration impairs D-xylose absorption."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Celiac Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441900/",
+          "locator": "D-xylose mucosal vs pancreatic",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG04-Q1",
+      "unitId": "MG04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Mandatory pre-biologic screening before infliximab",
+      "stem": "A 30-year-old man with severe fistulizing Crohn disease is scheduled to start IV infliximab (anti-TNF-alpha). Which two latent infections MUST be screened before the first infusion?",
+      "options": [
+        {
+          "text": "Hepatitis A and Epstein-Barr virus",
+          "rationale": "Neither undergoes fatal anti-TNF reactivation."
+        },
+        {
+          "text": "Latent tuberculosis (IGRA/TST + CXR) and Hepatitis B",
+          "rationale": "TNF-alpha maintains TB granulomas and HBV control; anti-TNF blockade risks fatal disseminated TB and fulminant HBV reactivation."
+        },
+        {
+          "text": "Group A Streptococcus and Parvovirus B19",
+          "rationale": "Not part of pre-anti-TNF screening."
+        },
+        {
+          "text": "Helicobacter pylori and Giardia lamblia",
+          "rationale": "Not mandatory pre-biologic reactivation screens."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Inflammatory Bowel Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Pre-anti-TNF TB and HBV screening",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG04-Q2",
+      "unitId": "MG04",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Management of toxic megacolon in Ulcerative Colitis",
+      "stem": "A 33-year-old woman with ulcerative colitis develops fever 39.2°C, HR 128/min, abdominal distension, and abdominal X-ray showing a 7.5-cm dilated transverse colon without free air. Which intervention is STRICTLY CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "IV methylprednisolone and broad-spectrum IV antibiotics",
+          "rationale": "Core medical management alongside bowel rest and NG decompression."
+        },
+        {
+          "text": "Early surgical consultation for possible subtotal colectomy",
+          "rationale": "Mandatory if no clinical improvement within 48–72 hours."
+        },
+        {
+          "text": "NPO status with nasogastric decompression and IV fluids",
+          "rationale": "Standard initial stabilization."
+        },
+        {
+          "text": "Full colonoscopy and oral loperamide/opioids",
+          "rationale": "Colonoscopy air insufflation risks catastrophic perforation, and antidiarrheals/opioids worsen colonic atony in toxic megacolon."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Ulcerative Colitis Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459282/",
+          "locator": "Toxic megacolon contraindications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG04-Q3",
+      "unitId": "MG04",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Extraintestinal IBD manifestations independent of bowel flares",
+      "stem": "A patient with ulcerative colitis undergoes curative total proctocolectomy. Which extraintestinal manifestation typically progresses INDEPENDENTLY of colonic disease activity and is NOT cured by colectomy?",
+      "options": [
+        {
+          "text": "Erythema nodosum on anterior shins",
+          "rationale": "Parallels luminal bowel flare activity and resolves when IBD is controlled."
+        },
+        {
+          "text": "Oral aphthous ulcers during acute flares",
+          "rationale": "Usually parallel luminal disease activity."
+        },
+        {
+          "text": "Type 1 pauciarticular peripheral arthritis",
+          "rationale": "Tracks active bowel inflammation."
+        },
+        {
+          "text": "Primary sclerosing cholangitis",
+          "rationale": "PSC, axial spondyloarthritis, and pyoderma gangrenosum follow courses independent of luminal IBD flares (unlike erythema nodosum and peripheral arthritis)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Inflammatory Bowel Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436021/",
+          "locator": "Extraintestinal PSC independence",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG05-Q1",
+      "unitId": "MG05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Fluid choice and antibiotic policy in sterile acute pancreatitis",
+      "stem": "A 44-year-old man is admitted with gallstone acute pancreatitis (lipase 1,800 U/L, mild interstitial edema on USG). Which supportive management strategy is evidence-based?",
+      "options": [
+        {
+          "text": "Immediate emergency ERCP without cholangitis or CBD stone",
+          "rationale": "Urgent ERCP (<24h) is reserved for concurrent ascending cholangitis or persistent biliary obstruction."
+        },
+        {
+          "text": "Prophylactic IV meropenem for 14 days to prevent pancreatic infection",
+          "rationale": "Prophylactic antibiotics do NOT reduce mortality in sterile pancreatitis and promote resistant/fungal superinfection."
+        },
+        {
+          "text": "Strict NPO with total parenteral nutrition (TPN) for 7 days",
+          "rationale": "Enteral feeding is strongly superior to TPN and lowers infectious complications."
+        },
+        {
+          "text": "Moderate goal-directed IV Ringer lactate, analgesia, and early oral feeding as tolerated",
+          "rationale": "Ringer lactate reduces SIRS/hyperchloremic acidosis compared to NS, early enteral feeding protects the gut barrier, and prophylactic antibiotics are avoided."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Ringer lactate, early feeding, no prophylactic abx",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG05-Q2",
+      "unitId": "MG05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Recognizing infected pancreatic necrosis",
+      "stem": "Three weeks into severe necrotizing pancreatitis, a patient develops new spiking fever (39.5°C), worsening leukocytosis, and contrast CT showing GAS BUBBLES inside the walled-off pancreatic necrosis. What is the immediate next step?",
+      "options": [
+        {
+          "text": "Reassure; gas bubbles indicate benign resolving edema",
+          "rationale": "Gas inside necrosis indicates gas-forming bacterial infection."
+        },
+        {
+          "text": "Start high-dose IV corticosteroids",
+          "rationale": "Worsens sepsis in infected pancreatic necrosis."
+        },
+        {
+          "text": "Start IV carbapenem (imipenem/meropenem) and plan step-up drainage",
+          "rationale": "Intrapancreatic gas on CT is pathognomonic of infected necrosis, requiring pancreas-penetrating IV carbapenem + step-up percutaneous/endoscopic drainage."
+        },
+        {
+          "text": "Start oral lactulose and discharge home",
+          "rationale": "Life-threatening infected necrosis requires inpatient IV antibiotics and drainage."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Infected necrosis carbapenem + step-up",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG05-Q3",
+      "unitId": "MG05",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Timing of cholecystectomy after mild gallstone pancreatitis",
+      "stem": "A 38-year-old woman recovers completely by Day 4 from mild gallstone-induced acute pancreatitis. When should laparoscopic cholecystectomy be performed?",
+      "options": [
+        {
+          "text": "Treat with lifelong oral ursodeoxycholic acid instead",
+          "rationale": "Surgery is definitive; UDCA does not prevent recurrent gallstone pancreatitis."
+        },
+        {
+          "text": "During the SAME index hospital admission",
+          "rationale": "Same-admission cholecystectomy dramatically cuts recurrent biliary pancreatitis compared to delaying 6–8 weeks."
+        },
+        {
+          "text": "Cholecystectomy is unnecessary if lipase normalizes",
+          "rationale": "Remaining gallstones carry >30% recurrence risk."
+        },
+        {
+          "text": "Wait at least 6 months for inflammation to fade",
+          "rationale": "Delaying causes high rates of recurrent gallstone pancreatitis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Pancreatitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482468/",
+          "locator": "Same-admission cholecystectomy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG06-Q1",
+      "unitId": "MG06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Preventing vertical Hepatitis B transmission at birth",
+      "stem": "A 26-year-old woman who is HBsAg-positive and HBeAg-positive delivers a healthy term newborn. What postnatal immunoprophylaxis must the newborn receive within 12 hours of birth?",
+      "options": [
+        {
+          "text": "Both HBIG AND first Hepatitis B vaccine dose at separate injection sites",
+          "rationale": "Active-passive immunoprophylaxis within 12 hours prevents >90–95% of vertical HBV transmission (plus maternal TDF in 3rd trimester if HBV DNA >200,000 IU/mL)."
+        },
+        {
+          "text": "HBIG alone without active vaccination",
+          "rationale": "Passive antibody wanes; active vaccine is mandatory."
+        },
+        {
+          "text": "Cesarean delivery and strict avoidance of breastfeeding",
+          "rationale": "Neither C-section nor withholding breastfeeding is indicated once the newborn receives HBIG + vaccine."
+        },
+        {
+          "text": "Hepatitis B vaccine alone at 6 weeks of age",
+          "rationale": "Delaying misses the critical 12-hour post-exposure window."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Hepatitis B Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Newborn HBIG + vaccine within 12h",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG06-Q2",
+      "unitId": "MG06",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Extrahepatic cryoglobulinemia vasculitis in Hepatitis C",
+      "stem": "A 52-year-old man with chronic Hepatitis C develops palpable purpura on the lower legs, arthralgias, peripheral neuropathy, low serum C4, and membranoproliferative glomerulonephritis. Which HCV-associated syndrome is present?",
+      "options": [
+        {
+          "text": "Primary biliary cholangitis",
+          "rationale": "Autoimmune AMA+ cholestasis, not HCV purpura/MPGN."
+        },
+        {
+          "text": "Mixed cryoglobulinemia (Type II/III) vasculitis",
+          "rationale": "Chronic HCV triggers polyclonal/monoclonal IgM rheumatoid factor complexes that precipitate in cold, causing cutaneous vasculitis, low C4, and MPGN."
+        },
+        {
+          "text": "IgA vasculitis (Henoch-Schonlein purpura)",
+          "rationale": "Normal complement levels and pediatric post-URI presentation."
+        },
+        {
+          "text": "Polyarteritis nodosa (medium-vessel)",
+          "rationale": "Classically linked to Hepatitis B, not HCV."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hepatitis C Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430897/",
+          "locator": "HCV mixed cryoglobulinemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG06-Q3",
+      "unitId": "MG06",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "First-line high-barrier oral antivirals for chronic HBV",
+      "stem": "Which oral nucleos(t)ide analogues are preferred FIRST-LINE for chronic Hepatitis B due to their high genetic barrier against viral resistance?",
+      "options": [
+        {
+          "text": "Entecavir or Tenofovir (TDF/TAF)",
+          "rationale": "Entecavir and tenofovir achieve potent viral suppression with near-zero resistance (unlike older lamivudine)."
+        },
+        {
+          "text": "Sofosbuvir-velpatasvir",
+          "rationale": "Pan-genotypic DAA regimen for Hepatitis C, inactive against HBV."
+        },
+        {
+          "text": "Lamivudine monotherapy",
+          "rationale": "Avoided due to very high (~70% at 5y) YMDD resistance rates."
+        },
+        {
+          "text": "Oral acyclovir",
+          "rationale": "Active against HSV/VZV, not HBV."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Hepatitis B Management",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK555945/",
+          "locator": "Entecavir and tenofovir first-line",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG07-Q1",
+      "unitId": "MG07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Diagnosis and treatment of Spontaneous Bacterial Peritonitis",
+      "stem": "A 56-year-old cirrhotic man with ascites develops mild fever, abdominal tenderness, and worsening creatinine; diagnostic paracentesis shows 480 PMNs/mm3 and Gram stain is negative. What is the immediate treatment?",
+      "options": [
+        {
+          "text": "Increase oral furosemide and spironolactone doses",
+          "rationale": "Worsens renal perfusion and risks HRS during active SBP."
+        },
+        {
+          "text": "IV cefotaxime (or ceftriaxone) PLUS IV albumin",
+          "rationale": "Ascitic PMN >=250/mm3 diagnoses SBP regardless of negative Gram stain; adding IV albumin prevents hepatorenal syndrome and reduces mortality."
+        },
+        {
+          "text": "Emergency exploratory laparotomy",
+          "rationale": "SBP is medically managed; laparotomy is for secondary perforation peritonitis."
+        },
+        {
+          "text": "Wait 48 hours for ascitic fluid culture before giving antibiotics",
+          "rationale": "Delaying antibiotics dramatically increases SBP mortality."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Spontaneous Bacterial Peritonitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430856/",
+          "locator": "PMN >=250 ceftriaxone + albumin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG07-Q2",
+      "unitId": "MG07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "SAAG calculation and ascites differential",
+      "stem": "A patient with new ascites has serum albumin 3.4 g/dL, ascitic fluid albumin 2.8 g/dL, and ascitic total protein 4.2 g/dL with lymphocytic predominance. What is the SAAG, and which etiology fits best?",
+      "options": [
+        {
+          "text": "SAAG 1.4 g/dL — right-sided heart failure",
+          "rationale": "Incorrect subtraction (3.4 - 2.8 = 0.6, not 1.4)."
+        },
+        {
+          "text": "SAAG 0.6 g/dL — decompensated alcoholic cirrhosis",
+          "rationale": "Cirrhosis causes portal hypertension with SAAG >=1.1 g/dL."
+        },
+        {
+          "text": "SAAG 0.6 g/dL (<1.1) — non-portal etiology (e.g., peritoneal TB or carcinomatosis)",
+          "rationale": "SAAG = 3.4 - 2.8 = 0.6 g/dL (<1.1 g/dL), excluding portal hypertension and pointing to peritoneal tuberculosis or malignancy."
+        },
+        {
+          "text": "SAAG 0.6 g/dL — Budd-Chiari hepatic vein thrombosis",
+          "rationale": "Budd-Chiari causes post-sinusoidal portal hypertension (SAAG >=1.1 g/dL)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Hepatorenal Syndrome & Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK385197/",
+          "locator": "SAAG >=1.1 vs <1.1",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG07-Q3",
+      "unitId": "MG07",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Pharmacologic therapy for Hepatorenal Syndrome (HRS-AKI)",
+      "stem": "A decompensated cirrhotic patient develops rapidly rising creatinine (1.1 to 2.9 mg/dL) with bland urine sediment and no improvement after 48 hours of diuretic withdrawal and IV albumin. Which pharmacologic combination reverses splanchnic vasodilation in HRS-AKI?",
+      "options": [
+        {
+          "text": "High-dose IV furosemide infusion alone",
+          "rationale": "Further depletes intravascular volume and worsens HRS."
+        },
+        {
+          "text": "IV terlipressin (or norepinephrine) plus IV albumin",
+          "rationale": "Splanchnic vasoconstrictors (terlipressin/norepinephrine) plus IV albumin restore effective arterial blood volume and renal perfusion in HRS-AKI."
+        },
+        {
+          "text": "Oral ibuprofen for renal prostaglandin blockade",
+          "rationale": "NSAIDs abolish afferent renal vasodilation and precipitate HRS."
+        },
+        {
+          "text": "Oral lisinopril (ACE inhibitor)",
+          "rationale": "Precipitates severe hypotension and renal failure in cirrhosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hepatorenal Syndrome & Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK385197/",
+          "locator": "Terlipressin + albumin for HRS",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG08-Q1",
+      "unitId": "MG08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Antidote mechanism in acute acetaminophen overdose",
+      "stem": "A 21-year-old woman ingests 20 g of acetaminophen 5 hours ago; serum acetaminophen plots above the treatment line on the Rumack-Matthew nomogram. How does IV N-acetylcysteine (NAC) prevent centrilobular hepatic necrosis?",
+      "options": [
+        {
+          "text": "Directly chelates acetaminophen molecules in the gastric lumen",
+          "rationale": "Activated charcoal binds GI drug within 1–4h; NAC works hepatically."
+        },
+        {
+          "text": "Replenishes hepatic glutathione to detoxify toxic NAPQI metabolite",
+          "rationale": "Excess acetaminophen saturates glucuronidation/sulfation, shunting to CYP2E1-generated NAPQI; NAC restores glutathione to conjugate NAPQI harmlessly."
+        },
+        {
+          "text": "Inhibits alcohol dehydrogenase in hepatocytes",
+          "rationale": "Mechanism of fomepizole (methanol/ethylene glycol)."
+        },
+        {
+          "text": "Stimulates hepatic biliary excretion of unchanged drug",
+          "rationale": "Glutathione restoration for NAPQI conjugation is the mechanism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Acetaminophen Toxicity & NAC",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441917/",
+          "locator": "NAC glutathione NAPQI detoxification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG08-Q2",
+      "unitId": "MG08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary Biliary Cholangitis autoantibody and first-line drug",
+      "stem": "A 50-year-old woman presents with intense generalized pruritus, fatigue, xanthelasma, ALP 460 U/L, GGT 380 U/L, and normal biliary tree on ultrasound. Which autoantibody confirms Primary Biliary Cholangitis, and what is first-line therapy?",
+      "options": [
+        {
+          "text": "Anti-mitochondrial antibody (AMA); oral ursodeoxycholic acid (UDCA)",
+          "rationale": "AMA is positive in >95% of PBC patients; UDCA slows progression and prolongs transplant-free survival."
+        },
+        {
+          "text": "Anti-smooth muscle antibody; oral azathioprine",
+          "rationale": "Autoimmune hepatitis (hepatocellular transaminitis, not cholestatic PBC)."
+        },
+        {
+          "text": "p-ANCA; endoscopic dilation of strictures",
+          "rationale": "Characteristic of primary sclerosing cholangitis (PSC)."
+        },
+        {
+          "text": "Anti-tTG IgA; strict gluten-free diet",
+          "rationale": "Celiac disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Biliary Cholangitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK459209/",
+          "locator": "AMA+ and UDCA therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG08-Q3",
+      "unitId": "MG08",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Primary Sclerosing Cholangitis MRCP pattern and malignancy risk",
+      "stem": "A 36-year-old man with ulcerative colitis develops pruritus and ALP 510 U/L; MRCP reveals multifocal intra- and extrahepatic biliary strictures alternating with dilations ('beads-on-a-string'). Which lethal malignancy must he be surveilled for?",
+      "options": [
+        {
+          "text": "Pancreatic insulinoma",
+          "rationale": "Not associated with PSC."
+        },
+        {
+          "text": "Gastric MALT lymphoma",
+          "rationale": "Linked to H. pylori, not PSC."
+        },
+        {
+          "text": "Cholangiocarcinoma",
+          "rationale": "PSC carries a 10–15% lifetime risk of cholangiocarcinoma and markedly accelerates UC-associated colorectal cancer risk."
+        },
+        {
+          "text": "Hepatic angiosarcoma",
+          "rationale": "Linked to vinyl chloride/thorotrast, not PSC."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Primary Sclerosing Cholangitis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537181/",
+          "locator": "MRCP beading and cholangiocarcinoma",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG09-Q1",
+      "unitId": "MG09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Mentzer index differentiating thalassemia trait from IDA",
+      "stem": "An asymptomatic 25-year-old man has Hb 11.8 g/dL, MCV 62 fL, RBC count 5.9 million/mm3, normal RDW (12.5%), and normal serum ferritin. What is his Mentzer index (MCV/RBC), and what is the most likely diagnosis?",
+      "options": [
+        {
+          "text": "Mentzer index 10.5 (<13) — Iron-deficiency anemia",
+          "rationale": "IDA yields Mentzer >13, low RBC count, high RDW, and low ferritin."
+        },
+        {
+          "text": "Mentzer index 10.5 (<13) — Beta-thalassemia trait (confirm with HbA2 >3.5%)",
+          "rationale": "Microcytosis with high RBC count, normal RDW, normal ferritin, and Mentzer <13 strongly indicates thalassemia trait rather than IDA."
+        },
+        {
+          "text": "Mentzer index 18.0 (>13) — Anemia of chronic disease",
+          "rationale": "62 / 5.9 = 10.5, not 18.0."
+        },
+        {
+          "text": "Mentzer index 10.5 — Vitamin B12 deficiency",
+          "rationale": "B12 causes macrocytic anemia (MCV >100 fL)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Thalassemia & Mentzer Index",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK531481/",
+          "locator": "Mentzer index <13 thalassemia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG09-Q2",
+      "unitId": "MG09",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Mandatory GI workup for new iron-deficiency anemia in older adults",
+      "stem": "A 64-year-old man presents with fatigue, Hb 9.2 g/dL, MCV 71 fL, ferritin 7 ng/mL, and TIBC 460 mcg/dL; he has no overt melena or hematochezia. Alongside oral iron, what is the mandatory diagnostic evaluation?",
+      "options": [
+        {
+          "text": "Empiric oral iron alone with repeat CBC in 1 year",
+          "rationale": "Dangerous delay in diagnosing occult right-sided colon carcinoma."
+        },
+        {
+          "text": "Bidirectional endoscopy (colonoscopy and upper EGD) to exclude GI malignancy",
+          "rationale": "New iron-deficiency anemia in adult men or postmenopausal women is occult colorectal/gastric cancer until proven otherwise."
+        },
+        {
+          "text": "Hemoglobin electrophoresis for beta-thalassemia",
+          "rationale": "Thalassemia has normal/high ferritin, not ferritin 7 ng/mL."
+        },
+        {
+          "text": "Bone marrow biopsy for myelodysplastic syndrome",
+          "rationale": "Ferritin 7 ng/mL proves iron deficiency; search for occult GI blood loss first."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Iron Deficiency Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560876/",
+          "locator": "Colonoscopy/EGD in older IDA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG09-Q3",
+      "unitId": "MG09",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Iron panel distinction between IDA and Anemia of Chronic Disease",
+      "stem": "How do serum ferritin and Total Iron-Binding Capacity (TIBC) distinguish Anemia of Chronic Disease (ACD) from Iron-Deficiency Anemia (IDA)?",
+      "options": [
+        {
+          "text": "ACD has HIGH/normal ferritin and LOW TIBC; IDA has LOW ferritin and HIGH TIBC",
+          "rationale": "In ACD, IL-6/hepcidin traps iron inside macrophages (high ferritin) and suppresses hepatic transferrin synthesis (low TIBC)."
+        },
+        {
+          "text": "Both ACD and IDA show markedly elevated TIBC",
+          "rationale": "TIBC is low/normal in ACD."
+        },
+        {
+          "text": "ACD has LOW ferritin and HIGH TIBC; IDA has HIGH ferritin and LOW TIBC",
+          "rationale": "Anemia of chronic disease features high/normal ferritin with low TIBC, whereas iron deficiency anemia shows low ferritin with high TIBC."
+        },
+        {
+          "text": "Both ACD and IDA show markedly elevated serum iron",
+          "rationale": "Serum iron is low in both conditions."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Anemia of Chronic Disease",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK545151/",
+          "locator": "Ferritin and TIBC comparison",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG10-Q1",
+      "unitId": "MG10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Biochemical distinction between Vitamin B12 and Folate deficiency",
+      "stem": "A 58-year-old strict vegan presents with MCV 116 fL, hypersegmented neutrophils, loss of ankle vibration sense, and positive Romberg sign. Which metabolite profile confirms Vitamin B12 deficiency over Folate deficiency?",
+      "options": [
+        {
+          "text": "Low homocysteine and low MMA",
+          "rationale": "Rules out both B12 and folate deficiency."
+        },
+        {
+          "text": "Normal homocysteine with isolated elevated MMA",
+          "rationale": "B12 deficiency raises BOTH homocysteine and MMA."
+        },
+        {
+          "text": "Both serum homocysteine AND methylmalonic acid (MMA) are elevated",
+          "rationale": "B12 is a cofactor for both methionine synthase (homocysteine) and methylmalonyl-CoA mutase (MMA), whereas folate affects only homocysteine."
+        },
+        {
+          "text": "Elevated homocysteine with strictly NORMAL methylmalonic acid",
+          "rationale": "Profile of isolated folate deficiency (no neurologic signs)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Vitamin B12 Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441923/",
+          "locator": "Elevated MMA and homocysteine",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG10-Q2",
+      "unitId": "MG10",
+      "format": "vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Danger of empiric folic acid monotherapy in B12 deficiency",
+      "stem": "Why is it dangerous to treat an undiagnosed megaloblastic anemia with high-dose folic acid alone before checking Vitamin B12 status?",
+      "options": [
+        {
+          "text": "Folic acid permanently destroys gastric parietal cells",
+          "rationale": "Autoantibodies cause pernicious anemia, not folic acid."
+        },
+        {
+          "text": "Folic acid induces acute severe hyperkalemia immediately",
+          "rationale": "Treating severe B12 deficiency can actually cause transient HYPOkalemia from rapid new RBC uptake."
+        },
+        {
+          "text": "Folate corrects the anemia while allowing irreversible spinal cord demyelination to worsen",
+          "rationale": "Folate bypasses the hematologic DNA-synthesis block (masking anemia) without fixing B12-dependent myelin synthesis, accelerating subacute combined degeneration."
+        },
+        {
+          "text": "Folic acid precipitates acute intravascular hemolysis",
+          "rationale": "Does not cause hemolysis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Folate Deficiency & Megaloblastic Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK540989/",
+          "locator": "Folate masking B12 neuropathy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG10-Q3",
+      "unitId": "MG10",
+      "format": "mechanism",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Spinal cord tracts affected in subacute combined degeneration",
+      "stem": "Which two paired spinal cord tracts undergo progressive demyelination in Vitamin B12 deficiency (subacute combined degeneration)?",
+      "options": [
+        {
+          "text": "Dorsal columns and lateral corticospinal tracts",
+          "rationale": "Produces symmetric loss of vibration/proprioception (dorsal columns) combined with spastic weakness and Babinski signs (lateral corticospinal tracts)."
+        },
+        {
+          "text": "Spinocerebellar tracts and cranial nerve nuclei only",
+          "rationale": "Not the classic B12 combined degeneration tracts."
+        },
+        {
+          "text": "Lateral spinothalamic tracts bilaterally (cape-like loss)",
+          "rationale": "Describes central cord syringomyelia."
+        },
+        {
+          "text": "Anterior spinothalamic and anterior horn motor cells",
+          "rationale": "Spinothalamic pain/temp is typically spared; anterior horn is polio/SMA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Vitamin B12 Deficiency",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441923/",
+          "locator": "Dorsal column + lateral corticospinal",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG11-Q1",
+      "unitId": "MG11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diagnosis and targeted therapy for PNH",
+      "stem": "A 34-year-old man presents with dark morning urine (hemoglobinuria), pancytopenia, elevated LDH, negative Coombs test, and acute hepatic vein thrombosis (Budd-Chiari syndrome). Which test confirms the diagnosis and what targeted drug prevents hemolysis?",
+      "options": [
+        {
+          "text": "Direct Coombs test; high-dose prednisolone",
+          "rationale": "Warm autoimmune hemolytic anemia (PNH is Coombs negative)."
+        },
+        {
+          "text": "Hemoglobin electrophoresis; oral hydroxyurea",
+          "rationale": "Diagnosis and therapy for sickle cell disease."
+        },
+        {
+          "text": "EMA binding assay; laparoscopic splenectomy",
+          "rationale": "Diagnosis and therapy for hereditary spherocytosis."
+        },
+        {
+          "text": "CD55/CD59 FLAER flow cytometry; eculizumab or ravulizumab (anti-C5)",
+          "rationale": "Acquired PIGA loss removes GPI-anchored complement regulators CD55/CD59; anti-C5 monoclonal antibodies block MAC hemolysis and thrombosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Paroxysmal Nocturnal Hemoglobinuria",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK562292/",
+          "locator": "FLAER cytometry and eculizumab",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG11-Q2",
+      "unitId": "MG11",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cold agglutinin disease antibody class and management",
+      "stem": "Two weeks after Mycoplasma pneumoniae pneumonia, a 28-year-old woman develops painful bluish fingertips in cold weather, Hb 9.0 g/dL, reticulocytes 8%, and DAT positive for C3d ONLY (IgG negative). Which antibody mediates this hemolysis, and why is splenectomy ineffective?",
+      "options": [
+        {
+          "text": "IgG warm autoantibodies; splenic macrophages clear all cells",
+          "rationale": "Describes warm AIHA (DAT IgG+, steroid/splenectomy responsive)."
+        },
+        {
+          "text": "IgM cold agglutinins; hemolysis occurs predominantly in the liver and intravascularly",
+          "rationale": "Cold IgM fixes complement (C3b) at peripheral cold temperatures, leading to hepatic Kupffer-cell clearance/intravascular lysis — avoid cold and do NOT rely on splenectomy."
+        },
+        {
+          "text": "IgA mucosal antibodies; renal clearance predominates",
+          "rationale": "IgA does not mediate cold agglutinin disease."
+        },
+        {
+          "text": "IgE basophil antibodies; antihistamines cure hemolysis",
+          "rationale": "Incorrect immunoglobulin class."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Autoimmune Hemolytic Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482164/",
+          "locator": "Cold IgM C3d+ AIHA",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG12-Q1",
+      "unitId": "MG12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Diagnostic test for Fanconi anemia",
+      "stem": "A 7-year-old boy with short stature, cafe-au-lait macules, and congenital absence of both thumbs develops pancytopenia and hypocellular marrow. Which specialized cytogenetic test confirms Fanconi anemia?",
+      "options": [
+        {
+          "text": "BCR-ABL1 fusion RT-PCR assay",
+          "rationale": "Diagnoses chronic myeloid leukemia."
+        },
+        {
+          "text": "Erythrocyte adenosine deaminase (eADA) level",
+          "rationale": "Elevated in Diamond-Blackfan pure red cell aplasia."
+        },
+        {
+          "text": "Erythrocyte osmotic fragility test",
+          "rationale": "Tests membrane surface-area loss in hereditary spherocytosis."
+        },
+        {
+          "text": "Diepoxybutane (DEB) chromosomal breakage assay",
+          "rationale": "DNA interstrand crosslink repair deficiency in Fanconi anemia causes massive chromosomal breaks upon exposure to DEB or mitomycin C."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Fanconi Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559133/",
+          "locator": "DEB chromosomal breakage test",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG12-Q2",
+      "unitId": "MG12",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "First-line curative therapy for severe aplastic anemia in young adults",
+      "stem": "A 22-year-old man has severe acquired aplastic anemia (ANC 250, platelets 12,000, marrow cellularity 10%) and has an HLA-identical healthy sibling. What is the preferred curative first-line treatment?",
+      "options": [
+        {
+          "text": "Allogeneic hematopoietic stem cell transplantation (HSCT)",
+          "rationale": "In patients <40 years with a matched sibling donor, allogeneic HSCT offers >80–90% cure; older patients without donors receive horse ATG + cyclosporine + eltrombopag."
+        },
+        {
+          "text": "High-dose oral prednisolone monotherapy",
+          "rationale": "Steroids alone are ineffective in aplastic anemia."
+        },
+        {
+          "text": "Oral iron and vitamin B12 supplementation",
+          "rationale": "Does not treat stem-cell aplasia."
+        },
+        {
+          "text": "Laparoscopic splenectomy",
+          "rationale": "Used in refractory ITP/HS, not marrow aplasia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Aplastic Anemia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534212/",
+          "locator": "Allogeneic HSCT in young patients",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG13-Q1",
+      "unitId": "MG13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Emergent management of Thrombotic Thrombocytopenic Purpura",
+      "stem": "A 32-year-old woman presents with confusion, fever, petechiae, Hb 7.6 g/dL, platelets 14,000/mm3, abundant schistocytes, LDH 1,650 U/L, normal PT/aPTT, and negative Coombs test. What is the immediate life-saving intervention?",
+      "options": [
+        {
+          "text": "Emergent therapeutic plasma exchange (plasmapheresis) + corticosteroids",
+          "rationale": "Plasmapheresis removes anti-ADAMTS13 autoantibodies and replenishes active ADAMTS13 enzyme, cutting TTP mortality from >90% to <10%."
+        },
+        {
+          "text": "Wait 5 days for ADAMTS13 activity level before acting",
+          "rationale": "Never delay plasmapheresis awaiting ADAMTS13 assay results."
+        },
+        {
+          "text": "Immediate transfusion of 6 units of random-donor platelets",
+          "rationale": "Platelet transfusions fuel microvascular vWF-platelet thrombi and can precipitate fatal stroke/MI in TTP."
+        },
+        {
+          "text": "IV unfractionated heparin infusion",
+          "rationale": "Ineffective for ADAMTS13 deficiency and increases hemorrhage risk."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Thrombotic Thrombocytopenic Purpura",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430721/",
+          "locator": "Urgent plasmapheresis and avoid platelets",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG13-Q2",
+      "unitId": "MG13",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Immediate management of Heparin-Induced Thrombocytopenia",
+      "stem": "Seven days after starting unfractionated heparin for postoperative DVT prophylaxis, a 60-year-old man's platelets drop from 260,000 to 90,000/mm3 and he develops an acute femoral DVT (high 4Ts score). What is the immediate management?",
+      "options": [
+        {
+          "text": "Stop ALL heparin immediately and start a non-heparin anticoagulant (e.g., argatroban)",
+          "rationale": "Type II HIT (anti-PF4-heparin IgG) is intensely prothrombotic; stop all UFH/LMWH and bridge with argatroban/bivalirudin/fondaparinux (never start warfarin acutely)."
+        },
+        {
+          "text": "Switch from unfractionated heparin to enoxaparin (LMWH)",
+          "rationale": "LMWH strongly cross-reacts with HIT antibodies and is contraindicated."
+        },
+        {
+          "text": "Stop heparin and immediately load with oral warfarin 10 mg",
+          "rationale": "Acute warfarin depletes Protein C rapidly and triggers venous limb gangrene/skin necrosis in HIT."
+        },
+        {
+          "text": "Stop heparin and give no anticoagulation until platelets recover",
+          "rationale": "Carries a ~50% risk of fatal thrombosis without alternative anticoagulation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Heparin-Induced Thrombocytopenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482330/",
+          "locator": "Stop heparin and start argatroban",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG14-Q1",
+      "unitId": "MG14",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Differentiating TRALI from TACO after RBC transfusion",
+      "stem": "Two hours after receiving 2 units of packed RBCs, a 50-year-old man develops acute dyspnea, SpO2 84%, bilateral pulmonary infiltrates, fever 38.4°C, BP 88/54 mmHg, FLAT neck veins, and NORMAL BNP (60 pg/mL). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Transfusion-Associated Circulatory Overload (TACO)",
+          "rationale": "TACO presents with hypertension, distended JVP, S3 gallop, and markedly elevated BNP."
+        },
+        {
+          "text": "Transfusion-Related Acute Lung Injury (TRALI)",
+          "rationale": "Non-cardiogenic capillary-leak pulmonary edema (normal JVP/BNP, hypotension, bilateral infiltrates within 6h) caused by donor anti-HLA/HNA antibodies."
+        },
+        {
+          "text": "IgA-mediated anaphylactic reaction",
+          "rationale": "Presents within minutes with wheezing, urticaria, and angioedema."
+        },
+        {
+          "text": "Delayed hemolytic transfusion reaction",
+          "rationale": "Presents 5–14 days later with mild jaundice and falling hemoglobin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Transfusion Reactions (TRALI vs TACO)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507846/",
+          "locator": "TRALI normal BNP vs TACO high BNP",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG14-Q2",
+      "unitId": "MG14",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Coagulation factor differentiating liver failure from DIC",
+      "stem": "Both severe cirrhosis and DIC prolong PT and aPTT. Which coagulation factor is synthesized by vascular endothelium (NOT hepatocytes), remaining NORMAL/HIGH in liver failure while DROPPING in DIC?",
+      "options": [
+        {
+          "text": "Factor VII",
+          "rationale": "Synthesized in the liver (drops earliest in both liver disease and DIC)."
+        },
+        {
+          "text": "Factor VIII",
+          "rationale": "Factor VIII is produced by endothelial cells (normal/elevated as an acute-phase reactant in cirrhosis, consumed in DIC), whereas Factors II/V/VII/IX/X drop in both."
+        },
+        {
+          "text": "Factor V",
+          "rationale": "Synthesized in the liver (drops in both cirrhosis and DIC)."
+        },
+        {
+          "text": "Factor II",
+          "rationale": "Vitamin K-dependent hepatic factor."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Disseminated Intravascular Coagulation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441834/",
+          "locator": "Factor VIII normal in liver failure vs low in DIC",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG15-Q1",
+      "unitId": "MG15",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rapid reversal of warfarin in intracranial hemorrhage",
+      "stem": "A 71-year-old man on warfarin for atrial fibrillation (INR 5.2) presents with an acute lobar intracerebral hemorrhage. What is the fastest, guideline-preferred reversal regimen?",
+      "options": [
+        {
+          "text": "Oral Vitamin K monotherapy",
+          "rationale": "Takes 24–48 hours — far too slow for acute intracerebral hemorrhage."
+        },
+        {
+          "text": "IV idarucizumab bolus",
+          "rationale": "Specific reversal agent for dabigatran, not warfarin."
+        },
+        {
+          "text": "4-Factor PCC plus IV Vitamin K",
+          "rationale": "4F-PCC immediately replaces Factors II, VII, IX, X without volume overload (normalizing INR in minutes), while IV Vitamin K sustains reversal."
+        },
+        {
+          "text": "IV protamine sulfate",
+          "rationale": "Reverses unfractionated heparin, not warfarin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Anticoagulant Reversal Agents",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534802/",
+          "locator": "4F-PCC + IV Vitamin K",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG15-Q2",
+      "unitId": "MG15",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Molecular defect in Factor V Leiden thrombophilia",
+      "stem": "Factor V Leiden is the most common inherited thrombophilia. How does this point mutation (Arg506Gln) cause a hypercoagulable state?",
+      "options": [
+        {
+          "text": "Inhibits tissue plasminogen activator (tPA) directly",
+          "rationale": "Factor V Leiden affects APC inactivation, not tPA."
+        },
+        {
+          "text": "Triggers excessive production of prothrombin mRNA",
+          "rationale": "Mechanism of Prothrombin G20210A mutation."
+        },
+        {
+          "text": "Causes total congenital absence of hepatic Antithrombin III",
+          "rationale": "Separate autosomal dominant disorder causing heparin resistance."
+        },
+        {
+          "text": "Renders Factor Va resistant to proteolytic inactivation by Activated Protein C",
+          "rationale": "Mutated Factor Va cannot be cleaved at Arg506 by Activated Protein C (APC resistance), prolonging thrombin generation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Factor V Leiden & Thrombophilia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK538251/",
+          "locator": "Activated Protein C resistance",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG16-Q1",
+      "unitId": "MG16",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Recognition and treatment of ATRA differentiation syndrome",
+      "stem": "Five days after starting ATRA + arsenic trioxide for acute promyelocytic leukemia, a 35-year-old woman develops fever (39°C), dyspnea, bilateral pulmonary infiltrates, pleural effusions, and 4-kg weight gain. What is the immediate treatment?",
+      "options": [
+        {
+          "text": "Oral imatinib mesylate",
+          "rationale": "Used in CML, not APL differentiation syndrome."
+        },
+        {
+          "text": "IV protamine sulfate",
+          "rationale": "Unrelated heparin reversal drug."
+        },
+        {
+          "text": "Immediate whole-lung radiation",
+          "rationale": "Inappropriate; systemic steroids are first-line."
+        },
+        {
+          "text": "High-dose IV dexamethasone immediately",
+          "rationale": "Differentiation syndrome (cytokine storm from maturing myeloid blasts) responds rapidly to IV dexamethasone (10 mg q12h)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Myeloid Leukemia Therapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Differentiation syndrome dexamethasone",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG16-Q2",
+      "unitId": "MG16",
+      "format": "mechanism",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "TKI active against the CML T315I gatekeeper mutation",
+      "stem": "A patient with CML relapses on imatinib and dasatinib; BCR-ABL1 kinase domain sequencing reveals the T315I gatekeeper mutation. Which third-generation TKI retains activity against T315I?",
+      "options": [
+        {
+          "text": "Bosutinib",
+          "rationale": "Second-generation TKI ineffective against T315I."
+        },
+        {
+          "text": "Nilotinib",
+          "rationale": "Second-generation TKI ineffective against T315I."
+        },
+        {
+          "text": "Ponatinib",
+          "rationale": "T315I confers resistance to imatinib, dasatinib, nilotinib, and bosutinib; ponatinib (and allosteric inhibitor asciminib) overcomes T315I."
+        },
+        {
+          "text": "Hydroxyurea monotherapy",
+          "rationale": "Only debulks WBCs without achieving molecular remission."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Acute Myeloid Leukemia Therapy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "CML T315I ponatinib",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG17-Q1",
+      "unitId": "MG17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mandatory viral screening before Rituximab (R-CHOP)",
+      "stem": "A 59-year-old man with newly diagnosed diffuse large B-cell lymphoma (DLBCL) is planned for R-CHOP chemotherapy. Which chronic infection MUST be screened prior to administering Rituximab to prevent fulminant liver failure?",
+      "options": [
+        {
+          "text": "Dengue NS1 antigen",
+          "rationale": "Acute arbovirus, not a chronic reactivation risk."
+        },
+        {
+          "text": "Hepatitis B",
+          "rationale": "Anti-CD20 B-cell depletion carries a black-box risk of fatal HBV reactivation (even in HBsAg-negative / anti-HBc-positive occult carriers); give entecavir/tenofovir prophylaxis if positive."
+        },
+        {
+          "text": "Hepatitis A IgG",
+          "rationale": "HAV does not establish chronic latency or reactivate."
+        },
+        {
+          "text": "Parvovirus B19 IgG",
+          "rationale": "Not a routine pre-rituximab hepatotoxicity screen."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Hodgkin Lymphoma Treatment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499969/",
+          "locator": "Rituximab HBV reactivation screen",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG17-Q2",
+      "unitId": "MG17",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Herpes zoster prophylaxis with Bortezomib in Multiple Myeloma",
+      "stem": "A 66-year-old woman with multiple myeloma is started on bortezomib + lenalidomide + dexamethasone. Which antiviral prophylaxis is routinely prescribed alongside proteasome inhibitors like bortezomib?",
+      "options": [
+        {
+          "text": "Oral acyclovir or valacyclovir daily",
+          "rationale": "Proteasome inhibitors strongly impair cell-mediated immunity against VZV, causing high rates of herpes zoster unless acyclovir/valacyclovir prophylaxis is given."
+        },
+        {
+          "text": "IV ganciclovir weekly",
+          "rationale": "Used for CMV in transplant/AIDS, not routine bortezomib prophylaxis."
+        },
+        {
+          "text": "Oral ribavirin daily",
+          "rationale": "No role in myeloma prophylaxis."
+        },
+        {
+          "text": "Oral oseltamivir daily",
+          "rationale": "Used for influenza, not bortezomib VZV prophylaxis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Multiple Myeloma Treatment",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534764/",
+          "locator": "Bortezomib VZV prophylaxis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG18-Q1",
+      "unitId": "MG18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Tumor Lysis Syndrome electrolyte tetrad and rasburicase contraindication",
+      "stem": "Forty-eight hours after starting chemotherapy for Burkitt lymphoma, a 19-year-old boy develops K+ 6.4 mEq/L, phosphate 8.2 mg/dL, uric acid 15 mg/dL, and calcium 6.8 mg/dL. Rasburicase is considered — which genetic deficiency MUST be excluded before giving rasburicase?",
+      "options": [
+        {
+          "text": "Alpha-1 antitrypsin deficiency",
+          "rationale": "Not a contraindication to rasburicase."
+        },
+        {
+          "text": "Factor V Leiden mutation",
+          "rationale": "Not a contraindication to rasburicase."
+        },
+        {
+          "text": "G6PD deficiency (risk of severe hemolysis and methemoglobinemia)",
+          "rationale": "Rasburicase oxidizes uric acid into allantoin + H2O2; in G6PD deficiency, unneutralized H2O2 triggers severe oxidative hemolysis and methemoglobinemia."
+        },
+        {
+          "text": "Gilbert syndrome (UGT1A1)",
+          "rationale": "Benign unconjugated hyperbilirubinemia; does not contraindicate rasburicase."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls · Tumor Lysis Syndrome & ALL",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560490/",
+          "locator": "Rasburicase G6PD contraindication",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG18-Q2",
+      "unitId": "MG18",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "First immediate step in severe hypercalcemia of malignancy",
+      "stem": "A 65-year-old smoker with squamous cell lung cancer presents confused and dehydrated with corrected serum calcium 14.8 mg/dL and suppressed PTH. What is the FIRST immediate therapeutic step?",
+      "options": [
+        {
+          "text": "Oral vitamin D supplementation",
+          "rationale": "Increases gut calcium absorption and worsens hypercalcemia."
+        },
+        {
+          "text": "IV furosemide bolus before any fluid resuscitation",
+          "rationale": "Loop diuretics worsen dehydration and hypercalcemia unless the patient is volume-overloaded."
+        },
+        {
+          "text": "Oral hydrochlorothiazide therapy",
+          "rationale": "Thiazides INCREASE renal calcium reabsorption and worsen hypercalcemia!"
+        },
+        {
+          "text": "IV 0.9% normal saline hydration with calcitonin and zoledronate",
+          "rationale": "Hypercalcemia induces nephrogenic DI and severe volume depletion; restoring intravascular volume with IV saline immediately promotes calciuresis while zoledronate takes 24–48h."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Tumor Lysis Syndrome & ALL",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560490/",
+          "locator": "Hypercalcemia IV saline first",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG19-Q1",
+      "unitId": "MG19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Immediate antibiotic for high-risk febrile neutropenia",
+      "stem": "Ten days after AML induction chemotherapy, a 52-year-old man develops a temperature of 38.7°C with ANC 120/mm3 and stable vitals. After drawing blood cultures, which empiric antibiotic MUST be started within 60 minutes?",
+      "options": [
+        {
+          "text": "IV antipseudomonal beta-lactam",
+          "rationale": "Rapid empiric Pseudomonas aeruginosa coverage is life-saving in febrile neutropenia."
+        },
+        {
+          "text": "IV fluconazole empiric monotherapy",
+          "rationale": "Antifungals are added only for persistent fever after 4–7 days of antibacterial therapy."
+        },
+        {
+          "text": "Oral amoxicillin-clavulanate at home",
+          "rationale": "Inadequate for high-risk prolonged profound neutropenia (ANC 120 in AML)."
+        },
+        {
+          "text": "IV vancomycin empiric monotherapy",
+          "rationale": "Provides zero Gram-negative/Pseudomonas coverage."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls · Febrile Neutropenia & Oncologic Emergencies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "Antipseudomonal beta-lactam within 60 min",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG19-Q2",
+      "unitId": "MG19",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Immediate action in suspected malignant spinal cord compression",
+      "stem": "A 68-year-old man with metastatic prostate cancer presents with 3 days of worsening mid-thoracic back pain, bilateral leg weakness, hyperreflexia, and urinary retention. What is the MOST IMPORTANT immediate step while arranging urgent whole-spine MRI?",
+      "options": [
+        {
+          "text": "Withhold steroids until biopsy confirms vertebral metastasis",
+          "rationale": "Delay risks permanent paraplegia."
+        },
+        {
+          "text": "Perform lumbar puncture to check CSF cytology",
+          "rationale": "Contraindicated in suspected cord compression (risks neurological deterioration)."
+        },
+        {
+          "text": "Discharge with oral NSAIDs and outpatient physical therapy",
+          "rationale": "Cord compression is a true neuro-oncologic emergency."
+        },
+        {
+          "text": "Administer high-dose IV dexamethasone immediately",
+          "rationale": "Immediate IV dexamethasone reduces vasogenic cord edema and preserves ambulation — never wait for MRI completion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Febrile Neutropenia & Oncologic Emergencies",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507875/",
+          "locator": "MSCC immediate IV dexamethasone",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG20-Q1",
+      "unitId": "MG20",
+      "format": "match",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chemotherapy organ toxicities and specific cytoprotective antidotes",
+      "stem": "Match the chemotherapy drug to its signature toxicity and protective agent:\n1. Doxorubicin — (a) Dilated cardiomyopathy; prevented by Dexrazoxane\n2. Cyclophosphamide — (b) Hemorrhagic cystitis; prevented by Mesna\n3. Methotrexate — (c) Myelosuppression/mucositis; rescued by Leucovorin\n4. Bleomycin — (d) Pulmonary fibrosis; worsened by high FiO2",
+      "options": [
+        {
+          "text": "1-a, 2-c, 3-b, 4-d",
+          "rationale": "Swaps cyclophosphamide and methotrexate."
+        },
+        {
+          "text": "1-a, 2-b, 3-c, 4-d",
+          "rationale": "All four classic chemotherapy toxicity-antidote pairs match accurately."
+        },
+        {
+          "text": "1-b, 2-a, 3-c, 4-d",
+          "rationale": "Swaps doxorubicin and cyclophosphamide."
+        },
+        {
+          "text": "1-d, 2-b, 3-c, 4-a",
+          "rationale": "Swaps doxorubicin and bleomycin."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls · Chemotherapy Toxicities & Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499969/",
+          "locator": "Dexrazoxane, mesna, leucovorin, bleomycin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "MG20-Q2",
+      "unitId": "MG20",
+      "format": "vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Management of severe checkpoint-inhibitor immune-related colitis",
+      "stem": "A 61-year-old man receiving nivolumab + ipilimumab for metastatic melanoma develops 10 watery bloody stools/day (Grade 3 colitis) with negative infectious stool PCR. What is the first-line treatment?",
+      "options": [
+        {
+          "text": "Give IV leucovorin rescue",
+          "rationale": "Antidote for methotrexate, not checkpoint inhibitors."
+        },
+        {
+          "text": "Continue nivolumab and give oral loperamide alone",
+          "rationale": "Continuing immunotherapy risks bowel perforation."
+        },
+        {
+          "text": "Start oral mesalamine monotherapy without steroids",
+          "rationale": "Insufficient for Grade 3 immune-mediated colitis."
+        },
+        {
+          "text": "Hold checkpoint inhibitors and start high-dose IV corticosteroids",
+          "rationale": "Moderate-to-severe checkpoint-inhibitor irAEs (colitis, pneumonitis, hepatitis) are treated by holding immunotherapy and giving systemic corticosteroids (infliximab if steroid-refractory)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls · Chemotherapy Toxicities & Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK499969/",
+          "locator": "Checkpoint inhibitor irAE steroids",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ]
+}

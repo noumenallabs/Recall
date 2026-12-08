@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-physiology-part06",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5B251",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Interstitial Cells of Cajal and Basic Electrical Rhythm",
+      "stem": "Smooth muscle throughout the GI tract displays spontaneous undulating resting membrane potentials (slow waves or BER) that set maximal contraction frequency. Which pacemaker cells generate these slow waves and what are their frequencies in stomach vs duodenum?",
+      "options": [
+        {
+          "text": "Interstitial cells of Cajal; 3/min in stomach and 12/min in duodenum",
+          "rationale": "ICCs located in the myenteric plexus generate slow waves (3/min stomach, 12/min duodenum, 8–9/min ileum); action potential spikes atop slow waves trigger actual contractions."
+        },
+        {
+          "text": "Meissner submucosal neurons; 12/min in stomach and 3/min in duodenum",
+          "rationale": "Meissner plexus regulates mucosal secretion/blood flow, and the duodenum has the fastest BER (12/min), not the stomach."
+        },
+        {
+          "text": "Vagal parasympathetic fibers; 20/min in stomach and 4/min in ileum",
+          "rationale": "Slow waves are myogenic/ICC-generated and persist after complete vagotomy."
+        },
+        {
+          "text": "Enterochromaffin-like cells; 6/min in stomach and 6/min in duodenum",
+          "rationale": "ECL cells secrete histamine in gastric oxyntic glands, not smooth muscle slow waves."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B252",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Myenteric (Auerbach) vs Submucosal (Meissner) Plexus",
+      "stem": "A newborn fails to pass meconium within 48 hours and has an aganglionic distal rectosigmoid colon (Hirschsprung disease). What is the distinct physiological role of Auerbach's plexus versus Meissner's plexus?",
+      "options": [
+        {
+          "text": "Both plexuses exclusively mediate sympathetic inhibition of the gut",
+          "rationale": "Both plexuses integrate intrinsic excitatory (ACh, substance P) and inhibitory (NO, VIP) enteric reflexes."
+        },
+        {
+          "text": "Auerbach controls gut motility; Meissner controls secretion and local blood flow",
+          "rationale": "Myenteric (Auerbach) plexus lies between circular and longitudinal muscle layers regulating peristalsis; submucosal (Meissner) plexus regulates epithelial secretion and mucosal perfusion."
+        },
+        {
+          "text": "Auerbach innervates only the esophagus; Meissner innervates only colon",
+          "rationale": "Both enteric plexuses span continuously from esophagus to internal anal sphincter."
+        },
+        {
+          "text": "Auerbach controls mucosal secretion; Meissner controls peristaltic waves",
+          "rationale": "This reverses the anatomical locations and primary functions of the two enteric plexuses."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B253",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Peristaltic Reflex Neurotransmitters (Oral vs Aboral)",
+      "stem": "When a food bolus distends a segment of jejunum, the peristaltic reflex (law of the gut) causes contraction proximal (oral) to the bolus and relaxation distal (aboral) to it. Which neurotransmitter pairs mediate these two responses?",
+      "options": [
+        {
+          "text": "Oral contraction: ACh and Substance P; Aboral relaxation: VIP and NO",
+          "rationale": "Stretch activates 5-HT/enteric interneurons driving ascending cholinergic/tachykinin excitation and descending nitrergic/VIPergic inhibition."
+        },
+        {
+          "text": "Oral contraction: VIP and NO; Aboral relaxation: ACh and Substance P",
+          "rationale": "This reverses the excitatory and inhibitory enteric motor transmitters."
+        },
+        {
+          "text": "Oral contraction: Norepinephrine; Aboral relaxation: Somatostatin",
+          "rationale": "Sympathetic norepinephrine inhibits gut motility globally rather than driving peristaltic propulsion."
+        },
+        {
+          "text": "Oral contraction: Dopamine; Aboral relaxation: Motilin and Gastrin",
+          "rationale": "Motilin stimulates migrating motor complexes rather than descending receptive relaxation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B254",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Lower Esophageal Sphincter (LES) Relaxation and Achalasia",
+      "stem": "A 42-year-old man has progressive dysphagia to both solids and liquids with bird-beak tapering on barium swallow. Loss of which inhibitory myenteric neurons in the LES causes achalasia?",
+      "options": [
+        {
+          "text": "VIP- and nitric oxide (NO)-releasing inhibitory ganglion cells",
+          "rationale": "Degeneration of inhibitory VIP/NO neurons leaves unopposed cholinergic tone, preventing swallow-induced LES relaxation and impairing esophageal peristalsis."
+        },
+        {
+          "text": "Acetylcholine- and substance P-releasing excitatory motor neurons",
+          "rationale": "Loss of excitatory cholinergic neurons would cause a hypotonic LES and severe GERD, not achalasia."
+        },
+        {
+          "text": "Somatic lower motor neurons innervating striated distal esophagus",
+          "rationale": "The distal esophagus and LES consist of smooth muscle, not somatic striated muscle."
+        },
+        {
+          "text": "Sympathetic adrenergic fibers releasing epinephrine onto beta-2 receptors",
+          "rationale": "LES relaxation during swallowing is vagally mediated via non-adrenergic non-cholinergic (VIP/NO) neurons."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B255",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Migrating Motor Complex (MMC) and Motilin",
+      "stem": "During prolonged fasting (interdigestive state), intense housekeeping peristaltic sweeps travel from the stomach to the terminal ileum every ~90–120 minutes to clear debris and bacteria. Which hormone triggers Phase III of the MMC?",
+      "options": [
+        {
+          "text": "Cholecystokinin (CCK) secreted by duodenal I cells",
+          "rationale": "CCK is released postprandially by fat/protein and abolishes fasting MMCs."
+        },
+        {
+          "text": "Secretin secreted by duodenal S cells upon acid arrival",
+          "rationale": "Secretin is stimulated by postprandial duodenal acid and slows gastric emptying."
+        },
+        {
+          "text": "Motilin secreted by duodenal and jejunal Mo (M) cells",
+          "rationale": "Motilin levels peak cyclically every 90 minutes during fasting to trigger Phase III MMC sweeps (mimicked by erythromycin, a motilin receptor agonist) and are abolished by eating."
+        },
+        {
+          "text": "Gastric inhibitory peptide (GIP) secreted by K cells",
+          "rationale": "GIP is a postprandial incretin released by oral glucose and fat."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B256",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Salivary Secretion: Composition vs Flow Rate",
+      "stem": "As salivary flow rate increases from basal (0.5 mL/min) to maximal cholinergic stimulation (4 mL/min), how do salivary osmolarity, Na+, HCO3-, and K+ concentrations change?",
+      "options": [
+        {
+          "text": "Potassium rises to 100 mEq/L while bicarbonate drops to zero",
+          "rationale": "K+ concentration is highest at low flow rates and declines slightly toward plasma levels at high flow."
+        },
+        {
+          "text": "Becomes more hypotonic with Na+ dropping near zero",
+          "rationale": "Higher flow gives ducts less contact time to reabsorb Na+, so Na+ rises toward plasma levels."
+        },
+        {
+          "text": "Approaches isotonicity: Na+ and HCO3- rise, K+ falls slightly",
+          "rationale": "Primary acinar secretion is plasma-like (isotonic); at low flow, striated ducts reabsorb Na+/Cl- and secrete K+/HCO3- making saliva hypotonic; at high flow, less ductal modification occurs (except HCO3- rises)."
+        },
+        {
+          "text": "Becomes markedly hypertonic with Na+ exceeding 200 mEq/L",
+          "rationale": "Saliva is always hypotonic or at most approaches isotonicity at maximal flow; it is never hypertonic to plasma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B257",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Receptive Relaxation of the Gastric Fundus",
+      "stem": "When a person swallows a large meal, the proximal stomach (fundus and upper body) relaxes markedly to accommodate up to 1.5 L with minimal rise in intragastric pressure. What mediates receptive relaxation?",
+      "options": [
+        {
+          "text": "Gastrin release from antral G cells relaxing fundic smooth muscle",
+          "rationale": "Gastrin actually stimulates antral motility and HCl secretion rather than mediating receptive relaxation."
+        },
+        {
+          "text": "Sympathetic splanchnic reflex activating alpha-1 adrenergic receptors",
+          "rationale": "Receptive relaxation is a vagovagal reflex; truncal vagotomy impairs gastric accommodation."
+        },
+        {
+          "text": "Vagovagal reflex releasing VIP and nitric oxide onto fundic smooth muscle",
+          "rationale": "Distension of the pharynx/esophagus/stomach activates vagal afferents and vagal efferents that synapse on inhibitory VIP/NO myenteric neurons."
+        },
+        {
+          "text": "Secretin inhibition of duodenal interstitial cells of Cajal",
+          "rationale": "Secretin slows gastric emptying later in the intestinal phase, not immediate swallow-induced receptive relaxation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B258",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Gastric Parietal Cell Acid Secretion Pathways",
+      "stem": "Three physiological secretagogues stimulate gastric parietal cell H+/K+-ATPase insertion: acetylcholine (M3), gastrin (CCK-B), and histamine (H2). Which second messenger pairs correctly with these three receptors?",
+      "options": [
+        {
+          "text": "Histamine (H2) uses IP3/Ca2+; ACh (M3) uses Gi-coupled cAMP drop",
+          "rationale": "M3 is Gq-coupled, not Gi-coupled, and H2 elevates cAMP via Gs."
+        },
+        {
+          "text": "ACh (M3) and Histamine (H2) use cAMP; Gastrin (CCK-B) uses cGMP",
+          "rationale": "M3 and CCK-B are Gq-coupled (IP3/Ca2+), whereas H2 is Gs-coupled (cAMP)."
+        },
+        {
+          "text": "All three receptors signal exclusively via Gs-coupled cAMP elevation",
+          "rationale": "Only histamine H2 uses Gs/cAMP; ACh and gastrin use Gq/IP3/Ca2+."
+        },
+        {
+          "text": "ACh (M3) and Gastrin (CCK-B) use IP3/Ca2+; Histamine (H2) uses cAMP",
+          "rationale": "Because H2 (Gs/cAMP) potentiates the Gq/Ca2+ pathways of ACh and gastrin, H2 blockers (famotidine) substantially reduce gastrin- and vagally-stimulated acid secretion too."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B259",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Postprandial Alkaline Tide Mechanism",
+      "stem": "Following a large protein-rich meal, gastric venous blood and transiently even urine become slightly more alkaline (the 'alkaline tide'). What cellular transporter on the parietal cell basolateral membrane generates this alkaline tide?",
+      "options": [
+        {
+          "text": "Basolateral Na+/K+-ATPase pumping bicarbonate into capillaries",
+          "rationale": "Na+/K+-ATPase transports Na+ and K+, not bicarbonate."
+        },
+        {
+          "text": "Chief cell exocytosis of alkaline pepsinogen into portal veins",
+          "rationale": "Chief cells secrete pepsinogen apically into the gastric lumen, not into venous blood."
+        },
+        {
+          "text": "Apical H+/K+-ATPase secreting bicarbonate directly into gastric venous blood",
+          "rationale": "H+/K+-ATPase sits on the apical canalicular membrane secreting H+ into the stomach lumen."
+        },
+        {
+          "text": "Basolateral Cl-/HCO3- antiporter (AE2) exporting HCO3- into blood",
+          "rationale": "For every H+ pumped into the gastric lumen by H+/K+-ATPase, carbonic anhydrase generates one HCO3- that exits basolaterally into blood in exchange for Cl-."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B260",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Gastric Mucosal Barrier and Prostaglandin E2 Protection",
+      "stem": "Chronic NSAID use causes peptic ulcers by inhibiting gastric COX-1 synthesis of PGE2 and PGI2. How does PGE2 normally protect the gastric mucosa from luminal pH 1.5?",
+      "options": [
+        {
+          "text": "Directly neutralizes HCl via basic amine groups in prostaglandin rings",
+          "rationale": "Prostaglandins are lipid eicosanoids acting via GPCRs at nanomolar levels, not bulk chemical antacids."
+        },
+        {
+          "text": "Inhibits parietal cAMP (via Gi), boosts mucus/HCO3- secretion and blood flow",
+          "rationale": "Prostaglandins bind EP3 (Gi) on parietal cells to suppress H+ secretion while stimulating epithelial mucus-bicarbonate barrier and mucosal microvascular perfusion."
+        },
+        {
+          "text": "Destroys Helicobacter pylori urease inside the gastric mucus gel",
+          "rationale": "Prostaglandins provide cytoprotection independent of antimicrobial action against H. pylori."
+        },
+        {
+          "text": "Stimulates gastrin release from antral G cells to thicken mucosa",
+          "rationale": "Gastrin increases acid secretion; prostaglandins inhibit acid secretion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B261",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Phases of Gastric Acid Secretion: Cephalic, Gastric, Intestinal",
+      "stem": "Which phase accounts for the largest proportion (~60%) of total meal-stimulated gastric acid secretion, and which vagal neurotransmitter stimulates antral G cells (explaining why atropine fails to block gastrin release)?",
+      "options": [
+        {
+          "text": "Gastric phase (~60%); somatostatin stimulating ECL histamine release",
+          "rationale": "Somatostatin from D cells INHIBITS G cells, ECL cells, and parietal cells."
+        },
+        {
+          "text": "Gastric phase (~60%); gastrin-releasing peptide (GRP / bombesin)",
+          "rationale": "Food distension and amino acids/peptides drive ~60% of acid in the gastric phase; vagal postganglionic fibers release GRP (not ACh) onto G cells, making gastrin release atropine-resistant."
+        },
+        {
+          "text": "Intestinal phase (~60%); secretin stimulating parietal cells directly",
+          "rationale": "Intestinal phase contributes only ~5–10%, and secretin INHIBITS gastric acid secretion."
+        },
+        {
+          "text": "Cephalic phase (~60%); acetylcholine acting on G-cell M3 receptors",
+          "rationale": "Cephalic phase contributes ~30% of acid secretion, and vagal stimulation of G cells is mediated by GRP rather than ACh."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B262",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Zollinger-Ellison Syndrome and Secretin Stimulation Test",
+      "stem": "A 48-year-old man has refractory post-bulbar duodenal ulcers, watery diarrhea, and fasting serum gastrin of 1,200 pg/mL. Intravenous secretin causes a paradoxical surge in serum gastrin. What is the normal vs gastrinoma effect of secretin on G cells?",
+      "options": [
+        {
+          "text": "Secretin destroys circulating gastrin in normal plasma only",
+          "rationale": "Secretin regulates G-cell secretion via GPCRs rather than enzymatically degrading plasma gastrin."
+        },
+        {
+          "text": "Secretin stimulates somatostatin only in gastrinoma tissue",
+          "rationale": "Somatostatin suppresses gastrin, which would decrease rather than increase serum gastrin."
+        },
+        {
+          "text": "Normal antral G cells are inhibited by secretin; gastrinomas are stimulated",
+          "rationale": "Physiologically, secretin suppresses antral gastrin release; in gastrinoma (Zollinger-Ellison syndrome), tumor cells express aberrant secretin receptors that trigger massive gastrin release."
+        },
+        {
+          "text": "Normal antral G cells are stimulated by secretin; gastrinomas are inhibited",
+          "rationale": "Physiological secretin inhibits gastric acid and gastrin secretion."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B263",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Regulation of Gastric Emptying Rate",
+      "stem": "Which meal composition empties from the stomach MOST slowly, and which duodenal hormone is the strongest physiological inhibitor of gastric emptying in response to luminal long-chain fatty acids?",
+      "options": [
+        {
+          "text": "Low-fat protein broth; inhibited primarily by ghrelin",
+          "rationale": "Ghrelin is an orexigenic hormone that actually promotes gastric motility."
+        },
+        {
+          "text": "High-fat, hypertonic solid meal; inhibited primarily by CCK",
+          "rationale": "Long-chain fatty acids and monoglycerides in the duodenum trigger I-cell CCK release, which contracts the pylorus and relaxes the proximal stomach to slow emptying."
+        },
+        {
+          "text": "Pure water meal; inhibited primarily by gastrin-releasing peptide",
+          "rationale": "Water empties rapidly without triggering duodenal enterogastric braking reflexes."
+        },
+        {
+          "text": "Isotonic liquid carbohydrate meal; inhibited primarily by motilin",
+          "rationale": "Isotonic liquids empty fastest (exponentially), and motilin accelerates fasting emptying."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B264",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Pancreatic Exocrine Secretion: Secretin vs CCK",
+      "stem": "Acidic chyme (pH <4.5) and digested fat/protein enter the duodenum after a meal. How do secretin and cholecystokinin (CCK) differentially stimulate the exocrine pancreas?",
+      "options": [
+        {
+          "text": "Both secretin and CCK inhibit pancreatic bicarbonate to protect enzymes",
+          "rationale": "Pancreatic enzymes require alkaline duodenal pH (~7–8) created by secretin-driven HCO3-."
+        },
+        {
+          "text": "Secretin stimulates acinar enzymes (IP3); CCK stimulates ductal HCO3- (cAMP)",
+          "rationale": "This reverses the cellular targets and second messengers of secretin and CCK."
+        },
+        {
+          "text": "Secretin acts solely on gallbladder; CCK acts solely on gastric parietal cells",
+          "rationale": "CCK contracts the gallbladder and stimulates pancreatic acini, whereas secretin targets pancreatic and biliary ductal cells."
+        },
+        {
+          "text": "Secretin stimulates ductal HCO3-/water (cAMP); CCK stimulates acinar enzymes (IP3/Ca2+)",
+          "rationale": "Secretin binds centroacinar/ductal cells (Gs/cAMP -> CFTR + Cl-/HCO3- exchange) for alkaline juice; CCK binds acinar cells (Gq/IP3/Ca2+) for zymogen secretion (and potentiates secretin)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Secretin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537116/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B265",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Pancreatic Juice Electrolyte Composition vs Flow Rate",
+      "stem": "Unlike saliva (which is hypotonic), pancreatic juice is ALWAYS isotonic to plasma at all flow rates. How do pancreatic HCO3- and Cl- concentrations change as flow rate rises from basal to maximal secretin stimulation?",
+      "options": [
+        {
+          "text": "Cl- rises up to ~140 mEq/L while HCO3- falls to ~15 mEq/L",
+          "rationale": "High flow rate produces HCO3--rich, Cl--poor pancreatic juice, the exact opposite."
+        },
+        {
+          "text": "HCO3- rises up to ~140 mEq/L while Cl- falls reciprocally; Na+/K+ stay plasma-like",
+          "rationale": "Ductal cells secrete HCO3- via apical Cl-/HCO3- exchange fueled by CFTR Cl- recycling, so [HCO3-] + [Cl-] stays constant (~150 mEq/L) and isotonic."
+        },
+        {
+          "text": "K+ rises to 100 mEq/L while Na+ drops reciprocally",
+          "rationale": "Pancreatic K+ stays close to plasma (~4–5 mEq/L) regardless of flow rate."
+        },
+        {
+          "text": "Na+ drops to 20 mEq/L making high-flow pancreatic juice hypotonic",
+          "rationale": "Pancreatic Na+ and K+ remain virtually identical to plasma concentrations at all flow rates."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Secretin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537116/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B266",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Activation Cascade of Pancreatic Proteases",
+      "stem": "Pancreatic proteases are secreted as inactive zymogens to prevent autodigestion of the pancreas. Which duodenal brush-border enzyme initiates the entire protease activation cascade?",
+      "options": [
+        {
+          "text": "Gastric pepsin entering the duodenum to cleave chymotrypsinogen",
+          "rationale": "Pepsin is irreversibly inactivated above pH 5 in the alkaline duodenum."
+        },
+        {
+          "text": "Bile salts directly hydrolyzing procarboxypeptidase into active form",
+          "rationale": "Bile salts emulsify lipids and activate bile-salt-dependent lipase, not pancreatic protease zymogens."
+        },
+        {
+          "text": "Pancreatic amylase cleaving trypsin inhibitor inside acinar granules",
+          "rationale": "Alpha-amylase hydrolyzes alpha-1,4 glycosidic bonds in starch, not proteins."
+        },
+        {
+          "text": "Enterokinase (enteropeptidase) converting trypsinogen to trypsin",
+          "rationale": "Enterokinase on duodenal microvilli cleaves trypsinogen -> active trypsin, which then autocatalytically activates more trypsinogen, chymotrypsinogen, proelastase, and procarboxypeptidases."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B267",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Incretin Effect: GLP-1 and GIP",
+      "stem": "Oral glucose ingestion elicits a significantly greater insulin secretory response than an intravenous glucose infusion that produces the exact same arterial blood glucose profile. Which two gut hormones mediate this incretin effect?",
+      "options": [
+        {
+          "text": "Secretin (from S cells) and Motilin (from M cells)",
+          "rationale": "Secretin and motilin regulate pancreatic HCO3- and fasting MMCs rather than the postprandial incretin effect."
+        },
+        {
+          "text": "Ghrelin (from gastric X/A cells) and Peptide YY (from L cells)",
+          "rationale": "Ghrelin stimulates appetite and GH release; PYY induces satiety rather than acting as the classic incretin."
+        },
+        {
+          "text": "Gastrin (from G cells) and Somatostatin (from D cells)",
+          "rationale": "Somatostatin strongly INHIBITS insulin secretion."
+        },
+        {
+          "text": "GLP-1 (from ileal/colonic L cells) and GIP (from duodenal/jejunal K cells)",
+          "rationale": "Both GLP-1 and GIP bind beta-cell Gs receptors to amplify glucose-dependent insulin release; GLP-1 also suppresses glucagon and slows gastric emptying."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B268",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Somatostatin: Universal GI Inhibitory Hormone",
+      "stem": "Octreotide (a long-acting somatostatin analog) is used clinically for VIPomas, carcinoid syndrome, and variceal bleeding. Which cellular effect characterizes endogenous somatostatin from GI D cells?",
+      "options": [
+        {
+          "text": "Increases hepatic portal venous pressure via mesenteric vasodilation",
+          "rationale": "Somatostatin causes splanchnic vasoconstriction, LOWERING portal venous pressure."
+        },
+        {
+          "text": "Inhibits release of nearly all GI hormones, HCl, pancreatic juice, and splanchnic flow",
+          "rationale": "Somatostatin acts via Gi-coupled receptors to suppress gastrin, secretin, CCK, GIP, motilin, insulin, glucagon, gastric acid, and splanchnic blood flow."
+        },
+        {
+          "text": "Stimulates parietal acid secretion and gallbladder contraction",
+          "rationale": "Somatostatin inhibits both gastric acid secretion and gallbladder contraction (predisposing octreotide patients to gallstones)."
+        },
+        {
+          "text": "Accelerates small intestinal motility and secretory Cl- efflux",
+          "rationale": "Somatostatin slows GI transit and reduces intestinal fluid secretion."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B269",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Enterohepatic Circulation of Bile Salts",
+      "stem": "A patient with Crohn disease undergoes surgical resection of 100 cm of terminal ileum and subsequently develops steatorrhea, cholesterol gallstones, and calcium oxalate kidney stones. Why does terminal ileal resection deplete the bile salt pool?",
+      "options": [
+        {
+          "text": "Loss of terminal ileum abolishes duodenal secretin and CCK secretion",
+          "rationale": "Secretin (S cells) and CCK (I cells) reside in the duodenum and jejunum, not the terminal ileum."
+        },
+        {
+          "text": "Terminal ileum is the sole anatomical site of primary bile acid synthesis",
+          "rationale": "Primary bile acids (cholic and chenodeoxycholic acid) are synthesized from cholesterol in hepatocytes, not the ileum."
+        },
+        {
+          "text": "Terminal ileum produces pancreatic colipase needed for micelle breakdown",
+          "rationale": "Colipase is secreted by the exocrine pancreas, not the ileum."
+        },
+        {
+          "text": "Loss of apical Na+-bile acid cotransporters (ASBT) prevents 95% bile salt recycling",
+          "rationale": "Conjugated bile salts are actively reabsorbed almost exclusively in the terminal ileum via ASBT; losing this site overwhelms hepatic de novo synthesis, causing fat malabsorption and lithogenic bile."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B270",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Gallbladder Concentration of Bile",
+      "stem": "Hepatic bile is isotonic (~300 mOsm/L), and gallbladder bile after 10-fold concentration of bile salts, bilirubin, and cholesterol STILL remains isotonic (~300 mOsm/L). How does the gallbladder concentrate bile without raising osmolarity?",
+      "options": [
+        {
+          "text": "Actively absorbs Na+, Cl-, HCO3-, and water while bile salts form large micelles",
+          "rationale": "Iso-osmotic salt and water absorption shrinks volume; amphipathic bile salts aggregate into polymolecular micelles that exert far less osmotic pressure than free monomers."
+        },
+        {
+          "text": "Actively secretes pure water out of the gallbladder into portal blood",
+          "rationale": "Water always moves passively following active Na+/Cl- absorption, never by active water pumps."
+        },
+        {
+          "text": "Exchanges Na+ for urea to hold osmolarity fixed at 300 mOsm/L",
+          "rationale": "The gallbladder does not secrete urea into bile."
+        },
+        {
+          "text": "Enzymatically degrades bile salts into osmotically inert glycogen",
+          "rationale": "Bile salts are preserved intact in gallbladder bile for postprandial lipid emulsification."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B271",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Bile Salt Conjugation and Micelle Function",
+      "stem": "Why do hepatocytes conjugate primary bile acids with glycine or taurine before secreting them into bile canaliculi?",
+      "options": [
+        {
+          "text": "Converts bile salts into pancreatic lipase cofactors that digest starch",
+          "rationale": "Bile salts assist lipid emulsification and micellar solubilization, not starch digestion."
+        },
+        {
+          "text": "Lowers pKa so bile salts stay ionized, water-soluble, and trapped in proximal gut",
+          "rationale": "Conjugation lowers pKa from ~6 to ~2–4, keeping bile salts ionized at duodenal pH so they do not passively diffuse across proximal mucosa and remain available to form mixed micelles."
+        },
+        {
+          "text": "Allows bile salts to cross enterocytes by simple passive diffusion in duodenum",
+          "rationale": "Ionized conjugated bile salts are prevented from premature passive diffusion until active ASBT uptake in the terminal ileum."
+        },
+        {
+          "text": "Raises pKa above 9 so bile salts precipitate cholesterol in the duodenum",
+          "rationale": "Precipitating cholesterol would cause gallstones and impair lipid absorption."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B272",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Carbohydrate Digestion and Brush-Border Transporters",
+      "stem": "A patient with hereditary glucose-galactose malabsorption develops severe osmotic diarrhea on breast milk and sucrose, yet tolerates pure fructose normally. Which intestinal enterocyte transporter is mutated?",
+      "options": [
+        {
+          "text": "Apical facilitated fructose transporter (GLUT5)",
+          "rationale": "GLUT5 mutation would impair fructose absorption while sparing glucose and galactose."
+        },
+        {
+          "text": "Basolateral facilitated hexose uniporter (GLUT2)",
+          "rationale": "GLUT2 exits glucose, galactose, AND fructose basolaterally (mutated in Fanconi-Bickel syndrome)."
+        },
+        {
+          "text": "Apical Na+-glucose/galactose cotransporter (SGLT1)",
+          "rationale": "SGLT1 mediates apical uptake of glucose and galactose; fructose enters via a separate facilitated transporter (GLUT5), and all three exit basolaterally via GLUT2."
+        },
+        {
+          "text": "Luminal pancreatic alpha-amylase",
+          "rationale": "Alpha-amylase hydrolyzes starch polymers; lactose in breast milk is cleaved by brush-border lactase."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B273",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Protein Absorption: Oligopeptides via PepT1",
+      "stem": "A patient with Hartnup disease has defective neutral amino acid transport (B0AT1) in both gut and kidney, yet does not develop severe protein malnutrition. Why can enterocytes still absorb dietary neutral amino acids effectively?",
+      "options": [
+        {
+          "text": "Neutral amino acids are actively absorbed via basolateral SGLT1",
+          "rationale": "SGLT1 is an apical hexose transporter, not an amino acid transporter."
+        },
+        {
+          "text": "Intact dipeptides and tripeptides are absorbed via H+-coupled PepT1",
+          "rationale": "Enterocytes absorb a greater fraction of dietary protein as di-/tripeptides via apical H+-cotransporter PepT1 (driven by NHE3 H+ gradient) than as free amino acids, then hydrolyze them intracellularly."
+        },
+        {
+          "text": "Colonic bacteria synthesize and export essential amino acids to portal blood",
+          "rationale": "Colonic amino acid absorption is negligible compared to small intestinal PepT1 uptake."
+        },
+        {
+          "text": "Whole intact dietary proteins cross adult enterocytes by pinocytosis",
+          "rationale": "Intact protein uptake is significant only in neonates (colostral IgG), not quantitatively in adults."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B274",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Lipid Digestion: Role of Colipase and Chylomicrons",
+      "stem": "Why is pancreatic colipase essential for efficient triglyceride hydrolysis in the presence of bile salts in the duodenum?",
+      "options": [
+        {
+          "text": "Packages re-esterified triglycerides into chylomicrons inside Golgi",
+          "rationale": "Microsomal triglyceride transfer protein (MTP) and ApoB-48 assemble chylomicrons (defective in abetalipoproteinemia)."
+        },
+        {
+          "text": "Transports long-chain fatty acids directly into portal venous capillaries",
+          "rationale": "Long-chain fatty acids (>C12) are re-esterified into chylomicrons and enter intestinal LACTEALS (lymphatics); only medium/short-chain fatty acids enter portal blood directly."
+        },
+        {
+          "text": "Anchors pancreatic lipase to bile-salt-coated lipid droplets",
+          "rationale": "Bile salts emulsify fat droplets but physically displace pancreatic lipase from the oil-water interface; colipase binds both bile salts and lipase to restore lipase access."
+        },
+        {
+          "text": "Directly hydrolyzes sn-2 fatty acids from dietary triglycerides",
+          "rationale": "Pancreatic lipase cleaves sn-1 and sn-3 positions yielding 2-monoglyceride + 2 free fatty acids; colipase has no hydrolytic activity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B275",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Abetalipoproteinemia and Chylomicron Assembly",
+      "stem": "An infant with steatorrhea, acanthocytosis, fat-soluble vitamin (A, D, E, K) deficiency, and lipid-laden enterocytes on jejunal biopsy lacks plasma ApoB-48 and ApoB-100. Which dietary fat class can still be absorbed directly into portal blood?",
+      "options": [
+        {
+          "text": "Fat-soluble vitamin E (alpha-tocopherol) esters",
+          "rationale": "Vitamin E relies heavily on chylomicrons and VLDL for absorption and systemic delivery."
+        },
+        {
+          "text": "Cholesteryl esters and dietary plant sterols",
+          "rationale": "Cholesterol requires micellar uptake (NPC1L1) and chylomicron packaging."
+        },
+        {
+          "text": "Very-long-chain polyunsaturated triglycerides (C20–C24)",
+          "rationale": "Long-chain fatty acids strictly require chylomicron packaging and lacteal export."
+        },
+        {
+          "text": "Medium-chain triglycerides (MCTs, C6–C12 fatty acids)",
+          "rationale": "Medium- and short-chain fatty acids are water-soluble enough to diffuse across enterocytes directly into portal venous capillaries without needing micelles or chylomicrons."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B276",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Duodenal Iron Absorption and Hepcidin Regulation",
+      "stem": "Non-heme dietary iron is absorbed predominantly in the duodenum. Which sequence of apical reduction, apical uptake, basolateral export, and negative hormonal regulator is physiologically accurate?",
+      "options": [
+        {
+          "text": "DMT1 imports Fe3+; Ferroportin imports heme; Hepcidin upregulates ferroportin",
+          "rationale": "DMT1 transports divalent Fe2+ (not Fe3+), and hepcidin INHIBITS/degrades ferroportin."
+        },
+        {
+          "text": "Intrinsic factor binds Fe2+ in stomach; cubilin absorbs in terminal ileum",
+          "rationale": "Intrinsic factor and cubilin mediate vitamin B12 absorption, not iron."
+        },
+        {
+          "text": "Ferritin exports Fe2+ into portal plasma; transferrin stores iron in enterocytes",
+          "rationale": "Ferritin STORES iron inside enterocytes (sloughed if excess), while transferrin TRANSPORTS Fe3+ in plasma."
+        },
+        {
+          "text": "DcytB reduces Fe3+ to Fe2+; DMT1 imports; Ferroportin exports; Hepcidin degrades ferroportin",
+          "rationale": "Duodenal cytochrome B reduces ferric to ferrous iron for apical DMT1 uptake; basolateral ferroportin (oxidized by hephaestin to Fe3+ for transferrin) is internalized/degraded by hepatic hepcidin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B277",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Vitamin B12 Absorption Pathway (R-Binder, IF, Cubilin)",
+      "stem": "A patient with chronic pancreatitis and exocrine pancreatic insufficiency develops vitamin B12 malabsorption even though gastric parietal cells and terminal ileum are completely normal. Which step of B12 absorption fails?",
+      "options": [
+        {
+          "text": "Pancreatic proteases fail to cleave R-binder (haptocorrin) from B12 in duodenum",
+          "rationale": "In the stomach, B12 binds salivary R-binder; pancreatic proteases must digest R-binder in the duodenum so B12 can transfer to gastric intrinsic factor for ileal cubilin uptake."
+        },
+        {
+          "text": "Pancreatic amylase fails to cleave transcobalamin II in portal venous blood",
+          "rationale": "Transcobalamin II carries absorbed B12 in plasma after enterocyte exit."
+        },
+        {
+          "text": "Pancreatic lipase fails to incorporate B12 into mixed lipid micelles",
+          "rationale": "Vitamin B12 is a water-soluble vitamin and does not require lipid micelles."
+        },
+        {
+          "text": "Pancreatic bicarbonate fails to synthesize intrinsic factor in the duodenum",
+          "rationale": "Intrinsic factor is secreted by gastric parietal cells, not synthesized by pancreatic bicarbonate."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B278",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Intestinal Calcium Absorption and Calbindin-D9k",
+      "stem": "Active transcellular calcium absorption occurs predominantly in the duodenum under stimulation by calcitriol (1,25-(OH)2 vitamin D3). Which triad of enterocyte proteins is transcriptionally upregulated by calcitriol?",
+      "options": [
+        {
+          "text": "Apical TRPV6 channel, cytosolic calbindin-D9k, basolateral PMCA1b",
+          "rationale": "Calcitriol increases apical Ca2+ entry (TRPV6), intracellular buffering/shuttling (calbindin-D9k), and basolateral ATP-dependent extrusion (PMCA1b)."
+        },
+        {
+          "text": "Apical SGLT1, cytosolic ferritin, basolateral ferroportin",
+          "rationale": "SGLT1 transports glucose, and ferritin/ferroportin handle iron."
+        },
+        {
+          "text": "Apical ENaC, cytosolic aquaporin-2, basolateral NKCC1",
+          "rationale": "ENaC and AQP2 handle renal Na+ and water, not duodenal calcium."
+        },
+        {
+          "text": "Apical PepT1, cytosolic trypsin, basolateral GLUT2",
+          "rationale": "PepT1 and GLUT2 transport peptides and hexoses."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B279",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Secretory vs Osmotic Diarrhea Stool Osmolar Gap",
+      "stem": "A patient with voluminous watery diarrhea that persists despite 48 hours of fasting has stool Na+ 115 mEq/L, stool K+ 25 mEq/L, and stool osmolarity 290 mOsm/kg. What is the stool osmolar gap and diarrhea mechanism?",
+      "options": [
+        {
+          "text": "Stool osmolar gap = 10 mOsm/kg; malabsorptive steatorrhea from celiac disease",
+          "rationale": "Unabsorbed nutrients/sugars produce a high osmolar gap and improve upon fasting."
+        },
+        {
+          "text": "Stool osmolar gap = 150 mOsm/kg; secretory diarrhea from enterotoxigenic E. coli",
+          "rationale": "290 - 2(140) equals 10, not 150."
+        },
+        {
+          "text": "Stool osmolar gap = 10 mOsm/kg (<50); secretory diarrhea (e.g., VIPoma/cholera)",
+          "rationale": "Stool osmolar gap = 290 - 2(115 + 25) = 290 - 280 = 10 mOsm/kg; low gap (<50) and persistence during fasting confirm active electrolyte secretion (CFTR-driven Cl- efflux)."
+        },
+        {
+          "text": "Stool osmolar gap = 150 mOsm/kg (>100); osmotic diarrhea (e.g., lactase deficiency)",
+          "rationale": "Osmotic diarrhea has a wide stool osmolar gap (>100 mOsm/kg) due to unabsorbed solutes and STOPS with fasting."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B280",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Colonic Fluid and Electrolyte Handling",
+      "stem": "Approximately 9 L of fluid enters the GI tract daily (2 L ingested + 7 L secretions), yet only ~100–200 mL is excreted in stool. Where is the greatest volume absorbed, and what unique electrolyte exchange occurs in the colon?",
+      "options": [
+        {
+          "text": "Jejunum absorbs largest volume (~5 L); colon absorbs Na+/water and secretes K+/HCO3-",
+          "rationale": "Jejunum does the bulk of fluid absorption; colon uses aldosterone-sensitive ENaC to conserve final ~1.3 L of Na+/water while secreting K+ and HCO3-."
+        },
+        {
+          "text": "Colon absorbs largest volume (~7 L); jejunum secretes all potassium",
+          "rationale": "The small intestine (jejunum > ileum) absorbs >80% of GI fluid; the colon receives only ~1.5 L/day."
+        },
+        {
+          "text": "Ileum absorbs 100% of fluid; colon serves purely as an impermeable storage tube",
+          "rationale": "The colon actively absorbs ~1.3–1.4 L/day (up to 4–5 L/day maximal capacity) under aldosterone control."
+        },
+        {
+          "text": "Stomach absorbs largest volume (~5 L); duodenum absorbs remaining 4 L",
+          "rationale": "The stomach absorbs negligible water or electrolytes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B281",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Short-Chain Fatty Acids (SCFAs) in Colonocyte Physiology",
+      "stem": "Colonic microbiota ferment undigested dietary fiber into short-chain fatty acids (acetate, propionate, butyrate). Which SCFA serves as the primary oxidative metabolic fuel for healthy colonic epithelial cells?",
+      "options": [
+        {
+          "text": "Butyrate",
+          "rationale": "Butyrate provides ~70% of colonocyte energy needs, stimulates Na+/water absorption, and promotes mucosal barrier integrity (diversion colitis occurs when fecal stream/SCFAs are bypassed)."
+        },
+        {
+          "text": "Arachidonate",
+          "rationale": "Arachidonic acid is a C20 polyunsaturated precursor for eicosanoids."
+        },
+        {
+          "text": "Palmitate",
+          "rationale": "Palmitate is a long-chain (C16) fatty acid absorbed in the small intestine via chylomicrons."
+        },
+        {
+          "text": "Beta-hydroxybutyrate",
+          "rationale": "Beta-hydroxybutyrate is a hepatic ketone body used by brain/heart during starvation, not a colonic bacterial fermentation SCFA."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B282",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Defecation Reflex: Rectoanal Inhibitory Reflex (RAIR)",
+      "stem": "During anorectal manometry, inflating a balloon in the rectum normally causes transient relaxation of the internal anal sphincter (rectoanal inhibitory reflex). Which nerve plexus mediates this reflex, and in which disease is it absent?",
+      "options": [
+        {
+          "text": "Somatic pudendal nerve via nicotinic receptors; absent in myasthenia gravis",
+          "rationale": "Pudendal nerve controls the striated external anal sphincter, not the smooth muscle internal sphincter."
+        },
+        {
+          "text": "Intrinsic enteric (myenteric) plexus via NO/VIP; absent in Hirschsprung disease",
+          "rationale": "RAIR is an intrinsic enteric reflex requiring myenteric ganglion cells; absence of RAIR on manometry is a classic screening finding in Hirschsprung aganglionosis."
+        },
+        {
+          "text": "Sympathetic hypogastric nerve via alpha-1 receptors; absent in diabetic neuropathy",
+          "rationale": "Alpha-1 stimulation CONTRACTS the internal anal sphincter rather than relaxing it."
+        },
+        {
+          "text": "Vagus nerve (CN X) via muscarinic receptors; absent after truncal vagotomy",
+          "rationale": "Vagal parasympathetic innervation ends near the splenic flexure and does not supply the rectum."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B283",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Physiology",
+      "title": "Gastrocolic Reflex and Colonic Mass Movements",
+      "stem": "Ten minutes after eating breakfast, a healthy adult feels an urge to defecate due to strong propulsive colonic mass movements sweeping from the transverse colon to the rectum. What initiates this gastrocolic reflex?",
+      "options": [
+        {
+          "text": "Gastric distension and duodenal lipid/CCK triggering vagal/enteric pathways",
+          "rationale": "Meal entry into the stomach and duodenum triggers neural (parasympathetic/enteric) and hormonal (CCK, gastrin) signals that elicit colonic mass movements 1–3 times daily."
+        },
+        {
+          "text": "Massive release of somatostatin from colonic D cells",
+          "rationale": "Somatostatin inhibits gut motility rather than stimulating mass movements."
+        },
+        {
+          "text": "Direct arrival of undigested breakfast bolus in the sigmoid colon",
+          "rationale": "Small intestinal transit takes 3–5 hours; the gastrocolic reflex is neurohormonal and occurs within minutes."
+        },
+        {
+          "text": "Sudden cessation of colonic sympathetic tone during fasting",
+          "rationale": "The gastrocolic reflex is specifically triggered by eating, not fasting."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B284",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Vomiting Center and Chemoreceptor Trigger Zone (CTZ)",
+      "stem": "Cisplatin chemotherapy triggers severe nausea and vomiting by activating both intestinal enterochromaffin cells and the brainstem chemoreceptor trigger zone (area postrema). Why can circulating emetogens directly reach the area postrema?",
+      "options": [
+        {
+          "text": "Area postrema actively pumps toxins inward via P-glycoprotein",
+          "rationale": "P-glycoprotein exports xenobiotics out of the BBB; the area postrema simply has fenestrated capillaries."
+        },
+        {
+          "text": "Area postrema sits inside the gastric submucosa near parietal cells",
+          "rationale": "The area postrema is in the dorsal medulla, not the stomach wall."
+        },
+        {
+          "text": "Area postrema is a circumventricular organ outside the blood-brain barrier",
+          "rationale": "Located in the floor of the 4th ventricle lacking a tight BBB, the CTZ samples blood-borne toxins via D2, 5-HT3, and NK1 receptors and projects to the medullary NTS/vomiting center."
+        },
+        {
+          "text": "Area postrema is innervated solely by olfactory nerve (CN I) fibers",
+          "rationale": "The CTZ responds to blood-borne agents and vagal/vestibular inputs, not solely CN I."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B285",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Liver Acinus Metabolic Zonation (Zone 1 vs Zone 3)",
+      "stem": "In the Rappaport functional hepatic acinus, how do Zone 1 (periportal) and Zone 3 (pericentral / centrilobular) hepatocytes differ in oxygenation, metabolic specialization, and injury susceptibility?",
+      "options": [
+        {
+          "text": "Zone 1 performs exclusively anaerobic glycolysis and CYP450 detoxification",
+          "rationale": "CYP450 enzymes and susceptibility to hypoxic/toxic injury are concentrated in Zone 3."
+        },
+        {
+          "text": "Zone 1: highest O2, gluconeogenesis/urea; Zone 3: lowest O2, CYP450/ischemia-prone",
+          "rationale": "Zone 1 receives oxygenated blood first (oxidative metabolism, beta-oxidation, gluconeogenesis); Zone 3 is farthest from oxygen (glycolysis, lipogenesis, CYP450 bioactivation of acetaminophen/CCl4, ischemic necrosis)."
+        },
+        {
+          "text": "Zone 3: highest O2, gluconeogenesis; Zone 1: lowest O2, acetaminophen toxicity",
+          "rationale": "Blood flows from portal triad (Zone 1) toward central vein (Zone 3), so Zone 1 has the highest O2."
+        },
+        {
+          "text": "Zone 2 receives the highest arterial oxygen directly from hepatic veins",
+          "rationale": "Hepatic veins drain deoxygenated blood from Zone 3; hepatic artery enters at Zone 1."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B286",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Bilirubin Metabolism: Conjugation and Enterohepatic Urobilinogen",
+      "stem": "A newborn develops physiological unconjugated hyperbilirubinemia on day 3 of life, whereas a patient with Dubin-Johnson syndrome has conjugated hyperbilirubinemia and a black liver. Which transporter is defective in Dubin-Johnson syndrome?",
+      "options": [
+        {
+          "text": "Splenic heme oxygenase converting heme to biliverdin",
+          "rationale": "Heme oxygenase deficiency would reduce bilirubin formation rather than cause conjugated hyperbilirubinemia."
+        },
+        {
+          "text": "Sinusoidal OATP1B1/1B3 uptake transporters",
+          "rationale": "Combined OATP1B1/1B3 deficiency causes Rotor syndrome (normal liver color, no black pigment)."
+        },
+        {
+          "text": "Canalicular MRP2 (ABCC2) transporter exporting conjugated bilirubin into bile",
+          "rationale": "UGT1A1 conjugates bilirubin inside hepatocytes (defective in Gilbert/Crigler-Najjar); MRP2 pumps conjugated bilirubin into bile canaliculi (defective in Dubin-Johnson)."
+        },
+        {
+          "text": "Hepatic UDP-glucuronosyltransferase 1A1 (UGT1A1) enzyme",
+          "rationale": "UGT1A1 deficiency causes unconjugated hyperbilirubinemia (Gilbert or Crigler-Najjar syndrome), not conjugated."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B287",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Swallowing (Deglutition) Phases and Neural Control",
+      "stem": "Which phase of swallowing is strictly voluntary, and which cranial nerves provide the primary sensory afferent and motor efferent limbs for the involuntary pharyngeal phase?",
+      "options": [
+        {
+          "text": "Esophageal phase is voluntary; oral phase uses strictly autonomic vagus",
+          "rationale": "The oral phase is voluntary somatic control (CN V, VII, XII), while the esophageal phase is involuntary."
+        },
+        {
+          "text": "All three phases are strictly involuntary reflexes mediated by CN XI",
+          "rationale": "The oral phase is under voluntary cortical control, and CN XI supplies sternocleidomastoid/trapezius."
+        },
+        {
+          "text": "Oral phase is voluntary; pharyngeal phase uses CN IX/X afferents and CN IX/X/XII efferents",
+          "rationale": "The oral preparatory/propulsive phase is voluntary; once the bolus hits tonsillar pillars, the medullary swallowing center coordinates epiglottic closure, respiration arrest, and UES relaxation via CN V, IX, X, XII."
+        },
+        {
+          "text": "Pharyngeal phase is voluntary; esophageal phase uses CN VII solely",
+          "rationale": "Both pharyngeal and esophageal phases are involuntary reflexes."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B288",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Dumping Syndrome Pathophysiology After Gastrectomy",
+      "stem": "Thirty minutes after eating a sweet meal, a patient who underwent Roux-en-Y gastric bypass develops abdominal cramping, diarrhea, flushing, dizziness, and tachycardia (early dumping). What drives early dumping versus late dumping (2–3 hours later)?",
+      "options": [
+        {
+          "text": "Early: reactive hypoglycemia; Late: hyperosmolar fluid shift into stomach",
+          "rationale": "This reverses the timing and mechanisms of early (15–30 min) and late (2–3 hr) dumping."
+        },
+        {
+          "text": "Early: vagal bronchospasm; Late: acute pancreatic zymogen necrosis",
+          "rationale": "Dumping affects gut fluid shifts and glycemic kinetics, not bronchospasm or pancreatic necrosis."
+        },
+        {
+          "text": "Early: hyperosmolar jejunal fluid shift + VIP/bradykinin; Late: reactive hyperinsulinemic hypoglycemia",
+          "rationale": "Rapid delivery of hyperosmolar chyme pulls plasma water into the jejunum (hypovolemia/vasomotor symptoms); rapid glucose absorption then triggers exaggerated GLP-1/insulin surge causing late hypoglycemia."
+        },
+        {
+          "text": "Early: massive gastrinoma acid secretion; Late: bile salt cholestasis",
+          "rationale": "Dumping syndrome is a mechanical/osmotic and incretin complication of lost pyloric regulation, not gastrinoma."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B289",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Ghrelin vs Leptin vs Peptide YY in Appetite Control",
+      "stem": "A patient's plasma ghrelin peaks sharply just before meals and plunges after eating. Where is ghrelin principally produced, and which hypothalamic arcuate nucleus neurons does it activate?",
+      "options": [
+        {
+          "text": "White adipose tissue; activates anorexigenic POMC/CART neurons",
+          "rationale": "Adipocytes secrete leptin (anorexigenic), not ghrelin."
+        },
+        {
+          "text": "Gastric oxyntic fundus (X/A-like cells); activates orexigenic NPY/AgRP neurons",
+          "rationale": "Ghrelin stimulates NPY/AgRP neurons in the arcuate nucleus to increase appetite (and stimulates pituitary GH release); leptin and PYY inhibit NPY/AgRP and activate anorexigenic POMC/CART neurons."
+        },
+        {
+          "text": "Distal ileal L cells; inhibits orexigenic NPY/AgRP neurons",
+          "rationale": "Ileal/colonic L cells secrete PYY and GLP-1, which suppress appetite."
+        },
+        {
+          "text": "Pancreatic beta cells; activates ventromedial satiety center directly",
+          "rationale": "Beta cells secrete insulin and amylin, which promote satiety rather than hunger."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B290",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Gastric Intrinsic Factor and Pernicious Anemia",
+      "stem": "Autoimmune destruction of gastric oxyntic mucosa in pernicious anemia leads to achlorhydria, hypergastrinemia, and megaloblastic anemia. Why is fasting serum gastrin markedly elevated in pernicious anemia?",
+      "options": [
+        {
+          "text": "Vitamin B12 deficiency directly stimulates pancreatic gastrin synthesis",
+          "rationale": "Hypergastrinemia results from achlorhydria (loss of acid feedback), not B12 deficiency itself."
+        },
+        {
+          "text": "Autoantibodies directly activate gastrin receptors on antral G cells",
+          "rationale": "Autoantibodies target parietal cell H+/K+-ATPase and intrinsic factor, not G-cell receptors."
+        },
+        {
+          "text": "Loss of intrinsic factor prevents renal clearance of circulating gastrin",
+          "rationale": "Gastrin is elevated due to uninhibited antral secretion, not impaired renal clearance."
+        },
+        {
+          "text": "Absence of luminal H+ removes negative feedback inhibition on antral G cells",
+          "rationale": "Normally, gastric pH <3 stimulates antral D cells to release somatostatin, inhibiting G cells; without parietal acid, uninhibited antral G cells hypersecrete gastrin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B291",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "VIPoma (Verner-Morrison / WDHA Syndrome) Physiology",
+      "stem": "A 54-year-old woman presents with 6 L/day of watery diarrhea, hypokalemia (K+ 2.4 mEq/L), achlorhydria, and metabolic acidosis. Which intestinal signaling pathway is overactivated by vasoactive intestinal peptide (VIP)?",
+      "options": [
+        {
+          "text": "Gi-coupled cAMP suppression closing apical SGLT1 cotransporters",
+          "rationale": "VIP raises cAMP via Gs rather than lowering it via Gi."
+        },
+        {
+          "text": "Stimulation of colonic aldosterone receptors causing hyperkalemia",
+          "rationale": "VIPoma causes severe HYPOkalemia from massive GI potassium wasting."
+        },
+        {
+          "text": "Direct activation of gastric parietal H+/K+-ATPase causing acid diarrhea",
+          "rationale": "VIP INHIBITS gastric acid secretion (producing achlorhydria), unlike gastrinoma."
+        },
+        {
+          "text": "Gs-coupled cAMP elevation opening crypt apical CFTR Cl- channels",
+          "rationale": "VIP activates enterocyte adenylyl cyclase -> high cAMP -> opens CFTR Cl- channels (driving massive Na+/water secretion) while also inhibiting gastric acid secretion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B292",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Splanchnic Circulation and Postprandial Hyperemia",
+      "stem": "Following a meal, intestinal mucosal blood flow increases by 100–150% to support nutrient absorption. Which combined local factors drive this postprandial splanchnic hyperemia?",
+      "options": [
+        {
+          "text": "Massive sympathetic alpha-1 activation constricting mesenteric arterioles",
+          "rationale": "Alpha-1 activation causes splanchnic vasoconstriction (shunting blood away during exercise/shock)."
+        },
+        {
+          "text": "Adenosine, local hyperosmolarity, CCK/secretin, and submucosal VIP/NO",
+          "rationale": "Active nutrient transport consumes ATP (releasing adenosine), absorbed solutes raise interstitial osmolarity, and GI hormones/Meissner plexus release vasodilators."
+        },
+        {
+          "text": "Circulating vasopressin (ADH) and angiotensin II surging after meals",
+          "rationale": "Both vasopressin and angiotensin II are potent splanchnic vasoconstrictors."
+        },
+        {
+          "text": "Hypoxic pulmonary vasoconstriction redirecting venous return to gut",
+          "rationale": "HPV operates strictly within pulmonary arterioles."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B293",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Hepatic Portal Vein vs Hepatic Artery Blood Supply",
+      "stem": "The liver has a unique dual blood supply (~1,500 mL/min total). What approximate fractions of hepatic blood flow and hepatic oxygen delivery are supplied by the portal vein versus the hepatic artery?",
+      "options": [
+        {
+          "text": "Portal vein: ~25% of flow and ~10% of O2; Hepatic artery: ~75% of flow and ~90% of O2",
+          "rationale": "The portal vein carries roughly three-quarters of total hepatic blood volume, not one-quarter."
+        },
+        {
+          "text": "Portal vein: ~75% of flow and ~50% of O2; Hepatic artery: ~25% of flow and ~50% of O2",
+          "rationale": "Because portal venous blood is partially deoxygenated (from GI tract/spleen), it delivers 75% of volume but only ~50% of O2; well-oxygenated hepatic arterial blood provides ~25% of volume and ~50% of O2."
+        },
+        {
+          "text": "Portal vein: ~95% of flow and ~95% of O2; Hepatic artery supplies only bile ducts",
+          "rationale": "The hepatic artery supplies ~25% of flow and ~50% of oxygen (and exclusively perfuses the biliary tree)."
+        },
+        {
+          "text": "Portal vein: ~50% of flow and ~0% of O2; Hepatic artery supplies 100% of O2",
+          "rationale": "Portal blood still has ~70–85% O2 saturation and provides roughly half of hepatic oxygen."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B294",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Celiac Disease and Malabsorption Physiology",
+      "stem": "A patient with untreated celiac disease (proximal small intestinal villous atrophy) develops iron-deficiency anemia, folate deficiency, and osteomalacia, while serum vitamin B12 remains normal. Why is B12 typically spared early?",
+      "options": [
+        {
+          "text": "Gluten antibodies enhance cubilin expression in the jejunum",
+          "rationale": "Cubilin-mediated B12 uptake is localized to the terminal ileum, not enhanced in the jejunum."
+        },
+        {
+          "text": "Colonic bacteria supply all required daily vitamin B12 via portal vein",
+          "rationale": "Bacterial B12 synthesized in the colon cannot be absorbed because cubilin receptors lie upstream in the terminal ileum."
+        },
+        {
+          "text": "Iron, folate, and calcium absorb in duodenum/jejunum; B12 absorbs in terminal ileum",
+          "rationale": "Celiac disease predominantly damages the duodenum and proximal jejunum, sparing the distal terminal ileum where IF-B12 complexes and bile salts are absorbed."
+        },
+        {
+          "text": "Vitamin B12 is absorbed directly across the intact gastric mucosa",
+          "rationale": "B12 requires terminal ileal cubilin receptors and is not absorbed across the stomach."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B295",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Small Intestinal Segmentation vs Peristalsis",
+      "stem": "During the fed (postprandial) state in the small intestine, what is the predominant motility pattern that maximizes chyme exposure to brush-border enzymes and mucosal absorptive surfaces?",
+      "options": [
+        {
+          "text": "Haustral mass movements sweeping contents to the rectum",
+          "rationale": "Haustra and mass movements are characteristic of the large intestine (colon)."
+        },
+        {
+          "text": "Phase III migrating motor complexes sweeping every 5 minutes",
+          "rationale": "MMCs occur only in the fasting state (every 90–120 min) and stop upon eating."
+        },
+        {
+          "text": "Complete electrical quiescence of interstitial cells of Cajal",
+          "rationale": "ICCs remain active continuously; feeding triggers spike potentials atop slow waves."
+        },
+        {
+          "text": "Rhythmic segmentation contractions of circular smooth muscle",
+          "rationale": "Alternating localized ring-like contractions of circular muscle chop and mix chyme back and forth without rapid aboral propulsion, maximizing digestion and absorption."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B296",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Intestinal Brush-Border Disaccharidases: Lactose Intolerance",
+      "stem": "An adult develops bloating, flatulence, and acidic watery diarrhea after drinking milk due to adult-onset hypolactasia. Why does stool pH drop below 5.5 and breath hydrogen rise?",
+      "options": [
+        {
+          "text": "Lactose activates CFTR chloride channels in colonic crypts",
+          "rationale": "Lactose causes OSMOTIC diarrhea (high stool osmolar gap), not CFTR-mediated secretory diarrhea."
+        },
+        {
+          "text": "Lactose directly stimulates parietal cell HCl hypersecretion into the colon",
+          "rationale": "Gastric acid is neutralized in the duodenum and does not cause acidic stool in lactose intolerance."
+        },
+        {
+          "text": "Colonic enterocytes actively secrete hydrogen gas via Na+/H+ exchangers",
+          "rationale": "Human cells cannot generate molecular H2 gas; breath H2 is strictly from bacterial carbohydrate fermentation."
+        },
+        {
+          "text": "Unabsorbed lactose draws water osmotically and is fermented by colonic bacteria to H2 and organic acids",
+          "rationale": "Lack of brush-border lactase leaves lactose intact in the lumen; colonic flora ferment it into lactic/short-chain fatty acids (acidic stool), CO2, and H2 gas (positive H2 breath test)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B297",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Physiology",
+      "title": "Cephalic-Phase Vagal Control of Saliva and Gastric Juice",
+      "stem": "Unlike most autonomic organs where sympathetic and parasympathetic systems act purely antagonistically, how do BOTH parasympathetic and sympathetic nerves affect salivary gland secretion?",
+      "options": [
+        {
+          "text": "Both stimulate secretion: parasympathetic produces copious watery saliva; sympathetic produces scant thick mucous saliva",
+          "rationale": "Parasympathetic (CN VII/IX via M3/IP3) drives high-volume serous saliva and vasodilation; sympathetic (beta-1/cAMP + alpha-1) drives small-volume protein/mucus-rich saliva."
+        },
+        {
+          "text": "Sympathetic completely halts all protein secretion while dilating ducts",
+          "rationale": "Sympathetic beta-adrenergic stimulation increases amylase and mucin exocytosis."
+        },
+        {
+          "text": "Neither autonomic division affects salivation because gastrin controls it",
+          "rationale": "Salivary glands are regulated almost exclusively by autonomic nerves, NOT GI hormones."
+        },
+        {
+          "text": "Parasympathetic completely halts salivation; sympathetic produces watery saliva",
+          "rationale": "Parasympathetic stimulation is the primary driver of abundant watery salivation."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — StatPearls Physiology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430685/",
+          "locator": "Gastrointestinal Physiology",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B298",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Gastric Chief Cells and Pepsinogen Activation",
+      "stem": "Gastric chief cells in the oxyntic corpus/fundus secrete pepsinogen. What is the optimal pH range for pepsin proteolytic activity, and what happens to pepsin when chyme enters the duodenum?",
+      "options": [
+        {
+          "text": "Optimal pH 1.8–3.5; irreversibly inactivated when duodenal HCO3- raises pH >5",
+          "rationale": "Luminal HCl (pH <3) triggers autocatalytic cleavage of pepsinogen to pepsin; pancreatic HCO3- neutralizes duodenal pH >5–7, permanently denaturing pepsin."
+        },
+        {
+          "text": "Optimal pH 7.4–8.0; activated by pancreatic enterokinase in duodenum",
+          "rationale": "Alkaline pH 7.4–8.0 and enterokinase activation apply to pancreatic trypsin, not gastric pepsin."
+        },
+        {
+          "text": "Optimal pH 1.8–3.5; continues digesting 90% of proteins inside the ileum",
+          "rationale": "Pepsin initiates only ~10–20% of protein digestion in the stomach and is inactivated in the duodenum."
+        },
+        {
+          "text": "Optimal pH 5.0–6.5; requires bile salts as an obligatory cofactor",
+          "rationale": "Pepsin works in strongly acidic gastric juice without requiring bile salts."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Stomach",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535425/",
+          "locator": "Mechanism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B299",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Brunner Glands of the Duodenum",
+      "stem": "Where are Brunner glands anatomically located, and what is their primary physiological function?",
+      "options": [
+        {
+          "text": "Muscularis externa of jejunum; generate basic electrical rhythm",
+          "rationale": "Interstitial cells of Cajal generate BER, not Brunner glands."
+        },
+        {
+          "text": "Lamina propria of terminal ileum; secrete IgA and intrinsic factor",
+          "rationale": "Peyer patches sit in the ileal submucosa for mucosal immunity; gastric parietal cells secrete intrinsic factor."
+        },
+        {
+          "text": "Submucosa of proximal duodenum; secrete alkaline mucin/HCO3- against gastric acid",
+          "rationale": "Brunner glands sit in the duodenal submucosa (stimulated by vagus, secretin, and tactile chyme) and secrete thick alkaline mucus to protect duodenal mucosa from acidic chyme."
+        },
+        {
+          "text": "Mucosa of gastric antrum; secrete gastrin and somatostatin",
+          "rationale": "G cells and D cells reside in gastric antral glands, not duodenal submucosal Brunner glands."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Secretin",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537116/",
+          "locator": "Cellular Level",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5B300",
+      "unitId": "W5B-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Physiology",
+      "title": "Ileocecal Valve Reflex Control",
+      "stem": "What combination of proximal and distal stimuli relaxes versus contracts the ileocecal sphincter to coordinate emptying of ileal chyme into the cecum?",
+      "options": [
+        {
+          "text": "Gastrin and ileal distension relax it; cecal distension contracts it",
+          "rationale": "Eating (gastroileal reflex/gastrin) and ileal stretch open the ileocecal sphincter to propel chyme into the cecum, whereas cecal fullness closes it to prevent bacterial reflux."
+        },
+        {
+          "text": "It remains permanently open with zero muscular sphincter tone",
+          "rationale": "The ileocecal sphincter maintains tonic smooth muscle closure regulated by enteric reflexes."
+        },
+        {
+          "text": "Cecal distension relaxes it; ileal distension and gastrin contract it",
+          "rationale": "Relaxing upon cecal distension would allow colonic fecal flora to reflux into the sterile ileum."
+        },
+        {
+          "text": "Secretin opens it maximally; parasympathetic vagal firing seals it shut",
+          "rationale": "Gastrin and parasympathetic drive promote ileocecal opening, not sealing."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Gastrointestinal Hormonal Control",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537284/",
+          "locator": "Function",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1919 @@
+{
+  "module": "swarm-medicine-crr-part07",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5F301",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Massive (High-Risk) Pulmonary Embolism Therapy",
+      "stem": "A 61-year-old woman 10 days after knee arthroplasty presents with syncope, BP 74/46 mmHg, HR 132/min, SpO2 84%, and JVP 16 cm H2O. Bedside echo shows a severely dilated right ventricle with McConnell sign; CTPA confirms a saddle pulmonary embolus. She has no bleeding contraindications. What is the immediate definitive therapy?",
+      "options": [
+        {
+          "text": "Inferior vena cava filter placement alone",
+          "rationale": "IVC filters do not dissolve the existing saddle embolus causing obstructive shock."
+        },
+        {
+          "text": "Systemic intravenous thrombolysis",
+          "rationale": "High-risk (massive) PE with persistent hypotension (SBP < 90 mmHg for >= 15 min) or shock mandates immediate systemic fibrinolysis (alteplase 100 mg IV over 2 hours) plus anticoagulation."
+        },
+        {
+          "text": "High-volume 4 L crystalloid fluid resuscitation",
+          "rationale": "Excessive fluid boluses overdistend the failing RV, bowing the septum into the LV and worsening cardiogenic shock."
+        },
+        {
+          "text": "Oral apixaban monotherapy without lysis",
+          "rationale": "Oral anticoagulation alone does not rapidly relieve acute RV outflow obstruction in hemodynamic collapse."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F302",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "PERC Rule Exclusion of Pulmonary Embolism",
+      "stem": "A 32-year-old woman presents with mild pleuritic chest pain. Wells score is 0 (low pretest probability). Her HR is 82/min, SpO2 is 99%, no hemoptysis, no unilateral leg swelling, no estrogen use, no prior VTE, and no recent surgery/trauma. What is the next best step?",
+      "options": [
+        {
+          "text": "Start empiric enoxaparin and order V/Q scan",
+          "rationale": "Empiric anticoagulation is unwarranted when PERC excludes PE."
+        },
+        {
+          "text": "No further testing",
+          "rationale": "When clinical pretest probability is low (< 15%) and all 8 PERC criteria are negative (age < 50, HR < 100, SpO2 >= 95%, no hemoptysis, estrogen, prior VTE, surgery/trauma, or leg swelling), PE is safely ruled out without even a D-dimer."
+        },
+        {
+          "text": "Order quantitative serum D-dimer assay",
+          "rationale": "PERC specifically avoids unnecessary D-dimer testing and false-positive downstream CTs."
+        },
+        {
+          "text": "Order stat CT pulmonary angiography",
+          "rationale": "CTPA exposes a PERC-negative low-risk patient to unnecessary radiation and contrast."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F303",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "High Pretest Probability PE Diagnostic Algorithm",
+      "stem": "A 58-year-old man with active colon cancer, unilateral calf swelling, HR 118/min, and sudden dyspnea has a Wells score of 7.5 (PE likely). His creatinine is 0.9 mg/dL. What is the appropriate diagnostic test?",
+      "options": [
+        {
+          "text": "Check serum D-dimer before any imaging",
+          "rationale": "D-dimer is only used to rule out PE in low or intermediate ('PE unlikely') probability patients."
+        },
+        {
+          "text": "Perform spirometry and bronchodilator test",
+          "rationale": "Spirometry has no role in diagnosing acute pulmonary embolism."
+        },
+        {
+          "text": "Apply PERC rule to defer imaging",
+          "rationale": "PERC is strictly invalid in intermediate- or high-probability patients."
+        },
+        {
+          "text": "Immediate CT pulmonary angiography",
+          "rationale": "In high pretest probability ('PE likely', Wells > 4), a negative D-dimer does not safely exclude PE; proceed directly to CTPA (and start anticoagulation while awaiting imaging if no bleeding risk)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F304",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "PE Most Common ECG Finding & S1Q3T3",
+      "stem": "A 54-year-old woman presents with acute dyspnea and pleuritic pain from acute pulmonary embolism. What is the MOST COMMON electrocardiographic abnormality in acute PE?",
+      "options": [
+        {
+          "text": "Diffuse concave ST elevation with PR depression",
+          "rationale": "Diffuse ST elevation and PR depression characterize acute fibrinous pericarditis."
+        },
+        {
+          "text": "Complete third-degree AV nodal block",
+          "rationale": "Complete heart block is not a typical manifestation of acute pulmonary embolism."
+        },
+        {
+          "text": "Sinus tachycardia (most frequent ECG finding)",
+          "rationale": "Sinus tachycardia is the most common ECG finding in acute PE; S1Q3T3 (McGinn-White sign) reflects acute cor pulmonale and is specific but present in < 20% of cases."
+        },
+        {
+          "text": "Classic S1Q3T3 pattern in > 80% of cases",
+          "rationale": "S1Q3T3 is insensitive and appears in a minority of acute PE presentations."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F305",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Chest X-Ray Classic Eponyms in Acute PE",
+      "stem": "A 62-year-old man with acute pulmonary embolism has a chest radiograph showing a peripheral, pleural-based wedge-shaped opacity in the right lower lobe with its apex pointing toward the hilum. What is this radiologic sign?",
+      "options": [
+        {
+          "text": "Luftsichel sign of upper lobe collapse",
+          "rationale": "Luftsichel sign is a periaortic air crescent seen in left upper lobe collapse."
+        },
+        {
+          "text": "Kerley B lines of septal edema",
+          "rationale": "Kerley B lines represent interstitial edema in left heart failure."
+        },
+        {
+          "text": "Hampton hump indicating pulmonary infarction",
+          "rationale": "Hampton hump is a peripheral wedge-shaped opacity representing pulmonary infarction, whereas Westermark sign is focal oligemia distal to an embolus and Fleischner sign is an enlarged central pulmonary artery."
+        },
+        {
+          "text": "Westermark sign of focal hyperlucency",
+          "rationale": "Westermark sign denotes focal vascular oligemia (hyperlucency) distal to the occluded artery."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F306",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "PE in Pregnancy Diagnostic & Anticoagulant Choice",
+      "stem": "A 29-year-old woman at 26 weeks gestation presents with sudden dyspnea, tachycardia (HR 118/min), and SpO2 91%. Bilateral lower-extremity compression ultrasound is negative, and chest X-ray is normal. Which anticoagulant is preferred for confirmed VTE in pregnancy?",
+      "options": [
+        {
+          "text": "Oral warfarin titrated to INR 2.5",
+          "rationale": "Warfarin crosses the placenta causing embryopathy and fetal intracranial hemorrhage."
+        },
+        {
+          "text": "Oral aspirin 325 mg once daily",
+          "rationale": "Aspirin is completely inadequate for treating acute venous thromboembolism."
+        },
+        {
+          "text": "Subcutaneous low-molecular-weight heparin (enoxaparin)",
+          "rationale": "LMWH does not cross the placenta, has predictable dosing, and lowers HIT/osteoporosis risk versus UFH; warfarin (teratogenic) and DOACs (cross placenta) are avoided in pregnancy."
+        },
+        {
+          "text": "Oral apixaban 10 mg twice daily",
+          "rationale": "Direct oral anticoagulants cross the placenta and are contraindicated during pregnancy."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F307",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cancer-Associated VTE Preferred Anticoagulation",
+      "stem": "A 63-year-old man with metastatic pancreatic adenocarcinoma develops an acute segmental pulmonary embolism. He has no luminal GI or GU mucosal tumor and normal renal function. Which anticoagulant class is preferred first-line?",
+      "options": [
+        {
+          "text": "Inferior vena cava filter without anticoagulation",
+          "rationale": "IVC filters without anticoagulation increase DVT recurrence and are reserved for absolute bleeding contraindications."
+        },
+        {
+          "text": "Dual antiplatelet therapy with clopidogrel",
+          "rationale": "Antiplatelets do not prevent venous thromboembolism recurrence."
+        },
+        {
+          "text": "Oral warfarin monotherapy for 3 months",
+          "rationale": "Warfarin has higher recurrent VTE rates in active malignancy compared with DOACs and LMWH."
+        },
+        {
+          "text": "Oral Factor Xa inhibitor",
+          "rationale": "CARAVAGGIO, Hokusai-VTE, and SELECT-D trials established oral Factor Xa inhibitors (apixaban, edoxaban, rivaroxaban) or LMWH as first-line over warfarin; LMWH is preferred over rivaroxaban/edoxaban in unresected luminal GI tumors due to bleeding risk."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F308",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Provoked vs Unprovoked PE Duration of Therapy",
+      "stem": "A 48-year-old man develops a proximal DVT and segmental PE 2 weeks after total hip replacement (major transient surgical risk factor). He has no malignancy or thrombophilia. What is the standard duration of therapeutic anticoagulation?",
+      "options": [
+        {
+          "text": "Three months of therapeutic anticoagulation",
+          "rationale": "VTE provoked by a major transient risk factor (surgery, immobilization) carries a very low recurrence risk (~1–3%/year) and requires 3 months of anticoagulation, whereas unprovoked VTE warrants extended/indefinite therapy if bleeding risk is low."
+        },
+        {
+          "text": "Four weeks of therapeutic anticoagulation",
+          "rationale": "Less than 3 months leads to unacceptably high early VTE recurrence."
+        },
+        {
+          "text": "Mandatory lifelong anticoagulation for all",
+          "rationale": "Lifelong anticoagulation is reserved for unprovoked VTE, recurrent VTE, or persistent risk factors like active cancer."
+        },
+        {
+          "text": "Two weeks of subcutaneous enoxaparin only",
+          "rationale": "Two weeks is grossly insufficient for acute pulmonary embolism."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F309",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "IVC Filter True Indication",
+      "stem": "A 67-year-old man with an acute proximal femoral DVT and segmental PE suffers a massive acute intracerebral hemorrhage 24 hours after starting heparin. What is the appropriate intervention to prevent further lethal PE?",
+      "options": [
+        {
+          "text": "Place a retrievable inferior vena cava filter",
+          "rationale": "An absolute contraindication to anticoagulation (such as active intracranial hemorrhage) in a patient with acute proximal DVT/PE is the primary Class I indication for a retrievable IVC filter."
+        },
+        {
+          "text": "Perform systemic alteplase thrombolysis",
+          "rationale": "Thrombolysis is absolutely contraindicated in acute intracranial hemorrhage."
+        },
+        {
+          "text": "Switch heparin to oral rivaroxaban",
+          "rationale": "All systemic anticoagulants are contraindicated during acute intracerebral hemorrhage."
+        },
+        {
+          "text": "Continue low-dose heparin infusion anyway",
+          "rationale": "Continuing anticoagulation during active intracerebral hemorrhage is fatal."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F310",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Fat Embolism Syndrome Classic Triad",
+      "stem": "Thirty-six hours after a closed femoral shaft fracture, a 24-year-old man develops acute hypoxemia (SpO2 85%), confusion/agitation, tachycardia, fever, and petechial rash across his anterior chest, axillae, and conjunctivae. What is the diagnosis and primary treatment?",
+      "options": [
+        {
+          "text": "Fat embolism syndrome; supportive care and fixation",
+          "rationale": "The classic triad of hypoxemia, neurologic changes, and petechial rash 24–72 hours after long-bone fracture defines fat embolism syndrome; treatment is supportive (oxygen/ventilation) plus early surgical fracture stabilization."
+        },
+        {
+          "text": "Meningococcemia; immediate thrombolysis",
+          "rationale": "Timing 36 hours post-femur fracture with hypoxemia and axillary/conjunctival petechiae is classic fat embolism."
+        },
+        {
+          "text": "Acute septic shock; high-dose heparin drip",
+          "rationale": "Heparin has no proven benefit in fat embolism syndrome and increases bleeding from fractures."
+        },
+        {
+          "text": "Heparin-induced thrombocytopenia; argatroban",
+          "rationale": "HIT causes thrombosis 5–10 days after heparin exposure rather than axillary petechiae and acute hypoxemia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F311",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Chronic Thromboembolic Pulmonary Hypertension (CTEPH)",
+      "stem": "A 55-year-old woman has persistent exertional dyspnea 6 months after an acute PE despite adequate anticoagulation. Echocardiogram estimates PASP 68 mmHg. What is the most sensitive screening test for CTEPH, and what is the only potentially curative treatment?",
+      "options": [
+        {
+          "text": "V/Q scan screening; pulmonary thromboendarterectomy",
+          "rationale": "Ventilation-perfusion (V/Q) scanning has ~97% sensitivity for CTEPH (superior to CTPA for screening), and surgical pulmonary thromboendarterectomy (PTE) is the definitive curative treatment (riociguat is used if inoperable)."
+        },
+        {
+          "text": "CTPA alone; stop all anticoagulation",
+          "rationale": "Lifelong anticoagulation is mandatory in CTEPH, and V/Q scan is the preferred initial screen."
+        },
+        {
+          "text": "Serum D-dimer; oral aspirin monotherapy",
+          "rationale": "D-dimer is insensitive for chronic organized clot, and aspirin cannot treat CTEPH."
+        },
+        {
+          "text": "Spirometry alone; inhaled salmeterol",
+          "rationale": "CTEPH is a pulmonary vascular occlusive disease, not an obstructive airway disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F312",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Updated Hemodynamic Definition of Pre-Capillary PH",
+      "stem": "Under the 2022 ESC/ERS pulmonary hypertension guidelines, which right heart catheterization values define pre-capillary pulmonary hypertension (e.g., WHO Group 1 PAH)?",
+      "options": [
+        {
+          "text": "mPAP > 12 mmHg, PAWP <= 25, PVR > 0.5 WU",
+          "rationale": "Normal mPAP is 14 +/- 3 mmHg; 12 mmHg is completely normal."
+        },
+        {
+          "text": "mPAP > 35 mmHg, PAWP > 20, PVR < 1 WU",
+          "rationale": "PAWP > 15 mmHg defines post-capillary PH (WHO Group 2 left heart disease), not pre-capillary PH."
+        },
+        {
+          "text": "mPAP > 25 mmHg, PAWP > 18, PVR < 2 WU",
+          "rationale": "Elevated PAWP (> 15 mmHg) with normal PVR (< 2 WU) defines isolated post-capillary PH."
+        },
+        {
+          "text": "mPAP > 20 mmHg, PAWP <= 15, PVR > 2 WU",
+          "rationale": "Updated guidelines lowered the PH threshold to mean PAP > 20 mmHg, with pre-capillary PH requiring pulmonary arterial wedge pressure <= 15 mmHg and pulmonary vascular resistance > 2 Wood units."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Pulmonary Hypertension Due to Lung Disease or Hypoxia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK587358/",
+          "locator": "Hemodynamic Definition and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F313",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Group 2 Pulmonary Hypertension Leading Cause",
+      "stem": "A 74-year-old woman with HFpEF and severe mitral regurgitation has mPAP 38 mmHg and PAWP 24 mmHg on right heart catheterization. Which WHO group is this, and why are PAH-specific vasodilators avoided?",
+      "options": [
+        {
+          "text": "Group 3 (chronic hypoxia); start sildenafil",
+          "rationale": "Group 3 is caused by COPD/ILD/hypoxia with normal PAWP <= 15 mmHg."
+        },
+        {
+          "text": "Group 4 (CTEPH); start riociguat immediately",
+          "rationale": "Group 4 is chronic thromboembolic pre-capillary PH with PAWP <= 15 mmHg."
+        },
+        {
+          "text": "Group 1 (idiopathic PAH); start epoprostenol",
+          "rationale": "PAWP > 15 mmHg excludes pure Group 1 PAH; epoprostenol worsens mortality in left heart failure."
+        },
+        {
+          "text": "Group 2 (left heart disease); vasodilators cause edema",
+          "rationale": "Left heart disease (Group 2) is the #1 cause of PH worldwide; PAH-specific pulmonary vasodilators increase pulmonary venous return into a stiff/failing left heart and precipitate acute pulmonary edema."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F314",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Group 1 PAH Vasoreactivity Testing & CCB",
+      "stem": "A 36-year-old woman with idiopathic PAH (Group 1) undergoes right heart catheterization with inhaled nitric oxide vasoreactivity testing. Her mPAP drops by 14 mmHg to 32 mmHg with preserved cardiac output. Which oral therapy is uniquely effective in this ~10% vasoreactive subset?",
+      "options": [
+        {
+          "text": "Oral ACE inhibitors such as ramipril",
+          "rationale": "ACE inhibitors cause systemic hypotension without reversing pulmonary arteriolar remodeling."
+        },
+        {
+          "text": "Oral loop diuretics as sole vasodilator",
+          "rationale": "Diuretics relieve RV congestion but do not dilate the pulmonary arterial bed."
+        },
+        {
+          "text": "High-dose beta-blockers such as propranolol",
+          "rationale": "Beta-blockers impair RV contractility and heart rate compensation and are generally avoided in PAH."
+        },
+        {
+          "text": "High-dose calcium channel blockers",
+          "rationale": "A positive vasoreactivity test (mPAP drop >= 10 mmHg to <= 40 mmHg with unchanged/increased CO) identifies patients who achieve excellent long-term survival on high-dose CCBs; non-responders receive ERA/PDE5i/prostacyclin."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F315",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "PAH Prostacyclin Pathway High-Risk Therapy",
+      "stem": "A 40-year-old woman with idiopathic PAH presents in WHO Functional Class IV with syncope, right heart failure, cardiac index 1.7 L/min/m2, and negative vasoreactivity test. Which agent has the strongest proven mortality benefit in high-risk PAH?",
+      "options": [
+        {
+          "text": "Oral nifedipine monotherapy daily",
+          "rationale": "CCBs are contraindicated when vasoreactivity testing is negative and worsen RV shock."
+        },
+        {
+          "text": "Oral warfarin monotherapy without vasodilator",
+          "rationale": "Anticoagulation alone does not reverse severe pulmonary arteriolar vasoconstriction."
+        },
+        {
+          "text": "Continuous intravenous epoprostenol infusion",
+          "rationale": "Intravenous epoprostenol (synthetic prostacyclin/PGI2) is the gold-standard first-line therapy for WHO Functional Class IV high-risk PAH and was the first drug proven to improve survival."
+        },
+        {
+          "text": "Inhaled albuterol four times daily",
+          "rationale": "Bronchodilators have no therapeutic effect on Group 1 pulmonary arterial hypertension."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F316",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "PAH Drug Classes & Mechanisms",
+      "stem": "A 45-year-old man with WHO Class III PAH is started on dual upfront combination therapy with ambrisentan and tadalafil. Which two biological pathways do these drugs target?",
+      "options": [
+        {
+          "text": "Beta-2 adrenergic and muscarinic pathways",
+          "rationale": "Beta-2/muscarinic drugs treat obstructive airways, not PAH."
+        },
+        {
+          "text": "Renin-angiotensin and aldosterone pathways",
+          "rationale": "RAAS blockers treat systemic hypertension and HFrEF, not pre-capillary PAH."
+        },
+        {
+          "text": "Endothelin receptor blockade and nitric oxide-cGMP",
+          "rationale": "Ambrisentan (and bosentan/macitentan) blocks endothelin-1 receptors (vasoconstrictor), while tadalafil (and sildenafil) inhibits PDE-5 to sustain NO-mediated cGMP vasodilation (AMBITION trial)."
+        },
+        {
+          "text": "Platelet P2Y12 and cyclooxygenase pathways",
+          "rationale": "Antiplatelet pathways do not dilate pulmonary arterioles."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F317",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Riociguat Contraindicated Drug Interaction",
+      "stem": "A 54-year-old woman with inoperable CTEPH is started on riociguat (soluble guanylate cyclase stimulator). Which co-administered drug class is strictly contraindicated due to severe refractory hypotension?",
+      "options": [
+        {
+          "text": "Endothelin antagonists such as macitentan",
+          "rationale": "ERAs act on a separate pathway and can be combined with riociguat."
+        },
+        {
+          "text": "Loop diuretics such as furosemide",
+          "rationale": "Diuretics are routinely used to manage right-sided volume overload."
+        },
+        {
+          "text": "Oral anticoagulants such as warfarin",
+          "rationale": "Lifelong anticoagulation is mandatory alongside riociguat in CTEPH."
+        },
+        {
+          "text": "PDE-5 inhibitors (sildenafil/tadalafil) and nitrates",
+          "rationale": "Combining a soluble guanylate cyclase stimulator (riociguat) with PDE-5 inhibitors or nitrates causes synergistic cGMP accumulation and life-threatening systemic hypotension."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F318",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BMPR2 Mutation in Heritable PAH",
+      "stem": "A 31-year-old woman with severe idiopathic PAH reports that her older sister died of unexplained right heart failure at age 34. Mutations in which gene account for > 70% of heritable pulmonary arterial hypertension?",
+      "options": [
+        {
+          "text": "Bone morphogenetic protein receptor type 2 (BMPR2)",
+          "rationale": "Autosomal-dominant loss-of-function mutations in BMPR2 (TGF-beta superfamily) with incomplete penetrance (~20%) cause > 70% of heritable PAH and ~20% of sporadic IPAH."
+        },
+        {
+          "text": "Alpha-1 antitrypsin (SERPINA1) gene",
+          "rationale": "SERPINA1 mutations cause panacinar emphysema and cirrhosis."
+        },
+        {
+          "text": "Cystic fibrosis conductance regulator (CFTR)",
+          "rationale": "CFTR mutations cause cystic fibrosis, not heritable Group 1 PAH."
+        },
+        {
+          "text": "Cardiovascular sarcomere MYH7 gene",
+          "rationale": "MYH7 mutations cause hypertrophic cardiomyopathy."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F319",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Hepatopulmonary Syndrome vs Portopulmonary HTN",
+      "stem": "A 56-year-old man with cirrhosis experiences worsening dyspnea and oxygen desaturation when sitting upright (SpO2 86% upright vs 94% supine — platypnea and orthodeoxia). Contrast-enhanced ('bubble') echocardiogram shows microbubbles appearing in the left atrium 5 cardiac cycles after right-heart opacification. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Portopulmonary hypertension (Group 1 PH)",
+          "rationale": "Portopulmonary hypertension causes elevated mPAP and RV failure rather than delayed-bubble orthodeoxia."
+        },
+        {
+          "text": "Patent foramen ovale intracardiac shunt",
+          "rationale": "An intracardiac PFO shunt shows immediate bubble appearance within 1–3 cardiac cycles."
+        },
+        {
+          "text": "Hepatic hydrothorax transudative effusion",
+          "rationale": "Hydrothorax causes dullness to percussion and pleural fluid on X-ray, not delayed left-atrial microbubbles."
+        },
+        {
+          "text": "Hepatopulmonary syndrome (intrapulmonary shunting)",
+          "rationale": "Intrapulmonary vascular dilatations at lung bases cause gravity-dependent right-to-left shunting (platypnea-orthodeoxia) with DELAYED bubble appearance (> 3–6 beats) in the left atrium; liver transplantation is the only definitive cure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F320",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Obstructive Sleep Apnea Gold-Standard Diagnosis",
+      "stem": "A 52-year-old man with BMI 36 kg/m2, neck circumference 44 cm, loud snoring, witnessed apneas, daytime sleepiness (Epworth score 16), and resistant hypertension is evaluated for OSA. What defines moderate-to-severe OSA on overnight polysomnography?",
+      "options": [
+        {
+          "text": "Single daytime arterial PaCO2 < 35 mmHg",
+          "rationale": "Daytime hypocapnia does not diagnose OSA."
+        },
+        {
+          "text": "Overnight nadir SpO2 of 95% on room air",
+          "rationale": "SpO2 95% is completely normal and excludes significant desaturation events."
+        },
+        {
+          "text": "Apnea-Hypopnea Index (AHI) >= 15 events/hour",
+          "rationale": "OSA severity by AHI: mild = 5–14, moderate = 15–29, severe = >= 30 events/hour (diagnosis requires AHI >= 15 alone, or AHI >= 5 with symptoms/comorbidities)."
+        },
+        {
+          "text": "Apnea-Hypopnea Index (AHI) >= 2 events/hour",
+          "rationale": "An AHI < 5 events/hour is considered normal in adults."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension Due to Lung Disease or Hypoxia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK587358/",
+          "locator": "Hemodynamic Definition and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F321",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Obesity Hypoventilation Syndrome (Pickwickian) Criteria",
+      "stem": "A 54-year-old woman with BMI 42 kg/m2 presents with hypersomnolence, lower-extremity edema, and polycythemia. Awake resting arterial blood gas shows pH 7.36, PaCO2 54 mmHg, HCO3 30 mEq/L, and PaO2 62 mmHg, with normal spirometry (no COPD). What is the diagnosis?",
+      "options": [
+        {
+          "text": "Uncomplicated obstructive sleep apnea alone",
+          "rationale": "Pure OSA patients normalize PaCO2 during daytime wakefulness (PaCO2 <= 45 mmHg)."
+        },
+        {
+          "text": "Severe GOLD stage 4 COPD",
+          "rationale": "Normal spirometry excludes COPD as the cause of daytime hypercapnia."
+        },
+        {
+          "text": "Obesity hypoventilation syndrome (OHS)",
+          "rationale": "OHS is defined by BMI >= 30 kg/m2, awake daytime hypercapnia (PaCO2 > 45 mmHg), and sleep-disordered breathing in the absence of other causes of hypoventilation; CPAP (if severe OSA coexists) or BiPAP + weight loss is first-line."
+        },
+        {
+          "text": "Idiopathic central sleep apnea alone",
+          "rationale": "CSA causes hypocapnic/eucapnic Cheyne-Stokes breathing in HF, not obese daytime hypercapnia."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension Due to Lung Disease or Hypoxia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK587358/",
+          "locator": "Hemodynamic Definition and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F322",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cheyne-Stokes Central Sleep Apnea in HFrEF",
+      "stem": "A 71-year-old man with HFrEF (LVEF 22%) has crescendo-decrescendo breathing alternating with central apneas (absent respiratory effort) during sleep. What is the first-line management, and which PAP mode is contraindicated?",
+      "options": [
+        {
+          "text": "Optimize HFrEF GDMT; avoid adaptive servo-ventilation",
+          "rationale": "Cheyne-Stokes CSA in HFrEF is managed first by optimizing heart failure GDMT; adaptive servo-ventilation (ASV) increased cardiovascular mortality in HFrEF (LVEF <= 45%) in the SERVE-HF trial and is contraindicated."
+        },
+        {
+          "text": "Perform immediate surgical uvulopalatopharyngoplasty",
+          "rationale": "Upper airway surgery treats anatomic obstruction, not central chemoreceptor instability."
+        },
+        {
+          "text": "Prescribe nightly oral benzodiazepines",
+          "rationale": "Sedatives depress respiratory drive and worsen sleep-disordered breathing."
+        },
+        {
+          "text": "Initiate adaptive servo-ventilation immediately",
+          "rationale": "ASV is specifically contraindicated in symptomatic HFrEF with LVEF <= 45% due to increased CV death."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Heart Failure (Congestive Heart Failure)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430873/",
+          "locator": "Diagnosis and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F323",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Alveolar-Arterial (A-a) Gradient Calculation",
+      "stem": "A 40-year-old woman on room air at sea level (FiO2 0.21, Patm 760, PH2O 47, RQ 0.8) has ABG: pH 7.26, PaCO2 64 mmHg, PaO2 60 mmHg. What is her A-a oxygen gradient, and what mechanism of hypoxemia does this indicate?",
+      "options": [
+        {
+          "text": "Normal A-a gradient (~10 mmHg): pure hypoventilation",
+          "rationale": "PAO2 = 0.21*(760-47) - (64/0.8) = 150 - 80 = 70 mmHg; A-a gradient = 70 - 60 = 10 mmHg (normal < age/4 + 4 = 14). Normal A-a gradient with high PaCO2 proves pure hypoventilation (e.g., opioid overdose, neuromuscular weakness)."
+        },
+        {
+          "text": "Elevated A-a gradient (~30 mmHg): V/Q mismatch",
+          "rationale": "V/Q mismatch widens the A-a gradient substantially beyond 14 mmHg."
+        },
+        {
+          "text": "Elevated A-a gradient (~45 mmHg): right-to-left shunt",
+          "rationale": "PAO2 is 70 mmHg, not 105 mmHg; the gradient is 10 mmHg (normal)."
+        },
+        {
+          "text": "Negative A-a gradient (-10 mmHg): diffusion block",
+          "rationale": "Physiologic A-a gradient cannot be negative when properly measured."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F324",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Shunt vs V/Q Mismatch Oxygen Response",
+      "stem": "A 50-year-old man with severe lobar pneumonia and dense consolidation has PaO2 52 mmHg on 40% FiO2. Increasing FiO2 to 100% raises his PaO2 only slightly to 58 mmHg. Which hypoxemia mechanism explains this refractory response?",
+      "options": [
+        {
+          "text": "Low inspired barometric pressure at altitude",
+          "rationale": "High-altitude hypoxemia has a normal A-a gradient and corrects completely with supplemental oxygen."
+        },
+        {
+          "text": "Pure diffusion limitation across membrane",
+          "rationale": "Diffusion limitation responds markedly to 100% FiO2 by raising the alveolar-capillary driving pressure."
+        },
+        {
+          "text": "Isolated alveolar hypoventilation from opioids",
+          "rationale": "Pure hypoventilation has a normal A-a gradient and corrects completely with modest supplemental oxygen."
+        },
+        {
+          "text": "Intrapulmonary right-to-left physiologic shunt",
+          "rationale": "When perfused alveoli are completely collapsed or fluid-filled (V/Q = 0), venous blood bypasses ventilated gas entirely; raising FiO2 cannot oxygenate shunted blood (unlike V/Q mismatch or diffusion impairment, which respond briskly to 100% O2)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F325",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mechanical Ventilation: Peak vs Plateau Pressure",
+      "stem": "An intubated 62-year-old man on volume-control ventilation suddenly triggers a high-pressure alarm. Peak inspiratory pressure (Ppeak) jumps from 24 to 44 cm H2O, while plateau pressure (Pplat) measured during an inspiratory hold remains unchanged at 19 cm H2O. What is the problem?",
+      "options": [
+        {
+          "text": "Increased airway resistance (bronchospasm/mucus plug)",
+          "rationale": "A wide Ppeak-to-Pplat gradient (> 5 cm H2O) with normal Pplat indicates increased AIRWAY RESISTANCE (mucus plug, kinked ETT, biting tube, or bronchospasm), not decreased lung compliance."
+        },
+        {
+          "text": "Mainstem right bronchial intubation",
+          "rationale": "Mainstem intubation forces full tidal volume into one lung, elevating both Ppeak and Pplat."
+        },
+        {
+          "text": "Decreased lung compliance (ARDS or pulmonary edema)",
+          "rationale": "Reduced parenchymal compliance raises BOTH Ppeak and Pplat together (normal gradient < 5 cm H2O)."
+        },
+        {
+          "text": "Acute tension pneumothorax on the right",
+          "rationale": "Pneumothorax compresses the lung, elevating both Ppeak and Pplat simultaneously."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F326",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mechanical Ventilation: Elevated Both Ppeak and Pplat",
+      "stem": "A 68-year-old woman on volume-control ventilation develops worsening hypoxemia. Both Ppeak (42 cm H2O) and Pplat (38 cm H2O) rise markedly together (gradient 4 cm H2O). Which condition explains this pattern?",
+      "options": [
+        {
+          "text": "Patient biting the endotracheal tube",
+          "rationale": "Biting the tube increases airway resistance, raising Ppeak while leaving Pplat normal."
+        },
+        {
+          "text": "Decreased compliance",
+          "rationale": "A parallel rise in both Ppeak and Pplat with a narrow gradient (< 5 cm H2O) signifies reduced respiratory system compliance: ARDS, pulmonary edema, pneumothorax, pleural effusion, or abdominal compartment syndrome."
+        },
+        {
+          "text": "Acute thick mucus plug in the ETT",
+          "rationale": "A mucus plug obstructs airflow, raising Ppeak without raising static Pplat."
+        },
+        {
+          "text": "Severe acute bronchospasm in asthma",
+          "rationale": "Bronchospasm raises airway resistance (high Ppeak, normal Pplat unless auto-PEEP develops)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F327",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Auto-PEEP (Dynamic Hyperinflation) in COPD/Asthma",
+      "stem": "An intubated 64-year-old man with severe asthma exacerbation develops sudden hypotension (BP 74/42 mmHg) and high airway pressures. The expiratory flow-time waveform fails to return to zero baseline before the next breath starts. What is the immediate bedside maneuver and ventilator adjustment?",
+      "options": [
+        {
+          "text": "Increase tidal volume from 450 to 700 mL",
+          "rationale": "Larger tidal volumes take longer to exhale and worsen dynamic hyperinflation."
+        },
+        {
+          "text": "Increase respiratory rate from 14 to 26/min",
+          "rationale": "Increasing respiratory rate shortens expiratory time and catastrophically worsens auto-PEEP."
+        },
+        {
+          "text": "Disconnect briefly to exhale; lower RR and shorten Ti",
+          "rationale": "Auto-PEEP (breath stacking) traps air, raising intrathoracic pressure and impairing venous return; briefly disconnecting the circuit allows full exhalation, followed by lowering respiratory rate and increasing inspiratory flow to prolong expiratory time (I:E 1:4–1:5)."
+        },
+        {
+          "text": "Administer intravenous furosemide 80 mg",
+          "rationale": "Hypotension is caused by impaired venous return from intrathoracic pressure, not volume overload."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Asthma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430901/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F328",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ventilator Parameters Controlling Oxygenation vs Ventilation",
+      "stem": "An intubated ICU patient on assist-control volume ventilation has ABG: pH 7.25, PaCO2 62 mmHg, PaO2 98 mmHg on FiO2 0.40 and PEEP 5 cm H2O. Which two ventilator settings directly control PaCO2 (minute ventilation)?",
+      "options": [
+        {
+          "text": "Inspired oxygen (FiO2) and set PEEP",
+          "rationale": "FiO2 and PEEP determine arterial oxygenation (PaO2), not CO2 elimination."
+        },
+        {
+          "text": "Humidifier temperature and FiO2 fraction",
+          "rationale": "Humidification and FiO2 do not lower PaCO2."
+        },
+        {
+          "text": "Respiratory rate and tidal volume",
+          "rationale": "Alveolar ventilation (PaCO2 clearance) is governed by minute ventilation = Respiratory Rate x Tidal Volume, whereas oxygenation (PaO2) is governed primarily by FiO2 and PEEP."
+        },
+        {
+          "text": "Inspiratory trigger sensitivity and PEEP",
+          "rationale": "Trigger sensitivity affects patient-ventilator synchrony, not baseline CO2 clearance."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F329",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "BiPAP Settings: IPAP vs EPAP Adjustments",
+      "stem": "A 68-year-old man with acute COPD exacerbation is on BiPAP at IPAP 12 / EPAP 5 cm H2O, FiO2 0.30. Repeat ABG shows pH 7.29, PaCO2 66 mmHg, and PaO2 68 mmHg. How should BiPAP settings be adjusted to improve CO2 clearance?",
+      "options": [
+        {
+          "text": "Increase FiO2 from 0.30 to 0.80 alone",
+          "rationale": "Raising FiO2 without increasing ventilatory pressure support worsens hypercapnia in COPD."
+        },
+        {
+          "text": "Increase IPAP (e.g., to 16 cm H2O)",
+          "rationale": "Tidal volume and CO2 clearance on BiPAP depend on driving pressure support (IPAP minus EPAP); increasing IPAP while keeping EPAP stable augments tidal volume and lowers PaCO2."
+        },
+        {
+          "text": "Increase EPAP from 5 to 10 alone",
+          "rationale": "Raising EPAP without raising IPAP narrows pressure support (IPAP - EPAP) and worsens hypercapnia."
+        },
+        {
+          "text": "Decrease IPAP from 12 to 8 cm H2O",
+          "rationale": "Lowering IPAP decreases tidal volume and worsens respiratory acidosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Chronic Obstructive Pulmonary Disease (COPD)",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559281/",
+          "locator": "Diagnosis and GOLD Classification",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F330",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Rapid Shallow Breathing Index (RSBI) Weaning",
+      "stem": "A 60-year-old man recovering from pneumonia undergoes a spontaneous breathing trial (SBT) on minimal pressure support. His respiratory rate is 22 breaths/min and average tidal volume is 0.44 L (440 mL). What is his RSBI (f/VT) and what does it predict?",
+      "options": [
+        {
+          "text": "RSBI is 50 (< 105): predicts successful extubation",
+          "rationale": "RSBI = RR / VT(in liters) = 22 / 0.44 = 50 breaths/min/L. An RSBI < 105 during a 30–120 minute SBT strongly predicts readiness for successful extubation."
+        },
+        {
+          "text": "RSBI requires paralytics before measurement",
+          "rationale": "RSBI measures spontaneous breathing effort and cannot be measured under neuromuscular blockade."
+        },
+        {
+          "text": "RSBI is 140 (> 105): predicts weaning failure",
+          "rationale": "Dividing 22 by 0.44 yields 50, well below the 105 failure threshold."
+        },
+        {
+          "text": "RSBI is 10: indicates central apnea",
+          "rationale": "22 / 0.44 = 50, indicating comfortable spontaneous breathing."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F331",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Cuff Leak Test Before Extubation",
+      "stem": "A 55-year-old woman who was intubated for 10 days after neck trauma passes her spontaneous breathing trial. Prior to extubation, deflating the ETT cuff shows a cuff leak volume of only 40 mL (< 10% of tidal volume). What complication does this predict, and what is the management?",
+      "options": [
+        {
+          "text": "Immediate extubation without precaution",
+          "rationale": "Extubating without steroid pretreatment or airway backup risks emergent reintubation failure."
+        },
+        {
+          "text": "Post-extubation laryngeal edema; give IV steroids",
+          "rationale": "A failed cuff leak test (< 110 mL or < 10–12% VT) indicates upper airway/laryngeal edema and high risk of post-extubation stridor; administer IV systemic corticosteroids (e.g., methylprednisolone) at least 4 hours prior to extubation."
+        },
+        {
+          "text": "Ventilator-associated pneumonia; give vancomycin",
+          "rationale": "Absence of cuff leak reflects glottic edema, not parenchymal infection."
+        },
+        {
+          "text": "Acute pulmonary embolism; start heparin",
+          "rationale": "Cuff leak tests assess upper airway patency around the ETT, not pulmonary embolism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F332",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "High-Flow Nasal Cannula (HFNC) Mechanism",
+      "stem": "A 61-year-old man with acute hypoxemic respiratory failure from community-acquired pneumonia (PaO2/FiO2 180, no hypercapnia) is placed on HFNC at 50 L/min, FiO2 0.60. Beyond delivering reliable FiO2, what physiological benefit does HFNC provide?",
+      "options": [
+        {
+          "text": "Elimination of need for intubation in all ARDS",
+          "rationale": "Severe refractory hypoxemia or high work of breathing still requires timely intubation (monitored via ROX index)."
+        },
+        {
+          "text": "High-pressure bilevel support up to 25 cm H2O",
+          "rationale": "HFNC provides low-level PEEP, not high bilevel inspiratory pressure support."
+        },
+        {
+          "text": "Anatomic dead-space washout and low-level PEEP",
+          "rationale": "High-flow heated humidified gas washes out nasopharyngeal CO2 dead space, reduces work of breathing, improves mucociliary clearance, and generates modest PEEP (~2–5 cm H2O)."
+        },
+        {
+          "text": "Guaranteed airway protection in comatose patients",
+          "rationale": "HFNC does not protect the airway in patients with low GCS or inability to clear secretions."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F333",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ventilator-Associated Pneumonia Prevention Bundle",
+      "stem": "Which simple bedside positioning measure is a core evidence-based component of the ICU ventilator-associated pneumonia (VAP) prevention bundle?",
+      "options": [
+        {
+          "text": "Change ventilator tubing circuits every 24 hours",
+          "rationale": "Routine frequent circuit changes increase rather than decrease VAP risk."
+        },
+        {
+          "text": "Elevate head of bed 30 to 45 degrees",
+          "rationale": "Semi-recumbent positioning (HOB 30–45 degrees), daily spontaneous awakening and breathing trials, subglottic secretion drainage, and avoiding unnecessary circuit changes reduce VAP and ICU length of stay."
+        },
+        {
+          "text": "Keep patient strictly flat supine (0 degrees)",
+          "rationale": "Flat supine positioning dramatically increases gastroesophageal reflux and microaspiration."
+        },
+        {
+          "text": "Maintain deep continuous sedation without breaks",
+          "rationale": "Daily sedation interruption shortens ventilation duration and lowers VAP incidence."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Septic Shock",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK430939/",
+          "locator": "Resuscitation and Hemodynamics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F334",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Oxygen-Hemoglobin Dissociation Curve Right Shift",
+      "stem": "Which combination of physiologic changes shifts the oxyhemoglobin dissociation curve to the RIGHT (increasing P50), facilitating oxygen unloading to peripheral tissues?",
+      "options": [
+        {
+          "text": "Alkalosis, hypocapnia, hypothermia, fetal Hb",
+          "rationale": "These four factors shift the curve to the LEFT, increasing oxygen affinity and impairing tissue unloading."
+        },
+        {
+          "text": "Acidosis, hypercapnia, fever, elevated 2,3-BPG",
+          "rationale": "Mnemonic CADET face right: elevated CO2, Acid (low pH/Bohr effect), elevated 2,3-BPG, Exercise, and elevated Temperature decrease hemoglobin O2 affinity and unload O2 to tissues."
+        },
+        {
+          "text": "Hypothermia, banked blood, metabolic alkalosis",
+          "rationale": "All three shift the curve to the left (banked blood is depleted of 2,3-BPG)."
+        },
+        {
+          "text": "Carbon monoxide, methemoglobin, low 2,3-BPG",
+          "rationale": "CO and methemoglobin shift the remaining binding sites to the LEFT, causing severe tissue hypoxia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F335",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Carbon Monoxide Poisoning Pulse Oximetry Pitfall",
+      "stem": "A 38-year-old man rescued from a house fire with headache and confusion has SpO2 99% on standard pulse oximetry, PaO2 240 mmHg on 100% O2, and severe lactic acidosis. What test confirms the diagnosis, and what is the treatment?",
+      "options": [
+        {
+          "text": "Co-oximetry for carboxyhemoglobin; 100% O2/hyperbaric",
+          "rationale": "Standard two-wavelength pulse oximeters cannot distinguish carboxyhemoglobin from oxyhemoglobin (falsely normal SpO2); co-oximetry diagnoses CO poisoning, treated with 100% normobaric O2 (or hyperbaric O2 for syncope, coma, pregnancy, cardiac ischemia, or COHb > 25%)."
+        },
+        {
+          "text": "Venous blood gas pH; IV sodium thiosulfate",
+          "rationale": "Sodium thiosulfate/hydroxocobalamin treats cyanide toxicity; co-oximetry is needed for COHb."
+        },
+        {
+          "text": "Serum methemoglobin; IV methylene blue",
+          "rationale": "Methylene blue treats methemoglobinemia (chocolate blood, SpO2 ~85%), not CO poisoning."
+        },
+        {
+          "text": "Standard arterial PaO2 alone; room air",
+          "rationale": "Dissolved PaO2 remains normal in CO poisoning because CO binds hemoglobin rather than altering dissolved plasma O2."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Anion Gap and Non-Anion Gap Metabolic Acidosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK448090/",
+          "locator": "Differential Diagnosis and Workup",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F336",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Methemoglobinemia Refractory Hypoxemia Pattern",
+      "stem": "Following topical benzocaine spray for TEE, a 52-year-old woman becomes deeply cyanotic with chocolate-brown arterial blood. Pulse oximetry reads 85% despite 100% non-rebreather oxygen, while arterial PaO2 is 310 mmHg ('saturation gap'). What is the specific antidote?",
+      "options": [
+        {
+          "text": "Intravenous hydroxocobalamin 5 g infusion",
+          "rationale": "Hydroxocobalamin is the antidote for cyanide toxicity."
+        },
+        {
+          "text": "Intravenous N-acetylcysteine loading dose",
+          "rationale": "NAC is the antidote for acetaminophen hepatotoxicity."
+        },
+        {
+          "text": "Hyperbaric oxygen chamber at 3 atmospheres",
+          "rationale": "Hyperbaric oxygen is the therapy for severe carbon monoxide poisoning."
+        },
+        {
+          "text": "Intravenous methylene blue (1–2 mg/kg)",
+          "rationale": "Oxidized ferric (Fe3+) heme cannot bind oxygen, locking SpO2 near 85% despite high PaO2; IV methylene blue accelerates NADPH-dependent methemoglobin reductase (avoid in severe G6PD deficiency; use ascorbic acid instead)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F337",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Eisenmenger Syndrome Pulmonary Vascular Reversal",
+      "stem": "A 34-year-old man with an unrepaired large ventricular septal defect since childhood presents with central cyanosis, digital clubbing, secondary erythrocytosis (Hb 19.8 g/dL), and a loud single P2. Why is surgical VSD closure now contraindicated?",
+      "options": [
+        {
+          "text": "Routine weekly phlebotomy is preferred cure",
+          "rationale": "Routine phlebotomy causes iron deficiency, microcytosis, and stroke; phlebotomy is reserved only for severe hyperviscosity symptoms."
+        },
+        {
+          "text": "Surgical closure cures erythrocytosis immediately",
+          "rationale": "Closure in established Eisenmenger syndrome is acutely lethal."
+        },
+        {
+          "text": "VSD has already closed spontaneously",
+          "rationale": "Central cyanosis and clubbing confirm an active right-to-left shunt."
+        },
+        {
+          "text": "Irreversible severe PAH; shunt acts as RV pop-off",
+          "rationale": "Chronic left-to-right volume overload causes irreversible pulmonary vascular obliteration and shunt reversal (right-to-left Eisenmenger physiology); closing the VSD eliminates the RV decompression route and causes fatal acute right heart failure."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F338",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Submassive (Intermediate-High Risk) PE Management",
+      "stem": "A 60-year-old man with acute bilateral PE has BP 124/78 mmHg, HR 112/min, elevated troponin I, elevated BNP, and RV/LV ratio 1.3 on CTPA. Based on the PEITHO trial, what is the standard initial management?",
+      "options": [
+        {
+          "text": "Immediate full-dose systemic tenecteplase for all",
+          "rationale": "Full-dose systemic lysis in normotensive PE caused excess hemorrhagic stroke in PEITHO."
+        },
+        {
+          "text": "Therapeutic anticoagulation with close ICU monitoring",
+          "rationale": "In intermediate-high risk (submassive) PE (normotensive with RV strain + positive biomarkers), routine systemic thrombolysis increases intracranial hemorrhage without reducing mortality (PEITHO); start therapeutic anticoagulation (UFH/LMWH) and monitor closely for rescue lysis or catheter-directed therapy if decompensating."
+        },
+        {
+          "text": "Prophylactic surgical embolectomy immediately",
+          "rationale": "Surgical embolectomy is reserved for massive PE failing or contraindicated for lysis."
+        },
+        {
+          "text": "Immediate discharge home on oral aspirin",
+          "rationale": "Submassive PE with RV strain and elevated troponin requires inpatient monitored anticoagulation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F339",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Right Ventricular Strain ECG in Acute PE",
+      "stem": "A 57-year-old woman with submassive pulmonary embolism has an ECG showing sinus tachycardia and deep symmetric T-wave inversions simultaneously in leads V1–V4 AND leads II, III, and aVF. What does this dual-territory T-wave inversion signify?",
+      "options": [
+        {
+          "text": "Isolated benign early repolarization",
+          "rationale": "Early repolarization produces upright tall T waves and concave ST elevation."
+        },
+        {
+          "text": "Acute severe right ventricular pressure overload",
+          "rationale": "Simultaneous T-wave inversions in the anterior (V1–V4) and inferior (II, III, aVF) leads have > 95% specificity for acute pulmonary embolism with RV strain over anterior ACS."
+        },
+        {
+          "text": "Isolated lateral circumflex artery occlusion",
+          "rationale": "LCx occlusion affects leads I, aVL, V5, and V6 rather than combined V1–V4 and inferior leads."
+        },
+        {
+          "text": "Acute pericarditis stage I inflammation",
+          "rationale": "Stage I pericarditis shows diffuse ST elevation and PR depression."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F340",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pulmonary Arteriovenous Malformation (HHT)",
+      "stem": "A 35-year-old man with recurrent severe epistaxis and mucocutaneous telangiectasias on his lips presents with a brain abscess and hypoxemia (SpO2 88% refractory to O2). Chest CT shows a 2.5 cm feeding-artery vascular lesion in the right lower lobe. What is the management?",
+      "options": [
+        {
+          "text": "Oral amoxicillin prophylaxis alone",
+          "rationale": "Antibiotics treat the abscess but do not prevent recurrent paradoxical septic emboli."
+        },
+        {
+          "text": "Transcatheter coil embolization of pulmonary AVM",
+          "rationale": "Hereditary hemorrhagic telangiectasia (Osler-Weber-Rendu) causes pulmonary AVMs producing right-to-left shunts and paradoxical emboli/brain abscesses; feeding vessels >= 2–3 mm require percutaneous coil/plug embolization."
+        },
+        {
+          "text": "Lifelong systemic warfarin anticoagulation",
+          "rationale": "Anticoagulation worsens epistaxis and does not close the anatomic right-to-left vascular shunt."
+        },
+        {
+          "text": "High-dose inhaled nitric oxide therapy",
+          "rationale": "Pulmonary vasodilators worsen right-to-left shunting across an AVM."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F341",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Altitude Illness: HAPE Pathophysiology & Drug",
+      "stem": "A 29-year-old trekker rapidly ascends to 4,200 meters in Ladakh and develops dyspnea at rest, pink frothy sputum, crackles, and SpO2 72%. What is the primary mechanism and preferred preventive/adjunctive vasodilator?",
+      "options": [
+        {
+          "text": "Exaggerated hypoxic pulmonary vasoconstriction; nifedipine",
+          "rationale": "High-altitude pulmonary edema (HAPE) is non-cardiogenic stress failure from patchy exaggerated hypoxic pulmonary vasoconstriction; immediate descent and oxygen are primary, with nifedipine (or tadalafil) lowering pulmonary artery pressure."
+        },
+        {
+          "text": "Acute cerebral edema; oral furosemide only",
+          "rationale": "Loop diuretics worsen intravascular volume depletion at altitude and are avoided in HAPE."
+        },
+        {
+          "text": "Left ventricular systolic failure; IV digoxin",
+          "rationale": "HAPE has normal left atrial/wedge pressure and is not caused by LV systolic failure."
+        },
+        {
+          "text": "Acute bacterial pneumonia; oral azithromycin",
+          "rationale": "HAPE is a hemodynamic hypoxic vasoconstrictive edema, not infection."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension Due to Lung Disease or Hypoxia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK587358/",
+          "locator": "Hemodynamic Definition and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F342",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Schistosomiasis Global Cause of Group 1 PAH",
+      "stem": "Which parasitic infection is one of the leading causes of WHO Group 1 pulmonary arterial hypertension worldwide in endemic tropical regions?",
+      "options": [
+        {
+          "text": "Entamoeba histolytica liver abscess",
+          "rationale": "Amebic abscess can rupture into the pleura but does not cause chronic Group 1 PAH."
+        },
+        {
+          "text": "Plasmodium vivax tertian malaria",
+          "rationale": "Malaria causes acute hemolysis and ARDS rather than chronic Group 1 PAH."
+        },
+        {
+          "text": "Taenia solium neurocysticercosis",
+          "rationale": "Cysticercosis causes seizures and hydrocephalus, not pulmonary arterial hypertension."
+        },
+        {
+          "text": "Schistosoma mansoni hepatosplenic infection",
+          "rationale": "Hepatosplenic schistosomiasis causes presinusoidal portal hypertension, allowing parasite eggs and inflammatory mediators to shunt to the pulmonary arterioles and induce Group 1 PAH."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F343",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "OSA Cardiovascular & Arrhythmic Complications",
+      "stem": "A 58-year-old man with severe untreated OSA (AHI 48/hr) undergoes catheter ablation for atrial fibrillation. How does untreated OSA impact his cardiovascular and arrhythmic outcomes?",
+      "options": [
+        {
+          "text": "Increases AF recurrence and resistant hypertension",
+          "rationale": "Intermittent hypoxia, intrathoracic pressure swings, and sympathetic surges in untreated OSA strongly drive resistant hypertension, nocturnal bradyarrhythmias, pulmonary hypertension, and AF recurrence after ablation."
+        },
+        {
+          "text": "Eliminates risk of nocturnal atrial fibrillation",
+          "rationale": "OSA markedly increases both incident AF and post-ablation recurrence."
+        },
+        {
+          "text": "Protects against systemic arterial hypertension",
+          "rationale": "Untreated OSA is one of the most common secondary causes of resistant hypertension."
+        },
+        {
+          "text": "Causes sustained daytime respiratory alkalosis",
+          "rationale": "Severe OSA with obesity leads to CO2 retention (OHS), not sustained alkalosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Atrial Fibrillation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK526072/",
+          "locator": "Evaluation and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Pulmonary Hypertension Due to Lung Disease or Hypoxia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK587358/",
+          "locator": "Hemodynamic Definition and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F344",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Ventilator-Induced Lung Injury (VILI) Mechanisms",
+      "stem": "In mechanically ventilated patients, what distinguishes 'atelectrauma' from 'volutrauma'?",
+      "options": [
+        {
+          "text": "Atelectrauma: oxygen toxicity; volutrauma: low PEEP",
+          "rationale": "Oxygen toxicity is hyperoxic free-radical injury, not cyclic atelectrauma."
+        },
+        {
+          "text": "Atelectrauma: cyclic collapse/reopening; volutrauma: overdistension",
+          "rationale": "Volutrauma is alveolar overdistension from excessive tidal volumes, whereas atelectrauma is shear stress from repetitive alveolar collapse and reopening at end-expiration (mitigated by appropriate PEEP)."
+        },
+        {
+          "text": "Both terms refer solely to pneumothorax",
+          "rationale": "Pneumothorax/pneumomediastinum is specifically termed barotrauma."
+        },
+        {
+          "text": "Atelectrauma: airway plug; volutrauma: infection",
+          "rationale": "Neither term refers to mucus plugging or ventilator-associated pneumonia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F345",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Driving Pressure in Mechanical Ventilation",
+      "stem": "A patient with ARDS is ventilated with plateau pressure (Pplat) 26 cm H2O and PEEP 12 cm H2O. What is the driving pressure (Delta P), and what threshold is associated with improved survival?",
+      "options": [
+        {
+          "text": "Driving pressure 12 cm H2O (equals PEEP)",
+          "rationale": "PEEP is end-expiratory pressure, not the cyclic distending driving pressure."
+        },
+        {
+          "text": "Driving pressure 14 cm H2O (target < 15)",
+          "rationale": "Driving pressure = Pplat - PEEP (26 - 12 = 14 cm H2O). Amato et al. showed driving pressure < 15 cm H2O is the ventilator variable most strongly correlated with survival in ARDS."
+        },
+        {
+          "text": "Driving pressure 38 cm H2O (target > 30)",
+          "rationale": "Driving pressure is Pplat MINUS PEEP, not Pplat plus PEEP."
+        },
+        {
+          "text": "Driving pressure 26 cm H2O (equals Pplat)",
+          "rationale": "Plateau pressure includes PEEP; subtracting PEEP yields the true cyclic driving pressure."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F346",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Permissive Hypercapnia Contraindication",
+      "stem": "Low-tidal-volume ventilation (6 mL/kg PBW) in ARDS frequently causes mild-to-moderate hypercapnia ('permissive hypercapnia', pH >= 7.20). In which clinical condition is permissive hypercapnia generally CONTRAINDICATED?",
+      "options": [
+        {
+          "text": "Severe acute asthma exacerbation",
+          "rationale": "Permissive hypercapnia is explicitly used in status asthmaticus to avoid barotrauma and auto-PEEP."
+        },
+        {
+          "text": "Acute COPD exacerbation with baseline high CO2",
+          "rationale": "COPD patients tolerate chronic/permissive hypercapnia well as long as pH is acceptable."
+        },
+        {
+          "text": "Elevated intracranial pressure / cerebral edema",
+          "rationale": "Hypercapnia causes potent cerebral vasodilation, increasing cerebral blood volume and intracranial pressure, which can precipitate fatal brain herniation."
+        },
+        {
+          "text": "Severe sepsis-induced ARDS without head injury",
+          "rationale": "Permissive hypercapnia is a standard accepted consequence of lung-protective ARDS ventilation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F347",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pulmonary Veno-Occlusive Disease (PVOD) Pitfall",
+      "stem": "A 39-year-old man diagnosed with 'idiopathic PAH' develops severe flash pulmonary edema within hours of starting intravenous epoprostenol. HRCT shows centrilobular ground-glass opacities, interlobular septal thickening, and mediastinal adenopathy. What is the true diagnosis?",
+      "options": [
+        {
+          "text": "Chronic thromboembolic pulmonary hypertension",
+          "rationale": "CTEPH obstructs proximal/distal pulmonary arteries, not post-capillary venules."
+        },
+        {
+          "text": "Uncomplicated asthma bronchospasm",
+          "rationale": "Septal thickening and flash pulmonary edema on epoprostenol are pathognomonic for PVOD."
+        },
+        {
+          "text": "Typical vasoreactive idiopathic PAH",
+          "rationale": "True IPAH improves with epoprostenol rather than developing flash pulmonary edema."
+        },
+        {
+          "text": "Pulmonary veno-occlusive disease (PVOD)",
+          "rationale": "PVOD obstructs post-capillary pulmonary venules (often EIF2AK4 mutation); giving pulmonary arterial vasodilators floods the capillary bed against blocked venules, causing lethal pulmonary edema. Urgent lung transplant referral is required."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Pulmonary Hypertension",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482463/",
+          "locator": "Classification and Evaluation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F348",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Amniotic Fluid Embolism Presentation",
+      "stem": "During active labor, a 31-year-old multiparous woman suddenly develops catastrophic hypoxemia, cardiovascular collapse, seizures, and rapid-onset disseminated intravascular coagulation (DIC) with profuse uterine oozing. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Preeclampsia with mild peripheral edema",
+          "rationale": "Preeclampsia presents with hypertension and proteinuria rather than sudden labor-room collapse and DIC."
+        },
+        {
+          "text": "Acute fat embolism from pelvic fracture",
+          "rationale": "Fat embolism presents 24–72 hours after long-bone trauma with axillary petechiae."
+        },
+        {
+          "text": "Amniotic fluid embolism anaphylactoid syndrome",
+          "rationale": "Entry of amniotic fluid/fetal debris into maternal circulation triggers intense pulmonary vasospasm, RV failure, cardiovascular collapse, and fulminant consumptive DIC; management is immediate supportive resuscitation and massive transfusion."
+        },
+        {
+          "text": "Acute uncomplicated thromboembolic PE",
+          "rationale": "Standard thrombotic PE does not trigger immediate fulminant DIC during labor."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        },
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F349",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Air Embolism Emergency Positioning",
+      "stem": "Immediately after accidental disconnection of an internal jugular central venous catheter, a 58-year-old man becomes abruptly hypotensive, hypoxic, and a 'mill-wheel' continuous churning murmur is heard over the precordium. What is the immediate bedside maneuver?",
+      "options": [
+        {
+          "text": "Immediate intravenous furosemide bolus",
+          "rationale": "Diuretics worsen obstructive shock in venous air embolism."
+        },
+        {
+          "text": "Left lateral decubitus + Trendelenburg",
+          "rationale": "Placing the patient left-side down and head-down traps the air lock in the right atrial/ventricular apex away from the right ventricular outflow tract, while giving 100% O2 and aspirating air via the central line."
+        },
+        {
+          "text": "Right lateral decubitus with head elevated 60 deg",
+          "rationale": "Upright positioning allows air to rise directly into the pulmonary outflow tract and cerebral veins."
+        },
+        {
+          "text": "Immediate systemic alteplase thrombolysis",
+          "rationale": "Fibrinolytics dissolve fibrin clots, not intravascular air bubbles."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Pulmonary Embolism",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK560551/",
+          "locator": "Pathophysiology and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5F350",
+      "unitId": "W5F-U07",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Tracheostomy Timing in Prolonged Ventilation",
+      "stem": "A 66-year-old man with severe Guillain-Barre syndrome remains ventilator-dependent on day 12 with no immediate prospect of weaning. What are the primary benefits of transitioning from an endotracheal tube to a tracheostomy?",
+      "options": [
+        {
+          "text": "Reduced sedation, improved comfort, lower airway resistance",
+          "rationale": "Tracheostomy decreases anatomical dead space and work of breathing, improves patient comfort and oral hygiene, reduces sedation needs, and prevents subglottic stenosis from prolonged ETT pressure (though TracMan showed no major mortality difference between early vs late timing)."
+        },
+        {
+          "text": "Cures underlying neuromuscular weakness rapidly",
+          "rationale": "Tracheostomy is supportive airway management and does not alter Guillain-Barre demyelination."
+        },
+        {
+          "text": "Increases anatomical dead space by 50%",
+          "rationale": "Tracheostomy bypasses the upper airway, DECREASING anatomical dead space."
+        },
+        {
+          "text": "Eliminates all risk of aspiration and VAP",
+          "rationale": "Tracheostomy reduces sedation and discomfort but does not completely eliminate aspiration or VAP."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Acute Respiratory Distress Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK436002/",
+          "locator": "Ventilation and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-psm-short-part02",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5J051",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Skewed Distribution and Measure of Central Tendency",
+      "stem": "Hospital length of stay for 200 surgical patients is heavily right-skewed due to five prolonged ICU admissions. Which pair of summary statistics best describes central tendency and dispersion?",
+      "options": [
+        {
+          "text": "Mode and total range because they capture the longest ICU admission",
+          "rationale": "Total range depends solely on the two most extreme values and is maximally distorted by outliers."
+        },
+        {
+          "text": "Geometric mean and coefficient of variation for additive hospital days",
+          "rationale": "Geometric mean is suited for log-normal multiplicative ratios like antibody titers, not standard skewed length-of-stay summaries."
+        },
+        {
+          "text": "Arithmetic mean and standard deviation because they use every data point",
+          "rationale": "Mean and SD are strongly distorted by extreme outliers in skewed data."
+        },
+        {
+          "text": "Median and interquartile range because both resist extreme outliers",
+          "rationale": "In skewed distributions, the mean and standard deviation are pulled toward the tail, whereas median and IQR remain robust."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J052",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Normal Distribution Empirical Rule",
+      "stem": "Serum hemoglobin in a large cohort of healthy adult men follows a normal distribution with a mean of 15.0 g/dL and a standard deviation of 1.0 g/dL. Approximately what percentage of men have hemoglobin between 13.0 and 17.0 g/dL?",
+      "options": [
+        {
+          "text": "99.7% lying within three standard deviations of the population mean",
+          "rationale": "99.7% corresponds to 12.0 to 18.0 g/dL (±3 SD)."
+        },
+        {
+          "text": "95% lying within two standard deviations of the population mean",
+          "rationale": "In a Gaussian distribution, mean ± 1 SD covers 68.3%, mean ± 2 SD covers 95.4%, and mean ± 3 SD covers 99.7%."
+        },
+        {
+          "text": "68% lying within one standard deviation of the population mean",
+          "rationale": "68% corresponds to 14.0 to 16.0 g/dL (±1 SD), not ±2 SD."
+        },
+        {
+          "text": "50% lying within the central interquartile range of the distribution",
+          "rationale": "50% lies within ±0.674 SD (the interquartile range)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J053",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Positively Skewed Distribution Ordering",
+      "stem": "In a positively (right) skewed distribution of household incomes, what is the typical mathematical ordering of the mean, median, and mode?",
+      "options": [
+        {
+          "text": "Mean exceeds median which in turn exceeds the mode",
+          "rationale": "Extreme high values in the right tail pull the mean furthest right, followed by the median, leaving the mode lowest (Mean > Median > Mode)."
+        },
+        {
+          "text": "Mean, median, and mode coincide at the exact same central value",
+          "rationale": "Equality of mean, median, and mode characterizes a symmetric unimodal normal distribution."
+        },
+        {
+          "text": "Mode exceeds median which in turn exceeds the arithmetic mean",
+          "rationale": "Mode > Median > Mean describes a negatively (left) skewed distribution."
+        },
+        {
+          "text": "Median exceeds both the arithmetic mean and the modal value",
+          "rationale": "The median always lies between the mean and the mode in unimodal skewed distributions."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J054",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Standard Error of the Mean vs Standard Deviation",
+      "stem": "A researcher quadruples the sample size of a blood pressure survey from 100 to 400 participants drawn from the same population. How do the standard deviation (SD) and standard error of the mean (SEM) change?",
+      "options": [
+        {
+          "text": "Both standard deviation and standard error of the mean decrease by half",
+          "rationale": "SD does not shrink with √n; it estimates population spread."
+        },
+        {
+          "text": "Standard deviation remains similar while standard error of the mean halves",
+          "rationale": "SD reflects individual biological variability and stabilizes with n, whereas SEM = SD / √n decreases by √4 = 2."
+        },
+        {
+          "text": "Standard error of the mean decreases to one-fourth of its initial value",
+          "rationale": "SEM scales inversely with √n (factor of 2), not directly with n (factor of 4)."
+        },
+        {
+          "text": "Standard deviation doubles while standard error of the mean stays constant",
+          "rationale": "Increasing sample size improves precision of the mean without doubling population variability."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J055",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Coefficient of Variation Application",
+      "stem": "An investigator wants to compare the relative variability of serum cholesterol (measured in mg/dL) with body height (measured in cm) in the same group of adults. Which dispersion metric is most appropriate?",
+      "options": [
+        {
+          "text": "Standard error of the mean estimating precision of each sample average",
+          "rationale": "SEM depends on sample size and retains original units."
+        },
+        {
+          "text": "Coefficient of variation expressed as standard deviation divided by mean",
+          "rationale": "CV = (SD / Mean) × 100 is dimensionless and allows comparison of dispersion across variables with different units or scales."
+        },
+        {
+          "text": "Variance calculated as the squared standard deviation of each variable",
+          "rationale": "Variance retains squared measurement units and cannot directly compare mg/dL with cm."
+        },
+        {
+          "text": "Interquartile range measuring the middle fifty percent spread in original units",
+          "rationale": "IQR retains original units and cannot compare variables measured on different scales."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J056",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Type I Error (Alpha) Definition",
+      "stem": "A randomized trial concludes that a new herbal supplement lowers HbA1c (p = 0.03), when in reality the supplement has no effect whatsoever. What statistical error has occurred?",
+      "options": [
+        {
+          "text": "Type II error from failing to reject a false null hypothesis",
+          "rationale": "Type II (beta) error is a false negative—missing a true effect."
+        },
+        {
+          "text": "Type I error from falsely rejecting a true null hypothesis",
+          "rationale": "A Type I (alpha) error is a false-positive conclusion—rejecting H0 when H0 is actually true."
+        },
+        {
+          "text": "Sampling bias from non-random recruitment of diabetic trial volunteers",
+          "rationale": "Sampling bias is a systematic design flaw rather than a probabilistic hypothesis-testing error."
+        },
+        {
+          "text": "Beta error reflecting inadequate statistical power to detect glycemic benefit",
+          "rationale": "Beta error produces a false-negative result, not a false-positive significant p-value."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J057",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Statistical Power and Beta Error",
+      "stem": "A clinical trial is designed with an alpha of 0.05 and a Type II error (beta) of 0.20. What is the statistical power of this trial and what does it represent?",
+      "options": [
+        {
+          "text": "20% probability of falsely declaring a useless treatment statistically significant",
+          "rationale": "β (20%) is the false-negative probability; α (5%) is the false-positive probability."
+        },
+        {
+          "text": "80% probability that the null hypothesis is true given the trial data",
+          "rationale": "Neither power nor p-value directly gives the posterior probability that H0 is true."
+        },
+        {
+          "text": "95% probability that the observed treatment difference is not due to chance",
+          "rationale": "1 − α (95%) is the confidence level, not statistical power."
+        },
+        {
+          "text": "80% probability of detecting a true treatment effect when one exists",
+          "rationale": "Power = 1 − β = 1 − 0.20 = 0.80 (80%), the probability of correctly rejecting a false null hypothesis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J058",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Factors Increasing Statistical Power",
+      "stem": "Which modification to a clinical trial protocol will directly increase its statistical power without altering the significance threshold alpha?",
+      "options": [
+        {
+          "text": "Enrolling a more heterogeneous population with higher outcome variance",
+          "rationale": "Greater variance increases noise and reduces statistical power."
+        },
+        {
+          "text": "Switching from a one-sided hypothesis test to a stricter two-sided test",
+          "rationale": "A two-sided test splits alpha across two tails and has lower power than a one-sided test at the same alpha."
+        },
+        {
+          "text": "Increasing the sample size or reducing outcome measurement variability",
+          "rationale": "Power increases with larger sample size (n), larger true effect size, smaller variance (SD), or higher alpha."
+        },
+        {
+          "text": "Lowering the significance level alpha from 0.05 to 0.001",
+          "rationale": "Making alpha stricter (smaller) decreases Type I error but increases beta and lowers power."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J059",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Confidence Interval and Statistical Significance",
+      "stem": "A cohort study reports a relative risk of 1.38 (95% CI: 0.94 to 2.02) for a dietary additive and gastric ulcer. Which interpretation is statistically accurate at the 5% significance level?",
+      "options": [
+        {
+          "text": "Statistically significant because the confidence interval excludes the value zero",
+          "rationale": "Zero is the null value for difference measures (mean difference, RD), not for ratios like RR."
+        },
+        {
+          "text": "Not statistically significant because the confidence interval includes the null value 1.0",
+          "rationale": "For ratio measures (RR, OR, HR), a 95% CI spanning 1.0 corresponds to p > 0.05 and fails to reject the null hypothesis."
+        },
+        {
+          "text": "Statistically significant because the point estimate exceeds the null value 1.0",
+          "rationale": "Point estimate alone cannot establish significance if the 95% CI crosses 1.0."
+        },
+        {
+          "text": "Definitive proof that the additive has zero biological effect on gastric mucosa",
+          "rationale": "Absence of statistical significance does not prove no effect; the study may simply be underpowered."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J060",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Choosing Statistical Test: Two Independent Means",
+      "stem": "A study compares mean fasting blood glucose (normally distributed) between 60 patients receiving Drug A and 60 independent patients receiving Drug B. Which statistical test is most appropriate?",
+      "options": [
+        {
+          "text": "One-way ANOVA comparing means across three or more independent groups",
+          "rationale": "ANOVA is designed for three or more groups (for two groups, t-test is direct)."
+        },
+        {
+          "text": "Paired t-test comparing repeated measurements within the same individuals",
+          "rationale": "Paired t-test applies to before-after or matched pairs, not two independent patient groups."
+        },
+        {
+          "text": "Unpaired Student t-test comparing means of two independent normal groups",
+          "rationale": "For a continuous normally distributed outcome across two independent groups, the unpaired (independent-samples) t-test is standard."
+        },
+        {
+          "text": "Chi-square test comparing categorical proportions across contingency cells",
+          "rationale": "Chi-square tests categorical variables, not continuous means."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J061",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Non-Parametric Alternative to Unpaired t-Test",
+      "stem": "Investigators compare serum C-reactive protein levels (heavily skewed with outliers) between 20 patients with bacterial meningitis and 20 patients with viral meningitis. Which test should be used?",
+      "options": [
+        {
+          "text": "Kruskal-Wallis test comparing three or more independent non-normal groups",
+          "rationale": "Kruskal-Wallis is the non-parametric analog of one-way ANOVA for three or more groups."
+        },
+        {
+          "text": "Wilcoxon signed-rank test comparing paired non-normal observations",
+          "rationale": "Wilcoxon signed-rank test is for paired/matched non-parametric data, not independent groups."
+        },
+        {
+          "text": "Mann-Whitney U test comparing rank distributions of two independent groups",
+          "rationale": "Mann-Whitney U (Wilcoxon rank-sum) test is the non-parametric equivalent of the unpaired t-test."
+        },
+        {
+          "text": "Friedman test comparing repeated non-normal measures across three time points",
+          "rationale": "Friedman test is the non-parametric equivalent of repeated-measures ANOVA."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J062",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Paired Categorical Data: McNemar Test",
+      "stem": "The same 80 patients undergo both a rapid antigen test and a PCR assay for influenza, with results recorded as positive or negative. Which statistical test compares the paired proportions of positive results?",
+      "options": [
+        {
+          "text": "McNemar test evaluating discordant pairs in matched binary outcomes",
+          "rationale": "McNemar test is specifically used to compare paired/matched nominal (binary) data from the same subjects."
+        },
+        {
+          "text": "Pearson chi-square test assuming independent observations in all four cells",
+          "rationale": "Standard chi-square violates the independence assumption when the same patients are tested twice."
+        },
+        {
+          "text": "Paired Student t-test for continuous normally distributed difference scores",
+          "rationale": "Paired t-test requires continuous numerical outcomes, not binary positive/negative results."
+        },
+        {
+          "text": "Fisher exact test for independent small-sample contingency tables",
+          "rationale": "Fisher exact test also assumes independent groups rather than paired observations."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J063",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Fisher Exact Test Indication",
+      "stem": "In a small 2×2 contingency table comparing an adverse drug reaction between two independent treatment arms (n = 18 total), two cells have expected frequencies below 5. Which test is most appropriate?",
+      "options": [
+        {
+          "text": "Z-test for two proportions assuming large-sample normal distribution",
+          "rationale": "Z-test for proportions requires large samples (np and n(1−p) ≥ 5)."
+        },
+        {
+          "text": "Unadjusted Pearson chi-square test using asymptotic normal approximation",
+          "rationale": "Chi-square approximation becomes inaccurate when expected cell frequencies are <5."
+        },
+        {
+          "text": "Fisher exact test when expected cell counts fall below five",
+          "rationale": "When >20% of cells have expected frequency <5 in an independent 2×2 table, Fisher exact test replaces the chi-square test."
+        },
+        {
+          "text": "Unpaired Student t-test comparing dichotomous adverse event frequencies",
+          "rationale": "Student t-test is for continuous data, not categorical 2×2 counts."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J064",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "ANOVA and Post-Hoc Multiple Comparisons",
+      "stem": "A clinical trial compares mean systolic blood pressure reduction across four different antihypertensive regimens (four independent groups). Why is one-way ANOVA preferred over running six separate unpaired t-tests?",
+      "options": [
+        {
+          "text": "Increases statistical power by ignoring variance within individual groups",
+          "rationale": "ANOVA explicitly computes the F-ratio of between-group variance to within-group variance."
+        },
+        {
+          "text": "Directly identifies which exact pair of drugs differs without further testing",
+          "rationale": "A significant ANOVA F-test only shows at least one mean differs; post-hoc tests (e.g., Tukey/Bonferroni) locate specific pairs."
+        },
+        {
+          "text": "Eliminates the assumption of normal distribution within each treatment arm",
+          "rationale": "One-way ANOVA is a parametric test that still assumes normality and homogeneity of variance."
+        },
+        {
+          "text": "Prevents inflation of family-wise Type I error across multiple comparisons",
+          "rationale": "Running multiple pairwise t-tests compounds the false-positive rate (1 − 0.95^6 ≈ 26%); ANOVA tests the global null at a single alpha."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J065",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Pearson vs Spearman Correlation",
+      "stem": "A researcher evaluates the monotonic relationship between ordinal liver fibrosis stage (F0–F4) and serum bilirubin (skewed continuous). Which correlation coefficient is most appropriate?",
+      "options": [
+        {
+          "text": "Spearman rank correlation coefficient for ordinal or non-normal monotonic data",
+          "rationale": "Spearman rho (ρ) operates on ranks and is appropriate for ordinal variables or skewed continuous data."
+        },
+        {
+          "text": "Cohen kappa measuring categorical agreement between two identical scales",
+          "rationale": "Kappa measures inter-rater agreement on the same categorical scale, not correlation between two different variables."
+        },
+        {
+          "text": "Coefficient of determination squared directly from linear regression residuals",
+          "rationale": "Standard R² comes from parametric linear regression assuming continuous linear normality."
+        },
+        {
+          "text": "Pearson product-moment correlation requiring bivariate linear normality",
+          "rationale": "Pearson r assumes continuous, normally distributed variables with a linear relationship."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J066",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Logistic Regression Output",
+      "stem": "An epidemiologist models a binary outcome (30-day hospital readmission: yes/no) against age, creatinine, and diabetes status simultaneously. Which regression model and effect measure are appropriate?",
+      "options": [
+        {
+          "text": "Multiple linear regression yielding adjusted mean differences in readmission",
+          "rationale": "Linear regression is designed for continuous dependent variables and can predict probabilities outside [0, 1]."
+        },
+        {
+          "text": "Cox proportional hazards regression yielding adjusted odds ratios",
+          "rationale": "Cox regression models time-to-event data with censoring and outputs hazard ratios, not odds ratios."
+        },
+        {
+          "text": "Poisson regression yielding Pearson correlation coefficients across strata",
+          "rationale": "Poisson regression models count/rate data and yields incidence rate ratios, not Pearson correlations."
+        },
+        {
+          "text": "Multivariable logistic regression yielding adjusted odds ratios",
+          "rationale": "Logistic regression models binary dependent variables and exponentiated coefficients yield adjusted odds ratios."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J067",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Kaplan-Meier Survival Analysis and Censoring",
+      "stem": "In a 5-year oncology trial analyzed by the Kaplan-Meier method, a patient who remains cancer-free is lost to follow-up at month 28. How is this patient handled in the survival curve?",
+      "options": [
+        {
+          "text": "Right-censored at month 28 after contributing survival time up to that point",
+          "rationale": "Kaplan-Meier retains censored subjects in the risk set until their last known follow-up time without counting them as events."
+        },
+        {
+          "text": "Counted as having died at month 28 to maintain a conservative estimate",
+          "rationale": "Treating loss to follow-up as death artificially lowers survival."
+        },
+        {
+          "text": "Excluded completely from the analysis from day zero of enrollment",
+          "rationale": "Excluding censored patients wastes valid follow-up time and biases survival estimates downward."
+        },
+        {
+          "text": "Assumed to have survived completely through the end of year five",
+          "rationale": "Assuming survival past last contact artificially inflates survival."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J068",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Log-Rank Test in Survival Curves",
+      "stem": "Which statistical test is standard for comparing two entire Kaplan-Meier survival curves (e.g., chemotherapy regimen A vs regimen B) over the full duration of follow-up?",
+      "options": [
+        {
+          "text": "Log-rank test comparing observed versus expected events across time points",
+          "rationale": "The log-rank test is a non-parametric test comparing survival distributions across two or more groups over the entire follow-up."
+        },
+        {
+          "text": "McNemar test comparing matched survival proportions at study termination",
+          "rationale": "McNemar is for paired binary data, not independent censored time-to-event curves."
+        },
+        {
+          "text": "Unpaired Student t-test comparing mean survival times of deceased patients",
+          "rationale": "t-test cannot handle censored observations properly and ignores survivors."
+        },
+        {
+          "text": "Pearson correlation testing linear association between time and mortality",
+          "rationale": "Pearson correlation does not compare two survival curves or account for censoring."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J069",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "ROC Curve Axes and Area Under Curve",
+      "stem": "When evaluating a new quantitative biomarker using a Receiver Operating Characteristic (ROC) curve, what variables are plotted on the vertical (Y) and horizontal (X) axes?",
+      "options": [
+        {
+          "text": "Positive predictive value on the Y-axis against disease prevalence on X-axis",
+          "rationale": "ROC curves reflect intrinsic test discrimination independent of prevalence."
+        },
+        {
+          "text": "Sensitivity on the Y-axis against one minus specificity on the X-axis",
+          "rationale": "ROC curves plot True Positive Rate (Sensitivity) on the Y-axis versus False Positive Rate (1 − Specificity) on the X-axis; AUC = 0.5 indicates a useless test."
+        },
+        {
+          "text": "Negative predictive value on the Y-axis against likelihood ratio on X-axis",
+          "rationale": "Predictive values and likelihood ratios are not the axes of an ROC curve."
+        },
+        {
+          "text": "Specificity on the Y-axis against sensitivity on the X-axis",
+          "rationale": "Specificity is not on the Y-axis; the X-axis is 1 − specificity (false positive rate)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Diagnostic Testing Accuracy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557491/",
+          "locator": "Sensitivity, specificity, predictive values & likelihood ratios",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J070",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Forest Plot and Heterogeneity in Meta-Analysis",
+      "stem": "In a meta-analysis forest plot of 12 randomized trials, the diamond for the pooled odds ratio lies completely to the left of 1.0, and the $I^2$ statistic is 78%. What does $I^2 = 78\\%$ indicate?",
+      "options": [
+        {
+          "text": "78% relative risk reduction achieved by the pooled intervention arm",
+          "rationale": "The pooled effect size is shown by the diamond position, not by I²."
+        },
+        {
+          "text": "Severe publication bias caused by missing small negative clinical trials",
+          "rationale": "Publication bias is assessed by funnel plot asymmetry and Egger test, not I²."
+        },
+        {
+          "text": "78% statistical power to detect a clinically meaningful odds ratio",
+          "rationale": "I² measures inconsistency/heterogeneity across studies, not statistical power."
+        },
+        {
+          "text": "Substantial between-study heterogeneity favoring a random-effects model",
+          "rationale": "I² quantifies the percentage of total variation across studies due to true heterogeneity rather than chance (>75% = high heterogeneity, warranting random-effects modeling)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J071",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Funnel Plot Asymmetry Interpretation",
+      "stem": "In a systematic review of a new antidepressant, the funnel plot shows a conspicuous absence of small studies with null or negative results in the bottom-right corner. What does this asymmetry primarily suggest?",
+      "options": [
+        {
+          "text": "Absence of between-study heterogeneity across all included trials",
+          "rationale": "Symmetry—not asymmetry—reflects absence of small-study effects."
+        },
+        {
+          "text": "Confounding by indication within the largest randomized trial",
+          "rationale": "Funnel plot asymmetry detects small-study/publication bias across the literature, not confounding inside one large RCT."
+        },
+        {
+          "text": "Publication bias where small negative trials remain unpublished",
+          "rationale": "In the absence of bias, studies scatter symmetrically like an inverted funnel around the pooled effect; missing small negative studies create asymmetry."
+        },
+        {
+          "text": "Superior precision of smaller trials compared with large multicenter trials",
+          "rationale": "Larger trials have smaller standard error and cluster tightly near the top of the funnel."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J072",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Sampling Method: Stratified Random Sampling",
+      "stem": "A state nutrition survey divides the population into urban, rural, and tribal subgroups and then draws a simple random sample from each subgroup to ensure adequate representation of minority tribal communities. Identify this sampling method.",
+      "options": [
+        {
+          "text": "Cluster sampling selecting intact villages and surveying all residents inside",
+          "rationale": "Cluster sampling selects naturally occurring heterogeneous groups (clusters) rather than sampling within every stratum."
+        },
+        {
+          "text": "Snowball sampling recruiting hard-to-reach participants through peer referrals",
+          "rationale": "Snowball sampling is a non-probability method used for hidden populations like injecting drug users."
+        },
+        {
+          "text": "Systematic random sampling picking every tenth household from a master list",
+          "rationale": "Systematic sampling selects units at a fixed sampling interval k after a random start."
+        },
+        {
+          "text": "Stratified random sampling dividing into homogeneous strata before random selection",
+          "rationale": "Stratified sampling ensures proportional or adequate representation of key subgroups (strata) and increases precision."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J073",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "WHO 30×7 Cluster Sampling Technique",
+      "stem": "To rapidly estimate routine immunization coverage in a district without an up-to-date individual household sampling frame, public health teams select 30 villages by probability proportional to size and survey 7 children per village. What method is this?",
+      "options": [
+        {
+          "text": "Two-stage cluster sampling used in WHO EPI immunization coverage surveys",
+          "rationale": "The classic WHO 30×7 technique is a two-stage cluster sampling method ideal when individual population lists are unavailable."
+        },
+        {
+          "text": "Simple random sampling requiring a complete numbered registry of every child",
+          "rationale": "Simple random sampling requires a complete individual sampling frame, which cluster sampling avoids."
+        },
+        {
+          "text": "Purposive convenience sampling selecting the thirty most accessible clinics",
+          "rationale": "WHO 30×7 uses probability proportional to size (PPS) selection, not convenience selection."
+        },
+        {
+          "text": "Quota sampling interviewing the first seven children arriving at a health camp",
+          "rationale": "Quota sampling is non-probabilistic; WHO 30×7 selects households within randomly chosen clusters."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "WHO — Vaccines and Immunization",
+          "url": "https://www.who.int/health-topics/vaccines-and-immunization",
+          "locator": "Immunization overview & schedules",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J074",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Design Effect in Cluster Sampling",
+      "stem": "Because residents within the same village cluster share similar immunization behaviors, a cluster survey has greater variance than a simple random sample of the same size. How is sample size adjusted?",
+      "options": [
+        {
+          "text": "Multiply the simple random sample size by the design effect",
+          "rationale": "Design effect (DEFF, typically 1.5–2.0 in cluster surveys) inflates the required sample size to account for intra-cluster correlation."
+        },
+        {
+          "text": "Use the exact same sample size because cluster sampling has lower variance",
+          "rationale": "Cluster sampling has higher variance (lower precision) than SRS due to intra-cluster similarity."
+        },
+        {
+          "text": "Subtract the intra-cluster correlation coefficient from the target power",
+          "rationale": "Power is preserved by inflating sample size via DEFF, not subtracting from power."
+        },
+        {
+          "text": "Divide the simple random sample size by the number of clusters",
+          "rationale": "Dividing reduces sample size, which would worsen precision."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J075",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Measurement Scales: Ordinal vs Ratio",
+      "stem": "Which clinical variable is measured on a ratio scale possessing equal intervals and a true absolute zero?",
+      "options": [
+        {
+          "text": "NYHA functional classification graded from Class I through Class IV",
+          "rationale": "NYHA class is an ordinal scale with ranked categories but unequal intervals."
+        },
+        {
+          "text": "Body temperature measured in degrees Celsius on a clinical thermometer",
+          "rationale": "Celsius is an interval scale because 0°C is arbitrary rather than an absolute absence of thermal energy."
+        },
+        {
+          "text": "ABO blood group classified as A, B, AB, or O",
+          "rationale": "Blood group is a nominal scale with unordered mutually exclusive categories."
+        },
+        {
+          "text": "Serum creatinine concentration measured in milligrams per deciliter",
+          "rationale": "Ratio scales have equal intervals and a meaningful absolute zero (0 mg/dL means complete absence of creatinine, allowing valid ratios)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J076",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Best Graph for Continuous Frequency Distribution",
+      "stem": "Which graphical display is most appropriate for depicting the frequency distribution of a continuous variable such as birth weight (in grams) across 1,000 newborns?",
+      "options": [
+        {
+          "text": "Pie chart displaying relative percentages of mutually exclusive categories",
+          "rationale": "Pie charts depict parts of a whole for nominal categorical variables."
+        },
+        {
+          "text": "Histogram with contiguous vertical bars representing class intervals",
+          "rationale": "Histograms display continuous grouped data with adjacent touching bars whose areas are proportional to frequency."
+        },
+        {
+          "text": "Bar chart with separated vertical columns for discrete qualitative categories",
+          "rationale": "Bar charts have gaps between bars and are used for categorical/discrete data."
+        },
+        {
+          "text": "Scatter diagram plotting paired values of two continuous variables",
+          "rationale": "Scatter plots display correlation between two continuous variables, not a single frequency distribution."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J077",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Demographic Transition Stage of India",
+      "stem": "A country exhibits a low and stabilizing death rate alongside a rapidly declining birth rate, resulting in slowing natural population growth. Which stage of the demographic cycle does this represent?",
+      "options": [
+        {
+          "text": "Stage I high stationary stage with high birth and high death rates",
+          "rationale": "Stage I has both high birth and high death rates, resulting in near-zero net growth."
+        },
+        {
+          "text": "Stage II early expanding stage with high birth rate and falling death rate",
+          "rationale": "Stage II shows falling mortality while birth rate remains high, causing rapid population explosion."
+        },
+        {
+          "text": "Stage V declining stage where death rate exceeds the birth rate",
+          "rationale": "Stage V shows negative natural growth with deaths exceeding births (e.g., Japan, parts of Europe)."
+        },
+        {
+          "text": "Stage III late expanding stage characterizing contemporary India",
+          "rationale": "Stage III (Late Expanding) features a low/declining death rate and a steadily falling birth rate; India is in Stage III transitioning toward Stage IV."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J078",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Net Reproduction Rate (NRR) = 1 Meaning",
+      "stem": "National demographic policy targets a Net Reproduction Rate (NRR) of 1.0. What does an NRR of 1.0 specifically signify?",
+      "options": [
+        {
+          "text": "Each newborn girl replaces herself with one surviving daughter at reproductive age",
+          "rationale": "NRR incorporates both age-specific fertility and female mortality; NRR = 1 means exact generational replacement (roughly equivalent to TFR ≈ 2.1)."
+        },
+        {
+          "text": "Crude birth rate equals exactly ten live births per thousand population",
+          "rationale": "NRR is a generational female replacement measure, not a fixed crude birth rate."
+        },
+        {
+          "text": "Each married couple has exactly one live birth during their lifetime",
+          "rationale": "One birth per couple would result in rapid population halving (TFR = 1.0, NRR < 0.5)."
+        },
+        {
+          "text": "Total fertility rate equals exactly 1.0 child per woman nationally",
+          "rationale": "NRR = 1 corresponds to replacement-level TFR of approximately 2.1, not 1.0."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J079",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Replacement-Level Total Fertility Rate (TFR)",
+      "stem": "Why is replacement-level Total Fertility Rate (TFR) set at approximately 2.1 children per woman rather than exactly 2.0?",
+      "options": [
+        {
+          "text": "Accounts for slightly more male births and female mortality before childbearing",
+          "rationale": "The extra 0.1 compensates for the sex ratio at birth (~105 boys per 100 girls) and childhood/young-adult mortality before reproductive completion."
+        },
+        {
+          "text": "Accounts for secondary infertility among women aged over forty years",
+          "rationale": "Age-specific fertility rates in TFR already incorporate lower fertility at older ages."
+        },
+        {
+          "text": "Accounts for twin and triplet pregnancies occurring in ten percent of births",
+          "rationale": "Multiple births occur in ~1–3% of pregnancies and do not explain the 2.1 threshold."
+        },
+        {
+          "text": "Accounts for emigration of adult men seeking international employment",
+          "rationale": "Replacement TFR assumes a closed population without migration."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J080",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Pearl Index Calculation for Contraceptive Failure",
+      "stem": "In a contraceptive cohort, 200 women use a new progestin-only pill for 24 months (total 4,800 woman-months of use), and 8 accidental pregnancies occur. What is the Pearl Index?",
+      "options": [
+        {
+          "text": "4.0 pregnancies per hundred woman-years of contraceptive exposure",
+          "rationale": "4.0 is the raw proportion (8/200 = 4%) ignoring the 2-year duration."
+        },
+        {
+          "text": "2.0 pregnancies per hundred woman-years of contraceptive exposure",
+          "rationale": "Pearl Index = (Accidental pregnancies × 1,200) / Total woman-months = (8 × 1,200) / 4,800 = 2.0 per 100 woman-years (HWY)."
+        },
+        {
+          "text": "1.0 pregnancy per hundred woman-years of contraceptive exposure",
+          "rationale": "1.0 underestimates failure by half; 4,800 months = 400 woman-years, and 8/4 = 2.0."
+        },
+        {
+          "text": "8.0 pregnancies per hundred woman-years of contraceptive exposure",
+          "rationale": "8.0 is the raw pregnancy count, not standardized per 100 woman-years."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J081",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Couple Protection Rate (CPR) Target",
+      "stem": "What does the Couple Protection Rate (CPR) measure in national family welfare program evaluation?",
+      "options": [
+        {
+          "text": "Percentage of eligible couples effectively protected against childbirth by contraception",
+          "rationale": "CPR is the percent of eligible couples (currently married women aged 15–49) protected by any approved family planning method; CPR >60% roughly aligns with NRR = 1."
+        },
+        {
+          "text": "Percentage of pregnant women receiving four or more antenatal visits",
+          "rationale": "Antenatal visit coverage is an MCH indicator, not a family planning protection rate."
+        },
+        {
+          "text": "Number of births averted per thousand women using intrauterine devices",
+          "rationale": "That is a method-specific effectiveness metric, not overall CPR."
+        },
+        {
+          "text": "Percentage of all adult women who have undergone permanent tubal ligation",
+          "rationale": "CPR includes all approved spacing and terminal methods, not only sterilization."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J082",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Copper-T 380A Effective Lifespan",
+      "stem": "A 26-year-old multiparous woman chooses a Copper-T 380A intrauterine contraceptive device under India's national family planning program. For how many years is it approved to provide effective contraception?",
+      "options": [
+        {
+          "text": "10 years of continuous reversible contraceptive protection",
+          "rationale": "Cu-T 380A is approved for 10 years (whereas Cu-T 375 / Multiload 375 is approved for 5 years)."
+        },
+        {
+          "text": "3 years before copper surface corrosion eliminates spermicidal efficacy",
+          "rationale": "3 years applies to etonogestrel subdermal implants, not Cu-T 380A."
+        },
+        {
+          "text": "15 years extending continuously until natural menopause occurs",
+          "rationale": "Cu-T 380A is officially rated for 10 years under national program standards."
+        },
+        {
+          "text": "5 years requiring mandatory replacement at the fifth anniversary",
+          "rationale": "5 years is the approved lifespan of Cu-T 375 (and LNG-IUS in older guidelines), not Cu-T 380A."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J083",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Mechanism of Action of Centchroman (Chhaya)",
+      "stem": "Under India's family planning program, Chhaya (ormeloxifene/centchroman) is distributed as a non-steroidal weekly oral contraceptive. What is its primary mechanism of action?",
+      "options": [
+        {
+          "text": "Suppression of mid-cycle LH surge to reliably inhibit monthly ovulation",
+          "rationale": "Combined oral pills inhibit ovulation via LH suppression; centchroman does not block ovulation."
+        },
+        {
+          "text": "Direct copper-mediated spermicidal toxicity within the cervical canal",
+          "rationale": "That is the mechanism of copper intrauterine devices, not oral centchroman."
+        },
+        {
+          "text": "Selective estrogen receptor modulation preventing endometrial receptivity and implantation",
+          "rationale": "Centchroman is a non-steroidal SERM that accelerates tubal transport and causes uterine asynchrony, preventing implantation without inhibiting ovulation."
+        },
+        {
+          "text": "Thickening of cervical mucus exclusively via synthetic progestin binding",
+          "rationale": "Centchroman is non-steroidal and lacks progestin receptor activity."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J084",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Emergency Contraception Window for Levonorgestrel",
+      "stem": "A 24-year-old woman presents 48 hours after unprotected intercourse requesting emergency contraception. What is the recommended single-dose levonorgestrel regimen and its standard effective window?",
+      "options": [
+        {
+          "text": "Ulipristal acetate 1.5 mg single dose effective only within 12 hours",
+          "rationale": "Ulipristal is dosed at 30 mg and remains effective up to 120 hours (5 days)."
+        },
+        {
+          "text": "Levonorgestrel 1.5 mg single oral dose taken within 72 hours",
+          "rationale": "Single-dose levonorgestrel 1.5 mg is most effective within 72 hours of unprotected intercourse (copper IUD can be inserted up to 5 days)."
+        },
+        {
+          "text": "Levonorgestrel 0.15 mg daily for five days started within 24 hours",
+          "rationale": "0.15 mg is the daily dose in combined pills, not the emergency contraception dose."
+        },
+        {
+          "text": "Ethinyl estradiol 5 mg single dose effective up to seven days",
+          "rationale": "High-dose estrogen alone is obsolete and not effective up to 7 days."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J085",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Maternal Mortality Ratio (MMR) Denominator",
+      "stem": "In vital statistics, how is the Maternal Mortality Ratio (MMR) calculated?",
+      "options": [
+        {
+          "text": "All female deaths aged 15 to 49 years per 100,000 live births",
+          "rationale": "MMR includes only deaths related to or aggravated by pregnancy, excluding accidental/incidental causes."
+        },
+        {
+          "text": "Maternal deaths during pregnancy or within 42 days per 100,000 live births",
+          "rationale": "MMR = (Maternal deaths up to 42 days postpartum / Total live births in same period) × 100,000."
+        },
+        {
+          "text": "Maternal deaths during pregnancy or within 90 days per 100,000 women",
+          "rationale": "Using reproductive-age women as denominator defines Maternal Mortality Rate, and 42 days (not 90) is the standard cutoff."
+        },
+        {
+          "text": "Maternal deaths during pregnancy or within 42 days per 1,000 total births",
+          "rationale": "MMR uses 100,000 live births (not 1,000 total births) as denominator."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J086",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Most Common Cause of Maternal Mortality in India",
+      "stem": "According to Sample Registration System (SRS) maternal mortality data in India, what is the single leading direct cause of maternal death?",
+      "options": [
+        {
+          "text": "Amniotic fluid embolism during cesarean delivery as the top cause",
+          "rationale": "Amniotic fluid embolism is catastrophic but rare."
+        },
+        {
+          "text": "Eclampsia and hypertensive disorders of pregnancy as the top cause",
+          "rationale": "Hypertensive disorders are a major cause (#2–#3), but hemorrhage leads."
+        },
+        {
+          "text": "Postpartum hemorrhage accounting for the largest share of maternal deaths",
+          "rationale": "Obstetric hemorrhage (primarily postpartum hemorrhage) remains the #1 cause of maternal mortality in India and globally."
+        },
+        {
+          "text": "Puerperal sepsis following unhygienic home delivery as the top cause",
+          "rationale": "Sepsis is a significant contributor (~11%) but trails obstetric hemorrhage."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J087",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Infant Mortality Rate (IMR) Definition",
+      "stem": "Which formula accurately defines the Infant Mortality Rate (IMR), a sensitive indicator of both healthcare access and socioeconomic development?",
+      "options": [
+        {
+          "text": "Deaths of infants under 28 days per 1,000 live births in a year",
+          "rationale": "Deaths under 28 days define the Neonatal Mortality Rate (NMR)."
+        },
+        {
+          "text": "Stillbirths plus early neonatal deaths per 1,000 total births in a year",
+          "rationale": "Stillbirths (≥28 weeks) plus deaths within 7 days per 1,000 total births define the Perinatal Mortality Rate."
+        },
+        {
+          "text": "Deaths of children under five years per 1,000 live births in a year",
+          "rationale": "Deaths under 5 years define the Under-Five Mortality Rate (U5MR)."
+        },
+        {
+          "text": "Deaths of infants under one year per 1,000 live births in a year",
+          "rationale": "IMR = (Deaths under 1 year of age / Total live births in the same year) × 1,000."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J088",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Perinatal Mortality Rate Denominator",
+      "stem": "Unlike Infant Mortality Rate and Neonatal Mortality Rate, what denominator is used in the standard WHO definition of Perinatal Mortality Rate (PMR)?",
+      "options": [
+        {
+          "text": "100,000 live births to match Maternal Mortality Ratio scaling",
+          "rationale": "PMR is expressed per 1,000 total births, not per 100,000."
+        },
+        {
+          "text": "1,000 mid-year population of infants under one year of age",
+          "rationale": "Mid-year infant population is not used for PMR."
+        },
+        {
+          "text": "1,000 total births including both live births and late fetal deaths",
+          "rationale": "PMR = (Late fetal deaths ≥28 wk + Early neonatal deaths <7 d) / (Live births + Late fetal deaths) × 1,000."
+        },
+        {
+          "text": "1,000 live births excluding stillbirths from the denominator",
+          "rationale": "Because stillbirths appear in the numerator, total births (live + stillbirths) form the proper denominator."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J089",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Leading Cause of Neonatal Mortality in India",
+      "stem": "Which condition accounts for the largest proportion of neonatal deaths (0–28 days) in India?",
+      "options": [
+        {
+          "text": "Neonatal tetanus resulting from unsterile umbilical cord cutting",
+          "rationale": "India achieved maternal and neonatal tetanus elimination (MNTE) in 2015."
+        },
+        {
+          "text": "Congenital cyanotic heart malformations presenting in the first week",
+          "rationale": "Congenital anomalies contribute a smaller fraction (~8–10%) than prematurity."
+        },
+        {
+          "text": "Prematurity and low birth weight complications during the neonatal period",
+          "rationale": "Preterm birth complications and low birth weight are the leading cause of neonatal and under-five mortality in India, followed by birth asphyxia and neonatal sepsis."
+        },
+        {
+          "text": "Acute watery rotavirus diarrhea causing severe dehydration in week one",
+          "rationale": "Diarrheal deaths occur predominantly in the post-neonatal and 1–4 year period."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J090",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Dependency Ratio Formula",
+      "stem": "In demography, the total age dependency ratio quantifies the economic burden on the working-age population. Which age groups are placed in the numerator?",
+      "options": [
+        {
+          "text": "Population aged 0 to 5 years plus population aged 60 years and above",
+          "rationale": "Standard demographic dependency cutoffs are <15 and ≥65 years."
+        },
+        {
+          "text": "Unemployed adults aged 18 to 59 years plus retired senior citizens",
+          "rationale": "Age dependency ratio is strictly demographic by age brackets, not employment status."
+        },
+        {
+          "text": "Population aged 15 to 64 years divided by total national population",
+          "rationale": "Ages 15–64 form the economically productive denominator, not the numerator."
+        },
+        {
+          "text": "Population aged 0 to 14 years plus population aged 65 years and above",
+          "rationale": "Dependency ratio = [(Pop 0–14 + Pop ≥65) / Pop 15–64] × 100."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J091",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Sample Registration System (SRS) Dual Record Design",
+      "stem": "India's Sample Registration System (SRS) provides reliable annual estimates of birth rate, death rate, and IMR. What dual-record mechanism does SRS employ?",
+      "options": [
+        {
+          "text": "Decennial nationwide census paired with mandatory hospital discharge summaries",
+          "rationale": "Census occurs every 10 years and does not provide annual SRS vital rates."
+        },
+        {
+          "text": "Civil registration at municipal offices paired with annual tax filing records",
+          "rationale": "CRS is separate from SRS and does not link to tax records."
+        },
+        {
+          "text": "Monthly ASHA home visits paired with annual district immunization audits",
+          "rationale": "ASHA/immunization audits are programmatic, not the SRS dual-record design."
+        },
+        {
+          "text": "Continuous enumeration by a local enumerator paired with half-yearly independent survey",
+          "rationale": "SRS combines continuous vital event recording by a resident part-time enumerator with an independent retrospective survey every 6 months by a supervisor, followed by matching."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J092",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Sex Ratio Definition in Indian Census",
+      "stem": "How is the overall Sex Ratio officially defined in the Census of India?",
+      "options": [
+        {
+          "text": "Number of female live births per 100 male live births annually",
+          "rationale": "That describes a birth ratio rather than overall population sex ratio."
+        },
+        {
+          "text": "Percentage of women aged 15 to 49 years within the total population",
+          "rationale": "That is the proportion of reproductive-age women, not sex ratio."
+        },
+        {
+          "text": "Number of females per 1,000 males in the total population",
+          "rationale": "India defines sex ratio as females per 1,000 males (unlike UN convention of males per 100 females)."
+        },
+        {
+          "text": "Number of males per 1,000 females in the total population",
+          "rationale": "That inverts the official Indian Census convention."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J093",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "WHO Growth Charts Standard Reference",
+      "stem": "The WHO Multicentre Growth Reference Study (2006) child growth standards adopted across India's ICDS and Mother-Child Protection cards are based on which reference cohort?",
+      "options": [
+        {
+          "text": "Formula-fed European and North American infants tracked in the 1970s",
+          "rationale": "That describes the older NCHS 1977 reference, which WHO 2006 replaced."
+        },
+        {
+          "text": "Hospitalized Indian urban children admitted for routine pediatric checkups",
+          "rationale": "The MGRS sampled healthy community children across Brazil, Ghana, India, Norway, Oman, and the USA."
+        },
+        {
+          "text": "Healthy breastfed infants raised under optimal conditions across six diverse countries",
+          "rationale": "WHO 2006 standards are prescriptive—showing how healthy breastfed children SHOULD grow regardless of ethnicity when given optimal nutrition and care."
+        },
+        {
+          "text": "Cross-sectional measurements of malnourished rural children in South Asia",
+          "rationale": "Growth standards intentionally exclude malnourished populations to set an optimal benchmark."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J094",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Wasting vs Stunting Anthropometric Indices",
+      "stem": "A 2-year-old boy has a Weight-for-Height Z-score of −3.4 SD and a Height-for-Age Z-score of −0.8 SD. How is his nutritional status classified under WHO criteria?",
+      "options": [
+        {
+          "text": "Kwashiorkor defined solely by low weight-for-height without pitting edema",
+          "rationale": "Kwashiorkor is characterized by bilateral pitting edema regardless of weight-for-height."
+        },
+        {
+          "text": "Severe chronic stunting with normal acute weight-for-height status",
+          "rationale": "Stunting is defined by Height-for-Age < −2 SD (severe < −3 SD), which is normal here."
+        },
+        {
+          "text": "Severe acute malnutrition (severe wasting) without chronic stunting",
+          "rationale": "Weight-for-Height < −3 SD indicates severe wasting (SAM, acute malnutrition), whereas Height-for-Age reflects chronic stunting (normal here at −0.8 SD)."
+        },
+        {
+          "text": "Moderate underweight with combined acute and chronic malnutrition",
+          "rationale": "Underweight is Weight-for-Age, and −3.4 SD is severe rather than moderate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J095",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Mid-Upper Arm Circumference (MUAC) Cutoff for SAM",
+      "stem": "During community screening of children aged 6 to 59 months using a Shakir tape, what Mid-Upper Arm Circumference (MUAC) threshold defines Severe Acute Malnutrition (SAM)?",
+      "options": [
+        {
+          "text": "MUAC less than 9.5 cm indicating severe acute malnutrition",
+          "rationale": "9.5 cm is far below the established 11.5 cm SAM threshold."
+        },
+        {
+          "text": "MUAC between 11.5 and 12.5 cm indicating severe acute malnutrition",
+          "rationale": "11.5–12.4 cm corresponds to Moderate Acute Malnutrition (MAM), not SAM."
+        },
+        {
+          "text": "MUAC less than 13.5 cm indicating severe acute malnutrition",
+          "rationale": "MUAC ≥12.5 cm (green zone; older cutoff 13.5 cm) is considered normal."
+        },
+        {
+          "text": "MUAC less than 11.5 cm indicating severe acute malnutrition",
+          "rationale": "WHO/MoHFW criteria define SAM in children 6–59 months as MUAC <11.5 cm (red zone), WHZ < −3 SD, or bilateral pitting edema; 11.5–12.4 cm is MAM (yellow)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J096",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Population Doubling Time (Rule of 70)",
+      "stem": "A country has a steady annual population growth rate of 2.0%. Using the standard demographic rule of thumb, approximately how many years will it take for its population to double?",
+      "options": [
+        {
+          "text": "50 years calculated by dividing 100 by the annual growth rate",
+          "rationale": "Dividing 100 by r ignores exponential compounding (ln 2 ≈ 0.693 → 70/r)."
+        },
+        {
+          "text": "20 years calculated by multiplying the growth rate by ten",
+          "rationale": "Multiplying by 10 has no demographic basis."
+        },
+        {
+          "text": "35 years calculated by dividing 70 by the annual growth rate",
+          "rationale": "Doubling time ≈ 70 / r = 70 / 2.0 = 35 years."
+        },
+        {
+          "text": "70 years calculated directly as the reciprocal of growth rate",
+          "rationale": "70 years corresponds to a 1.0% annual growth rate, not 2.0%."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J097",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Chi-Square Degrees of Freedom",
+      "stem": "An epidemiologist tests the association between smoking status (Never, Former, Current) and COPD severity (Mild, Moderate, Severe, Very Severe) using a contingency table. How many degrees of freedom does the chi-square test have?",
+      "options": [
+        {
+          "text": "11 degrees of freedom equal to total cells minus one",
+          "rationale": "Total cells minus 1 applies to a 1D goodness-of-fit test, not a 2D contingency table."
+        },
+        {
+          "text": "6 degrees of freedom calculated as rows minus one times columns minus one",
+          "rationale": "df = (r − 1)(c − 1) = (3 − 1)(4 − 1) = 2 × 3 = 6."
+        },
+        {
+          "text": "5 degrees of freedom calculated as rows plus columns minus two",
+          "rationale": "df is the product (r−1)(c−1), not the sum (r−1)+(c−1)."
+        },
+        {
+          "text": "12 degrees of freedom equal to total cells in the contingency table",
+          "rationale": "Total cells (3 × 4 = 12) does not subtract row and column constraints."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J098",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Box-and-Whisker Plot Components",
+      "stem": "In a standard box-and-whisker plot displaying systolic blood pressure data, what do the lower edge, central horizontal line, and upper edge of the central box represent?",
+      "options": [
+        {
+          "text": "Mean minus one SD, arithmetic mean, and mean plus one SD respectively",
+          "rationale": "Box plots are non-parametric quantile summaries, not mean ± SD plots."
+        },
+        {
+          "text": "25th percentile, median (50th percentile), and 75th percentile respectively",
+          "rationale": "The box spans the interquartile range (Q1 to Q3) with a line inside marking the median (Q2)."
+        },
+        {
+          "text": "Minimum value, arithmetic mean, and maximum value respectively",
+          "rationale": "Minimum and maximum (or 1.5×IQR fences) are shown by the whiskers, not the box edges."
+        },
+        {
+          "text": "5th percentile, modal value, and 95th percentile respectively",
+          "rationale": "The box edges are Q1 (25th) and Q3 (75th), not the 5th and 95th percentiles."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J099",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Z-Score Interpretation",
+      "stem": "A newborn's birth weight has a Z-score of −2.0 relative to the gestational age reference population. What does this Z-score directly mean?",
+      "options": [
+        {
+          "text": "Birth weight lies exactly two standard deviations below the population mean",
+          "rationale": "Z = (X − μ) / σ; a Z-score of −2.0 means the observation is 2 SD below the mean (approximately the 2.3rd percentile)."
+        },
+        {
+          "text": "Birth weight has a two percent probability of measurement error",
+          "rationale": "Z-score describes relative position in a distribution, not measurement error."
+        },
+        {
+          "text": "Birth weight lies at the 20th percentile of the reference population",
+          "rationale": "Z = −2.0 corresponds to approximately the 2.3rd percentile, not the 20th."
+        },
+        {
+          "text": "Birth weight is two kilograms below the median neonatal birth weight",
+          "rationale": "Z-scores are expressed in standard deviation units, not raw kilograms."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "CDC — Principles of Epidemiology in Public Health Practice, 3rd Ed.",
+          "url": "https://archive.cdc.gov/www_cdc_gov/csels/dsepd/ss1978/SS1978.pdf",
+          "locator": "Epidemiologic measures, surveillance & outbreaks",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J100",
+      "unitId": "W5J-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Repeated Measures ANOVA vs Paired t-Test",
+      "stem": "A rehabilitation trial measures walking distance (normally distributed) in the same 40 COPD patients at baseline, 3 months, 6 months, and 12 months. Which parametric test is most appropriate?",
+      "options": [
+        {
+          "text": "Paired Student t-test applied once across all four visits simultaneously",
+          "rationale": "A paired t-test can compare only two time points at once."
+        },
+        {
+          "text": "Repeated-measures ANOVA for three or more correlated time points",
+          "rationale": "Repeated-measures ANOVA extends the paired t-test to three or more longitudinal measurements in the same subjects."
+        },
+        {
+          "text": "Kruskal-Wallis test for four independent non-parametric sample groups",
+          "rationale": "Kruskal-Wallis is non-parametric and requires independent groups (Friedman is the non-parametric repeated-measures analog)."
+        },
+        {
+          "text": "One-way independent ANOVA treating the four visits as separate cohorts",
+          "rationale": "Standard one-way ANOVA assumes independent groups and ignores within-subject correlation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Human Subjects Research Design",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537270/",
+          "locator": "Interventional trials, randomization & biostatistics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

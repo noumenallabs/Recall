@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-psm-short-part10",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5J451",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Postmortem Lividity (Livor Mortis): Fixation and Color Clues",
+      "stem": "During a medicolegal autopsy, purplish-red postmortem hypostasis is found over the dependent back and buttocks, sparing pressure contact points, and fails to blanch on firm thumb pressure. What time since death does fixed lividity indicate, and which poison produces bright cherry-red lividity?",
+      "options": [
+        {
+          "text": "Fixation occurs within 30 minutes of death; organophosphates produce bright cherry-red lividity",
+          "rationale": "Lividity takes 6–12 hours to fix, and cherry-red hypostasis is classic for CO (and cold/cyanide)."
+        },
+        {
+          "text": "Lividity appears exclusively at pressure-bearing contact zones; lead causes cherry-red lividity",
+          "rationale": "Pressure-bearing areas (scapulae, buttocks) remain PALE (contact pallor) because compressed capillaries exclude blood."
+        },
+        {
+          "text": "Fixation occurs only after 72 hours; cyanide produces dark chocolate-brown lividity",
+          "rationale": "Chocolate-brown lividity indicates methemoglobinemia (nitrites/aniline/chlorates), not cyanide."
+        },
+        {
+          "text": "Fixation occurs at 6 to 12 hours postmortem; carbon monoxide produces cherry-red lividity",
+          "rationale": "Livor mortis begins in 1–3 h, becomes fully fixed (non-blanching due to hemolysis/extravasation) by 6–12 h; classic lividity colors: Carbon monoxide = cherry-red, Cyanide = bright pink/brick-red, Nitrites/chlorates (methemoglobin) = chocolate-brown, Hydrogen sulfide = bluish-green."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J452",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Rigor Mortis: Mechanism, Nysten's Law, and Cadaveric Spasm",
+      "stem": "A drowning victim is recovered from a river with weeds clutched so tightly inside his right fist that considerable force is required to pry open his fingers, while the rest of his body remains completely flaccid. What is this phenomenon and its biochemical contrast with rigor mortis?",
+      "options": [
+        {
+          "text": "Cadaveric spasm (instantaneous rigor) occurring immediately at death without primary flaccidity",
+          "rationale": "Rigor mortis follows ATP depletion (starts 1–2 h, peaks 12 h, stays 12 h, disappears 12 h following Nysten's law: eyelids/face → jaw → neck → limbs) after primary relaxation; Cadaveric spasm occurs instantaneously at the moment of violent/agitated death without primary flaccidity, preserving the victim's final antemortem act (cannot be faked)."
+        },
+        {
+          "text": "Accelerated heat stiffening caused by cold river water coagulating muscle actin",
+          "rationale": "Heat stiffening occurs at >65°C (pugilistic attitude in burns); cold water actually DELAYS rigor mortis (cold stiffening occurs below freezing)."
+        },
+        {
+          "text": "Adipocere saponification converting palmar skeletal muscle into waxy soap instantly",
+          "rationale": "Adipocere requires weeks to months of moist anaerobic decomposition."
+        },
+        {
+          "text": "Early Nysten's law rigor mortis which always starts first in the right hand",
+          "rationale": "Nysten's law starts in small facial/eyelid/jaw muscles and involves the whole body progressively, never solely one clenched fist in an otherwise flaccid body."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Methods of Estimation of Time Since Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549867/",
+          "locator": "Algor mortis, rigor mortis & PMI estimation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J453",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Algor Mortis and Vitreous Humor Potassium for Time Since Death",
+      "stem": "In the first 24 hours after death, rectal temperature cooling (algor mortis using Henssge nomogram) is the most accurate physical indicator of time since death. Which biochemical analyte in ocular vitreous humor rises most reliably linearly after death?",
+      "options": [
+        {
+          "text": "Vitreous humor calcium concentration dropping to zero within three hours",
+          "rationale": "Vitreous calcium remains relatively stable postmortem and is not used for PMI."
+        },
+        {
+          "text": "Serum sodium concentration doubling every two hours after cardiac arrest",
+          "rationale": "Serum electrolytes become erratic rapidly due to hemolysis and bacterial putrefaction."
+        },
+        {
+          "text": "Vitreous humor glucose concentration rising linearly due to postmortem glycolysis",
+          "rationale": "Vitreous glucose actually FALLS rapidly after death due to anaerobic glycolysis."
+        },
+        {
+          "text": "Vitreous humor potassium concentration rising steadily due to autolytic retinal cell leakage",
+          "rationale": "Vitreous humor is protected from rapid putrefaction; potassium rises predictably after death (Sturner/Madea formulas) and is the single best biochemical marker for PMI up to 72–100 hours."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Methods of Estimation of Time Since Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549867/",
+          "locator": "Algor mortis, rigor mortis & PMI estimation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J454",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Putrefaction: Earliest External Sign and Marbling",
+      "stem": "At 24 to 36 hours postmortem in a warm Indian summer, what is the earliest external visible sign of putrefaction on a dead body, and what produces the greenish-brown branching 'marbling' of superficial veins?",
+      "options": [
+        {
+          "text": "Greenish discoloration over the right iliac fossa (cecum); sulfhemoglobin staining along subcutaneous veins",
+          "rationale": "Bacteria (especially Clostridium welchii) from the superficial fluid-filled cecum produce H2S, which reacts with hemoglobin to form green sulfhemoglobin—appearing first in the right iliac fossa (12–24 h in summer) and later tracing superficial veins as 'marbling' (36–48 h)."
+        },
+        {
+          "text": "Blackening of the cornea (tache noire); direct oxidation of vitreous melanin",
+          "rationale": "Tache noire is postmortem scleral drying (exposed open eyelids), not bacterial putrefaction."
+        },
+        {
+          "text": "Greenish discoloration over the left supraclavicular fossa; methemoglobin staining of arteries",
+          "rationale": "Putrefaction starts over the right iliac fossa (cecum), not the left neck."
+        },
+        {
+          "text": "Waxy white transformation of cheek fat; bacterial synthesis of uric acid crystals",
+          "rationale": "Waxy saponification of body fat is adipocere (weeks–months), not early putrefaction."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J455",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Adipocere vs Mummification Conditions",
+      "stem": "A body submerged in a warm, damp, poorly ventilated marsh for 6 weeks is recovered with subcutaneous fat transformed into a yellowish-white, greasy, rancid-smelling, soap-like waxy substance that preserves facial features and stab wounds. What process occurred?",
+      "options": [
+        {
+          "text": "Colliquative putrefaction causing complete skeletalization within forty-eight hours",
+          "rationale": "Colliquative putrefaction liquefies tissues rapidly rather than forming a preserved waxy cast."
+        },
+        {
+          "text": "Adipocere (saponification) via bacterial hydrolysis and hydrogenation of unsaturated fats in warm moist anaerobic conditions",
+          "rationale": "Adipocere requires warm, moist, anaerobic conditions (Clostridium perfringens lecithinase converts oleic acid to solid palmitic/stearic/hydroxystearic acids); Mummification requires hot, DRY, airy/arid environments causing complete desiccation."
+        },
+        {
+          "text": "Formalin embalming artifact occurring spontaneously in acidic rainwater",
+          "rationale": "Adipocere is natural endogenous lipid saponification, not formalin embalming."
+        },
+        {
+          "text": "Mummification requiring hot, dry, desert airflow to desiccate soft tissues",
+          "rationale": "Mummification occurs in dry arid heat, whereas moist anaerobic marshland produces adipocere."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J456",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Forensic Autopsy: Organs Most Resistant to Putrefaction",
+      "stem": "During exhumation of a decomposed female body 3 weeks after burial, most abdominal viscera have liquefied. Which internal organs are classically the LAST to putrefy in females and males respectively?",
+      "options": [
+        {
+          "text": "Non-gravid uterus in females and prostate gland in males",
+          "rationale": "Last organs to putrefy: non-gravid uterus (female) and prostate (male)—vital for sex determination in decomposed bodies; earliest internal organs to putrefy include larynx/trachea, stomach/intestines, spleen, liver, and brain."
+        },
+        {
+          "text": "Brain parenchyma and gastric mucosa due to skull protection",
+          "rationale": "Stomach, intestines, and brain liquefy early during decomposition."
+        },
+        {
+          "text": "Gravid uterus in females and adrenal medulla in males",
+          "rationale": "A gravid/postpartum uterus is vascular and soft, putrefying rapidly (unlike the dense non-gravid uterus)."
+        },
+        {
+          "text": "Spleen and pancreas in both sexes due to protective digestive enzymes",
+          "rationale": "Pancreas and spleen autolyze and putrefy very early."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J457",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Gustafson Method of Dental Age Estimation",
+      "stem": "A forensic odontologist examines a longitudinal section of an adult anterior tooth using Gustafson's method to estimate age above 21 years. Which single microscopic parameter is considered the MOST reliable indicator of adult age?",
+      "options": [
+        {
+          "text": "Crown enamel attrition which is completely unaffected by diet or bruxism",
+          "rationale": "Attrition varies hugely with coarse diet and habits, making it far less reliable than root transparency."
+        },
+        {
+          "text": "Boyde cross-striations used strictly for elderly individuals above seventy years",
+          "rationale": "Boyde incremental lines estimate neonatal/infant age in days, not elderly adult age."
+        },
+        {
+          "text": "Eruption of the first permanent molar which occurs reliably at age twenty-five",
+          "rationale": "First permanent molar erupts at age 6 years (third molar/wisdom tooth at 17–25 years)."
+        },
+        {
+          "text": "Root transparency (translucency) progressing from apex toward crown",
+          "rationale": "Gustafson's 6 criteria (A-P-S-C-R-T): Attrition, Periodontosis, Secondary dentin, Cementum apposition, Root resorption, and Root Transparency (most reliable single criterion; begins around age 30 at root apex)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Methods of Estimation of Time Since Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549867/",
+          "locator": "Algor mortis, rigor mortis & PMI estimation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J458",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Personal Identification: Dactylography (Fingerprints)",
+      "stem": "Why is dactylography (Galton-Henry fingerprint system) considered the absolute gold standard for personal identification in forensic medicine, and which medical condition can permanently destroy fingerprint ridges?",
+      "options": [
+        {
+          "text": "Patterns are unique (even in identical twins), permanent from 16 weeks gestation; leprosy and deep burns destroy them",
+          "rationale": "Even monozygotic twins have distinct fingerprints; patterns are classified as Loops (most common ~65%), Whorls (~25%), Arches (~7%), and Composite; leprosy, radiation, electric/deep dermal burns, and acanthosis/scleroderma can obliterate ridges."
+        },
+        {
+          "text": "Fingerprints change completely at puberty requiring fresh adult registration",
+          "rationale": "Ridge patterns remain unchanged from fetal life until postmortem skin disintegration."
+        },
+        {
+          "text": "Monozygotic twins always share identical fingerprints; eczema permanently erases them",
+          "rationale": "Identical twins NEVER share identical fingerprints, and superficial eczema leaves dermal papillae intact."
+        },
+        {
+          "text": "Arches are the most common pattern worldwide (~70%); vitiligo erases dermal ridges",
+          "rationale": "Loops (~65%) are the most common fingerprint pattern, and vitiligo only affects pigment, not ridge architecture."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J459",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Laceration vs Incised Wound Forensic Differentiation",
+      "stem": "On examining a scalp wound in an assault victim, the forensic doctor observes irregular bruised margins, crushed hair bulbs, and intact fibrous tissue bridges and nerves spanning across the floor of the wound. What type of wound and weapon caused this?",
+      "options": [
+        {
+          "text": "Clean incised wound caused by a sharp-edged razor blade or scalpel",
+          "rationale": "Sharp blades cut cleanly through all structures, leaving regular edges, cleanly cut hairs, and zero tissue bridges."
+        },
+        {
+          "text": "Stab wound caused by a double-edged dagger driven perpendicular to the scalp",
+          "rationale": "Stab wounds have depth greater than surface length and clean sharp margins."
+        },
+        {
+          "text": "Split laceration caused by blunt force trauma (iron rod or stone) over underlying bone",
+          "rationale": "Scalp lacerations over flat skull bone can superficially mimic incised wounds ('split laceration'), but tissue bridging across the wound base, abraded/bruised margins, and crushed hair bulbs prove blunt laceration (incised wounds cleanly sever hair and vessels with zero tissue bridges)."
+        },
+        {
+          "text": "Defense chop wound caused by a heavy sharp machete slicing obliquely",
+          "rationale": "Heavy sharp blades produce clean-cut edges with underlying linear bone kerf rather than bruised tissue bridges."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J460",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Abrasion Aging and Antemortem vs Postmortem Bruise",
+      "stem": "During examination of an assault victim, a reddish-brown crusted abrasion is noted alongside a greenish-yellow contusion on his arm. Approximately how old is a yellow contusion, and which bruise characteristically does NOT change color over time?",
+      "options": [
+        {
+          "text": "Yellow contusion is ~7 to 12 days old (bilirubin); subconjunctival hemorrhage stays bright red",
+          "rationale": "Contusion color progression: Fresh = Red (oxyHb) → 1–3 d = Blue/purple (deoxyHb) → 4–5 d = Brown (hemosiderin) → 5–7 d = Green (biliverdin) → 7–12 d = Yellow (bilirubin) → 14 d = Normal. Subconjunctival bruises stay bright red because atmospheric O2 diffuses across the thin conjunctiva."
+        },
+        {
+          "text": "Yellow contusion is 1 to 2 days old (deoxyhemoglobin); eyelid bruises never turn yellow",
+          "rationale": "1–3 days is bluish-purple; yellow bilirubin appears around 7–12 days."
+        },
+        {
+          "text": "Yellow contusion is <6 hours old (oxyhemoglobin); scalp bruises stay bright red",
+          "rationale": "Fresh bruises (<6 hours) are red, not yellow."
+        },
+        {
+          "text": "Yellow contusion indicates a postmortem bruise produced after cardiac arrest",
+          "rationale": "True bruises require antemortem blood pressure/extravasation and enzyme breakdown; yellow bilirubin proves vital antemortem aging."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J461",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Firearm Ballistics: Rifled Entry Wound vs Exit Wound",
+      "stem": "A victim of a close-range handgun shot (15 cm firing distance) has a circular 9 mm chest wound with inverted margins, an abrasion collar, grease/dirt collar, and surrounding punctate peppering (tattooing) that cannot be wiped off. What causes tattooing and what does it indicate?",
+      "options": [
+        {
+          "text": "Distant-range sniper wound fired from more than fifty meters away",
+          "rationale": "Unburnt powder particles travel only ~30–60 cm from a handgun, ruling out distant fire."
+        },
+        {
+          "text": "Unburnt/partially burnt gunpowder grains embedded in skin confirming close-to-intermediate range entry",
+          "rationale": "Entry wound features: inverted edges, abrasion collar, grease collar, and range markers (Contact = muzzle imprint/cruciate tear/cherry-red COHb; Close = singeing + blackening/soot [wipes off] + tattooing [cannot wipe off]; Distant = abrasion/grease collar only). Exit wounds are larger, irregular, everted, with no collar or tattooing."
+        },
+        {
+          "text": "Rifled exit wound produced when a tumbling bullet leaves the posterior chest",
+          "rationale": "Exit wounds have everted edges and NEVER show tattooing, blackening, or grease collars."
+        },
+        {
+          "text": "Superficial carbon soot that easily washes away with damp saline gauze",
+          "rationale": "Soot/smudging wipes off easily, whereas tattooing/stippling consists of gunpowder particles embedded IN the dermis that cannot be wiped off."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J462",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Shotgun Ballistics: Rat-Hole vs Billiard-Ball Ricochet",
+      "stem": "In smooth-bore shotgun injuries, at approximately what firing range do lead pellets begin to separate from the central mass, creating a central 'rat-hole' entry wound with scalloped margins and surrounding satellite pellet holes?",
+      "options": [
+        {
+          "text": "Beyond 30 meters where every pellet strikes individually across two meters",
+          "rationale": "At >10–30 m there is no central rat-hole—only widely dispersed individual pellet punctures."
+        },
+        {
+          "text": "Contact range with the muzzle pressed tightly against the skin",
+          "rationale": "Contact shotgun wounds form a single massive blown-out stellate/circular cavity without scattered satellite holes."
+        },
+        {
+          "text": "Shotguns are rifled weapons that fire a single spinning bullet leaving land-and-groove marks",
+          "rationale": "Shotguns are smooth-bore (unrifled) weapons firing multiple pellets/shot (choking narrows the muzzle to keep shot tighter)."
+        },
+        {
+          "text": "Around 1 to 2 meters (3 to 6 feet) as the shot charge starts dispersing",
+          "rationale": "Shotgun range: Contact–1 m = single circular hole with blackening/wad inside; 1–2 m = central 'rat-hole' scalloped edges + few satellite holes; >2–3 m = progressive central dispersal; >6–10 m = complete pellet spread ('billiard-ball ricochet' describes pellets bouncing off each other at close range)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J463",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hanging vs Ligature Strangulation Forensic Differentiation",
+      "stem": "A 30-year-old man is found dead with a neck ligature mark. Which combination of autopsy findings strongly favors suicidal HANGING over homicidal LIGATURE STRANGULATION?",
+      "options": [
+        {
+          "text": "Multiple crescentic fingernail marks over the anterior neck with fractured hyoid cornua",
+          "rationale": "Fingernail abrasions and bruised anterior neck strap muscles characterize manual strangulation (throttling)."
+        },
+        {
+          "text": "Complete absence of any external neck mark with soot deep inside the bronchioles",
+          "rationale": "Soot in distal bronchioles proves antemortem inhalation in a fire, unrelated to hanging."
+        },
+        {
+          "text": "Horizontal, low, completely encircling mark below thyroid with severe neck bruising and cricoid fracture",
+          "rationale": "Horizontal, low, complete encircling mark with severe internal neck bruising and thyroid/cricoid fracture is classic for homicidal ligature strangulation."
+        },
+        {
+          "text": "Oblique, high, non-continuous ligature mark above thyroid cartilage with saliva dribbling and intact thyroid cartilage",
+          "rationale": "Hanging: oblique, high (above thyroid cartilage), incomplete/interrupted at the knot, salivary dribbling from angle of mouth (surest sign of antemortem hanging), parchmentized base, minimal neck muscle trauma. Strangulation: horizontal, low (at/below thyroid), complete encircling mark, severe neck bruising/petechiae, fractured thyroid/cricoid cartilage."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J464",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Drowning: Surest Signs of Antemortem Drowning and Diatom Test",
+      "stem": "A body is pulled from a freshwater lake. Which combination of autopsy findings confirms true antemortem drowning rather than postmortem disposal of a corpse into water?",
+      "options": [
+        {
+          "text": "Finding diatoms exclusively in the nasal cavity and stomach without bone marrow sampling",
+          "rationale": "Water passively enters the nose/mouth/stomach postmortem; diatoms in intact long-bone marrow (femur/sternum) matching the drowning water site prove antemortem circulation."
+        },
+        {
+          "text": "Fine white leathery froth at nostrils/trachea, emphysema aquosum, and matching diatoms in femoral bone marrow",
+          "rationale": "Antemortem drowning signs: fine tenacious leathery froth (mucus + surfactant + air + water), voluminous heavy waterlogged lungs with rib impressions (emphysema aquosum), Paltauf subpleural hemorrhages, weeds in cadaveric spasm, and matching diatoms in distant bone marrow/brain/kidney (proving active circulation during water aspiration)."
+        },
+        {
+          "text": "Dry collapsed lungs weighing half of normal with intact splenic capsule",
+          "rationale": "Dry collapsed lungs occur in 'dry drowning' (laryngospasm) or postmortem dumping, not classic wet drowning."
+        },
+        {
+          "text": "Washerwoman skin (sodden wrinkled palms and soles) alone proves antemortem drowning",
+          "rationale": "Washerwoman skin and cutis anserina (gooseflesh) simply prove immersion in water and occur equally in bodies dumped postmortem!"
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J465",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Thermal Burns: Antemortem vs Postmortem Fire Death",
+      "stem": "A charred body is recovered from a burned house in a flexed 'pugilistic attitude'. Which two autopsy findings definitively prove the victim was ALIVE when the fire started?",
+      "options": [
+        {
+          "text": "Singeing of scalp hair and charring of outer clothing over the torso",
+          "rationale": "Hair singeing and clothing charring occur identically on corpses placed in a fire."
+        },
+        {
+          "text": "Presence of pugilistic boxer-like posture and heat-induced extradural hematoma",
+          "rationale": "Both pugilistic attitude and honeycomb heat hematoma (brick-red friable extradural clot) are strictly thermal artifacts occurring even in postmortem burning."
+        },
+        {
+          "text": "Soot particles below the vocal cords in terminal bronchioles and elevated blood carboxyhemoglobin (>10%)",
+          "rationale": "Pugilistic attitude (heat coagulation of flexors) and heat fractures occur in BOTH antemortem and postmortem burning; only active inhalation of smoke (soot in trachea/bronchi + COHb >10% + vital red line of demarcation around blisters) proves life during the fire."
+        },
+        {
+          "text": "Blistering of the skin filled with air and complete absence of serum albumin",
+          "rationale": "Postmortem heat blisters contain air/minimal fluid without vital red hyperemic base or protein-rich exudate."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J466",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Electrocution vs Lightning Strike Classic Skin Marks",
+      "stem": "A farmer found dead under a tree during a thunderstorm displays branching, fern-like erythematous arborescent markings across his chest and shoulders, along with magnetized keys in his pocket. Name these characteristic lightning marks.",
+      "options": [
+        {
+          "text": "Joule burns representing strictly low-voltage domestic alternating current contact",
+          "rationale": "Joule (endogenous electric) burns are focal cratered skin lesions at the point of electrical wire contact, not branching fern patterns."
+        },
+        {
+          "text": "Lichtenberg figures (filigree burns) pathognomonic of lightning strike",
+          "rationale": "Lichtenberg figures (fern-like arborescent red patterns fading within 24–48 h) are pathognomonic of lightning (caused by electron showering/RBC extravasation along superficial capillaries, not true thermal burns); domestic high/low-voltage electrocution produces focal 'Joule burns' (crater-like gray-white collapsed blisters) and metallization."
+        },
+        {
+          "text": "Tardieu spots representing pinpoint pleural petechiae pathognomonic of lightning",
+          "rationale": "Tardieu spots are nonspecific visceral petechiae seen in asphyxia, not pathognomonic of lightning."
+        },
+        {
+          "text": "Paltauf spots representing subpleural hemorrhagic patches from high voltage",
+          "rationale": "Paltauf spots are subpleural hemorrhages seen in drowning."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J467",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Inquest Types in India: Police vs Magistrate Inquest",
+      "stem": "Under Indian criminal procedure (CrPC 174/176, now BNSS 194/196), in which mandatory situation MUST an Executive or Judicial Magistrate (rather than solely a Police Officer) conduct the inquest?",
+      "options": [
+        {
+          "text": "Every routine road traffic accident fatality occurring on a national highway",
+          "rationale": "Routine road traffic accidents undergo Police inquest (not mandatory Magistrate inquest)."
+        },
+        {
+          "text": "Death in police custody, prison, dowry death within 7 years of marriage, or exhumation",
+          "rationale": "Magistrate inquest is mandatory in custodial deaths (police/jail/mental hospital), dowry deaths (married woman dying under suspicious circumstances within 7 years of marriage), police firing deaths, and exhumations; Police inquest (Panchnama) is the most common routine inquest in India."
+        },
+        {
+          "text": "Every natural hospital death occurring more than 48 hours after admission",
+          "rationale": "Natural expected hospital deaths do not require any inquest at all."
+        },
+        {
+          "text": "Coroner inquest conducted in every Indian state capital today",
+          "rationale": "The Coroner system (historically in Mumbai/Kolkata) was abolished in India in 1999."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J468",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Dying Declaration vs Dying Deposition in Indian Law",
+      "stem": "A burn victim with 85% burns is fully conscious and lucid in the emergency ward, and states the identity of her attacker before dying 2 hours later. Why does a Dying Declaration recorded in India remain legally admissible WITHOUT oath or cross-examination?",
+      "options": [
+        {
+          "text": "Because only a High Court Judge is legally permitted to write down a dying declaration",
+          "rationale": "Anyone (ideally a Magistrate, or a doctor/police officer/bystander if death is imminent) may record a dying declaration."
+        },
+        {
+          "text": "Based on the maxim 'nemo moriturus praesumitur mentiri'",
+          "rationale": "Under Indian Evidence Act Sec 32 / BSA Sec 26, a Dying Declaration requires NO oath, NO cross-examination, and NO accused presence—only doctor certification of sound mental state ('compos mentis'); if the patient survives, it loses dying-declaration value and becomes merely corroborative evidence. (Dying Deposition is recorded by a Magistrate on oath with cross-examination and stays valid even if patient survives)."
+        },
+        {
+          "text": "Because it is recorded strictly on oath in the presence of the accused's defense lawyer",
+          "rationale": "Oath and cross-examination define a Dying Deposition, NOT a Dying Declaration."
+        },
+        {
+          "text": "Because it remains binding conclusive evidence even if the victim survives completely",
+          "rationale": "If the victim survives, a dying declaration is NOT admissible as a dying declaration (only as a prior statement for corroboration)."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J469",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Medical Negligence: Res Ipsa Loquitur Doctrine",
+      "stem": "During an elective abdominal hysterectomy, a surgical sponge (gossypiboma) is inadvertently left inside the patient's peritoneal cavity, discovered on CT 3 months later. Which legal doctrine shifts the burden of proof onto the defendant surgeon because the injury speaks for itself?",
+      "options": [
+        {
+          "text": "Volenti non fit injuria proving the patient voluntarily consented to a retained sponge",
+          "rationale": "Consent to surgery never implies consent to negligent retention of surgical instruments."
+        },
+        {
+          "text": "Novus actus interveniens breaking the causal chain between surgery and complication",
+          "rationale": "Novus actus interveniens means a new intervening act broke causation, absolving the original actor."
+        },
+        {
+          "text": "Res ipsa loquitur ('the thing speaks for itself') establishing prima facie negligence",
+          "rationale": "Res ipsa loquitur applies when (1) the event would not normally occur without negligence, (2) the instrument was under exclusive control of the doctor, and (3) there was no contributory negligence by the patient (e.g., retained sponge, operating on wrong limb/eye)."
+        },
+        {
+          "text": "Respondeat superior excusing the surgeon because the hospital owns the sponge",
+          "rationale": "Respondeat superior (vicarious liability) holds the employer/hospital liable alongside—not instead of—the negligent practitioner."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J470",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Consent Age Thresholds in Indian Medical Law",
+      "stem": "Under Indian criminal law (IPC Sections 87–90 / BNS Sections 25–28), what is the minimum age for valid consent to a routine physical medical examination versus valid consent to an invasive surgical procedure carrying risk of harm?",
+      "options": [
+        {
+          "text": "12 years for routine medical examination and 18 years for major invasive surgery or organ donation",
+          "rationale": "Under IPC Sec 87/89 (BNS Sec 25/27), a child ≥12 years can consent to a simple physical exam (not causing harm/risk), while ≥18 years is required for consent to procedures carrying risk of death/grievous hurt (surgery, anesthesia, clinical trials); for <12 years or emergency life-saving care without guardian (Sec 92 IPC/Sec 30 BNS), parent/guardian consent or emergency doctrine applies."
+        },
+        {
+          "text": "7 years for both medical examination and elective abdominal surgery",
+          "rationale": "Under IPC Sec 82, a child <7 years is doli incapax (incapable of committing crime), not eligible to consent to surgery."
+        },
+        {
+          "text": "18 years for routine stethoscope exam and 21 years for elective appendectomy",
+          "rationale": "12 years suffices for routine exam and 18 years for surgery."
+        },
+        {
+          "text": "16 years for routine examination and 25 years for blood transfusion",
+          "rationale": "12 years (exam) and 18 years (surgery/risk) are the statutory Indian thresholds."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J471",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "McNaughton Rule of Criminal Insanity (IPC 84 / BNS 22)",
+      "stem": "Under Indian criminal law (Section 84 IPC / Section 22 BNS), derived from the English McNaughton Rule, what test determines whether an accused person is acquitted on grounds of unsoundness of mind?",
+      "options": [
+        {
+          "text": "Any documented lifetime history of psychiatric outpatient visits guarantees automatic acquittal",
+          "rationale": "Medical insanity does not automatically equal legal insanity under Sec 84 IPC / Sec 22 BNS."
+        },
+        {
+          "text": "Voluntary alcohol intoxication immediately before the crime grants full legal immunity",
+          "rationale": "Voluntary intoxication is NO defense under Indian law (IPC Sec 85/86; only involuntary intoxication without knowledge/against will may excuse)."
+        },
+        {
+          "text": "Irresistible impulse alone while fully knowing the act was illegal satisfies McNaughton Rule",
+          "rationale": "The Durham/Irresistible Impulse tests are NOT part of the classic McNaughton cognitive standard used in India."
+        },
+        {
+          "text": "At the time of the act, unsoundness of mind prevented knowing the nature of the act or that it was wrong/contrary to law",
+          "rationale": "McNaughton Rule is strictly a cognitive 'right-and-wrong' test applied at the exact time of committing the offense—distinct from medical insanity (a psychiatric diagnosis alone does not grant legal immunity)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Schizophrenia",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539864/",
+          "locator": "Psychotic disorders, dopamine pathways & antipsychotics",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J472",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Organophosphate Poisoning: Cholinergic Toxidrome and Treatment",
+      "stem": "A 32-year-old farmer who ingested chlorpyrifos pesticide arrives diaphoretic, salivating profusely, with pinpoint pupils, wheezing, bronchorrhea, bradycardia, and muscle fasciculations. What is the single most reliable clinical endpoint for IV atropine titration, and why is pralidoxime (2-PAM) given early?",
+      "options": [
+        {
+          "text": "Immediate induction of emesis with syrup of ipecac before securing the airway",
+          "rationale": "Emesis is contraindicated due to rapid CNS depression, seizures, and hydrocarbon solvent aspiration."
+        },
+        {
+          "text": "Maximal pupillary dilation to 8 mm; 2-PAM is the primary drug of choice for carbamate poisoning",
+          "rationale": "Pupillary dilation can occur before lungs clear (or fail to reverse early), and 2-PAM is avoided in carbamate poisoning."
+        },
+        {
+          "text": "Drying of bronchial secretions (clear lung fields); 2-PAM reactivates AChE before irreversible 'aging'",
+          "rationale": "Atropine blocks muscarinic effects (DUMBELS)—titrate rapidly until tracheobronchial secretions dry (NOT pupillary dilation alone!). Pralidoxime (2-PAM) regenerates phosphorylated AChE to reverse nicotinic weakness/fasciculations BEFORE irreversible dealkylation ('aging') occurs; 2-PAM is contraindicated/ineffective in carbamate poisoning."
+        },
+        {
+          "text": "Heart rate slowing to 50 bpm; 2-PAM directly blocks central muscarinic receptors",
+          "rationale": "Atropine increases HR, and 2-PAM reactivates acetylcholinesterase rather than blocking muscarinic receptors."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Organophosphate Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Cholinergic toxidrome, oximes & atropinization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J473",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Organophosphate Intermediate Syndrome vs Delayed Polyneuropathy",
+      "stem": "Three days after surviving acute organophosphate poisoning with resolution of cholinergic bronchorrhea, a patient develops sudden proximal limb weakness, neck flexor weakness, cranial nerve palsies, and diaphragmatic respiratory failure. What syndrome is this?",
+      "options": [
+        {
+          "text": "Botulism co-ingestion requiring equine heptavalent botulinum antitoxin",
+          "rationale": "Day-3 proximal/neck/respiratory weakness post-OP poisoning is classic Intermediate Syndrome."
+        },
+        {
+          "text": "Intermediate syndrome (24–96 hours post-ingestion) requiring urgent mechanical ventilation",
+          "rationale": "Intermediate syndrome occurs 1–4 days post-OP exposure due to nicotinic receptor desensitization at the NMJ, causing proximal/neck/respiratory paralysis (unresponsive to atropine; requires ventilatory support); OPIDN (delayed polyneuropathy) occurs 1–3 weeks later from NTE inhibition causing distal stocking-glove neuropathy."
+        },
+        {
+          "text": "Atropine psychosis requiring immediate intravenous physostigmine reversal",
+          "rationale": "Atropine toxicity causes delirium, fever, and dry flushed skin, not flaccid diaphragmatic/neck flexor paralysis."
+        },
+        {
+          "text": "Organophosphate-induced delayed polyneuropathy (OPIDN) caused by neuropathy target esterase inhibition",
+          "rationale": "OPIDN occurs much later (1–4 weeks) and affects distal extremities (foot drop/wrist drop), not acute day-3 respiratory paralysis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Organophosphate Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK470430/",
+          "locator": "Cholinergic toxidrome, oximes & atropinization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J474",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Aluminum Phosphide (Celphos) Poisoning",
+      "stem": "A 24-year-old man from North India swallows two fresh tablets of a grain fumigant (Celphos) and arrives with garlicky/rotten-fish breath, severe refractory hypotension, metabolic acidosis, and ventricular arrhythmias. What toxic gas is released on contact with gastric acid, and why is water gastric lavage avoided?",
+      "options": [
+        {
+          "text": "Phosgene gas causing delayed non-cardiogenic pulmonary edema; treat with oral NAC",
+          "rationale": "Phosgene is a pulmonary irritant gas; Celphos liberates phosphine (PH3)."
+        },
+        {
+          "text": "Arsine gas causing massive intravascular hemolysis; treat with copious warm saline lavage",
+          "rationale": "Arsine gas causes massive hemolysis and hemoglobinuria, whereas Celphos liberates phosphine (PH3)."
+        },
+        {
+          "text": "Phosphine gas (PH3) inhibiting cytochrome c oxidase; water accelerates PH3 liberation so use coconut oil/liquid paraffin",
+          "rationale": "Aluminum phosphide reacts instantly with gastric HCl/water to liberate lethal phosphine gas (rotten-fish/garlic odor) causing mitochondrial cytochrome c oxidase arrest, myocardial depression, and refractory shock; avoid aqueous lavage—use coconut oil/KMnO4 + IV magnesium sulfate and supportive ICU care (no specific antidote)."
+        },
+        {
+          "text": "Hydrogen cyanide gas; immediately reverse with high-dose intravenous atropine and 2-PAM",
+          "rationale": "Atropine/2-PAM treat organophosphates, not aluminum phosphide."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Cyanide Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507796/",
+          "locator": "Cellular asphyxiants & hydroxocobalamin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J475",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Cyanide Poisoning: Mechanism, Signs, and Antidote of Choice",
+      "stem": "An electroplating worker inhales fumes and collapses with seizures, severe lactic acidosis, bright-red venous blood (narrowed arteriovenous O2 difference), and a bitter-almond odor. What enzyme is inhibited and what is the safest first-line antidote?",
+      "options": [
+        {
+          "text": "Na+/K+-ATPase pump; intravenous digoxin-specific Fab antibody fragments",
+          "rationale": "Digoxin inhibits Na+/K+-ATPase; cyanide inhibits mitochondrial cytochrome c oxidase."
+        },
+        {
+          "text": "Acetylcholinesterase; intravenous pralidoxime and atropine sulfate",
+          "rationale": "Organophosphates inhibit AChE, not cyanide."
+        },
+        {
+          "text": "Alcohol dehydrogenase; intravenous fomepizole and hemodialysis",
+          "rationale": "Fomepizole inhibits alcohol dehydrogenase for methanol/ethylene glycol poisoning."
+        },
+        {
+          "text": "Mitochondrial cytochrome c oxidase (Complex IV); intravenous hydroxocobalamin (Vitamin B12a)",
+          "rationale": "Cyanide binds ferric (Fe3+) iron in cytochrome c oxidase, halting aerobic respiration (histotoxic hypoxia → bright-red venous blood + severe lactic acidosis); hydroxocobalamin binds cyanide directly to form non-toxic renally excreted cyanocobalamin (safe even in fire victims with COHb, unlike nitrites which induce methemoglobinemia)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Cyanide Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507796/",
+          "locator": "Cellular asphyxiants & hydroxocobalamin",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J476",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Methanol vs Ethylene Glycol Poisoning",
+      "stem": "Eighteen hours after drinking illicit country liquor (hooch), a 40-year-old man develops 'snowstorm' blurred vision, optic disc hyperemia, severe high-anion-gap metabolic acidosis, and an elevated osmolar gap. Which toxic metabolite causes blindness, and what is the antidote of choice?",
+      "options": [
+        {
+          "text": "Acetaldehyde causes retinal necrosis; give intravenous N-acetylcysteine immediately",
+          "rationale": "Acetaldehyde is an ethanol metabolite (disulfiram reaction), and NAC is for paracetamol."
+        },
+        {
+          "text": "Formaldehyde causes isolated hypocalcemic tetany without anion-gap acidosis",
+          "rationale": "Both methanol and ethylene glycol produce severe high-anion-gap metabolic acidosis."
+        },
+        {
+          "text": "Formic acid causes retinal/optic nerve toxicity; give IV fomepizole (or ethanol), folinic acid, and hemodialysis",
+          "rationale": "Methanol is metabolized by ADH → formaldehyde → formic acid (causes optic nerve/basal ganglia necrosis and blindness); Ethylene glycol → oxalic acid (causes calcium oxalate envelope crystals, hypocalcemia, and acute renal failure). Both are treated with fomepizole (competitive ADH inhibitor) + hemodialysis."
+        },
+        {
+          "text": "Oxalic acid causes optic blindness; give intravenous deferoxamine and thiamine",
+          "rationale": "Oxalic acid is the nephrotoxic metabolite of ethylene glycol (causing envelope-shaped urine crystals), whereas formic acid is the retinotoxic metabolite of methanol."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Methanol Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482121/",
+          "locator": "Toxic alcohols, osmolar gap & fomepizole",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J477",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Chronic Arsenic Poisoning: Classic Cutaneous and Nail Signs",
+      "stem": "A resident of a West Bengal village drinking tube-well water presents with 'raindrop' mottled skin hyperpigmentation, palmar-plantar hyperkeratosis, transverse white bands across all fingernails (Aldrich-Mees lines), and stocking-glove painful peripheral neuropathy. What is the chelator of choice?",
+      "options": [
+        {
+          "text": "Hydroxocobalamin which converts inorganic arsenic into harmless cyanocobalamin",
+          "rationale": "Hydroxocobalamin chelates cyanide, not arsenic."
+        },
+        {
+          "text": "Deferoxamine mesylate which specifically chelates trivalent arsenic in urine",
+          "rationale": "Deferoxamine is the specific chelator for IRON toxicity ('vin rosé' urine), not arsenic."
+        },
+        {
+          "text": "Calcium disodium EDTA monotherapy which is the sole effective arsenic antidote",
+          "rationale": "CaNa2-EDTA is used for severe lead poisoning, not arsenic."
+        },
+        {
+          "text": "British Anti-Lewisite (BAL / dimercaprol) or oral succimer (DMSA) / DMPS for arsenic toxicity",
+          "rationale": "Chronic arsenicosis causes raindrop pigmentation, palmoplantar keratosis, Mees lines, garlic breath, red velvety gastric mucosa (acute), and squamous/lung/bladder cancers; chelate with BAL (acute IM) or DMSA/DMPS (oral). Arsenic resists putrefaction and persists in hair, nails, and bones."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J478",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Chronic Lead Poisoning (Plumbism): Classic Clinical Tetrad",
+      "stem": "A 38-year-old battery recycler presents with colicky abdominal pain ('lead colic'), constipation, bilateral wrist drop (radial neuropathy), a bluish-black line along the gingival margin (Burtonian line), and basophilic stippling of erythrocytes. What is the chelation regimen for severe lead encephalopathy?",
+      "options": [
+        {
+          "text": "Intravenous sodium nitrite followed by sodium thiosulfate",
+          "rationale": "Nitrite/thiosulfate is the cyanide antidote kit, not lead chelation."
+        },
+        {
+          "text": "Intravenous N-acetylcysteine infused over twenty-one hours",
+          "rationale": "NAC is the antidote for acetaminophen (paracetamol) overdose."
+        },
+        {
+          "text": "Oral D-penicillamine monotherapy for acute comatose lead encephalopathy",
+          "rationale": "Oral chelators are inappropriate for acute severe encephalopathy; parenteral BAL + CaNa2-EDTA is mandatory."
+        },
+        {
+          "text": "BAL (dimercaprol) given first followed by Calcium Disodium EDTA",
+          "rationale": "In severe lead poisoning/encephalopathy (BLL >70 µg/dL), BAL is given BEFORE CaNa2-EDTA because EDTA alone can mobilize bone lead into the brain and worsen encephalopathy; oral succimer (DMSA) treats mild-to-moderate poisoning (BLL 45–69 µg/dL)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Lead Toxicity",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK541097/",
+          "locator": "Heavy metal poisoning & chelation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J479",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Chronic Mercury Poisoning: Mad Hatter Syndrome",
+      "stem": "A thermometer-factory worker exposed chronically to elemental mercury vapor develops coarse intention tremor ('hatter's shakes'), gingivitis with profuse salivation, shyness progressing to irritability and hallucinations ('erethism'), and a brownish reflex on the anterior lens capsule (Atkinson sign). What is this syndrome?",
+      "options": [
+        {
+          "text": "Chronic mercurialism ('Mad Hatter syndrome') treated with DMSA (succimer) or DMPS/BAL",
+          "rationale": "Elemental/inorganic mercury causes erethism (neuropsychiatric timidity/irritability), hatter's shakes, stomatitis/ptyalism, acrodynia (pink disease in children), and Atkinson lens reflex; organic methylmercury (Minamata disease) causes severe CNS ataxia, concentric visual field constriction, and cerebral palsy."
+        },
+        {
+          "text": "Chronic plumbism causing Burtonian gingival line and bilateral wrist drop",
+          "rationale": "Erethism, hatter's shakes, and Atkinson lens reflex are classic for mercury, not lead."
+        },
+        {
+          "text": "Chronic cadmium toxicity causing Itai-Itai painful osteomalacia and proteinuria",
+          "rationale": "Cadmium causes Itai-Itai disease (osteomalacia + proximal renal tubular injury), not hatter's shakes."
+        },
+        {
+          "text": "Chronic manganism causing strictly parkinsonian bradykinesia without lens reflex",
+          "rationale": "Manganese causes parkinsonism ('manganese madness'), not Atkinson sign or acrodynia."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J480",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Datura (Atropa Belladonna) Anticholinergic Deliriant Toxidrome",
+      "stem": "A railway traveler fed drugged biscuits ('road poison') arrives acutely delirious, picking at imaginary threads in the air (carphologia), with flushed dry skin, hyperthermia, widely dilated pupils, tachycardia, and urinary retention. Which plant alkaloid and specific antidote apply?",
+      "options": [
+        {
+          "text": "Aconite from Monkshood; treat immediately with intravenous atropine sulfate",
+          "rationale": "Aconite ('sweet poison') causes perioral tingling, hippus, and lethal ventricular arrhythmias (bidirectional VT)."
+        },
+        {
+          "text": "Hyoscine/scopolamine and atropine from Datura fastuosa; slow IV physostigmine for severe central delirium",
+          "rationale": "Datura ('road poison'—seeds resemble chili/capsicum seeds) produces the classic anticholinergic toxidrome ('hot as a hare, blind as a bat, dry as a bone, red as a beet, mad as a hatter') with muttering delirium and carphologia; benzodiazepines control agitation, and slow IV physostigmine (crosses BBB, unlike neostigmine) is the specific antidote (contraindicated if QRS widened/TCA co-ingestion)."
+        },
+        {
+          "text": "Opium from Papaver somniferum; treat immediately with intravenous naloxone",
+          "rationale": "Opioids cause pinpoint pupils, coma, and bradypnea—the opposite of Datura's hot/dry/dilated/delirious toxidrome."
+        },
+        {
+          "text": "Strychnine from Nux vomica; treat with intravenous neostigmine because it crosses the blood-brain barrier",
+          "rationale": "Strychnine causes painful spinal convulsions (opisthotonus, risus sardonicus) with clear consciousness, and neostigmine does NOT cross the BBB."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J481",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Strychnine (Nux Vomica) vs Tetanus Differentiation",
+      "stem": "Thirty minutes after ingesting crushed seeds, a 30-year-old man develops sudden excruciating generalized tonic spasms with arched back (opisthotonus) and locked facial grin (risus sardonicus) triggered by loud noises, yet his muscles relax COMPLETELY between spasms and his mind remains fully clear. What is the mechanism?",
+      "options": [
+        {
+          "text": "Irreversible inhibition of presynaptic acetylcholine release at the motor endplate",
+          "rationale": "Botulinum toxin blocks presynaptic ACh release causing descending flaccid paralysis, not spastic opisthotonus."
+        },
+        {
+          "text": "Competitive antagonism of postsynaptic glycine receptors in spinal cord anterior horn cells",
+          "rationale": "Strychnine (Nux vomica) blocks inhibitory spinal glycine receptors; unlike tetanus (gradual onset, jaw trismus first, persistent baseline rigidity between spasms), strychnine has rapid onset, affects all muscles together, and shows COMPLETE muscular relaxation between convulsions. Treat with dark quiet room + IV benzodiazepines/propofol."
+        },
+        {
+          "text": "Direct activation of skeletal muscle ryanodine RYR1 calcium channels",
+          "rationale": "RYR1 activation causes malignant hyperthermia, not strychnine convulsions."
+        },
+        {
+          "text": "Cleavage of synaptobrevin SNARE proteins blocking presynaptic GABA release",
+          "rationale": "That is the mechanism of tetanospasmin (Clostridium tetani), which causes persistent rigidity without complete inter-spasm relaxation."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J482",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Indian Snakebite: Neurotoxic (Elapidae) vs Vasculotoxic (Viperidae)",
+      "stem": "Two hours after a painless nocturnal bite while sleeping on the floor in rural India, a 25-year-old man develops bilateral ptosis, ophthalmoplegia, dysphagia, and impending respiratory paralysis with a completely normal 20-minute Whole Blood Clotting Test (WBCT). Which snake is most likely responsible and what is the treatment?",
+      "options": [
+        {
+          "text": "Common krait (Bungarus caeruleus) causing presynaptic neurotoxicity; polyvalent ASV plus ventilatory support",
+          "rationale": "India's 'Big Four' snakes covered by polyvalent Anti-Snake Venom (ASV): Cobra & Krait (Elapidae = neurotoxic; krait bite is classically painless at night with abdominal pain and ptosis/respiratory failure; cobra has local necrosis + postsynaptic block responsive to neostigmine); Russell's viper & Saw-scaled viper (Viperidae = hemotoxic/coagulopathic, positive >20-min WBCT, AKI)."
+        },
+        {
+          "text": "Russell's viper (Daboia russelii) causing isolated pure painless neurotoxicity without coagulopathy",
+          "rationale": "Russell's viper classically causes severe local swelling, hemorrhagic blisters, incoagulable blood (>20-min WBCT), and acute kidney injury (though Sri Lankan/South Indian RV can have mixed neuro-hemotoxicity)."
+        },
+        {
+          "text": "Sea snake (Hydrophiidae) causing pure painless ptosis without myoglobinuria",
+          "rationale": "Sea snakes are myotoxic, causing severe rhabdomyolysis, myalgia, and dark myoglobinuria."
+        },
+        {
+          "text": "Saw-scaled viper (Echis carinatus) treated exclusively by tight arterial tourniquet and wound incision",
+          "rationale": "Tight arterial tourniquets, incision, and mouth suction are strictly CONTRAINDICATED in all snakebites; immobilize limb and give IV polyvalent ASV."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J483",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Acetaminophen (Paracetamol) Overdose: Rumack-Matthew Nomogram and NAC",
+      "stem": "A 22-year-old woman ingests 18 grams of paracetamol in a single acute overdose. At what exact time post-ingestion should serum paracetamol level be drawn to plot on the Rumack-Matthew nomogram, and how does N-acetylcysteine (NAC) prevent hepatic necrosis?",
+      "options": [
+        {
+          "text": "At 30 minutes post-ingestion; NAC directly inhibits renal tubular reabsorption of paracetamol",
+          "rationale": "Levels before 4 hours cannot be plotted on the Rumack-Matthew nomogram."
+        },
+        {
+          "text": "At 4 hours post-ingestion; NAC replenishes hepatic glutathione to detoxify toxic NAPQI",
+          "rationale": "Paracetamol absorption completes by 4 hours (drawing earlier gives false-high absorption peaks); CYP2E1 forms hepatotoxic NAPQI, which NAC neutralizes by restoring glutathione stores (most effective within 8 hours, still beneficial later)."
+        },
+        {
+          "text": "At 4 hours post-ingestion; NAC chelates paracetamol into insoluble gut crystals",
+          "rationale": "NAC is a glutathione precursor, not an intestinal chelator."
+        },
+        {
+          "text": "At 24 hours post-ingestion; NAC competitively blocks hepatic alcohol dehydrogenase",
+          "rationale": "Waiting 24 hours misses the optimal 8-hour NAC window, and ADH blockade is fomepizole's mechanism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J484",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Iron Overdose: Stages and Specific Chelator",
+      "stem": "A 3-year-old toddler swallows 25 of her mother's prenatal ferrous sulfate tablets, develops hemorrhagic gastroenteritis, metabolic acidosis, and radiopaque pills visible on abdominal X-ray. Which antidote is indicated and what distinctive urine color confirms successful chelation?",
+      "options": [
+        {
+          "text": "Intravenous dimercaprol (BAL) producing bright emerald-green urine",
+          "rationale": "BAL is contraindicated in iron poisoning because BAL-iron complexes are highly nephrotoxic."
+        },
+        {
+          "text": "Oral activated charcoal 50 g producing jet-black urine within one hour",
+          "rationale": "Activated charcoal does NOT adsorb metals (iron, lithium, lead), alcohols, or corrosives."
+        },
+        {
+          "text": "Intravenous methylene blue producing deep Prussian-blue urine",
+          "rationale": "Methylene blue treats methemoglobinemia, not iron overdose."
+        },
+        {
+          "text": "Intravenous deferoxamine producing classic pinkish-orange 'vin rosé' urine",
+          "rationale": "Acute iron toxicity (>60 mg/kg elemental iron) progresses through 4–5 stages (GI hemorrhage → latent period → shock/acidosis/hepatic necrosis → late pyloric stenosis); IV deferoxamine chelates free iron into ferrioxamine excreted as 'vin rosé' urine (activated charcoal does NOT bind iron/heavy metals)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J485",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Corrosive Acid vs Alkali Ingestion: Gastric Lavage Contraindication",
+      "stem": "A 28-year-old man accidentally swallows concentrated sulfuric acid (vitriol). Why is gastric lavage and induction of emesis strictly CONTRAINDICATED, and which corrosive causes 'vitriolage' (acid attack) burns?",
+      "options": [
+        {
+          "text": "Immediate neutralization with concentrated sodium bicarbonate safely stops acid burns",
+          "rationale": "Chemical neutralization generates intense exothermic heat and CO2 gas, precipitating gastric rupture!"
+        },
+        {
+          "text": "Strong acids cause deeper liquefactive necrosis than strong alkalis",
+          "rationale": "Alkalis cause deeper liquefactive necrosis, whereas acids cause superficial coagulative eschar."
+        },
+        {
+          "text": "Risk of esophageal/gastric perforation and re-burning the airway; sulfuric acid is classic for vitriolage",
+          "rationale": "Corrosives (strong acids = coagulative necrosis; strong alkalis = deeper liquefactive necrosis) are the #1 absolute contraindication to gastric lavage/emesis (except carbolic acid/phenol where careful soft-tube lavage may be considered); vitriolage is throwing corrosive acid (classically sulfuric acid) covered specifically under IPC Sec 326A/326B (BNS Sec 124)."
+        },
+        {
+          "text": "Routine induction of vomiting with syrup of ipecac clears acid rapidly from the esophagus",
+          "rationale": "Vomiting forces corrosive acid back up the esophagus and into the larynx, doubling perforation risk."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J486",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Carbolic Acid (Phenol) Poisoning: Ochronosis and Urine Color",
+      "stem": "A patient ingests Lysol (carbolic acid / phenol) and exhibits painless white-brown leathery mouth burns, CNS depression, and urine that turns dark smoky-green upon standing in air ('carboluria'). What causes this urine color?",
+      "options": [
+        {
+          "text": "Excretion of ferrioxamine chelate turning urine pinkish vin-rosé",
+          "rationale": "Vin rosé urine occurs after deferoxamine chelation of iron."
+        },
+        {
+          "text": "Excretion of urinary porphobilinogen turning urine bright fluorescent yellow",
+          "rationale": "PBG turns urine port-wine red/dark brown on sunlight exposure."
+        },
+        {
+          "text": "Oxidation of urinary phenol metabolites hydroquinone and pyrocatechol on exposure to air",
+          "rationale": "Carbolic acid (phenol) causes painless burns (local anesthetic action on nerve endings), dark-green carboluria (hydroquinone/pyrocatechol oxidation), ochronosis (cartilage darkening in chronic exposure), and is the classic corrosive exception where gentle lavage with olive oil/water is sometimes described."
+        },
+        {
+          "text": "Massive myoglobinuria from rhabdomyolysis turning urine bright cherry-red",
+          "rationale": "Myoglobinuria causes dark cola/red-brown urine, not green carboluria."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J487",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Scorpion Sting (Mesobuthus tamulus): Drug of Choice in India",
+      "stem": "A 10-year-old child in rural Maharashtra is stung by an Indian red scorpion (Mesobuthus tamulus) and develops profuse sweating, priapism, cold extremities, hypertension followed by acute pulmonary edema ('autonomic storm'). What is the physiological antidote of choice?",
+      "options": [
+        {
+          "text": "Oral prazosin (postsynaptic alpha-1 adrenergic blocker) reversing the catecholamine autonomic storm",
+          "rationale": "Indian red scorpion venom triggers massive presynaptic norepinephrine release (autonomic storm → severe vasoconstriction, hypertension, myocarditis, pulmonary edema); oral prazosin (30 mcg/kg) is the gold-standard physiological antidote (combined with scorpion antivenom when available)."
+        },
+        {
+          "text": "Intravenous beta-blocker monotherapy (propranolol) to lower heart rate",
+          "rationale": "Unopposed alpha-1 vasoconstriction after beta-blockade precipitates catastrophic hypertensive pulmonary edema."
+        },
+        {
+          "text": "Oral chlorpheniramine and topical hydrocortisone cream alone",
+          "rationale": "Antihistamines and steroids do not reverse lethal catecholamine-induced cardiogenic pulmonary edema."
+        },
+        {
+          "text": "Intravenous atropine 3 mg bolus to dry profuse scorpion-induced sweating",
+          "rationale": "Atropine blocks vagal tone and markedly worsens sympathetic hypertension and pulmonary edema—strictly contraindicated!"
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J488",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Yellow Oleander (Cerbera thevetia) Cardiotoxicity",
+      "stem": "A 19-year-old woman in South India crushes and swallows 6 yellow oleander seeds in a suicide attempt. Six hours later she has vomiting, serum potassium of 6.4 mEq/L, and ECG showing complete heart block with scooping ST depression. Which toxin class and antidote apply?",
+      "options": [
+        {
+          "text": "Oxalate raphide crystals; treat immediately with intravenous calcium gluconate",
+          "rationale": "IV calcium is avoided in severe cardiac glycoside hyperkalemia due to theoretical 'stone heart' myocardial tetany risk."
+        },
+        {
+          "text": "Cardiac glycosides (thevetin/cerberin) inhibiting Na+/K+-ATPase; treat with atropine, pacing, and digoxin Fab",
+          "rationale": "Yellow oleander (Cerbera thevetia) contains potent cardiac glycosides (thevetin A/B, cerberin) causing digoxin-like toxicity (hyperkalemia, AV block, bidirectional VT); treat with multiple-dose activated charcoal, atropine/temporary pacing for bradyarrhythmias, and anti-digoxin Fab fragments if available (avoid IV calcium!)."
+        },
+        {
+          "text": "Cyanogenic glycosides; treat immediately with intravenous hydroxocobalamin",
+          "rationale": "Bitter almonds/cassava contain amygdalin/cyanogenic glycosides, whereas yellow oleander contains cardiac glycosides."
+        },
+        {
+          "text": "Anticholinergic tropane alkaloids; treat immediately with intravenous physostigmine",
+          "rationale": "Tropane alkaloids come from Datura/Atropa, not yellow oleander."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J489",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Abrus precatorius (Rati / Jequirity Bean) 'Sui' Poisoning",
+      "stem": "A forensic examiner finds sharp needle-like pastes ('suis') inserted subcutaneously into the neck of a dead bullock (and historically used in homicides), mimicking viper snakebite with intense local edema, necrosis, and convulsions. Which plant phytotoxin is responsible?",
+      "options": [
+        {
+          "text": "Capsaicin from Capsicum annuum used exclusively as a non-lethal eye irritant",
+          "rationale": "Capsaicin causes mucosal burning, not fatal necrotic 'sui' poisoning."
+        },
+        {
+          "text": "Abrin (toxalbumin) from Abrus precatorius inhibiting ribosomal 60S protein synthesis",
+          "rationale": "Abrus precatorius (bright red seeds with a black spot) contains the toxalbumin abrin (similar to ricin from castor beans, Ricinus communis), which irreversibly inactivates 60S ribosomes; intact swallowed seeds often pass unharmed, whereas crushed/injected 'sui' needles are rapidly lethal."
+        },
+        {
+          "text": "Calotropis gigantea (madar) milky latex used exclusively for corneal conjunctivitis",
+          "rationale": "Calotropis causes local irritation/vesication and cardiac arrest, whereas Abrus precatorius is the classic 'sui' poison."
+        },
+        {
+          "text": "Semecarpus anacardium (marking nut) producing artificial bruise-like vesicles",
+          "rationale": "Marking nut (bhilawa) causes black caustic vesication used to fabricate artificial bruises, not 'sui' needles."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J490",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Hydrostatic Test of Lungs in Suspected Infanticide",
+      "stem": "During autopsy of a newborn found abandoned, the forensic pathologist performs the hydrostatic (floatation) test on the lungs to determine whether live birth (respiration) occurred. What classic forensic artifact can cause a STILLBORN infant's lungs to float falsely?",
+      "options": [
+        {
+          "text": "Putrefactive gas formation (or vigorous artificial resuscitation) causing false-positive floatation",
+          "rationale": "Unrespired stillborn lungs are heavy, liver-like, and sink; respired lungs are spongy, mottled pink, and float (specific gravity <1). False positives (stillborn lungs floating) occur with putrefaction gas or artificial resuscitation; false negatives (live-born lungs sinking) occur with congenital pneumonia, atelectasis, or meconium aspiration."
+        },
+        {
+          "text": "Breslau second life test proving respiration exclusively by floating the liver",
+          "rationale": "Breslau's second life test checks air in the stomach and intestines (not liver)."
+        },
+        {
+          "text": "Congenital bacterial pneumonia causing air-filled stillborn lungs to float",
+          "rationale": "Pneumonia consolidates alveoli and causes LIVE-born lungs to SINK (false negative), not stillborn lungs to float."
+        },
+        {
+          "text": "Hydrostatic test alone is legally accepted even in severely decomposed corpses",
+          "rationale": "Once putrefaction begins, gas bubbles invalidate the hydrostatic test completely."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J491",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Head Injury: Coup vs Contrecoup Brain Contusions",
+      "stem": "A pedestrian slips backward on wet stairs and strikes the back of his head (occiput) hard against the concrete floor. Where will the largest cerebral contusions (contrecoup injuries) typically be located at autopsy?",
+      "options": [
+        {
+          "text": "Frontal poles and inferior temporal lobes opposite the occipital point of impact",
+          "rationale": "Moving head striking a stationary surface (deceleration fall) produces minimal coup injury at the occiput and massive CONTRECOUP contusions at the frontal/temporal poles slamming against the rough anterior/middle cranial fossa floors; a stationary head struck by a moving object produces predominantly COUP injury beneath impact."
+        },
+        {
+          "text": "Bilateral symmetrical putaminal hemorrhages sparing the cortical surfaces",
+          "rationale": "Deep putaminal bleeds are hypertensive, not traumatic contrecoup contusions."
+        },
+        {
+          "text": "Exclusively in the cervical spinal cord without any supratentorial brain bruising",
+          "rationale": "Deceleration head falls classically cause frontal/temporal contrecoup brain contusions."
+        },
+        {
+          "text": "Exclusively in the posterior occipital cortex directly beneath the impact site",
+          "rationale": "An occipital fall produces classic severe frontal/temporal contrecoup contusions, far larger than occipital coup lesions."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Subdural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532970/",
+          "locator": "Neuroradiology, CT hemorrhage & herniation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J492",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Skull Fractures: Pond, Signature, and Ring Fractures",
+      "stem": "A construction worker falls from a third-floor scaffolding and lands squarely on his feet (or buttocks), transmitting axial force upward through the vertebral column into the skull base. Which specific type of skull fracture classically results?",
+      "options": [
+        {
+          "text": "Ring fracture encircling the foramen magnum in the posterior cranial fossa",
+          "rationale": "Ring fracture around the foramen magnum occurs from falls onto feet/buttocks or heavy blows to the vertex; Signature fracture (depressed fracture matching weapon shape, e.g., hammer); Pond/ping-pong fracture occurs in pliable infant skulls; Hinge/motorcyclist fracture crosses the middle cranial fossa floor dividing the skull into anterior and posterior halves."
+        },
+        {
+          "text": "Gutter fracture produced by a tangential grazing bullet slicing the outer table",
+          "rationale": "Gutter fractures are caused by tangential firearm projectiles, not vertical falls on the feet."
+        },
+        {
+          "text": "Diastatic fracture restricted strictly to the nasal bones after fist trauma",
+          "rationale": "Diastatic fractures represent traumatic separation along cranial suture lines."
+        },
+        {
+          "text": "Pond (ping-pong) depressed fracture occurring exclusively in elderly brittle skulls",
+          "rationale": "Pond/ping-pong indentation fractures occur in elastic, unfused infant skulls."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Subdural Hematoma",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK532970/",
+          "locator": "Neuroradiology, CT hemorrhage & herniation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J493",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Forensic Toxicology: Viscera Preservation Media",
+      "stem": "At a medicolegal autopsy for suspected fatal poisoning, routine viscera (stomach, liver, kidney) are preserved in saturated sodium chloride solution. In which specific poisoning is saturated sodium chloride CONTRAINDICATED (requiring rectified spirit instead)?",
+      "options": [
+        {
+          "text": "10% buffered formalin is the universal gold-standard preservative for all toxicology viscera",
+          "rationale": "Formalin cross-links proteins and interferes with chemical extraction of alkaloids and organic poisons—NEVER use formalin for toxicology viscera (only for histopathology)."
+        },
+        {
+          "text": "Distilled water without any preservative keeps viscera intact for six months",
+          "rationale": "Unpreserved viscera putrefy rapidly, destroying labile toxins and generating postmortem ethanol."
+        },
+        {
+          "text": "Suspected corrosive acid, aconite, or common salt poisoning",
+          "rationale": "Routine viscera preservative is saturated NaCl solution (NOT formalin, which destroys poisons); rectified spirit is avoided in alcohol, phenol, chloroform, phosphorus, and paraldehyde poisoning, whereas saturated NaCl is avoided in corrosive mineral acids and aconite. Blood for alcohol/fluoride is preserved in sodium fluoride + potassium oxalate (grey-top tube)."
+        },
+        {
+          "text": "Pure rectified spirit is mandatory for preserving blood in suspected ethanol intoxication",
+          "rationale": "Rectified spirit IS ethanol and would completely contaminate alcohol toxicology analysis!"
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Antidotes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539884/",
+          "locator": "Clinical toxicology, chelators & heavy metals",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J494",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Blood Alcohol Preservation and Widmark Formula",
+      "stem": "A driver involved in a fatal nighttime crash has blood drawn for forensic blood alcohol concentration (BAC) analysis. Which skin cleanser and tube preservative must be used to prevent false-positive or false-negative alcohol readings?",
+      "options": [
+        {
+          "text": "70% isopropyl/ethyl alcohol swab into a plain red-top tube without fluoride",
+          "rationale": "Alcohol swabs risk contamination, and plain tubes without NaF allow microbes to synthesize or degrade alcohol."
+        },
+        {
+          "text": "Formalin skin wash into an EDTA tube stored at 37°C overnight",
+          "rationale": "Warm storage without fluoride accelerates microbial fermentation."
+        },
+        {
+          "text": "Soap-water or aqueous povidone-iodine skin prep (never ethanol swab) into a sodium fluoride + potassium oxalate tube",
+          "rationale": "Using an alcohol swab risks sample contamination; sodium fluoride (10 mg/mL) inhibits bacterial glycolysis and postmortem microbial ethanol fermentation (Candida/bacteria), while potassium oxalate prevents clotting."
+        },
+        {
+          "text": "Hydrogen peroxide swab into a heparin tube without glycolysis inhibitor",
+          "rationale": "Sodium fluoride is mandatory to block enzymatic/microbial alcohol shifts."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Alcohol Withdrawal Syndrome",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441882/",
+          "locator": "Substance use, withdrawal & Wernicke-Korsakoff",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J495",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Sexual Jurisprudence: POCSO Act 2012 Mandatory Reporting",
+      "stem": "Under India's Protection of Children from Sexual Offences (POCSO) Act 2012, a 15-year-old girl is brought to a clinic disclosing sexual assault. What is the physician's statutory legal duty regarding police reporting and consent?",
+      "options": [
+        {
+          "text": "Perform the 'two-finger test' routinely to document prior sexual habituation",
+          "rationale": "The Supreme Court of India has strictly BANNED the two-finger test as unscientific, unconstitutional, and professional misconduct."
+        },
+        {
+          "text": "Maintain strict doctor-patient confidentiality and never inform police without family permission",
+          "rationale": "Section 19 of POCSO legally overrides confidentiality and mandates reporting of suspected child sexual abuse."
+        },
+        {
+          "text": "Refuse emergency medical treatment until a formal police FIR copy is presented",
+          "rationale": "Section 27 / MoHFW guidelines strictly forbid denying or delaying emergency medical care/examination for lack of an FIR."
+        },
+        {
+          "text": "Mandatory reporting to police/Special Juvenile Police Unit under Section 19; minors <18 cannot legally consent",
+          "rationale": "POCSO defines a child as any person below 18 years (gender-neutral), renders sexual activity under 18 non-consensual by law, mandates immediate reporting by doctors under Section 19 (failure is punishable under Section 21), and guarantees free emergency medical care and SAFE kit examination without waiting for a police FIR."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J496",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Medical Ethics: Professional Misconduct (Infamous Conduct) Examples",
+      "stem": "Under the National Medical Commission (NMC) Registered Medical Practitioner Regulations, which classic '6 A's' behavior constitutes serious professional misconduct (infamous conduct) punishable by suspension or erasure from the medical register?",
+      "options": [
+        {
+          "text": "Referring a complex cardiac patient to a tertiary specialist without receiving any commission",
+          "rationale": "Honest referral without kickbacks is good clinical practice."
+        },
+        {
+          "text": "Refusing to issue a false fitness certificate to a healthy employee seeking paid leave",
+          "rationale": "Refusing to issue a false certificate is ethical duty, whereas issuing one is professional misconduct."
+        },
+        {
+          "text": "Dichotomy (fee-splitting/kickbacks), adultery with a patient, issuing false certificates, and self-advertisement",
+          "rationale": "Classic '6 A's' of infamous conduct: Adultery/sexual misconduct with a patient, Advertising (soliciting patients), Abortion (illegal), Alcohol/addiction on duty, Association with unqualified persons (covering), and issuing false certificates / fee-splitting (dichotomy)."
+        },
+        {
+          "text": "Publishing an original peer-reviewed case report with anonymized patient consent",
+          "rationale": "Academic scientific publication with consent/anonymization is encouraged, not prohibited advertising."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J497",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Medicine",
+      "title": "Privileged Communication Exception to Medical Confidentiality",
+      "stem": "A bus driver diagnosed with uncontrolled refractory generalized tonic-clonic epilepsy refuses to stop driving school buses despite repeated medical counseling. Under medical ethics, what allows the physician to notify the transport licensing authority?",
+      "options": [
+        {
+          "text": "Professional secrecy is absolute with zero exceptions even when lives are endangered",
+          "rationale": "Medical confidentiality has well-recognized legal and public-interest exceptions (privileged communication)."
+        },
+        {
+          "text": "Privileged communication protecting public safety from imminent foreseeable harm",
+          "rationale": "Privileged communication is a bona fide disclosure made by a doctor to a proper authority with a corresponding legal/moral duty to receive it (e.g., notifiable infectious diseases, unfit public-transport driver, suspected child abuse, court order) to protect the public or third parties from serious harm."
+        },
+        {
+          "text": "Therapeutic privilege allowing a doctor to share patient diagnoses with local newspapers",
+          "rationale": "Therapeutic privilege refers to temporarily withholding distressing info from the patient—never disclosing to newspapers."
+        },
+        {
+          "text": "Contributory negligence allowing public posting of the driver's medical chart online",
+          "rationale": "Disclosure must be strictly limited to the specific competent authority, never broadcast publicly."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J498",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Forensic Entomology: Blowfly Larvae (Maggots) for PMI",
+      "stem": "A decomposed body discovered in a locked room contains actively feeding blowfly (Calliphoridae) maggots and empty brown pupal cases. How does forensic entomology assist in estimating time since death?",
+      "options": [
+        {
+          "text": "Maggot length directly measures the exact height and age of the deceased victim",
+          "rationale": "Maggot developmental stage estimates minimum postmortem interval (and can even be tested for drugs via entomotoxicology), not victim height."
+        },
+        {
+          "text": "Forensic entomology is valid exclusively for bodies submerged in deep ocean water",
+          "rationale": "Blowflies are terrestrial insects used on land/indoor corpses."
+        },
+        {
+          "text": "Predictable temperature-dependent life cycle (eggs → 1st/2nd/3rd instars → pupa → adult) estimates minimum PMI",
+          "rationale": "Blowflies lay eggs on moist orifices within hours of death; hatching (~18–24 h), 3 larval instars (days 2–6), pupation (~day 6–8), and adult emergence (~day 12–14) follow predictable ambient-temperature-dependent accumulated degree hours (ADH) to establish minimum postmortem interval."
+        },
+        {
+          "text": "Blowflies arrive only after complete skeletalization occurs at six months",
+          "rationale": "Blowflies are the VERY FIRST forensic insects to colonize a corpse (often within minutes to hours of death)."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Methods of Estimation of Time Since Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549867/",
+          "locator": "Algor mortis, rigor mortis & PMI estimation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J499",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Medicine",
+      "title": "Forensic Identification: Rule of Haase for Fetal Age",
+      "stem": "During medicolegal examination of an aborted fetus, the crown-heel length measures 35 cm. Using Haase's rule, what is the approximate gestational age in lunar months?",
+      "options": [
+        {
+          "text": "9 lunar months because full-term newborns always measure 35 cm",
+          "rationale": "A full-term newborn (10 lunar months / 40 weeks) measures ~50 cm (50 / 5 = 10 lunar months)."
+        },
+        {
+          "text": "3.5 lunar months calculated by dividing crown-heel length by ten",
+          "rationale": "Dividing by 5 (not 10) gives 7 lunar months."
+        },
+        {
+          "text": "5 lunar months calculated by taking the square root of 35 cm",
+          "rationale": "Square root applies only when crown-heel length is ≤25 cm (≤5 lunar months)."
+        },
+        {
+          "text": "7 lunar months (for crown-heel length >25 cm, divide length in cm by 5)",
+          "rationale": "Haase's rule: Up to 5 lunar months (length ≤25 cm), Age (lunar months) = √(Length in cm); Above 5 lunar months (length >25 cm), Age (lunar months) = Length (cm) / 5. Here 35 / 5 = 7 lunar months (≈28 weeks)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Methods of Estimation of Time Since Death",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK549867/",
+          "locator": "Algor mortis, rigor mortis & PMI estimation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5J500",
+      "unitId": "W5J-U10",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Medicine",
+      "title": "Brainstem Death Certification Criteria in India (THOA 1994)",
+      "stem": "Under India's Transplantation of Human Organs and Tissues Act (THOA), certifying brainstem death requires confirming irreversible coma, absent brainstem reflexes, and a positive apnea test. How many times must the panel of 4 approved doctors examine the patient and at what minimum interval?",
+      "options": [
+        {
+          "text": "Immediate certification solely on a single flat-line ECG tracing without apnea testing",
+          "rationale": "Brainstem death requires full brainstem reflex and apnea testing (a flat-line ECG is circulatory/cardiac death)."
+        },
+        {
+          "text": "Three examinations separated by 72 hours each with mandatory cerebral angiography",
+          "rationale": "THOA requires 2 clinical examinations 6 hours apart; angiography is an optional ancillary test only when clinical testing is confounded."
+        },
+        {
+          "text": "Two separate clinical examinations performed at least 6 hours apart by the 4-member medical board",
+          "rationale": "THOA mandates 2 examinations separated by at least 6 hours by a 4-member board (Registered Medical Practitioner in charge of hospital, independent specialist, neurologist/neurosurgeon/approved intensivist, and treating doctor); absent pupillary, corneal, oculocephalic, oculovestibular, gag, and cough reflexes plus apnea test (PaCO2 ≥60 mmHg or ≥20 mmHg rise without respiratory effort) confirm brainstem death."
+        },
+        {
+          "text": "One single examination by the sole transplant surgeon harvesting the kidneys",
+          "rationale": "Transplant team members are strictly EXCLUDED from the brainstem death certification board to avoid conflict of interest."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Postmortem Changes",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK539741/",
+          "locator": "Forensic pathology, lividity & decomposition",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

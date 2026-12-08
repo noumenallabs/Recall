@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-microbiology-part06",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5E251",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycobacterium tuberculosis Cord Factor",
+      "stem": "Virulent strains of Mycobacterium tuberculosis grow in serpentine cording patterns in liquid culture, inhibit leukocyte migration, and promote caseating granuloma formation. Which cell-wall glycolipid mediates this virulence?",
+      "options": [
+        {
+          "text": "Sulfatides inhibiting phagolysosome fusion",
+          "rationale": "Sulfatides specifically prevent phagosome-lysosome fusion inside macrophages rather than causing serpentine cording."
+        },
+        {
+          "text": "Phenolic glycolipid-1 (PGL-1) Schwann adhesin",
+          "rationale": "PGL-1 is a specific cell-wall antigen of Mycobacterium leprae enabling Schwann cell invasion."
+        },
+        {
+          "text": "Trehalose-6,6'-dimycolate (cord factor)",
+          "rationale": "Cord factor (trehalose dimycolate) is present only in virulent M. tuberculosis strains; it induces TNF-alpha release, drives granuloma formation, damages mitochondria, and gives serpentine cording on microscopy."
+        },
+        {
+          "text": "Lipooligosaccharide outer membrane blebs",
+          "rationale": "LOS blebs are virulence factors of Gram-negative Neisseria meningitidis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E252",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "GeneXpert MTB/RIF Target Gene",
+      "stem": "A patient with 3 weeks of productive cough and weight loss submits sputum for automated CBNAAT (GeneXpert MTB/RIF), which simultaneously confirms Mycobacterium tuberculosis and detects rifampicin resistance within 2 hours. Which gene mutation does it detect?",
+      "options": [
+        {
+          "text": "Catalase-peroxidase mutation in katG gene",
+          "rationale": "katG (and inhA promoter) mutations confer isoniazid resistance, not rifampicin resistance."
+        },
+        {
+          "text": "Arabinosyltransferase mutation in embB gene",
+          "rationale": "embB gene mutations confer resistance to ethambutol."
+        },
+        {
+          "text": "Pyrazinamidase mutation in pncA gene",
+          "rationale": "pncA gene mutations prevent prodrug activation of pyrazinamide."
+        },
+        {
+          "text": "81-bp RRDR mutation in the rpoB gene",
+          "rationale": "Over 95% of rifampicin resistance in M. tuberculosis results from mutations in the 81-bp rifampicin resistance-determining region (RRDR) of the rpoB gene encoding the beta-subunit of RNA polymerase."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E253",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Isoniazid Resistance Genes (katG vs inhA)",
+      "stem": "A multidrug-resistant Mycobacterium tuberculosis isolate exhibits high-level isoniazid resistance and tests catalase-negative. Mutation in which gene prevents activation of the isoniazid prodrug?",
+      "options": [
+        {
+          "text": "katG gene encoding catalase-peroxidase",
+          "rationale": "Isoniazid is a prodrug activated by mycobacterial catalase-peroxidase (katG); katG mutations cause high-level INH resistance, whereas inhA promoter mutations cause low-level INH resistance plus ethionamide cross-resistance."
+        },
+        {
+          "text": "rpoB gene encoding RNA polymerase",
+          "rationale": "rpoB mutations cause rifampicin resistance, not isoniazid resistance."
+        },
+        {
+          "text": "gyrA gene encoding DNA gyrase subunit",
+          "rationale": "gyrA/gyrB mutations confer fluoroquinolone resistance (defining pre-XDR TB)."
+        },
+        {
+          "text": "rrs gene encoding 16S ribosomal RNA",
+          "rationale": "rrs mutations confer resistance to injectable aminoglycosides like amikacin and kanamycin."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E254",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "TB Sputum Decontamination (Petroffs Method)",
+      "stem": "Before inoculating a sputum specimen onto Lowenstein-Jensen (LJ) medium or MGIT 960 liquid broth, the sample is treated with N-acetyl-L-cysteine (NALC) and 2–4% sodium hydroxide (NaOH). What is the purpose of each reagent?",
+      "options": [
+        {
+          "text": "NALC kills bacteria; NaOH stains mycolic acids",
+          "rationale": "NaOH is the decontaminant and NALC is the mucolytic; neither stains mycolic acids."
+        },
+        {
+          "text": "NALC liquefies mucus; NaOH kills contaminating flora",
+          "rationale": "NALC is a mucolytic agent that digests mucin to release trapped bacilli, while NaOH decontaminates rapidly growing commensal bacteria/fungi that would otherwise overgrow slow-growing mycobacteria."
+        },
+        {
+          "text": "Both reagents neutralize malachite green dye",
+          "rationale": "Malachite green is intentionally included in LJ medium to suppress contaminants."
+        },
+        {
+          "text": "NALC supplies carbon; NaOH activates spores",
+          "rationale": "Mycobacteria do not form endospores, and NALC-NaOH is a mucolytic/decontamination step."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E255",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Liquid vs Solid TB Culture (MGIT 960)",
+      "stem": "Why has the automated BACTEC MGIT 960 (Mycobacteria Growth Indicator Tube) system largely replaced Lowenstein-Jensen solid egg slants as the gold-standard culture method for Mycobacterium tuberculosis?",
+      "options": [
+        {
+          "text": "Eliminates the need for biosafety cabinets",
+          "rationale": "Liquid mycobacterial cultures carry high aerosol risk and still strictly require BSL-3 / Class II biosafety cabinets."
+        },
+        {
+          "text": "Directly sequences whole mycobacterial genomes",
+          "rationale": "MGIT detects metabolic oxygen consumption via fluorescence, not genomic sequencing."
+        },
+        {
+          "text": "Faster detection (10–14 days vs 4–8 weeks)",
+          "rationale": "MGIT uses Middlebrook 7H9 liquid broth with an oxygen-quenched ruthenium fluorescent sensor; as mycobacteria consume O2, fluorescence increases, detecting growth in ~10–14 days versus 4–8 weeks on solid LJ medium."
+        },
+        {
+          "text": "Grows Mycobacterium leprae in 7 days",
+          "rationale": "Mycobacterium leprae cannot be cultured on ANY artificial liquid or solid laboratory medium."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E256",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Auramine-Rhodamine Fluorescent Microscopy",
+      "stem": "A high-volume tuberculosis reference laboratory screens 200 sputum smears daily using LED fluorescence microscopy with auramine-rhodamine stain instead of Ziehl-Neelsen stain. What is the key operational advantage?",
+      "options": [
+        {
+          "text": "Differentiates M. tuberculosis from all NTM species",
+          "rationale": "Both ZN and auramine-rhodamine stain all acid-fast mycobacteria alike and cannot speciate MTB vs NTM."
+        },
+        {
+          "text": "Detects rifampicin resistance directly on smear",
+          "rationale": "Fluorescent microscopy cannot determine drug susceptibility."
+        },
+        {
+          "text": "Requires no acid-alcohol decolorization step",
+          "rationale": "Auramine-rhodamine is still an acid-fast stain requiring acid-alcohol decolorization and potassium permanganate counterstain."
+        },
+        {
+          "text": "Higher sensitivity allowing rapid low-power (20x–40x) screening",
+          "rationale": "Auramine-rhodamine binds mycolic acids and fluoresces bright yellow-orange against a dark background, allowing rapid scanning at lower magnification (20x–40x) with ~10% higher sensitivity than ZN oil-immersion (100x)."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E257",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "M. tuberculosis vs M. bovis Differentiation",
+      "stem": "A mycobacterial isolate from cervical lymphadenitis in a child who drank unpasteurized cow's milk grows slowly on pyruvate-enriched medium, is niacin-negative, nitrate-negative, and intrinsically resistant to pyrazinamide. What is the species?",
+      "options": [
+        {
+          "text": "Mycobacterium bovis",
+          "rationale": "Unlike M. tuberculosis (niacin-positive, nitrate-positive, pyrazinamide-sensitive, stimulated by glycerol), M. bovis is niacin-negative, nitrate-negative, dysgonic (stimulated by pyruvate), and intrinsically resistant to pyrazinamide."
+        },
+        {
+          "text": "Mycobacterium tuberculosis",
+          "rationale": "M. tuberculosis is classically niacin-positive, nitrate-positive, and pyrazinamide-susceptible."
+        },
+        {
+          "text": "Mycobacterium kansasii",
+          "rationale": "M. kansasii is a photochromogen (Runyon Group I) producing yellow pigment on light exposure."
+        },
+        {
+          "text": "Mycobacterium chelonae",
+          "rationale": "M. chelonae is a rapid grower (Runyon Group IV) growing within 7 days."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E258",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "WHO Updated XDR-TB Definition",
+      "stem": "Under the updated WHO (2021+) definitions of drug-resistant tuberculosis, how is Extensively Drug-Resistant TB (XDR-TB) defined?",
+      "options": [
+        {
+          "text": "Resistance to isoniazid and rifampicin alone",
+          "rationale": "Resistance to INH and rifampicin alone defines Multidrug-Resistant TB (MDR-TB)."
+        },
+        {
+          "text": "MDR/RR-TB plus fluoroquinolone plus bedaquiline or linezolid resistance",
+          "rationale": "WHO redefined Pre-XDR-TB as MDR/RR-TB plus fluoroquinolone resistance, and XDR-TB as MDR/RR-TB plus resistance to any fluoroquinolone AND at least one additional Group A drug (bedaquiline or linezolid)."
+        },
+        {
+          "text": "Resistance to rifampicin and ethambutol alone",
+          "rationale": "Rifampicin resistance without fluoroquinolone/Group A resistance is RR-TB, not XDR-TB."
+        },
+        {
+          "text": "Resistance to streptomycin and pyrazinamide alone",
+          "rationale": "Streptomycin and pyrazinamide resistance without INH/RIF/FQ/Group A does not meet XDR-TB criteria."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E259",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Runyon Group I Photochromogens (M. marinum)",
+      "stem": "An aquarium hobbyist who cleaned a tropical fish tank with an abraded finger develops painless violaceous nodules ascending along the lymphatics of his forearm. Culture at 30 °C yields colonies that turn bright yellow only after light exposure. What is the organism?",
+      "options": [
+        {
+          "text": "Mycobacterium scrofulaceum (scotochromogen)",
+          "rationale": "M. scrofulaceum is a Runyon Group II scotochromogen (pigmented in dark and light) causing pediatric cervical lymphadenitis."
+        },
+        {
+          "text": "Mycobacterium avium complex (non-chromogen)",
+          "rationale": "MAC is a Runyon Group III non-photochromogen causing disseminated AIDS disease and Lady Windermere syndrome."
+        },
+        {
+          "text": "Mycobacterium marinum (fish-tank granuloma)",
+          "rationale": "Mycobacterium marinum is a Runyon Group I photochromogen (pigmented only in light) that grows optimally at 30–32 °C (not 37 °C) and causes sporotrichoid lymphocutaneous 'swimming-pool / fish-tank granuloma'."
+        },
+        {
+          "text": "Mycobacterium abscessus (rapid grower)",
+          "rationale": "M. abscessus is a Runyon Group IV rapid grower associated with post-surgical/cosmetic wound infections."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E260",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycobacterium kansasii Photochromogen",
+      "stem": "A 58-year-old smoker with COPD presents with chronic cough, hemoptysis, and an upper-lobe cavitary lung lesion indistinguishable from pulmonary TB. Sputum grows a slow-growing, cross-barred acid-fast bacillus that forms yellow colonies after light exposure. What is the organism?",
+      "options": [
+        {
+          "text": "Mycobacterium ulcerans",
+          "rationale": "M. ulcerans causes painless undermined cutaneous ulcers (Buruli ulcer) via mycolactone exotoxin."
+        },
+        {
+          "text": "Mycobacterium leprae",
+          "rationale": "M. leprae cannot be cultured on artificial media and affects skin and peripheral nerves."
+        },
+        {
+          "text": "Mycobacterium fortuitum",
+          "rationale": "M. fortuitum is a Runyon Group IV rapid grower causing post-injection/catheter abscesses."
+        },
+        {
+          "text": "Mycobacterium kansasii",
+          "rationale": "Mycobacterium kansasii is a Runyon Group I photochromogen acquired from tap water that causes chronic upper-lobe cavitary pulmonary disease closely mimicking M. tuberculosis; treated with rifampin, isoniazid, and ethambutol."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E261",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycobacterium avium Complex (MAC) in AIDS",
+      "stem": "An HIV-positive man with a CD4 count of 22/mm³ presents with persistent high fever, night sweats, weight loss, watery diarrhea, hepatosplenomegaly, and elevated alkaline phosphatase. Bone marrow biopsy shows macrophages packed with acid-fast bacilli. What is the treatment?",
+      "options": [
+        {
+          "text": "Clarithromycin (or azithromycin) plus ethambutol",
+          "rationale": "Disseminated MAC (Runyon Group III non-photochromogen) occurs when CD4 <50/mm³; treat with a macrolide (clarithromycin or azithromycin) plus ethambutol (often adding rifabutin), alongside ART initiation."
+        },
+        {
+          "text": "Isoniazid and pyrazinamide monotherapy",
+          "rationale": "MAC is intrinsically resistant to isoniazid and pyrazinamide."
+        },
+        {
+          "text": "Dapsone and clofazimine monotherapy",
+          "rationale": "Dapsone and clofazimine are leprosy drugs, not first-line disseminated MAC therapy."
+        },
+        {
+          "text": "High-dose intravenous penicillin G",
+          "rationale": "Mycobacteria are completely resistant to penicillin G."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E262",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycobacterium ulcerans (Buruli Ulcer)",
+      "stem": "A child living near stagnant wetlands in West Africa develops a painless subcutaneous nodule on his leg that breaks down into a large, deeply undermined necrotic ulcer with minimal local inflammation. Which polyketide exotoxin mediates this tissue necrosis?",
+      "options": [
+        {
+          "text": "Trehalose dimycolate cord factor",
+          "rationale": "Cord factor is a cell-wall glycolipid of M. tuberculosis, not the painless ulcerating toxin of Buruli ulcer."
+        },
+        {
+          "text": "Mycolactone exotoxin of Mycobacterium ulcerans",
+          "rationale": "Mycobacterium ulcerans (the third most common mycobacterial disease globally after TB and leprosy) produces plasmid-encoded mycolactone, a cytotoxic/immunosuppressive macrolide toxin that causes painless undermined Buruli ulcers."
+        },
+        {
+          "text": "Phenolic glycolipid-1 neurotoxin",
+          "rationale": "PGL-1 mediates Schwann cell binding in Mycobacterium leprae."
+        },
+        {
+          "text": "Lethal factor zinc metalloprotease",
+          "rationale": "Lethal factor is produced by Bacillus anthracis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E263",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Rapidly Growing NTM (M. abscessus / M. fortuitum)",
+      "stem": "Three weeks after laparoscopic cholecystectomy, a patient develops persistent erythematous, non-healing port-site nodules with serous discharge that fail beta-lactam antibiotics. Culture grows non-pigmented acid-fast bacilli on MacConkey agar within 5 days. Which group is responsible?",
+      "options": [
+        {
+          "text": "Runyon Group I photochromogens (M. kansasii)",
+          "rationale": "Photochromogens are slow growers taking 2–4 weeks and do not grow on MacConkey agar."
+        },
+        {
+          "text": "Runyon Group II scotochromogens (M. gordonae)",
+          "rationale": "Scotochromogens are slow-growing yellow-pigmented mycobacteria."
+        },
+        {
+          "text": "Runyon Group IV rapid growers (M. fortuitum/chelonae/abscessus)",
+          "rationale": "Runyon Group IV rapidly growing mycobacteria (M. fortuitum, M. chelonae, M. abscessus) form visible colonies in <7 days, grow on MacConkey agar without crystal violet, and classically cause laparoscopic port-site, prosthetic, and injection-site infections from contaminated water/disinfectants."
+        },
+        {
+          "text": "Mycobacterium tuberculosis complex",
+          "rationale": "M. tuberculosis is a slow grower (4–8 weeks on LJ) and never grows on MacConkey agar."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E264",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Leprosy Tuberculoid vs Lepromatous Polarity",
+      "stem": "A 42-year-old man presents with numerous symmetric, shiny, erythematous skin nodules, bilateral loss of outer eyebrows (madarosis), leonine facies, and glove-and-stocking anesthesia. Slit-skin smear shows a Bacteriological Index of 5+ with globi. What is his immune profile and lepromin test result?",
+      "options": [
+        {
+          "text": "Dominant Th1 cellular response; lepromin test strongly positive",
+          "rationale": "Strong Th1 immunity and a positive lepromin test characterize paucibacillary tuberculoid leprosy (TT)."
+        },
+        {
+          "text": "Complete absence of circulating IgG antibodies",
+          "rationale": "Lepromatous leprosy patients actually have polyclonal hypergammaglobulinemia (high ineffective antibodies)."
+        },
+        {
+          "text": "IgE-mediated mast cell anaphylactic response",
+          "rationale": "Leprosy polarity is governed by Th1 vs Th2 T-cell balance, not IgE mast cell anaphylaxis."
+        },
+        {
+          "text": "Dominant Th2 humoral response; lepromin test negative",
+          "rationale": "Lepromatous leprosy (LL) results from weak cell-mediated immunity (Th2 dominance: IL-4, IL-10), leading to unchecked bacillary proliferation (multibacillary globi inside Virchow foamy macrophages) and a NEGATIVE Mitsuda lepromin skin test."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Leprosy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Clinical Spectrum and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E265",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Leprosy Staining & Cultivation",
+      "stem": "A slit-skin smear from the earlobe of a patient with suspected multibacillary leprosy is stained to visualize Mycobacterium leprae. What acid concentration is used for decolorization, and what animal model supports in vivo propagation?",
+      "options": [
+        {
+          "text": "5% sulfuric acid; nine-banded armadillo or mouse footpad",
+          "rationale": "M. leprae is less acid-fast than M. tuberculosis and requires 5% H2SO4 (modified ZN / Fite-Faraco stain); it cannot grow on artificial media and is propagated in the nine-banded armadillo (cool body temperature) or Shepard mouse footpad."
+        },
+        {
+          "text": "20% sulfuric acid; Lowenstein-Jensen egg slant",
+          "rationale": "20% H2SO4 and LJ agar are used for M. tuberculosis; M. leprae fails to grow on LJ medium."
+        },
+        {
+          "text": "1% sulfuric acid; Sabouraud dextrose agar",
+          "rationale": "1% H2SO4 is used for Nocardia and Cryptosporidium; Sabouraud agar is for fungi."
+        },
+        {
+          "text": "50% hydrochloric acid; McCoy tissue culture",
+          "rationale": "McCoy cell lines are used for Chlamydia trachomatis, not M. leprae."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Leprosy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Clinical Spectrum and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E266",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "WHO Multidrug Therapy (MDT) for Leprosy",
+      "stem": "Under current WHO leprosy treatment guidelines, a patient diagnosed with multibacillary leprosy (>5 skin lesions or positive slit-skin smear) is started on uniform 3-drug MDT. Which drugs and duration are recommended?",
+      "options": [
+        {
+          "text": "Isoniazid, rifampicin, and pyrazinamide for 6 months",
+          "rationale": "Isoniazid and pyrazinamide are anti-TB drugs with no role in leprosy MDT."
+        },
+        {
+          "text": "Rifampicin, dapsone, and clofazimine for 12 months",
+          "rationale": "WHO recommends the uniform 3-drug MDT regimen (rifampicin, dapsone, and clofazimine) for 12 months in multibacillary (MB) leprosy and 6 months in paucibacillary (PB) leprosy; single-dose rifampicin (SDR-PEP) is given to contacts."
+        },
+        {
+          "text": "Dapsone monotherapy continuously for 5 years",
+          "rationale": "Dapsone monotherapy leads to drug resistance and was replaced decades ago by WHO MDT."
+        },
+        {
+          "text": "Benzathine penicillin G weekly for 3 weeks",
+          "rationale": "Penicillin G treats syphilis, not Mycobacterium leprae."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "WHO Fact Sheet — Leprosy",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/leprosy",
+          "locator": "Classification and MDT",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E267",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lepra Reactions: Type 1 vs Type 2 (ENL)",
+      "stem": "Three months into MDT for lepromatous leprosy, a patient develops acute high fever, crops of painful erythematous subcutaneous nodules on the extensor limbs, iridocyclitis, orchitis, and neuritis. What type of hypersensitivity reaction is this, and what is the specific drug of choice (in non-pregnant adults)?",
+      "options": [
+        {
+          "text": "Type 1 reversal (Type IV hypersensitivity); stop MDT",
+          "rationale": "Type 1 reversal reaction occurs in borderline leprosy with swelling of existing plaques and nerve pain; MDT is NEVER stopped during lepra reactions."
+        },
+        {
+          "text": "Type I IgE anaphylaxis; intramuscular epinephrine",
+          "rationale": "ENL is an immune complex reaction, not IgE-mediated anaphylaxis."
+        },
+        {
+          "text": "Type 2 (ENL, Type III hypersensitivity); thalidomide or steroids",
+          "rationale": "Erythema Nodosum Leprosum (Type 2 lepra reaction) is a systemic Type III immune complex vasculitis occurring in BL/LL leprosy; corticosteroids and thalidomide (strictly avoided in pregnancy) rapidly control ENL while continuing MDT."
+        },
+        {
+          "text": "Jarisch-Herxheimer reaction; supportive acetaminophen only",
+          "rationale": "Jarisch-Herxheimer occurs within 24 hours of treating spirochetes (syphilis, leptospirosis, relapsing fever), not 3 months into leprosy MDT."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Leprosy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Clinical Spectrum and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E268",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Leprosy Peripheral Nerve Tropism",
+      "stem": "Why does Mycobacterium leprae preferentially damage superficial peripheral nerves (ulnar, greater auricular, common peroneal) and cooler areas of the body (earlobes, nasal septum, testes) while sparing warmer intertriginous zones?",
+      "options": [
+        {
+          "text": "Requires 42 °C thermal shock proteins to divide",
+          "rationale": "M. leprae favors cool superficial tissues, not hyperthermic 42 °C environments."
+        },
+        {
+          "text": "Binds central nervous system astrocyte aquaporin-4",
+          "rationale": "M. leprae spares the warm CNS and targets peripheral Schwann cells."
+        },
+        {
+          "text": "Transmitted exclusively through mosquito bites on limbs",
+          "rationale": "Leprosy is transmitted via prolonged respiratory droplets from untreated multibacillary patients, not mosquitoes."
+        },
+        {
+          "text": "Optimal growth at 30–33 °C and Schwann cell laminin-2 binding",
+          "rationale": "M. leprae grows optimally at cooler temperatures (~30–33 °C) and its surface phenolic glycolipid-1 (PGL-1) binds laminin-2 on Schwann cells, driving selective invasion of superficial peripheral nerves."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Leprosy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Clinical Spectrum and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E269",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Primary Syphilis Chancre & Diagnosis",
+      "stem": "A 29-year-old man presents with a solitary, painless, indurated, clean-based ulcer on the glans penis with bilateral non-tender rubbery inguinal lymphadenopathy 3 weeks after unprotected sex. What is the most specific direct test on chancre exudate?",
+      "options": [
+        {
+          "text": "Dark-field microscopy showing corkscrew motile spirochetes",
+          "rationale": "Treponema pallidum cannot be cultured on artificial media and is too thin for Gram stain; dark-field microscopy (or direct fluorescent antibody / PCR) of chancre serous exudate directly confirms primary syphilis even before serology turns positive."
+        },
+        {
+          "text": "Gram stain showing intracellular Gram-negative diplococci",
+          "rationale": "Intracellular Gram-negative diplococci diagnose Neisseria gonorrhoeae, not syphilis."
+        },
+        {
+          "text": "Culture on chocolate agar in 5% CO2",
+          "rationale": "Treponema pallidum cannot be cultivated in vitro on cell-free agar."
+        },
+        {
+          "text": "Tzanck smear showing multinucleated giant cells",
+          "rationale": "Multinucleated giant cells on Tzanck smear diagnose HSV or VZV, not syphilis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E270",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Secondary Syphilis Clinical & Serologic Profile",
+      "stem": "Two months after an unnoticed genital sore, a 31-year-old woman develops a non-pruritic coppery maculopapular rash covering her trunk, palms, and soles, moist flat-topped perianal plaques (condylomata lata), and patchy 'moth-eaten' alopecia. Which serologic test pattern is expected?",
+      "options": [
+        {
+          "text": "RPR negative AND FTA-ABS negative",
+          "rationale": "Serologic sensitivity in secondary syphilis approaches 100%; dual negative rules it out (unless undiluted prozone)."
+        },
+        {
+          "text": "High-titer RPR/VDRL positive AND FTA-ABS/TPPA positive",
+          "rationale": "Secondary syphilis has virtually 100% sensitivity for both nontreponemal (RPR/VDRL, high titers—watch for prozone!) and treponemal (FTA-ABS, TPPA, CIA) tests, and condylomata lata teem with infectious spirochetes."
+        },
+        {
+          "text": "RPR positive AND FTA-ABS negative",
+          "rationale": "Positive RPR with negative FTA-ABS indicates a biological false-positive nontreponemal test (e.g., SLE, antiphospholipid syndrome, pregnancy)."
+        },
+        {
+          "text": "RPR negative AND dark-field negative on condyloma",
+          "rationale": "Condylomata lata are teeming with spirochetes and are intensely dark-field positive."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E271",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Nontreponemal vs Treponemal Serology Monitoring",
+      "stem": "Six months after receiving a single intramuscular dose of benzathine penicillin G (2.4 million units) for primary syphilis, a patient returns for follow-up to confirm treatment cure. Which serologic test should be monitored?",
+      "options": [
+        {
+          "text": "Qualitative FTA-ABS reverting to negative",
+          "rationale": "Treponemal tests (FTA-ABS, TPPA, TPHA) remain lifelong positive in ~85% of treated patients and cannot monitor treatment response."
+        },
+        {
+          "text": "Repeat dark-field microscopy of healed scar",
+          "rationale": "Once the primary chancre heals, dark-field microscopy is not applicable for serologic cure monitoring."
+        },
+        {
+          "text": "Quantitative RPR/VDRL showing >=4-fold titer decline",
+          "rationale": "Nontreponemal antibodies (anti-cardiolipin/reagin detected by RPR/VDRL) decline after effective treatment (a >=4-fold drop, e.g., 1:64 to 1:16, indicates cure), whereas treponemal tests (FTA-ABS, TPPA) typically remain positive for life."
+        },
+        {
+          "text": "Serum Weil-Felix OX-19 titer decline",
+          "rationale": "Weil-Felix tests for rickettsial antibodies, not syphilis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E272",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Biological False-Positive VDRL/RPR",
+      "stem": "A 27-year-old woman with systemic lupus erythematosus (SLE) and recurrent miscarriages has a reactive VDRL (1:4) on routine screening, but her confirmatory TPPA and FTA-ABS tests are completely negative. What explains this discordant result?",
+      "options": [
+        {
+          "text": "Tertiary neurosyphilis seroreversion phenomenon",
+          "rationale": "In tertiary syphilis, treponemal tests (TPPA/FTA-ABS) remain strongly positive even if VDRL wanes."
+        },
+        {
+          "text": "Prozone antibody excess masking TPPA",
+          "rationale": "Prozone causes false-negative RPR/VDRL in undiluted secondary syphilis serum, not a negative TPPA with positive VDRL."
+        },
+        {
+          "text": "Cross-reaction with Borrelia burgdorferi flagellin",
+          "rationale": "Lyme disease can occasionally cause false-positive treponemal EIA, not isolated anticardiolipin VDRL reactivity in SLE."
+        },
+        {
+          "text": "Anticardiolipin antibodies causing biological false-positive VDRL",
+          "rationale": "VDRL/RPR assays use bovine cardiolipin-lecithin-cholesterol antigen; patients with SLE/antiphospholipid syndrome, pregnancy, leprosy, malaria, or IV drug use produce anticardiolipin antibodies causing biological false-positive nontreponemal tests."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E273",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Neurosyphilis Diagnosis & Therapy",
+      "stem": "A 52-year-old man with untreated syphilis presents with lightning pains in his legs, loss of proprioception, wide-based stamping gait (tabes dorsalis), and pupils that accommodate to near objects but do not react to light (Argyll Robertson pupils). What is the diagnostic CSF test and treatment?",
+      "options": [
+        {
+          "text": "CSF VDRL; IV aqueous crystalline penicillin G for 10–14 days",
+          "rationale": "CSF VDRL is highly specific for neurosyphilis (though ~30–70% sensitive; CSF FTA-ABS is highly sensitive to rule it out). Benzathine penicillin G does NOT achieve treponemicidal CSF levels—IV aqueous penicillin G (18–24 MU/day for 10–14 days) is mandatory."
+        },
+        {
+          "text": "CSF culture; single IM benzathine penicillin G",
+          "rationale": "T. pallidum cannot be cultured, and IM benzathine penicillin fails to penetrate the blood-brain barrier adequately."
+        },
+        {
+          "text": "CSF India ink; oral doxycycline for 7 days",
+          "rationale": "India ink detects Cryptococcus, and 7 days of oral doxycycline is inadequate for neurosyphilis."
+        },
+        {
+          "text": "CSF Gram stain; IV vancomycin for 14 days",
+          "rationale": "T. pallidum is invisible on Gram stain and vancomycin is not effective for syphilis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E274",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Congenital Syphilis Stigmata (Hutchinson Triad)",
+      "stem": "An infant born to an untreated syphilitic mother develops profuse hemorrhagic nasal discharge ('snuffles') and osteochondritis early in life, and later develops notched peg-shaped upper central incisors, interstitial keratitis, and sensorineural deafness. What is this late triad?",
+      "options": [
+        {
+          "text": "Sabin tetrad of congenital toxoplasmosis",
+          "rationale": "Congenital toxoplasmosis causes chorioretinitis, hydrocephalus, diffuse intracranial calcifications, and seizures."
+        },
+        {
+          "text": "Hutchinson triad of late congenital syphilis",
+          "rationale": "Late congenital syphilis (>2 years) classically manifests with Hutchinson's triad (Hutchinson incisors, interstitial keratitis, CN VIII deafness), mulberry molars, saber shins, saddle nose, and Clutton joints."
+        },
+        {
+          "text": "Gregg triad of congenital rubella syndrome",
+          "rationale": "Congenital rubella causes sensorineural deafness, cataracts, and patent ductus arteriosus."
+        },
+        {
+          "text": "Whipple triad of insulinoma hypoglycemia",
+          "rationale": "Whipple triad pertains to fasting hypoglycemia, unrelated to congenital infections."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E275",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Jarisch-Herxheimer Reaction",
+      "stem": "Six hours after receiving his first injection of benzathine penicillin G for secondary syphilis, a 28-year-old man develops acute high fever (39.5 °C), rigors, myalgias, tachycardia, and transient intensification of his skin rash without urticaria or wheezing. What is the cause and management?",
+      "options": [
+        {
+          "text": "IgE-mediated penicillin anaphylaxis; give epinephrine",
+          "rationale": "Anaphylaxis presents within minutes with urticaria, angioedema, and bronchospasm, not 6-hour rigors and rash flare."
+        },
+        {
+          "text": "Type III serum sickness; switch to azithromycin",
+          "rationale": "Serum sickness occurs 7–14 days after exposure with arthralgias and hypocomplementemia."
+        },
+        {
+          "text": "Spirochetal lipoprotein release; supportive antipyretics",
+          "rationale": "The Jarisch-Herxheimer reaction occurs within 2–24 hours of initiating therapy for spirochetal infections (syphilis, leptospirosis, relapsing fever) due to massive release of treponemal lipoproteins/cytokines from dying organisms; it is NOT penicillin allergy and resolves with NSAIDs/acetaminophen."
+        },
+        {
+          "text": "Treatment failure due to penicillin-resistant syphilis",
+          "rationale": "Treponema pallidum remains universally susceptible to penicillin G."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E276",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Syphilis in Penicillin-Allergic Pregnancy",
+      "stem": "A 24-year-old woman at 22 weeks' gestation is diagnosed with secondary syphilis and has a documented history of severe IgE-mediated anaphylaxis to penicillin. What is the mandatory management to prevent congenital syphilis?",
+      "options": [
+        {
+          "text": "Oral doxycycline for 14 days",
+          "rationale": "Doxycycline is contraindicated in pregnancy due to fetal tooth staining and bone growth inhibition."
+        },
+        {
+          "text": "Single-dose oral azithromycin 2 g",
+          "rationale": "Azithromycin fails to reliably cure fetal syphilis and T. pallidum carries high macrolide resistance (23S rRNA)."
+        },
+        {
+          "text": "Oral erythromycin for 14 days",
+          "rationale": "Erythromycin crosses the placenta poorly and does not reliably prevent congenital syphilis."
+        },
+        {
+          "text": "Penicillin desensitization followed by benzathine penicillin G",
+          "rationale": "Penicillin G is the ONLY proven effective therapy to cross the placenta and prevent/treat fetal congenital syphilis; doxycycline is teratogenic and macrolides fail to reliably cross the placenta/have resistance—therefore oral or IV penicillin desensitization is mandatory."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E277",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Non-Venereal Endemic Treponematoses",
+      "stem": "A 9-year-old child in rural humid West Africa presents with painless raspberry-like papillomatous skin lesions ('mother yaw') on the lower leg that heal with scarring, without sexual transmission. Serology is reactive for RPR and TPPA. Which subspecies is responsible?",
+      "options": [
+        {
+          "text": "Treponema pallidum subsp. pertenue (Yaws)",
+          "rationale": "Yaws (T. pallidum subsp. pertenue) causes raspberry-like frambesiomas via skin-to-skin contact in humid tropics; Bejel (subsp. endemicum) occurs in arid regions; Pinta (T. carateum) causes dyschromic macules in Latin America. All are serologically indistinguishable from syphilis and cured by single-dose azithromycin or benzathine penicillin."
+        },
+        {
+          "text": "Treponema carateum (Pinta)",
+          "rationale": "Pinta causes purely cutaneous hyperpigmented/depigmented macules in Central/South America without raspberry papillomas or bone destruction."
+        },
+        {
+          "text": "Treponema pallidum subsp. endemicum (Bejel)",
+          "rationale": "Bejel (endemic syphilis) occurs in arid desert regions and presents primarily with oral mucous patches."
+        },
+        {
+          "text": "Borrelia recurrentis (Relapsing fever)",
+          "rationale": "B. recurrentis is a louse-borne spirochete causing recurrent high fevers, not raspberry papillomas."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E278",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Lyme Disease Early Localized Erythema Migrans",
+      "stem": "Ten days after hiking in New England woods, a 35-year-old woman develops fatigue, myalgias, and an expanding 10-cm annular erythematous plaque with central clearing ('bull's-eye') on her thigh. How should this stage be diagnosed and managed?",
+      "options": [
+        {
+          "text": "Wait for positive Western blot before starting antibiotics",
+          "rationale": "Antibodies take 2–4 weeks to develop; delaying antibiotics for serology in erythema migrans risks disseminated carditis/neuroborreliosis."
+        },
+        {
+          "text": "Clinical diagnosis alone; treat immediately with oral doxycycline",
+          "rationale": "Erythema migrans is pathognomonic for early localized Lyme disease (Borrelia burgdorferi, Ixodes scapularis tick); serology is often negative in the first 2 weeks, so diagnosis is clinical and immediate oral doxycycline (or amoxicillin) is started without waiting for ELISA."
+        },
+        {
+          "text": "Perform punch biopsy for dark-field microscopy",
+          "rationale": "Dark-field microscopy is insensitive for B. burgdorferi in skin lesions and unnecessary for classic erythema migrans."
+        },
+        {
+          "text": "Start intravenous ceftriaxone for 28 days immediately",
+          "rationale": "IV ceftriaxone is reserved for Lyme meningitis, high-grade AV block carditis, or refractory arthritis, not early erythema migrans."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Leptospirosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+          "locator": "Weil Disease and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E279",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lyme Disease Disseminated Manifestations",
+      "stem": "Four weeks after an untreated tick bite, a 42-year-old man presents with bilateral facial nerve (Bell) palsy and intermittent syncope caused by third-degree atrioventricular heart block. Which spirochete and diagnostic strategy confirm disseminated disease?",
+      "options": [
+        {
+          "text": "Leptospira interrogans; microscopic agglutination test",
+          "rationale": "Leptospirosis causes Weil disease (jaundice, AKI, conjunctival suffusion), not bilateral Bell palsy with complete AV block."
+        },
+        {
+          "text": "Borrelia recurrentis; Giemsa peripheral blood smear",
+          "rationale": "B. recurrentis causes relapsing fever with spirochetes visible on blood smear, not Lyme carditis."
+        },
+        {
+          "text": "Borrelia burgdorferi; two-tier ELISA followed by Western blot",
+          "rationale": "Early disseminated Lyme disease classically causes bilateral CN VII palsy, lymphocytic meningitis, and high-grade AV block; diagnosis uses two-tier serology (screening ELISA followed by confirmatory IgM/IgG Western blot or modified two-tier EIA), treated with IV ceftriaxone."
+        },
+        {
+          "text": "Treponema pallidum; CSF India ink staining",
+          "rationale": "India ink stains Cryptococcus, and bilateral Bell palsy + AV block after tick bite is classic for Lyme disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Leptospirosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+          "locator": "Weil Disease and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E280",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Borrelia recurrentis Antigenic Variation",
+      "stem": "A refugee in an overcrowded louse-infested camp develops 5 days of high fever (40 °C), headache, and jaundice that abruptly resolves by crisis, only to recur 7 days later with identical symptoms. Giemsa peripheral blood smear shows large loose spirochetes. What causes the relapses?",
+      "options": [
+        {
+          "text": "Periodic release of hepatic hypnozoites into blood",
+          "rationale": "Hepatic hypnozoites cause relapsing Plasmodium vivax/ovale malaria, not Borrelia spirochetemia."
+        },
+        {
+          "text": "Formation of dormant bacterial endospores in spleen",
+          "rationale": "Spirochetes cannot form endospores."
+        },
+        {
+          "text": "Sequential coinfection by different tick species",
+          "rationale": "Relapses occur from a single infection via clonal antigenic switching of surface lipoproteins."
+        },
+        {
+          "text": "Antigenic variation of variable major surface proteins (Vmp)",
+          "rationale": "Borrelia recurrentis (louse-borne) and B. hermsii (Ornithodoros soft tick-borne) undergo programmed DNA rearrangements switching surface Variable Major Proteins (Vmp/Vlp/Vsp), allowing new antigenic waves to evade host IgM and cause cyclical relapsing fevers."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Leptospirosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+          "locator": "Weil Disease and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E281",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Leptospirosis (Weil Disease) Clinical Triad",
+      "stem": "Ten days after wading through monsoon floodwater in Mumbai, a 36-year-old municipal worker develops high fever, severe calf myalgia, marked conjunctival suffusion (without purulent discharge), deep jaundice, oliguria, and hemoptysis. What is the diagnosis?",
+      "options": [
+        {
+          "text": "Icteric leptospirosis",
+          "rationale": "Leptospira interrogans (tightly coiled spirochete with hooked shepherd's-crook ends) enters abraded skin from rodent-urine-contaminated floodwater; severe icteric disease (Weil disease) presents with jaundice, AKI, hemorrhage, calf tenderness, and pathognomonic conjunctival suffusion."
+        },
+        {
+          "text": "Severe dengue hemorrhagic fever",
+          "rationale": "Dengue causes thrombocytopenia and plasma leakage, not classic severe calf myalgia, conjunctival suffusion, and hepatorenal Weil triad."
+        },
+        {
+          "text": "Enteric fever with hepatic abscess",
+          "rationale": "Typhoid causes stepwise fever and relative bradycardia, not conjunctival suffusion and acute hepatorenal failure."
+        },
+        {
+          "text": "Acute viral hepatitis A fulminant failure",
+          "rationale": "Hepatitis A does not classically produce conjunctival suffusion, severe calf tenderness, and oliguric AKI."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Leptospirosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+          "locator": "Weil Disease and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E282",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Leptospirosis Gold-Standard Diagnosis & Media",
+      "stem": "A microbiology reference lab confirms suspected leptospirosis during the second (immune) week of illness. What is the gold-standard serologic test and specialized culture medium for Leptospira?",
+      "options": [
+        {
+          "text": "Weil-Felix test; Lowenstein-Jensen agar",
+          "rationale": "Weil-Felix tests for rickettsiae and LJ agar grows mycobacteria."
+        },
+        {
+          "text": "Microscopic agglutination test (MAT); EMJH or Fletcher medium",
+          "rationale": "MAT using live serovar panels is the serologic gold standard for leptospirosis (antibodies appear in week 2); Leptospira is cultured from blood/CSF in week 1 or urine in week 2+ using EMJH (Ellinghausen-McCullough-Johnson-Harris), Fletcher, or Korthof media."
+        },
+        {
+          "text": "VDRL flocculation; Barbour-Stoenner-Kelly (BSK) medium",
+          "rationale": "VDRL tests for syphilis and BSK medium is specifically used to culture Borrelia burgdorferi."
+        },
+        {
+          "text": "Paul-Bunnell test; Bordet-Gengou agar",
+          "rationale": "Paul-Bunnell tests for EBV and Bordet-Gengou grows Bordetella pertussis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Leptospirosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+          "locator": "Weil Disease and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E283",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Leptospirosis Treatment by Severity",
+      "stem": "A patient with severe icteric leptospirosis (Weil disease) with pulmonary hemorrhage and acute kidney injury is admitted to the ICU. What is the intravenous antibiotic of choice?",
+      "options": [
+        {
+          "text": "Oral vancomycin monotherapy",
+          "rationale": "Vancomycin has no activity against Gram-negative spirochetes like Leptospira."
+        },
+        {
+          "text": "Intravenous amphotericin B",
+          "rationale": "Amphotericin B is an antifungal agent with no activity against bacterial spirochetes."
+        },
+        {
+          "text": "Intravenous penicillin G or IV ceftriaxone",
+          "rationale": "Severe leptospirosis (Weil disease) requires immediate IV penicillin G or IV ceftriaxone (or IV doxycycline); mild anicteric outpatient leptospirosis is treated with oral doxycycline or amoxicillin."
+        },
+        {
+          "text": "Oral metronidazole monotherapy",
+          "rationale": "Metronidazole targets anaerobes and protozoa, not aerobic Leptospira."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Leptospirosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+          "locator": "Weil Disease and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E284",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "BCG Vaccine Strain & Protection",
+      "stem": "Which attenuated mycobacterial strain comprises the BCG vaccine administered intradermally at birth in India, and against which forms of tuberculosis is it most protective?",
+      "options": [
+        {
+          "text": "Killed Mycobacterium tuberculosis; prevents adult cavitary TB",
+          "rationale": "BCG is a live attenuated M. bovis vaccine (not killed MTB) with limited efficacy against adult reactivation pulmonary TB."
+        },
+        {
+          "text": "Live attenuated Mycobacterium avium; prevents MAC sepsis",
+          "rationale": "BCG is derived from M. bovis, not M. avium."
+        },
+        {
+          "text": "Recombinant ESAT-6 protein; prevents latent TB infection",
+          "rationale": "ESAT-6 is actually deleted from the RD1 region of BCG."
+        },
+        {
+          "text": "Live attenuated Mycobacterium bovis; prevents miliary TB and TB meningitis",
+          "rationale": "BCG (Bacille Calmette-Guerin) is a live attenuated strain of Mycobacterium bovis; it provides ~70–80% protection against severe disseminated pediatric TB (TB meningitis and miliary TB), though variable efficacy against adult pulmonary TB."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E285",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Tuberculous Meningitis CSF Profile",
+      "stem": "A 26-year-old man presents with 3 weeks of subacute headache, low-grade fever, and abducens (CN VI) nerve palsy. Lumbar puncture shows clear CSF that forms a delicate cobweb-like fibrin coagulum upon standing overnight. What is the typical CSF profile?",
+      "options": [
+        {
+          "text": "Lymphocytic pleocytosis, very high protein, low glucose, high ADA",
+          "rationale": "TB meningitis classically produces cobweb coagulum (due to high fibrinogen/protein), lymphocytic predominance (after initial brief neutrophils), markedly elevated protein, low CSF glucose, and elevated adenosine deaminase (ADA)."
+        },
+        {
+          "text": "Neutrophilic pleocytosis, normal protein, normal glucose",
+          "rationale": "Acute bacterial meningitis causes neutrophilic pleocytosis with high protein and very low glucose, not normal values."
+        },
+        {
+          "text": "Lymphocytic pleocytosis, normal glucose, normal ADA",
+          "rationale": "Normal glucose and normal ADA with mild protein elevation are characteristic of viral (aseptic) meningitis."
+        },
+        {
+          "text": "Eosinophilic pleocytosis with normal protein",
+          "rationale": "Eosinophilic meningitis suggests Angiostrongylus cantonensis, Gnathostoma, or Coccidioides."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E286",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tuberculosis Niacin & Nitrate Biochemical Tests",
+      "stem": "In classical mycobacterial biochemical identification, which combination of reactions uniquely distinguishes Mycobacterium tuberculosis from Mycobacterium bovis and most nontuberculous mycobacteria?",
+      "options": [
+        {
+          "text": "Niacin negative, nitrate negative, 68 °C catalase positive",
+          "rationale": "Niacin-negative and 68 °C catalase-positive describe many NTM species (e.g., MAC, M. kansasii)."
+        },
+        {
+          "text": "Niacin accumulation positive, nitrate positive, heat-labile catalase",
+          "rationale": "M. tuberculosis accumulates niacin (lacks enzyme to convert niacin to niacin ribonucleotide), reduces nitrate to nitrite, and loses catalase activity when heated to 68 °C (68 °C catalase-negative)."
+        },
+        {
+          "text": "Arylsulfatase positive in 3 days, grows on MacConkey",
+          "rationale": "3-day arylsulfatase positivity and MacConkey growth identify Runyon Group IV rapid growers (M. fortuitum/chelonae)."
+        },
+        {
+          "text": "Tween-80 hydrolysis positive within 24 hours",
+          "rationale": "Rapid Tween-80 hydrolysis is characteristic of saprophytic NTM like M. gordonae and M. kansasii, not M. tuberculosis."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E287",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tuberculosis Latent Infection (TPT) Regimens",
+      "stem": "A healthy 30-year-old healthcare worker converts from negative to positive on QuantiFERON-TB Gold with a completely normal chest X-ray and no symptoms. Which short-course WHO/CDC-recommended regimen is preferred for latent TB infection?",
+      "options": [
+        {
+          "text": "Standard 6-month 4-drug RIPE therapy",
+          "rationale": "Four-drug RIPE therapy is reserved for active TB disease, never for asymptomatic latent TB infection."
+        },
+        {
+          "text": "Single-dose oral rifampin prophylaxis",
+          "rationale": "Single-dose rifampin is used for leprosy contact PEP and meningococcal prophylaxis, not latent TB."
+        },
+        {
+          "text": "3HP (weekly isoniazid plus rifapentine for 3 months)",
+          "rationale": "Short rifamycin-based regimens—3HP (once-weekly INH + rifapentine for 12 weeks), 4R (daily rifampin for 4 months), or 3HR (daily INH + rifampin for 3 months)—are preferred over 6–9H due to higher completion rates and lower hepatotoxicity."
+        },
+        {
+          "text": "Daily ethambutol monotherapy for 9 months",
+          "rationale": "Ethambutol monotherapy is not an effective latent TB preventive therapy regimen."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E288",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycobacterium avium Complex Lady Windermere Syndrome",
+      "stem": "A thin, 70-year-old immunocompetent non-smoking woman with scoliosis who habitually suppresses her cough presents with chronic productive cough and HRCT showing right middle lobe and lingular bronchiectasis with tree-in-bud nodules. Which NTM is classically responsible?",
+      "options": [
+        {
+          "text": "Mycobacterium leprae",
+          "rationale": "M. leprae affects skin and peripheral nerves, not nodular bronchiectatic lung disease."
+        },
+        {
+          "text": "Mycobacterium marinum",
+          "rationale": "M. marinum causes superficial skin/soft-tissue fish-tank granulomas."
+        },
+        {
+          "text": "Mycobacterium ulcerans",
+          "rationale": "M. ulcerans causes cutaneous Buruli ulcers."
+        },
+        {
+          "text": "Mycobacterium avium complex (MAC)",
+          "rationale": "Lady Windermere syndrome is nodular bronchiectatic pulmonary MAC disease affecting older, slender, immunocompetent women in the right middle lobe and lingula."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E289",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Line Probe Assay (LPA) in DR-TB",
+      "stem": "A sputum sample that is smear-positive for AFB undergoes first-line Line Probe Assay (GenoType MTBDRplus) under NTEP guidelines. Which two first-line anti-TB drugs' resistance mutations are rapidly detected simultaneously?",
+      "options": [
+        {
+          "text": "Rifampicin (rpoB) and isoniazid (katG, inhA)",
+          "rationale": "First-line LPA (MTBDRplus) uses PCR plus reverse hybridization strips to simultaneously detect M. tuberculosis complex and resistance to rifampicin (rpoB) and isoniazid (katG high-level, inhA low-level); second-line LPA (MTBDRsl) detects fluoroquinolones (gyrA/B) and injectables (rrs/eis)."
+        },
+        {
+          "text": "Ethambutol (embB) and pyrazinamide (pncA)",
+          "rationale": "First-line LPA specifically targets RIF and INH, not ethambutol or pyrazinamide."
+        },
+        {
+          "text": "Bedaquiline (Rv0678) and linezolid (rplC)",
+          "rationale": "Bedaquiline and linezolid susceptibility requires phenotypic DST or targeted sequencing, not standard first-line LPA."
+        },
+        {
+          "text": "Streptomycin (rpsL) and cycloserine (alr)",
+          "rationale": "First-line LPA detects rpoB, katG, and inhA mutations."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E290",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Bedaquiline Mechanism of Action in MDR-TB",
+      "stem": "A patient with XDR-TB is started on an all-oral BPaLM regimen (bedaquiline, pretomanid, linezolid, moxifloxacin). What is the unique mycobacterial target inhibited by bedaquiline?",
+      "options": [
+        {
+          "text": "Mycolic acid synthesis via InhA enoyl-ACP reductase",
+          "rationale": "InhA is the target of isoniazid and ethionamide, not bedaquiline."
+        },
+        {
+          "text": "Mycobacterial F0F1 ATP synthase proton pump",
+          "rationale": "Bedaquiline is a diarylquinoline that specifically inhibits the c-subunit of mycobacterial ATP synthase (atpE), depleting bacterial ATP in both actively replicating and dormant bacilli (monitor for QT prolongation)."
+        },
+        {
+          "text": "DNA-dependent RNA polymerase beta-subunit",
+          "rationale": "RNA polymerase beta-subunit (rpoB) is the target of rifampicin."
+        },
+        {
+          "text": "Arabinogalactan cell wall polymerization",
+          "rationale": "Arabinosyltransferase (embB) is the target of ethambutol."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E291",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Syphilis Cardiovascular Tertiary Manifestation",
+      "stem": "Twenty years after untreated syphilis, a 60-year-old man develops a diastolic decrescendo murmur along the right sternal border and a widened ascending aorta with linear 'tree-bark' intimal calcification on chest CT. What is the histologic lesion of syphilitic aortitis?",
+      "options": [
+        {
+          "text": "Atherosclerotic lipid-rich plaque in abdominal aorta",
+          "rationale": "Atherosclerosis predominantly affects the infrarenal abdominal aorta, whereas syphilis targets the ascending thoracic aorta."
+        },
+        {
+          "text": "Cystic medial degeneration of fibrillin-1",
+          "rationale": "Fibrillin-1 mutation causes Marfan syndrome aortic dissection, not syphilitic endarteritis."
+        },
+        {
+          "text": "Obliterative endarteritis of the vasa vasorum",
+          "rationale": "Tertiary cardiovascular syphilis causes lymphoplasmacytic obliterative endarteritis of the vasa vasorum supplying the ascending thoracic aorta, leading to medial necrosis, 'tree-bark' intimal wrinkling, aortic root dilation, and aortic regurgitation."
+        },
+        {
+          "text": "Giant cell granulomatous arteritis of temporal artery",
+          "rationale": "Giant cell arteritis causes temporal headache and jaw claudication, not tree-bark syphilitic aortitis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E292",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Syphilis Reverse Sequence Screening",
+      "stem": "A high-volume hospital lab uses the reverse sequence syphilis screening algorithm: initial treponemal CIA/EIA is reactive, followed by a non-reactive quantitative RPR. What is the mandatory third tie-breaker test?",
+      "options": [
+        {
+          "text": "Repeat RPR at 1:2 dilution immediately",
+          "rationale": "A second distinct treponemal assay (TPPA) is required to verify whether the initial EIA was truly positive."
+        },
+        {
+          "text": "Dark-field microscopy of peripheral blood",
+          "rationale": "Dark-field microscopy is used only on moist mucocutaneous lesions, never peripheral blood."
+        },
+        {
+          "text": "CSF VDRL on every asymptomatic patient",
+          "rationale": "Lumbar puncture is not performed without neurologic/ocular/otic symptoms or confirmed late/tertiary indications."
+        },
+        {
+          "text": "Second distinct treponemal test (TPPA)",
+          "rationale": "In reverse sequence screening, a reactive EIA/CIA with non-reactive RPR could represent past treated syphilis, very early/late syphilis, or a false-positive EIA; a second different treponemal assay (TPPA) resolves the discrepancy."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E293",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Borrelia vincentii Trench Mouth",
+      "stem": "A malnourished college student under severe exam stress presents with painful bleeding gums, punched-out necrotic interdental papillae covered by a gray pseudomembrane, and foul halitosis. Gram/crystal violet smear shows fusiform bacilli and loosely coiled spirochetes. What is this polymicrobial synergy?",
+      "options": [
+        {
+          "text": "Vincent angina (Fusobacterium plus Borrelia vincentii)",
+          "rationale": "Acute necrotizing ulcerative gingivitis (Vincent's angina / trench mouth) is a fusospirochetal infection caused by Fusobacterium nucleatum and Borrelia vincentii (Treponema vincentii), treated with penicillin/metronidazole and oral debridement."
+        },
+        {
+          "text": "Actinomycosis (Actinomyces plus Eikenella)",
+          "rationale": "Actinomycosis causes chronic indurated cervicofacial sinus tracts with yellow sulfur granules."
+        },
+        {
+          "text": "Cancrum oris due to Pseudomonas alone",
+          "rationale": "Noma (cancrum oris) is a destructive facial gangrene; acute necrotic gingivitis with fusiforms + spirochetes is Vincent angina."
+        },
+        {
+          "text": "Oral thrush due to Candida albicans",
+          "rationale": "Oral candidiasis shows white scrapable plaques with budding yeasts and pseudohyphae."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E294",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Leptospirosis Prophylaxis in High-Risk Exposure",
+      "stem": "Rescue workers deployed to wade through rodent-infested floodwaters for 10 days during a severe monsoon outbreak seek chemoprophylaxis against leptospirosis. Which weekly oral regimen is recommended by CDC/ICMR guidelines?",
+      "options": [
+        {
+          "text": "Oral rifampin 600 mg once daily",
+          "rationale": "Rifampin prophylaxis is used for meningococcal and Hib contacts, not leptospirosis."
+        },
+        {
+          "text": "Oral doxycycline 200 mg once weekly",
+          "rationale": "For short-term, unavoidable high-risk exposure (flood rescue workers, military jungle exercises), oral doxycycline 200 mg once weekly reduces clinical leptospirosis incidence."
+        },
+        {
+          "text": "Intramuscular benzathine penicillin G monthly",
+          "rationale": "Monthly benzathine penicillin is used for secondary rheumatic fever prophylaxis, not leptospirosis."
+        },
+        {
+          "text": "Oral chloroquine 300 mg once weekly",
+          "rationale": "Weekly chloroquine is malaria chemoprophylaxis in chloroquine-sensitive areas."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Leptospirosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+          "locator": "Weil Disease and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E295",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Lyme Disease Post-Tick-Bite Prophylaxis",
+      "stem": "A 32-year-old man in an endemic Lyme region removes an engorged Ixodes scapularis tick attached to his back for ~48 hours and presents 12 hours later with no rash or symptoms. What is the IDSA-recommended single-dose prophylaxis?",
+      "options": [
+        {
+          "text": "14-day course of IV ceftriaxone",
+          "rationale": "IV ceftriaxone is reserved for severe disseminated CNS or cardiac Lyme disease, not asymptomatic tick bites."
+        },
+        {
+          "text": "Single intramuscular dose of benzathine penicillin",
+          "rationale": "Benzathine penicillin is not recommended for Lyme prophylaxis or treatment."
+        },
+        {
+          "text": "Single oral dose of doxycycline 200 mg",
+          "rationale": "When an engorged Ixodes scapularis tick has been attached >=36 hours in a hyperendemic area and prophylaxis can be started within 72 hours of removal, a single 200-mg oral dose of doxycycline prevents Lyme disease."
+        },
+        {
+          "text": "21-day course of oral azithromycin",
+          "rationale": "A single 200-mg dose of doxycycline is the only evidence-based post-bite prophylaxis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Leptospirosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441858/",
+          "locator": "Weil Disease and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E296",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Mycobacterium leprae Morphological Index (MI)",
+      "stem": "During follow-up of a multibacillary leprosy patient receiving WHO MDT, why is the Morphological Index (MI) on slit-skin smear more sensitive than the Bacteriological Index (BI) for assessing early therapeutic response?",
+      "options": [
+        {
+          "text": "MI counts total live and dead bacilli per field",
+          "rationale": "Counting total live plus dead bacilli on a 0–6+ logarithmic scale defines the Bacteriological Index (BI)."
+        },
+        {
+          "text": "MI measures serum IgM anti-PGL-1 titers",
+          "rationale": "MI is a microscopic smear index of bacillary morphology, not a serologic ELISA."
+        },
+        {
+          "text": "MI assesses peripheral nerve conduction velocity",
+          "rationale": "MI is a slit-skin smear metric, not an electrodiagnostic nerve test."
+        },
+        {
+          "text": "MI measures percentage of uniformly stained viable bacilli",
+          "rationale": "The Morphological Index (MI) is the percentage of solid, uniformly stained (viable) bacilli among 200 counted AFB; MI drops to 0% within weeks to months of effective MDT (reflecting loss of infectivity), whereas BI (total live + dead bacilli) takes years to fall."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Leprosy",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK559307/",
+          "locator": "Clinical Spectrum and Management",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E297",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycobacterium smegmatis Urinary Commensal",
+      "stem": "An early morning urine smear from an asymptomatic man undergoing routine evaluation shows scattered acid-fast bacilli, but GeneXpert MTB/RIF is negative and culture grows rapidly in 3 days. Which saprophytic mycobacterium commonly contaminates urine smears?",
+      "options": [
+        {
+          "text": "Mycobacterium smegmatis",
+          "rationale": "Mycobacterium smegmatis is a harmless, rapid-growing commensal of genital smegma that can cause false-positive AFB urine smears; unlike M. tuberculosis, it is decolorized by alcohol (acid-fast but NOT alcohol-fast) and is GeneXpert-negative."
+        },
+        {
+          "text": "Mycobacterium bovis",
+          "rationale": "M. bovis is a slow-growing pathogen of the MTB complex (GeneXpert-positive)."
+        },
+        {
+          "text": "Mycobacterium leprae",
+          "rationale": "M. leprae is non-cultivable and does not grow in 3 days as a urinary contaminant."
+        },
+        {
+          "text": "Mycobacterium kansasii",
+          "rationale": "M. kansasii is a slow-growing photochromogen primarily causing cavitary lung disease."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E298",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Miliary Tuberculosis & Mantoux Anergy",
+      "stem": "A 45-year-old malnourished man presents with fever of unknown origin, hepatosplenomegaly, choroidal tubercles on fundoscopy, and diffuse 1–2 mm 'millet-seed' nodules throughout both lungs on CXR. His Mantoux skin test is 0 mm. Why?",
+      "options": [
+        {
+          "text": "Miliary TB is caused by non-antigenic NTM",
+          "rationale": "Miliary TB is caused by hematogenous dissemination of Mycobacterium tuberculosis."
+        },
+        {
+          "text": "Cutaneous T-cell anergy from overwhelming hematogenous TB",
+          "rationale": "Overwhelming hematogenous dissemination in miliary TB (as well as advanced HIV, severe malnutrition, and measles) suppresses peripheral delayed-type hypersensitivity, causing false-negative Mantoux tests (anergy) in up to 50% of cases."
+        },
+        {
+          "text": "Choroidal tubercles neutralize intradermal PPD",
+          "rationale": "Choroidal tubercles are retinal granulomas and do not chemically neutralize PPD."
+        },
+        {
+          "text": "Mantoux test only detects primary Ghon complexes",
+          "rationale": "Mantoux detects sensitized memory Th1 cells in both latent and active TB unless anergy is present."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E299",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Mycobacterium tuberculosis Rifampicin Resistance Test",
+      "stem": "Besides GeneXpert MTB/RIF, which rapid, indigenous, chip-based real-time micro-PCR platform validated by ICMR and WHO is widely deployed at primary health centers across India for TB diagnosis and rifampicin resistance?",
+      "options": [
+        {
+          "text": "Widal slide agglutination platform",
+          "rationale": "Widal is a serologic agglutination assay for enteric fever (Salmonella Typhi)."
+        },
+        {
+          "text": "Paul-Bunnell heterophile card assay",
+          "rationale": "Paul-Bunnell detects heterophile antibodies in EBV infectious mononucleosis."
+        },
+        {
+          "text": "Truenat MTB and Truenat MTB-RIF Dx",
+          "rationale": "Truenat (Molbio Diagnostics) is a battery-operated, point-of-care chip-based real-time PCR system endorsed by WHO and ICMR/NTEP for rapid detection of M. tuberculosis and rpoB rifampicin resistance in peripheral Indian clinics."
+        },
+        {
+          "text": "Elek immunodiffusion agar strip",
+          "rationale": "Elek's test detects diphtheria exotoxin production."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls — Tuberculosis Overview",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK441916/",
+          "locator": "Pathogenesis, Diagnosis, and Therapy",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5E300",
+      "unitId": "W5E-U06",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Syphilis Gumma Histopathology",
+      "stem": "Fifteen years after untreated syphilis, a 55-year-old man develops a painless, destructive, rubbery necrotic mass eroding his hard palate. Biopsy shows central coagulative necrosis surrounded by palisading macrophages, plasma cells, and obliterative endarteritis, with virtually no visible spirochetes. What is this lesion?",
+      "options": [
+        {
+          "text": "Primary syphilitic chancre",
+          "rationale": "Primary chancres occur 3 weeks post-exposure, are teeming with spirochetes, and heal spontaneously."
+        },
+        {
+          "text": "Secondary condyloma latum",
+          "rationale": "Condylomata lata are highly infectious flat perianal/mucosal papules of secondary syphilis."
+        },
+        {
+          "text": "Rhinoscleroma Mikulicz cell mass",
+          "rationale": "Rhinoscleroma is caused by Klebsiella rhinoscleromatis and shows foamy Mikulicz macrophages with Russell bodies."
+        },
+        {
+          "text": "Tertiary syphilitic gumma",
+          "rationale": "Gummas are destructive, non-infectious granulomatous lesions of tertiary (benign late) syphilis affecting skin, bone, palate, or liver, driven by delayed-type hypersensitivity to sparse treponemal antigens."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls — Syphilis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534780/",
+          "locator": "Stages, Serology, and Treatment",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}

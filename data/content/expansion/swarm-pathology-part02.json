@@ -1,0 +1,1859 @@
+{
+  "module": "swarm-pathology-part02",
+  "state": "LLM-APPROVED (AI REVIEWED)",
+  "humanClinicianClearances": 0,
+  "concepts": [],
+  "questions": [
+    {
+      "id": "W5C051",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Immediate Transient Vascular Leakage",
+      "stem": "Within 10 minutes of a bee sting, a 22-year-old man develops localized erythema and a raised wheal on his forearm. Which microvascular mechanism accounts for this immediate transient increase in vascular permeability?",
+      "options": [
+        {
+          "text": "Histamine-induced endothelial cell contraction in postcapillary venules",
+          "rationale": "Histamine, bradykinin, and leukotrienes cause reversible endothelial contraction in postcapillary venules, opening interendothelial gaps within minutes."
+        },
+        {
+          "text": "Angiogenic sprouting of immature leaky endothelial buds",
+          "rationale": "Leaky nascent blood vessels contribute to edema during granulation tissue formation days later, not acute wheal formation."
+        },
+        {
+          "text": "Direct thermal necrosis of arteriolar smooth muscle layers",
+          "rationale": "Direct endothelial necrosis produces immediate sustained leakage affecting all microvessels, typical of severe burns rather than histamine wheals."
+        },
+        {
+          "text": "Leukocyte-mediated elastase digestion of capillary basement membranes",
+          "rationale": "Leukocyte-dependent endothelial injury occurs later during firm adhesion and transmigration, not within the first 10 minutes."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Vascular Changes in Acute Inflammation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C052",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Leukocyte Rolling Adhesion Molecules",
+      "stem": "A 1-year-old child suffers recurrent severe bacterial skin infections without pus formation and exhibits persistent peripheral leukocytosis. Genetic testing shows impaired synthesis of sialyl-Lewis X modified glycoproteins due to defective fucose transport. Which step of leukocyte extravasation is directly impaired?",
+      "options": [
+        {
+          "text": "Beta-2 integrin-mediated firm arrest on endothelial ICAM-1",
+          "rationale": "Defective CD18 beta-2 integrin causes LAD-1, which impairs firm adhesion rather than sialyl-Lewis X dependent rolling."
+        },
+        {
+          "text": "Selectin-mediated rolling along activated venular endothelium",
+          "rationale": "Leukocyte adhesion deficiency type 2 (LAD-2) impairs fucosylation of sialyl-Lewis X ligands required for E- and P-selectin mediated rolling."
+        },
+        {
+          "text": "PECAM-1 mediated transmigration through interendothelial junctions",
+          "rationale": "PECAM-1 (CD31) mediates diapedesis after firm adhesion and is unaffected by fucose transporter defects."
+        },
+        {
+          "text": "NADPH oxidase mediated respiratory burst inside phagolysosomes",
+          "rationale": "Defective NADPH oxidase causes chronic granulomatous disease rather than impaired leukocyte rolling."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Leukocyte Recruitment — Rolling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C053",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Leukocyte Adhesion Deficiency Type 1",
+      "stem": "A 3-week-old neonate presents with delayed separation of the umbilical cord, necrotizing omphalitis lacking pus, and a white blood cell count of 65,000/mm3 with 85% neutrophils. Mutation in which molecule explains this presentation?",
+      "options": [
+        {
+          "text": "LYST lysosomal trafficking regulator in circulating neutrophils",
+          "rationale": "LYST mutations cause Chediak-Higashi syndrome with giant granules, albinism, and defective phagolysosome fusion."
+        },
+        {
+          "text": "Myeloperoxidase enzyme inside azurophilic neutrophil granules",
+          "rationale": "Myeloperoxidase deficiency is usually asymptomatic or causes mild Candida risk without delayed cord separation or marked leukocytosis."
+        },
+        {
+          "text": "CD18 common beta-2 subunit of LFA-1 and Mac-1 integrins",
+          "rationale": "LAD-1 results from autosomal recessive ITGB2 (CD18) mutations, preventing beta-2 integrins from binding ICAM-1 for firm neutrophil adhesion."
+        },
+        {
+          "text": "Weibel-Palade body P-selectin stored in endothelial cells",
+          "rationale": "P-selectin deficiency is not the genetic basis of classic LAD-1 with delayed umbilical cord separation."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Leukocyte Recruitment — Firm Adhesion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C054",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "PECAM-1 Mediated Diapedesis",
+      "stem": "After firmly adhering to the luminal surface of postcapillary venules in an inflamed appendix, neutrophils squeeze between adjacent endothelial cells to enter the extravascular tissue. Which homophilic adhesion molecule primarily facilitates this transmigration step?",
+      "options": [
+        {
+          "text": "Complement receptor CR3 binding opsonized bacterial surfaces",
+          "rationale": "CR3 (Mac-1) binds C3b/iC3b for opsonization and ICAM-1 for adhesion, not homophilic junctional diapedesis."
+        },
+        {
+          "text": "E-selectin induced on endothelium by TNF and IL-1",
+          "rationale": "E-selectin mediates initial low-affinity rolling rather than intercellular junctional diapedesis."
+        },
+        {
+          "text": "VCAM-1 interacting with VLA-4 integrin on monocytes",
+          "rationale": "VCAM-1/VLA-4 mediates firm adhesion of monocytes and lymphocytes, not junctional transmigration."
+        },
+        {
+          "text": "PECAM-1 (CD31) expressed on both leukocytes and junctions",
+          "rationale": "PECAM-1 (CD31) undergoes homophilic interaction between leukocytes and endothelial intercellular junctions to guide diapedesis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Leukocyte Recruitment — Transmigration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C055",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Potent Endogenous Neutrophil Chemotaxins",
+      "stem": "Following acute bacterial inoculation of the dermis, neutrophils migrate directionally along a chemical concentration gradient toward the nidus of infection. Which triad consists exclusively of potent endogenous neutrophil chemotactic factors?",
+      "options": [
+        {
+          "text": "Complement C5a, leukotriene B4, and chemokine IL-8 (CXCL8)",
+          "rationale": "C5a, LTB4, and IL-8 (CXCL8) are the principal endogenous chemoattractants guiding neutrophils along chemotactic gradients."
+        },
+        {
+          "text": "Prostacyclin PGI2, lipoxin A4, and transforming growth factor-beta",
+          "rationale": "PGI2 inhibits platelet aggregation, while lipoxin A4 and TGF-beta actively inhibit neutrophil recruitment to promote resolution."
+        },
+        {
+          "text": "Histamine, bradykinin, and vasoactive intestinal peptide",
+          "rationale": "Histamine and bradykinin drive vasodilation, vascular permeability, and pain rather than directed neutrophil chemotaxis."
+        },
+        {
+          "text": "Thromboxane A2, endothelin-1, and plasminogen activator inhibitor",
+          "rationale": "TXA2 and endothelin-1 are potent vasoconstrictors and prothrombotic mediators, not neutrophil chemotaxins."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Chemotaxis Mediators",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C056",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Myeloperoxidase-Halide Killing System",
+      "stem": "Inside the neutrophil phagolysosome, NADPH oxidase generates superoxide that dismutates into hydrogen peroxide. Which enzyme converts hydrogen peroxide and chloride ions into the most potent microbicidal agent of neutrophils?",
+      "options": [
+        {
+          "text": "Inducible nitric oxide synthase forming reactive peroxynitrite",
+          "rationale": "iNOS generates nitric oxide primarily in activated macrophages rather than the neutrophil H2O2-halide system."
+        },
+        {
+          "text": "Myeloperoxidase generating bactericidal hypochlorous acid (HOCl)",
+          "rationale": "Azurophilic granule myeloperoxidase combines H2O2 with Cl- to generate HOCl, the most potent oxygen-dependent microbicidal radical."
+        },
+        {
+          "text": "Lysozyme hydrolyzing peptidoglycan muramic acid linkages",
+          "rationale": "Lysozyme is an oxygen-independent antimicrobial enzyme that cleaves bacterial cell walls without using H2O2 or Cl-."
+        },
+        {
+          "text": "Catalase converting hydrogen peroxide into water and oxygen",
+          "rationale": "Catalase neutralizes H2O2 rather than generating hypochlorous acid; catalase-positive bacteria exploit this in CGD."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Oxygen-Dependent Microbial Killing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C057",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic Granulomatous Disease Pathogenesis",
+      "stem": "A 4-year-old boy has recurrent hepatic abscesses caused by Staphylococcus aureus and Serratia marcescens. Flow cytometry using dihydrorhodamine (DHR) 123 fails to show green fluorescence after PMA stimulation. Why are catalase-positive organisms uniquely dangerous in this disorder?",
+      "options": [
+        {
+          "text": "They prevent bone marrow release of mature segmented neutrophils",
+          "rationale": "Neutrophil maturation and marrow egress are normal in CGD."
+        },
+        {
+          "text": "They secrete proteases that cleave host beta-2 integrins",
+          "rationale": "CGD does not involve integrin cleavage; neutrophil recruitment is intact, leading to persistent granulomas."
+        },
+        {
+          "text": "They destroy their own bacterial H2O2 needed by host MPO",
+          "rationale": "In CGD (NADPH oxidase defect), neutrophils rely on microbe-generated H2O2 for MPO killing; catalase-positive organisms degrade their own H2O2."
+        },
+        {
+          "text": "They inhibit hepatic synthesis of complement component C3",
+          "rationale": "Complement C3 opsonization is intact in chronic granulomatous disease."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Defects in Leukocyte Function — CGD",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C058",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Chediak-Higashi Syndrome Morphology",
+      "stem": "A 2-year-old girl presents with partial oculocutaneous albinism, recurrent pyogenic skin infections, peripheral neuropathy, and prolonged bleeding time. Peripheral blood smear shows neutrophils containing giant azurophilic cytoplasmic granules. Which cellular defect underlies this disorder?",
+      "options": [
+        {
+          "text": "CYBB mutation abolishing phagocyte NADPH oxidase assembly",
+          "rationale": "X-linked CYBB mutation causes chronic granulomatous disease without giant granules or albinism."
+        },
+        {
+          "text": "WAS mutation disrupting actin cytoskeleton in megakaryocytes",
+          "rationale": "Wiskott-Aldrich syndrome causes eczema, microthrombocytopenia, and immunodeficiency without giant neutrophil granules."
+        },
+        {
+          "text": "BTK mutation arresting B-cell maturation in bone marrow",
+          "rationale": "Bruton tyrosine kinase deficiency causes X-linked agammaglobulinemia with absent B cells and normal neutrophil granules."
+        },
+        {
+          "text": "LYST mutation impairing microtubule-mediated phagolysosome fusion",
+          "rationale": "Chediak-Higashi syndrome is an autosomal recessive LYST defect causing defective organelle trafficking, giant granules, and failed phagolysosome fusion."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Defects in Leukocyte Function — Chediak-Higashi",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C059",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Neutrophil Extracellular Traps (NETs)",
+      "stem": "During severe bacterial sepsis, activated neutrophils undergo a specialized cell death process releasing web-like extracellular fibrillar networks that physically trap and kill pathogens. Which biochemical modification initiates chromatin decondensation during this process?",
+      "options": [
+        {
+          "text": "PAD4-mediated citrullination of arginine residues on histones",
+          "rationale": "Peptidylarginine deiminase 4 (PAD4) converts positively charged histone arginines to neutral citrulline, uncoiling chromatin for NET release."
+        },
+        {
+          "text": "Ubiquitination of cytosolic beta-catenin by APC complexes",
+          "rationale": "Beta-catenin degradation regulates Wnt transcriptional signaling rather than NET extrusion."
+        },
+        {
+          "text": "Methylation of CpG islands across ribosomal RNA promoters",
+          "rationale": "Promoter methylation silences gene transcription rather than triggering chromatin extrusion."
+        },
+        {
+          "text": "Caspase-3 cleavage of nuclear lamin A/C filaments",
+          "rationale": "Caspase-3 cleavage of nuclear lamins occurs during classic apoptosis, not NETosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Neutrophil Extracellular Traps",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C060",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Arachidonic Acid Pathway — Lipoxins",
+      "stem": "As an acute bacterial pneumonia resolves, infiltrating neutrophils interact with local platelets and macrophages to undergo lipid mediator class-switching from pro-inflammatory leukotrienes to pro-resolving mediators. Which arachidonic acid derivative actively halts neutrophil chemotaxis?",
+      "options": [
+        {
+          "text": "Thromboxane A2 synthesized by platelet thromboxane synthase",
+          "rationale": "TXA2 promotes vasoconstriction and platelet aggregation during hemostasis."
+        },
+        {
+          "text": "Lipoxin A4 and lipoxin B4 synthesized via transcellular pathways",
+          "rationale": "Lipoxins (LXA4, LXB4) are arachidonic acid metabolites produced by neutrophil-platelet/macrophage interactions that inhibit neutrophil recruitment."
+        },
+        {
+          "text": "Leukotriene C4 and D4 released from activated mast cells",
+          "rationale": "Cysteinyl leukotrienes (LTC4, LTD4, LTE4) induce intense bronchospasm and increased vascular permeability."
+        },
+        {
+          "text": "Prostaglandin E2 generated by inducible cyclooxygenase-2",
+          "rationale": "PGE2 mediates vasodilation, fever, and hyperalgesia during acute inflammation rather than halting recruitment."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Resolution of Acute Inflammation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C061",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Systemic Acute-Phase Response Cytokines",
+      "stem": "A 45-year-old man with lobar pneumococcal pneumonia has fever of 39.4 C, leukocytosis with left shift, and serum C-reactive protein of 180 mg/L. Which triad of macrophage-derived cytokines principally orchestrates fever and hepatic acute-phase protein synthesis?",
+      "options": [
+        {
+          "text": "Interleukin-4, interleukin-5, and interleukin-13",
+          "rationale": "IL-4, IL-5, and IL-13 are Th2 cytokines driving IgE class-switching, eosinophilia, and alternative M2 macrophage activation."
+        },
+        {
+          "text": "Interleukin-10, transforming growth factor-beta, and IL-35",
+          "rationale": "IL-10, TGF-beta, and IL-35 are immunosuppressive regulatory T-cell cytokines that dampen inflammation."
+        },
+        {
+          "text": "Interleukin-1, interleukin-6, and tumor necrosis factor",
+          "rationale": "IL-1 and TNF induce hypothalamic PGE2-mediated fever and marrow leukocytosis, while IL-6 is the primary driver of hepatic CRP/SAA/fibrinogen synthesis."
+        },
+        {
+          "text": "Interferon-alpha, interferon-beta, and interleukin-2",
+          "rationale": "Type I interferons induce antiviral states and IL-2 drives T-cell proliferation rather than classic hepatic acute-phase synthesis."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Systemic Effects of Inflammation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C062",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Negative Acute-Phase Reactants",
+      "stem": "During severe acute bacterial peritonitis, hepatic transcriptional reprogramming shifts toward synthesis of C-reactive protein, fibrinogen, and hepcidin. Which serum protein characteristically decreases during this acute-phase response?",
+      "options": [
+        {
+          "text": "Hepcidin sequestering iron inside reticuloendothelial macrophages",
+          "rationale": "Hepcidin is upregulated by IL-6 as a positive acute-phase reactant, causing anemia of chronic inflammation."
+        },
+        {
+          "text": "Serum amyloid A protein circulating on HDL particles",
+          "rationale": "SAA is a major positive acute-phase reactant whose chronic elevation can lead to secondary AA amyloidosis."
+        },
+        {
+          "text": "Fibrinogen causing erythrocyte rouleaux and elevated ESR",
+          "rationale": "Fibrinogen is a classic positive acute-phase reactant that increases rouleaux formation and raises the ESR."
+        },
+        {
+          "text": "Albumin and transferrin synthesized by hepatocytes",
+          "rationale": "Albumin, transferrin, and transthyretin are negative acute-phase reactants whose hepatic production drops during acute inflammation."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Acute-Phase Proteins",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C063",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Fibrinous Pericarditis Morphology",
+      "stem": "A 66-year-old man with end-stage renal disease develops pleuritic chest pain relieved by leaning forward and a pericardial friction rub. Autopsy shows shaggy, 'bread-and-butter' exudates coating the epicardial and pericardial surfaces. What causes this gross appearance?",
+      "options": [
+        {
+          "text": "Large vascular leaks permitting fibrinogen polymerization into fibrin",
+          "rationale": "Severe vascular permeability allows large fibrinogen molecules to exit vessels and polymerize into a shaggy eosinophilic fibrin meshwork."
+        },
+        {
+          "text": "Calcific obliteration of the pericardial cavity by bone",
+          "rationale": "Dystrophic calcification of organized fibrous pericardial scars occurs late in constrictive pericarditis."
+        },
+        {
+          "text": "Accumulation of clear protein-poor transudate in the sac",
+          "rationale": "Protein-poor ultrafiltrate produces serous effusion (hydropericardium), not a shaggy bread-and-butter exudate."
+        },
+        {
+          "text": "Massive neutrophil necrosis forming creamy yellow pus",
+          "rationale": "Dense neutrophil accumulation and necrotic liquefaction define purulent/suppurative pericarditis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Morphologic Patterns of Acute Inflammation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C064",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Classical (M1) vs Alternative (M2) Macrophages",
+      "stem": "During the transition from tissue injury to wound healing, macrophages shift from pro-inflammatory M1 cells to reparative M2 cells. Which cytokines drive alternative M2 macrophage polarization, and what is their primary effector role?",
+      "options": [
+        {
+          "text": "IFN-gamma and LPS driving ROS and NO microbicidal killing",
+          "rationale": "IFN-gamma and TLR ligands (LPS) polarize macrophages to the classical M1 microbicidal and pro-inflammatory phenotype."
+        },
+        {
+          "text": "IL-4 and IL-13 driving TGF-beta mediated fibrosis and repair",
+          "rationale": "Th2-derived IL-4 and IL-13 polarize macrophages to the M2 phenotype, which secrete IL-10 and TGF-beta to terminate inflammation and promote fibrosis."
+        },
+        {
+          "text": "IL-17 and IL-22 driving acute neutrophilic abscess formation",
+          "rationale": "Th17 cytokines (IL-17, IL-22) recruit neutrophils to mucosal and epithelial sites rather than polarizing M2 macrophages."
+        },
+        {
+          "text": "IL-12 and IL-18 driving natural killer cell perforin release",
+          "rationale": "IL-12 and IL-18 promote Th1 differentiation and NK cell IFN-gamma production."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Macrophage Polarization",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C065",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Immune Granuloma Pathogenesis",
+      "stem": "Biopsy of an enlarged cervical lymph node in a 29-year-old woman shows well-formed epithelioid granulomas with Langhans multinucleated giant cells and central caseation. Which cytokine secreted by CD4+ Th1 lymphocytes is essential for transforming macrophages into epithelioid cells?",
+      "options": [
+        {
+          "text": "Interleukin-23 expanding Th17 mucosal effector cells",
+          "rationale": "IL-23 maintains Th17 cells for neutrophil-rich bacterial and fungal defense, not classic Th1 epithelioid granulomas."
+        },
+        {
+          "text": "Granulocyte colony-stimulating factor expanding marrow myeloid precursors",
+          "rationale": "G-CSF stimulates bone marrow neutrophil production rather than epithelioid granuloma assembly."
+        },
+        {
+          "text": "Interferon-gamma activating macrophages into epithelioid histiocytes",
+          "rationale": "Th1-derived IFN-gamma is the critical cytokine activating macrophages to develop abundant pink cytoplasm (epithelioid cells) and fuse into giant cells."
+        },
+        {
+          "text": "Interleukin-5 recruiting eosinophils into parasitic tissues",
+          "rationale": "IL-5 specifically drives eosinophil differentiation and activation in helminthic and allergic responses."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Granulomatous Inflammation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C066",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Non-Caseating Granulomas in Sarcoidosis",
+      "stem": "A 36-year-old woman presents with bilateral hilar lymphadenopathy, erythema nodosum, and hypercalcemia. Mediastinal lymph node biopsy shows tight, 'naked' non-caseating granulomas containing laminated calcified basophilic inclusions. What are these inclusions called?",
+      "options": [
+        {
+          "text": "Negri bodies inside hippocampal pyramidal neurons",
+          "rationale": "Negri bodies are eosinophilic cytoplasmic viral inclusions characteristic of rabies encephalitis."
+        },
+        {
+          "text": "Michaelis-Gutmann bodies inside foamy histiocytes",
+          "rationale": "Michaelis-Gutmann bodies are targetoid calcified inclusions in malakoplakia of the urinary tract."
+        },
+        {
+          "text": "Birbeck granules with tennis-racket ultrastructure",
+          "rationale": "Birbeck granules are pathognomonic of Langerhans cell histiocytosis, not sarcoidosis."
+        },
+        {
+          "text": "Schaumann bodies alongside star-shaped asteroid bodies",
+          "rationale": "Sarcoidosis granulomas classically contain concentric calcified Schaumann bodies and stellate cytoplasmic asteroid bodies."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Chronic Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK493173/",
+          "locator": "Non-Caseating Granulomas — Sarcoidosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C067",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Labile, Stable, and Permanent Tissues",
+      "stem": "Following partial surgical hepatectomy for a benign hepatic adenoma, a 35-year-old patient regenerates nearly full liver mass within weeks. Into which proliferative category do hepatocytes fall, and what initiates their compensatory regrowth?",
+      "options": [
+        {
+          "text": "Stable quiescent cells re-entering G1 via IL-6 and HGF",
+          "rationale": "Hepatocytes are stable (G0) cells primed by Kupffer cell IL-6 and stimulated to proliferate by hepatocyte growth factor (HGF) and TGF-alpha."
+        },
+        {
+          "text": "Labile continuously dividing cells driven by constitutive Wnt",
+          "rationale": "Labile tissues (skin, GI mucosa, marrow) divide continuously from stem cells, unlike quiescent hepatocytes."
+        },
+        {
+          "text": "Permanent terminally differentiated cells incapable of mitosis",
+          "rationale": "Neurons and cardiomyocytes are permanent cells that cannot divide, whereas hepatocytes retain strong mitotic capacity."
+        },
+        {
+          "text": "Mesenchymal myofibroblasts replacing lost lobules with scar",
+          "rationale": "Post-hepatectomy liver restoration is true compensatory hyperplasia/regeneration, not fibrous scar replacement."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Tissue Regeneration",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C068",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Granulation Tissue Histologic Composition",
+      "stem": "Five days after an open surgical wound, the wound bed appears pink, soft, and granular, bleeding easily upon gentle probing. Histologic examination of this granulation tissue reveals which characteristic triad?",
+      "options": [
+        {
+          "text": "Dense acellular type I collagen bundles with absent capillaries",
+          "rationale": "Dense avascular type I collagen characterizes a mature fibrous scar weeks to months after injury."
+        },
+        {
+          "text": "Proliferating fibroblasts, nascent capillaries, and loose edematous ECM",
+          "rationale": "Granulation tissue consists of angiogenesis (new leaky capillaries), migrating fibroblasts/myofibroblasts, and loose edematous extracellular matrix with macrophages."
+        },
+        {
+          "text": "Sheets of degenerating neutrophils suspended in liquefied debris",
+          "rationale": "Sheets of dead neutrophils in liquefied tissue define a purulent abscess, not granulation tissue."
+        },
+        {
+          "text": "Epithelioid histiocytes, Langhans giant cells, and central caseation",
+          "rationale": "This triad defines a caseating granuloma, which is completely distinct from healing granulation tissue."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Wound Healing — Granulation Tissue",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C069",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Wound Contraction and Myofibroblasts",
+      "stem": "A large full-thickness excision wound on the back heals by secondary intention, shrinking to 15% of its original surface area over 3 weeks. Which specialized cell type is primarily responsible for this marked wound contraction?",
+      "options": [
+        {
+          "text": "Perivascular plasma cells secreting cross-linked IgG dimers",
+          "rationale": "Plasma cells participate in humoral immunity and have no contractile role in wound closure."
+        },
+        {
+          "text": "Basal keratinocytes migrating across the fibrin provisional clot",
+          "rationale": "Keratinocytes mediate re-epithelialization over the wound surface rather than deep dermal contraction."
+        },
+        {
+          "text": "Myofibroblasts expressing alpha-smooth muscle actin filaments",
+          "rationale": "TGF-beta induces fibroblasts to differentiate into myofibroblasts containing alpha-SMA, which contract to draw wound margins together."
+        },
+        {
+          "text": "Dermal mast cells degranulating histamine into venules",
+          "rationale": "Mast cells mediate early vascular permeability rather than mechanical wound contraction."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Healing by Secondary Intention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C070",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Collagen Remodeling and Tensile Strength",
+      "stem": "A patient's abdominal laparotomy incision is evaluated 3 months postoperatively. Early wound granulation tissue was rich in type III collagen, which has now been remodeled into type I collagen. What is the maximum tensile strength typically achieved by a mature cutaneous scar compared to unwounded skin?",
+      "options": [
+        {
+          "text": "Approximately 100% to 120% due to dense collagen cross-linking",
+          "rationale": "Scar tissue never fully regains 100% of native unwounded dermal tensile strength."
+        },
+        {
+          "text": "Approximately 20% to 30% due to persistent MMP degradation",
+          "rationale": "Mature scars reach 70–80% strength; 20–30% reflects early healing or severe nutritional/vitamin C deficiency."
+        },
+        {
+          "text": "Approximately 5% to 10% throughout the patient's lifetime",
+          "rationale": "10% tensile strength is typical at 1 week (when sutures are removed), not at 3 months."
+        },
+        {
+          "text": "Approximately 70% to 80% of original unwounded skin strength",
+          "rationale": "At 1 week strength is ~10%, rising rapidly over 4 weeks and plateauing at ~70–80% of normal skin strength by 3 months."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Wound Strength and Collagen Remodeling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C071",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Vitamin C and Copper in Wound Healing",
+      "stem": "A 62-year-old man with severe malnutrition develops surgical wound dehiscence 10 days after colectomy, accompanied by perifollicular hemorrhages and corkscrew hairs. Which step of collagen synthesis is directly impaired by his vitamin deficiency?",
+      "options": [
+        {
+          "text": "Hydroxylation of proline and lysine residues on procollagen",
+          "rationale": "Vitamin C (ascorbic acid) is an essential cofactor for prolyl and lysyl hydroxylases required for stable collagen triple-helix formation."
+        },
+        {
+          "text": "Cleavage of procollagen N- and C-terminal propeptides",
+          "rationale": "Procollagen peptidases cleave terminal peptides outside the cell; defects cause Ehlers-Danlos syndrome type VII."
+        },
+        {
+          "text": "Intracellular translation of type III collagen mRNA transcripts",
+          "rationale": "Ascorbate deficiency impairs post-translational hydroxylation rather than mRNA ribosomal translation."
+        },
+        {
+          "text": "Extracellular oxidative deamination by lysyl oxidase enzyme",
+          "rationale": "Lysyl oxidase mediates covalent cross-linking of collagen fibrils and requires copper (not vitamin C) as its cofactor."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Factors Impairing Wound Healing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C072",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Keloid vs Hypertrophic Scar",
+      "stem": "Six months after ear piercing, a 24-year-old woman develops a firm, smooth, raised nodular mass extending well beyond the margins of the original puncture site. Biopsy shows thick, haphazardly arranged eosinophilic hyalinized collagen bundles. Which feature distinguishes a keloid from a hypertrophic scar?",
+      "options": [
+        {
+          "text": "Complete absence of fibroblasts and predominance of elastin",
+          "rationale": "Keloids are rich in active fibroblasts producing excess type I and III collagen, not elastin."
+        },
+        {
+          "text": "Extension beyond original wound borders with thick glassy collagen",
+          "rationale": "Keloids grow beyond original wound boundaries, contain thick eosinophilic hyalinized collagen bundles, and rarely regress spontaneously."
+        },
+        {
+          "text": "Strict confinement within wound edges with parallel collagen fibers",
+          "rationale": "Hypertrophic scars remain confined to original wound borders, have parallel collagen orientation, and often regress over time."
+        },
+        {
+          "text": "Rapid spontaneous regression within 6 months of excision",
+          "rationale": "Keloids characteristically recur aggressively after simple excision rather than regressing spontaneously."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Aberrations of Wound Healing",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C073",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Zinc Deficiency in Tissue Remodeling",
+      "stem": "A patient receiving long-term unsupplemented parenteral nutrition exhibits poor wound healing with impaired extracellular matrix remodeling. Which family of ECM-degrading enzymes directly requires zinc as a catalytic cofactor?",
+      "options": [
+        {
+          "text": "Lysyl oxidases cross-linking adjacent tropocollagen molecules",
+          "rationale": "Lysyl oxidase is a copper-dependent enzyme, not a zinc metalloproteinase."
+        },
+        {
+          "text": "Prolyl hydroxylases stabilizing collagen alpha-chain helices",
+          "rationale": "Prolyl hydroxylase requires vitamin C and ferrous iron (Fe2+) as cofactors."
+        },
+        {
+          "text": "Matrix metalloproteinases",
+          "rationale": "MMPs are zinc-dependent endopeptidases essential for degrading provisional type III collagen and remodeling scar matrix."
+        },
+        {
+          "text": "Factor XIII transglutaminases stabilizing fibrin polymers",
+          "rationale": "Factor XIII is a calcium-dependent transglutaminase that cross-links fibrin clots."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Extracellular Matrix Remodeling",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C074",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Transudate vs Exudate Pathophysiology",
+      "stem": "A 58-year-old man with decompensated cirrhosis develops tense ascites. Diagnostic paracentesis yields clear straw-colored fluid with specific gravity 1.008, total protein 1.1 g/dL, and serum-ascites albumin gradient (SAAG) of 1.8 g/dL. What hemodynamic forces generate this fluid?",
+      "options": [
+        {
+          "text": "Necrotic breakdown of mesothelial cells by bacterial toxins",
+          "rationale": "Bacterial peritonitis generates a neutrophil-rich, high-protein exudate with low glucose."
+        },
+        {
+          "text": "Obstruction of thoracic duct causing milky triglyceride leakage",
+          "rationale": "Lymphatic obstruction produces chylous ascites rich in triglycerides (chylomicrons), not clear transudate."
+        },
+        {
+          "text": "Endothelial retraction driven by local histamine and bradykinin",
+          "rationale": "Mediator-induced increased vascular permeability produces protein-rich exudates (specific gravity >1.020), not low-protein transudates."
+        },
+        {
+          "text": "Elevated portal hydrostatic pressure and reduced plasma oncotic pressure",
+          "rationale": "Transudates (specific gravity <1.012, low protein) result from increased intravascular hydrostatic pressure and/or decreased plasma oncotic pressure with intact endothelium."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Hemodynamics — Edema and Effusions",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C075",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Chronic Passive Congestion of the Liver",
+      "stem": "Autopsy of a 72-year-old man with long-standing right-sided congestive heart failure reveals a slightly enlarged liver whose cut surface shows mottled dark red centrilobular areas alternating with pale tan periportal zones ('nutmeg liver'). What causes the dark red foci?",
+      "options": [
+        {
+          "text": "Centrilobular sinusoidal congestion, hemorrhage, and zone 3 necrosis",
+          "rationale": "Elevated central venous pressure engorges zone 3 sinusoids causing hypoxic centrilobular necrosis and hemorrhage, contrasting with pale fatty zone 1."
+        },
+        {
+          "text": "Extensive portal vein thrombosis with periportal infarction",
+          "rationale": "Portal vein thrombosis does not produce uniform centrilobular hemorrhagic congestion across the entire liver."
+        },
+        {
+          "text": "Periportal biliary ductular proliferation and cholestasis",
+          "rationale": "Biliary obstruction causes greenish-brown bile staining predominantly in periportal areas, not a red-tan nutmeg pattern."
+        },
+        {
+          "text": "Diffuse cavernous hemangiomas replacing hepatic parenchyma",
+          "rationale": "Cavernous hemangiomas form discrete blood-filled masses rather than uniform lobular mottling."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Hepatic Cirrhosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482419/",
+          "locator": "Chronic Passive Hepatic Congestion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C076",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Heart Failure Cells in Chronic Pulmonary Congestion",
+      "stem": "A 67-year-old woman with severe rheumatic mitral stenosis presents with orthopnea and rust-colored sputum. Sputum cytology reveals large alveolar macrophages packed with coarse golden-brown Prussian blue-positive granules. How do these cells form?",
+      "options": [
+        {
+          "text": "Type II pneumocytes synthesize excess iron-binding surfactant",
+          "rationale": "Type II pneumocytes produce phospholipid surfactant and do not generate hemosiderin-laden heart failure cells."
+        },
+        {
+          "text": "Alveolar macrophages phagocytose red cells from ruptured capillaries",
+          "rationale": "Chronic pulmonary venous hypertension ruptures alveolar capillaries; macrophages engulf extravasated RBCs and convert hemoglobin into hemosiderin."
+        },
+        {
+          "text": "Circulating monocytes transport dietary iron directly into alveoli",
+          "rationale": "Alveolar hemosiderin derives from intra-alveolar microhemorrhages, not dietary iron transport."
+        },
+        {
+          "text": "Bronchial epithelial cells accumulate oxidized carbon pigment",
+          "rationale": "Carbon pigment (anthracosis) is black and Prussian blue negative."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Chronic Passive Pulmonary Congestion",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C077",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Primary Hemostasis — vWF and GPIb",
+      "stem": "A 19-year-old woman presents with lifelong epistaxis, menorrhagia, and gingival bleeding. Laboratory testing shows normal platelet count, prolonged bleeding time, prolonged aPTT, and impaired ristocetin-induced platelet aggregation that corrects upon adding normal plasma. What is the defective interaction?",
+      "options": [
+        {
+          "text": "Platelet GPIb receptor deletion on megakaryocyte membranes",
+          "rationale": "GPIb deficiency causes Bernard-Soulier syndrome (giant platelets) where ristocetin defect does NOT correct with normal plasma."
+        },
+        {
+          "text": "Tissue factor activation of factor VII on endothelial surfaces",
+          "rationale": "Extrinsic pathway factor VII deficiency prolongs PT rather than bleeding time or ristocetin aggregation."
+        },
+        {
+          "text": "Von Willebrand factor bridging subendothelial collagen to platelet GPIb",
+          "rationale": "vWF deficiency impairs GPIb-mediated platelet adhesion (tested by ristocetin) and shortens factor VIII half-life (prolonging aPTT)."
+        },
+        {
+          "text": "Fibrinogen cross-linking adjacent platelets via GPIIb/IIIa",
+          "rationale": "Defective GPIIb/IIIa causes Glanzmann thrombasthenia, where ristocetin aggregation is normal but ADP/collagen aggregation fails."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Primary Hemostasis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C078",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Endothelial Antithrombotic Properties",
+      "stem": "Intact vascular endothelium actively prevents spontaneous thrombosis under physiologic flow. Which endothelial surface protein binds circulating thrombin and converts it from a procoagulant enzyme into an activator of the anticoagulant protein C pathway?",
+      "options": [
+        {
+          "text": "Tissue factor expressed on subendothelial fibroblasts",
+          "rationale": "Tissue factor initiates the extrinsic coagulation cascade upon vascular injury."
+        },
+        {
+          "text": "Von Willebrand factor stored in Weibel-Palade bodies",
+          "rationale": "vWF is a pro-hemostatic adhesive protein mediating platelet adhesion to exposed collagen."
+        },
+        {
+          "text": "Plasminogen activator inhibitor-1 secreted during inflammation",
+          "rationale": "PAI-1 inhibits tissue plasminogen activator (tPA), suppressing fibrinolysis and promoting thrombosis."
+        },
+        {
+          "text": "Thrombomodulin activating protein C with cofactor protein S",
+          "rationale": "Thrombomodulin-bound thrombin loses fibrinogen-cleaving activity and instead activates protein C, which with protein S inactivates factors Va and VIIIa."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Antithrombotic Mechanisms of Endothelium",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C079",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "C",
+      "subject": "Pathology",
+      "title": "Virchow Triad and Lines of Zahn",
+      "stem": "Autopsy of a 65-year-old man who died suddenly after hip arthroplasty reveals a firm, friable, laminated thrombus lodged across the pulmonary arterial bifurcation. Histology shows alternating pale bands of platelets/fibrin and dark red bands of entrapped erythrocytes. What do these 'lines of Zahn' prove?",
+      "options": [
+        {
+          "text": "Antemortem thrombus formation within flowing blood",
+          "rationale": "Lines of Zahn result from sequential layering of platelets/fibrin and RBCs in flowing blood, proving antemortem thrombosis rather than a postmortem clot."
+        },
+        {
+          "text": "Postmortem gravitational settling of blood after cardiac arrest",
+          "rationale": "Postmortem clots are gelatinous, unattached, and show dark 'currant jelly' / yellow 'chicken fat' layers without microscopic lines of Zahn."
+        },
+        {
+          "text": "Septic embolization from bacterial infective endocarditis",
+          "rationale": "Septic emboli contain bacterial colonies and dense neutrophils, whereas lines of Zahn simply signify antemortem flow-dependent thrombosis."
+        },
+        {
+          "text": "Amniotic fluid embolism containing fetal squamous debris",
+          "rationale": "Amniotic fluid emboli show fetal squames, lanugo hair, and mucin within pulmonary arterioles."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Morphology of Thrombi",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C080",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Factor V Leiden Thrombophilia",
+      "stem": "A 31-year-old woman develops recurrent unprovoked deep vein thrombosis and pulmonary embolism while taking oral contraceptives. Coagulation workup reveals resistance to activated protein C. Which specific genetic alteration causes this most common inherited thrombophilia?",
+      "options": [
+        {
+          "text": "Autosomal dominant deficiency of hepatic antithrombin III",
+          "rationale": "Antithrombin deficiency causes heparin resistance and venous thrombosis without activated protein C resistance."
+        },
+        {
+          "text": "Arg506Gln point mutation in factor V blocking cleavage",
+          "rationale": "Factor V Leiden (Arg506Gln) abolishes the proteolytic cleavage site for activated protein C, leaving factor Va constitutively active."
+        },
+        {
+          "text": "Homozygous cystathionine beta-synthase enzyme deficiency",
+          "rationale": "Homocystinuria causes endothelial injury, lens dislocation, and thrombosis via hyperhomocysteinemia, not APC resistance."
+        },
+        {
+          "text": "G20210A mutation in the prothrombin 3'-untranslated region",
+          "rationale": "Prothrombin G20210A increases plasma prothrombin mRNA stability and levels rather than causing activated protein C resistance."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Inherited Hypercoagulable States",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C081",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Antiphospholipid Syndrome Paradox",
+      "stem": "A 28-year-old woman with three consecutive second-trimester miscarriages and a deep vein thrombosis has a prolonged baseline aPTT that fails to correct on a 1:1 mixing study with normal pooled plasma. Why does she suffer thrombosis despite a prolonged in vitro clotting time?",
+      "options": [
+        {
+          "text": "Heparin contamination of the venipuncture sample causes false clotting",
+          "rationale": "Heparin contamination affects thrombin time and is reversed by heparinase, and does not explain recurrent pregnancy loss and DVT."
+        },
+        {
+          "text": "Circulating factor VIII inhibitors trigger compensatory platelet activation",
+          "rationale": "Acquired factor VIII inhibitors cause severe clinical bleeding, not recurrent thrombosis."
+        },
+        {
+          "text": "Lupus anticoagulant antibodies bind phospholipids in vitro yet activate endothelium",
+          "rationale": "Anti-beta-2-glycoprotein I and anticardiolipin antibodies interfere with phospholipid-dependent in vitro aPTT assays while promoting in vivo thrombosis."
+        },
+        {
+          "text": "Consumptive depletion of fibrinogen prolongs aPTT in early pregnancy",
+          "rationale": "Low fibrinogen would correct with normal plasma mixing and causes bleeding rather than isolated lupus anticoagulant effect."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Systemic Lupus Erythematosus",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK535405/",
+          "locator": "Antiphospholipid Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C082",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Heparin-Induced Thrombocytopenia Type II",
+      "stem": "Six days after starting unfractionated heparin for acute coronary syndrome, a 64-year-old man's platelet count drops by 60% and he develops an acute iliofemoral venous thrombosis. What is the immunopathogenesis of this complication?",
+      "options": [
+        {
+          "text": "Direct non-immune heparin toxicity suppressing marrow megakaryocytes",
+          "rationale": "Non-immune HIT type I causes mild transient thrombocytopenia within 1–2 days without thrombosis."
+        },
+        {
+          "text": "IgM cold agglutinins lysing circulating platelets in extremities",
+          "rationale": "Cold agglutinins target erythrocyte I/i antigens rather than causing heparin-induced platelet activation."
+        },
+        {
+          "text": "Complement-mediated lysis of megakaryocytes by anti-GPIIb antibodies",
+          "rationale": "Immune thrombocytopenia (ITP) causes bleeding via macrophage clearance of platelets rather than acute PF4-heparin thrombosis."
+        },
+        {
+          "text": "IgG autoantibodies against platelet factor 4-heparin complexes",
+          "rationale": "HIT type II is driven by IgG antibodies binding PF4-heparin complexes, cross-linking platelet Fc receptors to trigger massive platelet activation and thrombosis."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Heparin-Induced Thrombocytopenia",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C083",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Disseminated Intravascular Coagulation Findings",
+      "stem": "A 33-year-old woman with abruptio placentae develops oozing from venipuncture sites, petechiae, and oliguria. Which laboratory profile is most diagnostic of acute decompensated disseminated intravascular coagulation (DIC)?",
+      "options": [
+        {
+          "text": "Prolonged PT/aPTT, thrombocytopenia, low fibrinogen, high D-dimer, schistocytes",
+          "rationale": "Widespread microvascular fibrin thrombosis consumes platelets and factors (prolonged PT/aPTT, low fibrinogen) while activating fibrinolysis (high D-dimer) and shearing RBCs."
+        },
+        {
+          "text": "Normal PT/aPTT, severe thrombocytopenia, elevated LDH, normal fibrinogen",
+          "rationale": "Normal PT/aPTT and normal fibrinogen with microangiopathic hemolysis and thrombocytopenia typify TTP/HUS rather than DIC."
+        },
+        {
+          "text": "Isolated prolonged PT, normal aPTT, normal platelets, high fibrinogen",
+          "rationale": "Isolated prolonged PT points to early vitamin K deficiency or factor VII deficiency."
+        },
+        {
+          "text": "Isolated prolonged aPTT, normal platelet count, normal D-dimer",
+          "rationale": "Isolated prolonged aPTT with normal platelets and D-dimer suggests hemophilia A/B or lupus anticoagulant, not DIC."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Disseminated Intravascular Coagulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C084",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Fat Embolism Syndrome Pathogenesis",
+      "stem": "Forty-eight hours after sustaining a closed bilateral femoral shaft fracture, a 24-year-old man develops acute tachypnea, hypoxemia, agitation, confusion, and a petechial rash over his anterior chest and axillae. Beyond mechanical occlusion, what biochemical mechanism exacerbates pulmonary injury?",
+      "options": [
+        {
+          "text": "Histamine release from fractured periosteum causes anaphylactic shock",
+          "rationale": "Fat embolism syndrome is mediated by mechanical fat globules and free fatty acid endothelial toxicity, not IgE anaphylaxis."
+        },
+        {
+          "text": "Free fatty acids released from marrow fat directly injure endothelium",
+          "rationale": "Lipase breakdown of embolized marrow triglycerides releases toxic free fatty acids that injure pulmonary capillary endothelium and trigger ARDS."
+        },
+        {
+          "text": "Bone marrow osteocalcin activates systemic factor XII contact cascade",
+          "rationale": "Osteocalcin does not trigger factor XII-mediated ARDS in fat embolism syndrome."
+        },
+        {
+          "text": "Sudden release of marrow erythropoietin causes polycythemic sludging",
+          "rationale": "Erythropoietin requires days to stimulate erythropoiesis and plays no role in acute fat embolism."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Fat Embolism Syndrome",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C085",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Amniotic Fluid Embolism Histopathology",
+      "stem": "During a tumultuous labor, a 32-year-old multiparous woman suddenly develops severe dyspnea, cyanosis, hypotension, and profuse postpartum hemorrhage from DIC. If fatal, autopsy histology of the pulmonary microcirculation most characteristically reveals what finding?",
+      "options": [
+        {
+          "text": "Cholesterol clefts surrounded by multinucleated foreign-body giant cells",
+          "rationale": "Needle-shaped cholesterol clefts inside arterioles are pathognomonic of atheroembolism from ulcerated aortic plaques."
+        },
+        {
+          "text": "Nitrogen gas bubbles expanding inside right ventricular chambers",
+          "rationale": "Nitrogen bubbles cause decompression sickness (caisson disease) in divers, not obstetric collapse."
+        },
+        {
+          "text": "Fetal squamous cells, lanugo hair, and mucin within arterioles",
+          "rationale": "Amniotic fluid entry through uterine venous tears deposits fetal squames, vernix fat, lanugo hair, and mucin in pulmonary capillaries, triggering anaphylactoid collapse and DIC."
+        },
+        {
+          "text": "Calcified trophoblastic villi occluding main pulmonary arteries",
+          "rationale": "Trophoblastic emboli do not contain fetal squamous cells, lanugo hair, or vernix mucin."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Amniotic Fluid Embolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C086",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Paradoxical Embolism Mechanism",
+      "stem": "A 49-year-old man with a recent lower-extremity deep vein thrombosis suddenly develops right-sided hemiplegia and aphasia caused by an acute left middle cerebral artery embolus. Which structural cardiac abnormality most commonly permits this venous-to-arterial embolic passage?",
+      "options": [
+        {
+          "text": "Coarctation of the aorta distal to the left subclavian artery",
+          "rationale": "Aortic coarctation narrows the systemic arterial lumen without connecting venous and arterial chambers."
+        },
+        {
+          "text": "Mitral valve prolapse with myxomatous leaflet degeneration",
+          "rationale": "Mitral valve prolapse affects the left atrioventricular valve and does not create a right-to-left shunt."
+        },
+        {
+          "text": "Bicuspid aortic valve causing turbulent systolic jet lesions",
+          "rationale": "Bicuspid aortic valves predispose to calcific stenosis and endocarditis, not right-to-left venous shunting."
+        },
+        {
+          "text": "Patent foramen ovale allowing right-to-left shunting during Valsalva",
+          "rationale": "A patent foramen ovale (present in ~25% of adults) allows a venous thromboembolus to bypass the lungs and enter systemic arteries."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Paradoxical Embolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C087",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Red (Hemorrhagic) vs White (Anemic) Infarcts",
+      "stem": "Autopsy of a 70-year-old man who died of a segmental pulmonary thromboembolism reveals a wedge-shaped, dark red, firm subpleural infarct in the right lower lobe. Why do pulmonary infarcts appear hemorrhagic whereas renal and splenic infarcts appear pale?",
+      "options": [
+        {
+          "text": "Dual arterial blood supply and loose spongy parenchymal architecture",
+          "rationale": "Lungs have dual circulation (pulmonary and bronchial arteries) and loose spongy tissue that allows blood to collect in the necrotic zone."
+        },
+        {
+          "text": "Exclusive occurrence of liquefactive rather than coagulative necrosis",
+          "rationale": "Pulmonary infarcts undergo ischemic coagulative necrosis, not liquefactive necrosis."
+        },
+        {
+          "text": "Absence of lymphatic drainage within the visceral pleura",
+          "rationale": "The lungs have an extensive subpleural and parenchymal lymphatic network."
+        },
+        {
+          "text": "Complete lack of platelets in pulmonary venous circulation",
+          "rationale": "Pulmonary blood contains normal platelet concentrations."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Red vs White Infarcts",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C088",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Watershed Cerebral Infarction",
+      "stem": "Following prolonged intraoperative hypotension (MAP 45 mmHg for 40 minutes), a 74-year-old man develops bilateral proximal arm and shoulder weakness ('man-in-the-barrel' syndrome). Where are the ischemic infarcts anatomically located?",
+      "options": [
+        {
+          "text": "Ventral pontine basis supplied by paramedian basilar branches",
+          "rationale": "Paramedian basilar occlusion causes locked-in syndrome, not bilateral watershed parasagittal infarction."
+        },
+        {
+          "text": "Border zones between anterior and middle cerebral arterial territories",
+          "rationale": "Systemic hypoperfusion selectively damages watershed border zones farthest from major arterial trunks, especially the ACA-MCA parasagittal cortex."
+        },
+        {
+          "text": "Internal capsule genu supplied by lenticulostriate arteries",
+          "rationale": "Lenticulostriate small-vessel lipohyalinosis causes focal lacunar infarcts in chronic hypertension."
+        },
+        {
+          "text": "Lateral medulla supplied by posterior inferior cerebellar artery",
+          "rationale": "PICA occlusion produces Wallenberg lateral medullary syndrome rather than bilateral border-zone ischemia."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Watershed Infarction",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C089",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Septic Shock Pathophysiology",
+      "stem": "A 68-year-old woman with urosepsis caused by E. coli presents with fever, warm flushed extremities, blood pressure 78/42 mmHg, heart rate 124/min, and elevated cardiac output. Which microbial-host interaction initiates this hyperdynamic vasodilatory shock?",
+      "options": [
+        {
+          "text": "Massive IgE-mediated mast cell degranulation across vascular beds",
+          "rationale": "IgE-mediated systemic mast cell degranulation defines anaphylactic shock, not bacterial septic shock."
+        },
+        {
+          "text": "Sudden loss of sympathetic tone from cervical spinal transection",
+          "rationale": "Cervical spinal cord transection causes neurogenic shock with bradycardia and hypotension."
+        },
+        {
+          "text": "LPS binding TLR4 on macrophages triggering massive TNF/IL-1/NO",
+          "rationale": "Gram-negative LPS binds CD14/TLR4 on innate immune cells, unleashing TNF, IL-1, and endothelial inducible nitric oxide causing profound vasodilation."
+        },
+        {
+          "text": "Direct bacterial invasion and rupture of left ventricular myocardium",
+          "rationale": "Early septic shock is distributive (low SVR, high CO), not cardiogenic pump rupture."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Acute Inflammatory Response",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK556083/",
+          "locator": "Pathogenesis of Septic Shock",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C090",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Waterhouse-Friderichsen Syndrome",
+      "stem": "A 19-year-old college student with fulminant Neisseria meningitidis septicemia develops rapidly progressive purpura, refractory shock, and death within 14 hours. Autopsy reveals bilateral massively hemorrhagic adrenal glands. What causes this adrenal catastrophe?",
+      "options": [
+        {
+          "text": "Bilateral pheochromocytoma rupture triggered by bacterial fever",
+          "rationale": "Pheochromocytomas are catecholamine-secreting medullary tumors unrelated to meningococcal purpura fulminans."
+        },
+        {
+          "text": "Autoimmune CD8+ T-cell destruction of zona glomerulosa",
+          "rationale": "Autoimmune adrenalitis causes chronic primary Addison disease with shrunken fibrotic glands, not acute hemorrhagic shock."
+        },
+        {
+          "text": "Caseating tuberculous granulomas replacing both adrenal cortices",
+          "rationale": "Adrenal tuberculosis causes chronic adrenal insufficiency with calcified glands."
+        },
+        {
+          "text": "DIC-induced microvascular thrombosis and hemorrhagic adrenal necrosis",
+          "rationale": "Fulminant meningococcemia triggers widespread DIC with fibrin thrombi occluding adrenal cortical sinusoids, causing massive bilateral adrenal hemorrhage."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "DIC Complications — Waterhouse-Friderichsen",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C091",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Stages of Shock — Progressive Phase",
+      "stem": "A trauma patient in hypovolemic shock initially maintains blood pressure via baroreceptor-mediated tachycardia and arteriolar vasoconstriction. As shock enters the progressive stage, which metabolic shift causes arteriolar relaxation and worsens tissue hypoperfusion?",
+      "options": [
+        {
+          "text": "Tissue hypoxia shifts metabolism to anaerobic glycolysis and lactic acidosis",
+          "rationale": "Sustained hypoperfusion causes intracellular lactic acidosis, which blunts vasomotor responsiveness, dilates arterioles, and promotes blood pooling."
+        },
+        {
+          "text": "Metabolic alkalosis stimulates excessive renal bicarbonate retention",
+          "rationale": "Shock produces anion-gap lactic metabolic acidosis, not metabolic alkalosis."
+        },
+        {
+          "text": "Elevated parasympathetic vagal tone normalizes heart rate",
+          "rationale": "Baroreceptor reflex maintains strong sympathetic tachycardia during progressive hypovolemic shock."
+        },
+        {
+          "text": "Increased hepatic gluconeogenesis restores aerobic ATP levels",
+          "rationale": "Without oxygen delivery, hepatic gluconeogenesis cannot reverse cellular lactic acidosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Myocardial Infarction",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK537076/",
+          "locator": "Stages of Shock",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C092",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Shock Kidney — Acute Tubular Necrosis",
+      "stem": "Four days after resuscitation from severe hemorrhagic shock, a 55-year-old man develops oliguria, rising serum creatinine, and muddy brown granular casts in his urine. Which segments of the nephron are most vulnerable to ischemic necrosis?",
+      "options": [
+        {
+          "text": "Cortical collecting ducts and renal papillary urothelium",
+          "rationale": "Collecting ducts have lower ATP transport demand than the proximal tubule and thick ascending limb."
+        },
+        {
+          "text": "Proximal straight tubule and thick ascending limb of Henle",
+          "rationale": "The S3 segment of the proximal tubule and medullary thick ascending limb have high metabolic oxygen demand in a relatively hypoxic outer medulla."
+        },
+        {
+          "text": "Distal afferent arteriolar smooth muscle and macula densa",
+          "rationale": "Afferent arterioles are not the primary site of epithelial sloughing producing muddy brown casts."
+        },
+        {
+          "text": "Glomerular parietal Bowman capsule and juxtaglomerular apparatus",
+          "rationale": "Ischemic ATN primarily damages metabolically active tubular epithelium while sparing glomeruli."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Necrosis Pathology",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK557627/",
+          "locator": "Ischemic Acute Tubular Necrosis",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C093",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Air Embolism Lethal Volume",
+      "stem": "During central venous catheter placement in a seated patient, an accidental open hub allows a large bolus of atmospheric air to enter the subclavian vein, causing sudden cardiovascular collapse with a 'mill-wheel' cardiac murmur. Approximately what volume of air is typically fatal in humans?",
+      "options": [
+        {
+          "text": "Exactly 20 mL entering the portal venous system",
+          "rationale": "100 mL+ in the systemic venous circulation reaching the right heart is the classic threshold for fatal venous air embolism."
+        },
+        {
+          "text": "As little as 1 to 2 mL entering a peripheral vein",
+          "rationale": "Small bubbles (<10 mL) in the venous circulation are normally absorbed by the pulmonary capillary bed without fatal outflow obstruction."
+        },
+        {
+          "text": "More than 100 mL rapidly entering the venous circulation",
+          "rationale": "Typically >100 mL of air (often 100–300 mL) coalesces in the right ventricle as a frothy mass obstructing right ventricular outflow."
+        },
+        {
+          "text": "At least 1,500 mL entering over several hours",
+          "rationale": "Far smaller rapid boluses (~100–300 mL) are sufficient to cause fatal right ventricular air-lock."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Air Embolism",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C094",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Decompression Sickness (Caisson Disease)",
+      "stem": "A commercial scuba diver ascends too rapidly from a 40-meter dive and develops excruciating periarticular joint pain ('the bends'), dyspnea ('the chokes'), and neurologic deficits. Which gas precipitates out of solution to form obstructive microbubbles?",
+      "options": [
+        {
+          "text": "Carbon dioxide released from erythrocyte carbonic anhydrase",
+          "rationale": "CO2 is highly water-soluble and rapidly exhaled; it does not cause classic decompression bubbles."
+        },
+        {
+          "text": "Oxygen displaced from adult hemoglobin beta chains",
+          "rationale": "Oxygen is rapidly consumed by tissues rather than forming persistent inert gas emboli."
+        },
+        {
+          "text": "Helium inhaled exclusively in standard compressed air",
+          "rationale": "Standard compressed air is ~78% nitrogen, not helium; helium is actually used in deep-sea heliox mixes to reduce narcosis."
+        },
+        {
+          "text": "Inert nitrogen dissolved under high ambient pressure",
+          "rationale": "Nitrogen is lipid-soluble and metabolically inert; rapid decompression causes dissolved N2 to form gas bubbles in tissues and microvessels."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Decompression Sickness",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C095",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Trousseau Syndrome of Migratory Thrombophlebitis",
+      "stem": "A 66-year-old man with unexplained weight loss and painless jaundice develops recurrent superficial venous thromboses that spontaneously appear and resolve at different sites on his arms and legs. Which underlying malignancy is most classically associated with this paraneoplastic hypercoagulable state?",
+      "options": [
+        {
+          "text": "Mucinous adenocarcinoma of the pancreas or gastrointestinal tract",
+          "rationale": "Trousseau syndrome (migratory thrombophlebitis) is classically linked to visceral mucin-producing adenocarcinomas (especially pancreas and lung) releasing procoagulant tissue factor."
+        },
+        {
+          "text": "Benign uterine leiomyoma compressing pelvic lymphatics",
+          "rationale": "Leiomyomas are benign smooth muscle tumors not associated with migratory superficial thrombophlebitis."
+        },
+        {
+          "text": "Low-grade pilocytic astrocytoma of the cerebellar vermis",
+          "rationale": "Pilocytic astrocytoma is a benign pediatric CNS tumor unrelated to Trousseau syndrome."
+        },
+        {
+          "text": "Well-differentiated basal cell carcinoma of the facial skin",
+          "rationale": "Basal cell carcinoma is locally invasive and almost never causes systemic paraneoplastic thrombosis."
+        }
+      ],
+      "answer": "A",
+      "answerIndex": 0,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Acquired Hypercoagulable States — Cancer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C096",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Fibrinolytic Cascade — D-Dimer Specificity",
+      "stem": "An emergency physician orders a plasma D-dimer assay to rule out pulmonary embolism in a low-risk patient. What exact molecular degradation product does the D-dimer assay detect?",
+      "options": [
+        {
+          "text": "Uncross-linked fibrinogen alpha chains cleaved by neutrophil elastase",
+          "rationale": "Uncross-linked fibrinogen degradation produces general FDPs (X, Y, D, E), not covalently linked D-D dimers."
+        },
+        {
+          "text": "Plasmin cleavage fragments of factor XIIIa cross-linked fibrin",
+          "rationale": "D-dimer is generated only when plasmin degrades polymerized fibrin that has been covalently cross-linked by factor XIIIa, proving prior thrombus formation."
+        },
+        {
+          "text": "Thrombin cleavage peptides released from soluble fibrinogen",
+          "rationale": "Thrombin releases fibrinopeptides A and B from fibrinogen, not D-dimers."
+        },
+        {
+          "text": "Intact plasminogen molecules bound to endothelial annexin II",
+          "rationale": "Intact plasminogen is a zymogen and does not react as a cross-linked fibrin degradation D-dimer."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Fibrinolysis and D-Dimer",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C097",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Tissue Factor Pathway Inhibitor (TFPI)",
+      "stem": "During initiation of the extrinsic coagulation cascade, tissue factor complexes with factor VIIa to activate factors IX and X. Which endogenous anticoagulant rapidly shuts down this initiating complex once factor Xa is generated?",
+      "options": [
+        {
+          "text": "Antithrombin III selectively cleaving intact factor VII zymogen",
+          "rationale": "Antithrombin primarily inhibits thrombin (IIa) and factor Xa (accelerated by heparin), not the TF-VIIa complex directly via Xa."
+        },
+        {
+          "text": "Protein S directly hydrolyzing subendothelial tissue factor",
+          "rationale": "Protein S is a non-enzymatic cofactor for activated protein C targeting factors Va and VIIIa."
+        },
+        {
+          "text": "Tissue factor pathway inhibitor forming a quaternary TF-VIIa-Xa complex",
+          "rationale": "TFPI binds factor Xa first and then inhibits the TF-VIIa complex, ensuring extrinsic initiation is self-limited."
+        },
+        {
+          "text": "Alpha-2 antiplasmin neutralizing circulating free plasmin",
+          "rationale": "Alpha-2 antiplasmin inhibits fibrinolysis rather than shutting down the extrinsic TF-VIIa complex."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Physiology, Coagulation Pathways",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482253/",
+          "locator": "Regulation of Coagulation",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C098",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Atheroembolism (Cholesterol Crystal Embolization)",
+      "stem": "Three days after undergoing coronary angiography via femoral arterial catheterization, a 71-year-old man with diffuse aortic atherosclerosis develops livedo reticularis, 'blue toe syndrome', eosinophilia, and acute kidney injury. Renal biopsy reveals which pathognomonic finding inside arcuate arterioles?",
+      "options": [
+        {
+          "text": "Linear IgG deposition along glomerular capillary basement membranes",
+          "rationale": "Linear IgG immunofluorescence defines Goodpasture anti-GBM disease, not atheroembolism."
+        },
+        {
+          "text": "Amorphous eosinophilic Congo red-positive mesangial nodules",
+          "rationale": "Congo red-positive nodules define renal amyloidosis rather than post-angiography blue toe syndrome."
+        },
+        {
+          "text": "Concentric onion-skin intimal thickening with fibrinoid necrosis",
+          "rationale": "Onion-skin hyperplastic arteriolosclerosis characterizes malignant hypertension, not post-catheterization cholesterol emboli."
+        },
+        {
+          "text": "Biconvex needle-shaped cholesterol clefts with giant cell reaction",
+          "rationale": "Catheter manipulation dislodges atheromatous plaque debris; tissue processing dissolves cholesterol crystals leaving sharp needle-like clefts."
+        }
+      ],
+      "answer": "D",
+      "answerIndex": 3,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Atherosclerosis",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK507799/",
+          "locator": "Atheroembolism Complications",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C099",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "A",
+      "subject": "Pathology",
+      "title": "Lymphangiogenesis and Lymphedema",
+      "stem": "Two years after modified radical mastectomy with axillary lymph node dissection and radiotherapy for breast cancer, a 54-year-old woman develops chronic non-pitting brawny swelling of her right arm with thickened 'peau d'orange' skin. Why does chronic lymphedema become non-pitting?",
+      "options": [
+        {
+          "text": "Dystrophic calcification hardens subcutaneous adipose lobules",
+          "rationale": "Non-pitting lymphedema is caused by fibrous collagen deposition, not diffuse subcutaneous calcification."
+        },
+        {
+          "text": "Interstitial protein accumulation stimulates secondary dermal fibrosis",
+          "rationale": "Impaired lymphatic drainage traps high-protein interstitial fluid, triggering chronic inflammation, fibroblast proliferation, and dense dermal fibrosis."
+        },
+        {
+          "text": "Severe hypoalbuminemia eliminates capillary oncotic reabsorption",
+          "rationale": "Hypoalbuminemia causes generalized soft pitting edema rather than unilateral brawny post-mastectomy swelling."
+        },
+        {
+          "text": "Acute venous thrombosis distends superficial subcutaneous veins",
+          "rationale": "Venous thrombosis causes acute pitting edema and cyanosis rather than chronic fibrous peau d'orange."
+        }
+      ],
+      "answer": "B",
+      "answerIndex": 1,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Breast Cancer",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK482286/",
+          "locator": "Post-Surgical Lymphedema",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "W5C100",
+      "unitId": "W5C-U02",
+      "format": "clinical-vignette",
+      "tier": "B",
+      "subject": "Pathology",
+      "title": "Primary vs Secondary Intention Healing",
+      "stem": "A surgeon compares a clean, closely approximated, sutured surgical incision (primary intention) with a large, gaping, infected pressure ulcer (secondary intention). Which feature is distinctly more prominent during healing by secondary intention?",
+      "options": [
+        {
+          "text": "Minimal fibrin clot formation with complete adnexal regeneration",
+          "rationale": "Minimal clot and scar occur in primary intention; neither heals with full regeneration of hair follicles or sweat glands in deep wounds."
+        },
+        {
+          "text": "Rapid epidermal bridging completed within 24 to 48 hours",
+          "rationale": "Epidermal bridging within 24–48 hours is a classic feature of clean sutured wounds healing by primary intention."
+        },
+        {
+          "text": "Abundant granulation tissue, intense inflammation, and myofibroblast contraction",
+          "rationale": "Large open defects require extensive granulation tissue to fill the gap, greater inflammatory debridement, and marked myofibroblast-mediated wound contraction."
+        },
+        {
+          "text": "Absence of macrophage infiltration or angiogenic capillary sprouting",
+          "rationale": "Macrophages and angiogenesis are vastly increased, not absent, in secondary intention healing."
+        }
+      ],
+      "answer": "C",
+      "answerIndex": 2,
+      "anchors": [
+        {
+          "label": "StatPearls / NCBI Bookshelf — Pathology, Inflammation",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK534820/",
+          "locator": "Primary vs Secondary Intention",
+          "checkedOn": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "checkedOn": "2026-12-08"
+}
